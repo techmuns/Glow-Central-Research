@@ -41,6 +41,19 @@ try {
   await page.locator('tbody tr').first().waitFor({ timeout: 30000 });
   await page.waitForTimeout(2500);
 
+  // A3 — AI Recommendations folded into the Run-a-company picker as a "Recommended" scope.
+  await page.locator('[data-gi-run]').click();
+  await page.locator('[data-run-scope] [data-scope="recommended"]').click();
+  await page.locator('.gi-rp-rec').first().waitFor({ timeout: 8000 });
+  const recRows = await page.locator('.gi-rp-rec').count();
+  assert.ok(recRows >= 1, `Recommended lists ideas (${recRows})`);
+  const recRow = page.locator('.gi-rp-row').first();
+  assert.match((await recRow.innerText()).replace(/\s+/g, ' '), /★\s*\d\/4/, 'a recommendation shows its themes-cleared badge');
+  assert.ok(await recRow.getAttribute('data-run'), 'the recommendation is runnable (carries data-run)');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+  pass(`A3: Recommended scope lists ${recRows} runnable ideas in the Run picker`);
+
   // Open Bajaj Auto's read (it carries seed insight data, so it opens offline).
   const opened = await page.evaluate(() => {
     const r = [...document.querySelectorAll('tbody tr')].find((x) => /Bajaj Auto/i.test(x.textContent));
