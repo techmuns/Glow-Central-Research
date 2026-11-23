@@ -68,10 +68,15 @@ picker, device-remembered, deep-links still open hidden sections.
 `[f 1:26]` *"ये वॉट्स पियर … कचरा बनेगा, इसकी कोई जरूरत नहीं"* — the themes/benefit control Yamini flagged
 is clutter; remove. Done; the per-company "Exposed to <theme>" chip + AI Alerts indirect-exposure kept.
 
-### A3. Hide AI Recommendations for now; later MERGE into AI Insights — ✅ (hide) / ⬜ (merge later)
-`[f 1:34, 1:43–1:57]` Recommendations stays behind for now (**done, #1560**). LATER: *"AI insights और
+### A3. Hide AI Recommendations for now; later MERGE into AI Insights — ✅ (hide) / ✅ (merge)
+`[f 1:34, 1:43–1:57]` Recommendations stays behind for now (**done, #1560**). *"AI insights और
 recommendation दोनों एक ही चीज बनेंगे"* — the two become ONE: running a 5-min stock idea on any
-recommendation runs it; **merge the two into one table.** ⬜ TODO (later phase).
+recommendation runs it; **merge the two into one table.** ✅ SHIPPED: the transparent themes screen
+(`stock-ideas.js`) is folded into the AI Insights **"Run a company" picker** as a **Recommended** scope
+(86 ideas today) — each row shows ★N/4 themes-cleared + the theme names + Held/New, best-first, and
+**Run ▶ builds its 5-minute read**. One surface: the recommendation list and the 5-min read are the
+same place. The old hidden Recommendations tab's route is kept so saved links still resolve; nothing
+is scored by us (the themes are the screen's own transparent basis).
 
 ### A4. AI Alerts — Compact view: remove the "garbage" — ⬜ TODO (needs the exact items)
 `[f 0:48–1:07]` On AI Alerts (the Compact cards), *"यह क्या कचरा ऐड हो गया है? पहले तो यह पूरा कचरा हटाओ"*

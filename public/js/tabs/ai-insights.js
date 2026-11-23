@@ -20,6 +20,7 @@ import * as watchlist from '../core/watchlist.js';
 import { watchScopeCompanies, isPreviousScope } from '../data/scope.js';
 import { themesForCompany } from '../data/theme-exposures.js';
 import * as fundamentals from '../data/fundamentals.js';
+import { stockIdeas, themeById } from '../data/stock-ideas.js';
 import { dcf } from '../data/dcf.js';
 import { buyPriceModel, earningsPredictability, valuationStance, decisionMatrix, BAND_LABEL, businessQualityBreakdown, clampWeight, BQ_PARAMS, sectorValuation, kpiTrends, sparkPoints, technicalEntry } from '../data/insights-decision.js';
 import * as brokerReports from '../data/broker-reports.js';
@@ -422,6 +423,9 @@ const CSS = `
 .gi-rp-meta small{display:block;color:#8b94a7;font-size:.74rem;margin-top:2px;}
 .gi-rp-st{font-weight:800;font-size:.72rem;white-space:nowrap;}
 .gi-rp-st.go{color:#6366f1;} .gi-rp-st.run{color:#b45309;} .gi-rp-st.done{color:#047857;}
+.gi-rp-rec{display:block;margin-top:3px;font-size:.72rem;color:#6d28d9;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gi-rp-rec .gi-rp-held,.gi-rp-rec .gi-rp-new{margin-left:6px;padding:1px 6px;border-radius:999px;font-size:.64rem;font-weight:800;letter-spacing:.02em;}
+.gi-rp-rec .gi-rp-held{background:#eef2ff;color:#4338ca;} .gi-rp-rec .gi-rp-new{background:#e7f8f0;color:#047857;}
 .gi-run{padding:26px 24px 24px;font-family:"Inter",system-ui,sans-serif;color:#111827;}
 .gi-run-hero{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
 .gi-run-name{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.3rem;font-weight:800;}
@@ -779,7 +783,7 @@ async function startRun(ticker, name, sector) {
 }
 
 // Watchlist follows the list chosen on the header's Watchlist menu (Bookmarked or Previously owned).
-const RUN_SCOPES = [['portfolio', 'Current portfolio'], ['watchlist', 'Watchlist'], ['universe', 'Universe']];
+const RUN_SCOPES = [['portfolio', 'Current portfolio'], ['watchlist', 'Watchlist'], ['universe', 'Universe'], ['recommended', 'Recommended']];
 
 // The companies the Run picker offers, for one scope. Portfolio = the family's holdings; Watchlist =
 // the shared watchlist; Universe = the wider screener universe. Sector is filled from the researched
@@ -791,6 +795,18 @@ function runScopeCompanies(scope) {
   const uniMap = new Map(uni.map((u) => [u.ticker, u]));
   const holdMap = new Map((coverage.holdings() || []).map((h) => [h.ticker, h]));
   const sec = (t, fallback) => sectorOf.get(t) || fallback || '';
+  // Recommended: the transparent stock-ideas screen (data/stock-ideas.js) — every universe company
+  // that clears at least one of the four themes, strongest first (most themes cleared). This is the
+  // old AI Recommendations tab, now folded into the Run picker so a reader runs the 5-min read on any
+  // recommendation from one place. It carries its own best-first order, so it is NOT name-sorted.
+  if (scope === 'recommended') {
+    const ideas = stockIdeas(fundamentals.all(), (sym) => { try { return coverage.has(sym); } catch { return false; } });
+    const seen = new Set();
+    return ideas.filter((i) => i.symbol && !seen.has(i.symbol) && seen.add(i.symbol)).map((i) => ({
+      ticker: i.symbol, name: i.name, sector: i.sector || sec(i.symbol, ''),
+      recScore: i.score, recThemes: i.themes, recLead: i.lead, recHeld: i.held,
+    }));
+  }
   let rows = [];
   if (scope === 'watchlist') {
     rows = (watchScopeCompanies() || []).filter((w) => w.ticker).map((w) => ({
@@ -808,12 +824,22 @@ function runScopeCompanies(scope) {
     .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
 }
 
+// The recommendation signal on a picker row: ★ themes-cleared, the theme names, and whether the
+// family already holds it. The themes are the transparent screen's own words, never a score of ours.
+function recMarkup(c) {
+  if (c.recScore == null) return '';
+  const labels = (c.recThemes || []).map((id) => themeById(id)?.label).filter(Boolean);
+  const tag = c.recHeld ? '<span class="gi-rp-held">Held</span>' : '<span class="gi-rp-new">New idea</span>';
+  return `<span class="gi-rp-rec" title="Clears ${c.recScore} of 4 transparent themes — ${esc(labels.join(', '))}">★ ${c.recScore}/4 · ${esc(labels.join(' · '))} ${tag}</span>`;
+}
+
 function pickerRowsHtml(scope) {
   const list = runScopeCompanies(scope);
   if (!list.length) {
     const msg = scope === 'watchlist' ? isPreviousScope(scope) ? 'No previously owned company carries an NSE symbol yet.' : 'No companies on the watchlist yet — star some from any table.'
       : scope === 'universe' ? 'The universe list is still loading — try again in a moment.'
-        : 'No holdings found.';
+        : scope === 'recommended' ? 'The recommendation screen is still loading its fundamentals — try again in a moment.'
+          : 'No holdings found.';
     return `<div class="gi-rp-empty">${msg}</div>`;
   }
   return list.map((c) => {
@@ -821,9 +847,11 @@ function pickerRowsHtml(scope) {
     const st = isRunning(c.ticker) ? '<span class="gi-rp-st run">Running…</span>'
       : isRun(c.ticker) ? '<span class="gi-rp-st done">Ready ↗</span>'
         : '<span class="gi-rp-st go">Run ▶</span>';
-    return `<button type="button" class="gi-rp-row" data-run="${esc(c.ticker)}" data-name="${esc(c.name)}" data-sector="${esc(c.sector)}">
+    const rec = recMarkup(c);
+    const themesHay = (c.recThemes || []).map((id) => themeById(id)?.label || '').join(' ');
+    return `<button type="button" class="gi-rp-row" data-run="${esc(c.ticker)}" data-name="${esc(c.name)}" data-sector="${esc(c.sector)}" data-themes="${esc(themesHay)}">
       <span class="gi-av sm" style="background:${av.bg}">${av.ini}</span>
-      <span class="gi-rp-meta"><span class="gi-rp-name">${esc(c.name)}</span><small>${esc(c.ticker)}${c.sector ? ` · ${esc(c.sector)}` : ''}</small></span>
+      <span class="gi-rp-meta"><span class="gi-rp-name">${esc(c.name)}</span><small>${esc(c.ticker)}${c.sector ? ` · ${esc(c.sector)}` : ''}</small>${rec}</span>
       ${st}
     </button>`;
   }).join('');
@@ -833,7 +861,7 @@ function openRunPicker() {
   const scopeTabs = RUN_SCOPES.map(([s, label]) =>
     `<button type="button" data-scope="${s}" class="${s === runScope ? 'on' : ''}">${label} <b>${runScopeCompanies(s).length}</b></button>`).join('');
   openModal(`<div class="gi-picker">
-    <div class="gi-picker-h"><h3>Run a company</h3><p>Pick a company to build its one-pager — from your portfolio, your watchlist, or the wider universe. It runs in the background while you keep working.</p></div>
+    <div class="gi-picker-h"><h3>Run a company</h3><p>Pick a company to build its one-pager — from your portfolio, your watchlist, the wider universe, or <b>Recommended</b> (the transparent themes screen). Running a recommendation builds its 5-minute read. It runs in the background while you keep working.</p></div>
     <div class="gi-rp-scope" data-run-scope>${scopeTabs}</div>
     <input type="search" class="gi-picker-search" placeholder="Search companies…" data-run-search aria-label="Search companies">
     <div class="gi-picker-list" data-run-list>${pickerRowsHtml(runScope)}</div>
@@ -844,7 +872,7 @@ function openRunPicker() {
   const applyFilter = () => {
     const q = (search?.value || '').trim().toLowerCase();
     for (const row of listEl.querySelectorAll('.gi-rp-row')) {
-      const hay = `${row.dataset.name} ${row.dataset.run} ${row.dataset.sector}`.toLowerCase();
+      const hay = `${row.dataset.name} ${row.dataset.run} ${row.dataset.sector} ${row.dataset.themes || ''}`.toLowerCase();
       row.style.display = hay.includes(q) ? '' : 'none';
     }
   };
@@ -864,6 +892,15 @@ function openRunPicker() {
     if (isRun(t) && !isRunning(t)) openCompany(t);
     else startRun(t, btn.dataset.name, btn.dataset.sector);
   });
+  // Recommended needs the Screener fundamentals; load them (idempotent) and, when they land, refresh
+  // the scope-tab counts and the list so the picker fills in rather than showing "still loading".
+  fundamentals.load().then(() => {
+    if (document.getElementById('modal-content') !== root) return;   // picker closed or replaced
+    for (const b of root.querySelectorAll('[data-run-scope] [data-scope]')) {
+      const n = b.querySelector('b'); if (n) n.textContent = runScopeCompanies(b.dataset.scope).length;
+    }
+    if (runScope === 'recommended' && listEl) { listEl.innerHTML = pickerRowsHtml('recommended'); applyFilter(); }
+  }).catch(() => {});
   setTimeout(() => search?.focus(), 40);
 }
 
