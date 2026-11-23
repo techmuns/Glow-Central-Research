@@ -67,7 +67,7 @@ jobs:
           python-version: '3.12'
       - name: Install official API client outside the repository
         if: steps.connection.outputs.api == 'true'
-        run: pip install --disable-pip-version-check telethon==1.44.0
+        run: pip install --disable-pip-version-check telethon==1.44.0 pypdf==6.17.0
       - name: Collect recent public posts before historical work
         id: recent
         if: steps.connection.outputs.api != 'true'

@@ -1619,12 +1619,15 @@ function brokersFor(ticker) {
   return merged;
 }
 
-// A figure the broker's post STATED, verbatim — or an em dash whose title says the number lives in
-// the PDF we don't read, never a 0 and never a guess. This is the honesty line for the two columns
-// the client asked for (revenue growth, EPS): shown where the post printed them, blank otherwise.
-function statedCell(value) {
-  if (value) return `<td class="gi-brk-fig"><span title="Stated in the broker's post, verbatim">${esc(value)}</span></td>`;
-  return '<td class="gi-brk-fig"><span class="gi-brk-na" title="Inside the broker’s PDF report, which isn’t ingested — not stated in the post">—</span></td>';
+// A figure the broker STATED, verbatim — from the post, or (A9) read from the PDF the post carried —
+// or an em dash whose title says the PDF has not been read, never a 0 and never a guess. This is the
+// honesty line for the two columns the client asked for (revenue growth, EPS).
+function statedCell(value, fromPdf) {
+  if (value) {
+    const src = fromPdf ? 'Read from the broker’s PDF report, verbatim' : 'Stated in the broker’s post, verbatim';
+    return `<td class="gi-brk-fig"><span title="${src}">${esc(value)}</span></td>`;
+  }
+  return '<td class="gi-brk-fig"><span class="gi-brk-na" title="Not stated in the post, and its PDF report has not been read">—</span></td>';
 }
 
 // One broker's row in the valuation table. The whole row links to the post it was read from.
@@ -1651,8 +1654,8 @@ function brokerRowHtml(r) {
     <td class="gi-brk-reccell">${rec}${prev}</td>
     <td class="gi-brk-tp">${target}</td>
     <td class="gi-brk-up">${upside}</td>
-    ${statedCell(r.revGrowth)}
-    ${statedCell(r.eps)}
+    ${statedCell(r.revGrowth, r.figuresFromPdf)}
+    ${statedCell(r.eps, r.figuresFromPdf)}
   </tr>`;
 }
 
@@ -1664,7 +1667,7 @@ function brokerRowHtml(r) {
 // which the capture does not hold — stated in the provenance line below, never implied as zero.
 function brokerBlockHtml(d) {
   const head = `<h2 class="gi-sh">What the Street says <span class="gi-ai-tag">broker reports</span></h2>
-    <div class="gi-live-meta">🏦 One row per broker from the research channel · last ${BROKER_WINDOW_DAYS} days · rating, target &amp; figures are the post's own words — revenue growth and EPS show only where a post stated them (the full tables sit in the broker's PDF, which isn't ingested)</div>`;
+    <div class="gi-live-meta">🏦 One row per broker from the research channel · last ${BROKER_WINDOW_DAYS} days · rating &amp; target are the post's own words; revenue growth and EPS are read verbatim from the post or, where available, the broker's PDF report — blank where neither states them, never derived</div>`;
   const list = brokersFor(d.ticker);
   if (list == null) {
     return `<div id="gi-brokers" class="gi-live">${head}<div class="gi-live-wait"><span class="gi-spin"></span> Reading broker reports…</div></div>`;

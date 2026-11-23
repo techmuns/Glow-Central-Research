@@ -179,6 +179,28 @@ the reader can open.**
 
 ---
 
+## 2b. Glow Central Research — the fork's own features (keep this current)
+
+This repo is a fork of the Sattva template; `docs/CLIENT-REQUIREMENTS.md` is the **living Glow handoff**
+— every client/founder ask from the call transcripts, each with its shipped status and the files behind
+it. Read it first for anything Glow-specific. The Glow-owned product work, newest first:
+
+| Feature | Where | Notes |
+| --- | --- | --- |
+| **AI Insights 5-min read** | `js/tabs/ai-insights.js` + `js/data/insights-decision.js` | decision matrix, buy-price chain, **technical-entry** read, quality breakdown, sector valuation, KPI trajectory — all deterministic, verified in `verify-insights-decision.mjs` / `-ui.mjs` |
+| **Broker valuation table ("What the Street says")** | `brokerBlockHtml` in `ai-insights.js` + `js/data/broker-reports-shared.js` | one row per broker; revenue-growth/EPS read verbatim from the post, and (A9) from the broker **PDF** where the credentialed Telegram path reads it |
+| **A9 broker-PDF deep-read** | `scripts/lib/broker_pdf.py`, `collect-telegram.py`, `build-broker-reports.mjs` | reads only the figures the broker printed, bounded + retained; `verify-broker-pdf.py`. Activates when `TELEGRAM_CREDENTIALS` is set. Multi-channel + email are the next A9 pieces |
+| **Recommendations in the Run picker (A3)** | `runScopeCompanies`/`pickerRowsHtml` in `ai-insights.js` + `js/data/stock-ideas.js` | the "Recommended" scope — run the 5-min read on any transparent themes idea |
+| **Framework auto-score** | `js/data/framework-autoscore.js` + `js/tabs/framework.js` | auto-fills the 5 criteria from the funnel fundamentals; desk typing always overrides |
+| **Screener (funnel)** | `js/tabs/funnel.js` + `js/data/funnel*.js` | ₹1,000–25,000 Cr universe, editable stages |
+| **Demergers quick-filter (A10)** | `toolbarControls` in `js/tabs/corp-announcements.js` | one-click to the "Merger, demerger & restructuring" category |
+
+Verify scripts added here run in `verify.yml` alongside the template's. A few template tests hardcode
+values derived from the daily data refresh and go red on weekends (e.g. `verify-relevance`'s row-count
+floor) — see §9.
+
+---
+
 ## 3. Running and refreshing
 
 ```bash
