@@ -3,8 +3,8 @@
   "asOf": "2026-11-04",
   "source": "techmuns/GlowVentures · src/data/glowData.ts",
   "sourceCommit": {
-    "sha": "c3f4e4e",
-    "date": "2026-11-21T11:16:10Z"
+    "sha": "ca43d42",
+    "date": "2026-11-22T09:28:18Z"
   },
   "count": 170,
   "resolved": 167,
@@ -30,7 +30,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -59,7 +59,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -76,7 +76,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -93,7 +93,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -110,7 +110,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -127,7 +127,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -180,7 +180,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -221,7 +221,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -238,7 +238,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -255,7 +255,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -272,7 +272,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -289,7 +289,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -306,7 +306,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -335,7 +335,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -388,7 +388,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -417,7 +417,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -434,7 +434,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -451,7 +451,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -493,7 +493,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -510,7 +510,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -527,7 +527,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -544,7 +544,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -561,7 +561,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -590,7 +590,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -607,7 +607,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -624,7 +624,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -641,7 +641,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -682,7 +682,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -711,7 +711,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -728,7 +728,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -745,7 +745,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -786,7 +786,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -815,7 +815,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -844,7 +844,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -861,7 +861,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -878,7 +878,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -895,7 +895,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -912,7 +912,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -929,7 +929,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -946,7 +946,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -963,7 +963,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -980,7 +980,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -997,7 +997,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1026,7 +1026,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1043,7 +1043,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1060,7 +1060,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1077,7 +1077,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1106,7 +1106,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1135,7 +1135,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1152,7 +1152,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1169,7 +1169,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1186,7 +1186,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1227,7 +1227,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1244,7 +1244,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1261,7 +1261,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1290,7 +1290,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1307,7 +1307,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1337,7 +1337,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1354,7 +1354,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1371,7 +1371,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1388,7 +1388,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1405,7 +1405,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1434,7 +1434,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1451,7 +1451,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1468,7 +1468,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1485,7 +1485,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1502,7 +1502,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1519,7 +1519,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1536,7 +1536,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1553,7 +1553,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1570,7 +1570,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1599,7 +1599,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1628,7 +1628,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1645,7 +1645,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1662,7 +1662,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1679,7 +1679,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1696,7 +1696,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1725,7 +1725,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1742,7 +1742,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1759,7 +1759,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1776,7 +1776,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1793,7 +1793,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1822,7 +1822,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1851,7 +1851,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1880,7 +1880,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1897,7 +1897,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1914,7 +1914,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1931,7 +1931,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1972,7 +1972,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1989,7 +1989,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2006,7 +2006,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2023,7 +2023,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2040,7 +2040,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2057,7 +2057,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2074,7 +2074,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2115,7 +2115,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2132,7 +2132,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2149,7 +2149,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2166,7 +2166,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2183,7 +2183,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2200,7 +2200,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2217,7 +2217,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2234,7 +2234,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2251,7 +2251,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2268,7 +2268,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2297,7 +2297,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2314,7 +2314,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2331,7 +2331,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2348,7 +2348,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2366,7 +2366,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2408,7 +2408,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2425,7 +2425,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2442,7 +2442,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2459,7 +2459,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2476,7 +2476,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2493,7 +2493,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2510,7 +2510,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2527,7 +2527,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2544,7 +2544,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2561,7 +2561,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2579,7 +2579,7 @@
       "matchedBy": "company-index:checked by hand",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2597,7 +2597,7 @@
       "matchedBy": "company-index:technicals",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:45.427Z",
+        "checkedAt": "2026-11-22T09:58:51.239Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2615,7 +2615,7 @@
       "matchedBy": "company-index:technicals",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2645,7 +2645,7 @@
       "matchedBy": "company-index:checked by hand",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2663,7 +2663,7 @@
       "matchedBy": "company-index:checked by hand",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-21T04:18:44.807Z",
+        "checkedAt": "2026-11-22T09:58:50.753Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
