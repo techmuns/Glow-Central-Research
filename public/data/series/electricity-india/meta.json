@@ -17,8 +17,8 @@
  "note": "The day's AVERAGE market clearing price across all 96 fifteen-minute blocks. Indian spot power swings from roughly ₹1,100 to the ₹10,000 ceiling within a single day, so no one block is 'the price'.",
  "accumulating": true,
  "first": "2026-08-10",
- "last": "2026-11-22",
- "count": 105,
- "retrievedAt": "2026-11-22T09:24:39.021Z",
+ "last": "2026-11-23",
+ "count": 106,
+ "retrievedAt": "2026-11-23T10:20:56.667Z",
  "staleSince": null
 }
