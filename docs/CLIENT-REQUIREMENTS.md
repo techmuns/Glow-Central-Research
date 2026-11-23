@@ -178,10 +178,23 @@ LKP = `ceekay-munshot/klpdash`: 5-pillar scorer off Screener.in + Yahoo + Muns +
 the quantitative fundamentals (P/E, ROE, ROCE, cash conversion, debt) the funnel's Step 3 needs. Don't carry
 LKP's colours `[f 8:41]`.
 
-### A9. Broker research ingestion — ⬜ TODO (depends on the user wiring sources)
+### A9. Broker research ingestion — 🟨 IN PROGRESS
 `[c 12:25–17:46]` Telegram channels ("equity research reports by MWZ" ~5.5k; "money purse" ~2.77L) and
 email auto-forward to `research@…` / `tech@muns.io` → feed the **broker research tab** (and A5.2). The user
 sets up auto-forward; we ingest.
+
+- ✅ **PDF deep-read (built, credential-gated):** `scripts/lib/broker_pdf.py` reads a broker report's own
+  PDF (via the already-wired Telethon path) and keeps only the figures it printed — revenue growth, EPS,
+  target, rating — VERBATIM, null otherwise, never the PDF's prose or the file itself. `collect-telegram.py`
+  downloads a broker-report PDF once (bounded per run, retained across runs) and attaches `brokerFigures`;
+  `build-broker-reports.mjs` fills A5.2's revenue-growth/EPS columns from them, labelled "read from the PDF".
+  `verify-broker-pdf.py` (27 checks) proves the extraction; **activates when `TELEGRAM_CREDENTIALS` is set.**
+- 🟨 **More channels (next):** pull from **`EquityResearchReportsbyMWIZ`** (~5.5k, "by MWIZ") and
+  **`Equity_Reports`** (6,903-member group, ~39k files) too — generalise the single-channel collector to a
+  reviewed channel list with per-channel captures, feed all into the broker feed. Needs the safety-boundary
+  review CLAUDE.md requires (the pipeline is fixed to one channel today) and the credentialed account able to
+  read each (a public channel reads without joining; a group may need membership). **Blocked on the credential.**
+- ⬜ **Email auto-forward** (`research@…` / `tech@muns.io`): the user sets up forwarding; we ingest. Not started.
 
 ### A10. Demerger search on the Mergers & Demergers view — ✅ SHIPPED
 `[f 11:27–11:45]` Add a search box on the existing merger/demerger surface so demerger candidates are easy

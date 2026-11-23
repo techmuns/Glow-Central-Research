@@ -83,9 +83,23 @@ let parsedPosts = 0;
 for (const post of capture.posts) {
   const reports = parseBrokerPost(post);
   if (reports.length) parsedPosts += 1;
+  // A9 — a broker research PDF the post carried, read on the runner (scripts/lib/broker_pdf.py). Its
+  // figures belong to the post's own company, so they are applied only when the post names ONE report
+  // (the "<broker> sees X% in <company>" PDF). Revenue growth and EPS come from the PDF where it stated
+  // them (the post title rarely does); a target or upside the post did not print is filled from the PDF;
+  // the rating/stance stays the post's, since the PDF rating would need its own stance re-derivation.
+  const pdf = reports.length === 1 && post.brokerFigures && typeof post.brokerFigures === 'object' ? post.brokerFigures : null;
   for (const r of reports) {
     const { ticker } = resolveName(r.named);
-    all.push({ ...r, ticker: ticker || null, company: ticker ? names.get(ticker) || r.named : r.named });
+    const withPdf = pdf ? {
+      ...r,
+      revGrowth: pdf.revGrowth ?? r.revGrowth,
+      eps: pdf.eps ?? r.eps,
+      target: r.target ?? (typeof pdf.target === 'number' ? pdf.target : null),
+      upsidePct: r.upsidePct ?? (typeof pdf.upsidePct === 'number' ? pdf.upsidePct : null),
+      figuresFromPdf: (pdf.revGrowth != null || pdf.eps != null) ? true : undefined,
+    } : r;
+    all.push({ ...withPdf, ticker: ticker || null, company: ticker ? names.get(ticker) || r.named : r.named });
   }
 }
 const merged = mergeReports(all);
@@ -124,7 +138,7 @@ if (!recent.length && previousFile?.reports?.length) {
 const compact = (r) => Object.fromEntries(Object.entries({
   id: `${r.postId}:${r.ticker || r.named}`.replace(/\s+/g, ' '), broker: r.broker, ticker: r.ticker, company: r.company, named: r.named,
   kind: r.kind, upsidePct: r.upsidePct, rating: r.rating, stance: r.stance, target: r.target,
-  revGrowth: r.revGrowth, eps: r.eps, points: r.points, reportTitle: r.reportTitle,
+  revGrowth: r.revGrowth, eps: r.eps, figuresFromPdf: r.figuresFromPdf || undefined, points: r.points, reportTitle: r.reportTitle,
   targetRevision: r.targetRevision || undefined, ratingChangeWords: r.ratingChangeWords || undefined,
   publishedAt: r.publishedAt, url: r.url, urls: r.urls.length > 1 ? r.urls : undefined,
   previous: r.previous?.rating ? r.previous : undefined,

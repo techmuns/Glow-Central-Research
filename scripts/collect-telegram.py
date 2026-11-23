@@ -1,14 +1,29 @@
 #!/usr/bin/env python3
 """Read only @researchreportss using a user-authorized MTProto session.
-No joins, sent messages, read receipts, contact reads or attachment downloads.
+No joins, sent messages, read receipts or contact reads.
+
+A9 — broker research PDFs: the ONE attachment this reads is the PDF a broker RESEARCH post carries
+(scripts/lib/broker_pdf.is_broker_document), and it keeps only the few figures the broker printed —
+revenue growth, EPS, target, rating — never the PDF's prose and never the file itself. Each is read
+once (retained across runs) and a bounded number per run, so A5.2's broker table fills those columns.
+Everything else is still metadata only — the file name and size, no download.
 """
 import asyncio
 import json
 import os
+import sys
 from datetime import datetime, timezone, timedelta
+from io import BytesIO
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
+from broker_pdf import extract_broker_figures, is_broker_document  # noqa: E402
+
 CHANNEL = 'researchreportss'
+# At most this many broker PDFs are read per run; the rest are read on later runs. Keeps one run short
+# and polite to Telegram, and a run never re-reads a PDF it already read (figures are retained).
+BROKER_PDF_PER_RUN = int(os.environ.get('TELEGRAM_BROKER_PDF_PER_RUN', '20'))
+BROKER_PDF_MAX_BYTES = 8_000_000
 
 def stamp(value=None):
     return (value or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
@@ -57,11 +72,37 @@ def normalize(message, old=None):
         attachments = [{'type': 'document', 'name': file.name,
                         'size': f'{file.size} bytes' if file.size is not None else None}]
     media = 'photo' if getattr(message, 'photo', None) else 'video' if getattr(message, 'video', None) else 'document' if getattr(message, 'document', None) else None
-    return {'id': message.id, 'text': text, 'publishedAt': stamp(message.date),
+    post = {'id': message.id, 'text': text, 'publishedAt': stamp(message.date),
             'editedAt': stamp(message.edit_date) if getattr(message, 'edit_date', None) else None,
             'url': f'https://t.me/{CHANNEL}/{message.id}', 'firstSeenAt': old.get('firstSeenAt') or stamp(),
             'attachments': attachments, 'mediaType': media,
             'contentStatus': 'available' if text or attachments or media in ('photo', 'video') else 'telegram-only'}
+    # A read PDF's figures are kept across runs, so a report is never downloaded twice. An edit that
+    # changes the post text drops them, so an amended report is re-read.
+    if old.get('brokerFigures') is not None and old.get('text') == text:
+        post['brokerFigures'] = old['brokerFigures']
+    return post
+
+
+async def read_broker_figures(client, message, post):
+    """Read a broker report's PDF once and attach its figures. Returns True if a read was spent.
+
+    A download failure returns False (retry next run); a readable PDF with no stated figures still
+    counts as read (an empty-valued figures dict), so an unreadable scan is not retried forever.
+    """
+    if post.get('brokerFigures') is not None or not is_broker_document(post):
+        return False
+    try:
+        file = getattr(message, 'file', None)
+        if file and file.size and file.size > BROKER_PDF_MAX_BYTES:
+            post['brokerFigures'] = {}          # too large to read; recorded so it is not retried
+            return True
+        buffer = BytesIO()
+        await client.download_media(message, file=buffer)
+        post['brokerFigures'] = extract_broker_figures(buffer.getvalue())
+        return True
+    except Exception:
+        return False                             # transient download failure — read again next run
 
 async def collect(client, entity, prior, history_limit=180, forward_limit=300, now=lambda: datetime.now(timezone.utc)):
     held = held_capture(prior, now())
@@ -79,14 +120,19 @@ async def collect(client, entity, prior, history_limit=180, forward_limit=300, n
     history_offset = api.get('historyOffsetId', 0)
     synced = api.get('newestSyncedId', 0)
     count = 0
+    broker_budget = BROKER_PDF_PER_RUN
     failure = None
     safety = None
-    def keep(m):
-        nonlocal count
+    async def keep(m):
+        nonlocal count, broker_budget
         if not isinstance(m.id, int) or m.id <= 0 or not getattr(m, 'date', None):
             raise ValueError('Telegram returned an invalid message')
-        posts[m.id] = normalize(m, posts.get(m.id))
+        post = normalize(m, posts.get(m.id))
+        posts[m.id] = post
         count += 1
+        # A9: read this broker report's PDF figures once, up to the per-run budget.
+        if broker_budget > 0 and await read_broker_figures(client, m, post):
+            broker_budget -= 1
     async def read():
         nonlocal latest_verified, history_done, history_offset, synced
         # Always ask Telegram for the actual head, including on quiet weekends.
@@ -94,7 +140,7 @@ async def collect(client, entity, prior, history_limit=180, forward_limit=300, n
         if not recent:
             raise ValueError('Telegram returned empty history; archive retained')
         for message in recent:
-            keep(message)
+            await keep(message)
         newest = max(m.id for m in recent)
         if not synced:
             # First API connection establishes the head; independent history starts at the top.
@@ -104,14 +150,14 @@ async def collect(client, entity, prior, history_limit=180, forward_limit=300, n
             # than the run limit (or a flood wait mid-page) cannot skip the middle on the next run.
             async for message in client.iter_messages(entity, min_id=synced, max_id=newest + 1,
                                                        reverse=True, limit=forward_limit, wait_time=2):
-                keep(message)
+                await keep(message)
                 synced = max(synced, message.id)
         if synced >= newest:
             latest_verified = stamp(now())
         if history_limit and not history_done and latest_verified:
             received = 0
             async for message in client.iter_messages(entity, offset_id=history_offset, limit=history_limit, wait_time=2):
-                keep(message)
+                await keep(message)
                 history_offset = message.id
                 received += 1
             history_done = received < history_limit
