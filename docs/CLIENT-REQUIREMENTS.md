@@ -183,9 +183,17 @@ LKP's colours `[f 8:41]`.
 email auto-forward to `research@…` / `tech@muns.io` → feed the **broker research tab** (and A5.2). The user
 sets up auto-forward; we ingest.
 
-### A10. Demerger search on the Mergers & Demergers view — ⬜ TODO (small)
+### A10. Demerger search on the Mergers & Demergers view — ✅ SHIPPED
 `[f 11:27–11:45]` Add a search box on the existing merger/demerger surface so demerger candidates are easy
-to find.
+to find. ✅ The founder was right: Corp Announcements already has a **search box** *and* a dedicated
+**"Merger, demerger & restructuring"** category (matches demerger / scheme of arrangement / amalgamation /
+court-convened meeting — and NSE files most demergers under the generic "Scheme of Arrangement" label,
+which this category catches). Shipped a **one-click "⚡ Demergers" quick-filter** in the Corp Announcements
+toolbar that toggles that category alone, so candidates are one tap away rather than buried in the 30-category
+multi-select. **Live-data research (done):** no free official NSE/BSE API exists; the right source is exactly
+what Glow already uses (the exchange endpoints proxied through the Worker to bypass BSE's datacenter-IP block),
+so no new feed is needed — the only genuine limit is the retained capture window (widen the period to *All
+captured* for the standing list). `verify-announcements-ui.mjs` asserts the quick-filter.
 
 ---
 

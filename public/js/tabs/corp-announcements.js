@@ -316,6 +316,14 @@ function openPopover(button, kind) {
   };
 }
 
+// A10 — one click to the demergers. The "Merger, demerger & restructuring" category already matches
+// demerger / scheme of arrangement / amalgamation / court-convened meeting (NSE files most demergers
+// under the generic "Scheme of Arrangement" label, which this category catches). This button is a
+// shortcut to that single category, so demerger candidates are one tap away rather than buried in the
+// category multi-select — exactly the "search box so demergers are easy to find" ask.
+const DEMERGER_CAT = 'merger-restructuring';
+const isDemergerOnly = () => filters.categories.length === 1 && filters.categories[0] === DEMERGER_CAT;
+
 function toolbarControls() {
   const categoryText = filters.categories.length === 0 ? 'All' : filters.categories.length === 1 ? categoryLabel(filters.categories[0]) : `${filters.categories.length} selected`;
   const mcapText = filters.mcap === 'all' ? 'All' : mcapRangeLabel(filters.mcap);
@@ -324,9 +332,20 @@ function toolbarControls() {
         title="${escapeHtml(filters.categories.length ? `Categories: ${filters.categories.map(categoryLabel).join(', ')}` : 'Filter by category')}">
         Category: <strong>${escapeHtml(categoryText)}</strong> ▾</button>
       <button type="button" class="ca-filter-button${filters.mcap !== 'all' ? ' is-active' : ''}" data-ca-open="mcap" aria-haspopup="dialog" aria-expanded="false" title="Filter by market cap">
-        Market cap: <strong>${escapeHtml(mcapText)}</strong> ▾</button>`,
+        Market cap: <strong>${escapeHtml(mcapText)}</strong> ▾</button>
+      <button type="button" class="ca-filter-button${isDemergerOnly() ? ' is-active' : ''}" data-ca-demerger
+        title="Show only demergers, schemes of arrangement, amalgamations and mergers">
+        ⚡ Demergers${isDemergerOnly() ? ' ✓' : ''}</button>`,
     wire(host) {
       const onClick = (event) => {
+        const demerger = event.target.closest('[data-ca-demerger]');
+        if (demerger && host.contains(demerger)) {
+          // Toggle: on → the demerger category alone; off → back to All. The period control stays the
+          // reader's (demergers are rare, so widen it to All captured to see the standing list).
+          filters.categories = isDemergerOnly() ? [] : [DEMERGER_CAT];
+          saveFilters(); closePopover(); requery();
+          return;
+        }
         const button = event.target.closest('[data-ca-open]');
         if (!button || !host.contains(button)) return;
         if (popover && button.getAttribute('aria-expanded') === 'true') { closePopover(); return; }

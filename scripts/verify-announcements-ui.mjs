@@ -194,6 +194,15 @@ try {
   await settle();
   ok('category multi-select filters, counts and clears');
 
+  // A10: the one-click Demergers quick-filter is a shortcut to the merger-restructuring category.
+  await page.locator('[data-ca-demerger]').click();
+  await page.waitForFunction(() => window.__ca.query().categories.length === 1 && window.__ca.query().categories[0] === 'merger-restructuring' && window.__ca.meta().state === 'ready');
+  assert.match(await page.locator('[data-ca-open="categories"]').innerText(), /Merger, demerger/i, 'the Category button shows the demerger category');
+  assert.match(await page.locator('[data-ca-demerger]').getAttribute('class'), /is-active/, 'the Demergers button reads active');
+  await page.locator('[data-ca-demerger]').click();
+  await page.waitForFunction(() => window.__ca.query().categories.length === 0 && window.__ca.meta().state === 'ready');
+  ok('A10: one-click Demergers quick-filter toggles the merger/demerger category');
+
   // Market cap: a band, a custom range, and "not available".
   const pickMcap = async (fn) => {
     await page.locator('[data-ca-open="mcap"]').click();
