@@ -19,7 +19,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
 from broker_pdf import extract_broker_figures, is_broker_document  # noqa: E402
 
-CHANNEL = 'researchreportss'
+# A9 multi-channel — the REVIEWED set of broker research channels this collector may read, and nothing
+# else: a mis-set env var cannot point it at an arbitrary chat. `researchreportss` is the original
+# archive (public/data/telegram-posts.json, read by Public Chatter etc.); the others are broker-research
+# sources read into their OWN capture and fed only to the broker-reports table. Each run reads ONE
+# channel (TELEGRAM_CHANNEL) into its own TELEGRAM_OUT; the workflow runs the collector once per channel.
+ALLOWED_CHANNELS = {'researchreportss', 'equityresearchreportsbymwiz', 'equity_reports'}
+CHANNEL = os.environ.get('TELEGRAM_CHANNEL', 'researchreportss').lstrip('@').lower()
+
+
+def require_reviewed_channel(name=None):
+    name = (name or CHANNEL)
+    if name not in ALLOWED_CHANNELS:
+        raise ValueError(f'Refusing an unreviewed Telegram channel: {name!r}')
+    return name
 # At most this many broker PDFs are read per run; the rest are read on later runs. Keeps one run short
 # and polite to Telegram, and a run never re-reads a PDF it already read (figures are retained).
 BROKER_PDF_PER_RUN = int(os.environ.get('TELEGRAM_BROKER_PDF_PER_RUN', '20'))
@@ -110,8 +123,9 @@ async def collect(client, entity, prior, history_limit=180, forward_limit=300, n
         return held
     if not 0 <= history_limit <= 200 or not 1 <= forward_limit <= 300:
         raise ValueError('API collection exceeds the conservative per-run limit')
-    if getattr(entity, 'username', '').lower() != CHANNEL or not getattr(entity, 'broadcast', False):
-        raise ValueError('Configured source is not the expected public channel')
+    # A public broadcast channel, or a public megagroup (e.g. Equity_Reports) — both are read-only to us.
+    if getattr(entity, 'username', '').lower() != CHANNEL or not (getattr(entity, 'broadcast', False) or getattr(entity, 'megagroup', False)):
+        raise ValueError('Configured source is not the expected public channel or group')
     posts = {p['id']: p for p in prior.get('posts', [])}
     before = dict(posts)
     api = dict(prior.get('apiState') or {})
@@ -206,6 +220,7 @@ async def main():
     try:
         if os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_REF') != 'refs/heads/main':
             raise ValueError('Account collection is restricted to main')
+        require_reviewed_channel()  # refuse any channel not on the reviewed allow-list
         limit = int(os.environ.get('TELEGRAM_BACKFILL', '180'))
         if not 0 <= limit <= 200:
             raise ValueError('Invalid history limit')

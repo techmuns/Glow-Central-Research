@@ -16,7 +16,7 @@
 //
 // A capture that cannot be read, or that yields no report at all while the previous file had
 // some, leaves the committed file untouched.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndex, resolveTicker, tokenise, matchStrength } from './lib/company-index.mjs';
@@ -35,6 +35,23 @@ const now = Number(process.env.BROKER_NOW_MS) || Date.now();
 
 const capture = readJson(input);
 if (!Array.isArray(capture?.posts) || !capture.posts.length) throw new Error(`${input} carries no Telegram posts`);
+
+// A9 multi-channel — additional reviewed broker-research channels, each its own capture under
+// public/data/broker-channels/<channel>.json (the workflow runs the collector once per channel). Their
+// posts join the primary researchreportss capture before parsing; a report cross-posted to more than one
+// channel is deduped by mergeReports (broker, company, day). Every post carries its own channel in its
+// url, so attribution stays correct. A missing directory or file is simply skipped — the primary channel
+// alone still builds the feed.
+const brokerChannelsDir = process.env.BROKER_CHANNELS_DIR ? resolve(process.env.BROKER_CHANNELS_DIR) : data('broker-channels');
+const extraPosts = [];
+try {
+  for (const file of readdirSync(brokerChannelsDir)) {
+    if (!file.endsWith('.json')) continue;
+    const extra = readJson(resolve(brokerChannelsDir, file), null);
+    if (Array.isArray(extra?.posts)) extraPosts.push(...extra.posts);
+  }
+} catch { /* no extra broker channels captured yet */ }
+const allPosts = extraPosts.length ? capture.posts.concat(extraPosts) : capture.posts;
 
 const tech = readJson(data('technicals.json'));
 const mc = readJson(data('mc-ticker-map.json'));
@@ -80,7 +97,7 @@ function resolveName(named) {
 
 const all = [];
 let parsedPosts = 0;
-for (const post of capture.posts) {
+for (const post of allPosts) {
   const reports = parseBrokerPost(post);
   if (reports.length) parsedPosts += 1;
   // A9 — a broker research PDF the post carried, read on the runner (scripts/lib/broker_pdf.py). Its
@@ -159,7 +176,7 @@ const out = {
     error: capture.lastRun?.error || capture.reason || null }))(telegramReadHealth(capture, now)),
   windowDays: BROKER_WINDOW_DAYS,
   from,
-  counts: { archivedPosts: capture.posts.length, brokerPosts: parsedPosts, reports: recent.length,
+  counts: { archivedPosts: allPosts.length, brokerPosts: parsedPosts, reports: recent.length,
     resolved: recent.filter((r) => r.ticker).length, unresolved: recent.filter((r) => !r.ticker).length },
   unresolvedNames: [...unresolved].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([name, count]) => ({ name, count })),
   note: 'Report titles, ratings and targets as the channel printed them. PDF contents are not read; a stance exists only where a rating word was printed, and no target is derived from an upside.',
