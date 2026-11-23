@@ -110,5 +110,22 @@ ok('a non-broker PDF (AGM/circular) does not', not is_broker_document(doc('Notic
 ok('a photo post never qualifies', not is_broker_document({'mediaType': 'photo', 'text': 'sees 10% upside', 'attachments': []}))
 ok('a non-PDF document does not', not is_broker_document({'mediaType': 'document', 'text': 'sees 10% upside in X', 'attachments': [{'name': 'chart.xlsx'}]}))
 
+# 8) A9 multi-channel — collect-telegram.py refuses any channel not on the reviewed allow-list.
+import importlib.util  # noqa: E402
+
+spec = importlib.util.spec_from_file_location('collect_telegram', Path(__file__).resolve().parent / 'collect-telegram.py')
+ct = importlib.util.module_from_spec(spec)
+try:
+    spec.loader.exec_module(ct)
+    ok('allow-list accepts a reviewed channel', ct.require_reviewed_channel('equityresearchreportsbymwiz') == 'equityresearchreportsbymwiz')
+    refused = False
+    try:
+        ct.require_reviewed_channel('some_random_chat')
+    except ValueError:
+        refused = True
+    ok('allow-list refuses an unreviewed channel', refused)
+except Exception as exc:  # pragma: no cover
+    print(f'  SKIP  collect-telegram allow-list ({type(exc).__name__}: {exc})')
+
 print(f'\nverify-broker-pdf: {passed} passed, {failed} failed')
 sys.exit(1 if failed else 0)

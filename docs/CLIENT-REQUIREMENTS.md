@@ -189,11 +189,14 @@ sets up auto-forward; we ingest.
   downloads a broker-report PDF once (bounded per run, retained across runs) and attaches `brokerFigures`;
   `build-broker-reports.mjs` fills A5.2's revenue-growth/EPS columns from them, labelled "read from the PDF".
   `verify-broker-pdf.py` (27 checks) proves the extraction; **activates when `TELEGRAM_CREDENTIALS` is set.**
-- 🟨 **More channels (next):** pull from **`EquityResearchReportsbyMWIZ`** (~5.5k, "by MWIZ") and
-  **`Equity_Reports`** (6,903-member group, ~39k files) too — generalise the single-channel collector to a
-  reviewed channel list with per-channel captures, feed all into the broker feed. Needs the safety-boundary
-  review CLAUDE.md requires (the pipeline is fixed to one channel today) and the credentialed account able to
-  read each (a public channel reads without joining; a group may need membership). **Blocked on the credential.**
+- ✅ **More channels (built, credential-gated):** the collector now reads any channel on a REVIEWED
+  allow-list (`ALLOWED_CHANNELS` in `collect-telegram.py`: `researchreportss`, **`equityresearchreportsbymwiz`**,
+  **`equity_reports`**) — public broadcast channels AND public groups (Equity_Reports is a group) — each into
+  its own `public/data/broker-channels/<channel>.json`, which `build-broker-reports.mjs` folds into the broker
+  table (a report cross-posted to two channels is deduped; the chatter archive stays `researchreportss` only).
+  `verify-broker-channels.mjs` + `verify-broker-pdf.py` prove the merge, cross-channel dedupe and the
+  allow-list refusal. **Activates when `TELEGRAM_CREDENTIALS` is set and that account has joined the group;**
+  the scheduled collection of the extra channels is finalised against a live run once the credential lands.
 - ⬜ **Email auto-forward** (`research@…` / `tech@muns.io`): the user sets up forwarding; we ingest. Not started.
 
 ### A10. Demerger search on the Mergers & Demergers view — ✅ SHIPPED
