@@ -107,7 +107,12 @@ try {
   await a.page.locator('[data-table-search]').fill('Tips Music');
   await a.page.waitForTimeout(400);
   const rowText = (await a.page.locator(ROW).first().innerText()).replace(/\s+/g, ' ');
-  assert.ok(rowText.includes('3/10') && rowText.includes('Pass'), `the row shows the total and gate — "${rowText.slice(0, 80)}"`);
+  // The two typed criteria (business-quality 2, catalyst 1) reach the table; the AUTO-SCORE fills the
+  // untyped criteria, so the displayed total is the typed sum PLUS whatever the live fundamentals
+  // auto-score — never a fixed 3/10. Assert what the test actually means: a total that is at least the
+  // typed sum, and the Pass gate, not a hardcoded number the daily funnel refresh invalidates.
+  const total = Number(rowText.match(/(\d+)\/10\b/)?.[1]);
+  assert.ok(total >= 3 && rowText.includes('Pass'), `the row shows the derived total and gate — "${rowText.slice(0, 80)}"`);
   pass('the overview row shows the derived total and the gate');
 
   // 5) a reload keeps them (shared store, not just this paint)
