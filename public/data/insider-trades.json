@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-11-23T14:21:10.615Z",
-  "oldestDataAt": "2026-11-23T14:21:10.615Z",
+  "capturedAt": "2026-11-23T15:51:53.781Z",
+  "oldestDataAt": "2026-11-23T15:51:53.781Z",
   "from": "2025-11-23",
   "to": "2026-11-23",
   "windowDays": 365,
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-11-23T14:21:10.615Z",
+      "capturedAt": "2026-11-23T15:51:53.781Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-11-23T14:21:10.615Z",
+      "capturedAt": "2026-11-23T15:51:53.781Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-11-23T14:21:10.615Z",
+      "capturedAt": "2026-11-23T15:51:53.781Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,7 +67,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-11-23T14:21:10.615Z",
+      "capturedAt": "2026-11-23T15:51:53.781Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2328,
   "emptyCount": 0,
-  "rowCount": 26769,
+  "rowCount": 26775,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -66618,6 +66618,23 @@
       },
       {
         "ticker": "544504",
+        "date": "2026-11-14",
+        "url": "https://www.screener.in/trades/sast/?o=-2&p=2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Goel Construct.",
+          "Insider": "Vijay Kumar Goel",
+          "Transaction": "Sale",
+          "Trade Shares": "2400",
+          "Trade %": "0.01",
+          "Mode": "Market",
+          "Broadcast Date": "2026-11-14",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "544504",
         "date": "2026-11-05",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
         "sourceId": "bulk",
@@ -100588,6 +100605,23 @@
           "Transaction": "Bought",
           "Trade Shares": "10000",
           "Trade Value": "40.91 lacs",
+          "Broadcast Date": "2026-11-13",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JARO",
+        "date": "2026-11-13",
+        "url": "https://www.screener.in/trades/sast/?o=-2&p=2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Jaro Institute",
+          "Insider": "Sanjay Namdeo Salunkhe",
+          "Transaction": "Acquisition",
+          "Trade Shares": "10000",
+          "Trade %": "0.04",
+          "Mode": "Market",
           "Broadcast Date": "2026-11-13",
           "Source": "Screener.in"
         }
@@ -171398,6 +171432,23 @@
       {
         "ticker": "INOXINDIA",
         "date": "2026-11-17",
+        "url": "https://www.screener.in/trades/sast/?o=-2&p=2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Inox India",
+          "Insider": "Anandini Goenka & Others",
+          "Transaction": "Sale",
+          "Trade Shares": "2727674",
+          "Trade %": "3.00",
+          "Mode": "Inter-se Transfer",
+          "Broadcast Date": "2026-11-17",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "INOXINDIA",
+        "date": "2026-11-17",
         "url": "https://www.screener.in/trades/sast/?o=-2",
         "sourceId": "sast",
         "cells": {
@@ -215113,6 +215164,21 @@
       },
       {
         "ticker": "INDOTECH",
+        "date": "2026-11-16",
+        "url": "https://www.screener.in/trades/sast/?o=-2&p=2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Indo Tech.Trans.",
+          "Insider": "Catalyst Trusteeship Ltd",
+          "Transaction": "Pledge",
+          "Trade Shares": "0",
+          "Broadcast Date": "2026-11-16",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "INDOTECH",
         "date": "2026-11-14",
         "url": "https://www.screener.in/trades/sast/?o=-2&p=2",
         "sourceId": "sast",
@@ -233172,6 +233238,22 @@
           "Transaction": "Bought",
           "Trade Shares": "474",
           "Trade Value": "1.25 lacs",
+          "Broadcast Date": "2026-11-19",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "GANDHAR",
+        "date": "2026-11-19",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Gandhar Oil Ref.",
+          "Insider": "Gandhar Coals & Mines Pvt Ltd",
+          "Transaction": "Acquisition",
+          "Trade Shares": "474",
+          "Mode": "Market",
           "Broadcast Date": "2026-11-19",
           "Source": "Screener.in"
         }
@@ -496515,6 +496597,23 @@
           "Transaction": "Open Offer",
           "Trade Shares": "0",
           "Broadcast Date": "2026-11-19",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "IIFLCAPS",
+        "date": "2026-11-18",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "IIFL Capital",
+          "Insider": "FIH Mauritius Investments Ltd",
+          "Transaction": "Acquisition",
+          "Trade Shares": "12058525",
+          "Trade %": "3.24",
+          "Mode": "Off Market",
+          "Broadcast Date": "2026-11-18",
           "Source": "Screener.in"
         }
       },
