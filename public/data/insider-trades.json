@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-11-23T22:40:20.456Z",
-  "oldestDataAt": "2026-11-23T22:40:20.456Z",
+  "capturedAt": "2026-11-24T04:52:41.152Z",
+  "oldestDataAt": "2026-11-24T04:52:41.152Z",
   "from": "2025-11-24",
   "to": "2026-11-24",
   "windowDays": 365,
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-11-23T22:40:20.456Z",
+      "capturedAt": "2026-11-24T04:52:41.152Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-11-23T22:40:20.456Z",
+      "capturedAt": "2026-11-24T04:52:41.152Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -50,11 +50,11 @@
       "url": "https://www.screener.in/trades/sast/?o=-2",
       "pagesRead": 2,
       "latestDate": "2026-11-23",
-      "oldestDate": "2026-11-13",
+      "oldestDate": "2026-11-14",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-11-23T22:40:20.456Z",
+      "capturedAt": "2026-11-24T04:52:41.152Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,7 +67,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-11-23T22:40:20.456Z",
+      "capturedAt": "2026-11-24T04:52:41.152Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2342,
   "emptyCount": 0,
-  "rowCount": 27042,
+  "rowCount": 27045,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -456622,6 +456622,21 @@
     "FWSTC": [
       {
         "ticker": "FWSTC",
+        "date": "2026-11-23",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Flywings Simula.",
+          "Insider": "Rupal Sanjay Mandavia",
+          "Transaction": "Creation",
+          "Trade Shares": "6093414",
+          "Broadcast Date": "2026-11-23",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "FWSTC",
         "date": "2026-10-15",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
         "sourceId": "bulk",
@@ -472938,6 +472953,21 @@
       }
     ],
     "AARON": [
+      {
+        "ticker": "AARON",
+        "date": "2026-11-23",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Aaron Industries",
+          "Insider": "Doshi Karan Amar HUF",
+          "Transaction": "Acquisition",
+          "Trade Shares": "3000",
+          "Broadcast Date": "2026-11-23",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "AARON",
         "date": "2026-11-20",
@@ -499688,6 +499718,21 @@
       }
     ],
     "SIDDHIKA": [
+      {
+        "ticker": "SIDDHIKA",
+        "date": "2026-11-23",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Siddhika Coatins",
+          "Insider": "Counter Cyclical Investment Private Limited",
+          "Transaction": "Acquisition",
+          "Trade Shares": "7500",
+          "Broadcast Date": "2026-11-23",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "SIDDHIKA",
         "date": "2026-11-13",
