@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-24T10:59:34.504Z",
+  "answerVersion": 1,
+  "model": "gpt-6-luna",
+  "counts": {
+    "companies": 0,
+    "answeredThisRun": 0,
+    "skippedNoEvidence": 18,
+    "failed": 225
+  },
+  "companies": {}
+}
