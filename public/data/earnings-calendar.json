@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-11-23T09:59:39.909Z",
-  "from": "2026-11-20",
-  "to": "2026-12-14",
+  "capturedAt": "2026-11-24T06:01:25.198Z",
+  "from": "2026-11-21",
+  "to": "2026-12-15",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2026-12-15",
+      "displayDate": "15 Dec",
+      "count": 0
+    },
     {
       "date": "2026-12-14",
       "displayDate": "14 Dec",
@@ -109,7 +114,7 @@
     {
       "date": "2026-11-24",
       "displayDate": "24 Nov",
-      "count": 7
+      "count": 8
     },
     {
       "date": "2026-11-23",
@@ -124,12 +129,7 @@
     {
       "date": "2026-11-21",
       "displayDate": "21 Nov",
-      "count": 5
-    },
-    {
-      "date": "2026-11-20",
-      "displayDate": "20 Nov",
-      "count": 3
+      "count": 6
     }
   ],
   "byDate": {
@@ -143,9 +143,9 @@
           "displayDate": "5 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 8.11,
-          "changePct": -1.1,
-          "marketCap": 218.91,
+          "ltp": 8.1,
+          "changePct": -1.22,
+          "marketCap": 218.64,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/textiles-denim/rbdenims/RD03",
           "ticker": "RNBDENIMS",
@@ -159,7 +159,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "23/11/2026"
+      "asOnDate": "24/11/2026"
     },
     "2026-11-28": {
       "rows": [
@@ -187,7 +187,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "23/11/2026"
+      "asOnDate": "24/11/2026"
     },
     "2026-11-26": {
       "rows": [
@@ -199,16 +199,16 @@
           "displayDate": "26 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 274.95,
-          "changePct": -3.07,
-          "marketCap": 376.63,
+          "ltp": 273.8,
+          "changePct": -3.47,
+          "marketCap": 375.06,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/maxwellengineeringsolutions/MESL",
           "ticker": "MAXENGS",
           "fullName": "Maxwell Eng",
           "industry": "Engineering - Industrial Equipments",
           "shares": 13698275,
-          "mktCapAtBuild": 376.63
+          "mktCapAtBuild": 375.06
         },
         {
           "scId": "JEL",
@@ -243,7 +243,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "23/11/2026"
+      "asOnDate": "24/11/2026"
     },
     "2026-11-25": {
       "rows": [
@@ -255,16 +255,16 @@
           "displayDate": "25 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 2960,
-          "changePct": 0.54,
-          "marketCap": 105411.67,
+          "ltp": 2976.5,
+          "changePct": 1.1,
+          "marketCap": 105999.27,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/electric-equipment/siemensenergyindia/SEI11",
           "ticker": "ENRIN",
           "fullName": "Siemens Energy",
           "industry": "Electric Equipment",
           "shares": 356120505,
-          "mktCapAtBuild": 105411.67
+          "mktCapAtBuild": 105999.27
         },
         {
           "scId": "RI45",
@@ -274,16 +274,16 @@
           "displayDate": "25 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 202.5,
-          "changePct": 0.65,
-          "marketCap": 215.32,
+          "ltp": 202.6,
+          "changePct": 0.7,
+          "marketCap": 215.42,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 215.32
+          "mktCapAtBuild": 215.42
         },
         {
           "scId": "APL13",
@@ -307,9 +307,9 @@
           "displayDate": "25 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 6.24,
-          "changePct": 1.96,
-          "marketCap": 25.76,
+          "ltp": 6.2,
+          "changePct": 1.31,
+          "marketCap": 25.59,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/sugar/simbhaolisugars/SS52",
           "ticker": "SIMBHALS",
@@ -323,7 +323,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "23/11/2026"
+      "asOnDate": "24/11/2026"
     },
     "2026-11-24": {
       "rows": [
@@ -335,16 +335,16 @@
           "displayDate": "24 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 158.5,
-          "changePct": -2.71,
-          "marketCap": 892.21,
+          "ltp": 158.36,
+          "changePct": -2.79,
+          "marketCap": 891.42,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/diamond--jewellery/mksonsfinejewels/SFJ",
           "ticker": "MKJEWELS",
           "fullName": "M K Sons Fine",
           "industry": "Diamond & Jewellery",
           "shares": 56290760,
-          "mktCapAtBuild": 892.21
+          "mktCapAtBuild": 891.42
         },
         {
           "scId": "WIL02",
@@ -368,16 +368,16 @@
           "displayDate": "24 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 17.65,
-          "changePct": 1.55,
-          "marketCap": 236.1,
+          "ltp": 17.73,
+          "changePct": 2.01,
+          "marketCap": 237.17,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/auto-ancillaries/setcoautomotive/SA14",
           "ticker": "SETCO",
           "fullName": "Setco Auto",
           "industry": "Auto Ancillaries - Clutches",
           "shares": 133767275,
-          "mktCapAtBuild": 236.1
+          "mktCapAtBuild": 237.17
         },
         {
           "scId": "II19",
@@ -394,6 +394,25 @@
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/fertilizers/starbeamventures/II18"
         },
         {
+          "scId": "LG",
+          "name": "Lexus Granito(India)",
+          "shortName": null,
+          "resultDate": "2026-11-24",
+          "displayDate": "24 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 11.33,
+          "changePct": -3.33,
+          "marketCap": 23.56,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/lexusgranitoindia/LG",
+          "ticker": "LEXUS",
+          "fullName": "Lexus Granito",
+          "industry": "Ceramics/Marble/Granite/Sanitaryware",
+          "shares": 20790724,
+          "mktCapAtBuild": 28.21
+        },
+        {
           "scId": "TMR",
           "name": "Heads UP Ventures",
           "shortName": null,
@@ -401,9 +420,9 @@
           "displayDate": "24 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 5.28,
-          "changePct": 1.54,
-          "marketCap": 11.66,
+          "ltp": 5.1,
+          "changePct": -1.92,
+          "marketCap": 11.26,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/retailing/headsventures/TMR",
           "ticker": "HEADSUP",
@@ -441,11 +460,11 @@
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/naturalbioconindia/NBI01"
         }
       ],
-      "scheduledCount": 7,
+      "scheduledCount": 8,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "23/11/2026"
+      "asOnDate": "24/11/2026"
     },
     "2026-11-23": {
       "rows": [
@@ -457,16 +476,16 @@
           "displayDate": "23 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 437,
-          "changePct": -1.19,
-          "marketCap": 4280.71,
+          "ltp": 437.35,
+          "changePct": -1.11,
+          "marketCap": 4284.14,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/sfcenvironmentaltechnologies/SETL",
           "ticker": "SFCTECH",
           "fullName": "SFC Environment",
           "industry": "Engineering - Industrial Equipments",
           "shares": 97956724,
-          "mktCapAtBuild": 4280.71
+          "mktCapAtBuild": 4284.14
         },
         {
           "scId": "KJA",
@@ -476,9 +495,9 @@
           "displayDate": "23 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 4.64,
-          "changePct": 2.65,
-          "marketCap": 741.7,
+          "ltp": 4.67,
+          "changePct": 3.32,
+          "marketCap": 746.5,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cigarettes-tobacco/eliteconinternational/KJA"
         },
@@ -504,16 +523,16 @@
           "displayDate": "23 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 84.8,
-          "changePct": 1.13,
-          "marketCap": 532.75,
+          "ltp": 84.7,
+          "changePct": 1.01,
+          "marketCap": 532.12,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/iron-steel/bombaycoatedspecialsteels/BCSSL",
           "ticker": "BCSSL",
           "fullName": "Bombay Coated",
           "industry": "Iron & Steel",
           "shares": 62824211,
-          "mktCapAtBuild": 532.75
+          "mktCapAtBuild": 532.12
         },
         {
           "scId": "KSS02",
@@ -523,16 +542,16 @@
           "displayDate": "23 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 194.2,
-          "changePct": 0.86,
-          "marketCap": 309.32,
+          "ltp": 194.1,
+          "changePct": 0.8,
+          "marketCap": 309.16,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/iron-steel/krishcastrappingsolutions/KSS02",
           "ticker": "KRISHCA",
           "fullName": "Krishca Strap",
           "industry": "Iron & Steel",
           "shares": 15927750,
-          "mktCapAtBuild": 309.32
+          "mktCapAtBuild": 309.16
         },
         {
           "scId": "CRL03",
@@ -556,16 +575,16 @@
           "displayDate": "23 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 25.5,
-          "changePct": 1.19,
-          "marketCap": 30.66,
+          "ltp": 25.35,
+          "changePct": 0.6,
+          "marketCap": 30.48,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/transmission-towers-equipments/koredigital/KD05",
           "ticker": "KDL",
           "fullName": "Kore Digital",
           "industry": "Transmission Towers / Equipments",
           "shares": 12024000,
-          "mktCapAtBuild": 30.66
+          "mktCapAtBuild": 30.48
         },
         {
           "scId": "SFI06",
@@ -591,7 +610,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "23/11/2026"
+      "asOnDate": "24/11/2026"
     },
     "2026-11-21": {
       "rows": [
@@ -652,6 +671,20 @@
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/diversified/billwinindustries/BIL04"
         },
         {
+          "scId": "ELF01",
+          "name": "Ekam Leasing and Finance Company",
+          "shortName": null,
+          "resultDate": "2026-11-21",
+          "displayDate": "21 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 11.09,
+          "changePct": 1.93,
+          "marketCap": 6.65,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-investments/ekamleasingfinancecompany/ELF01"
+        },
+        {
           "scId": "AFE01",
           "name": "A F Enterprises",
           "shortName": null,
@@ -666,67 +699,11 @@
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/afenterprises/AFE01"
         }
       ],
-      "scheduledCount": 5,
+      "scheduledCount": 6,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "23/11/2026"
-    },
-    "2026-11-20": {
-      "rows": [
-        {
-          "scId": "FDS01",
-          "name": "GVP Infotech",
-          "shortName": null,
-          "resultDate": "2026-11-20",
-          "displayDate": "20 Nov",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 6.84,
-          "changePct": -1.16,
-          "marketCap": 118.64,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/computers-software/gvpinfotech/FDS01",
-          "ticker": "GVPTECH",
-          "fullName": "GVP Infotech",
-          "industry": "IT Services & Consulting",
-          "shares": 173447593,
-          "mktCapAtBuild": 122.63
-        },
-        {
-          "scId": "MGB",
-          "name": "Trans India House Impex",
-          "shortName": null,
-          "resultDate": "2026-11-20",
-          "displayDate": "20 Nov",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 2.7,
-          "changePct": 0.75,
-          "marketCap": 19.18,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/computers-hardware/transindiahouseimpex/IOS01"
-        },
-        {
-          "scId": "LEC01",
-          "name": "Boston Commerce",
-          "shortName": null,
-          "resultDate": "2026-11-20",
-          "displayDate": "20 Nov",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 11.5,
-          "changePct": 2.86,
-          "marketCap": 8.05,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/personal-care/bostoncommerce/BBS01"
-        }
-      ],
-      "scheduledCount": 3,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "23/11/2026"
+      "asOnDate": "24/11/2026"
     }
   }
 }
