@@ -19,15 +19,32 @@ import { revalidatedJson } from '../core/store.js';
 import { loadFramework, editFramework, refreshFramework, record } from '../core/framework.js';
 import { frameworkRows, rankRows, rubricOf, maxScore } from '../data/framework-rows.js';
 import { autoScoreIndex } from '../data/framework-autoscore.js';
+import { screenerBestStocks } from '../data/funnel.js';
+import { CLIENT_VIEW, SCREENER_VIEW, viewSwitchHtml } from './framework-views.js';
 
 export const meta = TAB_META.framework;
 
 let framework = null; // framework.json (rubric + company list)
 let autoIndex = null; // ticker → deterministic PROXY scores (data/framework-autoscore.js)
 let aiAnswers = null; // company key → AI-read answers (data/framework-answers.json → companies), or null
+let funnelCompanies = null; // the raw funnel-fundamentals rows, for the Screener best-stocks view
+let viewMode = CLIENT_VIEW; // 'client' (the uploaded list) | 'screener' (the funnel's best stocks)
 let table = null;
 let ctxRef = null;
 let loadError = false;
+
+// The active view's framework object: the client's own list, or the Screener's best stocks (the funnel
+// survivors) scored on the SAME rubric. Survivors are keyed by ticker, exactly like the resolved client
+// companies, so the shared autoscore and the AI answers join them with no special-casing.
+function activeFramework() {
+  if (viewMode === SCREENER_VIEW) {
+    const survivors = (funnelCompanies ? screenerBestStocks(funnelCompanies) : [])
+      .filter((s) => s.ticker)
+      .map((s) => ({ key: String(s.ticker).toUpperCase(), name: s.name || s.ticker, ticker: String(s.ticker).toUpperCase(), sector: s.sector || s.broadSector || null }));
+    return { ...framework, companies: survivors };
+  }
+  return framework;
+}
 
 const shortLabel = (label) => escapeHtml(String(label || '').replace('Catalyst/infelction', 'Catalyst').replace('Earnings materiality', 'Earnings').replace('Business quality', 'Business').replace('Growth runway', 'Growth'));
 
@@ -52,18 +69,20 @@ const gateBadge = (gate, source, basis) =>
       : '<span class="fw-pill fw-pill-none" title="Governance not judged yet">—</span>';
 
 function buildRows() {
-  return rankRows(frameworkRows(framework, record(), autoIndex, aiAnswers));
+  return rankRows(frameworkRows(activeFramework(), record(), autoIndex, aiAnswers));
 }
 
 function scopeMeta() {
   const rec = record();
-  const rows = framework ? framework.companies.length : 0;
+  const fw = activeFramework();
+  const rows = fw.companies ? fw.companies.length : 0;
   const built = buildRows();
   const aiN = built.filter((r) => r.aiCount > 0 || r.gateSource === 'ai').length;
   const proxyN = built.filter((r) => r.autoCount > 0).length;
   const typedN = built.filter((r) => r.typedCount > 0 || r.gateSource === 'typed').length;
   const originWord = { live: 'Shared · up to date', store: 'Shared · saved copy', local: 'This device only (not yet shared)', empty: '' }[rec.origin] || '';
-  return `<span class="fw-meta-pill" title="Answered from each company's own documents where read (AI), from the funnel fundamentals otherwise (proxy); the desk can override any cell. The scope toggle does not apply.">${rows} companies${aiN ? ` · ${aiN} AI-read` : ''} · ${proxyN} proxy${typedN ? ` · ${typedN} desk-edited` : ''}${originWord ? ` · ${escapeHtml(originWord)}` : ''}</span>`;
+  const noun = viewMode === SCREENER_VIEW ? 'best stocks' : 'companies';
+  return `<span class="fw-meta-pill" title="Answered from each company's own documents where read (AI), from the funnel fundamentals otherwise (proxy); the desk can override any cell. The scope toggle does not apply.">${rows} ${noun}${aiN ? ` · ${aiN} AI-read` : ''} · ${proxyN} proxy${typedN ? ` · ${typedN} desk-edited` : ''}${originWord ? ` · ${escapeHtml(originWord)}` : ''}</span>`;
 }
 
 export function render(ctx) {
@@ -78,7 +97,7 @@ export function render(ctx) {
       + pendingPanel({ title: 'Loading the framework…', body: 'Reading the rubric and the company list.', arriving: 'reading' });
     Promise.all([
       revalidatedJson('data/framework.json').then((d) => { framework = d; }).catch(() => { loadError = true; }),
-      revalidatedJson('data/funnel-fundamentals.json').then((d) => { autoIndex = autoScoreIndex(d?.companies || []); }).catch(() => { autoIndex = null; }),
+      revalidatedJson('data/funnel-fundamentals.json').then((d) => { const cs = d?.companies || []; autoIndex = autoScoreIndex(cs); funnelCompanies = cs; }).catch(() => { autoIndex = null; funnelCompanies = null; }),
       // The AI-read answers (A7b). Optional: the file is 404 until the scheduled run first writes it,
       // and a missing/failed read simply leaves the proxy floor in place — never an error on screen.
       revalidatedJson('data/framework-answers.json').then((d) => { aiAnswers = d?.companies || null; }).catch(() => { aiAnswers = null; }),
@@ -88,6 +107,7 @@ export function render(ctx) {
   }
 
   const criteria = framework.criteria || [];
+  const screenerView = viewMode === SCREENER_VIEW;
   const rows = buildRows();
   const columns = [
     { label: '#', get: (r) => (r.rank == null ? '—' : String(r.rank)), align: 'right', sortable: true, sortValue: (r) => (r.rank == null ? 1e9 : r.rank) },
@@ -115,25 +135,38 @@ export function render(ctx) {
     columns,
     onRowClick: (r) => openScoreDrill(r.key),
     rowActionLabel: () => 'Score this company',
-    countNoun: 'company',
-    exportName: 'glow-framework',
-    emptyMessage: 'No companies in the framework yet.',
+    countNoun: screenerView ? 'best stock' : 'company',
+    exportName: screenerView ? 'glow-framework-screener' : 'glow-framework',
+    emptyMessage: screenerView
+      ? 'No companies pass the screener yet — the best stocks fill in as the funnel fundamentals (including debt) load.'
+      : 'No companies in the framework yet.',
     initialView: table ? table.view : null,
     stickyHead: 'max(320px, calc(100vh - 300px))',
   });
 
+  const howto = screenerView
+    ? `These are the <strong>Screener's best stocks</strong> — the funnel's survivors (₹1,000–25,000 Cr, the quantitative screen) scored on the same five-question rubric. Each answer is a document <span class="fw-pill fw-pill-ai" style="min-width:0;padding:0 5px">AI read</span> where read, a financial <span class="fw-pill fw-pill-auto" style="min-width:0;padding:0 5px">proxy</span> otherwise; click a company to see the sources or override. Tune the screen itself on the Screener tab.`
+    : `Each question is answered from the company's <strong>own documents</strong> where they have been read — an <span class="fw-pill fw-pill-ai" style="min-width:0;padding:0 5px">AI read</span> carries a one-line reason and its sources (open a company to see them) — and from the funnel fundamentals otherwise (a <span class="fw-pill fw-pill-auto" style="min-width:0;padding:0 5px">proxy</span>, hover for its basis). Click a company to override any cell. Total is out of ${criteria.length * 2}; a Governance <em>Fail</em> sorts last. Edits are shared with the desk.`;
+
   ctx.root.innerHTML = `
-    ${sectionHead({ title: 'Framework', description: meta.subtitle, meta: scopeMeta() })}
-    <div class="fw-howto">Each question is answered from the company's <strong>own documents</strong> where they have been read — an <span class="fw-pill fw-pill-ai" style="min-width:0;padding:0 5px">AI read</span> carries a one-line reason and its sources (open a company to see them) — and from the funnel fundamentals otherwise (a <span class="fw-pill fw-pill-auto" style="min-width:0;padding:0 5px">proxy</span>, hover for its basis). Click a company to override any cell. Total is out of ${criteria.length * 2}; a Governance <em>Fail</em> sorts last. Edits are shared with the desk.</div>
+    ${sectionHead({ title: 'Framework', description: meta.subtitle, meta: scopeMeta(), controls: viewSwitchHtml(viewMode) })}
+    <div class="fw-howto">${howto}</div>
     ${table.html}
   `;
   table.wire(ctx.root);
+  // The Client list | Screener best stocks toggle: flip the module view and re-render in place.
+  ctx.root.querySelectorAll('[data-fw-view]').forEach((btn) => btn.addEventListener('click', () => {
+    const next = btn.dataset.fwView;
+    if (next && next !== viewMode) { viewMode = next; table = null; if (ctxRef) render(ctxRef); }
+  }));
 }
 
 // The scoring drill: the rubric in full, with a 0/1/2 control and a rationale per criterion, the
 // gate, and the typed text columns. Every control writes through the shared store at once.
 function openScoreDrill(key) {
-  const company = (framework.companies || []).find((c) => c.key === key);
+  // Look in the active view (the client list or the Screener survivors), falling back to the client list.
+  const company = (activeFramework().companies || []).find((c) => c.key === key)
+    || (framework.companies || []).find((c) => c.key === key);
   if (!company) return;
   const criteria = rubricOf(framework);
   const rec = record();
