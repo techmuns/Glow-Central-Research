@@ -85,11 +85,11 @@ export function renderInvestorEmail(brief, {dashboardUrl,recipient,productName,b
     const s=event.lead;
     const summary=event.summary || event.sourceSummary || event.description || (s.kind==='move'?`${s.headline}. Why it moved: ${priceReasonText(s.why)}`:s.headline);
     const source=emailSourceUrl(newsletterSourceUrl(s),sourceLinks,dashboardUrl);
-    const sourceLabel=s.kind==='filing'?'Announcement →':s.kind==='news'?'News report →':'Source →';
+    const sourceLabel=s.kind==='filing'?'Announcement →':s.kind==='news'?'News report →':s.kind==='broker'?'Broker note →':'Source →';
     const sameCompany=index>0&&events[index-1].ticker===event.ticker;
     const continued=index===0&&part.continuedCompany===event.ticker?' (continued)':'';
     const additional=(event.additionalReadings||[]).map(r=>`<div style="margin-top:5px"><strong>${digest?digestLink(emailSourceUrl(r.source,sourceLinks,dashboardUrl),'Additional source →'):link(emailSourceUrl(r.source,sourceLinks,dashboardUrl),'Additional source →',GOLD,compact?'gvl':null)}</strong>${r.at?` · ${esc(r.dayOnly?istDateLong(r.at):istLabel(r.at))}`:''} ${esc(short(r.text,summaryChars))}</div>`).join('');
-    const type=s.kind==='filing'?'Corporate announcement':s.kind==='trade'?'Ownership disclosure':s.kind==='move'?'Price context':'Reported development';
+    const type=s.kind==='filing'?'Corporate announcement':s.kind==='trade'?'Ownership disclosure':s.kind==='move'?'Price context':s.kind==='broker'?'Broker call':'Reported development';
     // One description per event. Never repeat its headline above an equivalent AI summary.
     // Keep the bounded structured meeting note intact, including a later agenda
     // such as dividend. Other excerpts can shorten on unusually dense editions.

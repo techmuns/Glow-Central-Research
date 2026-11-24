@@ -312,9 +312,36 @@ await test('the desk\'s keyword families fold onto the seven topics, and nothing
   assert.equal(topicOf({ keywordIds: ['capex'], keywordGroups: ['growth'] }).id, 'growth');
   assert.equal(topicOf({ keywordIds: ['credit-rating'], keywordGroups: ['risk'] }).id, 'trouble');
   assert.equal(topicOf({ keywordIds: [], keywordGroups: [] }).id, 'other');
-  assert.deepEqual(TOPICS.map((t) => t.label), ['Growth', 'Orders', 'Deals', 'Money', 'Approvals & IP', 'Trade policy', 'Trouble', 'Trades', 'Price', 'Other']);
+  assert.deepEqual(TOPICS.map((t) => t.label), ['Growth', 'Orders', 'Deals', 'Money', 'Approvals & IP', 'Trade policy', 'Trouble', 'Trades', 'Price', 'Broker', 'Other']);
   assert.equal(topicOf({ kind: 'trade', keywordIds: ['order'], keywordGroups: ['growth'] }).id, 'trades', 'a trade is a trade whatever its cells say');
   assert.equal(topicOf({ kind: 'move' }).id, 'price');
+  assert.equal(topicOf({ kind: 'broker' }).id, 'broker', 'a broker call is tagged Broker');
+});
+
+await test('a material broker call on a holding rides the brief as a Broker item, and enters the sent-once ledger', async () => {
+  const brokerFixture = {
+    schemaVersion: 1, channel: 'researchreportss', generatedAt: '2026-09-17T12:00:00.000Z', captureCheckedAt: '2026-09-17T12:00:00.000Z',
+    windowDays: 30, from: '2026-08-18T00:00:00.000Z', counts: { archivedPosts: 1, brokerPosts: 1, reports: 1, resolved: 1, unresolved: 0 },
+    reports: [{
+      id: '90001:AARTIDRUGS', broker: 'Motilal Oswal', ticker: 'AARTIDRUGS', company: 'Aarti Drugs Ltd', named: 'Aarti Drugs',
+      kind: 'initiation', rating: 'BUY', stance: 'bullish', target: 850, upsidePct: 33,
+      points: 'Strong NSR and volume recovery drive earnings', publishedAt: '2026-09-17T06:30:00.000Z',
+      url: 'https://t.me/researchreportss/90001',
+    }],
+  };
+  const env = { ASSETS: assetsWith({ '/data/broker-reports.json': brokerFixture }) };
+  const brief = await buildBrief({ edition: 'evening', day: '2026-09-17', settings: DEFAULT_SETTINGS, env, fetcher: makeFetcher(), now: istInstant('2026-09-17', '16:00') });
+  const broker = briefStories(brief).filter((s) => s.kind === 'broker');
+  assert.equal(broker.length, 1, 'the material broker call is one story');
+  assert.equal(broker[0].ticker, 'AARTIDRUGS');
+  assert.equal(broker[0].topic.id, 'broker', 'tagged Broker');
+  assert.equal(broker[0].mood.id, 'good', 'a BUY reads positive');
+  assert.match(broker[0].headline, /Motilal Oswal/);
+  assert.ok(brief.reported.some((r) => r.key === 'broker:90001:AARTIDRUGS'), 'the call enters the sent-once ledger');
+  // A single HOLD view with no revision is not material, so it does not ride the brief.
+  const quiet = { ...brokerFixture, reports: [{ ...brokerFixture.reports[0], id: '90002:AARTIDRUGS', kind: 'view', rating: 'HOLD', stance: 'neutral', upsidePct: 4, url: 'https://t.me/researchreportss/90002' }] };
+  const brief2 = await buildBrief({ edition: 'evening', day: '2026-09-17', settings: DEFAULT_SETTINGS, env: { ASSETS: assetsWith({ '/data/broker-reports.json': quiet }) }, fetcher: makeFetcher(), now: istInstant('2026-09-17', '16:00') });
+  assert.equal(briefStories(brief2).filter((s) => s.kind === 'broker').length, 0, 'a single neutral view is context, not a brief item');
 });
 
 let morning;
