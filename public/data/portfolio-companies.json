@@ -1,10 +1,10 @@
 {
   "_provenance": "THE PORTFOLIO BOOK — what the Portfolio toggle means on every research tab: the companies the family holds DIRECTLY as listed equity, one line per NSE symbol, read from the same GlowVentures book as book.json by scripts/build-book.mjs. Names and sectors only, no quantity, cost or value. A line with no symbol is kept with the reason; fund units, ETFs, AIFs, cash and the ring-fenced promoter holding are counted under excluded, never listed as companies.",
-  "asOf": "2026-11-04",
+  "asOf": "2026-11-17",
   "source": "techmuns/GlowVentures · src/data/glowData.ts",
   "sourceCommit": {
-    "sha": "51fbd0d",
-    "date": "2026-11-23T10:24:40Z"
+    "sha": "07c3c14",
+    "date": "2026-11-24T14:11:53Z"
   },
   "count": 170,
   "resolved": 167,
@@ -17,7 +17,7 @@
     "Cash": 21,
     "Unlisted": 67,
     "Bond": 1,
-    "Ring-fenced": 2
+    "Ring-fenced": 3
   },
   "holdings": [
     {
@@ -30,7 +30,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -59,7 +59,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -76,7 +76,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -93,7 +93,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -110,7 +110,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -127,7 +127,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -180,7 +180,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -221,7 +221,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -236,11 +236,6 @@
       "sector": "Health Care",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -255,7 +250,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -272,7 +267,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -289,7 +284,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -306,7 +301,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -335,7 +330,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -388,7 +383,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -417,7 +412,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -434,7 +429,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -451,7 +446,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -493,7 +488,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -510,7 +505,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -527,7 +522,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -544,7 +539,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -561,7 +556,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -590,7 +585,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -607,7 +602,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -624,7 +619,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -641,7 +636,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -682,7 +677,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -711,7 +706,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -728,7 +723,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -745,7 +740,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -786,7 +781,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -815,7 +810,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -844,7 +839,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -861,7 +856,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -878,7 +873,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -893,11 +888,6 @@
       "sector": "Health Care",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -910,11 +900,6 @@
       "sector": "Health Care",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -929,7 +914,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -946,7 +931,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -963,7 +948,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -980,7 +965,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -997,7 +982,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1026,7 +1011,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1041,11 +1026,6 @@
       "sector": "Financials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -1058,11 +1038,6 @@
       "sector": "Unclassified",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -1077,7 +1052,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1106,7 +1081,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1135,7 +1110,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1152,7 +1127,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1169,7 +1144,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1186,7 +1161,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1227,7 +1202,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1244,7 +1219,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1261,7 +1236,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1290,7 +1265,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1307,7 +1282,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1337,7 +1312,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1352,11 +1327,6 @@
       "sector": "Unclassified",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -1371,7 +1341,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1386,11 +1356,6 @@
       "sector": "Industrials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -1405,7 +1370,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1434,7 +1399,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1451,7 +1416,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1468,7 +1433,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1485,7 +1450,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1500,11 +1465,6 @@
       "sector": "Unclassified",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "direct-equity"
       ]
@@ -1519,7 +1479,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1534,11 +1494,6 @@
       "sector": "Unclassified",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -1553,7 +1508,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1570,7 +1525,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1599,7 +1554,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1628,7 +1583,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1645,7 +1600,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1662,7 +1617,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1679,7 +1634,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1696,7 +1651,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1723,11 +1678,6 @@
       "sector": "Financials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -1742,7 +1692,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1759,7 +1709,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1776,7 +1726,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1793,7 +1743,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1822,7 +1772,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1851,7 +1801,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1880,7 +1830,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1897,7 +1847,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1914,7 +1864,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1931,7 +1881,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1972,7 +1922,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1989,7 +1939,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2006,7 +1956,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2023,7 +1973,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2040,7 +1990,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2057,7 +2007,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2074,7 +2024,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2115,7 +2065,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2132,7 +2082,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2149,7 +2099,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2166,7 +2116,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2183,7 +2133,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2198,11 +2148,6 @@
       "sector": "Information Technology",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -2215,11 +2160,6 @@
       "sector": "Communication Services",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -2234,7 +2174,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2251,7 +2191,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2268,7 +2208,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2297,7 +2237,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2314,7 +2254,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2331,7 +2271,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2348,7 +2288,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2366,7 +2306,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2408,7 +2348,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2425,7 +2365,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2442,7 +2382,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2457,11 +2397,6 @@
       "sector": "Unclassified",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -2476,7 +2411,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2491,11 +2426,6 @@
       "sector": "Health Care",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -2508,11 +2438,6 @@
       "sector": "Unclassified",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
         "pms"
       ]
@@ -2527,7 +2452,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2544,7 +2469,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2561,7 +2486,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2579,7 +2504,7 @@
       "matchedBy": "company-index:checked by hand",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2597,7 +2522,7 @@
       "matchedBy": "company-index:technicals",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:36.569Z",
+        "checkedAt": "2026-11-24T11:25:11.278Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2615,7 +2540,7 @@
       "matchedBy": "company-index:technicals",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2645,7 +2570,7 @@
       "matchedBy": "company-index:checked by hand",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2663,7 +2588,7 @@
       "matchedBy": "company-index:checked by hand",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-23T10:31:35.125Z",
+        "checkedAt": "2026-11-24T11:25:10.820Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -3626,25 +3551,283 @@
       "from": "2019-07-26",
       "to": "2026-11-04"
     },
-    "count": 102,
-    "companies": 99,
-    "resolved": 99,
-    "unresolved": 0,
+    "count": 112,
+    "companies": 109,
+    "resolved": 104,
+    "unresolved": 5,
     "funds": 3,
-    "stillHeld": 135,
+    "stillHeld": 148,
     "excluded": {
+      "Mutual Fund lines": 437,
+      "not a company’s equity (fund, cash, debt, warrant, preference or partly-paid line)": 321,
       "Cash lines": 67,
-      "not a company’s equity (fund, cash, debt, warrant, preference or partly-paid line)": 226,
       "AIF units": 2,
-      "Mutual Fund lines": 7,
       "Mutual Fund schemes redeemed to nil": 45
     },
     "unconfirmed": [
+      {
+        "name": "3M India Limited",
+        "ticker": "3MINDIA",
+        "isin": "INE470A01017",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Aarti Industries Limited",
+        "ticker": "AARTIIND",
+        "isin": "INE769A01020",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Aarti Pharmalabs Limited",
+        "ticker": "AARTIPHARM",
+        "isin": "INE0LRU01027",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Aavas Financiers Limited",
+        "ticker": "AAVAS",
+        "isin": "INE216P01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Abbott India Limited",
+        "ticker": "ABBOTINDIA",
+        "isin": "INE358A01014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
       {
         "name": "Aequs Limited",
         "ticker": "AEQUS",
         "isin": "INE947N01017",
         "reason": "LKP Securities's newest holdings statement for account 98245 (2026-03-31) predates its last trade in it (2026-08-03), so nothing yet says the holding is nil"
+      },
+      {
+        "name": "AG Ventures Ltd",
+        "ticker": null,
+        "isin": "INE321D01016",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Alkem Laboratories Limited",
+        "ticker": "ALKEM",
+        "isin": "INE540L01014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Allcargo Gati Ltd(Merged)",
+        "ticker": null,
+        "isin": "INE152B01027",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Apar Industries Limited",
+        "ticker": "APARINDS",
+        "isin": "INE372A01015",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Arrow Greentech Limited",
+        "ticker": "ARROWGREEN",
+        "isin": "INE570D01018",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Artemis Medicare Services Limited",
+        "ticker": "ARTEMISMED",
+        "isin": "INE025R01021",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Asian Paints Limited",
+        "ticker": "ASIANPAINT",
+        "isin": "INE021A01026",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Associated Alcohols & Breweries Ltd.",
+        "ticker": "ASALCBR",
+        "isin": "INE073G01016",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Avenue Supermarts Limited",
+        "ticker": "DMART",
+        "isin": "INE192R01011",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Axis Bank Limited",
+        "ticker": "AXISBANK",
+        "isin": "INE238A01034",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Bajaj Finance Limited",
+        "ticker": "BAJFINANCE",
+        "isin": "INE296A01032",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Balaji Amines Limited",
+        "ticker": "BALAMINES",
+        "isin": "INE050E01027",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Balu Forge Industries Limited",
+        "ticker": "BALUFORGE",
+        "isin": "INE011E01029",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Berger Paints (I) Limited",
+        "ticker": "BERGEPAINT",
+        "isin": "INE463A01038",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Bhansali Engineering Polymers Limited",
+        "ticker": "BEPL",
+        "isin": "INE922A01025",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Bharat Parenterals Limited",
+        "ticker": "BPLPHARMA",
+        "isin": "INE365Y01019",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Bharti Airtel Limited",
+        "ticker": "BHARTIARTL",
+        "isin": "INE397D01024",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Birla Cable Limited",
+        "ticker": "BIRLACABLE",
+        "isin": "INE800A01015",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Birla Corporation Limited",
+        "ticker": "BIRLACORPN",
+        "isin": "INE340A01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Blue Dart Express Limited",
+        "ticker": "BLUEDART",
+        "isin": "INE233B01017",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "BPL Limited",
+        "ticker": "BPL",
+        "isin": "INE110A01019",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "BSE Limited",
+        "ticker": "BSE",
+        "isin": "INE118H01025",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Canara Bank",
+        "ticker": "CANBK",
+        "isin": "INE476A01022",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Capacit'e Infraprojects Limited",
+        "ticker": "CAPACITE",
+        "isin": "INE264T01014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Castrol India Limited",
+        "ticker": "CASTROLIND",
+        "isin": "INE172A01027",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Cholamandalam Investment and Finance Company Limited",
+        "ticker": "CHOLAFIN",
+        "isin": "INE121A01024",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Cipla Limited",
+        "ticker": "CIPLA",
+        "isin": "INE059A01026",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Coal India Limited",
+        "ticker": "COALINDIA",
+        "isin": "INE522F01014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Colgate Palmolive (India) Limited",
+        "ticker": "COLPAL",
+        "isin": "INE259A01022",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Computer Age Management Services Limited",
+        "ticker": "CAMS",
+        "isin": "INE596I01020",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Coromandel International Limited",
+        "ticker": "COROMANDEL",
+        "isin": "INE169A01031",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Crisil Limited",
+        "ticker": "CRISIL",
+        "isin": "INE007A01025",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "DCB Bank Limited",
+        "ticker": "DCBBANK",
+        "isin": "INE503A01015",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Deepak Nitrite Limited",
+        "ticker": "DEEPAKNTR",
+        "isin": "INE288B01029",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Dishman Carbogen Amcis Limited",
+        "ticker": "DCAL",
+        "isin": "INE385W01011",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Divi's Laboratories Limited",
+        "ticker": "DIVISLAB",
+        "isin": "INE361B01024",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Dr. Lal Path Labs Ltd.",
+        "ticker": "LALPATHLAB",
+        "isin": "INE600L01024",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Dredging Corporation of India Limited",
+        "ticker": "DREDGECORP",
+        "isin": "INE506A01018",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
       },
       {
         "name": "Elgi Equipments Limited",
@@ -3653,10 +3836,196 @@
         "reason": "Green Lantern Capital LLP's newest holdings statement for account 510861 (2026-07-27) predates its last trade in it (2026-09-10), so nothing yet says the holding is nil"
       },
       {
+        "name": "FDC Limited",
+        "ticker": "FDC",
+        "isin": "INE258B01022",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Finolex Cables Limited",
+        "ticker": "FINCABLES",
+        "isin": "INE235A01022",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Foods & Inns Limited",
+        "ticker": "FOODSIN",
+        "isin": "INE976E01023",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Genesys International Corporation Limited",
+        "ticker": "GENESYS",
+        "isin": "INE727B01026",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "GM Breweries Limited",
+        "ticker": "GMBREW",
+        "isin": "INE075D01018",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Grauer & Weil India Limited",
+        "ticker": "GRAUWEIL",
+        "isin": "INE266D01021",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "GUJARAT ENERGY LIMITED",
+        "ticker": "GUJENERGY",
+        "isin": "INE844O01030",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Gulf Oil Lubricants India Limited",
+        "ticker": "GULFOILLUB",
+        "isin": "INE635Q01029",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Havells India Limited",
+        "ticker": "HAVELLS",
+        "isin": "INE176B01034",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "HCL Technologies Limited",
+        "ticker": "HCLTECH",
+        "isin": "INE860A01027",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "HDFC Bank Limited",
+        "ticker": "HDFCBANK",
+        "isin": "INE040A01034",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "HDFC Life Insurance Company Limited",
+        "ticker": "HDFCLIFE",
+        "isin": "INE795G01014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
         "name": "HEG Advanced Materials Limited",
         "ticker": "HEGAM",
         "isin": "INE545A01024",
         "reason": "Green Lantern Capital LLP's newest holdings statement for account 510861 (2026-07-27) predates its last trade in it (2026-08-14), so nothing yet says the holding is nil"
+      },
+      {
+        "name": "HFCL Limited",
+        "ticker": "HFCL",
+        "isin": "INE548A01028",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Hindustan Unilever Limited",
+        "ticker": "HINDUNILVR",
+        "isin": "INE030A01027",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Hindware Home Innovation Limited",
+        "ticker": "HINDWAREAP",
+        "isin": "INE05AN01011",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Honeywell Automation India Limited",
+        "ticker": "HONAUT",
+        "isin": "INE671A01010",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Housing & Urban Development Corporation Limited",
+        "ticker": "HUDCO",
+        "isin": "INE031A01017",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Housing Development Finance CorporationLtd(Merged)",
+        "ticker": null,
+        "isin": "INE001A01036",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "ICICI Life Insurance Limited",
+        "ticker": "ICICILIFE",
+        "isin": "INE726G01019",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "ICICI Lombard General Insurance Company Limited",
+        "ticker": "ICICIGI",
+        "isin": "INE765G01017",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "IDFC First Bank Limited",
+        "ticker": "IDFCFIRSTB",
+        "isin": "INE092T01019",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Infinium Pharmachem Limited",
+        "ticker": "INFINIUM",
+        "isin": "INE0MRE01011",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Info Edge (India) Limited",
+        "ticker": "NAUKRI",
+        "isin": "INE663F01032",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "InfoBeans Technologies Limited",
+        "ticker": "INFOBEAN",
+        "isin": "INE344S01016",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Infosys Limited",
+        "ticker": "INFY",
+        "isin": "INE009A01021",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Inox Green Energy Services Limited",
+        "ticker": "INOXGREEN",
+        "isin": "INE510W01014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Insolation Energy Limited",
+        "ticker": "INA",
+        "isin": "INE0LGX01024",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "InterGlobe Aviation Limited",
+        "ticker": "INDIGO",
+        "isin": "INE646L01027",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "ISMT Ltd",
+        "ticker": null,
+        "isin": "INE732F01019",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "ITC Limited",
+        "ticker": "ITC",
+        "isin": "INE154A01025",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Jana Small Finance Bank Limited",
+        "ticker": "JSFB",
+        "isin": "INE953L01027",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
       },
       {
         "name": "Jindal Saw Limited",
@@ -3665,16 +4034,556 @@
         "reason": "LKP Securities's newest holdings statement for account 98245 (2026-03-31) predates its last trade in it (2026-07-09), so nothing yet says the holding is nil"
       },
       {
+        "name": "Jio Financial Services Limited",
+        "ticker": "JIOFIN",
+        "isin": "INE758E01017",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "JSW Energy Limited",
+        "ticker": "JSWENERGY",
+        "isin": "INE121E01018",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "JSW Steel Limited",
+        "ticker": "JSWSTEEL",
+        "isin": "INE019A01038",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Jubilant Foodworks Limited",
+        "ticker": "JUBLFOOD",
+        "isin": "INE797F01020",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Kaynes Technology India Limited",
+        "ticker": "KAYNES",
+        "isin": "INE918Z01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Kirloskar Oil Engines Limited",
+        "ticker": "KIRLOSENG",
+        "isin": "INE146L01010",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Kotak Mahindra Bank Limited",
+        "ticker": "KOTAKBANK",
+        "isin": "INE237A01036",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "KPIT Technologies Limited",
+        "ticker": "KPITTECH",
+        "isin": "INE04I401011",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "KRBL Limited",
+        "ticker": "KRBL",
+        "isin": "INE001B01026",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Larsen & Toubro Limited",
+        "ticker": "LT",
+        "isin": "INE018A01030",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Likhitha Infrastructure Limited",
+        "ticker": "LIKHITHA",
+        "isin": "INE060901027",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Linde India Limited",
+        "ticker": "LINDEINDIA",
+        "isin": "INE473A01011",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Marksans Pharma Limited",
+        "ticker": "MARKSANS",
+        "isin": "INE750C01026",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Maruti Suzuki India Limited",
+        "ticker": "MARUTI",
+        "isin": "INE585B01010",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "MAS Financial Services Limited",
+        "ticker": "MASFIN",
+        "isin": "INE348L01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Max Financial Services Limited",
+        "ticker": "MFSL",
+        "isin": "INE180A01020",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Multi Commodity Exchange of India Limited",
+        "ticker": "MCX",
+        "isin": "INE745G01043",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Music Broadcast Limited",
+        "ticker": "RADIOCITY",
+        "isin": "INE919I01024",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Muthoot Finance Limited",
+        "ticker": "MUTHOOTFIN",
+        "isin": "INE414G01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Navin Fluorine International Limited",
+        "ticker": "NAVINFLUOR",
+        "isin": "INE048G01026",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "NBCC (India) Limited",
+        "ticker": "NBCC",
+        "isin": "INE095N01031",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
         "name": "Nestle India Limited",
         "ticker": "NESTLEIND",
         "isin": "INE239A01024",
         "reason": "LKP Securities's newest holdings statement for account 98245 (2026-03-31) predates its last trade in it (2026-07-23), so nothing yet says the holding is nil"
       },
       {
+        "name": "New Delhi Television Limited",
+        "ticker": "NDTV",
+        "isin": "INE155G01029",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Newjaisa Technologies Limited",
+        "ticker": "NEWJAISA",
+        "isin": "INE0PW501021",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Nippon Life India Asset Management Limited",
+        "ticker": "NAM-INDIA",
+        "isin": "INE298J01013",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "NLC India Limited",
+        "ticker": "NLCINDIA",
+        "isin": "INE589A01014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "North Eastern Carrying Corporation Limited",
+        "ticker": "NECCLTD",
+        "isin": "INE553C01016",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Ola Electric Mobility Limited",
+        "ticker": "OLAELEC",
+        "isin": "INE0LXG01040",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Onesource Specialty Pharma Limited",
+        "ticker": "ONESOURCE",
+        "isin": "INE013P01021",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Onward Technologies Limited",
+        "ticker": "ONWARDTEC",
+        "isin": "INE229A01017",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Oriental Aromatics Limited",
+        "ticker": "OAL",
+        "isin": "INE959C01023",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Page Industries Limited",
+        "ticker": "PAGEIND",
+        "isin": "INE761H01022",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Paramount Communications Limited",
+        "ticker": "PARACABLES",
+        "isin": "INE074B01023",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Patanjali Foods Limited",
+        "ticker": "PATANJALI",
+        "isin": "INE619A01035",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "PDS Limited",
+        "ticker": "PDSL",
+        "isin": "INE111Q01021",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Persistent Systems Limited",
+        "ticker": "PERSISTENT",
+        "isin": "INE262H01021",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Petronet LNG Limited",
+        "ticker": "PETRONET",
+        "isin": "INE347G01014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "PG Electroplast Limited",
+        "ticker": "PGEL",
+        "isin": "INE457L01029",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "PI Industries Limited",
+        "ticker": "PIIND",
+        "isin": "INE603J01030",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Pidilite Industries Limited",
+        "ticker": "PIDILITIND",
+        "isin": "INE318A01026",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
         "name": "Pine Labs Limited",
         "ticker": "PINELABS",
         "isin": "INE15B701018",
         "reason": "LKP Securities's newest holdings statement for account 98245 (2026-03-31) predates its last trade in it (2026-07-09), so nothing yet says the holding is nil"
+      },
+      {
+        "name": "Piramal Finance Limited",
+        "ticker": "PIRAMALFIN",
+        "isin": "INE202B01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Poonawalla Fincorp Limited",
+        "ticker": "POONAWALLA",
+        "isin": "INE511C01022",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "PPAP Automotive Limited",
+        "ticker": "PPAP",
+        "isin": "INE095I01015",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Prakash Pipes Limited",
+        "ticker": "PPL",
+        "isin": "INE050001010",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Protean eGov Technologies Limited",
+        "ticker": "PROTEAN",
+        "isin": "INE004A01022",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Qualitek Labs Ltd",
+        "ticker": null,
+        "isin": "INE0Q1R01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Raymond Limited",
+        "ticker": "RAYMOND",
+        "isin": "INE301A01014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Relaxo Footwears Limited",
+        "ticker": "RELAXO",
+        "isin": "INE131B01039",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Reliance Industries Limited",
+        "ticker": "RELIANCE",
+        "isin": "INE002A01018",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Religare Enterprises Limited",
+        "ticker": "RELIGARE",
+        "isin": "INE621H01010",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Samvardhana Motherson International Limited",
+        "ticker": "MOTHERSON",
+        "isin": "INE775A01035",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Sanghi Industries Ltd",
+        "ticker": null,
+        "isin": "INE999B01013",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Sanofi India Limited",
+        "ticker": "SANOFI",
+        "isin": "INE058A01010",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "SBI Cards and Payment Services Limited",
+        "ticker": "SBICARD",
+        "isin": "INE018E01016",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "SBI Life Insurance Company Limited",
+        "ticker": "SBILIFE",
+        "isin": "INE123W01016",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "SHREE CEMENT LIMITED",
+        "ticker": "SHREECEM",
+        "isin": "INE070A01015",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "SIS LIMITED",
+        "ticker": "SIS",
+        "isin": "INE285J01028",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "SKY GOLD AND DIAMONDS LIMITED",
+        "ticker": "SKYGOLD",
+        "isin": "INE01IU01018",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "SRF Limited",
+        "ticker": "SRF",
+        "isin": "INE647A01010",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Stanley Lifestyles Limited",
+        "ticker": "STANLEY",
+        "isin": "INE01A001028",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Star Cement Limited",
+        "ticker": "STARCEMENT",
+        "isin": "INE460H01021",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Steel Authority of India Limited",
+        "ticker": "SAIL",
+        "isin": "INE114A01011",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Sterling Tools Limited",
+        "ticker": "STERTOOLS",
+        "isin": "INE334A01023",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Subex Limited",
+        "ticker": "SUBEXLTD",
+        "isin": "INE754A01055",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Sula Vineyards Limited",
+        "ticker": "SULA",
+        "isin": "INE142Q01026",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Sumitomo Chemical India Limited",
+        "ticker": "SUMICHEM",
+        "isin": "INE258G01013",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Sun Pharmaceutical Industries Limited",
+        "ticker": "SUNPHARMA",
+        "isin": "INE044A01036",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Swiggy Limited",
+        "ticker": "SWIGGY",
+        "isin": "INE00H001014",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Taal Tech Limited",
+        "ticker": "TAALTECH",
+        "isin": "INE524T01029",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Tasty Bite Eatables Limited",
+        "ticker": "TASTYBITE",
+        "isin": "INE488B01017",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Tata Consultancy Services Limited",
+        "ticker": "TCS",
+        "isin": "INE467B01029",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "TATA CONSUMER PRODUCTS LIMITED",
+        "ticker": "TATACONSUM",
+        "isin": "INE192A01025",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Tatva Chintan Pharma Chem Limited",
+        "ticker": "TATVA",
+        "isin": "INE0GK401011",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Tega Industries Limited",
+        "ticker": "TEGA",
+        "isin": "INE011K01018",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Titan Company Limited",
+        "ticker": "TITAN",
+        "isin": "INE280A01028",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "United Breweries Limited",
+        "ticker": "UBL",
+        "isin": "INE686F01025",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "United Spirits Limited",
+        "ticker": "UNITDSPR",
+        "isin": "INE854D01024",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Universal Cables Limited",
+        "ticker": "UNIVCABLES",
+        "isin": "INE279A01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Updater Services Limited",
+        "ticker": "UDS",
+        "isin": "INE851I01011",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "UPL Limited",
+        "ticker": "UPL",
+        "isin": "INE628A01036",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Vedanta Iron and Steel Limited",
+        "ticker": "VISL",
+        "isin": "INE1CLE01013",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Vedanta Oil and Gas Limited",
+        "ticker": "VOGL",
+        "isin": "INE704J01044",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Vedanta Power Limited",
+        "ticker": "VEDPOWER",
+        "isin": "INE694L01019",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Vindhya Telelinks Limited",
+        "ticker": "VINDHYATEL",
+        "isin": "INE707A01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Vodafone Idea Limited",
+        "ticker": "IDEA",
+        "isin": "INE669E01016",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "West Coast Paper Mills Limited",
+        "ticker": "WSTCSTPAPR",
+        "isin": "INE976A01021",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Yes Bank Limited",
+        "ticker": "YESBANK",
+        "isin": "INE528G01035",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Zaggle Prepaid Ocean Services Limited",
+        "ticker": "ZAGGLE",
+        "isin": "INE07K301024",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Zepto Ltd",
+        "ticker": null,
+        "isin": "INE143401029",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "Zota Health Care LImited",
+        "ticker": "ZOTA",
+        "isin": "INE358U01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
+      },
+      {
+        "name": "ZUARI INDUSTRIES LIMITED",
+        "ticker": "ZUARIIND",
+        "isin": "INE217A01012",
+        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
       }
     ],
     "entries": [
@@ -3704,31 +4613,6 @@
         "matchedBy": "exchange directory (ISIN)"
       },
       {
-        "id": "isin:INE0LGX01024",
-        "kind": "company",
-        "name": "Insolation Energy Limited",
-        "ticker": "INA",
-        "isin": "INE0LGX01024",
-        "sector": "Unclassified",
-        "holdingCategories": [
-          "direct-equity"
-        ],
-        "lastHeld": "2026-10-26",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-10-31",
-        "accounts": 1,
-        "bookNames": [
-          "INSOLATION ENERGY LIMITED - EQ NEW FV RE.1/"
-        ],
-        "securityKeys": [
-          "insolation-energy"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
         "id": "isin:INE335A01020",
         "kind": "company",
         "name": "Surya Roshni Limited",
@@ -3750,60 +4634,6 @@
         ],
         "securityKeys": [
           "surya-roshni"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE238A01034",
-        "kind": "company",
-        "name": "Axis Bank Limited",
-        "ticker": "AXISBANK",
-        "isin": "INE238A01034",
-        "sector": "Financial Services",
-        "holdingCategories": [
-          "direct-equity"
-        ],
-        "lastHeld": "2026-09-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-10-31",
-        "accounts": 1,
-        "bookNames": [
-          "AXIS BANK EQ"
-        ],
-        "securityKeys": [
-          "axis-bank"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE040A01034",
-        "kind": "company",
-        "name": "HDFC Bank Limited",
-        "ticker": "HDFCBANK",
-        "isin": "INE040A01034",
-        "sector": "Financial Services",
-        "holdingCategories": [
-          "direct-equity",
-          "pms"
-        ],
-        "lastHeld": "2026-09-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement",
-          "tape"
-        ],
-        "zeroAsOf": "2026-10-31",
-        "accounts": 3,
-        "bookNames": [
-          "HDFC BANK LIMITED",
-          "HDFC BANK LIMITED#NEW EQUITY SHARES WITH FACE VALUE RE. 1/- AFTER SUBDIVISION"
-        ],
-        "securityKeys": [
-          "hdfc-bank",
-          "hdfc-bank-limited-new-equity-shares-with-face-value-re-1-after-subdivision"
         ],
         "matchedBy": "exchange directory (ISIN)"
       },
@@ -3913,60 +4743,6 @@
         "reason": "AIF units redeemed to nil — the fund publishes no portfolio, so no company feed here can carry it"
       },
       {
-        "id": "isin:INE704J01044",
-        "kind": "company",
-        "name": "Vedanta Oil and Gas Limited",
-        "ticker": "VOGL",
-        "isin": "INE704J01044",
-        "sector": "Oil, Gas & Consumable Fuels",
-        "holdingCategories": [
-          "direct-equity",
-          "pms"
-        ],
-        "lastHeld": "2026-07-29",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-11-02",
-        "accounts": 3,
-        "bookNames": [
-          "VEDANTA OIL AND GAS LIMITED",
-          "Vedanta Oil and Gas Limited"
-        ],
-        "securityKeys": [
-          "vedanta-oil-and-gas"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE694L01019",
-        "kind": "company",
-        "name": "Vedanta Power Limited",
-        "ticker": "VEDPOWER",
-        "isin": "INE694L01019",
-        "sector": "Power",
-        "holdingCategories": [
-          "direct-equity",
-          "pms"
-        ],
-        "lastHeld": "2026-07-27",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-11-02",
-        "accounts": 3,
-        "bookNames": [
-          "VEDANTA POWER LIMITED",
-          "Vedanta Power Limited"
-        ],
-        "securityKeys": [
-          "vedanta-power"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
         "id": "isin:INE545U01014",
         "kind": "company",
         "name": "Bandhan Bank Limited",
@@ -3992,33 +4768,6 @@
         "matchedBy": "exchange directory (ISIN)"
       },
       {
-        "id": "isin:INE1CLE01013",
-        "kind": "company",
-        "name": "Vedanta Iron and Steel Limited",
-        "ticker": "VISL",
-        "isin": "INE1CLE01013",
-        "sector": "Metals & Mining",
-        "holdingCategories": [
-          "direct-equity",
-          "pms"
-        ],
-        "lastHeld": "2026-07-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-11-02",
-        "accounts": 3,
-        "bookNames": [
-          "VEDANTA IRON AND STEEL LIMITED",
-          "Vedanta Iron and Steel Limited"
-        ],
-        "securityKeys": [
-          "vedanta-iron-and-steel"
-        ],
-        "matchedBy": "exchange directory (name)"
-      },
-      {
         "id": "isin:INE0S4R01014",
         "kind": "company",
         "name": "Crizac Limited",
@@ -4040,33 +4789,6 @@
         ],
         "securityKeys": [
           "crizac"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE04I401011",
-        "kind": "company",
-        "name": "KPIT Technologies Limited",
-        "ticker": "KPITTECH",
-        "isin": "INE04I401011",
-        "sector": "Information Technology",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2026-07-01",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement",
-          "tape"
-        ],
-        "zeroAsOf": "2026-07-27",
-        "accounts": 4,
-        "bookNames": [
-          "KPIT Technologies Limited",
-          "KPIT Technologies Ltd"
-        ],
-        "securityKeys": [
-          "kpit-technologies"
         ],
         "matchedBy": "exchange directory (ISIN)"
       },
@@ -4153,6 +4875,7 @@
         "isin": "INE702C01027",
         "sector": "Capital Goods",
         "holdingCategories": [
+          "direct-equity",
           "pms"
         ],
         "lastHeld": "2026-05-29",
@@ -4161,7 +4884,7 @@
           "statement"
         ],
         "zeroAsOf": "2026-11-04",
-        "accounts": 4,
+        "accounts": 5,
         "bookNames": [
           "APL APOLLO TUBES LTD",
           "Apl Apollo Tubes Ltd"
@@ -4423,6 +5146,462 @@
         "matchedBy": "exchange directory (name)"
       },
       {
+        "id": "isin:INE0ISZ01012",
+        "kind": "company",
+        "name": "Z-Tech (India) Limited",
+        "ticker": "ZTECH",
+        "isin": "INE0ISZ01012",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-12-08",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "Z-TECH INDIA LIMITED"
+        ],
+        "securityKeys": [
+          "z-tech-india"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE0I0T01010",
+        "kind": "company",
+        "name": "Virtuoso Optoelectronics Limited",
+        "ticker": "VOEPL",
+        "isin": "INE0I0T01010",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-12-05",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "VIRTUOSO OPTOELECTRONICS LIMITED"
+        ],
+        "securityKeys": [
+          "virtuoso-optoelectronics"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE864I01014",
+        "kind": "company",
+        "name": "Mtar Technologies Limited",
+        "ticker": "MTARTECH",
+        "isin": "INE864I01014",
+        "sector": "Capital Goods",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-12-03",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "MTAR TECHNOLOGIES LIMITED"
+        ],
+        "securityKeys": [
+          "mtar-technologies"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE191A01027",
+        "kind": "company",
+        "name": "Orchid Pharma Limited",
+        "ticker": "ORCHPHARMA",
+        "isin": "INE191A01027",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-12-03",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "ORCHID PHARMA LIMITED"
+        ],
+        "securityKeys": [
+          "orchid-pharma"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE438K01021",
+        "kind": "company",
+        "name": "Sai Silks (Kalamandir) Limited",
+        "ticker": "KALAMANDIR",
+        "isin": "INE438K01021",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-12-03",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "SAI SILKS (KALAMANDIR) LIMITED"
+        ],
+        "securityKeys": [
+          "sai-silks-kalamandir"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "key:marathon-nextgen-realty-and-textiles",
+        "kind": "company",
+        "name": "Marathon Nextgen Realty & Textiles Ltd",
+        "ticker": null,
+        "isin": null,
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-12-02",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "MARATHON NEXTGEN REALTY & TEXTILES LTD"
+        ],
+        "securityKeys": [
+          "marathon-nextgen-realty-and-textiles"
+        ],
+        "matchedBy": null,
+        "reason": "unresolved — no NSE symbol for this name in the feeds this dashboard carries"
+      },
+      {
+        "id": "key:rajesh-power-services",
+        "kind": "company",
+        "name": "Rajesh Power Services Limited",
+        "ticker": null,
+        "isin": null,
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-12-02",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "RAJESH POWER SERVICES LIMITED"
+        ],
+        "securityKeys": [
+          "rajesh-power-services"
+        ],
+        "matchedBy": null,
+        "reason": "unresolved — no NSE symbol for this name in the feeds this dashboard carries"
+      },
+      {
+        "id": "isin:INE855C01023",
+        "kind": "company",
+        "name": "Websol Energy System Limited",
+        "ticker": "WEBELSOLAR",
+        "isin": "INE855C01023",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-12-02",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "WEBSOL ENERGY SYSTEM LIMITED"
+        ],
+        "securityKeys": [
+          "websol-energy-system"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE445C01015",
+        "kind": "company",
+        "name": "Xpro India Limited",
+        "ticker": "XPROINDIA",
+        "isin": "INE445C01015",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-12-02",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "XPRO INDIA LIMITED"
+        ],
+        "securityKeys": [
+          "xpro-india"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE886D01026",
+        "kind": "company",
+        "name": "EFC (I) Limited",
+        "ticker": "EFCIL",
+        "isin": "INE886D01026",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-11-21",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "EFC (I) LIMITED"
+        ],
+        "securityKeys": [
+          "efc-i"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE155C01010",
+        "kind": "company",
+        "name": "Albert David Limited",
+        "ticker": "ALBERTDAVD",
+        "isin": "INE155C01010",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-11-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "ALBERT DAVID LIMITED"
+        ],
+        "securityKeys": [
+          "albert-david"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE790G01031",
+        "kind": "company",
+        "name": "Shilpa Medicare Limited",
+        "ticker": "SHILPAMED",
+        "isin": "INE790G01031",
+        "sector": "Healthcare",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-11-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "SHILPA MEDICARE LTD."
+        ],
+        "securityKeys": [
+          "shilpa-medicare"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE281B01032",
+        "kind": "company",
+        "name": "Lloyds Metals And Energy Limited",
+        "ticker": "LLOYDSME",
+        "isin": "INE281B01032",
+        "sector": "Metals & Mining",
+        "holdingCategories": [
+          "direct-equity",
+          "pms"
+        ],
+        "lastHeld": "2025-11-18",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement",
+          "tape"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 3,
+        "bookNames": [
+          "LLOYDS METALS AND ENERGY",
+          "LLOYDS METALS AND ENERGY LIMITED"
+        ],
+        "securityKeys": [
+          "lloyds-metals-and-energy"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE0BS701011",
+        "kind": "company",
+        "name": "Premier Energies Limited",
+        "ticker": "PREMIERENE",
+        "isin": "INE0BS701011",
+        "sector": "Capital Goods",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-11-18",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "PREMIER ENERGIES LIMITED"
+        ],
+        "securityKeys": [
+          "premier-energies"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "key:knowledge-marine-and-en-w-l",
+        "kind": "company",
+        "name": "Knowledge Marine & En W L",
+        "ticker": null,
+        "isin": null,
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-09-11",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "KNOWLEDGE MARINE & EN W L"
+        ],
+        "securityKeys": [
+          "knowledge-marine-and-en-w-l"
+        ],
+        "matchedBy": null,
+        "reason": "unresolved — no NSE symbol for this name in the feeds this dashboard carries"
+      },
+      {
+        "id": "isin:INE650L01011",
+        "kind": "company",
+        "name": "Brooks Laboratories Limited",
+        "ticker": "BROOKS",
+        "isin": "INE650L01011",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-09-10",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "BROOKS LABORATORIES LIMITED"
+        ],
+        "securityKeys": [
+          "brooks-laboratories"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE722B01019",
+        "kind": "company",
+        "name": "Praveg Limited",
+        "ticker": "PRAVEG",
+        "isin": "INE722B01019",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-09-05",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "PRAVEG LIMITED"
+        ],
+        "securityKeys": [
+          "praveg"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE0RBQ01018",
+        "kind": "company",
+        "name": "Sahasra Electronic Solutions Limited",
+        "ticker": "SAHASRA",
+        "isin": "INE0RBQ01018",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-09-03",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "SAHASRA ELECTRONIC SOLUTIONS LIMITED"
+        ],
+        "securityKeys": [
+          "sahasra-electronic-solutions"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
         "id": "isin:INE255Z01027",
         "kind": "company",
         "name": "E2E Networks Limited",
@@ -4498,6 +5677,31 @@
         "matchedBy": "exchange directory (ISIN)"
       },
       {
+        "id": "isin:INE393P01035",
+        "kind": "company",
+        "name": "Prataap Snacks Limited",
+        "ticker": "DIAMONDYD",
+        "isin": "INE393P01035",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-08-05",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "PRATAAP SNACKS LIMITED"
+        ],
+        "securityKeys": [
+          "prataap-snacks"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
         "id": "fund:motilal-oswal-hedged-equity-multi-factor-strategy",
         "kind": "fund",
         "name": "Motilal Oswal Hedged Equity Multi Factor Strategy",
@@ -4524,6 +5728,32 @@
         ],
         "matchedBy": null,
         "reason": "AIF units redeemed to nil — the fund publishes no portfolio, so no company feed here can carry it"
+      },
+      {
+        "id": "key:adani-port-and-special-economic-zone-li",
+        "kind": "company",
+        "name": "Adani Port And Special Economic Zone Li",
+        "ticker": null,
+        "isin": null,
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-07-25",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "ADANI PORT AND SPECIAL ECONOMIC ZONE LI"
+        ],
+        "securityKeys": [
+          "adani-port-and-special-economic-zone-li"
+        ],
+        "matchedBy": null,
+        "reason": "unresolved — no NSE symbol for this name in the feeds this dashboard carries"
       },
       {
         "id": "isin:INE731H01025",
@@ -4577,33 +5807,6 @@
         "matchedBy": "exchange directory (name)"
       },
       {
-        "id": "isin:INE296A01032",
-        "kind": "company",
-        "name": "Bajaj Finance Limited",
-        "ticker": "BAJFINANCE",
-        "isin": "INE296A01032",
-        "sector": "Financial Services",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2025-07-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement",
-          "tape"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 4,
-        "bookNames": [
-          "BAJAJ FINANCE LIMITED",
-          "BAJAJ FINANCE LTD"
-        ],
-        "securityKeys": [
-          "bajaj-finance"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
         "id": "isin:INE263A01024",
         "kind": "company",
         "name": "Bharat Electronics Limited",
@@ -4625,32 +5828,6 @@
         ],
         "securityKeys": [
           "bharat-electronics"
-        ],
-        "matchedBy": "exchange directory (name)"
-      },
-      {
-        "id": "isin:INE169A01031",
-        "kind": "company",
-        "name": "Coromandel International Limited",
-        "ticker": "COROMANDEL",
-        "isin": "INE169A01031",
-        "sector": "Chemicals",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2025-07-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "tape"
-        ],
-        "zeroAsOf": "2025-07-23",
-        "accounts": 2,
-        "bookNames": [
-          "COROMANDEL INTERNATIONAL",
-          "COROMANDEL INTERNATIONAL LIMITED"
-        ],
-        "securityKeys": [
-          "coromandel-international"
         ],
         "matchedBy": "exchange directory (name)"
       },
@@ -4730,84 +5907,6 @@
         "matchedBy": "exchange directory (name)"
       },
       {
-        "id": "isin:INE154A01025",
-        "kind": "company",
-        "name": "ITC Limited",
-        "ticker": "ITC",
-        "isin": "INE154A01025",
-        "sector": "Fast Moving Consumer Goods",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2025-07-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "tape"
-        ],
-        "zeroAsOf": "2025-07-23",
-        "accounts": 2,
-        "bookNames": [
-          "ITC LTD"
-        ],
-        "securityKeys": [
-          "itc"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE237A01036",
-        "kind": "company",
-        "name": "Kotak Mahindra Bank Limited",
-        "ticker": "KOTAKBANK",
-        "isin": "INE237A01036",
-        "sector": "Financial Services",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2025-07-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement",
-          "tape"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 4,
-        "bookNames": [
-          "KOTAK MAHINDRA BANK LIMITED",
-          "KOTAK MAHINDRA BANK LTD"
-        ],
-        "securityKeys": [
-          "kotak-mahindra-bank"
-        ],
-        "matchedBy": "exchange directory (name)"
-      },
-      {
-        "id": "isin:INE281B01032",
-        "kind": "company",
-        "name": "Lloyds Metals And Energy Limited",
-        "ticker": "LLOYDSME",
-        "isin": "INE281B01032",
-        "sector": "Metals & Mining",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2025-07-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "tape"
-        ],
-        "zeroAsOf": "2025-07-23",
-        "accounts": 2,
-        "bookNames": [
-          "LLOYDS METALS AND ENERGY",
-          "LLOYDS METALS AND ENERGY LIMITED"
-        ],
-        "securityKeys": [
-          "lloyds-metals-and-energy"
-        ],
-        "matchedBy": "exchange directory (name)"
-      },
-      {
         "id": "isin:INE410P01011",
         "kind": "company",
         "name": "Narayana Hrudayalaya Ltd.",
@@ -4830,31 +5929,6 @@
         ],
         "securityKeys": [
           "narayana-hrudayalaya"
-        ],
-        "matchedBy": "exchange directory (name)"
-      },
-      {
-        "id": "isin:INE262H01021",
-        "kind": "company",
-        "name": "Persistent Systems Limited",
-        "ticker": "PERSISTENT",
-        "isin": "INE262H01021",
-        "sector": "Information Technology",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2025-07-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "tape"
-        ],
-        "zeroAsOf": "2025-07-23",
-        "accounts": 2,
-        "bookNames": [
-          "PERSISTENT SYSTEMS LTD"
-        ],
-        "securityKeys": [
-          "persistent-systems"
         ],
         "matchedBy": "exchange directory (name)"
       },
@@ -4988,35 +6062,6 @@
         "matchedBy": "exchange directory (ISIN)"
       },
       {
-        "id": "isin:INE044A01036",
-        "kind": "company",
-        "name": "Sun Pharmaceutical Industries Limited",
-        "ticker": "SUNPHARMA",
-        "isin": "INE044A01036",
-        "sector": "Healthcare",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2025-07-01",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement",
-          "tape"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 4,
-        "bookNames": [
-          "SUN PHARMACEUTICAL INDUSTRIES LTD",
-          "SUN PHARMACEUTICALS INDUSTRIES",
-          "SUN PHARMACEUTICALS INDUSTRIES LIMITED"
-        ],
-        "securityKeys": [
-          "sun-pharmaceutical-industries",
-          "sun-pharmaceuticals-industries"
-        ],
-        "matchedBy": "company index (technicals)"
-      },
-      {
         "id": "isin:INE684F01012",
         "kind": "company",
         "name": "Firstsource Solutions Limited",
@@ -5040,6 +6085,31 @@
           "firstsource-solutions"
         ],
         "matchedBy": "exchange directory (ISIN)"
+      },
+      {
+        "id": "isin:INE111A01025",
+        "kind": "company",
+        "name": "Container Corporation of India Limited",
+        "ticker": "CONCOR",
+        "isin": "INE111A01025",
+        "sector": "Services",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-06-12",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "CONTAINER CORPORATION OF INDIA LIMITED"
+        ],
+        "securityKeys": [
+          "container-corporation-of-india"
+        ],
+        "matchedBy": "exchange directory (name)"
       },
       {
         "id": "isin:INE249Z01020",
@@ -5117,6 +6187,31 @@
         "matchedBy": "exchange directory (name)"
       },
       {
+        "id": "isin:INE457F01013",
+        "kind": "company",
+        "name": "Salzer Electronics Limited",
+        "ticker": "SALZERELEC",
+        "isin": "INE457F01013",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-05-27",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "SALZER ELECTRONICS LIMITED"
+        ],
+        "securityKeys": [
+          "salzer-electronics"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
         "id": "isin:INE878B01027",
         "kind": "company",
         "name": "KEI Industries Limited",
@@ -5124,17 +6219,19 @@
         "isin": "INE878B01027",
         "sector": "Capital Goods",
         "holdingCategories": [
+          "direct-equity",
           "pms"
         ],
-        "lastHeld": "2025-04-04",
+        "lastHeld": "2025-05-07",
         "lastHeldBasis": "sale",
         "zeroConfirmedBy": [
           "statement",
           "tape"
         ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 4,
+        "zeroAsOf": "2026-11-02",
+        "accounts": 5,
         "bookNames": [
+          "KEI INDUSTRIES LIMITED",
           "KEI INDUSTRIES LTD",
           "KEI INDUSTRIES LTD."
         ],
@@ -5142,6 +6239,384 @@
           "kei-industries"
         ],
         "matchedBy": "exchange directory (ISIN)"
+      },
+      {
+        "id": "isin:INE989A01032",
+        "kind": "company",
+        "name": "Sanghvi Movers Limited",
+        "ticker": "SANGHVIMOV",
+        "isin": "INE989A01032",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-04-08",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "SANGHVI MOVERS LIMITED"
+        ],
+        "securityKeys": [
+          "sanghvi-movers"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE423A01024",
+        "kind": "company",
+        "name": "Adani Enterprises Limited",
+        "ticker": "ADANIENT",
+        "isin": "INE423A01024",
+        "sector": "Metals & Mining",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-27",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "ADANI ENTERPRISES LTD"
+        ],
+        "securityKeys": [
+          "adani-enterprises"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE129A01019",
+        "kind": "company",
+        "name": "GAIL (India) Limited",
+        "ticker": "GAIL",
+        "isin": "INE129A01019",
+        "sector": "Oil, Gas & Consumable Fuels",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-27",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "GAIL INDIA LTD"
+        ],
+        "securityKeys": [
+          "gail-india"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE484J01027",
+        "kind": "company",
+        "name": "Godrej Properties Limited",
+        "ticker": "GODREJPROP",
+        "isin": "INE484J01027",
+        "sector": "Realty",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-27",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "GODREJ PROPERTIES LIMITED"
+        ],
+        "securityKeys": [
+          "godrej-properties"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE987B01026",
+        "kind": "company",
+        "name": "Natco Pharma Limited",
+        "ticker": "NATCOPHARM",
+        "isin": "INE987B01026",
+        "sector": "Healthcare",
+        "holdingCategories": [
+          "direct-equity",
+          "pms"
+        ],
+        "lastHeld": "2025-03-27",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement",
+          "tape"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 3,
+        "bookNames": [
+          "NATCO PHARMA LIMITED"
+        ],
+        "securityKeys": [
+          "natco-pharma"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE712K01011",
+        "kind": "company",
+        "name": "Shree Pushkar Chemicals & Fertilisers Limited",
+        "ticker": "SHREEPUSHK",
+        "isin": "INE712K01011",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-27",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "SHREE PUSHKAR CHEMICALS & FERTILISERS LT"
+        ],
+        "securityKeys": [
+          "shree-pushkar-chemicals-and-fertilisers-lt"
+        ],
+        "matchedBy": "company index (moneycontrol)"
+      },
+      {
+        "id": "key:international-gemmological-institute-lim",
+        "kind": "company",
+        "name": "International Gemmological Institute Lim",
+        "ticker": null,
+        "isin": null,
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "INTERNATIONAL GEMMOLOGICAL INSTITUTE LIM"
+        ],
+        "securityKeys": [
+          "international-gemmological-institute-lim"
+        ],
+        "matchedBy": null,
+        "reason": "unresolved — no NSE symbol for this name in the feeds this dashboard carries"
+      },
+      {
+        "id": "isin:INE0RCG01017",
+        "kind": "company",
+        "name": "Kay Cee Energy & Infra Limited",
+        "ticker": "KCEIL",
+        "isin": "INE0RCG01017",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "KAY CEE ENERGY & INFRA LIMITED"
+        ],
+        "securityKeys": [
+          "kay-cee-energy-and-infra"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE278M01019",
+        "kind": "company",
+        "name": "Navkar Corporation Limited",
+        "ticker": "NAVKARCORP",
+        "isin": "INE278M01019",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "NAVKAR CORPORATION LIMITED"
+        ],
+        "securityKeys": [
+          "navkar"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE551D01018",
+        "kind": "company",
+        "name": "PAKKA LIMITED",
+        "ticker": "PAKKA",
+        "isin": "INE551D01018",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "PAKKA LIMITED"
+        ],
+        "securityKeys": [
+          "pakka"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE811K01011",
+        "kind": "company",
+        "name": "Prestige Estates Projects Limited",
+        "ticker": "PRESTIGE",
+        "isin": "INE811K01011",
+        "sector": "Realty",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "PRESTIGE ESTATES PROJECTS LIMITED"
+        ],
+        "securityKeys": [
+          "prestige-estates-projects"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE306L01010",
+        "kind": "company",
+        "name": "Quick Heal Technologies Limited",
+        "ticker": "QUICKHEAL",
+        "isin": "INE306L01010",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "QUICK HEAL TECHNOLOGIES LIMITED"
+        ],
+        "securityKeys": [
+          "quick-heal-technologies"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE411H01032",
+        "kind": "company",
+        "name": "R Systems International Limited",
+        "ticker": "RSYSTEMS",
+        "isin": "INE411H01032",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "R SYSTEMS INTERNATIONAL LTD"
+        ],
+        "securityKeys": [
+          "r-systems-international"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE0LXT01019",
+        "kind": "company",
+        "name": "Redtape Limited",
+        "ticker": "REDTAPE",
+        "isin": "INE0LXT01019",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "REDTAPE LIMITED"
+        ],
+        "securityKeys": [
+          "redtape"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE331A01037",
+        "kind": "company",
+        "name": "The Ramco Cements Limited",
+        "ticker": "RAMCOCEM",
+        "isin": "INE331A01037",
+        "sector": "Construction Materials",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-03-19",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "RAMCO CEMENTS LIMITED"
+        ],
+        "securityKeys": [
+          "ramco-cements"
+        ],
+        "matchedBy": "exchange directory (name)"
       },
       {
         "id": "isin:INE881D01027",
@@ -5171,54 +6646,54 @@
         "matchedBy": "exchange directory (name)"
       },
       {
-        "id": "isin:INE987B01026",
+        "id": "isin:INE128S01021",
         "kind": "company",
-        "name": "Natco Pharma Limited",
-        "ticker": "NATCOPHARM",
-        "isin": "INE987B01026",
-        "sector": "Healthcare",
+        "name": "Five-Star Business Finance Limited",
+        "ticker": "FIVESTAR",
+        "isin": "INE128S01021",
+        "sector": "Financial Services",
         "holdingCategories": [
-          "pms"
+          "direct-equity"
         ],
-        "lastHeld": "2025-02-13",
+        "lastHeld": "2025-01-30",
         "lastHeldBasis": "sale",
         "zeroConfirmedBy": [
-          "tape"
+          "statement"
         ],
-        "zeroAsOf": "2025-07-23",
-        "accounts": 2,
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
         "bookNames": [
-          "NATCO PHARMA LIMITED"
+          "FIVE STAR BUSINESS FINANCE LTD"
         ],
         "securityKeys": [
-          "natco-pharma"
+          "five-star-business-finance"
         ],
         "matchedBy": "exchange directory (name)"
       },
       {
-        "id": "isin:INE372A01015",
+        "id": "isin:INE121J01017",
         "kind": "company",
-        "name": "Apar Industries Limited",
-        "ticker": "APARINDS",
-        "isin": "INE372A01015",
-        "sector": "Capital Goods",
+        "name": "Indus Towers Limited",
+        "ticker": "INDUSTOWER",
+        "isin": "INE121J01017",
+        "sector": "Telecommunication",
         "holdingCategories": [
-          "pms"
+          "direct-equity"
         ],
-        "lastHeld": "2025-02-11",
+        "lastHeld": "2025-01-30",
         "lastHeldBasis": "sale",
         "zeroConfirmedBy": [
-          "tape"
+          "statement"
         ],
-        "zeroAsOf": "2025-07-23",
-        "accounts": 2,
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
         "bookNames": [
-          "APAR INDUSTRIES LTD"
+          "INDUS TOWERS LIMITED"
         ],
         "securityKeys": [
-          "apar-industries"
+          "indus-towers"
         ],
-        "matchedBy": "exchange directory (ISIN)"
+        "matchedBy": "exchange directory (name)"
       },
       {
         "id": "isin:INE379A01028",
@@ -5246,6 +6721,31 @@
         "matchedBy": "exchange directory (ISIN)"
       },
       {
+        "id": "isin:INE818H01020",
+        "kind": "company",
+        "name": "LT Foods Limited",
+        "ticker": "LTFOODS",
+        "isin": "INE818H01020",
+        "sector": "Fast Moving Consumer Goods",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-01-30",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "LT FOODS LIMITED"
+        ],
+        "securityKeys": [
+          "lt-foods"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
         "id": "isin:INE399G01023",
         "kind": "company",
         "name": "Ramkrishna Forgings Limited",
@@ -5269,6 +6769,31 @@
           "ramkrishna-forgings"
         ],
         "matchedBy": "exchange directory (ISIN)"
+      },
+      {
+        "id": "isin:INE0JO301016",
+        "kind": "company",
+        "name": "Yatharth Hospital & Trauma Care Services Limited",
+        "ticker": "YATHARTH",
+        "isin": "INE0JO301016",
+        "sector": "Unclassified",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2025-01-16",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "YATHARTH HOSPITAL & TRAUMA CARE SERVICES"
+        ],
+        "securityKeys": [
+          "yatharth-hospital-and-trauma-care-services"
+        ],
+        "matchedBy": "exchange directory (name)"
       },
       {
         "id": "isin:INE117A01022",
@@ -5296,34 +6821,54 @@
         "matchedBy": "exchange directory (ISIN)"
       },
       {
-        "id": "isin:INE121A01024",
+        "id": "isin:INE0KL801015",
         "kind": "company",
-        "name": "Cholamandalam Investment and Finance Company Limited",
-        "ticker": "CHOLAFIN",
-        "isin": "INE121A01024",
-        "sector": "Financial Services",
+        "name": "DCX Systems Limited",
+        "ticker": "DCXINDIA",
+        "isin": "INE0KL801015",
+        "sector": "Unclassified",
         "holdingCategories": [
-          "pms"
+          "direct-equity"
         ],
-        "lastHeld": "2024-12-18",
+        "lastHeld": "2024-12-24",
         "lastHeldBasis": "sale",
         "zeroConfirmedBy": [
-          "statement",
-          "tape"
+          "statement"
         ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 4,
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
         "bookNames": [
-          "CHOLAMANDALAM INVESTMENT",
-          "CHOLAMANDALAM INVESTMENT AND",
-          "CHOLAMANDALAM INVESTMENT AND FINANCE COMPANY"
+          "DCX SYSTEMS LIMITED"
         ],
         "securityKeys": [
-          "cholamandalam-investment",
-          "cholamandalam-investment-and",
-          "cholamandalam-investment-and-finance"
+          "dcx-systems"
         ],
         "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE245A01021",
+        "kind": "company",
+        "name": "Tata Power Company Limited",
+        "ticker": "TATAPOWER",
+        "isin": "INE245A01021",
+        "sector": "Power",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2024-12-24",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "TATA POWER CO LTD"
+        ],
+        "securityKeys": [
+          "tata-power"
+        ],
+        "matchedBy": "company index (moneycontrol)"
       },
       {
         "id": "isin:INE216A01030",
@@ -5351,6 +6896,31 @@
         "securityKeys": [
           "britannia-industries",
           "britannia-industries-ltd-unsec-red"
+        ],
+        "matchedBy": "exchange directory (name)"
+      },
+      {
+        "id": "isin:INE405E01023",
+        "kind": "company",
+        "name": "UNO Minda Limited",
+        "ticker": "UNOMINDA",
+        "isin": "INE405E01023",
+        "sector": "Automobile and Auto Components",
+        "holdingCategories": [
+          "direct-equity"
+        ],
+        "lastHeld": "2024-11-07",
+        "lastHeldBasis": "sale",
+        "zeroConfirmedBy": [
+          "statement"
+        ],
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
+        "bookNames": [
+          "UNO MINDA LIMITED"
+        ],
+        "securityKeys": [
+          "uno-minda"
         ],
         "matchedBy": "exchange directory (name)"
       },
@@ -5401,31 +6971,6 @@
         ],
         "securityKeys": [
           "jbm-auto"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE750C01026",
-        "kind": "company",
-        "name": "Marksans Pharma Limited",
-        "ticker": "MARKSANS",
-        "isin": "INE750C01026",
-        "sector": "Unclassified",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-09-23",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-11-04",
-        "accounts": 1,
-        "bookNames": [
-          "Marksans Pharma Ltd"
-        ],
-        "securityKeys": [
-          "marksans-pharma"
         ],
         "matchedBy": "exchange directory (ISIN)"
       },
@@ -5558,31 +7103,6 @@
         "matchedBy": "exchange directory (ISIN)"
       },
       {
-        "id": "isin:INE021A01026",
-        "kind": "company",
-        "name": "Asian Paints Limited",
-        "ticker": "ASIANPAINT",
-        "isin": "INE021A01026",
-        "sector": "Consumer Durables",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-07-30",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "ASIAN PAINTS LTD"
-        ],
-        "securityKeys": [
-          "asian-paints"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
         "id": "isin:INE006I01046",
         "kind": "company",
         "name": "Astral Limited",
@@ -5633,31 +7153,6 @@
         "matchedBy": "exchange directory (name)"
       },
       {
-        "id": "isin:INE397D01024",
-        "kind": "company",
-        "name": "Bharti Airtel Limited",
-        "ticker": "BHARTIARTL",
-        "isin": "INE397D01024",
-        "sector": "Telecommunication",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-07-30",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "BHARTI AIRTEL LTD"
-        ],
-        "securityKeys": [
-          "bharti-airtel"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
         "id": "isin:INE120A01034",
         "kind": "company",
         "name": "Carborundum Universal Limited",
@@ -5681,31 +7176,6 @@
           "carborundum-universal"
         ],
         "matchedBy": "exchange directory (name)"
-      },
-      {
-        "id": "isin:INE361B01024",
-        "kind": "company",
-        "name": "Divi's Laboratories Limited",
-        "ticker": "DIVISLAB",
-        "isin": "INE361B01024",
-        "sector": "Healthcare",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-07-30",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "DIVIS LABORATORIES LTD"
-        ],
-        "securityKeys": [
-          "divis-laboratories"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
       },
       {
         "id": "isin:INE089A01031",
@@ -5733,31 +7203,6 @@
         "matchedBy": "exchange directory (name)"
       },
       {
-        "id": "isin:INE646L01027",
-        "kind": "company",
-        "name": "InterGlobe Aviation Limited",
-        "ticker": "INDIGO",
-        "isin": "INE646L01027",
-        "sector": "Services",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-07-30",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "INTERGLOBE AVIATION LTD"
-        ],
-        "securityKeys": [
-          "interglobe-aviation"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
         "id": "isin:INE880J01026",
         "kind": "company",
         "name": "JSW Infrastructure Limited",
@@ -5779,81 +7224,6 @@
         ],
         "securityKeys": [
           "jsw-infrastructure"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE619A01035",
-        "kind": "company",
-        "name": "Patanjali Foods Limited",
-        "ticker": "PATANJALI",
-        "isin": "INE619A01035",
-        "sector": "Fast Moving Consumer Goods",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-07-30",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "Patanjali Foods Limited"
-        ],
-        "securityKeys": [
-          "patanjali-foods"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE603J01030",
-        "kind": "company",
-        "name": "PI Industries Limited",
-        "ticker": "PIIND",
-        "isin": "INE603J01030",
-        "sector": "Chemicals",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-07-30",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "P I INDUSTRIES LTD"
-        ],
-        "securityKeys": [
-          "p-i-industries"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE002A01018",
-        "kind": "company",
-        "name": "Reliance Industries Limited",
-        "ticker": "RELIANCE",
-        "isin": "INE002A01018",
-        "sector": "Oil, Gas & Consumable Fuels",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-07-30",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "RELIANCE INDUSTRIES LTD"
-        ],
-        "securityKeys": [
-          "reliance-industries"
         ],
         "matchedBy": "exchange directory (ISIN)"
       },
@@ -5883,54 +7253,29 @@
         "matchedBy": "exchange directory (name)"
       },
       {
-        "id": "isin:INE467B01029",
+        "id": "isin:INE208A01029",
         "kind": "company",
-        "name": "Tata Consultancy Services Limited",
-        "ticker": "TCS",
-        "isin": "INE467B01029",
-        "sector": "Information Technology",
+        "name": "Ashok Leyland Limited",
+        "ticker": "ASHOKLEY",
+        "isin": "INE208A01029",
+        "sector": "Capital Goods",
         "holdingCategories": [
-          "pms"
+          "direct-equity"
         ],
-        "lastHeld": "2024-07-30",
+        "lastHeld": "2024-07-25",
         "lastHeldBasis": "sale",
         "zeroConfirmedBy": [
           "statement"
         ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
+        "zeroAsOf": "2026-11-02",
+        "accounts": 1,
         "bookNames": [
-          "TATA CONSULTANCY SERVICES LTD"
+          "ASHOK LEYLAND LTD"
         ],
         "securityKeys": [
-          "tata-consultancy-services"
+          "ashok-leyland"
         ],
         "matchedBy": "exchange directory (name)"
-      },
-      {
-        "id": "isin:INE280A01028",
-        "kind": "company",
-        "name": "Titan Company Limited",
-        "ticker": "TITAN",
-        "isin": "INE280A01028",
-        "sector": "Consumer Durables",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-07-30",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "TITAN COMPANY LTD"
-        ],
-        "securityKeys": [
-          "titan"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
       },
       {
         "id": "isin:INE112L01020",
@@ -5958,156 +7303,6 @@
         "matchedBy": "exchange directory (name)"
       },
       {
-        "id": "isin:INE192R01011",
-        "kind": "company",
-        "name": "Avenue Supermarts Limited",
-        "ticker": "DMART",
-        "isin": "INE192R01011",
-        "sector": "Consumer Services",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-05-07",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "AVENUE SUPERMARTS LTD"
-        ],
-        "securityKeys": [
-          "avenue-supermarts"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE176B01034",
-        "kind": "company",
-        "name": "Havells India Limited",
-        "ticker": "HAVELLS",
-        "isin": "INE176B01034",
-        "sector": "Consumer Durables",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-04-22",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "HAVELLS INDIA LTD"
-        ],
-        "securityKeys": [
-          "havells-india"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE761H01022",
-        "kind": "company",
-        "name": "Page Industries Limited",
-        "ticker": "PAGEIND",
-        "isin": "INE761H01022",
-        "sector": "Textiles",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2024-03-28",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "PAGE INDUSTRIES LTD"
-        ],
-        "securityKeys": [
-          "page-industries"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE0LRU01027",
-        "kind": "company",
-        "name": "Aarti Pharmalabs Limited",
-        "ticker": "AARTIPHARM",
-        "isin": "INE0LRU01027",
-        "sector": "Unclassified",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2023-09-22",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "AARTI PHARMALABS LIMITED"
-        ],
-        "securityKeys": [
-          "aarti-pharmalabs"
-        ],
-        "matchedBy": "exchange directory (name)"
-      },
-      {
-        "id": "isin:INE769A01020",
-        "kind": "company",
-        "name": "Aarti Industries Limited",
-        "ticker": "AARTIIND",
-        "isin": "INE769A01020",
-        "sector": "Chemicals",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2023-09-08",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "AARTI INDUSTRIES LTD"
-        ],
-        "securityKeys": [
-          "aarti-industries"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE758E01017",
-        "kind": "company",
-        "name": "Jio Financial Services Limited",
-        "ticker": "JIOFIN",
-        "isin": "INE758E01017",
-        "sector": "Financial Services",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2023-08-29",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "Jio Financial Services Limited"
-        ],
-        "securityKeys": [
-          "jio-financial-services"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
         "id": "isin:INE935N01020",
         "kind": "company",
         "name": "Dixon Technologies (India) Limited",
@@ -6133,31 +7328,6 @@
         "matchedBy": "exchange directory (name)"
       },
       {
-        "id": "isin:INE070A01015",
-        "kind": "company",
-        "name": "SHREE CEMENT LIMITED",
-        "ticker": "SHREECEM",
-        "isin": "INE070A01015",
-        "sector": "Construction Materials",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2022-10-04",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "SHREE CEMENTS LTD"
-        ],
-        "securityKeys": [
-          "shree-cements"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
         "id": "isin:INE016A01026",
         "kind": "company",
         "name": "Dabur India Limited",
@@ -6179,31 +7349,6 @@
         ],
         "securityKeys": [
           "dabur-india"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
-      {
-        "id": "isin:INE318A01026",
-        "kind": "company",
-        "name": "Pidilite Industries Limited",
-        "ticker": "PIDILITIND",
-        "isin": "INE318A01026",
-        "sector": "Chemicals",
-        "holdingCategories": [
-          "pms"
-        ],
-        "lastHeld": "2021-12-13",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-09-08",
-        "accounts": 2,
-        "bookNames": [
-          "PIDILITE INDUSTRIES LTD"
-        ],
-        "securityKeys": [
-          "pidilite-industries"
         ],
         "matchedBy": "exchange directory (ISIN)"
       },
