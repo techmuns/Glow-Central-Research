@@ -6,6 +6,37 @@ This file is the map between them, plus the things that are only obvious once yo
 
 ---
 
+## Recent changes (24 November 2026)
+
+- **Framework AI answers run on AWS Bedrock (Claude), not OpenAI.** The A7b answer pass was failing
+  on every company with `model-upstream` — this deployment has no working OpenAI key. It now uses the
+  SAME Bedrock credential as Ask Research / the newsletter (`CLAUDE_KEY`, an `ABSK…` key), via a
+  forced tool call for structured output. Files: `scripts/lib/framework-llm.mjs`,
+  `scripts/answer-framework.mjs`, `.github/workflows/framework-answers-refresh.yml`. **A GitHub
+  Actions secret `CLAUDE_KEY` is required**; without it the workflow skips cleanly. The universe is
+  filled in `per_run=45` batches to finish inside the 20-min job timeout (a timeout loses the batch).
+- **Framework "Screener best stocks" view.** The Framework tab has a *Client list | Screener best
+  stocks* toggle; the second is the funnel's survivors (`public/js/data/funnel.js`
+  `screenerBestStocks`, ~241 companies at the ₹1,000–25,000 Cr band), scored on the same five-question
+  rubric. The AI answer runner answers both lists.
+- **Debt-to-equity backfill.** `scripts/lib/screener-fundamentals.mjs` derives D/E from Screener's
+  public balance sheet (Borrowings ÷ net worth) where the page prints no ratio, so the funnel's
+  quantitative stage works (survivors ~241, not ~10). `debtToEquitySource` says `screener` or `derived`.
+- **Broker channels — the two extra reviewed Telegram channels.** `equityresearchreportsbymwiz` and
+  `equity_reports` are now collected by a new `.github/workflows/broker-channels-refresh.yml` (reads
+  one channel at a time, SHARES the `telegram-account-collection` concurrency group so the session is
+  never used concurrently), each into `public/data/broker-channels/<channel>.json`, which
+  `scripts/build-broker-reports.mjs` already merges with the primary `researchreportss`. Needs
+  `TELEGRAM_CREDENTIALS`.
+- **Broker calls ride the newsletter brief.** A MATERIAL broker call on a holding (initiation,
+  bearish/downgrade, a stated target/rating revision, or 2+ brokers) now appears in that company's
+  block of the morning/evening brief as a `kind: 'broker'` item (tagged *Broker*), in the broker's own
+  words, deduped by the sent-item ledger (sent once). `readBrokerCalls` in `worker/newsletter-brief.mjs`;
+  broker helpers in `public/js/data/broker-reports-shared.js`; renderer labels in
+  `worker/newsletter-investor-email.mjs`. Test: the broker case in `scripts/verify-newsletter.mjs`.
+
+---
+
 ## 1. What this is
 
 A static research and portfolio dashboard for Indian equities. Vanilla ES modules, no deployment
