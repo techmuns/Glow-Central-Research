@@ -4,9 +4,12 @@
 //
 // Why Screener: it is the authoritative, multi-year source for Indian company fundamentals, and the
 // standard financials and ratios are on the public page. We REPRODUCE its figures (the same rule the
-// dashboard already follows for StockScans, Finology and Trendlyne) — never recompute them — and the
-// one derived thing we add, a fair-value band, is computed separately in js/data/fair-value.js and is
-// labelled ours.
+// dashboard already follows for StockScans, Finology and Trendlyne) — never recompute what Screener
+// already prints. The DERIVED figures we add are computed separately and labelled ours: the fair-value
+// band (js/data/fair-value.js), and — only when the public page does NOT print it — debt-to-equity,
+// computed from the balance sheet Screener does print (Borrowings ÷ net worth). Screener shows
+// debt-to-equity only in a logged-in custom ratios box, so on the anonymous page it is almost always
+// absent; the balance-sheet figures (Equity Capital, Reserves, Borrowings) are always there.
 //
 // No npm dependency (CLAUDE.md hard rule 2): a tag scanner over the HTML, like filings-shared.js and
 // xlsx-read.mjs. It must tolerate a missing section rather than throw — a field Screener does not show
@@ -130,7 +133,32 @@ export function parseScreenerFundamentals(html, { symbol, basis = 'consolidated'
   ratios.high = hl[0] ?? null;
   ratios.low = hl[1] ?? null;
 
+  // The BALANCE SHEET. Screener prints Equity Capital, Reserves and Borrowings on the PUBLIC page, but
+  // its "Debt to equity" ratio only shows in a logged-in custom ratios box (so `r['debt to equity']` is
+  // almost always null on an anonymous fetch). We therefore COMPUTE it from the balance sheet — the
+  // standard definition, debt-to-equity = Borrowings ÷ net worth (Equity Capital + Reserves) — and use
+  // it only when Screener did not print its own. `debtToEquitySource` says which: 'screener' (reproduced)
+  // or 'derived' (ours). The balance sheet uses the same row shape as the P&L, so plRow reads it.
+  const bs = (html.match(/<section[^>]*id="balance-sheet"[\s\S]*?<\/section>/i) || [''])[0];
+  const balanceSheet = {
+    years: plYears(bs),
+    equityCapital: plRow(bs, 'Equity Capital'),
+    reserves: plRow(bs, 'Reserves'),
+    borrowings: plRow(bs, 'Borrowings'),
+    totalLiabilities: plRow(bs, 'Total Liabilities'),
+  };
+  const lastNum = (arr) => { for (let i = (arr || []).length - 1; i >= 0; i--) { const v = arr[i]; if (typeof v === 'number' && Number.isFinite(v)) return v; } return null; };
+  const eqC = lastNum(balanceSheet.equityCapital);
+  const rsv = lastNum(balanceSheet.reserves);
+  const bor = lastNum(balanceSheet.borrowings);
+  const netWorth = (eqC != null && rsv != null) ? eqC + rsv : null;
+  const deDerived = (bor != null && netWorth != null && netWorth > 0) ? Math.round((bor / netWorth) * 100) / 100 : null;
+  if (ratios.debtToEquity != null) ratios.debtToEquitySource = 'screener';          // reproduced from the ribbon
+  else if (deDerived != null) { ratios.debtToEquity = deDerived; ratios.debtToEquitySource = 'derived'; } // computed by us
+  else ratios.debtToEquitySource = null;
+
   return {
+    balanceSheet,
     symbol: String(symbol || '').toUpperCase(),
     name,
     basis,
