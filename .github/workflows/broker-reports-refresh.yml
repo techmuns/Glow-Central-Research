@@ -10,7 +10,7 @@ name: Broker reports refresh
 # and leaves the committed file as it was.
 on:
   workflow_run:
-    workflows: ['Telegram collection']
+    workflows: ['Telegram collection', 'Broker channels refresh']
     types: [completed]
   schedule:
     - cron: '41 * * * *'
