@@ -1,0 +1,112 @@
+name: Broker channels refresh
+
+# A9 (GLOW-OWNED): the EXTRA reviewed broker-research Telegram channels, beyond the primary
+# researchreportss (which the main "Telegram collection" workflow already reads). Each allow-listed
+# channel is read ONE at a time with the same user session, into its own committed capture under
+# public/data/broker-channels/<channel>.json, which scripts/build-broker-reports.mjs merges with the
+# primary channel (a report cross-posted to two channels is deduped). It SHARES the
+# 'telegram-account-collection' concurrency group with the main collection, so the one Telegram
+# session is never connected twice at once. It needs the TELEGRAM_CREDENTIALS secret; without it the
+# run skips cleanly (these channels — one is a group — cannot be read by the public-page fallback).
+on:
+  schedule:
+    - cron: '14,44 * * * *'   # every 30 min, offset from the main telegram cron
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: 'Older messages to collect this run (0 disables history)'
+        required: false
+        default: '180'
+      resume_api:
+        description: 'Resume API collection once after reviewing an account pause (operator only)'
+        type: boolean
+        default: false
+
+run-name: Broker channels refresh (${{ github.event_name == 'schedule' && 'github-cron' || 'manual' }})
+
+concurrency:
+  group: telegram-account-collection   # shared with "Telegram collection" — never run the one session twice at once
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Detect official API connection
+        id: connection
+        env:
+          TELEGRAM_CREDENTIALS: ${{ secrets.TELEGRAM_CREDENTIALS }}
+        run: |
+          if [ -n "$TELEGRAM_CREDENTIALS" ]; then
+            echo 'api=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No TELEGRAM_CREDENTIALS set — the extra broker channels need the official API and cannot be read publicly. Skipping (no failure)."
+          fi
+
+      - uses: actions/setup-python@v6
+        if: steps.connection.outputs.api == 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Install the official API client
+        if: steps.connection.outputs.api == 'true'
+        run: pip install --disable-pip-version-check telethon==1.44.0 pypdf==6.17.0
+
+      - name: Seed the broker-channel captures if missing
+        if: steps.connection.outputs.api == 'true'
+        run: |
+          mkdir -p public/data/broker-channels
+          for ch in equityresearchreportsbymwiz equity_reports; do
+            f="public/data/broker-channels/$ch.json"
+            if [ ! -f "$f" ]; then
+              printf '{"schemaVersion":2,"source":"Telegram API","channel":"%s","channelUrl":"https://t.me/%s","posts":[]}\n' "$ch" "$ch" > "$f"
+            fi
+          done
+
+      - name: Collect each reviewed broker channel
+        if: steps.connection.outputs.api == 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_CREDENTIALS: ${{ secrets.TELEGRAM_CREDENTIALS }}
+          TELEGRAM_API_REVIEWED_RESUME: ${{ inputs.resume_api == true && '1' || '0' }}
+          TELEGRAM_BACKFILL: ${{ inputs.backfill || '180' }}
+        run: |
+          for ch in equityresearchreportsbymwiz equity_reports; do
+            echo "::group::collect $ch"
+            TELEGRAM_CHANNEL="$ch" TELEGRAM_OUT="public/data/broker-channels/$ch.json" python scripts/collect-telegram.py \
+              || echo "::warning::$ch collection did not complete this run; its prior capture is retained."
+            echo "::endgroup::"
+          done
+
+      - name: Commit the broker-channel captures to main
+        if: steps.connection.outputs.api == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/broker-channels/*.json
+          if git diff --cached --quiet; then
+            echo "No broker-channel changes to commit."
+            exit 0
+          fi
+          git commit -m "Broker channels refresh ($(date -u +%Y-%m-%d\ %H:%M) UTC)"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Push succeeded on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt) — fetching + rebasing onto fresh main..."
+            git fetch origin main
+            git rebase origin/main || { echo "Rebase failed — aborting."; git rebase --abort; exit 1; }
+            sleep $((attempt * 2))
+          done
+          echo "Push failed after 4 attempts."
+          exit 1
