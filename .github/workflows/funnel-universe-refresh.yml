@@ -16,6 +16,11 @@ on:
         required: false
         type: string
         default: 'manual'
+      stale_days:
+        description: 'Re-read entries older than this many days (blank = default 7; 0 or 1 forces a full re-walk, e.g. to backfill a new metric)'
+        required: false
+        type: string
+        default: ''
 
 run-name: Funnel universe refresh (${{ github.event_name == 'schedule' && 'github-cron' || inputs.source || 'manual' }})
 
@@ -44,6 +49,7 @@ jobs:
           SCREENER_USERNAME: ${{ secrets.SCREENER_USERNAME }}
           SCREENER_PASSWORD: ${{ secrets.SCREENER_PASSWORD }}
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/funnel-universe-browser/node_modules/playwright
+          FUNIV_STALE_DAYS: ${{ inputs.stale_days }}
           DEBUG: ''
           PWDEBUG: ''
         run: node scripts/scrape-funnel-universe.mjs
