@@ -1,13 +1,297 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-24T10:59:34.504Z",
+  "generatedAt": "2026-11-24T13:15:13.578Z",
   "answerVersion": 1,
-  "model": "gpt-6-luna",
+  "model": "global.anthropic.claude-sonnet-5",
   "counts": {
-    "companies": 0,
-    "answeredThisRun": 0,
-    "skippedNoEvidence": 18,
-    "failed": 225
+    "companies": 3,
+    "answeredThisRun": 3,
+    "skippedNoEvidence": 0,
+    "failed": 0
   },
-  "companies": {}
+  "companies": {
+    "544467": {
+      "ticker": "544467",
+      "name": "N S D L",
+      "answeredAt": "2026-11-24T13:15:13.578Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "NSDL operates a depository with high operating/net margins (OPM ~28%, NPM ~24%), zero debt, 76.8x interest cover and strong cash conversion (~188%), reflecting an asset-light, critical-infrastructure business model for securities settlement.",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/544467/consolidated/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 2,
+          "rationale": "NSDL is one of only two depositories licensed in India, a duopoly structure that creates high regulatory/qualification barriers and embeds switching costs for depository participants and issuers.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener sector classification - Depositories, Clearing Houses and Other Intermediaries",
+              "url": "https://www.screener.in/company/544467/consolidated/",
+              "date": null
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue has scaled from 466 to 1530 (and PAT from 189 to 380) over the recent multi-year series, consistent with structural growth in capital market participation, demat penetration and financialisation of savings in India over the next 5-10 years.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener revenue/PAT series",
+              "url": "https://www.screener.in/company/544467/consolidated/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Continued strong 3-year sales (14.4%) and profit (16.3%) CAGR plus recent listing suggest ongoing momentum, but no specific disclosed trigger (new product, capacity add, large customer win) is evidenced here beyond trend continuation.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - 3yr growth metrics",
+              "url": "https://www.screener.in/company/544467/consolidated/",
+              "date": null
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Steady PAT growth (189 to 380 across recent periods) and healthy ROE (16.5%)/ROCE (22.1%) show commercial progress, but the evidence lacks specific proof points like new customer wins or utilisation metrics to size forward impact precisely.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - PAT series, ROCE, ROE",
+              "url": "https://www.screener.in/company/544467/consolidated/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Financials show zero promoter pledge and no change in promoter holding, which is a mild positive, but no explicit governance commentary (board independence, auditor opinion, related-party transactions) is provided to support a full pass.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%, promoter holding chg 0pp",
+            "url": "https://www.screener.in/company/544467/consolidated/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials"
+      ],
+      "sourceCount": 1
+    },
+    "3BBLACKBIO": {
+      "ticker": "3BBLACKBIO",
+      "name": "3B Blackbio",
+      "answeredAt": "2026-11-24T13:15:13.578Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "High operating (53.8%) and net (26.8%) margins with ROCE 25.5%/ROE 19.8% and zero debt point to an attractive, capital-light molecular diagnostics business model.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/3BBLACKBIO/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Sustained >50% operating margins and double-digit ROCE suggest some pricing power or niche positioning in diagnostics/reagent kits, but the evidence provided does not detail specific qualification barriers, switching costs, or named customer lock-ins.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/3BBLACKBIO/",
+              "date": null
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Revenue grew from 81 to 168 (roughly doubling) over the shown periods with 31% 3y sales CAGR, indicating a real growth trajectory, but no end-market sizing or multi-year structural narrative is given to confirm a 5-10 yr thesis beyond recent cyclicality (note the dip from 81 to 6",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue series",
+              "url": "https://www.screener.in/company/3BBLACKBIO/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": null,
+          "rationale": "No specific capacity addition, new product launch, customer win, or margin-recovery event is cited in the evidence to identify a concrete catalyst.",
+          "confidence": null,
+          "citations": []
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "PAT has grown from 32 to 59 over recent periods (though flattish in the latest two: 60 to 59), showing some commercial progress but recent deceleration/plateau limits confidence in forward materiality without further proof points.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals PAT series",
+              "url": "https://www.screener.in/company/3BBLACKBIO/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Financials show zero promoter pledge and zero debt, which are mildly reassuring, but no explicit governance commentary (board composition, related-party transactions, auditor remarks) is provided to make a positive governance call.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - pledge 0%, D/E 0",
+            "url": "https://www.screener.in/company/3BBLACKBIO/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials"
+      ],
+      "sourceCount": 1
+    },
+    "ABDL": {
+      "ticker": "ABDL",
+      "name": "Allied Blenders",
+      "answeredAt": "2026-11-24T13:15:13.578Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "IMFL business shows improving but still thin net margins (NPM ~4.6%) with moderate ROCE/ROE (18.4%/14.3%), reflecting an average-economics branded consumer business rather than a clearly superior one.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/ABDL/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "ABDL has recognizable brands (e.g., Officer's Choice, ICONiQ White) with some pricing/brand pull evidenced by ICONiQ White's 33.8% volume growth, but liquor is largely a state-regulated, competitive category without strong structural switching costs.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-07-24",
+              "url": null,
+              "date": "2026-07-24"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Mid-teens revenue growth guidance and premiumization (deluxe vodka launch planned H2 FY27) point to a moderate structural growth opportunity in IMFL premium segment rather than an outsized multi-year share-gain story yet.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "broker",
+              "label": "Systematix report",
+              "url": "https://t.me/researchreportss/106438",
+              "date": "2026-10-29"
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-07-24",
+              "url": null,
+              "date": "2026-07-24"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "New premium product launch (deluxe vodka in H2 FY27) plus backward integration to support margin expansion are specific, evidence-based catalysts that could lift margins and revenue mix.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-07-24",
+              "url": null,
+              "date": "2026-07-24"
+            },
+            {
+              "kind": "broker",
+              "label": "Systematix report",
+              "url": "https://t.me/researchreportss/106438",
+              "date": "2026-10-29"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Strong 3-year sales/profit growth and PAT inflection (from near-zero to ~₹195-220cr) show real commercial progress, though a one-off ₹24cr supply-chain hit shows earnings are still somewhat volatile/moderate in impact.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/ABDL/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-07-24",
+              "url": null,
+              "date": "2026-07-24"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No explicit governance red flag or positive governance evidence cited beyond 0% promoter pledge, which is a neutral balance-sheet data point rather than a direct governance assessment.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/ABDL/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall",
+        "broker"
+      ],
+      "sourceCount": 3
+    }
+  }
 }
