@@ -1,40 +1,58 @@
-// framework-llm.mjs — thin OpenAI structured-outputs client for the Framework AI-answer pass (A7b). Runner-only.
+// framework-llm.mjs — Framework AI-answer transport for the A7b pass. Runner-only.
 //
-// Mirrors Glow's newsletter call (worker/newsletter-openai.mjs) and daksham's llm.mjs: one pinned model,
-// reasoning 'none' (deterministic "organize, don't opine"), and a STRICT json_schema so the reply always
-// matches the contract (framework-answer-shared.js → buildResponseSchema). The key is read from the
-// environment and never logged. `fetcher` is injectable so the request shape is testable offline with no key
-// and no network. The runner workflow maps the existing Actions secret NEWSLETTER_OPENAI_KEY → OPENAI_API_KEY,
-// so NO new secret is needed. Cost is bounded by the caller (companies per run), per the founder's "run it
-// periodically" rule — this client makes one call.
+// Uses AWS Bedrock (the Claude Messages API) — the SAME provider, credential and config resolver this
+// dashboard already runs Ask Research, the alert notes and the newsletter on (worker/research-claude.mjs),
+// so the two can never drift about how the key is read, which region/model is valid, or where the request
+// goes. One pinned model, thinking DISABLED (deterministic "organize the evidence, don't opine"), and a
+// FORCED tool call so the reply is structured JSON matching framework-answer-shared.js → buildResponseSchema
+// (Claude's tool input_schema accepts that schema as-is — no OpenAI-strict rewrite needed). The ABSK Bedrock
+// key is read from the environment (CLAUDE_KEY, as on the Worker; AWS_BEARER_TOKEN_BEDROCK / CLAUDE_API_KEY
+// aliases) and never logged. `fetcher` is injectable so the request shape is testable offline with no key and
+// no network. Cost is bounded by the caller (companies per run), per the founder's "run it periodically"
+// rule — this client makes exactly one call. Set FRAMEWORK_BEDROCK_MODEL to switch to a cheaper Claude
+// (e.g. global.anthropic.claude-haiku-5) without a code change.
 
-const OPENAI_URL = 'https://api.openai.com/v1/responses';
-export const FRAMEWORK_MODEL = process.env.FRAMEWORK_OPENAI_MODEL || 'gpt-6-luna';
+import { claudeCredential, bedrockConfig } from '../../worker/research-claude.mjs';
+
+export const FRAMEWORK_MODEL =
+  process.env.FRAMEWORK_BEDROCK_MODEL || process.env.BEDROCK_MODEL_ID || 'global.anthropic.claude-sonnet-5';
 const fail = (reason) => Object.assign(new Error(reason), { reason });
 
 /**
- * One structured-outputs call. Returns { data, model, usage } where `data` matches `schema`, or throws a
- * tagged Error ({reason}): no-key | too-large | model-unreachable | rate-limited | refused | model-upstream |
- * incomplete-response | model-refusal | unreadable. The prompt carries the rules; this only transports.
+ * One structured-outputs call through Bedrock. Returns { data, model, usage } where `data` matches
+ * `schema`, or throws a tagged Error ({reason}): no-key | bad-config | too-large | model-unreachable |
+ * rate-limited | refused | model-upstream | incomplete-response | model-refusal | unreadable. The prompt
+ * carries the rules; this only transports and shapes the reply.
  */
 export async function answerModelCall({
-  apiKey = process.env.OPENAI_API_KEY, fetcher = fetch, model = FRAMEWORK_MODEL,
-  system, user, schema, schemaName = 'framework_answer', maxOutput = 2000, timeoutMs = 60000,
+  apiKey, fetcher = fetch, model = FRAMEWORK_MODEL, env = process.env,
+  system, user, schema, schemaName = 'record_framework_answer', maxOutput = 3000, timeoutMs = 60000,
 } = {}) {
-  if (!apiKey || !String(apiKey).trim()) throw fail('no-key');
+  const key = String(apiKey || claudeCredential(env) || '').trim();
+  if (!key) throw fail('no-key');
+  // Reuse the Worker's validated region/model/URL resolver; the chosen model only overrides BEDROCK_MODEL_ID.
+  const config = bedrockConfig({ ...env, BEDROCK_MODEL_ID: model });
+  if (!config) throw fail('bad-config');
   const body = {
-    model, store: false, service_tier: 'default', reasoning: { effort: 'none' }, max_output_tokens: maxOutput,
-    instructions: system, input: typeof user === 'string' ? user : JSON.stringify(user),
-    text: { format: { type: 'json_schema', name: schemaName, strict: true, schema } },
+    model: config.model,
+    max_tokens: maxOutput,
+    // A pinned classification pass: no hidden thinking phase, no thinking-token budget.
+    thinking: { type: 'disabled' },
+    system,
+    // Force the one tool so the reply is always the contract shape rather than prose we then parse.
+    tools: [{ name: schemaName, description: 'Record the framework answers in exactly this structure. Call once.', input_schema: schema }],
+    tool_choice: { type: 'tool', name: schemaName },
+    messages: [{ role: 'user', content: typeof user === 'string' ? user : JSON.stringify(user) }],
   };
   if (new TextEncoder().encode(JSON.stringify(body)).length + 4096 > 200000) throw fail('too-large');
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
   let res;
   try {
-    res = await fetcher(OPENAI_URL, {
+    res = await fetcher(config.url, {
       method: 'POST', redirect: 'manual', signal: ctl.signal,
-      headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json', accept: 'application/json' },
+      // Bedrock's Anthropic passthrough: the ABSK key is the x-api-key, the version is a header.
+      headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify(body),
     });
   } catch {
@@ -46,14 +64,11 @@ export async function answerModelCall({
     try { await res.body?.cancel?.(); } catch {}
     throw fail(res.status === 429 ? 'rate-limited' : [401, 403].includes(res.status) ? 'refused' : 'model-upstream');
   }
-  const reply = await res.json();
-  if (reply.status && reply.status !== 'completed') throw fail('incomplete-response');
-  const parts = (reply.output || []).flatMap((o) => o.content || []);
-  if (parts.some((p) => p.type === 'refusal')) throw fail('model-refusal');
-  const text = parts.filter((p) => p.type === 'output_text').map((p) => p.text).join('');
-  try {
-    return { data: JSON.parse(text), model: reply.model || model, usage: reply.usage || null };
-  } catch {
-    throw fail('unreadable');
-  }
+  let reply;
+  try { reply = await res.json(); } catch { throw fail('unreadable'); }
+  // A forced tool stops at 'tool_use'; 'end_turn' is tolerated. 'max_tokens' or any other stop is incomplete.
+  if (reply.stop_reason && !['tool_use', 'end_turn'].includes(reply.stop_reason)) throw fail('incomplete-response');
+  const tool = (reply.content || []).find((b) => b && b.type === 'tool_use' && b.name === schemaName);
+  if (!tool || !tool.input || typeof tool.input !== 'object') throw fail('model-refusal');
+  return { data: tool.input, model: reply.model || config.model, usage: reply.usage || null };
 }
