@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SYSTEM_PROMPT, buildUserPrompt, buildResponseSchema, validateAnswers, FA_ANSWER_VERSION, FA_COMPANY_LIMIT } from '../public/js/data/framework-answer-shared.js';
 import { assembleEvidence } from './lib/framework-evidence.mjs';
 import { answerModelCall, FRAMEWORK_MODEL } from './lib/framework-llm.mjs';
+import { screenerBestStocks } from '../public/js/data/funnel.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const data = (f) => resolve(here, '../public/data', f);
@@ -82,6 +83,13 @@ async function main() {
   const fund = readJson(data('funnel-fundamentals.json'), []);
   const fundArr = Array.isArray(fund) ? fund : fund.companies || fund.rows || [];
   const fundByTicker = new Map(fundArr.filter((f) => f.ticker).map((f) => [String(f.ticker).toUpperCase(), f]));
+  // Answer the client's uploaded list AND the SCREENER'S best stocks (the funnel survivors) on the same
+  // rubric, so the Framework tab's Screener view gets real document-read answers too. Keyed by ticker,
+  // as the resolved client companies are, so framework-answers.json has one entry per company either way.
+  const survivors = screenerBestStocks(fundArr).filter((s) => s.ticker)
+    .map((s) => ({ key: String(s.ticker).toUpperCase(), name: s.name || s.ticker, ticker: String(s.ticker).toUpperCase(), sector: s.sector || s.broadSector || null }));
+  const clientKeys = new Set((fw.companies || []).map((c) => c.key));
+  const companies = [...(fw.companies || []), ...survivors.filter((s) => !clientKeys.has(s.key))];
   const ann = readJson(data('screener-announcements.json'), { rows: [] });
   const announcements = ann.rows || ann.announcements || (Array.isArray(ann) ? ann : []);
   const scans = readJson(data('concall-scans.json'), { rows: [] });
@@ -95,7 +103,7 @@ async function main() {
     process.exit(1);
   }
   const { store, summary } = await runFrameworkAnswers({
-    criteria: fw.criteria, gate: fw.gate, companies: fw.companies || [], fundByTicker, announcements, concalls, brokers, prior,
+    criteria: fw.criteria, gate: fw.gate, companies, fundByTicker, announcements, concalls, brokers, prior,
     now: Date.now(), limit, apiKey: process.env.OPENAI_API_KEY,
   });
   writeFileSync(data('framework-answers.json'), JSON.stringify(store, null, 2) + '\n');

@@ -153,6 +153,14 @@ export function runFunnel(companies, config, ctx = {}) {
   return { steps, survivors: current, byStage };
 }
 
+/** The screener's "best stocks": the funnel's survivors under a config (default = the standard screen).
+ *  Shared by the Framework's Screener-best-stocks view and the answer runner, so both agree on which
+ *  companies the screener surfaces. The qualitative (Framework) stage is OFF in the default config, so
+ *  this never depends on framework scores — no chicken-and-egg with the Framework reading it back. */
+export function screenerBestStocks(companies, config = defaultConfig()) {
+  return runFunnel(companies, config, {}).survivors;
+}
+
 /** How many survivors of a stage are missing data for the enabled criteria of the NEXT stage. */
 export function missingDataCount(companies, filters) {
   const active = (filters || []).filter((f) => f && f.enabled && METRIC_BY_KEY.has(f.metric));

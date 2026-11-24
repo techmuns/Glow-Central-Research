@@ -21,6 +21,8 @@ export const TAB_META = Object.freeze({
     id: 'framework',
     title: 'Framework',
     subtitle: 'Score every company on the desk’s framework — five criteria at 0–2 plus a Governance gate. Typed by the desk, shared.',
+    // Two lists, one scorecard: the client's uploaded list and the Screener's best stocks. The toggle is
+    // the tab's own (in the section-head controls row), so no shell sub-view routing is involved.
     subviews: [],
     scopeIndependent: true,
     allowEmptyScope: true,

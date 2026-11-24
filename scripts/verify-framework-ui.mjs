@@ -176,6 +176,21 @@ try {
   await a.page.keyboard.press('Escape');
   await a.page.waitForTimeout(300);
 
+  // 5c) the Screener best-stocks view (A8): the title-row switch lists the funnel survivors on the same
+  //     rubric, and switching back returns to the client list — no page errors either way.
+  await a.page.keyboard.press('Escape');
+  await a.page.waitForTimeout(200);
+  await a.page.locator('[data-fw-view="screener"]').click();
+  await a.page.waitForTimeout(500);
+  assert.equal(await a.page.locator('[data-fw-view="screener"]').getAttribute('aria-pressed'), 'true', 'the Screener best-stocks view is active');
+  assert.ok(/best stocks/i.test(await a.page.locator('#content-host').innerText()), 'the Screener view explains it is the screener best stocks');
+  const screenerRows = await a.page.locator(ROW).count();
+  assert.ok(screenerRows >= 1, `the Screener view lists the funnel survivors (${screenerRows} rows)`);
+  await a.page.locator('[data-fw-view="client"]').click();
+  await a.page.waitForTimeout(400);
+  assert.equal(await a.page.locator('[data-fw-view="client"]').getAttribute('aria-pressed'), 'true', 'switching back returns to the client list');
+  pass('the Framework switches between the client list and the Screener best stocks');
+
   // 6) a SECOND device sees the first device's scores
   const b = await openTab('dark');
   await scoreOne(b.page, 'Tips Music');
