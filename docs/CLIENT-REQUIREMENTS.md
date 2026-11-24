@@ -44,10 +44,13 @@ screening funnel.** Everything in PART A below is this session's work.
 3-yr profit) plus a governance red-flag; the desk's typed score always overrides, nothing is invented
 (a missing metric is null, never 0), and the two qualitative criteria are marked *proxies* to confirm.
 209 of 243 companies auto-score today; the rest fill as the authenticated walk lands their 3-yr metrics.
-**This is a QUANT FLOOR, not the real answer.** The five criteria are QUESTIONS whose honest answers come
-from the DOCUMENTS (concalls, announcements, broker reports, filings), not one ratio — answering them with
-AI is **A7b** below (user-approved 24 Nov). The Screener login is now set (funnel-universe-refresh ran
-successfully 22 Nov), so the quant universe is filling; **Telegram is the only credential still pending.**
+**This is a QUANT FLOOR, not the real answer** — and the real answer is now **BUILT (A7b, 24 Nov).** The five
+criteria are QUESTIONS whose honest answers come from the DOCUMENTS; the AI "framework analyst" pass now reads
+financials + concalls + broker research + announcements and answers each with a 0/1/2 + a one-line reason +
+cited sources (**typed > AI > proxy**), shown on the Framework tab. Backend merged (#1579); UI + evidence in
+PR #1580. The Screener login is set (funnel-universe-refresh ran 22 Nov), so the quant universe is filling.
+**No new secret is needed for A7b** (it reuses `NEWSLETTER_OPENAI_KEY`); **Telegram only EXPANDS broker
+coverage** to the additional reviewed channels — it is not a blocker.
 
 **Awaiting the user's input:** `SCREENER_USERNAME`/`SCREENER_PASSWORD` secrets (chosen 21 Nov — the
 "configure once, forever automated" path for the Screener universe); A9 broker ingestion (Telegram/email
@@ -175,7 +178,7 @@ The founder's explicit UI spec `[f 3:08–5:36]`, Groww-style (ref URL the user 
 The qualitative step as a standalone editable, shared tab (5 criteria 0–2 + Governance gate, 338 companies).
 Next: make it the step-4 surface inside the funnel.
 
-### A7b. ANSWER the framework's five questions from the documents (the AI qualitative pass) — ⬜ TODO (user-approved 24 Nov)
+### A7b. ANSWER the framework's five questions from the documents (the AI qualitative pass) — 🟢 BUILT (backend merged #1579; UI + concall + broker evidence in PR #1580)
 The client's Framework (`scripts/fixtures/framework.xlsx` → `public/data/framework.json`) is **five QUESTIONS**
 scored 0/1/2 + a Governance Pass/Fail gate (max 10). The questions, verbatim from the workbook:
 1. **Business quality** — *"Is the business economically attractive, understandable and resilient?"*
@@ -236,6 +239,34 @@ LLM/budget path.
   Those sections are exactly the evidence for our 5 questions. Borrow its classify pattern, reuse our own
   Claude/OpenAI (no new key), feed it our concall summaries + announcements + financials (+ broker once
   Telegram lands). Honesty rule it already follows (and we keep): "the AI ORGANIZES, it does not opine."
+
+**BUILT (24 Nov) — what shipped and where:**
+- **Backend (#1579, merged to main):** `public/js/data/framework-answer-shared.js` is the contract — the
+  strict response schema, the `SYSTEM_PROMPT` ("judge the rubric, null not 0, cite, paraphrase never copy a
+  paid summary, governance never auto-passes"), `validateAnswers()` (refuses an uncited / out-of-range /
+  0-for-unknown reply), and `effectiveAnswer()` — the ONE definition of **typed > AI > proxy**.
+  `scripts/lib/framework-evidence.mjs` assembles a company's evidence; `scripts/lib/framework-llm.mjs` is the
+  OpenAI structured-outputs client (reasoning off, tagged failures); `scripts/answer-framework.mjs` is the
+  bounded, resumable runner that writes `public/data/framework-answers.json`;
+  `.github/workflows/framework-answers-refresh.yml` runs it Mon/Wed/Fri and RE-SCORES a company on new
+  evidence. 34 contract/evidence/LLM/runner tests.
+- **UI + evidence (PR #1580):** the Framework tab now shows each question's answer as **typed > AI > proxy**
+  (an AI read carries a one-line reason + linked sources + confidence in the drill, per question and the
+  gate; the desk overrides anything). The runner now reads THREE committed document feeds as evidence —
+  **financials** (`funnel-fundamentals.json`), **concalls** (`concall-scans.json` — the points the call
+  discussed, no provider score/brand), **broker research** (`broker-reports.json` — each broker's cited
+  one-liner + stance + stated upside, attributed and linked), plus corporate **announcements**. Measured on
+  the shipped data: 209 financials + 170 concalls + 58 brokers across **225 of 243** tickered framework
+  companies.
+- **SECRETS: still NONE new.** The AI pass reuses `NEWSLETTER_OPENAI_KEY` (mapped to `OPENAI_API_KEY` in the
+  workflow). The committed output is OUR derived answers only (0/1/2 + reason + citation) — never the paid
+  concall text, never a third-party score. **The Telegram credential is NOT a blocker for A7b:** the base
+  broker feed (`researchreportss`) already drives the broker evidence; Telegram only EXPANDS broker coverage
+  to the additional reviewed channels (A9 multi-channel).
+- **Still open:** raw BSE transcript-PDF reading (deeper than StockScans highlights) and annual-report capture
+  remain a later enhancement; they tie to A8 (the engine may bring a fetch path). Announcement coverage is
+  thin today (5/243) only because `screener-announcements.json` is a small recent capture — it widens with
+  the capture, no code change.
 
 ### A8. Merge the LKP / klpdash engine; build the "Moonshot stock screener" — ⬜ TODO
 `[f 2:27–3:00, 9:24–9:39]` *"whatever data/API isn't built into THIS dashboard, bring it from the LKP one,
