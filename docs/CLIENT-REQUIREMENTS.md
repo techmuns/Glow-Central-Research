@@ -218,6 +218,25 @@ source (StockScans highlights, then BSE transcript PDFs) → differentiation + b
 (3) auto re-score on new announcements. Decisions needed: the con-call transcript source, and confirm the
 LLM/budget path.
 
+**UPDATE (24 Nov — verified against the repo + the daksham repos):**
+- **Secrets: NONE new beyond Telegram.** Screener login (`SCREENER_USERNAME`/`SCREENER_PASSWORD`) ✅ set and
+  used by ~8 workflows; Claude-on-Bedrock (`CLAUDE_KEY`) and OpenAI (`OPENAI_API_KEY`) ✅ both set. The one
+  OPTIONAL add is a Firecrawl key (transcript-PDF fallback) — ask only if direct fetch proves insufficient.
+- **Concall content is LARGELY ALREADY COLLECTED (the earlier "not read at all" was too pessimistic).**
+  `collect-screener-summaries.mjs` gathers Screener concall AI SUMMARIES into a private durable store (paid
+  content, not committed; read today by the newsletter); `collect-screener-concalls.mjs` gathers the concall
+  INDEX; plus StockScans highlights + the metered Deep Dive, and `screener-announcements.json` for filings. So
+  the qualitative INPUTS mostly EXIST — they are simply not WIRED to the framework. **A7b = connect them + the
+  LLM answer-pass, not collect from scratch.**
+- **Reference engine — `ceekay-munshot/dakshamconcall` (studied 24 Nov):** logs into Screener, reads each
+  concall transcript-first (AI-summary / transcript-PDF→Firecrawl fallback), then an OpenAI structured-outputs
+  pass (temp 0, pinned model, strict JSON, a completeness double-check + a redundancy "editor") organizes it
+  VERBATIM into an 11-section tear sheet (financials, order book, segment, product/tech, capacity, geography,
+  supply chain, market/customer, strategy/M&A, risks, guidance) + a deterministic guidance-vs-delivery ledger.
+  Those sections are exactly the evidence for our 5 questions. Borrow its classify pattern, reuse our own
+  Claude/OpenAI (no new key), feed it our concall summaries + announcements + financials (+ broker once
+  Telegram lands). Honesty rule it already follows (and we keep): "the AI ORGANIZES, it does not opine."
+
 ### A8. Merge the LKP / klpdash engine; build the "Moonshot stock screener" — ⬜ TODO
 `[f 2:27–3:00, 9:24–9:39]` *"whatever data/API isn't built into THIS dashboard, bring it from the LKP one,
 put it in, and bulletproof it"*; *"make a clone of the LKP one and merge"*; *"मून शॉट स्टॉक स्क्रीनर बनाना"*.
