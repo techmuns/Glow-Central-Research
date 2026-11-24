@@ -53,13 +53,69 @@ export function announcementEvidence(rows, ticker, { limit = 25 } = {}) {
     }));
 }
 
-/** Assemble the full evidence array for one company from whatever sources the runner passes. Extra kinds
- *  (concall, broker) are validated and passed through, so Phase 2/3 add inputs without touching anything. */
-export function assembleEvidence({ ticker, fundamentals, announcements, extra = [] } = {}) {
+/** Recent earnings-call (concall) highlights for a ticker, from the committed concall feed
+ *  (concall-scans.json `rows`), newest first, bounded. The evidence is WHAT THE CALL DISCUSSED — the
+ *  highlight points — which directly answer the catalyst / differentiation / earnings-materiality
+ *  questions. The provider's own score and sentiment tier are DELIBERATELY NOT passed: the framework
+ *  answer is our own read of what was said, never a relabel of someone else's score, and the directional
+ *  ▲/▼/● markers are stripped for the same reason. The citation names the call by date, not the provider,
+ *  so no third-party brand reaches a customer surface, and only the model's PARAPHRASE is ever stored. */
+export function concallEvidence(rows, ticker, { limit = 3 } = {}) {
+  const up = String(ticker || '').toUpperCase();
+  return (Array.isArray(rows) ? rows : [])
+    .filter((r) => String(r.ticker || '').toUpperCase() === up && Array.isArray(r.tags) && r.tags.length)
+    .sort((a, b) => String(b.date || b.when || '').localeCompare(String(a.date || a.when || '')))
+    .slice(0, limit)
+    .map((r) => {
+      const d = r.date || (r.when ? String(r.when).slice(0, 10) : null);
+      const points = r.tags.map((t) => String(t).replace(/^[▲▼●○•+\-*\s]+/, '').trim()).filter(Boolean);
+      if (!points.length) return null;
+      return {
+        kind: 'concall',
+        label: `Earnings-call highlights${d ? ` — ${d}` : ''}`,
+        url: null, // no provider link: the brand stays off customer surfaces (the dashboard's standing rule)
+        date: d,
+        text: `Points discussed on the earnings call: ${points.join('; ')}.`,
+      };
+    })
+    .filter(Boolean);
+}
+
+/** Recent broker research on a ticker, from the committed broker feed (broker-reports.json `reports`),
+ *  newest first, bounded. The evidence is the broker's OWN cited one-liner and its stated stance/upside —
+ *  attributed to the broker and linked to the post, exactly as the Broker tab reproduces it. An analyst's
+ *  published view bears on the growth-runway / differentiation / catalyst questions; the model judges it,
+ *  it never adopts the broker's target as ours. Only the model's paraphrase is stored. */
+export function brokerEvidence(rows, ticker, { limit = 6 } = {}) {
+  const up = String(ticker || '').toUpperCase();
+  return (Array.isArray(rows) ? rows : [])
+    .filter((r) => String(r.ticker || '').toUpperCase() === up && r.points)
+    .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')))
+    .slice(0, limit)
+    .map((r) => {
+      const d = r.publishedAt ? String(r.publishedAt).slice(0, 10) : null;
+      const stance = r.kind && r.kind !== 'view' ? ` (${r.kind})` : '';
+      const upside = typeof r.upsidePct === 'number' && Number.isFinite(r.upsidePct) ? `, ${r.upsidePct > 0 ? '+' : ''}${Math.round(r.upsidePct)}% stated upside` : '';
+      return {
+        kind: 'broker',
+        label: `${r.broker || 'Broker'}${stance}${d ? ` — ${d}` : ''}`,
+        url: /^https?:\/\//i.test(r.url || '') ? r.url : null, // the feed's own public post link
+        date: d,
+        text: `${r.broker || 'Broker'} research${stance}${upside}: ${String(r.points)}`,
+      };
+    });
+}
+
+/** Assemble the full evidence array for one company from whatever sources the runner passes: financials,
+ *  corporate announcements, concall highlights and broker research — all committed/free Glow feeds. `extra`
+ *  stays open for any future {kind} the contract accepts, without touching callers. */
+export function assembleEvidence({ ticker, fundamentals, announcements, concalls, brokers, extra = [] } = {}) {
   const items = [];
   const fin = financialEvidence(fundamentals);
   if (fin) items.push(fin);
   items.push(...announcementEvidence(announcements, ticker));
+  items.push(...concallEvidence(concalls, ticker));
+  items.push(...brokerEvidence(brokers, ticker));
   for (const e of extra) if (e && EVIDENCE_KINDS.includes(e.kind) && e.text) items.push({ kind: e.kind, label: String(e.label || e.kind), url: e.url || null, date: e.date || null, text: String(e.text) });
   return items;
 }

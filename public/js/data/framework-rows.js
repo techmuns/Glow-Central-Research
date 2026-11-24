@@ -6,46 +6,66 @@
 // unscored criterion is "not yet", not "weak"). The Governance gate is a DISQUALIFIER, not a score:
 // a company failed on governance is flagged and sorts below every company that passes or is unjudged,
 // whatever its criterion total — the same meaning the workbook's Pass/Fail gate carries.
+//
+// THREE LAYERS, ONE PRIORITY (A7b): typed > AI > proxy. The desk's typed score always wins; an
+// AI answer READ from a company's documents (framework-answers.json, 0/1/2 + a one-line reason +
+// cited sources) stands in next; the deterministic financial PROXY (framework-autoscore.js) is the
+// floor. The priority lives in ONE place — effectiveAnswer() in framework-answer-shared.js — so this
+// file never re-implements it. The proxy layer keeps its historical source name 'auto' on the row.
+
+import { effectiveAnswer } from './framework-answer-shared.js';
 
 export const maxScore = (framework) => (framework?.criteria?.length || 0) * 2;
 
 /**
  * One row per company: its scores, rationales, gate and derived total. `record` is
- * core/framework.js's typed sheet; `autoIndex` (optional) is the ticker→auto-score map from
- * data/framework-autoscore.js. A TYPED score always wins; otherwise the AUTO score stands in and is
- * marked so (`source[key] === 'auto'`), with its one-line basis in `autoBasis[key]`. A criterion with
- * neither is null, never 0. The Total counts typed + auto alike — the grid is self-filling, not blank.
+ * core/framework.js's typed sheet; `autoIndex` (optional) is the ticker→proxy-score map from
+ * data/framework-autoscore.js; `aiByKey` (optional) is framework-answers.json's `companies` map
+ * (keyed by company key, as the runner writes it) — each `{ answers: {<key>:{score,rationale,
+ * confidence,citations}}, gate:{value,rationale,citations} }`. A TYPED score always wins; else an AI
+ * answer stands in (`source[key] === 'ai'`, reason in `aiBasis[key]`, sources in `aiCitations[key]`);
+ * else the PROXY auto-score (`source[key] === 'auto'`, basis in `autoBasis[key]`). A criterion with
+ * none is null, never 0. The Total counts whatever layer answered — the grid is self-filling.
  */
-export function frameworkRows(framework, record, autoIndex = null) {
+export function frameworkRows(framework, record, autoIndex = null, aiByKey = null) {
   const criteria = framework?.criteria || [];
   const companies = framework?.companies || [];
   return companies.map((c) => {
     const auto = autoIndex && c.ticker ? autoIndex.get(String(c.ticker).toUpperCase()) : null;
+    const aiRec = aiByKey ? (aiByKey[c.key] || null) : null;
     const scores = {};
-    const source = {};      // per criterion: 'typed' | 'auto' | null
-    const autoBasis = {};   // the one-line reason behind an auto score
+    const source = {};        // per criterion: 'typed' | 'ai' | 'auto' | null
+    const autoBasis = {};     // the one-line reason behind a proxy (auto) score
+    const aiBasis = {};       // the one-line reason behind an AI score
+    const aiCitations = {};   // the sources an AI score was read from
+    const aiConfidence = {};  // the model's own confidence, where given
     const rationale = {};
     let total = 0;
     let scoredCount = 0;
     let typedCount = 0;
     let autoCount = 0;
+    let aiCount = 0;
     for (const crit of criteria) {
-      const typed = record.valueFor(c.key, `score:${crit.key}`);
-      const a = auto?.scores?.[crit.key];
-      if (Number.isInteger(typed)) {
-        scores[crit.key] = typed; source[crit.key] = 'typed'; total += typed; scoredCount++; typedCount++;
-      } else if (a && Number.isInteger(a.score)) {
-        scores[crit.key] = a.score; source[crit.key] = 'auto'; autoBasis[crit.key] = a.basis;
-        total += a.score; scoredCount++; autoCount++;
-      } else {
-        scores[crit.key] = null; source[crit.key] = null;
-      }
+      const typedScore = record.valueFor(c.key, `score:${crit.key}`);
       const why = record.valueFor(c.key, `why:${crit.key}`);
+      const ai = aiRec?.answers?.[crit.key] || null;
+      const proxy = auto?.scores?.[crit.key] || null;
+      // ONE definition of the typed > AI > proxy priority — never re-implemented here.
+      const e = effectiveAnswer({ typed: { score: typedScore, why }, ai, proxy });
+      scores[crit.key] = e.score;
+      if (e.source === 'typed') { source[crit.key] = 'typed'; typedCount++; }
+      else if (e.source === 'ai') { source[crit.key] = 'ai'; aiCount++; aiBasis[crit.key] = e.rationale; aiCitations[crit.key] = e.citations || []; aiConfidence[crit.key] = e.confidence || null; }
+      else if (e.source === 'proxy') { source[crit.key] = 'auto'; autoCount++; autoBasis[crit.key] = e.rationale; }
+      else source[crit.key] = null;
+      if (e.score !== null) { total += e.score; scoredCount++; }
       rationale[crit.key] = typeof why === 'string' ? why : null;
     }
     const typedGate = record.valueFor(c.key, 'gate'); // 'pass' | 'fail' | null
-    const gate = typedGate === 'pass' || typedGate === 'fail' ? typedGate : (auto?.gate?.gate || null);
-    const gateSource = typedGate === 'pass' || typedGate === 'fail' ? 'typed' : (auto?.gate ? 'auto' : null);
+    // An AI gate stands in only on an explicit pass/fail — 'unknown' means the evidence was silent.
+    const aiGateVal = aiRec?.gate && (aiRec.gate.value === 'pass' || aiRec.gate.value === 'fail') ? aiRec.gate.value : null;
+    const gate = typedGate === 'pass' || typedGate === 'fail' ? typedGate : (aiGateVal || auto?.gate?.gate || null);
+    const gateSource = typedGate === 'pass' || typedGate === 'fail' ? 'typed' : (aiGateVal ? 'ai' : (auto?.gate ? 'auto' : null));
+    const gateBasis = gateSource === 'ai' ? (aiRec.gate.rationale || null) : gateSource === 'auto' ? (auto?.gate?.basis || null) : null;
     return {
       key: c.key,
       name: c.name,
@@ -57,14 +77,21 @@ export function frameworkRows(framework, record, autoIndex = null) {
       scores,
       source,
       autoBasis,
+      aiBasis,
+      aiCitations,
+      aiConfidence,
       rationale,
       gate,
       gateSource,
-      gateBasis: auto?.gate?.basis || null,
+      gateBasis,
+      gateCitations: gateSource === 'ai' ? (aiRec.gate.citations || []) : [],
+      aiModel: aiRec?.model || null,
+      aiAnsweredAt: aiRec?.answeredAt || null,
       total,
       scoredCount,
       typedCount,
       autoCount,
+      aiCount,
       max: maxScore(framework),
     };
   });
