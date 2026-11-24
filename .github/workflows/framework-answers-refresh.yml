@@ -1,0 +1,78 @@
+name: Framework answers refresh
+
+# A7b (GLOW-OWNED): answer each company's Framework questions — business quality, differentiation, growth
+# runway, catalyst/inflection, earnings materiality (0/1/2) + a governance gate — from the evidence (Phase 1:
+# financials + corporate announcements) with an LLM, into public/data/framework-answers.json. The committed
+# output is OUR derived answers (a 0/1/2 + a one-line reason + source citations), NEVER any paid concall text.
+# Bounded + resumable (FA_PER_RUN per run) and it re-scores a company on a new announcement, so a few runs a
+# week fill the universe and keep it current. Reuses the existing NEWSLETTER_OPENAI_KEY — no new secret —
+# and is token-light (gpt-6-luna, reasoning off), per the founder's "run it periodically" note.
+on:
+  schedule:
+    - cron: "23 4 * * 1,3,5"   # Mon/Wed/Fri 04:23 UTC (~09:53 IST); jittered minute, off the hour
+  workflow_dispatch:
+    inputs:
+      per_run:
+        description: "How many companies to (re)answer this run"
+        required: false
+        default: "40"
+
+run-name: Framework answers refresh (${{ github.event_name == 'schedule' && 'github-cron' || 'manual' }})
+
+concurrency:
+  group: framework-answers-refresh
+  cancel-in-progress: false
+
+jobs:
+  answer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      OPENAI_API_KEY: ${{ secrets.NEWSLETTER_OPENAI_KEY }}
+      FA_PER_RUN: ${{ github.event.inputs.per_run || '40' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Answer the framework from the evidence
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::warning::NEWSLETTER_OPENAI_KEY is not set — the Framework AI answers cannot be produced. Skipping (no failure)."
+            exit 0
+          fi
+          node scripts/answer-framework.mjs
+
+      - name: Commit the answers to main
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          if [ ! -f public/data/framework-answers.json ]; then
+            echo "No answers file produced (key missing or nothing due) — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/framework-answers.json
+          if git diff --cached --quiet; then
+            echo "No framework-answer changes to commit."
+            exit 0
+          fi
+          git commit -m "Framework answers refresh ($(date -u +%Y-%m-%d))"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Push succeeded on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt) — fetching + rebasing onto fresh main..."
+            git fetch origin main
+            git rebase origin/main || { echo "Rebase failed — aborting."; git rebase --abort; exit 1; }
+            sleep $((attempt * 2))
+          done
+          echo "Push failed after 4 attempts."
+          exit 1
