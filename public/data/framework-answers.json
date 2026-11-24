@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-24T15:45:39.010Z",
+  "generatedAt": "2026-11-24T16:01:01.521Z",
   "answerVersion": 1,
   "model": "global.anthropic.claude-sonnet-5",
   "counts": {
-    "companies": 331,
-    "answeredThisRun": 29,
-    "skippedNoEvidence": 16,
+    "companies": 357,
+    "answeredThisRun": 26,
+    "skippedNoEvidence": 18,
     "failed": 0
   },
   "companies": {
@@ -31552,6 +31552,2530 @@
         "broker"
       ],
       "sourceCount": 5
+    },
+    "TRUALT": {
+      "ticker": "TRUALT",
+      "name": "TruAlt Bioenergy",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Ethanol/biofuel production shows decent margins (OPM ~18%) and strong revenue growth, but ROCE (10.4%) and ROE (8.4%) are modest and leverage (D/E ~1) suggests capital-intensive, average economics rather than a clearly attractive franchise.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/TRUALT/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Ethanol/CBG is largely a policy-driven commodity business, but the Sumitomo CBG JV and scale in biofuels suggest some differentiation versus pure commodity producers.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-07-29"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Sales have grown ~39% over 3 years with ethanol revenue up 106% QoQ, consistent with India's structural ethanol blending (biofuel policy) push and expansion into CBG providing a multi-year growth runway.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/TRUALT/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-07-29"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "Sharp QoQ jump in ethanol revenue (106%) and ramp of the Sumitomo CBG joint venture in Q4 are concrete, evidence-based triggers for improved earnings.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-07-29"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "Profit has grown ~93.5% over 3 years with PAT jumping from 97 to 232 in the latest period, and the CBG JV ramp-up indicates near-term commercial progress material to earnings.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/TRUALT/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-07-29"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "fail",
+        "rationale": "Promoter pledge of 36.9% is a cited governance red flag indicating elevated financial risk/potential forced-sale pressure on promoter holding.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 36.9%",
+            "url": "https://www.screener.in/company/TRUALT/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "TURTLEMINT": {
+      "ticker": "TURTLEMINT",
+      "name": "Turtlemint Fintech",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Insurance distribution/insurtech model with scaling revenue (growth from ~294 to ~1272 in recent series) but still deeply negative ROCE (-35.6%), ROE (-36.2%) and operating margins (-10.9%), indicating unattractive current economics despite an understandable, critical-to-agents p",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/TURTLEMINT/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Deployment of Voice AI renewal agents and a dedicated renewal revenue engine (58% growth) suggest some technology-led differentiation in an otherwise commoditized insurance-broking/agent-aggregation space, but no strong evidence of switching costs or pricing power.",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-14",
+              "url": null,
+              "date": "2026-08-14"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Revenue has scaled materially (294 to 1272 over recent periods) showing a real market opportunity in digital insurance distribution, but the data series is volatile (dip to 79) and lacks long-term structural share-gain evidence beyond current renewal growth.",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener revenue series",
+              "url": "https://www.screener.in/company/TURTLEMINT/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-14",
+              "url": null,
+              "date": "2026-08-14"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "Management reiterated a credible FY27 adjusted EBITDA break-even target alongside 58% renewal revenue growth and new Voice AI agent deployment, giving a specific, evidence-based margin-recovery catalyst.",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-14",
+              "url": null,
+              "date": "2026-08-14"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Narrowing losses (PAT improving from -288/-193/-194/-184 to -123) and broker commentary of better-than-expected profitability point to moderate near-term earnings impact, though the company remains loss-making with negative ROE/ROCE.",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener PAT series",
+              "url": "https://www.screener.in/company/TURTLEMINT/",
+              "date": null
+            },
+            {
+              "kind": "broker",
+              "label": "Motilal Oswal research",
+              "url": "https://t.me/researchreportss/108439",
+              "date": "2026-11-13"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance-specific evidence (pledge, auditor, related-party) was provided beyond a 0% promoter pledge figure, which is insufficient alone to confirm clean governance.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/TURTLEMINT/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall",
+        "broker"
+      ],
+      "sourceCount": 3
+    },
+    "UDS": {
+      "ticker": "UDS",
+      "name": "Updater Services",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Facilities/integrated business services with low single-digit OPM (5.1%) and sub-10% ROCE/ROE indicate a moderate, asset-light but low-margin and only average-economics business rather than a clearly attractive one.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/UDS/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Improving Matrix gross margins (12%→20%) and a new agentic AI project suggest some emerging differentiation in an otherwise largely commoditized integrated facilities-services market, but no clear evidence of switching costs or qualification barriers.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-07-31",
+              "url": null,
+              "date": "2026-07-31"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Strong historical 3-yr sales growth (~35%) points to a sizeable addressable market, but volatile profit growth (-8% over 3y) and lack of detail on structural market share gains limit confidence in a decade-long structural growth story.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/UDS/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "Concrete, evidence-based catalysts cited: record flight-handling EBITDA margin, Matrix gross margin expansion from 12% to 20%, and the start of the first agentic AI project, all pointing to a margin/mix-driven inflection.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-07-31",
+              "url": null,
+              "date": "2026-07-31"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "The cited margin improvements (flight handling EBITDA, Matrix gross margin jump) are tangible proof points but are segment-level and not yet shown to move consolidated PAT, which has been volatile (57→35→66→119→83→96) over recent periods.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-07-31",
+              "url": null,
+              "date": "2026-07-31"
+            },
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/UDS/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance red flags (pledge is 0%, debt-free) nor explicit positive governance commentary (e.g., board independence, related-party disclosures) are present in the evidence provided, so the gate cannot be confidently passed or failed.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals (promoter pledge 0%, D/E 0)",
+            "url": "https://www.screener.in/company/UDS/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "UNIHEALTH": {
+      "ticker": "UNIHEALTH",
+      "name": "Unihealth Hosp",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "High ROCE (24.5%) and ROE (21.5%) with very strong operating margin (44.3%) and net margin (26.2%) indicate an economically attractive, cash-generative hospital business rather than a commodity operation.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/UNIHEALTH/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": null,
+          "rationale": "Financials show strong margins consistent with pricing power, but no evidence here specifies niche positioning, qualification barriers or switching costs versus other hospital operators.",
+          "confidence": "low",
+          "citations": []
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "3-year sales (49%) and profit (52%) CAGR show strong recent growth, but evidence does not establish a specific multi-year structural market opportunity or share-gain thesis for the next 5-10 years.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/UNIHEALTH/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": null,
+          "rationale": "No specific capacity addition, new facility, product or margin-recovery trigger is cited in the evidence provided.",
+          "confidence": "low",
+          "citations": []
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Revenue has scaled sharply (37 to 142 in recent periods) and PAT grew from 4 to a peak of 46 before dipping to 39, showing real but recently decelerating/volatile earnings momentum.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - revenue/PAT series",
+              "url": "https://www.screener.in/company/UNIHEALTH/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance-specific evidence such as pledge details, auditor remarks, or related-party transactions is provided beyond promoter pledge being 0%, which is a mildly positive data point but insufficient alone to confirm clean governance.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/UNIHEALTH/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials"
+      ],
+      "sourceCount": 1
+    },
+    "UTLSOLAR": {
+      "ticker": "UTLSOLAR",
+      "name": "Fujiyama Power",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "High ROCE (35%) and ROE (36.4%) with healthy OPM/NPM suggest an economically attractive solar equipment business, though revenue base is still young and a fire-loss provision shows some operational fragility.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/UTLSOLAR/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Solar module/inverter manufacturing is a scaling, capacity and channel driven business with some brand/channel expansion noted, but no clear evidence of switching costs, qualification barriers or pricing power beyond typical industry dynamics.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "broker",
+              "label": "Motilal Oswal — strong volume-led growth supported by channel expansion",
+              "url": "https://t.me/researchreportss/108224",
+              "date": "2026-11-12"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue has scaled sharply (299→405→2655 cr) and broker houses project a 46% earnings CAGR on India's solar capacity build-out, indicating a credible multi-year structural growth opportunity.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener revenue/PAT series",
+              "url": "https://www.screener.in/company/UTLSOLAR/",
+              "date": null
+            },
+            {
+              "kind": "broker",
+              "label": "Dolat Capital initiation — 46% Earnings CAGR",
+              "url": "https://t.me/researchreportss/108834",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "Management raised FY27 revenue growth guidance from 50% to 70% and flagged new stakes in Jio Energy/Jio Cables, both evidence-based triggers that could materially change the earnings trajectory.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-14"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "PAT has grown from 11 to 304 cr alongside the revenue jump, and raised FY27 guidance plus broker-projected 46% earnings CAGR point to proof points with potential to materially change revenue/EPS/ROE over the next 3-5 years.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener PAT series",
+              "url": "https://www.screener.in/company/UTLSOLAR/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights — FY27 guidance raised",
+              "url": null,
+              "date": "2026-08-14"
+            },
+            {
+              "kind": "broker",
+              "label": "Dolat Capital initiation — 46% Earnings CAGR",
+              "url": "https://t.me/researchreportss/108834",
+              "date": "2026-11-19"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No pledge is reported (0% promoter pledge) which is mildly positive, but there is no explicit audit, related-party or capital-allocation commentary to confirm clean governance; the ₹143.6cr Bawal fire loss provision is an operational flag but not a governance red flag per se.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals — 0% promoter pledge",
+            "url": "https://www.screener.in/company/UTLSOLAR/",
+            "date": null
+          },
+          {
+            "kind": "concall",
+            "label": "Earnings-call highlights — Bawal fire loss provision",
+            "url": null,
+            "date": "2026-08-14"
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall",
+        "broker"
+      ],
+      "sourceCount": 5
+    },
+    "V2RETAIL": {
+      "ticker": "V2RETAIL",
+      "name": "V2 Retail",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Value-fashion retail is economically understandable with improving ROCE (19.5%) and ROE (23.7%), but thin net margins (4.2%) and high leverage (D/E 1.4) indicate average rather than exceptional economics typical of a commodity-like retail format.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/V2RETAIL/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Value retail in tier 2/3 towns offers some positioning advantage via low-cost format and regional reach, but apparel/value retail is largely a commodity category with limited switching costs or pricing power beyond modest MRP hikes.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-14"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue has compounded ~135% over 3 years (629 to 3629) driven by aggressive new-store rollout (57 net new stores in the quarter), pointing to a credible multi-year structural growth path via store expansion into under-penetrated markets.",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/V2RETAIL/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-14"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Continued store additions and a planned 4-5% MRP increase in Q3 are evidence-based near-term levers, but gross margin actually declined (29.5%→28.6%), making the catalyst's earnings benefit unproven so far.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-14"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "Profit has grown ~87% over 3 years (from losses to 180 PAT) alongside store rollout, showing concrete proof that expansion is translating into material earnings and return improvement.",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/V2RETAIL/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Promoter pledge is low (1.8%) but no explicit positive governance disclosure (e.g., audit commentary, related-party scrutiny) is provided to warrant a pass.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 1.8%",
+            "url": "https://www.screener.in/company/V2RETAIL/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "VADILALIND": {
+      "ticker": "VADILALIND",
+      "name": "Vadilal Inds.",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Ice-cream and frozen desserts is a branded FMCG-adjacent business with decent ROCE (22%) and ROE (~19.6%) and healthy margins (OPM 16%, NPM 19.3%), but it is seasonal, capital intensive (cold chain/distribution) and faces strong regional and national competition, so it's attracti",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VADILALIND/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Vadilal has a recognised regional ice-cream brand and distribution/cold-chain network which gives some pricing power and consumer loyalty, but ice cream and frozen foods are largely branded-commodity categories with multiple national/regional players, limiting strong structural d",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - sector Dairy Products",
+              "url": "https://www.screener.in/company/VADILALIND/",
+              "date": null
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Revenue has grown steadily (698 to 1797 over the shown series) reflecting rising ice-cream/frozen food consumption and exports, a moderate structural growth opportunity, but no evidence here of a transformative multi-year share-gain or category-expansion story beyond normal FMCG ",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener revenue/PAT series",
+              "url": "https://www.screener.in/company/VADILALIND/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Sharp recent profit jump (PAT from 155 to 240 in the latest period) suggests a possible margin/mix improvement or capacity-driven inflection, but the evidence does not detail a specific capacity addition, new product or customer win to confirm it as a proven catalyst.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener PAT series",
+              "url": "https://www.screener.in/company/VADILALIND/",
+              "date": null
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "3-year profit CAGR of 41% and EPS 5-yr CAGR of 40% are concrete proof points of financial momentum, which could meaningfully affect ROE/EPS, but absent details on utilisation, new capacity or customer wins the durability of this materiality is only moderately supported.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - growth metrics",
+              "url": "https://www.screener.in/company/VADILALIND/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "A promoter pledge of 7.5% is noted, which is a mild negative signal but not a clearly disqualifying red flag; no other governance detail (auditor concerns, related-party abuse, capital allocation issues) is provided to make a definitive call.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 7.5%",
+            "url": "https://www.screener.in/company/VADILALIND/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials"
+      ],
+      "sourceCount": 1
+    },
+    "VAIBHAVGBL": {
+      "ticker": "VAIBHAVGBL",
+      "name": "Vaibhav Global",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Evidence shows an electronic retail/jewelry business managing platform migration and regional profitability (Germany breakeven), indicating an average, improving but not clearly high-return business model from the single data point available.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-05"
+            }
+          ]
+        },
+        "differentiation": {
+          "score": null,
+          "rationale": "No evidence provided on niche positioning, switching costs, or pricing power.",
+          "confidence": "low",
+          "citations": []
+        },
+        "growth-runway": {
+          "score": null,
+          "rationale": "No evidence on multi-year market opportunity or share gains is provided in the notes.",
+          "confidence": "low",
+          "citations": []
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Platform migration to Shopify and Germany reaching EBITDA break-even are plausible operational triggers, but durability/scale of the earnings improvement is unproven from this single call note.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-05"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "A ₹38cr US tariff refund and Germany EBITDA breakeven are concrete, near-term financial proof points, but their recurring impact on consolidated revenue/EPS/ROE is not quantified.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-05"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance-specific evidence (pledge, auditor, related-party dealings) is provided in the notes to support a pass or fail determination.",
+        "citations": []
+      },
+      "evidenceKinds": [
+        "concall"
+      ],
+      "sourceCount": 1
+    },
+    "VARROC": {
+      "ticker": "VARROC",
+      "name": "Varroc Engineer",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Auto components supplier with improving ROCE (19%) and ROE (15.1%) but thin margins (OPM ~8.9%, NPM ~3%) and a history of losses, indicating average rather than clearly attractive economics.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VARROC/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": null,
+          "rationale": "Evidence does not describe specific niche positioning, qualification barriers, or pricing power beyond generic auto-component supplier status.",
+          "confidence": null,
+          "citations": []
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "3-year sales growth of 32% and a stated FY27 growth ambition of 20-25% suggest a moderate-to-cyclical growth opportunity tied to auto demand, without clear structural share-gain evidence.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VARROC/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-06"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Management flagged a credible but unproven trigger — Romania operations targeted to reach EBITDA break-even by Q4 and reduced tooling/war-related margin drag — which could lift earnings if achieved.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-06"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "PAT has swung from large losses to modest positive profit (e.g., -1107 to 170 in recent series) with 20-25% revenue growth guidance, showing moderate but not yet decisive proof of earnings impact.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VARROC/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-06"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Promoter pledge is 0% per screener data, but no explicit positive governance commentary (e.g., board quality, related-party dealings, auditor remarks) is provided to warrant a pass.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals",
+            "url": "https://www.screener.in/company/VARROC/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "VENUSPIPES": {
+      "ticker": "VENUSPIPES",
+      "name": "Venus Pipes",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Stainless steel pipes/tubes is a capital-intensive, moderately cyclical commodity-adjacent business, but Venus shows attractive economics (ROCE ~21%, ROE ~17%, OPM ~17%) better than typical steel-products peers, suggesting an above-average though not fully structural moat.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VENUSPIPES/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Export mix and specialised stainless-steel pipe/tube products (incl. data-center spooling capex) point to some niche positioning, but no explicit evidence of qualification barriers, switching costs, or pricing power is cited.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-10"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue has grown from ~₹309cr to ~₹1167cr over the shown series (3y sales CAGR 28.3%, profit CAGR 32.3%), and new capex into data-center spooling signals a credible multi-year expansion into new end markets.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VENUSPIPES/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-10"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "A concrete ₹70cr capex into data-center spooling capacity is an evidence-based capacity/new-product catalyst that could change the earnings trajectory.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-10"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Export revenue declined (₹103cr → ₹94cr) and FY27 margin guidance is capped below 17%, suggesting moderate rather than clearly accretive near-term impact despite the new capex catalyst.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-10"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Promoter pledge is 0% per screener data, a mildly positive governance signal, but no explicit audit, related-party or capital-allocation commentary is provided to confirm a clean governance record.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/VENUSPIPES/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "VENUSREM": {
+      "ticker": "VENUSREM",
+      "name": "Venus Remedies",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Pharma formulations/injectables business shows decent ROCE (21.7%) and OPM (19.7%) with zero debt, but evidence doesn't demonstrate a critical/irreplaceable product position, just average-to-good economics.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VENUSREM/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": null,
+          "rationale": "Financial metrics alone do not establish niche positioning, switching costs, or qualified-supplier barriers; no product/customer-specific evidence provided.",
+          "confidence": null,
+          "citations": []
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Strong recent 3-year sales (53%) and profit (57%) CAGR suggest momentum, but no evidence of a specific 5-10 year structural end-market opportunity or market-share thesis is given.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VENUSREM/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": null,
+          "rationale": "No specific capacity addition, new product launch, or customer-win disclosed in the evidence to identify a concrete catalyst.",
+          "confidence": null,
+          "citations": []
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "PAT jumped sharply in the most recent periods (e.g., from 45 to 103 to 122), indicating real earnings momentum, though no specific order/customer proof points are cited to explain the jump.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - PAT series",
+              "url": "https://www.screener.in/company/VENUSREM/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance-specific evidence (pledge, auditor, related-party) beyond promoter pledge being 0%, which is a mild positive but insufficient alone to assign a full pass.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/VENUSREM/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials"
+      ],
+      "sourceCount": 1
+    },
+    "VESUVIUS": {
+      "ticker": "VESUVIUS",
+      "name": "Vesuvius India",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "Refractories/flow-control products are a critical, low-cost but essential input to steel/foundry production, and the company shows zero debt, high ROCE (21.3%) and healthy operating margins (18.5%), indicating resilient, capital-light economics.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VESUVIUS/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Being part of a global refractories/flow-control specialist with technical products used inside steel plants suggests some engineering differentiation and qualification barriers, but the evidence provided (only financial ratios) does not explicitly demonstrate switching costs or ",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VESUVIUS/",
+              "date": null
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Revenue has grown steadily (792 to 2104 over the shown periods, ~16% 3y CAGR) tied to steel industry capacity, a moderately cyclical end market rather than demonstrated structural multi-year share gains.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue series",
+              "url": "https://www.screener.in/company/VESUVIUS/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": null,
+          "rationale": "No specific capacity addition, new product, new customer or margin-recovery event is cited in the evidence provided beyond historical financial trends.",
+          "confidence": null,
+          "citations": []
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "PAT has grown strongly in recent years (53 to 265 before flattening to 264 in the latest period) showing past earnings momentum, but no forward-looking order wins or utilisation data are given to confirm continued materiality.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals PAT series",
+              "url": "https://www.screener.in/company/VESUVIUS/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Zero promoter pledge and zero debt are positive data points, but no explicit governance commentary (board independence, related-party transactions, auditor opinion) is provided to make a definitive governance call.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals (pledge 0%, D/E 0)",
+            "url": "https://www.screener.in/company/VESUVIUS/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials"
+      ],
+      "sourceCount": 1
+    },
+    "VGUARD": {
+      "ticker": "VGUARD",
+      "name": "V-Guard Industri",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Consumer electrical/appliances business with steady revenue growth (3yr ~20%) but modest margins (OPM 8.7%, NPM 7.2%) and ROE of only 14.4%, indicating average rather than exceptional economics.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VGUARD/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Branded consumer durables (stabilizers, wires, appliances, Sunflame) give some brand/distribution differentiation, but losing market share in the air cooler category points to limited pricing power versus larger commodity-like competition.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 30 Jul 2026",
+              "url": null,
+              "date": "2026-07-30"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Household appliances/electricals category offers steady multi-year demand but growth cited is largely price-led (12-14%) rather than structural volume/share expansion, suggesting a moderate rather than clearly structural multi-year opportunity.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 30 Jul 2026",
+              "url": null,
+              "date": "2026-07-30"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Completion of Sunflame integration and price-led growth are possible margin/revenue triggers, but these are early-stage and unproven at scale, with mixed signals like air cooler share loss tempering conviction.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 30 Jul 2026",
+              "url": null,
+              "date": "2026-07-30"
+            },
+            {
+              "kind": "broker",
+              "label": "ICICI Securities report",
+              "url": "https://t.me/researchreportss/106650",
+              "date": "2026-10-30"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Multiple brokers cite a strong Q2 beat and FY27 outlook (Anand Rathi, ICICI, Mirae) implying commercial progress, though underlying PAT growth has been volatile (3yr profit growth only ~1%) versus revenue growth of 20%, limiting near-term materiality.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "broker",
+              "label": "Anand Rathi — Beat on all fronts; FY27 outlook strong",
+              "url": "https://t.me/researchreportss/106845",
+              "date": "2026-11-02"
+            },
+            {
+              "kind": "broker",
+              "label": "ICICI Securities — Strong growth; execution centre stage",
+              "url": "https://t.me/researchreportss/106650",
+              "date": "2026-10-30"
+            },
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VGUARD/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance red flags cited; promoter pledge is 0% per Screener data which is a mild positive signal but not sufficient explicit positive governance evidence (e.g., no commentary on related-party transactions, auditor opinion, or board independence) to warrant a definitive pass",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/VGUARD/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall",
+        "broker"
+      ],
+      "sourceCount": 5
+    },
+    "VIJAYA": {
+      "ticker": "VIJAYA",
+      "name": "Vijaya Diagnost.",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "Diagnostics chain generating ROCE ~21% and ROE ~20% with 41.7% OPM and 23% NPM, showing asset-efficient, recurring-revenue economics typical of an attractive regional diagnostics network.",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VIJAYA/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Hub-and-spoke diagnostics model with regional brand recall and record-high margins suggests some pricing power/scale advantage, but diagnostics is still a largely commoditized, competitive service with limited true switching costs cited.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-07",
+              "url": null,
+              "date": "2026-08-07"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue nearly doubling over recent years (462→911) with new hub expansion (Rajahmundry) and ₹195cr FY27 capex points to a structural multi-year growth path in under-penetrated diagnostics markets.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue series",
+              "url": "https://www.screener.in/company/VIJAYA/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-07",
+              "url": null,
+              "date": "2026-08-07"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "New Rajahmundry hub reaching breakeven in month 9 plus ₹195cr FY27 capex guidance for further hub/network expansion is a concrete, evidence-based catalyst for margin and capacity-led growth.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-07",
+              "url": null,
+              "date": "2026-08-07"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "Record EBITDA margin of 42.7%, PAT growth of 37% over 3 years, and broker commentary on operating leverage lifting margins are concrete proof points supporting continued earnings expansion.",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-07",
+              "url": null,
+              "date": "2026-08-07"
+            },
+            {
+              "kind": "broker",
+              "label": "Antique research note",
+              "url": "https://t.me/researchreportss/107835",
+              "date": "2026-11-06"
+            },
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VIJAYA/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Promoter pledge is low at 2% and no red flags on auditor or related-party transactions are cited, but there is no explicit positive governance commentary to warrant a clean pass.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals promoter pledge 2%",
+            "url": "https://www.screener.in/company/VIJAYA/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall",
+        "broker"
+      ],
+      "sourceCount": 3
+    },
+    "VIKRAMSOLR": {
+      "ticker": "VIKRAMSOLR",
+      "name": "Vikram Solar",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Solar module manufacturing shows strong revenue growth and decent ROCE/ROE, but thin 1.3% net margin reflects a capital-intensive, cyclical, commodity-adjacent business exposed to raw material/ASP swings.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VIKRAMSOLR/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Module manufacturing with some scale and record MW sales, but no explicit evidence of proprietary technology, switching costs, or limited-supplier qualification status beyond typical solar module competition.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-07"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Solar module demand offers a structural multi-year opportunity, but execution delays (9 GW cell line delay) and suspended FY27 guidance temper confidence in a clean multi-year share-gain path.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-07"
+            },
+            {
+              "kind": "broker",
+              "label": "PL Capital research",
+              "url": "https://t.me/researchreportss/108721",
+              "date": "2026-11-17"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Potential cell-line capacity addition and volume recovery are flagged by brokers as catalysts, but delays and suspended guidance make the trigger unproven rather than confirmed.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "broker",
+              "label": "PL Capital research - Volume Recovery Ahead",
+              "url": "https://t.me/researchreportss/108721",
+              "date": "2026-11-17"
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights - 9 GW cell line delayed",
+              "url": null,
+              "date": "2026-08-07"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Record module sales volumes (1,006 MW) and sharp revenue/PAT growth show some commercial progress, but guidance suspension, execution delays and a broker downgrade on weak H1 point to moderate rather than strong near-term earnings impact.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-07"
+            },
+            {
+              "kind": "broker",
+              "label": "Nuvama downgrade on weak H1, execution delay",
+              "url": "https://t.me/researchreportss/108780",
+              "date": "2026-11-18"
+            },
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VIKRAMSOLR/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Promoter pledge of 9.2% is noted but not a clear red flag in itself; no explicit auditor concerns, related-party abuse, or other governance issues cited in the evidence.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 9.2%",
+            "url": "https://www.screener.in/company/VIKRAMSOLR/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall",
+        "broker"
+      ],
+      "sourceCount": 4
+    },
+    "VINCOFE": {
+      "ticker": "VINCOFE",
+      "name": "Vintage Coffee",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Decent profitability (ROCE 18.2%, ROE 16.6%, OPM 17.5%, NPM 12.9%) but it's a commodity-processing coffee business (spray-dried/freeze-dried) in a cyclical agri-commodity-linked sector, so economics are above-average but not clearly resilient/moated.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VINCOFE/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "No explicit evidence of pricing power or switching costs beyond capacity being pre-sold for FY27, which suggests some demand differentiation but not clear qualification barriers or niche moat.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-03"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue has scaled from ₹37cr to ₹612cr over recent years (165% 3yr sales CAGR) and a new ₹550cr freeze-dried coffee project signals a credible multi-year capacity and market expansion runway.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue series",
+              "url": "https://www.screener.in/company/VINCOFE/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-03"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "FY27 spray-dried capacity being 100% pre-sold and a large ₹550cr freeze-dried coffee project are concrete, evidence-based capacity/product catalysts that could materially lift earnings.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-03"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "Full pre-sale of FY27 spray-dried capacity plus PAT growing from -12 to 79 and sales growing to ₹612cr shows commercial progress with potential to materially move revenue/EPS over the next few years, though Q1 inventory surplus of 544 MT flags near-term demand/working-capital noi",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-03"
+            },
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals PAT series",
+              "url": "https://www.screener.in/company/VINCOFE/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "fail",
+        "rationale": "Promoter pledge of 26% is a cited governance red flag indicating potential financial stress or weak alignment of promoter interests.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 26%",
+            "url": "https://www.screener.in/company/VINCOFE/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "VINYAS": {
+      "ticker": "VINYAS",
+      "name": "Vinyas Innovativ",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Decent but not exceptional returns (ROCE ~18.7%, ROE ~16.1%) with moderate margins (OPM 12.6%, NPM 7.1%) suggest an average-to-good industrial products business rather than a clearly superior economic model, per available financial data.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VINYAS/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": null,
+          "rationale": "No evidence provided on niche positioning, qualification barriers, switching costs or pricing power beyond generic financial ratios.",
+          "confidence": null,
+          "citations": []
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Strong historical 3-year sales CAGR (~23%) and profit growth (~49%) indicate momentum, but no specific data on multi-year structural end-market opportunity or market share trajectory is given to confirm a 5-10yr thesis.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - 3yr growth",
+              "url": "https://www.screener.in/company/VINYAS/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": null,
+          "rationale": "No specific catalyst (capacity addition, new product, customer win, margin recovery plan) is cited in the evidence beyond historical revenue/PAT growth.",
+          "confidence": null,
+          "citations": []
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Revenue growing from 208 to 593 and PAT from 1 to 36 over recent years shows real financial progress, a moderate proof point, though no forward-looking order book, utilisation or customer-win detail is given to size future impact.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - revenue/PAT series",
+              "url": "https://www.screener.in/company/VINYAS/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance-specific evidence (pledge, auditor remarks, related-party transactions) is provided; promoter pledge is reported as 0% which is a mildly positive data point but insufficient alone to pass the gate.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/VINYAS/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials"
+      ],
+      "sourceCount": 1
+    },
+    "VOEPL": {
+      "ticker": "VOEPL",
+      "name": "Virtuoso Optoel.",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Growing revenue base but thin net margins (2.2% NPM), modest ROCE (9.7%) and ROE (4.5%) with D/E of 1 indicate average, not clearly attractive, economics.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VOEPL/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "High customer concentration (60% from top AC customer) suggests qualification-based supplier relationships, but raw-material cost pass-through pressure and low margins point to limited pricing power, so only some differentiation is evident.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-17"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Strong historical sales (26.5% 3yr) and profit growth (22% 3yr) point to expansion, but heavy reliance on AC-compressor end market and single large customer makes the long-term structural runway more cyclical than assured.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VOEPL/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-17"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Customer diversification (top customer share down from 60% to 45%) is a plausible but still unproven trigger for de-risking and margin improvement; compressor utilization at only 50% signals room to scale but no confirmed ramp yet.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-17"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Utilization at 50% and customer concentration reduction are concrete operating data points, but raw-material cost headwinds capping EBITDA margins limit near-term earnings materiality of these proof points.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-17"
+            },
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/VOEPL/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance-specific evidence such as pledge, auditor remarks or related-party transactions is provided beyond a 0% promoter pledge figure, which alone is insufficient to confirm clean governance.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/VOEPL/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "VOLTAMP": {
+      "ticker": "VOLTAMP",
+      "name": "Volt.Transform.",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "Zero-debt balance sheet with ROCE ~23.5% and OPM ~18% in heavy electrical equipment (transformers) points to an economically attractive, capital-light and resilient business.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - VOLTAMP",
+              "url": "https://www.screener.in/company/VOLTAMP/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Sustained high ROCE/ROE and margins vs typical commodity transformer makers suggest some pricing power or qualification barriers, though evidence does not explicitly detail switching costs or niche positioning.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - VOLTAMP",
+              "url": "https://www.screener.in/company/VOLTAMP/",
+              "date": null
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Revenue has grown steadily (3y CAGR ~16%) reflecting power/capex cycle demand, but no explicit multi-year structural market-share or capacity expansion story is cited beyond historical growth.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - VOLTAMP",
+              "url": "https://www.screener.in/company/VOLTAMP/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Broker note flags 'healthy execution despite margin drag', implying a possible margin-recovery trigger, but this is not yet a confirmed structural improvement.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "broker",
+              "label": "PL Capital report",
+              "url": "https://t.me/researchreportss/106856",
+              "date": "2026-11-02"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "PAT growth has plateaued/declined recently (325 to 305) despite revenue growth, and broker note cites a margin drag, suggesting moderate rather than transformative near-term earnings impact.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - VOLTAMP",
+              "url": "https://www.screener.in/company/VOLTAMP/",
+              "date": null
+            },
+            {
+              "kind": "broker",
+              "label": "PL Capital report",
+              "url": "https://t.me/researchreportss/106856",
+              "date": "2026-11-02"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No specific governance red flags or explicit positive governance commentary cited; promoter pledge is 0% per financials, a mildly positive data point, but insufficient on its own to declare a clean pass.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - VOLTAMP (promoter pledge 0%)",
+            "url": "https://www.screener.in/company/VOLTAMP/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "broker"
+      ],
+      "sourceCount": 2
+    },
+    "WAAREERTL": {
+      "ticker": "WAAREERTL",
+      "name": "Waaree Renewab.",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "High ROCE/ROE and margins reflect a strong recent run, but the business is a solar EPC/components player exposed to cyclical capex and policy tailwinds rather than a clearly structurally defensible model; also D/E of 1.3 adds balance-sheet risk.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WAAREERTL/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Being part of the Waaree group (brand/parent backing, recent 55% APSPL stake acquisition) gives some edge, but solar EPC/module-adjacent work remains largely tender-driven and price competitive without clear proof of switching costs or qualification moats.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights — 2026-07-23",
+              "url": null,
+              "date": "2026-07-23"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue has scaled roughly 24x over the shown periods (162→3936) on the back of India's solar capacity build-out, indicating a multi-year structural growth opportunity in renewable energy end markets.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue series",
+              "url": "https://www.screener.in/company/WAAREERTL/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "The 55% stake acquisition in APSPL is a concrete inorganic move that could expand earnings base, but its contribution and consolidation impact on margins/order mix is not yet disclosed, making it an unproven trigger.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights — 2026-07-23",
+              "url": null,
+              "date": "2026-07-23"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Consolidated EBITDA margin of ~15% and the APSPL acquisition are commercial proof points, but undisclosed group order mix limits visibility into how materially this changes revenue/EPS trajectory.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights — 2026-07-23",
+              "url": null,
+              "date": "2026-07-23"
+            },
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WAAREERTL/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Promoter pledge is 0% (a mildly positive data point) but there is no explicit governance commentary, audit opinion, or related-party disclosure in the evidence to make a definitive governance call.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals (promoter pledge 0%)",
+            "url": "https://www.screener.in/company/WAAREERTL/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "WABAG": {
+      "ticker": "WABAG",
+      "name": "Va Tech Wabag",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "WABAG runs an asset-light water/wastewater EPC+O&M model with strong ROCE (21.3%) and improving profitability (PAT growing from 132cr to 414cr range), indicating an economically attractive, resilient franchise in essential infrastructure.",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WABAG/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 2,
+          "rationale": "Water treatment EPC requires technical qualification, long track record and references for large municipal/industrial tenders, acting as a barrier to entry; new geography entries (Kuwait, UAE) suggest selective qualification-based wins rather than commodity bidding.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-13"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Record order backlog, robust bidding pipeline and new market entries (Kuwait, UAE) alongside multi-year revenue growth (93% 3-yr sales growth) point to a structural multi-year growth runway in water infrastructure across geographies.",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "broker",
+              "label": "ICICI Securities - Record Backlog and Healthy Balance Sheet Support Growth",
+              "url": "https://t.me/researchreportss/108054",
+              "date": "2026-11-10"
+            },
+            {
+              "kind": "broker",
+              "label": "Mirae Asset Sharekhan - Bidding pipeline stays robust",
+              "url": "https://t.me/researchreportss/108042",
+              "date": "2026-11-10"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "Record order book, strong recent execution/results, and new geography entries (Kuwait, UAE) are evidence-based catalysts cited across multiple brokers as drivers of near-term earnings growth and visibility.",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "broker",
+              "label": "Systematix - Strong result, healthy OB improves growth visibility",
+              "url": "https://t.me/researchreportss/108012",
+              "date": "2026-11-09"
+            },
+            {
+              "kind": "broker",
+              "label": "Axis Securities - Strong Execution Drives Healthy Growth",
+              "url": "https://t.me/researchreportss/108003",
+              "date": "2026-11-09"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "Concrete proof points include record order backlog, strong revenue/PAT growth trajectory (PAT rising from 132cr to 414cr), and multiple brokers flagging healthy order book and execution as supporting near-term EPS growth, though margin remains below 15% target (13-14% EBITDA vs t",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WABAG/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-13"
+            },
+            {
+              "kind": "broker",
+              "label": "ICICI Securities - Record Backlog and Healthy Balance Sheet Support Growth",
+              "url": "https://t.me/researchreportss/108054",
+              "date": "2026-11-10"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No explicit governance red flags cited (pledge is 0% per screener data) but no explicit positive governance disclosure (e.g., related-party policy, board independence, auditor commentary) is provided to warrant a clean pass.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/WABAG/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall",
+        "broker"
+      ],
+      "sourceCount": 7
+    },
+    "WEBELSOLAR": {
+      "ticker": "WEBELSOLAR",
+      "name": "Websol Energy",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Solar cell/module manufacturing shows strong recent margins (OPM ~36%) and high ROCE/ROE, but it is a capital-intensive, cyclical, commodity-adjacent manufacturing business exposed to module pricing and policy shifts, so economics are good currently but not clearly structurally r",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WEBELSOLAR/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Moving to TOPCon technology and expanding capacity suggests some technical upgrade versus commodity multicrystalline/PERC lines, but no evidence of unique qualification barriers, long-term customer lock-in or pricing power beyond industry-wide ALMM/PLI tailwinds.",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-11",
+              "url": null,
+              "date": "2026-08-11"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue has scaled from ~₹17cr to ~₹1396cr over recent years and the company is adding a new Phase 3 facility in West Bengal with a ₹270cr TOPCon upgrade, consistent with India's multi-year domestic solar manufacturing capacity build-out (PLI/ALMM driven demand).",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue series",
+              "url": "https://www.screener.in/company/WEBELSOLAR/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-11",
+              "url": null,
+              "date": "2026-08-11"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "Concrete, evidence-based catalysts cited: ₹270cr TOPCon technology upgrade capex, new Phase 3 capacity in West Bengal, and ₹110cr debt prepayment — all具体 capacity/technology/balance-sheet triggers that could lift future earnings and returns.",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-11",
+              "url": null,
+              "date": "2026-08-11"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "PAT has swung from losses to ₹347cr on a sharp revenue ramp (to ~₹1396cr), and TOPCon capacity expansion plus debt reduction are concrete proof points that could materially change revenue, EPS and ROE over the next few years.",
+          "confidence": null,
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals PAT series",
+              "url": "https://www.screener.in/company/WEBELSOLAR/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-11",
+              "url": null,
+              "date": "2026-08-11"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Promoter pledge was very high (89.4% per Screener, reported as 80% on the concall) though reduced sharply to ~16% after debt prepayment — a positive trend, but the historically high pledge level is itself a governance caution rather than a clean positive, so marking as unknown pe",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals promoter pledge",
+            "url": "https://www.screener.in/company/WEBELSOLAR/",
+            "date": null
+          },
+          {
+            "kind": "concall",
+            "label": "Earnings-call highlights 2026-08-11",
+            "url": null,
+            "date": "2026-08-11"
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "WELENT": {
+      "ticker": "WELENT",
+      "name": "Welspun Enterp",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Infrastructure/EPC and HAM asset model shows decent margins (OPM ~24%) and moderate ROCE (~16.7%), but construction/EPC businesses are capital-intensive and cyclical rather than having clearly resilient economics.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WELENT/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Execution of complex projects like the Dharavi-Ghatkopar tunnel suggests some technical capability/qualification barriers in large infra EPC, but the sector overall remains largely tender/commodity-driven with limited pricing power.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-05",
+              "url": null,
+              "date": "2026-08-05"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Management guided ~15% FY27 revenue growth tied to India's infra capex cycle (tunnels, HAM roads), a moderate cyclical opportunity rather than a proven structural multi-year share-gain story.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-05",
+              "url": null,
+              "date": "2026-08-05"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "Commencement of Dharavi-Ghatkopar tunnel execution and the ₹1,000cr Aunta-Simaria HAM asset divestment are concrete, evidence-based triggers that could improve revenue recognition and balance-sheet returns.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-05",
+              "url": null,
+              "date": "2026-08-05"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "PAT has been volatile (126 to 726 to 319 to 545 cr across recent years) and revenue growth has been modest (3y sales CAGR 12%), so while the tunnel project and asset sale are proof points, consistent earnings translation is not yet demonstrated.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WELENT/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No explicit governance red flag or positive governance evidence cited beyond 0% promoter pledge, which is a mildly positive data point but insufficient alone to confirm clean governance.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/WELENT/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "announcement",
+        "concall"
+      ],
+      "sourceCount": 3
+    },
+    "WHEELS": {
+      "ticker": "WHEELS",
+      "name": "Wheels India",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "Wheels India (wheels/components for commercial vehicles, tractors, off-highway) shows improving but still thin profitability (OPM ~7.8%, NPM ~2.6%, ROCE ~18.8%, ROE ~15.8%), reflecting an average, capital-intensive, cyclical auto-ancillary business rather than a clearly superior ",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WHEELS/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Wheels/rims for CV, tractor and off-highway OEMs require engineering and qualification approvals giving some stickiness with OEMs, but the product is largely a metal-forming commodity component without strong pricing power, as implied by persistently low net margins (~2.6%).",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - margins",
+              "url": "https://www.screener.in/company/WHEELS/",
+              "date": null
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Revenue has grown strongly in recent years (3-yr sales CAGR ~41%) tracking commercial-vehicle and off-highway cyclical demand, but this is tied to cyclical auto capex cycles rather than a clearly structural multi-year share-gain story based on the evidence given.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - sales growth",
+              "url": "https://www.screener.in/company/WHEELS/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "PAT has risen sharply (from ~74 to ~195 over the recent series) suggesting an ongoing margin/earnings recovery, but no specific new capacity, product or customer catalyst is evidenced beyond the financial trend itself.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - PAT trend",
+              "url": "https://www.screener.in/company/WHEELS/",
+              "date": null
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "Concrete proof points are visible in the financials: PAT nearly tripled (74→195) while revenue grew from ~3966 to ~6137 over the same period, and EPS 5-yr CAGR is ~19.2%, indicating the growth/earnings-recovery thesis is already materially showing up in results.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - revenue/PAT/EPS series",
+              "url": "https://www.screener.in/company/WHEELS/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No specific governance red flags (pledge is 0%, D/E moderate at 0.5) nor explicit positive governance commentary (e.g., board independence, related-party disclosures) is provided in the evidence to make a clear pass/fail call.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - pledge/D-E",
+            "url": "https://www.screener.in/company/WHEELS/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials"
+      ],
+      "sourceCount": 1
+    },
+    "WINDLAS": {
+      "ticker": "WINDLAS",
+      "name": "Windlas Biotech",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "A contract manufacturing/formulations pharma business with decent but not exceptional margins (OPM 13%, NPM 7.1%) and moderate ROCE/ROE (15.9%/12.2%), indicating an average-economics CDMO model rather than a high-return franchise.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WINDLAS/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Being a CDMO with CDMO revenue growing 29% YoY suggests some customer-qualification stickiness, but trade generics are stagnant, pointing to only partial differentiation versus a largely commoditized formulations business.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-11"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "3-year sales growth of 17% and rising revenue (428→904) show a moderate growth trajectory, but with trade generics flat, growth is currently concentrated in one segment rather than a clear multi-year structural story across the whole business.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WINDLAS/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-11"
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 2,
+          "rationale": "Plant 6 commercialization targeted by end-Q2 represents a concrete, evidence-based capacity catalyst that could lift CDMO volumes and margins.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-11"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "CDMO growth of 29% YoY and steady PAT growth (16→66 over the period) show commercial progress, but stagnant trade generics and modest ROE (12.2%) limit the near-term scale of impact on overall returns.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/WINDLAS/",
+              "date": null
+            },
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-08-11"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Promoter pledge is 0% and D/E is low, which are mildly positive signals, but no explicit governance commentary (audit, related-party transactions, board independence) is provided to confirm a clean governance assessment.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals",
+            "url": "https://www.screener.in/company/WINDLAS/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall"
+      ],
+      "sourceCount": 2
+    },
+    "ZENTEC": {
+      "ticker": "ZENTEC",
+      "name": "Zen Technologies",
+      "answeredAt": "2026-11-24T16:01:01.521Z",
+      "model": "claude-sonnet-5",
+      "answerVersion": 1,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "High operating (49.2% OPM) and net margins (24.1% NPM) with zero debt indicate an economically attractive, asset-light defense-tech model tied to critical simulator/training and anti-drone products.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/ZENTEC/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 2,
+          "rationale": "Entry into Air Force with C295 flight simulator and focus on anti-drone systems suggests a specialized, qualification-barrier-driven niche in defense simulation/training rather than a commodity product.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-07-27"
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue has scaled from ~70 to over 900+ (recent peak) across years with multi-year defense modernization themes (simulators, anti-drone) pointing to a structural multi-year growth runway, though recent revenue dip (974→688→843) shows order lumpiness.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue series",
+              "url": "https://www.screener.in/company/ZENTEC/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Management guides margin expansion to mid-30s EBITDA in FY27 and has launched a new C295 simulator product, but explicitly noted zero anti-drone or simulator tenders issued yet, making the catalyst plausible but unproven in order terms.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights",
+              "url": null,
+              "date": "2026-07-27"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Broker commentary cites a 'strong recovery in performance backed by pick-up in execution' with +32% upside, but underlying revenue/PAT in the most recent two years show a decline from peak, so proof points are directional rather than fully conclusive.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "broker",
+              "label": "SBI Securities",
+              "url": "https://t.me/researchreportss/107351",
+              "date": "2026-11-04"
+            },
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals PAT series",
+              "url": "https://www.screener.in/company/ZENTEC/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Zero promoter pledge and nil debt are positive data points but no explicit governance commentary (board independence, related-party transactions, auditor remarks) is provided to confirm a clean governance pass.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - pledge/D-E",
+            "url": "https://www.screener.in/company/ZENTEC/",
+            "date": null
+          }
+        ]
+      },
+      "evidenceKinds": [
+        "financials",
+        "concall",
+        "broker"
+      ],
+      "sourceCount": 3
     }
   }
 }
