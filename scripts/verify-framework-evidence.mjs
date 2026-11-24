@@ -1,7 +1,7 @@
 // verify-framework-evidence.mjs — A7b: per-company evidence assembly from committed/free sources. Offline.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { financialEvidence, announcementEvidence, concallEvidence, assembleEvidence } from './lib/framework-evidence.mjs';
+import { financialEvidence, announcementEvidence, concallEvidence, brokerEvidence, assembleEvidence } from './lib/framework-evidence.mjs';
 
 const fund = JSON.parse(readFileSync(new URL('../public/data/funnel-fundamentals.json', import.meta.url)));
 const arr = Array.isArray(fund) ? fund : fund.companies || fund.rows || Object.values(fund).find(Array.isArray);
@@ -53,17 +53,33 @@ ok('concallEvidence: by ticker, newest first, substance only, no provider score/
   assert.ok(!/[▲▼●]/.test(e[0].text), 'the directional markers are stripped');
   assert.ok(!/\b(70|80)\b/.test(e[0].text + e[0].label), 'the provider score is never passed through');
 });
-ok('assembleEvidence combines financials + announcements + concalls, passes validated extra, drops bad extra', () => {
+const brokers = [
+  { ticker: 'ABC', broker: 'Nuvama', kind: 'buy', upsidePct: 24, points: 'Order book visibility supports re-rating', publishedAt: '2026-11-18T06:00:00Z', url: 'https://t.me/researchreportss/111' },
+  { ticker: 'ABC', broker: 'Geojit', kind: 'view', upsidePct: null, points: 'Capacity expansion on track', publishedAt: '2026-11-21T06:00:00Z', url: 'not-a-url' },
+  { ticker: 'ABC', broker: 'X', kind: 'view', points: '', publishedAt: '2026-11-22T06:00:00Z' }, // no cited words -> dropped
+  { ticker: 'XYZ', broker: 'Y', points: 'other co', publishedAt: '2026-11-23T06:00:00Z' },
+];
+ok('brokerEvidence: by ticker, newest first, cited words kept, attributed + safe link', () => {
+  const e = brokerEvidence(brokers, 'abc');
+  assert.equal(e.length, 2, 'two reports with cited words; the empty one is dropped');
+  assert.equal(e[0].date, '2026-11-21');                     // newest first
+  assert.equal(e[0].kind, 'broker');
+  assert.ok(/Geojit/.test(e[0].label) && /Capacity expansion/.test(e[0].text), 'the broker and its cited words are the evidence');
+  assert.equal(e[0].url, null, 'a non-http url is dropped');
+  assert.equal(e[1].url, 'https://t.me/researchreportss/111', 'a public post link is kept');
+  assert.ok(/\+24% stated upside/.test(e[1].text), 'a stated upside is attributed, not adopted');
+});
+ok('assembleEvidence combines financials + announcements + concalls + brokers, passes extra, drops bad', () => {
   const extra = [
-    { kind: 'broker', label: 'Nuvama', text: '20% upside' },
     { kind: 'bogus', label: 'nope', text: 'x' },
     { kind: 'concall', label: 'empty', text: '' },
   ];
-  const items = assembleEvidence({ ticker: 'ABC', fundamentals: rec, announcements: rows, concalls: scans, extra });
+  const items = assembleEvidence({ ticker: 'ABC', fundamentals: rec, announcements: rows, concalls: scans, brokers, extra });
   const kinds = items.map((i) => i.kind);
   assert.ok(kinds.includes('financials') && kinds.includes('announcement') && kinds.includes('concall') && kinds.includes('broker'));
   assert.ok(!kinds.includes('bogus'));
   assert.equal(items.filter((i) => i.kind === 'concall').length, 2, 'both substantive calls are evidence');
+  assert.equal(items.filter((i) => i.kind === 'broker').length, 2, 'both cited broker reports are evidence');
 });
 
 console.log(`\nverify-framework-evidence: ${pass} passed, ${fail} failed`);

@@ -81,15 +81,41 @@ export function concallEvidence(rows, ticker, { limit = 3 } = {}) {
     .filter(Boolean);
 }
 
-/** Assemble the full evidence array for one company from whatever sources the runner passes. Concalls are
- *  the committed concall feed (concall-scans.json rows); `extra` kinds (broker) are validated and passed
- *  through, so Phase 3 adds inputs without touching anything. */
-export function assembleEvidence({ ticker, fundamentals, announcements, concalls, extra = [] } = {}) {
+/** Recent broker research on a ticker, from the committed broker feed (broker-reports.json `reports`),
+ *  newest first, bounded. The evidence is the broker's OWN cited one-liner and its stated stance/upside —
+ *  attributed to the broker and linked to the post, exactly as the Broker tab reproduces it. An analyst's
+ *  published view bears on the growth-runway / differentiation / catalyst questions; the model judges it,
+ *  it never adopts the broker's target as ours. Only the model's paraphrase is stored. */
+export function brokerEvidence(rows, ticker, { limit = 6 } = {}) {
+  const up = String(ticker || '').toUpperCase();
+  return (Array.isArray(rows) ? rows : [])
+    .filter((r) => String(r.ticker || '').toUpperCase() === up && r.points)
+    .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')))
+    .slice(0, limit)
+    .map((r) => {
+      const d = r.publishedAt ? String(r.publishedAt).slice(0, 10) : null;
+      const stance = r.kind && r.kind !== 'view' ? ` (${r.kind})` : '';
+      const upside = typeof r.upsidePct === 'number' && Number.isFinite(r.upsidePct) ? `, ${r.upsidePct > 0 ? '+' : ''}${Math.round(r.upsidePct)}% stated upside` : '';
+      return {
+        kind: 'broker',
+        label: `${r.broker || 'Broker'}${stance}${d ? ` — ${d}` : ''}`,
+        url: /^https?:\/\//i.test(r.url || '') ? r.url : null, // the feed's own public post link
+        date: d,
+        text: `${r.broker || 'Broker'} research${stance}${upside}: ${String(r.points)}`,
+      };
+    });
+}
+
+/** Assemble the full evidence array for one company from whatever sources the runner passes: financials,
+ *  corporate announcements, concall highlights and broker research — all committed/free Glow feeds. `extra`
+ *  stays open for any future {kind} the contract accepts, without touching callers. */
+export function assembleEvidence({ ticker, fundamentals, announcements, concalls, brokers, extra = [] } = {}) {
   const items = [];
   const fin = financialEvidence(fundamentals);
   if (fin) items.push(fin);
   items.push(...announcementEvidence(announcements, ticker));
   items.push(...concallEvidence(concalls, ticker));
+  items.push(...brokerEvidence(brokers, ticker));
   for (const e of extra) if (e && EVIDENCE_KINDS.includes(e.kind) && e.text) items.push({ kind: e.kind, label: String(e.label || e.kind), url: e.url || null, date: e.date || null, text: String(e.text) });
   return items;
 }

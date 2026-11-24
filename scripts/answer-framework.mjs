@@ -21,7 +21,7 @@ const readJson = (p, d = null) => (existsSync(p) ? JSON.parse(readFileSync(p, 'u
 /** Which companies to (re)answer this run. Unanswered / stale-prompt-version first, then companies with
  *  NEW EVIDENCE since they were last answered — a new announcement OR a new earnings call — ordered by
  *  ticker. Bounded by the caller. */
-export function selectDue(withTicker, prior, announcements, now, concalls) {
+export function selectDue(withTicker, prior, announcements, now, concalls, brokers) {
   const latest = new Map();
   const note = (list, dateOf) => {
     for (const r of list || []) {
@@ -32,6 +32,7 @@ export function selectDue(withTicker, prior, announcements, now, concalls) {
   };
   note(announcements, (r) => r.date || String(r.publishedAt || '').slice(0, 10));
   note(concalls, (r) => r.date || (r.when ? String(r.when).slice(0, 10) : ''));
+  note(brokers, (r) => (r.publishedAt ? String(r.publishedAt).slice(0, 10) : ''));
   const rank = (c) => {
     const p = prior[c.key];
     if (!p || p.answerVersion !== FA_ANSWER_VERSION) return 0;                     // never answered / old prompt
@@ -45,14 +46,14 @@ export function selectDue(withTicker, prior, announcements, now, concalls) {
 
 /** The pure orchestration — `modelCall` is injectable so it is testable offline with no key/network. Returns
  *  { store, summary }. A model/contract failure for one company is logged and skipped, never fatal. */
-export async function runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements, concalls = [], prior = {}, modelCall = answerModelCall, now = Date.now(), limit = 40, apiKey } = {}) {
+export async function runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements, concalls = [], brokers = [], prior = {}, modelCall = answerModelCall, now = Date.now(), limit = 40, apiKey } = {}) {
   const schema = buildResponseSchema(criteria);
   const kept = { ...(prior.companies || {}) };
-  const due = selectDue(companies.filter((c) => c.ticker), kept, announcements, now, concalls).slice(0, limit);
+  const due = selectDue(companies.filter((c) => c.ticker), kept, announcements, now, concalls, brokers).slice(0, limit);
   let answered = 0, skippedNoEvidence = 0, failed = 0;
   const failures = [];
   for (const c of due) {
-    const evidence = assembleEvidence({ ticker: c.ticker, fundamentals: fundByTicker.get(String(c.ticker).toUpperCase()), announcements, concalls });
+    const evidence = assembleEvidence({ ticker: c.ticker, fundamentals: fundByTicker.get(String(c.ticker).toUpperCase()), announcements, concalls, brokers });
     if (!evidence.length) { skippedNoEvidence++; continue; }  // never spend a model call on no evidence
     try {
       const { data: raw, model } = await modelCall({ apiKey, system: SYSTEM_PROMPT, user: buildUserPrompt({ company: c.name, ticker: c.ticker, criteria, gate, evidence }), schema });
@@ -85,6 +86,8 @@ async function main() {
   const announcements = ann.rows || ann.announcements || (Array.isArray(ann) ? ann : []);
   const scans = readJson(data('concall-scans.json'), { rows: [] });
   const concalls = scans.rows || scans.scans || (Array.isArray(scans) ? scans : []);
+  const brk = readJson(data('broker-reports.json'), { reports: [] });
+  const brokers = brk.reports || brk.rows || (Array.isArray(brk) ? brk : []);
   const prior = readJson(data('framework-answers.json'), {});
   const limit = Math.min(Number(process.env.FA_PER_RUN) || 40, FA_COMPANY_LIMIT);
   if (!process.env.OPENAI_API_KEY) {
@@ -92,7 +95,7 @@ async function main() {
     process.exit(1);
   }
   const { store, summary } = await runFrameworkAnswers({
-    criteria: fw.criteria, gate: fw.gate, companies: fw.companies || [], fundByTicker, announcements, concalls, prior,
+    criteria: fw.criteria, gate: fw.gate, companies: fw.companies || [], fundByTicker, announcements, concalls, brokers, prior,
     now: Date.now(), limit, apiKey: process.env.OPENAI_API_KEY,
   });
   writeFileSync(data('framework-answers.json'), JSON.stringify(store, null, 2) + '\n');
