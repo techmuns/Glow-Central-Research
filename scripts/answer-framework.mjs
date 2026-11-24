@@ -18,20 +18,25 @@ const here = dirname(fileURLToPath(import.meta.url));
 const data = (f) => resolve(here, '../public/data', f);
 const readJson = (p, d = null) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : d);
 
-/** Which companies to (re)answer this run. Unanswered / stale-prompt-version first, then companies with a
- *  new announcement since they were last answered (re-scoring), ordered by ticker. Bounded by the caller. */
-export function selectDue(withTicker, prior, announcements, now) {
-  const latestAnn = new Map();
-  for (const r of announcements || []) {
-    const t = String(r.ticker || '').toUpperCase();
-    const d = r.date || String(r.publishedAt || '').slice(0, 10);
-    if (t && d && (!latestAnn.has(t) || d > latestAnn.get(t))) latestAnn.set(t, d);
-  }
+/** Which companies to (re)answer this run. Unanswered / stale-prompt-version first, then companies with
+ *  NEW EVIDENCE since they were last answered — a new announcement OR a new earnings call — ordered by
+ *  ticker. Bounded by the caller. */
+export function selectDue(withTicker, prior, announcements, now, concalls) {
+  const latest = new Map();
+  const note = (list, dateOf) => {
+    for (const r of list || []) {
+      const t = String(r.ticker || '').toUpperCase();
+      const d = dateOf(r);
+      if (t && d && (!latest.has(t) || d > latest.get(t))) latest.set(t, d);
+    }
+  };
+  note(announcements, (r) => r.date || String(r.publishedAt || '').slice(0, 10));
+  note(concalls, (r) => r.date || (r.when ? String(r.when).slice(0, 10) : ''));
   const rank = (c) => {
     const p = prior[c.key];
     if (!p || p.answerVersion !== FA_ANSWER_VERSION) return 0;                     // never answered / old prompt
-    const last = latestAnn.get(String(c.ticker).toUpperCase());
-    if (last && p.answeredAt && last > String(p.answeredAt).slice(0, 10)) return 1; // new announcement -> re-score
+    const last = latest.get(String(c.ticker).toUpperCase());
+    if (last && p.answeredAt && last > String(p.answeredAt).slice(0, 10)) return 1; // new evidence -> re-score
     return -1;                                                                      // up to date -> not due
   };
   return withTicker.map((c) => ({ c, r: rank(c) })).filter((x) => x.r >= 0)
@@ -40,14 +45,14 @@ export function selectDue(withTicker, prior, announcements, now) {
 
 /** The pure orchestration — `modelCall` is injectable so it is testable offline with no key/network. Returns
  *  { store, summary }. A model/contract failure for one company is logged and skipped, never fatal. */
-export async function runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements, prior = {}, modelCall = answerModelCall, now = Date.now(), limit = 40, apiKey } = {}) {
+export async function runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements, concalls = [], prior = {}, modelCall = answerModelCall, now = Date.now(), limit = 40, apiKey } = {}) {
   const schema = buildResponseSchema(criteria);
   const kept = { ...(prior.companies || {}) };
-  const due = selectDue(companies.filter((c) => c.ticker), kept, announcements, now).slice(0, limit);
+  const due = selectDue(companies.filter((c) => c.ticker), kept, announcements, now, concalls).slice(0, limit);
   let answered = 0, skippedNoEvidence = 0, failed = 0;
   const failures = [];
   for (const c of due) {
-    const evidence = assembleEvidence({ ticker: c.ticker, fundamentals: fundByTicker.get(String(c.ticker).toUpperCase()), announcements });
+    const evidence = assembleEvidence({ ticker: c.ticker, fundamentals: fundByTicker.get(String(c.ticker).toUpperCase()), announcements, concalls });
     if (!evidence.length) { skippedNoEvidence++; continue; }  // never spend a model call on no evidence
     try {
       const { data: raw, model } = await modelCall({ apiKey, system: SYSTEM_PROMPT, user: buildUserPrompt({ company: c.name, ticker: c.ticker, criteria, gate, evidence }), schema });
@@ -78,6 +83,8 @@ async function main() {
   const fundByTicker = new Map(fundArr.filter((f) => f.ticker).map((f) => [String(f.ticker).toUpperCase(), f]));
   const ann = readJson(data('screener-announcements.json'), { rows: [] });
   const announcements = ann.rows || ann.announcements || (Array.isArray(ann) ? ann : []);
+  const scans = readJson(data('concall-scans.json'), { rows: [] });
+  const concalls = scans.rows || scans.scans || (Array.isArray(scans) ? scans : []);
   const prior = readJson(data('framework-answers.json'), {});
   const limit = Math.min(Number(process.env.FA_PER_RUN) || 40, FA_COMPANY_LIMIT);
   if (!process.env.OPENAI_API_KEY) {
@@ -85,7 +92,7 @@ async function main() {
     process.exit(1);
   }
   const { store, summary } = await runFrameworkAnswers({
-    criteria: fw.criteria, gate: fw.gate, companies: fw.companies || [], fundByTicker, announcements, prior,
+    criteria: fw.criteria, gate: fw.gate, companies: fw.companies || [], fundByTicker, announcements, concalls, prior,
     now: Date.now(), limit, apiKey: process.env.OPENAI_API_KEY,
   });
   writeFileSync(data('framework-answers.json'), JSON.stringify(store, null, 2) + '\n');

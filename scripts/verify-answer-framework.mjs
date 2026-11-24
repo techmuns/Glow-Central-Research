@@ -48,6 +48,16 @@ await ok('a NEW announcement after answeredAt re-scores that company only', asyn
   const r3 = await runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements: annNew, prior: run1.store, modelCall: goodModel, now: T3, limit: 10 });
   assert.equal(r3.summary.answered, 1);
 });
+await ok('a NEW concall after answeredAt re-scores that company, and concall is an evidence kind', async () => {
+  const T4 = Date.parse('2026-11-26T00:00:00Z');
+  const scans = [{ ticker: 'AAA', date: '2026-11-25', when: '2026-11-25T17:00:00+05:30', resultScore: 78, sentimentTier: 4, tags: ['▲ order book doubled', '● new plant commissioned'] }];
+  const due = selectDue(companies.filter((c) => c.ticker), run1.store.companies, ann, T4, scans).map((c) => c.ticker);
+  assert.ok(due.includes('AAA'), 'AAA re-scored on its new concall (no new announcement)');
+  assert.ok(!due.includes('BBB'), 'BBB (no new evidence) is not re-scored');
+  const r = await runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements: ann, concalls: scans, prior: run1.store, modelCall: goodModel, now: T4, limit: 10 });
+  assert.equal(r.summary.answered, 1);
+  assert.ok(r.store.companies.AAA.evidenceKinds.includes('concall'), 'the concall is recorded as an evidence kind for AAA');
+});
 await ok('a contract-violating model reply is counted failed, not stored', async () => {
   const badModel = async () => ({ data: { answers: [{ criterion: keys[0], score: 3, rationale: 'x', citations: [{ kind: 'financials', label: 'f' }] }], gate: null }, model: 'stub' });
   const r = await runFrameworkAnswers({ criteria, gate, companies: [companies[0]], fundByTicker, announcements: ann, prior: {}, modelCall: badModel, now: T1, limit: 10 });

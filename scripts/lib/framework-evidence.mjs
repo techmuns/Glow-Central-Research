@@ -53,13 +53,43 @@ export function announcementEvidence(rows, ticker, { limit = 25 } = {}) {
     }));
 }
 
-/** Assemble the full evidence array for one company from whatever sources the runner passes. Extra kinds
- *  (concall, broker) are validated and passed through, so Phase 2/3 add inputs without touching anything. */
-export function assembleEvidence({ ticker, fundamentals, announcements, extra = [] } = {}) {
+/** Recent earnings-call (concall) highlights for a ticker, from the committed concall feed
+ *  (concall-scans.json `rows`), newest first, bounded. The evidence is WHAT THE CALL DISCUSSED — the
+ *  highlight points — which directly answer the catalyst / differentiation / earnings-materiality
+ *  questions. The provider's own score and sentiment tier are DELIBERATELY NOT passed: the framework
+ *  answer is our own read of what was said, never a relabel of someone else's score, and the directional
+ *  ▲/▼/● markers are stripped for the same reason. The citation names the call by date, not the provider,
+ *  so no third-party brand reaches a customer surface, and only the model's PARAPHRASE is ever stored. */
+export function concallEvidence(rows, ticker, { limit = 3 } = {}) {
+  const up = String(ticker || '').toUpperCase();
+  return (Array.isArray(rows) ? rows : [])
+    .filter((r) => String(r.ticker || '').toUpperCase() === up && Array.isArray(r.tags) && r.tags.length)
+    .sort((a, b) => String(b.date || b.when || '').localeCompare(String(a.date || a.when || '')))
+    .slice(0, limit)
+    .map((r) => {
+      const d = r.date || (r.when ? String(r.when).slice(0, 10) : null);
+      const points = r.tags.map((t) => String(t).replace(/^[▲▼●○•+\-*\s]+/, '').trim()).filter(Boolean);
+      if (!points.length) return null;
+      return {
+        kind: 'concall',
+        label: `Earnings-call highlights${d ? ` — ${d}` : ''}`,
+        url: null, // no provider link: the brand stays off customer surfaces (the dashboard's standing rule)
+        date: d,
+        text: `Points discussed on the earnings call: ${points.join('; ')}.`,
+      };
+    })
+    .filter(Boolean);
+}
+
+/** Assemble the full evidence array for one company from whatever sources the runner passes. Concalls are
+ *  the committed concall feed (concall-scans.json rows); `extra` kinds (broker) are validated and passed
+ *  through, so Phase 3 adds inputs without touching anything. */
+export function assembleEvidence({ ticker, fundamentals, announcements, concalls, extra = [] } = {}) {
   const items = [];
   const fin = financialEvidence(fundamentals);
   if (fin) items.push(fin);
   items.push(...announcementEvidence(announcements, ticker));
+  items.push(...concallEvidence(concalls, ticker));
   for (const e of extra) if (e && EVIDENCE_KINDS.includes(e.kind) && e.text) items.push({ kind: e.kind, label: String(e.label || e.kind), url: e.url || null, date: e.date || null, text: String(e.text) });
   return items;
 }

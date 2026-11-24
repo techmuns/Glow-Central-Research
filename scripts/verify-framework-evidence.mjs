@@ -1,7 +1,7 @@
 // verify-framework-evidence.mjs — A7b: per-company evidence assembly from committed/free sources. Offline.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { financialEvidence, announcementEvidence, assembleEvidence } from './lib/framework-evidence.mjs';
+import { financialEvidence, announcementEvidence, concallEvidence, assembleEvidence } from './lib/framework-evidence.mjs';
 
 const fund = JSON.parse(readFileSync(new URL('../public/data/funnel-fundamentals.json', import.meta.url)));
 const arr = Array.isArray(fund) ? fund : fund.companies || fund.rows || Object.values(fund).find(Array.isArray);
@@ -37,18 +37,33 @@ ok('announcementEvidence bounds the count', () => {
   const many = Array.from({ length: 60 }, (_, i) => ({ ticker: 'ABC', title: 'a' + i, url: 'https://b/' + i, publishedAt: `2026-11-01T0${i % 9}:00:00Z` }));
   assert.equal(announcementEvidence(many, 'ABC', { limit: 25 }).length, 25);
 });
-ok('assembleEvidence combines financials + announcements, passes validated extra, drops bad extra', () => {
+const scans = [
+  { ticker: 'ABC', date: '2026-08-09', when: '2026-08-09T17:00:00+05:30', resultScore: 80, sentimentTier: 4, tags: ['▲ capacity +2 MTPA guided', '● export order pipeline'] },
+  { ticker: 'ABC', date: '2026-11-05', when: '2026-11-05T17:00:00+05:30', resultScore: 70, sentimentTier: 3, tags: ['▲ P&L turn to black guided', '▼ raw-material cost pressure'] },
+  { ticker: 'ABC', date: '2026-05-10', tags: [] },         // no substance -> dropped
+  { ticker: 'XYZ', date: '2026-11-01', tags: ['not abc'] },
+];
+ok('concallEvidence: by ticker, newest first, substance only, no provider score/marker/brand', () => {
+  const e = concallEvidence(scans, 'abc');
+  assert.equal(e.length, 2, 'two calls with substance; the empty one is dropped');
+  assert.equal(e[0].date, '2026-11-05');                   // newest first
+  assert.equal(e[0].kind, 'concall');
+  assert.equal(e[0].url, null, 'no provider link (brand stays off)');
+  assert.ok(/P&L turn to black/.test(e[0].text), 'the discussed point is the evidence');
+  assert.ok(!/[▲▼●]/.test(e[0].text), 'the directional markers are stripped');
+  assert.ok(!/\b(70|80)\b/.test(e[0].text + e[0].label), 'the provider score is never passed through');
+});
+ok('assembleEvidence combines financials + announcements + concalls, passes validated extra, drops bad extra', () => {
   const extra = [
-    { kind: 'concall', label: 'Q2 FY27 concall', url: null, date: '2026-10-20', text: 'management cited switching costs' },
     { kind: 'broker', label: 'Nuvama', text: '20% upside' },
     { kind: 'bogus', label: 'nope', text: 'x' },
     { kind: 'concall', label: 'empty', text: '' },
   ];
-  const items = assembleEvidence({ ticker: 'ABC', fundamentals: rec, announcements: rows, extra });
+  const items = assembleEvidence({ ticker: 'ABC', fundamentals: rec, announcements: rows, concalls: scans, extra });
   const kinds = items.map((i) => i.kind);
   assert.ok(kinds.includes('financials') && kinds.includes('announcement') && kinds.includes('concall') && kinds.includes('broker'));
   assert.ok(!kinds.includes('bogus'));
-  assert.equal(items.filter((i) => i.kind === 'concall').length, 1);
+  assert.equal(items.filter((i) => i.kind === 'concall').length, 2, 'both substantive calls are evidence');
 });
 
 console.log(`\nverify-framework-evidence: ${pass} passed, ${fail} failed`);
