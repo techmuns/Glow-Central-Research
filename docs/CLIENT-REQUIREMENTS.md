@@ -44,6 +44,10 @@ screening funnel.** Everything in PART A below is this session's work.
 3-yr profit) plus a governance red-flag; the desk's typed score always overrides, nothing is invented
 (a missing metric is null, never 0), and the two qualitative criteria are marked *proxies* to confirm.
 209 of 243 companies auto-score today; the rest fill as the authenticated walk lands their 3-yr metrics.
+**This is a QUANT FLOOR, not the real answer.** The five criteria are QUESTIONS whose honest answers come
+from the DOCUMENTS (concalls, announcements, broker reports, filings), not one ratio — answering them with
+AI is **A7b** below (user-approved 24 Nov). The Screener login is now set (funnel-universe-refresh ran
+successfully 22 Nov), so the quant universe is filling; **Telegram is the only credential still pending.**
 
 **Awaiting the user's input:** `SCREENER_USERNAME`/`SCREENER_PASSWORD` secrets (chosen 21 Nov — the
 "configure once, forever automated" path for the Screener universe); A9 broker ingestion (Telegram/email
@@ -170,6 +174,49 @@ The founder's explicit UI spec `[f 3:08–5:36]`, Groww-style (ref URL the user 
 ### A7. Framework scoring worksheet — ✅ SHIPPED (#1561), integrate into A6
 The qualitative step as a standalone editable, shared tab (5 criteria 0–2 + Governance gate, 338 companies).
 Next: make it the step-4 surface inside the funnel.
+
+### A7b. ANSWER the framework's five questions from the documents (the AI qualitative pass) — ⬜ TODO (user-approved 24 Nov)
+The client's Framework (`scripts/fixtures/framework.xlsx` → `public/data/framework.json`) is **five QUESTIONS**
+scored 0/1/2 + a Governance Pass/Fail gate (max 10). The questions, verbatim from the workbook:
+1. **Business quality** — *"Is the business economically attractive, understandable and resilient?"*
+   (0 weak economics · 1 average · 2 attractive economics, critical product or defensible position)
+2. **Differentiation** — *"Does it have a niche, switching costs, qualification barriers or pricing power?"*
+   (0 commodity, no advantages · 1 some · 2 niche, limited qualified suppliers, switching costs or a demonstrable advantage)
+3. **Growth runway** — *"Is there a credible 5–10 yr opportunity in its end markets or market share?"*
+   (0 no credible path · 1 moderate/cyclical · 2 structural multi-year growth or significant share gains)
+4. **Catalyst/inflection** — *"Is there a specific, credible change that could materially improve earnings, returns or intrinsic value?"*
+   (0 no trigger · 1 possible but unproven · 2 evidence-based catalyst: capacity, new products, customers, margin recovery)
+5. **Earnings materiality** — *"Are there concrete proof points — customer wins, order conversion, utilisation, margins, commercial progress — that support the thesis?"*
+   (0 unlikely to matter · 1 moderate · 2 can change revenue, EPS, ROE/ROA within 3–5 yrs)
+Governance — Pass/Fail gate (a fail disqualifies).
+
+These are QUALITATIVE questions; their honest answers come from READING the company's documents, not one ratio.
+Today `framework-autoscore.js` fills each from a financial PROXY (ROCE / OPM / 3-yr sales / acceleration /
+3-yr profit) — a deterministic quant FLOOR, nothing manual, the two softest (differentiation, catalyst)
+marked *"proxy — review"*. **The real thing (TODO):** an AI "framework analyst" pass that reads the evidence
+and ANSWERS each question per company with a 0/1/2, a one-line rationale IN THE QUESTION'S OWN TERMS, and a
+SOURCE CITATION — overridable by the desk, nothing invented (no evidence ⇒ null, never 0).
+
+Answer sources per question, and what we actually hold:
+- business-quality / growth-runway / earnings-materiality: financials (**HAVE** — Screener fundamentals) +
+  announcements (**HAVE**) + broker reports (A9, credential-gated).
+- differentiation (moat) / catalyst/inflection: need the business read — announcements (**HAVE**), broker
+  research (A9), con-call content.
+- Con-call: we hold StockScans' ANALYSIS/highlights (reproduce, per the honesty rules) and the metered
+  Concall Deep Dive report; RAW transcript text is **NOT** held — BSE files transcript PDFs as announcements,
+  which would need a fetch/read path wired (a real dependency to decide). Annual reports: not captured today.
+
+Rules (same as the dashboard): every answer cites the exact filing/report; the desk's typed score always
+overrides; **re-score a company when a new material announcement lands** (A6 line ~164) and move changes into
+the watchlist; token-heavy ⇒ run PERIODICALLY, not daily (founder `[c 53:46]`, Tech Muns limits reset Sunday);
+reuse the Ask Research **Claude-on-Bedrock** path for the reasoning. **Ties to A8** (the engine may bring
+Firecrawl for annual-report/transcript fetching), so A7b and A8 are best built together.
+
+Phasing: (1) announcements + financials + (once Telegram on) broker reports → real answers for catalyst,
+earnings-materiality, growth-runway, business-quality (sources we already hold); (2) wire a con-call content
+source (StockScans highlights, then BSE transcript PDFs) → differentiation + business-quality depth;
+(3) auto re-score on new announcements. Decisions needed: the con-call transcript source, and confirm the
+LLM/budget path.
 
 ### A8. Merge the LKP / klpdash engine; build the "Moonshot stock screener" — ⬜ TODO
 `[f 2:27–3:00, 9:24–9:39]` *"whatever data/API isn't built into THIS dashboard, bring it from the LKP one,
