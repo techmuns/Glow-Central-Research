@@ -23,35 +23,47 @@ import { autoScoreIndex } from '../data/framework-autoscore.js';
 export const meta = TAB_META.framework;
 
 let framework = null; // framework.json (rubric + company list)
-let autoIndex = null; // ticker → deterministic auto-scores (data/framework-autoscore.js)
+let autoIndex = null; // ticker → deterministic PROXY scores (data/framework-autoscore.js)
+let aiAnswers = null; // company key → AI-read answers (data/framework-answers.json → companies), or null
 let table = null;
 let ctxRef = null;
 let loadError = false;
 
 const shortLabel = (label) => escapeHtml(String(label || '').replace('Catalyst/infelction', 'Catalyst').replace('Earnings materiality', 'Earnings').replace('Business quality', 'Business').replace('Growth runway', 'Growth'));
 
+// A cell's pill carries its SOURCE on its face: a solid pill is the desk's own score, a dotted-brand
+// underline an AI read from the company's documents, a dashed-slate underline the financial proxy.
+const pillTip = (source, basis) =>
+  source === 'ai' ? `AI read — ${escapeHtml(basis || 'from the company\'s documents')}. Click the company for the sources, or to override.`
+    : source === 'auto' ? `Proxy (financial) — ${escapeHtml(basis || '')}. Click to override with a document read.`
+      : 'Scored by the desk';
 const scorePill = (v, source, basis) =>
   v === null || v === undefined
-    ? '<span class="fw-pill fw-pill-none" title="No data yet — fills when the fundamentals land">—</span>'
-    : `<span class="fw-pill fw-pill-${v}${source === 'auto' ? ' fw-pill-auto' : ''}" title="${source === 'auto' ? `AI auto-score — ${escapeHtml(basis || '')}. Click the company to override.` : 'Scored by the desk'}">${v}</span>`;
+    ? '<span class="fw-pill fw-pill-none" title="No answer yet — fills when the evidence lands">—</span>'
+    : `<span class="fw-pill fw-pill-${v}${source === 'ai' ? ' fw-pill-ai' : source === 'auto' ? ' fw-pill-auto' : ''}" title="${pillTip(source, basis)}">${v}</span>`;
 
+const gateTip = (source, basis, verb) =>
+  source === 'ai' ? `AI read — ${escapeHtml(basis || '')}. Click to override.`
+    : source === 'auto' ? `${verb} — ${escapeHtml(basis || '')}. Click to override.`
+      : `Governance ${verb.toLowerCase()} by the desk`;
 const gateBadge = (gate, source, basis) =>
-  gate === 'pass' ? '<span class="fw-gate fw-gate-pass">Pass</span>'
-    : gate === 'fail' ? `<span class="fw-gate fw-gate-fail${source === 'auto' ? ' fw-gate-auto' : ''}" title="${source === 'auto' ? `Auto-flagged — ${escapeHtml(basis || '')}. Click to override.` : 'Governance failed by the desk'}">Fail</span>`
+  gate === 'pass' ? `<span class="fw-gate fw-gate-pass${source === 'ai' ? ' fw-gate-ai' : ''}" title="${gateTip(source, basis, 'Passed')}">Pass</span>`
+    : gate === 'fail' ? `<span class="fw-gate fw-gate-fail${source === 'auto' ? ' fw-gate-auto' : source === 'ai' ? ' fw-gate-ai' : ''}" title="${gateTip(source, basis, 'Flagged')}">Fail</span>`
       : '<span class="fw-pill fw-pill-none" title="Governance not judged yet">—</span>';
 
 function buildRows() {
-  return rankRows(frameworkRows(framework, record(), autoIndex));
+  return rankRows(frameworkRows(framework, record(), autoIndex, aiAnswers));
 }
 
 function scopeMeta() {
   const rec = record();
   const rows = framework ? framework.companies.length : 0;
   const built = buildRows();
-  const autoN = built.filter((r) => r.autoCount > 0).length;
+  const aiN = built.filter((r) => r.aiCount > 0 || r.gateSource === 'ai').length;
+  const proxyN = built.filter((r) => r.autoCount > 0).length;
   const typedN = built.filter((r) => r.typedCount > 0 || r.gateSource === 'typed').length;
   const originWord = { live: 'Shared · up to date', store: 'Shared · saved copy', local: 'This device only (not yet shared)', empty: '' }[rec.origin] || '';
-  return `<span class="fw-meta-pill" title="Auto-scored from the funnel fundamentals; the desk can override any cell. The scope toggle does not apply.">${rows} companies · ${autoN} AI-scored${typedN ? ` · ${typedN} desk-edited` : ''}${originWord ? ` · ${escapeHtml(originWord)}` : ''}</span>`;
+  return `<span class="fw-meta-pill" title="Answered from each company's own documents where read (AI), from the funnel fundamentals otherwise (proxy); the desk can override any cell. The scope toggle does not apply.">${rows} companies${aiN ? ` · ${aiN} AI-read` : ''} · ${proxyN} proxy${typedN ? ` · ${typedN} desk-edited` : ''}${originWord ? ` · ${escapeHtml(originWord)}` : ''}</span>`;
 }
 
 export function render(ctx) {
@@ -67,6 +79,9 @@ export function render(ctx) {
     Promise.all([
       revalidatedJson('data/framework.json').then((d) => { framework = d; }).catch(() => { loadError = true; }),
       revalidatedJson('data/funnel-fundamentals.json').then((d) => { autoIndex = autoScoreIndex(d?.companies || []); }).catch(() => { autoIndex = null; }),
+      // The AI-read answers (A7b). Optional: the file is 404 until the scheduled run first writes it,
+      // and a missing/failed read simply leaves the proxy floor in place — never an error on screen.
+      revalidatedJson('data/framework-answers.json').then((d) => { aiAnswers = d?.companies || null; }).catch(() => { aiAnswers = null; }),
       loadFramework().catch(() => {}),
     ]).then(() => { if (ctxRef === ctx) render(ctx); });
     return;
@@ -78,7 +93,7 @@ export function render(ctx) {
     { label: '#', get: (r) => (r.rank == null ? '—' : String(r.rank)), align: 'right', sortable: true, sortValue: (r) => (r.rank == null ? 1e9 : r.rank) },
     ...criteria.map((crit) => ({
       label: shortLabel(crit.label), html: true, align: 'center', sortable: true,
-      get: (r) => scorePill(r.scores[crit.key], r.source[crit.key], r.autoBasis[crit.key]),
+      get: (r) => scorePill(r.scores[crit.key], r.source[crit.key], r.source[crit.key] === 'ai' ? r.aiBasis[crit.key] : r.autoBasis[crit.key]),
       sortValue: (r) => (r.scores[crit.key] == null ? -1 : r.scores[crit.key]),
     })),
     { label: 'Gov', get: (r) => gateBadge(r.gate, r.gateSource, r.gateBasis), html: true, align: 'center', sortable: true, sortValue: (r) => (r.gate === 'fail' ? 0 : r.gate === 'pass' ? 2 : 1) },
@@ -109,7 +124,7 @@ export function render(ctx) {
 
   ctx.root.innerHTML = `
     ${sectionHead({ title: 'Framework', description: meta.subtitle, meta: scopeMeta() })}
-    <div class="fw-howto">Every company is <strong>auto-scored</strong> from the funnel fundamentals — hover any score for its basis; the two <em>proxy</em> criteria (differentiation, catalyst) are a financial read to confirm. Click a company to override any cell. Total is out of ${criteria.length * 2}; a Governance <em>Fail</em> sorts last. Edits are shared with the desk.</div>
+    <div class="fw-howto">Each question is answered from the company's <strong>own documents</strong> where they have been read — an <span class="fw-pill fw-pill-ai" style="min-width:0;padding:0 5px">AI read</span> carries a one-line reason and its sources (open a company to see them) — and from the funnel fundamentals otherwise (a <span class="fw-pill fw-pill-auto" style="min-width:0;padding:0 5px">proxy</span>, hover for its basis). Click a company to override any cell. Total is out of ${criteria.length * 2}; a Governance <em>Fail</em> sorts last. Edits are shared with the desk.</div>
     ${table.html}
   `;
   table.wire(ctx.root);
@@ -124,6 +139,16 @@ function openScoreDrill(key) {
   const rec = record();
   const val = (field) => rec.valueFor(key, field);
   const auto = autoIndex && company.ticker ? autoIndex.get(String(company.ticker).toUpperCase()) : null;
+  const aiRec = aiAnswers ? (aiAnswers[key] || null) : null;
+
+  // Render an AI answer's cited sources. A url becomes a link only when it is http(s) (external
+  // content); everything is escaped — these are model-produced strings over document data.
+  const citeList = (cites) => (cites || []).map((c) => {
+    const txt = `${escapeHtml(c.label || c.kind || 'source')}${c.date ? ` · ${escapeHtml(c.date)}` : ''}`;
+    return c.url && /^https?:\/\//i.test(c.url)
+      ? `<a class="fw-cite" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${txt}</a>`
+      : `<span class="fw-cite">${txt}</span>`;
+  }).join('');
 
   const scoreButtons = (field, current) => [0, 1, 2].map((n) =>
     `<button type="button" class="fw-score-btn${current === n ? ' fw-score-btn-on' : ''}" data-fw-score data-fw-field="${escapeHtml(field)}" data-fw-value="${n}" aria-pressed="${current === n}">${n}</button>`).join('');
@@ -132,18 +157,27 @@ function openScoreDrill(key) {
     const sv = val(`score:${crit.key}`);
     const why = val(`why:${crit.key}`) || '';
     const a = auto?.scores?.[crit.key];
-    const effective = Number.isInteger(sv) ? sv : (a ? a.score : null); // highlight the live value: typed, else auto
+    const aiA = aiRec?.answers?.[crit.key];
+    const aiScored = aiA && Number.isInteger(aiA.score);
+    // highlight the live value in the rubric: typed wins, else the AI read, else the proxy
+    const effective = Number.isInteger(sv) ? sv : (aiScored ? aiA.score : (a ? a.score : null));
+    const overrideWord = Number.isInteger(sv) ? ' · your score above overrides it' : ' · type a score above to override';
     const levels = (crit.levels || []).map((lvl, i) => `<li class="fw-level${effective === i ? ' fw-level-on' : ''}">${escapeHtml(lvl)}</li>`).join('');
+    // The AI read supersedes the proxy for the score, so show the AI note when present, else the proxy note.
+    const evidenceNote = aiScored
+      ? `<div class="fw-ai-note"><p>AI read <strong>${aiA.score}</strong>${aiA.confidence ? ` · ${escapeHtml(aiA.confidence)} confidence` : ''} — ${escapeHtml(aiA.rationale || '')}${overrideWord}</p>${aiA.citations?.length ? `<p class="fw-cites">Sources: ${citeList(aiA.citations)}</p>` : ''}</div>`
+      : (a ? `<p class="fw-auto-note">Proxy (financial) <strong>${a.score}</strong> — ${escapeHtml(a.basis)}${overrideWord}</p>` : '');
     return `<section class="fw-crit">
       <div class="fw-crit-head"><h4>${escapeHtml(crit.label)}</h4><div class="fw-score-group" role="group" aria-label="${escapeHtml(crit.label)} score">${scoreButtons(`score:${crit.key}`, Number.isInteger(sv) ? sv : null)}<button type="button" class="fw-score-clear" data-fw-clear data-fw-field="score:${escapeHtml(crit.key)}" title="Clear this score">clear</button></div></div>
       ${crit.question ? `<p class="fw-crit-q">${escapeHtml(crit.question)}</p>` : ''}
       <ul class="fw-levels">${levels}</ul>
-      ${a ? `<p class="fw-auto-note">AI auto-score <strong>${a.score}</strong> — ${escapeHtml(a.basis)}${Number.isInteger(sv) ? ' · your score above overrides it' : ' · type a score above to override'}</p>` : ''}
+      ${evidenceNote}
       <textarea class="fw-why" data-fw-text data-fw-field="why:${escapeHtml(crit.key)}" rows="2" maxlength="600" placeholder="Rationale (optional) — why this score?">${escapeHtml(why)}</textarea>
     </section>`;
   };
 
   const gate = val('gate');
+  const aiGate = aiRec?.gate && (aiRec.gate.value === 'pass' || aiRec.gate.value === 'fail') ? aiRec.gate : null;
   const html = `<div class="fw-drill" data-fw-key="${escapeHtml(key)}">
     <header class="fw-drill-head">
       <h3>${escapeHtml(company.name)}</h3>
@@ -161,7 +195,10 @@ function openScoreDrill(key) {
         </div>
       </div>
       <p class="fw-crit-q">A Governance fail disqualifies the company whatever its criterion total.</p>
-      ${auto?.gate ? `<p class="fw-auto-note">Auto-flagged <strong>Fail</strong> — ${escapeHtml(auto.gate.basis)} · set Pass/Fail above to override</p>` : ''}
+      ${aiGate
+        ? `<div class="fw-ai-note"><p>AI read <strong>${aiGate.value === 'pass' ? 'Pass' : 'Fail'}</strong>${aiGate.rationale ? ` — ${escapeHtml(aiGate.rationale)}` : ''} · set Pass/Fail above to override</p>${aiGate.citations?.length ? `<p class="fw-cites">Sources: ${citeList(aiGate.citations)}</p>` : ''}</div>`
+        : auto?.gate ? `<p class="fw-auto-note">Proxy-flagged <strong>Fail</strong> — ${escapeHtml(auto.gate.basis)} · set Pass/Fail above to override</p>` : ''}
+      ${aiRec?.answeredAt ? `<p class="fw-crit-q" style="margin-top:4px">AI answers read ${escapeHtml(String(aiRec.answeredAt).slice(0, 10))}${aiRec.model ? ` · ${escapeHtml(aiRec.model)}` : ''}. The desk's own score always wins.</p>` : ''}
     </section>
     <label class="fw-field"><span>Note</span><textarea data-fw-text data-fw-field="note" rows="2" maxlength="600" placeholder="Anything else worth recording">${escapeHtml(val('note') || '')}</textarea></label>
     <p class="fw-drill-foot" data-fw-status></p>

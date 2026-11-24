@@ -12,6 +12,29 @@ const { chromium } = await import(`${process.env.PLAYWRIGHT_ROOT || '/opt/node22
 const root = resolve('public');
 const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff' };
 
+// A7b: a crafted AI-answers file (framework-answers.json) for ONE real company, so the test drives the
+// AI-read layer in the real tab. Every criterion reads 2 from a cited concall; one citation carries a
+// url (a link); the gate reads a cited Pass. The company is not Tips Music (which the test types into).
+const fwJson = JSON.parse(readFileSync(resolve(root, 'data/framework.json'), 'utf8'));
+const aiTarget = fwJson.companies.find((c) => c.ticker && c.key !== 'TIPSMUSIC');
+const aiTargetName = aiTarget?.name || '';
+const aiFirstKey = fwJson.criteria[0].key;
+const aiFixture = {
+  version: 1, answerVersion: 1, model: 'gpt-6-luna', generatedAt: new Date().toISOString(),
+  companies: aiTarget ? {
+    [aiTarget.key]: {
+      ticker: aiTarget.ticker, name: aiTarget.name, answeredAt: new Date().toISOString(), model: 'gpt-6-luna', answerVersion: 1,
+      answers: Object.fromEntries(fwJson.criteria.map((c, i) => [c.key, {
+        score: 2, confidence: 'high',
+        rationale: `Reads 2 on ${c.label} from the Q2 FY27 concall.`,
+        citations: [{ kind: 'concall', label: 'Q2 FY27 concall', url: i === 0 ? `https://www.screener.in/company/${aiTarget.ticker}/` : null, date: '2026-10-20' }],
+      }])),
+      gate: { value: 'pass', rationale: 'Clean governance per the annual report.', citations: [{ kind: 'announcement', label: 'Annual report FY27', url: null, date: '2026-07-01' }] },
+      evidenceKinds: ['concall', 'announcement'], sourceCount: 2,
+    },
+  } : {},
+};
+
 const db = new DatabaseSync(':memory:');
 let clock = 0;
 const store = new FrameworkStore({
@@ -39,6 +62,7 @@ const server = createServer(async (req, res) => {
     return;
   }
   if (url.pathname.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
+  if (url.pathname === '/data/framework-answers.json') { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(aiFixture)); return; }
   try {
     const file = resolve(root, `.${url.pathname === '/' ? '/index.html' : url.pathname}`);
     if (file !== resolve(root, 'index.html') && !file.startsWith(root + sep)) throw Error('bad');
@@ -121,6 +145,36 @@ try {
   await scoreOne(a.page, 'Tips Music');
   assert.equal(await a.page.locator('.fw-crit .fw-score-btn[data-fw-value="2"]').first().getAttribute('aria-pressed'), 'true', 'the score survives a reload');
   pass('a reload keeps the scores (shared store)');
+
+  // 5b) the AI-read layer (A7b): a company answered from its own documents shows AI-sourced cells in
+  //     the overview, and the drill carries the reason + a linked source — and the desk still overrides.
+  assert.ok(aiTarget, 'framework.json has a resolvable company to answer');
+  await a.page.keyboard.press('Escape');
+  await a.page.waitForTimeout(300);
+  await a.page.locator('[data-table-search]').fill(aiTargetName);
+  await a.page.waitForTimeout(400);
+  const aiRowHtml = await a.page.locator(ROW).first().innerHTML();
+  assert.ok(aiRowHtml.includes('fw-pill-ai'), 'an AI-read company shows AI-sourced score pills in the overview');
+  assert.ok(aiRowHtml.includes('fw-gate-ai'), 'the AI governance read is marked in the overview');
+  const aiRowText = (await a.page.locator(ROW).first().innerText()).replace(/\s+/g, ' ');
+  assert.ok(/10\/10/.test(aiRowText) && aiRowText.includes('Pass'), `the AI answers drive the total + gate — "${aiRowText.slice(0, 80)}"`);
+  pass('AI-read cells, total and gate show in the overview');
+
+  await a.page.locator(ROW).first().click();
+  await a.page.locator('.fw-drill').waitFor({ timeout: 8000 });
+  const aiNote = a.page.locator('.fw-ai-note').first();
+  await aiNote.waitFor({ timeout: 8000 });
+  assert.ok(/AI read/i.test(await aiNote.innerText()), 'the drill shows the AI read with its one-line reason');
+  assert.ok((await a.page.locator('a.fw-cite').count()) >= 1, 'the AI read links its cited source');
+  pass('the drill shows the AI reason and a linked source');
+
+  // the desk's own score wins over the AI read (typed > AI > proxy), all the way to the shared store
+  await a.page.locator('.fw-crit .fw-score-btn[data-fw-value="0"]').first().click();
+  await a.page.waitForTimeout(400);
+  assert.equal(store.snapshot().values[aiTarget.ticker][`score:${aiFirstKey}`].value, 0, 'a desk 0 overrides the AI read in the shared store');
+  pass('the desk override wins over the AI read (typed > AI)');
+  await a.page.keyboard.press('Escape');
+  await a.page.waitForTimeout(300);
 
   // 6) a SECOND device sees the first device's scores
   const b = await openTab('dark');
