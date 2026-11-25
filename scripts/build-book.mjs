@@ -328,7 +328,11 @@ const ledgerOut = {
   lots: equityLots,
   income: equityIncome,
 };
-writeFileSync(LEDGER_OUT, `${JSON.stringify(ledgerOut, null, 1)}\n`);
+// Minified: the ledger is the only large committed JSON here (33k+ dated trades), and it is served
+// as a static asset. Pretty-printing pushed it past the 25 MiB Cloudflare/static-asset limit (which
+// fails partition-news-data.mjs and blocks deploys); minified it is ~21 MiB with real headroom. The
+// readers (js/data/book.js, the Direct Equity view) and check-book.mjs parse it, so format is moot.
+writeFileSync(LEDGER_OUT, `${JSON.stringify(ledgerOut)}\n`);
 console.log(
   `book-ledger.json: ${equityTransactions.length} dated trades, ${equityLots.length} capital-gain lots, ${equityIncome.length} income rows ` +
     `from ${archiveDocs.length} archived statements · declared ${declaredFrom || '?'}..${declaredTo || '?'}, observed ${observed[0] || '—'}..${observed.at(-1) || '—'} · ` +
