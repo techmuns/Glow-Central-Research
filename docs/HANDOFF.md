@@ -6,6 +6,40 @@ This file is the map between them, plus the things that are only obvious once yo
 
 ---
 
+## Recent changes (25 November 2026) — Framework row popup: "5-Minute Idea" toggle + on-demand detailed AI report
+
+The founder's ask: clicking a company in the Framework tab should toggle between the **Framework**
+(the five criteria, gate, numbers) and a **5-Minute Idea** — "what we like / what we don't like",
+on demand, in richer detail. `ui/framework-drill.js`:
+
+- The popup has a **Framework | 5-Minute Idea** toggle (`.fwd-switch`). The Idea view shows two things:
+  1. an **instant quick read** (`[data-fwd-quick]`), composed for free from the framework criteria
+     reasons + fundamentals + recent broker calls — nothing fetched, nothing invented;
+  2. a **"Generate report →"** button (`[data-fwd-run]`, every company with an NSE symbol) that runs
+     the detailed AI write-up **on demand**. It streams in and is **cached per device**
+     (`localStorage glow:fwd-idea:v1:<TICKER>`), so re-opening never re-spends; a Regenerate control
+     re-runs. When a report is shown the quick read is hidden (it would duplicate).
+- The detailed report reuses the existing **`ai-insights-live.js writeIdea()`** → `POST /api/research`
+  (Claude on Bedrock), grounded in the dashboard's own evidence: con-calls, exchange filings,
+  announcements, company news (itself Google-News-sourced), fundamentals — **plus broker notes**,
+  which are NOT an Ask Research estate source, so `writeIdea` now appends a `brokerBrief` (each
+  broker's rating, target, upside, rating-change, the report's headline and any parsed figures).
+  `writeIdea` gained a streaming `onText` callback so the framework panel renders live.
+- **Honest limits, stated in the panel footer and the prompt:** it does **not** browse the live web
+  (`webResearch:false` on this deployment), and it reads each broker report's **call + headline +
+  parsed figures, not the full PDF body** (headwinds/tailwinds/sector-average tables live in the
+  source PDFs, which are not text-extracted). The prompt tells the model not to state any that are
+  not printed.
+- Applies to **every** company, including the six with a hand-written one-pager (whose authored card
+  is still reachable via the secondary "Open the hand-written research one-pager →" link).
+- Fixed a client-facing data typo: the criterion label `Catalyst/infelction` → `Catalyst / inflection`
+  (the internal key `catalyst-infelction` is unchanged — it is a data join key; `framework-pills.js`'s
+  short-label replace was updated to match).
+- Test: `verify-funnel-ui.mjs` now opens the drill, switches to the Idea view, asserts the report
+  block + quick read, and that Generate degrades gracefully when the AI writer is unconfigured.
+
+---
+
 ## Recent changes (25 November 2026) — Framework follow-ups: deploy fix, declutter, AND/OR, cash conversion
 
 Part 2 of the unified Framework tab (the part-1 nav merge is the section below). Four PRs, each merged

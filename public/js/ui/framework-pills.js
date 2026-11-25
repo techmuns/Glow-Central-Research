@@ -11,7 +11,7 @@ import { escapeHtml } from '../core/dom.js';
 
 // Short column headings for the five criteria — the full labels are far wider than the pills beneath.
 export const shortLabel = (label) => escapeHtml(String(label || '')
-  .replace('Catalyst/infelction', 'Catalyst')
+  .replace('Catalyst / inflection', 'Catalyst')
   .replace('Earnings materiality', 'Earnings')
   .replace('Business quality', 'Business')
   .replace('Growth runway', 'Growth'));
