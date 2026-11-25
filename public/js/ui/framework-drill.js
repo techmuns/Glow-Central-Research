@@ -108,14 +108,16 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   const html = `<div class="fwd">
     <header class="fwd-hero">
       <div class="fwd-hero-id"><h3>${escapeHtml(company.name || company.ticker || '')}</h3><p>${sub}</p></div>
-      ${totalBadge(row, criteriaLen)}
+      <div class="fwd-hero-right">${totalBadge(row, criteriaLen)}<button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
     </header>
-    ${onOpenFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the full 5-minute analysis →</button>' : ''}
-    <div class="fwd-sh">The framework</div>
-    ${(criteria || []).map((c) => criterionRow(c, row)).join('')}
-    ${gateBlock(row)}
-    ${financialsStrip(fund)}
-    ${aiAt}
+    <div class="fwd-body">
+      ${onOpenFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the full 5-minute analysis →</button>' : ''}
+      <div class="fwd-sh">The framework</div>
+      ${(criteria || []).map((c) => criterionRow(c, row)).join('')}
+      ${gateBlock(row)}
+      ${financialsStrip(fund)}
+      ${aiAt}
+    </div>
   </div>`;
   openModal(html, { size: 'wide' });
   if (onOpenFull) {
