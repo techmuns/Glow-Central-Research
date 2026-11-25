@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-24T16:01:01.521Z",
+  "generatedAt": "2026-11-25T14:36:55.556Z",
   "answerVersion": 1,
   "model": "global.anthropic.claude-sonnet-5",
   "counts": {
     "companies": 357,
-    "answeredThisRun": 26,
+    "answeredThisRun": 5,
     "skippedNoEvidence": 18,
     "failed": 0
   },
@@ -6684,13 +6684,13 @@
     "CHALET": {
       "ticker": "CHALET",
       "name": "Chalet Hotels",
-      "answeredAt": "2026-11-24T14:02:08.357Z",
+      "answeredAt": "2026-11-25T14:36:55.556Z",
       "model": "claude-sonnet-5",
       "answerVersion": 1,
       "answers": {
         "business-quality": {
           "score": 2,
-          "rationale": "High-quality asset-backed hospitality portfolio with strong margins (OPM ~51.5%, hospitality EBITDA margin 42.6%) and healthy returns (ROCE 17.1%, ROE 19.2%), indicating attractive underlying economics in prime-location hotel assets.",
+          "rationale": "High operating margins (OPM ~51.5%) and strong ROCE/ROE (17.1%/19.2%) point to an asset-heavy but economically attractive premium hospitality portfolio with resilient demand in key markets.",
           "confidence": "medium",
           "citations": [
             {
@@ -6698,86 +6698,74 @@
               "label": "Screener fundamentals",
               "url": "https://www.screener.in/company/CHALET/",
               "date": null
-            },
-            {
-              "kind": "concall",
-              "label": "Earnings-call highlights",
-              "url": null,
-              "date": "2026-07-30"
             }
           ]
         },
         "differentiation": {
           "score": 1,
-          "rationale": "Branded hotel assets in key markets (Vashi, FPS, Powai) with rebranding and management tie-ups show some differentiation, but hospitality real estate remains largely competitive rather than possessing strong structural moats.",
-          "confidence": "low",
+          "rationale": "Branded hotel assets (Marriott-affiliated properties like Vashi/FPS rebranding) give some positioning edge, but hospitality is largely a competitive, location/brand-driven business without strong structural switching costs.",
+          "confidence": "medium",
           "citations": [
             {
               "kind": "concall",
-              "label": "Earnings-call highlights",
+              "label": "Earnings-call highlights 2026-07-30",
               "url": null,
               "date": "2026-07-30"
-            },
-            {
-              "kind": "broker",
-              "label": "Yes Securities",
-              "url": "https://t.me/researchreportss/108942",
-              "date": "2026-11-23"
             }
           ]
         },
         "growth-runway": {
           "score": 2,
-          "rationale": "Strategic shift to a hybrid owner plus brand/management platform and multi-year renovation-driven re-positioning across properties suggest a credible multi-year structural growth path in hospitality demand and asset monetization.",
+          "rationale": "Strategy shift to a hybrid owner plus brand/management platform and multi-year renovation-led room additions support a credible structural growth path, per brokers expecting a return to growth from FY28E.",
           "confidence": "medium",
           "citations": [
             {
               "kind": "broker",
-              "label": "Yes Securities",
-              "url": "https://t.me/researchreportss/108942",
+              "label": "PL Capital — 2026-11-23",
+              "url": "https://t.me/researchreportss/108935",
               "date": "2026-11-23"
             },
             {
               "kind": "broker",
-              "label": "PL Capital",
-              "url": "https://t.me/researchreportss/108935",
+              "label": "Yes Securities — 2026-11-23",
+              "url": "https://t.me/researchreportss/108942",
               "date": "2026-11-23"
             }
           ]
         },
         "catalyst-infelction": {
           "score": 2,
-          "rationale": "Imminent rebranding of Vashi and FPS properties plus Powai renovation completion and expected return to growth from FY28E represent specific, evidence-based catalysts for margin and earnings improvement.",
+          "rationale": "Imminent Vashi and FPS rebranding plus Powai renovation completion are concrete near-term triggers expected to restore group business and lift earnings post-FY28.",
           "confidence": "medium",
           "citations": [
             {
               "kind": "concall",
-              "label": "Earnings-call highlights",
+              "label": "Earnings-call highlights 2026-07-30",
               "url": null,
               "date": "2026-07-30"
             },
             {
               "kind": "broker",
-              "label": "PL Capital",
-              "url": "https://t.me/researchreportss/108935",
-              "date": "2026-11-23"
+              "label": "Axis Securities — 2026-11-06",
+              "url": "https://t.me/researchreportss/107869",
+              "date": "2026-11-06"
             }
           ]
         },
         "earnings-materiality": {
           "score": 1,
-          "rationale": "Revenue and PAT have been volatile (PAT dipped from 645 to 589 in latest period; recent quarter hit by renovation-driven group business loss), indicating moderate near-term earnings impact despite longer-term re-rating potential.",
+          "rationale": "Near-term quarter was weak due to renovation-driven group business loss even as leisure segment outperformed, with hospitality EBITDA margin still healthy at 42.6%, suggesting moderate near-term earnings impact pending renovation completion.",
           "confidence": "medium",
           "citations": [
             {
-              "kind": "financials",
-              "label": "Screener fundamentals",
-              "url": "https://www.screener.in/company/CHALET/",
-              "date": null
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-07-30",
+              "url": null,
+              "date": "2026-07-30"
             },
             {
               "kind": "broker",
-              "label": "Axis Securities",
+              "label": "Axis Securities — 2026-11-06",
               "url": "https://t.me/researchreportss/107869",
               "date": "2026-11-06"
             }
@@ -6786,11 +6774,11 @@
       },
       "gate": {
         "value": "unknown",
-        "rationale": "Screener data shows a promoter pledge of 31.9%, which could be a governance concern, but no explicit red-flag commentary (e.g., auditor issue, related-party abuse) is provided in the evidence to confirm a clear failure; insufficient qualitative governance detail to make a definit",
+        "rationale": "Promoter pledge of 31.9% is flagged in fundamentals but no explicit governance commentary (auditor issues, related-party abuse) is provided to confirm a red flag or clean governance; pledge level alone is a caution point warranting further diligence.",
         "citations": [
           {
             "kind": "financials",
-            "label": "Screener fundamentals",
+            "label": "Screener fundamentals - promoter pledge 31.9%",
             "url": "https://www.screener.in/company/CHALET/",
             "date": null
           }
@@ -17620,11 +17608,106 @@
     "KPIL": {
       "ticker": "KPIL",
       "name": "Kalpataru Proj.",
-      "answeredAt": "2026-11-24T14:48:10.737Z",
+      "answeredAt": "2026-11-25T14:36:55.556Z",
       "model": "claude-sonnet-5",
       "answerVersion": 1,
-      "answers": {},
-      "gate": null,
+      "answers": {
+        "business-quality": {
+          "score": 1,
+          "rationale": "EPC/infra construction is capital intensive with thin margins (OPM ~9%, NPM ~5%) but decent ROCE ~18% and improving cash conversion (~149%), indicating an average-quality, working-capital-heavy business rather than one with structurally attractive economics.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/KPIL/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "As a diversified EPC player (power T&D, civil, logistics subsidiaries) it shows some execution-based differentiation and qualification track record in large projects, but EPC bidding remains largely tender-driven with limited structural switching costs.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - sector Civil Construction",
+              "url": "https://www.screener.in/company/KPIL/",
+              "date": null
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 2,
+          "rationale": "Revenue has compounded strongly (3yr sales growth 36%, PAT growth 27%, revenue rising from ~14,777 to ~27,856 over recent periods) reflecting a multi-year structural infra capex and order-book driven growth path.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue/PAT series",
+              "url": "https://www.screener.in/company/KPIL/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": 1,
+          "rationale": "Debt reduction at subsidiaries (SSL, Shivam Logistics becoming debt-free) and zeroing of Indore receivables are positive but incremental balance-sheet clean-up events rather than a transformative catalyst; LMG fundraising update was declined, leaving that potential catalyst unpro",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "concall",
+              "label": "Earnings-call highlights 2026-08-11",
+              "url": null,
+              "date": "2026-08-11"
+            }
+          ]
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "Sharp recent jump in PAT (567 to 1031 to 1183 in latest periods) alongside strong order inflows cited by brokers (Mirae, Systematix upgrading target price to Rs1,600) indicate concrete commercial progress that is already moving earnings materially.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals PAT series",
+              "url": "https://www.screener.in/company/KPIL/",
+              "date": null
+            },
+            {
+              "kind": "broker",
+              "label": "Systematix research 2026-11-09",
+              "url": "https://t.me/researchreportss/108021",
+              "date": "2026-11-09"
+            },
+            {
+              "kind": "broker",
+              "label": "Mirae Asset Sharekhan research 2026-11-10",
+              "url": "https://t.me/researchreportss/108039",
+              "date": "2026-11-10"
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Promoter pledge of 24.6% is a notable governance concern but not explicitly flagged as a red flag issue in the evidence (e.g., no mention of pledge-driven default or misuse); subsidiaries becoming debt-free and receivables clean-up are positive operational signals but not direct ",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 24.6%",
+            "url": "https://www.screener.in/company/KPIL/",
+            "date": null
+          },
+          {
+            "kind": "concall",
+            "label": "Earnings-call highlights 2026-08-11",
+            "url": null,
+            "date": "2026-08-11"
+          }
+        ]
+      },
       "evidenceKinds": [
         "financials",
         "concall",
@@ -21572,11 +21655,74 @@
     "NINSYS": {
       "ticker": "NINSYS",
       "name": "NINtec Systems",
-      "answeredAt": "2026-11-24T15:02:20.525Z",
+      "answeredAt": "2026-11-25T14:36:55.556Z",
       "model": "claude-sonnet-5",
       "answerVersion": 1,
-      "answers": {},
-      "gate": null,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "High ROCE (54%) and ROE (40.6%) with healthy OPM (25.3%) and zero debt indicate an attractive, capital-light, highly profitable business model.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/NINSYS/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": null,
+          "rationale": "Financial metrics alone do not reveal whether returns stem from niche positioning, switching costs or qualification barriers versus other factors.",
+          "confidence": null,
+          "citations": []
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Strong historical revenue/profit growth (3y sales CAGR ~30%, EPS 5y ~67%) is evident, but no specific data on a 5-10 year structural market opportunity or share-gain thesis is provided.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/NINSYS/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": null,
+          "rationale": "No specific catalyst such as new capacity, products, or customer wins is cited in the evidence provided.",
+          "confidence": null,
+          "citations": []
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "Revenue has scaled sharply (20→184) and PAT (3→36) over the shown periods, a concrete multi-year financial progression supporting materiality to earnings.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue/PAT series",
+              "url": "https://www.screener.in/company/NINSYS/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance-specific evidence (pledge, auditor remarks, related-party transactions) is cited beyond a 0% promoter pledge figure, which alone is insufficient to affirmatively pass governance.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/NINSYS/",
+            "date": null
+          }
+        ]
+      },
       "evidenceKinds": [
         "financials"
       ],
@@ -27381,11 +27527,81 @@
     "SIKA": {
       "ticker": "SIKA",
       "name": "Sika Interplant",
-      "answeredAt": "2026-11-24T15:32:18.945Z",
+      "answeredAt": "2026-11-25T14:36:55.556Z",
       "model": "claude-sonnet-5",
       "answerVersion": 1,
-      "answers": {},
-      "gate": null,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "High ROCE (34.6%) and ROE (25.1%) with strong operating margins (26.5%) and zero debt indicate attractive, capital-efficient economics typical of a niche aerospace & defense supplier.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/SIKA/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": 1,
+          "rationale": "Operating in aerospace & defense with high margins suggests some qualification/entry barriers, but the evidence does not explicitly detail switching costs, sole-supplier status, or pricing power.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/SIKA/",
+              "date": null
+            }
+          ]
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Strong 3-year sales (60%) and profit (50%) growth with a volatile but generally rising revenue trend points to a growing opportunity, though the evidence doesn't substantiate a structural multi-year market-share or end-market thesis beyond historical numbers.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue/PAT series",
+              "url": "https://www.screener.in/company/SIKA/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": null,
+          "rationale": "No specific capacity addition, new product, new customer, or margin-recovery event is cited in the evidence.",
+          "confidence": null,
+          "citations": []
+        },
+        "earnings-materiality": {
+          "score": 1,
+          "rationale": "Revenue and PAT have grown substantially over recent periods (e.g., PAT from 17 to 34), showing moderate concrete financial progress, but no specific order wins or utilization proof points are cited.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals revenue/PAT series",
+              "url": "https://www.screener.in/company/SIKA/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "Zero promoter pledge and zero debt are positive signals but the evidence does not provide explicit commentary on related-party transactions, auditor opinions, or capital allocation decisions needed to affirmatively pass governance.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - pledge 0%, D/E 0",
+            "url": "https://www.screener.in/company/SIKA/",
+            "date": null
+          }
+        ]
+      },
       "evidenceKinds": [
         "financials"
       ],
@@ -30163,11 +30379,74 @@
     "TECHNOCRAF": {
       "ticker": "TECHNOCRAF",
       "name": "Technocraft Ven.",
-      "answeredAt": "2026-11-24T15:45:39.010Z",
+      "answeredAt": "2026-11-25T14:36:55.556Z",
       "model": "claude-sonnet-5",
       "answerVersion": 1,
-      "answers": {},
-      "gate": null,
+      "answers": {
+        "business-quality": {
+          "score": 2,
+          "rationale": "High ROCE (~31%) and ROE (~31%) with 21% operating margins and low leverage (D/E 0.2) point to an economically attractive, capital-efficient business model in water supply/management.",
+          "confidence": "medium",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals",
+              "url": "https://www.screener.in/company/TECHNOCRAF/",
+              "date": null
+            }
+          ]
+        },
+        "differentiation": {
+          "score": null,
+          "rationale": "Financial metrics show strong returns but no direct evidence of niche positioning, qualification barriers or switching costs is provided.",
+          "confidence": "low",
+          "citations": []
+        },
+        "growth-runway": {
+          "score": 1,
+          "rationale": "Sector is water supply & management, a theme with structural tailwinds in India, but no specific multi-year order book, market-share or TAM data is given to confirm a 5-10 year runway.",
+          "confidence": "low",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - sector tag",
+              "url": "https://www.screener.in/company/TECHNOCRAF/",
+              "date": null
+            }
+          ]
+        },
+        "catalyst-infelction": {
+          "score": null,
+          "rationale": "No specific capacity addition, new product, new customer or margin-recovery event is cited beyond historical growth trends.",
+          "confidence": "low",
+          "citations": []
+        },
+        "earnings-materiality": {
+          "score": 2,
+          "rationale": "Revenue growing from 91 to 345 and PAT from 4 to 43 over the recent series (3yr sales CAGR ~60%, profit CAGR ~57.5%) show concrete, material earnings progression already materializing.",
+          "confidence": "high",
+          "citations": [
+            {
+              "kind": "financials",
+              "label": "Screener fundamentals - revenue/PAT series",
+              "url": "https://www.screener.in/company/TECHNOCRAF/",
+              "date": null
+            }
+          ]
+        }
+      },
+      "gate": {
+        "value": "unknown",
+        "rationale": "No governance-specific evidence (pledge, auditor, related-party) is provided beyond the 0% promoter pledge figure, which is a positive data point but not sufficient alone to pass the gate.",
+        "citations": [
+          {
+            "kind": "financials",
+            "label": "Screener fundamentals - promoter pledge 0%",
+            "url": "https://www.screener.in/company/TECHNOCRAF/",
+            "date": null
+          }
+        ]
+      },
       "evidenceKinds": [
         "financials"
       ],
