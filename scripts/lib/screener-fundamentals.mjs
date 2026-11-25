@@ -157,8 +157,24 @@ export function parseScreenerFundamentals(html, { symbol, basis = 'consolidated'
   else if (deDerived != null) { ratios.debtToEquity = deDerived; ratios.debtToEquitySource = 'derived'; } // computed by us
   else ratios.debtToEquitySource = null;
 
+  // The CASH FLOW statement. Screener prints it on the PUBLIC page under id="cash-flow" — Cash from
+  // Operating / Investing / Financing Activity and Net Cash Flow, one column per financial year. Unlike
+  // the P&L it has NO trailing TTM column, so its last column is the last completed year. Same row shape
+  // as the P&L, so plRow/plYears read it. Used to reproduce Cash from Operating Activity, from which the
+  // funnel derives cash conversion (operating cash flow ÷ net profit of the SAME year). A company whose
+  // page omits the section (some financials) simply gets empty arrays — never a guessed number.
+  const cf = (html.match(/<section[^>]*id="cash-flow"[\s\S]*?<\/section>/i) || [''])[0];
+  const cashFlow = {
+    years: plYears(cf),
+    operating: plRow(cf, 'Cash from Operating Activity'),
+    investing: plRow(cf, 'Cash from Investing Activity'),
+    financing: plRow(cf, 'Cash from Financing Activity'),
+    netCashFlow: plRow(cf, 'Net Cash Flow'),
+  };
+
   return {
     balanceSheet,
+    cashFlow,
     symbol: String(symbol || '').toUpperCase(),
     name,
     basis,

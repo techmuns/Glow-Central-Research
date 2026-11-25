@@ -60,10 +60,30 @@ function universeTickers() {
 
 // Flatten one parsed company into the funnel's fields — Screener's own growth where it prints it,
 // else the compound growth of its own series. Never a 0 for a missing figure.
-function flatten(f) {
-  const a = f.annual || {}; const g = f.growth || {}; const r = f.ratios || {};
+const lastFinite = (arr) => { for (let i = (arr || []).length - 1; i >= 0; i--) { const v = arr[i]; if (typeof v === 'number' && Number.isFinite(v)) return { v, i }; } return null; };
+
+export function flatten(f) {
+  const a = f.annual || {}; const g = f.growth || {}; const r = f.ratios || {}; const cf = f.cashFlow || {};
   const sales = a.sales || []; const pat = a.netProfit || a.pat || []; const eps = a.eps || []; const opm = a.opm || [];
+  const plYrs = Array.isArray(a.years) ? a.years : [];
+  const cfOp = Array.isArray(cf.operating) ? cf.operating : [];
+  const cfYrs = Array.isArray(cf.years) ? cf.years : [];
   const pick = (v, series, yrs) => (n(v) != null ? round(n(v), 1) : cagr(series, yrs));
+
+  // Cash from Operating Activity — Screener's own figure, reproduced. The cash-flow table is annual-only
+  // (no TTM column), so its last column is the last completed financial year.
+  const op = lastFinite(cfOp);
+  const cfOperationsLy = op ? op.v : null;
+  const cfOperationsPy = op && op.i - 1 >= 0 && Number.isFinite(cfOp[op.i - 1]) ? cfOp[op.i - 1] : null;
+  // Cash conversion = operating cash flow ÷ net profit of the SAME financial year. The P&L carries a
+  // trailing TTM column, so we pair CFO with the net profit in the P&L column whose YEAR LABEL matches the
+  // cash-flow year — never with TTM. No match, or a non-positive PAT → null (never a misleading number).
+  const cfYear = op ? cfYrs[op.i] : null;
+  const pi = cfYear ? plYrs.indexOf(cfYear) : -1;
+  const patForCf = pi >= 0 && Number.isFinite(pat[pi]) ? pat[pi] : null;
+  const cashConversionPct = cfOperationsLy != null && patForCf != null && patForCf > 0
+    ? round((cfOperationsLy / patForCf) * 100, 1) : null;
+
   return {
     salesGrowth3y: pick(g.sales?.y3, sales, 3),
     profitVar3y: pick(g.profit?.y3, pat, 3),
@@ -74,6 +94,7 @@ function flatten(f) {
     debtToEquity: round(n(r.debtToEquity), 2), pe: round(n(r.pe), 2), bookValue: n(r.bookValue),
     revenueSeries: sales.slice(-9), patSeries: pat.slice(-9),
     revenueLy: sales.length ? sales[sales.length - 1] : null, patLy: pat.length ? pat[pat.length - 1] : null,
+    cfOperationsLy, cfOperationsPy, cashConversionPct,
     readAt: new Date().toISOString(),
   };
 }
@@ -139,10 +160,14 @@ async function main() {
   writeFileSync(OUT, JSON.stringify({
     generatedAt: new Date().toISOString(),
     source: 'Screener.in public company pages, authenticated session for request budget. Reproduced figures; '
-      + '3-year growth is Screener\'s own or the compound growth of its own series. No figure is invented.',
+      + '3-year growth is Screener\'s own or the compound growth of its own series. Cash conversion is Cash from '
+      + 'Operating Activity ÷ net profit of the same financial year, both Screener\'s own. No figure is invented.',
     count: Object.keys(companies).length, okThisRun: ok, failedThisRun: failed.length, companies,
   }, null, 2));
   console.log(`[funnel-universe] wrote ${OUT}: ${Object.keys(companies).length} companies (${ok} read this run, ${failed.length} failed). Now run build-funnel-fundamentals.mjs.`);
 }
 
-main().catch((e) => { console.error('[funnel-universe] fatal:', e.message); process.exit(1); });
+// Run the walk only when invoked directly — importing this module (e.g. a test of flatten()) must not scrape.
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  main().catch((e) => { console.error('[funnel-universe] fatal:', e.message); process.exit(1); });
+}

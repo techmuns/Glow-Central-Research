@@ -3,6 +3,7 @@
 // real page, so the balance-sheet computation is exercised deterministically.
 import assert from 'node:assert/strict';
 import { parseScreenerFundamentals } from './lib/screener-fundamentals.mjs';
+import { flatten } from './scrape-funnel-universe.mjs';
 
 let pass = 0, fail = 0;
 const ok = (n, f) => { try { f(); pass++; console.log('  PASS ', n); } catch (e) { fail++; console.error('  FAIL ', n, '\n   ', e.message); } };
@@ -67,6 +68,68 @@ ok('no balance sheet → debt-to-equity stays null (never a guessed 0)', () => {
 ok('zero net worth is refused rather than dividing by zero', () => {
   const f = parseScreenerFundamentals(page({ eq: 0, res: 0, bor: 50 }), { symbol: 'TEST' });
   assert.equal(f.ratios.debtToEquity, null, 'net worth 0 → no derived ratio');
+});
+
+// ── Cash flow → cash conversion (CFO ÷ net profit of the SAME financial year) ───────────────────────
+// Screener's cash-flow table is annual-only (no TTM column); the P&L carries a trailing TTM column. So a
+// page here gives the P&L a TTM column and the cash-flow table one fewer, to prove the pairing is by YEAR.
+const cfPage = ({ plYears, netProfit, cfYears, operating, withCf = true }) => `
+<h1>CF Co Ltd</h1>
+<ul id="top-ratios">
+  <li><span class="name">Market Cap</span><span class="value">₹ 5,000 Cr.</span></li>
+  <li><span class="name">Current Price</span><span class="value">₹ 100</span></li>
+</ul>
+<section id="profit-loss">
+  <table><thead><tr><th></th>${plYears.map((y) => `<th>${y}</th>`).join('')}</tr></thead>
+  <tbody>
+    <tr><td class="text">Sales</td>${netProfit.map((v) => `<td>${v * 5}</td>`).join('')}</tr>
+    <tr><td class="text">Net Profit</td>${netProfit.map((v) => `<td>${v}</td>`).join('')}</tr>
+  </tbody></table>
+</section>
+${withCf ? `<section id="cash-flow">
+  <table><thead><tr><th></th>${cfYears.map((y) => `<th>${y}</th>`).join('')}</tr></thead>
+  <tbody>
+    <tr><td class="text"><button class="button-plain">Cash from Operating Activity</button></td>${operating.map((v) => `<td>${v}</td>`).join('')}</tr>
+  </tbody></table>
+</section>` : ''}`;
+
+const FY4 = ['Mar 2024', 'Mar 2025', 'Mar 2026', 'TTM'];
+
+ok('parses Cash from Operating Activity and the cash-flow years', () => {
+  const f = parseScreenerFundamentals(cfPage({ plYears: FY4, netProfit: [64, 120, 180, 200], cfYears: ['Mar 2024', 'Mar 2025', 'Mar 2026'], operating: [50, 150, 270] }), { symbol: 'CFCO' });
+  assert.deepEqual(f.cashFlow.operating, [50, 150, 270]);
+  assert.equal(f.cashFlow.years.at(-1), 'Mar 2026');
+});
+
+ok('cash conversion pairs CFO with the SAME-year net profit, NOT the P&L TTM column', () => {
+  const flat = flatten(parseScreenerFundamentals(cfPage({ plYears: FY4, netProfit: [64, 120, 180, 200], cfYears: ['Mar 2024', 'Mar 2025', 'Mar 2026'], operating: [50, 150, 270] }), { symbol: 'CFCO' }));
+  assert.equal(flat.cfOperationsLy, 270);
+  assert.equal(flat.cfOperationsPy, 150);
+  assert.equal(flat.cashConversionPct, 150, '270 / 180 (Mar 2026) × 100 = 150.0 — not 270 / 200 (TTM) = 135');
+});
+
+ok('a cash-flow table ending a year earlier pairs with its own last financial year (the SpiceJet case)', () => {
+  const flat = flatten(parseScreenerFundamentals(cfPage({ plYears: FY4, netProfit: [64, 120, 180, 200], cfYears: ['Mar 2024', 'Mar 2025'], operating: [50, 150] }), { symbol: 'CFCO' }));
+  assert.equal(flat.cfOperationsLy, 150);
+  assert.equal(flat.cashConversionPct, 125, '150 / 120 (Mar 2025) × 100 = 125.0');
+});
+
+ok('negative operating cash flow yields a negative cash conversion (honest, e.g. an NBFC)', () => {
+  const flat = flatten(parseScreenerFundamentals(cfPage({ plYears: ['Mar 2025', 'Mar 2026', 'TTM'], netProfit: [100, 120, 130], cfYears: ['Mar 2025', 'Mar 2026'], operating: [80, -60] }), { symbol: 'CFCO' }));
+  assert.equal(flat.cfOperationsLy, -60);
+  assert.equal(flat.cashConversionPct, -50, '-60 / 120 × 100 = -50.0');
+});
+
+ok('a non-positive net profit refuses cash conversion but keeps the CFO figure', () => {
+  const flat = flatten(parseScreenerFundamentals(cfPage({ plYears: ['Mar 2025', 'Mar 2026', 'TTM'], netProfit: [10, -40, -30], cfYears: ['Mar 2025', 'Mar 2026'], operating: [20, 55] }), { symbol: 'CFCO' }));
+  assert.equal(flat.cfOperationsLy, 55);
+  assert.equal(flat.cashConversionPct, null, 'PAT ≤ 0 → no ratio (never a misleading number)');
+});
+
+ok('no cash-flow section → CFO and cash conversion are null (never a guessed 0)', () => {
+  const flat = flatten(parseScreenerFundamentals(cfPage({ plYears: ['Mar 2025', 'Mar 2026', 'TTM'], netProfit: [100, 120, 130], cfYears: [], operating: [], withCf: false }), { symbol: 'CFCO' }));
+  assert.equal(flat.cfOperationsLy, null);
+  assert.equal(flat.cashConversionPct, null);
 });
 
 console.log(`\nverify-screener-fundamentals: ${pass} passed, ${fail} failed`);
