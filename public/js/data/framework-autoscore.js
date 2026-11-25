@@ -61,12 +61,17 @@ export const AUTO_CRITERIA = {
   },
 };
 
-// Governance GATE — a disqualifier. Auto-flag a FAIL only on a hard financial red flag (heavy promoter
-// pledge or extreme leverage); never auto-PASS, because confirming clean governance needs a human read.
+// Governance GATE — a disqualifier that screens for hard financial red flags (heavy promoter pledge or
+// extreme leverage). A red flag FAILS the gate; otherwise, where the pledge is actually on record, the
+// gate PASSES — meaning "no red flag in this financial screen", NOT a full governance audit. The source
+// is shown as 'auto' and a human or AI read still overrides it. A company whose pledge we could not read
+// is left unjudged rather than passed. (This replaces the earlier never-auto-PASS rule, which left the
+// Governance column empty for every company without a red flag.)
 export function autoGate(f) {
   if (!f) return null;
   if (fin(f.pledgedPct) && f.pledgedPct >= 50) return { gate: 'fail', basis: `Promoter pledge ${r0(f.pledgedPct)}%` };
   if (fin(f.debtToEquity) && f.debtToEquity >= 3) return { gate: 'fail', basis: `Debt/equity ${f.debtToEquity}×` };
+  if (fin(f.pledgedPct)) return { gate: 'pass', basis: `No red flag — promoter pledge ${r0(f.pledgedPct)}%${fin(f.debtToEquity) ? `, D/E ${f.debtToEquity}×` : ''}` };
   return null;
 }
 

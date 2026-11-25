@@ -132,5 +132,17 @@ ok('no cash-flow section → CFO and cash conversion are null (never a guessed 0
   assert.equal(flat.cashConversionPct, null);
 });
 
+// Dividend yield from the ribbon flows into flatten (the funnel's Div Y column).
+ok('dividend yield flows from the ratio ribbon into flatten', () => {
+  const html = page().replace('</ul>', '<li><span class="name">Dividend Yield</span><span class="value">1.85 %</span></li></ul>');
+  const parsed = parseScreenerFundamentals(html, { symbol: 'DVCO' });
+  assert.equal(parsed.ratios.divYield, 1.85, 'ribbon dividend yield parsed');
+  assert.equal(flatten(parsed).divYieldPct, 1.85, 'flatten carries divYieldPct');
+});
+// A company Screener shows no dividend yield for → null, never a guessed 0.
+ok('no dividend yield in the ribbon → divYieldPct null (never a guessed 0)', () => {
+  assert.equal(flatten(parseScreenerFundamentals(page(), { symbol: 'NODV' })).divYieldPct, null);
+});
+
 console.log(`\nverify-screener-fundamentals: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
