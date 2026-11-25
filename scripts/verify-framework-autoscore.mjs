@@ -36,10 +36,12 @@ eq(cleanOnly.scores['business-quality'].score, 1, 'clean ROCE alone scores busin
 eq(cleanOnly.scores.differentiation.score, 1, 'clean OPM alone scores differentiation');
 ok(!cleanOnly.scores['growth-runway'], 'no 3-yr growth → growth-runway stays unscored');
 
-// 3) Governance is a disqualifier: auto-FLAG a fail on a hard red flag, never auto-PASS.
+// 3) Governance is a disqualifier: auto-FLAG a fail on a hard red flag; where the pledge is on record
+//    and there is no red flag, auto-PASS ("no red flag", not a full audit); no pledge on record → unjudged.
 eq(autoGate({ pledgedPct: 60 }).gate, 'fail', 'heavy pledge auto-flags a governance Fail');
 eq(autoGate({ debtToEquity: 4 }).gate, 'fail', 'extreme leverage auto-flags a governance Fail');
-eq(autoGate({ pledgedPct: 0, debtToEquity: 0.5 }), null, 'clean financials are NEVER auto-passed (left for a human)');
+eq(autoGate({ pledgedPct: 0, debtToEquity: 0.5 }).gate, 'pass', 'a clean pledge on record auto-passes the gate (no red flag)');
+eq(autoGate({ debtToEquity: 0.5 }), null, 'no pledge on record → the gate is left unjudged, never passed blindly');
 
 // 4) frameworkRows integration: a typed score overrides auto; auto fills a blank; neither → null.
 const fw = {

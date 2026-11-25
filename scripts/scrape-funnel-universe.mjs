@@ -92,6 +92,8 @@ export function flatten(f) {
     opmPct: opm.length ? round(opm[opm.length - 1], 1) : null,
     roce: round(n(r.roce), 1), roe: round(n(r.roe), 1),
     debtToEquity: round(n(r.debtToEquity), 2), pe: round(n(r.pe), 2), bookValue: n(r.bookValue),
+    divYieldPct: round(n(r.divYield), 2),      // Screener's own "Dividend Yield" ratio, reproduced
+
     revenueSeries: sales.slice(-9), patSeries: pat.slice(-9),
     revenueLy: sales.length ? sales[sales.length - 1] : null, patLy: pat.length ? pat[pat.length - 1] : null,
     cfOperationsLy, cfOperationsPy, cashConversionPct,
