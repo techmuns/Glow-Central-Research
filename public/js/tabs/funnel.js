@@ -184,6 +184,7 @@ function paint() {
             <span class="fnl-right-count">${rows.length} ${clientMode ? 'companies' : 'companies'}</span></div>
           ${modeToggles()}
         </div>
+        ${tableLegend()}
         ${table.html}
       </section>
     </div>
@@ -260,11 +261,18 @@ function capNote(cap) {
 
 function stageLabel(id) { return (STAGES.find((s) => s.id === id) || {}).label || id; }
 
+// A one-line legend for the Framework score column (shown as "Framework" in the financial view and
+// "Total" in the qualitative view): the desk's qualitative score, out of 10.
+function tableLegend() {
+  return `<p class="fnl-legend">The <strong>Framework</strong> score is the desk's qualitative total, out of 10 — higher is better; <strong>gov&nbsp;✕</strong> marks a governance fail.</p>`;
+}
+
 function leftHead() {
   return `<div class="fnl-lefthead">
     <span class="fnl-lefthead-title">Screening funnel</span>
     <button type="button" class="fnl-reset" data-fnl-reset>Reset all</button>
-  </div>`;
+  </div>
+  <p class="fnl-funnel-caption">Each step filters the list — the big number is how many companies remain, and the band narrows as the list shrinks.</p>`;
 }
 
 // The per-stage AND/OR control, written as a plain sentence a non-analyst can read: a company must
@@ -295,29 +303,42 @@ function stageColors(i, n) { const t = n > 1 ? i / (n - 1) : 0; return [rampAt(t
 const FUNNEL_MIN_W = 54;
 function stageWidth(after, base) { return Math.round(FUNNEL_MIN_W + (100 - FUNNEL_MIN_W) * Math.min(1, Math.max(0, after / (base || 1)))); }
 
+// The small sub-line shown INSIDE each box: how many the step dropped (only when it dropped any), and
+// a plain word for the starting universe. Kept inside the box rather than floating between the boxes.
+function stageSubline(step) {
+  if (step.removed > 0) return `−${step.removed} dropped`;
+  if (step.id === 'universe') return 'the full universe';
+  return '';
+}
+
 function stageBar(step, res, i = 0, n = 1) {
   const base = res.steps[0].after || 1;
   const w = stageWidth(step.after, base);
   const [c1, c2] = stageColors(i, n);
   const active = step.id === selectedStage ? ' fnl-stg-active' : '';
-  const removed = step.removed > 0 ? `<span class="fnl-stg-drop">−${step.removed} dropped</span>` : '';
   return `<button type="button" class="fnl-stg${active}" data-fnl-stage="${step.id}" aria-pressed="${step.id === selectedStage}" title="${escapeHtml(step.label)} · ${step.after} companies">
     <span class="fnl-stg-band" data-fnl-fill="${step.id}" style="width:${w}%;--c1:${c1};--c2:${c2}">
       <span class="fnl-stg-label">${escapeHtml(step.label)}</span>
-      <span class="fnl-stg-count" data-fnl-count="${step.id}">${step.after}</span>
+      <span class="fnl-stg-right">
+        <span class="fnl-stg-count" data-fnl-count="${step.id}">${step.after}</span>
+        <span class="fnl-stg-drop" data-fnl-drop="${step.id}">${stageSubline(step)}</span>
+      </span>
     </span>
-    ${removed}
   </button>`;
 }
 
 // Fill the table to the space the chrome above it leaves — measured after paint, not guessed with a
 // calc(), because the header, the right-head and the chip row all change height with the window.
+// Setting the HEIGHT (not just a max) is what makes it fill: a short or heavily-filtered list then
+// scrolls inside a full-height pane instead of collapsing to a few rows with dead space beneath it.
 function fitFunnelTable() {
   const root = ctxRef?.root; if (!root) return;
   const sc = root.querySelector('.fnl-right [data-table-scroll]');
   if (!sc) return;
   const top = sc.getBoundingClientRect().top;
-  sc.style.maxHeight = `${Math.max(280, Math.round(window.innerHeight - top - 20))}px`;
+  const h = Math.max(360, Math.round(window.innerHeight - top - 20));
+  sc.style.height = `${h}px`;
+  sc.style.maxHeight = `${h}px`;
   sc.style.overflowY = 'auto';
 }
 let onFunnelResize = null;
@@ -435,7 +456,7 @@ function buildTable(rows, fwByKey) {
     finCol('P/E', 'pe', 'x'),
     finCol('P/B', 'pb', 'x'),
     finCol('Div Y', 'divYieldPct', 'pct'),
-    { label: 'FW', align: 'right', html: true, get: (r) => fwTotalCell(fwOf(r)), sortValue: (r) => fwSort(fwOf(r)) },
+    { label: 'Framework', align: 'right', html: true, get: (r) => fwTotalCell(fwOf(r)), sortValue: (r) => fwSort(fwOf(r)) },
   ];
   const qualitativeCols = [
     ...criteria.map((crit) => ({
@@ -608,6 +629,8 @@ function liveUpdate() {
   for (const step of lastRes.steps) {
     const c = ctx.root.querySelector(`[data-fnl-count="${step.id}"]`);
     if (c) c.textContent = step.after;
+    const d = ctx.root.querySelector(`[data-fnl-drop="${step.id}"]`);
+    if (d) d.textContent = stageSubline(step);
     const f = ctx.root.querySelector(`[data-fnl-fill="${step.id}"]`);
     if (f) f.style.width = `${stageWidth(step.after, base)}%`;
   }
@@ -621,7 +644,7 @@ function liveUpdate() {
       <div><span class="fnl-right-stage">${escapeHtml(stageLabel(selectedStage))}</span>
         <span class="fnl-right-count">${rows.length} companies</span></div>
       ${modeToggles()}
-    </div>${table.html}`;
+    </div>${tableLegend()}${table.html}`;
     tableOff?.();
     tableView = table.view;
     tableOff = table.wire(ctx.root);
