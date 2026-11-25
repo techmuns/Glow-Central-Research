@@ -1254,9 +1254,11 @@ console.log('\n— AI alerts —');
   });
   await page.goto(`${BASE}/?fresh=${Date.now() + 1}`, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(4500);
-  await page.locator('[data-ai-search]').waitFor({ state: 'visible', timeout: 15000 });
-  ok('the dashboard opens on AI Alerts', /ai-alerts/.test(page.url()), page.url().split('#')[1]);
-  ok('...and Alerts is the first parent tab', (await page.locator('#tabbar-mount [data-tab-id]').first().innerText()).trim() === 'Alerts');
+  // The unified Framework tab (id 'funnel', titled "Framework") is the first tab and the default
+  // landing page, to the left of Alerts (the desk's 24 Nov call). It replaced AI Alerts as the landing.
+  await page.locator('.fnl-grid').waitFor({ state: 'visible', timeout: 15000 });
+  ok('the dashboard opens on the Framework tab', /\/research\/funnel/.test(page.url()), page.url().split('#')[1]);
+  ok('...and Framework is the first parent tab', (await page.locator('#tabbar-mount [data-tab-id]').first().innerText()).trim() === 'Framework');
   // The WHOLE url in the detail: `split('?')[1]` cuts at the query and hides the hash's own
   // `?scope=`, so a failure printed a string that looked identical to a pass.
   ok('...in the Portfolio scope by default', /scope=portfolio/.test(page.url()), page.url());

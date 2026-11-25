@@ -6,6 +6,47 @@ This file is the map between them, plus the things that are only obvious once yo
 
 ---
 
+## Recent changes (25 November 2026) — ONE unified Framework tab (desk call, 24 Nov)
+
+The desk asked for the Screener, the Framework scoring and the AI-Insights one-pager to stop being
+three separate tabs and become ONE screen. **This change (part 1 of that):**
+
+- **One tab, first, left of Alerts.** The screening funnel (`tabs/funnel.js`, id `funnel`) is renamed
+  **"Framework"** and is now the FIRST tab and the default landing page (`core/router.js`
+  `DEFAULT_ROUTE.tab = 'funnel'`, `tabs/registry.js` order). The old standalone **Framework**
+  (`tabs/framework.js`) and **AI Insights** (`tabs/ai-insights.js`) tabs are `hideFromNavigation: true`
+  — folded in, but still routable so the editable scoring grid, the one-pager and saved/deep links
+  resolve. AI Insights is therefore no longer an Alerts sub-tab.
+- **One table, a Financial ⟷ Qualitative toggle.** Above the table, flip the COLUMNS between the
+  financial screen (mkt cap / ROCE / ROE / sales / profit / D/E / cash conv / P/E / P/B / div yield)
+  and the desk's qualitative **Framework** (the five criteria at 0/1/2 + a Governance gate + the Total
+  out of 10). The Qualitative view is ranked best-first by the Total (a Governance fail sorts last) —
+  the quantitative screen + the qualitative score, combined.
+- **A Screened ⟷ Client list toggle.** Flip the ROW SET between the funnel's survivors and the
+  client's own uploaded list (`framework.json`, 338 companies), kept aside and scored on the same
+  rubric. In Client-list mode the funnel pane collapses to a short note.
+- **One definition of the score pills.** `ui/framework-pills.js` (new) holds `scorePill` / `gateBadge`
+  / `shortLabel`, shared by `tabs/framework.js` and `tabs/funnel.js` so a 0/1/2 can never render
+  differently in the two places. The qualitative rows reuse `data/framework-rows.js` (`frameworkRows`
+  + `rankRows`) — the typed > AI > proxy priority is never re-implemented. A missing score reads `—`
+  ("insufficient evidence"), never a 0.
+- **Row click → deep-dive popup (`ui/framework-drill.js`).** Clicking a company opens a read-only
+  full view: each criterion's 0/1/2 with the AI's reason and the cited sources behind it (Screener,
+  concall, broker reports), the Governance gate, and the key financials. A missing score reads
+  "insufficient evidence", never 0. Where a company has an authored AI-Insights one-pager
+  (`data/ai-insights-data.js` `getInsight`), the popup offers a button that opens the full glossy
+  "5-minute" card (`tabs/ai-insights.js` `openCompany`, now exported; the pager carries its own inline
+  `<style>`, so it is styled without that tab having mounted). Editing scores stays on the Framework
+  grid (`#/research/framework`).
+- **Still to come (part 2b, next PR):** declutter the funnel to fit one screen; fix the
+  cash-conversion column (only ~310/1755 filled); re-run 3 empty-answer client companies
+  (KPIL/SIKA/TECHNOCRAF show a false 0/10); show "insufficient evidence" wording consistently.
+- Tests updated for the new nav: `verify-ui.mjs` (landing), `verify-glow-template-ui.mjs`,
+  `verify-lazy-tabs-ui.mjs`, `verify-nav-declutter-ui.mjs`, `verify-research-sheet-ui.mjs`,
+  `verify-dashboard-performance-ui.mjs`, `verify-framework-ui.mjs`. `verify-funnel-ui.mjs` unchanged.
+
+---
+
 ## Recent changes (24 November 2026)
 
 - **Framework AI answers run on AWS Bedrock (Claude), not OpenAI.** The A7b answer pass was failing

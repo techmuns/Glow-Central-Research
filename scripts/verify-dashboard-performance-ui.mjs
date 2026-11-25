@@ -22,7 +22,8 @@ let previousRelease = true;
 const previousTabOrder = ['ai-alerts', 'portfolio', 'watchlist', 'ask-research', 'daily-alerts', 'bookmarks', 'earnings-hub',
   'concall', 'public-chatter', 'breakouts', 'super-investors', 'news', 'ipos', 'corp-announcements',
   'corporate-actions', 'nse-filings', 'insider-trades', 'mutual-funds'];
-const currentTabOrder = ['alerts', 'portfolio', 'watchlist', 'funnel', 'announcements',
+// The unified Framework tab (id 'funnel') leads the nav after the 24 Nov desk call.
+const currentTabOrder = ['funnel', 'alerts', 'portfolio', 'watchlist', 'announcements',
   'earnings', 'breakouts', 'mutual-funds', 'news-section', 'super-investors'];
 const requests = [];
 const partBody = '{"items":[{"title":"Original retained story"}]}';
@@ -334,8 +335,11 @@ try {
   assert.deepEqual(await page.locator('#tabbar-mount [data-tab-id]').evaluateAll(tabs => tabs.map(tab => tab.dataset.tabId)),
     currentTabOrder, 'automatic upgrade applies the requested order in the returning session');
   assert.equal((await page.locator('#tabbar-mount [data-tab-id="earnings"]').textContent()).trim(), 'Earnings', 'the Earnings parent reaches the returning session');
+  // The landing is now the Framework tab, so open Alerts explicitly before reading its subtabs.
+  await page.locator('#tabbar-mount [data-tab-id="alerts"]').click();
+  await page.locator('[data-active-tab="ai-alerts"]').waitFor();
   assert.deepEqual(await page.locator('#subview-mount [data-tab-id]').evaluateAll(tabs => tabs.map(tab => tab.dataset.tabId)),
-    ['ai-alerts', 'ai-insights', 'daily-alerts'], 'the returning session receives the alert subtabs (Recommendations deprioritised 20 Nov)');
+    ['ai-alerts', 'daily-alerts'], 'the returning session receives the alert subtabs (AI Insights folded into Framework, Recommendations deprioritised)');
   assert.equal(await page.locator('#tabbar-mount [data-tab-id="alerts"]').getAttribute('aria-selected'), 'true');
   await page.locator('#subview-mount [data-tab-id="daily-alerts"]').click();
   await page.locator('[data-active-tab="daily-alerts"]').waitFor();

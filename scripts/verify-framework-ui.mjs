@@ -82,8 +82,10 @@ async function openTab(colorScheme = 'light') {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  // The standalone Framework scoring grid is folded into the unified Framework tab (id 'funnel') and
+  // hidden from the tab bar, but its route still resolves — so wait for its own content, not a tab chip.
   await page.goto(`${origin}/#/research/framework`, { waitUntil: 'domcontentloaded' });
-  await page.locator('#tabbar-mount [data-tab-id="framework"][aria-selected="true"]').waitFor({ timeout: 30000 });
+  await page.locator('.fw-howto').waitFor({ timeout: 30000 });
   await page.locator(ROW).first().waitFor({ timeout: 30000 });
   return { ctx, page, errors };
 }

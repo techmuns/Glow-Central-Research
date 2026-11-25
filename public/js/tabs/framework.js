@@ -21,6 +21,7 @@ import { frameworkRows, rankRows, rubricOf, maxScore } from '../data/framework-r
 import { autoScoreIndex } from '../data/framework-autoscore.js';
 import { screenerBestStocks } from '../data/funnel.js';
 import { CLIENT_VIEW, SCREENER_VIEW, viewSwitchHtml } from './framework-views.js';
+import { shortLabel, scorePill, gateBadge } from '../ui/framework-pills.js';
 
 export const meta = TAB_META.framework;
 
@@ -46,27 +47,8 @@ function activeFramework() {
   return framework;
 }
 
-const shortLabel = (label) => escapeHtml(String(label || '').replace('Catalyst/infelction', 'Catalyst').replace('Earnings materiality', 'Earnings').replace('Business quality', 'Business').replace('Growth runway', 'Growth'));
-
-// A cell's pill carries its SOURCE on its face: a solid pill is the desk's own score, a dotted-brand
-// underline an AI read from the company's documents, a dashed-slate underline the financial proxy.
-const pillTip = (source, basis) =>
-  source === 'ai' ? `AI read — ${escapeHtml(basis || 'from the company\'s documents')}. Click the company for the sources, or to override.`
-    : source === 'auto' ? `Proxy (financial) — ${escapeHtml(basis || '')}. Click to override with a document read.`
-      : 'Scored by the desk';
-const scorePill = (v, source, basis) =>
-  v === null || v === undefined
-    ? '<span class="fw-pill fw-pill-none" title="No answer yet — fills when the evidence lands">—</span>'
-    : `<span class="fw-pill fw-pill-${v}${source === 'ai' ? ' fw-pill-ai' : source === 'auto' ? ' fw-pill-auto' : ''}" title="${pillTip(source, basis)}">${v}</span>`;
-
-const gateTip = (source, basis, verb) =>
-  source === 'ai' ? `AI read — ${escapeHtml(basis || '')}. Click to override.`
-    : source === 'auto' ? `${verb} — ${escapeHtml(basis || '')}. Click to override.`
-      : `Governance ${verb.toLowerCase()} by the desk`;
-const gateBadge = (gate, source, basis) =>
-  gate === 'pass' ? `<span class="fw-gate fw-gate-pass${source === 'ai' ? ' fw-gate-ai' : ''}" title="${gateTip(source, basis, 'Passed')}">Pass</span>`
-    : gate === 'fail' ? `<span class="fw-gate fw-gate-fail${source === 'auto' ? ' fw-gate-auto' : source === 'ai' ? ' fw-gate-ai' : ''}" title="${gateTip(source, basis, 'Flagged')}">Fail</span>`
-      : '<span class="fw-pill fw-pill-none" title="Governance not judged yet">—</span>';
+// The score pills and gate badge now live in ui/framework-pills.js — shared with the unified
+// Framework tab (tabs/funnel.js) so the two render a score identically.
 
 function buildRows() {
   return rankRows(frameworkRows(activeFramework(), record(), autoIndex, aiAnswers));

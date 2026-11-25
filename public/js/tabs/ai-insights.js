@@ -1118,7 +1118,10 @@ function rowHtml(r) {
 }
 
 /* ---------------- the one-pager ---------------- */
-function openCompany(ticker) {
+// Exported so the unified Framework tab (tabs/funnel.js) can open the full "5-minute" one-pager for a
+// company that has one. The pager carries its own <style> inline, so it is styled without this tab
+// having mounted. A company with no authored insight and no completed run falls to the coming-soon card.
+export function openCompany(ticker) {
   if (isRunning(ticker)) return openRunProgress(ticker);
   const d = getInsight(ticker);
   if (d) { const mroot = document.getElementById('modal-content') || document; openModal(pagerHtml(d), { size: 'magazine' }); wirePdf(d); wireDecide(mroot, d); wireBq(mroot, d); fillLive(d); fillBrokers(d); wirePeers(d); fillPeerNews(d); return; }
