@@ -39,6 +39,13 @@ export function selectDue(withTicker, prior, announcements, now, concalls, broke
   const rank = (c) => {
     const p = prior[c.key];
     if (!p || p.answerVersion !== FA_ANSWER_VERSION) return 0;                     // never answered / old prompt
+    // An entry that was written but carries NO usable reading (every criterion unscored and no
+    // pass/fail gate) is an empty/failed answer — it must be retried, not left stuck unscored for
+    // ever. Without this a company whose one answer came back empty never re-enters the due set.
+    const ans = p.answers && typeof p.answers === 'object' ? p.answers : {};
+    const anyScored = Object.values(ans).some((a) => a && Number.isInteger(a.score));
+    const gated = p.gate && (p.gate.value === 'pass' || p.gate.value === 'fail');
+    if (!anyScored && !gated) return 0;                                            // empty/failed read -> retry
     const last = latest.get(String(c.ticker).toUpperCase());
     if (last && p.answeredAt && last > String(p.answeredAt).slice(0, 10)) return 1; // new evidence -> re-score
     return -1;                                                                      // up to date -> not due
