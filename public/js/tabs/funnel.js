@@ -85,13 +85,14 @@ function saveListMode() { try { localStorage.setItem(LISTMODE_KEY, listMode); } 
 // ---- render -------------------------------------------------------------------
 export function render(ctx) {
   ctxRef = ctx;
+  if (!onFunnelResize) { onFunnelResize = () => requestAnimationFrame(fitFunnelTable); window.addEventListener('resize', onFunnelResize); }
   cfg = loadCfg();
   try { const s = localStorage.getItem(STAGE_KEY); if (s && STAGES.some((x) => x.id === s)) selectedStage = s; } catch {}
   try { const m = localStorage.getItem(TABLEMODE_KEY); if (m === 'financial' || m === 'qualitative') tableMode = m; } catch {}
   try { const l = localStorage.getItem(LISTMODE_KEY); if (l === 'screened' || l === 'client') listMode = l; } catch {}
 
   if (!loaded) {
-    ctx.root.innerHTML = `${sectionHead({ title: meta.title, description: meta.subtitle })}
+    ctx.root.innerHTML = `${sectionHead({ title: meta.title })}
       <div class="p-10 text-center text-sm text-slate-500">Loading the universe and the Framework…</div>`;
     Promise.all([
       fundamentals.load(),
@@ -116,6 +117,7 @@ export function render(ctx) {
 export function destroy() {
   tableOff?.();
   tableOff = null;
+  if (onFunnelResize) { window.removeEventListener('resize', onFunnelResize); onFunnelResize = null; }
   ctxRef = null;
 }
 
@@ -169,11 +171,11 @@ function paint() {
   const clientMode = listMode === 'client';
 
   ctx.root.innerHTML = `
-    ${sectionHead({ title: meta.title, description: meta.subtitle, meta: headMeta(cap) })}
+    ${sectionHead({ title: meta.title, meta: headMeta(cap) })}
     <div class="fnl-grid${clientMode ? ' fnl-grid-noleft' : ''}">
       <aside class="fnl-left">
         ${clientMode ? clientAside() : `${leftHead()}
-        <div class="fnl-stages">${lastRes.steps.map((s) => stageBar(s, lastRes)).join('')}</div>
+        <div class="fnl-stages">${lastRes.steps.map((s, i) => stageBar(s, lastRes, i, lastRes.steps.length)).join('')}</div>
         <div class="fnl-editor">${stageEditor(selectedStage, lastRes.byStage[selectedStage] || lastRes.survivors)}</div>`}
       </aside>
       <section class="fnl-right">
@@ -192,6 +194,7 @@ function paint() {
   tableOff = table.wire(ctx.root);
   wireHead(ctx.root);
   if (!clientMode) wireLeft(ctx.root);
+  requestAnimationFrame(fitFunnelTable);
 }
 
 // The funnel's qualitative STAGE still screens on the shared Framework total/gate — it needs the
@@ -277,18 +280,47 @@ function matchControl(which) {
   </div>`;
 }
 
-function stageBar(step, res) {
+// The funnel ramp — indigo → violet → purple → pink. Each stage takes a colour by its depth, so the
+// rail reads as one colourful funnel narrowing from the universe to the final shortlist.
+const FUNNEL_RAMP = [[99, 102, 241], [124, 58, 237], [168, 85, 247], [236, 72, 153]];
+function rampAt(t) {
+  t = Math.max(0, Math.min(1, t));
+  const s = t * (FUNNEL_RAMP.length - 1), i = Math.min(FUNNEL_RAMP.length - 2, Math.floor(s)), f = s - i;
+  const a = FUNNEL_RAMP[i], b = FUNNEL_RAMP[i + 1], ch = (k) => Math.round(a[k] + (b[k] - a[k]) * f);
+  return `rgb(${ch(0)}, ${ch(1)}, ${ch(2)})`;
+}
+function stageColors(i, n) { const t = n > 1 ? i / (n - 1) : 0; return [rampAt(t), rampAt(Math.min(1, t + 0.16))]; }
+// The band width is proportional to how many companies survive the stage, floored so even the narrowest
+// stage still shows its label. The live update below reuses the same floor so a threshold edit animates.
+const FUNNEL_MIN_W = 54;
+function stageWidth(after, base) { return Math.round(FUNNEL_MIN_W + (100 - FUNNEL_MIN_W) * Math.min(1, Math.max(0, after / (base || 1)))); }
+
+function stageBar(step, res, i = 0, n = 1) {
   const base = res.steps[0].after || 1;
-  const pct = Math.max(2, Math.round((step.after / base) * 100));
-  const active = step.id === selectedStage ? ' fnl-bar-active' : '';
-  const removed = step.removed > 0 ? `<span class="fnl-bar-removed">−${step.removed}</span>` : '';
-  return `<button type="button" class="fnl-bar${active}" data-fnl-stage="${step.id}" aria-pressed="${step.id === selectedStage}">
-    <span class="fnl-bar-top"><span class="fnl-bar-label">${escapeHtml(step.label)}</span>
-      <span class="fnl-bar-count" data-fnl-count="${step.id}">${step.after}</span></span>
-    <span class="fnl-bar-track"><span class="fnl-bar-fill" data-fnl-fill="${step.id}" style="width:${pct}%"></span></span>
-    <span class="fnl-bar-foot">${removed}</span>
+  const w = stageWidth(step.after, base);
+  const [c1, c2] = stageColors(i, n);
+  const active = step.id === selectedStage ? ' fnl-stg-active' : '';
+  const removed = step.removed > 0 ? `<span class="fnl-stg-drop">−${step.removed} dropped</span>` : '';
+  return `<button type="button" class="fnl-stg${active}" data-fnl-stage="${step.id}" aria-pressed="${step.id === selectedStage}" title="${escapeHtml(step.label)} · ${step.after} companies">
+    <span class="fnl-stg-band" data-fnl-fill="${step.id}" style="width:${w}%;--c1:${c1};--c2:${c2}">
+      <span class="fnl-stg-label">${escapeHtml(step.label)}</span>
+      <span class="fnl-stg-count" data-fnl-count="${step.id}">${step.after}</span>
+    </span>
+    ${removed}
   </button>`;
 }
+
+// Fill the table to the space the chrome above it leaves — measured after paint, not guessed with a
+// calc(), because the header, the right-head and the chip row all change height with the window.
+function fitFunnelTable() {
+  const root = ctxRef?.root; if (!root) return;
+  const sc = root.querySelector('.fnl-right [data-table-scroll]');
+  if (!sc) return;
+  const top = sc.getBoundingClientRect().top;
+  sc.style.maxHeight = `${Math.max(280, Math.round(window.innerHeight - top - 20))}px`;
+  sc.style.overflowY = 'auto';
+}
+let onFunnelResize = null;
 
 // ---- stage editors ------------------------------------------------------------
 function stageEditor(id, stageRows) {
@@ -577,7 +609,7 @@ function liveUpdate() {
     const c = ctx.root.querySelector(`[data-fnl-count="${step.id}"]`);
     if (c) c.textContent = step.after;
     const f = ctx.root.querySelector(`[data-fnl-fill="${step.id}"]`);
-    if (f) f.style.width = `${Math.max(2, Math.round((step.after / base) * 100))}%`;
+    if (f) f.style.width = `${stageWidth(step.after, base)}%`;
   }
   const fw = frameworkRowsFor(frameworkListCompanies());
   let rows = activeDisplayRows();
@@ -594,6 +626,7 @@ function liveUpdate() {
     tableView = table.view;
     tableOff = table.wire(ctx.root);
     wireHead(ctx.root);
+    requestAnimationFrame(fitFunnelTable);
   }
 }
 

@@ -39,11 +39,11 @@ try {
 
   await page.goto(`${origin}/#/research/funnel?scope=universe`);
   await page.locator('.fnl-grid').waitFor({ timeout: 30000 });
-  await page.locator('.fnl-bar').first().waitFor();
+  await page.locator('.fnl-stg').first().waitFor();
   await page.waitForTimeout(1500);
 
   // 1) Six stages, and the funnel narrows.
-  const bars = await page.locator('.fnl-bar').count();
+  const bars = await page.locator('.fnl-stg').count();
   assert.equal(bars, 6, 'six funnel stages');
   const universe = await count(page, 'universe');
   const mcap = await count(page, 'marketCap');
@@ -61,7 +61,7 @@ try {
   // 3) Clicking a stage selects it and shows its editor.
   await page.click('[data-fnl-stage="sector"]');
   await page.waitForTimeout(400);
-  assert.equal(await page.locator('.fnl-bar-active .fnl-bar-label').textContent(), 'Sector exclude', 'sector stage active');
+  assert.equal(await page.locator('.fnl-stg-active .fnl-stg-label').textContent(), 'Sector exclude', 'sector stage active');
   assert.match(await page.locator('.fnl-ed-head h4').first().textContent(), /Exclude sectors/, 'sector editor shown');
   pass('stage click selects the stage and its editor');
 
