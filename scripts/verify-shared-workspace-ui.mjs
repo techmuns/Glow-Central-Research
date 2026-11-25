@@ -21,7 +21,7 @@ const server = await startAnnouncementServer({ indexDir: folder, publicDir, now:
 } });
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 // Declutter (20 Nov): default nav shows Alerts/Portfolio/Watchlist; seed every optional section ON so these pre-existing assertions see the full strip (3-section default covered by verify-nav-declutter-ui.mjs).
-browser.newContext = (orig => async (...a) => { const c = await orig(...a); await c.addInitScript(() => { try { localStorage.setItem('glow:nav-shown:v1', JSON.stringify(['announcements','earnings','breakouts','mutual-funds','news-section','super-investors','insider-trades','corp-announcements','corporate-actions','ipos','public-chatter','news','concall','earnings-hub','nse-filings','ai-insights','ai-recommendations','daily-alerts','ai-alerts','bookmarks','ask-research'])); } catch {} }); return c; })(browser.newContext.bind(browser));
+browser.newContext = (orig => async (...a) => { const c = await orig(...a); await c.addInitScript(() => { try { if (!localStorage.getItem('glow:nav-shown:v1')) localStorage.setItem('glow:nav-shown:v1', JSON.stringify(['announcements','earnings','breakouts','mutual-funds','news-section','super-investors','insider-trades','corp-announcements','corporate-actions','ipos','public-chatter','news','concall','earnings-hub','nse-filings','ai-insights','ai-recommendations','daily-alerts','ai-alerts','bookmarks','ask-research'])); } catch {} }); return c; })(browser.newContext.bind(browser));
 const errors = [];
 async function context(colorScheme = 'light', width = 1440) {
   const context = await browser.newContext({ serviceWorkers: 'block', colorScheme, viewport: { width, height: 900 } });
@@ -349,6 +349,18 @@ try {
   await one.page.evaluate(() => window.workspace.sync());
   await two.page.setViewportSize({ width: 390, height: 800 });
   await two.page.evaluate(() => window.workspace.sync());
+  // Shared custom tabs made on another device live in "More" until this reader turns them on (the
+  // founder's ask, PR #1592): they never crowd the default nav on their own. Turn them on from More,
+  // as a reader would; every layout, scroll and reorder check below is unchanged.
+  const customIds = [view.id, ...many.map(tab => tab.id)];
+  for (const page of [one.page, two.page]) {
+    await page.waitForFunction(ids => ids.every(id => window.workspace.snapshot().tabs.some(tab => tab.id === id)), customIds);
+    assert.equal(await page.locator(many.map(tab => `#tabbar-mount [data-tab-id="${tab.id}"]`).join(', ')).count(), 0, 'shared custom tabs start in More, not in the default nav');
+    await page.locator('[data-nav-more]').click();
+    for (const id of customIds) await page.locator(`[data-nav-toggle="${id}"]`).check();
+    await page.keyboard.press('Escape');
+    await page.locator('#modal-overlay').waitFor({ state: 'hidden' });
+  }
   for (const page of [one.page, two.page]) {
     const bar = page.locator('#tabbar-mount [data-tab-bar]');
     await bar.waitFor({ state: 'visible' });
@@ -452,6 +464,16 @@ try {
   assert((await returning.evaluate(() => caches.keys())).some(key => key.includes('previous-shared-workspace')));
   oldModules = false;
   await returning.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  // A fresh device keeps shared custom tabs in "More" until the reader turns them on (PR #1592), so
+  // the upgraded modules must OFFER the shared tab there; turning it on puts it in the strip.
+  for (let tries = 0; ; tries++) {
+    await returning.locator('[data-nav-more]').click();
+    const offered = returning.locator(`[data-nav-toggle="${view.id}"]`);
+    if (await offered.count()) { await offered.check(); await returning.keyboard.press('Escape'); await returning.locator('#modal-overlay').waitFor({ state: 'hidden' }); break; }
+    await returning.keyboard.press('Escape'); await returning.locator('#modal-overlay').waitFor({ state: 'hidden' });
+    if (tries >= 60) throw new Error('the upgraded dashboard never offered the shared tab in More');
+    await returning.waitForTimeout(1000);
+  }
   await returning.locator(`#tabbar-mount [data-tab-id="${view.id}"]`).waitFor().catch(async error => {
     console.error('Warm workspace upgrade', await returning.evaluate(async () => ({
       controller: navigator.serviceWorker.controller?.scriptURL,

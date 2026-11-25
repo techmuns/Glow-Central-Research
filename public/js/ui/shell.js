@@ -150,6 +150,9 @@ async function publishViewDraft() {
   button.disabled = false;
   if (result.confirmed || result.pending) {
     viewDraft = null;
+    // Pin the tab on this device, exactly as "+ Add tab" does: custom tabs are optional ("More") by
+    // default, so without this a tab someone just built would drop out of their own nav on leaving it.
+    setNavShown(saved.id, true);
     router.navigate({ workspace: 'research', tab: saved.id, subview: saved.subview, scope: state.scope });
     // New drafts keep their ID when published, so no hashchange is needed.
     handleRoute(document.querySelector('#app'), router.parseHash());
