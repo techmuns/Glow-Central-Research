@@ -30,6 +30,8 @@ import { loadFramework, record as frameworkRecord } from '../core/framework.js';
 import { frameworkRows, rankRows } from '../data/framework-rows.js';
 import { autoScoreIndex } from '../data/framework-autoscore.js';
 import { scorePill, gateBadge, shortLabel } from '../ui/framework-pills.js';
+import { openFrameworkDrill } from '../ui/framework-drill.js';
+import { getInsight } from '../data/ai-insights-data.js';
 
 export const meta = TAB_META.funnel;
 
@@ -418,7 +420,24 @@ function buildTable(rows, fwByKey) {
     initialView: tableView || null,
     initialSort: qualitative ? { key: 'Total', dir: 'desc' } : { key: 'Mkt cap', dir: 'desc' },
     exportName: `glow-framework-${listMode}-${qualitative ? 'qualitative' : 'financial'}`,
+    onRowClick: (r) => openDeepDive(r, fwByKey),
+    rowActionLabel: () => 'Open the full view',
   });
+}
+
+// Row click → the company's deep-dive: the Framework criteria at 0/1/2 with the reason and sources
+// behind each, the Governance gate, and the key financials (ui/framework-drill.js). Where a company
+// has an authored AI-Insights one-pager, the drill offers a button to open the full "5-minute" card.
+function openDeepDive(r, fwByKey) {
+  if (!r) return;
+  const ticker = String(r.ticker || '').toUpperCase();
+  const row = fwByKey.get(r.key) || null;
+  const company = { name: r.name || r.ticker || r.key, ticker: r.ticker || null, sector: r.sector || null };
+  const hasFull = !!(ticker && getInsight(ticker));
+  const onOpenFull = hasFull
+    ? () => { import('./ai-insights.js').then((m) => { try { m.openCompany(ticker); } catch {} }).catch(() => {}); }
+    : null;
+  openFrameworkDrill({ company, criteria: fwData?.criteria || [], row, fund: r, onOpenFull });
 }
 
 // The Framework total pill: "8/10", coloured by band; a governance fail reads "gov ✕"; an unscored row

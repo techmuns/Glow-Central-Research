@@ -30,9 +30,17 @@ three separate tabs and become ONE screen. **This change (part 1 of that):**
   differently in the two places. The qualitative rows reuse `data/framework-rows.js` (`frameworkRows`
   + `rankRows`) — the typed > AI > proxy priority is never re-implemented. A missing score reads `—`
   ("insufficient evidence"), never a 0.
-- **Still to come (part 2, next PR):** clicking a company opens the full "5-minute" deep-dive popup;
-  declutter the funnel to fit one screen; fix the cash-conversion column (only ~310/1755 filled);
-  re-run 3 empty-answer client companies (KPIL/SIKA/TECHNOCRAF show a false 0/10).
+- **Row click → deep-dive popup (`ui/framework-drill.js`).** Clicking a company opens a read-only
+  full view: each criterion's 0/1/2 with the AI's reason and the cited sources behind it (Screener,
+  concall, broker reports), the Governance gate, and the key financials. A missing score reads
+  "insufficient evidence", never 0. Where a company has an authored AI-Insights one-pager
+  (`data/ai-insights-data.js` `getInsight`), the popup offers a button that opens the full glossy
+  "5-minute" card (`tabs/ai-insights.js` `openCompany`, now exported; the pager carries its own inline
+  `<style>`, so it is styled without that tab having mounted). Editing scores stays on the Framework
+  grid (`#/research/framework`).
+- **Still to come (part 2b, next PR):** declutter the funnel to fit one screen; fix the
+  cash-conversion column (only ~310/1755 filled); re-run 3 empty-answer client companies
+  (KPIL/SIKA/TECHNOCRAF show a false 0/10); show "insufficient evidence" wording consistently.
 - Tests updated for the new nav: `verify-ui.mjs` (landing), `verify-glow-template-ui.mjs`,
   `verify-lazy-tabs-ui.mjs`, `verify-nav-declutter-ui.mjs`, `verify-research-sheet-ui.mjs`,
   `verify-dashboard-performance-ui.mjs`, `verify-framework-ui.mjs`. `verify-funnel-ui.mjs` unchanged.
