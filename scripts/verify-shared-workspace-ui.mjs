@@ -376,19 +376,27 @@ try {
     await page.waitForFunction(() => document.querySelector('#tabbar-mount [data-tab-list]').scrollLeft <= 1);
     await page.locator('#tabbar-mount [data-tab-scroll="1"]').click();
     await page.waitForFunction(() => document.querySelector('#tabbar-mount [data-tab-list]').scrollLeft > 1);
-    await first.focus(); await page.keyboard.press('End'); await page.keyboard.press('Enter'); await ready(page);
-    await page.getByRole('heading', { name: 'Saved research 20', exact: true }).waitFor();
-    assert.equal(await page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).getAttribute('aria-selected'), 'true');
-    // The strip reveals the selected tab; under reduced motion that scroll is instant (see the
-    // context() note), so wait for the repaint to scroll its END into view. "Revealed" means the
-    // last tab's right edge is within the strip and the tab is at least partly visible — NOT that its
-    // left edge also fits: on the 390px strip a wide label (the Google-Fonts-blocked CI fallback font
-    // is wider than the local one) can clip past the strip's left and still be revealed, so requiring
-    // the left edge makes the check depend on font metrics.
+    await first.focus(); await page.keyboard.press('End');
+    // Pressing End moves focus to the last tab AND reveals it — scrolls its END into the strip (instant
+    // under reduced motion; see the context() note). Assert the reveal HERE, before Enter: activating
+    // the tab navigates and re-renders the bar, which on a slow runner can race the scroll back to the
+    // start. "Revealed" = the last tab's right edge is within the strip and it is at least partly
+    // visible; NOT that its left edge fits too (a wide CI fallback-font label on the 390px strip can
+    // clip left and still be revealed), so the check stays independent of font metrics.
     await page.waitForFunction(id => {
       const tab = document.querySelector(`#tabbar-mount [data-tab-id="${id}"]`)?.getBoundingClientRect(), strip = document.querySelector('#tabbar-mount [data-tab-list]')?.getBoundingClientRect();
       return !!tab && !!strip && tab.right <= strip.right + 1 && tab.right > strip.left;
-    }, many[19].id, { timeout: 10000 });
+    }, many[19].id, { timeout: 10000 }).catch(async (error) => {
+      console.error('reveal check failed @', JSON.stringify(page.viewportSize()), JSON.stringify(await page.evaluate(id => {
+        const tab = document.querySelector(`#tabbar-mount [data-tab-id="${id}"]`), list = document.querySelector('#tabbar-mount [data-tab-list]');
+        const tr = tab?.getBoundingClientRect(), lr = list?.getBoundingClientRect(), r = (n) => Math.round(n);
+        return { tab: tr && { left: r(tr.left), right: r(tr.right), width: r(tr.width) }, strip: lr && { left: r(lr.left), right: r(lr.right), width: r(lr.width) }, scrollLeft: r(list?.scrollLeft), scrollWidth: r(list?.scrollWidth), clientWidth: r(list?.clientWidth), active: document.activeElement?.dataset?.tabId, last: list?.lastElementChild?.dataset?.tabId };
+      }, many[19].id)));
+      throw error;
+    });
+    await page.keyboard.press('Enter'); await ready(page);
+    await page.getByRole('heading', { name: 'Saved research 20', exact: true }).waitFor();
+    assert.equal(await page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).getAttribute('aria-selected'), 'true');
   }
   await one.page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).focus();
   await one.page.keyboard.press('Alt+ArrowLeft');
