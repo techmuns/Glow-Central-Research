@@ -15,7 +15,8 @@ const other = { ...view, id: 'view-00000000-0000-4000-8000-000000000002', title:
 apply('create-other', { op: 'put', tab: other });
 apply('move-one-first', { op: 'move', tabId: view.id, targetId: 'alerts' });
 assert.equal(store.snapshot().tabs.length, 2, 'a reorder cannot erase a concurrently added tab');
-assert.equal(store.snapshot().order[0], view.id);
+const movedOrder = store.snapshot().order;
+assert.equal(movedOrder[movedOrder.indexOf('alerts') - 1], view.id, 'the reorder lands the view just before Alerts (Framework stays first)');
 const renamed = apply('rename-the-tab', { op: 'put', tab: { ...view, title: 'Fundraising' }, expected: created.snapshot.tabs[0].revision });
 assert.equal(renamed.outcome, 'updated', 'other tabs/reorders do not conflict with this tab version');
 assert.equal(apply('stale-overwrite', { op: 'put', tab: view, expected: created.snapshot.tabs[0].revision }).outcome, 'conflict');
