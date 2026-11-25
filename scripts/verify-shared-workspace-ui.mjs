@@ -24,7 +24,11 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
 browser.newContext = (orig => async (...a) => { const c = await orig(...a); await c.addInitScript(() => { try { if (!localStorage.getItem('glow:nav-shown:v1')) localStorage.setItem('glow:nav-shown:v1', JSON.stringify(['announcements','earnings','breakouts','mutual-funds','news-section','super-investors','insider-trades','corp-announcements','corporate-actions','ipos','public-chatter','news','concall','earnings-hub','nse-filings','ai-insights','ai-recommendations','daily-alerts','ai-alerts','bookmarks','ask-research'])); } catch {} }); return c; })(browser.newContext.bind(browser));
 const errors = [];
 async function context(colorScheme = 'light', width = 1440) {
-  const context = await browser.newContext({ serviceWorkers: 'block', colorScheme, viewport: { width, height: 900 } });
+  // Reduced motion makes the tab strip's reveal scroll INSTANT (components.js uses behavior:'instant'
+  // under prefers-reduced-motion). The test runs under page.clock.install, which freezes the native
+  // smooth-scroll animation, so a smooth reveal of a far-along tab never settles — instant is the only
+  // clock-independent path, and it is a real supported mode of the app.
+  const context = await browser.newContext({ serviceWorkers: 'block', colorScheme, reducedMotion: 'reduce', viewport: { width, height: 900 } });
   await context.route('**/*', route => route.request().url().startsWith(server.url) ? route.continue() : route.fulfill({ status: 200, body: '', contentType: 'text/javascript' }));
   const page = await context.newPage(); page.on('pageerror', error => errors.push(error.message));
   await page.clock.install({ time: now });
@@ -375,12 +379,12 @@ try {
     await first.focus(); await page.keyboard.press('End'); await page.keyboard.press('Enter'); await ready(page);
     await page.getByRole('heading', { name: 'Saved research 20', exact: true }).waitFor();
     assert.equal(await page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).getAttribute('aria-selected'), 'true');
-    // The strip reveals the selected tab with a smooth scroll, so wait for it to settle in view rather
-    // than measuring once mid-animation (a slower runner otherwise catches it part-way).
+    // The strip reveals the selected tab; under reduced motion that scroll is instant, so wait for the
+    // repaint to place it within the strip bounds (clock-independent — see the context() note above).
     await page.waitForFunction(id => {
       const tab = document.querySelector(`#tabbar-mount [data-tab-id="${id}"]`)?.getBoundingClientRect(), strip = document.querySelector('#tabbar-mount [data-tab-list]')?.getBoundingClientRect();
       return !!tab && !!strip && tab.left >= strip.left - 1 && tab.right <= strip.right + 1;
-    }, many[19].id, { timeout: 10000 }).catch(() => { throw new assert.AssertionError({ message: 'selected tab is revealed in the strip' }); });
+    }, many[19].id, { timeout: 10000 });
   }
   await one.page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).focus();
   await one.page.keyboard.press('Alt+ArrowLeft');
@@ -458,7 +462,7 @@ try {
   console.log('PASS shared screens: live Capital Raises filters, two devices, universal order, deep links/reload, explicit draft save, rename, failed reads, responsive controls and removal without source changes');
   await one.context.close(); await two.context.close();
   oldModules = true;
-  const warm = await browser.newContext({ viewport: { width: 1440, height: 900 } }), returning = await warm.newPage();
+  const warm = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } }), returning = await warm.newPage();
   await warm.route('**/*', route => route.request().url().startsWith(server.url) ? route.continue() : route.fulfill({ status: 200, body: '', contentType: 'text/javascript' }));
   returning.on('pageerror', error => errors.push(error.message));
   await returning.goto(`${server.url}#/research/ask-research?scope=universe`);
