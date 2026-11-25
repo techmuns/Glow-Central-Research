@@ -20,6 +20,8 @@ import * as alerts from './ai-alerts.js';
 import * as kpi from './kpi-impact.js';
 import * as coverage from './coverage.js';
 import * as fundamentals from './fundamentals.js';
+import * as brokers from './broker-reports.js';
+import { brokerHeadline, brokerDirection } from './broker-reports-shared.js';
 import { currentSymbol } from './announcement-identity.js';
 import { authHeaders } from '../core/host-context.js';
 
@@ -237,6 +239,36 @@ function fundamentalsBrief(sym, name) {
   return L.join('\n');
 }
 
+// The desk's captured broker research on the company — reproduced verbatim (each broker's own rating,
+// target, upside and rating change), never invented — handed to the AI writer so it can weigh the
+// Street's view against the numbers. Latest report per broker, newest first. Broker reports are not an
+// Ask Research evidence source, so without this block the writer would never see them; it is the one
+// place the detailed report reads them. Returns '' when none is captured for the company.
+function brokerBrief(sym) {
+  try {
+    if (!sym || !brokers.isLoaded()) return '';
+    const mine = brokers.reports().filter((r) => r.ticker === sym && r.publishedAt);
+    if (!mine.length) return '';
+    const byBroker = new Map();
+    for (const r of [...mine].sort((a, b) => String(a.publishedAt).localeCompare(String(b.publishedAt)))) byBroker.set(r.broker, r);
+    const latest = [...byBroker.values()].sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
+    const pos = latest.filter((r) => brokerDirection(r) === 'positive').length;
+    const neg = latest.filter((r) => brokerDirection(r) === 'negative').length;
+    const L = ['BROKER NOTES (the desk\'s captured broker research, reproduced — rating, target, the report\'s own headline and any figures parsed from it; latest report per broker. Use these verbatim; never invent a rating, target, figure, or a headwind/tailwind that is not stated here):'];
+    for (const r of latest.slice(0, 12)) {
+      const bits = [brokerHeadline(r)];
+      if (r.points) bits.push(`titled "${String(r.points).replace(/\s+/g, ' ').trim().slice(0, 120)}"`);
+      if (r.revGrowth) bits.push(String(r.revGrowth).replace(/\s+/g, ' ').trim());
+      if (r.eps) bits.push(String(r.eps).replace(/\s+/g, ' ').trim());
+      if (r.ratingChangeWords) bits.push(String(r.ratingChangeWords).replace(/\s+/g, ' ').trim());
+      L.push(`- ${bits.join(' — ')}${r.publishedAt ? ` (${String(r.publishedAt).slice(0, 10)})` : ''}`);
+    }
+    L.push(`Coverage: ${latest.length} broker${latest.length > 1 ? 's' : ''} with a recent note, ${pos} positive / ${neg} cautious.`);
+    L.push('NOTE: the desk captures each broker report\'s call, headline and the figures parsed from it — NOT the full PDF body, so detailed headwinds/tailwinds, sector-average tables and full KPI breakdowns are not available here. Do not state any that are not printed above.');
+    return L.join('\n');
+  } catch { return ''; }
+}
+
 /**
  * An AI-written short view for one company, grounded in the dashboard's own evidence. Returns
  * `{ status, text?, message? }`:
@@ -249,16 +281,18 @@ function fundamentalsBrief(sym, name) {
  * The prompt deliberately avoids "my/our portfolio/holdings" wording, so it never trips the private
  * portfolio-connection gate.
  */
-export async function writeIdea({ ticker, name, isCurrent = () => true } = {}) {
+export async function writeIdea({ ticker, name, isCurrent = () => true, onText = null } = {}) {
   if (!(await researchConfigured())) return { status: 'unconfigured' };
   if (!isCurrent()) return { status: 'stale' };
   const sym = currentSymbol(ticker) || String(ticker || '').toUpperCase();
   const scope = coverage.has(sym) ? 'portfolio' : 'universe';
   const label = name || sym;
   try { await fundamentals.load(); } catch { /* the brief is optional; the alert/earnings evidence still stands */ }
+  try { await brokers.load(); } catch { /* broker notes are optional too */ }
   const brief = fundamentalsBrief(sym, label);
+  const brokerText = brokerBrief(sym);
 
-  const question = `You are an experienced equity analyst writing a sharp, specific "5-minute stock idea" on ${label} (${sym}) for a professional investor. Use ONLY the dashboard's own data, the sources, and the FUNDAMENTALS block below. Never invent, estimate or guess a number — but DO cite the specific figures you are given.
+  const question = `You are an experienced equity analyst writing a sharp, specific "5-minute stock idea" on ${label} (${sym}) for a professional investor. Use ONLY the dashboard's own data, the sources (its con-calls, exchange filings, announcements, news and holdings), and the FUNDAMENTALS and BROKER NOTES blocks below. Never invent, estimate or guess a number — but DO cite the specific figures you are given. Where the broker notes carry a rating or target, weigh what the Street thinks against the numbers; never invent a rating or price target that is not printed below.
 
 Make it genuinely insightful, not generic. Rules for every point:
 - Lead with the SPECIFIC figure or trend, then say WHY it matters for earnings, returns or risk. "OPM slipped from 16% to 14% over two years, squeezing operating profit growth below sales growth" — not "margins are under pressure". "Trades at 17x earnings versus ~22x a year ago despite 20% three-year profit growth, so the de-rating looks overdone" — not "valuation is reasonable".
@@ -289,7 +323,7 @@ VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most import
 (2 to 4 bullets)
 
 If a section genuinely lacks data, say specifically what is missing rather than padding — but never leave a section blank or invent content.
-${brief ? `\n${brief}\n` : ''}`;
+${brief ? `\n${brief}\n` : ''}${brokerText ? `\n${brokerText}\n` : ''}`;
 
   let evidence;
   try {
@@ -324,7 +358,7 @@ ${brief ? `\n${brief}\n` : ''}`;
         if (!s) continue;
         let ev;
         try { ev = JSON.parse(s); } catch { continue; }
-        if (ev.type === 'text') text += ev.text;
+        if (ev.type === 'text') { text += ev.text; if (onText) { try { onText(text); } catch { /* render guard is the caller's */ } } }
         else if (ev.type === 'error') return { status: 'error', message: ev.message || 'The AI step failed.' };
       }
     }

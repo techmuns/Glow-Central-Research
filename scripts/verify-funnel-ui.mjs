@@ -84,7 +84,24 @@ try {
   assert.equal(await page.locator('.fnl-editor [data-fnl-match="quant:any"]').getAttribute('aria-pressed'), 'true', 'the chosen mode is marked pressed');
   pass(`per-stage AND/OR: quant "any" loosens to ${anyCount}`);
 
-  // 6) No uncaught errors.
+  // 6) A row opens the deep-dive drill with the Framework | 5-Minute Idea toggle; the Idea view
+  //    carries the detailed-report block and the instant quick read; Generate falls back gracefully
+  //    when the AI writer is not configured (the /api stub here), keeping the quick read.
+  await page.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().click();
+  await page.locator('.fwd-switch').waitFor({ timeout: 8000 });
+  assert.equal(await page.locator('.fwd-switch [data-fwd-view]').count(), 2, 'the drill has a two-way view toggle');
+  await page.click('[data-fwd-view="idea"]');
+  await page.waitForTimeout(300);
+  assert.ok(await page.locator('[data-fwd-report] [data-fwd-run]').isVisible(), 'the 5-Minute Idea view offers a Generate report button');
+  assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'the instant quick read is shown before any report');
+  await page.click('[data-fwd-run]');
+  await page.waitForTimeout(1200);
+  assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'an unconfigured AI writer keeps the quick read visible');
+  assert.match(await page.locator('[data-fwd-report-out]').textContent(), /switched on|Could/i, 'the report block degrades to an honest message');
+  await page.keyboard.press('Escape');
+  pass('drill toggle: Framework | 5-Minute Idea with the report block and a graceful fallback');
+
+  // 7) No uncaught errors.
   assert.deepEqual(errors, [], `no page errors: ${errors.join(' | ')}`);
   pass('no uncaught errors');
 } catch (e) {

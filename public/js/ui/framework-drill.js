@@ -12,8 +12,27 @@
 import { escapeHtml } from '../core/dom.js';
 import { openModal } from './screener.js';
 import { fmtMetric } from '../data/funnel-metrics.js';
+import { isLoaded as brokersLoaded, reports as brokerReportsAll } from '../data/broker-reports.js';
+import { brokerCall, brokerDirection } from '../data/broker-reports-shared.js';
 
 const confWord = (c) => (c ? `<span class="fwd-conf">${escapeHtml(c)} confidence</span>` : '');
+
+// The detailed AI report is cached per device (a read artifact, not shared desk state) so re-opening
+// a company never re-spends an AI call. localStorage, wrapped — a private window just means no cache.
+const REPORT_KEY = (t) => `glow:fwd-idea:v1:${String(t || '').toUpperCase()}`;
+function readReportCache(t) { try { const v = JSON.parse(localStorage.getItem(REPORT_KEY(t)) || 'null'); return v && v.text ? v : null; } catch { return null; } }
+function writeReportCache(t, text) { try { localStorage.setItem(REPORT_KEY(t), JSON.stringify({ text, at: Date.now() })); } catch { /* private window — fine */ } }
+const shortDate = (ts) => { try { return new Date(ts).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' }); } catch { return ''; } };
+
+// Render the model's markdown report through Ask Research's own DOM-based subset renderer (never
+// innerHTML — this is model-produced text). Falls back to plain text if the renderer can't load.
+async function renderReport(out, text, streaming) {
+  try {
+    const r = await import('../research/renderer.js');
+    if (r?.renderResearchAnswer) { r.renderResearchAnswer(out, text, { cite: null, streaming }); return; }
+  } catch { /* fall through */ }
+  out.textContent = String(text || '');
+}
 
 // A cited source becomes a link only when it is an http(s) URL; everything is escaped.
 const citeList = (cites) => (cites || []).map((c) => {
@@ -92,6 +111,134 @@ function gateBlock(row) {
   </section>`;
 }
 
+// ---- The "5-Minute Idea" view ------------------------------------------------------------------
+// A grounded quick read, composed from what the tab already holds — the framework AI answers, the
+// company's fundamentals and recent broker reports. No fetch, nothing invented. The deeper written
+// report (reading con-calls, announcements, news too) is generated on demand by the AI, below.
+
+const critReason = (row, key) => {
+  const src = row.source[key];
+  return src === 'ai' ? (row.aiBasis[key] || '') : src === 'auto' ? (row.autoBasis[key] || '') : (row.rationale?.[key] || '');
+};
+
+const likeFund = (f) => [
+  f.roce != null && f.roce >= 15 && `High return on capital — ROCE ${f.roce}%`,
+  f.roe != null && f.roe >= 15 && `Strong ROE ${f.roe}%`,
+  f.salesGrowth3y != null && f.salesGrowth3y >= 12 && `3-yr sales growth ${f.salesGrowth3y}%`,
+  f.profitVar3y != null && f.profitVar3y >= 12 && `3-yr profit growth ${f.profitVar3y}%`,
+  f.debtToEquity != null && f.debtToEquity <= 0.4 && `Low debt — D/E ${f.debtToEquity}×`,
+  f.cashConversionPct != null && f.cashConversionPct >= 80 && `Good cash conversion ${f.cashConversionPct}%`,
+  f.divYieldPct != null && f.divYieldPct >= 2.5 && `Dividend yield ${f.divYieldPct}%`,
+].filter(Boolean);
+
+const watchFund = (f) => [
+  f.debtToEquity != null && f.debtToEquity >= 1.5 && `High leverage — D/E ${f.debtToEquity}×`,
+  f.pe != null && f.pe >= 55 && `Expensive on earnings — P/E ${f.pe}×`,
+  f.cashConversionPct != null && f.cashConversionPct < 40 && `Weak cash conversion ${f.cashConversionPct}%`,
+  f.salesGrowth3y != null && f.salesGrowth3y < 0 && `Sales shrank over 3 yrs — ${f.salesGrowth3y}%`,
+  f.profitVar3y != null && f.profitVar3y < 0 && `Profit fell over 3 yrs — ${f.profitVar3y}%`,
+].filter(Boolean);
+
+function streetView(ticker) {
+  try {
+    if (!ticker || !brokersLoaded()) return '';
+    const mine = brokerReportsAll().filter((r) => r.ticker === ticker && r.publishedAt);
+    if (!mine.length) return '';
+    const byBroker = new Map();
+    for (const r of [...mine].sort((a, b) => String(a.publishedAt).localeCompare(String(b.publishedAt)))) byBroker.set(r.broker, r);
+    const latest = [...byBroker.values()].sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
+    const pos = latest.filter((r) => brokerDirection(r) === 'positive').length;
+    const neg = latest.filter((r) => brokerDirection(r) === 'negative').length;
+    const consensus = `${latest.length} broker${latest.length > 1 ? 's' : ''} in the last 30 days${pos ? ` · ${pos} positive` : ''}${neg ? ` · ${neg} cautious` : ''}`;
+    const rows = latest.slice(0, 6).map((r) => {
+      const dir = brokerDirection(r), tone = dir === 'positive' ? 'good' : dir === 'negative' ? 'bad' : '';
+      const call = brokerCall(r);
+      return `<div class="fwd-brk"><span class="fwd-brk-name">${escapeHtml(r.broker)}</span><span class="fwd-brk-call ${tone}">${call ? escapeHtml(call) : 'report'}</span></div>`;
+    }).join('');
+    return `<div class="fwd-sh">What the Street says</div><p class="fwd-idea-note">${escapeHtml(consensus)}</p><div class="fwd-brks">${rows}</div>`;
+  } catch { return ''; }
+}
+
+function ideaThesis(row, criteriaLen, name) {
+  const who = name || 'This company';
+  if (!row || (!row.scoredCount && !row.gate)) return `${who} is not scored on the desk framework yet — the quick read below is from its fundamentals and the Street.`;
+  if (row.gate === 'fail') return `Governance gate fails${row.gateBasis ? ` — ${row.gateBasis}` : ''}. The desk treats that as a disqualifier whatever the criterion total.`;
+  const band = row.total >= 7 ? 'scores well on the desk framework' : row.total >= 4 ? 'is a middling framework read' : 'is weak on the desk framework';
+  const partial = row.scoredCount < criteriaLen ? `, ${row.scoredCount}/${criteriaLen} criteria scored so far` : '';
+  return `${who} ${band} — ${row.total}/${row.max}${partial}.`;
+}
+
+function ideaBody({ company, criteria, row, fund, hasFull }) {
+  const likesC = [], watchC = [];
+  if (row) for (const c of criteria || []) {
+    const v = row.scores[c.key], reason = critReason(row, c.key);
+    if (v === 2) likesC.push({ label: c.label, reason });
+    else if (v === 0 || v === 1) watchC.push({ label: c.label, reason });
+  }
+  const item = (o) => `<li><b>${escapeHtml(o.label)}</b>${o.reason ? ` — ${escapeHtml(o.reason)}` : ''}</li>`;
+  const plain = (t) => `<li>${escapeHtml(t)}</li>`;
+  const likeHtml = [...likesC.map(item), ...(fund ? likeFund(fund) : []).map(plain)].join('') || '<li class="fwd-muted">Nothing clearly stands out on the framework or the numbers yet.</li>';
+  const watchHtml = [...watchC.map(item), ...(fund ? watchFund(fund) : []).map(plain)].join('') || '<li class="fwd-muted">No clear red flags on the framework or the numbers.</li>';
+  // The detailed report needs an NSE symbol — the AI writer resolves the company from it. A company
+  // with no symbol in our feeds gets the quick read only.
+  const reportBlock = company.ticker ? `<div class="fwd-report" data-fwd-report>
+      <div class="fwd-report-head">
+        <div><div class="fwd-sh">Full 5-minute idea <span class="fwd-ai-tag">AI</span></div>
+          <p class="fwd-idea-note">A detailed read of this company's con-calls, broker notes, exchange filings, news and the numbers — what we like, what we don't, and what to watch.</p></div>
+        <button type="button" class="fwd-run" data-fwd-run>Generate report →</button>
+      </div>
+      <div class="fwd-report-out" data-fwd-report-out></div>
+    </div>` : '';
+  return `<div class="fwd-idea">
+    <p class="fwd-idea-thesis">${escapeHtml(ideaThesis(row, (criteria || []).length || 5, company.name || company.ticker))}</p>
+    ${reportBlock}
+    <div data-fwd-quick>
+      <div class="fwd-sh">What we like <span class="fwd-quick-tag">quick read</span></div><ul class="fwd-idea-list good">${likeHtml}</ul>
+      <div class="fwd-sh">What to watch</div><ul class="fwd-idea-list bad">${watchHtml}</ul>
+    </div>
+    ${streetView(company.ticker)}
+    ${financialsStrip(fund)}
+    ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
+    <p class="fwd-foot">The quick read is assembled instantly from the desk's framework answers, the company's fundamentals and recent broker calls — nothing invented. The full report is written on demand by the AI from the same sources plus the company's con-calls, filings and news; it does not browse the live web, and it reads each broker report's call and headline, not the full PDF body.</p>
+  </div>`;
+}
+
+// The 5-Minute Idea panel's detailed report: a device-cached AI write-up, generated on demand. A
+// cached report paints instantly and free; a fresh one streams in through the shared research
+// renderer. Nothing runs until the reader presses the button — an AI call costs credits — and a
+// closed modal stops the paint (and the spend) via `alive()`.
+function wireIdeaReport(root, company) {
+  const block = root.querySelector('[data-fwd-report]');
+  if (!block || !company.ticker) return;
+  const runBtn = block.querySelector('[data-fwd-run]');
+  const out = block.querySelector('[data-fwd-report-out]');
+  const quick = root.querySelector('[data-fwd-quick]');
+  if (!runBtn || !out) return;
+  const alive = () => document.body.contains(out);
+
+  const setRegen = (at) => { runBtn.className = 'fwd-regen'; runBtn.disabled = false; runBtn.textContent = `Regenerate${at ? ` · last run ${shortDate(at)}` : ''}`; };
+  const showReport = (text, stream = false) => { renderReport(out, text, stream); if (quick) quick.hidden = true; };
+  const fallBack = (msg) => { if (quick) quick.hidden = false; out.innerHTML = `<p class="fwd-idea-note">${escapeHtml(msg)}</p>`; runBtn.className = 'fwd-run'; runBtn.disabled = false; runBtn.textContent = 'Try again →'; };
+
+  const run = async () => {
+    runBtn.disabled = true; runBtn.className = 'fwd-run fwd-run-busy'; runBtn.textContent = 'Reading…';
+    out.innerHTML = '<p class="fwd-idea-note fwd-report-wait">Reading this company’s con-calls, broker notes, exchange filings, news and the numbers — about half a minute…</p>';
+    try {
+      const live = await import('../data/ai-insights-live.js');
+      const res = await live.writeIdea({ ticker: company.ticker, name: company.name, isCurrent: alive, onText: (t) => { if (alive()) showReport(t, true); } });
+      if (!alive()) return;
+      if (res.status === 'ok' && res.text) { writeReportCache(company.ticker, res.text); showReport(res.text); setRegen(Date.now()); }
+      else if (res.status === 'unconfigured') { if (quick) quick.hidden = false; out.innerHTML = '<p class="fwd-idea-note">The AI report writer isn’t switched on for this deployment yet — the quick read below stands.</p>'; runBtn.remove(); }
+      else if (res.status === 'stale') { /* the reader moved on before it finished */ }
+      else fallBack(`Couldn’t write the report just now${res.message ? ` — ${res.message}` : ''}. The quick read below still stands.`);
+    } catch { if (alive()) fallBack('Couldn’t write the report just now. The quick read below still stands.'); }
+  };
+  runBtn.addEventListener('click', run);
+
+  const cached = readReportCache(company.ticker);
+  if (cached) { showReport(cached.text); setRegen(cached.at); }
+}
+
 /**
  * Open the deep-dive popup.
  *   company : { name, ticker, sector }
@@ -110,18 +257,33 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
       <div class="fwd-hero-id"><h3>${escapeHtml(company.name || company.ticker || '')}</h3><p>${sub}</p></div>
       <div class="fwd-hero-right">${totalBadge(row, criteriaLen)}<button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
     </header>
+    <div class="fwd-switch" role="tablist" aria-label="View">
+      <button type="button" class="fwd-seg fwd-seg-on" data-fwd-view="framework" role="tab" aria-selected="true">Framework</button>
+      <button type="button" class="fwd-seg" data-fwd-view="idea" role="tab" aria-selected="false">5-Minute Idea</button>
+    </div>
     <div class="fwd-body">
-      ${onOpenFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the full 5-minute analysis →</button>' : ''}
-      <div class="fwd-sh">The framework</div>
-      ${(criteria || []).map((c) => criterionRow(c, row)).join('')}
-      ${gateBlock(row)}
-      ${financialsStrip(fund)}
-      ${aiAt}
+      <div data-fwd-panel="framework">
+        <div class="fwd-sh">The framework</div>
+        ${(criteria || []).map((c) => criterionRow(c, row)).join('')}
+        ${gateBlock(row)}
+        ${financialsStrip(fund)}
+        ${aiAt}
+      </div>
+      <div data-fwd-panel="idea" hidden>${ideaBody({ company, criteria, row, fund, hasFull: !!onOpenFull })}</div>
     </div>
   </div>`;
   openModal(html, { size: 'wide' });
-  if (onOpenFull) {
-    const btn = document.querySelector('[data-fwd-full]');
-    btn?.addEventListener('click', () => { try { onOpenFull(); } catch {} });
-  }
+  const root = document.getElementById('modal-content') || document;
+  const panels = [...root.querySelectorAll('[data-fwd-panel]')];
+  const body = root.querySelector('.fwd-body');
+  root.querySelectorAll('[data-fwd-view]').forEach((btn) => btn.addEventListener('click', () => {
+    const view = btn.dataset.fwdView;
+    root.querySelectorAll('[data-fwd-view]').forEach((b) => { const on = b.dataset.fwdView === view; b.classList.toggle('fwd-seg-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    panels.forEach((p) => { p.hidden = p.dataset.fwdPanel !== view; });
+    if (body) body.scrollTop = 0;
+  }));
+  // The full research one-pager lives in the 5-Minute Idea panel, for a company that has one.
+  if (onOpenFull) root.querySelector('[data-fwd-full]')?.addEventListener('click', () => { try { onOpenFull(); } catch {} });
+  // The on-demand detailed AI report in the 5-Minute Idea panel.
+  wireIdeaReport(root, company);
 }
