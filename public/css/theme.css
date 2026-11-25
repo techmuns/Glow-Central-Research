@@ -1211,12 +1211,15 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fnl-left { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 12px; }
 .fnl-right { min-width: 0; }
 
-.fnl-matchbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.fnl-matchlabel { font-size: 12px; color: rgb(var(--text-slate-500, 100 116 139)); font-weight: 500; }
-.fnl-chipgroup { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 10px; background: rgb(var(--surface-slate-100, 241 245 249)); }
-.fnl-chip { padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; color: rgb(var(--text-slate-600, 71 85 105)); }
-.fnl-chip-on { background: rgb(var(--surface-white, 255 255 255)); color: rgb(var(--text-indigo-700, 67 56 202)); box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
-.fnl-reset { margin-left: auto; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; color: rgb(var(--text-slate-500, 100 116 139)); }
+.fnl-lefthead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fnl-lefthead-title { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: rgb(var(--text-slate-500, 100 116 139)); }
+/* The per-stage AND/OR control: a plain sentence with two pills in the middle. */
+.fnl-matchseg { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.fnl-matchseg-lbl { font-size: 12px; color: rgb(var(--text-slate-500, 100 116 139)); }
+.fnl-mseg { padding: 3px 12px; border-radius: 99px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); background: rgb(var(--surface-white, 255 255 255)); color: rgb(var(--text-slate-600, 71 85 105)); font-size: 12px; font-weight: 700; }
+.fnl-mseg:hover { border-color: rgb(var(--edge-indigo-200, 199 210 254)); color: rgb(var(--text-indigo-700, 67 56 202)); }
+.fnl-mseg-on, .fnl-mseg-on:hover { background: var(--accent-600); border-color: var(--accent-600); color: #fff; }
+.fnl-reset { padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; color: rgb(var(--text-slate-500, 100 116 139)); }
 .fnl-reset:hover { color: var(--accent-600); background: rgb(var(--surface-indigo-50, 238 242 255)); }
 
 .fnl-stages { display: flex; flex-direction: column; gap: 5px; }

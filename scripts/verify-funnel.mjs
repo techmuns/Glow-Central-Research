@@ -111,10 +111,16 @@ ok('quantitative drops weak + missing-data companies', () => {
   assert.equal(quant.includes('D'), false); // weak
   assert.equal(quant.includes('E'), false); // missing data can't confirm a pass
 });
-ok('match ANY is looser than match ALL', () => {
-  const all = runFunnel(UNIV, { ...defaultConfig(), match: 'all' }, {}).byStage.quant.length;
-  const any = runFunnel(UNIV, { ...defaultConfig(), match: 'any' }, {}).byStage.quant.length;
+ok('per-stage match ANY is looser than match ALL (quantitative)', () => {
+  const all = runFunnel(UNIV, { ...defaultConfig(), quantMatch: 'all' }, {}).byStage.quant.length;
+  const any = runFunnel(UNIV, { ...defaultConfig(), quantMatch: 'any' }, {}).byStage.quant.length;
   assert.ok(any >= all, `any(${any}) >= all(${all})`);
+});
+ok('the two stages combine independently (valuationMatch does not touch the quant cut)', () => {
+  const base = { ...defaultConfig(), quantMatch: 'all' };
+  const a = runFunnel(UNIV, { ...base, valuationMatch: 'all' }, {}).byStage.quant.length;
+  const b = runFunnel(UNIV, { ...base, valuationMatch: 'any' }, {}).byStage.quant.length;
+  assert.equal(a, b, 'changing the valuation stage leaves the quantitative cut unchanged');
 });
 ok('inflection rescue keeps a failing company flagged, only when enabled', () => {
   const inflection = new Set(['D']);

@@ -33,8 +33,10 @@ export const STAGES = [
 
 export function defaultConfig() {
   return {
-    // How the Stage-3 and Stage-5 criteria combine: 'all' (AND) or 'any' (OR).
-    match: 'all',
+    // How each criteria stage combines its own rules: 'all' (AND) or 'any' (OR). Set PER STAGE —
+    // the Quantitative and Valuation screens each carry their own, so tuning one never changes the other.
+    quantMatch: 'all',
+    valuationMatch: 'all',
     marketCap: { enabled: true, min: 1000, max: 25000 },
     excludeSectors: [],
     keepInflection: true,
@@ -139,7 +141,7 @@ export function runFunnel(companies, config, ctx = {}) {
   // announcement) is kept even if it fails the quantitative cut, so a capex / new-product story is
   // not screened out on trailing numbers. The rescue is flagged on the company for the table.
   step('quant', 'Quantitative', (c) => {
-    if (passesCriteria(c, cfg.quant, cfg.match)) { c._rescued = false; return true; }
+    if (passesCriteria(c, cfg.quant, cfg.quantMatch)) { c._rescued = false; return true; }
     if (cfg.keepInflection && inflection.has(String(c.ticker || '').toUpperCase())) {
       c._rescued = true;
       return true;
@@ -148,7 +150,7 @@ export function runFunnel(companies, config, ctx = {}) {
   });
 
   step('qualitative', 'Qualitative (Framework)', (c) => passesQualitative(c, cfg.qualitative, framework));
-  step('valuation', 'Valuation', (c) => passesCriteria(c, cfg.valuation, cfg.match));
+  step('valuation', 'Valuation', (c) => passesCriteria(c, cfg.valuation, cfg.valuationMatch));
 
   return { steps, survivors: current, byStage };
 }
