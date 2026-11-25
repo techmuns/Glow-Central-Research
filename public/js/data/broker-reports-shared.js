@@ -14,7 +14,10 @@
 //   price, because the price the broker measured from is not in the post;
 // - the cited POINTS are the post's own words after the company name, reproduced unchanged.
 //
-// The PDF behind a post is not read — the capture holds its file name, not its contents.
+// A post whose caption is empty carries its report title in the attached PDF's file name, which this
+// parser reads as the header ("Yes Securities sees 19% UPSIDE in Chalet Hotels.pdf"). The PDF's own
+// contents (target, rating, revenue growth, EPS) are read on the runner by scripts/lib/broker_pdf.py
+// and merged in build-broker-reports.mjs; this pure parser reads only the post's text and file name.
 
 export const BROKER_FEED = 'broker-reports';
 export const BROKER_WINDOW_DAYS = 30;
@@ -134,12 +137,21 @@ function digestLine(line) {
   return { company: cells[0], rating: rating || null, target: tp ? number(tp[1]) : null, points: null, initiation };
 }
 
+// A broker channel that posts the report as a PDF with no caption carries the report's title in the
+// file name ("Yes Securities sees 19% UPSIDE in Chalet Hotels Ltd-.pdf") — the same shape the caption
+// channels print. The trailing "-"/spaces a truncated file name leaves behind are dropped.
+function brokerDocTitle(post) {
+  const doc = (post?.attachments || []).find((a) => /\.pdf$/i.test(String(a?.name || '')));
+  return doc ? String(doc.name).replace(/\.pdf$/i, '').replace(/[\s\-–—]+$/, '').trim() : '';
+}
+
 /**
  * Every broker report one post carries. An empty array means the post names no broker report this
  * reader recognises — an IPO note, a strategy note, a greeting — never that the post was unread.
  */
 export function parseBrokerPost(post) {
-  const text = String(post?.text || '');
+  // The caption, or — for a channel that posts the report as an uncaptioned PDF — its file name.
+  const text = String(post?.text || '').trim() || brokerDocTitle(post);
   if (!text.trim() || !post?.url) return [];
   const lines = text.split('\n').map((line) => line.trim()).filter(Boolean);
   const header = clean(lines[0]);

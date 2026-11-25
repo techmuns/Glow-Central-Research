@@ -20,7 +20,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndex, resolveTicker, tokenise, matchStrength } from './lib/company-index.mjs';
-import { parseBrokerPost, mergeReports, BROKER_WINDOW_DAYS } from '../public/js/data/broker-reports-shared.js';
+import { parseBrokerPost, mergeReports, BROKER_WINDOW_DAYS, STANCE_OF } from '../public/js/data/broker-reports-shared.js';
 import { telegramReadHealth } from '../public/js/data/telegram-health.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -108,14 +108,24 @@ for (const post of allPosts) {
   const pdf = reports.length === 1 && post.brokerFigures && typeof post.brokerFigures === 'object' ? post.brokerFigures : null;
   for (const r of reports) {
     const { ticker } = resolveName(r.named);
-    const withPdf = pdf ? {
-      ...r,
-      revGrowth: pdf.revGrowth ?? r.revGrowth,
-      eps: pdf.eps ?? r.eps,
-      target: r.target ?? (typeof pdf.target === 'number' ? pdf.target : null),
-      upsidePct: r.upsidePct ?? (typeof pdf.upsidePct === 'number' ? pdf.upsidePct : null),
-      figuresFromPdf: (pdf.revGrowth != null || pdf.eps != null) ? true : undefined,
-    } : r;
+    let withPdf = r;
+    if (pdf) {
+      // The rating/stance may also come from the PDF (broker_pdf.py read the rating word), but only
+      // where the post itself printed none — the same "a stance needs a printed rating word" rule,
+      // with the word printed in the PDF rather than in the caption.
+      const word = pdf.rating ? String(pdf.rating).toUpperCase().replace('EQUAL-WEIGHT', 'EQUAL WEIGHT') : null;
+      const rating = r.rating || (word && STANCE_OF[word] ? word : null);
+      withPdf = {
+        ...r,
+        rating,
+        stance: rating ? STANCE_OF[rating] : r.stance,
+        revGrowth: pdf.revGrowth ?? r.revGrowth,
+        eps: pdf.eps ?? r.eps,
+        target: r.target ?? (typeof pdf.target === 'number' ? pdf.target : null),
+        upsidePct: r.upsidePct ?? (typeof pdf.upsidePct === 'number' ? pdf.upsidePct : null),
+        figuresFromPdf: (pdf.revGrowth != null || pdf.eps != null) ? true : undefined,
+      };
+    }
     all.push({ ...withPdf, ticker: ticker || null, company: ticker ? names.get(ticker) || r.named : r.named });
   }
 }
@@ -179,7 +189,7 @@ const out = {
   counts: { archivedPosts: allPosts.length, brokerPosts: parsedPosts, reports: recent.length,
     resolved: recent.filter((r) => r.ticker).length, unresolved: recent.filter((r) => !r.ticker).length },
   unresolvedNames: [...unresolved].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([name, count]) => ({ name, count })),
-  note: 'Report titles, ratings and targets as the channel printed them. PDF contents are not read; a stance exists only where a rating word was printed, and no target is derived from an upside.',
+  note: 'Report titles, ratings and targets as the channel printed them — in the post, or for channels that post the report as an uncaptioned PDF, read from that PDF on the runner. A stance exists only where a rating word was printed, and no target is derived from an upside.',
   reports: recent.map(compact),
 };
 
