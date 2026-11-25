@@ -47,7 +47,7 @@ const server = createServer((req, res) => {
     if (pathname === '/css/theme.css' && !upgraded) body = body.toString() + '\n[data-reading-layout="table"] [data-app-header], [data-reading-layout="table"] [data-app-content] { padding-top: 0; padding-bottom: 0; } [data-reading-layout="table"] #subview-mount { margin-bottom: 0; }';
     // Model the previous normalizer's behavior inside a genuinely controlled,
     // warm session. Every other module and the update lifecycle are real.
-    if (pathname === '/js/core/router.js' && !upgraded) body = body.toString().replace("tab: 'ai-alerts'", "tab: 'ask-research'");
+    if (pathname === '/js/core/router.js' && !upgraded) body = body.toString().replace("tab: 'funnel'", "tab: 'ask-research'");
     if (pathname === '/js/tabs/mutual-funds.js' && !upgraded) body = 'export const meta={subviews:[]};';
     if (pathname === '/js/data/mutual-funds-ownership.js' && !upgraded)
       body = body.toString().replace('export function readableOwnership(row, now=Date.now()) {', 'export function readableOwnership(row, now=Date.now()) { return row;');
@@ -100,7 +100,7 @@ try {
   assert.equal(await page.locator('#net-volume').innerText(),'10','The returning session receives the new valuation');
   assert.equal(await page.locator('#activity').innerText(),'null','Returning readers cannot retain unfiltered arbitrage activity');
   assert.equal(await page.locator('#fund-houses').innerText(),'Net buying: +2,50,000 shares · Buyers: HDFC');
-  assert.equal(await page.locator('#default').innerText(),'ai-alerts');
+  assert.equal(await page.locator('#default').innerText(),'funnel');
   assert.deepEqual(await spacing(), { top: '32px', navigationGap: 24, readerGap: 20 }, 'the same warm session receives the new immutable CSS');
   assert.equal(await page.evaluate(async () => (await import('/js/tabs/catalog.js')).TAB_META['mutual-funds'].subviewNavigation), 'tabs');
   assert.match(await page.locator('#views').innerText(),/all-schemes,category-performance/);
