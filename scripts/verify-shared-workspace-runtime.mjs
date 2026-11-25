@@ -26,7 +26,7 @@ try {
   await call({ id: 'runtime-reorder', op: 'move', tabId: tab.id, targetId: 'alerts', after: false });
   await call({ id: 'runtime-columns', op: 'columns-move', table: 'corp-announcements', group: '$', column: '$/Company:0', target: '$/Subject:0', siblings: ['$/Company:0', '$/Subject:0'], after: true });
   await worker.dispose(); await start();
-  let snapshot = await call(); assert.equal(snapshot.order[0], tab.id); assert.equal(snapshot.tabs[0].title, 'Capital Raises');
+  let snapshot = await call(); assert.equal(snapshot.order[snapshot.order.indexOf('alerts') - 1], tab.id, 'the view sits just before Alerts (Framework stays first)'); assert.equal(snapshot.tabs[0].title, 'Capital Raises');
   assert.deepEqual(snapshot.tabs[0].reading.extras.categories, ['capital-raise']);
   assert.deepEqual(snapshot.columnLayouts['corp-announcements'].$, ['$/Subject:0', '$/Company:0'], 'shared columns survive a real Worker restart');
   await call({ id: 'runtime-remove', op: 'remove', tabId: tab.id, expected: snapshot.tabs[0].revision });
