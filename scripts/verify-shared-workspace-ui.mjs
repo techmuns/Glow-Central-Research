@@ -379,11 +379,15 @@ try {
     await first.focus(); await page.keyboard.press('End'); await page.keyboard.press('Enter'); await ready(page);
     await page.getByRole('heading', { name: 'Saved research 20', exact: true }).waitFor();
     assert.equal(await page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).getAttribute('aria-selected'), 'true');
-    // The strip reveals the selected tab; under reduced motion that scroll is instant, so wait for the
-    // repaint to place it within the strip bounds (clock-independent — see the context() note above).
+    // The strip reveals the selected tab; under reduced motion that scroll is instant (see the
+    // context() note), so wait for the repaint to scroll its END into view. "Revealed" means the
+    // last tab's right edge is within the strip and the tab is at least partly visible — NOT that its
+    // left edge also fits: on the 390px strip a wide label (the Google-Fonts-blocked CI fallback font
+    // is wider than the local one) can clip past the strip's left and still be revealed, so requiring
+    // the left edge makes the check depend on font metrics.
     await page.waitForFunction(id => {
       const tab = document.querySelector(`#tabbar-mount [data-tab-id="${id}"]`)?.getBoundingClientRect(), strip = document.querySelector('#tabbar-mount [data-tab-list]')?.getBoundingClientRect();
-      return !!tab && !!strip && tab.left >= strip.left - 1 && tab.right <= strip.right + 1;
+      return !!tab && !!strip && tab.right <= strip.right + 1 && tab.right > strip.left;
     }, many[19].id, { timeout: 10000 });
   }
   await one.page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).focus();
