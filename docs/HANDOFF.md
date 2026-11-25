@@ -6,6 +6,65 @@ This file is the map between them, plus the things that are only obvious once yo
 
 ---
 
+## Recent changes (25 November 2026) — Framework follow-ups: deploy fix, declutter, AND/OR, cash conversion
+
+Part 2 of the unified Framework tab (the part-1 nav merge is the section below). Four PRs, each merged
+to `main` and auto-deployed via Cloudflare's Git integration (~13 min). Live:
+`https://glow-central-research.tech-441.workers.dev`.
+
+- **Deploy was broken, and it had nothing to do with the Framework work (#1587).** `book-ledger.json`
+  (the Direct Equity dated-evidence ledger, 33k+ trades) crossed **25 MiB** pretty-printed (25.18 MiB)
+  — Cloudflare's hard per-asset limit — so EVERY deploy of `main` was silently failing and the live
+  site was stale (stuck on the 24 Nov data; nothing shipped that day was live). `scripts/build-book.mjs`
+  now writes the ledger **minified** (no indent → 20.91 MiB), and the committed file was re-serialized
+  minified. Readers (`js/data/book.js`, the Direct Equity view) and `check-book.mjs` parse it, so the
+  format is immaterial. **If deploys ever stall again, check asset sizes first** (`partition-news-data.mjs`'s
+  25 MiB guard is the CI check); a growing ledger is the likely culprit and will need windowing/sharding.
+- **Funnel decluttered to fit one screen (#1588).** Tighter stage bars in `theme.css` (`.fnl-stages`
+  gap, `.fnl-bar` padding, `.fnl-bar-count`, `.fnl-bar-track`, no empty footer gap). Also
+  `answer-framework.mjs` `selectDue` now re-queues a company whose stored AI answer came back EMPTY
+  (no scored criteria and no pass/fail gate) instead of leaving it stuck forever — fixes the three
+  empty-answer client companies (KPIL/SIKA/TECHNOCRAF); they always read `—`, never a false 0.
+- **Per-stage AND/OR instead of one global Match bar (#1589).** The funnel had a single
+  `Match ALL / Match ANY` bar that silently governed BOTH the Quantitative and Valuation stages (tune
+  one, you moved the other — the founder called it "junky"). It is gone. `data/funnel.js` splits
+  `cfg.match` into **`cfg.quantMatch` + `cfg.valuationMatch`**, each stage reading its own; each
+  criteria editor (`tabs/funnel.js` `matchControl()`) shows its own plain-English control —
+  *"A company must meet [all] [any] of the rules below"* — and the two stages decide independently.
+  `leftHead()` carries the Reset button that lived in the old bar; `mergeCfg()` migrates an older saved
+  `match` onto both stages. Styles: `.fnl-matchseg` / `.fnl-mseg` (dead `.fnl-matchbar` / `.fnl-chip`
+  rules deleted). Tests: `verify-funnel.mjs` (per-stage looseness + a NEW check that changing one stage
+  leaves the other's cut unchanged); `verify-funnel-ui.mjs` (drives the quant stage's own `quant:any`).
+- **Cash conversion, computed from Screener's PUBLIC cash-flow statement (#1590).** The desk's point:
+  Screener is public and cash conversion "may not be on the ribbon but can be calculated." Right — the
+  `Cash conv` column was patchy (only ~310/1755 large-caps, from an older screen source; most of the
+  ₹1,000–25,000 Cr band showed `—`) because the Screener parser read the P&L and balance-sheet sections
+  but **skipped the cash-flow section**, so operating cash flow was never captured — even though *Cash
+  from Operating Activity* is on every company's public page (just not in the top ratio ribbon). Now:
+  - `scripts/lib/screener-fundamentals.mjs` parses the `id="cash-flow"` section (Operating / Investing /
+    Financing / Net Cash Flow) with the existing `plRow`/`plYears` readers; a page that omits it (some
+    financials) gets empty arrays, never a guess.
+  - `scripts/scrape-funnel-universe.mjs` `flatten()` emits `cfOperationsLy`, `cfOperationsPy`,
+    `cashConversionPct`. **Cash conversion = operating cash flow ÷ net profit of the SAME financial
+    year.** The cash-flow table is annual-only while the P&L carries a trailing **TTM** column, so CFO
+    is paired with the matching year's profit **by year label, never TTM** — this matters: AARTIIND =
+    781 ÷ 419 (FY26) = **186%**, not 781 ÷ 593 (TTM) = 132%. `PAT ≤ 0 → null`. `flatten()` is exported
+    and `main()` is guarded, so importing it for a test does not trigger a scrape.
+  - `scripts/build-funnel-fundamentals.mjs` already overlays these fields (`RICH_FIELDS`); no change.
+  - `scripts/verify-screener-fundamentals.mjs`: 6 new offline tests (parse, the TTM exclusion, a
+    cash-flow table ending a year earlier = the SpiceJet case, negative CFO for an NBFC, non-positive
+    PAT, a missing section). Validated live: TCS 105%, HDFC Bank 143%, Reliance 201%, Bajaj Finance
+    **−340%** (negative is correct for a lender — loans disbursed are an operating outflow; the
+    cash-conversion filter is OFF by default, so nothing is silently dropped).
+  - **Populating the band:** the per-company public walk is ~5s/page over this environment's proxy
+    (~90 min for the whole band, and the scraper writes its file only at the END — a timeout produces
+    nothing), so DON'T run it anonymously. Trigger the authenticated **`funnel-universe-refresh`**
+    workflow with `stale_days=0` (a full re-walk backfills the new metric); it needs
+    `SCREENER_USERNAME`/`SCREENER_PASSWORD`, takes ~37 min, then rebuilds and commits to `main`. That is
+    how cash conversion was filled across the band after #1590 merged.
+
+---
+
 ## Recent changes (25 November 2026) — ONE unified Framework tab (desk call, 24 Nov)
 
 The desk asked for the Screener, the Framework scoring and the AI-Insights one-pager to stop being
@@ -38,9 +97,11 @@ three separate tabs and become ONE screen. **This change (part 1 of that):**
   "5-minute" card (`tabs/ai-insights.js` `openCompany`, now exported; the pager carries its own inline
   `<style>`, so it is styled without that tab having mounted). Editing scores stays on the Framework
   grid (`#/research/framework`).
-- **Still to come (part 2b, next PR):** declutter the funnel to fit one screen; fix the
-  cash-conversion column (only ~310/1755 filled); re-run 3 empty-answer client companies
-  (KPIL/SIKA/TECHNOCRAF show a false 0/10); show "insufficient evidence" wording consistently.
+- **Part 2b — DONE** (see the *Framework follow-ups* section at the top). The funnel was decluttered
+  (#1588), the cash-conversion column is now computed from Screener's public cash-flow across the whole
+  band (#1590), the per-stage AND/OR control replaced the global Match bar (#1589), and the three
+  empty-answer client companies (KPIL/SIKA/TECHNOCRAF) re-queue themselves and read `—`, not a false 0
+  (#1588). The book-ledger deploy blocker (#1587) was also fixed.
 - Tests updated for the new nav: `verify-ui.mjs` (landing), `verify-glow-template-ui.mjs`,
   `verify-lazy-tabs-ui.mjs`, `verify-nav-declutter-ui.mjs`, `verify-research-sheet-ui.mjs`,
   `verify-dashboard-performance-ui.mjs`, `verify-framework-ui.mjs`. `verify-funnel-ui.mjs` unchanged.
