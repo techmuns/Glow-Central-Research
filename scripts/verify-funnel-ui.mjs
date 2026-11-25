@@ -76,12 +76,13 @@ try {
   assert.ok(after < before, `raising a threshold shrinks the cut (${before} -> ${after})`);
   pass(`live threshold edit: quant ${before} -> ${after}`);
 
-  // 5) Match ANY is looser than Match ALL.
-  await page.click('[data-fnl-match="any"]');
+  // 5) The quant stage's own AND/OR control: "any" is looser than "all".
+  await page.click('.fnl-editor [data-fnl-match="quant:any"]');
   await page.waitForTimeout(400);
   const anyCount = await count(page, 'quant');
-  assert.ok(anyCount >= after, `Match ANY loosens (${after} -> ${anyCount})`);
-  pass(`Match ANY loosens to ${anyCount}`);
+  assert.ok(anyCount >= after, `per-stage "any" loosens the quant cut (${after} -> ${anyCount})`);
+  assert.equal(await page.locator('.fnl-editor [data-fnl-match="quant:any"]').getAttribute('aria-pressed'), 'true', 'the chosen mode is marked pressed');
+  pass(`per-stage AND/OR: quant "any" loosens to ${anyCount}`);
 
   // 6) No uncaught errors.
   assert.deepEqual(errors, [], `no page errors: ${errors.join(' | ')}`);

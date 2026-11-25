@@ -71,7 +71,10 @@ function mergeCfg(base, saved) {
   out.excludeSectors = Array.isArray(saved.excludeSectors) ? saved.excludeSectors : base.excludeSectors;
   out.quant = Array.isArray(saved.quant) && saved.quant.length ? saved.quant : base.quant;
   out.valuation = Array.isArray(saved.valuation) && saved.valuation.length ? saved.valuation : base.valuation;
-  out.match = saved.match === 'any' ? 'any' : 'all';
+  // Per-stage combine mode, migrating an older single `match` onto both stages. Drop the legacy key.
+  out.quantMatch = (saved.quantMatch ?? saved.match) === 'any' ? 'any' : 'all';
+  out.valuationMatch = (saved.valuationMatch ?? saved.match) === 'any' ? 'any' : 'all';
+  delete out.match;
   return out;
 }
 function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch {} }
@@ -169,7 +172,7 @@ function paint() {
     ${sectionHead({ title: meta.title, description: meta.subtitle, meta: headMeta(cap) })}
     <div class="fnl-grid${clientMode ? ' fnl-grid-noleft' : ''}">
       <aside class="fnl-left">
-        ${clientMode ? clientAside() : `${matchToggle()}
+        ${clientMode ? clientAside() : `${leftHead()}
         <div class="fnl-stages">${lastRes.steps.map((s) => stageBar(s, lastRes)).join('')}</div>
         <div class="fnl-editor">${stageEditor(selectedStage, lastRes.byStage[selectedStage] || lastRes.survivors)}</div>`}
       </aside>
@@ -254,15 +257,23 @@ function capNote(cap) {
 
 function stageLabel(id) { return (STAGES.find((s) => s.id === id) || {}).label || id; }
 
-function matchToggle() {
-  const on = (v) => (cfg.match === v ? ' fnl-chip-on' : '');
-  return `<div class="fnl-matchbar">
-    <span class="fnl-matchlabel">Combine criteria by</span>
-    <div class="fnl-chipgroup" role="group" aria-label="Combine criteria">
-      <button type="button" class="fnl-chip${on('all')}" data-fnl-match="all">Match ALL</button>
-      <button type="button" class="fnl-chip${on('any')}" data-fnl-match="any">Match ANY</button>
-    </div>
-    <button type="button" class="fnl-reset" data-fnl-reset>Reset</button>
+function leftHead() {
+  return `<div class="fnl-lefthead">
+    <span class="fnl-lefthead-title">Screening funnel</span>
+    <button type="button" class="fnl-reset" data-fnl-reset>Reset all</button>
+  </div>`;
+}
+
+// The per-stage AND/OR control, written as a plain sentence a non-analyst can read: a company must
+// meet ALL of this stage's rules, or ANY one of them. The Quantitative and Valuation stages each have
+// their own, so changing one never touches the other.
+function matchControl(which) {
+  const any = cfg[which === 'valuation' ? 'valuationMatch' : 'quantMatch'] === 'any';
+  const seg = (mode, label) => `<button type="button" class="fnl-mseg${(mode === 'any') === any ? ' fnl-mseg-on' : ''}" data-fnl-match="${which}:${mode}" aria-pressed="${(mode === 'any') === any}">${label}</button>`;
+  return `<div class="fnl-matchseg" role="group" aria-label="How this stage's rules combine">
+    <span class="fnl-matchseg-lbl">A company must meet</span>
+    ${seg('all', 'all')}${seg('any', 'any')}
+    <span class="fnl-matchseg-lbl">of the rules below</span>
   </div>`;
 }
 
@@ -331,8 +342,8 @@ function criteriaEditor(which, title, stageRows) {
     ? `<label class="fnl-toggle fnl-inflection"><input type="checkbox" data-fnl-keepinflection ${cfg.keepInflection ? 'checked' : ''}><span>Keep companies at an inflection point (recent capex / new-product announcements) even if they fail these — <em>${inflection.size} flagged</em></span></label>`
     : '';
   return `<div class="fnl-ed">
-    <div class="fnl-ed-head"><h4>${escapeHtml(title)}</h4>
-      <span class="fnl-ed-note">matched by <strong>${cfg.match === 'any' ? 'ANY' : 'ALL'}</strong></span></div>
+    <div class="fnl-ed-head"><h4>${escapeHtml(title)}</h4></div>
+    ${matchControl(which)}
     <div class="fnl-crits">${rows}</div>
     <button type="button" class="fnl-add" data-fnl-add="${which}">+ Add criterion</button>
     ${missing > 0 ? `<p class="fnl-help fnl-missing">${missing} of these companies have no data for the enabled criteria and are dropped — never counted as a pass.</p>` : ''}
@@ -487,9 +498,11 @@ function wireLeft(root) {
     selectedStage = b.dataset.fnlStage; saveStage(); paint();
   }));
 
-  // Match ALL/ANY + Reset.
+  // Per-stage AND/OR + Reset.
   left.querySelectorAll('[data-fnl-match]').forEach((b) => b.addEventListener('click', () => {
-    cfg.match = b.dataset.fnlMatch; saveCfg(); paint();
+    const [which, mode] = b.dataset.fnlMatch.split(':');
+    cfg[which === 'valuation' ? 'valuationMatch' : 'quantMatch'] = mode === 'any' ? 'any' : 'all';
+    saveCfg(); paint();
   }));
   left.querySelector('[data-fnl-reset]')?.addEventListener('click', () => {
     cfg = defaultConfig(); saveCfg(); paint();
