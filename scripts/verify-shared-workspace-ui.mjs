@@ -375,8 +375,12 @@ try {
     await first.focus(); await page.keyboard.press('End'); await page.keyboard.press('Enter'); await ready(page);
     await page.getByRole('heading', { name: 'Saved research 20', exact: true }).waitFor();
     assert.equal(await page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).getAttribute('aria-selected'), 'true');
-    const visible = await page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).boundingBox(), strip = await page.locator('#tabbar-mount [data-tab-list]').boundingBox();
-    assert(visible.x >= strip.x - 1 && visible.x + visible.width <= strip.x + strip.width + 1, 'selected tab is revealed in the strip');
+    // The strip reveals the selected tab with a smooth scroll, so wait for it to settle in view rather
+    // than measuring once mid-animation (a slower runner otherwise catches it part-way).
+    await page.waitForFunction(id => {
+      const tab = document.querySelector(`#tabbar-mount [data-tab-id="${id}"]`)?.getBoundingClientRect(), strip = document.querySelector('#tabbar-mount [data-tab-list]')?.getBoundingClientRect();
+      return !!tab && !!strip && tab.left >= strip.left - 1 && tab.right <= strip.right + 1;
+    }, many[19].id, { timeout: 10000 }).catch(() => { throw new assert.AssertionError({ message: 'selected tab is revealed in the strip' }); });
   }
   await one.page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).focus();
   await one.page.keyboard.press('Alt+ArrowLeft');
