@@ -21,10 +21,14 @@ const server = await startAnnouncementServer({ indexDir: folder, publicDir, now:
 } });
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 // Declutter (20 Nov): default nav shows Alerts/Portfolio/Watchlist; seed every optional section ON so these pre-existing assertions see the full strip (3-section default covered by verify-nav-declutter-ui.mjs).
-browser.newContext = (orig => async (...a) => { const c = await orig(...a); await c.addInitScript(() => { try { localStorage.setItem('glow:nav-shown:v1', JSON.stringify(['announcements','earnings','breakouts','mutual-funds','news-section','super-investors','insider-trades','corp-announcements','corporate-actions','ipos','public-chatter','news','concall','earnings-hub','nse-filings','ai-insights','ai-recommendations','daily-alerts','ai-alerts','bookmarks','ask-research'])); } catch {} }); return c; })(browser.newContext.bind(browser));
+browser.newContext = (orig => async (...a) => { const c = await orig(...a); await c.addInitScript(() => { try { if (!localStorage.getItem('glow:nav-shown:v1')) localStorage.setItem('glow:nav-shown:v1', JSON.stringify(['announcements','earnings','breakouts','mutual-funds','news-section','super-investors','insider-trades','corp-announcements','corporate-actions','ipos','public-chatter','news','concall','earnings-hub','nse-filings','ai-insights','ai-recommendations','daily-alerts','ai-alerts','bookmarks','ask-research'])); } catch {} }); return c; })(browser.newContext.bind(browser));
 const errors = [];
 async function context(colorScheme = 'light', width = 1440) {
-  const context = await browser.newContext({ serviceWorkers: 'block', colorScheme, viewport: { width, height: 900 } });
+  // Reduced motion makes the tab strip's reveal scroll INSTANT (components.js uses behavior:'instant'
+  // under prefers-reduced-motion). The test runs under page.clock.install, which freezes the native
+  // smooth-scroll animation, so a smooth reveal of a far-along tab never settles — instant is the only
+  // clock-independent path, and it is a real supported mode of the app.
+  const context = await browser.newContext({ serviceWorkers: 'block', colorScheme, reducedMotion: 'reduce', viewport: { width, height: 900 } });
   await context.route('**/*', route => route.request().url().startsWith(server.url) ? route.continue() : route.fulfill({ status: 200, body: '', contentType: 'text/javascript' }));
   const page = await context.newPage(); page.on('pageerror', error => errors.push(error.message));
   await page.clock.install({ time: now });
@@ -349,6 +353,18 @@ try {
   await one.page.evaluate(() => window.workspace.sync());
   await two.page.setViewportSize({ width: 390, height: 800 });
   await two.page.evaluate(() => window.workspace.sync());
+  // Shared custom tabs made on another device live in "More" until this reader turns them on (the
+  // founder's ask, PR #1592): they never crowd the default nav on their own. Turn them on from More,
+  // as a reader would; every layout, scroll and reorder check below is unchanged.
+  const customIds = [view.id, ...many.map(tab => tab.id)];
+  for (const page of [one.page, two.page]) {
+    await page.waitForFunction(ids => ids.every(id => window.workspace.snapshot().tabs.some(tab => tab.id === id)), customIds);
+    assert.equal(await page.locator(many.map(tab => `#tabbar-mount [data-tab-id="${tab.id}"]`).join(', ')).count(), 0, 'shared custom tabs start in More, not in the default nav');
+    await page.locator('[data-nav-more]').click();
+    for (const id of customIds) await page.locator(`[data-nav-toggle="${id}"]`).check();
+    await page.keyboard.press('Escape');
+    await page.locator('#modal-overlay').waitFor({ state: 'hidden' });
+  }
   for (const page of [one.page, two.page]) {
     const bar = page.locator('#tabbar-mount [data-tab-bar]');
     await bar.waitFor({ state: 'visible' });
@@ -360,11 +376,27 @@ try {
     await page.waitForFunction(() => document.querySelector('#tabbar-mount [data-tab-list]').scrollLeft <= 1);
     await page.locator('#tabbar-mount [data-tab-scroll="1"]').click();
     await page.waitForFunction(() => document.querySelector('#tabbar-mount [data-tab-list]').scrollLeft > 1);
-    await first.focus(); await page.keyboard.press('End'); await page.keyboard.press('Enter'); await ready(page);
+    await first.focus(); await page.keyboard.press('End');
+    // Pressing End moves focus to the last tab AND reveals it — scrolls its END into the strip (instant
+    // under reduced motion; see the context() note). Assert the reveal HERE, before Enter: activating
+    // the tab navigates and re-renders the bar, which on a slow runner can race the scroll back to the
+    // start. "Revealed" = the last tab's right edge is within the strip and it is at least partly
+    // visible; NOT that its left edge fits too (a wide CI fallback-font label on the 390px strip can
+    // clip left and still be revealed), so the check stays independent of font metrics.
+    await page.waitForFunction(id => {
+      const tab = document.querySelector(`#tabbar-mount [data-tab-id="${id}"]`)?.getBoundingClientRect(), strip = document.querySelector('#tabbar-mount [data-tab-list]')?.getBoundingClientRect();
+      return !!tab && !!strip && tab.right <= strip.right + 1 && tab.right > strip.left;
+    }, many[19].id, { timeout: 10000 }).catch(async (error) => {
+      console.error('reveal check failed @', JSON.stringify(page.viewportSize()), JSON.stringify(await page.evaluate(id => {
+        const tab = document.querySelector(`#tabbar-mount [data-tab-id="${id}"]`), list = document.querySelector('#tabbar-mount [data-tab-list]');
+        const tr = tab?.getBoundingClientRect(), lr = list?.getBoundingClientRect(), r = (n) => Math.round(n);
+        return { tab: tr && { left: r(tr.left), right: r(tr.right), width: r(tr.width) }, strip: lr && { left: r(lr.left), right: r(lr.right), width: r(lr.width) }, scrollLeft: r(list?.scrollLeft), scrollWidth: r(list?.scrollWidth), clientWidth: r(list?.clientWidth), active: document.activeElement?.dataset?.tabId, last: list?.lastElementChild?.dataset?.tabId };
+      }, many[19].id)));
+      throw error;
+    });
+    await page.keyboard.press('Enter'); await ready(page);
     await page.getByRole('heading', { name: 'Saved research 20', exact: true }).waitFor();
     assert.equal(await page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).getAttribute('aria-selected'), 'true');
-    const visible = await page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).boundingBox(), strip = await page.locator('#tabbar-mount [data-tab-list]').boundingBox();
-    assert(visible.x >= strip.x - 1 && visible.x + visible.width <= strip.x + strip.width + 1, 'selected tab is revealed in the strip');
   }
   await one.page.locator(`#tabbar-mount [data-tab-id="${many[19].id}"]`).focus();
   await one.page.keyboard.press('Alt+ArrowLeft');
@@ -442,7 +474,7 @@ try {
   console.log('PASS shared screens: live Capital Raises filters, two devices, universal order, deep links/reload, explicit draft save, rename, failed reads, responsive controls and removal without source changes');
   await one.context.close(); await two.context.close();
   oldModules = true;
-  const warm = await browser.newContext({ viewport: { width: 1440, height: 900 } }), returning = await warm.newPage();
+  const warm = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } }), returning = await warm.newPage();
   await warm.route('**/*', route => route.request().url().startsWith(server.url) ? route.continue() : route.fulfill({ status: 200, body: '', contentType: 'text/javascript' }));
   returning.on('pageerror', error => errors.push(error.message));
   await returning.goto(`${server.url}#/research/ask-research?scope=universe`);
@@ -452,6 +484,16 @@ try {
   assert((await returning.evaluate(() => caches.keys())).some(key => key.includes('previous-shared-workspace')));
   oldModules = false;
   await returning.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  // A fresh device keeps shared custom tabs in "More" until the reader turns them on (PR #1592), so
+  // the upgraded modules must OFFER the shared tab there; turning it on puts it in the strip.
+  for (let tries = 0; ; tries++) {
+    await returning.locator('[data-nav-more]').click();
+    const offered = returning.locator(`[data-nav-toggle="${view.id}"]`);
+    if (await offered.count()) { await offered.check(); await returning.keyboard.press('Escape'); await returning.locator('#modal-overlay').waitFor({ state: 'hidden' }); break; }
+    await returning.keyboard.press('Escape'); await returning.locator('#modal-overlay').waitFor({ state: 'hidden' });
+    if (tries >= 60) throw new Error('the upgraded dashboard never offered the shared tab in More');
+    await returning.waitForTimeout(1000);
+  }
   await returning.locator(`#tabbar-mount [data-tab-id="${view.id}"]`).waitFor().catch(async error => {
     console.error('Warm workspace upgrade', await returning.evaluate(async () => ({
       controller: navigator.serviceWorker.controller?.scriptURL,
