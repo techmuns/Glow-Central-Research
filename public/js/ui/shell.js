@@ -161,7 +161,7 @@ async function addSavedTab() {
   const saved = tab?.meta.savedView, source = saved?.source || tab?.meta.id;
   const readingContext = { scope: state.scope, subview: state.subview, params: router.parseHash().params };
   ui.openTabEditor({ seed: { title: '', source: VIEW_SOURCES.includes(source) ? source : 'corp-announcements', subview: state.subview, scope: state.scope }, draftOnly: true,
-    onPreview: beginViewDraft, onSaved: view => router.navigate({ workspace: 'research', tab: view.id, subview: view.subview, scope: state.scope }),
+    onPreview: beginViewDraft, onSaved: view => { setNavShown(view.id, true); router.navigate({ workspace: 'research', tab: view.id, subview: view.subview, scope: state.scope }); },
     captureCurrent: VIEW_SOURCES.includes(source) ? async () => ui.captureSavedTab({ root: contentHost, source, ...readingContext, module: saved ? tab : await tab.load() }) : null });
 }
 
@@ -632,9 +632,13 @@ function renderTopNavigation(root, ws, navigationId) {
   // section the reader is actually on (a saved link or a redirect) still shows, so the page is reachable.
   lastNavItems = allItems;
   lastNavArgs = { root, ws, navigationId };
-  const optionalIds = allItems.filter((i) => !CORE_NAV.includes(i.id) && !i.saved).map((i) => i.id);
+  // Saved custom views (e.g. "Capital Raise", "Mergers") are OPTIONAL like every non-core section —
+  // they live in the "More" picker, not the default nav (founder, 24 Nov: only the four core by default).
+  // A view the reader is on still shows (deep links, the one they just made), and creating one pins it
+  // on that device (addSavedTab → setNavShown), so it never vanishes from under the person who made it.
+  const optionalIds = allItems.filter((i) => !CORE_NAV.includes(i.id)).map((i) => i.id);
   updateNavMore(root, optionalIds);
-  const tabItems = allItems.filter((i) => isNavShown(i.id) || i.saved || i.id === navigationId);
+  const tabItems = allItems.filter((i) => isNavShown(i.id) || i.id === navigationId);
   const draft = viewDraft ? { id: viewDraft.view.id, label: viewDraft.view.title } : null;
   const signature = JSON.stringify([tabItems, draft]);
   if (topTabs?.workspace === ws.id && topTabs.signature === signature) {
@@ -674,7 +678,7 @@ function rerenderNav() {
 // and changes nothing about routes, data or the shared tab order — a hidden section stays routable.
 function openNavMore() {
   const labels = new Map(lastNavItems.map((i) => [i.id, i.label]));
-  const optionalIds = lastNavItems.filter((i) => !CORE_NAV.includes(i.id) && !i.saved).map((i) => i.id);
+  const optionalIds = lastNavItems.filter((i) => !CORE_NAV.includes(i.id)).map((i) => i.id);
   const rowHtml = (id) => `<label class="nav-more-row"><input type="checkbox" data-nav-toggle="${id}"${isNavShown(id) ? ' checked' : ''}><span>${escapeHtml(labels.get(id) || id)}</span></label>`;
   openModal(`<div class="nav-more">
     <div class="nav-more-head"><h3>Show sections</h3><p>Choose which sections appear in the menu. Alerts, Portfolio and Watchlist always show; hidden sections stay here and in saved links.</p></div>

@@ -13,13 +13,12 @@
 
 const KEY = 'glow:nav-shown:v1';
 
-// Always shown — the desk's three sections plus the Screener (the funnel), promoted here (21 Nov) so
-// it is never buried behind "More" (a buried screener reads as a missing one). This set controls
-// VISIBILITY only; the strip's display order follows the nav registration, so the Screener renders
-// after Watchlist (where the funnel section lives), not the order of this array. The Framework stays
-// optional on purpose: it is a manual scoring grid, empty until the desk types scores, so it must not
-// sit up front reading as broken. Everything else is optional and off until added from "More".
-export const CORE_NAV = ['alerts', 'portfolio', 'watchlist', 'funnel'];
+// Always shown — the four core sections, with the Screener/Framework (the funnel) FIRST: the founder's
+// explicit ask (24 Nov call) that Framework lead, to the left of Alerts. This set controls VISIBILITY
+// only (these four can never be hidden); the strip's display ORDER comes from the shared workspace order,
+// seeded from DEFAULT_TAB_ORDER (funnel first) in data/workspace-shared.js. Everything else — including
+// custom saved views such as "Capital Raise" / "Mergers" — is optional and off until added from "More".
+export const CORE_NAV = ['funnel', 'alerts', 'portfolio', 'watchlist'];
 
 const listeners = new Set();
 let shown = load();

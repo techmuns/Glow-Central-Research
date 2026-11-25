@@ -46,6 +46,7 @@ try {
 
   // 1) A fresh device shows only the three core sections.
   assert.deepEqual((await navIds(page)).sort(), ['alerts', 'funnel', 'portfolio', 'watchlist'], 'fresh device shows the four core sections');
+  assert.equal((await navIds(page))[0], 'funnel', 'Framework (funnel) is the FIRST tab, to the left of Alerts (founder 24 Nov)');
   assert.equal(await page.locator('#tabbar-mount [data-tab-id="earnings"]').count(), 0, 'Earnings is hidden by default');
   assert.equal(await page.locator('#tabbar-mount [data-tab-id="announcements"]').count(), 0, 'Announcements is hidden by default');
   pass('default nav is Framework / Alerts / Portfolio / Watchlist');
