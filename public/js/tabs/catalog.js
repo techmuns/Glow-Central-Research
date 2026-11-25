@@ -21,8 +21,10 @@ export const TAB_META = Object.freeze({
     id: 'framework',
     title: 'Framework',
     subtitle: 'Score every company on the desk’s framework — five criteria at 0–2 plus a Governance gate. Typed by the desk, shared.',
-    // Two lists, one scorecard: the client's uploaded list and the Screener's best stocks. The toggle is
-    // the tab's own (in the section-head controls row), so no shell sub-view routing is involved.
+    // Folded into the unified Framework tab (id 'funnel', titled "Framework"): its Qualitative view and
+    // deep-dive now live there. Kept routable (hidden from the tab bar) so the editable scoring grid and
+    // saved/deep links still resolve. Two lists, one scorecard: the client's list and the best stocks.
+    hideFromNavigation: true,
     subviews: [],
     scopeIndependent: true,
     allowEmptyScope: true,
@@ -33,8 +35,8 @@ export const TAB_META = Object.freeze({
   // editable default; nothing is hardcoded. Scope-independent: it IS the universe screener.
   funnel: {
     id: 'funnel',
-    title: 'Screener',
-    subtitle: 'Screen the universe in stages — market cap, sector, quantitative, the Framework and valuation — down to a short, high-conviction list. Every threshold is editable.',
+    title: 'Framework',
+    subtitle: 'Screen the universe in stages down to a short, high-conviction list — then flip the table to the desk’s qualitative Framework (five criteria at 0–2 plus a Governance gate), ranked. Every threshold is editable.',
     subviews: [],
     scopeIndependent: true,
     allowEmptyScope: true,
@@ -53,6 +55,10 @@ export const TAB_META = Object.freeze({
     navigationGroup: 'alerts',
     layout: 'table',
     subtitle: 'A one-page read on each holding — what we like, what we don\'t, and a verdict.',
+    // Folded into the unified Framework tab: the full "5-minute" one-pager opens from a company there.
+    // Hidden from the Alerts group (it is a research view, not an alert) but kept routable so the
+    // one-pager, the "Run a company" flow and saved/deep links still resolve.
+    hideFromNavigation: true,
     subviews: [],
     scopeIndependent: true,
     allowEmptyScope: true,

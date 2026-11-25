@@ -1281,7 +1281,20 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fnl-fw-lo { background: rgb(var(--surface-slate-100, 241 245 249)); color: rgb(var(--text-slate-600, 71 85 105)); }
 .fnl-fw-fail { background: rgb(var(--surface-rose-50, 255 241 242)); color: rgb(var(--text-rose-700, 190 18 60)); }
 
+/* The two toggles above the table: Financial ⟷ Qualitative columns, and Screened ⟷ Client list. */
+.fnl-modes { display: inline-flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.fnl-seggroup { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 10px; background: rgb(var(--surface-slate-100, 241 245 249)); }
+.fnl-seg { padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; color: rgb(var(--text-slate-600, 71 85 105)); white-space: nowrap; }
+.fnl-seg-on { background: rgb(var(--surface-white, 255 255 255)); color: rgb(var(--text-indigo-700, 67 56 202)); box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
+
+/* Client-list mode has no funnel to tune, so the left pane collapses and the table spans the column. */
+.fnl-grid-noleft { grid-template-columns: 1fr; }
+
 @media (max-width: 1024px) {
   .fnl-grid { grid-template-columns: 1fr; }
   .fnl-left { position: static; }
+}
+@media (max-width: 680px) {
+  .fnl-right-head { flex-wrap: wrap; }
+  .fnl-modes { width: 100%; }
 }

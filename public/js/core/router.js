@@ -5,7 +5,9 @@
 import { getLastRoute } from './state.js';
 import { isScope } from '../data/scope.js';
 
-export const DEFAULT_ROUTE = { workspace: 'research', tab: 'ai-alerts', subview: null };
+// The unified Framework tab (id 'funnel', titled "Framework") is first in the registry and the default
+// landing page — keep this aligned with tabs/registry.js researchTabs[0].
+export const DEFAULT_ROUTE = { workspace: 'research', tab: 'funnel', subview: null };
 
 // "#/research/breakouts/strong-breakouts?scope=portfolio&vol=1.5"
 //   -> { workspace, tab, subview, scope, params }

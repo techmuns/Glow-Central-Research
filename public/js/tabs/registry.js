@@ -5,13 +5,17 @@ import { lazyTab } from '../core/lazy-tab.js';
 // offline warm-up, without executing every renderer before the first screen.
 export const bookmarks = lazyTab(TAB_META.bookmarks, () => import('./bookmarks.js'));
 export const researchTabs = [
+  // The unified Framework tab (id 'funnel', titled "Framework") is FIRST, so it is the default
+  // landing page — keep core/router.js DEFAULT_ROUTE.tab aligned with this. It sits to the left of
+  // Alerts, per the desk. The old standalone 'framework' and 'ai-insights' tabs stay registered
+  // (hidden from the tab bar) so their routes, the scoring grid and the one-pager still resolve.
+  lazyTab(TAB_META.funnel, () => import('./funnel.js')),
   lazyTab(TAB_META['ai-alerts'], () => import('./ai-alerts.js')),
   lazyTab(TAB_META['ai-insights'], () => import('./ai-insights.js')),
   lazyTab(TAB_META['ai-recommendations'], () => import('./ai-recommendations.js')),
   lazyTab(TAB_META.portfolio, () => import('./portfolio.js')),
   lazyTab(TAB_META.watchlist, () => import('./watchlist.js')),
   lazyTab(TAB_META.framework, () => import('./framework.js')),
-  lazyTab(TAB_META.funnel, () => import('./funnel.js')),
   lazyTab(TAB_META['daily-alerts'], () => import('./daily-alerts.js')),
   lazyTab(TAB_META['corp-announcements'], () => import('./corp-announcements.js')),
   lazyTab(TAB_META['corporate-actions'], () => import('./corporate-actions.js')),

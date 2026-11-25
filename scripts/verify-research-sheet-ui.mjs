@@ -249,8 +249,8 @@ try {
   await a.page.goto(`${origin}/#/research/portfolio`, { waitUntil: 'domcontentloaded' });
   await table(a.page, 'portfolio').locator('tbody tr[data-row-key]').first().waitFor({ timeout: 30000 });
   const tabs = (await a.page.locator('#tabbar-mount [data-tab-id]').evaluateAll((els) => els.map((e) => e.textContent.trim()))).slice(0, 6);
-  ok('Sattva navigation is retained with the two Glow sheets after Alerts', JSON.stringify(tabs) === JSON.stringify(['Alerts', 'Portfolio', 'Watchlist', 'Screener', 'Announcements', 'Earnings']), JSON.stringify(tabs));
-  ok('Alerts is still the first navigation group', tabs[0] === 'Alerts');
+  ok('the unified Framework tab leads, then the Sattva nav with the two Glow sheets', JSON.stringify(tabs) === JSON.stringify(['Framework', 'Alerts', 'Portfolio', 'Watchlist', 'Announcements', 'Earnings']), JSON.stringify(tabs));
+  ok('Framework is the first navigation tab, to the left of Alerts', tabs[0] === 'Framework');
   ok('the research scope selector stays visible beside the unchanged portfolio sheet', await a.page.locator('[data-scope-controls]').isVisible());
 
   console.log('\n— the portfolio rows —');

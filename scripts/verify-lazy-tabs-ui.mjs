@@ -110,7 +110,7 @@ try {
     assert(!requests.includes('/data/institution-holdings.json'), 'unrelated holdings are not fetched at startup');
     assert.equal(await page.locator('[data-tab-id], [data-header-bookmarks]').count(), 11, 'all retained navigation remains available before its code loads');
     assert.deepEqual(await page.locator('[data-tab-id]').evaluateAll(tabs => tabs.map(tab => [tab.dataset.tabId, tab.textContent.trim()])), [
-      ['alerts', 'Alerts'], ['portfolio', 'Portfolio'], ['watchlist', 'Watchlist'], ['funnel', 'Screener'], ['announcements', 'Announcements'], ['earnings', 'Earnings'],
+      ['funnel', 'Framework'], ['alerts', 'Alerts'], ['portfolio', 'Portfolio'], ['watchlist', 'Watchlist'], ['announcements', 'Announcements'], ['earnings', 'Earnings'],
       ['breakouts', 'Screens'], ['mutual-funds', 'Mutual Funds'],
       ['news-section', 'News'], ['super-investors', 'Super Investors'],
     ], 'navigation matches the requested parent order and labels');
@@ -122,19 +122,18 @@ try {
 
     await page.locator('#tabbar-mount [data-tab-id="alerts"]').click();
     await page.locator('[data-active-tab="ai-alerts"]').waitFor();
+    // AI Insights is folded into the Framework tab, so the Alerts group is now AI Alerts + All Alerts.
     assert.deepEqual(await page.locator('#subview-mount [data-tab-id]').evaluateAll(tabs =>
       tabs.map(tab => [tab.dataset.tabId, tab.textContent.trim()])),
-      [['ai-alerts', 'AI Alerts'], ['ai-insights', 'AI Insights'], ['daily-alerts', 'All Alerts']]);
+      [['ai-alerts', 'AI Alerts'], ['daily-alerts', 'All Alerts']]);
     assert.equal(await page.locator('#tabbar-mount [data-tab-id="alerts"]').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#subview-mount').getAttribute('data-navigation'), 'group');
     assert(await page.locator('#subview-mount [data-tab-scroll-controls]').isHidden(), 'the alert subtabs fit without overflow controls');
     await page.evaluate(() => { window.alertSubtabs = document.querySelector('#subview-mount [data-tab-list]'); });
     await page.locator('#subview-mount [data-tab-id="ai-alerts"]').focus();
-    // AI Insights sits between AI Alerts and All Alerts, so All Alerts is two arrows away.
-    for (let press = 0; press < 2; press++) {
-      await page.keyboard.press('ArrowRight');
-      assert.equal(await page.locator('#content-host').getAttribute('data-active-tab'), 'ai-alerts', 'arrows only move focus');
-    }
+    // With AI Insights folded into Framework, All Alerts is one arrow from AI Alerts.
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('#content-host').getAttribute('data-active-tab'), 'ai-alerts', 'arrows only move focus');
     assert.equal(await page.evaluate(() => document.activeElement?.dataset.tabId), 'daily-alerts', 'arrows reach All Alerts');
     const aiFrame = await alertFrame(page);
     alignedAlerts(aiFrame);

@@ -48,7 +48,7 @@ try {
   assert.deepEqual((await navIds(page)).sort(), ['alerts', 'funnel', 'portfolio', 'watchlist'], 'fresh device shows the four core sections');
   assert.equal(await page.locator('#tabbar-mount [data-tab-id="earnings"]').count(), 0, 'Earnings is hidden by default');
   assert.equal(await page.locator('#tabbar-mount [data-tab-id="announcements"]').count(), 0, 'Announcements is hidden by default');
-  pass('default nav is Alerts / Portfolio / Watchlist / Screener');
+  pass('default nav is Framework / Alerts / Portfolio / Watchlist');
 
   // 2) The rest sit behind a visible "More" button carrying a hidden count; "+ Add tab" is untouched.
   const more = page.locator('[data-nav-more]');
@@ -57,9 +57,10 @@ try {
   assert.equal(await page.locator('[data-add-saved-tab]').count(), 1, 'the + Add tab control is unchanged');
   pass('hidden sections sit behind a counted More button; Add tab kept');
 
-  // 3) AI Recommendations is deprioritised out of the Alerts subtabs (route still resolves elsewhere).
-  assert.deepEqual(await subIds(page), ['ai-alerts', 'ai-insights', 'daily-alerts'], 'Recommendations is no longer an Alerts subtab');
-  pass('Alerts subtabs are AI Alerts / AI Insights / All Alerts');
+  // 3) AI Recommendations and AI Insights are out of the Alerts subtabs (routes still resolve elsewhere;
+  //    AI Insights is folded into the Framework tab).
+  assert.deepEqual(await subIds(page), ['ai-alerts', 'daily-alerts'], 'Alerts holds only AI Alerts + All Alerts');
+  pass('Alerts subtabs are AI Alerts / All Alerts');
 
   // 4) A hidden section the reader deep-links to still shows and is selected — the page stays reachable.
   await page.evaluate(() => { location.hash = '#/research/super-investors'; });
