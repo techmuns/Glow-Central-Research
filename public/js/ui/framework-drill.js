@@ -16,6 +16,7 @@ import { isLoaded as brokersLoaded, reports as brokerReportsAll } from '../data/
 import { brokerCall, brokerDirection } from '../data/broker-reports-shared.js';
 import { citesLine, upgradeCites } from './framework-cites.js';
 import { fundTone, isGood, isBad, scoreTone, gateTone, totalTone, levelWords, emphasizeFigures } from './framework-drill-tone.js';
+import { historyChipAttrs, wireMetricHistory } from './metric-history.js';
 
 const confWord = (c) => (c ? `<span class="fwd-conf">${escapeHtml(c)} confidence</span>` : '');
 
@@ -98,9 +99,13 @@ function financialsStrip(fund) {
     if (v === null || v === undefined) return '';
     const txt = fmt === 'cr' ? fmtMetric('marketCapCr', v) : fmt === 'pct' ? `${v}%` : fmt === 'x' ? `${v}×` : String(v);
     const { tone, rule } = fundTone(key, v);
-    if (!tone) return `<div class="fwd-fchip"><span>${escapeHtml(label)}</span><b>${escapeHtml(txt)}</b></div>`;
+    // A chip with a symbol behind it is a button that opens the figure's history (ui/metric-history.js).
+    const hist = historyChipAttrs(fund, key);
+    const el = hist ? 'button' : 'div';
+    const tag = `${el}${hist ? ` type="button"${hist}` : ''}`;
+    if (!tone) return `<${tag} class="fwd-fchip"><span>${escapeHtml(label)}</span><b>${escapeHtml(txt)}</b></${el}>`;
     const word = tone === 'positive' ? 'A strength' : 'One to watch';
-    return `<div class="fwd-fchip" data-tone="${tone}" title="${escapeHtml(`${word} on the quick read — ${rule}`)}"><span>${escapeHtml(label)}<i class="fwd-fmark" aria-hidden="true">${tone === 'positive' ? '+' : '–'}</i></span><b>${escapeHtml(txt)}</b><span class="sr-only">${word.toLowerCase()}</span></div>`;
+    return `<${tag} class="fwd-fchip" data-tone="${tone}" title="${escapeHtml(`${word} on the quick read — ${rule}`)}"><span>${escapeHtml(label)}<i class="fwd-fmark" aria-hidden="true">${tone === 'positive' ? '+' : '–'}</i></span><b>${escapeHtml(txt)}</b><span class="sr-only">${word.toLowerCase()}</span></${el}>`;
   };
   const chips = [
     chip('marketCapCr', 'Mkt cap', 'cr'),
@@ -358,4 +363,6 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   wireIdeaReport(root, company);
   // A con-call citation drawn before the con-call feed was held becomes its link once it is.
   upgradeCites(root);
+  // Each figure in "The numbers" opens its history — fetched only when a chip is pressed.
+  wireMetricHistory(root, { ticker: company.ticker, name: company.name });
 }

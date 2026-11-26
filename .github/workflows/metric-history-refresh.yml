@@ -1,0 +1,84 @@
+name: Metric history refresh
+
+# The history behind each figure in the Framework popup's "The numbers": for every company the
+# Framework can open (the client's list, the family's book, the funnel's universe), Screener.in's
+# weekly price / P/E / P/B chart, its annual P&L, balance sheet, cash flow and ratios, and the
+# Profit-for-EPS schedule (scripts/scrape-metric-history.mjs → public/data/metric-history/). Every
+# figure is Screener's own, reproduced; the browser derives market cap, 3-year growth, D/E, cash
+# conversion, ROE where Screener prints none, and dividend yield, and labels each derived series.
+#
+# Resumable: a run reads companies never captured first, then the stalest, until its time budget, and
+# a company read within MH_STALE_DAYS is skipped — so a run cut short simply continues next time. A
+# company that cannot be read keeps its previous record and is named in index.json's `failed`. An
+# unchanged shard is not rewritten. Commits straight to main, like every other capture.
+
+on:
+  schedule:
+    - cron: '41 0 * * *'          # daily ~06:11 IST; ~500 companies a run covers the universe weekly
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma-separated NSE symbols to re-read now (blank = the stale walk)'
+        required: false
+        type: string
+        default: ''
+      stale_days:
+        description: 'Re-read entries older than this many days (blank = 7)'
+        required: false
+        type: string
+        default: ''
+
+run-name: Metric history refresh (${{ github.event_name == 'schedule' && 'github-cron' || 'manual' }})
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metric-history-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install pinned browser runtime (only for the Screener login)
+        env:
+          SCREENER_USERNAME: ${{ secrets.SCREENER_USERNAME }}
+          SCREENER_PASSWORD: ${{ secrets.SCREENER_PASSWORD }}
+        run: |
+          # The presence test is shell, not a step-level `if:` — the secrets context is not dependable there.
+          if [ -z "$SCREENER_USERNAME" ] || [ -z "$SCREENER_PASSWORD" ]; then echo "No Screener login secrets — the walk runs on the public budget."; exit 0; fi
+          npm install --prefix "$RUNNER_TEMP/metric-history-browser" --no-save --package-lock=false playwright@1.62.1
+          node "$RUNNER_TEMP/metric-history-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Walk the universe for metric history
+        env:
+          SCREENER_USERNAME: ${{ secrets.SCREENER_USERNAME }}
+          SCREENER_PASSWORD: ${{ secrets.SCREENER_PASSWORD }}
+          PLAYWRIGHT_ROOT: ${{ runner.temp }}/metric-history-browser/node_modules/playwright
+          MH_ONLY: ${{ inputs.only }}
+          MH_STALE_DAYS: ${{ inputs.stale_days }}
+          MH_BUDGET_MIN: '45'
+          DEBUG: ''
+          PWDEBUG: ''
+        run: node scripts/scrape-metric-history.mjs
+      - name: Check the capture before committing
+        run: node scripts/verify-metric-history.mjs
+      - name: Commit the refreshed history to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/metric-history
+          if git diff --cached --quiet; then echo "No history changes to commit."; exit 0; fi
+          git commit -m "Metric history refresh ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3 4; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main && git rebase origin/main || git rebase --abort
+            sleep $((i * 5))
+          done
+          echo "::error::Could not push the metric history refresh after retries."
+          exit 1
