@@ -1,0 +1,67 @@
+name: Merge when green
+
+# A FINISHED PULL REQUEST MERGES ITSELF WHEN VERIFY PASSES. Label it `merge-when-green`; remove the
+# label (or keep it a draft) to hold it. scripts/merge-when-green.mjs has the rules and the reasons:
+# a green Verify run for the exact head commit, no conflict, nothing merged to main since that run
+# that changes the same code, then a squash merge pinned to that commit.
+#
+# Why this exists: nothing wakes an agent session when CI goes green, so finished pull requests sat
+# until a person noticed (one for 408 minutes on 25 Nov 2026). GitHub's own auto-merge cannot hold a
+# pull request for CI here, because `main` has no required checks, and requiring them would refuse
+# the capture commits that push straight to `main`.
+#
+# SAFETY. This runs with write access on events a pull request causes, so it never checks out,
+# reads or executes a pull request's code: the checkout below is always `main`, and everything the
+# script does is an API call about the pull request. Only a branch of this repository can be
+# merged, and only somebody with write access can add the label.
+on:
+  # Every sweep looks at every labelled pull request, so a superseded event loses nothing.
+  workflow_run:
+    workflows: [Verify]
+    types: [completed]
+  pull_request_target:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+# One merge at a time: each decision reads main as the previous merge left it.
+concurrency:
+  group: merge-when-green
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    # A pull request's own success, any finished Verify on main (the re-check after a merge), the
+    # label being added to an already-green pull request, or a person asking.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository &&
+        (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.head_branch == 'main')) ||
+      (github.event_name == 'pull_request_target' && github.event.label.name == 'merge-when-green' &&
+        github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Never the triggering branch, head commit or artifact.
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            .github/workflows
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Merge every labelled pull request whose Verify run passed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # A person's token, so the merge starts Deploy, Verify on main and the collectors exactly
+          # as a merge by hand does, and can land a workflow change. Without one the script merges
+          # with the workflow token and dispatches those push workflows itself.
+          MERGE_TOKEN: ${{ secrets.MERGE_TOKEN || secrets.SYNC_PUSH_TOKEN }}
+        run: node scripts/merge-when-green.mjs

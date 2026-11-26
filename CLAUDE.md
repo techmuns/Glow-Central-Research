@@ -177,6 +177,9 @@ keyboard access and explicit retries. Refreshes preserve the reader's visible me
 1. **Follow `AGENTS.md`: create a `codex/*` branch and pull request for every change.**
    Never commit, push or reset directly on `main`. Address review feedback and merge after
    required checks pass, respecting review gates and the user's production-action limits.
+   **Label a finished pull request `merge-when-green`** and it squash-merges itself when the Verify
+   run for its head commit passes (`.github/workflows/merge-when-green.yml`); without the label it
+   waits for somebody to notice the green run. Leave the label off anything unfinished or held.
 2. **No deployment build step, no bundler, no framework, no npm dependencies for the app itself.**
    Vanilla ES modules, served as static files. If you find yourself adding a `package.json`
    for the front-end, stop — that's out of contract.
@@ -5473,6 +5476,7 @@ nothing — which is exactly why the con-call route has no projection either.
 | Add or refresh an AMC fund's portfolio | drop the workbook in `scripts/fixtures/`, add an entry to `FUNDS` in `scripts/import-amc-portfolio.mjs`, re-run it |
 | Wire another fund's real holdings | one entry in `FUNDS` in `scripts/scrape-institution-holdings.mjs`, then re-run it |
 | Build a full-screen analysis view | `openWorkspace` in `js/ui/screener.js` — don't grow the drill panel |
+| Change when a pull request merges itself, or why one did not | `scripts/merge-when-green.mjs` (the rules: label, green Verify run for the exact head commit, no conflict, no overlapping code change on main since that run) + `.github/workflows/merge-when-green.yml`. It never checks out pull request code. Each run's summary names every labelled pull request and its reason; `node scripts/verify-merge-when-green.mjs` is the test |
 | Run the pre-push checks | `node scripts/verify-ui.mjs` and `node scripts/verify-sdk.mjs` (serve `public/` on :8080 first); `node scripts/verify-research.mjs` and `node scripts/verify-bars.mjs` need no server |
 | Change anything about the host handshake, the session token or the capture handlers | `js/core/sdk.js` + `js/core/host-context.js` + `js/core/host-capture.js`, then `node scripts/verify-sdk.mjs` — read *Running inside the Munshot host* first. Every way of getting the handshake wrong is SILENT |
 | Change which requests carry the reader's token | `authHeaders()` / `isMunshotApi()` in `js/core/host-context.js` — it is an allow-list and the default is no header. A third-party origin must never be added to it |
