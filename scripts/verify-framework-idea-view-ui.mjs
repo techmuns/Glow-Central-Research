@@ -59,6 +59,9 @@ async function openIdea({ colorScheme = 'light', width = 1440, search = 'Travel 
   return { ctx, page, errors };
 }
 
+// Layout position, not the painted box: the boxes slide in by a few pixels, and a transform moves the
+// bounding box while the entrance runs.
+const layout = (page, sel) => page.locator(sel).evaluate((e) => ({ x: e.offsetLeft, y: e.offsetTop, width: e.offsetWidth, height: e.offsetHeight }));
 const rgb = (s) => (String(s).match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
 let failed = 0;
 try {
@@ -67,8 +70,8 @@ try {
     const { ctx, page, errors } = await openIdea();
     await page.locator('.fwd-report-out .fwi-sheet').waitFor({ timeout: 8000 });
     assert.ok(await page.locator('[data-fwd-quick]').isHidden(), 'the quick read steps aside for the saved report');
-    const like = await page.locator('.fwd-report-out .fwi-like').boundingBox();
-    const dislike = await page.locator('.fwd-report-out .fwi-dislike').boundingBox();
+    const like = await layout(page, '.fwd-report-out .fwi-like');
+    const dislike = await layout(page, '.fwd-report-out .fwi-dislike');
     assert.ok(Math.abs(like.y - dislike.y) < 2 && like.x < dislike.x, 'What we like sits beside What we don\'t like');
     const [lr, lg] = rgb(await page.locator('.fwd-report-out .fwi-like').evaluate((e) => getComputedStyle(e).backgroundColor));
     const [dr, dg] = rgb(await page.locator('.fwd-report-out .fwi-dislike').evaluate((e) => getComputedStyle(e).backgroundColor));
@@ -148,8 +151,8 @@ try {
   {
     const { ctx, page, errors } = await openIdea({ width: 420 });
     await page.locator('.fwd-report-out .fwi-sheet').waitFor({ timeout: 8000 });
-    const like = await page.locator('.fwd-report-out .fwi-like').boundingBox();
-    const dislike = await page.locator('.fwd-report-out .fwi-dislike').boundingBox();
+    const like = await layout(page, '.fwd-report-out .fwi-like');
+    const dislike = await layout(page, '.fwd-report-out .fwi-dislike');
     assert.ok(dislike.y >= like.y + like.height - 1 && Math.abs(like.x - dislike.x) < 2, 'the boxes stack on a narrow screen');
     const overflow = await page.locator('.fwd-body').evaluate((e) => e.scrollWidth - e.clientWidth);
     assert.ok(overflow <= 1, `no sideways scroll in the panel (${overflow}px)`);
