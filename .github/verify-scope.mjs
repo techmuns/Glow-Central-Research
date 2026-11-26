@@ -98,6 +98,8 @@ export const LANES = {
       contracts: [
         'Verify Glow statement isolation and unchanged research sheet contracts',
         'Syntax-check JavaScript',
+        // The shared 5-Minute Idea: store, route, GitHub archive and the reader, offline.
+        'Verify the shared 5-Minute Idea store, its GitHub archive and the reader (offline)',
       ],
       // Framework is the landing tab, so the navigation, lazy-tab and first-paint checks run too.
       'browser-tests': [
@@ -105,6 +107,7 @@ export const LANES = {
         'Verify deferred tab interfaces and delayed navigation without user data',
         'Verify shared early startup reads and active-reader polling',
         'Verify the shared peer map and the one-pager peers editor across two devices',
+        'Verify a 5-Minute Idea generated once is read free on every other device',
       ],
     },
   },

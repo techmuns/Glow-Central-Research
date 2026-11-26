@@ -1,0 +1,77 @@
+name: Framework ideas archive
+
+# GLOW-OWNED. Commits every shared Framework "5-Minute Idea" report to public/data/framework-ideas/.
+#
+# The Worker saves a report the moment a reader generates it (/api/framework-idea, the durable
+# framework-idea:v1 store) and then dispatches this workflow, so the same report is also kept in git —
+# the backstop the browser reads whenever the live store cannot answer. Nothing here calls a model or
+# spends anything: it reads the store's own list and copies what is new. See
+# scripts/archive-framework-ideas.mjs for the three rules (nothing deleted, a failed read writes
+# nothing, newer wins by the store's own date).
+#
+# One run plus at most one pending: a report saved while a run is going is read by the pending run.
+# The six-hourly schedule is the fallback for a dispatch that never arrived. It is deliberately sparse:
+# GitHub drops most dense crons on this repository and the workflow-health check would then flag an
+# hourly one as overdue; the Worker's dispatch after each save is the mechanism, this is only a net.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Who asked for this run
+        required: false
+        default: button
+        type: choice
+        options: [auto, cron, button]
+  schedule:
+    - cron: "23 */6 * * *"
+
+run-name: Framework ideas archive (${{ inputs.source || github.event_name }})
+
+concurrency:
+  group: framework-ideas-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            scripts
+            public/data/framework-ideas
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Copy new and regenerated reports out of the shared store
+        run: node scripts/archive-framework-ideas.mjs
+
+      - name: Commit the archive to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/framework-ideas
+          if git diff --cached --quiet; then
+            echo "Every saved report is already archived; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Framework ideas archive ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Push succeeded on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt) — fetching + rebasing onto fresh main..."
+            git fetch origin main
+            git rebase origin/main || { echo "Rebase failed — aborting."; git rebase --abort; exit 1; }
+            sleep $((attempt * 2))
+          done
+          exit 1

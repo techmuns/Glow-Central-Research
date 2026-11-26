@@ -40,6 +40,7 @@ on:
       - "FPI activity refresh"
       - "Filings and four-category trades refresh"
       - "Framework answers refresh"
+      - "Framework ideas archive"
       - "Fundamentals refresh"
       - "Funnel universe refresh"
       - "Investor exchange disclosures"
