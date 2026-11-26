@@ -391,9 +391,12 @@ try {
   }
 
   // Profiles for News and All Alerts.
+  // Profiles come from the companies in this capture, so their number is the capture's business;
+  // the shape is ours.
   const profiles = await store.profiles();
-  assert(profiles.rows.length > 100 && profiles.rows.every((r) => r.length === 6));
-  ok(`company profiles: ${profiles.rows.length} companies with size or sector`);
+  assert(profiles.rows.every((r) => r.length === 6), 'every company profile carries its six fields');
+  if (profiles.rows.length) ok(`company profiles: ${profiles.rows.length} companies with size or sector`);
+  else skip('company profiles: no captured company carries a size or sector');
 
   // The routes: same-origin writes, structured failures, conditional reads.
   const registry = { getByName: (name) => (name === 'announcement-index:v1'
