@@ -147,6 +147,11 @@ try{
   await period.selectOption('all');assert.equal(await from.inputValue(),'');
   await period.selectOption('latest');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('AI');await rounds.selectOption('Series A');await search.fill('Fixture Investor');
+  // The 5-minute tick reaches the source through load(), which joins a read already in flight. A
+  // read begun by an earlier focus check could still be carrying the previous capture when the tick
+  // fires, and the next tick is five fake minutes of real time away. Settle it before the change.
+  const settleFundingRead=()=>page.evaluate(()=>window.fixture.feed.load());
+  await settleFundingRead();
   capture={...capture,generatedAt:new Date(Date.parse(capture.generatedAt)+60000).toISOString(),deals:[...capture.deals,{...row(500,'Series A2'),sector:'AI'}]};
   await page.clock.fastForward(5*60000);await page.waitForFunction(()=>window.fixture.feed.rows().length===501);
   assert.equal(await search.inputValue(),'Fixture Investor');assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI');
@@ -154,7 +159,7 @@ try{
   assert.equal(await search.evaluate(el=>document.activeElement===el),true,'Incoming captures retain active search focus');
   await page.clock.fastForward(13*3600000);await page.getByText('Source check overdue',{exact:true}).waitFor();
   assert.equal(await search.inputValue(),'Fixture Investor','An unchanged publication still ages its source freshness');
-  unavailable=true;await page.clock.fastForward(5*60000);await page.waitForFunction(()=>!!window.fixture.feed.meta().readError);assert.equal(await search.inputValue(),'Fixture Investor');assert(await page.locator('tbody tr[data-row-key]').count()>0);
+  await settleFundingRead();unavailable=true;await page.clock.fastForward(5*60000);await page.waitForFunction(()=>!!window.fixture.feed.meta().readError);assert.equal(await search.inputValue(),'Fixture Investor');assert(await page.locator('tbody tr[data-row-key]').count()>0);
   await page.getByRole('button',{name:'Coverage & source notes'}).click();assert((await page.locator('#modal-content').textContent()).includes('Saved rows remain readable'));
   await page.keyboard.press('Escape');
   await page.reload();await page.waitForFunction(()=>window.fixture?.feed.rows().length===501 && !!window.fixture.feed.meta().readError);
