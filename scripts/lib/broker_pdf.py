@@ -109,6 +109,18 @@ _BROKER_HINT = re.compile(
     r'\bsees\b.{0,40}\b(?:upside|downside)\b|initiat\w+\s+coverage|\bTP\b|\btarget\s*price\b|'
     r'[:|]\s*(?:' + _RATING_WORDS + r')\b', re.I)
 
+# The DEDICATED broker-research channels (A9) post EVERY report as a PDF, and the uncaptioned ones are
+# commonly named just "<TICKER>-<date>.pdf" — a real broker report whose filename states no "TP"/"upside",
+# so the hint above gated it out and its target/rating/EPS never reached the table. Those channels are a
+# reviewed allow-list where every PDF is a report, so there every PDF attachment qualifies; the primary
+# mixed channel (researchreportss) still needs a hint, because not every PDF there is a broker report.
+_DEDICATED_BROKER_CHANNELS = ('equity_reports', 'equityresearchreportsbymwiz')
+
+
+def _channel_of(post):
+    match = re.search(r'https?://t\.me/([^/]+)/', (post or {}).get('url') or '')
+    return match.group(1) if match else ''
+
 
 def is_broker_document(post):
     """Whether this capture post is a broker report carrying a readable PDF — the gate for a download."""
@@ -118,4 +130,6 @@ def is_broker_document(post):
     name = (attachments[0].get('name') if attachments else '') or ''
     if not name.lower().endswith('.pdf'):
         return False
+    if _channel_of(post) in _DEDICATED_BROKER_CHANNELS:
+        return True  # a reviewed broker-research channel — every PDF is a report, whatever its filename
     return bool(_BROKER_HINT.search(f"{post.get('text') or ''} {name}"))
