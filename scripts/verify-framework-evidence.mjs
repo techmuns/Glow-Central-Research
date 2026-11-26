@@ -1,7 +1,8 @@
 // verify-framework-evidence.mjs — A7b: per-company evidence assembly from committed/free sources. Offline.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { financialEvidence, announcementEvidence, concallEvidence, brokerEvidence, assembleEvidence } from './lib/framework-evidence.mjs';
+import { financialEvidence, announcementEvidence, concallEvidence, brokerEvidence, assembleEvidence, attachCallDocuments } from './lib/framework-evidence.mjs';
+import { renderEvidence } from '../public/js/data/framework-answer-shared.js';
 
 const fund = JSON.parse(readFileSync(new URL('../public/data/funnel-fundamentals.json', import.meta.url)));
 const arr = Array.isArray(fund) ? fund : fund.companies || fund.rows || Object.values(fund).find(Array.isArray);
@@ -38,8 +39,8 @@ ok('announcementEvidence bounds the count', () => {
   assert.equal(announcementEvidence(many, 'ABC', { limit: 25 }).length, 25);
 });
 const scans = [
-  { ticker: 'ABC', date: '2026-08-09', when: '2026-08-09T17:00:00+05:30', resultScore: 80, sentimentTier: 4, tags: ['▲ capacity +2 MTPA guided', '● export order pipeline'] },
-  { ticker: 'ABC', date: '2026-11-05', when: '2026-11-05T17:00:00+05:30', resultScore: 70, sentimentTier: 3, tags: ['▲ P&L turn to black guided', '▼ raw-material cost pressure'] },
+  { ticker: 'ABC', date: '2026-08-09', when: '2026-08-09T17:00:00+05:30', resultScore: 80, sentimentTier: 4, ssUrl: 'as-aug.pdf', tags: ['▲ capacity +2 MTPA guided', '● export order pipeline'] },
+  { ticker: 'ABC', date: '2026-11-05', when: '2026-11-05T17:00:00+05:30', resultScore: 70, sentimentTier: 3, ssUrl: 'as-nov.pdf', tags: ['▲ P&L turn to black guided', '▼ raw-material cost pressure'] },
   { ticker: 'ABC', date: '2026-05-10', tags: [] },         // no substance -> dropped
   { ticker: 'XYZ', date: '2026-11-01', tags: ['not abc'] },
 ];
@@ -52,6 +53,41 @@ ok('concallEvidence: by ticker, newest first, substance only, no provider score/
   assert.ok(/P&L turn to black/.test(e[0].text), 'the discussed point is the evidence');
   assert.ok(!/[▲▼●]/.test(e[0].text), 'the directional markers are stripped');
   assert.ok(!/\b(70|80)\b/.test(e[0].text + e[0].label), 'the provider score is never passed through');
+  assert.equal(e[0].doc, 'as-nov.pdf', 'the call document key travels with the evidence (not as a link)');
+  assert.ok(!renderEvidence(e).includes('as-nov'), 'the document key is never shown to the model');
+});
+ok('attachCallDocuments: a con-call citation gets its document key only when one document backs its date', () => {
+  const evidence = [
+    { kind: 'concall', date: '2026-11-05', doc: 'as-nov.pdf' },
+    { kind: 'concall', date: '2026-08-14', doc: 'two-a.pdf' },
+    { kind: 'concall', date: '2026-08-14', doc: 'two-b.pdf' },
+    { kind: 'financials', date: null, doc: null },
+  ];
+  const v = {
+    answers: {
+      a: { citations: [{ kind: 'concall', label: 'Earnings-call highlights', date: '2026-11-05' }, { kind: 'financials', label: 'Screener fundamentals', date: null }] },
+      b: { citations: [{ kind: 'concall', label: 'Earnings-call highlights', date: '2026-08-14' }] },
+      c: { citations: [{ kind: 'concall', label: 'Earnings-call highlights', date: '2026-01-01' }] },
+    },
+    gate: { citations: [{ kind: 'concall', label: 'Earnings-call highlights', date: '2026-11-05' }] },
+  };
+  attachCallDocuments(v, evidence);
+  assert.equal(v.answers.a.citations[0].doc, 'as-nov.pdf', 'one document on that date -> its key');
+  assert.equal(v.answers.a.citations[1].doc, undefined, 'only con-call citations are stamped');
+  assert.equal(v.answers.b.citations[0].doc, undefined, 'two documents on that date -> no key, never a guess');
+  assert.equal(v.answers.c.citations[0].doc, undefined, 'a date the evidence never carried -> no key');
+  assert.equal(v.gate.citations[0].doc, 'as-nov.pdf', 'the gate citations too');
+});
+ok('a deck-only call keys on its presentation, and any keyless same-date evidence blocks the stamp', () => {
+  const deckOnly = concallEvidence([{ ticker: 'DEF', date: '2026-08-14', ssUrl: null, pptSsUrl: 'deck-aug.pdf', tags: ['deck point'] }], 'DEF');
+  assert.equal(deckOnly[0].doc, 'deck-aug.pdf', 'the presentation is the document identity when there is no transcript');
+  const evidence = [
+    { kind: 'concall', date: '2026-08-14', doc: 'call-aug.pdf' },
+    { kind: 'concall', date: '2026-08-14', doc: null },           // a same-date document we cannot name
+  ];
+  const v = { answers: { a: { citations: [{ kind: 'concall', label: 'Earnings-call highlights', date: '2026-08-14' }] } }, gate: null };
+  attachCallDocuments(v, evidence);
+  assert.equal(v.answers.a.citations[0].doc, undefined, 'a keyless same-date row could be the cited one, so no key is stamped');
 });
 const brokers = [
   { ticker: 'ABC', broker: 'Nuvama', kind: 'buy', upsidePct: 24, points: 'Order book visibility supports re-rating', publishedAt: '2026-11-18T06:00:00Z', url: 'https://t.me/researchreportss/111' },

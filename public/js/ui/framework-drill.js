@@ -14,7 +14,7 @@ import { openModal } from './screener.js';
 import { fmtMetric } from '../data/funnel-metrics.js';
 import { isLoaded as brokersLoaded, reports as brokerReportsAll } from '../data/broker-reports.js';
 import { brokerCall, brokerDirection } from '../data/broker-reports-shared.js';
-import * as concalls from '../data/concall-scans.js';
+import { citesLine, upgradeCites, resolveConcallDoc } from './framework-cites.js';
 import { renderIdeaReport, quickSheetHtml, prettyDate } from './framework-idea-view.js';
 
 // Confidence reads as a word plus a three-step meter, so low / medium / high can be told apart at a
@@ -68,47 +68,22 @@ function renderReport(out, text, streaming) {
 }
 
 // Which of a report's "[Dashboard: …]" citations can be opened. A con-call citation dated to a call
-// opens that call's document when the con-call feed this app holds names exactly one for the company
-// on that date; otherwise it opens the Con-call tab on the company. Anything else stays plain text.
+// opens that call's document when the con-call feed this app holds settles exactly one for the company
+// on that date — the same exact-document rule as the Framework view's sources (`resolveConcallDoc` in
+// ./framework-cites.js: two documents, or a same-date row with no document key, is never a guess);
+// otherwise it opens the Con-call tab on the company. Anything else stays plain text.
 function reportSourceResolver(ticker) {
   const t = String(ticker || '').toUpperCase();
   return ({ name, date }) => {
     if (!t || !/con-?call|earnings[- ]?call/i.test(String(name || ''))) return null;
     const tab = { href: `#/research/concall?company=${encodeURIComponent(t)}`, title: `Open ${t} on the Con-call tab` };
     if (!date) return tab;
-    let rows = [];
-    try { rows = concalls.all() || []; } catch { rows = []; }
-    const urls = new Set();
-    for (const r of rows) {
-      if (String(r?.ticker || '').toUpperCase() !== t || (r.date || String(r.when || '').slice(0, 10)) !== date) continue;
-      const u = /^https?:\/\//i.test(r?.transcriptUrl || '') ? r.transcriptUrl : /^https?:\/\//i.test(r?.pptUrl || '') ? r.pptUrl : null;
-      if (u) urls.add(u);
-    }
-    return urls.size === 1 ? { href: [...urls][0], title: `Opens the ${prettyDate(date)} earnings-call document` } : tab;
+    const { url } = resolveConcallDoc(t, date);
+    return url ? { href: url, title: `Opens the ${prettyDate(date)} earnings-call document` } : tab;
   };
 }
 
-// A cited source becomes a chip — a link only when it is an http(s) URL; everything is escaped. Each
-// chip is its own element, so two sources can never run together into one string. An ISO date reads
-// as "14 Aug 2026", with the date as written kept in the chip's title.
-const citeDate = (d) => {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ''));
-  if (!m) return String(d || '');
-  const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1];
-  return month ? `${Number(m[3])} ${month} ${m[1]}` : String(d);
-};
-const LINK_ICON = '<svg class="fwd-cite-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const citeList = (cites) => (cites || []).map((c) => {
-  const label = escapeHtml(c.label || c.kind || 'source');
-  const date = c.date ? `<span class="fwd-cite-date">${escapeHtml(citeDate(c.date))}</span>` : '';
-  const title = escapeHtml(`${c.label || c.kind || 'source'}${c.date ? ` · ${c.date}` : ''}`);
-  return c.url && /^https?:\/\//i.test(c.url)
-    ? `<a class="fw-cite" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="${title} — opens in a new tab">${label}${date}${LINK_ICON}</a>`
-    : `<span class="fw-cite" title="${title}">${label}${date}</span>`;
-}).join('');
-const citesBlock = (cites) => (cites || []).length
-  ? `<div class="fwd-cites"><span class="fwd-cites-label">Sources</span>${citeList(cites)}</div>`
-  : '';
+// Cited sources are drawn by ./framework-cites.js — one renderer for both Framework popups.
 
 const SOURCE_TAG = { typed: 'desk', ai: 'AI read', auto: 'proxy' };
 
@@ -118,7 +93,7 @@ function scoreDot(v) {
   return `<span class="fwd-dot ${cls}" title="Scores ${v} of 2">${v}</span>`;
 }
 
-function criterionRow(crit, row) {
+function criterionRow(crit, row, ticker) {
   const v = row ? row.scores[crit.key] : null;
   const src = row ? row.source[crit.key] : null;
   const reason = src === 'ai' ? (row.aiBasis[crit.key] || '') : src === 'auto' ? (row.autoBasis[crit.key] || '') : (row.rationale?.[crit.key] || '');
@@ -131,7 +106,7 @@ function criterionRow(crit, row) {
       <div class="fwd-crit-head"><h4>${escapeHtml(crit.label)}</h4>${tag}${conf ? confWord(conf) : ''}</div>
       ${crit.question ? `<p class="fwd-q">${escapeHtml(crit.question)}</p>` : ''}
       ${reason ? `<p class="fwd-reason">${escapeHtml(reason)}</p>` : '<p class="fwd-reason fwd-muted">No reading yet — the evidence has not been read for this criterion.</p>'}
-      ${citesBlock(cites)}
+      ${citesLine(cites, { ticker })}
     </div>
   </section>`;
 }
@@ -167,7 +142,7 @@ function totalBadge(row, criteriaLen) {
   return `<span class="fwd-total ${cls}">${row.total}<small>/${row.max}</small>${part}</span>`;
 }
 
-function gateBlock(row) {
+function gateBlock(row, ticker) {
   if (!row) return '';
   const g = row.gate;
   const word = g === 'pass' ? 'Pass' : g === 'fail' ? 'Fail' : 'Not judged yet';
@@ -180,7 +155,7 @@ function gateBlock(row) {
     <div class="fwd-crit-main">
       <div class="fwd-crit-head"><h4>Governance gate</h4><span class="fwd-gate">${word}</span>${src}</div>
       <p class="fwd-q">A Governance fail disqualifies the company whatever its criterion total.</p>
-      ${reason}${citesBlock(row.gateCitations)}
+      ${reason}${citesLine(row.gateCitations, { ticker })}
     </div>
   </section>`;
 }
@@ -346,8 +321,8 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     <div class="fwd-body">
       <div data-fwd-panel="framework">
         <div class="fwd-sh">The framework</div>
-        ${(criteria || []).map((c) => criterionRow(c, row)).join('')}
-        ${gateBlock(row)}
+        ${(criteria || []).map((c) => criterionRow(c, row, company.ticker)).join('')}
+        ${gateBlock(row, company.ticker)}
         ${financialsStrip(fund)}
         ${aiAt}
       </div>
@@ -368,4 +343,6 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   if (onOpenFull) root.querySelector('[data-fwd-full]')?.addEventListener('click', () => { try { onOpenFull(); } catch {} });
   // The on-demand detailed AI report in the 5-Minute Idea panel.
   wireIdeaReport(root, company);
+  // A con-call citation drawn before the con-call feed was held becomes its link once it is.
+  upgradeCites(root);
 }

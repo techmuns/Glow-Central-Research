@@ -588,10 +588,18 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
 .fw-gate-ai { border-bottom: 2px dotted var(--brand-600, #4f46e5); }
 .fw-ai-note { margin: 6px 0 0; font-size: 12px; color: var(--ink-700, #334155); background: color-mix(in srgb, var(--brand-600, #4f46e5) 8%, transparent); border: 1px solid color-mix(in srgb, var(--brand-600, #4f46e5) 22%, transparent); border-radius: 6px; padding: 6px 9px; }
 .fw-ai-note strong { color: var(--brand-600, #4f46e5); }
-.fw-cites { margin: 4px 0 0; font-size: 11.5px; color: var(--ink-600, #475569); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+/* Cited sources (ui/framework-cites.js) — both Framework popups. Each source is its own item with a
+   thin rule between items; only a source that opens something is link-coloured and underlined, so a
+   plain one never reads as a dead link. */
+.fw-cites { margin: 4px 0 0; font-size: 11.5px; color: var(--ink-600, #475569); }
+.fw-cites, .fwd-cites { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+.fw-cites-k { font-weight: 600; }
+.fw-cite-sep { width: 1px; height: 0.95em; background: currentColor; opacity: .3; flex: none; }
 .fw-cite { color: var(--brand-600, #4f46e5); }
-a.fw-cite { text-decoration: underline; }
-a.fw-cite:hover { text-decoration: none; }
+a.fw-cite { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; border-radius: 3px; }
+a.fw-cite:focus-visible { outline: 2px solid var(--brand-600, #4f46e5); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { a.fw-cite:hover { text-decoration: none; } }
+.fw-cite.fw-cite-plain { color: inherit; cursor: default; }
 .fw-gate { display: inline-block; padding: 1px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
 .fw-gate-pass { color: var(--positive, #059669); background: color-mix(in srgb, var(--positive, #059669) 14%, transparent); }
 .fw-gate-fail { color: var(--negative, #e11d48); background: color-mix(in srgb, var(--negative, #e11d48) 14%, transparent); }
@@ -1352,19 +1360,22 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-reason { max-width: 84ch; font-size: 14px; color: rgb(var(--text-slate-800, 38 35 61)); margin: 9px 0 0; line-height: 1.65; text-wrap: pretty; }
 .fwd-muted { color: rgb(var(--text-slate-400, 115 111 136)); font-style: italic; }
 .fwd-crit .fwd-reason.fwd-muted { font-size: 13px; }
-.fwd-cites { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 11px 0 0; }
-.fwd-cites-label { margin-right: 2px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--text-slate-400, 115 111 136)); }
-.fwd-cites .fw-cite { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 10px; border-radius: 999px; border: 1px solid rgb(var(--edge-slate-200, 228 221 205)); background: rgb(var(--surface-white, 255 255 255)); font-size: 12px; font-weight: 600; line-height: 1.5; color: rgb(var(--text-slate-700, 61 58 82)); text-decoration: none; white-space: nowrap; transition: transform 160ms var(--fwd-ease); }
+/* Sources (markup and con-call resolution from ui/framework-cites.js, shared with the scoring drill):
+   in this popup each source is a chip, so the thin rule between items is not needed. A chip that opens
+   something is gold with an arrow; a plain one (no link, or a call the feed cannot settle) is ink. */
+.fwd-cites { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 11px 0 0; font-size: 12px; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-cites .fw-cites-k { margin-right: 2px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--text-slate-400, 115 111 136)); }
+.fwd-cites .fw-cite-sep { display: none; }
+.fwd-cites .fw-cite { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 3px 10px; border-radius: 999px; border: 1px solid rgb(var(--edge-slate-200, 228 221 205)); background: rgb(var(--surface-white, 255 255 255)); font-size: 12px; font-weight: 600; line-height: 1.5; color: rgb(var(--text-slate-700, 61 58 82)); text-decoration: none; white-space: nowrap; transition: transform 160ms var(--fwd-ease); }
 .fwd-cites a.fw-cite { color: var(--brand-600, #8a6a1c); }
+.fwd-cites a.fw-cite::after { content: "\2197"; margin-left: 5px; font-size: 11px; opacity: .75; }
 .fwd-cites a.fw-cite:active { transform: scale(0.97); }
 .fwd-cites a.fw-cite:focus-visible { outline: 2px solid var(--brand-600, #8a6a1c); outline-offset: 2px; }
-.fwd-cite-date { font-weight: 500; color: rgb(var(--text-slate-500, 107 104 128)); }
-.fwd-cite-date::before { content: "·"; margin-right: 6px; color: rgb(var(--text-slate-300, 146 141 161)); }
-.fwd-cite-ext { width: 11px; height: 11px; flex: none; opacity: .75; }
+.fwd-cites .fw-cite-date { font-weight: 500; color: rgb(var(--text-slate-500, 107 104 128)); }
 @media (hover: hover) and (pointer: fine) {
   .fwd-x:hover { background: rgb(var(--surface-slate-200, 228 221 205)); color: rgb(var(--text-slate-700, 61 58 82)); }
   .fwd-full:hover { filter: brightness(1.07); }
-  .fwd-cites a.fw-cite:hover { border-color: rgb(var(--edge-indigo-200, 236 220 174)); background: rgb(var(--surface-indigo-50, 251 247 236)); }
+  .fwd-cites a.fw-cite:hover { border-color: rgb(var(--edge-indigo-200, 236 220 174)); background: rgb(var(--surface-indigo-50, 251 247 236)); text-decoration: none; }
 }
 
 /* The Governance gate: the same two-column row, as a toned card, so pass / fail reads before the text. */
