@@ -10,8 +10,9 @@ name: Framework ideas archive
 # nothing, newer wins by the store's own date).
 #
 # One run plus at most one pending: a report saved while a run is going is read by the pending run.
-# The hourly schedule is the fallback for a dispatch that never arrived (GitHub's scheduler is
-# best-effort on this repository, so it is a net, not the mechanism).
+# The six-hourly schedule is the fallback for a dispatch that never arrived. It is deliberately sparse:
+# GitHub drops most dense crons on this repository and the workflow-health check would then flag an
+# hourly one as overdue; the Worker's dispatch after each save is the mechanism, this is only a net.
 
 on:
   workflow_dispatch:
@@ -23,7 +24,7 @@ on:
         type: choice
         options: [auto, cron, button]
   schedule:
-    - cron: "23 * * * *"
+    - cron: "23 */6 * * *"
 
 run-name: Framework ideas archive (${{ inputs.source || github.event_name }})
 

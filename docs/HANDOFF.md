@@ -46,7 +46,7 @@ What is there now:
   keeps one run + one pending), which reads `?list=1` from a runner and commits each new or newer
   report to `public/data/framework-ideas/<TICKER>.json` + `index.json` — never deleting, writing nothing
   on a failed read. The browser reads that committed copy whenever the store cannot answer or answers
-  that it has none, and seeds it back into a store that lost it. Hourly schedule as the fallback.
+  that it has none, and seeds it back into a store that lost it. A sparse six-hourly schedule as the fallback.
 - Tests: `scripts/verify-framework-idea.mjs` (30 offline checks: store, route, archiver, archive
   script, and the reader end to end against a real store — a second device reads a saved copy with no
   generation call; a failed read is never "none") and `scripts/verify-framework-idea-ui.mjs` (four

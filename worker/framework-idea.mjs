@@ -116,7 +116,7 @@ export async function handleFrameworkIdea(request, env, ctx = null, { onSaved = 
 //
 // A DIRECT DISPATCH, WITH NO "IS ONE ALREADY RUNNING?" CHECK, ON PURPOSE. `dispatchWorkflow`
 // declines while a run is in flight — right for a scrape, wrong here: a report saved while the
-// archive run is already past its read would then wait for the hourly fallback. The workflow's own
+// archive run is already past its read would then wait for the six-hourly fallback. The workflow's own
 // concurrency group (cancel-in-progress: false) keeps at most one run plus one pending, and the
 // pending one reads everything saved meanwhile. One API call per save, under the token's existing
 // "Actions: read and write" permission; the token never leaves the Worker.

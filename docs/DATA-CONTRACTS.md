@@ -6104,7 +6104,7 @@ A failed read is `{ ok: false, reason }` with HTTP 503 and no `idea` field — a
 **Committed archive.** `public/data/framework-ideas/index.json` — `{ schema: 1, updatedAt, ideas: { TICKER:
 { generatedAt, model } } }` — and one `public/data/framework-ideas/<TICKER>.json` per company —
 `{ ticker, text, model, generatedAt }`. Written only by `scripts/archive-framework-ideas.mjs` via
-`.github/workflows/framework-ideas-archive.yml` (dispatched by the Worker after each save; hourly fallback).
+`.github/workflows/framework-ideas-archive.yml` (dispatched by the Worker after each save; six-hourly fallback).
 Never deletes an entry; rewrites a file only when the store's `generatedAt` is newer.
 
 **Device mirror.** `localStorage['glow:fwd-idea:v1:<TICKER>']` = `{ text, at, model?, unsaved?, base? }`;

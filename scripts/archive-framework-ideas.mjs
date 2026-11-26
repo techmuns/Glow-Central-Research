@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // archive-framework-ideas.mjs — commit every shared Framework "5-Minute Idea" report to the repository.
 // GLOW-OWNED. Run by .github/workflows/framework-ideas-archive.yml, which the Worker starts after
-// each save (and an hourly fallback starts regardless).
+// each save (and a six-hourly fallback starts regardless).
 //
 // The Worker's durable store (/api/framework-idea, framework-idea:v1) is where a report is saved the
 // moment it is written; this is the BACKSTOP the user asked for: every saved report also lives in
