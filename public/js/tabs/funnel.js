@@ -6,13 +6,16 @@
 //   LEFT  : the funnel — a stage per cut (Universe → Market cap → Sector → Quantitative → Qualitative
 //           → Valuation), each a clickable bar showing how many companies survive it, with the editor
 //           for the selected stage beneath. (Hidden in Client-list mode, which is a hand-given set.)
+//           The panel folds into a slim rail (remembered on the device) so the table can take the
+//           full width; the rail keeps one pip per stage with its count, still clickable.
 //   RIGHT : one table of the selected list, with two toggles above it —
 //             • Financial ⟷ Qualitative : flip the COLUMNS (mkt cap / ROCE / … ⟷ the five framework
 //               criteria at 0/1/2 + a Governance gate + the Total out of 10).
 //             • Screened ⟷ Client list   : flip the ROW SET (the funnel's survivors ⟷ the client's own
 //               uploaded list, kept aside and scored on the same rubric).
-//           In Qualitative mode the list is ranked best-first by the Framework total (a Governance
-//           fail sorts last), which is the quantitative screen + qualitative score combined.
+//           Both modes open ranked best-first by the Framework total (a Governance fail sorts
+//           last), which is the quantitative screen + qualitative score combined. The financial
+//           figures are shaded by their position in the selected stage's list (see toneBands).
 //
 // Nothing is hardcoded — every threshold is an editable default (see data/funnel.js). The qualitative
 // columns read the shared Framework scores: a desk-typed score wins, else an AI read from the company's
@@ -39,12 +42,14 @@ const CFG_KEY = 'glow:funnel:config:v1';
 const STAGE_KEY = 'glow:funnel:stage:v1';
 const TABLEMODE_KEY = 'glow:funnel:tablemode:v1'; // 'financial' | 'qualitative'
 const LISTMODE_KEY = 'glow:funnel:list:v1';       // 'screened' | 'client'
+const COLLAPSE_KEY = 'glow:funnel:collapsed:v1';  // '1' when the left panel is folded to its rail
 
 let ctxRef = null;
 let cfg = defaultConfig();
 let selectedStage = 'valuation'; // default: the fully-screened list
 let tableMode = 'financial';
 let listMode = 'screened';
+let collapsed = false;           // the left panel folded into a slim rail, so the table spans the page
 let companies = [];              // the funnel-fundamentals rows (the screenable universe)
 let fundByTicker = new Map();    // ticker → fundamentals row, for joining the financial columns
 let fwData = null;               // framework.json (rubric + the client's uploaded company list)
@@ -81,6 +86,7 @@ function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }
 function saveStage() { try { localStorage.setItem(STAGE_KEY, selectedStage); } catch {} }
 function saveTableMode() { try { localStorage.setItem(TABLEMODE_KEY, tableMode); } catch {} }
 function saveListMode() { try { localStorage.setItem(LISTMODE_KEY, listMode); } catch {} }
+function saveCollapsed() { try { localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0'); } catch {} }
 
 // ---- render -------------------------------------------------------------------
 export function render(ctx) {
@@ -90,6 +96,7 @@ export function render(ctx) {
   try { const s = localStorage.getItem(STAGE_KEY); if (s && STAGES.some((x) => x.id === s)) selectedStage = s; } catch {}
   try { const m = localStorage.getItem(TABLEMODE_KEY); if (m === 'financial' || m === 'qualitative') tableMode = m; } catch {}
   try { const l = localStorage.getItem(LISTMODE_KEY); if (l === 'screened' || l === 'client') listMode = l; } catch {}
+  try { collapsed = localStorage.getItem(COLLAPSE_KEY) === '1'; } catch {}
 
   if (!loaded) {
     ctx.root.innerHTML = `${sectionHead({ title: meta.title })}
@@ -161,28 +168,16 @@ function paint() {
   lastRes = runFunnel(companies, cfg, { framework: fwScreenMap(), inflection });
 
   const fw = frameworkRowsFor(frameworkListCompanies());
-  let rows = activeDisplayRows();
-  if (tableMode === 'qualitative') {
-    rows = [...rows].sort((a, b) => (fw.rankByKey.get(a.key) ?? 1e9) - (fw.rankByKey.get(b.key) ?? 1e9));
-  }
-
+  const rows = orderedRows(activeDisplayRows(), fw);
   const table = buildTable(rows, fw.byKey);
   const clientMode = listMode === 'client';
 
   ctx.root.innerHTML = `
     ${sectionHead({ title: meta.title })}
-    <div class="fnl-grid${clientMode ? ' fnl-grid-noleft' : ''}">
-      <aside class="fnl-left">
-        ${clientMode ? clientAside() : `${leftHead()}
-        <div class="fnl-stages">${lastRes.steps.map((s, i) => stageBar(s, lastRes, i, lastRes.steps.length)).join('')}</div>
-        <div class="fnl-editor">${stageEditor(selectedStage, lastRes.byStage[selectedStage] || lastRes.survivors)}</div>`}
-      </aside>
-      <section class="fnl-right">
-        <div class="fnl-right-head">
-          <div><span class="fnl-right-stage">${escapeHtml(clientMode ? 'Client list' : stageLabel(selectedStage))}</span>
-            <span class="fnl-right-count">${rows.length} ${clientMode ? 'companies' : 'companies'}</span></div>
-          ${modeToggles()}
-        </div>
+    <div class="fnl-grid${clientMode ? ' fnl-grid-noleft' : ''}${collapsed ? ' fnl-collapsed' : ''}">
+      ${asideHtml()}
+      <section class="fnl-right" style="${stageStyle()}">
+        ${rightHead(rows.length)}
         ${table.html}
       </section>
     </div>
@@ -192,8 +187,133 @@ function paint() {
   tableView = table.view;
   tableOff = table.wire(ctx.root);
   wireHead(ctx.root);
-  if (!clientMode) wireLeft(ctx.root);
+  wireAside(ctx.root);
   requestAnimationFrame(fitFunnelTable);
+}
+
+// The order rows reach the table in. The table's own sort is STABLE, so this is what breaks ties
+// under it: by default both views open best-first on the Framework (see buildTable's initialSort),
+// and among equal Framework totals the financial view keeps the biggest companies first while the
+// qualitative view keeps the shared rank order (data/framework-rows.js → rankRows).
+function orderedRows(rows, fw) {
+  if (tableMode === 'qualitative') {
+    return [...rows].sort((a, b) => (fw.rankByKey.get(a.key) ?? 1e9) - (fw.rankByKey.get(b.key) ?? 1e9));
+  }
+  const cap = (r) => (typeof r.marketCapCr === 'number' ? r.marketCapCr : -Infinity);
+  return [...rows].sort((a, b) => cap(b) - cap(a));
+}
+
+// The selected stage's own colour from the funnel ramp, carried onto the table so the list on the
+// right reads as the stage the reader picked on the left. The client list (no funnel) sets none and
+// falls back to the brand colours in theme.css.
+function stageStyle() {
+  if (listMode === 'client' || !lastRes) return '';
+  const steps = lastRes.steps;
+  const i = Math.max(0, steps.findIndex((s) => s.id === selectedStage));
+  const [c1, c2] = stageColors(i, steps.length);
+  return `--stage-c1:${c1};--stage-c2:${c2}`;
+}
+
+function rightHead(count) {
+  const clientMode = listMode === 'client';
+  return `<div class="fnl-right-head">
+    <div class="fnl-right-title"><span class="fnl-right-dot" aria-hidden="true"></span>
+      <span class="fnl-right-stage">${escapeHtml(clientMode ? 'Client list' : stageLabel(selectedStage))}</span>
+      <span class="fnl-right-count">${count} companies</span></div>
+    ${modeToggles()}
+  </div>`;
+}
+
+// ---- the left panel: the full funnel, or (folded) a slim rail ------------------
+// The rail keeps the funnel's shape in view — one pip per stage with its count, the selected one
+// marked — so folding the panel away to read the table never hides which list is on screen, and a
+// pip still switches the stage without opening the panel back up.
+function asideHtml() {
+  const clientMode = listMode === 'client';
+  if (collapsed) return `<aside class="fnl-left fnl-left-rail" id="fnl-left">${railHtml(clientMode)}</aside>`;
+  return `<aside class="fnl-left" id="fnl-left">
+    ${clientMode ? clientAside() : `${leftHead()}
+    <div class="fnl-stages">${lastRes.steps.map((s, i) => stageBar(s, lastRes, i, lastRes.steps.length)).join('')}</div>
+    <div class="fnl-editor">${stageEditor(selectedStage, lastRes.byStage[selectedStage] || lastRes.survivors)}</div>`}
+  </aside>`;
+}
+
+const ICON_PANEL_CLOSE = '<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2.5"/><path d="M7.75 3.75v12.5"/><path d="m13.5 8-2 2 2 2"/></svg>';
+const ICON_PANEL_OPEN = '<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2.5"/><path d="M7.75 3.75v12.5"/><path d="m11.5 8 2 2-2 2"/></svg>';
+
+function collapseButton() {
+  const what = listMode === 'client' ? 'the client list panel' : 'the screening funnel';
+  return `<button type="button" class="fnl-collapse" data-fnl-collapse aria-expanded="true" aria-controls="fnl-left" aria-label="Hide ${what}" title="Hide ${what} — the table takes the full width">${ICON_PANEL_CLOSE}</button>`;
+}
+
+function railHtml(clientMode) {
+  const what = clientMode ? 'the client list panel' : 'the screening funnel';
+  const open = `<button type="button" class="fnl-rail-open" data-fnl-collapse aria-expanded="false" aria-controls="fnl-left" aria-label="Show ${what}" title="Show ${what}">${ICON_PANEL_OPEN}</button>`;
+  if (clientMode) {
+    return `${open}<span class="fnl-rail-label">Client list</span>`;
+  }
+  const steps = lastRes.steps;
+  const base = steps[0].after || 1;
+  const pips = steps.map((s, i) => {
+    const [c1, c2] = stageColors(i, steps.length);
+    const on = s.id === selectedStage;
+    // The pip's underline narrows with the stage's survivors, so the rail still reads as a funnel.
+    const w = (Math.max(0.18, Math.min(1, s.after / base))).toFixed(3);
+    return `<button type="button" class="fnl-pip${on ? ' fnl-pip-active' : ''}" data-fnl-stage="${s.id}" aria-pressed="${on}"
+      aria-label="${escapeHtml(s.label)}: ${s.after} companies" title="${escapeHtml(s.label)} · ${s.after} companies"
+      style="--c1:${c1};--c2:${c2};--w:${w}"><span class="fnl-pip-count" data-fnl-count="${s.id}">${s.after}</span></button>`;
+  }).join('');
+  return `${open}<div class="fnl-rail-stages" role="group" aria-label="Funnel stages">${pips}</div><span class="fnl-rail-label" aria-hidden="true">Funnel</span>`;
+}
+
+// Fold or unfold the left panel WITHOUT rebuilding the table, so the reader keeps their place in
+// it (scroll, search, sort). The layout change itself is instant; what moves is transform/opacity
+// only — the table slides from where it was to where it now sits (a FLIP), and the new panel fades
+// in from the left — so the switch reads as one panel giving the table its room.
+const EASE_DRAWER = 'cubic-bezier(0.32, 0.72, 0, 1)';
+function setCollapsed(next, focusAfter = true) {
+  const root = ctxRef?.root;
+  const grid = root?.querySelector('.fnl-grid');
+  const right = grid?.querySelector('.fnl-right');
+  const aside = grid?.querySelector('.fnl-left');
+  if (!grid || !right || !aside || next === collapsed) return;
+  const before = right.getBoundingClientRect();
+
+  collapsed = next;
+  saveCollapsed();
+  grid.classList.toggle('fnl-collapsed', collapsed);
+  aside.outerHTML = asideHtml();
+  wireAside(root);
+
+  const after = right.getBoundingClientRect();
+  const fresh = grid.querySelector('.fnl-left');
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const dx = before.left - after.left;
+  const sideBySide = Math.abs(before.top - after.top) < 4; // a stacked (narrow) layout just swaps
+  if (!reduce && sideBySide && Math.abs(dx) > 1 && right.animate) {
+    right.animate([{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0)' }], { duration: 260, easing: EASE_DRAWER });
+  }
+  if (fresh?.animate) {
+    fresh.animate(
+      reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${collapsed ? -6 : -16}px)` }, { opacity: 1, transform: 'translateX(0)' }],
+      { duration: reduce ? 150 : 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+    );
+  }
+  if (focusAfter) fresh?.querySelector('[data-fnl-collapse]')?.focus({ preventScroll: true });
+  requestAnimationFrame(fitFunnelTable);
+}
+
+function wireAside(root) {
+  const aside = root.querySelector('.fnl-left');
+  if (!aside) return;
+  aside.querySelectorAll('[data-fnl-collapse]').forEach((b) => b.addEventListener('click', () => setCollapsed(!collapsed)));
+  if (collapsed) {
+    aside.querySelectorAll('[data-fnl-stage]').forEach((b) => b.addEventListener('click', () => {
+      selectedStage = b.dataset.fnlStage; saveStage(); paint();
+    }));
+    return;
+  }
+  if (listMode !== 'client') wireLeft(root);
 }
 
 // The funnel's qualitative STAGE still screens on the shared Framework total/gate — it needs the
@@ -215,7 +335,7 @@ function clientAside() {
   const n = (fwData?.companies || []).length;
   const withTicker = (fwData?.companies || []).filter((c) => c.ticker).length;
   return `<div class="fnl-ed">
-    <div class="fnl-ed-head"><h4>Client list</h4><span class="fnl-ed-note">${n} companies</span></div>
+    <div class="fnl-ed-head"><h4>Client list</h4><span class="fnl-ed-head-end"><span class="fnl-ed-note">${n} companies</span>${collapseButton()}</span></div>
     <p class="fnl-help">The desk's own uploaded list, kept aside from the screen and scored on the same Framework. ${withTicker} carry an NSE symbol; the rest have no feed here yet. Switch back to <strong>Screened</strong> to tune the funnel.</p>
   </div>`;
 }
@@ -241,7 +361,10 @@ function stageLabel(id) { return (STAGES.find((s) => s.id === id) || {}).label |
 function leftHead() {
   return `<div class="fnl-lefthead">
     <span class="fnl-lefthead-title">Screening funnel</span>
-    <button type="button" class="fnl-reset" data-fnl-reset>Reset all</button>
+    <span class="fnl-lefthead-end">
+      <button type="button" class="fnl-reset" data-fnl-reset>Reset all</button>
+      ${collapseButton()}
+    </span>
   </div>`;
 }
 
@@ -409,13 +532,17 @@ function buildTable(rows, fwByKey) {
   const qualitative = tableMode === 'qualitative';
   const criteria = fwData?.criteria || [];
   const fwOf = (r) => fwByKey.get(r.key) || null;
+  // Measured over the whole selected list, not the table's search/Watchlist filter — see toneBands.
+  const bands = toneBands(rows, listMode === 'client' ? 'on the client list' : `at the ${stageLabel(selectedStage)} stage`);
 
   const finCol = (label, key, fmt) => ({
     label, align: 'right', html: true,
-    get: (r) => cell(r[key], fmt),
+    get: (r) => cell(r[key], fmt, key, label, bands),
     sortValue: (r) => (typeof r[key] === 'number' ? r[key] : -Infinity),
   });
   const financialCols = [
+    // The Framework leads: it is what the list is ranked by, so it sits beside the name it ranks.
+    { label: 'Framework', html: true, get: (r) => fwTotalCell(fwOf(r)), sortValue: (r) => fwSort(fwOf(r)) },
     finCol('Mkt cap', 'marketCapCr', 'cr'),
     finCol('ROCE', 'roce', 'pct'),
     finCol('ROE', 'roe', 'pct'),
@@ -426,7 +553,6 @@ function buildTable(rows, fwByKey) {
     finCol('P/E', 'pe', 'x'),
     finCol('P/B', 'pb', 'x'),
     finCol('Div Y', 'divYieldPct', 'pct'),
-    { label: 'Framework', align: 'right', html: true, get: (r) => fwTotalCell(fwOf(r)), sortValue: (r) => fwSort(fwOf(r)) },
   ];
   const qualitativeCols = [
     ...criteria.map((crit) => ({
@@ -435,7 +561,7 @@ function buildTable(rows, fwByKey) {
       sortValue: (r) => { const f = fwOf(r); return f && f.scores[crit.key] != null ? f.scores[crit.key] : -1; },
     })),
     { label: 'Gov', align: 'center', html: true, get: (r) => { const f = fwOf(r); return f ? gateBadge(f.gate, f.gateSource, f.gateBasis) : '<span class="text-slate-300">—</span>'; }, sortValue: (r) => { const f = fwOf(r); return f ? (f.gate === 'fail' ? 0 : f.gate === 'pass' ? 2 : 1) : 1; } },
-    { label: 'Total', align: 'right', html: true, get: (r) => fwTotalCell(fwOf(r), true), sortValue: (r) => fwSort(fwOf(r)) },
+    { label: 'Total', align: 'right', html: true, get: (r) => fwTotalCell(fwOf(r)), sortValue: (r) => fwSort(fwOf(r)) },
   ];
 
   return scoreTable({
@@ -450,9 +576,12 @@ function buildTable(rows, fwByKey) {
     showAvatar: false,
     dense: true,
     wrapHeads: true,
+    nameMaxPx: 250,
     columns: qualitative ? qualitativeCols : financialCols,
     initialView: tableView || null,
-    initialSort: qualitative ? { key: 'Total', dir: 'desc' } : { key: 'Mkt cap', dir: 'desc' },
+    // Both views open best-first on the Framework, so the top companies are always the first rows;
+    // a header click still re-sorts for the rest of the visit.
+    initialSort: qualitative ? { key: 'Total', dir: 'desc' } : { key: 'Framework', dir: 'desc' },
     exportName: `glow-framework-${listMode}-${qualitative ? 'qualitative' : 'financial'}`,
     onRowClick: (r) => openDeepDive(r, fwByKey),
     rowActionLabel: () => 'Open the full view',
@@ -474,16 +603,20 @@ function openDeepDive(r, fwByKey) {
   openFrameworkDrill({ company, criteria: fwData?.criteria || [], row, fund: r, onOpenFull });
 }
 
-// The Framework total pill: "8/10", coloured by band; a governance fail reads "gov ✕"; an unscored row
-// is a dash (not a zero). `big` is the dedicated Total column (shows the /10); the compact FW column omits it.
-function fwTotalCell(f, big = false) {
-  if (!f || (!f.scoredCount && !f.gate)) return '<span class="text-slate-300" title="Not scored yet">—</span>';
-  if (f.gate === 'fail') return '<span class="fnl-fw fnl-fw-fail" title="Governance fail — disqualified whatever the total">gov ✕</span>';
-  const cls = f.total >= 7 ? 'fnl-fw-hi' : f.total >= 4 ? 'fnl-fw-mid' : 'fnl-fw-lo';
-  const part = f.scoredCount < (fwData?.criteria?.length || 5) ? `<span class="fw-dim" title="${f.scoredCount} of ${fwData?.criteria?.length || 5} criteria scored"> (${f.scoredCount}/${fwData?.criteria?.length || 5})</span>` : '';
-  return big
-    ? `<span class="fnl-fw ${cls}">${f.total}<span class="fw-dim">/${f.max}</span></span>${part}`
-    : `<span class="fnl-fw ${cls}">${f.total}/${f.max}</span>`;
+// The Framework score: "8/10" over a small meter, coloured by band (7+ green, 4–6 amber, below that
+// grey); a governance fail reads "Gov ✕" in red whatever the total; an unscored row is a dash, never a
+// zero. A row with only some criteria scored says how many beside it.
+function fwTotalCell(f) {
+  if (!f || (!f.scoredCount && !f.gate)) return '<span class="fnl-score-none" title="Not scored yet">—</span>';
+  if (f.gate === 'fail') return '<span class="fnl-score fnl-score-fail" title="Governance fail — disqualified whatever the total"><span class="fnl-score-num">Gov ✕</span></span>';
+  const n = fwData?.criteria?.length || 5;
+  const tone = f.total >= 7 ? 'hi' : f.total >= 4 ? 'mid' : 'lo';
+  const fill = Math.max(0, Math.min(1, f.total / (f.max || 10))).toFixed(3);
+  const partial = f.scoredCount < n;
+  return `<span class="fnl-score fnl-score-${tone}" title="Framework ${f.total} of ${f.max}${partial ? ` · ${f.scoredCount} of ${n} criteria scored` : ''}">
+    <span class="fnl-score-num">${f.total}<span class="fnl-score-max">/${f.max}</span></span>
+    <span class="fnl-score-meter" aria-hidden="true"><span style="transform:scaleX(${fill})"></span></span>
+  </span>${partial ? `<span class="fnl-score-part" title="${f.scoredCount} of ${n} criteria scored"> (${f.scoredCount}/${n})</span>` : ''}`;
 }
 function fwSort(f) {
   if (!f) return -2;
@@ -491,13 +624,67 @@ function fwSort(f) {
   return f.scoredCount ? f.total : -1;
 }
 
-function cell(v, fmt) {
-  if (v == null) return '<span class="text-slate-300">—</span>';
-  const txt = fmt === 'cr' ? fmtMetric('marketCapCr', v)
-    : fmt === 'pct' ? `${v}%`
-    : fmt === 'x' ? `${v}×`
-    : String(v);
-  return `<span>${escapeHtml(txt)}</span>`;
+// Cell shading — a POSITION IN THE SELECTED LIST, column by column, never a verdict on the company.
+// A figure in the top fifth of the stage's companies (or the client list's) is tinted green; one in
+// the bottom fifth turns amber. Debt to equity is read the other way round (less debt ranks
+// higher). Size and the valuation multiples are left unshaded: a bigger company or a higher P/E is
+// not better or worse on its own.
+//
+// The fifths are measured over the WHOLE selected list, before the table's own search or Watchlist
+// filter, on purpose: a company searched for keeps the standing it has in the stage, rather than
+// being re-ranked against the handful of rows the search left (and one searched name would leave
+// nothing to rank against at all). So every shaded cell's title names that basis — the stage and
+// how many companies with a figure it was compared with — which stays true under any filter.
+//
+// A growth figure below zero is red at any list size: that reading is the sign of the figure itself
+// and needs no comparison, so TONE_MIN_ROWS (which guards the fifths) does not apply to it.
+const TONE_DIR = { roce: 1, roe: 1, salesGrowth3y: 1, profitVar3y: 1, cashConversionPct: 1, debtToEquity: -1 };
+const SHRINKS = new Set(['salesGrowth3y', 'profitVar3y']);
+const TONE_MIN_ROWS = 10; // fewer than this and a "fifth" is one or two companies — no fifths shown
+
+function toneBands(rows, scope) {
+  const out = {};
+  for (const [key, dir] of Object.entries(TONE_DIR)) {
+    const vals = [];
+    for (const r of rows) { const v = r[key]; if (typeof v === 'number' && Number.isFinite(v)) vals.push(v); }
+    if (vals.length < TONE_MIN_ROWS) continue;
+    vals.sort((a, b) => a - b);
+    const lo = vals[Math.floor(0.2 * (vals.length - 1))];
+    const hi = vals[Math.ceil(0.8 * (vals.length - 1))];
+    if (lo === hi) continue; // a column that barely varies has no top or bottom to show
+    out[key] = { lo, hi, dir, n: vals.length, scope };
+  }
+  return out;
+}
+
+function toneOf(key, v, bands) {
+  if (SHRINKS.has(key) && v < 0) return 'neg';
+  const b = bands?.[key];
+  if (!b) return '';
+  const best = b.dir > 0 ? v >= b.hi : v <= b.lo;
+  const worst = b.dir > 0 ? v <= b.lo : v >= b.hi;
+  return best ? 'top' : worst ? 'low' : '';
+}
+
+function cell(v, fmt, key, label, bands) {
+  if (v == null) return '<span class="fnl-v fnl-v-none">—</span>';
+  let num = String(v);
+  let unit = '';
+  if (fmt === 'cr') {
+    const txt = String(fmtMetric('marketCapCr', v));
+    const m = /^(.*?)(\s*Cr)$/.exec(txt);
+    num = m ? m[1] : txt; unit = m ? m[2] : '';
+  } else if (fmt === 'pct') unit = '%';
+  else if (fmt === 'x') unit = '×';
+  const tone = typeof v === 'number' ? toneOf(key, v, bands) : '';
+  const b = bands?.[key];
+  const shown = `${num}${unit}`;
+  const basis = b ? `of the ${b.n} companies with a figure ${b.scope}${b.dir < 0 ? ' (lower is better)' : ''}` : '';
+  const title = tone === 'neg' ? `${label} ${shown} — below zero`
+    : tone === 'top' ? `${label} ${shown} — in the top fifth ${basis}`
+    : tone === 'low' ? `${label} ${shown} — in the bottom fifth ${basis}`
+    : '';
+  return `<span class="fnl-v${tone ? ` fnl-v-${tone}` : ''}"${title ? ` title="${escapeHtml(title)}"` : ''}>${escapeHtml(num)}${unit ? `<span class="fnl-unit">${escapeHtml(unit)}</span>` : ''}</span>`;
 }
 
 // ---- wiring -------------------------------------------------------------------
@@ -605,16 +792,11 @@ function liveUpdate() {
     if (f) f.style.width = `${stageWidth(step.after, base)}%`;
   }
   const fw = frameworkRowsFor(frameworkListCompanies());
-  let rows = activeDisplayRows();
-  if (tableMode === 'qualitative') rows = [...rows].sort((a, b) => (fw.rankByKey.get(a.key) ?? 1e9) - (fw.rankByKey.get(b.key) ?? 1e9));
+  const rows = orderedRows(activeDisplayRows(), fw);
   const host = ctx.root.querySelector('.fnl-right');
   if (host) {
     const table = buildTable(rows, fw.byKey);
-    host.innerHTML = `<div class="fnl-right-head">
-      <div><span class="fnl-right-stage">${escapeHtml(stageLabel(selectedStage))}</span>
-        <span class="fnl-right-count">${rows.length} companies</span></div>
-      ${modeToggles()}
-    </div>${table.html}`;
+    host.innerHTML = `${rightHead(rows.length)}${table.html}`;
     tableOff?.();
     tableView = table.view;
     tableOff = table.wire(ctx.root);
