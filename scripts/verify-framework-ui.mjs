@@ -27,7 +27,9 @@ const aiFixture = {
       answers: Object.fromEntries(fwJson.criteria.map((c, i) => [c.key, {
         score: 2, confidence: 'high',
         rationale: `Reads 2 on ${c.label} from the Q2 FY27 concall.`,
-        citations: [{ kind: 'concall', label: 'Q2 FY27 concall', url: i === 0 ? `https://www.screener.in/company/${aiTarget.ticker}/` : null, date: '2026-10-20' }],
+        citations: [{ kind: 'concall', label: 'Q2 FY27 concall', url: i === 0 ? `https://www.screener.in/company/${aiTarget.ticker}/` : null, date: '2026-10-20' }]
+          // two sources on one answer: the drill must draw them as separate items, never run together
+          .concat(i === 1 ? [{ kind: 'financials', label: 'Screener fundamentals', url: `https://www.screener.in/company/${aiTarget.ticker}/`, date: null }] : []),
       }])),
       gate: { value: 'pass', rationale: 'Clean governance per the annual report.', citations: [{ kind: 'announcement', label: 'Annual report FY27', url: null, date: '2026-07-01' }] },
       evidenceKinds: ['concall', 'announcement'], sourceCount: 2,
@@ -168,6 +170,10 @@ try {
   await aiNote.waitFor({ timeout: 8000 });
   assert.ok(/AI read/i.test(await aiNote.innerText()), 'the drill shows the AI read with its one-line reason');
   assert.ok((await a.page.locator('a.fw-cite').count()) >= 1, 'the AI read links its cited source');
+  // sources are separate items: two cited sources carry a separator between them, and a source with
+  // nowhere to open is plain text — never link-coloured text that goes nowhere
+  assert.ok((await a.page.locator('.fw-drill .fw-cites .fw-cite-sep').count()) >= 1, 'two cited sources are separated, not run together');
+  assert.equal(await a.page.locator('.fw-drill span.fw-cite:not(.fw-cite-plain)').count(), 0, 'an unlinkable source is plain text');
   pass('the drill shows the AI reason and a linked source');
 
   // the desk's own score wins over the AI read (typed > AI > proxy), all the way to the shared store
