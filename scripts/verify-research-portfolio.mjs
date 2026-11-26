@@ -18,6 +18,17 @@ for (const row of universe) {
   const ticker = String(row['Screener URL'] || '').match(/^https:\/\/(?:www\.)?screener\.in\/company\/([^/]+)\//)?.[1];
   if (ticker && row.Company) reportedNames.set(ticker, [...(reportedNames.get(ticker) || []), row.Company]);
 }
+// A legal form is not an identity. Finology files Shree Digvijay as "…Cement Company Ltd." and the
+// book as "…Cement Co.Ltd"; a name-only source row (super-investor moves carry no symbol) matched
+// this oracle only while some feed's spelling happened to become the selected display name, and a
+// rolling capture aging out turned main red from 22 November 2026 with the rows correctly included.
+// Only a TRAILING legal form is dropped, so this stays stricter than estate.js's cleanName.
+const LEGAL_FORM = new Set(['co', 'company', 'corp', 'corporation', 'inc', 'plc', 'pvt', 'private']);
+const clean = value => {
+  const words = String(value || '').toLowerCase().replace(/^the\s+/, '').replace(/\b(limited|ltd)\b\.?/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ');
+  while (words.length > 1 && LEGAL_FORM.has(words.at(-1))) words.pop();
+  return words.join(' ');
+};
 const portfolio = researchQuestionBank(book.holdings).filter(c => ['latest', 'earnings', 'filings'].includes(c.category));
 // The suite outgrew one browser session per CI step: 510 packets at 4–7 seconds each took 34–62
 // minutes on shared runners (1–2 October 2026). CI runs RESEARCH_SHARD=k/n (1-based) as n parallel
@@ -56,7 +67,6 @@ try {
     // with a neutral question, separately from the company-selection assertions.
     const bounds = validateResearchBody({ question: 'Summarise the available company evidence.', evidence: packet });
     if (!bounds.ok) failures.push(`packet_${bounds.error}`);
-    const clean = value => String(value || '').toLowerCase().replace(/^the\s+/, '').replace(/\b(limited|ltd)\b\.?/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
     const sources = packet.sources.map(s => ({ id: s.id, status: s.status, companyRows: s.companyRows || 0, included: s.includedRows,
       companyIncluded: s.rows.filter(r => (target.isin && r.isin && r.isin === target.isin) || (target.ticker && r.ticker && r.ticker === target.ticker) || [target.name, target.bookName, target.matchedName, ...(reportedNames.get(target.ticker) || []), ...packet.selection.companies.map(c => c.name)].filter(Boolean).some(name => clean(r.company) === clean(name))).length }));
     for (const s of sources) if (s.companyRows > 0 && !s.companyIncluded) failures.push(`${s.id}_company_rows_lost`);
