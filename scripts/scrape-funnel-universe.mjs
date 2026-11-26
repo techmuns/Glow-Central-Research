@@ -101,7 +101,7 @@ export function flatten(f) {
   };
 }
 
-async function login() {
+export async function login() {
   const username = process.env.SCREENER_USERNAME; const password = process.env.SCREENER_PASSWORD;
   if (!username || !password) return null;                   // public walk (slower, may rate-limit sooner)
   delete process.env.SCREENER_USERNAME; delete process.env.SCREENER_PASSWORD; delete process.env.PWDEBUG; delete process.env.DEBUG;

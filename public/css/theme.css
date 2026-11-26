@@ -139,6 +139,9 @@
 #dashboard-main:has(> [data-table-loading]) { position: relative; }
 [data-export]:disabled, [data-news-export]:disabled { opacity: .5; cursor: progress; box-shadow: none; }
 .table-results-loading { visibility: hidden; }
+/* The header's freshness label ages in place ("just now" -> "12m ago"); a fixed slot keeps the
+   header's controls from reflowing onto a second row as it does. */
+.status-live-time { display: inline-block; width: 8.75em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; vertical-align: bottom; }
 .table-loading-placeholder { position: absolute; inset-inline: 0; z-index: 11; overflow: hidden; pointer-events: none; background: rgb(var(--surface-white, 255 255 255)); }
 .loading-grid { min-height: 140px; overflow: hidden; background: rgb(var(--surface-white, 255 255 255)); }
 .loading-grid-row { display: grid; gap: 24px; min-height: 64px; padding: 18px 20px; border-bottom: 1px solid rgb(var(--edge-slate-100, 241 245 249)); }
@@ -1484,6 +1487,37 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-idea-list.bad li:not(.fwd-muted)::before { content: "\2013"; color: rgb(var(--text-rose-600, 185 28 28)); }
 .fwd-idea-list li b { color: rgb(var(--text-slate-900, 26 24 48)); font-weight: 700; }
 .fwd-idea-note { font-size: 12.5px; line-height: 1.5; color: rgb(var(--text-slate-500, 107 104 128)); margin: 2px 0 8px; }
+/* #1605's emphasis inside #1609's layout. One tone vocabulary for the whole popup, read off data-tone
+   (ui/framework-drill-tone.js decides it from rules the desk already applies). Semantic colours only. */
+.fwd [data-tone="positive"] { --fwd-tone: var(--positive, #059669); --fwd-tone-ink: rgb(var(--text-emerald-700, 4 120 87)); --fwd-tone-surface: rgb(var(--surface-emerald-50, 236 253 245)); --fwd-tone-edge: rgb(var(--edge-emerald-200, 167 243 208)); }
+.fwd [data-tone="caution"] { --fwd-tone: var(--caution, #d97706); --fwd-tone-ink: rgb(var(--text-amber-700, 180 83 9)); --fwd-tone-surface: rgb(var(--surface-amber-50, 255 251 235)); --fwd-tone-edge: rgb(var(--edge-amber-200, 253 230 138)); }
+.fwd [data-tone="negative"] { --fwd-tone: var(--negative, #e11d48); --fwd-tone-ink: rgb(var(--text-rose-700, 190 18 60)); --fwd-tone-surface: rgb(var(--surface-rose-50, 255 241 242)); --fwd-tone-edge: rgb(var(--edge-rose-200, 254 205 211)); }
+.fwd [data-tone="na"] { --fwd-tone: rgb(var(--edge-slate-200, 226 232 240)); --fwd-tone-ink: rgb(var(--text-slate-500, 100 116 139)); --fwd-tone-surface: rgb(var(--surface-slate-50, 248 250 252)); --fwd-tone-edge: rgb(var(--edge-slate-200, 226 232 240)); }
+.fwd-crit:focus, .fwd-gate-block:focus { outline: none; }
+.fwd-crit:focus-visible, .fwd-gate-block:focus-visible { outline: 2px solid var(--accent-600, #8a6a1c); outline-offset: 2px; border-radius: 8px; }
+.fwd-crit-meta { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+.fwd-crit-meta:empty { display: none; }
+.fwd-dot-sm { width: 20px; height: 20px; border-radius: 6px; font-size: 11px; }
+/* The rubric's own words for the score, in the score's colour: the answer to the question above. */
+.fwd-verdict { margin: 4px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--fwd-tone-ink, rgb(var(--text-slate-800, 30 41 59))); }
+/* A figure inside a reason (42.4%, ₹2,600 Cr, 0.36×) — bold, never coloured: the reading is not judged.
+   Scoped under .fwd-reason so it wins over the reason's own colour. */
+.fwd-reason .fwd-fig, .fwd-fig { font-weight: 700; color: rgb(var(--text-slate-900, 15 23 42)); font-variant-numeric: tabular-nums; }
+/* Green or red only where the quick read's own rule calls the figure a strength or one to watch. */
+.fwd-fchip { position: relative; }
+.fwd-fchip > span:first-child { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.fwd-fchip[data-tone] { background: var(--fwd-tone-surface); border-color: var(--fwd-tone-edge); }
+.fwd-fchip[data-tone] b { color: var(--fwd-tone-ink); }
+.fwd-fmark { font-style: normal; font-size: 14px; font-weight: 800; line-height: 1; color: var(--fwd-tone-ink); }
+/* The scorecard: every criterion and the gate on one line, each chip jumping to its section. Colour
+   changes are instant; only the press scales (transform), and reduced motion drops even that. */
+.fwd-scorecard { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 8px; }
+.fwd-sc { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 3px 4px; border-radius: 999px; border: 1px solid var(--fwd-tone-edge, rgb(var(--edge-slate-200, 226 232 240))); background: rgb(var(--surface-white, 255 255 255)); font: inherit; font-size: 12.5px; font-weight: 600; color: rgb(var(--text-slate-700, 51 65 85)); cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.fwd-sc .fwd-dot-sm { border-radius: 999px; }
+.fwd-sc:active { transform: scale(0.97); }
+.fwd-sc:focus-visible { outline: 2px solid var(--accent-600, #4f46e5); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .fwd-sc:hover { background: var(--fwd-tone-surface, rgb(var(--surface-slate-50, 248 250 252))); } }
+@media (prefers-reduced-motion: reduce) { .fwd-sc { transition: none; } .fwd-sc:active { transform: none; } }
 .fwd-brks { display: flex; flex-direction: column; gap: 6px; }
 .fwd-brk { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 11px; border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); border-radius: 9px; }
 .fwd-brk-name { font-size: 13px; font-weight: 600; color: rgb(var(--text-slate-700, 61 58 82)); }
@@ -1548,6 +1582,13 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwi-quick-tag { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: rgb(var(--text-slate-600, 85 81 107)); background: rgb(var(--surface-slate-100, 239 234 221)); }
 .fwi-thesis { margin: 0; font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 16px; font-weight: 650; line-height: 1.45; letter-spacing: -.005em; color: rgb(var(--text-slate-900, 26 24 48)); text-wrap: pretty; }
 .fwi-thesis .fwi-fig { color: inherit; }
+/* The quick read's verdict line carries the framework total's tone (ui/framework-drill-tone.js totalTone:
+   the total badge's own bands, a governance fail red) as a 3px rule — the same rule the criteria wear. */
+.fwi-thesis[data-fwi-tone] { position: relative; padding-left: 14px; }
+.fwi-thesis[data-fwi-tone]::before { content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 3px; border-radius: 3px; background: rgb(var(--edge-slate-200, 226 232 240)); }
+.fwi-thesis[data-fwi-tone="positive"]::before { background: var(--positive, #059669); }
+.fwi-thesis[data-fwi-tone="caution"]::before { background: var(--caution, #d97706); }
+.fwi-thesis[data-fwi-tone="negative"]::before { background: var(--negative, #e11d48); }
 .fwi-call { display: inline-block; margin-right: 10px; padding: 3px 11px; border-radius: 999px; font-family: "Inter", sans-serif; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; vertical-align: 2px; color: rgb(var(--text-slate-700, 61 58 82)); background: rgb(var(--surface-slate-100, 239 234 221)); }
 .fwi-call[data-fwi-call="buy"] { color: rgb(var(--text-emerald-800, 4 74 55)); background: rgb(var(--surface-emerald-100, 211 232 222)); box-shadow: inset 0 0 0 1px rgb(var(--edge-emerald-200, 169 211 192)); }
 .fwi-call[data-fwi-call="watch"] { color: rgb(var(--text-amber-800, 122 71 8)); background: rgb(var(--surface-amber-100, 251 232 200)); box-shadow: inset 0 0 0 1px rgb(var(--edge-amber-200, 245 209 147)); }

@@ -161,3 +161,39 @@ try {
   assert(capture.includes('CAPTURE_OUTCOME') && capture.includes('continue-on-error: true'));
   console.log('PASS bounded news recovery: mapping, transient retries, source backoff, interruption checkpoints, branch-safe dispatch, active-run guards, uncertain POSTs and sustained-failure cooldowns.');
 } finally { rmSync(scratch, { recursive: true, force: true }); }
+
+// A capture recovery dispatched with the workflow token fires no workflow_run when it completes,
+// so it requests its own follow-ups. Only that run asks; every other run's completion already does.
+{
+  const { followUpDecision, requestFollowUps, committedInCheckout, FOLLOW_UPS, TOKEN_ACTOR } = await import('./request-follow-ups.mjs');
+  const env = { GITHUB_ACTIONS: 'true', GITHUB_REF: 'refs/heads/main', GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_ACTOR: TOKEN_ACTOR, GITHUB_REPOSITORY: 'techmuns/Glow-Central-Research', GITHUB_TOKEN: 'fixture' };
+  assert.equal(followUpDecision({ env }).reason, 'token-dispatched');
+  for (const [change, reason] of [[{ GITHUB_ACTOR: 'a-person' }, 'completion-starts-follow-ups'], [{ GITHUB_EVENT_NAME: 'schedule' }, 'completion-starts-follow-ups'],
+    [{ GITHUB_REF: 'refs/heads/feature' }, 'not-main'], [{ GITHUB_ACTIONS: '' }, 'not-main']])
+    assert.equal(followUpDecision({ env: { ...env, ...change } }).reason, reason);
+  assert.equal(followUpDecision({ env, ifCommitted: true, committed: false }).reason, 'nothing-committed');
+  assert(followUpDecision({ env, ifCommitted: true, committed: true }).request);
+  const calls = [], fetcher = async (url, options) => { calls.push({ url, options }); return new Response(null, { status: url.includes('alert-pool') ? 403 : 204 }); };
+  let report = await requestFollowUps(['deploy.yml', 'alert-pool-refresh.yml'], { env, fetcher });
+  assert.deepEqual(calls.map(c => c.url), FOLLOW_UPS.map(f => `https://api.github.com/repos/techmuns/Glow-Central-Research/actions/workflows/${f}/dispatches`));
+  assert(calls.every(c => c.options.method === 'POST' && c.options.redirect === 'error' && JSON.parse(c.options.body).ref === 'main'));
+  assert.deepEqual(report.results.map(r => r.requested), [true, false], 'Each follow-up is attempted once and a refusal is reported, not retried');
+  calls.length = 0; report = await requestFollowUps(['deploy.yml'], { env: { ...env, GITHUB_ACTOR: 'a-person' }, fetcher });
+  assert.equal(calls.length, 0, 'A run whose completion fires workflow_run never asks twice');
+  await assert.rejects(requestFollowUps(['verify.yml'], { env, fetcher }), /limited/);
+  assert(committedInCheckout(() => 'commit: Market news refresh\ncheckout: moving from master to main\n'));
+  assert(committedInCheckout(() => 'rebase (finish): returning to refs/heads/main\nrebase (pick): x\ncommit: x\n'));
+  assert(!committedInCheckout(() => 'checkout: moving from master to main\n'));
+  assert(!committedInCheckout(() => { throw Error('no git'); }));
+  // Every capture that News capture recovery dispatches and that commits asks after publishing;
+  // Telegram publishes an artifact the Worker reads, so it has nothing to deploy.
+  const pooled = ['tradingview-news-refresh.yml', 'market-news-refresh.yml', 'rss-news-refresh.yml', 'company-news-refresh.yml'];
+  for (const target of NEWS_RECOVERY_TARGETS.filter(t => t.file !== 'telegram-refresh.yml')) {
+    const text = readFileSync(new URL(`../.github/workflows/${target.file}`, import.meta.url), 'utf8');
+    const step = text.slice(text.indexOf("- name: Request the follow-ups this run's completion cannot start"));
+    assert(step.length < text.length, `${target.file} requests its follow-ups`);
+    assert.match(step, /continue-on-error: true/); assert.match(text, /^\s+actions: write$/m);
+    assert.match(step, new RegExp(`run: node scripts/request-follow-ups\\.mjs .*deploy\\.yml${pooled.includes(target.file) ? ' alert-pool-refresh\\.yml' : ''}\\n`), target.file);
+  }
+  console.log('PASS token-dispatched captures request Deploy and the alert pool themselves, once, and only when their completion cannot.');
+}

@@ -29,7 +29,9 @@ before adopting it. A failure streak is different: from the third consecutive fa
 run of the same workflow the wait doubles (30, then 60 minutes) and stops at two
 hours, and one success restores fifteen minutes. The supplement failed every run on
 26 November 2026 with the same 88 of 170 pages current, because 16 holdings have no
-source page, and each retry repeated a twenty-minute walk.
+source page, and each retry repeated a twenty-minute walk. A run that recovery dispatched with the workflow token fires no
+`workflow_run` when it completes, so both collectors end by requesting the Deploy that
+publishes their prepared files (`scripts/request-follow-ups.mjs`).
 
 AMC source recovery belongs to `techmuns/AmfiBeas` (PR #242). Its watchdog uses
 that repository's own `GITHUB_TOKEN` to recover only its monthly collector,

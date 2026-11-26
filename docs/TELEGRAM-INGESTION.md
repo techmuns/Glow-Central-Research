@@ -84,7 +84,10 @@ marked failed; a successful artifact upload cannot turn source failure into succ
 Collection restoration is stricter than display fallback: an unknown newer source pause
 cannot be discarded. It audits consecutive runs in pages of 100, with eight bounded job
 metadata readers, a 500-run budget and a two-minute request deadline. Authenticated
-first-attempt job steps must prove that every skipped run stopped before collection.
+job steps, read per attempt, must prove that every skipped run — whether it failed, was
+cancelled, or was re-run — stopped before either Telegram-contacting step on every attempt;
+a run that reached collection, or whose evidence is missing or ambiguous, still fails shut.
+This stops a run interrupted before collection from deadlocking the next collection.
 The audit never jumps directly to an old successful baseline. This replaces the ten-run
 window which let repeated failed restores crowd out their own recovery checkpoint.
 

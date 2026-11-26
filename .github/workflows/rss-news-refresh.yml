@@ -60,6 +60,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -95,6 +96,7 @@ jobs:
           exit $code
 
       - name: Commit the capture
+        id: commit
         if: success() && steps.capture.outputs.blocked != 'true' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
@@ -117,3 +119,13 @@ jobs:
             sleep $((attempt * 2))
           done
           exit 1
+
+      # A run that News capture recovery dispatched with the workflow token fires no workflow_run
+      # when it completes, so it requests its own follow-ups (scripts/request-follow-ups.mjs).
+      # Any other run skips this: its completion already starts them.
+      - name: Request the follow-ups this run's completion cannot start
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/request-follow-ups.mjs --if-committed deploy.yml alert-pool-refresh.yml

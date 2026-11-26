@@ -78,6 +78,12 @@ let viewDraft = null;
 // The Holding membership the mounted view was painted under, so a book sync that moves companies in
 // or out of the chosen category — or removes its last company, so it reads as All — repaints it.
 let paintedHoldingSignature = 'all';
+// The Bookmarked companies (and the names they were starred under) the mounted view was painted
+// with. The watchlist also notifies on its own status — a sync confirming the reader's add, an
+// outbox draining — and remounting the tab for that hid a correct table behind the route cover for
+// a frame with nothing changed, under a reader who had just added the company.
+let paintedWatchlistMembers = '';
+const watchlistMembers = () => watchlist.all().map((entry) => `${entry.ticker}\u0001${entry.name || ''}`).sort().join('\u0002');
 const savedTabsUI = () => import('./saved-tabs.js');
 
 function workspaceTabs(ws) {
@@ -279,8 +285,9 @@ export function mount(root) {
     // The editor deliberately batches its repaint until it closes, so several additions can be
     // made without the route remount closing the modal after the first click.
     if (document.querySelector('[data-scope-editor]')) return;
+    if (watchlistMembers() === paintedWatchlistMembers) return;
     setTimeout(() => {
-      if (state.scope === 'watchlist' && !currentTabModule?.meta.scopeIndependent) handleRoute(root, router.parseHash());
+      if (state.scope === 'watchlist' && !currentTabModule?.meta.scopeIndependent && watchlistMembers() !== paintedWatchlistMembers) handleRoute(root, router.parseHash());
     }, 0);
   });
 
@@ -718,6 +725,7 @@ function disposeChrome() {
 function mountTab(root, tabModule, resolved) {
   shellRenderRequest++;
   paintedHoldingSignature = holdingSignature();
+  paintedWatchlistMembers = watchlistMembers();
   const reqId = shellRenderRequest;
   releaseRouteLoading?.(); releaseRouteLoading = null;
   // A drill panel, modal or workspace opened on the previous view must never survive a route
