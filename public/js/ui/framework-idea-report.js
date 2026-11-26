@@ -27,7 +27,7 @@ export function reportBlockHtml(company) {
           <p class="fwd-idea-note">${escapeHtml(NOTE)}</p></div>
         <div class="fwd-report-actions" data-fwd-actions></div>
       </div>
-      <p class="fwd-report-status" data-tone="busy" data-fwd-status role="status" aria-live="polite">Looking for a saved copy…</p>
+      <p class="fwd-report-status" data-report-tone="busy" data-fwd-status role="status" aria-live="polite">Looking for a saved copy…</p>
       <div class="fwd-report-out" data-fwd-report-out></div>
     </div>`;
 }
@@ -82,7 +82,7 @@ export function wireIdeaReport(root, company) {
   let unsubscribe = null;
 
   const state = (s) => { block.dataset.state = s; };
-  const say = (tone, text) => { status.dataset.tone = tone; status.textContent = text; };
+  const say = (tone, text) => { status.dataset.reportTone = tone; status.textContent = text; };
   const show = (text, streaming = false) => {
     if (!streaming && text === shown) return;
     shown = streaming ? null : text;
@@ -106,18 +106,27 @@ export function wireIdeaReport(root, company) {
     button(label, primary ? 'fwd-run' : 'fwd-regen', { 'data-fwd-run': '' }, () => start());
   const busyButton = (label) => button(label, 'fwd-run fwd-run-busy', { disabled: '', 'aria-disabled': 'true' });
   const recheckButton = () => button('Check again', 'fwd-run', { 'data-fwd-recheck': '' }, () => load());
-  // Deliberate by construction: the first press only asks, the second within four seconds runs.
+  // Prominent (the desk asked for it to be easy to find) and deliberate by construction: the first
+  // press only asks "Replace for everyone?", the second within four seconds runs.
   const regenerateButton = () => {
     let armed = null;
-    const b = button('Regenerate', 'fwd-regen fwd-regen-quiet', {
+    const IDLE = 'Regenerate', ASK = 'Replace for everyone?';
+    const b = button('', 'fwd-run fwd-run-regen', {
       'data-fwd-regen': '',
       title: 'Runs a new AI report (a paid model call) and replaces the saved copy for everyone on the desk',
     }, () => {
       if (armed) { clearTimeout(armed); armed = null; start(); return; }
-      b.textContent = 'Replace for everyone?';
+      label.textContent = ASK;
       b.dataset.armed = 'true';
-      armed = setTimeout(() => { armed = null; if (b.isConnected) { b.textContent = 'Regenerate'; delete b.dataset.armed; } }, 4000);
+      armed = setTimeout(() => { armed = null; if (b.isConnected) { label.textContent = IDLE; delete b.dataset.armed; } }, 4000);
     });
+    const icon = document.createElement('span');
+    icon.className = 'fwd-run-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '↻';
+    const label = document.createElement('span');
+    label.textContent = IDLE;
+    b.replaceChildren(icon, label);
     return b;
   };
   const saveButton = () => button('Save for the desk', 'fwd-regen', { 'data-fwd-save': '' }, async (e) => {
