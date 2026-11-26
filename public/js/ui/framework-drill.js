@@ -15,7 +15,16 @@ import { fmtMetric } from '../data/funnel-metrics.js';
 import { isLoaded as brokersLoaded, reports as brokerReportsAll } from '../data/broker-reports.js';
 import { brokerCall, brokerDirection } from '../data/broker-reports-shared.js';
 
-const confWord = (c) => (c ? `<span class="fwd-conf">${escapeHtml(c)} confidence</span>` : '');
+// Confidence reads as a word plus a three-step meter, so low / medium / high can be told apart at a
+// glance down the column. An unrecognised word keeps the word and draws no meter.
+const CONF_LEVEL = { low: 1, medium: 2, high: 3 };
+const confWord = (c) => {
+  if (!c) return '';
+  const level = CONF_LEVEL[String(c).toLowerCase()] || 0;
+  const meter = level ? `<span class="fwd-conf-meter" aria-hidden="true">${[1, 2, 3].map((i) => `<i${i <= level ? ' class="on"' : ''}></i>`).join('')}</span>` : '';
+  const word = String(c).charAt(0).toUpperCase() + String(c).slice(1);
+  return `<span class="fwd-conf"${level ? ` data-level="${level}"` : ''}>${meter}${escapeHtml(word)} confidence</span>`;
+};
 
 // The detailed AI report is cached per device (a read artifact, not shared desk state) so re-opening
 // a company never re-spends an AI call. localStorage, wrapped — a private window just means no cache.
@@ -55,20 +64,34 @@ async function renderReport(out, text, streaming) {
   out.textContent = String(text || '');
 }
 
-// A cited source becomes a link only when it is an http(s) URL; everything is escaped.
+// A cited source becomes a chip — a link only when it is an http(s) URL; everything is escaped. Each
+// chip is its own element, so two sources can never run together into one string. An ISO date reads
+// as "14 Aug 2026", with the date as written kept in the chip's title.
+const citeDate = (d) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ''));
+  if (!m) return String(d || '');
+  const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1];
+  return month ? `${Number(m[3])} ${month} ${m[1]}` : String(d);
+};
+const LINK_ICON = '<svg class="fwd-cite-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const citeList = (cites) => (cites || []).map((c) => {
-  const txt = `${escapeHtml(c.label || c.kind || 'source')}${c.date ? ` · ${escapeHtml(c.date)}` : ''}`;
+  const label = escapeHtml(c.label || c.kind || 'source');
+  const date = c.date ? `<span class="fwd-cite-date">${escapeHtml(citeDate(c.date))}</span>` : '';
+  const title = escapeHtml(`${c.label || c.kind || 'source'}${c.date ? ` · ${c.date}` : ''}`);
   return c.url && /^https?:\/\//i.test(c.url)
-    ? `<a class="fw-cite" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${txt}</a>`
-    : `<span class="fw-cite">${txt}</span>`;
+    ? `<a class="fw-cite" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="${title} — opens in a new tab">${label}${date}${LINK_ICON}</a>`
+    : `<span class="fw-cite" title="${title}">${label}${date}</span>`;
 }).join('');
+const citesBlock = (cites) => (cites || []).length
+  ? `<div class="fwd-cites"><span class="fwd-cites-label">Sources</span>${citeList(cites)}</div>`
+  : '';
 
 const SOURCE_TAG = { typed: 'desk', ai: 'AI read', auto: 'proxy' };
 
 function scoreDot(v) {
   if (v === null || v === undefined) return '<span class="fwd-dot fwd-dot-na" title="Insufficient evidence to score this yet">—</span>';
   const cls = v === 2 ? 'fwd-dot-2' : v === 1 ? 'fwd-dot-1' : 'fwd-dot-0';
-  return `<span class="fwd-dot ${cls}">${v}</span>`;
+  return `<span class="fwd-dot ${cls}" title="Scores ${v} of 2">${v}</span>`;
 }
 
 function criterionRow(crit, row) {
@@ -79,10 +102,13 @@ function criterionRow(crit, row) {
   const cites = src === 'ai' ? (row.aiCitations?.[crit.key] || []) : [];
   const tag = src ? `<span class="fwd-src fwd-src-${src}">${SOURCE_TAG[src] || src}</span>` : '';
   return `<section class="fwd-crit">
-    <div class="fwd-crit-head">${scoreDot(v)}<h4>${escapeHtml(crit.label)}</h4>${tag}${conf ? confWord(conf) : ''}</div>
-    ${crit.question ? `<p class="fwd-q">${escapeHtml(crit.question)}</p>` : ''}
-    ${reason ? `<p class="fwd-reason">${escapeHtml(reason)}</p>` : '<p class="fwd-reason fwd-muted">No reading yet — the evidence has not been read for this criterion.</p>'}
-    ${cites.length ? `<p class="fwd-cites">Sources: ${citeList(cites)}</p>` : ''}
+    <div class="fwd-crit-mark">${scoreDot(v)}</div>
+    <div class="fwd-crit-main">
+      <div class="fwd-crit-head"><h4>${escapeHtml(crit.label)}</h4>${tag}${conf ? confWord(conf) : ''}</div>
+      ${crit.question ? `<p class="fwd-q">${escapeHtml(crit.question)}</p>` : ''}
+      ${reason ? `<p class="fwd-reason">${escapeHtml(reason)}</p>` : '<p class="fwd-reason fwd-muted">No reading yet — the evidence has not been read for this criterion.</p>'}
+      ${citesBlock(cites)}
+    </div>
   </section>`;
 }
 
@@ -124,11 +150,14 @@ function gateBlock(row) {
   const cls = g === 'pass' ? 'fwd-gate-pass' : g === 'fail' ? 'fwd-gate-fail' : 'fwd-gate-na';
   const src = row.gateSource ? `<span class="fwd-src fwd-src-${row.gateSource}">${SOURCE_TAG[row.gateSource] || row.gateSource}</span>` : '';
   const reason = row.gateBasis ? `<p class="fwd-reason">${escapeHtml(row.gateBasis)}</p>` : '';
-  const cites = (row.gateCitations || []).length ? `<p class="fwd-cites">Sources: ${citeList(row.gateCitations)}</p>` : '';
-  return `<section class="fwd-crit fwd-gate-block">
-    <div class="fwd-crit-head"><span class="fwd-gate ${cls}">${word}</span><h4>Governance gate</h4>${src}</div>
-    <p class="fwd-q">A Governance fail disqualifies the company whatever its criterion total.</p>
-    ${reason}${cites}
+  const glyph = g === 'pass' ? '✓' : g === 'fail' ? '✕' : '?';
+  return `<section class="fwd-gate-block ${cls}">
+    <div class="fwd-crit-mark"><span class="fwd-gate-mark" aria-hidden="true">${glyph}</span></div>
+    <div class="fwd-crit-main">
+      <div class="fwd-crit-head"><h4>Governance gate</h4><span class="fwd-gate">${word}</span>${src}</div>
+      <p class="fwd-q">A Governance fail disqualifies the company whatever its criterion total.</p>
+      ${reason}${citesBlock(row.gateCitations)}
+    </div>
   </section>`;
 }
 
@@ -208,7 +237,7 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
           <p class="fwd-idea-note">A detailed read of this company's con-calls, broker notes, exchange filings, news and the numbers — what we like, what we don't, and what to watch.</p></div>
         <button type="button" class="fwd-run" data-fwd-run>Generate report →</button>
       </div>
-      <div class="fwd-report-out" data-fwd-report-out></div>
+      <div class="fwd-report-out" data-fwd-report-out data-answer-format="idea"></div>
     </div>` : '';
   return `<div class="fwd-idea">
     <p class="fwd-idea-thesis">${escapeHtml(ideaThesis(row, (criteria || []).length || 5, company.name || company.ticker))}</p>

@@ -377,7 +377,7 @@ jobs:
         if: ${{ matrix.part == 3 }}
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
-        run: node scripts/verify-dashboard-performance-ui.mjs && node scripts/verify-framework-ui.mjs && node scripts/verify-funnel-ui.mjs && node scripts/verify-ai-insights-decision-ui.mjs
+        run: node scripts/verify-dashboard-performance-ui.mjs && node scripts/verify-framework-ui.mjs && node scripts/verify-funnel-ui.mjs && node scripts/verify-idea-report-ui.mjs && node scripts/verify-ai-insights-decision-ui.mjs
       - name: Verify deferred tab interfaces and delayed navigation without user data
         if: ${{ matrix.part == 1 }}
         env:

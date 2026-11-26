@@ -10,10 +10,109 @@ import { el, empty } from '../core/dom.js';
 // into that tab — deep-linked to the company where the tab can seed its search. An unrecognised
 // name stays as the model wrote it: a link that went nowhere would be worse than none.
 const CITATION = /^\[Dashboard:\s*([^\]\n]+?)\s*\]$/;
+const INLINE = /(\[Dashboard:\s*[^\]\n]+\]|\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\n]+\*)/g;
+const INLINE_WITH_KPI = /(\[KPI:\s*[^\]\n]+\]|\[Dashboard:\s*[^\]\n]+\]|\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\n]+\*)/g;
 
-function appendInline(parent, text, cite = null) {
+// THE 5-MINUTE IDEA FORMAT. The Framework drill's AI report (ui/framework-drill.js) asks the model for
+// one fixed shape: a `VERDICT: <Buy|Watch|Avoid> — <reason>` line, "What we like" / "What we don't
+// like" bullets that open with a **bold label** and end in a `[KPI: …]` tag, a Key financials table and
+// What to watch. With `format: 'idea'` — or data-answer-format="idea" on the container — the same words
+// render as a one-pager: the verdict as a toned badge, each [KPI: …] as a chip, each "**label** — text"
+// bullet as a title over its body, and each heading's content wrapped in a <section data-section> so
+// the drill's stylesheet can lay the sections out side by side. Presentation only: every word the model
+// wrote stays on the page, nothing is inferred, and every node is still built with the DOM. Off by
+// default, so Ask Research's answers render exactly as before.
+const VERDICT_LINE = /^\**\s*VERDICT\s*\**\s*:\s*\**\s*([\s\S]*)$/i;
+
+function verdictParts(rest) {
+  const text = String(rest || '').trim();
+  const sep = text.search(/\s*(?:\u2014|\u2013|\s-\s|:)/);
+  let call;
+  let reason;
+  if (sep > 0 && sep <= 40) {
+    call = text.slice(0, sep);
+    reason = text.slice(sep).replace(/^\s*(?:\u2014|\u2013|-|:)\s*/, '');
+  } else {
+    const word = text.match(/^(\S+)\s*([\s\S]*)$/);
+    call = word?.[1] || '';
+    reason = word?.[2] || '';
+  }
+  call = call.replace(/\*+/g, '').trim();
+  reason = reason.replace(/^\*\*\s*/, '');
+  const tone = /^(?:strong\s+)?(?:buy|accumulate|add|outperform|overweight)\b/i.test(call) ? 'buy'
+    : /^(?:avoid|sell|reduce|exit|underperform|underweight)\b/i.test(call) ? 'avoid'
+      : /^(?:watch|hold|neutral|wait)\b/i.test(call) ? 'watch' : 'neutral';
+  return { call, reason, tone };
+}
+
+function verdictNode(rest, cite) {
+  const { call, reason, tone } = verdictParts(rest);
+  const reasonNode = el('p', { class: 'research-verdict-reason' });
+  appendInline(reasonNode, reason, cite, true);
+  return el('div', { class: 'research-verdict', 'data-verdict': tone, role: 'note', 'aria-label': `Verdict: ${call}` }, [
+    el('div', { class: 'research-verdict-call' }, [
+      el('span', { class: 'research-verdict-kicker' }, 'Verdict'),
+      el('span', { class: 'research-verdict-badge' }, call),
+    ]),
+    reasonNode,
+  ]);
+}
+
+// Which of the report's sections a heading opens. "don't like" is tested before "like".
+function ideaSectionOf(label) {
+  const text = String(label || '').replace(/\*/g, '').toLowerCase();
+  if (/(?:don.?t|do not|dis)\s*like|concern|risk|negative|bear/.test(text)) return 'dislike';
+  if (/like|positive|strength|bull/.test(text)) return 'like';
+  if (/financial|numbers|figures|metrics/.test(text)) return 'financials';
+  if (/watch|monitor|catalyst/.test(text)) return 'watch';
+  return 'other';
+}
+
+// "**Label** — body" → { title, body }. A bold run that is not followed by a separator ("**42%** growth
+// in…") is part of the sentence and stays inline. While streaming, a label still being written is
+// already the title, so it never flashes as raw asterisks.
+function splitPoint(text, streaming) {
+  if (!text.startsWith('**')) return null;
+  const close = text.indexOf('**', 2);
+  if (close < 0) return streaming ? { title: text.slice(2).replace(/\*+$/, ''), body: '' } : null;
+  const title = text.slice(2, close).trim();
+  let rest = text.slice(close + 2);
+  const sep = rest.match(/^\s*(?:\u2014|\u2013|:|-(?=\s)|$)\s*/);
+  if (!sep && !/:$/.test(title)) return null;
+  if (sep) rest = rest.slice(sep[0].length);
+  return { title: title.replace(/:$/, '').trim(), body: rest.trim() };
+}
+
+// While the idea report streams, hold back the half-written pieces that would otherwise flash in one
+// form and then jump into another: a [KPI: tag before its "]", a VERDICT: label before its colon, a
+// heading before its line ends ("## What we l" cannot yet say which column its section belongs in, and
+// a "**What we l" paragraph has not yet closed the bold that makes it a heading),
+// and a table row in progress (a table appears once its header, divider and first row are complete,
+// then grows a whole row at a time — never a paragraph of pipes that turns into a table).
+function holdIdeaTail(prose) {
+  const lines = prose.replace(/\[(?:K(?:P(?:I(?::[^\]\n]*)?)?)?)?$/, '').split('\n');
+  if (/^\s*#|^\s*\*\*[^*\n]*\*?$/.test(lines[lines.length - 1])) lines[lines.length - 1] = '';
+  const first = lines.findIndex((line) => line.trim());
+  if (first >= 0 && first === lines.length - 1) {
+    const start = lines[first].trim().replace(/^\*+/, '').toUpperCase();
+    if (start && 'VERDICT:'.startsWith(start)) lines[first] = '';
+  }
+  // The table still being written is the run of pipe lines at the end. Its last row is complete only
+  // once the text has moved past that row's line break.
+  const last = lines.length && lines[lines.length - 1] === '' ? lines.length - 1 : lines.length;
+  let end = last;
+  while (end > 0 && lines[end - 1].trim().startsWith('|')) end -= 1;
+  const block = last - end;
+  if (block) {
+    const complete = last < lines.length ? block : block - 1;
+    lines.length = complete >= 3 ? end + complete : end;
+  }
+  return lines.join('\n');
+}
+
+function appendInline(parent, text, cite = null, kpi = false) {
   const source = String(text || '');
-  const pattern = /(\[Dashboard:\s*[^\]\n]+\]|\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\n]+\*)/g;
+  const pattern = kpi ? INLINE_WITH_KPI : INLINE;
   let cursor = 0;
   for (const match of source.matchAll(pattern)) {
     const token = match[0];
@@ -29,7 +128,12 @@ function appendInline(parent, text, cite = null) {
         parent.appendChild(citationParent);
       } else parent.appendChild(document.createTextNode(between));
     }
-    if (citation) {
+    if (kpi && token.startsWith('[KPI:')) {
+      const name = token.slice(5, -1).trim();
+      parent.appendChild(el('span', { class: 'research-kpi', title: `The metric this point rests on: ${name}` }, [
+        el('span', { class: 'research-kpi-label' }, 'KPI'), ` ${name}`,
+      ]));
+    } else if (citation) {
       if (target?.href) {
         citationParent.appendChild(el('a', {
           class: `research-cite${target.number ? ' research-cite-number' : ''}`,
@@ -43,7 +147,7 @@ function appendInline(parent, text, cite = null) {
       }
     } else if (token.startsWith('**')) {
       const strong = el('strong', { class: 'font-bold text-slate-900' });
-      appendInline(strong, token.slice(2, -2), cite);
+      appendInline(strong, token.slice(2, -2), cite, kpi);
       parent.appendChild(strong);
     } else if (token.startsWith('`')) {
       parent.appendChild(el('code', { class: 'rounded bg-slate-100 px-1 py-0.5 text-[0.92em] text-slate-700' }, token.slice(1, -1)));
@@ -103,7 +207,8 @@ function renderTable(lines, start, cite) {
   };
 }
 
-export function renderResearchAnswer(container, text, { cite = null, compactCitations = false, streaming = false } = {}) {
+export function renderResearchAnswer(container, text, { cite = null, compactCitations = false, streaming = false, format = null } = {}) {
+  const idea = (format || container?.dataset?.answerFormat) === 'idea';
   const output = document.createDocumentFragment();
   const references = new Map();
   const resolve = compactCitations ? (name) => {
@@ -113,25 +218,41 @@ export function renderResearchAnswer(container, text, { cite = null, compactCita
     return references.get(target.href);
   } : cite;
   const prose = String(text || '').replaceAll('\r\n', '\n');
-  const lines = (streaming ? prose.replace(/\[Dashboard:[^\]\n]*$/, '') : prose).split('\n');
+  const settled = streaming ? prose.replace(/\[Dashboard:[^\]\n]*$/, '') : prose;
+  const lines = (idea && streaming ? holdIdeaTail(settled) : settled).split('\n');
   let cursor = 0;
   let paragraph = [];
+  // In the idea format each heading opens a <section>, and what follows it lands inside until the
+  // next heading. Everywhere else `sink()` is the answer itself, exactly as before.
+  let section = null;
+  const sink = () => section || output;
+  const openSection = (heading, label) => {
+    if (!idea) { output.appendChild(heading); return; }
+    section = el('section', { class: 'research-idea-section', 'data-section': ideaSectionOf(label) }, heading);
+    output.appendChild(section);
+  };
 
   const flushParagraph = () => {
     if (!paragraph.length) return;
     let copy = paragraph.join(' ');
+    const verdict = idea ? copy.match(VERDICT_LINE) : null;
+    if (verdict) {
+      sink().appendChild(verdictNode(verdict[1], resolve));
+      paragraph = [];
+      return;
+    }
     // Promote only an explicit bold label at the beginning of a paragraph.
     // Preserve its words and all following prose; never infer new conclusions.
     const label = copy.match(/^\*\*([^*\n]{1,160})\*\*(\s*:)?\s*/);
     if (label && (/:\s*$/.test(label[1]) || label[2] || copy.length === label[0].length)) {
       const heading = el('h3', { class: 'research-answer-heading' });
       appendInline(heading, label[1].trim() + (label[2]?.trim() || ''), resolve);
-      output.appendChild(heading);
+      openSection(heading, label[1]);
       copy = copy.slice(label[0].length);
     }
     const p = el('p', { class: 'research-answer-paragraph' });
-    appendInline(p, copy, resolve);
-    if (copy) output.appendChild(p);
+    appendInline(p, copy, resolve, idea);
+    if (copy) sink().appendChild(p);
     paragraph = [];
   };
 
@@ -150,7 +271,7 @@ export function renderResearchAnswer(container, text, { cite = null, compactCita
     const table = tableCandidate ? renderTable(lines, cursor, resolve) : null;
     if (table) {
       flushParagraph();
-      output.appendChild(table.node);
+      sink().appendChild(table.node);
       cursor = table.next;
       continue;
     }
@@ -160,7 +281,7 @@ export function renderResearchAnswer(container, text, { cite = null, compactCita
       flushParagraph();
       const h = el('h3', { class: 'research-answer-heading' });
       appendInline(h, heading[2], resolve);
-      output.appendChild(h);
+      openSection(h, heading[2]);
       cursor += 1;
       continue;
     }
@@ -168,8 +289,8 @@ export function renderResearchAnswer(container, text, { cite = null, compactCita
     if (trimmed.startsWith('>')) {
       flushParagraph();
       const quote = el('blockquote', { class: 'research-answer-callout' });
-      appendInline(quote, trimmed.replace(/^>\s?/, ''), resolve);
-      output.appendChild(quote);
+      appendInline(quote, trimmed.replace(/^>\s?/, ''), resolve, idea);
+      sink().appendChild(quote);
       cursor += 1;
       continue;
     }
@@ -186,12 +307,24 @@ export function renderResearchAnswer(container, text, { cite = null, compactCita
         const match = ordered ? candidate.match(/^(\d+)[.)]\s+(.+)$/) : candidate.match(/^[-•*]\s+(.+)$/);
         if (!match) break;
         const li = el('li');
-        appendInline(li, ordered ? match[2] : match[1], resolve);
+        const item = ordered ? match[2] : match[1];
+        const point = idea ? splitPoint(item, streaming) : null;
+        if (point) {
+          li.className = 'research-point';
+          const title = el('span', { class: 'research-point-title' });
+          appendInline(title, point.title, resolve, true);
+          li.appendChild(title);
+          if (point.body) {
+            const body = el('span', { class: 'research-point-body' });
+            appendInline(body, point.body, resolve, true);
+            li.appendChild(body);
+          }
+        } else appendInline(li, item, resolve, idea);
         if (ordered) li.value = Number(match[1]);
         list.appendChild(li);
         cursor += 1;
       }
-      output.appendChild(list);
+      sink().appendChild(list);
       continue;
     }
 
