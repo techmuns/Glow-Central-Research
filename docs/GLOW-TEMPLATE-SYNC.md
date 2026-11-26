@@ -16,7 +16,9 @@ column layouts, readers, collection/recovery code and source-status behavior.
 sheet storage, editable values, default holdings and calculations are preserved.
 
 The header's Portfolio / Watchlist / Universe selector remains visible on both sheets.
-It selects the research-feed scope; each sheet retains its own membership. Bookmarks
+It selects the research-feed scope; each sheet retains its own membership. The same holds
+on Framework and the views it opens (`keepScopeControls` in `tabs/catalog.js`, 26 November 2026):
+they keep their own lists, but hiding Scope and Holding there made the whole header jump. Bookmarks
 keeps the template's scope-independent behavior. A warm-session browser regression
 reproduces the former hidden selector, installs the next worker and verifies its return,
 both sheet memberships, all three research scopes and light/dark responsive layout.

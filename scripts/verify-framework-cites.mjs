@@ -10,16 +10,20 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const { citeLabel, citeListHtml, citesLine, concallDocUrl } = await import(resolve('public/js/ui/framework-cites.js'));
+const { citeLabel, citeListHtml, citesLine, concallDocUrl, resolveConcallDoc } = await import(resolve('public/js/ui/framework-cites.js'));
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log(`  ok  ${name}`); };
 
 const FEED = [
-  { ticker: 'TRAVELFOOD', date: '2026-08-14', when: '2026-08-14T14:00:00+05:30', transcriptUrl: 'https://example.test/document/call-aug.pdf', pptUrl: 'https://example.test/document/deck-aug.pdf' },
-  { ticker: 'TRAVELFOOD', date: '2026-05-20', when: '2026-05-20T14:00:00+05:30', transcriptUrl: 'https://example.test/document/call-may.pdf' },
-  { ticker: 'DECKONLY', date: '2026-08-01', transcriptUrl: null, pptUrl: 'https://example.test/document/deck-only.pdf' },
+  { ticker: 'TRAVELFOOD', date: '2026-08-14', when: '2026-08-14T14:00:00+05:30', ssUrl: 'call-aug.pdf', transcriptUrl: 'https://example.test/document/call-aug.pdf', pptUrl: 'https://example.test/document/deck-aug.pdf' },
+  { ticker: 'TRAVELFOOD', date: '2026-08-14', when: '2026-08-14T14:00:00+05:30', ssUrl: 'call-aug.pdf', transcriptUrl: 'https://example.test/document/call-aug.pdf' }, // the same document twice is one document
+  { ticker: 'TRAVELFOOD', date: '2026-05-20', when: '2026-05-20T14:00:00+05:30', ssUrl: 'call-may.pdf', transcriptUrl: 'https://example.test/document/call-may.pdf' },
+  { ticker: 'DECKONLY', date: '2026-08-01', ssUrl: null, pptSsUrl: 'deck-only.pdf', transcriptUrl: null, pptUrl: 'https://example.test/document/deck-only.pdf' },
   { ticker: 'NODOC', date: '2026-08-02', transcriptUrl: null, pptUrl: null },
+  // two analyses of one call under two document keys (the shape SUPRIYA's 14 Aug 2026 call has)
+  { ticker: 'TWICE', date: '2026-08-14', ssUrl: 'twice-a.pdf', transcriptUrl: 'https://example.test/document/twice-a.pdf' },
+  { ticker: 'TWICE', date: '2026-08-14', ssUrl: 'twice-b.pdf', transcriptUrl: 'https://example.test/document/twice-b.pdf' },
 ];
 
 ok('citeLabel drops a call date the label repeats, in every spelling the answers use', () => {
@@ -48,6 +52,19 @@ ok('concallDocUrl opens the same call only — company AND date — preferring t
   assert.equal(concallDocUrl('NODOC', '2026-08-02', FEED), null, 'no document, no link');
   assert.equal(concallDocUrl('', '2026-08-14', FEED), null);
   assert.equal(concallDocUrl('TRAVELFOOD', null, FEED), null);
+});
+
+ok('a date naming two documents links neither, unless the citation names its document exactly', () => {
+  assert.deepEqual(resolveConcallDoc('TWICE', '2026-08-14', { rows: FEED }), { url: null, status: 'ambiguous' }, 'no guess between two documents');
+  assert.equal(concallDocUrl('TWICE', '2026-08-14', FEED, 'twice-b.pdf'), 'https://example.test/document/twice-b.pdf', 'the named document, not the first');
+  assert.equal(concallDocUrl('TWICE', '2026-08-14', FEED, 'twice-a'), 'https://example.test/document/twice-a.pdf', 'the key matches with or without .pdf');
+  assert.deepEqual(resolveConcallDoc('TWICE', '2026-08-14', { rows: FEED, doc: 'twice-c.pdf' }), { url: null, status: 'missing' }, 'a named document the feed lacks is never swapped for another');
+  assert.equal(concallDocUrl('TRAVELFOOD', '2026-08-14', FEED, 'call-may.pdf'), null, 'a key from another call date never matches');
+  assert.equal(concallDocUrl('TRAVELFOOD', '2026-08-14', FEED), 'https://example.test/document/call-aug.pdf', 'one document repeated is still one document');
+  const withKeyless = [...FEED, { ticker: 'TRAVELFOOD', date: '2026-08-14', ssUrl: null, pptSsUrl: null, transcriptUrl: null }];
+  assert.deepEqual(resolveConcallDoc('TRAVELFOOD', '2026-08-14', { rows: withKeyless }), { url: null, status: 'ambiguous' }, 'a keyless same-date row could be the cited one: no guess');
+  assert.equal(concallDocUrl('TRAVELFOOD', '2026-08-14', withKeyless, 'call-aug.pdf'), 'https://example.test/document/call-aug.pdf', 'an exact key still opens its document');
+  assert.equal(concallDocUrl('DECKONLY', '2026-08-01', FEED, 'deck-only.pdf'), 'https://example.test/document/deck-only.pdf', 'a deck-only call matches on its presentation key');
 });
 
 ok('citeListHtml draws each source as its own item with a separator — never run together', () => {
@@ -87,8 +104,10 @@ ok('duplicates are dropped and every string is escaped', () => {
 ok('a con-call citation drawn before the feed is held is marked for an in-place upgrade', () => {
   // In node the module's feed is never loaded, so the citation cannot resolve yet.
   const html = citeListHtml([{ kind: 'concall', label: 'Earnings-call highlights', url: null, date: '2026-08-14' }], { ticker: 'TRAVELFOOD' });
-  assert.ok(html.includes('data-fw-cite-call="TRAVELFOOD|2026-08-14"'), 'marked with the exact company and call');
+  assert.ok(html.includes('data-fw-cite-call="TRAVELFOOD|2026-08-14|"'), 'marked with the exact company and call');
   assert.ok(html.includes('fw-cite-plain'), 'plain until it resolves');
+  const keyed = citeListHtml([{ kind: 'concall', label: 'Earnings-call highlights', url: null, date: '2026-08-14', doc: 'as-1.pdf' }], { ticker: 'TRAVELFOOD' });
+  assert.ok(keyed.includes('data-fw-cite-call="TRAVELFOOD|2026-08-14|as-1"'), 'and with the document it names');
 });
 
 ok('the shipped AI answers: con-call citations resolve against the shipped feed (reported, not a floor)', () => {
@@ -96,21 +115,23 @@ ok('the shipped AI answers: con-call citations resolve against the shipped feed 
   const feed = JSON.parse(readFileSync(resolve('public/data/concall-scans.json'), 'utf8')).rows || [];
   // The feed decorates `ssUrl` into `transcriptUrl` in the browser; mirror that for the committed rows.
   const rows = feed.map((r) => ({ ...r, transcriptUrl: r.ssUrl ? `https://www.stockscans.in/document/${encodeURIComponent(r.ssUrl.endsWith('.pdf') ? r.ssUrl : `${r.ssUrl}.pdf`)}` : null }));
-  let total = 0, resolved = 0;
+  let total = 0, resolved = 0, ambiguous = 0;
   const missing = [];
   for (const rec of Object.values(answers.companies || {})) {
     const all = [...Object.values(rec.answers || {}), rec.gate].filter(Boolean).flatMap((a) => a.citations || []);
     for (const c of all) {
       if (c.kind !== 'concall' || c.url) continue;
       total++;
-      if (concallDocUrl(rec.ticker, c.date, rows)) resolved++;
+      const { url, status } = resolveConcallDoc(rec.ticker, c.date, { rows, doc: c.doc || null });
+      if (url) resolved++;
+      else if (status === 'ambiguous') ambiguous++;
       else missing.push(`${rec.ticker} ${c.date}`);
     }
   }
   // Reported, never asserted as a floor: the feed is a rolling capture, so a call can leave it with
   // nothing wrong (the rule the announcement-types floor broke). An unmatched citation is plain text —
   // asserted above — never a dead link.
-  console.log(`      ${resolved} of ${total} con-call citations open their call document${missing.length ? `; unmatched: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}` : ''}`);
+  console.log(`      ${resolved} of ${total} con-call citations open their call document; ${ambiguous} name a date with two documents and link neither${missing.length ? `; unmatched: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}` : ''}`);
 });
 
 console.log(`verify-framework-cites: ${n} checks passed`);

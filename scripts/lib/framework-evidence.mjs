@@ -75,6 +75,13 @@ export function concallEvidence(rows, ticker, { limit = 4 } = {}) {
         label: `Earnings-call highlights${d ? ` — ${d}` : ''}`,
         url: null, // no provider link: the brand stays off customer surfaces (the dashboard's standing rule)
         date: d,
+        // The call document's KEY (the feed's own row identity — two analyses of one call are two keys).
+        // Never shown to the model (renderEvidence prints label/date/url/text only) and never a link; the
+        // runner stamps it onto the model's citation (`attachCallDocuments`) so the dashboard opens the
+        // exact document the evidence came from rather than whichever shares the date.
+        // Same identity the dashboard matches on (ui/framework-cites.js `rowDocKey`): the call document,
+        // else the presentation for a deck-only row — so no evidence row is ever keyless by accident.
+        doc: r.ssUrl ? String(r.ssUrl) : r.pptSsUrl ? String(r.pptSsUrl) : null,
         text: `Points discussed on the earnings call: ${points.join('; ')}.`,
       };
     })
@@ -104,6 +111,32 @@ export function brokerEvidence(rows, ticker, { limit = 6 } = {}) {
         text: `${r.broker || 'Broker'} research${stance}${upside}: ${String(r.points)}`,
       };
     });
+}
+
+/** Stamp each con-call citation in a validated answer with the document key of the evidence it was
+ *  read from. The model cites a call by its label and date only, so the key is attached here, and only
+ *  where it is certain: every con-call evidence item on that date carries a key, and they name exactly
+ *  one document. Where two documents share the date — or any same-date item has no key, which could be
+ *  a second document — the citation stays without a key, and the dashboard then links only what the
+ *  date alone settles rather than guess. Mutates and returns `validated` ({ answers, gate }). Pure otherwise. */
+export function attachCallDocuments(validated, evidence) {
+  const byDate = new Map(); // date -> { docs: Set of document keys, keyless: some evidence row had no key }
+  for (const e of Array.isArray(evidence) ? evidence : []) {
+    if (e?.kind !== 'concall' || !e.date) continue;
+    if (!byDate.has(e.date)) byDate.set(e.date, { docs: new Set(), keyless: false });
+    const day = byDate.get(e.date);
+    if (e.doc) day.docs.add(String(e.doc)); else day.keyless = true; // an unknown document is a second candidate
+  }
+  const stamp = (cites) => {
+    for (const c of Array.isArray(cites) ? cites : []) {
+      if (c?.kind !== 'concall' || c.doc) continue;
+      const day = byDate.get(c.date);
+      if (day && !day.keyless && day.docs.size === 1) c.doc = [...day.docs][0];
+    }
+  };
+  for (const a of Object.values(validated?.answers || {})) stamp(a?.citations);
+  stamp(validated?.gate?.citations);
+  return validated;
 }
 
 /** Assemble the full evidence array for one company from whatever sources the runner passes: financials,
