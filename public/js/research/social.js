@@ -8,6 +8,13 @@ export const SOCIAL_READ_TIMEOUT_MS = 1500;
 const common = new Set('india indian global international industries industry company corporation holdings finance financial capital energy steel power technologies services idea sail gail page rain star pearl zen cera fine just next one man can vip max rise jet clean prime focus united sun gem food life nest key fit safe sharp polo home force time best more team gold silver pilot quick ready total happy'.split(' '));
 const nameKey = value => normalizeNewsText(value).replace(/(?:\s+(?:limited|ltd|private|pvt|plc))+$/, '');
 const phrase = (text, key) => ` ${text} `.includes(` ${key} `);
+
+// Normalized text is single-spaced with no outer space, and so is every key, so a key can only be a
+// phrase of a post when its first word is one of the post's words: the matcher below indexes names
+// by first word and skips, exactly, every name a post's words could not start. Checking all ~350
+// names of a 174-company question against 32,000 archived posts, each check allocating a padded
+// copy of the post, was a five-second task that froze the page while a report was being prepared.
+const firstWord = key => key.slice(0, (key.indexOf(' ') + 1 || key.length + 1) - 1);
 // Display names from the company universe abbreviate these suffixes. Expand only a known
 // complete word, retaining the distinctive rest of the issuer name. This is not prefix matching:
 // "Hexaware Tech." can match "Hexaware Technologies", never "Hexaware Techno Holdings".
@@ -54,18 +61,41 @@ export function telegramCompanyRows(posts, identities, identityUniverse = identi
   const competitors = universe.filter(entry => !requested.has(entry.identityKey) &&
     entry.names.some(name => requestedKeys.some(key => name.length > key.length && phrase(name, key))));
   const matchingEntries = [...entries, ...competitors];
+  // Every key padded once, and each entry indexed by the first word of each of its names, so a
+  // post is tested only against the entries one of its own words could start (see firstWord).
+  const padded = new Map(matchingEntries.map(entry => [entry, { names: entry.names.map(key => ` ${key} `),
+    symbol: entry.symbol ? ` ${entry.symbol} ` : '', nse: entry.symbol ? ` nse ${entry.symbol} ` : '', bse: entry.symbol ? ` bse ${entry.symbol} ` : '' }]));
+  const byFirstWord = new Map();
+  matchingEntries.forEach((entry, index) => {
+    for (const key of entry.names) {
+      const word = firstWord(key);
+      if (!byFirstWord.has(word)) byFirstWord.set(word, new Set());
+      byFirstWord.get(word).add(index);
+    }
+  });
+  // The capitalised symbols a requested entry could be named by on its own (the `symbol` test below).
+  const capitalTickers = new Set(entries.filter(entry => entry.symbol && entry.symbol.length >= 4 && !common.has(entry.symbol)).map(entry => entry.ticker));
   const rows = [];
   for (const post of posts) {
     const original = [post.text, ...(post.attachments || []).map(a => a.name)].filter(Boolean).join('\n');
     if (!original) continue;
     const text = normalizeNewsText(original);
     const capitals = new Set(original.match(/\b[A-Z][A-Z0-9&.-]+\b/g) || []);
-    const matches = matchingEntries.flatMap(entry => entry.names.filter(key => phrase(text, key)).map(key => ({ entry, key })));
+    const paddedText = ` ${text} `, words = text.split(' ');
+    const candidates = new Set();
+    for (const word of words) for (const index of byFirstWord.get(word) || []) candidates.add(index);
+    // Same entries, same names, same order as testing every name of every entry.
+    const matches = candidates.size ? matchingEntries.flatMap((entry, index) => !candidates.has(index) ? []
+      : entry.names.filter((key, i) => paddedText.includes(padded.get(entry).names[i])).map(key => ({ entry, key }))) : [];
+    const nse = words.includes('nse'), bse = words.includes('bse');
+    // No name, no exchange-qualified symbol and no capitalised symbol: no entry can be named here.
+    if (!matches.length && !nse && !bse && ![...capitals].some(word => capitalTickers.has(word))) continue;
     for (const entry of entries) {
-      const name = matches.find(match => match.entry === entry && !matches.some(other => other.entry !== entry &&
-        other.key.length > match.key.length && phrase(other.key, match.key) && !phrase(text.replaceAll(other.key, ''), match.key)));
-      const qualified = entry.symbol && (phrase(text, `nse ${entry.symbol}`) || phrase(text, `bse ${entry.symbol}`));
-      const symbol = entry.symbol && entry.symbol.length >= 4 && !common.has(entry.symbol) && capitals.has(entry.ticker) && phrase(text, entry.symbol);
+      const keys = padded.get(entry);
+      const name = matches.length ? matches.find(match => match.entry === entry && !matches.some(other => other.entry !== entry &&
+        other.key.length > match.key.length && phrase(other.key, match.key) && !phrase(text.replaceAll(other.key, ''), match.key))) : undefined;
+      const qualified = entry.symbol && (nse && paddedText.includes(keys.nse) || bse && paddedText.includes(keys.bse));
+      const symbol = entry.symbol && entry.symbol.length >= 4 && !common.has(entry.symbol) && capitals.has(entry.ticker) && paddedText.includes(keys.symbol);
       // A short parent name inside a longer company name is not an independent symbol mention.
       const independentSymbol = symbol && !matches.some(match => match.entry !== entry && phrase(match.key, entry.symbol) && !phrase(text.replaceAll(match.key, ''), entry.symbol));
       if (!name && !qualified && !independentSymbol) continue;

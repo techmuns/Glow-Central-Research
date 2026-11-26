@@ -17,7 +17,16 @@ import { brokerCall, brokerDirection } from '../data/broker-reports-shared.js';
 import { citesLine, upgradeCites, resolveConcallDoc } from './framework-cites.js';
 import { renderIdeaReport, quickSheetHtml, prettyDate } from './framework-idea-view.js';
 
-const confWord = (c) => (c ? `<span class="fwd-conf">${escapeHtml(c)} confidence</span>` : '');
+// Confidence reads as a word plus a three-step meter, so low / medium / high can be told apart at a
+// glance down the column. An unrecognised word keeps the word and draws no meter.
+const CONF_LEVEL = { low: 1, medium: 2, high: 3 };
+const confWord = (c) => {
+  if (!c) return '';
+  const level = CONF_LEVEL[String(c).toLowerCase()] || 0;
+  const meter = level ? `<span class="fwd-conf-meter" aria-hidden="true">${[1, 2, 3].map((i) => `<i${i <= level ? ' class="on"' : ''}></i>`).join('')}</span>` : '';
+  const word = String(c).charAt(0).toUpperCase() + String(c).slice(1);
+  return `<span class="fwd-conf"${level ? ` data-level="${level}"` : ''}>${meter}${escapeHtml(word)} confidence</span>`;
+};
 
 // The detailed AI report is cached per device (a read artifact, not shared desk state) so re-opening
 // a company never re-spends an AI call. localStorage, wrapped — a private window just means no cache.
@@ -81,7 +90,7 @@ const SOURCE_TAG = { typed: 'desk', ai: 'AI read', auto: 'proxy' };
 function scoreDot(v) {
   if (v === null || v === undefined) return '<span class="fwd-dot fwd-dot-na" title="Insufficient evidence to score this yet">—</span>';
   const cls = v === 2 ? 'fwd-dot-2' : v === 1 ? 'fwd-dot-1' : 'fwd-dot-0';
-  return `<span class="fwd-dot ${cls}">${v}</span>`;
+  return `<span class="fwd-dot ${cls}" title="Scores ${v} of 2">${v}</span>`;
 }
 
 function criterionRow(crit, row, ticker) {
@@ -92,10 +101,13 @@ function criterionRow(crit, row, ticker) {
   const cites = src === 'ai' ? (row.aiCitations?.[crit.key] || []) : [];
   const tag = src ? `<span class="fwd-src fwd-src-${src}">${SOURCE_TAG[src] || src}</span>` : '';
   return `<section class="fwd-crit">
-    <div class="fwd-crit-head">${scoreDot(v)}<h4>${escapeHtml(crit.label)}</h4>${tag}${conf ? confWord(conf) : ''}</div>
-    ${crit.question ? `<p class="fwd-q">${escapeHtml(crit.question)}</p>` : ''}
-    ${reason ? `<p class="fwd-reason">${escapeHtml(reason)}</p>` : '<p class="fwd-reason fwd-muted">No reading yet — the evidence has not been read for this criterion.</p>'}
-    ${citesLine(cites, { ticker })}
+    <div class="fwd-crit-mark">${scoreDot(v)}</div>
+    <div class="fwd-crit-main">
+      <div class="fwd-crit-head"><h4>${escapeHtml(crit.label)}</h4>${tag}${conf ? confWord(conf) : ''}</div>
+      ${crit.question ? `<p class="fwd-q">${escapeHtml(crit.question)}</p>` : ''}
+      ${reason ? `<p class="fwd-reason">${escapeHtml(reason)}</p>` : '<p class="fwd-reason fwd-muted">No reading yet — the evidence has not been read for this criterion.</p>'}
+      ${citesLine(cites, { ticker })}
+    </div>
   </section>`;
 }
 
@@ -137,11 +149,14 @@ function gateBlock(row, ticker) {
   const cls = g === 'pass' ? 'fwd-gate-pass' : g === 'fail' ? 'fwd-gate-fail' : 'fwd-gate-na';
   const src = row.gateSource ? `<span class="fwd-src fwd-src-${row.gateSource}">${SOURCE_TAG[row.gateSource] || row.gateSource}</span>` : '';
   const reason = row.gateBasis ? `<p class="fwd-reason">${escapeHtml(row.gateBasis)}</p>` : '';
-  const cites = citesLine(row.gateCitations, { ticker });
-  return `<section class="fwd-crit fwd-gate-block">
-    <div class="fwd-crit-head"><span class="fwd-gate ${cls}">${word}</span><h4>Governance gate</h4>${src}</div>
-    <p class="fwd-q">A Governance fail disqualifies the company whatever its criterion total.</p>
-    ${reason}${cites}
+  const glyph = g === 'pass' ? '✓' : g === 'fail' ? '✕' : '?';
+  return `<section class="fwd-gate-block ${cls}">
+    <div class="fwd-crit-mark"><span class="fwd-gate-mark" aria-hidden="true">${glyph}</span></div>
+    <div class="fwd-crit-main">
+      <div class="fwd-crit-head"><h4>Governance gate</h4><span class="fwd-gate">${word}</span>${src}</div>
+      <p class="fwd-q">A Governance fail disqualifies the company whatever its criterion total.</p>
+      ${reason}${citesLine(row.gateCitations, { ticker })}
+    </div>
   </section>`;
 }
 
@@ -253,6 +268,15 @@ function wireIdeaReport(root, company) {
 
   const setRegen = (at) => { runBtn.className = 'fwd-regen'; runBtn.disabled = false; runBtn.textContent = `Regenerate${at ? ` · last run ${shortDate(at)}` : ''}`; };
   const showReport = (text, stream = false) => { renderReport(out, text, stream); if (quick) quick.hidden = true; };
+  // Streamed text paints at most once a frame. Every chunk re-reads the whole report so far, and
+  // one network read can carry many chunks: painting each would queue layout behind layout while
+  // the reader is scrolling. The final paint cancels a pending frame so it can never be overtaken.
+  let streamFrame = 0, streamText = '';
+  const paintStream = (text) => {
+    streamText = text;
+    if (!streamFrame) streamFrame = requestAnimationFrame(() => { streamFrame = 0; if (alive()) showReport(streamText, true); });
+  };
+  const endStream = () => { if (streamFrame) cancelAnimationFrame(streamFrame); streamFrame = 0; };
   const fallBack = (msg) => { if (quick) quick.hidden = false; out.innerHTML = `<p class="fwd-idea-note">${escapeHtml(msg)}</p>`; runBtn.className = 'fwd-run'; runBtn.disabled = false; runBtn.textContent = 'Try again →'; };
 
   const run = async () => {
@@ -260,7 +284,7 @@ function wireIdeaReport(root, company) {
     out.innerHTML = '<p class="fwd-idea-note fwd-report-wait">Reading this company’s con-calls, broker notes, exchange filings, news and the numbers — about half a minute…</p>';
     try {
       const live = await import('../data/ai-insights-live.js');
-      const res = await live.writeIdea({ ticker: company.ticker, name: company.name, isCurrent: alive, onText: (t) => { if (alive()) showReport(t, true); } });
+      const res = await live.writeIdea({ ticker: company.ticker, name: company.name, isCurrent: alive, onText: (t) => { if (alive()) paintStream(t); } }).finally(endStream);
       if (!alive()) return;
       if (res.status === 'ok' && res.text) { writeReportCache(company.ticker, res.text); writeSharedReport(company.ticker, res.text, res.model); showReport(res.text); setRegen(Date.now()); }
       else if (res.status === 'unconfigured') { if (quick) quick.hidden = false; out.innerHTML = '<p class="fwd-idea-note">The AI report writer isn’t switched on for this deployment yet — the quick read below stands.</p>'; runBtn.remove(); }
