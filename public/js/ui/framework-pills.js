@@ -1,3 +1,4 @@
+// Throwaway: core + Framework change. Do not merge.
 // ui/framework-pills.js — the Framework's 0/1/2 score pills and Governance gate badge, in ONE place.
 // GLOW-OWNED. Shared by tabs/framework.js (the editable scoring grid) and tabs/funnel.js (the unified
 // Framework tab's Qualitative view), so the two cannot render a score differently. Pure: a value plus

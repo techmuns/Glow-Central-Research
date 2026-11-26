@@ -1,3 +1,4 @@
+// Throwaway: proves a core change runs the full Verify suite. Do not merge.
 // core/dom.js — tiny DOM helpers used everywhere instead of jQuery-style bloat.
 
 // Query a single element within `root` (defaults to the whole document).
