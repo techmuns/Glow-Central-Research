@@ -8,6 +8,24 @@ import {latestRun,isInFlight,dispatchWorkflow} from '../worker/github-actions.mj
 import {boundedJson} from '../public/js/data/family-book-contract.js';
 
 const REPO='techmuns/Glow-Central-Research',INTERVAL=15*60000;
+// A failure streak is a source condition, not a transport blip. One or two failed runs keep the
+// normal cadence (partial coverage is ordinary). From the third consecutive failure the wait
+// doubles, 30 then 60 minutes, and stops at two hours. Measured on 26 Nov 2026: the scanner failed
+// every run for a day with the same 88/170 pages current (16 holdings have no source page at all),
+// and each retry repeated the same ~20-minute walk every 15 minutes. One success restores the
+// 15-minute cadence, and a newly published source snapshot still wakes the importer at once.
+export const MF_FAILURE_STREAK=3,MF_MAX_BACKOFF=120*60000;
+const FAILED=['failure','timed_out','startup_failure'];
+export function mutualFundsFailureStreak(runs,now=Date.now()) {
+  let streak=0;
+  for(const run of [...runs].sort((a,b)=>time(b.createdAt,now)-time(a.createdAt,now))) {
+    if(run.status!=='completed')continue;
+    if(run.conclusion==='success')break;
+    if(FAILED.includes(run.conclusion))streak++;
+  }
+  return streak;
+}
+export const mutualFundsRetryInterval=streak=>streak<MF_FAILURE_STREAK?INTERVAL:Math.min(MF_MAX_BACKOFF,INTERVAL*2**(streak-MF_FAILURE_STREAK+1));
 export const MF_RECOVERY_TARGETS=[
   {repo:REPO,file:'mutual-funds-refresh.yml',inputs:{source:'automatic-recovery'}},
   {repo:REPO,file:'mutual-funds-scanner.yml',inputs:{source:'automatic-recovery'}}
@@ -28,8 +46,11 @@ export function mutualFundsRecoveryDecision(runs,{now=Date.now(),sourcePublished
   if(importer&&sourcePublishedAt&&time(sourcePublishedAt,now)>created&&now-created>=INTERVAL)
     return {due:true,reason:'new-source-snapshot',run:latest.id};
   // A partial disclosure is not a transport outage. The source collectors retain
-  // their own refusal cooldowns; don't back off every other healthy source too.
-  return {due:now-completed>=INTERVAL,reason:now-completed>=INTERVAL?'overdue':'recent-run',run:latest.id};
+  // their own refusal cooldowns; don't back off every other healthy source too —
+  // until the same failure has repeated (see MF_FAILURE_STREAK above).
+  const streak=mutualFundsFailureStreak(runs,now),interval=mutualFundsRetryInterval(streak);
+  if(now-completed>=interval)return {due:true,reason:'overdue',run:latest.id,...(streak>=MF_FAILURE_STREAK?{failureStreak:streak}:{})};
+  return {due:false,reason:interval>INTERVAL&&now-completed>=INTERVAL?'failure-backoff':'recent-run',run:latest.id,...(streak>=MF_FAILURE_STREAK?{failureStreak:streak}:{})};
 }
 export async function recoverMutualFunds({repository=REPO,token,fetcher=fetch,now=Date.now(),apply=false}={}) {
   if(repository!==REPO)throw Error('Recovery is restricted to Glow');

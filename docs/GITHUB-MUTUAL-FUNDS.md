@@ -16,13 +16,20 @@ from overwriting the other's state. Capture duration and GitHub scheduling delay
 can make checks late; source timestamps and partial/failure states remain truthful.
 The upstream AmfiBeas source keeps its own independent 15-minute GitHub schedule.
 
-`mutual-funds-recovery.yml` checks on independent main-branch workflow
-completions (including Deploy), plus a fifteen-minute best-effort schedule.
-`recover-mutual-funds.mjs` recovers Glow's importer and private supplement once
-their latest run has finished at least fifteen minutes ago. A newly published
-AmfiBeas manifest can request an earlier import after the same fifteen-minute
-minimum since import start. Partial source progress remains eligible; the importer
-still verifies the complete inventory and file checksums before adopting it.
+`recover-mutual-funds.mjs` runs as the last step of every Deploy job (`deploy.yml`),
+which completes after every capture that changed the site, both Mutual Fund
+collectors included. `mutual-funds-recovery.yml` runs the same check on a sparse
+four-hourly fallback schedule and on demand; it no longer starts once per Deploy
+completion (520 runs a day on 26 November 2026). The script recovers Glow's importer
+and private supplement once their latest run has finished at least fifteen minutes
+ago. A newly published AmfiBeas manifest can request an earlier import after the
+same fifteen-minute minimum since import start. Partial source progress remains
+eligible; the importer still verifies the complete inventory and file checksums
+before adopting it. A failure streak is different: from the third consecutive failed
+run of the same workflow the wait doubles (30, then 60 minutes) and stops at two
+hours, and one success restores fifteen minutes. The supplement failed every run on
+26 November 2026 with the same 88 of 170 pages current, because 16 holdings have no
+source page, and each retry repeated a twenty-minute walk.
 
 AMC source recovery belongs to `techmuns/AmfiBeas` (PR #242). Its watchdog uses
 that repository's own `GITHUB_TOKEN` to recover only its monthly collector,
