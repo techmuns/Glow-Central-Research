@@ -78,3 +78,6 @@ try {
   assert.equal(git('status', '--porcelain').trim(), '');
 } finally { rmSync(scratch, { recursive: true, force: true }); }
 console.log('PASS pipeline health: current workflow inventory, UTC schedules, weekends, disabled/failed/overdue jobs, read-only API errors, and clean daily-capture rebase');
+// The merge-when-green contract runs with this suite: both are about what the workflows on main do,
+// and this suite's Verify step already runs for every change under .github/ and scripts/.
+await import('./verify-merge-when-green.mjs');
