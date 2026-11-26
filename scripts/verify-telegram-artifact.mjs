@@ -109,8 +109,9 @@ function deliveryFixture(definitions) {
       const selected=query.get('status')==='success'?workflowRuns.filter(r=>r.status==='completed'&&r.conclusion==='success'):workflowRuns;
       return Response.json({total_count:selected.length,workflow_runs:selected.slice((page-1)*size,page*size)});
     }
-    const attempt=String(url).match(/actions\/runs\/(\d+)\/attempts\/1\/jobs/);
-    if(attempt)return Response.json(definitions.find(item=>item.id===Number(attempt[1]))?.jobs || {total_count:0,jobs:[]});
+    const attempt=String(url).match(/actions\/runs\/(\d+)\/attempts\/(\d+)\/jobs/);
+    if(attempt){const def=definitions.find(item=>item.id===Number(attempt[1]));
+      return Response.json(def?.jobsByAttempt?.[Number(attempt[2])] || def?.jobs || {total_count:0,jobs:[]});}
     const runId=String(url).match(/actions\/runs\/(\d+)\/artifacts/);
     if(runId)return Response.json({artifacts:records.get(Number(runId[1]))||[]});
     const artifactId=String(url).match(/artifacts\/(\d+)\/zip$/);
@@ -188,20 +189,46 @@ const recoveredRestore=await readFixture(safeRestoreFailures,{purpose:'restore'}
 assert.equal(recoveredRestore.source.collectorRunId,1,'contiguous proven pre-source failures cannot permanently block a retained safety checkpoint');
 assert.equal(recoveredRestore.capture.publicSafety.nextAttemptAt,'2099-01-01T00:00:00Z');
 assert.equal(safeRestoreFailures.calls.filter(url=>url.includes('/attempts/1/jobs')).length,3);
-for (const scenario of ['source-started','recent-started','unknown-step','missing-source-step','extra-job','cancelled','timeout','rerun','unknown-status']) {
+for (const scenario of ['source-started','recent-started','unknown-step','missing-source-step','extra-job','timeout','unknown-status']) {
   const jobs=preSourceFailureJobs(3);
   if(scenario==='source-started')jobs.jobs[0].steps[5].conclusion='failure';
   if(scenario==='recent-started')jobs.jobs[0].steps[4].conclusion='success';
   if(scenario==='unknown-step')jobs.jobs[0].steps[2].name='Unrecognised source setup';
   if(scenario==='missing-source-step')jobs.jobs[0].steps.splice(5,1);
   if(scenario==='extra-job'){jobs.total_count=2;jobs.jobs.push({...jobs.jobs[0],name:'other'});}
-  const definition={id:3,conclusion:scenario==='cancelled'?'cancelled':scenario==='timeout'?'timed_out':'failure',jobs,
-    ...(scenario==='rerun'?{run_attempt:2}:{}),...(scenario==='unknown-status'?{status:'waiting'}:{})};
+  const definition={id:3,conclusion:scenario==='timeout'?'timed_out':'failure',jobs,
+    ...(scenario==='unknown-status'?{status:'waiting'}:{})};
   const fixture=deliveryFixture([definition,{id:2,artifacts:[{}]}]);
   await assert.rejects(()=>readFixture(fixture,{purpose:'restore'}),/safety/,
     `${scenario} cannot establish that newer source safety is unchanged`);
   assert(!fixture.calls.some(url=>url.includes('/runs/2/artifacts')),'restore stops before crossing any unproven intervening run');
 }
+// A run proven (by authenticated attempt evidence) to have stopped before either Telegram-contacting
+// step is skipped during restore — even when it was CANCELLED or RE-RUN before collection. This is
+// what stops an interrupted pre-source run from permanently deadlocking the next collection.
+for (const conclusion of ['failure','cancelled']) {
+  const fixture=deliveryFixture([{id:3,conclusion,jobs:preSourceFailureJobs(3)},{id:2,artifacts:[{}]}]);
+  assert.equal((await readFixture(fixture,{purpose:'restore'})).source.collectorRunId,2,
+    `a ${conclusion} run proven to stop before source is skipped to the retained baseline`);
+}
+const rerunBeforeSource=deliveryFixture([{id:3,conclusion:'failure',run_attempt:2,
+  jobsByAttempt:{1:preSourceFailureJobs(3),2:preSourceFailureJobs(3)}},{id:2,artifacts:[{}]}]);
+assert.equal((await readFixture(rerunBeforeSource,{purpose:'restore'})).source.collectorRunId,2,
+  'a rerun proven pre-source on every attempt is skipped');
+assert(rerunBeforeSource.calls.some(url=>url.includes('/attempts/2/jobs')) &&
+  rerunBeforeSource.calls.some(url=>url.includes('/attempts/1/jobs')),'every attempt of a rerun is proven before it is skipped');
+// SAFETY: a rerun whose EARLIER attempt reached collection still fails shut, even though its latest
+// attempt stopped before source — the earlier attempt may have recorded an unknown source pause.
+const earlierReached=preSourceFailureJobs(3);earlierReached.jobs[0].steps[5].conclusion='success';
+const rerunReached=deliveryFixture([{id:3,conclusion:'failure',run_attempt:2,
+  jobsByAttempt:{1:earlierReached,2:preSourceFailureJobs(3)}},{id:2,artifacts:[{}]}]);
+await assert.rejects(()=>readFixture(rerunReached,{purpose:'restore'}),/safety/,
+  'a rerun whose earlier attempt contacted the source cannot be skipped');
+assert(!rerunReached.calls.some(url=>url.includes('/runs/2/artifacts')),'the unproven rerun still blocks the retained baseline');
+// SAFETY: a cancelled run whose recent-public collection actually ran is not skippable.
+const cancelledReached=preSourceFailureJobs(3);cancelledReached.jobs[0].steps[4].conclusion='success';
+await assert.rejects(()=>readFixture(deliveryFixture([{id:3,conclusion:'cancelled',jobs:cancelledReached},{id:2,artifacts:[{}]}]),{purpose:'restore'}),
+  /safety/,'a cancelled run that reached recent-public collection cannot be skipped');
 const unknownMiddle=deliveryFixture([{id:4,conclusion:'failure',jobs:preSourceFailureJobs(4)},
   {id:3,conclusion:'failure'},{id:2,conclusion:'failure',jobs:preSourceFailureJobs(2)},{id:1,artifacts:[{}]}]);
 await assert.rejects(()=>readFixture(unknownMiddle,{purpose:'restore'}),/safety/);

@@ -13,11 +13,17 @@ const tabPending = new Promise(done => { releaseTab = done; });
 const requestedTab = new Promise(done => { tabRequested = done; });
 let gateTab = false;
 const requests = [];
+// Reads issued as the opening (bootstrap) read. The private-companies alert source revalidates
+// portfolio-companies.json on its own, as a separate source read without this header, and on a slow
+// runner that read can land before the first card paints. It is not a second copy of the opening
+// read, which is what the duplicate-read assertion below is about.
+const openingRequests = [];
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   if (req.method !== 'GET') { res.writeHead(405).end('{}'); return; }
   if (path === '/seed') { res.setHeader('content-type', 'text/html'); res.end('<!doctype html><title>Local cache seed</title>'); return; }
   requests.push(path);
+  if (req.headers['x-sattva-bootstrap']) openingRequests.push(path);
   if (path.startsWith('/api/')) { res.writeHead(503).end('{}'); return; }
   if (path.startsWith('/data/') && !small.has(path)) {
     await sourcesPending;
@@ -81,7 +87,7 @@ try {
     observer.observe(document, { childList: true, subtree: true });
   });
   if (process.env.STARTUP_CPU_RATE) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.STARTUP_CPU_RATE) });
-  requests.length = 0;
+  requests.length = 0; openingRequests.length = 0;
   await page.goto(origin + '/#/research/ai-alerts', { waitUntil: 'domcontentloaded' });
   try {
     await page.locator('[data-ai-card]').first().waitFor({ timeout: 20000 });
@@ -100,7 +106,10 @@ try {
     assert(interfaceRequests.includes('/js/tabs/ai-alerts.js'));
     assert(!interfaceRequests.includes('/js/tabs/ask-research.js'), 'unselected research interface stays deferred');
     assert(!interfaceRequests.includes('/js/tabs/news.js'), 'unselected news interface stays deferred');
-    for (const path of small) if (path !== '/data/book.json') assert.equal(requests.filter(p => p === path).length, 1, `${path}: opening promise avoids a duplicate read`);
+    for (const path of small) if (path !== '/data/book.json') {
+      const opening = path === '/data/portfolio-companies.json' ? openingRequests : requests;
+      assert.equal(opening.filter(p => p === path).length, 1, `${path}: opening promise avoids a duplicate read`);
+    }
     const restored = await page.evaluate(async () => (await (await import('/js/data/daily-alerts.js')).readCachedAlertWindow({ scope: 'portfolio' })).events);
     assert.deepEqual(restored, saved, 'every cached record and field survives the faster opening');
     assert.equal(await page.locator('[data-ai-card]').count(), 8, 'only the first screen is mounted');

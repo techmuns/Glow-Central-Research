@@ -44,8 +44,12 @@ export async function packEncryptedBackgroundViews(entries,destination,options) 
   }
   async function* bounded(source){for await(const chunk of source){bytes+=chunk.length;if(bytes>=MAX_PACKAGE)throw Error('Prepared package exceeds release budget');yield chunk;}}
   fs.mkdirSync(path.dirname(destination),{recursive:true});
-  try{await pipeline(Readable.from(lines()),createGzip(),bounded,fs.createWriteStream(temporary));fs.renameSync(temporary,destination);}
-  catch(error){fs.rmSync(temporary,{force:true});throw error;}
+  // The write stream opens its file on the threadpool. A failed pipeline destroys it, but an open
+  // still in flight creates the file afterwards, so the cleanup waits for the stream to close or it
+  // removes nothing and leaves `.packing` behind (and races a caller removing the directory).
+  const output=fs.createWriteStream(temporary);
+  try{await pipeline(Readable.from(lines()),createGzip(),bounded,output);fs.renameSync(temporary,destination);}
+  catch(error){if(!output.closed)await new Promise(done=>output.once('close',done));fs.rmSync(temporary,{force:true});throw error;}
   return {...metadata,files:names.size};
 }
 export async function validateBackgroundPackage(source,options,{onFile=()=>{}}={}) {

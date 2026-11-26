@@ -58,6 +58,10 @@ function timeTicks(dates) {
       last = k;
     }
   }
+  // A window that opens late in a period puts its first tick a few weeks before the next one, and
+  // the two labels collide ("20212022"): drop a leading tick less than half a period from the next.
+  const periodDays = period === 'year' ? 365 : period === 'quarter' ? 91 : 30;
+  if (firsts.length > 1 && (Date.parse(firsts[1]) - Date.parse(firsts[0])) / 86400000 < periodDays / 2) firsts.shift();
   const stride = Math.max(1, Math.ceil(firsts.length / 12));
   return { ticks: firsts.filter((_, i) => i % stride === 0), fmt: (t) => (period === 'year' ? t.slice(0, 4) : t.slice(0, 7)) };
 }
@@ -67,8 +71,17 @@ let uid = 0;
 /**
  * Build the chart. `series` is `[{ meta: { id, label, unit }, points: [{ t, v }] }]`. The markup is
  * a placeholder; `wire(root)` measures the container and draws the SVG, and redraws on resize.
+ *
+ * Optional, for a caller whose figures are not macro levels (the Framework popup's metric history):
+ *   fmt(v)        how a value reads in the tooltip      (default: fmtLevel with the unit)
+ *   axisFmt(v)    how a y-axis tick reads                (default: a compact number)
+ *   tipDate(t)    how the tooltip names the date         (default: the ISO date)
+ *   gaps          a point with a null value BREAKS the line there instead of being skipped over —
+ *                 "a null is a gap" for a series that genuinely has holes (a loss year, a missing count)
+ *   dots          draw each observation as a dot as well — for a sparse (annual) series
+ *   ariaLabel     the SVG's accessible name
  */
-export function seriesChart({ series = [], type = 'line', height = 320, forceRebase = null } = {}) {
+export function seriesChart({ series = [], type = 'line', height = 320, forceRebase = null, fmt = null, axisFmt: axisFmtOpt = null, tipDate = null, gaps = false, dots = false, ariaLabel = null } = {}) {
   const id = `sc-${++uid}`;
   const units = new Set(series.map((s) => s.meta.unit));
   const rebased = forceRebase ?? (units.size > 1 && series.length > 1);
@@ -79,7 +92,10 @@ export function seriesChart({ series = [], type = 'line', height = 320, forceReb
   const keys = series.map((s, i) => {
     const pts = rebased ? rebase(s.points) : s.points;
     for (const p of pts) {
-      if (!Number.isFinite(p.v)) continue;
+      if (!Number.isFinite(p.v)) {
+        if (gaps && p.t && !byDate.has(p.t)) byDate.set(p.t, { t: p.t, v: {} });
+        continue;
+      }
       const row = byDate.get(p.t) ?? { t: p.t, v: {} };
       row.v[s.meta.id] = p.v;
       byDate.set(p.t, row);
@@ -99,7 +115,7 @@ export function seriesChart({ series = [], type = 'line', height = 320, forceReb
   function draw(host) {
     const W = Math.max(320, host.clientWidth || 900);
     const H = height;
-    if (!rows.length) {
+    if (!rows.some((r) => Object.keys(r.v).length)) {
       host.innerHTML = `<div class="grid h-full place-items-center text-xs text-slate-400">No observations in this window.</div>`;
       return null;
     }
@@ -123,12 +139,14 @@ export function seriesChart({ series = [], type = 'line', height = 320, forceReb
     const yTicks = niceTicks(y0, y1, 5).filter((v) => v >= y0 && v <= y1);
     const { ticks, fmt } = timeTicks(dates);
 
-    const grid = yTicks.map((v) => `<line x1="${PAD.left}" x2="${W - PAD.right}" y1="${yOf(v).toFixed(1)}" y2="${yOf(v).toFixed(1)}" stroke="#e4ddcd" stroke-dasharray="2 4"/><text x="${PAD.left - 8}" y="${(yOf(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="11" fill="#736f88">${axisFmt(v)}</text>`).join('');
+    const tickText = axisFmtOpt || axisFmt;
+    const grid = yTicks.map((v) => `<line data-chart-grid x1="${PAD.left}" x2="${W - PAD.right}" y1="${yOf(v).toFixed(1)}" y2="${yOf(v).toFixed(1)}" stroke="#e4ddcd" stroke-dasharray="2 4"/><text x="${PAD.left - 8}" y="${(yOf(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="11" fill="#736f88">${escapeHtml(tickText(v))}</text>`).join('');
     const xAxis = ticks.map((t) => { const i = dates.indexOf(t); const x = xOf(i, t); return `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#736f88">${fmt(t)}</text>`; }).join('');
 
     let marks = '';
     keys.forEach((k, ki) => {
-      const pts = rows.map((r, i) => ({ i, t: r.t, v: r.v[k.key] })).filter((p) => Number.isFinite(p.v));
+      const all = rows.map((r, i) => ({ i, t: r.t, v: r.v[k.key] }));
+      const pts = all.filter((p) => Number.isFinite(p.v));
       if (!pts.length) return;
       if (type === 'bar') {
         const bw = Math.max(1, (plotW / rows.length) * 0.72 / keys.length);
@@ -140,21 +158,34 @@ export function seriesChart({ series = [], type = 'line', height = 320, forceReb
         marks += pts.map((p) => `<circle cx="${xOf(p.i, p.t).toFixed(1)}" cy="${yOf(p.v).toFixed(1)}" r="2.2" fill="${k.color}" opacity="0.8"/>`).join('');
         return;
       }
-      const d = pts.map((p, j) => `${j ? 'L' : 'M'}${xOf(p.i, p.t).toFixed(1)},${yOf(p.v).toFixed(1)}`).join('');
-      if (type === 'area') {
+      // With `gaps`, a row with no value for this series ends the current segment: the next value
+      // starts a new one (M) rather than being joined across the hole.
+      let d = '';
+      if (gaps) {
+        let pen = false;
+        for (const p of all) {
+          if (!Number.isFinite(p.v)) { pen = false; continue; }
+          d += `${pen ? 'L' : 'M'}${xOf(p.i, p.t).toFixed(1)},${yOf(p.v).toFixed(1)}`;
+          pen = true;
+        }
+      } else d = pts.map((p, j) => `${j ? 'L' : 'M'}${xOf(p.i, p.t).toFixed(1)},${yOf(p.v).toFixed(1)}`).join('');
+      if (type === 'area' && !gaps) {
         const first = pts[0];
         const last = pts[pts.length - 1];
         const bottom = PAD.top + plotH;
         marks += `<defs><linearGradient id="${id}-g${ki}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${k.color}" stop-opacity="0.35"/><stop offset="100%" stop-color="${k.color}" stop-opacity="0"/></linearGradient></defs>`;
         marks += `<path d="${d}L${xOf(last.i, last.t).toFixed(1)},${bottom}L${xOf(first.i, first.t).toFixed(1)},${bottom}Z" fill="url(#${id}-g${ki})"/>`;
       }
-      marks += `<path d="${d}" fill="none" stroke="${k.color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`;
+      marks += `<path data-chart-line d="${d}" fill="none" stroke="${k.color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`;
+      // A lone figure between two gaps draws no segment, so with `gaps` it gets a dot even without `dots`.
+      const lone = (j) => gaps && !Number.isFinite(all[j - 1]?.v) && !Number.isFinite(all[j + 1]?.v);
+      marks += all.map((p, j) => (Number.isFinite(p.v) && (dots || lone(j)) ? `<circle data-chart-dot cx="${xOf(p.i, p.t).toFixed(1)}" cy="${yOf(p.v).toFixed(1)}" r="${dots ? 3 : 2.2}" fill="${k.color}"/>` : '')).join('');
     });
 
     host.innerHTML = `
-      <svg data-chart-svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="block max-w-full" role="img" aria-label="${escapeHtml(keys.map((k) => k.label).join(', '))}">
+      <svg data-chart-svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="block max-w-full" role="img" aria-label="${escapeHtml(ariaLabel || keys.map((k) => k.label).join(', '))}">
         ${grid}${xAxis}
-        <line x1="${PAD.left}" x2="${W - PAD.right}" y1="${PAD.top + plotH}" y2="${PAD.top + plotH}" stroke="#e4ddcd"/>
+        <line data-chart-grid x1="${PAD.left}" x2="${W - PAD.right}" y1="${PAD.top + plotH}" y2="${PAD.top + plotH}" stroke="#e4ddcd"/>
         ${marks}
         <line data-guide x1="0" x2="0" y1="${PAD.top}" y2="${PAD.top + plotH}" stroke="#928da1" stroke-dasharray="3 3" class="hidden"/>
       </svg>`;
@@ -188,9 +219,11 @@ export function seriesChart({ series = [], type = 'line', height = 320, forceReb
       guide.setAttribute('x1', gx.toFixed(1));
       guide.setAttribute('x2', gx.toFixed(1));
       guide.classList.remove('hidden');
-      tip.innerHTML = `<div class="font-semibold text-slate-700">${escapeHtml(row.t)}</div>${keys
-        .map((k) => (Number.isFinite(row.v[k.key]) ? `<div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:${k.color}"></span><span class="text-slate-500">${escapeHtml(k.label)}</span><span class="ml-auto pl-3 tabular-nums font-medium text-slate-800">${rebased ? row.v[k.key].toFixed(1) : escapeHtml(fmtLevel(row.v[k.key], unit))}</span></div>` : ''))
-        .join('')}`;
+      const valueText = (v) => (rebased ? v.toFixed(1) : fmt ? fmt(v) : fmtLevel(v, unit));
+      const anyValue = keys.some((k) => Number.isFinite(row.v[k.key]));
+      tip.innerHTML = `<div class="font-semibold text-slate-700">${escapeHtml(tipDate ? tipDate(row.t) : row.t)}</div>${anyValue ? keys
+        .map((k) => (Number.isFinite(row.v[k.key]) ? `<div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:${k.color}"></span><span class="text-slate-500">${escapeHtml(k.label)}</span><span class="ml-auto pl-3 tabular-nums font-medium text-slate-800">${escapeHtml(valueText(row.v[k.key]))}</span></div>` : ''))
+        .join('') : '<div class="text-slate-500">No figure for this date</div>'}`;
       tip.classList.remove('hidden');
       const px = (gx / geo.W) * rect.width;
       tip.style.left = `${Math.min(rect.width - 170, Math.max(0, px + 12))}px`;
@@ -203,19 +236,22 @@ export function seriesChart({ series = [], type = 'line', height = 320, forceReb
     host.addEventListener('mousemove', onMove);
     host.addEventListener('mouseleave', onLeave);
     let raf = 0;
-    const onResize = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        geo = draw(host);
-      });
-    };
-    window.addEventListener('resize', onResize);
-    return () => {
+    const dispose = () => {
       host.removeEventListener('mousemove', onMove);
       host.removeEventListener('mouseleave', onLeave);
       window.removeEventListener('resize', onResize);
       cancelAnimationFrame(raf);
     };
+    // A chart removed with its container (a closed popup has no teardown hook) drops its own listener.
+    function onResize() {
+      if (!host.isConnected) { dispose(); return; }
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        geo = draw(host);
+      });
+    }
+    window.addEventListener('resize', onResize);
+    return dispose;
   }
 
   return { html, wire, rebased, empty: rows.length === 0 };

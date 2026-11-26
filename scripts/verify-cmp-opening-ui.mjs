@@ -74,6 +74,10 @@ try{
  const originalAt=await page.evaluate(()=>JSON.parse(reading.textContent||'{}').at);
  await page.clock.runFor(15000);assert.equal(await page.evaluate(()=>JSON.parse(reading.textContent||'{}').at),originalAt,'304 reads never restamp source time');
  await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));});
+ // The 15s check fired by the runFor above may still be on the wire: it began while the reader was
+ // visible, so it is not the read this asserts against. Joining the shared check (refresh() returns
+ // the one in flight, or reads once) settles it before the count is taken.
+ await page.evaluate(async()=>{await (await import('/js/data/breakout-live.js')).refresh();});
  const hiddenReads=reads;await page.clock.runFor(30000);assert.equal(reads,hiddenReads,'Hidden readers stop quote checks');
  quoteAt=await page.evaluate(()=>Date.now());price=871;
  await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});window.dispatchEvent(new Event('focus'));});

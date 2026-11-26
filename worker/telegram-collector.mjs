@@ -123,13 +123,45 @@ export async function readTelegramCollector({
         new Set(job.steps.map(step => step.name)).size !== job.steps.length) return null;
     return job;
   }
+  // Both steps that contact Telegram. A skipped run must prove neither ran.
+  const sourceContactSteps = ['Collect recent public posts before historical work',
+    'Collect channel through official API or public fallback'];
+  function stepsStopBeforeSource(steps) {
+    if (!Array.isArray(steps) || !steps.length) return false;
+    if (steps.some(step => !positiveId(step.number)) || new Set(steps.map(step => step.number)).size !== steps.length ||
+        new Set(steps.map(step => step.name)).size !== steps.length) return false;
+    // Every source-contacting step must be present and skipped: it never ran.
+    if (sourceContactSteps.some(name => {
+      const step = steps.find(item => item.name === name);
+      return !step || step.status !== 'completed' || step.conclusion !== 'skipped';
+    })) return false;
+    // Nothing else may have run except the known pre-source setup/teardown steps.
+    return steps.every(step => step.status === 'completed' && (step.conclusion === 'skipped' ||
+      (beforeSourceSteps.has(step.name) && ['success', 'failure'].includes(step.conclusion))));
+  }
+  async function attemptStopsBeforeSource(run, attempt) {
+    // Attempt 1 shares failedJob's cache key (and the generator's prefetch) to avoid a second read.
+    const key = attempt === 1 ? run.id : `${run.id}#${attempt}`;
+    if (!jobs.has(key)) jobs.set(key, json(`/actions/runs/${run.id}/attempts/${attempt}/jobs?per_page=10`));
+    const inventory = await jobs.get(key);
+    if (!inventory || inventory.total_count !== 1 || !Array.isArray(inventory.jobs) || inventory.jobs.length !== 1) return false;
+    const job = inventory.jobs[0];
+    if (job.name !== 'collect' || job.run_id !== run.id || (job.run_attempt != null && job.run_attempt !== attempt) ||
+        job.status !== 'completed' || !['failure', 'cancelled'].includes(job.conclusion)) return false;
+    return stepsStopBeforeSource(job.steps);
+  }
+  // A run is safe to skip during restore only when authenticated job evidence proves it stopped
+  // before contacting Telegram on EVERY attempt. This covers a failed restore (as before) and
+  // now also a run cancelled or re-run before collection — the common cause of a stuck restore —
+  // so an interrupted pre-source run no longer deadlocks the next collection. A run that reached
+  // collection on any attempt, or whose evidence is missing/ambiguous, still fails shut; the
+  // stricter head-recovery path (publicUploadFailure, attempt-1 failures only) is unchanged.
   async function failedBeforeSource(run) {
-    const job = await failedJob(run);
-    if (!job) return false;
-    const source = job.steps.find(step => step.name === 'Collect channel through official API or public fallback');
-    if (!source || source.status !== 'completed' || source.conclusion !== 'skipped') return false;
-    return job.steps.every(step => step.status === 'completed' && (step.conclusion === 'skipped' ||
-      beforeSourceSteps.has(step.name) && ['success', 'failure'].includes(step.conclusion)));
+    if (run.status !== 'completed' || !['failure', 'cancelled'].includes(run.conclusion) || !positiveId(run.run_attempt)) return false;
+    for (let attempt = run.run_attempt; attempt >= 1; attempt -= 1) {
+      if (!(await attemptStopsBeforeSource(run, attempt))) return false;
+    }
+    return true;
   }
   async function publicUploadFailure(run, capture) {
     // A verified public head can be replayed only when authenticated attempt-one jobs prove

@@ -5457,6 +5457,7 @@ nothing — which is exactly why the con-call route has no projection either.
 | Change General Alerts direction or importance | the exported rules and per-feed collectors in `js/data/daily-alerts.js` — every row carries `signalReason` and `importanceReason`; keep thresholds visible in the source registry and export |
 | Change a General Alerts threshold | the exported constants in `js/data/daily-alerts.js` — the source registry, export and tests read those constants rather than retyping them |
 | Change which tabs General Alerts reads | `FEEDS` in `js/data/daily-alerts.js` — an entry plus a collector and matching provenance/docs; nothing is special-cased by feed id |
+| Change how the Framework drill's Framework view reads — the criterion rows, the source chips, the confidence meter, the Governance gate card | `criterionRow` / `gateBlock` in `public/js/ui/framework-drill.js` + the `.fwd-*` block of `public/css/theme.css` (Glow-palette fallbacks). The sources' markup and con-call links are `ui/framework-cites.js`, shared with the scoring drill; `.fwd-cites` only restyles them as chips. The 5-Minute Idea one-pager is `ui/framework-idea-view.js` and its `.fwi-*` block |
 | Change Ask Research's workspace or conversation lifecycle | `js/tabs/ask-research.js`; private portfolio history stays in memory. Questions and bounded evidence go to Claude through AWS Bedrock when a dedicated key is configured; environments without that key use Muns. Stream metadata keeps the provider disclosure current across deployments |
 | Change what cancels an in-flight answer, or what survives leaving the tab | `abortGenerations` / `watchEvidenceInvalidation` / `destroy` in `js/tabs/ask-research.js` — read *An answer in flight outlives the tab* first; `destroy()` must not abort, and the invalidation watchers must stay at module level |
 | Change where a `[Dashboard: …]` citation links, or make a tab honour `?company=` | `citeResolver()` in `js/tabs/ask-research.js` + `companySeededView()` in `js/ui/screener.js`; the tab's own render seeds its `initialView` from it |
@@ -5898,6 +5899,19 @@ Verify with `verify-json-preparation.mjs`, `verify-json-preparation-ui.mjs`,
 `verify-alert-pool-projection.mjs`, the existing pool/cache suites and returning-reader
 performance/startup checks. Complete source fixtures, IDs and fields are the parity oracle.
 
+
+**Metric history on the Framework popup (26 November 2026, GLOW-OWNED).** Every figure in "The
+numbers" is a button that opens its history: a chart (`ui/series-chart.js`, no library) with a range
+selector offering only the ranges the series fills. `scripts/scrape-metric-history.mjs`
+(`metric-history-refresh.yml`, daily, resumable) captures Screener's weekly price / P/E / P/B, its
+annual tables and its Profit-for-EPS schedule into 256 hashed shards under `public/data/metric-history/`
+(one file per company would crowd the deploy's file limit). `data/metric-history-shared.js` is the one
+definition of every series: P/E, P/B, ROCE reproduced; market cap, 3-year growth, D/E (a bank's
+deposits counted), cash conversion, derived ROE and dividend yield derived here and labelled so. A gap
+is null, never 0 or interpolated; a metric with no honest history says so in words. Ask the chart API
+with `&consolidated=` for a consolidated company — without it every multiple is standalone. See
+*Metric history* in `docs/DATA-CONTRACTS.md`; `verify-metric-history.mjs` and
+`verify-metric-history-ui.mjs` are the tests.
 
 Private Markets Intelligence (21 October 2026): News subtabs are Public Market and
 Private Market. The separate weekly bulletin sends Monday 09:00 IST through the

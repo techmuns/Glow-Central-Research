@@ -227,15 +227,40 @@ await check('a filing link anywhere in the app is read the same way, and a PDF l
 });
 
 await check('a modified click opens the complete readable page', async () => {
+  // What is ours: the reader leaves a modified click to the browser (no panel, nothing prevented)
+  // and the link it activates is the readable page. Whether the browser then creates its
+  // background tab is Chromium's: on the CI headless shell that tab intermittently never arrived
+  // (context.waitForEvent('page') timed out twice in a day) while every in-page step was fine.
+  // So the activation is recorded as it happens and its default action cancelled AFTER the app's
+  // own capture listener has decided, and the page it would open is read in a page of our own.
   for (const options of [{ modifiers: ['ControlOrMeta'] }, { button: 'middle' }]) {
-    await page.bringToFront();
-    const [opened] = await Promise.all([context.waitForEvent('page'), page.locator('#loose-link').click(options)]);
-    await opened.waitForURL(url => url.pathname === '/filing');
-    await opened.waitForLoadState('domcontentloaded');
-    assert.equal(new URL(opened.url()).pathname, '/filing');
-    assert.equal(new URL(opened.url()).searchParams.get('src'), XBRL_URL);
-    assert.match(await opened.locator('body').innerText(), /Domestic and International Customers/);
+    const type = options.button === 'middle' ? 'auxclick' : 'click';
+    await page.evaluate((type) => {
+      // Capture phase sees the activation even if the app stops it; the bubble listener runs only
+      // after the app's own capture listener has decided, and cancels the browser's default then.
+      let event = null, appPrevented = null;
+      const seen = (e) => { if (e.target.closest?.('#loose-link')) event = e; };
+      const settle = (e) => { if (e === event) { appPrevented = e.defaultPrevented; e.preventDefault(); } };
+      window.addEventListener(type, seen, true);
+      window.addEventListener(type, settle);
+      window.testActivation = () => {
+        if (!event) return null;
+        window.removeEventListener(type, seen, true); window.removeEventListener(type, settle);
+        const anchor = document.querySelector('#loose-link');
+        return { prevented: appPrevented ?? event.defaultPrevented, href: anchor.href, button: event.button, modified: event.ctrlKey || event.metaKey };
+      };
+    }, type);
+    await page.locator('#loose-link').click(options);
+    const activation = await (await page.waitForFunction(() => window.testActivation())).jsonValue();
+    assert.equal(activation.prevented, false, `the reader leaves a ${type} with ${JSON.stringify(options)} to the browser`);
+    assert(options.button === 'middle' ? activation.button === 1 : activation.modified, 'the click arrived as the modified click it was');
     assert.equal(await panel().count(), 0);
+    const target = new URL(activation.href);
+    assert.equal(target.pathname, '/filing');
+    assert.equal(target.searchParams.get('src'), XBRL_URL);
+    const opened = await context.newPage();
+    await opened.goto(activation.href, { waitUntil: 'domcontentloaded' });
+    assert.match(await opened.locator('body').innerText(), /Domestic and International Customers/);
     await opened.close();
   }
 });

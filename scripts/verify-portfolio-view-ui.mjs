@@ -218,6 +218,18 @@ try {
       await page.getByText('KISSHT announces dividend', { exact:true }).waitFor();
       assert.equal(await page.getByText('NEWCO announces dividend', { exact:true }).count(), 0, 'global Watchlist scope limits All Alerts to starred companies');
       assert.equal(await page.locator('[data-watch="KISSHT"]').first().innerText(), '★', 'company stars keep editing the shared Watchlist');
+      // A sync of the shared list changes its status, not its companies, and must not remount the
+      // tab: a remount covers the table (visibility: hidden) for a frame, which is what made the
+      // star above read '' on a slow runner. Every finished sync notifies, so force one.
+      await page.evaluate(async () => {
+        window.testTableCovers = 0;
+        new MutationObserver(records => { for (const record of records) for (const node of record.addedNodes) if (node.nodeType === 1 && node.matches('[data-table-loading]')) window.testTableCovers++; })
+          .observe(document.body, { childList: true, subtree: true });
+        await (await import('/js/core/watchlist.js')).syncNow({ force: true });
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 50))));
+      });
+      assert.equal(await page.evaluate(() => window.testTableCovers), 0, 'a watchlist sync that keeps the same companies leaves the Watchlist view painted');
+      assert.equal(await page.locator('[data-watch="KISSHT"]').first().innerText(), '★');
       await page.locator('#scope-toggle-mount').getByRole('button', { name:'Current portfolio',exact:true }).click();
       await page.getByText('NEWCO announces dividend', { exact:true }).waitFor();
     }

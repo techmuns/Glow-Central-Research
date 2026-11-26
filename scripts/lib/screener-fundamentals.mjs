@@ -196,4 +196,4 @@ export function parseScreenerFundamentals(html, { symbol, basis = 'consolidated'
   };
 }
 
-export const _internal = { num, clean, topRatios, rangesTable, plRow };
+export const _internal = { num, clean, topRatios, rangesTable, plRow, plYears };
