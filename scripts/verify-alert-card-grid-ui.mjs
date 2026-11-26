@@ -74,6 +74,22 @@ try{
  await page.evaluate(()=>window.scrollTo(0,0));await page.locator('[data-ai-key="NEW"]').waitFor();
   await page.waitForTimeout(100);
   assert.equal(await page.evaluate(()=>window.scrollY),0,'returning to the top keeps the toolbar visible');
+ // A reader at the top of the list, with the toolbar scrolled off (scrollY > 0), sees the new
+ // leader when the old one is outranked: no fallback anchor may follow C0 down the list.
+ const leader=await page.evaluate(async()=>{
+  window.scrollTo(0,document.querySelector('#cards').getBoundingClientRect().top+scrollY);
+  await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+  const first=document.querySelector('[data-ai-card]'),before={y:scrollY,key:first.dataset.aiKey,top:first.getBoundingClientRect().top};
+  const reranked=[...window.cards.slice(1,200),window.cards[0],...window.cards.slice(200)];
+  window.grid.update(reranked,{reading:null});
+  await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+  const now=[...document.querySelectorAll('[data-ai-card]')].find(node=>node.getBoundingClientRect().bottom>0);
+  const after={y:scrollY,key:now?.dataset.aiKey,pos:now?.getAttribute('aria-posinset')};
+  window.grid.update(window.cards);
+  return {before,after,expected:reranked[0].key};
+ });
+ assert(leader.before.y>0&&leader.after.pos==='1'&&leader.after.key===leader.expected,'a reader at the top sees the new leader, not the outranked one '+JSON.stringify(leader));
+ assert(Math.abs(leader.after.y-leader.before.y)<=2,'the scroll position stays put '+JSON.stringify(leader));
  const before=await page.evaluate(()=>{window.grid.destroy();return window.renders;});
  await page.mouse.wheel(0,1000);await page.waitForTimeout(100);
  assert.equal(await page.evaluate(()=>window.renders),before,'disposal removes scroll/resize work');

@@ -369,8 +369,13 @@ try {
   // Nothing on B is touched here: no reload, no focus, no click. Only its own check can bring it.
   await editCell(a.page, 'portfolio', PRIMARY, 'methodology', 'DCF — desk');
   await stored('methodology', 'DCF — desk');
+  // Wait for B's own periodic check to run after the edit (its cadence is POLL_MS, 20s), not for a
+  // wall-clock window that a loaded runner can overrun; then the value must be on screen.
+  const editStoredAt = await b.page.evaluate(() => Date.now());
+  const checkedSince = await waitFor(async () => (await b.page.evaluate(async () => (await import('/js/core/research-sheet.js')).meta().checkedAt || 0)) > editStoredAt, 60000);
   ok('an open sheet shows a colleague\'s edit by itself, within its twenty-second check',
-    await waitFor(async () => (await cell(b.page, 'portfolio', PRIMARY, 'methodology').innerText()).includes('DCF — desk'), 25000));
+    checkedSince && await waitFor(async () => (await cell(b.page, 'portfolio', PRIMARY, 'methodology').innerText()).includes('DCF — desk')),
+    checkedSince ? '' : 'B ran no check of its own within 60s');
   await new Promise((done) => setTimeout(done, 5200)); // past the re-check gap since B's last check
   // A financial-year note stored before the reference column gained its calendar.
   await a.page.evaluate(async (key) => (await import('/js/core/research-sheet.js')).set(key, 'reference', 'FY27E · Oct-26', 'Ravi'), PRIMARY);
@@ -663,12 +668,13 @@ try {
   await a.page.locator('[data-sheet-cell-undo]').click();
   // The colleague's value was on the server before the Undo, so check it after the Undo's own
   // restorations have been sent, not merely before they leave this device.
-  await drainSheet(a.page);
+  const undoSync = await drainSheet(a.page);
+  ok('the Undo’s restorations reach the shared sheet', undoSync.pending === 0, JSON.stringify(undoSync));
   ok('paste Undo preserves a colleague’s later edit', await waitFor(async () => sheetStore.snapshot().values[pasteKeys[1]]?.methodology?.value === 'Colleague after paste'));
 
   await pasteCells(a.page, 'portfolio', pasteKeys[0], 'dateBought', '12-Mar-24\t1,25,000\t₹ 750.50\r\n16/05/2025\t250\t1,200\r\n', { editor: false });
   const unitsSync = await drainSheet(a.page);
-  ok('date, quantity and buy-price columns accept an Excel rectangle in their own units', await waitFor(async () => {
+  ok('date, quantity and buy-price columns accept an Excel rectangle in their own units', unitsSync.pending === 0 && await waitFor(async () => {
     const v = sheetStore.snapshot().values; return v[pasteKeys[0]]?.dateBought?.value === '2024-03-12' && v[pasteKeys[0]]?.quantity?.value === 125000
       && v[pasteKeys[1]]?.dateBought?.value === '2025-05-16' && v[pasteKeys[1]]?.buyPrice?.value === 1200;
   }), JSON.stringify({ cells: pasteKeys.slice(0, 2).map((k) => [k, ...['dateBought', 'quantity', 'buyPrice'].map((f) => sheetStore.snapshot().values[k]?.[f]?.value ?? null)]), sync: unitsSync }));

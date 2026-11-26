@@ -44,8 +44,10 @@ export function mountAlertCardGrid({ element, renderCard, onWindow }) {
     if (disposed) return;
     const focused = element.contains(document.activeElement) ? document.activeElement : null;
     // `options.reading`: the card the caller measured before it repainted anything above the grid
-    // ({ key, top }), or null for a reader at the top of the list. Absent, the grid measures.
-    const { reading: given, ...listOptions } = options;
+    // ({ key, top }), or null for a reader at the top of the list, who then sees whatever leads it
+    // now, even with the toolbar scrolled off. Absent, the grid measures.
+    const { reading: given, ...rest } = options;
+    const listOptions = given === null ? { ...rest, hold: false } : rest;
     const measured = () => {
       const node = scrollY > 0 ? [...element.querySelectorAll('[data-ai-card]')].find(card => card.getBoundingClientRect().bottom > 0) : null;
       return node ? { key: node.dataset.aiKey, top: node.getBoundingClientRect().top } : null;
