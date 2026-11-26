@@ -8,6 +8,13 @@ on:
 
 # Only the current revision of a development branch needs this full suite.
 # Main verification retains its runs; this does not cancel source collectors.
+#
+# A pull request runs only what its changed files can affect (.github/verify-scope.mjs, decided in
+# workflow-syntax). Shared infrastructure, any file outside a narrow lane, every push to main and
+# every workflow_dispatch run the full suite below, unchanged. A narrow pull request skips the full
+# jobs and runs its lanes' steps in one `selected` job, using the same commands read from those
+# steps. The `browser` and `portfolio-research` gates pass in either mode only when what ran passed.
+# Force the full suite on a branch with: gh workflow run verify.yml --ref <branch>
 concurrency:
   group: verify-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
@@ -16,9 +23,21 @@ jobs:
   workflow-syntax:
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+      lanes: ${{ steps.scope.outputs.lanes }}
+      selected: ${{ steps.scope.outputs.selected }}
+      portfolio: ${{ steps.scope.outputs.portfolio }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The pull request's merge commit and both parents: parent 1 -> HEAD is exactly its change.
+          fetch-depth: 2
+      - name: Choose the checks this change needs
+        id: scope
+        run: node .github/verify-scope.mjs classify
       - name: Validate collector and verification workflow contexts
+        if: ${{ !cancelled() }}
         run: |
           curl --fail --silent --show-error --location https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tar.gz"
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
@@ -28,6 +47,8 @@ jobs:
           # Suppress only this known parser error; retain all other diagnostics.
           "$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes= -ignore '^unexpected key "queue" for "concurrency" section' .github/workflows/deploy.yml .github/workflows/newsletter-refresh.yml .github/workflows/breakouts-refresh.yml .github/workflows/screener-summaries-refresh.yml .github/workflows/mutual-funds-scanner.yml .github/workflows/mutual-funds-refresh.yml .github/workflows/mutual-funds-recovery.yml .github/workflows/investor-disclosures-refresh.yml .github/workflows/verify.yml .github/workflows/announcements-refresh.yml .github/workflows/corporate-actions-refresh.yml .github/workflows/bse-access-check.yml .github/workflows/announcement-index-refresh.yml .github/workflows/framework-ideas-archive.yml
   contracts:
+    needs: workflow-syntax
+    if: ${{ !cancelled() && needs.workflow-syntax.outputs.mode != 'narrow' }}
     runs-on: ubuntu-latest
     # Keep the full retained Glow history and the upstream checks. Their growing
     # alert pools plus Glow sheet checks need room beyond the upstream job budget.
@@ -205,6 +226,8 @@ jobs:
         run: node scripts/verify-concall-summaries-runtime.mjs
   browser-tests:
     name: browser (${{ matrix.part }}/3)
+    needs: workflow-syntax
+    if: ${{ !cancelled() && needs.workflow-syntax.outputs.mode != 'narrow' }}
     runs-on: ubuntu-latest
     # Keep every upstream browser check plus Glow isolation/returning-reader checks.
     # Split independent fixtures and allow the full retained history to finish.
@@ -489,8 +512,24 @@ jobs:
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
         run: node scripts/verify-framework-idea-ui.mjs
+  selected:
+    # A narrow pull request's checks: the steps its lanes name, run here with the commands and env
+    # of those very steps above, so they cannot drift. One job instead of eleven.
+    needs: workflow-syntax
+    if: ${{ !cancelled() && needs.workflow-syntax.outputs.mode == 'narrow' && needs.workflow-syntax.outputs.selected == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Run the steps this pull request's lanes cover
+        env:
+          VERIFY_LANES: ${{ needs.workflow-syntax.outputs.lanes }}
+        run: node .github/verify-scope.mjs run
   browser:
-    needs: browser-tests
+    needs: [workflow-syntax, browser-tests, selected]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -498,15 +537,28 @@ jobs:
       - name: Require the complete browser suite to pass
         env:
           PARTS: ${{ needs.browser-tests.result }}
+          MODE: ${{ needs.workflow-syntax.outputs.mode }}
+          LANES: ${{ needs.workflow-syntax.outputs.lanes }}
+          WANT_SELECTED: ${{ needs.workflow-syntax.outputs.selected }}
+          SELECTED: ${{ needs.selected.result }}
         run: |
           echo "Browser suite parts: $PARTS"
-          test "$PARTS" = success
+          if [ "$MODE" = narrow ]; then
+            # Narrow pull request: the full parts are skipped and the selected job ran its lanes.
+            echo "Narrow pull request (lanes: $LANES); selected checks: $SELECTED"
+            test "$PARTS" = skipped
+            if [ "$WANT_SELECTED" = true ]; then test "$SELECTED" = success; else test "$SELECTED" = skipped; fi
+          else
+            test "$PARTS" = success
+          fi
   portfolio-research-shard:
     # Every saved portfolio packet, split by company across four browser sessions. A packet takes
     # 4–7 seconds on a shared runner, so one session for the whole portfolio ran 35–62 minutes
     # (354 and 510 packets, 1–2 October 2026) against 45- and 60-minute steps. The shard count is
     # the matrix's own size, so resizing the matrix cannot leave a slice of the portfolio unchecked.
     name: portfolio-research (${{ matrix.shard }}/${{ strategy.job-total }})
+    needs: workflow-syntax
+    if: ${{ !cancelled() && (needs.workflow-syntax.outputs.mode != 'narrow' || needs.workflow-syntax.outputs.portfolio == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     strategy:
@@ -532,7 +584,8 @@ jobs:
   portfolio-research:
     # The one result for the complete portfolio. A failed, timed-out or skipped shard left its
     # packets unchecked, so this runs whatever the shards did and passes only when every one passed.
-    needs: portfolio-research-shard
+    # A narrow pull request that changes nothing the saved-portfolio packets read skips the shards.
+    needs: [workflow-syntax, portfolio-research-shard]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -540,6 +593,13 @@ jobs:
       - name: Require every portfolio shard to pass
         env:
           SHARDS: ${{ needs.portfolio-research-shard.result }}
+          MODE: ${{ needs.workflow-syntax.outputs.mode }}
+          WANT: ${{ needs.workflow-syntax.outputs.portfolio }}
         run: |
           echo "Portfolio research shards: $SHARDS"
-          test "$SHARDS" = success
+          if [ "$MODE" = narrow ] && [ "$WANT" != true ]; then
+            echo "Narrow pull request: nothing it changes reaches the saved-portfolio research packets."
+            test "$SHARDS" = skipped
+          else
+            test "$SHARDS" = success
+          fi
