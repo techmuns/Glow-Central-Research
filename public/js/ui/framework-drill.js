@@ -16,6 +16,9 @@ import { isLoaded as brokersLoaded, reports as brokerReportsAll } from '../data/
 import { brokerCall, brokerDirection } from '../data/broker-reports-shared.js';
 import { citesLine, upgradeCites, resolveConcallDoc } from './framework-cites.js';
 import { renderIdeaReport, quickSheetHtml, prettyDate } from './framework-idea-view.js';
+// The "Full 5-minute idea" report block: one saved copy per company, shared with the whole desk. It draws
+// through renderReport below, so the one-pager view applies to saved, streamed and fallback copies alike.
+import { reportBlockHtml, wireIdeaReport } from './framework-idea-report.js';
 import { fundTone, isGood, isBad, scoreTone, gateTone, totalTone, levelWords, emphasizeFigures } from './framework-drill-tone.js';
 import { historyChipAttrs, wireMetricHistory } from './metric-history.js';
 
@@ -29,34 +32,6 @@ const confWord = (c) => {
   const word = String(c).charAt(0).toUpperCase() + String(c).slice(1);
   return `<span class="fwd-conf"${level ? ` data-level="${level}"` : ''}>${meter}${escapeHtml(word)} confidence</span>`;
 };
-
-// The detailed AI report is cached per device (a read artifact, not shared desk state) so re-opening
-// a company never re-spends an AI call. localStorage, wrapped — a private window just means no cache.
-const REPORT_KEY = (t) => `glow:fwd-idea:v1:${String(t || '').toUpperCase()}`;
-function readReportCache(t) { try { const v = JSON.parse(localStorage.getItem(REPORT_KEY(t)) || 'null'); return v && v.text ? v : null; } catch { return null; } }
-function writeReportCache(t, text, at) { try { localStorage.setItem(REPORT_KEY(t), JSON.stringify({ text, at: at || Date.now() })); } catch { /* private window — fine */ } }
-
-// The report is SHARED for everyone through the Worker store (/api/framework-idea): once any reader
-// generates it, every device reads it free. localStorage is kept only as a fast, offline-friendly
-// mirror — the shared copy is the source of truth. Both are free reads; neither runs an AI call.
-const IDEA_ROUTE = 'api/framework-idea';
-async function readSharedReport(t) {
-  const ticker = String(t || '').trim();
-  if (!ticker) return null;
-  try {
-    const r = await fetch(`${IDEA_ROUTE}?ticker=${encodeURIComponent(ticker)}`, { headers: { accept: 'application/json' }, cache: 'no-cache' });
-    if (!r.ok) return null;
-    const b = await r.json();
-    const idea = b && b.ok ? b.idea : null;
-    return idea && idea.text ? { text: idea.text, at: Date.parse(idea.generatedAt) || null } : null;
-  } catch { return null; }
-}
-function writeSharedReport(t, text, model) {
-  try {
-    fetch(IDEA_ROUTE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ticker: String(t || ''), text: String(text || ''), model: model || null }) }).catch(() => {});
-  } catch { /* best effort — the local mirror still holds it */ }
-}
-const shortDate = (ts) => { try { return new Date(ts).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' }); } catch { return ''; } };
 
 // Draw the model's markdown report as the 5-Minute Idea one-pager (./framework-idea-view.js: two
 // boxes, themed points, numbered sources). A report that cannot be read that way goes through Ask
@@ -273,14 +248,7 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
   });
   // The detailed report needs an NSE symbol — the AI writer resolves the company from it. A company
   // with no symbol in our feeds gets the quick read only.
-  const reportBlock = company.ticker ? `<div class="fwd-report" data-fwd-report>
-      <div class="fwd-report-head">
-        <div><div class="fwd-sh">Full 5-minute idea <span class="fwd-ai-tag">AI</span></div>
-          <p class="fwd-idea-note">A detailed read of this company's con-calls, broker notes, exchange filings, news and the numbers — what we like, what we don't, and what to watch.</p></div>
-        <button type="button" class="fwd-run" data-fwd-run>Generate report →</button>
-      </div>
-      <div class="fwd-report-out" data-fwd-report-out></div>
-    </div>` : '';
+  const reportBlock = reportBlockHtml(company);
   return `<div class="fwd-idea">
     ${reportBlock}
     <div data-fwd-quick>${quick}</div>
@@ -289,58 +257,6 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
     <p class="fwd-foot">The quick read is assembled instantly from the desk's framework answers, the company's fundamentals and recent broker calls — nothing invented. The full report is written on demand by the AI from the same sources plus the company's con-calls, filings and news; it does not browse the live web, and it reads each broker report's call and headline, not the full PDF body.</p>
   </div>`;
-}
-
-// The 5-Minute Idea panel's detailed report: a device-cached AI write-up, generated on demand. A
-// cached report paints instantly and free; a fresh one streams in through the shared research
-// renderer. Nothing runs until the reader presses the button — an AI call costs credits — and a
-// closed modal stops the paint (and the spend) via `alive()`.
-function wireIdeaReport(root, company) {
-  const block = root.querySelector('[data-fwd-report]');
-  if (!block || !company.ticker) return;
-  const runBtn = block.querySelector('[data-fwd-run]');
-  const out = block.querySelector('[data-fwd-report-out]');
-  const quick = root.querySelector('[data-fwd-quick]');
-  if (!runBtn || !out) return;
-  const alive = () => document.body.contains(out);
-
-  const setRegen = (at) => { runBtn.className = 'fwd-regen'; runBtn.disabled = false; runBtn.textContent = `Regenerate${at ? ` · last run ${shortDate(at)}` : ''}`; };
-  const showReport = (text, stream = false) => { renderReport(out, text, stream); if (quick) quick.hidden = true; };
-  // Streamed text paints at most once a frame. Every chunk re-reads the whole report so far, and
-  // one network read can carry many chunks: painting each would queue layout behind layout while
-  // the reader is scrolling. The final paint cancels a pending frame so it can never be overtaken.
-  let streamFrame = 0, streamText = '';
-  const paintStream = (text) => {
-    streamText = text;
-    if (!streamFrame) streamFrame = requestAnimationFrame(() => { streamFrame = 0; if (alive()) showReport(streamText, true); });
-  };
-  const endStream = () => { if (streamFrame) cancelAnimationFrame(streamFrame); streamFrame = 0; };
-  const fallBack = (msg) => { if (quick) quick.hidden = false; out.innerHTML = `<p class="fwd-idea-note">${escapeHtml(msg)}</p>`; runBtn.className = 'fwd-run'; runBtn.disabled = false; runBtn.textContent = 'Try again →'; };
-
-  const run = async () => {
-    runBtn.disabled = true; runBtn.className = 'fwd-run fwd-run-busy'; runBtn.textContent = 'Reading…';
-    out.innerHTML = '<p class="fwd-idea-note fwd-report-wait">Reading this company’s con-calls, broker notes, exchange filings, news and the numbers — about half a minute…</p>';
-    try {
-      const live = await import('../data/ai-insights-live.js');
-      const res = await live.writeIdea({ ticker: company.ticker, name: company.name, isCurrent: alive, onText: (t) => { if (alive()) paintStream(t); } }).finally(endStream);
-      if (!alive()) return;
-      if (res.status === 'ok' && res.text) { writeReportCache(company.ticker, res.text); writeSharedReport(company.ticker, res.text, res.model); showReport(res.text); setRegen(Date.now()); }
-      else if (res.status === 'unconfigured') { if (quick) quick.hidden = false; out.innerHTML = '<p class="fwd-idea-note">The AI report writer isn’t switched on for this deployment yet — the quick read below stands.</p>'; runBtn.remove(); }
-      else if (res.status === 'stale') { /* the reader moved on before it finished */ }
-      else fallBack(`Couldn’t write the report just now${res.message ? ` — ${res.message}` : ''}. The quick read below still stands.`);
-    } catch { if (alive()) fallBack('Couldn’t write the report just now. The quick read below still stands.'); }
-  };
-  runBtn.addEventListener('click', run);
-
-  // Paint the local mirror instantly if we have one, then prefer the SHARED copy (another desk member
-  // may have generated or regenerated a newer one). Both are free reads — no AI call here.
-  const cached = readReportCache(company.ticker);
-  if (cached) { showReport(cached.text); setRegen(cached.at); }
-  readSharedReport(company.ticker).then((shared) => {
-    if (!alive() || !shared) return;
-    writeReportCache(company.ticker, shared.text, shared.at);   // keep the local mirror in step
-    showReport(shared.text); setRegen(shared.at);
-  }).catch(() => {});
 }
 
 /**
@@ -402,7 +318,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   // The full research one-pager lives in the 5-Minute Idea panel, for a company that has one.
   if (onOpenFull) root.querySelector('[data-fwd-full]')?.addEventListener('click', () => { try { onOpenFull(); } catch {} });
   // The on-demand detailed AI report in the 5-Minute Idea panel.
-  wireIdeaReport(root, company);
+  wireIdeaReport(root, company, { render: renderReport });
   // A con-call citation drawn before the con-call feed was held becomes its link once it is.
   upgradeCites(root);
   // Each figure in "The numbers" opens its history — fetched only when a chip is pressed.

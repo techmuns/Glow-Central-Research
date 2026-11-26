@@ -96,5 +96,10 @@ assert.match(deploy,/^permissions:\n(?:  .*\n)*  actions: write$/m);
 for(const name of ['Mutual Fund disclosure capture','Private MF Scanner capture'])assert(deploy.includes(`- "${name}"`),`${name} completions reach the recovery clock`);
 for(const file of ['mutual-funds-refresh.yml','mutual-funds-scanner.yml']){
   const content=readFileSync('.github/workflows/'+file,'utf8');assert.match(content,/ref: main/);assert.match(content,/MF_SOURCE_SHA=\$\(git rev-parse HEAD\)/);
+  // A recovery-dispatched run fires no workflow_run, so it requests the Deploy for its prepared files.
+  const followUp=content.slice(content.indexOf("- name: Request the follow-ups this run's completion cannot start"));
+  assert(followUp.length<content.length&&content.indexOf('id: save')<content.indexOf("- name: Request the follow-ups"),`${file} requests Deploy after saving`);
+  assert.match(followUp,/^\s+if: always\(\) && steps\.save\.outcome == 'success'\n\s+continue-on-error: true\n(?:.*\n){2}\s+run: node scripts\/request-follow-ups\.mjs deploy\.yml\n/m);
+  assert.match(content,/^permissions:\n(?:  .*\n)*  actions: write\n/m);
 }
 console.log('PASS MF recovery: public source observation, no cross-repository credentials/dispatch, missed schedules, partial publication, all active statuses, failed/ambiguous requests and truthful source clocks');

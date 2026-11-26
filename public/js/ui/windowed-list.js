@@ -225,7 +225,10 @@ export function mountWindowedList({ scroller, content, items, key, renderRows, r
     });
   }
   function onScroll() { onScrollActivity?.(); scheduleViewport(); }
-  function update(next, { resetScroll = false, anchorKey = null, anchorOffset = 0 } = {}) {
+  // `hold: false` keeps the scroll position but not the record under it: the caller has decided
+  // that what now occupies the reader's place is what they should see (a reader at the top of a
+  // list whose leader was just outranked).
+  function update(next, { resetScroll = false, anchorKey = null, anchorOffset = 0, hold = true } = {}) {
     if (draggingScrollbar && !resetScroll) {
       const nextByKey = new Map(next.map(row => [String(key(row)), row]));
       if (rows.every(row => nextByKey.has(String(key(row))))) {
@@ -243,7 +246,7 @@ export function mountWindowedList({ scroller, content, items, key, renderRows, r
     pendingRows = null;
     draggingScrollbar = false;
     const held = anchorKey != null ? { index: 0, inside: anchorOffset }
-      : !resetScroll && scrollTop() > 0 ? anchor() : null;
+      : !resetScroll && hold && scrollTop() > 0 ? anchor() : null;
     const heldKey = anchorKey != null ? String(anchorKey) : held && rows[held.index] ? String(key(rows[held.index])) : null;
     rows = next;
     const keys = new Set(rows.map(row => String(key(row))));

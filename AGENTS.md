@@ -122,6 +122,15 @@ records do not authorize changes to Glow credentials or production runs.
 - Wait for required CI checks and automated reviewer/bot feedback, address
   actionable feedback, and merge automatically once the required checks pass.
   Honor explicit requests to leave a PR open and all required review gates.
+- **A finished pull request merges itself: label it `merge-when-green`** (`gh pr create --label
+  merge-when-green`, or `gh pr edit <n> --add-label merge-when-green` once it is finished). Nothing
+  wakes an agent session when Verify goes green, so an unlabelled pull request waits for a person.
+  `.github/workflows/merge-when-green.yml` squash-merges a labelled, non-draft pull request the moment
+  the Verify run for its exact head commit passes, unless it conflicts with `main` or `main` has since
+  changed a code file it also changes; either of those is said once on the pull request. Leave the
+  label off (or keep the pull request a draft) for work in progress, a throwaway branch, or anything
+  the user asked to hold. Never enable GitHub's own auto-merge here: `main` has no required checks,
+  so it cannot wait for Verify. The rules are in `scripts/merge-when-green.mjs`.
 - If automated review is unavailable, review the diff locally and disclose that
   limitation. Do not claim automated approval or bypass a required review gate.
 - Test locally or in staging by default. A merge may trigger the existing

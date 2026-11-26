@@ -1547,9 +1547,29 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-report-wait { display: flex; align-items: center; gap: 9px; }
 .fwd-report-wait::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(var(--edge-slate-200, 228 221 205)); border-top-color: var(--brand-600, #8a6a1c); animation: fwd-spin .7s linear infinite; flex: none; }
 @keyframes fwd-spin { to { transform: rotate(360deg); } }
+/* The report block's states (ui/framework-idea-report.js): a status line that says what the desk
+   holds — saved / being written / none / could not check — and an actions slot whose buttons follow
+   it. Semantic dots only: emerald = saved, amber = could not check or not saved yet. Only transform
+   and opacity animate; the spinner is the one constant motion and stops under reduced motion. */
+.fwd-report-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+.fwd-report-actions:empty { display: none; }
+.fwd-report-actions button { transition: transform 160ms var(--fwd-ease); }
+.fwd-report-actions button:active:not(:disabled) { transform: scale(0.97); }
+.fwd-report-status { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-report-status::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: var(--neutral, #64748b); }
+.fwd-report-status[data-report-tone="ok"]::before { background: var(--positive, #059669); }
+.fwd-report-status[data-report-tone="warn"] { color: rgb(var(--text-amber-700, 146 86 10)); }
+.fwd-report-status[data-report-tone="warn"]::before { background: var(--caution, #d97706); }
+.fwd-report-status[data-report-tone="busy"]::before { width: 11px; height: 11px; margin-top: 3px; background: none; border: 2px solid rgb(var(--edge-slate-200, 228 221 205)); border-top-color: var(--brand-600, #8a6a1c); animation: fwd-spin .7s linear infinite; }
+/* Regenerate is a full primary button (the desk asked for it to be prominent); the two-step press keeps
+   it deliberate. Armed, it turns amber and asks before it spends a model call. */
+.fwd-run-regen { display: inline-flex; align-items: center; gap: 7px; }
+.fwd-run-icon { font-size: 15px; line-height: 1; }
+.fwd-run[data-armed] { color: rgb(var(--text-amber-700, 146 86 10)); background: rgb(var(--surface-amber-50, 253 243 226)); box-shadow: inset 0 0 0 1.5px var(--caution, #d97706); }
 @media (prefers-reduced-motion: reduce) {
   .fwd-report-wait::before { animation: none; }
-  .fwd-x, .fwd-full, .fwd-seg, .fwd-run, .fwd-regen, .fwd-cites .fw-cite { transition: none; }
+  .fwd-x, .fwd-full, .fwd-seg, .fwd-run, .fwd-regen, .fwd-cites .fw-cite, .fwd-report-actions button { transition: none; }
+  .fwd-report-status[data-report-tone="busy"]::before { animation: none; }
 }
 
 /* A report the one-pager cannot read falls back to research/renderer.js; these rules style that output. */

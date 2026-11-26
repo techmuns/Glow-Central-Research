@@ -6083,6 +6083,38 @@ opens. Shape rules live in `public/js/data/private-company-profiles-shared.js`.
 - The company list comes from the published Inc42 funding release (the deployment's own input),
   falling back to the committed capture. Inc42 is never fetched here.
 
+## The shared 5-Minute Idea reports (GLOW-OWNED)
+
+One AI-written "5-minute idea" per company, generated once by any reader and read free by everyone.
+
+**Live store.** `framework-idea:v1` on the provisioned `CaptureRegistry` class (`worker/framework-idea-store.mjs`):
+`framework_ideas(ticker PK, text, model, created_at)` and `framework_idea_claims(ticker PK, claimed_at)`.
+Ticker rule `^[A-Z0-9][A-Z0-9&._-]{0,39}$`; text ≤ 60,000 UTF-8 bytes, refused (never truncated) beyond.
+
+| Request | Answer |
+| --- | --- |
+| `GET /api/framework-idea?ticker=X` | `{ ok: true, idea: { ticker, text, model, generatedAt } \| null, generating: { since } \| null }` — private, ETagged |
+| `GET /api/framework-idea?list=1` | `{ ok: true, ideas: [{ ticker, model, generatedAt }] }` — no text |
+| `POST { mode: 'set', ticker, text, model?, expect? }` | overwrite with a fresh generation (server time); clears the claim. With `expect` (a `generatedAt`, or `null` for "no copy") the replacement is conditional, checked by the store in the same step as the write: a row that no longer holds that version answers **409** `{ reason: 'stale', generatedAt: <current> }` and nothing is written. The browser sends `expect` when it re-saves a report it could not save earlier |
+| `POST { mode: 'seed', ticker, text, model?, generatedAt? }` | insert only if absent, keeping a plausible past `generatedAt`; `applied: false` otherwise |
+| `POST { mode: 'claim', ticker, id, force? }` | claim the generation — EXCLUSIVE: `acquired: false` (+ `since`) while another reader's unexpired claim holds; the browser then waits instead of generating. `force` is the reader's explicit "Generate anyway". Expires after 4 min; a set clears it |
+| `POST { mode: 'release', ticker, id }` | abandon a claim — only its owner's `id` frees it |
+
+A failed read is `{ ok: false, reason }` with HTTP 503 and no `idea` field — a browser must never read it as
+"no report". POSTs are same-origin and limited by `FRAMEWORK_IDEA_LIMITER` (20/min per address).
+
+**Committed archive.** `public/data/framework-ideas/index.json` — `{ schema: 1, updatedAt, ideas: { TICKER:
+{ generatedAt, model } } }` — and one `public/data/framework-ideas/<TICKER>.json` per company —
+`{ ticker, text, model, generatedAt }`. Written only by `scripts/archive-framework-ideas.mjs` via
+`.github/workflows/framework-ideas-archive.yml` (dispatched by the Worker after each save; six-hourly fallback).
+Never deletes an entry; rewrites a file only when the store's `generatedAt` is newer.
+
+**Device mirror.** `localStorage['glow:fwd-idea:v1:<TICKER>']` = `{ text, at, model?, unsaved?, base? }`;
+`unsaved: true` marks a generation this device made that the store has not confirmed; `base` is the server
+date of the shared copy it replaced. It may replace the desk copy only while the desk still holds exactly that
+copy (or none) — never by this device's clock. Archive reads send `x-sattva-refresh: 1` (the service worker's
+network-first path for `/data/`).
+
 ## The Framework scoring worksheet (GLOW-OWNED)
 
 `public/data/framework.json` — the desk's scoring rubric and the companies to score, built from the

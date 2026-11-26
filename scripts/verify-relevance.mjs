@@ -36,6 +36,9 @@ const { buildFixtureIndex, feedbackPair } = await import('./lib/announcement-ind
 
 let checks = 0;
 const ok = (label) => { checks++; console.log(`  PASS  ${label}`); };
+// A contract the committed capture cannot exercise today (a quiet or holiday window) is named, not
+// failed: the robots rewrite these files all day, and a sparse capture is a valid capture.
+const skip = (label) => console.log(`  SKIP  ${label}`);
 
 // ---------------------------------------------------------------------------------------------
 // 1. The category master list
@@ -261,10 +264,11 @@ try {
   // A real, multi-day capture — not an empty/toy fixture. The row COUNT is the calendar's business, not
   // an invariant: ANN_KEEP_DAYS holds ~3 days, a thin window (holidays, an off-hours near-empty NSE
   // snapshot) merges to a few hundred, and `> 1000` went red on main with nothing wrong (966 on
-  // 24–26 Nov). This guards only against an EMPTY/broken capture; the ordering, total and paging
+  // 24–26 Nov); `> 200` would do the same on a long holiday weekend. This guards only against an
+  // EMPTY/broken capture; the ordering, total and paging
   // assertions below do the real work. See the verify-announcement-types lesson in CLAUDE.md: assert
   // what is ours, never a magnitude the data legitimately moves.
-  assert(index.counts.rows > 200 && index.days.length >= 2, 'a real-data fixture');
+  assert(index.counts.rows > 0 && index.days.length >= 1, 'a real-data fixture');
   const now = () => Date.parse(`${index.range.to}T18:00:00+05:30`);
   const readAsset = async (p) => { try { return JSON.parse((await import('node:fs')).readFileSync(join(root, p), 'utf8')); } catch { return null; } };
   const counter = { reads: 0 };
@@ -311,13 +315,19 @@ try {
   }
   ok('the stored per-day counts answer exactly as a full scan (totals, rows, facets)');
 
-  // Filters.
-  const orders = await store.query({ period: 'all', categories: ['order-win'], limit: 500 });
-  assert(orders.rows.length && orders.rows.every((r) => r.categories.includes('order-win')), 'a category filter keeps only that category');
-  assert.equal(orders.total, all.facets.categories['order-win'], 'the facet count is the filtered total');
-  const multi = await store.query({ period: 'all', categories: ['order-win', 'acquisition'], limit: 500 });
-  assert(multi.total >= Math.max(orders.total, all.facets.categories.acquisition), 'any-of is at least as wide as either category');
-  assert(multi.rows.every((r) => r.categories.includes('order-win') || r.categories.includes('acquisition')), 'ticked categories are any-of');
+  // Filters. The categories come from what this capture carries (most common first): a quiet
+  // window may hold no order win at all, and the rules below hold for any category.
+  const present = Object.entries(all.facets.categories).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]).map(([id]) => id);
+  assert(present.length, 'the capture carries at least one category');
+  const [first, second] = present;
+  const orders = await store.query({ period: 'all', categories: [first], limit: 500 });
+  assert(orders.rows.length && orders.rows.every((r) => r.categories.includes(first)), `a category filter keeps only that category (${first})`);
+  assert.equal(orders.total, all.facets.categories[first], 'the facet count is the filtered total');
+  if (second) {
+    const multi = await store.query({ period: 'all', categories: [first, second], limit: 500 });
+    assert(multi.total >= Math.max(orders.total, all.facets.categories[second]), 'any-of is at least as wide as either category');
+    assert(multi.total < orders.total + all.facets.categories[second] + 1 && multi.rows.every((r) => r.categories.includes(first) || r.categories.includes(second)), 'ticked categories are any-of');
+  } else skip(`any-of needs two categories and this capture carries only ${first}`);
   const mega = await store.query({ period: 'all', mcap: 'mega', limit: 500 });
   assert(mega.rows.every((r) => r.band === 'mega' && r.mcapCr >= 100000));
   const custom = await store.query({ period: 'all', mcap: '5000-20000', limit: 500 });
@@ -325,11 +335,13 @@ try {
   const unknown = await store.query({ period: 'all', mcap: 'unknown', limit: 500 });
   assert(unknown.rows.every((r) => r.mcapCr === null), '"Not available" lists filings with no market cap');
   const sample = all.rows.find((r) => r.ticker && r.title?.length > 12);
-  const word = sample.title.split(/\s+/).slice(0, 3).join(' ');
-  const search = await store.query({ period: 'all', q: word, limit: 500 });
-  assert(search.rows.some((r) => r.id === sample.id), 'a search finds the filing by its own subject');
-  const company = await store.query({ period: 'all', company: { ticker: sample.ticker }, limit: 500 });
-  assert(company.rows.length && company.rows.every((r) => r.ticker === sample.ticker), 'one company');
+  if (sample) {
+    const word = sample.title.split(/\s+/).slice(0, 3).join(' ');
+    const search = await store.query({ period: 'all', q: word, limit: 500 });
+    assert(search.rows.some((r) => r.id === sample.id), 'a search finds the filing by its own subject');
+    const company = await store.query({ period: 'all', company: { ticker: sample.ticker }, limit: 500 });
+    assert(company.rows.length && company.rows.every((r) => r.ticker === sample.ticker), 'one company');
+  } else skip('search and one-company filters need a filing with a ticker and a subject');
   ok('category (any-of), market cap band / custom range / not available, search and one-company filters');
 
   // Subjects are the exchange's own words, exactly.
@@ -339,11 +351,12 @@ try {
 
   // Related filings.
   const linked = all.rows.find((r) => r.event?.size > 1) || (await store.query({ period: 'all', offset: 500, limit: 500 })).rows.find((r) => r.event?.size > 1);
-  assert(linked, 'the fixture holds a multi-filing event');
-  const event = await store.event(linked.event.id, linked.event);
-  assert.equal(event.members.length, linked.event.size, 'the event holds as many filings as the row says');
-  assert(event.members.some((m) => m.id === linked.id));
-  ok(`related filings: an event of ${event.members.length} filings reads back whole`);
+  if (linked) {
+    const event = await store.event(linked.event.id, linked.event);
+    assert.equal(event.members.length, linked.event.size, 'the event holds as many filings as the row says');
+    assert(event.members.some((m) => m.id === linked.id));
+    ok(`related filings: an event of ${event.members.length} filings reads back whole`);
+  } else skip('related filings: this capture holds no multi-filing event');
 
   // Shared feedback moves the order within a day, and never removes a row.
   const beforeVote = await store.query({ period: 'all', limit: 500 });
@@ -351,7 +364,8 @@ try {
   // score is too far above its peers for one bounded vote to overtake it. Exercise
   // the ordering contract on two equally scored, equally featured peers instead.
   const top = feedbackPair(beforeVote.rows)?.row;
-  assert(top, 'the real capture contains equally scored same-day peers for the feedback check');
+  if (!top) skip('feedback ordering: this capture holds no equally scored same-day peers');
+  else {
   const beforePosition = beforeVote.rows.filter(row => row.date === top.date).findIndex(row => row.id === top.id);
   model = fb.aggregateModel([{ surface: 'announcements', vote: 'not-important', itemKey: top.id, features: top.keys, at: Date.now() }]);
   store.modelCache.at = 0;
@@ -374,11 +388,15 @@ try {
   assert(voted && voted.relevance < top.relevance, 'a Not important vote lowers the filing score');
   assert(sameDay.findIndex((r) => r.id === top.id) > beforePosition, 'a Not important vote moves the filing down its day');
   ok('a Not important vote re-orders the day without removing the filing');
+  }
 
   // Profiles for News and All Alerts.
+  // Profiles come from the companies in this capture, so their number is the capture's business;
+  // the shape is ours.
   const profiles = await store.profiles();
-  assert(profiles.rows.length > 100 && profiles.rows.every((r) => r.length === 6));
-  ok(`company profiles: ${profiles.rows.length} companies with size or sector`);
+  assert(profiles.rows.every((r) => r.length === 6), 'every company profile carries its six fields');
+  if (profiles.rows.length) ok(`company profiles: ${profiles.rows.length} companies with size or sector`);
+  else skip('company profiles: no captured company carries a size or sector');
 
   // The routes: same-origin writes, structured failures, conditional reads.
   const registry = { getByName: (name) => (name === 'announcement-index:v1'
@@ -389,11 +407,13 @@ try {
   assert.equal((await handleAnnouncementIndex(post('/api/announcement-index/query', { period: 'today' }, { origin: 'https://evil.example' }), env)).status, 403, 'a cross-site query is refused');
   const queried = await handleAnnouncementIndex(post('/api/announcement-index/query', { period: 'all', limit: 5 }), env);
   assert.equal(queried.status, 200);
-  assert.equal((await queried.json()).rows.length, 5);
+  assert.equal((await queried.json()).rows.length, Math.min(5, all.total));
+  if (linked) {
   const evRes = await handleAnnouncementIndex(new Request(`https://dash.example/api/announcement-index/event?id=${linked.event.id}&first=${linked.event.first}&last=${linked.event.last}`), env);
   const tag = evRes.headers.get('etag');
   assert(tag);
   assert.equal((await handleAnnouncementIndex(new Request(`https://dash.example/api/announcement-index/event?id=${linked.event.id}&first=${linked.event.first}&last=${linked.event.last}`, { headers: { 'if-none-match': tag } }), env)).status, 304);
+  } else skip('conditional event route: this capture holds no multi-filing event');
   const unavailable = await handleAnnouncementIndex(post('/api/announcement-index/query', {}), { CAPTURE_REGISTRY: { getByName: () => ({ annIndexQuery: async () => ({ ok: false, reason: 'index-unavailable', message: 'No announcement index has been published yet.' }) }) } });
   assert.equal(unavailable.status, 503);
   assert.equal((await unavailable.json()).reason, 'index-unavailable', 'no index is a named state, never an empty page');

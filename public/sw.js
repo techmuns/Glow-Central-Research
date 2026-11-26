@@ -264,7 +264,7 @@ self.addEventListener('fetch', (event) => {
 
 // Keep this UI revision separate from the shared dashboard release markers.
 function currentCacheKey() {
-  return `${ipoFilingCacheKey()}-all-alerts-clean-header-v13-announcement-deals-subtab-v2-ai-timeline-scroll-cue-v3-deals-reading-layout-v2-alerts-shared-frame-v1-announcements-title-only-v1-source-panel-details-v1-directory-market-caps-v4-theme-exposures-v2-ai-insights-v1-ai-insights-ui-v26-esop-template-v1`;
+  return `${ipoFilingCacheKey()}-all-alerts-clean-header-v13-announcement-deals-subtab-v2-ai-timeline-scroll-cue-v3-deals-reading-layout-v2-alerts-shared-frame-v1-announcements-title-only-v1-source-panel-details-v1-directory-market-caps-v4-theme-exposures-v2-ai-insights-v1-ai-insights-ui-v26-esop-template-v1-framework-idea-shared-v2`;
 }
 
 // Preserve every shared release and upgrade returning readers to the compact Mutual Funds layout.
@@ -283,7 +283,7 @@ function sharedWorkspaceCacheKey() {
 
 // Version the tab dialog independently of concurrent table and navigation releases.
 function tabDialogCacheKey() {
-  return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-framework-funnel-ui-v1-funnel-declutter-v1-framework-scope-bar-v1-five-minute-idea-onepager-v1-framework-cites-v1-framework-drill-emphasis-v1-funnel-fold-colours-v1-framework-drill-readability-v1-steady-header-watch-v1`;
+  return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-framework-funnel-ui-v1-funnel-declutter-v1-framework-scope-bar-v1-five-minute-idea-onepager-v1-framework-cites-v1-framework-drill-emphasis-v1-funnel-fold-colours-v1-framework-drill-readability-v1-steady-header-watch-v1-ai-alerts-top-anchor-v2`;
 }
 
 function tableLayoutCacheKey() {

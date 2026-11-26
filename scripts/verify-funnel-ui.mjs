@@ -182,12 +182,15 @@ try {
   assert.equal(await page.locator('.fwd-switch [data-fwd-view]').count(), 2, 'the drill has a two-way view toggle');
   await page.click('[data-fwd-view="idea"]');
   await page.waitForTimeout(300);
+  // The block opens on "Looking for a saved copy…" and offers a button only once the shared read has
+  // answered (here the /api stub's `{}` is not a readable answer, so it is "Generate anyway").
+  await page.locator('[data-fwd-report] [data-fwd-run]').waitFor({ state: 'visible', timeout: 8000 });
   assert.ok(await page.locator('[data-fwd-report] [data-fwd-run]').isVisible(), 'the 5-Minute Idea view offers a Generate report button');
   assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'the instant quick read is shown before any report');
   await page.click('[data-fwd-run]');
   await page.waitForTimeout(1200);
   assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'an unconfigured AI writer keeps the quick read visible');
-  assert.match(await page.locator('[data-fwd-report-out]').textContent(), /switched on|Could/i, 'the report block degrades to an honest message');
+  assert.match(await page.locator('[data-fwd-report]').textContent(), /switched on|Could/i, 'the report block degrades to an honest message');
   await page.keyboard.press('Escape');
   pass('drill toggle: Framework | 5-Minute Idea with the report block and a graceful fallback');
 
@@ -287,7 +290,8 @@ try {
   const state = () => streamPage.evaluate(() => ({
     top: document.querySelector('.fwd-body').scrollTop,
     text: document.querySelector('[data-fwd-report-out]').textContent.length,
-    busy: !!document.querySelector('[data-fwd-run].fwd-run-busy'),
+    // The report block names its phase on data-state: 'writing' while the stream is arriving.
+    busy: document.querySelector('[data-fwd-report]')?.dataset.state === 'writing',
     overlay: document.getElementById('modal-overlay').scrollTop,
     card: Math.round(document.getElementById('modal-container').getBoundingClientRect().top),
   }));
@@ -311,7 +315,8 @@ try {
   const atEnd = await state();
   assert.equal(atEnd.overlay, 0, 'a wheel past the end of the body does not scroll the overlay');
   assert.equal(atEnd.card, atStart.card, 'a wheel past the end of the body does not move the card');
-  await streamPage.waitForFunction(() => /^Regenerate/.test(document.querySelector('[data-fwd-run]')?.textContent || ''), null, { timeout: 60000 });
+  // Finished: saved for the desk, or (this stub has no shared store) kept on the device as unsaved.
+  await streamPage.waitForFunction(() => /^(saved|unsaved)$/.test(document.querySelector('[data-fwd-report]')?.dataset.state || ''), null, { timeout: 60000 });
   assert.ok((await streamPage.locator('[data-fwd-report-out]').textContent()).includes(STREAM_END), 'the whole streamed report is drawn once it finishes');
   // No task ran long while the answer streamed: a generous bound, far below the 15-second ranking
   // that used to land here, so a slow runner does not fail it.

@@ -43,9 +43,17 @@ export function mountAlertCardGrid({ element, renderCard, onWindow }) {
   function update(next, options = {}) {
     if (disposed) return;
     const focused = element.contains(document.activeElement) ? document.activeElement : null;
-    const reading = !options.resetScroll && scrollY > 0 ? [...element.querySelectorAll('[data-ai-card]')]
-      .find(node => node.getBoundingClientRect().bottom > 0) : null;
-    const readingKey = reading?.dataset.aiKey, readingTop = reading?.getBoundingClientRect().top;
+    // `options.reading`: the card the caller measured before it repainted anything above the grid
+    // ({ key, top }), or null for a reader at the top of the list, who then sees whatever leads it
+    // now, even with the toolbar scrolled off. Absent, the grid measures.
+    const { reading: given, ...rest } = options;
+    const listOptions = given === null ? { ...rest, hold: false } : rest;
+    const measured = () => {
+      const node = scrollY > 0 ? [...element.querySelectorAll('[data-ai-card]')].find(card => card.getBoundingClientRect().bottom > 0) : null;
+      return node ? { key: node.dataset.aiKey, top: node.getBoundingClientRect().top } : null;
+    };
+    const reading = options.resetScroll ? null : given !== undefined ? given : measured();
+    const readingKey = reading?.key, readingTop = reading?.top;
     cards = next;
     models = new Map(cards.map((card, index) => [cardKey(card), { card, index }]));
     const previous = new Map(groups.map(group => [group.key, group]));
@@ -57,7 +65,7 @@ export function mountAlertCardGrid({ element, renderCard, onWindow }) {
       groups.push(old && old.cards.every((card, i) => card === members[i]) ? old : { key, cards: members });
     }
     const index = readingKey == null ? null : models.get(readingKey)?.index;
-    view.update(groups, index == null ? options : { ...options,
+    view.update(groups, index == null ? listOptions : { ...listOptions,
       anchorKey: groups[Math.floor(index / columns)].key, anchorOffset: -readingTop });
     if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
   }
