@@ -258,7 +258,13 @@ const tmp = mkdtempSync(join(tmpdir(), 'announcement-index-'));
 try {
   const built = buildFixtureIndex(tmp, { root });
   const { index } = built;
-  assert(index.counts.rows > 1000 && index.days.length >= 2, 'a real-data fixture');
+  // A real, multi-day capture — not an empty/toy fixture. The row COUNT is the calendar's business, not
+  // an invariant: ANN_KEEP_DAYS holds ~3 days, a thin window (holidays, an off-hours near-empty NSE
+  // snapshot) merges to a few hundred, and `> 1000` went red on main with nothing wrong (966 on
+  // 24–26 Nov). This guards only against an EMPTY/broken capture; the ordering, total and paging
+  // assertions below do the real work. See the verify-announcement-types lesson in CLAUDE.md: assert
+  // what is ours, never a magnitude the data legitimately moves.
+  assert(index.counts.rows > 200 && index.days.length >= 2, 'a real-data fixture');
   const now = () => Date.parse(`${index.range.to}T18:00:00+05:30`);
   const readAsset = async (p) => { try { return JSON.parse((await import('node:fs')).readFileSync(join(root, p), 'utf8')); } catch { return null; } };
   const counter = { reads: 0 };

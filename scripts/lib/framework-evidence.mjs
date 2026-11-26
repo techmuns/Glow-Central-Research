@@ -60,7 +60,7 @@ export function announcementEvidence(rows, ticker, { limit = 25 } = {}) {
  *  answer is our own read of what was said, never a relabel of someone else's score, and the directional
  *  ▲/▼/● markers are stripped for the same reason. The citation names the call by date, not the provider,
  *  so no third-party brand reaches a customer surface, and only the model's PARAPHRASE is ever stored. */
-export function concallEvidence(rows, ticker, { limit = 3 } = {}) {
+export function concallEvidence(rows, ticker, { limit = 4 } = {}) {
   const up = String(ticker || '').toUpperCase();
   return (Array.isArray(rows) ? rows : [])
     .filter((r) => String(r.ticker || '').toUpperCase() === up && Array.isArray(r.tags) && r.tags.length)

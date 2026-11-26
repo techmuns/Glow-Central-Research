@@ -50,6 +50,10 @@ let liveToken = null;
 const aiIdeaData = new Map();
 // Which pool the Run picker offers: the family's holdings, the shared watchlist, or the wider universe.
 let runScope = 'portfolio';
+// When the one-pager is opened from the Framework/Screener 5-Minute Idea drill, this holds the callback
+// that reopens that drill, so the pager can show a "← Back" button. Null when opened from the AI
+// Insights tab itself (there is nothing to go back to — the × closes it).
+let pagerBack = null;
 
 /* ---------------- styles (scoped, injected once) ---------------- */
 const STYLE_ID = 'gi-insights-style';
@@ -392,7 +396,12 @@ const CSS = `
 .gi-refresh:disabled{opacity:.6;cursor:default;}
 .gi-refresh + .gi-pdf{margin-left:8px;}
 .gi-live-hint{color:#9aa3b2;font-weight:400;font-size:.75rem;}
-@media print{.gi-pdf,.gi-refresh{display:none;}}
+/* "← Back" to the Framework 5-Minute Idea drill (only when the pager was opened from it). Leftmost in the hero. */
+.gi-back{appearance:none;cursor:pointer;color:#fff;font-weight:800;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;
+  background:rgb(255 255 255 / .2);border:1px solid rgb(255 255 255 / .42);border-radius:999px;padding:5px 12px;margin-right:10px;
+  display:inline-flex;align-items:center;gap:6px;}
+.gi-back:hover{background:rgb(255 255 255 / .32);}
+@media print{.gi-pdf,.gi-refresh,.gi-back{display:none;}}
 /* Run a company — button, running chips, picker and the background progress screen. */
 .gi-run-btn{appearance:none;border:0;cursor:pointer;color:#fff;font-weight:800;font-size:.82rem;border-radius:999px;
   padding:9px 18px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
@@ -913,6 +922,7 @@ function themeChipHtml(ticker) {
 }
 
 function openRunProgress(ticker) {
+  ensureStyles();
   const rec = runs.get(ticker);
   if (!rec) return;
   openModal(runProgressHtml(rec), { size: 'default', onClose: () => { offProg?.(); offProg = null; } });
@@ -1121,10 +1131,27 @@ function rowHtml(r) {
 // Exported so the unified Framework tab (tabs/funnel.js) can open the full "5-minute" one-pager for a
 // company that has one. The pager carries its own <style> inline, so it is styled without this tab
 // having mounted. A company with no authored insight and no completed run falls to the coming-soon card.
-export function openCompany(ticker) {
+export function openCompany(ticker, opts = {}) {
+  ensureStyles();   // the one-pager is opened from the Framework/Screener drill too, where this tab never mounted — without its stylesheet the whole card renders as flat, unstyled text.
+  pagerBack = typeof opts?.onBack === 'function' ? opts.onBack : null;
   if (isRunning(ticker)) return openRunProgress(ticker);
   const d = getInsight(ticker);
-  if (d) { const mroot = document.getElementById('modal-content') || document; openModal(pagerHtml(d), { size: 'magazine' }); wirePdf(d); wireDecide(mroot, d); wireBq(mroot, d); fillLive(d); fillBrokers(d); wirePeers(d); fillPeerNews(d); return; }
+  if (d) {
+    const mroot = document.getElementById('modal-content') || document;
+    openModal(pagerHtml(d), { size: 'magazine' });
+    wirePdf(d); wireDecide(mroot, d); wireBq(mroot, d); fillLive(d); fillBrokers(d); wirePeers(d); fillPeerNews(d);
+    // The business-quality score breakdown, the decision matrix and the (reverse) DCF / buy-price are
+    // rendered SYNCHRONOUSLY from the Screener fundamentals feed. Opened from the Framework/Screener drill,
+    // that feed may not be loaded yet — so those sections render empty and never return. Load it and
+    // re-paint when it lands (this is the "how do we score business quality / why is it hidden?" fix).
+    if (!fundamentals.isLoaded()) fundamentals.load().then(() => {
+      const host = document.getElementById('modal-content');
+      if (host?.querySelector('.gi-pager')?.dataset.ticker === d.ticker) {
+        host.innerHTML = pagerHtml(d); wirePdf(d); wireDecide(host, d); wireBq(host, d); fillLive(d); fillBrokers(d); wirePeers(d); fillPeerNews(d);
+      }
+    }).catch(() => {});
+    return;
+  }
   if (runs.get(ticker)?.done) return openAuto(ticker);
   return openModal(comingHtml(ticker), { size: 'default' });
 }
@@ -1133,6 +1160,7 @@ export function openCompany(ticker) {
 // re-paint with the latest price and alerts). Called on first open and after every re-render.
 function wirePdf(d) {
   const host = document.getElementById('modal-content');
+  host?.querySelector('[data-gi-back]')?.addEventListener('click', () => { const cb = pagerBack; if (cb) cb(); });
   host?.querySelector('[data-pdf]')?.addEventListener('click', () => downloadPdf(d));
   host?.querySelector('[data-refresh]')?.addEventListener('click', (e) => {
     const btn = e.currentTarget;
@@ -1187,7 +1215,7 @@ function pagerHtml(d) {
 
   return `<div class="gi-pager" data-ticker="${esc(d.ticker)}">
     <div class="gi-hero">
-      <div class="gi-kick"><span class="gi-dot"></span> Glow AI Insights <span class="thin">The 5-minute stock read</span>
+      <div class="gi-kick">${pagerBack ? '<button class="gi-back" type="button" data-gi-back>← Back</button>' : ''}<span class="gi-dot"></span> Glow AI Insights <span class="thin">The 5-minute stock read</span>
         <button class="gi-refresh" type="button" data-refresh="${esc(d.ticker)}">↻ Refresh report</button>
         <button class="gi-pdf" type="button" data-pdf>⬇ Download PDF</button></div>
       <div class="gi-co2"><h1>${esc(d.name)}</h1><span class="gi-tk">${esc(d.ticker)} · NSE</span></div>
@@ -2198,6 +2226,7 @@ function liveSectionHtml(d, live) {
 // says so plainly rather than inventing one. The full written report for any company is the next
 // layer (the GitHub + AI step, which needs the one-time token).
 function openAuto(ticker) {
+  ensureStyles();
   const rec = runs.get(ticker);
   if (!rec || !rec.built) { openModal(comingHtml(ticker), { size: 'default' }); return; }
   // Pre-render the Markdown parts (the financials table, what-to-watch, or a prose fallback) to HTML

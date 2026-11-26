@@ -6,6 +6,39 @@ This file is the map between them, plus the things that are only obvious once yo
 
 ---
 
+## Recent changes (26 November 2026) — Shared 5-Minute Idea report + richer Framework answers
+
+Two Framework follow-ups the desk asked for, in one PR.
+
+**1. The 5-Minute Idea detailed report is SHARED for everyone, not per-browser.** It used to cache only
+in each reader's `localStorage`. Now a generated report is saved on the Worker and served to all:
+
+- `worker/framework-idea-store.mjs` — a tiny durable store (`framework-idea:v1` on the provisioned
+  CaptureRegistry class, one row per ticker: text + model + server-stamped time), wired into
+  `worker/capture-registry-object.mjs` (`frameworkIdeaGet` / `frameworkIdeaSet`).
+- `worker/framework-idea.mjs` — `GET /api/framework-idea?ticker=X` (private, ETagged — a repeat poll
+  of an unchanged report is a bodyless 304; a failed read is `ok:false`, never an empty report) and a
+  same-origin, rate-limited `POST` (`FRAMEWORK_IDEA_LIMITER`, 20/min, namespace 1810). Routed in
+  `worker/index.js`; binding + limiter in `wrangler.jsonc`.
+- `public/js/ui/framework-drill.js` — on opening the Idea panel it reads the shared store first (free)
+  and prefers it; `localStorage` is kept only as a fast local mirror. On a successful generate it POSTs
+  the report to the shared store, so every other device then reads it free. Regenerate overwrites the
+  shared copy (last writer wins — a report goes stale after a new con-call).
+- Tests: `scripts/verify-framework-idea.mjs` (store + route, offline, 11 checks); `verify-funnel-ui.mjs`
+  confirms the drill is unbroken. True cross-device is validated post-deploy.
+
+**2. Framework criterion answers are deeper, not generic.** The generator used to demand a cramped
+one-line rationale (280 chars). Now `public/js/data/framework-answer-shared.js` asks for a specific,
+figure-led 2–3 sentence rationale (`FA_RATIONALE_MAX` 280 → 600), reading the con-calls, announcements,
+broker research and financials in more depth (`FA_REQUEST_BYTES` 120k → 150k, one more con-call, more
+text per item in `scripts/lib/framework-evidence.mjs`). `FA_ANSWER_VERSION` 1 → 2 re-answers every
+company on the next scheduled `framework-answers-refresh` run (M/W/F, needs `CLAUDE_KEY`). The browser
+does not gate on the version, so the existing answers stay visible until the richer ones replace them.
+Live web search is still not wired; the detailed 5-Minute report already reads news through the research
+engine, the framework answers read the desk's captured documents.
+
+---
+
 ## Recent changes (25 November 2026) — Framework row popup: "5-Minute Idea" toggle + on-demand detailed AI report
 
 The founder's ask: clicking a company in the Framework tab should toggle between the **Framework**

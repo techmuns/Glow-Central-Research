@@ -17,6 +17,7 @@ import { ConcallSummaryStore } from './concall-summary-store.mjs';
 import { ConcallSummarySchedule } from './concall-summary-schedule.mjs';
 import { SharedWatchlistStore } from './watchlist-store.mjs';
 import { SharedPeerListStore } from './peer-list-store.mjs';
+import { FrameworkIdeaStore } from './framework-idea-store.mjs';
 import { ResearchSheetStore } from './research-sheet-store.mjs';
 import { FrameworkStore } from './framework-store.mjs';
 import { AiRunsStore } from './ai-runs-store.mjs';
@@ -118,6 +119,9 @@ export class CaptureRegistry extends DurableObject {
   get peerList() { return (this._peerList ||= new SharedPeerListStore(this.ctx.storage)); }
   peerListSnapshot() { return this.peerList.peerListSnapshot(); }
   peerListApply(intents) { return this.peerList.peerListApply(intents); }
+  get frameworkIdeas() { return (this._frameworkIdeas ||= new FrameworkIdeaStore(this.ctx.storage)); }
+  frameworkIdeaGet(ticker) { return this.frameworkIdeas.get(ticker); }
+  frameworkIdeaSet(ticker, payload) { return this.frameworkIdeas.set(ticker, payload); }
   get workspaceStore() { return (this._workspaceStore ||= new WorkspaceStore(this.ctx.storage)); }
   workspaceSnapshot() { return this.workspaceStore.snapshot(); }
   workspaceApply(intent) { return this.workspaceStore.apply(intent); }

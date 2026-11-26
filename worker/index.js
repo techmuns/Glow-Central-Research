@@ -93,6 +93,7 @@ import { handleAnnouncementRead } from './announcement-read.mjs';
 import { handleRelevanceFeedback } from './relevance-feedback.mjs';
 import { handleWatchlist } from './watchlist.mjs';
 import { handlePeerList } from './peer-list.mjs';
+import { handleFrameworkIdea } from './framework-idea.mjs';
 import { handleWorkspace } from './workspace.mjs';
 import { handleNewsletter } from './newsletter.mjs';
 import { readPlatformCollector } from './ipo-platform-collector.mjs';
@@ -182,6 +183,7 @@ export default {
     if (url.pathname.startsWith('/api/relevance/')) return handleRelevanceFeedback(request, env);
     if (url.pathname === '/api/watchlist') return handleWatchlist(request, env);
     if (url.pathname === '/api/peer-lists') return handlePeerList(request, env);
+    if (url.pathname === '/api/framework-idea') return handleFrameworkIdea(request, env);
     if (url.pathname === '/api/price-levels') return handlePriceLevels(request, env);
     if (url.pathname === '/api/research-sheet') return handleResearchSheet(request, env);
     if (url.pathname === '/api/framework') return handleFramework(request, env);
