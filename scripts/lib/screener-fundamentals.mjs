@@ -1,3 +1,4 @@
+// Throwaway: proves the heavy-check skip path in Verify. Do not merge.
 // scripts/lib/screener-fundamentals.mjs — a pure, dependency-free parser for a Screener.in company
 // page. It reads the PUBLIC page (no login): the top ratios, the compounded-growth tables, the annual
 // P&L (10 years of Sales / Operating profit / OPM / Net profit / EPS) and Screener's own pros & cons.
