@@ -27,6 +27,15 @@ assert.equal(sourceFreshness({...meta,amcs:[a]},Date.parse('2026-11-01T00:00:00Z
 const run=(age,{id=1,status='completed',conclusion='success',duration=0}={})=>({id,status,conclusion,createdAt:iso(now-age*60000-duration*60000),updatedAt:iso(now-age*60000)});
 assert(decision([run(16)],{now}).due);assert(!decision([run(14)],{now}).due);
 assert(decision([run(16,{conclusion:'failure'})],{now}).due,'Incomplete sources continue at the normal cadence');
+// A repeated failure backs off (30, 60, then at most 120 minutes); one success restores 15 minutes.
+const streak=(n,age,extra=[])=>[...Array.from({length:n},(_,i)=>run(age+i*20,{id:100+i,conclusion:'failure'})),...extra];
+assert(decision(streak(2,16),{now}).due,'Two failures keep the normal cadence');
+assert.equal(decision(streak(3,16),{now}).reason,'failure-backoff');assert(decision(streak(3,31),{now}).due);
+assert(!decision(streak(4,59),{now}).due);assert(decision(streak(4,61),{now}).due);
+assert(!decision(streak(9,119),{now}).due);assert(decision(streak(9,121),{now}).due,'The back-off stops at two hours');
+assert(decision(streak(2,16,[run(60,{id:1}),...streak(5,80)]),{now}).due,'Only the streak since the newest success counts');
+assert(decision(streak(3,16).map((r,i)=>i?r:{...r,conclusion:'cancelled'}),{now}).due,'A cancelled run is neither a success nor a failure');
+assert(decision(streak(9,2,[]).map(r=>({...r,createdAt:iso(now-30*60000)})),{now,importer:true,sourcePublishedAt:iso(now-2*60000)}).due,'A new source snapshot still wakes a failing importer');
 for(const status of ['queued','in_progress','waiting','requested','pending'])assert.equal(decision([run(1),run(120,{id:2,status})],{now}).reason,'already-running');
 assert(decision([],{now}).due);
 assert.throws(()=>decision([{...run(16),updatedAt:'invalid'}],{now}));
@@ -76,8 +85,15 @@ mode='ok';posts=[];report=await recoverMutualFunds({...opts,token:null,apply:tru
 await assert.rejects(recoverMutualFunds({...opts,repository:'fixture/other'}));
 const workflow=readFileSync('.github/workflows/mutual-funds-recovery.yml','utf8');
 assert.match(workflow,/ref: main/);assert.match(workflow,/head_repository.full_name == github.repository/);
-assert.match(workflow,/actions: write/);assert.match(workflow,/Deploy/);
+assert.match(workflow,/actions: write/);assert.match(workflow,/cron:/,'The standalone workflow remains the fallback clock');
+assert(!/^\s+workflow_run:/m.test(workflow),'Deploy completions no longer start one recovery run each');
 assert(!/SYNC_PUSH_TOKEN|AMFI_ACTIONS_TOKEN|secrets\.|cancel-in-progress: true|cloudflare|wrangler/.test(workflow));
+// The completion clock: every Deploy run ends with the same bounded check, never failing the publication.
+const deploy=readFileSync('.github/workflows/deploy.yml','utf8'),step=deploy.slice(deploy.indexOf('- name: Recover missed Mutual Fund'));
+assert(deploy.indexOf('- name: Recover missed Mutual Fund')>deploy.indexOf('- name: Report actual publication'),'Recovery runs after the publication is reported');
+assert.match(step,/^\s+if: always\(\) && steps\.checkout\.outcome == 'success'\n\s+continue-on-error: true\n\s+run: node scripts\/recover-mutual-funds\.mjs --apply$/m);
+assert.match(deploy,/^permissions:\n(?:  .*\n)*  actions: write$/m);
+for(const name of ['Mutual Fund disclosure capture','Private MF Scanner capture'])assert(deploy.includes(`- "${name}"`),`${name} completions reach the recovery clock`);
 for(const file of ['mutual-funds-refresh.yml','mutual-funds-scanner.yml']){
   const content=readFileSync('.github/workflows/'+file,'utf8');assert.match(content,/ref: main/);assert.match(content,/MF_SOURCE_SHA=\$\(git rev-parse HEAD\)/);
 }
