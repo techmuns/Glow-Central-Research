@@ -27,7 +27,9 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Measured 26 Nov 2026: median 7 minutes, longest 10. The ceiling still covers every step
+    # budget below in sequence, so the always() save step is never cut short.
+    timeout-minutes: 70
     env:
       FAMILY_HOLDINGS_LIVE: 'true'
       GITHUB_TOKEN: ${{ github.token }}
@@ -46,7 +48,8 @@ jobs:
           node-version: '22'
       - name: Restore retained data on the GitHub runner
         id: restore
-        timeout-minutes: 45
+        # Normally under a minute (a release download); a stalled one fails fast instead of holding a runner.
+        timeout-minutes: 15
         run: node scripts/mutual-funds-github.mjs restore
       - name: Set isolated source directory
         run: echo "AMFIBEAS_PATH=$RUNNER_TEMP/amfibeas" >> "$GITHUB_ENV"

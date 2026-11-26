@@ -1216,10 +1216,37 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 
 /* ── Screening Funnel (tabs/funnel.js) ───────────────────────────────────────── */
 .fnl-grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; align-items: start; }
-.fnl-left { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 12px; }
+/* z-index: the panel paints over the table while the table slides out from under it on unfold. */
+.fnl-left { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 12px; z-index: 2; }
 .fnl-right { min-width: 0; }
 
 .fnl-lefthead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fnl-lefthead-end, .fnl-ed-head-end { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Folding the panel away: the control in its head, and the slim rail it leaves behind. The rail
+   keeps one pip per stage (count + the stage's ramp colour, its underline narrowing with the
+   survivors) so the funnel stays legible and switchable while the table takes the width. */
+.fnl-grid.fnl-collapsed { grid-template-columns: 60px minmax(0, 1fr); }
+.fnl-collapse, .fnl-rail-open { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 8px; color: rgb(var(--text-slate-500, 100 116 139)); transition: transform 160ms cubic-bezier(.23, 1, .32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+.fnl-collapse { width: 28px; height: 28px; }
+.fnl-collapse:active, .fnl-rail-open:active { transform: scale(.95); }
+.fnl-collapse:focus-visible, .fnl-rail-open:focus-visible { outline: 2px solid var(--accent-600); outline-offset: 2px; }
+.fnl-left-rail { gap: 10px; padding: 7px 6px 12px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 14px; background: rgb(var(--surface-white, 255 255 255)); box-shadow: 0 1px 3px rgb(15 23 42 / .05); }
+.fnl-rail-open { width: 100%; height: 34px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); background: rgb(var(--surface-slate-50, 248 250 252)); color: rgb(var(--text-slate-600, 71 85 105)); }
+.fnl-rail-stages { display: flex; flex-direction: column; gap: 6px; }
+.fnl-pip { position: relative; display: flex; align-items: center; justify-content: center; height: 32px; padding: 0 2px 0 5px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 8px; background: rgb(var(--surface-white, 255 255 255)); color: rgb(var(--text-slate-600, 71 85 105)); overflow: hidden; cursor: pointer; transition: transform 160ms cubic-bezier(.23, 1, .32, 1), border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+.fnl-pip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--c1, #6366f1), var(--c2, #a855f7)); }
+.fnl-pip::after { content: ""; position: absolute; left: 7px; right: 4px; bottom: 3px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--c1, #6366f1), var(--c2, #a855f7)); opacity: .5; transform: scaleX(var(--w, 1)); }
+.fnl-pip-count { font-size: 11px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.fnl-pip:active { transform: scale(.97); }
+.fnl-pip:focus-visible { outline: none; box-shadow: 0 0 0 2px rgb(99 102 241 / .55); }
+.fnl-pip-active { border-color: transparent; background: rgb(var(--surface-indigo-50, 238 242 255) / .6); color: rgb(var(--text-slate-900, 15 23 42)); box-shadow: 0 0 0 1.5px rgb(99 102 241 / .5); }
+.fnl-rail-label { align-self: center; padding-top: 2px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--text-slate-400, 148 163 184)); }
+@media (hover: hover) and (pointer: fine) {
+  .fnl-collapse:hover, .fnl-rail-open:hover { background: rgb(var(--surface-indigo-50, 238 242 255)); color: var(--accent-600); }
+  .fnl-pip:hover { border-color: rgb(var(--edge-indigo-200, 199 210 254)); }
+}
+@media (prefers-reduced-motion: reduce) { .fnl-collapse, .fnl-rail-open, .fnl-pip { transition: background-color 150ms ease, color 150ms ease; } .fnl-collapse:active, .fnl-rail-open:active, .fnl-pip:active { transform: none; } }
 .fnl-lefthead-title { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: rgb(var(--text-slate-500, 100 116 139)); }
 /* The per-stage AND/OR control: a plain sentence with two pills in the middle. */
 .fnl-matchseg { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -1289,15 +1316,60 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fnl-inflection { align-items: flex-start; line-height: 1.4; padding-top: 4px; border-top: 1px dashed rgb(var(--edge-slate-200, 226 232 240)); margin-top: 2px; }
 
 .fnl-right-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.fnl-right-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.fnl-right-dot { flex: none; align-self: center; width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--stage-c1, var(--brand-500)), var(--stage-c2, var(--brand-mid))); }
 .fnl-right-stage { font-size: 15px; font-weight: 700; color: rgb(var(--text-slate-800, 30 41 59)); }
-.fnl-right-count { margin-left: 8px; font-size: 13px; color: rgb(var(--text-slate-500, 100 116 139)); font-weight: 500; }
+.fnl-right-count { font-size: 13px; color: rgb(var(--text-slate-500, 100 116 139)); font-weight: 500; }
 .fnl-rescue-note { font-size: 11px; font-weight: 600; color: rgb(var(--text-indigo-700, 67 56 202)); background: rgb(var(--surface-indigo-50, 238 242 255)); padding: 3px 8px; border-radius: 7px; }
 
-.fnl-fw { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.fnl-fw-hi { background: rgb(var(--surface-emerald-50, 236 253 245)); color: rgb(var(--text-emerald-700, 4 120 87)); }
-.fnl-fw-mid { background: rgb(var(--surface-amber-50, 255 251 235)); color: rgb(var(--text-amber-700, 180 83 9)); }
-.fnl-fw-lo { background: rgb(var(--surface-slate-100, 241 245 249)); color: rgb(var(--text-slate-600, 71 85 105)); }
-.fnl-fw-fail { background: rgb(var(--surface-rose-50, 255 241 242)); color: rgb(var(--text-rose-700, 190 18 60)); }
+/* The table. A strip in the selected stage's ramp colour tops the card, so the list reads as the
+   stage picked on the left. */
+.fnl-right [data-score-table] { position: relative; }
+.fnl-right [data-score-table]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--stage-c1, var(--brand-500)), var(--stage-c2, var(--brand-mid))); }
+
+/* Column headings carry their family's colour — Framework gold, returns sky, growth violet, balance
+   sheet & cash teal, valuation fuchsia — as tinted text over a matching underline. */
+.fnl-right [data-table-head] { background: rgb(var(--surface-slate-50, 250 248 241)); }
+.fnl-right [data-table-head] th { --fam: var(--text-slate-500, 107 104 128); color: rgb(var(--fam)); box-shadow: inset 0 -2px 0 rgb(var(--fam) / .35); }
+.fnl-right [data-table-head] th:is([data-sort="Framework"], [data-sort="Total"]) { --fam: var(--text-indigo-700, 125 95 22); }
+.fnl-right [data-table-head] th:is([data-sort="ROCE"], [data-sort="ROE"]) { --fam: var(--text-sky-700, 13 106 134); }
+.fnl-right [data-table-head] th:is([data-sort="Sales 3Y"], [data-sort="Profit 3Y"]) { --fam: var(--text-violet-700, 91 63 158); }
+.fnl-right [data-table-head] th:is([data-sort="D/E"], [data-sort="Cash conv"]) { --fam: var(--text-teal-700, 13 102 89); }
+.fnl-right [data-table-head] th:is([data-sort="P/E"], [data-sort="P/B"], [data-sort="Div Y"]) { --fam: var(--text-fuchsia-700, 153 47 83); }
+
+/* The company column stays put while the figures scroll sideways under it. */
+.fnl-right th[data-sort="name"], .fnl-right td:has(> [data-record-identity]) { position: sticky; left: 0; z-index: 1; background: rgb(var(--surface-white, 255 255 255)); box-shadow: inset -1px 0 0 rgb(var(--edge-slate-200, 228 221 205)); }
+.fnl-right [data-table-head] th[data-sort="name"] { z-index: 2; background: rgb(var(--surface-slate-50, 250 248 241)); box-shadow: inset -1px 0 0 rgb(var(--edge-slate-200, 228 221 205)), inset 0 -2px 0 rgb(var(--fam) / .35); }
+@media (hover: hover) and (pointer: fine) {
+  .fnl-right [data-table-head] th[data-sort]:hover { color: var(--accent-600); }
+  .fnl-right tbody tr.row-line:hover, .fnl-right tbody tr.row-line:hover > td:has(> [data-record-identity]) { background: rgb(var(--surface-indigo-50, 251 247 236)); }
+}
+
+/* Financial figures: the unit dimmed so the number reads first; a top-fifth figure on a green
+   tint, a bottom-fifth one in amber, a shrinking growth figure in red (see toneBands in funnel.js). */
+.fnl-v { display: inline-block; padding: 2px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.fnl-v-none { color: rgb(var(--text-slate-300, 146 141 161)); }
+.fnl-unit { margin-left: 1px; font-size: .86em; opacity: .55; }
+.fnl-v-top { background: rgb(var(--surface-emerald-50, 232 243 238)); color: rgb(var(--text-emerald-700, 4 95 69)); font-weight: 700; }
+.fnl-v-low { color: rgb(var(--text-amber-700, 146 86 10)); }
+.fnl-v-neg { color: rgb(var(--text-rose-600, 185 28 28)); font-weight: 600; }
+
+/* The Framework score: the total on a tinted chip over a meter of how much of the 10 it earned. */
+.fnl-score { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; vertical-align: middle; }
+.fnl-score-num { padding: 1px 7px; border-radius: 6px; font-size: 12px; font-weight: 800; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fnl-score-max { margin-left: 1px; font-size: 10.5px; font-weight: 600; opacity: .6; }
+.fnl-score-meter { display: block; width: 44px; height: 4px; border-radius: 999px; overflow: hidden; background: rgb(var(--surface-slate-100, 239 234 221)); }
+.fnl-score-meter > span { display: block; width: 100%; height: 100%; border-radius: inherit; transform-origin: left center; background: currentColor; opacity: .8; }
+.fnl-score-hi { color: rgb(var(--text-emerald-700, 4 95 69)); }
+.fnl-score-hi .fnl-score-num { background: rgb(var(--surface-emerald-50, 232 243 238)); }
+.fnl-score-mid { color: rgb(var(--text-amber-700, 146 86 10)); }
+.fnl-score-mid .fnl-score-num { background: rgb(var(--surface-amber-50, 253 243 226)); }
+.fnl-score-lo { color: rgb(var(--text-slate-600, 85 81 107)); }
+.fnl-score-lo .fnl-score-num { background: rgb(var(--surface-slate-100, 239 234 221)); }
+.fnl-score-fail { color: rgb(var(--text-rose-700, 153 27 27)); }
+.fnl-score-fail .fnl-score-num { background: rgb(var(--surface-rose-50, 253 236 236)); }
+.fnl-score-part { font-size: 11px; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fnl-score-none { color: rgb(var(--text-slate-300, 146 141 161)); }
 
 /* The two toggles above the table: Financial ⟷ Qualitative columns, and Screened ⟷ Client list. */
 .fnl-modes { display: inline-flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -1307,6 +1379,7 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 
 /* Client-list mode has no funnel to tune, so the left pane collapses and the table spans the column. */
 .fnl-grid-noleft { grid-template-columns: 1fr; }
+.fnl-grid-noleft:not(.fnl-collapsed) .fnl-left { position: static; }
 
 /* The row-click deep-dive popup (ui/framework-drill.js) — read-only full view of one company. */
 /* The card fits inside the overlay's padding (p-4, sm:p-8) and the container's my-8, so the overlay
@@ -1504,8 +1577,13 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 [data-fwd-quick] { margin-bottom: 4px; }
 
 @media (max-width: 1024px) {
-  .fnl-grid { grid-template-columns: 1fr; }
+  .fnl-grid, .fnl-grid.fnl-collapsed { grid-template-columns: 1fr; }
   .fnl-left { position: static; }
+  .fnl-left-rail { flex-direction: row; align-items: center; padding: 6px; }
+  .fnl-rail-open { width: 40px; }
+  .fnl-rail-stages { flex-direction: row; flex-wrap: wrap; }
+  .fnl-pip { min-width: 52px; padding: 0 8px 0 10px; }
+  .fnl-rail-label { display: none; }
 }
 @media (max-width: 680px) {
   .fnl-right-head { flex-wrap: wrap; }

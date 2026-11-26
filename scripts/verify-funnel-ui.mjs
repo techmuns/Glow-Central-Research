@@ -1,6 +1,7 @@
 // verify-funnel-ui.mjs — the Screening Funnel, driven in a real browser against the committed site.
 //
-// Asserts the two-pane funnel renders, the stages narrow, clicking a stage filters the table, a live
+// Asserts the two-pane funnel renders, the stages narrow, the table opens best-first on the Framework
+// with the company column pinned, the panel folds into a remembered rail, clicking a stage filters the table, a live
 // threshold edit moves the counts without a reload, Match ANY loosens the quantitative cut, and the
 // page runs with no uncaught error. Serves public/ itself and stubs /api/ so it boots offline.
 import assert from 'node:assert/strict';
@@ -77,6 +78,75 @@ try {
   const rows = await page.locator('.fnl-right tbody tr:not([aria-hidden="true"])').count();
   assert.ok(rows > 0, 'table has rows');
   pass(`table shows ${rows} rows`);
+
+  // 2b) The table opens best-first on the Framework: it is the first column after the company, it
+  //     carries the sort arrow, and the scores down the first rows never rise.
+  const top = await page.evaluate(() => {
+    const heads = [...document.querySelectorAll('.fnl-right thead th')].map((t) => t.textContent.trim());
+    const scores = [...document.querySelectorAll('.fnl-right tbody tr.row-line')].slice(0, 25)
+      .map((tr) => tr.querySelector('.fnl-score-num')?.textContent.trim() || '')
+      .map((t) => (/^\d+/.test(t) ? Number(t.match(/^\d+/)[0]) : -1));
+    return { heads, scores };
+  });
+  assert.match(top.heads[1] || '', /^Framework\s*▾$/, `Framework is the first data column and the active sort (${top.heads.slice(0, 3).join(' | ')})`);
+  assert.ok(top.scores.length > 0 && top.scores.every((s, i) => i === 0 || s <= top.scores[i - 1]), `Framework scores descend (${top.scores.join(',')})`);
+  pass(`default sort is Framework, best first (${top.scores.slice(0, 5).join(', ')}…)`);
+
+  // 2c) The company column stays pinned while the figures scroll sideways.
+  const pinned = await page.evaluate(() => {
+    const sc = document.querySelector('.fnl-right [data-table-scroll]');
+    sc.scrollLeft = sc.scrollWidth;
+    const td = document.querySelector('.fnl-right tbody tr.row-line td:has(> [data-record-identity])');
+    const gap = Math.abs(td.getBoundingClientRect().left - sc.getBoundingClientRect().left);
+    const moved = sc.scrollLeft;
+    sc.scrollLeft = 0;
+    return { gap, moved };
+  });
+  assert.ok(pinned.gap < 2, `the company column stays at the scroller's left edge (off by ${pinned.gap}px after ${pinned.moved}px of scroll)`);
+  pass('company column pinned while scrolling sideways');
+
+  // 2c') Shading is a position in the selected STAGE, and says so: a shaded cell names the stage and
+  //      its basis, and searching for that company keeps the same shade and the same sentence.
+  const shaded = await page.evaluate(() => {
+    const span = document.querySelector('.fnl-right tbody tr.row-line .fnl-v-top');
+    const tr = span?.closest('tr');
+    return span ? { name: tr.querySelector('[data-record-name]')?.textContent.trim(), key: tr.dataset.rowKey, title: span.getAttribute('title') } : null;
+  });
+  assert.ok(shaded, 'at least one figure is shaded as top fifth');
+  assert.match(shaded.title, /top fifth of the \d+ companies with a figure at the Valuation stage/, `a shaded cell names its basis (${shaded.title})`);
+  await page.fill('.fnl-right [data-table-search]', shaded.name);
+  await page.waitForTimeout(400);
+  const afterSearch = await page.evaluate(({ key, title }) => {
+    const tr = document.querySelector(`.fnl-right tbody tr.row-line[data-row-key="${CSS.escape(key)}"]`);
+    return !!tr && [...tr.querySelectorAll('.fnl-v-top')].some((s) => s.getAttribute('title') === title);
+  }, shaded);
+  assert.ok(afterSearch, 'a searched company keeps its stage-relative shade and title');
+  await page.fill('.fnl-right [data-table-search]', '');
+  await page.waitForTimeout(400);
+  pass(`shading is stage-relative and survives a search (${shaded.name})`);
+
+  // 2d) The funnel folds into a rail: the table widens, the rail keeps a pip per stage that still
+  //     switches the list, the choice survives a reload, and unfolding brings the panel back.
+  const wideBefore = await page.evaluate(() => document.querySelector('.fnl-right').getBoundingClientRect().width);
+  await page.click('.fnl-lefthead [data-fnl-collapse]');
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('.fnl-left-rail .fnl-pip').count(), 6, 'the folded rail shows one pip per stage');
+  const wideAfter = await page.evaluate(() => document.querySelector('.fnl-right').getBoundingClientRect().width);
+  assert.ok(wideAfter > wideBefore + 200, `folding widens the table (${Math.round(wideBefore)} -> ${Math.round(wideAfter)}px)`);
+  assert.equal(await page.locator('.fnl-rail-open').getAttribute('aria-expanded'), 'false', 'the rail control reports the panel as collapsed');
+  await page.click('.fnl-pip[data-fnl-stage="marketCap"]');
+  await page.waitForTimeout(400);
+  assert.equal((await page.locator('.fnl-right-stage').textContent()).trim(), 'Market cap', 'a pip switches the stage while folded');
+  assert.equal(await page.locator('.fnl-left-rail').count(), 1, 'switching a stage keeps the panel folded');
+  await page.reload();
+  await page.locator('.fnl-right tbody tr.row-line').first().waitFor({ timeout: 30000 });
+  assert.equal(await page.locator('.fnl-left-rail').count(), 1, 'the fold is remembered across a reload');
+  await page.click('.fnl-rail-open');
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('.fnl-stg').count(), 6, 'unfolding brings the full funnel back');
+  await page.click('[data-fnl-stage="valuation"]');
+  await page.waitForTimeout(400);
+  pass(`fold/unfold: table ${Math.round(wideBefore)} -> ${Math.round(wideAfter)}px, pips switch stages, remembered on reload`);
 
   // 3) Clicking a stage selects it and shows its editor.
   await page.click('[data-fnl-stage="sector"]');
