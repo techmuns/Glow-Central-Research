@@ -21,7 +21,28 @@ const confWord = (c) => (c ? `<span class="fwd-conf">${escapeHtml(c)} confidence
 // a company never re-spends an AI call. localStorage, wrapped — a private window just means no cache.
 const REPORT_KEY = (t) => `glow:fwd-idea:v1:${String(t || '').toUpperCase()}`;
 function readReportCache(t) { try { const v = JSON.parse(localStorage.getItem(REPORT_KEY(t)) || 'null'); return v && v.text ? v : null; } catch { return null; } }
-function writeReportCache(t, text) { try { localStorage.setItem(REPORT_KEY(t), JSON.stringify({ text, at: Date.now() })); } catch { /* private window — fine */ } }
+function writeReportCache(t, text, at) { try { localStorage.setItem(REPORT_KEY(t), JSON.stringify({ text, at: at || Date.now() })); } catch { /* private window — fine */ } }
+
+// The report is SHARED for everyone through the Worker store (/api/framework-idea): once any reader
+// generates it, every device reads it free. localStorage is kept only as a fast, offline-friendly
+// mirror — the shared copy is the source of truth. Both are free reads; neither runs an AI call.
+const IDEA_ROUTE = 'api/framework-idea';
+async function readSharedReport(t) {
+  const ticker = String(t || '').trim();
+  if (!ticker) return null;
+  try {
+    const r = await fetch(`${IDEA_ROUTE}?ticker=${encodeURIComponent(ticker)}`, { headers: { accept: 'application/json' }, cache: 'no-cache' });
+    if (!r.ok) return null;
+    const b = await r.json();
+    const idea = b && b.ok ? b.idea : null;
+    return idea && idea.text ? { text: idea.text, at: Date.parse(idea.generatedAt) || null } : null;
+  } catch { return null; }
+}
+function writeSharedReport(t, text, model) {
+  try {
+    fetch(IDEA_ROUTE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ticker: String(t || ''), text: String(text || ''), model: model || null }) }).catch(() => {});
+  } catch { /* best effort — the local mirror still holds it */ }
+}
 const shortDate = (ts) => { try { return new Date(ts).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' }); } catch { return ''; } };
 
 // Render the model's markdown report through Ask Research's own DOM-based subset renderer (never
@@ -227,7 +248,7 @@ function wireIdeaReport(root, company) {
       const live = await import('../data/ai-insights-live.js');
       const res = await live.writeIdea({ ticker: company.ticker, name: company.name, isCurrent: alive, onText: (t) => { if (alive()) showReport(t, true); } });
       if (!alive()) return;
-      if (res.status === 'ok' && res.text) { writeReportCache(company.ticker, res.text); showReport(res.text); setRegen(Date.now()); }
+      if (res.status === 'ok' && res.text) { writeReportCache(company.ticker, res.text); writeSharedReport(company.ticker, res.text, res.model); showReport(res.text); setRegen(Date.now()); }
       else if (res.status === 'unconfigured') { if (quick) quick.hidden = false; out.innerHTML = '<p class="fwd-idea-note">The AI report writer isn’t switched on for this deployment yet — the quick read below stands.</p>'; runBtn.remove(); }
       else if (res.status === 'stale') { /* the reader moved on before it finished */ }
       else fallBack(`Couldn’t write the report just now${res.message ? ` — ${res.message}` : ''}. The quick read below still stands.`);
@@ -235,8 +256,15 @@ function wireIdeaReport(root, company) {
   };
   runBtn.addEventListener('click', run);
 
+  // Paint the local mirror instantly if we have one, then prefer the SHARED copy (another desk member
+  // may have generated or regenerated a newer one). Both are free reads — no AI call here.
   const cached = readReportCache(company.ticker);
   if (cached) { showReport(cached.text); setRegen(cached.at); }
+  readSharedReport(company.ticker).then((shared) => {
+    if (!alive() || !shared) return;
+    writeReportCache(company.ticker, shared.text, shared.at);   // keep the local mirror in step
+    showReport(shared.text); setRegen(shared.at);
+  }).catch(() => {});
 }
 
 /**

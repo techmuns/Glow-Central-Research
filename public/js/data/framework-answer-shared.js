@@ -35,11 +35,11 @@ export const QUESTION_EVIDENCE = {
 };
 
 // Bounds — ceilings on one request, never a judgement about how many companies to answer.
-export const FA_RATIONALE_MAX = 280;   // one tight sentence in the question's own terms
+export const FA_RATIONALE_MAX = 600;   // 2–3 specific sentences — figure/trend led, not a generic clause
 export const FA_CITATIONS_MAX = 6;     // per question
-export const FA_REQUEST_BYTES = 120000; // the evidence packet the model is handed (concalls are long)
+export const FA_REQUEST_BYTES = 150000; // the evidence packet the model is handed (concalls are long)
 export const FA_COMPANY_LIMIT = 1200;
-export const FA_ANSWER_VERSION = 1;    // bump to re-ask every company (a prompt/schema change)
+export const FA_ANSWER_VERSION = 2;    // bump to re-ask every company (a prompt/schema change)
 
 const clean = (v) => String(v ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim();
 const isScore = (v) => v === 0 || v === 1 || v === 2;
@@ -98,11 +98,12 @@ export function buildResponseSchema(criteria) {
 }
 
 export const SYSTEM_PROMPT = [
-  'You are an equity-research analyst answering a fixed scoring framework for ONE company from the evidence provided.',
-  'You JUDGE the evidence against each question\'s 0/1/2 rubric — you do NOT invent facts, and you do NOT add numbers or claims the evidence does not contain.',
-  'Answer EVERY question. Score 0, 1 or 2 strictly per that question\'s rubric when the evidence supports a judgement; score null when the evidence does not address the question. NEVER score 0 to mean "unknown" — 0 means the evidence shows the weak end of the rubric; null means the evidence is silent.',
-  'For every non-null score, give a ONE-LINE rationale in the question\'s own terms (moat / switching costs / catalyst / proof points), PARAPHRASED — never copy a sentence verbatim from a paid concall summary — and cite at least one piece of evidence (its kind and a short label, with a url/date when the evidence has one).',
-  'Governance: value "fail" only on a clearly cited red flag (pledge, auditor concern, related-party abuse, poor capital allocation); "unknown" unless the evidence speaks to governance. Never auto-pass — clean governance needs a human read, so "pass" requires explicit positive evidence.',
+  'You are an experienced equity-research analyst answering a fixed 0/1/2 scoring framework for ONE company, judging ONLY the evidence provided — its financials, corporate announcements, earnings-call (concall) notes and broker research.',
+  'You JUDGE the evidence against each question\'s rubric — you do NOT invent facts, and you add NO number, order, customer, capacity, margin, target or claim the evidence does not contain.',
+  'Answer EVERY question. Score 0, 1 or 2 strictly per that question\'s rubric when the evidence supports a judgement; score null ONLY when the evidence is genuinely silent on it. NEVER score 0 to mean "unknown" — 0 means the evidence shows the weak end of the rubric; null means no evidence speaks to the question.',
+  'Make every rationale GENUINELY SPECIFIC AND DETAILED, never generic. In 2–3 tight sentences: LEAD with the concrete figure, trend, named order or customer, capacity, margin or broker target the evidence actually gives, THEN say WHY it supports the score in the question\'s own terms (moat / switching costs / growth runway / catalyst / proof points). e.g. "Order book of ₹X cr, Y% of it defence, with a named Z win in <month>, points to a multi-year runway" — NOT "strong order book". Prefer a trend across years or a comparison (this year vs last, growth vs valuation) over a lone number, and corroborate across sources where you can (a concall remark backed by an announcement or a broker note).',
+  'Paraphrase in your own words — never copy a sentence verbatim from a paid concall summary — and cite EVERY piece of evidence you lean on (its kind and a short label, with the url/date when it has one). Do not cite what you did not use.',
+  'Governance: value "fail" only on a clearly cited red flag (pledge, auditor concern, related-party abuse, poor capital allocation); "unknown" unless the evidence speaks to governance. Never auto-pass — "pass" requires explicit positive cited evidence.',
   'Prefer the most recent and most specific evidence. Output only the schema.',
 ].join(' ');
 
@@ -132,7 +133,7 @@ export function renderEvidence(evidence) {
     if (!items.length) return null;
     const head = { financials: 'FINANCIALS', announcement: 'CORPORATE ANNOUNCEMENTS', concall: 'EARNINGS-CALL (concall) NOTES', broker: 'BROKER RESEARCH' }[kind] || kind.toUpperCase();
     const body = items
-      .map((e) => `- ${clean(e.label)}${e.date ? ` (${e.date})` : ''}${e.url ? ` <${e.url}>` : ''}\n  ${clean(e.text).slice(0, 4000)}`)
+      .map((e) => `- ${clean(e.label)}${e.date ? ` (${e.date})` : ''}${e.url ? ` <${e.url}>` : ''}\n  ${clean(e.text).slice(0, 5000)}`)
       .join('\n');
     return `### ${head}\n${body}`;
   }).filter(Boolean);
