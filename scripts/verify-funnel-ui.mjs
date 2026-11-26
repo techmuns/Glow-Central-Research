@@ -1,6 +1,7 @@
 // verify-funnel-ui.mjs — the Screening Funnel, driven in a real browser against the committed site.
 //
-// Asserts the two-pane funnel renders, the stages narrow, clicking a stage filters the table, a live
+// Asserts the two-pane funnel renders, the stages narrow, the table opens best-first on the Framework
+// with the company column pinned, the panel folds into a remembered rail, clicking a stage filters the table, a live
 // threshold edit moves the counts without a reload, Match ANY loosens the quantitative cut, and the
 // page runs with no uncaught error. Serves public/ itself and stubs /api/ so it boots offline.
 import assert from 'node:assert/strict';
@@ -12,9 +13,29 @@ const { chromium } = await import(`${process.env.PLAYWRIGHT_ROOT || '/opt/node22
 const root = resolve('public');
 const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff' };
 
-const server = createServer((req, res) => {
+// Step 8 switches the AI writer on and streams a long 5-Minute Idea slowly, a chunk at a time, so
+// the drill can be scrolled while text is still arriving.
+let streamResearch = false;
+const STREAM_END = 'Last watch item: whether the new outlets ramp on schedule.';
+const streamBullets = (label, n) => Array.from({ length: n }, (_, i) => `- **${label} ${i + 1}** — margin was ${30 + i}.${n}% against ${20 + i}% a year ago, which matters for operating leverage as new outlets ramp. [KPI: Operating margin]`).join('\n');
+const STREAM_REPORT = `VERDICT: Watch — a deliberately long streamed report.\n\n## What we like\n${streamBullets('Strength', 8)}\n\n## What we don't like\n${streamBullets('Concern', 8)}\n\n## Key financials\n| Metric | Value |\n| --- | --- |\n| EBITDA margin | 37.1% |\n| Outlets | 518 |\n\n## What to watch\n${streamBullets('Watch', 4)}\n- ${STREAM_END}`;
+const STREAM_CHUNK = 48, STREAM_DELAY_MS = 110;
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
+const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://x').pathname;
   res.setHeader('cache-control', 'no-cache');
+  if (streamResearch && path === '/api/research') {
+    req.resume();
+    if (req.method !== 'POST') { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"configured":true}'); return; }
+    res.writeHead(200, { 'content-type': 'application/x-ndjson' });
+    for (let i = 0; i < STREAM_REPORT.length && !res.destroyed; i += STREAM_CHUNK) {
+      res.write(`${JSON.stringify({ type: 'text', text: STREAM_REPORT.slice(i, i + STREAM_CHUNK) })}\n`);
+      await sleep(STREAM_DELAY_MS);
+    }
+    res.end(`${JSON.stringify({ type: 'done' })}\n`);
+    return;
+  }
   if (path.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
   try {
     const file = resolve(root, `.${path === '/' ? '/index.html' : path}`);
@@ -57,6 +78,75 @@ try {
   const rows = await page.locator('.fnl-right tbody tr:not([aria-hidden="true"])').count();
   assert.ok(rows > 0, 'table has rows');
   pass(`table shows ${rows} rows`);
+
+  // 2b) The table opens best-first on the Framework: it is the first column after the company, it
+  //     carries the sort arrow, and the scores down the first rows never rise.
+  const top = await page.evaluate(() => {
+    const heads = [...document.querySelectorAll('.fnl-right thead th')].map((t) => t.textContent.trim());
+    const scores = [...document.querySelectorAll('.fnl-right tbody tr.row-line')].slice(0, 25)
+      .map((tr) => tr.querySelector('.fnl-score-num')?.textContent.trim() || '')
+      .map((t) => (/^\d+/.test(t) ? Number(t.match(/^\d+/)[0]) : -1));
+    return { heads, scores };
+  });
+  assert.match(top.heads[1] || '', /^Framework\s*▾$/, `Framework is the first data column and the active sort (${top.heads.slice(0, 3).join(' | ')})`);
+  assert.ok(top.scores.length > 0 && top.scores.every((s, i) => i === 0 || s <= top.scores[i - 1]), `Framework scores descend (${top.scores.join(',')})`);
+  pass(`default sort is Framework, best first (${top.scores.slice(0, 5).join(', ')}…)`);
+
+  // 2c) The company column stays pinned while the figures scroll sideways.
+  const pinned = await page.evaluate(() => {
+    const sc = document.querySelector('.fnl-right [data-table-scroll]');
+    sc.scrollLeft = sc.scrollWidth;
+    const td = document.querySelector('.fnl-right tbody tr.row-line td:has(> [data-record-identity])');
+    const gap = Math.abs(td.getBoundingClientRect().left - sc.getBoundingClientRect().left);
+    const moved = sc.scrollLeft;
+    sc.scrollLeft = 0;
+    return { gap, moved };
+  });
+  assert.ok(pinned.gap < 2, `the company column stays at the scroller's left edge (off by ${pinned.gap}px after ${pinned.moved}px of scroll)`);
+  pass('company column pinned while scrolling sideways');
+
+  // 2c') Shading is a position in the selected STAGE, and says so: a shaded cell names the stage and
+  //      its basis, and searching for that company keeps the same shade and the same sentence.
+  const shaded = await page.evaluate(() => {
+    const span = document.querySelector('.fnl-right tbody tr.row-line .fnl-v-top');
+    const tr = span?.closest('tr');
+    return span ? { name: tr.querySelector('[data-record-name]')?.textContent.trim(), key: tr.dataset.rowKey, title: span.getAttribute('title') } : null;
+  });
+  assert.ok(shaded, 'at least one figure is shaded as top fifth');
+  assert.match(shaded.title, /top fifth of the \d+ companies with a figure at the Valuation stage/, `a shaded cell names its basis (${shaded.title})`);
+  await page.fill('.fnl-right [data-table-search]', shaded.name);
+  await page.waitForTimeout(400);
+  const afterSearch = await page.evaluate(({ key, title }) => {
+    const tr = document.querySelector(`.fnl-right tbody tr.row-line[data-row-key="${CSS.escape(key)}"]`);
+    return !!tr && [...tr.querySelectorAll('.fnl-v-top')].some((s) => s.getAttribute('title') === title);
+  }, shaded);
+  assert.ok(afterSearch, 'a searched company keeps its stage-relative shade and title');
+  await page.fill('.fnl-right [data-table-search]', '');
+  await page.waitForTimeout(400);
+  pass(`shading is stage-relative and survives a search (${shaded.name})`);
+
+  // 2d) The funnel folds into a rail: the table widens, the rail keeps a pip per stage that still
+  //     switches the list, the choice survives a reload, and unfolding brings the panel back.
+  const wideBefore = await page.evaluate(() => document.querySelector('.fnl-right').getBoundingClientRect().width);
+  await page.click('.fnl-lefthead [data-fnl-collapse]');
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('.fnl-left-rail .fnl-pip').count(), 6, 'the folded rail shows one pip per stage');
+  const wideAfter = await page.evaluate(() => document.querySelector('.fnl-right').getBoundingClientRect().width);
+  assert.ok(wideAfter > wideBefore + 200, `folding widens the table (${Math.round(wideBefore)} -> ${Math.round(wideAfter)}px)`);
+  assert.equal(await page.locator('.fnl-rail-open').getAttribute('aria-expanded'), 'false', 'the rail control reports the panel as collapsed');
+  await page.click('.fnl-pip[data-fnl-stage="marketCap"]');
+  await page.waitForTimeout(400);
+  assert.equal((await page.locator('.fnl-right-stage').textContent()).trim(), 'Market cap', 'a pip switches the stage while folded');
+  assert.equal(await page.locator('.fnl-left-rail').count(), 1, 'switching a stage keeps the panel folded');
+  await page.reload();
+  await page.locator('.fnl-right tbody tr.row-line').first().waitFor({ timeout: 30000 });
+  assert.equal(await page.locator('.fnl-left-rail').count(), 1, 'the fold is remembered across a reload');
+  await page.click('.fnl-rail-open');
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('.fnl-stg').count(), 6, 'unfolding brings the full funnel back');
+  await page.click('[data-fnl-stage="valuation"]');
+  await page.waitForTimeout(400);
+  pass(`fold/unfold: table ${Math.round(wideBefore)} -> ${Math.round(wideAfter)}px, pips switch stages, remembered on reload`);
 
   // 3) Clicking a stage selects it and shows its editor.
   await page.click('[data-fnl-stage="sector"]');
@@ -127,6 +217,72 @@ try {
   // 8) No uncaught errors.
   assert.deepEqual(errors, [], `no page errors: ${errors.join(' | ')}`);
   pass('no uncaught errors');
+
+  // 9) The drill scrolls while a report is still streaming in, and the next chunks leave the reader
+  //    where they scrolled to. Preparing a report once ran every evidence source in one 10-second
+  //    task and, mid-stream, a 15-second ranking nobody was waiting for, so the popup could not be
+  //    scrolled until generation finished; and the card was taller than its overlay, so a wheel past
+  //    the end moved the whole card. A fresh page, because the writer's configuration is cached.
+  streamResearch = true;
+  const streamPage = await context.newPage();
+  const streamErrors = [];
+  streamPage.on('pageerror', (e) => streamErrors.push(e.message));
+  await streamPage.goto(`${origin}/#/research/funnel?scope=universe`);
+  await streamPage.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().waitFor({ timeout: 30000 });
+  await streamPage.waitForTimeout(800);
+  await streamPage.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().click();
+  await streamPage.locator('.fwd-switch').waitFor({ timeout: 8000 });
+  await streamPage.click('[data-fwd-view="idea"]');
+  await streamPage.evaluate(() => {
+    window.__fwdLongTasks = [];
+    new PerformanceObserver((list) => { for (const e of list.getEntries()) window.__fwdLongTasks.push({ at: e.startTime, ms: e.duration }); }).observe({ type: 'longtask' });
+  });
+  await streamPage.click('[data-fwd-run]');
+  // Wait for the stream to have filled the body past its height, while it is still arriving.
+  await streamPage.waitForFunction(() => {
+    const body = document.querySelector('.fwd-body');
+    const out = document.querySelector('[data-fwd-report-out]');
+    return out.textContent.length > 300 && body.scrollHeight > body.clientHeight + 400;
+  }, null, { timeout: 120000 });
+  const streamStart = await streamPage.evaluate(() => performance.now());
+  const state = () => streamPage.evaluate(() => ({
+    top: document.querySelector('.fwd-body').scrollTop,
+    text: document.querySelector('[data-fwd-report-out]').textContent.length,
+    // The report block names its phase on data-state: 'writing' while the stream is arriving.
+    busy: document.querySelector('[data-fwd-report]')?.dataset.state === 'writing',
+    overlay: document.getElementById('modal-overlay').scrollTop,
+    card: Math.round(document.getElementById('modal-container').getBoundingClientRect().top),
+  }));
+  const atStart = await state();
+  assert.ok(atStart.busy, 'the report is still streaming when the reader scrolls');
+  const box = await streamPage.locator('.fwd-body').boundingBox();
+  await streamPage.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await streamPage.mouse.wheel(0, 320);
+  await streamPage.waitForFunction((top) => document.querySelector('.fwd-body').scrollTop > top + 100, atStart.top, { timeout: 5000 });
+  const scrolled = await state();
+  // Let further chunks land, then check nothing pulled the reader back.
+  await streamPage.waitForFunction((len) => document.querySelector('[data-fwd-report-out]').textContent.length > len + 2 * 48, scrolled.text, { timeout: 15000 });
+  const later = await state();
+  assert.ok(later.busy, 'chunks were still arriving after the scroll');
+  assert.ok(Math.abs(later.top - scrolled.top) <= 2, `the next chunks leave the scroll where the reader put it (${scrolled.top} -> ${later.top})`);
+  assert.equal(later.overlay, 0, 'the overlay behind the card does not scroll');
+  assert.equal(later.card, atStart.card, 'the card itself does not move');
+  // Wheeling past the end keeps the scroll in the card.
+  for (let i = 0; i < 8; i++) await streamPage.mouse.wheel(0, 600);
+  await streamPage.waitForTimeout(200);
+  const atEnd = await state();
+  assert.equal(atEnd.overlay, 0, 'a wheel past the end of the body does not scroll the overlay');
+  assert.equal(atEnd.card, atStart.card, 'a wheel past the end of the body does not move the card');
+  // Finished: saved for the desk, or (this stub has no shared store) kept on the device as unsaved.
+  await streamPage.waitForFunction(() => /^(saved|unsaved)$/.test(document.querySelector('[data-fwd-report]')?.dataset.state || ''), null, { timeout: 60000 });
+  assert.ok((await streamPage.locator('[data-fwd-report-out]').textContent()).includes(STREAM_END), 'the whole streamed report is drawn once it finishes');
+  // No task ran long while the answer streamed: a generous bound, far below the 15-second ranking
+  // that used to land here, so a slow runner does not fail it.
+  const longest = await streamPage.evaluate((from) => Math.max(0, ...window.__fwdLongTasks.filter((t) => t.at >= from).map((t) => t.ms)), streamStart);
+  assert.ok(longest < 5000, `no task over 5s while the report streamed (longest ${Math.round(longest)}ms)`);
+  assert.deepEqual(streamErrors, [], `no page errors while streaming: ${streamErrors.join(' | ')}`);
+  await streamPage.close();
+  pass(`drill scrolls mid-stream (${atStart.top} -> ${scrolled.top}, held at ${later.top} after more chunks; longest task ${Math.round(longest)}ms)`);
 } catch (e) {
   failed = 1;
   console.error('  FAIL  ', e.message);

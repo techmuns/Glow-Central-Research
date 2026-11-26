@@ -5486,8 +5486,10 @@ the Super Investors tab's ninety-one-book revalidation walk.
 
 The collection above is expensive: a period view downloads and classifies a month of captures, and
 the AI ranking reads the retained history. `scripts/build-alert-pool.mjs` performs that collection
-ONCE per capture on the runner (`.github/workflows/alert-pool-refresh.yml`, triggered by every
-capture workflow's completion, with a best-effort schedule and `workflow_dispatch` behind it) and
+ONCE per capture on the runner (`.github/workflows/alert-pool-refresh.yml`, triggered by the
+completion of every capture workflow that writes a pooled capture, with a best-effort schedule and
+`workflow_dispatch` behind it; News capture recovery is not a trigger, because it only dispatches
+those same captures) and
 publishes the result as one Actions artifact, `alert-pool`, that the Worker serves by byte range
 (`worker/alert-pool.mjs`). **Nothing about the captures, their retention or the live collection
 changes.** The pool is an additional derived artifact, verified equal to a fresh collection, and

@@ -20,7 +20,9 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Measured 26 Nov 2026: median 20 minutes, longest 21. The ceiling still covers every step
+    # budget below in sequence, so a timed-out walk always leaves time to save its progress.
+    timeout-minutes: 60
     env:
       GITHUB_TOKEN: ${{ github.token }}
       MF_STATE_KEY: ${{ secrets.MF_STATE_KEY || secrets.FAMILY_HOLDINGS_TOKEN || secrets.GLOWVENTURES_READ_TOKEN }}
@@ -37,7 +39,8 @@ jobs:
           node-version: '22'
       - name: Restore retained data on the GitHub runner
         id: restore
-        timeout-minutes: 45
+        # Normally under a minute (a release download); a stalled one fails fast instead of holding a runner.
+        timeout-minutes: 15
         run: node scripts/mutual-funds-github.mjs restore
       - name: Capture private MF Scanner supplement
         # The collector stops after 20 minutes; a stalled process is bounded too.

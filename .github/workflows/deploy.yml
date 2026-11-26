@@ -15,38 +15,45 @@ on:
       - "scripts/lib/breakout-handover.mjs"
       - "scripts/lib/github-background-*.mjs"
   workflow_dispatch:
+  # ONLY WORKFLOWS THAT CHANGE WHAT THIS JOB UPLOADS. A deploy publishes the `public/`,
+  # `worker/` and `wrangler.jsonc` trees plus the prepared background releases (Mutual Funds,
+  # breakouts, summaries, price levels, newsletter, private-market funding). Every entry below
+  # commits to one of those trees or publishes one of those releases. A workflow that only
+  # dispatches (News capture recovery), only reads (the health and access checks) or only uploads
+  # an Actions artifact the Worker reads at request time (Alert pool, Announcement index, Telegram
+  # collection, Screener concalls, Screener Insights, bulk/block deals, IPOPlatform) changes
+  # nothing here, so it is not listed: each of those completions used to start a Deploy run that
+  # uploaded only what a listed capture had already queued, and every Deploy completion then
+  # started a Mutual Fund recovery run (26 Nov 2026: 750 Deploy and 520 recovery runs a day).
+  # Concurrency keeps one pending run, which always deploys the newest main commit.
   workflow_run:
     branches: [main]
     types: [completed]
     workflows:
-      - "Alert pool refresh"
-      - "Announcement index refresh"
       - "Corporate announcements refresh"
       - "Breakout price and volume capture"
-      - "BSE read-only access check"
-      - "NSE and BSE bulk/block refresh"
-      - "Company feed access check"
+      - "Broker channels refresh"
+      - "Broker reports refresh"
       - "Company news refresh"
       - "Corporate actions refresh"
       - "Family book sync"
-      - "Filings operational health"
-      - "Framework ideas archive"
       - "FPI activity refresh"
       - "Filings and four-category trades refresh"
+      - "Framework answers refresh"
+      - "Framework ideas archive"
+      - "Fundamentals refresh"
+      - "Funnel universe refresh"
       - "Investor exchange disclosures"
       - "Investor holdings refresh"
-      - "IPOPlatform collection"
       - "Market news refresh"
       - "Mutual Fund disclosure capture"
       - "Private MF Scanner capture"
-      - "News publication health"
-      - "News capture recovery"
       - "NSE announcements refresh"
       - "Price-move verification"
+      - "Private company descriptions"
+      - "Private company headlines"
+      - "Private deals refresh"
       - "RSS news refresh"
-      - "Screener access check"
-      - "Screener concall collection"
-      - "Screener Insights collection"
       - "Private Screener summaries"
       - "Newsletter processing"
       - "Sector KPIs refresh"
@@ -55,7 +62,6 @@ on:
       - "Sync from Sattva"
       - "Data refresh"
       - "Telegram archive"
-      - "Telegram collection"
       - "TradingView portfolio news"
       - "Twitter refresh"
   # GITHUB_TOKEN data commits do not trigger another push workflow.
@@ -86,6 +92,7 @@ jobs:
         id: credential
         run: echo "available=${{ secrets.CLOUDFLARE_API_TOKEN != '' }}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
+        id: checkout
         if: steps.credential.outputs.available == 'true'
         with:
           filter: blob:none
@@ -166,3 +173,18 @@ jobs:
             echo '::error::GitHub deployment did not succeed.'
             exit 1
           fi
+
+      # THE MUTUAL FUND RECOVERY CLOCK. GitHub drops most of this repository's cron runs, so the
+      # importer and the scanner are re-dispatched on completion events rather than on their
+      # schedules. A Deploy completes after every capture that changed the site, which made it the
+      # densest of those events, and each completion used to start a separate recovery run (520 a
+      # day on 26 Nov 2026, 138 of them cancelled before they started). The same bounded check runs
+      # here instead, in the job that already holds the checkout and the `actions: write` token:
+      # the same decisions on the same clock, without a runner per completion. The recovery
+      # workflow keeps its own schedule as the fallback for a stretch with no deploys. A failed
+      # check never fails the publication above; it is annotated on this step, and the Mutual Fund
+      # health endpoint still reports any capture it leaves overdue.
+      - name: Recover missed Mutual Fund source and holdings checks
+        if: always() && steps.checkout.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/recover-mutual-funds.mjs --apply

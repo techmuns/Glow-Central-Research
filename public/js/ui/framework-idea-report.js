@@ -86,13 +86,32 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
 
   const state = (s) => { block.dataset.state = s; };
   const say = (tone, text) => { status.dataset.reportTone = tone; status.textContent = text; };
+  // Streamed text paints at most once a frame. Every chunk re-reads the whole report so far, and
+  // one network read can carry many chunks: painting each would queue layout behind layout while
+  // the reader is scrolling. A final paint cancels a pending frame so it can never be overtaken.
+  let streamFrame = 0, streamText = '';
+  const endStream = () => { if (streamFrame) cancelAnimationFrame(streamFrame); streamFrame = 0; };
   const show = (text, streaming = false) => {
-    if (!streaming && text === shown) return;
-    shown = streaming ? null : text;
-    render(out, text, streaming);
+    if (streaming) {
+      shown = null;
+      streamText = text;
+      if (!streamFrame) {
+        streamFrame = requestAnimationFrame(() => {
+          streamFrame = 0;
+          if (!alive()) return;
+          render(out, streamText, true);
+          if (quick) quick.hidden = true;
+        });
+      }
+      return;
+    }
+    endStream();
+    if (text === shown) return;
+    shown = text;
+    render(out, text, false);
     if (quick) quick.hidden = true;
   };
-  const unshow = () => { shown = null; out.replaceChildren(); if (quick) quick.hidden = false; };
+  const unshow = () => { endStream(); shown = null; out.replaceChildren(); if (quick) quick.hidden = false; };
   const setButtons = (...list) => actions.replaceChildren(...list.filter(Boolean));
   const button = (label, cls, attrs, onClick) => {
     const b = document.createElement('button');
