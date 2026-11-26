@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 12
     permissions:
       contents: write
+      actions: write
     env:
       FAMILY_HOLDINGS_LIVE: 'true'
     steps:
@@ -40,6 +41,7 @@ jobs:
           path: public/data/tradingview-news/
           if-no-files-found: warn
       - name: Publish independent news capture
+        id: publish
         # Successful checkpoints survive a later collector failure or artifact-service outage.
         # The final gate still reports that failed collection; publishing is not approval.
         if: ${{ !cancelled() && steps.capture.outcome != 'skipped' && github.ref == 'refs/heads/main' }}
@@ -57,6 +59,16 @@ jobs:
             sleep $((attempt * 2))
           done
           exit 1
+
+      # A run that News capture recovery dispatched with the workflow token fires no workflow_run
+      # when it completes, so it requests its own follow-ups (scripts/request-follow-ups.mjs).
+      # Any other run skips this: its completion already starts them.
+      - name: Request the follow-ups this run's completion cannot start
+        if: ${{ !cancelled() && steps.publish.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/request-follow-ups.mjs --if-committed deploy.yml alert-pool-refresh.yml
       # Partial capture and Retry-After are durable before reporting failure, so the next
       # scheduled run can recover without discarding news or hammering a refusing source.
       - name: Check TradingView coverage

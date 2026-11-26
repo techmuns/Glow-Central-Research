@@ -18,6 +18,7 @@ on:
         default: manual
 permissions:
   contents: write
+  actions: write
   id-token: write
 concurrency:
   group: mutual-funds-github-state
@@ -70,9 +71,20 @@ jobs:
         timeout-minutes: 25
         run: node scripts/collect-mutual-funds.mjs --publish
       - name: Save retained data and prepared reader snapshots to GitHub
+        id: save
         if: always() && steps.restore.outcome == 'success'
         timeout-minutes: 15
         run: node scripts/mutual-funds-github.mjs publish
+
+      # A run that Mutual Fund recovery dispatched with the workflow token fires no workflow_run
+      # when it completes, so it requests the Deploy that publishes these prepared files
+      # (scripts/request-follow-ups.mjs). Any other run skips this: its completion starts it.
+      - name: Request the follow-ups this run's completion cannot start
+        if: always() && steps.save.outcome == 'success'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/request-follow-ups.mjs deploy.yml
       - uses: actions/upload-artifact@v5
         if: always()
         with:
