@@ -1,7 +1,15 @@
 name: Mutual Fund capture recovery
 
-# GitHub drops/delays cron runs. Independent completions provide catch-up
-# opportunities; no browser, Cloudflare timer or paid scheduler is required.
+# GitHub drops/delays cron runs, so recovery rides on completion events; no browser,
+# Cloudflare timer or paid scheduler is required. The completion clock is the Deploy job:
+# deploy.yml runs `scripts/recover-mutual-funds.mjs --apply` as its last step after every
+# capture that changed the site, including every Mutual Fund import and scanner run. This
+# workflow used to start once per Deploy completion as well (520 runs a day on 26 Nov 2026,
+# cancelled deploys included) to make the same decision; it is now only the fallback for a
+# stretch with no deploys, plus a manual entry point. The fallback is deliberately sparse:
+# GitHub delivered about 3 of this workflow's 96 daily quarter-hour slots, while the repository's
+# daily and twice-daily schedules all fired, and check-workflow-health.mjs reads an undelivered
+# slot as an overdue workflow.
 on:
   push:
     branches: [main]
@@ -9,16 +17,7 @@ on:
       - '.github/workflows/mutual-funds-recovery.yml'
       - 'scripts/recover-mutual-funds.mjs'
   schedule:
-    - cron: '1,16,31,46 * * * *'
-  workflow_run:
-    workflows:
-      - Deploy
-      - Corporate announcements refresh
-      - TradingView portfolio news
-      - Mutual Fund disclosure capture
-      - Private MF Scanner capture
-    types: [completed]
-    branches: [main]
+    - cron: '16 */4 * * *'
   workflow_dispatch:
 
 permissions:
