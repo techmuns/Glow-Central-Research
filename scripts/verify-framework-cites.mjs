@@ -61,6 +61,10 @@ ok('a date naming two documents links neither, unless the citation names its doc
   assert.deepEqual(resolveConcallDoc('TWICE', '2026-08-14', { rows: FEED, doc: 'twice-c.pdf' }), { url: null, status: 'missing' }, 'a named document the feed lacks is never swapped for another');
   assert.equal(concallDocUrl('TRAVELFOOD', '2026-08-14', FEED, 'call-may.pdf'), null, 'a key from another call date never matches');
   assert.equal(concallDocUrl('TRAVELFOOD', '2026-08-14', FEED), 'https://example.test/document/call-aug.pdf', 'one document repeated is still one document');
+  const withKeyless = [...FEED, { ticker: 'TRAVELFOOD', date: '2026-08-14', ssUrl: null, pptSsUrl: null, transcriptUrl: null }];
+  assert.deepEqual(resolveConcallDoc('TRAVELFOOD', '2026-08-14', { rows: withKeyless }), { url: null, status: 'ambiguous' }, 'a keyless same-date row could be the cited one: no guess');
+  assert.equal(concallDocUrl('TRAVELFOOD', '2026-08-14', withKeyless, 'call-aug.pdf'), 'https://example.test/document/call-aug.pdf', 'an exact key still opens its document');
+  assert.equal(concallDocUrl('DECKONLY', '2026-08-01', FEED, 'deck-only.pdf'), 'https://example.test/document/deck-only.pdf', 'a deck-only call matches on its presentation key');
 });
 
 ok('citeListHtml draws each source as its own item with a separator — never run together', () => {

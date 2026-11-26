@@ -78,6 +78,17 @@ ok('attachCallDocuments: a con-call citation gets its document key only when one
   assert.equal(v.answers.c.citations[0].doc, undefined, 'a date the evidence never carried -> no key');
   assert.equal(v.gate.citations[0].doc, 'as-nov.pdf', 'the gate citations too');
 });
+ok('a deck-only call keys on its presentation, and any keyless same-date evidence blocks the stamp', () => {
+  const deckOnly = concallEvidence([{ ticker: 'DEF', date: '2026-08-14', ssUrl: null, pptSsUrl: 'deck-aug.pdf', tags: ['deck point'] }], 'DEF');
+  assert.equal(deckOnly[0].doc, 'deck-aug.pdf', 'the presentation is the document identity when there is no transcript');
+  const evidence = [
+    { kind: 'concall', date: '2026-08-14', doc: 'call-aug.pdf' },
+    { kind: 'concall', date: '2026-08-14', doc: null },           // a same-date document we cannot name
+  ];
+  const v = { answers: { a: { citations: [{ kind: 'concall', label: 'Earnings-call highlights', date: '2026-08-14' }] } }, gate: null };
+  attachCallDocuments(v, evidence);
+  assert.equal(v.answers.a.citations[0].doc, undefined, 'a keyless same-date row could be the cited one, so no key is stamped');
+});
 const brokers = [
   { ticker: 'ABC', broker: 'Nuvama', kind: 'buy', upsidePct: 24, points: 'Order book visibility supports re-rating', publishedAt: '2026-11-18T06:00:00Z', url: 'https://t.me/researchreportss/111' },
   { ticker: 'ABC', broker: 'Geojit', kind: 'view', upsidePct: null, points: 'Capacity expansion on track', publishedAt: '2026-11-21T06:00:00Z', url: 'not-a-url' },

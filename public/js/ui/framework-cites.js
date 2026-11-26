@@ -72,23 +72,26 @@ const rowDocUrl = (r) => (isHttp(r?.transcriptUrl) ? r.transcriptUrl : isHttp(r?
  *  Returns { url, status }: 'matched' (one exact document), 'ambiguous' (the date names several
  *  documents and the citation does not say which), or 'missing'. With a `doc` key only that document
  *  matches — never another one of the same date; without one, the date must name exactly one
- *  document. Never a different call or company. `rows` defaults to the held feed; a test passes its own. */
+ *  document and no same-date row may be keyless (it could be the cited one, the runner's rule in
+ *  `attachCallDocuments`). Never a different call or company. `rows` defaults to the held feed; a test passes its own. */
 export function resolveConcallDoc(ticker, day, { doc = null, rows = null } = {}) {
   const t = String(ticker || '').toUpperCase();
   if (!t || !day) return { url: null, status: 'missing' };
   if (!Array.isArray(rows)) { try { rows = concalls.all() || []; } catch { rows = []; } }
   const docs = new Map(); // document key -> url, for this company's call on this date
+  let keyless = false;    // a same-date row naming no document could be the one the citation came from
   for (const r of rows) {
     if (String(r?.ticker || '').toUpperCase() !== t) continue;
     if ((r.date || String(r.when || '').slice(0, 10)) !== day) continue;
     const key = rowDocKey(r);
     const url = rowDocUrl(r);
-    if (key && url && !docs.has(key)) docs.set(key, url);
+    if (!key || !url) { keyless = true; continue; }
+    if (!docs.has(key)) docs.set(key, url);
   }
   const want = docKeyOf(doc);
   if (want) return docs.has(want) ? { url: docs.get(want), status: 'matched' } : { url: null, status: 'missing' };
-  if (docs.size === 1) return { url: [...docs.values()][0], status: 'matched' };
-  return { url: null, status: docs.size > 1 ? 'ambiguous' : 'missing' };
+  if (docs.size === 1 && !keyless) return { url: [...docs.values()][0], status: 'matched' };
+  return { url: null, status: docs.size > 1 || (docs.size && keyless) ? 'ambiguous' : 'missing' };
 }
 
 /** The url `resolveConcallDoc` matched, or null. */
