@@ -145,7 +145,7 @@ try {
   assert.deepEqual(errors, [], `no page errors: ${errors.join(' | ')}`);
   pass('no uncaught errors');
 
-  // 8) The drill scrolls while a report is still streaming in, and the next chunks leave the reader
+  // 9) The drill scrolls while a report is still streaming in, and the next chunks leave the reader
   //    where they scrolled to. Preparing a report once ran every evidence source in one 10-second
   //    task and, mid-stream, a 15-second ranking nobody was waiting for, so the popup could not be
   //    scrolled until generation finished; and the card was taller than its overlay, so a wheel past
