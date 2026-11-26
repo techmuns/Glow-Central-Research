@@ -110,6 +110,17 @@ ok('a non-broker PDF (AGM/circular) does not', not is_broker_document(doc('Notic
 ok('a photo post never qualifies', not is_broker_document({'mediaType': 'photo', 'text': 'sees 10% upside', 'attachments': []}))
 ok('a non-PDF document does not', not is_broker_document({'mediaType': 'document', 'text': 'sees 10% upside in X', 'attachments': [{'name': 'chart.xlsx'}]}))
 
+# A DEDICATED broker-research channel posts uncaptioned reports named just "<TICKER>-<date>.pdf" — no
+# "TP"/"upside" in the filename. In those reviewed channels every PDF is a report, so it qualifies on the
+# channel alone (the figures are read from inside the PDF); the same file in the mixed primary channel
+# still needs a hint. This is why HAL's broker table was all dashes — the gate never let the PDF download.
+def chan_doc(url, name='HAL-Nov16_2026.pdf'):
+    return {'mediaType': 'document', 'text': '', 'url': url, 'attachments': [{'name': name}]}
+
+
+ok('a ticker-date PDF in a dedicated broker channel qualifies', is_broker_document(chan_doc('https://t.me/equity_reports/71174')))
+ok('the same ticker-date PDF in the mixed primary channel does not', not is_broker_document(chan_doc('https://t.me/researchreportss/9001')))
+
 # 8) A9 multi-channel — collect-telegram.py refuses any channel not on the reviewed allow-list.
 import importlib.util  # noqa: E402
 

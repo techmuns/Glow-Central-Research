@@ -469,7 +469,7 @@ function openDeepDive(r, fwByKey) {
   const company = { name: r.name || r.ticker || r.key, ticker: r.ticker || null, sector: r.sector || null };
   const hasFull = !!(ticker && getInsight(ticker));
   const onOpenFull = hasFull
-    ? () => { import('./ai-insights.js').then((m) => { try { m.openCompany(ticker); } catch {} }).catch(() => {}); }
+    ? () => { import('./ai-insights.js').then((m) => { try { m.openCompany(ticker, { onBack: () => openDeepDive(r, fwByKey) }); } catch {} }).catch(() => {}); }
     : null;
   openFrameworkDrill({ company, criteria: fwData?.criteria || [], row, fund: r, onOpenFull });
 }
