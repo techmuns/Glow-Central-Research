@@ -588,10 +588,18 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
 .fw-gate-ai { border-bottom: 2px dotted var(--brand-600, #4f46e5); }
 .fw-ai-note { margin: 6px 0 0; font-size: 12px; color: var(--ink-700, #334155); background: color-mix(in srgb, var(--brand-600, #4f46e5) 8%, transparent); border: 1px solid color-mix(in srgb, var(--brand-600, #4f46e5) 22%, transparent); border-radius: 6px; padding: 6px 9px; }
 .fw-ai-note strong { color: var(--brand-600, #4f46e5); }
-.fw-cites { margin: 4px 0 0; font-size: 11.5px; color: var(--ink-600, #475569); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+/* Cited sources (ui/framework-cites.js) — both Framework popups. Each source is its own item with a
+   thin rule between items; only a source that opens something is link-coloured and underlined, so a
+   plain one never reads as a dead link. */
+.fw-cites { margin: 4px 0 0; font-size: 11.5px; color: var(--ink-600, #475569); }
+.fw-cites, .fwd-cites { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+.fw-cites-k { font-weight: 600; }
+.fw-cite-sep { width: 1px; height: 0.95em; background: currentColor; opacity: .3; flex: none; }
 .fw-cite { color: var(--brand-600, #4f46e5); }
-a.fw-cite { text-decoration: underline; }
-a.fw-cite:hover { text-decoration: none; }
+a.fw-cite { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; border-radius: 3px; }
+a.fw-cite:focus-visible { outline: 2px solid var(--brand-600, #4f46e5); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { a.fw-cite:hover { text-decoration: none; } }
+.fw-cite.fw-cite-plain { color: inherit; cursor: default; }
 .fw-gate { display: inline-block; padding: 1px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
 .fw-gate-pass { color: var(--positive, #059669); background: color-mix(in srgb, var(--positive, #059669) 14%, transparent); }
 .fw-gate-fail { color: var(--negative, #e11d48); background: color-mix(in srgb, var(--negative, #e11d48) 14%, transparent); }
@@ -1337,7 +1345,6 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-reason { font-size: 13px; color: rgb(var(--text-slate-700, 51 65 85)); margin: 6px 0 0; line-height: 1.5; }
 .fwd-muted { color: rgb(var(--text-slate-400, 148 163 184)); font-style: italic; }
 .fwd-cites { font-size: 12px; color: rgb(var(--text-slate-500, 100 116 139)); margin: 6px 0 0; }
-.fwd-cites .fw-cite { color: var(--brand-600, #4f46e5); }
 .fwd-gate { font-weight: 800; font-size: 12px; padding: 3px 11px; border-radius: 999px; }
 .fwd-gate-pass { color: rgb(var(--text-emerald-700, 4 120 87)); background: rgb(var(--surface-emerald-50, 236 253 245)); }
 .fwd-gate-fail { color: rgb(var(--text-rose-700, 190 18 60)); background: rgb(var(--surface-rose-50, 255 241 242)); }
