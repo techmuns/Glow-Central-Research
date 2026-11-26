@@ -613,6 +613,21 @@ export function skeleton({ rows = 4, variant = 'rows' } = {}) {
  *
  * `onRefresh` returns `{ announced }` so the button can report a result instead of just spinning.
  */
+// "just now", "45s ago", "12m ago", "3h ago", "2d ago": every form is about the same width, so a
+// label that ages in place never changes the size of what it sits in.
+export function compactAgo(value, now = Date.now()) {
+  const time = value instanceof Date ? value.getTime() : new Date(value).getTime();
+  if (Number.isNaN(time)) return '—';
+  const seconds = Math.max(0, Math.round((now - time) / 1000));
+  if (seconds < 10) return 'just now';
+  if (seconds < 60) return `${seconds}s ago`;
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.round(hours / 24)}d ago`;
+}
+
 export function statusControl({ getTimestamp, subscribeTick = null, onRefresh = null, getRefreshKey = () => 'view', subscribeContext = null }) {
   const html = `
     <div class="flex items-center gap-1.5">
@@ -624,7 +639,7 @@ export function statusControl({ getTimestamp, subscribeTick = null, onRefresh = 
         </span>
         <span>Connected</span>
         <span class="text-emerald-300">·</span>
-        <span data-live-time class="tabular-nums font-medium text-emerald-600">—</span>
+        <span data-live-time class="status-live-time tabular-nums font-medium text-emerald-600">—</span>
       </span>
       <button type="button" data-header-refresh aria-label="Refresh" title="Refresh the current view from its latest available sources"
         class="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition-colors hover:bg-indigo-50 hover:text-indigo-700 hover:ring-indigo-200 disabled:cursor-wait disabled:opacity-60">
@@ -643,7 +658,11 @@ export function statusControl({ getTimestamp, subscribeTick = null, onRefresh = 
 
     function refresh() {
       const ts = getTimestamp ? getTimestamp() : null;
-      timeEl.textContent = ts ? `checked ${formatRelativeTime(ts)}` : 'connecting…';
+      // Compact and in a fixed-width slot: the header's controls sit a few pixels from wrapping at
+      // 1440px, and "checked 12 minutes ago" outgrowing "checked just now" used to drop the whole
+      // right-hand group to a second row as the clock aged. The long form stays in the title.
+      timeEl.textContent = ts ? `checked ${compactAgo(ts)}` : 'connecting…';
+      timeEl.title = ts ? `Most recent server confirmation: ${formatRelativeTime(ts)}` : 'Waiting for the first server confirmation';
     }
     refresh();
     const interval = setInterval(refresh, 15000);
