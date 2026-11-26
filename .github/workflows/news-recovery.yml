@@ -3,6 +3,9 @@ name: News capture recovery
 # Schedules are best-effort. Completion events from independent collectors provide extra
 # catch-up opportunities even when a news cron is delayed. This is NOT a streaming SLA or
 # an independent scheduler: a GitHub-wide outage still needs an external operational alert.
+# Its completions are also the newsletter's steady wake clock (newsletter-refresh.yml). The
+# Telegram workflow is named "Telegram collection"; the old "Telegram refresh" entry matched no
+# workflow and is gone, which changes nothing that ran.
 on:
   schedule:
     - cron: "3,18,33,48 * * * *"
@@ -13,7 +16,6 @@ on:
       - RSS news refresh
       - Company news refresh
       - Twitter refresh
-      - Telegram refresh
       - Corporate actions refresh
       - Corporate announcements refresh
       - Filings and four-category trades refresh

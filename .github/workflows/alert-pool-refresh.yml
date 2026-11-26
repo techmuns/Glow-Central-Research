@@ -30,6 +30,9 @@ on:
       - 'scripts/lib/announcement-delivery.mjs'
       - 'scripts/build-alert-pool.mjs'
       - '.github/workflows/alert-pool-refresh.yml'
+  # Every workflow that writes a capture the pool reads (POOL_CAPTURES in alert-pool-shared.js).
+  # News capture recovery is not one: it only dispatches these same captures, whose own
+  # completions rebuild the pool. Listing it rebuilt an unchanged pool about 120 times a day.
   workflow_run:
     workflows:
       - Company news refresh
@@ -41,7 +44,6 @@ on:
       - Data refresh
       - Price-move verification
       - NSE and BSE bulk/block refresh
-      - News capture recovery
     types: [completed]
     branches: [main]
   schedule:

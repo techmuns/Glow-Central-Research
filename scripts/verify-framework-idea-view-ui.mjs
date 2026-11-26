@@ -39,7 +39,9 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
 const pass = (m) => console.log('  PASS ', m);
 const ROW = '[data-table-scroll] tbody tr:not([aria-hidden="true"])';
 
-async function openIdea({ colorScheme = 'light', width = 1440, search = 'Travel Food' } = {}) {
+// `avoid` skips a row by its key: the table opens ranked by the Framework, so which company comes
+// first depends on the day's scores and must not decide which branch a check exercises.
+async function openIdea({ colorScheme = 'light', width = 1440, search = 'Travel Food', avoid = null } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: 1000 }, colorScheme, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   const errors = [];
@@ -53,7 +55,7 @@ async function openIdea({ colorScheme = 'light', width = 1440, search = 'Travel 
     await page.locator('[data-table-search]').first().fill(search);
     await page.waitForTimeout(500);
   }
-  await page.locator(ROW).first().click();
+  await page.locator(avoid ? `${ROW}:not([data-row-key="${avoid}"])` : ROW).first().click();
   await page.locator('.fwd-switch').waitFor({ timeout: 8000 });
   await page.click('[data-fwd-view="idea"]');
   return { ctx, page, errors };
@@ -163,7 +165,8 @@ try {
 
   // 5) A company with no saved report: the quick read is the same one-pager, with Generate offered.
   {
-    const { ctx, page, errors } = await openIdea({ search: null });
+    // Any company but TRAVELFOOD, the one the stub holds a saved report for.
+    const { ctx, page, errors } = await openIdea({ search: null, avoid: 'TRAVELFOOD' });
     await page.waitForTimeout(400);
     assert.ok(await page.locator('[data-fwd-quick] .fwi-sheet-quick').isVisible(), 'the quick read is drawn as the one-pager');
     assert.equal(await page.locator('[data-fwd-quick] .fwi-box').count(), 2, 'with both boxes');
