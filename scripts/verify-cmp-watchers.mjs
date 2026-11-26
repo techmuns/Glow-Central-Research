@@ -1,5 +1,7 @@
 // Automatic snapshot disposal must not start a new compatibility read.
 import assert from 'node:assert/strict';
+import {gzipSync} from 'node:zlib';
+import {BREAKOUT_REPO} from '../public/js/data/breakout-live-shared.js';
 const previous={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch};
 globalThis.document=Object.assign(new EventTarget(),{visibilityState:'visible',hidden:false});
 globalThis.window=Object.assign(new EventTarget(),{innerWidth:1280});
@@ -26,5 +28,46 @@ try{
   if(mode==='explicit')assert.equal(live.quote('TEST').price,102);
   other();
  }
- console.log('PASS CMP ownership: no compatibility read after disposal, idempotent cleanup, remaining readers and explicit refreshes retain shared work');
+ {
+  // The snapshot read restores its saved tag before it goes to the network. A check still doing
+  // that when the last reader leaves must not send its request afterwards.
+  let calls=0;
+  globalThis.fetch=async path=>{if(path!=='/api/breakouts/snapshot')return Response.json(capture);calls++;return Response.json({format:'invalid'});};
+  const live=await import('../public/js/data/breakout-live.js?watcher-fixture=before-network');
+  const stop=live.watch(()=>{});stop();
+  for(let i=0;i<50;i++)await wait();
+  assert.equal(calls,0,'Leaving before the network step sends no request');
+  // A reader that arrives next starts its own check instead of joining the cancelled one.
+  const again=live.watch(()=>{});
+  for(let i=0;!calls&&i<1000;i++)await wait();
+  for(let i=0;!live.quote('TEST')&&i<1000;i++)await wait();
+  assert.equal(calls,1,'A new reader starts a fresh check');
+  assert.equal(live.quote('TEST')?.price,102,'and that check completes for it');
+  again();
+ }
+ {
+  // A check cancelled after its response arrived (while the snapshot is still being read) must not
+  // adopt that older response over the newer one a reader who arrived next has already adopted.
+  const snapshot=price=>({format:'gzip-json',gzip:gzipSync(JSON.stringify({version:1,repo:BREAKOUT_REPO,feature:'breakouts-live',createdAt:iso,fallback:{...capture,rows:[{...capture.rows[0],price}]},primary:null})).toString('base64')});
+  let reads=0,deliverOld;
+  globalThis.fetch=async path=>{
+   assert.equal(path,'/api/breakouts/snapshot');reads++;
+   if(reads>1)return Response.json(snapshot(103));
+   const bytes=new TextEncoder().encode(JSON.stringify(snapshot(101)));
+   return new Response(new ReadableStream({start(controller){deliverOld=()=>{controller.enqueue(bytes);controller.close();};}}),{headers:{'content-type':'application/json'}});
+  };
+  const live=await import('../public/js/data/breakout-live.js?watcher-fixture=late-cancelled');
+  const stop=live.watch(()=>{});
+  for(let i=0;!deliverOld&&i<1000;i++)await wait();
+  assert(deliverOld,'The first check has its response and is reading the body');
+  stop();
+  const again=live.watch(()=>{});
+  for(let i=0;live.quote('TEST')?.price!==103&&i<1000;i++)await wait();
+  assert.equal(live.quote('TEST')?.price,103,'The reader that arrived next adopts the newer snapshot');
+  deliverOld();
+  for(let i=0;i<50;i++)await wait();
+  assert.equal(live.quote('TEST')?.price,103,'A cancelled check never adopts its older snapshot over the newer one');
+  again();
+ }
+ console.log('PASS CMP ownership: no compatibility read after disposal, no request after the last reader leaves, no cancelled snapshot over a newer one, idempotent cleanup, remaining readers and explicit refreshes retain shared work');
 }finally{Object.assign(globalThis,previous);}

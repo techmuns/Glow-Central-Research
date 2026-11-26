@@ -139,6 +139,9 @@
 #dashboard-main:has(> [data-table-loading]) { position: relative; }
 [data-export]:disabled, [data-news-export]:disabled { opacity: .5; cursor: progress; box-shadow: none; }
 .table-results-loading { visibility: hidden; }
+/* The header's freshness label ages in place ("just now" -> "12m ago"); a fixed slot keeps the
+   header's controls from reflowing onto a second row as it does. */
+.status-live-time { display: inline-block; width: 8.75em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; vertical-align: bottom; }
 .table-loading-placeholder { position: absolute; inset-inline: 0; z-index: 11; overflow: hidden; pointer-events: none; background: rgb(var(--surface-white, 255 255 255)); }
 .loading-grid { min-height: 140px; overflow: hidden; background: rgb(var(--surface-white, 255 255 255)); }
 .loading-grid-row { display: grid; gap: 24px; min-height: 64px; padding: 18px 20px; border-bottom: 1px solid rgb(var(--edge-slate-100, 241 245 249)); }
