@@ -171,7 +171,27 @@ try {
   await page.keyboard.press('Escape');
   pass('drill toggle: Framework | 5-Minute Idea with the report block and a graceful fallback');
 
-  // 7) No uncaught errors.
+  // 7) The header's Scope and Holding bar stays on Framework. It used to be hidden here (the tab is
+  //    scope-independent), so the whole bar jumped every time the reader opened Framework. It must be
+  //    visible, the header must be the same height as on a scoped tab, and a scope click must keep it.
+  const headerOn = (p) => p.evaluate(() => {
+    const el = document.querySelector('[data-scope-controls]');
+    return { visible: !!el && !el.hidden && !!el.offsetParent, height: Math.round(document.querySelector('[data-app-header]').getBoundingClientRect().height) };
+  });
+  const onFramework = await headerOn(page);
+  assert.ok(onFramework.visible, 'the Scope and Holding bar is visible on Framework');
+  assert.ok(await page.locator('[data-holding-controls]').isVisible(), 'the Holding select is visible on Framework');
+  await page.locator('[data-scope-controls] [data-value="portfolio"]').click();
+  await page.waitForURL(/#\/research\/funnel\?scope=portfolio/);
+  await page.locator('.fnl-grid').waitFor();
+  assert.ok((await headerOn(page)).visible, 'a scope click keeps the bar on Framework');
+  await page.goto(`${origin}/#/research/ai-alerts?scope=universe`);
+  await page.locator('[data-scope-controls]').waitFor();
+  const onAlerts = await headerOn(page);
+  assert.equal(onFramework.height, onAlerts.height, `the header does not jump between Framework and Alerts (${onFramework.height} vs ${onAlerts.height}px)`);
+  pass(`the scope bar stays on Framework (header ${onFramework.height}px on both tabs)`);
+
+  // 8) No uncaught errors.
   assert.deepEqual(errors, [], `no page errors: ${errors.join(' | ')}`);
   pass('no uncaught errors');
 } catch (e) {
