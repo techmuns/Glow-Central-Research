@@ -297,21 +297,26 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
 Make it genuinely insightful, not generic. Rules for every point:
 - Lead with the SPECIFIC figure or trend, then say WHY it matters for earnings, returns or risk. "OPM slipped from 16% to 14% over two years, squeezing operating profit growth below sales growth" — not "margins are under pressure". "Trades at 17x earnings versus ~22x a year ago despite 20% three-year profit growth, so the de-rating looks overdone" — not "valuation is reasonable".
 - Prefer a trend across years, or a comparison (this year vs last, growth vs valuation, profit growth vs sales growth, ROE vs cost of capital) over a lone number.
-- Each bullet must be a DIFFERENT idea. No filler, no restating the headline, and never a bare "revenue grew ~50%" without the figure AND the reason it matters.
-- Two short sentences per bullet is good; a single generic clause is not.
-- End every "What we like" and "What we don't like" bullet with the ONE metric or sector KPI it rests on, in square brackets exactly like [KPI: Order book → sales] or [KPI: Operating margin]. Keep the label 2-4 words; it is the specific thing the point is about, never a restatement of the sentence.
+- Group "What we like" and "What we don't like" into THEMES, like a sell-side one-pager: each theme is a short sub-heading (3-6 words that make a claim, e.g. "Deep technical moat and approvals", "Defence orders make earnings lumpy"), then 2-3 tight bullets that prove it.
+- Each theme must be a DIFFERENT idea. No filler, no restating the headline, and never a bare "revenue grew ~50%" without the figure AND the reason it matters.
+- Keep each bullet to one or two short sentences; a single generic clause is not enough.
+- End the LAST bullet of every theme with the ONE metric or sector KPI the theme rests on, in square brackets exactly like [KPI: Order book → sales] or [KPI: Operating margin]. Keep the label 2-4 words; it is the specific thing the theme is about, never a restatement of the sentence.
 
 Format EXACTLY like this, with these exact headings and nothing before the first line:
 
 VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most important reason>
 
 ## What we like
-- **<specific strength>** — <1-2 sentences with the figure/trend and why it matters> [KPI: <the one metric this rests on>]
-(3 to 5 bullets, each a different idea)
+### <theme: a 3-6 word claim naming the strength>
+- <the specific figure or trend, and why it matters>
+- <a second point that backs the same theme> [KPI: <the one metric this theme rests on>]
+(3 to 5 themes, each a different idea, each with 2-3 bullets)
 
 ## What we don't like
-- **<specific concern>** — <1-2 sentences with the figure/trend and why it matters> [KPI: <the one metric this rests on>]
-(3 to 5 bullets, each a different idea)
+### <theme: a 3-6 word claim naming the concern>
+- <the specific figure or trend, and why it matters>
+- <a second point that backs the same theme> [KPI: <the one metric this theme rests on>]
+(2 to 5 themes, each a different idea, each with 2-3 bullets)
 
 ## Key financials
 | Metric | Value |
