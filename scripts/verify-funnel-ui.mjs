@@ -13,9 +13,29 @@ const { chromium } = await import(`${process.env.PLAYWRIGHT_ROOT || '/opt/node22
 const root = resolve('public');
 const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff' };
 
-const server = createServer((req, res) => {
+// Step 8 switches the AI writer on and streams a long 5-Minute Idea slowly, a chunk at a time, so
+// the drill can be scrolled while text is still arriving.
+let streamResearch = false;
+const STREAM_END = 'Last watch item: whether the new outlets ramp on schedule.';
+const streamBullets = (label, n) => Array.from({ length: n }, (_, i) => `- **${label} ${i + 1}** — margin was ${30 + i}.${n}% against ${20 + i}% a year ago, which matters for operating leverage as new outlets ramp. [KPI: Operating margin]`).join('\n');
+const STREAM_REPORT = `VERDICT: Watch — a deliberately long streamed report.\n\n## What we like\n${streamBullets('Strength', 8)}\n\n## What we don't like\n${streamBullets('Concern', 8)}\n\n## Key financials\n| Metric | Value |\n| --- | --- |\n| EBITDA margin | 37.1% |\n| Outlets | 518 |\n\n## What to watch\n${streamBullets('Watch', 4)}\n- ${STREAM_END}`;
+const STREAM_CHUNK = 48, STREAM_DELAY_MS = 110;
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
+const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://x').pathname;
   res.setHeader('cache-control', 'no-cache');
+  if (streamResearch && path === '/api/research') {
+    req.resume();
+    if (req.method !== 'POST') { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"configured":true}'); return; }
+    res.writeHead(200, { 'content-type': 'application/x-ndjson' });
+    for (let i = 0; i < STREAM_REPORT.length && !res.destroyed; i += STREAM_CHUNK) {
+      res.write(`${JSON.stringify({ type: 'text', text: STREAM_REPORT.slice(i, i + STREAM_CHUNK) })}\n`);
+      await sleep(STREAM_DELAY_MS);
+    }
+    res.end(`${JSON.stringify({ type: 'done' })}\n`);
+    return;
+  }
   if (path.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
   try {
     const file = resolve(root, `.${path === '/' ? '/index.html' : path}`);
@@ -195,7 +215,7 @@ try {
   assert.ok(opened, 'an AI-read company opens a drill with a scorecard');
   const drill = await page.evaluate(() => {
     const dotTone = (d) => (!d ? null : d.classList.contains('fwd-dot-2') ? 'positive' : d.classList.contains('fwd-dot-1') ? 'caution' : d.classList.contains('fwd-dot-0') ? 'negative' : 'na');
-    const sections = [...document.querySelectorAll('.fwd [data-fwd-crit]')].map((s) => ({ key: s.dataset.fwdCrit, tone: s.dataset.tone, dot: dotTone(s.querySelector('.fwd-crit-head .fwd-dot')) }));
+    const sections = [...document.querySelectorAll('.fwd [data-fwd-crit]')].map((s) => ({ key: s.dataset.fwdCrit, tone: s.dataset.tone, dot: dotTone(s.querySelector('.fwd-crit-mark .fwd-dot')) }));
     const chips = [...document.querySelectorAll('.fwd-scorecard [data-fwd-jump]')].map((c) => ({ key: c.dataset.fwdJump, tone: c.dataset.tone }));
     const fchips = [...document.querySelectorAll('[data-fwd-panel="framework"] .fwd-fchip[data-tone]')].map((c) => ({ tone: c.dataset.tone, title: c.title }));
     return { sections, chips, fchips };
@@ -236,6 +256,70 @@ try {
   // 8) No uncaught errors.
   assert.deepEqual(errors, [], `no page errors: ${errors.join(' | ')}`);
   pass('no uncaught errors');
+
+  // 9) The drill scrolls while a report is still streaming in, and the next chunks leave the reader
+  //    where they scrolled to. Preparing a report once ran every evidence source in one 10-second
+  //    task and, mid-stream, a 15-second ranking nobody was waiting for, so the popup could not be
+  //    scrolled until generation finished; and the card was taller than its overlay, so a wheel past
+  //    the end moved the whole card. A fresh page, because the writer's configuration is cached.
+  streamResearch = true;
+  const streamPage = await context.newPage();
+  const streamErrors = [];
+  streamPage.on('pageerror', (e) => streamErrors.push(e.message));
+  await streamPage.goto(`${origin}/#/research/funnel?scope=universe`);
+  await streamPage.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().waitFor({ timeout: 30000 });
+  await streamPage.waitForTimeout(800);
+  await streamPage.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().click();
+  await streamPage.locator('.fwd-switch').waitFor({ timeout: 8000 });
+  await streamPage.click('[data-fwd-view="idea"]');
+  await streamPage.evaluate(() => {
+    window.__fwdLongTasks = [];
+    new PerformanceObserver((list) => { for (const e of list.getEntries()) window.__fwdLongTasks.push({ at: e.startTime, ms: e.duration }); }).observe({ type: 'longtask' });
+  });
+  await streamPage.click('[data-fwd-run]');
+  // Wait for the stream to have filled the body past its height, while it is still arriving.
+  await streamPage.waitForFunction(() => {
+    const body = document.querySelector('.fwd-body');
+    const out = document.querySelector('[data-fwd-report-out]');
+    return out.textContent.length > 300 && body.scrollHeight > body.clientHeight + 400;
+  }, null, { timeout: 120000 });
+  const streamStart = await streamPage.evaluate(() => performance.now());
+  const state = () => streamPage.evaluate(() => ({
+    top: document.querySelector('.fwd-body').scrollTop,
+    text: document.querySelector('[data-fwd-report-out]').textContent.length,
+    busy: !!document.querySelector('[data-fwd-run].fwd-run-busy'),
+    overlay: document.getElementById('modal-overlay').scrollTop,
+    card: Math.round(document.getElementById('modal-container').getBoundingClientRect().top),
+  }));
+  const atStart = await state();
+  assert.ok(atStart.busy, 'the report is still streaming when the reader scrolls');
+  const box = await streamPage.locator('.fwd-body').boundingBox();
+  await streamPage.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await streamPage.mouse.wheel(0, 320);
+  await streamPage.waitForFunction((top) => document.querySelector('.fwd-body').scrollTop > top + 100, atStart.top, { timeout: 5000 });
+  const scrolled = await state();
+  // Let further chunks land, then check nothing pulled the reader back.
+  await streamPage.waitForFunction((len) => document.querySelector('[data-fwd-report-out]').textContent.length > len + 2 * 48, scrolled.text, { timeout: 15000 });
+  const later = await state();
+  assert.ok(later.busy, 'chunks were still arriving after the scroll');
+  assert.ok(Math.abs(later.top - scrolled.top) <= 2, `the next chunks leave the scroll where the reader put it (${scrolled.top} -> ${later.top})`);
+  assert.equal(later.overlay, 0, 'the overlay behind the card does not scroll');
+  assert.equal(later.card, atStart.card, 'the card itself does not move');
+  // Wheeling past the end keeps the scroll in the card.
+  for (let i = 0; i < 8; i++) await streamPage.mouse.wheel(0, 600);
+  await streamPage.waitForTimeout(200);
+  const atEnd = await state();
+  assert.equal(atEnd.overlay, 0, 'a wheel past the end of the body does not scroll the overlay');
+  assert.equal(atEnd.card, atStart.card, 'a wheel past the end of the body does not move the card');
+  await streamPage.waitForFunction(() => /^Regenerate/.test(document.querySelector('[data-fwd-run]')?.textContent || ''), null, { timeout: 60000 });
+  assert.ok((await streamPage.locator('[data-fwd-report-out]').textContent()).includes(STREAM_END), 'the whole streamed report is drawn once it finishes');
+  // No task ran long while the answer streamed: a generous bound, far below the 15-second ranking
+  // that used to land here, so a slow runner does not fail it.
+  const longest = await streamPage.evaluate((from) => Math.max(0, ...window.__fwdLongTasks.filter((t) => t.at >= from).map((t) => t.ms)), streamStart);
+  assert.ok(longest < 5000, `no task over 5s while the report streamed (longest ${Math.round(longest)}ms)`);
+  assert.deepEqual(streamErrors, [], `no page errors while streaming: ${streamErrors.join(' | ')}`);
+  await streamPage.close();
+  pass(`drill scrolls mid-stream (${atStart.top} -> ${scrolled.top}, held at ${later.top} after more chunks; longest task ${Math.round(longest)}ms)`);
 } catch (e) {
   failed = 1;
   console.error('  FAIL  ', e.message);

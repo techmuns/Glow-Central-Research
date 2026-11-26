@@ -1381,71 +1381,128 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fnl-grid-noleft { grid-template-columns: 1fr; }
 .fnl-grid-noleft:not(.fnl-collapsed) .fnl-left { position: static; }
 
-/* The row-click deep-dive popup (ui/framework-drill.js) — read-only full view of one company. */
-.fwd { display: flex; flex-direction: column; max-height: calc(100vh - 5rem); font-size: 14px; color: rgb(var(--text-slate-700, 51 65 85)); }
-.fwd-hero { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 20px 56px 14px 24px; border-bottom: 1px solid rgb(var(--edge-slate-200, 226 232 240)); flex-wrap: wrap; }
+/* The row-click deep-dive popup (ui/framework-drill.js) — read-only full view of one company.
+   Colour fallbacks are Glow's own palette: light mode defines none of the text, surface or edge
+   colour vars, so the fallback IS the light colour; dark mode supplies the vars. Only transform and
+   opacity animate. */
+.fwd { --fwd-ease: cubic-bezier(0.23, 1, 0.32, 1); --fwd-gold: #c3a962; --fwd-gold-soft: #d9c48f; --fwd-ink: #1a1830; display: flex; flex-direction: column; max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem); font-size: 14px; color: rgb(var(--text-slate-700, 61 58 82)); }
+/* The card fits inside the overlay's padding (p-4, sm:p-8) and the container's my-8, so the overlay
+   never scrolls behind it: at 100vh - 5rem it was 48px too tall, and every wheel past the end of the
+   body moved the whole card. overscroll-behavior keeps a scroll that reaches the end in the card. */
+@media (min-width: 640px) { .fwd { max-height: calc(100vh - 8rem); max-height: calc(100dvh - 8rem); } }
+.fwd-hero { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 20px 56px 14px 24px; border-bottom: 1px solid rgb(var(--edge-slate-200, 228 221 205)); flex-wrap: wrap; }
 .fwd-hero-right { display: flex; align-items: center; gap: 10px; }
-.fwd-x { position: absolute; top: 14px; right: 16px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 22px; line-height: 1; color: rgb(var(--text-slate-400, 148 163 184)); background: rgb(var(--surface-slate-100, 241 245 249)); }
-.fwd-x:hover { background: rgb(var(--surface-slate-200, 226 232 240)); color: rgb(var(--text-slate-700, 51 65 85)); }
-.fwd-body { overflow-y: auto; padding: 14px 24px 22px; }
-.fwd-hero-id h3 { font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -.01em; color: rgb(var(--text-slate-900, 15 23 42)); margin: 0; }
-.fwd-hero-id p { font-size: 13px; color: rgb(var(--text-slate-500, 100 116 139)); margin: 3px 0 0; }
+.fwd-x { position: absolute; top: 14px; right: 16px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 22px; line-height: 1; color: rgb(var(--text-slate-400, 115 111 136)); background: rgb(var(--surface-slate-100, 239 234 221)); transition: transform 160ms var(--fwd-ease); }
+.fwd-x:active { transform: scale(0.94); }
+.fwd-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 24px 22px; }
+.fwd-hero-id h3 { font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -.01em; color: rgb(var(--text-slate-900, 26 24 48)); margin: 0; }
+.fwd-hero-id p { font-size: 13px; color: rgb(var(--text-slate-500, 107 104 128)); margin: 3px 0 0; }
 .fwd-total { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 22px; padding: 6px 14px; border-radius: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fwd-total small { font-size: 13px; font-weight: 700; opacity: .7; }
-.fwd-total-hi { background: rgb(var(--surface-emerald-50, 236 253 245)); color: rgb(var(--text-emerald-700, 4 120 87)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--positive, #059669) 35%, transparent); }
-.fwd-total-mid { background: rgb(var(--surface-amber-50, 255 251 235)); color: rgb(var(--text-amber-700, 180 83 9)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--caution, #d97706) 35%, transparent); }
-.fwd-total-lo, .fwd-total-na { background: rgb(var(--surface-slate-100, 241 245 249)); color: rgb(var(--text-slate-600, 71 85 105)); }
-.fwd-total-fail { background: rgb(var(--surface-rose-50, 255 241 242)); color: rgb(var(--text-rose-700, 190 18 60)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--negative, #e11d48) 35%, transparent); }
-/* One tone vocabulary for the whole popup, read off data-tone (ui/framework-drill-tone.js decides it
-   from rules the desk already applies). Semantic colours only: emerald good, amber middling, rose bad. */
+.fwd-total-hi { background: rgb(var(--surface-emerald-50, 232 243 238)); color: rgb(var(--text-emerald-700, 4 95 69)); }
+.fwd-total-mid { background: rgb(var(--surface-amber-50, 253 243 226)); color: rgb(var(--text-amber-700, 146 86 10)); }
+.fwd-total-lo, .fwd-total-na { background: rgb(var(--surface-slate-100, 239 234 221)); color: rgb(var(--text-slate-600, 85 81 107)); }
+.fwd-total-fail { background: rgb(var(--surface-rose-50, 253 236 236)); color: rgb(var(--text-rose-700, 153 27 27)); }
+.fwd-full { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #fff; background: linear-gradient(135deg, #6366f1, #7c3aed 55%, #ec4899); box-shadow: 0 8px 20px -8px rgb(124 58 237 / .6); cursor: pointer; transition: transform 160ms var(--fwd-ease); }
+.fwd-full:active { transform: scale(0.97); }
+.fwd-sh { display: flex; align-items: center; gap: 9px; margin: 22px 0 6px; font-size: 15px; font-weight: 800; color: rgb(var(--text-slate-900, 26 24 48)); }
+.fwd-body > [data-fwd-panel] > .fwd-sh:first-child { margin-top: 6px; }
+.fwd-sh::before { content: ""; width: 4px; height: 17px; border-radius: 3px; background: linear-gradient(180deg, var(--brand-600, #8a6a1c), var(--fwd-gold-soft)); }
+
+/* One criterion: the score mark in a fixed column, everything else aligned beside it — label and
+   tags, then the question (quiet), then the reading (the thing to read), then the sources as chips. */
+.fwd-crit, .fwd-gate-block { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; padding: 16px 0; border-top: 1px solid rgb(var(--edge-slate-100, 239 234 221)); }
+.fwd-sh + .fwd-crit { border-top: 0; padding-top: 10px; }
+.fwd-crit-mark { padding-top: 1px; }
+.fwd-crit-main { min-width: 0; }
+.fwd-crit-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 28px; }
+.fwd-crit-head h4 { font-size: 15px; font-weight: 700; letter-spacing: -.005em; color: rgb(var(--text-slate-900, 26 24 48)); margin: 0 4px 0 0; }
+.fwd-dot { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; flex: none; }
+.fwd-dot-2 { background: rgb(var(--surface-emerald-50, 232 243 238)); color: rgb(var(--text-emerald-700, 4 95 69)); box-shadow: inset 0 0 0 1px rgb(var(--edge-emerald-200, 169 211 192)); }
+.fwd-dot-1 { background: rgb(var(--surface-amber-50, 253 243 226)); color: rgb(var(--text-amber-700, 146 86 10)); box-shadow: inset 0 0 0 1px rgb(var(--edge-amber-200, 245 209 147)); }
+.fwd-dot-0 { background: rgb(var(--surface-rose-50, 253 236 236)); color: rgb(var(--text-rose-700, 153 27 27)); box-shadow: inset 0 0 0 1px rgb(var(--edge-rose-200, 244 180 180)); }
+.fwd-dot-na { background: rgb(var(--surface-slate-100, 239 234 221)); color: rgb(var(--text-slate-400, 115 111 136)); }
+.fwd-src { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; line-height: 1.2; }
+.fwd-src-ai { color: var(--brand-600, #8a6a1c); background: rgb(var(--surface-indigo-50, 251 247 236)); box-shadow: inset 0 0 0 1px rgb(var(--edge-indigo-200, 236 220 174)); }
+.fwd-src-auto { color: rgb(var(--text-slate-500, 107 104 128)); background: rgb(var(--surface-slate-100, 239 234 221)); }
+.fwd-src-typed { color: rgb(var(--text-emerald-700, 4 95 69)); background: rgb(var(--surface-emerald-50, 232 243 238)); }
+.fwd-conf { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-conf-meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.fwd-conf-meter i { width: 3px; border-radius: 1px; background: rgb(var(--edge-slate-200, 228 221 205)); }
+.fwd-conf-meter i:nth-child(1) { height: 5px; }
+.fwd-conf-meter i:nth-child(2) { height: 7.5px; }
+.fwd-conf-meter i:nth-child(3) { height: 10px; }
+.fwd-conf-meter i.on { background: var(--brand-600, #8a6a1c); }
+.fwd-q { font-size: 12.5px; line-height: 1.5; color: rgb(var(--text-slate-500, 107 104 128)); margin: 2px 0 0; }
+.fwd-reason { max-width: 84ch; font-size: 14px; color: rgb(var(--text-slate-800, 38 35 61)); margin: 9px 0 0; line-height: 1.65; text-wrap: pretty; }
+.fwd-muted { color: rgb(var(--text-slate-400, 115 111 136)); font-style: italic; }
+.fwd-crit .fwd-reason.fwd-muted { font-size: 13px; }
+/* Sources (markup and con-call resolution from ui/framework-cites.js, shared with the scoring drill):
+   in this popup each source is a chip, so the thin rule between items is not needed. A chip that opens
+   something is gold with an arrow; a plain one (no link, or a call the feed cannot settle) is ink. */
+.fwd-cites { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 11px 0 0; font-size: 12px; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-cites .fw-cites-k { margin-right: 2px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--text-slate-400, 115 111 136)); }
+.fwd-cites .fw-cite-sep { display: none; }
+.fwd-cites .fw-cite { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 3px 10px; border-radius: 999px; border: 1px solid rgb(var(--edge-slate-200, 228 221 205)); background: rgb(var(--surface-white, 255 255 255)); font-size: 12px; font-weight: 600; line-height: 1.5; color: rgb(var(--text-slate-700, 61 58 82)); text-decoration: none; white-space: nowrap; transition: transform 160ms var(--fwd-ease); }
+.fwd-cites a.fw-cite { color: var(--brand-600, #8a6a1c); }
+.fwd-cites a.fw-cite::after { content: "\2197"; margin-left: 5px; font-size: 11px; opacity: .75; }
+.fwd-cites a.fw-cite:active { transform: scale(0.97); }
+.fwd-cites a.fw-cite:focus-visible { outline: 2px solid var(--brand-600, #8a6a1c); outline-offset: 2px; }
+.fwd-cites .fw-cite-date { font-weight: 500; color: rgb(var(--text-slate-500, 107 104 128)); }
+@media (hover: hover) and (pointer: fine) {
+  .fwd-x:hover { background: rgb(var(--surface-slate-200, 228 221 205)); color: rgb(var(--text-slate-700, 61 58 82)); }
+  .fwd-full:hover { filter: brightness(1.07); }
+  .fwd-cites a.fw-cite:hover { border-color: rgb(var(--edge-indigo-200, 236 220 174)); background: rgb(var(--surface-indigo-50, 251 247 236)); text-decoration: none; }
+}
+
+/* The Governance gate: the same two-column row, as a toned card, so pass / fail reads before the text. */
+.fwd-gate-block { margin-top: 8px; padding: 14px 16px; border: 1px solid rgb(var(--edge-slate-200, 228 221 205)); border-radius: 14px; background: rgb(var(--surface-slate-50, 250 248 241)); }
+.fwd-gate-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; font-size: 13px; font-weight: 800; background: rgb(var(--surface-slate-100, 239 234 221)); color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-gate { font-weight: 800; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; color: rgb(var(--text-slate-500, 107 104 128)); background: rgb(var(--surface-slate-100, 239 234 221)); }
+.fwd-gate-block.fwd-gate-pass { border-color: rgb(var(--edge-emerald-200, 169 211 192)); background: rgb(var(--surface-emerald-50, 232 243 238)); }
+.fwd-gate-pass .fwd-gate-mark, .fwd-gate-pass .fwd-gate { color: rgb(var(--text-emerald-700, 4 95 69)); background: rgb(var(--surface-emerald-100, 211 232 222)); }
+.fwd-gate-block.fwd-gate-fail { border-color: rgb(var(--edge-rose-200, 244 180 180)); background: rgb(var(--surface-rose-50, 253 236 236)); }
+.fwd-gate-fail .fwd-gate-mark, .fwd-gate-fail .fwd-gate { color: rgb(var(--text-rose-700, 153 27 27)); background: rgb(var(--surface-rose-100, 251 218 218)); }
+.fwd-gate-block .fwd-cites .fw-cite { background: rgb(var(--surface-white, 255 255 255)); }
+
+.fwd-fchips { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.fwd-fchip { border-radius: 11px; border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); background: rgb(var(--surface-slate-50, 250 248 241)); padding: 9px 12px; }
+.fwd-fchip span { display: block; font-size: 11px; font-weight: 600; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-fchip b { display: block; font-size: 15px; font-weight: 800; color: rgb(var(--text-slate-900, 26 24 48)); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.fwd-foot { font-size: 12px; color: rgb(var(--text-slate-400, 115 111 136)); margin: 18px 0 0; line-height: 1.55; border-top: 1px solid rgb(var(--edge-slate-100, 239 234 221)); padding-top: 12px; }
+/* Framework drill: the Framework | 5-Minute Idea toggle and the composed idea view. */
+.fwd-switch { display: inline-flex; gap: 4px; margin: 12px 24px 2px; padding: 4px; background: rgb(var(--surface-slate-100, 239 234 221)); border-radius: 11px; align-self: flex-start; }
+.fwd-seg { padding: 6px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; color: rgb(var(--text-slate-600, 85 81 107)); background: none; border: 0; cursor: pointer; transition: transform 160ms var(--fwd-ease); }
+.fwd-seg:active { transform: scale(0.97); }
+.fwd-seg-on { background: rgb(var(--surface-white, 255 255 255)); color: var(--brand-600, #8a6a1c); box-shadow: 0 1px 3px rgb(26 24 48 / .1); }
+@media (hover: hover) and (pointer: fine) { .fwd-seg:hover { color: var(--brand-600, #8a6a1c); } }
+.fwd-idea-thesis { font-size: 15px; font-weight: 600; color: rgb(var(--text-slate-800, 38 35 61)); line-height: 1.5; margin: 6px 0 14px; }
+.fwd-idea-list { margin: 4px 0 6px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.fwd-idea-list li { position: relative; padding-left: 20px; font-size: 13.5px; line-height: 1.55; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwd-idea-list li::before { position: absolute; left: 2px; top: -1px; font-size: 15px; font-weight: 800; }
+.fwd-idea-list.good li:not(.fwd-muted)::before { content: "+"; color: rgb(var(--text-emerald-600, 4 120 87)); }
+.fwd-idea-list.bad li:not(.fwd-muted)::before { content: "\2013"; color: rgb(var(--text-rose-600, 185 28 28)); }
+.fwd-idea-list li b { color: rgb(var(--text-slate-900, 26 24 48)); font-weight: 700; }
+.fwd-idea-note { font-size: 12.5px; line-height: 1.5; color: rgb(var(--text-slate-500, 107 104 128)); margin: 2px 0 8px; }
+/* #1605's emphasis inside #1609's layout. One tone vocabulary for the whole popup, read off data-tone
+   (ui/framework-drill-tone.js decides it from rules the desk already applies). Semantic colours only. */
 .fwd [data-tone="positive"] { --fwd-tone: var(--positive, #059669); --fwd-tone-ink: rgb(var(--text-emerald-700, 4 120 87)); --fwd-tone-surface: rgb(var(--surface-emerald-50, 236 253 245)); --fwd-tone-edge: rgb(var(--edge-emerald-200, 167 243 208)); }
 .fwd [data-tone="caution"] { --fwd-tone: var(--caution, #d97706); --fwd-tone-ink: rgb(var(--text-amber-700, 180 83 9)); --fwd-tone-surface: rgb(var(--surface-amber-50, 255 251 235)); --fwd-tone-edge: rgb(var(--edge-amber-200, 253 230 138)); }
 .fwd [data-tone="negative"] { --fwd-tone: var(--negative, #e11d48); --fwd-tone-ink: rgb(var(--text-rose-700, 190 18 60)); --fwd-tone-surface: rgb(var(--surface-rose-50, 255 241 242)); --fwd-tone-edge: rgb(var(--edge-rose-200, 254 205 211)); }
 .fwd [data-tone="na"] { --fwd-tone: rgb(var(--edge-slate-200, 226 232 240)); --fwd-tone-ink: rgb(var(--text-slate-500, 100 116 139)); --fwd-tone-surface: rgb(var(--surface-slate-50, 248 250 252)); --fwd-tone-edge: rgb(var(--edge-slate-200, 226 232 240)); }
-.fwd-full { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #fff; background: linear-gradient(135deg, #6366f1, #7c3aed 55%, #ec4899); box-shadow: 0 8px 20px -8px rgb(124 58 237 / .6); cursor: pointer; }
-.fwd-full:hover { filter: brightness(1.07); }
-.fwd-sh { display: flex; align-items: center; gap: 9px; margin: 18px 0 10px; font-size: 15px; font-weight: 800; color: rgb(var(--text-slate-900, 15 23 42)); }
-.fwd-sh::before { content: ""; width: 4px; height: 17px; border-radius: 3px; background: linear-gradient(180deg, var(--brand-600, #4f46e5), var(--brand-mid, #a855f7)); }
-.fwd-crit { position: relative; padding: 13px 0 13px 16px; border-top: 1px solid rgb(var(--edge-slate-100, 241 245 249)); }
-.fwd-crit:first-of-type { border-top: 0; }
-/* The score's colour as a 3px rule down the reading — the alert cards' rule, so a 0 is found by eye. */
-.fwd-crit::before { content: ""; position: absolute; left: 0; top: 15px; bottom: 15px; width: 3px; border-radius: 3px; background: var(--fwd-tone, transparent); }
-.fwd-crit:focus { outline: none; }
-.fwd-crit:focus-visible { outline: 2px solid var(--accent-600, #4f46e5); outline-offset: 2px; border-radius: 8px; }
-.fwd-crit-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.fwd-crit-head h4 { font-size: 15px; font-weight: 800; letter-spacing: -.005em; color: rgb(var(--text-slate-900, 15 23 42)); margin: 0; }
+.fwd-crit:focus, .fwd-gate-block:focus { outline: none; }
+.fwd-crit:focus-visible, .fwd-gate-block:focus-visible { outline: 2px solid var(--accent-600, #8a6a1c); outline-offset: 2px; border-radius: 8px; }
 .fwd-crit-meta { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
 .fwd-crit-meta:empty { display: none; }
-.fwd-dot { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-weight: 800; font-size: 14px; flex: none; font-variant-numeric: tabular-nums; }
 .fwd-dot-sm { width: 20px; height: 20px; border-radius: 6px; font-size: 11px; }
-.fwd-dot-2 { background: rgb(var(--surface-emerald-50, 236 253 245)); color: rgb(var(--text-emerald-700, 4 120 87)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--positive, #059669) 42%, transparent); }
-.fwd-dot-1 { background: rgb(var(--surface-amber-50, 255 251 235)); color: rgb(var(--text-amber-700, 180 83 9)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--caution, #d97706) 42%, transparent); }
-.fwd-dot-0 { background: rgb(var(--surface-rose-50, 255 241 242)); color: rgb(var(--text-rose-700, 190 18 60)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--negative, #e11d48) 42%, transparent); }
-.fwd-dot-na { background: rgb(var(--surface-slate-100, 241 245 249)); color: rgb(var(--text-slate-400, 148 163 184)); }
-.fwd-src { font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
-.fwd-src-ai { color: var(--brand-600, #4f46e5); background: rgb(var(--surface-indigo-50, 238 242 255)); }
-.fwd-src-auto { color: rgb(var(--text-slate-500, 100 116 139)); background: rgb(var(--surface-slate-100, 241 245 249)); }
-/* The desk's own score: neutral and firm — green is reserved for "good", never for "who scored it". */
-.fwd-src-typed { color: rgb(var(--text-slate-700, 51 65 85)); background: rgb(var(--surface-slate-100, 241 245 249)); box-shadow: inset 0 0 0 1px rgb(var(--edge-slate-300, 203 213 225)); }
-.fwd-conf { font-size: 11px; color: rgb(var(--text-slate-500, 100 116 139)); font-weight: 600; }
-.fwd-q { font-size: 12px; color: rgb(var(--text-slate-500, 100 116 139)); margin: 5px 0 0; }
 /* The rubric's own words for the score, in the score's colour: the answer to the question above. */
 .fwd-verdict { margin: 4px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--fwd-tone-ink, rgb(var(--text-slate-800, 30 41 59))); }
-.fwd-reason { font-size: 13px; color: rgb(var(--text-slate-700, 51 65 85)); margin: 6px 0 0; line-height: 1.55; }
-/* A figure inside a reason (42.4%, ₹2,600 Cr, 0.36×) — bold, never coloured: the reading is not judged. */
-.fwd-fig { font-weight: 700; color: rgb(var(--text-slate-900, 15 23 42)); font-variant-numeric: tabular-nums; }
-.fwd-muted { color: rgb(var(--text-slate-400, 148 163 184)); font-style: italic; }
-.fwd-cites { font-size: 12px; color: rgb(var(--text-slate-500, 100 116 139)); margin: 6px 0 0; }
-.fwd-gate { font-weight: 800; font-size: 12.5px; padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
-.fwd-gate-pass { color: rgb(var(--text-emerald-700, 4 120 87)); background: rgb(var(--surface-emerald-50, 236 253 245)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--positive, #059669) 42%, transparent); }
-.fwd-gate-fail { color: rgb(var(--text-rose-700, 190 18 60)); background: rgb(var(--surface-rose-50, 255 241 242)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--negative, #e11d48) 42%, transparent); }
-.fwd-gate-na { color: rgb(var(--text-slate-500, 100 116 139)); background: rgb(var(--surface-slate-100, 241 245 249)); }
-.fwd-gate-block { margin-top: 6px; }
-.fwd-fchips { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
-.fwd-fchip { position: relative; border-radius: 10px; border: 1px solid rgb(var(--edge-slate-100, 241 245 249)); background: rgb(var(--surface-slate-50, 248 250 252)); padding: 8px 11px; }
-.fwd-fchip > span:first-child { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: rgb(var(--text-slate-500, 100 116 139)); }
-.fwd-fchip b { display: block; font-size: 15px; font-weight: 800; color: rgb(var(--text-slate-900, 15 23 42)); margin-top: 2px; font-variant-numeric: tabular-nums; }
+/* A figure inside a reason (42.4%, ₹2,600 Cr, 0.36×) — bold, never coloured: the reading is not judged.
+   Scoped under .fwd-reason so it wins over the reason's own colour. */
+.fwd-reason .fwd-fig, .fwd-fig { font-weight: 700; color: rgb(var(--text-slate-900, 15 23 42)); font-variant-numeric: tabular-nums; }
 /* Green or red only where the quick read's own rule calls the figure a strength or one to watch. */
+.fwd-fchip { position: relative; }
+.fwd-fchip > span:first-child { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .fwd-fchip[data-tone] { background: var(--fwd-tone-surface); border-color: var(--fwd-tone-edge); }
 .fwd-fchip[data-tone] b { color: var(--fwd-tone-ink); }
 .fwd-fmark { font-style: normal; font-size: 14px; font-weight: 800; line-height: 1; color: var(--fwd-tone-ink); }
@@ -1458,59 +1515,58 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-sc:focus-visible { outline: 2px solid var(--accent-600, #4f46e5); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .fwd-sc:hover { background: var(--fwd-tone-surface, rgb(var(--surface-slate-50, 248 250 252))); } }
 @media (prefers-reduced-motion: reduce) { .fwd-sc { transition: none; } .fwd-sc:active { transform: none; } }
-.fwd-foot { font-size: 12px; color: rgb(var(--text-slate-400, 148 163 184)); margin: 16px 0 0; line-height: 1.5; border-top: 1px solid rgb(var(--edge-slate-100, 241 245 249)); padding-top: 12px; }
-/* Framework drill: the Framework | 5-Minute Idea toggle and the composed idea view. */
-.fwd-switch { display: inline-flex; gap: 4px; margin: 0 24px 2px; padding: 4px; background: rgb(var(--surface-slate-100, 241 245 249)); border-radius: 11px; }
-.fwd-seg { padding: 6px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; color: rgb(var(--text-slate-600, 71 85 105)); background: none; border: 0; cursor: pointer; }
-.fwd-seg:hover { color: var(--brand-600, #4f46e5); }
-.fwd-seg-on, .fwd-seg-on:hover { background: rgb(var(--surface-white, 255 255 255)); color: var(--brand-600, #4f46e5); box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
-.fwd-idea-thesis { position: relative; padding-left: 14px; font-size: 15px; font-weight: 600; color: rgb(var(--text-slate-800, 30 41 59)); line-height: 1.5; margin: 2px 0 14px; }
-.fwd-idea-thesis::before { content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 3px; border-radius: 3px; background: var(--fwd-tone, transparent); }
-.fwd-idea-list { margin: 4px 0 6px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
-.fwd-idea-list li { position: relative; padding-left: 20px; font-size: 13.5px; line-height: 1.5; color: rgb(var(--text-slate-700, 51 65 85)); }
-.fwd-idea-list li::before { position: absolute; left: 2px; top: -1px; font-size: 15px; font-weight: 800; }
-.fwd-idea-list.good li:not(.fwd-muted):not(.fwd-li-crit)::before { content: "+"; color: rgb(var(--text-emerald-600, 5 150 105)); }
-.fwd-idea-list.bad li:not(.fwd-muted):not(.fwd-li-crit)::before { content: "\2013"; color: rgb(var(--text-rose-600, 225 29 72)); }
-/* A criterion line carries its own score dot instead of the list's mark: a 1 reads amber, a 0 red. */
-.fwd-idea-list li.fwd-li-crit { display: flex; align-items: flex-start; gap: 9px; padding-left: 0; }
-.fwd-idea-list li.fwd-li-crit .fwd-dot-sm { margin-top: 1px; }
-.fwd-idea-list li b { color: rgb(var(--text-slate-900, 15 23 42)); font-weight: 700; }
-.fwd-idea-note { font-size: 12.5px; color: rgb(var(--text-slate-500, 100 116 139)); margin: 2px 0 8px; }
 .fwd-brks { display: flex; flex-direction: column; gap: 6px; }
-.fwd-brk { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 11px; border: 1px solid rgb(var(--edge-slate-100, 241 245 249)); border-radius: 9px; }
-.fwd-brk-name { font-size: 13px; font-weight: 600; color: rgb(var(--text-slate-700, 51 65 85)); }
-.fwd-brk-call { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: rgb(var(--text-slate-600, 71 85 105)); }
-.fwd-brk-call.good { color: rgb(var(--text-emerald-700, 4 120 87)); }
-.fwd-brk-call.bad { color: rgb(var(--text-rose-700, 190 18 60)); }
+.fwd-brk { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 11px; border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); border-radius: 9px; }
+.fwd-brk-name { font-size: 13px; font-weight: 600; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwd-brk-call { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: rgb(var(--text-slate-600, 85 81 107)); }
+.fwd-brk-call.good { color: rgb(var(--text-emerald-700, 4 95 69)); }
+.fwd-brk-call.bad { color: rgb(var(--text-rose-700, 153 27 27)); }
 
 /* 5-Minute Idea — the on-demand detailed AI report */
-.fwd-ai-tag { display: inline-block; margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; color: #fff; background: linear-gradient(135deg, var(--brand-600, #4f46e5), var(--brand-mid, #a855f7)); vertical-align: middle; }
-.fwd-quick-tag { margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; color: rgb(var(--text-slate-500, 100 116 139)); background: rgb(var(--surface-slate-100, 241 245 249)); letter-spacing: .02em; }
-.fwd-report { border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 14px; padding: 14px 16px; margin: 4px 0 16px; }
-.fwd-report-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.fwd-ai-tag { display: inline-block; margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; color: var(--fwd-ink); background: linear-gradient(135deg, var(--fwd-gold), var(--fwd-gold-soft)); vertical-align: middle; }
+.fwd-quick-tag { margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; color: rgb(var(--text-slate-500, 107 104 128)); background: rgb(var(--surface-slate-100, 239 234 221)); letter-spacing: .02em; }
+.fwd-report { border: 1px solid rgb(var(--edge-slate-200, 228 221 205)); border-radius: 14px; padding: 14px 16px; margin: 4px 0 16px; }
+.fwd-report-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.fwd-report-head > div { flex: 1 1 280px; min-width: 0; }
 .fwd-report-head .fwd-sh { margin: 0 0 4px; }
-.fwd-report-head .fwd-idea-note { margin: 0; max-width: 48ch; }
-.fwd-run { flex: none; padding: 9px 16px; border: 0; border-radius: 10px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; background: linear-gradient(135deg, var(--brand-600, #4f46e5), var(--brand-mid, #a855f7)); box-shadow: 0 2px 8px rgb(79 70 229 / .28); white-space: nowrap; }
-.fwd-run:hover { filter: brightness(1.05); }
+.fwd-report-head .fwd-idea-note { margin: 0; max-width: 60ch; }
+.fwd-run { flex: none; padding: 9px 16px; border: 0; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--fwd-ink); cursor: pointer; background: linear-gradient(135deg, var(--fwd-gold), var(--fwd-gold-soft)); box-shadow: 0 2px 8px rgb(138 106 28 / .25); white-space: nowrap; transition: transform 160ms var(--fwd-ease); }
+.fwd-run:active:not(:disabled) { transform: scale(0.97); }
 .fwd-run:disabled, .fwd-run-busy { opacity: .7; cursor: default; box-shadow: none; }
-.fwd-regen { flex: none; padding: 7px 13px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 9px; font-size: 12px; font-weight: 600; color: rgb(var(--text-slate-600, 71 85 105)); background: rgb(var(--surface-white, 255 255 255)); cursor: pointer; white-space: nowrap; }
-.fwd-regen:hover { color: var(--brand-600, #4f46e5); border-color: var(--brand-400, #818cf8); }
+.fwd-regen { flex: none; padding: 7px 13px; border: 1px solid rgb(var(--edge-slate-200, 228 221 205)); border-radius: 9px; font-size: 12px; font-weight: 600; color: rgb(var(--text-slate-600, 85 81 107)); background: rgb(var(--surface-white, 255 255 255)); cursor: pointer; white-space: nowrap; transition: transform 160ms var(--fwd-ease); }
+.fwd-regen:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .fwd-run:hover:not(:disabled) { filter: brightness(1.05); }
+  .fwd-regen:hover { color: var(--brand-600, #8a6a1c); border-color: var(--fwd-gold); }
+}
 .fwd-report-out { margin-top: 10px; }
 .fwd-report-out:empty { display: none; }
 .fwd-report-wait { display: flex; align-items: center; gap: 9px; }
-.fwd-report-wait::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(var(--edge-slate-200, 226 232 240)); border-top-color: var(--brand-600, #4f46e5); animation: fwd-spin .7s linear infinite; flex: none; }
+.fwd-report-wait::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(var(--edge-slate-200, 228 221 205)); border-top-color: var(--brand-600, #8a6a1c); animation: fwd-spin .7s linear infinite; flex: none; }
 @keyframes fwd-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .fwd-report-wait::before { animation: none; } }
-/* the rendered report — the shared research renderer's output */
-.fwd-report-out .research-answer-heading { font-size: 14px; font-weight: 800; color: rgb(var(--text-slate-900, 15 23 42)); margin: 15px 0 6px; }
-.fwd-report-out .research-answer-paragraph { font-size: 13.5px; line-height: 1.55; color: rgb(var(--text-slate-700, 51 65 85)); margin: 7px 0; }
-.fwd-report-out ul { margin: 6px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
-.fwd-report-out li { font-size: 13.5px; line-height: 1.5; color: rgb(var(--text-slate-700, 51 65 85)); }
-.fwd-report-out strong { color: rgb(var(--text-slate-900, 15 23 42)); font-weight: 700; }
-.fwd-report-out table { margin: 10px 0; width: 100%; }
-.fwd-report-out .research-answer-callout { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--brand-mid, #a855f7); background: rgb(var(--surface-slate-50, 248 250 252)); border-radius: 0 8px 8px 0; font-size: 13px; color: rgb(var(--text-slate-700, 51 65 85)); }
+@media (prefers-reduced-motion: reduce) {
+  .fwd-report-wait::before { animation: none; }
+  .fwd-x, .fwd-full, .fwd-seg, .fwd-run, .fwd-regen, .fwd-cites .fw-cite { transition: none; }
+}
+
+/* A report the one-pager cannot read falls back to research/renderer.js; these rules style that output. */
+.fwd-report-out .research-answer-heading { font-size: 14px; font-weight: 800; color: rgb(var(--text-slate-900, 26 24 48)); margin: 15px 0 6px; }
+.fwd-report-out .research-answer-paragraph { font-size: 13.5px; line-height: 1.6; color: rgb(var(--text-slate-700, 61 58 82)); margin: 7px 0; }
+.fwd-report-out .research-answer-paragraph:first-child { margin-top: 0; }
+.fwd-report-out ul, .fwd-report-out ol { margin: 6px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.fwd-report-out li { font-size: 13.5px; line-height: 1.55; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwd-report-out strong { color: rgb(var(--text-slate-900, 26 24 48)); font-weight: 700; }
+.fwd-report-out .research-answer-callout { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--fwd-gold); background: rgb(var(--surface-white, 255 255 255)); border-radius: 0 8px 8px 0; font-size: 13px; color: rgb(var(--text-slate-700, 61 58 82)); }
 .fwd-report-out .research-answer-references { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.fwd-report-out .research-answer-references a { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; background: rgb(var(--surface-slate-100, 241 245 249)); color: rgb(var(--text-slate-600, 71 85 105)); text-decoration: none; }
+.fwd-report-out .research-answer-references a { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; background: rgb(var(--surface-slate-100, 239 234 221)); color: rgb(var(--text-slate-600, 85 81 107)); text-decoration: none; }
+
+@media (max-width: 560px) {
+  .fwd-hero { padding: 16px 52px 12px 16px; }
+  .fwd-switch { margin: 10px 16px 2px; }
+  .fwd-body { padding: 12px 16px 18px; }
+  .fwd-report { padding: 12px; }
+  .fwd-crit, .fwd-gate-block { column-gap: 10px; }
+}
 
 /* 5-Minute Idea one-pager (ui/framework-idea-view.js) — the quick read and the AI report draw the same
    sheet: a verdict line, "What we like" on a soft green surface beside "What we don't like" on a soft
@@ -1607,7 +1663,7 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-report:has(.fwi-sheet) .fwd-report-head { align-items: center; flex-wrap: wrap; gap: 8px 14px; padding-bottom: 12px; border-bottom: 1px solid rgb(var(--edge-slate-100, 239 234 221)); }
 .fwd-report:has(.fwi-sheet) .fwd-report-head .fwd-idea-note { display: none; }
 .fwd-report:has(.fwi-sheet) .fwd-report-head .fwd-sh { margin: 0; font-size: 14px; white-space: nowrap; }
-.fwd-report:has(.fwi-sheet) .fwd-report-out { margin-top: 14px; }
+.fwd-report:has(.fwi-sheet) .fwd-report-out { margin-top: 10px; }
 .fwd-idea:has(.fwd-report .fwi-sheet) .fwd-sh { margin-top: 22px; }
 .fwd-idea:has(.fwd-report .fwi-sheet) .fwd-report-head .fwd-sh { margin-top: 0; }
 .fwd-run, .fwd-regen { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), filter 150ms ease, color 150ms ease, border-color 150ms ease; }

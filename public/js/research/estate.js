@@ -57,6 +57,7 @@ import { questionWindow, questionTopics, rowContext } from './query-context.js';
 import { PORTFOLIO_REASONING_CHAR_BUDGET, businessContextShare } from './evidence-shared.js';
 import { reasoningReadings, portfolioReasoningContext, reasoningSourceSamples } from './reasoning-context.js';
 import { businessIntent, holdingForBusinessRow, businessReadings, portfolioBusinessContext, fitBusinessContext, businessPeerSamples } from './business-context.js';
+import { yieldToInput } from '../core/slices.js';
 
 export const DASHBOARD_RESEARCH_SOURCES = [
   { id: 'mutual-funds', tab: 'Mutual Funds', route: '#/research/mutual-funds', description: 'Portfolio-wide monthly mutual fund shares, comparable additions and reductions, net changes and largest fund buyers/sellers.' },
@@ -328,16 +329,30 @@ function companyMatch(row, plan) {
   const ticker = String(row?.ticker || '').toUpperCase();
   if (ticker) return plan.tickers.has(ticker);
   const name = cleanName(row?.company || row?.name || '');
-  return !!name && plan.names.some(alias => cleanName(alias) === name);
+  return !!name && cleanedNames(plan.names).has(name);
+}
+
+// A plan's names, cleaned once rather than once per row of every source: the same answer as
+// `plan.names.some(alias => cleanName(alias) === name)`, without re-reading each alias per row.
+const cleanedNameSets = new WeakMap();
+function cleanedNames(names) {
+  let set = cleanedNameSets.get(names);
+  if (!set) cleanedNameSets.set(names, set = new Set(names.map(cleanName)));
+  return set;
 }
 
 function rowScore(row, plan) {
   let score = companyMatch(row, plan) ? COMPANY_SCORE : 0;
   if (!plan.names.length && !plan.tokens.length) return score;
+  // One pass over the row's values, not one per question token: a value equal to the token, then
+  // a value containing it. A token never holds NUL, so it occurs in the NUL-joined values exactly
+  // when it occurs within one of them.
   const values = rowValues(row);
+  const exact = new Set(values);
+  const joined = values.join('\u0000');
   for (const token of plan.tokens) {
-    if (values.some((value) => value === token)) score += 3;
-    else if (values.some((value) => value.includes(token))) score += 1;
+    if (exact.has(token)) score += 3;
+    else if (joined.includes(token)) score += 1;
   }
   return score;
 }
@@ -362,6 +377,8 @@ function compactRow(value) {
  * rows so the budget allocator can fill tier by tier across every source — a company's fourth
  * alert lands before another company's first result.
  */
+const mentionsToken = (text, tokens) => tokens.some(token => text.includes(token));
+
 export function chooseRows(rows, plan, mapRow, compare = null) {
   const mapped = (rows || []).map(mapRow).filter(Boolean);
   const named = plan.tickers.size > 0 || plan.isins?.size > 0 || plan.names.length > 0;
@@ -371,9 +388,9 @@ export function chooseRows(rows, plan, mapRow, compare = null) {
       // Retain related/uncertain search coverage only for the named identity,
       // and never count it as confirmed company evidence.
       row.attribution && row.attribution !== 'confirmed' &&
-      (row.attribution === 'related' || plan.tokens.some(token => cleanText([row.title, row.headline, row.summary].filter(Boolean).join(' ')).includes(token))) && (
+      (row.attribution === 'related' || plan.tokens.length > 0 && mentionsToken(cleanText([row.title, row.headline, row.summary].filter(Boolean).join(' ')), plan.tokens)) && (
         plan.tickers.has(row.queryTicker) || plan.isins?.has(row.queryIsin) ||
-        row.queryCompany && plan.names.some(name => cleanName(name) === cleanName(row.queryCompany))))
+        row.queryCompany && cleanedNames(plan.names).has(cleanName(row.queryCompany))))
     .map(item => ({ ...item, score: rowScore(item.row, plan), context: rowContext(item.row, plan) }));
   // Many keyword hits cannot promote an unrelated row into company evidence.
   const tierOf = item => item.company ? 0 : item.score > 0 ? 1 : 2;
@@ -1413,9 +1430,28 @@ export async function buildResearchEvidence({ question, scope = 'portfolio', por
   // large timeline twice. rankReport is the AI Alerts tab's own deterministic reading.
   const alertReport = alerts.collect({ scope, holdings, requestedCompanies: plan.companies, includeHistory: true, load: false });
 
+  // Every source reads in a task of its own. The reads are synchronous filters over each module's
+  // cache, and started together they ran back to back in one microtask chain: a single 10-second
+  // task in which the page could not scroll or answer a click while a 5-Minute Idea or an answer
+  // was being prepared. Each deadline still runs from here, as when every read started at once.
+  const deadlineAt = Date.now() + LOADER_TIMEOUT_MS;
+  // A read the deadline has given up on is told so when the All Alerts collection lands, rather
+  // than ranking it: its packet is discarded either way, and that late ranking (268,000 events)
+  // was a 15-second task landing while the answer streamed in.
+  const abandoned = new Set();
+  const alertReportFor = (id) => {
+    const report = alertReport.then((value) => {
+      if (abandoned.has(id)) throw new Error(`${tabOf(id)} was no longer awaited.`);
+      return value;
+    });
+    report.catch(() => {});
+    return report;
+  };
   const packets = await Promise.all(BUILDERS.map(async builder => {
     try {
-      const packet = await withResearchDeadline(Promise.resolve().then(() => builder.read({ question, scope, holdings, plan, identities, portfolioPositions, alertReport, chatterDetail })), tabOf(builder.id), { signal });
+      await yieldToInput();
+      if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError');
+      const packet = await withResearchDeadline(Promise.resolve().then(() => builder.read({ question, scope, holdings, plan, identities, portfolioPositions, alertReport: alertReportFor(builder.id), chatterDetail })), tabOf(builder.id), { signal, timeoutMs: Math.max(0, deadlineAt - Date.now()) });
       const error = (builder.id === 'company-filings' ? documentError : null) || loadErrors.get(builder.id);
       if (error) {
         if (!packet.rowCount) return failedPacket(builder.id, error);
@@ -1424,6 +1460,7 @@ export async function buildResearchEvidence({ question, scope = 'portfolio', por
       }
       return packet;
     } catch (error) {
+      abandoned.add(builder.id);
       if (signal?.aborted) throw error;
       return failedPacket(builder.id, error);
     }
