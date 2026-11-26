@@ -58,6 +58,7 @@ window.MunshotDashboardSDK={createClient:()=>({getContext:()=>window.testContext
 window.SATTVA_CHATTER_URL=location.origin+'/chatter';
 </script><script type="module">
 import * as tab from '/js/tabs/daily-alerts.js';
+import * as views from '/js/core/view-reading.js';
 import * as coverage from '/js/data/coverage.js';
 import * as refresh from '/js/core/refresh.js';
 import { today } from '/js/data/daily-alerts.js';
@@ -68,6 +69,11 @@ window.testClearPrivateRecords = clearPrivateRecords;
 coverage.prime({holdings:[{ticker:'STLTECH',name:'Sterlite Technologies'},{ticker:'RELIANCE',name:'Reliance Industries'},{ticker:'JAYNECOIND',name:'Jayaswal Neco Industries'},{ticker:'NESTLEIND',name:'Nestle India'},{ticker:'DMART',name:'Avenue Supermarts'}]});
 window.show=(scope='universe',params={})=>tab.render({root:document.querySelector('#root'),params,scope,data:{}});
 window.dispose=()=>tab.destroy();
+// Lifecycle steps reach these through the page's own static graph. A dynamic import() issued
+// from page.evaluate right after tab.destroy() is a pending promise V8 may collect under the
+// heap of a full All Alerts pool, which Playwright reports as "Resulting promise was garbage
+// collected" with nothing wrong in the page.
+window.testTab=tab;window.testViews=views;
 document.querySelector('#refresh').onclick=()=>refresh.refreshAll();
 window.show();
 </script></body></html>`;
@@ -876,13 +882,13 @@ try {
   // Closing a shared preset must return every ordinary-reader choice, including its source set.
   const searchBeforeSaved = await savedPage.locator('[data-table-search]').inputValue();
   await savedPage.locator('[data-table-search]').fill('Baseline reader filter');
-  const normalReading = await savedPage.evaluate(async () => ({
-    reading: (await import('/js/core/view-reading.js')).captureTableReading(document.querySelector('#root')),
-    extras: (await import('/js/tabs/daily-alerts.js')).getSavedView(),
+  const normalReading = await savedPage.evaluate(() => ({
+    reading: window.testViews.captureTableReading(document.querySelector('#root')),
+    extras: window.testTab.getSavedView(),
   }));
-  await savedPage.evaluate(async () => {
+  await savedPage.evaluate(() => {
     window.dispose();
-    const tab = await import('/js/tabs/daily-alerts.js'), views = await import('/js/core/view-reading.js');
+    const tab = window.testTab, views = window.testViews;
     const reading = { q: 'Saved screen only', filters: [{ label: 'Priority', value: 'high' }, { label: 'Direction', value: 'positive' }, { label: 'Date range', value: '7d' }], extras: { allSources: false, sources: ['earnings'] } };
     views.enterView({ source: 'daily-alerts', key: 'fixture-saved-alerts', preset: { reading } });
     tab.applySavedView(reading.extras, reading);
@@ -891,12 +897,12 @@ try {
   await settled(savedPage);
   assert.equal(await savedPage.locator('[data-table-search]').inputValue(), 'Saved screen only');
   assert.equal(await savedPeriod.inputValue(), '7d');
-  assert.deepEqual(await savedPage.evaluate(async () => (await import('/js/tabs/daily-alerts.js')).getSavedView().sources), ['earnings']);
-  await savedPage.evaluate(async () => { window.dispose(); (await import('/js/core/view-reading.js')).enterView(null); window.show(); });
+  assert.deepEqual(await savedPage.evaluate(() => window.testTab.getSavedView().sources), ['earnings']);
+  await savedPage.evaluate(() => { window.dispose(); window.testViews.enterView(null); window.show(); });
   await settled(savedPage);
-  const restoredReading = await savedPage.evaluate(async () => ({
-    reading: (await import('/js/core/view-reading.js')).captureTableReading(document.querySelector('#root')),
-    extras: (await import('/js/tabs/daily-alerts.js')).getSavedView(),
+  const restoredReading = await savedPage.evaluate(() => ({
+    reading: window.testViews.captureTableReading(document.querySelector('#root')),
+    extras: window.testTab.getSavedView(),
   }));
   assert.deepEqual(restoredReading, normalReading, 'ordinary sources, search, priority, direction, sort and date window survive a shared saved screen');
   await savedPage.locator('[data-table-search]').fill(searchBeforeSaved);

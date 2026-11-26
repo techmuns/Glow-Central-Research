@@ -26,5 +26,22 @@ try{
   if(mode==='explicit')assert.equal(live.quote('TEST').price,102);
   other();
  }
- console.log('PASS CMP ownership: no compatibility read after disposal, idempotent cleanup, remaining readers and explicit refreshes retain shared work');
+ {
+  // The snapshot read restores its saved tag before it goes to the network. A check still doing
+  // that when the last reader leaves must not send its request afterwards.
+  let calls=0;
+  globalThis.fetch=async path=>{if(path!=='/api/breakouts/snapshot')return Response.json(capture);calls++;return Response.json({format:'invalid'});};
+  const live=await import('../public/js/data/breakout-live.js?watcher-fixture=before-network');
+  const stop=live.watch(()=>{});stop();
+  for(let i=0;i<50;i++)await wait();
+  assert.equal(calls,0,'Leaving before the network step sends no request');
+  // A reader that arrives next starts its own check instead of joining the cancelled one.
+  const again=live.watch(()=>{});
+  for(let i=0;!calls&&i<1000;i++)await wait();
+  for(let i=0;!live.quote('TEST')&&i<1000;i++)await wait();
+  assert.equal(calls,1,'A new reader starts a fresh check');
+  assert.equal(live.quote('TEST')?.price,102,'and that check completes for it');
+  again();
+ }
+ console.log('PASS CMP ownership: no compatibility read after disposal, no request after the last reader leaves, idempotent cleanup, remaining readers and explicit refreshes retain shared work');
 }finally{Object.assign(globalThis,previous);}

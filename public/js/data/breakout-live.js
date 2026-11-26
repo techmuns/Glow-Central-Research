@@ -6,6 +6,10 @@ import {snapshotCapture} from './breakout-snapshot.js';
 const KEY = 'sattva:breakout-capture:v1';
 const SNAPSHOT_KEY = 'sattva:breakout-snapshot:v1';
 let capture = null, pending = null, failed = false;
+// Cancels an automatic check once no screen shows prices any more. The snapshot read restores its
+// saved tag from IndexedDB before it goes to the network, so a check begun just before the last
+// reader left would otherwise send its request after the reader had gone.
+let pendingStop = null;
 let byTicker = new Map();
 let restorePending = null;
 let watchers = 0, retainPending = false;
@@ -21,9 +25,9 @@ function validate(value) {
   if (value?.version !== 1 || !Array.isArray(value.rows) || !Array.isArray(value.targets) || !Array.isArray(value.failures)) throw Error('Invalid saved prices');
   value.rows.forEach(row => validateQuote(row));
 }
-async function readSnapshot() {
+async function readSnapshot(stop) {
   let selected;
-  await conditionalJson('/api/breakouts/snapshot',{key:SNAPSHOT_KEY,signal:AbortSignal.timeout(15000),
+  await conditionalJson('/api/breakouts/snapshot',{key:SNAPSHOT_KEY,signal:AbortSignal.any([stop,AbortSignal.timeout(15000)]),
     validate:async value=>{selected=await snapshotCapture(value);}});
   return selected;
 }
@@ -33,19 +37,21 @@ async function restoreCapture() {
 }
 export function refresh() { return refreshPrices(false); }
 function refreshPrices(automatic) {
-  if (pending) { if (!automatic) retainPending = true; return pending; }
+  if (pending && !pendingStop?.signal.aborted) { if (!automatic) retainPending = true; return pending; }
   retainPending = !automatic;
+  const stop = new AbortController();
+  pendingStop = stop;
   if (!capture && !restorePending) {
     restorePending = restoreCapture().then(value => { if (!capture) { adopt(value); subscribers.forEach(fn => fn()); } }).catch(() => {}).finally(() => { restorePending = null; });
   }
-  pending = (async () => {
+  const operation = (async () => {
     try {
-      try {adopt(await readSnapshot());}
+      try {adopt(await readSnapshot(stop.signal));}
       catch {
         // An unmounted automatic reader may finish its current request, but must
         // not start a second transport. Other mounted readers or an explicit
         // refresh can still own this shared check.
-        if (!retainPending && !watchers) return { skipped: true };
+        if (stop.signal.aborted || (!retainPending && !watchers)) return { skipped: true };
         // Older deployments and paged generations keep their existing reader.
         const result=await conditionalJson('/api/breakouts',{key:KEY,signal:AbortSignal.timeout(15000),validate});
         adopt(result.value);
@@ -57,7 +63,8 @@ function refreshPrices(automatic) {
     }
     subscribers.forEach(fn => fn());
     return { ...liveCoverage(capture, capture?.targets || []), partial: failed || liveCoverage(capture, capture?.targets || []).partial };
-  })().finally(() => { pending = null; retainPending = false; });
+  })().finally(() => { if (pending === operation) { pending = null; pendingStop = null; retainPending = false; } });
+  pending = operation;
   return pending;
 }
 export function quote(ticker) { return byTicker.get(ticker) || null; }
@@ -130,5 +137,6 @@ export function watch(fn) {
   window.addEventListener('focus', check); window.addEventListener('online', check);
   check();
   return () => { if (stopped) return; stopped = true; watchers--; off(); clearInterval(timer); document.removeEventListener('visibilitychange', check);
+    if (!watchers && !retainPending) pendingStop?.abort();
     window.removeEventListener('focus', check); window.removeEventListener('online', check); };
 }
