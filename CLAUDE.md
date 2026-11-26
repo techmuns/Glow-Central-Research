@@ -5900,6 +5900,19 @@ Verify with `verify-json-preparation.mjs`, `verify-json-preparation-ui.mjs`,
 performance/startup checks. Complete source fixtures, IDs and fields are the parity oracle.
 
 
+**Metric history on the Framework popup (26 November 2026, GLOW-OWNED).** Every figure in "The
+numbers" is a button that opens its history: a chart (`ui/series-chart.js`, no library) with a range
+selector offering only the ranges the series fills. `scripts/scrape-metric-history.mjs`
+(`metric-history-refresh.yml`, daily, resumable) captures Screener's weekly price / P/E / P/B, its
+annual tables and its Profit-for-EPS schedule into 256 hashed shards under `public/data/metric-history/`
+(one file per company would crowd the deploy's file limit). `data/metric-history-shared.js` is the one
+definition of every series: P/E, P/B, ROCE reproduced; market cap, 3-year growth, D/E (a bank's
+deposits counted), cash conversion, derived ROE and dividend yield derived here and labelled so. A gap
+is null, never 0 or interpolated; a metric with no honest history says so in words. Ask the chart API
+with `&consolidated=` for a consolidated company — without it every multiple is standalone. See
+*Metric history* in `docs/DATA-CONTRACTS.md`; `verify-metric-history.mjs` and
+`verify-metric-history-ui.mjs` are the tests.
+
 Private Markets Intelligence (21 October 2026): News subtabs are Public Market and
 Private Market. The separate weekly bulletin sends Monday 09:00 IST through the
 existing GitHub newsletter account mutex and active recipient list. Preserve the
