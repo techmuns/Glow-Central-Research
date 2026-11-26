@@ -42,7 +42,7 @@ function mockEnv(store, { limiterOk = true, hasLimiter = true, hasBinding = true
     FRAMEWORK_IDEA: hasBinding ? { getByName: (name) => { assert.equal(name, FRAMEWORK_IDEA_OBJECT); return {
       frameworkIdeaGet: (t) => store.get(t), frameworkIdeaSet: (t, p) => store.set(t, p),
       frameworkIdeaState: (t) => store.state(t), frameworkIdeaList: () => store.list(),
-      frameworkIdeaWrite: (mode, t, p) => ({ set: () => store.set(t, p), seed: () => store.seed(t, p), claim: () => store.claim(t), release: () => store.release(t) }[mode] || (() => ({ ok: false, reason: 'mode' })))(),
+      frameworkIdeaWrite: (mode, t, p) => ({ set: () => store.set(t, p), seed: () => store.seed(t, p), claim: () => store.claim(t, p), release: () => store.release(t, p) }[mode] || (() => ({ ok: false, reason: 'mode' })))(),
     }; } } : undefined,
     FRAMEWORK_IDEA_LIMITER: hasLimiter ? { limit: async () => ({ success: limiterOk }) } : undefined,
   };
@@ -216,6 +216,24 @@ await (async () => {
     assert.equal(store.state('INFY').generating, null, 'a released claim is gone');
   });
 
+  await test('a claim is exclusive: a second reader is refused while it holds, unless it forces', () => {
+    let now = Date.parse('2026-11-26T09:00:00.000Z');
+    const store = new FrameworkIdeaStore(storage(), { now: () => now });
+    assert.equal(store.claim('INFY', { id: 'a' }).acquired, true, 'the first reader gets it');
+    const second = store.claim('INFY', { id: 'b' });
+    assert.equal(second.acquired, false, 'the second reader is refused, so it does not pay');
+    assert.ok(second.since, 'and is told when the first run began');
+    assert.equal(store.claim('INFY', { id: 'a' }).acquired, true, 'the owner may renew its own claim');
+    store.release('INFY', { id: 'b' });
+    assert.ok(store.state('INFY').generating, 'a release by somebody else frees nothing');
+    assert.equal(store.claim('INFY', { id: 'b', force: true }).acquired, true, '"Generate anyway" forces it');
+    store.release('INFY', { id: 'b' });
+    assert.equal(store.state('INFY').generating, null, 'the owner releases it');
+    store.claim('HAL', { id: 'a' });
+    now += FRAMEWORK_IDEA_CLAIM_MS + 1;
+    assert.equal(store.claim('HAL', { id: 'b' }).acquired, true, 'an expired claim is free to take');
+  });
+
   await test('list carries every ticker and date and no report text', () => {
     const store = makeStore();
     store.set('INFY', { text: REPORT, model: 'claude' });
@@ -350,6 +368,7 @@ await (async () => {
         return handleFrameworkIdea(new Request(url, { method, headers, body: init.body }), env);
       }
       if (url.pathname.startsWith('/data/framework-ideas/')) {
+        assert.equal(init.headers?.['x-sattva-refresh'], '1', 'archive reads take the service worker\'s network-first path');
         const name = decodeURIComponent(url.pathname.slice('/data/framework-ideas/'.length));
         return files.has(name) ? new Response(JSON.stringify(files.get(name)), { status: 200 }) : new Response('', { status: 404 });
       }
@@ -518,6 +537,64 @@ await (async () => {
     assert.equal(store.state('SBIN').generating, null, 'the claim was released');
     assert.equal(store.get('SBIN'), null);
     assert.equal(idea.readLocal('SBIN'), null);
+  });
+
+
+  await test('two devices pressing Generate in the same moment pay once: the second waits for the first', async () => {
+    const store = makeStore();
+    const { fetchImpl } = site({ store });
+    // Two separate page instances of the module — two browsers — sharing one store.
+    const deviceA = await import('../public/js/data/framework-idea.js?device=a');
+    const deviceB = await import('../public/js/data/framework-idea.js?device=b');
+    let release;
+    const gate = new Promise((r) => { release = r; });
+    const writerA = async () => { writerA.calls++; await gate; return { status: 'ok', text: REPORT }; };
+    writerA.calls = 0;
+    const writerB = writerFor('a duplicate report');
+    globalThis.localStorage = memoryStorage();
+    const a = deviceA.generateIdea({ ticker: 'TRAVELFOOD' }, { writer: writerA, fetchImpl, wait: noWait });
+    await tick(); await tick();
+    globalThis.localStorage = memoryStorage();
+    const b = deviceB.generateIdea({ ticker: 'TRAVELFOOD' }, { writer: writerB, fetchImpl, wait: noWait });
+    await b.done;
+    assert.equal(b.status, 'busy', 'the second device is told someone is already writing it');
+    assert.ok(b.since);
+    assert.equal(writerB.calls, 0, 'and makes no generation call');
+    release();
+    await a.done;
+    assert.equal(a.status, 'saved');
+    assert.equal(writerA.calls, 1);
+    assert.equal(store.get('TRAVELFOOD').text, REPORT, 'the one report is the desk copy');
+    // "Generate anyway" overrides the claim, deliberately.
+    store.claim('HAL', { id: 'someone-else' });
+    const forced = deviceB.generateIdea({ ticker: 'HAL', force: true }, { writer: writerFor(REPORT), fetchImpl, wait: noWait });
+    await forced.done;
+    assert.equal(forced.status, 'saved');
+  });
+
+  await test('an unsaved regeneration never overwrites a newer desk copy, whatever this device\'s clock says', async () => {
+    device();
+    const store = makeStore();
+    const { fetchImpl } = site({ store });
+    store.set('INFY', { text: 'first desk copy' });
+    const firstAt = store.get('INFY').generatedAt;
+    // This device regenerated from the first copy, could not save, and its clock is years ahead.
+    idea.writeLocal('INFY', { text: 'my unsaved regeneration', at: Date.parse('2099-01-01T00:00:00Z'), unsaved: true, base: firstAt });
+    // Meanwhile somebody else regenerated it and saved.
+    store.set('INFY', { text: 'a newer desk copy' });
+    const read = await idea.readIdea('INFY', { fetchImpl });
+    const out = idea.reconcile('INFY', idea.readLocal('INFY'), read, { fetchImpl });
+    assert.equal(out.show.text, 'a newer desk copy', 'the desk copy wins');
+    assert.equal(out.sync, null, 'and nothing is written over it');
+    assert.equal(store.get('INFY').text, 'a newer desk copy');
+    // Had nobody touched it, the same unsaved regeneration (base = the copy it replaced) is saved.
+    const now = store.get('INFY').generatedAt;
+    idea.writeLocal('INFY', { text: 'my unsaved regeneration', at: 1, unsaved: true, base: now });
+    const read2 = await idea.readIdea('INFY', { fetchImpl });
+    const out2 = idea.reconcile('INFY', idea.readLocal('INFY'), read2, { fetchImpl });
+    assert.equal(out2.sync?.mode, 'set', 'a regeneration of exactly the desk copy replaces it, by server date');
+    await out2.sync.promise;
+    assert.equal(store.get('INFY').text, 'my unsaved regeneration');
   });
 
   console.log(`\n${failures ? 'FAILED' : 'PASSED'} — ${count - failures}/${count} checks\n`);

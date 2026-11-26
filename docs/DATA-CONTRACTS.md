@@ -6095,7 +6095,8 @@ Ticker rule `^[A-Z0-9][A-Z0-9&._-]{0,39}$`; text ≤ 60,000 UTF-8 bytes, refused
 | `GET /api/framework-idea?list=1` | `{ ok: true, ideas: [{ ticker, model, generatedAt }] }` — no text |
 | `POST { mode: 'set', ticker, text, model? }` | overwrite with a fresh generation (server time); clears the claim |
 | `POST { mode: 'seed', ticker, text, model?, generatedAt? }` | insert only if absent, keeping a plausible past `generatedAt`; `applied: false` otherwise |
-| `POST { mode: 'claim' \| 'release', ticker }` | mark a generation started (expires after 4 min) / abandoned |
+| `POST { mode: 'claim', ticker, id, force? }` | claim the generation — EXCLUSIVE: `acquired: false` (+ `since`) while another reader's unexpired claim holds; the browser then waits instead of generating. `force` is the reader's explicit "Generate anyway". Expires after 4 min; a set clears it |
+| `POST { mode: 'release', ticker, id }` | abandon a claim — only its owner's `id` frees it |
 
 A failed read is `{ ok: false, reason }` with HTTP 503 and no `idea` field — a browser must never read it as
 "no report". POSTs are same-origin and limited by `FRAMEWORK_IDEA_LIMITER` (20/min per address).
@@ -6106,8 +6107,11 @@ A failed read is `{ ok: false, reason }` with HTTP 503 and no `idea` field — a
 `.github/workflows/framework-ideas-archive.yml` (dispatched by the Worker after each save; hourly fallback).
 Never deletes an entry; rewrites a file only when the store's `generatedAt` is newer.
 
-**Device mirror.** `localStorage['glow:fwd-idea:v1:<TICKER>']` = `{ text, at, model?, unsaved? }`;
-`unsaved: true` marks a generation this device made that the store has not confirmed.
+**Device mirror.** `localStorage['glow:fwd-idea:v1:<TICKER>']` = `{ text, at, model?, unsaved?, base? }`;
+`unsaved: true` marks a generation this device made that the store has not confirmed; `base` is the server
+date of the shared copy it replaced. It may replace the desk copy only while the desk still holds exactly that
+copy (or none) — never by this device's clock. Archive reads send `x-sattva-refresh: 1` (the service worker's
+network-first path for `/data/`).
 
 ## The Framework scoring worksheet (GLOW-OWNED)
 

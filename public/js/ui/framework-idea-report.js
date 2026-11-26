@@ -78,6 +78,7 @@ export function wireIdeaReport(root, company) {
   const ticker = normTicker(company.ticker);
   const alive = () => block.isConnected;
   let shown = null;
+  let base = null;   // the server date of the shared copy on screen — what a regeneration replaces
   let poll = null;
   let unsubscribe = null;
 
@@ -102,8 +103,8 @@ export function wireIdeaReport(root, company) {
   };
   const stopPoll = () => { if (poll) { clearTimeout(poll); poll = null; } };
 
-  const generateButton = (label = 'Generate report →', primary = true) =>
-    button(label, primary ? 'fwd-run' : 'fwd-regen', { 'data-fwd-run': '' }, () => start());
+  const generateButton = (label = 'Generate report →', primary = true, force = false) =>
+    button(label, primary ? 'fwd-run' : 'fwd-regen', { 'data-fwd-run': '' }, () => start({ force }));
   const busyButton = (label) => button(label, 'fwd-run fwd-run-busy', { disabled: '', 'aria-disabled': 'true' });
   const recheckButton = () => button('Check again', 'fwd-run', { 'data-fwd-recheck': '' }, () => load());
   // Prominent (the desk asked for it to be easy to find) and deliberate by construction: the first
@@ -150,6 +151,7 @@ export function wireIdeaReport(root, company) {
   const present = (local, read) => {
     stopPoll();
     const { show: copy, sync } = reconcile(ticker, local, read);
+    base = copy && (copy.from === 'store' || copy.from === 'archive') ? copy.generatedAt : null;
     if (copy) {
       show(copy.text);
       state('saved');
@@ -193,7 +195,7 @@ export function wireIdeaReport(root, company) {
   const waitFor = (since) => {
     state('waiting');
     say('busy', `Someone on the desk is writing this report now (started ${agoOf(since)}) — it will appear here when it’s ready.`);
-    setButtons(generateButton('Generate anyway', false));
+    setButtons(generateButton('Generate anyway', false, true));
     poll = setTimeout(async () => {
       poll = null;
       if (!alive()) return;
@@ -216,6 +218,17 @@ export function wireIdeaReport(root, company) {
       if (!alive()) { if (unsubscribe) unsubscribe(); unsubscribe = null; return; }
       const changed = j.status !== last;
       last = j.status;
+      if (j.status === 'starting') {
+        if (changed) { state('writing'); say('busy', 'Starting the report…'); setButtons(busyButton('Starting…')); }
+        return;
+      }
+      if (j.status === 'busy') {
+        // Another reader pressed Generate first: nothing was spent here — wait for their report.
+        if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+        if (before) show(before.text); else unshow();
+        waitFor(j.since);
+        return;
+      }
       if (j.status === 'writing') {
         if (j.text) show(j.text, true);
         if (changed) {
@@ -254,7 +267,7 @@ export function wireIdeaReport(root, company) {
     paint(job);
   };
 
-  const start = () => attach(generateIdea({ ticker, name: company.name }));
+  const start = ({ force = false } = {}) => attach(generateIdea({ ticker, name: company.name, base, force }));
 
   const load = async () => {
     stopPoll();

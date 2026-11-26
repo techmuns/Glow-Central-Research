@@ -36,7 +36,9 @@ What is there now:
   again* first and *Generate anyway* second; *someone on the desk is writing this now* polls until it
   lands. `framework-drill.js` only imports it.
 - Store (`worker/framework-idea-store.mjs`): `seed` (insert-if-absent, keeps the original date),
-  `claim` / `release` (a 4-minute "being written" marker, cleared by the save), `list`, and a ticker
+  `claim` / `release` (an EXCLUSIVE 4-minute "being written" marker with an owner id: a second reader
+  pressing Generate is refused and waits for the first run, unless they choose "Generate anyway"; the
+  save clears it), `list`, and a ticker
   rule that refuses anything that could escape a file path. Route (`worker/framework-idea.mjs`):
   `mode` on the POST, `?list=1` on the GET.
 - **The GitHub backstop the user asked for.** After every save the Worker dispatches

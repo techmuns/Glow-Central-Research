@@ -17,9 +17,9 @@
 //            row, keeping the original generation date. It exists because every report written
 //            before the store was deployed lived only in its writer's browser; a seed never
 //            replaces a copy somebody else generated, so a stale device cannot undo a regeneration.
-//   claim    "a generation for this company has started". Lets a second reader who opens the same
-//            company while the first one is still being written wait for it instead of paying for
-//            a duplicate run. A claim expires on its own (CLAIM_MS) and a set clears it.
+//   claim    "a generation for this company has started" — EXCLUSIVE: a second reader who presses
+//            Generate while it holds is refused and waits for the first run instead of paying for a
+//            duplicate. Expires on its own (CLAIM_MS); a set clears it; only its owner releases it.
 //
 // The report is the model's own markdown; nothing here reads or trusts it, it is stored and served
 // verbatim and rendered through the research renderer's escaping DOM model on the browser side.
@@ -52,7 +52,7 @@ export class FrameworkIdeaStore {
     this.storage.sql.exec(`CREATE TABLE IF NOT EXISTS framework_ideas (
       ticker TEXT PRIMARY KEY, text TEXT NOT NULL, model TEXT, created_at TEXT NOT NULL)`);
     this.storage.sql.exec(`CREATE TABLE IF NOT EXISTS framework_idea_claims (
-      ticker TEXT PRIMARY KEY, claimed_at TEXT NOT NULL)`);
+      ticker TEXT PRIMARY KEY, claimed_at TEXT NOT NULL, claim_id TEXT)`);
     this.initialised = true;
   }
 
@@ -77,11 +77,17 @@ export class FrameworkIdeaStore {
     const t = normTicker(ticker);
     if (!validTicker(t)) return { idea: null, generating: null };
     const idea = this.get(t);
-    const claim = this.rows('SELECT claimed_at FROM framework_idea_claims WHERE ticker = ?', t)[0];
+    const claim = this.liveClaim(t, idea);
+    return { idea, generating: claim ? { since: claim.claimed_at } : null };
+  }
+
+  /** The claim on this company that still holds: younger than CLAIM_MS and newer than the saved copy. */
+  liveClaim(t, idea = this.get(t)) {
+    const claim = this.rows('SELECT claimed_at, claim_id FROM framework_idea_claims WHERE ticker = ?', t)[0];
     const since = claim ? Date.parse(claim.claimed_at) : NaN;
     const live = Number.isFinite(since) && this.now() - since < FRAMEWORK_IDEA_CLAIM_MS &&
       (!idea || since > Date.parse(idea.generatedAt));
-    return { idea, generating: live ? { since: claim.claimed_at } : null };
+    return live ? claim : null;
   }
 
   validate(ticker, text) {
@@ -128,22 +134,33 @@ export class FrameworkIdeaStore {
     return { ok: true, ticker: v.t, generatedAt: at, applied: true };
   }
 
-  /** "A generation for this company has started." */
-  claim(ticker) {
+  /** "A generation for this company has started." EXCLUSIVE: while another reader's claim holds,
+   * this one is refused (`acquired: false`, with that claim's start) and the caller must not generate —
+   * two readers pressing Generate in the same moment would otherwise both pay and the later save
+   * would overwrite the earlier. `force` is the reader's explicit "Generate anyway". `id` names the
+   * claim so only its owner can release it. The object runs one request at a time, so the read and
+   * the write below cannot interleave with another claim. */
+  claim(ticker, { id = null, force = false } = {}) {
     const t = normTicker(ticker);
     if (!validTicker(t)) return { ok: false, reason: 'invalid-ticker' };
+    const owner = id ? String(id).slice(0, 64) : null;
+    const held = this.liveClaim(t);
+    if (held && !force && (!owner || held.claim_id !== owner)) {
+      return { ok: true, ticker: t, acquired: false, since: held.claimed_at };
+    }
     const at = new Date(this.now()).toISOString();
     this.rows(
-      `INSERT INTO framework_idea_claims (ticker, claimed_at) VALUES (?,?)
-       ON CONFLICT(ticker) DO UPDATE SET claimed_at=excluded.claimed_at`, t, at);
-    return { ok: true, ticker: t, since: at };
+      `INSERT INTO framework_idea_claims (ticker, claimed_at, claim_id) VALUES (?,?,?)
+       ON CONFLICT(ticker) DO UPDATE SET claimed_at=excluded.claimed_at, claim_id=excluded.claim_id`, t, at, owner);
+    return { ok: true, ticker: t, acquired: true, since: at };
   }
 
-  /** The generation that claimed this company failed or was not configured — let the next reader in. */
-  release(ticker) {
+  /** The generation that claimed this company failed or was not configured — let the next reader in.
+   * Only the claim's owner releases it; a stale release cannot free somebody else's run. */
+  release(ticker, { id = null } = {}) {
     const t = normTicker(ticker);
     if (!validTicker(t)) return { ok: false, reason: 'invalid-ticker' };
-    this.rows('DELETE FROM framework_idea_claims WHERE ticker = ?', t);
+    this.rows('DELETE FROM framework_idea_claims WHERE ticker = ? AND claim_id IS ?', t, id ? String(id).slice(0, 64) : null);
     return { ok: true, ticker: t };
   }
 

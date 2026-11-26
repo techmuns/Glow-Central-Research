@@ -11,7 +11,9 @@ import { API as GITHUB_API, parseRepo } from './github-actions.mjs';
 // POST /api/framework-idea           -> { mode, ticker, text?, model?, generatedAt? }
 //                                       mode 'set' (default) saves a fresh generation for everyone,
 //                                       'seed' offers a copy this device holds (insert-if-absent),
-//                                       'claim' / 'release' mark a generation as started / abandoned
+//                                       'claim' { id, force? } / 'release' { id } mark a generation as
+//                                       started / abandoned; a claim is exclusive (acquired: false while
+//                                       another reader's run holds) unless forced
 //
 // SHARED STATE, same shape and reasons as /api/peer-lists and /api/watchlist: a report any reader
 // generated is served to all, so it is never held at the edge (a reader elsewhere must not edit a
@@ -78,7 +80,10 @@ export async function handleFrameworkIdea(request, env, ctx = null, { onSaved = 
 
   let result;
   try {
-    result = await store.frameworkIdeaWrite(mode, input?.ticker, { text: input?.text, model: input?.model, generatedAt: input?.generatedAt });
+    result = await store.frameworkIdeaWrite(mode, input?.ticker, {
+      text: input?.text, model: input?.model, generatedAt: input?.generatedAt,
+      id: typeof input?.id === 'string' ? input.id : null, force: input?.force === true,
+    });
   } catch {
     return fail('framework-idea-unavailable', 503);
   }
@@ -92,7 +97,7 @@ export async function handleFrameworkIdea(request, env, ctx = null, { onSaved = 
     } catch { /* the archive is a backstop; the shared copy is already saved */ }
   }
   return Response.json(
-    { ok: true, mode, ticker: result.ticker, generatedAt: result.generatedAt || null, since: result.since || null, applied: result.applied ?? null },
+    { ok: true, mode, ticker: result.ticker, generatedAt: result.generatedAt || null, since: result.since || null, applied: result.applied ?? null, acquired: result.acquired ?? null },
     { headers: { 'cache-control': 'no-store' } },
   );
 }

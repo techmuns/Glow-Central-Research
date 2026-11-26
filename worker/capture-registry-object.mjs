@@ -128,8 +128,8 @@ export class CaptureRegistry extends DurableObject {
     const s = this.frameworkIdeas;
     if (mode === 'set') return s.set(ticker, payload);
     if (mode === 'seed') return s.seed(ticker, payload);
-    if (mode === 'claim') return s.claim(ticker);
-    if (mode === 'release') return s.release(ticker);
+    if (mode === 'claim') return s.claim(ticker, payload);
+    if (mode === 'release') return s.release(ticker, payload);
     return { ok: false, reason: 'mode' };
   }
   get workspaceStore() { return (this._workspaceStore ||= new WorkspaceStore(this.ctx.storage)); }

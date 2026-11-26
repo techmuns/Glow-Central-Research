@@ -14,7 +14,8 @@
 //      button, no generation call; Regenerate is two-step, and its first press spends nothing;
 //   4. a store that cannot be read says so ("Couldn't check…", Check again) — not "No report yet";
 //   5. a reader who closes the popup mid-run still gets the report saved for the desk;
-//   6. no uncaught page error.
+//   6. a company another reader is writing waits for their run instead of paying again;
+//   7. no uncaught page error.
 // Run: PLAYWRIGHT_ROOT=… node scripts/verify-framework-idea-ui.mjs
 
 import { createServer } from 'node:http';
@@ -46,7 +47,7 @@ const env = {
     return {
       frameworkIdeaState: (t) => store.state(t),
       frameworkIdeaList: () => store.list(),
-      frameworkIdeaWrite: (mode, t, p) => (mode === 'set' ? store.set(t, p) : mode === 'seed' ? store.seed(t, p) : mode === 'claim' ? store.claim(t) : mode === 'release' ? store.release(t) : { ok: false, reason: 'mode' }),
+      frameworkIdeaWrite: (mode, t, p) => (mode === 'set' ? store.set(t, p) : mode === 'seed' ? store.seed(t, p) : mode === 'claim' ? store.claim(t, p) : mode === 'release' ? store.release(t, p) : { ok: false, reason: 'mode' }),
     };
   } },
   FRAMEWORK_IDEA_LIMITER: { limit: async () => ({ success: true }) },
@@ -210,8 +211,25 @@ try {
   await waitState(D.page, 'saved');
   ok('…and the next reader reads it free', /shared with the desk/.test(await status(D.page)) && generations === 2, `generations=${generations}`);
 
+  // 6. Device E opens a company another reader is writing right now: it waits, spends nothing, and
+  //    paints their report when it lands (the claim is the Worker's own, taken by "someone else").
+  const E = await device();
+  await E.page.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').nth(2).click();
+  await E.page.locator('.fwd-switch').waitFor({ timeout: 8000 });
+  const tickerE = String(await E.page.locator('.fwd-hero-id p').textContent()).split('·')[0].trim();
+  await closePopup(E.page);   // the block reads as the popup opens, so the claim must exist first
+  store.claim(tickerE, { id: 'another-reader' });
+  await openIdea(E.page, 2);
+  await waitState(E.page, 'waiting');
+  ok('a company someone else is writing says so, and offers only "Generate anyway"',
+    /Someone on the desk is writing this report now/.test(await status(E.page)) &&
+    (await E.page.locator('[data-fwd-report] [data-fwd-run]').textContent()).includes('Generate anyway') && generations === 2, tickerE);
+  store.set(tickerE, { text: REPORT });
+  await waitState(E.page, 'saved', 15000);
+  ok('…and paints their report when it lands, without a generation call', /shared with the desk/.test(await status(E.page)) && generations === 2, `generations=${generations}`);
+
   ok('no uncaught page errors', errors.length === 0, errors.join(' | '));
-  for (const d of [A, B, C, D]) await d.context.close();
+  for (const d of [A, B, C, D, E]) await d.context.close();
 } catch (error) {
   failures++;
   console.log(`  FAIL  ${error.message}`);
