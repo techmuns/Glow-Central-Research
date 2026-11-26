@@ -27,6 +27,8 @@ export const TAB_META = Object.freeze({
     hideFromNavigation: true,
     subviews: [],
     scopeIndependent: true,
+    // The header's Scope and Holding stay visible (they set the research feeds' scope); see shell.js.
+    keepScopeControls: true,
     allowEmptyScope: true,
     savedViewAvailable: false,
   },
@@ -39,6 +41,8 @@ export const TAB_META = Object.freeze({
     subtitle: 'Screen the universe in stages down to a short, high-conviction list — then flip the table to the desk’s qualitative Framework (five criteria at 0–2 plus a Governance gate), ranked. Every threshold is editable.',
     subviews: [],
     scopeIndependent: true,
+    // Keep the header still: Scope and Holding stay visible here, as on the two sheets (shell.js).
+    keepScopeControls: true,
     allowEmptyScope: true,
     savedViewAvailable: false,
   },
@@ -61,6 +65,7 @@ export const TAB_META = Object.freeze({
     hideFromNavigation: true,
     subviews: [],
     scopeIndependent: true,
+    keepScopeControls: true,
     allowEmptyScope: true,
     savedViewAvailable: false,
   },
@@ -96,6 +101,7 @@ export const TAB_META = Object.freeze({
     subtitle: 'Ideas to research from the universe, screened on published fundamentals — each shown with its basis.',
     subviews: [],
     scopeIndependent: true,
+    keepScopeControls: true,
     allowEmptyScope: true,
     savedViewAvailable: false,
   },
