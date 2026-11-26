@@ -211,15 +211,25 @@ async function dragFill(page, kind, source, target, field, { cancel = false, dur
 async function pasteCells(page, kind, key, field, text, { editor = true, keyboard = false } = {}) {
   const button = cell(page, kind, key, field);
   if (editor) await button.click(); else await button.focus();
-  const target = editor ? page.locator('.sheet-editor [data-sheet-input]') : button;
   if (keyboard) {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.evaluate(text => navigator.clipboard.writeText(text), text);
     await page.keyboard.press(process.platform === 'darwin' ? 'Meta+V' : 'Control+V');
-  } else await target.evaluate((el, text) => {
+    return;
+  }
+  if (editor) await page.locator('.sheet-editor [data-sheet-input]').waitFor();
+  // Resolve, focus and dispatch in ONE page task. A locator resolves its element and then calls into
+  // the page as a second step; a table repaint in between (a sync landing) dispatched the paste on a
+  // detached cell no listener hears, so the paste silently never happened (4 CI failures since
+  // 24 Nov, and once locally with the page's own notice unchanged).
+  await page.evaluate(({ kind, key, field, text, editor }) => {
+    const el = editor ? document.querySelector('.sheet-editor [data-sheet-input]')
+      : document.querySelector(`[data-sheet-table="${kind}"] [data-sheet-edit][data-sheet-key="${key}"][data-sheet-field="${field}"]`);
+    if (!el) throw new Error(`paste target missing: ${editor ? 'the cell editor input' : `${key} ${field}`}`);
+    if (!editor) el.focus();
     const clipboard = new DataTransfer(); clipboard.setData('text/plain', text);
     el.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: clipboard }));
-  }, text);
+  }, { kind, key, field, text, editor });
 }
 const pctOf = (text) => Number(String(text).replace(/[^0-9.+-]/g, ''));
 async function columnText(page, kind, key, label) {
@@ -371,11 +381,17 @@ try {
   await stored('methodology', 'DCF — desk');
   // Wait for B's own periodic check to run after the edit (its cadence is POLL_MS, 20s), not for a
   // wall-clock window that a loaded runner can overrun; then the value must be on screen.
-  const editStoredAt = await b.page.evaluate(() => Date.now());
-  const checkedSince = await waitFor(async () => (await b.page.evaluate(async () => (await import('/js/core/research-sheet.js')).meta().checkedAt || 0)) > editStoredAt, 60000);
+  const bChecked = () => b.page.evaluate(async () => (await import('/js/core/research-sheet.js')).meta().checkedAt || 0);
+  const priorCheck = await bChecked(), editStoredAt = await b.page.evaluate(() => Date.now());
+  const checkedSince = await waitFor(async () => (await bChecked()) > editStoredAt, 60000);
+  const nextCheck = await bChecked();
   ok('an open sheet shows a colleague\'s edit by itself, within its twenty-second check',
     checkedSince && await waitFor(async () => (await cell(b.page, 'portfolio', PRIMARY, 'methodology').innerText()).includes('DCF — desk')),
     checkedSince ? '' : 'B ran no check of its own within 60s');
+  // The cadence itself: B's own checks stay one twenty-second interval apart (5s for a loaded
+  // runner), so a slower POLL_MS fails here even though the wait above tolerates a slow runner.
+  ok('the open sheet re-checks on its twenty-second cadence', checkedSince && priorCheck > 0 && nextCheck - priorCheck <= 25000,
+    JSON.stringify({ gapMs: nextCheck - priorCheck }));
   await new Promise((done) => setTimeout(done, 5200)); // past the re-check gap since B's last check
   // A financial-year note stored before the reference column gained its calendar.
   await a.page.evaluate(async (key) => (await import('/js/core/research-sheet.js')).set(key, 'reference', 'FY27E · Oct-26', 'Ravi'), PRIMARY);
@@ -669,12 +685,18 @@ try {
   // The colleague's value was on the server before the Undo, so check it after the Undo's own
   // restorations have been sent, not merely before they leave this device.
   const undoSync = await drainSheet(a.page);
-  ok('the Undo’s restorations reach the shared sheet', undoSync.pending === 0, JSON.stringify(undoSync));
+  // Drained is not saved: a refused batch also leaves the outbox empty, with an error. Every cell
+  // the Undo touched must hold on the server exactly what this device now shows.
+  const undoCells = await a.page.evaluate(async (keys) => { const s = await import('/js/core/research-sheet.js');
+    return keys.flatMap((k) => ['methodology', 'reference'].map((f) => [k, f, s.value(k, f) ?? null])); }, pasteKeys.slice(0, 2));
+  const undoServer = undoCells.map(([k, f]) => sheetStore.snapshot().values[k]?.[f]?.value ?? null);
+  ok('the Undo’s restorations reach the shared sheet', undoSync.pending === 0 && !undoSync.error
+    && undoCells.every(([, , v], i) => v === undoServer[i]), JSON.stringify({ ...undoSync, device: undoCells, server: undoServer }));
   ok('paste Undo preserves a colleague’s later edit', await waitFor(async () => sheetStore.snapshot().values[pasteKeys[1]]?.methodology?.value === 'Colleague after paste'));
 
   await pasteCells(a.page, 'portfolio', pasteKeys[0], 'dateBought', '12-Mar-24\t1,25,000\t₹ 750.50\r\n16/05/2025\t250\t1,200\r\n', { editor: false });
   const unitsSync = await drainSheet(a.page);
-  ok('date, quantity and buy-price columns accept an Excel rectangle in their own units', unitsSync.pending === 0 && await waitFor(async () => {
+  ok('date, quantity and buy-price columns accept an Excel rectangle in their own units', unitsSync.pending === 0 && !unitsSync.error && await waitFor(async () => {
     const v = sheetStore.snapshot().values; return v[pasteKeys[0]]?.dateBought?.value === '2024-03-12' && v[pasteKeys[0]]?.quantity?.value === 125000
       && v[pasteKeys[1]]?.dateBought?.value === '2025-05-16' && v[pasteKeys[1]]?.buyPrice?.value === 1200;
   }), JSON.stringify({ cells: pasteKeys.slice(0, 2).map((k) => [k, ...['dateBought', 'quantity', 'buyPrice'].map((f) => sheetStore.snapshot().values[k]?.[f]?.value ?? null)]), sync: unitsSync }));
