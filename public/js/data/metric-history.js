@@ -10,6 +10,7 @@
 
 import { revalidatedJson } from '../core/store.js';
 import { HISTORY_INDEX, shardOf, shardPath } from './metric-history-shared.js';
+import { renamedTo } from './announcement-identity.js';
 
 // A read is reused for REUSE_MS, then asked again: the capture commits during the day, and a desk
 // that keeps the dashboard open must see newly captured companies and refreshed figures without a
@@ -37,8 +38,10 @@ const loadShard = (shard) => read(shardPath(shard));
  *   { status: 'no-symbol' }                    — the company has no NSE symbol to look up
  */
 export async function loadHistory(ticker) {
-  const t = String(ticker || '').trim().toUpperCase();
-  if (!t) return { status: 'no-symbol' };
+  const raw = String(ticker || '').trim().toUpperCase();
+  if (!raw) return { status: 'no-symbol' };
+  // The capture keys a renamed company by its current symbol (HEG → HEGAM); so does the lookup.
+  const t = renamedTo(raw) || raw;
   let index;
   try { index = await loadIndex(); } catch (e) { return { status: 'error', message: `the history index could not be read (${e?.message || e})` }; }
   const entry = index?.companies?.[t];

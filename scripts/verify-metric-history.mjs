@@ -16,6 +16,7 @@ import {
   parsePageForHistory, profitForEpsFromSchedule, weeklyFromChart, buildRecord, keepEarlierYears,
 } from './lib/screener-metric-history.mjs';
 import { keepLastGood } from './scrape-metric-history.mjs';
+import { renamedTo } from '../public/js/data/announcement-identity.js';
 import {
   HISTORY_METRICS, seriesFor, rangesFor, defaultRange, windowPoints, windowEnds, fmtValue, fmtAxis, fmtChange,
   encodeWeekly, decodeWeeklyDates, periodEnd, periodMonths, periodKey, shardOf, shardPath, SHARDS, reconcile,
@@ -140,6 +141,13 @@ assert.deepEqual(mergedA.annual.cf, nextA.annual.cf, 'a table the earlier read l
 assert.equal(keepEarlierYears(structuredClone(nextA), null).keptYears, undefined, 'nothing earlier → nothing kept');
 pass('annual tables merge by period with the earlier record: the rolling window never drops a captured year');
 
+// Consolidated and standalone are different measurements: nothing crosses a change of basis.
+const consPrev = { ...structuredClone(prevA), basis: 'consolidated', weekly: prevRec.weekly };
+const standNext = { ...structuredClone(nextA), basis: 'standalone' };
+assert.deepEqual(keepEarlierYears(structuredClone(standNext), consPrev).annual.pl.years, nextA.annual.pl.years, 'no earlier year joins across a change of basis');
+assert.equal(keepLastGood({ basis: 'standalone', partial: ['the price chart answered HTTP 503'], weekly: null, annual: { pl: { years: [] } } }, consPrev).weekly, null, 'nor does an earlier chart');
+pass('a change of basis keeps nothing from the other basis');
+
 // ---- 2. derivations on a constructed record ---------------------------------------------------------
 const weeks = [];
 for (let t = Date.UTC(2019, 0, 4); t <= Date.UTC(2025, 11, 26); t += 7 * 864e5) weeks.push(new Date(t).toISOString().slice(0, 10));
@@ -249,6 +257,38 @@ assert.ok(pe.points.some((p) => p.v === null) && pe.points.some((p) => p.v === 2
 assert.match(seriesFor(null, 'pe').reason, /No history has been captured/);
 pass('P/E and P/B reproduced, blanks kept; no record → a stated reason');
 
+// A hole in the annual table (HAZOOR: Mar 2015 → Mar 2024) is a hole in every derived series: a year's
+// start comes from its own length, ROE needs the year immediately before, a dividend is not carried.
+const holeWeeks = [];
+for (let t = Date.UTC(2014, 3, 4); t <= Date.UTC(2025, 2, 28); t += 7 * 864e5) holeWeeks.push(new Date(t).toISOString().slice(0, 10));
+const H = {
+  basis: 'consolidated', current: { marketCapCr: 1000, price: 100 },
+  weekly: { ...encodeWeekly(holeWeeks), price: holeWeeks.map(() => 100), pe: holeWeeks.map(() => 10), pb: holeWeeks.map(() => 2) },
+  annual: {
+    pl: { years: ['Mar 2015', 'Mar 2024', 'Mar 2025', 'TTM'], eps: [10, 10, 10, 10], profitForEps: [100, 100, 100, null], payoutPct: [20, 20, 20, null], netProfit: [100, 100, 100, 100], sales: [1, 1, 1, 1] },
+    bs: { years: ['Mar 2014', 'Mar 2015', 'Mar 2023', 'Mar 2024', 'Mar 2025'], equityCapital: [10, 10, 10, 10, 10], reserves: [490, 490, 490, 490, 490] },
+  },
+};
+const hm = seriesFor(H, 'marketCapCr');
+assert.equal(at(hm, '2018-06-01'), null, 'no share count is stretched over the missing years');
+assert.equal(at(hm, '2014-06-06'), 1000, 'FY2015 covers Apr 2014 – Mar 2015');
+assert.equal(at(hm, '2023-06-02'), 1000, 'FY2024 covers Apr 2023 – Mar 2024 only');
+const hr = seriesFor(H, 'roe');
+assert.equal(at(hr, '2024-03-31'), null, 'FY2024 has no immediately preceding year in the P&L → no derived ROE');
+assert.equal(at(hr, '2025-03-31'), 20, 'FY2025 follows FY2024: 100 ÷ 500');
+const hd = seriesFor(H, 'divYieldPct');
+assert.equal(at(hd, '2015-06-05'), 2, 'FY2015\'s dividend (10 × 20% = 2) over the next year');
+assert.equal(at(hd, '2019-06-07'), null, 'not carried across the missing years');
+pass('a hole in the annual table is a hole in market cap, ROE and dividend yield — nothing is stretched over it');
+
+// A trading suspension in the weekly record breaks every weekly line.
+const susp = ['2019-06-04', '2019-06-11', '2020-02-28', '2020-03-06'];
+const S1 = { weekly: { ...encodeWeekly(susp), price: [10, 11, 12, 13], pe: [5, 5, 5, 5], pb: [1, 1, 1, 1] }, annual: {} };
+const sp = seriesFor(S1, 'pe').points;
+assert.deepEqual(sp.map((p) => p.v), [5, 5, null, 5, 5], 'a null a week after the last figure before a 262-day gap');
+assert.equal(sp[2].t, '2019-06-18');
+pass('a gap of more than three weeks in the weekly record breaks the line');
+
 // ---- 3. ranges and formatting -------------------------------------------------------------------
 assert.deepEqual(rangesFor(roce.points, 'annual'), ['3Y', 'Max'], 'an annual series never offers 1Y; 5Y needs the record to reach back');
 assert.deepEqual(rangesFor(mcap.points, 'weekly'), ['1Y', '3Y', '5Y', 'Max'], 'a weekly record from mid-2020 fills 5Y but not 10Y');
@@ -319,6 +359,7 @@ if (!existsSync(indexFile)) {
   }
   assert.ok(peCompared === 0 || peOnBasis / peCompared >= 0.9, `the weekly P/E matches the page's basis for ${peOnBasis}/${peCompared} companies`);
   for (const [t, f] of Object.entries(index.failed || {})) assert.ok(f.reason && f.at, `${t}: a failure names its reason and date`);
+  for (const t of [...tickers, ...Object.keys(index.failed || {})]) assert.equal(renamedTo(t), null, `${t} is keyed by its current symbol (${renamedTo(t)})`);
   pass(`shipped capture: ${tickers.length} companies across ${shards.size} shards reconcile; P/E on basis ${peOnBasis}/${peCompared}; market cap anchored ${mcapChecked}; ${Object.keys(index.failed || {}).length} named failures`);
 }
 

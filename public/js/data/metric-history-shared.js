@@ -146,18 +146,32 @@ export function fmtChange(key, from, to) {
 const yearRows = (block) => (block?.years || []).map((label, i) => ({ label, i, end: periodEnd(label), months: periodMonths(label) }));
 const at = (arr, i) => (Array.isArray(arr) && fin(arr[i]) ? arr[i] : null);
 
+/** A weekly column as points. Where Screener's weekly record itself skips more than three weeks (a
+ *  trading suspension, a hole in the source), a null point is put a week after the last figure, so a
+ *  chart breaks there instead of drawing a straight line across months nobody traded. */
+export const WEEKLY_BREAK_DAYS = 21;
 function weeklyColumn(record, col) {
   const dates = decodeWeeklyDates(record?.weekly);
   const vals = record?.weekly?.[col] || [];
-  return dates.map((t, i) => ({ t, v: fin(vals[i]) ? vals[i] : null }));
+  const out = [];
+  dates.forEach((t, i) => {
+    out.push({ t, v: fin(vals[i]) ? vals[i] : null });
+    const next = dates[i + 1];
+    if (next && (Date.parse(next) - Date.parse(t)) / DAY > WEEKLY_BREAK_DAYS) out.push({ t: iso(Date.parse(t) + 7 * DAY), v: null });
+  });
+  return out;
 }
 
-/** Each P&L financial year (TTM excluded) with its end date, start date and length. */
+/** Each P&L financial year (TTM excluded) with its end date, start date and length. A year's start is
+ *  derived from its OWN length — never from the previous row, which across a hole in the table (HAZOOR
+ *  goes from Mar 2015 to Mar 2024) would stretch one year over nine. `follows` says whether the row
+ *  before it is the period immediately before it. */
 function plYears(record) {
   const rows = yearRows(record?.annual?.pl).filter((r) => r.end);
   rows.forEach((r, j) => {
+    r.start = iso(Date.UTC(Number(r.end.slice(0, 4)), Number(r.end.slice(5, 7)) - r.months, 1));
     const prev = rows[j - 1];
-    r.start = prev ? iso(Date.parse(prev.end) + DAY) : iso(Date.UTC(Number(r.end.slice(0, 4)), Number(r.end.slice(5, 7)) - r.months, 1));
+    r.follows = !!prev && Math.abs((Date.parse(r.start) - DAY - Date.parse(prev.end)) / DAY) <= 10;
   });
   return rows;
 }
@@ -253,7 +267,8 @@ function derivedRoe(record) {
   const pl = record?.annual?.pl || {};
   const rows = plYears(record);
   return rows.map((r, j) => {
-    const prev = rows[j - 1];
+    // The opening balance sheet must be the year immediately before — across a hole there is none.
+    const prev = r.follows ? rows[j - 1] : null;
     // A 9- or 15-month year's profit over a year's average equity is not an annual return: a gap.
     const p = r.months === 12 ? at(pl.profitForEps, r.i) : null;
     const a = prev ? netWorthAt(record, prev.label) : null;
@@ -310,6 +325,9 @@ function divYieldSeries(record) {
   const points = prices.map(({ t, v }) => {
     let y = null;
     for (const r of years) if (r.end < t) y = r;     // the latest year that had ENDED by this week
+    // …and only until the next year would have ended: across a hole in the table there is no
+    // dividend for the missing years, so the old one is not carried over them.
+    if (y && Date.parse(t) > Date.parse(y.end) + (366 + 10) * DAY) y = null;
     const dps = y ? y.dps : null;
     return { t, v: v != null && v > 0 && dps != null ? round((dps / v) * 100, 2) : null };
   });

@@ -31,7 +31,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parsePageForHistory, buildRecord, weeklyFromChart, keepEarlierYears } from './lib/screener-metric-history.mjs';
 import { shardOf, reconcile, periodKey, HISTORY_VERSION } from '../public/js/data/metric-history-shared.js';
-import { renamedTo } from '../public/js/data/announcement-identity.js';
+import { renamedTo, RENAMED_SYMBOLS } from '../public/js/data/announcement-identity.js';
 
 const DIR = 'public/data/metric-history';
 const INDEX = `${DIR}/index.json`;
@@ -51,8 +51,11 @@ const readJson = (p, fallback) => { try { return JSON.parse(readFileSync(p, 'utf
 function universe() {
   const out = [];
   const seen = new Set();
+  // Keyed by the CURRENT symbol: a reviewed rename (HEG → HEGAM) is one company whichever feed has
+  // caught up, and the browser looks a company up the same way (data/metric-history.js).
   const add = (ticker, name) => {
-    const t = String(ticker || '').trim().toUpperCase();
+    const raw = String(ticker || '').trim().toUpperCase();
+    const t = renamedTo(raw) || raw;
     if (!t || seen.has(t)) return;
     seen.add(t);
     out.push({ ticker: t, name: name || t });
@@ -107,9 +110,7 @@ async function readPage(ticker, cookie) {
 }
 
 async function readCompany({ ticker, name }, cookie) {
-  // A company NSE renamed (HEG → HEGAM) is read under its current symbol on Screener and stored under
-  // the symbol the Framework knows it by — the repo's one reviewed rename table, never a guess.
-  const page = await readPage(renamedTo(ticker) || ticker, cookie);
+  const page = await readPage(ticker, cookie);
   const id = page.parsed.companyId;
   let schedule = null;
   let chart = null;
@@ -154,6 +155,12 @@ function readShard(shard) {
   return shardCache.get(shard);
 }
 const hasRecord = (shard, ticker) => !!readShard(shard)[ticker];
+function dropRecord(shard, ticker) {
+  const companies = readShard(shard);
+  if (!companies[ticker]) return;
+  delete companies[ticker];
+  writeFileSync(shardFile(shard), `${JSON.stringify({ v: HISTORY_VERSION, companies: Object.fromEntries(Object.entries(companies).sort(([a], [b]) => a.localeCompare(b))) })}\n`);
+}
 function writeRecord(shard, ticker, rec) {
   const companies = readShard(shard);
   companies[ticker] = rec;
@@ -173,6 +180,8 @@ function writeRecord(shard, ticker, rec) {
  */
 export function keepLastGood(rec, prev) {
   if (!rec || !prev) return rec;
+  // An earlier read on the other basis (consolidated vs standalone) is not a stand-in for this one.
+  if (prev.basis && rec.basis && prev.basis !== rec.basis) return rec;
   // A part the earlier read had and this one lacks is a regression, not news: treat it as partial
   // (Screener answering 200 with a schedule that no longer carries Profit for EPS, say).
   if (prev.weekly && !rec.weekly && !(rec.partial || []).some((p) => /chart/.test(p))) (rec.partial ||= []).push('the price chart carried no price data this time');
@@ -191,6 +200,22 @@ export function keepLastGood(rec, prev) {
   }
   if (retained.length) rec.retained = retained;
   return rec;
+}
+
+/** A record kept under a symbol NSE has since renamed (HEG) moves to the current symbol (HEGAM): it is
+ *  returned as the previous record, and removed from its old shard and from the index. */
+function adoptRenamed(ticker, companies, failed) {
+  for (const [old, now] of Object.entries(RENAMED_SYMBOLS)) {
+    if (now !== ticker) continue;
+    const oldShard = shardOf(old);
+    const rec = readShard(oldShard)[old];
+    if (!rec) continue;
+    dropRecord(oldShard, old);
+    delete companies[old];
+    delete failed[old];
+    return { ...rec, ticker };
+  }
+  return null;
 }
 
 async function main() {
@@ -234,7 +259,7 @@ async function main() {
     const c = todo[n];
     const shard = shardOf(c.ticker);
     try {
-      const prev = readShard(shard)[c.ticker];
+      const prev = readShard(shard)[c.ticker] || adoptRenamed(c.ticker, companies, failed);
       const rec = keepEarlierYears(keepLastGood(await readCompany(c, cookie), prev), prev);
       const problems = reconcile(rec);
       if (problems.length) throw new ReadError(`did not reconcile: ${problems.join('; ')}`);

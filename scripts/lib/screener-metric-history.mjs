@@ -200,6 +200,9 @@ function mergeBlock(next, prev, cols) {
  *  record, with `keptYears` counting periods only the earlier read carried. */
 export function keepEarlierYears(rec, prev) {
   if (!rec?.annual || !prev?.annual) return rec;
+  // Consolidated and standalone figures are different measurements: a record that switched basis
+  // keeps nothing from the other one, so no chart joins two bases under one label.
+  if (prev.basis && rec.basis && prev.basis !== rec.basis) { delete rec.keptYears; return rec; }
   const kept = {};
   for (const [name, cols] of Object.entries(ANNUAL_BLOCKS)) {
     const out = mergeBlock(rec.annual[name], prev.annual[name], cols);
