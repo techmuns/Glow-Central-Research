@@ -101,6 +101,48 @@ try {
   await page.keyboard.press('Escape');
   pass('drill toggle: Framework | 5-Minute Idea with the report block and a graceful fallback');
 
+  // 6b) The drill's emphasis, on a company the AI has read: every criterion and the gate carry the
+  //     tone of their own score (the dot and the section agree), the scorecard mirrors the sections
+  //     one for one, a coloured number chip names the rule that coloured it, and a scorecard chip
+  //     moves focus to its section. Structural, so a re-answered company cannot make it flaky.
+  const answered = Object.values(JSON.parse(readFileSync(resolve(root, 'data/framework-answers.json'), 'utf8')).companies || {})
+    .filter((c) => c.ticker && Object.keys(c.answers || {}).length >= 5).map((c) => c.ticker);
+  await page.waitForTimeout(300);
+  await page.click('[data-fnl-stage="universe"]');
+  await page.waitForTimeout(400);
+  let opened = null;
+  for (const ticker of answered.slice(0, 12)) {
+    await page.locator('.fnl-right [data-table-search]').first().fill(ticker);
+    await page.waitForTimeout(400);
+    const row = page.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first();
+    if (!(await row.count()) || !(await row.innerText()).includes(ticker)) continue;
+    await row.click();
+    await page.locator('.fwd-switch').waitFor({ timeout: 8000 });
+    if (await page.locator('.fwd-scorecard').count()) { opened = ticker; break; }
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+  }
+  assert.ok(opened, 'an AI-read company opens a drill with a scorecard');
+  const drill = await page.evaluate(() => {
+    const dotTone = (d) => (!d ? null : d.classList.contains('fwd-dot-2') ? 'positive' : d.classList.contains('fwd-dot-1') ? 'caution' : d.classList.contains('fwd-dot-0') ? 'negative' : 'na');
+    const sections = [...document.querySelectorAll('.fwd [data-fwd-crit]')].map((s) => ({ key: s.dataset.fwdCrit, tone: s.dataset.tone, dot: dotTone(s.querySelector('.fwd-crit-head .fwd-dot')) }));
+    const chips = [...document.querySelectorAll('.fwd-scorecard [data-fwd-jump]')].map((c) => ({ key: c.dataset.fwdJump, tone: c.dataset.tone }));
+    const fchips = [...document.querySelectorAll('[data-fwd-panel="framework"] .fwd-fchip[data-tone]')].map((c) => ({ tone: c.dataset.tone, title: c.title }));
+    return { sections, chips, fchips };
+  });
+  assert.ok(drill.sections.length >= 6, `every criterion plus the gate is a section (${drill.sections.length})`);
+  for (const s of drill.sections) {
+    assert.ok(['positive', 'caution', 'negative', 'na'].includes(s.tone), `${s.key} carries a tone`);
+    if (s.key !== 'governance') assert.equal(s.tone, s.dot, `${s.key}: the section's colour is its score's colour`);
+  }
+  assert.deepEqual(drill.chips, drill.sections.map(({ key, tone }) => ({ key, tone })), 'the scorecard mirrors the sections, in order and in colour');
+  for (const f of drill.fchips) assert.match(f.title, /quick read — /, 'a coloured number names its rule');
+  await page.locator('.fwd-scorecard [data-fwd-jump="governance"]').click();
+  await page.waitForTimeout(500);
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset?.fwdCrit), 'governance', 'a scorecard chip moves focus to its section');
+  await page.keyboard.press('Escape');
+  pass(`drill emphasis (${opened}): ${drill.sections.length} toned sections, a matching scorecard, ${drill.fchips.length} rule-named number chips`);
+
   // 7) No uncaught errors.
   assert.deepEqual(errors, [], `no page errors: ${errors.join(' | ')}`);
   pass('no uncaught errors');
