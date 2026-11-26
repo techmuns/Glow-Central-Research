@@ -46,7 +46,10 @@ function refreshPrices(automatic) {
   }
   const operation = (async () => {
     try {
-      try {adopt(await readSnapshot(stop.signal));}
+      // Cancellation cannot interrupt a snapshot already being read, and a reader that arrives
+      // next starts its own check. Once cancelled, this one adopts nothing, so an older response
+      // can never land over the newer one.
+      try {const value=await readSnapshot(stop.signal);if(stop.signal.aborted)return { skipped: true };adopt(value);}
       catch {
         // An unmounted automatic reader may finish its current request, but must
         // not start a second transport. Other mounted readers or an explicit
@@ -54,6 +57,7 @@ function refreshPrices(automatic) {
         if (stop.signal.aborted || (!retainPending && !watchers)) return { skipped: true };
         // Older deployments and paged generations keep their existing reader.
         const result=await conditionalJson('/api/breakouts',{key:KEY,signal:AbortSignal.timeout(15000),validate});
+        if (stop.signal.aborted) return { skipped: true };
         adopt(result.value);
       }
       failed = false;
