@@ -254,7 +254,8 @@ function derivedRoe(record) {
   const rows = plYears(record);
   return rows.map((r, j) => {
     const prev = rows[j - 1];
-    const p = at(pl.profitForEps, r.i);
+    // A 9- or 15-month year's profit over a year's average equity is not an annual return: a gap.
+    const p = r.months === 12 ? at(pl.profitForEps, r.i) : null;
     const a = prev ? netWorthAt(record, prev.label) : null;
     const b = netWorthAt(record, r.label);
     const avg = a != null && b != null ? (a + b) / 2 : null;
@@ -296,6 +297,8 @@ export function dividendsByYear(record) {
   const pl = record?.annual?.pl || {};
   return plYears(record).map((r) => {
     const eps = at(pl.eps, r.i); const po = at(pl.payoutPct, r.i);
+    // A 9- or 15-month year's dividend is not a year's dividend: no per-year figure for it.
+    if (r.months !== 12) return { ...r, dps: null };
     return { ...r, dps: eps != null && po != null && po >= 0 ? (po === 0 ? 0 : (eps * po) / 100) : null };
   });
 }
@@ -348,7 +351,7 @@ export function seriesFor(record, key) {
     case 'roe': {
       const own = ratioRow(record, 'roePct');
       if (own.some((p) => p.v != null)) return withPts('reproduced', own, 'Screener\'s own annual ROE %, reproduced as printed (whole per cent).');
-      return withPts('derived', derivedRoe(record), 'Derived here: Profit for EPS ÷ the average of the opening and closing net worth (equity capital + reserves), all Screener\'s own annual figures. A year without the prior year\'s balance sheet is left blank.', 'Screener prints neither an ROE row nor the Profit for EPS and balance sheet needed to derive one for this company.');
+      return withPts('derived', derivedRoe(record), 'Derived here: Profit for EPS ÷ the average of the opening and closing net worth (equity capital + reserves), all Screener\'s own annual figures. A year without the prior year\'s balance sheet, or one that ran 9 or 15 months, is left blank.', 'Screener prints neither an ROE row nor the Profit for EPS and balance sheet needed to derive one for this company.');
     }
     case 'salesGrowth3y': {
       const word = record.annual?.pl?.salesLabel === 'Revenue' ? 'revenue' : 'sales';

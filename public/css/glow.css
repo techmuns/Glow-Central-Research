@@ -154,6 +154,7 @@ button.fwd-fchip:focus-visible { outline: 2px solid var(--accent-600); outline-o
 .mh-chart [data-chart-line] { stroke: var(--brand-600); stroke-width: 2; }
 .mh-chart [data-chart-dot] { fill: var(--brand-600); }
 .mh-chart [data-guide] { stroke: rgb(var(--text-slate-400, 148 163 184)); }
+.mh-warn { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; font-size: 12px; line-height: 1.5; color: rgb(var(--text-amber-800, 146 64 14)); background: rgb(var(--surface-amber-50, 255 251 235)); }
 .mh-note { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: rgb(var(--text-slate-500, 100 116 139)); }
 .mh-src { margin: 4px 0 0; font-size: 11.5px; color: rgb(var(--text-slate-400, 148 163 184)); }
 .mh-src a { color: var(--brand-600); text-decoration: underline; text-underline-offset: 2px; }

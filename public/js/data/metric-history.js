@@ -11,22 +11,22 @@
 import { revalidatedJson } from '../core/store.js';
 import { HISTORY_INDEX, shardOf, shardPath } from './metric-history-shared.js';
 
-let indexPromise = null;
-const shardPromises = new Map();
+// A read is reused for REUSE_MS, then asked again: the capture commits during the day, and a desk
+// that keeps the dashboard open must see newly captured companies and refreshed figures without a
+// reload. Asking again is cheap — revalidatedJson sends the validator, an unchanged file is a 304.
+export const REUSE_MS = 10 * 60 * 1000;
+const reads = new Map();   // path → { promise, at }
 
-function loadIndex() {
-  if (!indexPromise) {
-    indexPromise = revalidatedJson(HISTORY_INDEX).catch((err) => { indexPromise = null; throw err; });
-  }
-  return indexPromise;
+function read(path) {
+  const held = reads.get(path);
+  if (held && Date.now() - held.at < REUSE_MS) return held.promise;
+  const entry = { at: Date.now(), promise: null };
+  entry.promise = revalidatedJson(path).catch((err) => { if (reads.get(path) === entry) reads.delete(path); throw err; });
+  reads.set(path, entry);
+  return entry.promise;
 }
-
-function loadShard(shard) {
-  if (!shardPromises.has(shard)) {
-    shardPromises.set(shard, revalidatedJson(shardPath(shard)).catch((err) => { shardPromises.delete(shard); throw err; }));
-  }
-  return shardPromises.get(shard);
-}
+const loadIndex = () => read(HISTORY_INDEX);
+const loadShard = (shard) => read(shardPath(shard));
 
 /**
  * One company's history, as a state:
@@ -51,4 +51,4 @@ export async function loadHistory(ticker) {
 }
 
 /** Test hook: forget what was read, so a suite can serve a different fixture. */
-export function _reset() { indexPromise = null; shardPromises.clear(); }
+export function _reset() { reads.clear(); }

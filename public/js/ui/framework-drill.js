@@ -337,7 +337,9 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
       <div data-fwd-panel="idea" hidden>${ideaBody({ company, criteria, row, fund, hasFull: !!onOpenFull })}</div>
     </div>
   </div>`;
-  openModal(html, { size: 'wide' });
+  // The history panels' chart listeners are released with the popup (ui/metric-history.js).
+  let disposeHistory = null;
+  openModal(html, { size: 'wide', onClose: () => { disposeHistory?.(); disposeHistory = null; } });
   const root = document.getElementById('modal-content') || document;
   const panels = [...root.querySelectorAll('[data-fwd-panel]')];
   const body = root.querySelector('.fwd-body');
@@ -364,5 +366,5 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   // A con-call citation drawn before the con-call feed was held becomes its link once it is.
   upgradeCites(root);
   // Each figure in "The numbers" opens its history — fetched only when a chip is pressed.
-  wireMetricHistory(root, { ticker: company.ticker, name: company.name });
+  disposeHistory = wireMetricHistory(root, { ticker: company.ticker, name: company.name });
 }

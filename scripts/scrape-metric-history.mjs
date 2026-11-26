@@ -30,7 +30,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parsePageForHistory, buildRecord } from './lib/screener-metric-history.mjs';
-import { shardOf, reconcile, HISTORY_VERSION } from '../public/js/data/metric-history-shared.js';
+import { shardOf, reconcile, periodKey, HISTORY_VERSION } from '../public/js/data/metric-history-shared.js';
 
 const DIR = 'public/data/metric-history';
 const INDEX = `${DIR}/index.json`;
@@ -159,6 +159,29 @@ function writeRecord(shard, ticker, rec) {
   return true;
 }
 
+/**
+ * A read whose chart or schedule did not answer is PARTIAL. It must not cost the company the history
+ * an earlier read captured: the previous weekly block and Profit-for-EPS figures are kept (the latter
+ * aligned to this read's year labels), and the record says in `retained` which part is older than the
+ * read — so the chart can say so. The index marks the company partial, which retries it next run.
+ */
+export function keepLastGood(rec, prev) {
+  if (!rec?.partial || !prev) return rec;
+  const retained = [];
+  if (!rec.weekly && prev.weekly) {
+    rec.weekly = prev.weekly;
+    retained.push('weekly');
+  }
+  const pl = rec.annual?.pl;
+  if (pl && !pl.profitForEps && prev.annual?.pl?.profitForEps) {
+    const old = new Map((prev.annual.pl.years || []).map((y, i) => [periodKey(y), prev.annual.pl.profitForEps[i]]));
+    const aligned = (pl.years || []).map((y) => { const v = old.get(periodKey(y)); return typeof v === 'number' && Number.isFinite(v) ? v : null; });
+    if (aligned.some((v) => v != null)) { pl.profitForEps = aligned; retained.push('profitForEps'); }
+  }
+  if (retained.length) rec.retained = retained;
+  return rec;
+}
+
 async function main() {
   mkdirSync(DIR, { recursive: true });
   const index = readJson(INDEX, null) || {};
@@ -172,7 +195,8 @@ async function main() {
   if (ONLY.length) list = list.filter((c) => ONLY.includes(c.ticker));
   // Never read first, then failed, then stalest — so the budget goes where it buys the most.
   const age = (c) => { const e = companies[c.ticker]; return e?.readAt ? Date.parse(e.readAt) : 0; };
-  let todo = ONLY.length ? list : list.filter((c) => { const e = companies[c.ticker]; return !e || !e.readAt || Date.parse(e.readAt) < freshCut; });
+  // A partial read (the chart or schedule did not answer) is retried on the next run, not left for a week.
+  let todo = ONLY.length ? list : list.filter((c) => { const e = companies[c.ticker]; return !e || !e.readAt || e.partial || Date.parse(e.readAt) < freshCut; });
   todo = todo.map((c, i) => ({ c, i })).sort((a, b) => (age(a.c) - age(b.c)) || (a.i - b.i)).map((x) => x.c);
   if (LIMIT) todo = todo.slice(0, LIMIT);
 
@@ -199,7 +223,7 @@ async function main() {
     const c = todo[n];
     const shard = shardOf(c.ticker);
     try {
-      const rec = await readCompany(c, cookie);
+      const rec = keepLastGood(await readCompany(c, cookie), readShard(shard)[c.ticker]);
       const problems = reconcile(rec);
       if (problems.length) throw new ReadError(`did not reconcile: ${problems.join('; ')}`);
       if (!writeRecord(shard, c.ticker, rec)) unchanged++;

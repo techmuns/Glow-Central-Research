@@ -15,6 +15,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import {
   parsePageForHistory, profitForEpsFromSchedule, weeklyFromChart, buildRecord,
 } from './lib/screener-metric-history.mjs';
+import { keepLastGood } from './scrape-metric-history.mjs';
 import {
   HISTORY_METRICS, seriesFor, rangesFor, defaultRange, windowPoints, windowEnds, fmtValue, fmtAxis, fmtChange,
   encodeWeekly, decodeWeeklyDates, periodEnd, periodMonths, periodKey, shardOf, shardPath, SHARDS, reconcile,
@@ -98,6 +99,18 @@ assert.ok(!rec.annual.ratios.roePct, 'an all-empty row is dropped from the store
 assert.deepEqual(reconcile(rec), ['the chart\'s last price 104 is not within 20% of the page\'s 200'], 'a chart that does not match its page is refused');
 pass('buildRecord assembles the stored record, and reconcile refuses a mismatched chart');
 
+// A partial read keeps the last good chart and schedule, and says so; a complete read replaces.
+const prevRec = { weekly: { from: '2024-01-05', step: [7], price: [100, 101], pe: [20, 21], pb: [3, 3] }, annual: { pl: { years: ['Mar 2024', 'Mar 2025', 'TTM'], profitForEps: [90, 100, null] } } };
+const partialRec = { partial: ['the price chart answered HTTP 503', 'the profit schedule answered HTTP 503'], weekly: null, annual: { pl: { years: ['Mar 2025', 'Mar 2026 15m', 'TTM'] } } };
+const merged = keepLastGood(structuredClone(partialRec), prevRec);
+assert.deepEqual(merged.weekly, prevRec.weekly, 'the earlier weekly chart is kept');
+assert.deepEqual(merged.annual.pl.profitForEps, [100, null, null], 'earlier Profit for EPS re-aligned to this read\'s years');
+assert.deepEqual(merged.retained, ['weekly', 'profitForEps'], 'the record names what is older than the read');
+const complete = { weekly: { from: '2025-01-03', step: [], price: [1], pe: [null], pb: [null] }, annual: { pl: { years: ['Mar 2025'] } } };
+assert.equal(keepLastGood(complete, prevRec), complete, 'a complete read is never merged');
+assert.equal(keepLastGood(structuredClone(partialRec), null).retained, undefined, 'nothing earlier → nothing retained');
+pass('a partial read keeps the last good chart and schedule and names them; a complete read replaces');
+
 // ---- 2. derivations on a constructed record ---------------------------------------------------------
 const weeks = [];
 for (let t = Date.UTC(2019, 0, 4); t <= Date.UTC(2025, 11, 26); t += 7 * 864e5) weeks.push(new Date(t).toISOString().slice(0, 10));
@@ -153,7 +166,10 @@ assert.equal(at(roe, '2025-03-31'), Math.round((100 / ((600 + 700) / 2)) * 1000)
 assert.equal(at(roe, '2020-03-31'), null, 'the first year has no opening balance sheet → gap');
 const roeOwn = seriesFor({ ...R, annual: { ...R.annual, ratios: { years: ['Mar 2025'], roePct: [17] } } }, 'roe');
 assert.equal(roeOwn.method, 'reproduced'); assert.equal(at(roeOwn, '2025-03-31'), 17);
-pass('ROE reproduced where Screener prints it, derived (and labelled) where it does not');
+const odd = { ...R, annual: { ...R.annual, pl: { ...R.annual.pl, years: ['Mar 2020', 'Mar 2021', 'Mar 2022', 'Mar 2023', 'Mar 2024', 'Mar 2025 15m', 'TTM'] } } };
+assert.equal(at(seriesFor(odd, 'roe'), '2025-03-31'), null, 'a 15-month year\'s profit is not an annual return → gap');
+assert.equal(dividendsByYear(odd).find((r) => r.label === 'Mar 2025 15m').dps, null, 'nor is its dividend a year\'s dividend');
+pass('ROE reproduced where Screener prints it, derived (and labelled) where it does not; 9/15-month years are gaps');
 
 const roce = seriesFor(R, 'roce');
 assert.equal(roce.method, 'reproduced');

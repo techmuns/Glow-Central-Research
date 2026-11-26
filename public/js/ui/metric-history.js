@@ -18,7 +18,7 @@
 
 import { escapeHtml } from '../core/dom.js';
 import { seriesChart } from './series-chart.js';
-import { loadHistory } from '../data/metric-history.js';
+import { loadHistory, REUSE_MS } from '../data/metric-history.js';
 import {
   metricSpec, seriesFor, rangesFor, defaultRange, windowPoints, windowEnds,
   fmtValue, fmtAxis, fmtChange, decodeWeeklyDates,
@@ -88,11 +88,30 @@ function statMarkup(key, series, win, rangeId) {
     ? `<span class="mh-change" data-dir="${tone}">${escapeHtml(change)} <span class="mh-when">over ${escapeHtml(rangeId === 'Max' ? 'the whole record' : rangeId)}, from ${escapeHtml(fmtValue(key, ends.first.v))} in ${escapeHtml(fromWhen)}</span></span>` : ''}</p>`;
 }
 
-function footMarkup(series, record, entry) {
+/** What is degraded about this capture, said beside the chart rather than hidden behind it: a later
+ *  read that failed (the chart is the last good one), a read that was only partial, and any part of
+ *  the record kept from an earlier read because this one could not fetch it. */
+function caveats(series, state) {
+  const out = [];
+  const { record, entry, failed } = state || {};
+  if (failed?.reason) out.push(`The latest read, on ${dayWord(failed.at)}, could not read this company (${failed.reason}); this is the last good capture${entry?.readAt ? `, from ${dayWord(entry.readAt)}` : ''}.`);
+  const kept = record?.retained || [];
+  const lastWeek = (() => { const d = decodeWeeklyDates(record?.weekly); return d.length ? d[d.length - 1] : null; })();
+  if (kept.includes('weekly') && series.kind === 'weekly') out.push(`The latest read could not fetch Screener's price chart, so this is the chart an earlier read captured${lastWeek ? `, to ${dayWord(lastWeek)}` : ''}.`);
+  if (kept.includes('profitForEps') && ['marketCapCr', 'roe'].includes(series.key)) out.push('The latest read could not fetch the profit schedule, so the yearly Profit for EPS figures are an earlier read\'s.');
+  const partial = (record?.partial || []).filter((p) => !(kept.length && /chart|schedule/.test(p)));
+  if (partial.length) out.push(`The latest read was partial: ${partial.join('; ')}.`);
+  return out;
+}
+
+function footMarkup(series, state) {
+  const { record, entry } = state || {};
   const read = entry?.readAt ? ` · read ${escapeHtml(dayWord(entry.readAt))}` : '';
   const link = record?.sourceUrl && /^https:\/\/www\.screener\.in\//.test(record.sourceUrl)
     ? ` · <a href="${escapeHtml(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">open on Screener</a>` : '';
-  return `<p class="mh-note">${escapeHtml(series.how || '')} The chip above shows the screen's current figure; this is the captured record.</p>
+  const warn = caveats(series, state);
+  return `${warn.length ? `<p class="mh-warn" role="note">${warn.map(escapeHtml).join(' ')}</p>` : ''}
+    <p class="mh-note">${escapeHtml(series.how || '')} The chip above shows the screen's current figure; this is the captured record.</p>
     <p class="mh-src">Source: ${escapeHtml(series.source || 'Screener.in')}${read}${link}</p>`;
 }
 
@@ -121,6 +140,7 @@ function wireStrip(strip, { ticker }) {
   let disposeChart = null;
   let token = 0;
   let state = null;    // the loaded company state, shared by every metric of this strip
+  let loadedAt = 0;
 
   const chips = () => [...strip.querySelectorAll('[data-mh-metric]')];
   const chipFor = (key) => chips().find((c) => c.dataset.mhMetric === key) || null;
@@ -172,7 +192,7 @@ function wireStrip(strip, { ticker }) {
       const only = !series.reason && series.points.some((p) => Number.isFinite(p.v))
         ? `Only one ${series.kind === 'annual' ? 'year' : 'figure'} of ${spec.label} so far (${fmtValue(openKey, series.points.find((p) => Number.isFinite(p.v)).v)}) — no trend to draw yet.`
         : null;
-      panel.innerHTML = `${headMarkup(spec, series, panelId)}${messageMarkup(series.reason ? `No history captured for this metric. ${series.reason}` : only || 'No history captured for this metric.')}${series.how && !series.reason ? footMarkup(series, state.record, state.entry) : `<p class="mh-src">Source: ${escapeHtml(series.source || 'Screener.in')}</p>`}`;
+      panel.innerHTML = `${headMarkup(spec, series, panelId)}${messageMarkup(series.reason ? `No history captured for this metric. ${series.reason}` : only || 'No history captured for this metric.')}${series.how && !series.reason ? footMarkup(series, state) : `${caveats(series, state).map((w) => `<p class="mh-warn" role="note">${escapeHtml(w)}</p>`).join('')}<p class="mh-src">Source: ${escapeHtml(series.source || 'Screener.in')}</p>`}`;
       return;
     }
     if (!range || !offered.includes(range)) range = defaultRange(offered, series.kind);
@@ -193,7 +213,7 @@ function wireStrip(strip, { ticker }) {
       <div class="mh-bar">${rangesMarkup(offered, range)}<span class="mh-span">${escapeHtml(spanWords(series))}</span></div>
       ${statMarkup(openKey, series, win, range)}
       <div class="mh-chart" data-mh-chart>${chart.html}</div>
-      ${footMarkup(series, state.record, state.entry)}`;
+      ${footMarkup(series, state)}`;
     disposeChart = chart.wire(panel.querySelector('[data-mh-chart]'));
   }
 
@@ -208,11 +228,12 @@ function wireStrip(strip, { ticker }) {
     // aria-controls names the panel only while it exists.
     chips().forEach((c) => c.setAttribute('aria-controls', panelId));
     paint();
-    if (state && state.status !== 'error') return;
+    if (state && state.status !== 'error' && Date.now() - loadedAt < REUSE_MS) return;
     const mine = ++token;
-    state = null;
-    paint();
+    // A held (older) read stays on screen while it is asked again; only a first read shows loading.
+    if (!state || state.status === 'error') { state = null; paint(); }
     const next = await loadHistory(ticker);
+    if (next.status !== 'error') loadedAt = Date.now();
     if (mine !== token || !panel) { if (next.status !== 'error') state = next; return; }
     state = next;
     paint();

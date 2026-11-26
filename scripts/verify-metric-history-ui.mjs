@@ -59,6 +59,21 @@ const fixtureIndex = {
   failed: { [Y.ticker]: { reason: 'no readable company page', at: '2026-11-25', kept: false } },
 };
 const expected = (key) => rangesFor(seriesFor(fixture, key).points, seriesFor(fixture, key).kind);
+// Y's record, served only once the test "captures" it, to prove an open dashboard picks it up.
+const fixtureY = { ...structuredClone(fixture), ticker: Y.ticker, name: Y.name, sourceUrl: `https://www.screener.in/company/${Y.ticker}/` };
+let yCaptured = false;
+let xDegraded = false;
+const shardBody = (ticker, rec) => {
+  const companies = { [ticker]: rec };
+  if (yCaptured && shardOf(Y.ticker) === shardOf(ticker)) companies[Y.ticker] = fixtureY;
+  return JSON.stringify({ v: 1, companies });
+};
+const xRecord = () => (xDegraded ? { ...fixture, partial: ['the price chart answered HTTP 503'], retained: ['weekly'] } : fixture);
+const indexBody = () => JSON.stringify({
+  ...fixtureIndex,
+  companies: { ...fixtureIndex.companies, ...(yCaptured ? { [Y.ticker]: { readAt: '2026-11-26', basis: 'consolidated' } } : {}) },
+  failed: { ...(yCaptured ? {} : fixtureIndex.failed), ...(xDegraded ? { [X.ticker]: { reason: 'company page HTTP 502', at: '2026-11-27', kept: true } } : {}) },
+});
 
 // ---- server ---------------------------------------------------------------------------------------
 let useFixture = true;
@@ -68,8 +83,9 @@ const server = createServer((req, res) => {
   res.setHeader('cache-control', 'no-cache');
   if (path.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
   if (path.startsWith('/data/metric-history/')) historyRequests.push(path);
-  if (useFixture && path === '/data/metric-history/index.json') { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(fixtureIndex)); return; }
-  if (useFixture && path === `/data/metric-history/${shardOf(X.ticker)}.json`) { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ v: 1, companies: { [X.ticker]: fixture } })); return; }
+  if (useFixture && path === '/data/metric-history/index.json') { res.setHeader('content-type', 'application/json'); res.end(indexBody()); return; }
+  if (useFixture && path === `/data/metric-history/${shardOf(X.ticker)}.json`) { res.setHeader('content-type', 'application/json'); res.end(shardBody(X.ticker, xRecord())); return; }
+  if (useFixture && yCaptured && path === `/data/metric-history/${shardOf(Y.ticker)}.json`) { res.setHeader('content-type', 'application/json'); res.end(shardBody(Y.ticker, fixtureY)); return; }
   if (useFixture && path.startsWith('/data/metric-history/')) { res.writeHead(404); res.end(); return; }
   try {
     const file = resolve(root, `.${path === '/' ? '/index.html' : path}`);
@@ -220,12 +236,34 @@ try {
   await closeModal(page);
   pass('a company the capture could not read names the reason; one it has not reached says so');
 
+  // 9) An open dashboard picks up a later capture once the held read is ten minutes old — Y is captured
+  //    now, and X's latest read failed (its last good chart stays, said so on the chart).
+  yCaptured = true;
+  xDegraded = true;
+  const before = historyRequests.filter((p) => p.endsWith('index.json')).length;
+  await page.evaluate(() => { const real = Date.now.bind(Date); Date.now = () => real() + 11 * 60 * 1000; });
+  await openCompany(page, Y);
+  await page.locator(`${FW} button[data-mh-metric="marketCapCr"]`).click();
+  await page.locator(`${FW} .mh-panel [data-chart-line]`).waitFor({ timeout: 8000 });
+  assert.ok(historyRequests.filter((p) => p.endsWith('index.json')).length > before, 'the index was asked again after the reuse window');
+  await closeModal(page);
+  await openCompany(page, X);
+  await page.locator(`${FW} button[data-mh-metric="pe"]`).click();
+  await page.locator(`${FW} .mh-panel [data-chart-line]`).waitFor({ timeout: 8000 });
+  const warn = await page.locator(`${FW} .mh-panel .mh-warn`).innerText();
+  assert.match(warn, /latest read, on .* could not read this company \(company page HTTP 502\); this is the last good capture/);
+  assert.match(warn, /could not fetch Screener's price chart, so this is the chart an earlier read captured/);
+  await closeModal(page);
+  pass('a later capture reaches an open dashboard; a failed or partial read is said on the chart it kept');
+
   assert.deepEqual(missing, [], `no history request 404s: ${missing.join(' ')}`);
   assert.deepEqual(errors, [], `no page errors: ${errors.join(' | ')}`);
   pass('no history 404s and no page errors');
   await ctx.close();
+  yCaptured = false;
+  xDegraded = false;
 
-  // 9) Reduced motion: the panel fades without moving.
+  // 10) Reduced motion: the panel fades without moving.
   const rm = await openPage({ reducedMotion: 'reduce' });
   await openCompany(rm.page, X);
   await rm.page.locator(`${FW} button[data-mh-metric="pe"]`).click();
@@ -235,7 +273,7 @@ try {
   pass('reduced motion: the panel does not move');
   await rm.ctx.close();
 
-  // 10) The shipped capture, light and dark: a real company's chart.
+  // 11) The shipped capture, light and dark: a real company's chart.
   useFixture = false;
   const index = existsSync(resolve(root, 'data/metric-history/index.json')) ? JSON.parse(readFileSync(resolve(root, 'data/metric-history/index.json'), 'utf8')) : null;
   const real = index && usable.find((c) => index.companies?.[c.ticker]);
