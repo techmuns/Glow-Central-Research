@@ -253,6 +253,15 @@ function wireIdeaReport(root, company) {
 
   const setRegen = (at) => { runBtn.className = 'fwd-regen'; runBtn.disabled = false; runBtn.textContent = `Regenerate${at ? ` · last run ${shortDate(at)}` : ''}`; };
   const showReport = (text, stream = false) => { renderReport(out, text, stream); if (quick) quick.hidden = true; };
+  // Streamed text paints at most once a frame. Every chunk re-reads the whole report so far, and
+  // one network read can carry many chunks: painting each would queue layout behind layout while
+  // the reader is scrolling. The final paint cancels a pending frame so it can never be overtaken.
+  let streamFrame = 0, streamText = '';
+  const paintStream = (text) => {
+    streamText = text;
+    if (!streamFrame) streamFrame = requestAnimationFrame(() => { streamFrame = 0; if (alive()) showReport(streamText, true); });
+  };
+  const endStream = () => { if (streamFrame) cancelAnimationFrame(streamFrame); streamFrame = 0; };
   const fallBack = (msg) => { if (quick) quick.hidden = false; out.innerHTML = `<p class="fwd-idea-note">${escapeHtml(msg)}</p>`; runBtn.className = 'fwd-run'; runBtn.disabled = false; runBtn.textContent = 'Try again →'; };
 
   const run = async () => {
@@ -260,7 +269,7 @@ function wireIdeaReport(root, company) {
     out.innerHTML = '<p class="fwd-idea-note fwd-report-wait">Reading this company’s con-calls, broker notes, exchange filings, news and the numbers — about half a minute…</p>';
     try {
       const live = await import('../data/ai-insights-live.js');
-      const res = await live.writeIdea({ ticker: company.ticker, name: company.name, isCurrent: alive, onText: (t) => { if (alive()) showReport(t, true); } });
+      const res = await live.writeIdea({ ticker: company.ticker, name: company.name, isCurrent: alive, onText: (t) => { if (alive()) paintStream(t); } }).finally(endStream);
       if (!alive()) return;
       if (res.status === 'ok' && res.text) { writeReportCache(company.ticker, res.text); writeSharedReport(company.ticker, res.text, res.model); showReport(res.text); setRegen(Date.now()); }
       else if (res.status === 'unconfigured') { if (quick) quick.hidden = false; out.innerHTML = '<p class="fwd-idea-note">The AI report writer isn’t switched on for this deployment yet — the quick read below stands.</p>'; runBtn.remove(); }
