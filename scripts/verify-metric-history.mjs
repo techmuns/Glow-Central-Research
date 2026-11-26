@@ -13,7 +13,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import {
-  parsePageForHistory, profitForEpsFromSchedule, weeklyFromChart, buildRecord, keepEarlierYears,
+  parsePageForHistory, profitForEpsFromSchedule, weeklyFromChart, buildRecord, keepEarlierYears, keepEarlierWeeks,
 } from './lib/screener-metric-history.mjs';
 import { keepLastGood } from './scrape-metric-history.mjs';
 import { renamedTo } from '../public/js/data/announcement-identity.js';
@@ -147,6 +147,17 @@ const standNext = { ...structuredClone(nextA), basis: 'standalone' };
 assert.deepEqual(keepEarlierYears(structuredClone(standNext), consPrev).annual.pl.years, nextA.annual.pl.years, 'no earlier year joins across a change of basis');
 assert.equal(keepLastGood({ basis: 'standalone', partial: ['the price chart answered HTTP 503'], weekly: null, annual: { pl: { years: [] } } }, consPrev).weekly, null, 'nor does an earlier chart');
 pass('a change of basis keeps nothing from the other basis');
+
+// A chart that comes back starting later keeps the earlier weeks, all three columns aligned.
+const wPrev = { basis: 'consolidated', weekly: { ...encodeWeekly(['2005-01-07', '2005-01-14', '2005-01-21']), price: [1, 2, 3], pe: [null, 5, 6], pb: [1, 1, 1] } };
+const wNext = { basis: 'consolidated', weekly: { ...encodeWeekly(['2005-01-21', '2005-01-28']), price: [3.1, 4], pe: [6.1, 7], pb: [1.1, 1.2] } };
+const wMerged = keepEarlierWeeks(structuredClone(wNext), wPrev);
+assert.deepEqual(decodeWeeklyDates(wMerged.weekly), ['2005-01-07', '2005-01-14', '2005-01-21', '2005-01-28'], 'held weeks before the answer\'s first date go back in front');
+assert.deepEqual([wMerged.weekly.price, wMerged.weekly.pe, wMerged.weekly.pb], [[1, 2, 3.1, 4], [null, 5, 6.1, 7], [1, 1, 1.1, 1.2]], 'this answer wins on the weeks it carries');
+assert.equal(wMerged.keptWeeks, 2);
+assert.equal(keepEarlierWeeks(structuredClone(wPrev), wNext).keptWeeks, undefined, 'an answer reaching back as far keeps nothing extra');
+assert.equal(keepEarlierWeeks({ ...structuredClone(wNext), basis: 'standalone' }, wPrev).keptWeeks, undefined, 'never across a change of basis');
+pass('a chart that comes back shorter keeps the weeks an earlier read captured');
 
 // ---- 2. derivations on a constructed record ---------------------------------------------------------
 const weeks = [];
