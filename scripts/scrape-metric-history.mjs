@@ -31,6 +31,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parsePageForHistory, buildRecord } from './lib/screener-metric-history.mjs';
 import { shardOf, reconcile, periodKey, HISTORY_VERSION } from '../public/js/data/metric-history-shared.js';
+import { renamedTo } from '../public/js/data/announcement-identity.js';
 
 const DIR = 'public/data/metric-history';
 const INDEX = `${DIR}/index.json`;
@@ -106,7 +107,9 @@ async function readPage(ticker, cookie) {
 }
 
 async function readCompany({ ticker, name }, cookie) {
-  const page = await readPage(ticker, cookie);
+  // A company NSE renamed (HEG → HEGAM) is read under its current symbol on Screener and stored under
+  // the symbol the Framework knows it by — the repo's one reviewed rename table, never a guess.
+  const page = await readPage(renamedTo(ticker) || ticker, cookie);
   const id = page.parsed.companyId;
   let schedule = null;
   let chart = null;
