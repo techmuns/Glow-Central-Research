@@ -14,7 +14,7 @@ name: Metric history refresh
 
 on:
   schedule:
-    - cron: '41 0 * * *'          # daily ~06:11 IST; ~500 companies a run covers the universe weekly
+    - cron: '53 0 * * *'          # daily ~06:23 IST, clear of the 06:11 IST burst (Breakout pre-open, Company news); ~500 companies a run covers the universe weekly
   workflow_dispatch:
     inputs:
       only:
@@ -42,7 +42,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # Only what the walk and its check read — not the ~1 GB tree: the scripts, the shared modules the
+      # capture imports from public/js, the three lists its universe comes from, and the history itself.
+      # blob:none fetches just those files' contents.
       - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /public/js/data/metric-history-shared.js
+            /public/js/data/announcement-identity.js
+            /public/js/core/slices.js
+            /public/data/framework.json
+            /public/data/portfolio-companies.json
+            /public/data/funnel-fundamentals.json
+            /public/data/metric-history/
       - uses: actions/setup-node@v5
         with:
           node-version: '22'

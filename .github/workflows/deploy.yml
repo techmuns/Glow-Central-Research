@@ -36,6 +36,7 @@ on:
       - "Investor holdings refresh"
       - "IPOPlatform collection"
       - "Market news refresh"
+      - "Metric history refresh"
       - "Mutual Fund disclosure capture"
       - "Private MF Scanner capture"
       - "News publication health"
