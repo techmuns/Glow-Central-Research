@@ -15,6 +15,13 @@
 //             runs the lane's steps: the SAME commands, read from those steps in verify.yml at run
 //             time, so a lane can never drift from what the full suite runs.
 //
+//   HEAVY   — on any pull request, the expensive checks (HEAVY below: the portfolio-research
+//             shards, the alert pool, the team brief, General/All Alerts and the research-harness
+//             browser steps) run only when a changed file reaches what they load: their scripts'
+//             static closure, including module paths named in string literals, plus the page they
+//             boot. Data, fixtures, `.github/`, deleted modules and anything else this file cannot
+//             follow always run them. Push and workflow_dispatch run all of them.
+//
 // Fail-safe in every direction: an error here, a missing output, an unexpected checkout or a
 // verify.yml this file cannot read all mean FULL. A change to this file is a `.github/` change, so
 // it always runs the full suite too. To force the full suite on a branch:
@@ -31,6 +38,7 @@
 import { readFileSync, readdirSync, existsSync, appendFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { join, dirname, resolve, relative } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd();
 const WORKFLOW = '.github/workflows/verify.yml';
@@ -121,6 +129,25 @@ export const LANES = {
   },
 };
 
+// THE EXPENSIVE CHECKS, gated even when the rest of the suite runs: on a pull request each runs
+// only when a changed file can reach it (`affects`). Push to main and workflow_dispatch skip none.
+// Measured 26 Nov 2026 (runs 45772362332, 45762671963): together ~55 of ~124 test-minutes per run.
+//   browser: the step runs in a browser. app: it boots the whole dashboard from / (index.html,
+//   app.js, the service worker, the landing tab and the tabs its script routes to).
+export const HEAVY = {
+  'alert-pool': { job: 'contracts', step: 'Verify the precomputed alert pool is exact and stands aside honestly' },
+  newsletter: { job: 'contracts', step: 'Verify the team brief — contract, store, fixture-built editions and the sending alarm' },
+  'general-alerts': { job: 'contracts', step: 'Verify complete General Alerts pool and scope isolation' },
+  'all-alerts-ui': { job: 'browser-tests', step: 'Verify All Alerts time horizons, source controls and portfolio calendar isolation', browser: true, app: true, tabs: ['daily-alerts', 'ai-alerts'] },
+  'alert-pool-ui': { job: 'browser-tests', step: 'Verify the precomputed alert pool paints the live rows and cards without the captures', browser: true, app: true, tabs: ['daily-alerts', 'ai-alerts'] },
+  // These and the portfolio shards load only the research estate on a blank page
+  // (scripts/lib/research-local-browser.mjs), never the app shell.
+  'research-social': { job: 'browser-tests', step: 'Verify Telegram and public chatter portfolio evidence', browser: true },
+  'research-peers': { job: 'browser-tests', step: 'Verify Sterlite peer questions against the whole saved dashboard', browser: true },
+  portfolio: { job: 'portfolio-research-shard', browser: true },
+};
+const APP_BOOT = ['public/index.html', 'public/js/app.js', 'public/sw.js'];
+
 const JOB_ORDER = ['contracts', 'browser-tests'];
 const BROWSER_INSTALL = 'Install pinned browser test runtime';
 
@@ -199,25 +226,56 @@ function walk(dir, out = []) {
   return out;
 }
 const SPECIFIER = /(?:import|export)\s+(?:[^'";]*?\s+from\s*)?['"]([^'"]+)['"]|import\s*\(\s*['"`]([^'"`$]+)['"`]\s*\)/g;
+// Any literal naming a module file: a Worker URL, a spawned script, a page.evaluate import.
+const PATH_LITERAL = /['"`]((?:\.{1,2}\/|\/js\/|scripts\/|public\/|worker\/)[\w./@-]*?\.m?js)(?=['"`?#])/g;
 export function importGraph(root = ROOT) {
-  const imports = new Map(), importers = new Map();
-  for (const file of ['public/js', 'worker', 'scripts'].flatMap(d => walk(join(root, d)))) {
+  // imports/importers: module import edges (what the lanes' importer check walks).
+  // uses: those plus every literal module path (what a heavy step's closure walks).
+  // staticImports: static `import … from` edges only, for the tab registry's lazy tabs.
+  const imports = new Map(), importers = new Map(), uses = new Map(), staticImports = new Map();
+  const at = (file, spec) => {
+    const target = spec.startsWith('.') ? resolve(dirname(file), spec)
+      : spec.startsWith('/js/') ? join(root, 'public', spec)
+        : /^(scripts|public|worker)\//.test(spec) ? join(root, spec) : null;
+    return target && existsSync(target) ? relative(root, target) : null;
+  };
+  const files = ['public/js', 'worker', 'scripts'].flatMap(d => walk(join(root, d)));
+  if (existsSync(join(root, 'public/sw.js'))) files.push(join(root, 'public/sw.js'));
+  for (const file of files) {
     const from = relative(root, file);
-    const deps = new Set();
+    const deps = new Set(), statics = new Set();
     const source = readFileSync(file, 'utf8');
     for (const m of source.matchAll(SPECIFIER)) {
       const spec = m[1] || m[2];
-      const target = spec.startsWith('.') ? resolve(dirname(file), spec)
-        : spec.startsWith('/js/') ? join(root, 'public', spec) : null;
-      if (target && existsSync(target)) deps.add(relative(root, target));
+      if (!spec.startsWith('.') && !spec.startsWith('/js/')) continue;
+      const target = at(file, spec);
+      if (target) { deps.add(target); if (m[1]) statics.add(target); }
     }
+    const used = new Set(deps);
+    for (const m of source.matchAll(PATH_LITERAL)) { const target = at(file, m[1]); if (target && target !== from) used.add(target); }
     imports.set(from, deps);
+    staticImports.set(from, statics);
+    uses.set(from, used);
     for (const dep of deps) {
       if (!importers.has(dep)) importers.set(dep, new Set());
       importers.get(dep).add(from);
     }
   }
-  return { imports, importers };
+  return { imports, importers, uses, staticImports };
+}
+
+// Everything `entries` can load. A browser page reaches the tab registry's tabs only by opening
+// them, so from the registry only its static imports are followed; the opened tabs are entries.
+export function closure(entries, graph, { browser = false } = {}) {
+  const seen = new Set(), queue = [...entries];
+  while (queue.length) {
+    const file = queue.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    const next = browser && LANE_BOUNDARIES.has(file) ? graph.staticImports.get(file) : graph.uses.get(file);
+    for (const dep of next || []) queue.push(dep);
+  }
+  return seen;
 }
 
 // The first importer of `file` that its lanes do not cover, or null. Shared script helpers
@@ -236,6 +294,63 @@ export function importerOutside(file, lanes, graph) {
     }
   }
   return null;
+}
+
+// ── the expensive checks: what each can load, and whether a change reaches it ─────────────────
+function landingTab() {
+  const router = readFileSync(join(ROOT, 'public/js/core/router.js'), 'utf8');
+  return /DEFAULT_ROUTE\s*=\s*\{[^}]*tab:\s*'([\w-]+)'/.exec(router)?.[1] || null;
+}
+export function heavyInputs(jobs, graph) {
+  const out = {};
+  for (const [id, item] of Object.entries(HEAVY)) {
+    const steps = item.step ? jobs[item.job]?.steps.filter(s => s.name === item.step) || [] : jobs[item.job]?.steps || [];
+    const scripts = steps.flatMap(s => scriptsIn(s.run));
+    const entries = [...scripts];
+    if (item.app) {
+      entries.push(...APP_BOOT);
+      const tabs = new Set([landingTab(), ...(item.tabs || [])]);
+      for (const script of scripts) {
+        const text = existsSync(join(ROOT, script)) ? readFileSync(join(ROOT, script), 'utf8') : '';
+        for (const m of text.matchAll(/#\/research\/([\w-]+)/g)) tabs.add(m[1]);
+      }
+      for (const tab of tabs) if (tab && existsSync(join(ROOT, `public/js/tabs/${tab}.js`))) entries.push(`public/js/tabs/${tab}.js`);
+    }
+    const files = closure(entries, graph, { browser: !!item.browser });
+    out[id] = { ...item, id, steps, scripts, files, texts: null };
+  }
+  return out;
+}
+// Why `change` can affect the check, or null when it cannot.
+function affects(info, { status, path }) {
+  if (path.startsWith('.github/')) return 'the CI definition changed';
+  if (/\.m?js$/.test(path)) {
+    if (status === 'D') return `${path} is deleted`;
+    return info.files.has(path) ? `${path} is in what it loads` : null;
+  }
+  if (path.startsWith('public/data/') || path.startsWith('scripts/fixtures/')) return `${path} is data a check can read`;
+  if (matchesAny(path, LANES.docs.files)) return null; // checkConfig: no Verify script reads these
+  if (/\.(css|html)$/.test(path)) {
+    if (info.app) return `${path} is part of the page it boots`;
+    info.texts ??= [...info.files].filter(f => existsSync(join(ROOT, f))).map(f => readFileSync(join(ROOT, f), 'utf8'));
+    const base = path.split('/').pop();
+    return info.texts.some(t => t.includes(base)) ? `${path} is read by what it loads` : null;
+  }
+  return `${path} is an input this check cannot rule out`;
+}
+// { skip: heavy step ids nothing reaches, portfolio: whether the shards run, why: id -> reason }.
+export function heavyPlan({ event, changes, swDiff = '', inputs }) {
+  const why = {};
+  if (event !== 'pull_request' || !changes?.length) {
+    for (const id of Object.keys(inputs)) why[id] = `${event || 'this'} event runs every check`;
+    return { skip: [], portfolio: true, why };
+  }
+  const relevant = changes.filter(c => !(c.path === 'public/sw.js' && c.status !== 'D' && swKeyOnly(swDiff)));
+  for (const [id, info] of Object.entries(inputs)) {
+    for (const change of relevant) { const reason = affects(info, change); if (reason) { why[id] = reason; break; } }
+  }
+  const skip = Object.keys(inputs).filter(id => id !== 'portfolio' && !why[id]);
+  return { skip, portfolio: !!why.portfolio, why };
 }
 
 // ── public/sw.js: a release-key line is a cache name, not code ─────────────────────────────────
@@ -290,6 +405,22 @@ export function checkConfig(jobs, graph) {
       if (matchesAny(script, def.files) && !covered.has(script)) problems.push(`lane ${lane}: ${script} runs in "${s.name}" (${job.id}), which is not one of the lane's steps`);
     }
   }
+  // Each expensive check names one real step, gated in verify.yml by its own id, outside every lane.
+  const laneSteps = new Set(Object.values(LANES).flatMap(def => Object.values(def.steps || {}).flat()));
+  for (const [id, item] of Object.entries(HEAVY)) {
+    if (!jobs[item.job]) { problems.push(`heavy ${id}: no job "${item.job}"`); continue; }
+    if (!item.step) continue;
+    const found = named(item.job, item.step);
+    if (found.length !== 1) { problems.push(`heavy ${id}: ${found.length} steps named "${item.step}" in ${item.job} (expected exactly 1)`); continue; }
+    if (!String(found[0].if || '').includes(`!contains(env.SKIP, ' ${id} ')`)) problems.push(`heavy ${id}: step "${item.step}" must carry if: … !contains(env.SKIP, ' ${id} ')`);
+    if (!scriptsIn(found[0].run).length) problems.push(`heavy ${id}: step "${item.step}" runs no script this file can follow`);
+    if (laneSteps.has(item.step)) problems.push(`heavy ${id}: "${item.step}" is also a lane step`);
+  }
+  for (const job of Object.values(jobs)) for (const s of job.steps) {
+    for (const m of String(s.if || '').matchAll(/contains\(env\.SKIP, ' ([\w-]+) '\)/g)) if (!HEAVY[m[1]]) problems.push(`"${s.name}" is gated by unknown check "${m[1]}"`);
+  }
+  const landing = landingTab();
+  if (!landing || !existsSync(join(ROOT, `public/js/tabs/${landing}.js`))) problems.push(`cannot find the landing tab from DEFAULT_ROUTE in public/js/core/router.js (got ${landing})`);
   // A docs-only pull request runs no tests, so no Verify script (or what it imports) may read a doc.
   const closure = new Set(), queue = Object.values(jobs).flatMap(j => j.steps.flatMap(s => scriptsIn(s.run)));
   while (queue.length) {
@@ -377,7 +508,6 @@ export function selectedSteps(jobs, lanes) {
   }
   return out;
 }
-export const wantsPortfolio = (mode, lanes) => mode !== 'narrow' || lanes.some(id => LANES[id]?.jobs?.includes('portfolio-research-shard'));
 
 // ── git ────────────────────────────────────────────────────────────────────────────────────────
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 });
@@ -434,6 +564,28 @@ export function selfTest(jobs, graph) {
   if (!globToRegExp('docs/**/*.md').test('docs/a/b.md') || !globToRegExp('docs/**/*.md').test('docs/b.md') || globToRegExp('*.md').test('docs/b.md')) failures.push('globToRegExp basics');
   const sel = selectedSteps(jobs, ['framework']);
   if (!sel.contracts.length || !sel['browser-tests'].length) failures.push('framework lane selects no steps');
+  const inputs = heavyInputs(jobs, graph);
+  const plan = (label, changes, { skip = null, run = [], portfolio = null, swDiff = '', event = 'pull_request' } = {}) => {
+    const got = heavyPlan({ event, changes, swDiff, inputs });
+    for (const id of run) if (got.skip.includes(id) || (id === 'portfolio' && !got.portfolio)) failures.push(`${label}: expected ${id} to run`);
+    if (skip) for (const id of skip) if (!got.skip.includes(id)) failures.push(`${label}: expected ${id} to be skipped (${got.why[id]})`);
+    if (portfolio != null && got.portfolio !== portfolio) failures.push(`${label}: expected portfolio=${portfolio} (${got.why.portfolio || 'nothing reaches it'})`);
+  };
+  const ALL = Object.keys(HEAVY).filter(id => id !== 'portfolio');
+  plan('push', [M('docs/HANDOFF.md')], { event: 'push', run: [...ALL, 'portfolio'] });
+  plan('CI definition', [M('.github/workflows/verify.yml')], { run: [...ALL, 'portfolio'] });
+  plan('data file', [M('public/data/news.json')], { run: [...ALL, 'portfolio'] });
+  plan('fixture', [M('scripts/fixtures/newsletter/x.json')], { run: [...ALL, 'portfolio'] });
+  plan('deleted module', [{ status: 'D', path: 'public/js/data/whatever.js' }], { run: [...ALL, 'portfolio'] });
+  plan('docs', [M('docs/HANDOFF.md')], { skip: ALL, portfolio: false });
+  plan('Framework UI', [M('public/js/ui/framework-drill.js')], { skip: ['alert-pool', 'newsletter', 'general-alerts', 'research-social', 'research-peers'], portfolio: false });
+  plan('shell', [M('public/js/ui/shell.js')], { run: ['all-alerts-ui', 'alert-pool-ui'], skip: ['alert-pool', 'newsletter', 'general-alerts'], portfolio: false });
+  plan('research estate', [M('public/js/research/estate.js')], { run: ['research-social', 'research-peers', 'portfolio'] });
+  plan('newsletter Worker', [M('worker/newsletter-brief.mjs')], { run: ['newsletter'], skip: ['alert-pool', 'research-social'], portfolio: false });
+  plan('alert pool builder', [M('public/js/data/alert-pool.js')], { run: ['alert-pool', 'alert-pool-ui'] });
+  plan('stylesheet', [M('public/css/theme.css')], { run: ['all-alerts-ui', 'alert-pool-ui'], skip: ['alert-pool', 'newsletter'], portfolio: false });
+  plan('sw.js key only', [M('public/sw.js')], { swDiff: keyDiff, skip: ALL, portfolio: false });
+  plan('portfolio check itself', [M('scripts/verify-research-portfolio.mjs')], { run: ['portfolio'], skip: ['alert-pool', 'newsletter'] });
   return failures;
 }
 
@@ -450,7 +602,7 @@ const args = process.argv.slice(2);
 const flag = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 
 function cmdClassify() {
-  let result, problems = [], jobs;
+  let result, problems = [], jobs, plan = { skip: [], portfolio: true, why: {} };
   try {
     jobs = parseWorkflow(readFileSync(join(ROOT, WORKFLOW), 'utf8'));
     const graph = importGraph();
@@ -466,10 +618,12 @@ function cmdClassify() {
       const changes = changedFiles(base, head);
       const swDiff = changes.some(c => c.path === 'public/sw.js') ? git('diff', '-U0', '--no-renames', base, head, '--', 'public/sw.js') : '';
       result = classify({ event, changes, swDiff, graph });
+      plan = heavyPlan({ event, changes, swDiff, inputs: heavyInputs(jobs, graph) });
     }
   } catch (error) {
     problems.push(`classifier failed: ${error.message}`);
     result = { mode: 'full', lanes: [], reasons: [`classifier failed: ${error.message}`], files: [] };
+    plan = { skip: [], portfolio: true, why: {} };
   }
   const steps = result.mode === 'narrow' ? selectedSteps(jobs, result.lanes) : null;
   const selected = !!steps && Object.values(steps).some(list => list.length);
@@ -480,17 +634,22 @@ function cmdClassify() {
   for (const r of result.reasons) console.log(`  full because ${r}`);
   for (const f of result.files.slice(0, 200)) console.log(`  ${f.status} ${f.path}${f.lanes.length ? `  → ${f.lanes.join(', ')}` : ''}${f.note ? `  (${f.note})` : ''}`);
   if (steps) for (const [jobId, list] of Object.entries(steps)) for (const s of list) console.log(`  runs ${jobId} › ${s.name}`);
+  if (result.mode === 'full') for (const id of plan.skip) console.log(`  skips ${id} (nothing this change touches reaches it)`);
+  for (const [id, why] of Object.entries(plan.why)) if (result.mode === 'full' || id === 'portfolio') console.log(`  runs ${id}: ${why}`);
   writeOutputs({
     mode: result.mode,
     lanes: result.lanes.join(' ') || 'none',
     selected: String(selected),
-    portfolio: String(wantsPortfolio(result.mode, result.lanes)),
+    portfolio: String(plan.portfolio),
+    skip: `[ ${plan.skip.join(' ')} ]`,
   });
   const table = result.files.length && result.files.length <= 200 ? ['', '| | File | Lane |', '|---|---|---|', ...result.files.map(f => `| ${f.status} | \`${f.path}\` | ${f.lanes.join(', ') || f.note || '—'} |`)].join('\n') : '';
   summary([
     `### Verify scope: ${result.mode === 'narrow' ? `narrow (${result.lanes.join(', ') || 'no lane steps'})` : 'full suite'}`,
     ...result.reasons.map(r => `- full because ${r}`),
     ...(steps ? Object.entries(steps).flatMap(([jobId, list]) => list.map(s => `- runs **${jobId}** › ${s.name}`)) : []),
+    ...(result.mode === 'full' ? plan.skip.map(id => `- skips **${id}**: nothing this change touches reaches it`) : []),
+    `- portfolio-research shards: ${plan.portfolio ? `run (${plan.why.portfolio || 'full suite'})` : 'skipped: nothing this change touches reaches the research estate'}`,
     table,
   ].join('\n'));
   if (problems.length) {
@@ -545,8 +704,10 @@ function cmdSelfTest() {
   console.log(`PASS Verify scope: ${Object.keys(LANES).length} lanes, ${Object.values(jobs).reduce((n, j) => n + j.steps.length, 0)} workflow steps read, rules consistent.`);
 }
 
-const command = args[0];
-if (command === 'classify') cmdClassify();
-else if (command === 'run') cmdRun();
-else if (command === 'self-test') cmdSelfTest();
-else { console.error('usage: verify-scope.mjs classify|run|self-test'); process.exit(2); }
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const command = args[0];
+  if (command === 'classify') cmdClassify();
+  else if (command === 'run') cmdRun();
+  else if (command === 'self-test') cmdSelfTest();
+  else { console.error('usage: verify-scope.mjs classify|run|self-test'); process.exit(2); }
+}
