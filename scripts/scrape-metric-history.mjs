@@ -208,14 +208,18 @@ async function main() {
       ok++;
       rateHits = 0;
     } catch (e) {
-      bad++;
-      failed[c.ticker] = { reason: e.reason || e.message, at: today(), kept: hasRecord(shard, c.ticker) };
+      // A 429 is about the pace, not the company: back off and ask for the SAME company again, so a
+      // busy minute never files a readable company under `failed`. Three in a row ends the run.
       if (e.rateLimited) {
         rateHits++;
         if (rateHits >= 3) { console.log('[metric-history] rate-limited three times running — stopping; the next run continues.'); break; }
-        console.log('  rate-limited — backing off 45s');
-        await sleep(45000);
+        console.log(`  rate-limited at ${c.ticker} — backing off ${45 * rateHits}s, then retrying it`);
+        await sleep(45000 * rateHits);
+        n--;
+        continue;
       }
+      bad++;
+      failed[c.ticker] = { reason: e.reason || e.message, at: today(), kept: hasRecord(shard, c.ticker) };
     }
     if ((n + 1) % 25 === 0) { writeIndex(); console.log(`  …${n + 1}/${todo.length} (${ok} ok, ${unchanged} unchanged, ${bad} failed)`); }
     if (n < todo.length - 1) await sleep(DELAY_MS);
