@@ -122,6 +122,16 @@ export class CaptureRegistry extends DurableObject {
   get frameworkIdeas() { return (this._frameworkIdeas ||= new FrameworkIdeaStore(this.ctx.storage)); }
   frameworkIdeaGet(ticker) { return this.frameworkIdeas.get(ticker); }
   frameworkIdeaSet(ticker, payload) { return this.frameworkIdeas.set(ticker, payload); }
+  frameworkIdeaState(ticker) { return this.frameworkIdeas.state(ticker); }
+  frameworkIdeaList() { return this.frameworkIdeas.list(); }
+  frameworkIdeaWrite(mode, ticker, payload) {
+    const s = this.frameworkIdeas;
+    if (mode === 'set') return s.set(ticker, payload);
+    if (mode === 'seed') return s.seed(ticker, payload);
+    if (mode === 'claim') return s.claim(ticker);
+    if (mode === 'release') return s.release(ticker);
+    return { ok: false, reason: 'mode' };
+  }
   get workspaceStore() { return (this._workspaceStore ||= new WorkspaceStore(this.ctx.storage)); }
   workspaceSnapshot() { return this.workspaceStore.snapshot(); }
   workspaceApply(intent) { return this.workspaceStore.apply(intent); }

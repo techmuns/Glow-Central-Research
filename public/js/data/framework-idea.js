@@ -1,0 +1,234 @@
+// data/framework-idea.js — the Framework "5-Minute Idea" detailed report, ONE COPY PER COMPANY FOR THE
+// WHOLE DESK. GLOW-OWNED. The popup's drawing lives in ui/framework-idea-report.js; this module is the
+// reading, saving and generating, so it can be tested without a page.
+//
+// A report costs a model call, so the rule is: generated once, read free by everybody after that, on
+// every device. Three copies stand behind that, read in this order:
+//
+//   1. the LIVE SHARED STORE  (/api/framework-idea, the Worker's durable framework-idea:v1 object) —
+//      where a report is saved the moment it is written;
+//   2. the COMMITTED ARCHIVE  (data/framework-ideas/, written to git by framework-ideas-archive.yml
+//      after every save) — read when the store cannot answer, or answers that it has nothing;
+//   3. this DEVICE'S MIRROR   (localStorage) — painted instantly while the shared read is in flight,
+//      and the only copy of a report written while the store was unreachable or not yet deployed.
+//
+// WHY IT IS BUILT THIS WAY — the first version (PR #1600) read the store and still sent every reader
+// to "Generate": (a) any failed read was returned as "no report", so an outage, a 404 from a deploy
+// that had not landed and a malformed answer all looked like an empty store; (b) the button was on
+// screen before the read came back; (c) the save was one fire-and-forget POST whose every failure was
+// swallowed; (d) a reader who closed the popup mid-run lost the report entirely — the stream was
+// cancelled and nothing was saved; and (e) every report written before the store existed lived only in
+// its writer's browser. So here: a read has FOUR answers and they are never merged (found / none /
+// unreadable / no-store); a save retries and says whether it landed; a generation runs to completion
+// and saves itself whatever the popup does; and a device holding a copy the desk lacks offers it.
+
+export const IDEA_ROUTE = 'api/framework-idea';
+export const ARCHIVE_DIR = 'data/framework-ideas';
+// The Worker's own ticker rule (worker/framework-idea-store.mjs). A symbol outside it cannot be stored
+// or archived, so the shared copy is not even asked for.
+export const TICKER = /^[A-Z0-9][A-Z0-9&._-]{0,39}$/;
+export const normTicker = (t) => String(t || '').trim().toUpperCase();
+export const shareable = (t) => TICKER.test(normTicker(t));
+
+const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
+const NO_STORE_STATUS = new Set([404, 405, 501]);
+const SAVE_BACKOFF_MS = [1200, 3500];
+
+// ---- this device's mirror ---------------------------------------------------------------------
+// `{ text, at, model?, unsaved? }`. `unsaved: true` marks a report THIS device generated that the
+// shared store has not confirmed — the one entry that must be offered again. Same key as before the
+// shared store existed, so a report written then is found now and offered to the desk.
+const LOCAL_KEY = (t) => `glow:fwd-idea:v1:${normTicker(t)}`;
+
+export function readLocal(t) {
+  try {
+    const v = JSON.parse(localStorage.getItem(LOCAL_KEY(t)) || 'null');
+    if (!v || typeof v.text !== 'string' || !v.text.trim()) return null;
+    return { text: v.text, at: Number.isFinite(v.at) ? v.at : null, model: v.model || null, unsaved: v.unsaved === true };
+  } catch { return null; }
+}
+
+export function writeLocal(t, { text, at, model = null, unsaved = false }) {
+  try { localStorage.setItem(LOCAL_KEY(t), JSON.stringify({ text, at: at || Date.now(), model, ...(unsaved ? { unsaved: true } : {}) })); }
+  catch { /* a private window or a full store: the shared copy is the record, this is a convenience */ }
+}
+
+const ideaOf = (raw, from) => (raw && typeof raw.text === 'string' && raw.text.trim()
+  ? { text: raw.text, model: raw.model || null, generatedAt: raw.generatedAt || null, at: Date.parse(raw.generatedAt || '') || null, from }
+  : null);
+
+// ---- reading ----------------------------------------------------------------------------------
+
+/** The committed archive's copy, or null. Its absence is not a failure — the archive is a backstop. */
+export async function readArchive(t, { fetchImpl = fetch } = {}) {
+  const ticker = normTicker(t);
+  if (!shareable(ticker)) return null;
+  try {
+    const ir = await fetchImpl(`${ARCHIVE_DIR}/index.json`, { headers: { accept: 'application/json' }, cache: 'no-cache' });
+    if (!ir.ok) return null;
+    const index = await ir.json();
+    if (!index?.ideas?.[ticker]) return null;
+    const fr = await fetchImpl(`${ARCHIVE_DIR}/${encodeURIComponent(ticker)}.json`, { headers: { accept: 'application/json' }, cache: 'no-cache' });
+    if (!fr.ok) return null;
+    const file = await fr.json();
+    return file?.ticker === ticker ? ideaOf(file, 'archive') : null;
+  } catch { return null; }
+}
+
+/**
+ * What the desk holds for this company. Exactly one of:
+ *   { status: 'found', idea, live }          a saved copy (idea.from: 'store' | 'archive')
+ *   { status: 'none', generating }           the store answered and holds none (generating: { since }
+ *                                            while another reader's run is in flight)
+ *   { status: 'unreadable', reason }         the store did not answer — NOT "there is none"
+ *   { status: 'no-store', reason }           this deployment has no shared store at all
+ * The archive is consulted for every answer but 'found', so a store that lost a row, a store that is
+ * down and a deployment without one all still serve a committed report.
+ */
+export async function readIdea(t, { fetchImpl = fetch } = {}) {
+  const ticker = normTicker(t);
+  if (!shareable(ticker)) return { status: 'no-store', reason: 'symbol' };
+  let live;
+  try {
+    const r = await fetchImpl(`${IDEA_ROUTE}?ticker=${encodeURIComponent(ticker)}`, { headers: { accept: 'application/json' }, cache: 'no-cache' });
+    if (NO_STORE_STATUS.has(r.status)) live = { status: 'no-store', reason: `HTTP ${r.status}` };
+    else if (!r.ok) live = { status: 'unreadable', reason: r.status === 429 ? 'busy' : `HTTP ${r.status}` };
+    else {
+      const b = await r.json().catch(() => null);
+      if (!b || b.ok !== true || !Object.prototype.hasOwnProperty.call(b, 'idea')) live = { status: 'unreadable', reason: 'unexpected answer' };
+      else if (ideaOf(b.idea, 'store')) live = { status: 'found', idea: ideaOf(b.idea, 'store'), live: 'found' };
+      else live = { status: 'none', generating: b.generating && b.generating.since ? { since: b.generating.since } : null };
+    }
+  } catch { live = { status: 'unreadable', reason: 'network' }; }
+  if (live.status === 'found') return live;
+
+  const archived = await readArchive(ticker, { fetchImpl });
+  if (archived) {
+    // The store answered and lost it (or never had it): put the committed copy back for everyone.
+    if (live.status === 'none') saveIdea(ticker, archived, { mode: 'seed', attempts: 1, fetchImpl }).catch(() => {});
+    return { status: 'found', idea: archived, live: live.status, reason: live.reason || null };
+  }
+  return live;
+}
+
+// ---- writing ----------------------------------------------------------------------------------
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * POST to the shared store. mode 'set' (a fresh generation, overwrites) or 'seed' (insert-if-absent,
+ * keeps `generatedAt`). Retries a transient refusal; returns { ok, generatedAt, applied } or
+ * { ok: false, reason, permanent }. Never throws.
+ */
+export async function saveIdea(t, { text, model = null, generatedAt = null }, { mode = 'set', attempts = 3, fetchImpl = fetch, wait = sleep } = {}) {
+  const ticker = normTicker(t);
+  if (!shareable(ticker)) return { ok: false, reason: 'symbol', permanent: true };
+  let reason = 'network';
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const r = await fetchImpl(IDEA_ROUTE, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ mode, ticker, text, model, ...(mode === 'seed' && generatedAt ? { generatedAt } : {}) }),
+      });
+      const b = await r.json().catch(() => null);
+      if (r.ok && b?.ok === true) return { ok: true, generatedAt: b.generatedAt || null, applied: b.applied !== false };
+      reason = b?.reason || `HTTP ${r.status}`;
+      if (NO_STORE_STATUS.has(r.status)) return { ok: false, reason: 'no-store', permanent: true };
+      if (!RETRY_STATUS.has(r.status)) return { ok: false, reason, permanent: true };
+    } catch { reason = 'network'; }
+    if (i < attempts - 1) await wait(SAVE_BACKOFF_MS[i] ?? 5000);
+  }
+  return { ok: false, reason, permanent: false };
+}
+
+function mark(t, mode, fetchImpl = fetch) {
+  const ticker = normTicker(t);
+  if (!shareable(ticker)) return Promise.resolve();
+  return fetchImpl(IDEA_ROUTE, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ mode, ticker }) })
+    .then(() => {}, () => {});
+}
+export const claimIdea = (t, opts = {}) => mark(t, 'claim', opts.fetchImpl);
+export const releaseIdea = (t, opts = {}) => mark(t, 'release', opts.fetchImpl);
+
+/**
+ * Bring this device's copy and the desk's answer into line. Returns what to SHOW:
+ *   { show: idea|local|null, sync: null | { mode, promise } }
+ * — a report this device generated that the store has not confirmed is saved again (set) unless the
+ *   desk holds a newer one; a copy the desk lacks altogether is offered (seed, original date kept);
+ *   otherwise the desk's copy wins and is mirrored here.
+ */
+export function reconcile(t, local, read, { fetchImpl = fetch } = {}) {
+  const ticker = normTicker(t);
+  const shared = read?.status === 'found' ? read.idea : null;
+  if (shared && (!local || !local.unsaved || (shared.at || 0) >= (local.at || 0))) {
+    writeLocal(ticker, { text: shared.text, at: shared.at, model: shared.model });
+    return { show: shared, sync: null };
+  }
+  if (!local) return { show: null, sync: null };
+  const canWrite = read?.status === 'found' || read?.status === 'none';
+  if (!canWrite) return { show: { ...local, from: 'device' }, sync: null };
+  const mode = local.unsaved ? 'set' : 'seed';
+  const promise = saveIdea(ticker, { text: local.text, model: local.model, generatedAt: local.at ? new Date(local.at).toISOString() : null }, { mode, fetchImpl })
+    .then((res) => {
+      if (res.ok) writeLocal(ticker, { text: local.text, at: Date.parse(res.generatedAt || '') || local.at, model: local.model });
+      return res;
+    });
+  return { show: { ...local, from: 'device' }, sync: { mode, promise } };
+}
+
+// ---- generating -------------------------------------------------------------------------------
+// One run per company per page, held at module level so it OUTLIVES THE POPUP: closing it no longer
+// cancels the stream (the call is already paid for) and the finished report is saved for the desk
+// either way. Reopening the same company attaches to the run in flight instead of starting another.
+
+const inflight = new Map();
+export const inflightFor = (t) => inflight.get(normTicker(t)) || null;
+
+/**
+ * Start (or join) a generation. Returns the job: { status, text, result, saved, subscribe(fn) }.
+ * status: 'writing' → 'saving' → 'saved' | 'unsaved', or 'failed' / 'unconfigured'.
+ * `writer` is ai-insights-live.js's writeIdea (injected for tests).
+ */
+export function generateIdea({ ticker, name }, { writer = null, fetchImpl = fetch, wait = sleep } = {}) {
+  const t = normTicker(ticker);
+  const held = inflight.get(t);
+  if (held) return held;
+  const listeners = new Set();
+  const job = {
+    ticker: t, status: 'writing', text: '', result: null, saved: null, startedAt: Date.now(),
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  };
+  const notify = () => listeners.forEach((fn) => { try { fn(job); } catch { /* a closed popup's painter */ } });
+  inflight.set(t, job);
+  job.done = (async () => {
+    // Land the claim BEFORE the run, so it can never arrive after the save it announces (which would
+    // tell readers "being written" about a report that is already there). Bounded: a slow store must
+    // not hold up the writing.
+    await Promise.race([claimIdea(t, { fetchImpl }), new Promise((r) => setTimeout(r, 3000))]);
+    let res;
+    try {
+      const write = writer || (await import('./ai-insights-live.js')).writeIdea;
+      res = await write({ ticker: t, name, isCurrent: () => true, onText: (text) => { job.text = text; notify(); } });
+    } catch { res = { status: 'error', message: '' }; }
+    job.result = res;
+    if (res?.status !== 'ok' || !res.text) {
+      releaseIdea(t, { fetchImpl });
+      job.status = res?.status === 'unconfigured' ? 'unconfigured' : 'failed';
+      notify();
+      return job;
+    }
+    const at = Date.now();
+    job.text = res.text;
+    writeLocal(t, { text: res.text, at, model: res.model || null, unsaved: true });
+    job.status = 'saving'; notify();
+    const saved = await saveIdea(t, { text: res.text, model: res.model || null }, { mode: 'set', fetchImpl, wait });
+    job.saved = saved;
+    if (saved.ok) writeLocal(t, { text: res.text, at: Date.parse(saved.generatedAt || '') || at, model: res.model || null });
+    job.status = saved.ok ? 'saved' : 'unsaved';
+    job.generatedAt = saved.ok ? (Date.parse(saved.generatedAt || '') || at) : at;
+    notify();
+    return job;
+  })().finally(() => { inflight.delete(t); });
+  return job;
+}

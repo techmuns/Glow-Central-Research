@@ -7,19 +7,38 @@
 // reader then GETs it for free instead of paying for the AI run again. One row per company (ticker).
 //
 // THE SERVER STAMPS THE TIME, for the reason the watchlist store gives: ordering two devices by a
-// clock either device filled in means trusting whichever clock is furthest wrong.
+// clock either device filled in means trusting whichever clock is furthest wrong. The one exception
+// is a SEED (below), which carries the date its report was actually generated on another device.
 //
-// A REGENERATE OVERWRITES. The newest generation replaces the shared copy (a report goes stale after
-// a new con-call), so there is no merge and no versioning — the last writer wins, on purpose. The
-// report is the model's own markdown; nothing here reads or trusts it, it is stored and served
+// THREE WRITES, AND THEY ARE THREE DIFFERENT CLAIMS:
+//   set      a fresh generation. Overwrites the shared copy — a report goes stale after a new
+//            con-call, so the newest generation wins, on purpose.
+//   seed     "this device holds a copy the desk may not have". Inserts ONLY where the store has no
+//            row, keeping the original generation date. It exists because every report written
+//            before the store was deployed lived only in its writer's browser; a seed never
+//            replaces a copy somebody else generated, so a stale device cannot undo a regeneration.
+//   claim    "a generation for this company has started". Lets a second reader who opens the same
+//            company while the first one is still being written wait for it instead of paying for
+//            a duplicate run. A claim expires on its own (CLAIM_MS) and a set clears it.
+//
+// The report is the model's own markdown; nothing here reads or trusts it, it is stored and served
 // verbatim and rendered through the research renderer's escaping DOM model on the browser side.
 
 export const FRAMEWORK_IDEA_OBJECT = 'framework-idea:v1';
 // One detailed report's markdown. Generous — a full VERDICT + two bullet lists + a table + what-to-watch
-// is a few KB — but bounded so the shared object cannot be used as a blob store.
-export const FRAMEWORK_IDEA_MAX_BYTES = 40_000;
+// is ~6-12 KB — but bounded so the shared object cannot be used as a blob store.
+export const FRAMEWORK_IDEA_MAX_BYTES = 60_000;
+// How long "somebody is writing this now" holds. A generation takes about half a minute; a claim
+// older than this is a run that died without saying so, and must not hold the next reader back.
+export const FRAMEWORK_IDEA_CLAIM_MS = 4 * 60_000;
+// An NSE symbol (M&M, BAJAJ-AUTO, NAM-INDIA…). The same rule names the archived file on GitHub, so a
+// ticker that could escape a path is refused here rather than sanitised somewhere downstream.
+export const FRAMEWORK_IDEA_TICKER = /^[A-Z0-9][A-Z0-9&._-]{0,39}$/;
+// The oldest generation date a seed may carry — the feature did not exist before this year.
+const EARLIEST_SEED = Date.parse('2026-01-01T00:00:00Z');
 
-const normTicker = (t) => String(t || '').trim().toUpperCase().slice(0, 40);
+export const normTicker = (t) => String(t || '').trim().toUpperCase();
+const validTicker = (t) => FRAMEWORK_IDEA_TICKER.test(t);
 const utf8Len = (s) => new TextEncoder().encode(s).length;
 
 export class FrameworkIdeaStore {
@@ -32,6 +51,8 @@ export class FrameworkIdeaStore {
     if (this.initialised) return;
     this.storage.sql.exec(`CREATE TABLE IF NOT EXISTS framework_ideas (
       ticker TEXT PRIMARY KEY, text TEXT NOT NULL, model TEXT, created_at TEXT NOT NULL)`);
+    this.storage.sql.exec(`CREATE TABLE IF NOT EXISTS framework_idea_claims (
+      ticker TEXT PRIMARY KEY, claimed_at TEXT NOT NULL)`);
     this.initialised = true;
   }
 
@@ -44,26 +65,92 @@ export class FrameworkIdeaStore {
    * never an empty report, so a browser can never read "could not reach the store" as "no report". */
   get(ticker) {
     const t = normTicker(ticker);
-    if (!t) return null;
+    if (!validTicker(t)) return null;
     const row = this.rows('SELECT text, model, created_at FROM framework_ideas WHERE ticker = ?', t)[0];
     return row ? { ticker: t, text: row.text, model: row.model || null, generatedAt: row.created_at } : null;
   }
 
-  /** Save (or overwrite) a company's report. Returns a named outcome; an oversized or empty body is
-   * refused rather than truncated, so a half report never reaches the shared copy. */
-  set(ticker, { text, model } = {}) {
+  /** What a reader opening this company needs: the saved report, and whether one is being written
+   * right now. `generating` is only reported while it is newer than the saved copy and younger than
+   * CLAIM_MS — an expired or superseded claim is nobody's business. */
+  state(ticker) {
+    const t = normTicker(ticker);
+    if (!validTicker(t)) return { idea: null, generating: null };
+    const idea = this.get(t);
+    const claim = this.rows('SELECT claimed_at FROM framework_idea_claims WHERE ticker = ?', t)[0];
+    const since = claim ? Date.parse(claim.claimed_at) : NaN;
+    const live = Number.isFinite(since) && this.now() - since < FRAMEWORK_IDEA_CLAIM_MS &&
+      (!idea || since > Date.parse(idea.generatedAt));
+    return { idea, generating: live ? { since: claim.claimed_at } : null };
+  }
+
+  validate(ticker, text) {
     const t = normTicker(ticker);
     const body = String(text || '').trim();
-    if (!t) return { ok: false, reason: 'invalid-ticker' };
-    if (!body) return { ok: false, reason: 'empty' };
-    if (utf8Len(body) > FRAMEWORK_IDEA_MAX_BYTES) return { ok: false, reason: 'too-large' };
+    if (!validTicker(t)) return { error: 'invalid-ticker' };
+    if (!body) return { error: 'empty' };
+    if (utf8Len(body) > FRAMEWORK_IDEA_MAX_BYTES) return { error: 'too-large' };
+    return { t, body };
+  }
+
+  /** Save (or overwrite) a company's report from a fresh generation. Returns a named outcome; an
+   * oversized or empty body is refused rather than truncated, so a half report never reaches the
+   * shared copy. Clears any claim: the run it announced has landed. */
+  set(ticker, { text, model } = {}) {
+    const v = this.validate(ticker, text);
+    if (v.error) return { ok: false, reason: v.error };
     const at = new Date(this.now()).toISOString();
     this.rows(
       `INSERT INTO framework_ideas (ticker, text, model, created_at) VALUES (?,?,?,?)
        ON CONFLICT(ticker) DO UPDATE SET text=excluded.text, model=excluded.model, created_at=excluded.created_at`,
-      t, body, model ? String(model).slice(0, 80) : null, at,
+      v.t, v.body, model ? String(model).slice(0, 80) : null, at,
     );
-    return { ok: true, ticker: t, generatedAt: at };
+    this.rows('DELETE FROM framework_idea_claims WHERE ticker = ?', v.t);
+    return { ok: true, ticker: v.t, generatedAt: at, applied: true };
+  }
+
+  /** Offer a copy this device holds. Inserted only where the store has none; never overwrites. The
+   * original generation date is kept when it is a plausible past time, else the server's now. */
+  seed(ticker, { text, model, generatedAt } = {}) {
+    const v = this.validate(ticker, text);
+    if (v.error) return { ok: false, reason: v.error };
+    const existing = this.get(v.t);
+    if (existing) return { ok: true, ticker: v.t, generatedAt: existing.generatedAt, applied: false };
+    const now = this.now();
+    const claimed = Date.parse(generatedAt || '');
+    const at = new Date(Number.isFinite(claimed) && claimed >= EARLIEST_SEED && claimed <= now ? claimed : now).toISOString();
+    // The object runs one request at a time and these statements are synchronous, so nothing can
+    // land between the read above and this insert; DO NOTHING is the belt to that brace.
+    this.rows(
+      'INSERT INTO framework_ideas (ticker, text, model, created_at) VALUES (?,?,?,?) ON CONFLICT(ticker) DO NOTHING',
+      v.t, v.body, model ? String(model).slice(0, 80) : null, at,
+    );
+    return { ok: true, ticker: v.t, generatedAt: at, applied: true };
+  }
+
+  /** "A generation for this company has started." */
+  claim(ticker) {
+    const t = normTicker(ticker);
+    if (!validTicker(t)) return { ok: false, reason: 'invalid-ticker' };
+    const at = new Date(this.now()).toISOString();
+    this.rows(
+      `INSERT INTO framework_idea_claims (ticker, claimed_at) VALUES (?,?)
+       ON CONFLICT(ticker) DO UPDATE SET claimed_at=excluded.claimed_at`, t, at);
+    return { ok: true, ticker: t, since: at };
+  }
+
+  /** The generation that claimed this company failed or was not configured — let the next reader in. */
+  release(ticker) {
+    const t = normTicker(ticker);
+    if (!validTicker(t)) return { ok: false, reason: 'invalid-ticker' };
+    this.rows('DELETE FROM framework_idea_claims WHERE ticker = ?', t);
+    return { ok: true, ticker: t };
+  }
+
+  /** Every saved report's ticker and date, without the text — what the GitHub archive job compares. */
+  list() {
+    return this.rows('SELECT ticker, model, created_at FROM framework_ideas ORDER BY ticker')
+      .map((r) => ({ ticker: r.ticker, model: r.model || null, generatedAt: r.created_at }));
   }
 
   /** Count of stored reports — for a status/health read. */

@@ -26,7 +26,7 @@ jobs:
           # v1.7.12 predates GitHub's queue:max syntax (May 2026). The MF
           # capture test validates that exact queue/cancellation configuration.
           # Suppress only this known parser error; retain all other diagnostics.
-          "$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes= -ignore '^unexpected key "queue" for "concurrency" section' .github/workflows/deploy.yml .github/workflows/newsletter-refresh.yml .github/workflows/breakouts-refresh.yml .github/workflows/screener-summaries-refresh.yml .github/workflows/mutual-funds-scanner.yml .github/workflows/mutual-funds-refresh.yml .github/workflows/mutual-funds-recovery.yml .github/workflows/investor-disclosures-refresh.yml .github/workflows/verify.yml .github/workflows/announcements-refresh.yml .github/workflows/corporate-actions-refresh.yml .github/workflows/bse-access-check.yml .github/workflows/announcement-index-refresh.yml
+          "$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes= -ignore '^unexpected key "queue" for "concurrency" section' .github/workflows/deploy.yml .github/workflows/newsletter-refresh.yml .github/workflows/breakouts-refresh.yml .github/workflows/screener-summaries-refresh.yml .github/workflows/mutual-funds-scanner.yml .github/workflows/mutual-funds-refresh.yml .github/workflows/mutual-funds-recovery.yml .github/workflows/investor-disclosures-refresh.yml .github/workflows/verify.yml .github/workflows/announcements-refresh.yml .github/workflows/corporate-actions-refresh.yml .github/workflows/bse-access-check.yml .github/workflows/announcement-index-refresh.yml .github/workflows/framework-ideas-archive.yml
   contracts:
     runs-on: ubuntu-latest
     # Keep the full retained Glow history and the upstream checks. Their growing
@@ -137,6 +137,8 @@ jobs:
         run: node scripts/verify-shared-watchlist.mjs
       - name: Verify the shared peer/competitor map — contract, durable store and caps
         run: node scripts/verify-peer-list.mjs
+      - name: Verify the shared 5-Minute Idea store, its GitHub archive and the reader (offline)
+        run: node scripts/verify-framework-idea.mjs
       - name: Verify the shared AI Insights runs contract, durable store and route
         run: node scripts/verify-ai-runs.mjs
       - name: Verify the team brief — contract, store, fixture-built editions and the sending alarm
@@ -482,6 +484,11 @@ jobs:
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
         run: node scripts/verify-peer-list-ui.mjs
+      - name: Verify a 5-Minute Idea generated once is read free on every other device
+        if: ${{ matrix.part == 1 }}
+        env:
+          PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
+        run: node scripts/verify-framework-idea-ui.mjs
   browser:
     needs: browser-tests
     if: ${{ !cancelled() }}

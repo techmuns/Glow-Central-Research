@@ -1386,6 +1386,23 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-report-wait::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(var(--edge-slate-200, 226 232 240)); border-top-color: var(--brand-600, #4f46e5); animation: fwd-spin .7s linear infinite; flex: none; }
 @keyframes fwd-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .fwd-report-wait::before { animation: none; } }
+/* The report block's states (ui/framework-idea-report.js): a status line that says what the desk
+   holds — saved / being written / none / could not check — and an actions slot whose buttons follow
+   it. Semantic dots only: emerald = saved, amber = could not check or not saved yet. Only transform
+   and opacity animate; the spinner is the one constant motion and stops under reduced motion. */
+.fwd-report-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+.fwd-report-actions:empty { display: none; }
+.fwd-report-actions button { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.fwd-report-actions button:active:not(:disabled) { transform: scale(0.97); }
+.fwd-report-status { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: rgb(var(--text-slate-500, 100 116 139)); }
+.fwd-report-status::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: var(--neutral, #64748b); }
+.fwd-report-status[data-tone="ok"]::before { background: var(--positive, #059669); }
+.fwd-report-status[data-tone="warn"] { color: rgb(var(--text-amber-700, 180 83 9)); }
+.fwd-report-status[data-tone="warn"]::before { background: var(--caution, #d97706); }
+.fwd-report-status[data-tone="busy"]::before { width: 11px; height: 11px; margin-top: 3px; background: none; border: 2px solid rgb(var(--edge-slate-200, 226 232 240)); border-top-color: var(--brand-600, #4f46e5); animation: fwd-spin .7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .fwd-report-status[data-tone="busy"]::before { animation: none; } }
+.fwd-regen-quiet { border-color: transparent; background: transparent; }
+.fwd-regen[data-armed] { color: rgb(var(--text-amber-700, 180 83 9)); border-color: var(--caution, #d97706); background: rgb(var(--surface-amber-50, 255 251 235)); }
 /* the rendered report — the shared research renderer's output */
 .fwd-report-out .research-answer-heading { font-size: 14px; font-weight: 800; color: rgb(var(--text-slate-900, 15 23 42)); margin: 15px 0 6px; }
 .fwd-report-out .research-answer-paragraph { font-size: 13.5px; line-height: 1.55; color: rgb(var(--text-slate-700, 51 65 85)); margin: 7px 0; }

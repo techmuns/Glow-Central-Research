@@ -6081,6 +6081,34 @@ opens. Shape rules live in `public/js/data/private-company-profiles-shared.js`.
 - The company list comes from the published Inc42 funding release (the deployment's own input),
   falling back to the committed capture. Inc42 is never fetched here.
 
+## The shared 5-Minute Idea reports (GLOW-OWNED)
+
+One AI-written "5-minute idea" per company, generated once by any reader and read free by everyone.
+
+**Live store.** `framework-idea:v1` on the provisioned `CaptureRegistry` class (`worker/framework-idea-store.mjs`):
+`framework_ideas(ticker PK, text, model, created_at)` and `framework_idea_claims(ticker PK, claimed_at)`.
+Ticker rule `^[A-Z0-9][A-Z0-9&._-]{0,39}$`; text ≤ 60,000 UTF-8 bytes, refused (never truncated) beyond.
+
+| Request | Answer |
+| --- | --- |
+| `GET /api/framework-idea?ticker=X` | `{ ok: true, idea: { ticker, text, model, generatedAt } \| null, generating: { since } \| null }` — private, ETagged |
+| `GET /api/framework-idea?list=1` | `{ ok: true, ideas: [{ ticker, model, generatedAt }] }` — no text |
+| `POST { mode: 'set', ticker, text, model? }` | overwrite with a fresh generation (server time); clears the claim |
+| `POST { mode: 'seed', ticker, text, model?, generatedAt? }` | insert only if absent, keeping a plausible past `generatedAt`; `applied: false` otherwise |
+| `POST { mode: 'claim' \| 'release', ticker }` | mark a generation started (expires after 4 min) / abandoned |
+
+A failed read is `{ ok: false, reason }` with HTTP 503 and no `idea` field — a browser must never read it as
+"no report". POSTs are same-origin and limited by `FRAMEWORK_IDEA_LIMITER` (20/min per address).
+
+**Committed archive.** `public/data/framework-ideas/index.json` — `{ schema: 1, updatedAt, ideas: { TICKER:
+{ generatedAt, model } } }` — and one `public/data/framework-ideas/<TICKER>.json` per company —
+`{ ticker, text, model, generatedAt }`. Written only by `scripts/archive-framework-ideas.mjs` via
+`.github/workflows/framework-ideas-archive.yml` (dispatched by the Worker after each save; hourly fallback).
+Never deletes an entry; rewrites a file only when the store's `generatedAt` is newer.
+
+**Device mirror.** `localStorage['glow:fwd-idea:v1:<TICKER>']` = `{ text, at, model?, unsaved? }`;
+`unsaved: true` marks a generation this device made that the store has not confirmed.
+
 ## The Framework scoring worksheet (GLOW-OWNED)
 
 `public/data/framework.json` — the desk's scoring rubric and the companies to score, built from the

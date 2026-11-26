@@ -92,12 +92,15 @@ try {
   assert.equal(await page.locator('.fwd-switch [data-fwd-view]').count(), 2, 'the drill has a two-way view toggle');
   await page.click('[data-fwd-view="idea"]');
   await page.waitForTimeout(300);
+  // The block opens on "Looking for a saved copy…" and offers a button only once the shared read has
+  // answered (here the /api stub's `{}` is not a readable answer, so it is "Generate anyway").
+  await page.locator('[data-fwd-report] [data-fwd-run]').waitFor({ state: 'visible', timeout: 8000 });
   assert.ok(await page.locator('[data-fwd-report] [data-fwd-run]').isVisible(), 'the 5-Minute Idea view offers a Generate report button');
   assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'the instant quick read is shown before any report');
   await page.click('[data-fwd-run]');
   await page.waitForTimeout(1200);
   assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'an unconfigured AI writer keeps the quick read visible');
-  assert.match(await page.locator('[data-fwd-report-out]').textContent(), /switched on|Could/i, 'the report block degrades to an honest message');
+  assert.match(await page.locator('[data-fwd-report]').textContent(), /switched on|Could/i, 'the report block degrades to an honest message');
   await page.keyboard.press('Escape');
   pass('drill toggle: Framework | 5-Minute Idea with the report block and a graceful fallback');
 

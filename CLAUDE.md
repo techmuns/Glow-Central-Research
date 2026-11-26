@@ -159,6 +159,17 @@ straight after AI Alerts, followed by Corp Announcements, News and then All Aler
 first and default. Both sheets are scope-independent (each IS the list it is named for). See
 *Portfolio and Watchlist — the desk's two sheets* below before changing a column.
 
+**The Framework popup's 5-Minute Idea is generated ONCE for the whole desk (26 November 2026,
+GLOW-OWNED; the user: "once a 5 minute stock idea is generated it should be there for every user").**
+`data/framework-idea.js` reads the shared store (`/api/framework-idea`), then the committed archive
+(`public/data/framework-ideas/`, written by `framework-ideas-archive.yml` after every save), then this
+device's mirror. A read has four answers — found / none / unreadable / no-store — and only a successful
+read may say "none"; the block opens on "Looking for a saved copy…", never on Generate; a generation
+outlives its popup and saves itself; Regenerate is two-step. **A change to any module under
+`public/js/` must advance a segment in `public/sw.js`** — #1600 did not, and every returning reader
+kept the old popup. `verify-framework-idea.mjs` and `verify-framework-idea-ui.mjs` are the tests;
+`docs/DATA-CONTRACTS.md` → *The shared 5-Minute Idea reports* has the shapes.
+
 ---
 
 ## Hard rules

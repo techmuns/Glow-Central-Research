@@ -6,6 +6,53 @@ This file is the map between them, plus the things that are only obvious once yo
 
 ---
 
+## Recent changes (26 November 2026, later) — the shared 5-Minute Idea, made to actually share
+
+PR #1600 (below) added the shared store, and readers were still sent to "Generate report". Measured
+the same morning, there were six separate reasons, and every one of them alone was enough:
+
+1. **Returning readers never got the new code.** #1600 changed `framework-drill.js` without advancing
+   the service worker's release key, and `/js/` is served cache-first under that key — so anyone who
+   had opened the dashboard before kept the pre-#1600 popup, which never reads the store at all.
+   **Any change to a module under `public/js/` must advance a segment in `public/sw.js`.**
+2. **The deploy had not landed** when the user tested (`GET /api/framework-idea` answered 404 *Not
+   implemented*; the Deploy run for the merge sat behind a queue of cancelled ones). The old reader
+   turned that 404 — and any 503, timeout or malformed answer — into "no report".
+3. **The button was on screen before the read came back**, so a reader could press it first.
+4. **The save was one fire-and-forget POST** whose every failure was swallowed; nothing retried it.
+5. **Closing the popup mid-run cancelled the stream and saved nothing** — the call was paid and lost.
+6. **Every report written before the store existed lived only in its writer's `localStorage`.**
+
+What is there now:
+
+- `public/js/data/framework-idea.js` (new) — reading, saving, generating. A read has FOUR answers that
+  are never merged: `found` / `none` / `unreadable` / `no-store`. A save retries transient refusals and
+  reports whether it landed; a generation runs to completion at module level (it outlives the popup,
+  and reopening attaches to it) and saves itself; a device holding a copy the desk lacks offers it
+  (`seed`), and an unsaved generation of its own is saved again on the next open.
+- `public/js/ui/framework-idea-report.js` (new) — the block. It opens on *Looking for a saved copy…*;
+  a saved copy paints with its generation date and no Generate button; *Regenerate* is two-step (the
+  first press only asks); a failed read says *Couldn't check… one may already exist* with *Check
+  again* first and *Generate anyway* second; *someone on the desk is writing this now* polls until it
+  lands. `framework-drill.js` only imports it.
+- Store (`worker/framework-idea-store.mjs`): `seed` (insert-if-absent, keeps the original date),
+  `claim` / `release` (a 4-minute "being written" marker, cleared by the save), `list`, and a ticker
+  rule that refuses anything that could escape a file path. Route (`worker/framework-idea.mjs`):
+  `mode` on the POST, `?list=1` on the GET.
+- **The GitHub backstop the user asked for.** After every save the Worker dispatches
+  `framework-ideas-archive.yml` (token server-side, one direct dispatch; the workflow's concurrency
+  keeps one run + one pending), which reads `?list=1` from a runner and commits each new or newer
+  report to `public/data/framework-ideas/<TICKER>.json` + `index.json` — never deleting, writing nothing
+  on a failed read. The browser reads that committed copy whenever the store cannot answer or answers
+  that it has none, and seeds it back into a store that lost it. Hourly schedule as the fallback.
+- Tests: `scripts/verify-framework-idea.mjs` (30 offline checks: store, route, archiver, archive
+  script, and the reader end to end against a real store — a second device reads a saved copy with no
+  generation call; a failed read is never "none") and `scripts/verify-framework-idea-ui.mjs` (four
+  browser devices against the real handler: no button before the read, one generation shared, a
+  second device spends nothing, an unreadable store named as such, a closed popup still saves).
+
+---
+
 ## Recent changes (26 November 2026) — Shared 5-Minute Idea report + richer Framework answers
 
 Two Framework follow-ups the desk asked for, in one PR.
