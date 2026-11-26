@@ -13,7 +13,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import {
-  parsePageForHistory, profitForEpsFromSchedule, weeklyFromChart, buildRecord,
+  parsePageForHistory, profitForEpsFromSchedule, weeklyFromChart, buildRecord, keepEarlierYears,
 } from './lib/screener-metric-history.mjs';
 import { keepLastGood } from './scrape-metric-history.mjs';
 import {
@@ -110,6 +110,35 @@ const complete = { weekly: { from: '2025-01-03', step: [], price: [1], pe: [null
 assert.equal(keepLastGood(complete, prevRec), complete, 'a complete read is never merged');
 assert.equal(keepLastGood(structuredClone(partialRec), null).retained, undefined, 'nothing earlier → nothing retained');
 pass('a partial read keeps the last good chart and schedule and names them; a complete read replaces');
+
+// A 200 that carries no chart, or a schedule that lost Profit for EPS, is a regression → partial, kept.
+const regressed = keepLastGood({ weekly: null, annual: { pl: { years: ['Mar 2025', 'TTM'] } } }, prevRec);
+assert.deepEqual(regressed.partial, ['the price chart carried no price data this time', 'the profit schedule carried no Profit for EPS this time']);
+assert.deepEqual(regressed.weekly, prevRec.weekly, 'the earlier chart survives a payload with no price');
+assert.equal(weeklyFromChart({ datasets: [{ metric: 'Price', values: [] }] }), null, 'an empty Price dataset is no chart');
+pass('an answer with no price data, or a schedule without Profit for EPS, keeps the last good copy');
+
+// The annual window rolls forward; earlier years are kept, this read's figures win where both have one.
+const prevA = { annual: {
+  pl: { years: ['Mar 2014', 'Mar 2015', 'Mar 2016', 'TTM'], sales: [10, 20, 30, 33], eps: [1, 2, 3, 3.3] },
+  bs: { years: ['Mar 2014', 'Mar 2015', 'Sep 2015'], equityCapital: [5, 5, 5], reserves: [50, 60, 62], borrowings: [7, 8, 9] },
+  ratios: { years: ['Mar 2014', 'Mar 2015', 'Mar 2016'], rocePct: [11, 12, 13] },
+} };
+const nextA = { annual: {
+  pl: { years: ['Mar 2015', 'Mar 2016 15m', 'Mar 2017', 'TTM'], sales: [21, 31, 40, 44], eps: [2.1, 3.1, 4, 4.4] },
+  bs: { years: ['Mar 2015', 'Mar 2016', 'Sep 2016'], equityCapital: [5, 5, 5], reserves: [60, 70, 75], borrowings: [8, 9, 10] },
+  cf: { years: ['Mar 2017'], operating: [5] },
+  ratios: { years: ['Mar 2015', 'Mar 2016', 'Mar 2017'], rocePct: [12, 14, 15] },
+} };
+const mergedA = keepEarlierYears(structuredClone(nextA), prevA);
+assert.deepEqual(mergedA.annual.pl.years, ['Mar 2014', 'Mar 2015', 'Mar 2016 15m', 'Mar 2017', 'TTM'], 'the earlier year is kept, the relabelled year is one period, TTM stays last');
+assert.deepEqual(mergedA.annual.pl.sales, [10, 21, 31, 40, 44], 'this read\'s figures win where both carry a year; the TTM is this read\'s');
+assert.deepEqual(mergedA.annual.bs.years, ['Mar 2014', 'Sep 2015', 'Mar 2015', 'Mar 2016', 'Sep 2016'].sort((a, b) => (periodEnd(a) < periodEnd(b) ? -1 : 1)), 'balance-sheet dates ordered, the old half-year kept');
+assert.deepEqual(mergedA.annual.ratios.rocePct, [11, 12, 14, 15]);
+assert.equal(mergedA.keptYears, 1, 'the record counts the years only an earlier read carried');
+assert.deepEqual(mergedA.annual.cf, nextA.annual.cf, 'a table the earlier read lacked is this read\'s');
+assert.equal(keepEarlierYears(structuredClone(nextA), null).keptYears, undefined, 'nothing earlier → nothing kept');
+pass('annual tables merge by period with the earlier record: the rolling window never drops a captured year');
 
 // ---- 2. derivations on a constructed record ---------------------------------------------------------
 const weeks = [];

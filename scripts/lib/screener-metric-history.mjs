@@ -14,7 +14,7 @@
 // functions recorded responses.
 
 import { parseScreenerFundamentals, _internal } from './screener-fundamentals.mjs';
-import { encodeWeekly, HISTORY_VERSION } from '../../public/js/data/metric-history-shared.js';
+import { encodeWeekly, periodEnd, periodKey, HISTORY_VERSION } from '../../public/js/data/metric-history-shared.js';
 
 const { plRow, plYears, num } = _internal;
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -149,3 +149,65 @@ export function buildRecord({ page, schedule, chart, ticker, name }) {
   return rec;
 }
 
+
+// ---- keeping earlier years ---------------------------------------------------------------------
+// Screener's page shows a bounded window of annual columns (about twelve years), which rolls forward
+// a year at a time. A record is the retained HISTORY, not the latest window, so each annual table is
+// merged by period with the previous record before it is written: a period this read carries takes
+// this read's figures (Screener can restate), a period only the earlier read carried is kept as it
+// was, and the TTM column is only ever this read's. Columns are matched on the "Mon YYYY" head, so a
+// relabelled year ("Mar 2026" → "Mar 2026 15m") is one period.
+
+const ANNUAL_BLOCKS = {
+  pl: ['sales', 'netProfit', 'eps', 'payoutPct', 'profitForEps'],
+  bs: ['equityCapital', 'reserves', 'borrowings', 'deposits'],
+  cf: ['operating'],
+  ratios: ['rocePct', 'roePct'],
+};
+
+function mergeBlock(next, prev, cols) {
+  if (!prev?.years?.length) return { block: next, kept: 0 };
+  if (!next?.years?.length) return { block: prev, kept: prev.years.filter((y) => periodEnd(y)).length };
+  const rows = new Map();   // periodKey → { label, end, values: { col: v } }
+  const add = (block, wins) => block.years.forEach((label, i) => {
+    const key = periodKey(label);
+    if (!key || !periodEnd(label)) return;                   // TTM and anything undated: this read's only
+    if (rows.has(key) && !wins) return;
+    rows.set(key, { label, end: periodEnd(label), values: Object.fromEntries(cols.map((c) => [c, Array.isArray(block[c]) ? block[c][i] ?? null : null])) });
+  });
+  add(prev, false);
+  const prevKeys = new Set(rows.keys());
+  add(next, true);
+  const nextKeys = new Set(next.years.map(periodKey).filter(Boolean));
+  const kept = [...prevKeys].filter((k) => !nextKeys.has(k)).length;
+  const ordered = [...rows.values()].sort((a, b) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0));
+  const ttmIdx = next.years.findIndex((y) => !periodEnd(y));
+  const merged = { ...next, years: ordered.map((r) => r.label) };
+  for (const c of cols) {
+    const has = Array.isArray(next[c]) || Array.isArray(prev[c]);
+    if (!has) { delete merged[c]; continue; }
+    merged[c] = ordered.map((r) => (typeof r.values[c] === 'number' && Number.isFinite(r.values[c]) ? r.values[c] : null));
+  }
+  if (ttmIdx >= 0) {
+    merged.years.push(next.years[ttmIdx]);
+    for (const c of cols) if (merged[c]) merged[c].push(Array.isArray(next[c]) ? next[c][ttmIdx] ?? null : null);
+  }
+  for (const c of cols) if (merged[c] && !merged[c].some((v) => typeof v === 'number' && Number.isFinite(v))) delete merged[c];
+  return { block: merged, kept };
+}
+
+/** Merge each annual table of `rec` with the same table of `prev` by period (see above). Returns the
+ *  record, with `keptYears` counting periods only the earlier read carried. */
+export function keepEarlierYears(rec, prev) {
+  if (!rec?.annual || !prev?.annual) return rec;
+  const kept = {};
+  for (const [name, cols] of Object.entries(ANNUAL_BLOCKS)) {
+    const out = mergeBlock(rec.annual[name], prev.annual[name], cols);
+    if (out.block) rec.annual[name] = out.block;
+    kept[name] = out.kept;
+  }
+  // Years, not balance-sheet dates (which include half-years): counted on the P&L where it exists.
+  const keptYears = kept.pl || kept.ratios || kept.cf || 0;
+  if (keptYears) rec.keptYears = keptYears; else delete rec.keptYears;
+  return rec;
+}

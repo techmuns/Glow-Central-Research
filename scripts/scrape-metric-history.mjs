@@ -29,7 +29,7 @@
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { parsePageForHistory, buildRecord } from './lib/screener-metric-history.mjs';
+import { parsePageForHistory, buildRecord, weeklyFromChart, keepEarlierYears } from './lib/screener-metric-history.mjs';
 import { shardOf, reconcile, periodKey, HISTORY_VERSION } from '../public/js/data/metric-history-shared.js';
 import { renamedTo } from '../public/js/data/announcement-identity.js';
 
@@ -124,6 +124,9 @@ async function readCompany({ ticker, name }, cookie) {
     // 40.7 on standalone EPS against the page's 22.5 — so the basis travels with the request.
     const c = await get(`${ORIGIN}/api/company/${id}/chart/?q=${CHART_Q}&days=10000${consolidated}`, cookie, true);
     if (c.status === 200) { try { chart = await c.json(); } catch { partial.push('the price chart was not JSON'); } } else partial.push(`the price chart answered HTTP ${c.status}`);
+    // A 200 is not a chart: a payload with no usable Price dataset ({} or { datasets: [] }) is a read
+    // that did not happen, so the last good chart is kept and the company retried.
+    if (chart && !weeklyFromChart(chart)) { partial.push('the price chart answered with no price data'); chart = null; }
   } else partial.push('the page carried no Screener company id, so the chart and schedule could not be asked for');
   const rec = buildRecord({ page, schedule, chart, ticker, name });
   if (partial.length) rec.partial = partial;
@@ -169,7 +172,12 @@ function writeRecord(shard, ticker, rec) {
  * read — so the chart can say so. The index marks the company partial, which retries it next run.
  */
 export function keepLastGood(rec, prev) {
-  if (!rec?.partial || !prev) return rec;
+  if (!rec || !prev) return rec;
+  // A part the earlier read had and this one lacks is a regression, not news: treat it as partial
+  // (Screener answering 200 with a schedule that no longer carries Profit for EPS, say).
+  if (prev.weekly && !rec.weekly && !(rec.partial || []).some((p) => /chart/.test(p))) (rec.partial ||= []).push('the price chart carried no price data this time');
+  if (prev.annual?.pl?.profitForEps && !rec.annual?.pl?.profitForEps && !(rec.partial || []).some((p) => /schedule/.test(p))) (rec.partial ||= []).push('the profit schedule carried no Profit for EPS this time');
+  if (!rec.partial) return rec;
   const retained = [];
   if (!rec.weekly && prev.weekly) {
     rec.weekly = prev.weekly;
@@ -226,7 +234,8 @@ async function main() {
     const c = todo[n];
     const shard = shardOf(c.ticker);
     try {
-      const rec = keepLastGood(await readCompany(c, cookie), readShard(shard)[c.ticker]);
+      const prev = readShard(shard)[c.ticker];
+      const rec = keepEarlierYears(keepLastGood(await readCompany(c, cookie), prev), prev);
       const problems = reconcile(rec);
       if (problems.length) throw new ReadError(`did not reconcile: ${problems.join('; ')}`);
       if (!writeRecord(shard, c.ticker, rec)) unchanged++;

@@ -61,13 +61,19 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Install pinned browser runtime (only for the Screener login)
+      # Whether a login exists is decided in a step of its own, so the credentials never reach npm,
+      # its lifecycle scripts or the browser installer — only the collector below receives them.
+      # (A shell test, not a step-level `if:` on secrets, which is not dependable there.)
+      - name: Check for the Screener login
+        id: login
         env:
-          SCREENER_USERNAME: ${{ secrets.SCREENER_USERNAME }}
-          SCREENER_PASSWORD: ${{ secrets.SCREENER_PASSWORD }}
+          HAS_USER: ${{ secrets.SCREENER_USERNAME != '' }}
+          HAS_PASS: ${{ secrets.SCREENER_PASSWORD != '' }}
         run: |
-          # The presence test is shell, not a step-level `if:` — the secrets context is not dependable there.
-          if [ -z "$SCREENER_USERNAME" ] || [ -z "$SCREENER_PASSWORD" ]; then echo "No Screener login secrets — the walk runs on the public budget."; exit 0; fi
+          if [ "$HAS_USER" = "true" ] && [ "$HAS_PASS" = "true" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "No Screener login secrets — the walk runs on the public budget."; fi
+      - name: Install pinned browser runtime (only for the Screener login)
+        if: steps.login.outputs.present == 'true'
+        run: |
           npm install --prefix "$RUNNER_TEMP/metric-history-browser" --no-save --package-lock=false playwright@1.62.1
           node "$RUNNER_TEMP/metric-history-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Walk the universe for metric history
