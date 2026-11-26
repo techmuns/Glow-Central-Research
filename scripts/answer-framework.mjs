@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SYSTEM_PROMPT, buildUserPrompt, buildResponseSchema, validateAnswers, FA_ANSWER_VERSION, FA_COMPANY_LIMIT } from '../public/js/data/framework-answer-shared.js';
-import { assembleEvidence } from './lib/framework-evidence.mjs';
+import { assembleEvidence, attachCallDocuments } from './lib/framework-evidence.mjs';
 import { answerModelCall, FRAMEWORK_MODEL } from './lib/framework-llm.mjs';
 import { screenerBestStocks } from '../public/js/data/funnel.js';
 import { claudeCredential } from '../worker/research-claude.mjs';
@@ -68,6 +68,7 @@ export async function runFrameworkAnswers({ criteria, gate, companies, fundByTic
     try {
       const { data: raw, model } = await modelCall({ apiKey, system: SYSTEM_PROMPT, user: buildUserPrompt({ company: c.name, ticker: c.ticker, criteria, gate, evidence }), schema });
       const v = validateAnswers(raw, criteria);               // refuses a contract violation (counted failed)
+      attachCallDocuments(v, evidence);                       // the exact call document each con-call cite came from
       kept[c.key] = {
         ticker: c.ticker, name: c.name, answeredAt: new Date(now).toISOString(), model, answerVersion: FA_ANSWER_VERSION,
         answers: v.answers, gate: v.gate, evidenceKinds: [...new Set(evidence.map((e) => e.kind))], sourceCount: evidence.length,

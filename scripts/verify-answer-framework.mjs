@@ -82,5 +82,18 @@ await ok('limit bounds how many are answered per run', async () => {
   assert.equal(r.summary.answered, 3);
 });
 
+await ok('a stored con-call citation carries the exact call document it was read from', async () => {
+  const concalls = [
+    { ticker: 'AAA', date: '2026-11-05', ssUrl: 'as-aaa-nov.pdf', tags: ['capacity guided'] },
+    { ticker: 'AAA', date: '2026-08-14', ssUrl: 'as-aaa-a.pdf', tags: ['first analysis'] },
+    { ticker: 'AAA', date: '2026-08-14', ssUrl: 'as-aaa-b.pdf', tags: ['second analysis'] },
+  ];
+  const cites = (d) => [{ kind: 'concall', label: 'Earnings-call highlights', url: null, date: d }];
+  const model = async () => ({ data: { answers: keys.map((k, i) => ({ criterion: k, score: 2, rationale: 'call', confidence: 'medium', citations: cites(i === 0 ? '2026-08-14' : '2026-11-05') })), gate: { value: 'unknown', rationale: '', citations: [] } }, model: 'stub' });
+  const r = await runFrameworkAnswers({ criteria, gate, companies: [companies[0]], fundByTicker, announcements: [], concalls, prior: {}, modelCall: model, now: T1, limit: 1 });
+  const a = r.store.companies.AAA.answers;
+  assert.equal(a[keys[1]].citations[0].doc, 'as-aaa-nov.pdf', 'one document on the cited date -> its key is stored');
+  assert.equal(a[keys[0]].citations[0].doc, undefined, 'two documents on the cited date -> no key, never a guess');
+});
 console.log(`\nverify-answer-framework: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
