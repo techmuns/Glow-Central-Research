@@ -40,7 +40,9 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # One owner runs for at most 50 minutes (runBreakoutRunner refuses a longer window), then
+    # publishes and hands over; measured 26 Nov 2026 the longest job was 50.5 minutes.
+    timeout-minutes: 75
     env:
       BREAKOUT_LIVE_RUNTIME: github
       GITHUB_TOKEN: ${{ github.token }}
