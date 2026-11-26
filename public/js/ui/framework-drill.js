@@ -14,6 +14,7 @@ import { openModal } from './screener.js';
 import { fmtMetric } from '../data/funnel-metrics.js';
 import { isLoaded as brokersLoaded, reports as brokerReportsAll } from '../data/broker-reports.js';
 import { brokerCall, brokerDirection } from '../data/broker-reports-shared.js';
+import { citesLine, upgradeCites } from './framework-cites.js';
 
 const confWord = (c) => (c ? `<span class="fwd-conf">${escapeHtml(c)} confidence</span>` : '');
 
@@ -55,13 +56,7 @@ async function renderReport(out, text, streaming) {
   out.textContent = String(text || '');
 }
 
-// A cited source becomes a link only when it is an http(s) URL; everything is escaped.
-const citeList = (cites) => (cites || []).map((c) => {
-  const txt = `${escapeHtml(c.label || c.kind || 'source')}${c.date ? ` · ${escapeHtml(c.date)}` : ''}`;
-  return c.url && /^https?:\/\//i.test(c.url)
-    ? `<a class="fw-cite" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${txt}</a>`
-    : `<span class="fw-cite">${txt}</span>`;
-}).join('');
+// Cited sources are drawn by ./framework-cites.js — one renderer for both Framework popups.
 
 const SOURCE_TAG = { typed: 'desk', ai: 'AI read', auto: 'proxy' };
 
@@ -71,7 +66,7 @@ function scoreDot(v) {
   return `<span class="fwd-dot ${cls}">${v}</span>`;
 }
 
-function criterionRow(crit, row) {
+function criterionRow(crit, row, ticker) {
   const v = row ? row.scores[crit.key] : null;
   const src = row ? row.source[crit.key] : null;
   const reason = src === 'ai' ? (row.aiBasis[crit.key] || '') : src === 'auto' ? (row.autoBasis[crit.key] || '') : (row.rationale?.[crit.key] || '');
@@ -82,7 +77,7 @@ function criterionRow(crit, row) {
     <div class="fwd-crit-head">${scoreDot(v)}<h4>${escapeHtml(crit.label)}</h4>${tag}${conf ? confWord(conf) : ''}</div>
     ${crit.question ? `<p class="fwd-q">${escapeHtml(crit.question)}</p>` : ''}
     ${reason ? `<p class="fwd-reason">${escapeHtml(reason)}</p>` : '<p class="fwd-reason fwd-muted">No reading yet — the evidence has not been read for this criterion.</p>'}
-    ${cites.length ? `<p class="fwd-cites">Sources: ${citeList(cites)}</p>` : ''}
+    ${citesLine(cites, { ticker })}
   </section>`;
 }
 
@@ -117,14 +112,14 @@ function totalBadge(row, criteriaLen) {
   return `<span class="fwd-total ${cls}">${row.total}<small>/${row.max}</small>${part}</span>`;
 }
 
-function gateBlock(row) {
+function gateBlock(row, ticker) {
   if (!row) return '';
   const g = row.gate;
   const word = g === 'pass' ? 'Pass' : g === 'fail' ? 'Fail' : 'Not judged yet';
   const cls = g === 'pass' ? 'fwd-gate-pass' : g === 'fail' ? 'fwd-gate-fail' : 'fwd-gate-na';
   const src = row.gateSource ? `<span class="fwd-src fwd-src-${row.gateSource}">${SOURCE_TAG[row.gateSource] || row.gateSource}</span>` : '';
   const reason = row.gateBasis ? `<p class="fwd-reason">${escapeHtml(row.gateBasis)}</p>` : '';
-  const cites = (row.gateCitations || []).length ? `<p class="fwd-cites">Sources: ${citeList(row.gateCitations)}</p>` : '';
+  const cites = citesLine(row.gateCitations, { ticker });
   return `<section class="fwd-crit fwd-gate-block">
     <div class="fwd-crit-head"><span class="fwd-gate ${cls}">${word}</span><h4>Governance gate</h4>${src}</div>
     <p class="fwd-q">A Governance fail disqualifies the company whatever its criterion total.</p>
@@ -292,8 +287,8 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     <div class="fwd-body">
       <div data-fwd-panel="framework">
         <div class="fwd-sh">The framework</div>
-        ${(criteria || []).map((c) => criterionRow(c, row)).join('')}
-        ${gateBlock(row)}
+        ${(criteria || []).map((c) => criterionRow(c, row, company.ticker)).join('')}
+        ${gateBlock(row, company.ticker)}
         ${financialsStrip(fund)}
         ${aiAt}
       </div>
@@ -314,4 +309,6 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   if (onOpenFull) root.querySelector('[data-fwd-full]')?.addEventListener('click', () => { try { onOpenFull(); } catch {} });
   // The on-demand detailed AI report in the 5-Minute Idea panel.
   wireIdeaReport(root, company);
+  // A con-call citation drawn before the con-call feed was held becomes its link once it is.
+  upgradeCites(root);
 }

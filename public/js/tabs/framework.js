@@ -22,6 +22,7 @@ import { autoScoreIndex } from '../data/framework-autoscore.js';
 import { screenerBestStocks } from '../data/funnel.js';
 import { CLIENT_VIEW, SCREENER_VIEW, viewSwitchHtml } from './framework-views.js';
 import { shortLabel, scorePill, gateBadge } from '../ui/framework-pills.js';
+import { citesLine, upgradeCites } from '../ui/framework-cites.js';
 
 export const meta = TAB_META.framework;
 
@@ -156,14 +157,9 @@ function openScoreDrill(key) {
   const auto = autoIndex && company.ticker ? autoIndex.get(String(company.ticker).toUpperCase()) : null;
   const aiRec = aiAnswers ? (aiAnswers[key] || null) : null;
 
-  // Render an AI answer's cited sources. A url becomes a link only when it is http(s) (external
-  // content); everything is escaped — these are model-produced strings over document data.
-  const citeList = (cites) => (cites || []).map((c) => {
-    const txt = `${escapeHtml(c.label || c.kind || 'source')}${c.date ? ` · ${escapeHtml(c.date)}` : ''}`;
-    return c.url && /^https?:\/\//i.test(c.url)
-      ? `<a class="fw-cite" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${txt}</a>`
-      : `<span class="fw-cite">${txt}</span>`;
-  }).join('');
+  // An AI answer's cited sources: the one shared renderer (./ui/framework-cites.js) — separate
+  // items, a link only where there is somewhere to go, con-call citations opening their call.
+  const citeLine = (cites) => citesLine(cites, { ticker: company.ticker, cls: 'fw-cites' });
 
   const scoreButtons = (field, current) => [0, 1, 2].map((n) =>
     `<button type="button" class="fw-score-btn${current === n ? ' fw-score-btn-on' : ''}" data-fw-score data-fw-field="${escapeHtml(field)}" data-fw-value="${n}" aria-pressed="${current === n}">${n}</button>`).join('');
@@ -180,7 +176,7 @@ function openScoreDrill(key) {
     const levels = (crit.levels || []).map((lvl, i) => `<li class="fw-level${effective === i ? ' fw-level-on' : ''}">${escapeHtml(lvl)}</li>`).join('');
     // The AI read supersedes the proxy for the score, so show the AI note when present, else the proxy note.
     const evidenceNote = aiScored
-      ? `<div class="fw-ai-note"><p>AI read <strong>${aiA.score}</strong>${aiA.confidence ? ` · ${escapeHtml(aiA.confidence)} confidence` : ''} — ${escapeHtml(aiA.rationale || '')}${overrideWord}</p>${aiA.citations?.length ? `<p class="fw-cites">Sources: ${citeList(aiA.citations)}</p>` : ''}</div>`
+      ? `<div class="fw-ai-note"><p>AI read <strong>${aiA.score}</strong>${aiA.confidence ? ` · ${escapeHtml(aiA.confidence)} confidence` : ''} — ${escapeHtml(aiA.rationale || '')}${overrideWord}</p>${citeLine(aiA.citations)}</div>`
       : (a ? `<p class="fw-auto-note">Proxy (financial) <strong>${a.score}</strong> — ${escapeHtml(a.basis)}${overrideWord}</p>` : '');
     return `<section class="fw-crit">
       <div class="fw-crit-head"><h4>${escapeHtml(crit.label)}</h4><div class="fw-score-group" role="group" aria-label="${escapeHtml(crit.label)} score">${scoreButtons(`score:${crit.key}`, Number.isInteger(sv) ? sv : null)}<button type="button" class="fw-score-clear" data-fw-clear data-fw-field="score:${escapeHtml(crit.key)}" title="Clear this score">clear</button></div></div>
@@ -211,7 +207,7 @@ function openScoreDrill(key) {
       </div>
       <p class="fw-crit-q">A Governance fail disqualifies the company whatever its criterion total.</p>
       ${aiGate
-        ? `<div class="fw-ai-note"><p>AI read <strong>${aiGate.value === 'pass' ? 'Pass' : 'Fail'}</strong>${aiGate.rationale ? ` — ${escapeHtml(aiGate.rationale)}` : ''} · set Pass/Fail above to override</p>${aiGate.citations?.length ? `<p class="fw-cites">Sources: ${citeList(aiGate.citations)}</p>` : ''}</div>`
+        ? `<div class="fw-ai-note"><p>AI read <strong>${aiGate.value === 'pass' ? 'Pass' : 'Fail'}</strong>${aiGate.rationale ? ` — ${escapeHtml(aiGate.rationale)}` : ''} · set Pass/Fail above to override</p>${citeLine(aiGate.citations)}</div>`
         : auto?.gate ? `<p class="fw-auto-note">Proxy-flagged <strong>Fail</strong> — ${escapeHtml(auto.gate.basis)} · set Pass/Fail above to override</p>` : ''}
       ${aiRec?.answeredAt ? `<p class="fw-crit-q" style="margin-top:4px">AI answers read ${escapeHtml(String(aiRec.answeredAt).slice(0, 10))}${aiRec.model ? ` · ${escapeHtml(aiRec.model)}` : ''}. The desk's own score always wins.</p>` : ''}
     </section>
@@ -223,6 +219,7 @@ function openScoreDrill(key) {
   openModal(html, { size: 'wide', onClose: () => { if (dirty && ctxRef) render(ctxRef); } });
   const el = document.querySelector('.fw-drill');
   if (!el) return;
+  upgradeCites(el);
   const status = el.querySelector('[data-fw-status]');
   const say = (msg) => { if (status) status.textContent = msg; };
 
