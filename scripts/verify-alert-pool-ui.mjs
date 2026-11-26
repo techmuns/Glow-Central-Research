@@ -183,7 +183,7 @@ const settledRanking = async (page, timeout) => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(100);
     // Recheck readiness with the order: another source arrival can start a reassembly.
-    const state = await page.evaluate(snapshot), cards = state.cards.join(',');
+    const state = await page.evaluate(snapshot), cards = state.cards.slice(0, 8).join(',');
     if (state.ready && state.firstPosition === 1 && cards && cards === previous) return { cards: state.cards.slice(0, 8), total: state.total };
     previous = state.ready && state.firstPosition === 1 ? cards : null;
     await page.waitForTimeout(1500);

@@ -591,6 +591,11 @@ function paint(ctx) {
   });
   const anchorTop = anchor?.getBoundingClientRect().top;
   const firstRow = ctx.root.querySelector('[data-ai-card], [data-ai-compact-row]');
+  // A reader at the very top of the list sees whatever now leads it: an arrival or, while the
+  // collection is still ranking, a company that has just been outranked. Holding the first card in
+  // place instead carried a reader who had never scrolled 140 cards down the list.
+  const atTop = !!anchor && anchorTop >= 0 && anchor === firstRow;
+  let gridOwnsAnchor = false;
   const signature = viewSignature(ctx);
   if (resetCardScroll) steady = null;
   const candidates = steadyCandidates(query.trim() || eventFilters.selected.length ? report?.allCards || [] : report?.cards || [], signature);
@@ -686,7 +691,13 @@ function paint(ctx) {
         onWindow: shown => { if (ctxRef) { syncTimelines(ctxRef, shown); wire(ctxRef); } } });
     }
     results.querySelector('[data-ai-cards]').setAttribute('aria-busy', String(collecting || awaitingBook !== null));
-    cardGrid.update(cards, { resetScroll: resetCardScroll });
+    // The grid's windowed list is the one owner of the reading position: it is handed the card
+    // measured before this paint changed anything above it. A second correction here, from a card
+    // the grid had not chosen, used to undo the grid's and throw the reader tens of thousands of
+    // pixels away.
+    cardGrid.update(cards, { resetScroll: resetCardScroll,
+      reading: atTop ? null : anchor?.dataset.aiKey ? { key: anchor.dataset.aiKey, top: anchorTop } : undefined });
+    gridOwnsAnchor = true;
   } else {
     cardGrid?.destroy(); cardGrid = null; clearTimelines();
     reconcileMarkup(results, report ? emptyPanel(ctx) : loadError ? quietFallbackPanel() : loadingPanel());
@@ -694,9 +705,8 @@ function paint(ctx) {
   resetCardScroll = false;
   wire(ctx);
   // The row being read stays where it was. The one exception is a reader at the very top of the
-  // list: there, what arrives on top is meant to be seen, so it pushes the list down instead.
-  const atTop = anchor && anchorTop >= 0 && anchor === firstRow;
-  if (anchor?.isConnected && anchorTop != null && !(arrivedNow > 0 && atTop)) {
+  // list: there, what arrives or rises to the top is meant to be seen, so it pushes the list down.
+  if (!gridOwnsAnchor && anchor?.isConnected && anchorTop != null && !atTop) {
     const delta = anchor.getBoundingClientRect().top - anchorTop;
     if (Math.abs(delta) > 1) window.scrollBy(0, delta);
   }
