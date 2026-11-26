@@ -6183,6 +6183,22 @@ export's own date; the weekly `funnel-universe-refresh.yml` walk (needing the `S
 `SCREENER_PASSWORD` secrets) refreshes the figures — until a walk runs, the date is the truth, never
 "up to date".
 
+**The universe MEMBERSHIP is live too, not a frozen export (26 Nov 2026).**
+`scripts/fixtures/tracked-universe.csv` used to be a one-time hand export from Screener, so the band
+could not grow with the market. The first step of `funnel-universe-refresh.yml` now runs
+`scripts/scrape-screener-universe.mjs`: it logs into Screener (the same secrets), re-exports a live
+market-cap screen (`Market Capitalization > ₹500 Cr` by default, or a saved screen when the optional
+repo variable `SCREENER_UNIVERSE_SCREEN_URL` is set) and **merges** it onto the committed CSV through
+`scripts/lib/screener-universe.mjs` — membership and the current market cap are Screener's, every other
+column of a surviving company is carried forward verbatim, a new entrant is added with identity + cap
+(its metrics fill in when the per-company walk reaches it), and a company that fell below the floor /
+delisted leaves. `assertHealthy` refuses to shrink the universe on a short or failed export (the step
+is `continue-on-error`, so a hiccup keeps the committed CSV and never stops the walk). Nothing is
+hardcoded and nothing is invented. Validate the live export without writing anything by dispatching the
+workflow with `dry_run=1`. `import-tracked-universe.mjs` then regenerates `public/data/tracked-universe.json`
+from the merged CSV, so the filings feeds grow with the band too. `scripts/verify-screener-universe.mjs`
+is the offline test (parse, health gate, merge).
+
 **The funnel stages** (`STAGES` / `defaultConfig()` in `js/data/funnel.js`), each an EDITABLE
 default, nothing hardcoded:
 

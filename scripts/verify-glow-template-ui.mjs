@@ -16,6 +16,10 @@ const watchlist = new SharedWatchlistStore({
 });
 watchlist.watchlistApply([{ op: 'add', ticker: 'SBIN', name: 'State Bank of India', by: 'Glow fixture' }]);
 let previous = true;
+// The previous shell is reproduced by undoing this one line. If it is ever renamed the replace would
+// match nothing and the "hidden selector" step would silently test the current shell, so fail first.
+const SCOPE_HIDING_LINE = 'scopeControls.hidden = tabModule.meta.scopeIndependent === true && !ownList;';
+assert(readFileSync(resolve(root, 'js/ui/shell.js'), 'utf8').includes(SCOPE_HIDING_LINE), 'the scope-hiding line in shell.js changed; update SCOPE_HIDING_LINE');
 const send = (res, value, status = 200) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(value)); };
 const assets = { fetch: async request => new Response(readFileSync(resolve(root, '.' + new URL(request.url).pathname))) };
 const smallData = new Set(['/data/portfolio-companies.json', '/data/book.json', '/data/managers.json', '/data/sector-kpis.json']);
@@ -36,9 +40,7 @@ const server = createServer(async (req, res) => {
       bytes = bytes.toString().replace(/const MUNSHOT_SDK = .*;/, `const MUNSHOT_SDK = '${origin}/sdk-fixture';`);
       if (previous) bytes = bytes.replace(/const CACHE_NAME = .*;/, 'const CACHE_NAME = `${CACHE_PREFIX}previous-glow-hidden-scope`;');
     }
-    if (previous && path === '/js/ui/shell.js') bytes = bytes.toString().replace(
-      'scopeControls.hidden = tabModule.meta.scopeIndependent === true && !sheet;',
-      'scopeControls.hidden = tabModule.meta.scopeIndependent === true;');
+    if (previous && path === '/js/ui/shell.js') bytes = bytes.toString().replace(SCOPE_HIDING_LINE, 'scopeControls.hidden = tabModule.meta.scopeIndependent === true;');
     // Warm the preceding sheet interface: no upload control and explanatory editor paragraphs.
     if (previous && path === '/js/ui/sheet-workbook.js') bytes = bytes.toString()
       .replace(/export const sheetUploadHtml = \(\) => `[\s\S]*?`;/, "export const sheetUploadHtml = () => ''; ")

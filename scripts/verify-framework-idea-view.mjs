@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+// The Framework popup's "5-Minute Idea" one-pager, tested where it is decided — the pure parser and
+// the tree builder in public/js/ui/framework-idea-view.js. No browser, no server, no egress.
+// Run: `node scripts/verify-framework-idea-view.mjs`. The browser half is verify-framework-idea-view-ui.mjs.
+//
+// What it holds the module to:
+//  - a SAVED report in the old shape ("- **Point** — sentence [KPI: …]") is read as a one-pager without
+//    regenerating it, and so is the newer "### Theme" + bullets shape and its heading variants;
+//  - "[Dashboard: …]" citations and the "dated 2026-11-13" beside them become numbered markers with
+//    each source listed once, "[KPI: …]" becomes a tag, and no bracket leaks into the prose;
+//  - a report that is not a one-pager is reported as such (the caller falls back to the research
+//    renderer), never drawn as two empty boxes;
+//  - model text can never become markup or a link: every string is escaped, only constructed http(s)
+//    or #/ links survive.
+
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  parseIdeaReport, buildReportSheet, quickSheetHtml, toHtml, inlineSegments, figureSegments, sectionKind, prettyDate,
+} from '../public/js/ui/framework-idea-view.js';
+
+let failures = 0;
+const test = (name, fn) => {
+  try { fn(); console.log(`  PASS  ${name}`); } catch (e) { failures += 1; console.log(`  FAIL  ${name}\n        ${e.message}`); }
+};
+const fixture = (f) => readFileSync(new URL(`./fixtures/five-minute-idea/${f}`, import.meta.url), 'utf8');
+const textOf = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const count = (s, re) => (s.match(re) || []).length;
+
+const legacy = fixture('travelfood-legacy.md');
+const themed = fixture('themed.md');
+
+test('a saved report in the old bullet shape reads as a one-pager', () => {
+  const p = parseIdeaReport(legacy);
+  assert.equal(p.ok, true);
+  assert.deepEqual([p.verdict.call, p.verdict.word], ['watch', 'Watch']);
+  assert.match(p.thesis, /^Outlets are scaling fast/);
+  const like = p.sections.find((s) => s.kind === 'like');
+  const dislike = p.sections.find((s) => s.kind === 'dislike');
+  assert.deepEqual(like.themes.map((t) => t.title), ['Outlet base scaling fast', 'Delhi T3 concession expansion', 'Margin resilient despite traffic dip']);
+  assert.deepEqual(dislike.themes.map((t) => t.title), ['New-outlet drag on margins', 'Traffic decline is a real headwind']);
+  assert.ok(like.themes.every((t) => t.points.length === 1 && !t.points[0].startsWith('—')), 'the sentence after the bold lead is the theme\'s point');
+  const figs = p.sections.find((s) => s.kind === 'figures');
+  assert.equal(figs.tables[0].rows.length, 3);
+  const watch = p.sections.find((s) => s.kind === 'watch');
+  assert.equal(watch.items.length, 2);
+  assert.equal(watch.paras.length, 1, 'the closing data-gap note is kept, not dropped');
+});
+
+test('the newer themed shape: ### themes with 2-3 bullets each', () => {
+  const p = parseIdeaReport(themed);
+  assert.equal(p.ok, true);
+  assert.deepEqual([p.verdict.call, p.verdict.word], ['buy', 'Buy'], 'a bolded verdict word is read');
+  const like = p.sections.find((s) => s.kind === 'like');
+  assert.deepEqual(like.themes.map((t) => [t.title, t.points.length]), [['Deep technical moat and approvals', 2], ['Q1 FY27: a genuine execution jump', 3]]);
+  const dislike = p.sections.find((s) => s.kind === 'dislike');
+  assert.deepEqual(dislike.themes.map((t) => t.points.length), [2, 2]);
+});
+
+test('heading variants and nested bullets', () => {
+  const p = parseIdeaReport([
+    '**Verdict:** Avoid. Leverage is rising faster than profit.',
+    '', '**What we like:**', '- **Brand strength**', '  - Gross margin 52% vs 45% for peers', '  - Repeat purchase rate 60%',
+    '', '### What We Don\'t Like', '- Net debt/EBITDA 3.1x and rising', '- Promoter pledge at 18%',
+    '', '## Key Numbers', '- Revenue: ₹1,240 Cr', '- ROE: 9%', '', '## Watchlist', '- Q3 refinancing',
+  ].join('\n'));
+  assert.equal(p.ok, true);
+  assert.equal(p.verdict.call, 'avoid');
+  assert.equal(p.verdict.reason, 'Leverage is rising faster than profit.');
+  const like = p.sections.find((s) => s.kind === 'like');
+  assert.deepEqual(like.themes.map((t) => [t.title, t.points.length]), [['Brand strength', 2]], 'nested bullets belong to their bold lead');
+  const dislike = p.sections.find((s) => s.kind === 'dislike');
+  assert.equal(dislike.themes.length, 1, 'plain bullets gather under one untitled theme');
+  assert.equal(dislike.themes[0].points.length, 2);
+  assert.equal(p.sections.find((s) => s.kind === 'figures').items.length, 2);
+  assert.equal(p.sections.find((s) => s.kind === 'watch').items.length, 1);
+  for (const [h, k] of [['What we like', 'like'], ['What we don’t like', 'dislike'], ['WHAT WE DO NOT LIKE', 'dislike'], ['Key financials', 'figures'], ['What to watch', 'watch'], ['Risks', 'dislike'], ['Risks to the order book', null], ['Delhi T3 expansion', null]]) {
+    assert.equal(sectionKind(h), k, `"${h}"`);
+  }
+});
+
+test('a report that is not a one-pager is reported for the research-renderer fallback', () => {
+  assert.equal(parseIdeaReport('Travel Food is a travel F&B concessionaire.\n\n## Summary\n- It runs 518 outlets.').ok, false);
+  assert.equal(parseIdeaReport('').ok, false);
+  assert.equal(parseIdeaReport('## What we like\n\n## What we don\'t like\n').ok, false, 'empty sections are not a one-pager');
+});
+
+test('citations become numbered markers, each source listed once; KPI brackets become tags', () => {
+  const resolve = ({ name, date }) => (name === 'Con-call' && date === '2026-11-13' ? { href: 'https://example.com/call.pdf', title: 'Opens the call' } : null);
+  const html = toHtml(buildReportSheet(parseIdeaReport(legacy), { resolve }));
+  const text = textOf(html);
+  assert.ok(!/\[Dashboard:|\[KPI:/.test(text), 'no bracket leaks into the prose');
+  assert.ok(!/dated 2026-11-13|dated 2026-08-14/.test(text), 'the "dated …" beside a citation is folded into it');
+  assert.ok(text.includes('dated disclosures from 14 Aug 2026 and 13 Nov 2026'), 'prose dates are kept, printed readably');
+  assert.equal(count(html, /class="fwi-ref"/g), 5, 'one marker per citation');
+  assert.equal(count(html, /class="fwi-kpi"/g), 5, 'one tag per KPI');
+  const sources = html.slice(html.indexOf('class="fwi-sources"'));
+  assert.equal(count(sources, /<li>/g), 3, 'three distinct sources: two dated calls and an undated one');
+  assert.ok(sources.includes('href="https://example.com/call.pdf"'), 'a resolvable source is a link');
+  assert.ok(sources.includes('Con-call · 13 Nov 2026') && sources.includes('Con-call · 14 Aug 2026'));
+  assert.ok(html.indexOf('>1<') < html.indexOf('>2<'), 'numbered in reading order');
+  assert.ok(/asset<sup class="fwi-ref">/.test(html), 'the marker sits on the word it supports');
+  assert.ok(/<\/sup>\. This adds/.test(html), 'no stray space before the full stop');
+  assert.ok(/<\/sup> directly threatens/.test(html), 'the space after a folded date survives');
+});
+
+test('figures that matter are emphasised; counts and years are not', () => {
+  const figs = (s) => figureSegments(s).filter((x) => x.type === 'fig').map((x) => x.text.trim());
+  assert.deepEqual(figs('Revenue ₹2,600 Cr, margin 37.1%, traffic -4.8% and 17x earnings'), ['₹2,600 Cr', '37.1%', '-4.8%', '17x']);
+  assert.deepEqual(figs('Capacity utilisation is ~55–60% after expansion'), ['~55–60%']);
+  assert.deepEqual(figs('Outlets rose from 397 (Jun 2024) to 518 over 18-24 months in FY26'), []);
+});
+
+test('model text can never become markup or a link', () => {
+  const evil = [
+    'VERDICT: Buy — <img src=x onerror="alert(1)"> wins',
+    '## What we like',
+    '- **<script>alert(1)</script>** — "quoted" & <b>bold</b> [Dashboard: <i>x</i>] [KPI: <svg onload=alert(1)>]',
+    '- javascript:alert(1) [Dashboard: News]',
+    '## What we don\'t like',
+    '- **Risk** — ](javascript:alert(1)) [link](https://evil.example)',
+  ].join('\n');
+  const resolve = ({ name }) => (name === 'News' ? { href: 'javascript:alert(1)' } : { href: 'https://ok.example/doc' });
+  const html = toHtml(buildReportSheet(parseIdeaReport(evil), { resolve }));
+  assert.ok(!/<(img|script|svg|i|b)[\s>]/i.test(html), `no model tag became an element: ${html.match(/<(img|script|svg|i|b)[\s>][^>]*>/i)?.[0]}`);
+  assert.ok(!/javascript:/i.test(html.replace(/>[^<]*</g, '><')), 'no javascript: in any attribute');
+  assert.ok(html.includes('&lt;img src=x onerror=&quot;alert(1)&quot;&gt;') || html.includes('&lt;img src=x onerror="alert(1)"&gt;'), 'the text is shown, escaped');
+  assert.ok(!html.includes('href="https://evil.example"'), 'a markdown link in model text is not followed');
+  const quick = quickSheetHtml({ thesis: '<img src=x onerror=alert(1)>', likes: [{ title: '<b>x</b>', points: ['"a" & <i>b</i>'], score: 2 }], dislikes: [] });
+  assert.ok(!/<(img|i|b)[\s>]/i.test(quick) && quick.includes('&lt;img'), 'the quick read escapes too');
+});
+
+test('a stream in progress draws placeholders where a section has not arrived', () => {
+  const partial = 'VERDICT: Watch — Outlets scale.\n\n## What we like\n- **Outlet base** — 518 outlets';
+  const html = toHtml(buildReportSheet(parseIdeaReport(partial), { streaming: true }));
+  assert.ok(html.includes('class="fwi-box fwi-like"') && html.includes('Outlet base'));
+  assert.ok(/fwi-dislike[\s\S]*fwi-pending/.test(html), 'the box still being written shows a placeholder');
+  const done = toHtml(buildReportSheet(parseIdeaReport(partial), { streaming: false }));
+  assert.ok(!done.includes('fwi-pending') && done.includes('The report names no concerns.'), 'a finished report says so instead');
+});
+
+test('the quick read is the same one-pager', () => {
+  const html = quickSheetHtml({
+    thesis: 'Travel Food scores well on the desk framework — 10/10.',
+    likes: [{ title: 'Business quality', points: ['ROCE 42.4% and ROE 35.3%.'], score: 2 }, { title: 'On the numbers', points: ['Low debt — D/E 0.36×'] }],
+    dislikes: [],
+  });
+  assert.ok(html.includes('fwi-sheet-quick') && html.includes('fwi-like') && html.includes('fwi-dislike'));
+  assert.ok(html.includes('data-fwi-score="2"'), 'a criterion keeps its framework score');
+  assert.ok(html.includes('No clear red flags'), 'an empty box says so');
+  assert.equal(count(html, /class="fwi-fig"/g), 3);
+});
+
+test('dates print readably', () => {
+  assert.equal(prettyDate('2026-11-13'), '13 Nov 2026');
+  assert.equal(prettyDate('soon'), 'soon');
+  assert.equal(inlineSegments('Board met (2026-08-14) [Dashboard: Corp Announcements] (2026-08-14).').segments.find((s) => s.type === 'cite').date, '2026-08-14');
+});
+
+console.log(failures ? `\nverify-framework-idea-view: ${failures} FAILED` : '\nverify-framework-idea-view: OK');
+process.exit(failures ? 1 : 0);

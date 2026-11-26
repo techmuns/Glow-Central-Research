@@ -13,6 +13,7 @@
 // Generate in the moment before the shared read answers.
 
 import { escapeHtml } from '../core/dom.js';
+import { renderIdeaReport } from './framework-idea-view.js';
 import { readIdea, readLocal, writeLocal, reconcile, generateIdea, inflightFor, saveIdea, normTicker, shareable } from '../data/framework-idea.js';
 
 const NOTE = 'A detailed read of this company’s con-calls, broker notes, exchange filings, news and the numbers — what we like, what we don’t, and what to watch.';
@@ -57,17 +58,16 @@ const REASONS = {
 };
 const reasonOf = (r) => REASONS[r] || (r ? String(r) : 'unknown reason');
 
-// Render the model's markdown through Ask Research's own DOM-based subset renderer (never innerHTML —
-// this is model-produced text). Falls back to plain text if the renderer can't load.
-async function renderReport(out, text, streaming) {
-  try {
-    const r = await import('../research/renderer.js');
-    if (r?.renderResearchAnswer) { r.renderResearchAnswer(out, text, { cite: null, streaming }); return; }
-  } catch { /* fall through */ }
-  out.textContent = String(text || '');
+// Draw a report as the 5-Minute Idea one-pager (ui/framework-idea-view.js — it falls back to Ask
+// Research's DOM renderer for a report it cannot parse; never innerHTML, this is model-produced text).
+// The popup passes its own renderReport (which also resolves the report's source links); this is the
+// same call without them, for a caller that passes none.
+function defaultRender(out, text, streaming) {
+  try { renderIdeaReport(out, text, { streaming: !!streaming }); }
+  catch { if (out) out.textContent = String(text || ''); }
 }
 
-export function wireIdeaReport(root, company) {
+export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
   const block = root.querySelector('[data-fwd-report]');
   if (!block || !company?.ticker) return;
   const actions = block.querySelector('[data-fwd-actions]');
@@ -87,7 +87,7 @@ export function wireIdeaReport(root, company) {
   const show = (text, streaming = false) => {
     if (!streaming && text === shown) return;
     shown = streaming ? null : text;
-    renderReport(out, text, streaming);
+    render(out, text, streaming);
     if (quick) quick.hidden = true;
   };
   const unshow = () => { shown = null; out.replaceChildren(); if (quick) quick.hidden = false; };

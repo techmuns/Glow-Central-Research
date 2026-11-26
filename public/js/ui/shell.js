@@ -533,14 +533,22 @@ function renderRouteChrome(root, ws, tabModule, resolved) {
   renderScopeToggle(root, resolved.scope);
   // Personal saved records keep their original company membership after a portfolio exit.
   const sheet = ['portfolio', 'watchlist'].includes(tabModule.meta.id);
+  // GLOW-OWNED: the sheets and the Framework family keep their own company lists, so scope does not
+  // narrow them, but the header stays put. Hiding Scope and Holding there made the whole bar jump
+  // whenever the reader opened Framework. Only Bookmarks keeps the template's hidden selector.
+  const ownList = sheet || tabModule.meta.keepScopeControls === true;
   const scopeControls = root.querySelector('[data-scope-controls]');
-  scopeControls.hidden = tabModule.meta.scopeIndependent === true && !sheet;
+  scopeControls.hidden = tabModule.meta.scopeIndependent === true && !ownList;
   scopeControls.title = sheet
     ? 'Research scope for the research feeds. Portfolio and Watchlist sheets keep their own company lists.'
-    : 'Data scope: Current portfolio, Watchlist (Bookmarked or Previously owned) or the complete Universe.';
+    : ownList
+      ? `Research scope for the research feeds. ${tabModule.meta.title} keeps its own company list, so the scope does not narrow it.`
+      : 'Data scope: Current portfolio, Watchlist (Bookmarked or Previously owned) or the complete Universe.';
   root.querySelector('[data-holding-controls]').title = sheet
     ? 'Holding type for the research feeds. Portfolio and Watchlist sheets keep their own company lists.'
-    : 'Holding type: narrows this tab to the companies the family holds that way (Direct Equity, PMS…), inside the scope. All shows every company.';
+    : ownList
+      ? `Holding type for the research feeds. ${tabModule.meta.title} keeps its own company list, so the holding type does not narrow it.`
+      : 'Holding type: narrows this tab to the companies the family holds that way (Direct Equity, PMS…), inside the scope. All shows every company.';
   const editMount = $('#scope-edit-mount', root);
   // Current portfolio and Previously owned are the family's book: viewed, never edited here.
   const viewOnly = resolved.scope === 'portfolio' || (resolved.scope === 'watchlist' && isPreviouslyOwned());

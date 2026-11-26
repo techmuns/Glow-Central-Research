@@ -14,10 +14,45 @@ import { openModal } from './screener.js';
 import { fmtMetric } from '../data/funnel-metrics.js';
 import { isLoaded as brokersLoaded, reports as brokerReportsAll } from '../data/broker-reports.js';
 import { brokerCall, brokerDirection } from '../data/broker-reports-shared.js';
-// The "Full 5-minute idea" report block: one saved copy per company, shared with the whole desk.
+import * as concalls from '../data/concall-scans.js';
+import { renderIdeaReport, quickSheetHtml, prettyDate } from './framework-idea-view.js';
+// The "Full 5-minute idea" report block: one saved copy per company, shared with the whole desk. It draws
+// through renderReport below, so the one-pager view applies to saved, streamed and fallback copies alike.
 import { reportBlockHtml, wireIdeaReport } from './framework-idea-report.js';
 
 const confWord = (c) => (c ? `<span class="fwd-conf">${escapeHtml(c)} confidence</span>` : '');
+
+// Draw the model's markdown report as the 5-Minute Idea one-pager (./framework-idea-view.js: two
+// boxes, themed points, numbered sources). A report that cannot be read that way goes through Ask
+// Research's DOM-based renderer as before; never innerHTML — this is model-produced text. Display
+// only: the company is read off the popup (`data-fwd-ticker`) so callers keep the 3-argument call.
+function renderReport(out, text, streaming) {
+  try {
+    const ticker = out?.closest?.('[data-fwd-ticker]')?.dataset.fwdTicker || '';
+    renderIdeaReport(out, text, { streaming: !!streaming, resolve: reportSourceResolver(ticker) });
+  } catch { if (out) out.textContent = String(text || ''); }
+}
+
+// Which of a report's "[Dashboard: …]" citations can be opened. A con-call citation dated to a call
+// opens that call's document when the con-call feed this app holds names exactly one for the company
+// on that date; otherwise it opens the Con-call tab on the company. Anything else stays plain text.
+function reportSourceResolver(ticker) {
+  const t = String(ticker || '').toUpperCase();
+  return ({ name, date }) => {
+    if (!t || !/con-?call|earnings[- ]?call/i.test(String(name || ''))) return null;
+    const tab = { href: `#/research/concall?company=${encodeURIComponent(t)}`, title: `Open ${t} on the Con-call tab` };
+    if (!date) return tab;
+    let rows = [];
+    try { rows = concalls.all() || []; } catch { rows = []; }
+    const urls = new Set();
+    for (const r of rows) {
+      if (String(r?.ticker || '').toUpperCase() !== t || (r.date || String(r.when || '').slice(0, 10)) !== date) continue;
+      const u = /^https?:\/\//i.test(r?.transcriptUrl || '') ? r.transcriptUrl : /^https?:\/\//i.test(r?.pptUrl || '') ? r.pptUrl : null;
+      if (u) urls.add(u);
+    }
+    return urls.size === 1 ? { href: [...urls][0], title: `Opens the ${prettyDate(date)} earnings-call document` } : tab;
+  };
+}
 
 // A cited source becomes a link only when it is an http(s) URL; everything is escaped.
 const citeList = (cites) => (cites || []).map((c) => {
@@ -158,22 +193,23 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
   if (row) for (const c of criteria || []) {
     const v = row.scores[c.key], reason = critReason(row, c.key);
     if (v === 2) likesC.push({ label: c.label, reason });
-    else if (v === 0 || v === 1) watchC.push({ label: c.label, reason });
+    else if (v === 0 || v === 1) watchC.push({ label: c.label, reason, score: v });
   }
-  const item = (o) => `<li><b>${escapeHtml(o.label)}</b>${o.reason ? ` — ${escapeHtml(o.reason)}` : ''}</li>`;
-  const plain = (t) => `<li>${escapeHtml(t)}</li>`;
-  const likeHtml = [...likesC.map(item), ...(fund ? likeFund(fund) : []).map(plain)].join('') || '<li class="fwd-muted">Nothing clearly stands out on the framework or the numbers yet.</li>';
-  const watchHtml = [...watchC.map(item), ...(fund ? watchFund(fund) : []).map(plain)].join('') || '<li class="fwd-muted">No clear red flags on the framework or the numbers.</li>';
+  // The quick read is drawn as the same one-pager as the AI report: each framework criterion is a
+  // themed point under its score, and the fundamentals that clear (or miss) the bar are one theme.
+  const crit = (score) => (o) => ({ title: o.label, points: o.reason ? [o.reason] : [], score });
+  const numbers = (list) => (list.length ? [{ title: 'On the numbers', points: list }] : []);
+  const quick = quickSheetHtml({
+    thesis: ideaThesis(row, (criteria || []).length || 5, company.name || company.ticker),
+    likes: [...likesC.map(crit(2)), ...numbers(fund ? likeFund(fund) : [])],
+    dislikes: [...watchC.sort((a, b) => a.score - b.score).map((o) => crit(o.score)(o)), ...numbers(fund ? watchFund(fund) : [])],
+  });
   // The detailed report needs an NSE symbol — the AI writer resolves the company from it. A company
   // with no symbol in our feeds gets the quick read only.
   const reportBlock = reportBlockHtml(company);
   return `<div class="fwd-idea">
-    <p class="fwd-idea-thesis">${escapeHtml(ideaThesis(row, (criteria || []).length || 5, company.name || company.ticker))}</p>
     ${reportBlock}
-    <div data-fwd-quick>
-      <div class="fwd-sh">What we like <span class="fwd-quick-tag">quick read</span></div><ul class="fwd-idea-list good">${likeHtml}</ul>
-      <div class="fwd-sh">What to watch</div><ul class="fwd-idea-list bad">${watchHtml}</ul>
-    </div>
+    <div data-fwd-quick>${quick}</div>
     ${streetView(company.ticker)}
     ${financialsStrip(fund)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
@@ -194,7 +230,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   const criteriaLen = (criteria || []).length || 5;
   const sub = `${company.ticker ? escapeHtml(company.ticker) : 'No NSE symbol in the feeds here'}${company.sector ? ' · ' + escapeHtml(company.sector) : ''}`;
   const aiAt = row?.aiAnsweredAt ? `<p class="fwd-foot">AI answers read ${escapeHtml(String(row.aiAnsweredAt).slice(0, 10))}${row.aiModel ? ` · ${escapeHtml(row.aiModel)}` : ''}. Each answer is the AI's reading of the company's own documents; the desk's score always wins. Score or override on the Framework grid.</p>` : '<p class="fwd-foot">Scores are an AI read of the company\'s documents where available, a financial proxy otherwise. Score or override on the Framework grid.</p>';
-  const html = `<div class="fwd">
+  const html = `<div class="fwd" data-fwd-ticker="${escapeHtml(company.ticker || '')}">
     <header class="fwd-hero">
       <div class="fwd-hero-id"><h3>${escapeHtml(company.name || company.ticker || '')}</h3><p>${sub}</p></div>
       <div class="fwd-hero-right">${totalBadge(row, criteriaLen)}<button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
@@ -227,5 +263,5 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   // The full research one-pager lives in the 5-Minute Idea panel, for a company that has one.
   if (onOpenFull) root.querySelector('[data-fwd-full]')?.addEventListener('click', () => { try { onOpenFull(); } catch {} });
   // The on-demand detailed AI report in the 5-Minute Idea panel.
-  wireIdeaReport(root, company);
+  wireIdeaReport(root, company, { render: renderReport });
 }
