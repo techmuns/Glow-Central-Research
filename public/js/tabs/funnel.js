@@ -15,7 +15,7 @@
 //               uploaded list, kept aside and scored on the same rubric).
 //           Both modes open ranked best-first by the Framework total (a Governance fail sorts
 //           last), which is the quantitative screen + qualitative score combined. The financial
-//           figures are shaded by their position in the list on screen (see toneBands below).
+//           figures are shaded by their position in the selected stage's list (see toneBands).
 //
 // Nothing is hardcoded — every threshold is an editable default (see data/funnel.js). The qualitative
 // columns read the shared Framework scores: a desk-typed score wins, else an AI read from the company's
@@ -532,7 +532,8 @@ function buildTable(rows, fwByKey) {
   const qualitative = tableMode === 'qualitative';
   const criteria = fwData?.criteria || [];
   const fwOf = (r) => fwByKey.get(r.key) || null;
-  const bands = toneBands(rows);
+  // Measured over the whole selected list, not the table's search/Watchlist filter — see toneBands.
+  const bands = toneBands(rows, listMode === 'client' ? 'on the client list' : `at the ${stageLabel(selectedStage)} stage`);
 
   const finCol = (label, key, fmt) => ({
     label, align: 'right', html: true,
@@ -623,17 +624,25 @@ function fwSort(f) {
   return f.scoredCount ? f.total : -1;
 }
 
-// Cell shading — a POSITION IN THIS LIST, column by column, never a verdict on the company. A
-// figure in the top fifth of the companies on screen is tinted green; one in the bottom fifth turns
-// amber; a growth figure below zero is red because it shrank, whatever its rank. Debt to equity is
-// read the other way round (less debt ranks higher). Size and the valuation multiples are left
-// unshaded: a bigger company or a higher P/E is not better or worse on its own. Every shaded cell
-// says in its title what the shade means and how many companies it was compared with.
+// Cell shading — a POSITION IN THE SELECTED LIST, column by column, never a verdict on the company.
+// A figure in the top fifth of the stage's companies (or the client list's) is tinted green; one in
+// the bottom fifth turns amber. Debt to equity is read the other way round (less debt ranks
+// higher). Size and the valuation multiples are left unshaded: a bigger company or a higher P/E is
+// not better or worse on its own.
+//
+// The fifths are measured over the WHOLE selected list, before the table's own search or Watchlist
+// filter, on purpose: a company searched for keeps the standing it has in the stage, rather than
+// being re-ranked against the handful of rows the search left (and one searched name would leave
+// nothing to rank against at all). So every shaded cell's title names that basis — the stage and
+// how many companies with a figure it was compared with — which stays true under any filter.
+//
+// A growth figure below zero is red at any list size: that reading is the sign of the figure itself
+// and needs no comparison, so TONE_MIN_ROWS (which guards the fifths) does not apply to it.
 const TONE_DIR = { roce: 1, roe: 1, salesGrowth3y: 1, profitVar3y: 1, cashConversionPct: 1, debtToEquity: -1 };
 const SHRINKS = new Set(['salesGrowth3y', 'profitVar3y']);
-const TONE_MIN_ROWS = 10; // fewer than this and a "fifth" is one or two companies — leave it unshaded
+const TONE_MIN_ROWS = 10; // fewer than this and a "fifth" is one or two companies — no fifths shown
 
-function toneBands(rows) {
+function toneBands(rows, scope) {
   const out = {};
   for (const [key, dir] of Object.entries(TONE_DIR)) {
     const vals = [];
@@ -643,7 +652,7 @@ function toneBands(rows) {
     const lo = vals[Math.floor(0.2 * (vals.length - 1))];
     const hi = vals[Math.ceil(0.8 * (vals.length - 1))];
     if (lo === hi) continue; // a column that barely varies has no top or bottom to show
-    out[key] = { lo, hi, dir, n: vals.length };
+    out[key] = { lo, hi, dir, n: vals.length, scope };
   }
   return out;
 }
@@ -670,9 +679,10 @@ function cell(v, fmt, key, label, bands) {
   const tone = typeof v === 'number' ? toneOf(key, v, bands) : '';
   const b = bands?.[key];
   const shown = `${num}${unit}`;
+  const basis = b ? `of the ${b.n} companies with a figure ${b.scope}${b.dir < 0 ? ' (lower is better)' : ''}` : '';
   const title = tone === 'neg' ? `${label} ${shown} — below zero`
-    : tone === 'top' ? `${label} ${shown} — in the top fifth of the ${b.n} companies in this list${b.dir < 0 ? ' (lower is better)' : ''}`
-    : tone === 'low' ? `${label} ${shown} — in the bottom fifth of the ${b.n} companies in this list${b.dir < 0 ? ' (lower is better)' : ''}`
+    : tone === 'top' ? `${label} ${shown} — in the top fifth ${basis}`
+    : tone === 'low' ? `${label} ${shown} — in the bottom fifth ${basis}`
     : '';
   return `<span class="fnl-v${tone ? ` fnl-v-${tone}` : ''}"${title ? ` title="${escapeHtml(title)}"` : ''}>${escapeHtml(num)}${unit ? `<span class="fnl-unit">${escapeHtml(unit)}</span>` : ''}</span>`;
 }

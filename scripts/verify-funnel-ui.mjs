@@ -85,6 +85,26 @@ try {
   assert.ok(pinned.gap < 2, `the company column stays at the scroller's left edge (off by ${pinned.gap}px after ${pinned.moved}px of scroll)`);
   pass('company column pinned while scrolling sideways');
 
+  // 2c') Shading is a position in the selected STAGE, and says so: a shaded cell names the stage and
+  //      its basis, and searching for that company keeps the same shade and the same sentence.
+  const shaded = await page.evaluate(() => {
+    const span = document.querySelector('.fnl-right tbody tr.row-line .fnl-v-top');
+    const tr = span?.closest('tr');
+    return span ? { name: tr.querySelector('[data-record-name]')?.textContent.trim(), key: tr.dataset.rowKey, title: span.getAttribute('title') } : null;
+  });
+  assert.ok(shaded, 'at least one figure is shaded as top fifth');
+  assert.match(shaded.title, /top fifth of the \d+ companies with a figure at the Valuation stage/, `a shaded cell names its basis (${shaded.title})`);
+  await page.fill('.fnl-right [data-table-search]', shaded.name);
+  await page.waitForTimeout(400);
+  const afterSearch = await page.evaluate(({ key, title }) => {
+    const tr = document.querySelector(`.fnl-right tbody tr.row-line[data-row-key="${CSS.escape(key)}"]`);
+    return !!tr && [...tr.querySelectorAll('.fnl-v-top')].some((s) => s.getAttribute('title') === title);
+  }, shaded);
+  assert.ok(afterSearch, 'a searched company keeps its stage-relative shade and title');
+  await page.fill('.fnl-right [data-table-search]', '');
+  await page.waitForTimeout(400);
+  pass(`shading is stage-relative and survives a search (${shaded.name})`);
+
   // 2d) The funnel folds into a rail: the table widens, the rail keeps a pip per stage that still
   //     switches the list, the choice survives a reload, and unfolding brings the panel back.
   const wideBefore = await page.evaluate(() => document.querySelector('.fnl-right').getBoundingClientRect().width);
