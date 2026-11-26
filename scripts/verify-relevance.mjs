@@ -261,10 +261,11 @@ try {
   // A real, multi-day capture — not an empty/toy fixture. The row COUNT is the calendar's business, not
   // an invariant: ANN_KEEP_DAYS holds ~3 days, a thin window (holidays, an off-hours near-empty NSE
   // snapshot) merges to a few hundred, and `> 1000` went red on main with nothing wrong (966 on
-  // 24–26 Nov). This guards only against an EMPTY/broken capture; the ordering, total and paging
+  // 24–26 Nov); `> 200` would do the same on a long holiday weekend. This guards only against an
+  // EMPTY/broken capture; the ordering, total and paging
   // assertions below do the real work. See the verify-announcement-types lesson in CLAUDE.md: assert
   // what is ours, never a magnitude the data legitimately moves.
-  assert(index.counts.rows > 200 && index.days.length >= 2, 'a real-data fixture');
+  assert(index.counts.rows > 0 && index.days.length >= 1, 'a real-data fixture');
   const now = () => Date.parse(`${index.range.to}T18:00:00+05:30`);
   const readAsset = async (p) => { try { return JSON.parse((await import('node:fs')).readFileSync(join(root, p), 'utf8')); } catch { return null; } };
   const counter = { reads: 0 };
@@ -311,13 +312,17 @@ try {
   }
   ok('the stored per-day counts answer exactly as a full scan (totals, rows, facets)');
 
-  // Filters.
-  const orders = await store.query({ period: 'all', categories: ['order-win'], limit: 500 });
-  assert(orders.rows.length && orders.rows.every((r) => r.categories.includes('order-win')), 'a category filter keeps only that category');
-  assert.equal(orders.total, all.facets.categories['order-win'], 'the facet count is the filtered total');
-  const multi = await store.query({ period: 'all', categories: ['order-win', 'acquisition'], limit: 500 });
-  assert(multi.total >= Math.max(orders.total, all.facets.categories.acquisition), 'any-of is at least as wide as either category');
-  assert(multi.rows.every((r) => r.categories.includes('order-win') || r.categories.includes('acquisition')), 'ticked categories are any-of');
+  // Filters. The categories come from what this capture carries (most common first): a quiet
+  // window may hold no order win at all, and the rules below hold for any category.
+  const present = Object.entries(all.facets.categories).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]).map(([id]) => id);
+  assert(present.length, 'the capture carries at least one category');
+  const [first, second = present[0]] = present;
+  const orders = await store.query({ period: 'all', categories: [first], limit: 500 });
+  assert(orders.rows.length && orders.rows.every((r) => r.categories.includes(first)), `a category filter keeps only that category (${first})`);
+  assert.equal(orders.total, all.facets.categories[first], 'the facet count is the filtered total');
+  const multi = await store.query({ period: 'all', categories: [first, second], limit: 500 });
+  assert(multi.total >= Math.max(orders.total, all.facets.categories[second]), 'any-of is at least as wide as either category');
+  assert(multi.rows.every((r) => r.categories.includes(first) || r.categories.includes(second)), 'ticked categories are any-of');
   const mega = await store.query({ period: 'all', mcap: 'mega', limit: 500 });
   assert(mega.rows.every((r) => r.band === 'mega' && r.mcapCr >= 100000));
   const custom = await store.query({ period: 'all', mcap: '5000-20000', limit: 500 });

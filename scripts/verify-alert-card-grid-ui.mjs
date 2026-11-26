@@ -50,6 +50,20 @@ try{
   focused:window.reader.contains(document.activeElement),text:window.reader.textContent}));
  assert(held.same&&held.open&&held.focused,'a new source retains the reading node, expanded evidence and focus');
  assert(Math.abs(held.top-held.before)<=2,JSON.stringify(held));assert(held.text.includes('corrected'));
+ // A caller that repaints above the grid (a toolbar, a pill) hands over the card it measured
+ // BEFORE doing so, and the grid alone keeps that card where the reader saw it. Measuring again
+ // afterwards would hold it 240px lower, and a second correction by the caller fought the grid.
+ const handed=await page.evaluate(async()=>{
+  const reader=[...document.querySelectorAll('[data-ai-card]')].find(node=>node.getBoundingClientRect().bottom>0);
+  const key=reader.dataset.aiKey,top=reader.getBoundingClientRect().top;
+  const banner=document.createElement('div');banner.id='above-grid';banner.style.height='240px';document.querySelector('#cards').before(banner);
+  window.grid.update([{key:'NEW2',title:'Second arrival',height:400},...window.cards],{reading:{key,top}});
+  await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+  const after=document.querySelector('[data-ai-key="'+key+'"]')?.getBoundingClientRect().top;
+  banner.remove();window.grid.update(window.cards);
+  return {key,top,after};
+ });
+ assert(Math.abs(handed.after-handed.top)<=2,'the grid holds the card the caller measured before repainting above it '+JSON.stringify(handed));
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(100);
  assert((await page.locator('[data-ai-card]').count())<=6);
  assert(await page.evaluate(()=>!!document.querySelector('[data-ai-key="'+window.readerKey+'"]')),'responsive regrouping retains the company being read');
