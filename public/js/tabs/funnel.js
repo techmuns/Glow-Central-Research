@@ -159,7 +159,6 @@ function paint() {
   const ctx = ctxRef;
   if (!ctx) return;
   lastRes = runFunnel(companies, cfg, { framework: fwScreenMap(), inflection });
-  const cap = fundamentals.meta();
 
   const fw = frameworkRowsFor(frameworkListCompanies());
   let rows = activeDisplayRows();
@@ -171,7 +170,7 @@ function paint() {
   const clientMode = listMode === 'client';
 
   ctx.root.innerHTML = `
-    ${sectionHead({ title: meta.title, meta: headMeta(cap) })}
+    ${sectionHead({ title: meta.title })}
     <div class="fnl-grid${clientMode ? ' fnl-grid-noleft' : ''}">
       <aside class="fnl-left">
         ${clientMode ? clientAside() : `${leftHead()}
@@ -184,7 +183,6 @@ function paint() {
             <span class="fnl-right-count">${rows.length} ${clientMode ? 'companies' : 'companies'}</span></div>
           ${modeToggles()}
         </div>
-        ${tableLegend()}
         ${table.html}
       </section>
     </div>
@@ -213,20 +211,6 @@ function frameworkListCompaniesScreened() {
   return companies.map((c) => ({ key: String(c.ticker).toUpperCase(), name: c.name || c.ticker, ticker: String(c.ticker).toUpperCase(), sector: c.sector || c.broadSector || null }));
 }
 
-function headMeta(cap) {
-  if (listMode === 'client') {
-    const n = (fwData?.companies || []).length;
-    return `<div class="text-xs text-slate-500 text-right">
-      <div><span class="font-semibold text-slate-700">${n}</span> companies on the client's uploaded list</div>
-      <div>scored on the same Framework · fundamentals ${capNote(cap)}</div>
-    </div>`;
-  }
-  return `<div class="text-xs text-slate-500 text-right">
-    <div><span class="font-semibold text-slate-700">${lastRes.survivors.length}</span> companies pass the full funnel</div>
-    <div>${companies.length} in the universe · fundamentals ${capNote(cap)}</div>
-  </div>`;
-}
-
 function clientAside() {
   const n = (fwData?.companies || []).length;
   const withTicker = (fwData?.companies || []).filter((c) => c.ticker).length;
@@ -252,27 +236,13 @@ function modeToggles() {
   </div>`;
 }
 
-function capNote(cap) {
-  if (!cap || !cap.capturedAt) return 'snapshot';
-  const d = new Date(cap.capturedAt);
-  if (Number.isNaN(d.getTime())) return 'snapshot';
-  return `captured ${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`;
-}
-
 function stageLabel(id) { return (STAGES.find((s) => s.id === id) || {}).label || id; }
-
-// A one-line legend for the Framework score column (shown as "Framework" in the financial view and
-// "Total" in the qualitative view): the desk's qualitative score, out of 10.
-function tableLegend() {
-  return `<p class="fnl-legend">The <strong>Framework</strong> score is the desk's qualitative total, out of 10 — higher is better; <strong>gov&nbsp;✕</strong> marks a governance fail.</p>`;
-}
 
 function leftHead() {
   return `<div class="fnl-lefthead">
     <span class="fnl-lefthead-title">Screening funnel</span>
     <button type="button" class="fnl-reset" data-fnl-reset>Reset all</button>
-  </div>
-  <p class="fnl-funnel-caption">Each step filters the list — the big number is how many companies remain, and the band narrows as the list shrinks.</p>`;
+  </div>`;
 }
 
 // The per-stage AND/OR control, written as a plain sentence a non-analyst can read: a company must
@@ -644,7 +614,7 @@ function liveUpdate() {
       <div><span class="fnl-right-stage">${escapeHtml(stageLabel(selectedStage))}</span>
         <span class="fnl-right-count">${rows.length} companies</span></div>
       ${modeToggles()}
-    </div>${tableLegend()}${table.html}`;
+    </div>${table.html}`;
     tableOff?.();
     tableView = table.view;
     tableOff = table.wire(ctx.root);
