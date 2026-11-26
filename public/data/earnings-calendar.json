@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-11-25T10:20:43.788Z",
-  "from": "2026-11-22",
-  "to": "2026-12-16",
+  "capturedAt": "2026-11-26T03:23:24.464Z",
+  "from": "2026-11-23",
+  "to": "2026-12-17",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2026-12-17",
+      "displayDate": "17 Dec",
+      "count": 0
+    },
     {
       "date": "2026-12-16",
       "displayDate": "16 Dec",
@@ -14,7 +19,7 @@
     {
       "date": "2026-12-15",
       "displayDate": "15 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-14",
@@ -89,7 +94,7 @@
     {
       "date": "2026-11-30",
       "displayDate": "30 Nov",
-      "count": 0
+      "count": 2
     },
     {
       "date": "2026-11-29",
@@ -99,17 +104,17 @@
     {
       "date": "2026-11-28",
       "displayDate": "28 Nov",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-11-27",
       "displayDate": "27 Nov",
-      "count": 0
+      "count": 3
     },
     {
       "date": "2026-11-26",
       "displayDate": "26 Nov",
-      "count": 3
+      "count": 5
     },
     {
       "date": "2026-11-25",
@@ -119,20 +124,43 @@
     {
       "date": "2026-11-24",
       "displayDate": "24 Nov",
-      "count": 8
+      "count": 6
     },
     {
       "date": "2026-11-23",
       "displayDate": "23 Nov",
       "count": 6
-    },
-    {
-      "date": "2026-11-22",
-      "displayDate": "22 Nov",
-      "count": 0
     }
   ],
   "byDate": {
+    "2026-12-15": {
+      "rows": [
+        {
+          "scId": "APF02",
+          "name": "Anya Polytech Fertilizers",
+          "shortName": null,
+          "resultDate": "2026-12-15",
+          "displayDate": "15 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 15,
+          "changePct": -1.64,
+          "marketCap": 180,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
+          "ticker": "ANYA",
+          "fullName": "Anya Polytech &",
+          "industry": "Packaging - Packaging Materials",
+          "shares": 120000000,
+          "mktCapAtBuild": 180
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "26/11/2026"
+    },
     "2026-12-05": {
       "rows": [
         {
@@ -159,7 +187,138 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/11/2026"
+      "asOnDate": "26/11/2026"
+    },
+    "2026-11-30": {
+      "rows": [
+        {
+          "scId": "RI45",
+          "name": "RBM Infracon",
+          "shortName": null,
+          "resultDate": "2026-11-30",
+          "displayDate": "30 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 201.65,
+          "changePct": -0.47,
+          "marketCap": 214.41,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
+          "ticker": "RBMINFRA",
+          "fullName": "RBM Infracon",
+          "industry": "Engineering",
+          "shares": 10633000,
+          "mktCapAtBuild": 214.41
+        },
+        {
+          "scId": "NIS",
+          "name": "Nova Iron & Steel",
+          "shortName": null,
+          "resultDate": "2026-11-30",
+          "displayDate": "30 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 13.06,
+          "changePct": 4.43,
+          "marketCap": 47.2,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/steel-sponge-iron/novaironsteel/NIS"
+        }
+      ],
+      "scheduledCount": 2,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "26/11/2026"
+    },
+    "2026-11-28": {
+      "rows": [
+        {
+          "scId": "TE03",
+          "name": "EBIX",
+          "shortName": null,
+          "resultDate": "2026-11-28",
+          "displayDate": "28 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 13.89,
+          "changePct": -1.49,
+          "marketCap": 297.65,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/ebix/TE03",
+          "ticker": "EBIX",
+          "fullName": "EBIX",
+          "industry": "Miscellaneous",
+          "shares": 214294160,
+          "mktCapAtBuild": 297.65
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "26/11/2026"
+    },
+    "2026-11-27": {
+      "rows": [
+        {
+          "scId": "GSC01",
+          "name": "Setco Automotive",
+          "shortName": null,
+          "resultDate": "2026-11-27",
+          "displayDate": "27 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 17.04,
+          "changePct": -3.89,
+          "marketCap": 227.94,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/auto-ancillaries/setcoautomotive/SA14",
+          "ticker": "SETCO",
+          "fullName": "Setco Auto",
+          "industry": "Auto Ancillaries - Clutches",
+          "shares": 133767275,
+          "mktCapAtBuild": 227.94
+        },
+        {
+          "scId": "RI12",
+          "name": "HAMPTON SKY REALTY",
+          "shortName": null,
+          "resultDate": "2026-11-27",
+          "displayDate": "27 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 6.58,
+          "changePct": -1.2,
+          "marketCap": 180.43,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/real-estate-operations/hamptonskyrealty/RPI04",
+          "ticker": "HAMPTON",
+          "fullName": "HAMPTON SKY",
+          "industry": "Real Estate Operations",
+          "shares": 274207700,
+          "mktCapAtBuild": 180.43
+        },
+        {
+          "scId": "DPC",
+          "name": "Mitshi India",
+          "shortName": null,
+          "resultDate": "2026-11-27",
+          "displayDate": "27 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 11.63,
+          "changePct": -3.85,
+          "marketCap": 10.23,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/paints-varnishes/mitshiindia/DPC"
+        }
+      ],
+      "scheduledCount": 3,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "26/11/2026"
     },
     "2026-11-26": {
       "rows": [
@@ -190,11 +349,30 @@
           "displayDate": "26 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 253.8,
+          "ltp": 251.8,
           "changePct": 2.84,
-          "marketCap": 268.29,
+          "marketCap": 266.17,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cables/johnsoncabelectricals/JEL"
+        },
+        {
+          "scId": "HIL01",
+          "name": "HGS India",
+          "shortName": null,
+          "resultDate": "2026-11-26",
+          "displayDate": "26 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 195.75,
+          "changePct": -5.32,
+          "marketCap": 212.56,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/hgsindia/HIL02",
+          "ticker": "HGSINDIALT",
+          "fullName": "HGS India",
+          "industry": "Engineering - Industrial Equipments",
+          "shares": 10858713,
+          "mktCapAtBuild": 212.56
         },
         {
           "scId": "GLC",
@@ -204,18 +382,32 @@
           "displayDate": "26 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 35.47,
+          "ltp": 35.24,
           "changePct": 18.19,
-          "marketCap": 29.07,
+          "marketCap": 28.88,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/logistics/gblogisticscommerce/GLC"
+        },
+        {
+          "scId": "JTP",
+          "name": "Annvrridhhi Ventures",
+          "shortName": null,
+          "resultDate": "2026-11-26",
+          "displayDate": "26 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 8,
+          "changePct": -0.99,
+          "marketCap": 24.68,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-investments/annvrridhhiventures/JTP"
         }
       ],
-      "scheduledCount": 3,
+      "scheduledCount": 5,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/11/2026"
+      "asOnDate": "26/11/2026"
     },
     "2026-11-25": {
       "rows": [
@@ -239,42 +431,18 @@
           "mktCapAtBuild": 105767.79
         },
         {
-          "scId": "RI45",
-          "name": "RBM Infracon",
+          "scId": "KJA",
+          "name": "ELITECON INTERNATIONAL",
           "shortName": null,
           "resultDate": "2026-11-25",
           "displayDate": "25 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 201.65,
-          "changePct": -0.47,
-          "marketCap": 214.41,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
-          "ticker": "RBMINFRA",
-          "fullName": "RBM Infracon",
-          "industry": "Engineering",
-          "shares": 10633000,
-          "mktCapAtBuild": 214.41
-        },
-        {
-          "scId": "APF02",
-          "name": "Anya Polytech Fertilizers",
-          "shortName": null,
-          "resultDate": "2026-11-25",
-          "displayDate": "25 Nov",
-          "quarter": "Q2-2026",
-          "time": null,
-          "ltp": 15,
-          "changePct": -1.64,
-          "marketCap": 180,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
-          "ticker": "ANYA",
-          "fullName": "Anya Polytech",
-          "industry": "Packaging - Packaging Materials",
-          "shares": 120000000,
-          "mktCapAtBuild": 180
+          "ltp": 4.45,
+          "changePct": -4.71,
+          "marketCap": 711.33,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cigarettes-tobacco/eliteconinternational/KJA"
         },
         {
           "scId": "APL13",
@@ -308,13 +476,27 @@
           "industry": "Sugar",
           "shares": 41279020,
           "mktCapAtBuild": 34.18
+        },
+        {
+          "scId": "SIL16",
+          "name": "SBL Infratech",
+          "shortName": null,
+          "resultDate": "2026-11-25",
+          "displayDate": "25 Nov",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 46.5,
+          "changePct": 9.98,
+          "marketCap": 3.77,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/construction-real-estate/sblinfratech/SIL18"
         }
       ],
       "scheduledCount": 5,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/11/2026"
+      "asOnDate": "26/11/2026"
     },
     "2026-11-24": {
       "rows": [
@@ -350,25 +532,6 @@
           "marketCap": 471.7,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/electronic-goods/wisconindustries/WIL02"
-        },
-        {
-          "scId": "GSC01",
-          "name": "Setco Automotive",
-          "shortName": null,
-          "resultDate": "2026-11-24",
-          "displayDate": "24 Nov",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 17.04,
-          "changePct": -3.89,
-          "marketCap": 227.94,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/auto-ancillaries/setcoautomotive/SA14",
-          "ticker": "SETCO",
-          "fullName": "Setco Auto",
-          "industry": "Auto Ancillaries - Clutches",
-          "shares": 133767275,
-          "mktCapAtBuild": 227.94
         },
         {
           "scId": "II19",
@@ -423,20 +586,6 @@
           "mktCapAtBuild": 15.3
         },
         {
-          "scId": "DPC",
-          "name": "Mitshi India",
-          "shortName": null,
-          "resultDate": "2026-11-24",
-          "displayDate": "24 Nov",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 12,
-          "changePct": -3.85,
-          "marketCap": 10.56,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/paints-varnishes/mitshiindia/DPC"
-        },
-        {
           "scId": "NBI01",
           "name": "Natural Biocon (India)",
           "shortName": null,
@@ -451,11 +600,11 @@
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/naturalbioconindia/NBI01"
         }
       ],
-      "scheduledCount": 8,
+      "scheduledCount": 6,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/11/2026"
+      "asOnDate": "26/11/2026"
     },
     "2026-11-23": {
       "rows": [
@@ -479,18 +628,18 @@
           "mktCapAtBuild": 4136.22
         },
         {
-          "scId": "KJA",
-          "name": "ELITECON INTERNATIONAL",
+          "scId": "SVR",
+          "name": "Shri Venkatesh Refineries",
           "shortName": null,
           "resultDate": "2026-11-23",
           "displayDate": "23 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 4.44,
-          "changePct": -4.93,
-          "marketCap": 709.73,
+          "ltp": 740,
+          "changePct": 1.04,
+          "marketCap": 1636.83,
           "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cigarettes-tobacco/eliteconinternational/KJA"
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/vegetable-oils-products/shrivenkateshrefineries/SVR"
         },
         {
           "scId": "EEM",
@@ -539,7 +688,7 @@
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/iron-steel/krishcastrappingsolutions/KSS02",
           "ticker": "KRISHCA",
-          "fullName": "Krishca Strap",
+          "fullName": "KRISHCA",
           "industry": "Iron & Steel",
           "shares": 15927750,
           "mktCapAtBuild": 293.15
@@ -552,9 +701,9 @@
           "displayDate": "23 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 105.5,
+          "ltp": 105.25,
           "changePct": 6.33,
-          "marketCap": 138.23,
+          "marketCap": 137.91,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/electrodes-welding-equipment/carverroboweld/CRL03"
         }
@@ -563,7 +712,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/11/2026"
+      "asOnDate": "26/11/2026"
     }
   }
 }
