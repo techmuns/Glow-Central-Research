@@ -101,10 +101,21 @@ export class FrameworkIdeaStore {
 
   /** Save (or overwrite) a company's report from a fresh generation. Returns a named outcome; an
    * oversized or empty body is refused rather than truncated, so a half report never reaches the
-   * shared copy. Clears any claim: the run it announced has landed. */
-  set(ticker, { text, model } = {}) {
+   * shared copy. Clears any claim: the run it announced has landed.
+   *
+   * CONDITIONAL REPLACEMENT. A browser re-saving a report it wrote earlier but could not save passes
+   * `expect` — the generatedAt of the copy that report replaced (null: there was none). The write
+   * lands only while the row still holds exactly that version; otherwise it is refused as `stale`
+   * with the current version, so a late re-save can never overwrite a newer report another reader
+   * saved meanwhile. Checked here, in the same synchronous step as the write, because a browser's
+   * own comparison is against a read that may already be out of date (or an archive copy). */
+  set(ticker, { text, model, expect } = {}) {
     const v = this.validate(ticker, text);
     if (v.error) return { ok: false, reason: v.error };
+    if (expect !== undefined) {
+      const current = this.get(v.t)?.generatedAt ?? null;
+      if (current !== (expect ?? null)) return { ok: false, reason: 'stale', ticker: v.t, generatedAt: current };
+    }
     const at = new Date(this.now()).toISOString();
     this.rows(
       `INSERT INTO framework_ideas (ticker, text, model, created_at) VALUES (?,?,?,?)

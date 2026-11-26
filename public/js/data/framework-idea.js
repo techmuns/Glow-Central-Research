@@ -123,10 +123,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * POST to the shared store. mode 'set' (a fresh generation, overwrites) or 'seed' (insert-if-absent,
- * keeps `generatedAt`). Retries a transient refusal; returns { ok, generatedAt, applied } or
+ * keeps `generatedAt`). `expect` (a set only) makes the replacement CONDITIONAL on the server: it
+ * lands only while the row still holds that version (null: no row), else { ok: false, reason:
+ * 'stale', current }. Retries a transient refusal; returns { ok, generatedAt, applied } or
  * { ok: false, reason, permanent }. Never throws.
  */
-export async function saveIdea(t, { text, model = null, generatedAt = null }, { mode = 'set', attempts = 3, fetchImpl = fetch, wait = sleep } = {}) {
+export async function saveIdea(t, { text, model = null, generatedAt = null }, { mode = 'set', expect = undefined, attempts = 3, fetchImpl = fetch, wait = sleep } = {}) {
   const ticker = normTicker(t);
   if (!shareable(ticker)) return { ok: false, reason: 'symbol', permanent: true };
   let reason = 'network';
@@ -135,10 +137,11 @@ export async function saveIdea(t, { text, model = null, generatedAt = null }, { 
       const r = await fetchImpl(IDEA_ROUTE, {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ mode, ticker, text, model, ...(mode === 'seed' && generatedAt ? { generatedAt } : {}) }),
+        body: JSON.stringify({ mode, ticker, text, model, ...(mode === 'seed' && generatedAt ? { generatedAt } : {}), ...(mode === 'set' && expect !== undefined ? { expect } : {}) }),
       });
       const b = await r.json().catch(() => null);
       if (r.ok && b?.ok === true) return { ok: true, generatedAt: b.generatedAt || null, applied: b.applied !== false };
+      if (r.status === 409 && b?.reason === 'stale') return { ok: false, reason: 'stale', current: b.generatedAt ?? null, permanent: true };
       reason = b?.reason || `HTTP ${r.status}`;
       if (NO_STORE_STATUS.has(r.status)) return { ok: false, reason: 'no-store', permanent: true };
       if (!RETRY_STATUS.has(r.status)) return { ok: false, reason, permanent: true };
@@ -180,7 +183,9 @@ const claimId = () => {
  *   { show: idea|local|null, sync: null | { mode, promise } }
  * — a report this device generated that the store has not confirmed is saved again (set) only where
  *   the desk holds nothing, or still holds EXACTLY the copy that generation replaced (`base`, a server
- *   date) — never on this device's clock, which can be ahead and would overwrite a newer desk copy;
+ *   date) — never on this device's clock, which can be ahead and would overwrite a newer desk copy.
+ *   The re-save carries that expectation (`expect`) and the STORE enforces it in the same step as the
+ *   write, because this read may be stale or from the archive; a refused re-save comes back 'stale';
  *   a copy the desk lacks altogether is offered (seed, original date kept); otherwise the desk's copy
  *   wins and is mirrored here.
  */
@@ -196,7 +201,8 @@ export function reconcile(t, local, read, { fetchImpl = fetch } = {}) {
   const canWrite = read?.status === 'found' || read?.status === 'none';
   if (!canWrite) return { show: { ...local, from: 'device' }, sync: null };
   const mode = local.unsaved ? 'set' : 'seed';
-  const promise = saveIdea(ticker, { text: local.text, model: local.model, generatedAt: local.at ? new Date(local.at).toISOString() : null }, { mode, fetchImpl })
+  const expect = mode === 'set' ? (replacesShared ? local.base : null) : undefined;
+  const promise = saveIdea(ticker, { text: local.text, model: local.model, generatedAt: local.at ? new Date(local.at).toISOString() : null }, { mode, expect, fetchImpl })
     .then((res) => {
       if (res.ok) writeLocal(ticker, { text: local.text, at: Date.parse(res.generatedAt || '') || local.at, model: local.model });
       return res;

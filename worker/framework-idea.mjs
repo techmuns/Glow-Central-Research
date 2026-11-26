@@ -9,7 +9,9 @@ import { API as GITHUB_API, parseRepo } from './github-actions.mjs';
 // GET  /api/framework-idea?list=1    -> { ok, ideas: [{ ticker, model, generatedAt }] } — no text;
 //                                       what the GitHub archive job compares against its copy
 // POST /api/framework-idea           -> { mode, ticker, text?, model?, generatedAt? }
-//                                       mode 'set' (default) saves a fresh generation for everyone,
+//                                       mode 'set' (default) saves a fresh generation for everyone
+//                                       (with `expect`: only while the row still holds that version,
+//                                       else 409 stale),
 //                                       'seed' offers a copy this device holds (insert-if-absent),
 //                                       'claim' { id, force? } / 'release' { id } mark a generation as
 //                                       started / abandoned; a claim is exclusive (acquired: false while
@@ -83,9 +85,14 @@ export async function handleFrameworkIdea(request, env, ctx = null, { onSaved = 
     result = await store.frameworkIdeaWrite(mode, input?.ticker, {
       text: input?.text, model: input?.model, generatedAt: input?.generatedAt,
       id: typeof input?.id === 'string' ? input.id : null, force: input?.force === true,
+      // Present only on a conditional re-save; `null` (no prior copy) is a real expectation.
+      ...(input && Object.prototype.hasOwnProperty.call(input, 'expect') ? { expect: typeof input.expect === 'string' ? input.expect : null } : {}),
     });
   } catch {
     return fail('framework-idea-unavailable', 503);
+  }
+  if (result?.reason === 'stale') {
+    return Response.json({ ok: false, reason: 'stale', generatedAt: result.generatedAt ?? null }, { status: 409, headers: { 'cache-control': 'no-store' } });
   }
   if (!result?.ok) return fail(result?.reason || 'invalid-request', 400);
   if ((mode === 'set' || (mode === 'seed' && result.applied)) && typeof onSaved === 'function') {

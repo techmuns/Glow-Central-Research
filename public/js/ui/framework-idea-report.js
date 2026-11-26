@@ -55,6 +55,7 @@ const REASONS = {
   'too-large': 'the report is larger than the store accepts',
   'no-store': 'this deployment has no shared store',
   symbol: 'this symbol can’t be shared',
+  stale: 'someone on the desk saved a newer report',
 };
 const reasonOf = (r) => REASONS[r] || (r ? String(r) : 'unknown reason');
 
@@ -80,6 +81,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
   let shown = null;
   let base = null;   // the server date of the shared copy on screen — what a regeneration replaces
   let poll = null;
+  let staleReloads = 0;   // a refused (stale) re-save re-reads the desk's newer copy — once, never a loop
   let unsubscribe = null;
 
   const state = (s) => { block.dataset.state = s; };
@@ -135,8 +137,9 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     if (!local) return;
     e.currentTarget.disabled = true;
     say('busy', 'Saving it for the desk…');
-    const res = await saveIdea(ticker, local, { mode: 'set' });
+    const res = await saveIdea(ticker, local, { mode: 'set', expect: local.base ?? null });
     if (!alive()) return;
+    if (res.reason === 'stale' && staleReloads++ < 1) { load(); return; }   // the desk has a newer copy
     if (res.ok) {
       const at = Date.parse(res.generatedAt || '') || local.at;
       writeLocal(ticker, { text: local.text, at, model: local.model });
@@ -162,6 +165,8 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
         say('busy', `This device’s copy · generated ${when} · sharing it with the desk…`);
         sync.promise.then((res) => {
           if (!alive() || shown !== copy.text) return;
+          // Somebody saved a newer report meanwhile: show theirs rather than offer ours over it.
+          if (res.reason === 'stale' && staleReloads++ < 1) { load(); return; }
           if (res.ok) say('ok', `Saved copy · generated ${dateOf(Date.parse(res.generatedAt || '') || copy.at)} · now shared with the desk`);
           else { say('warn', `This device’s copy · generated ${when} — couldn’t share it with the desk yet (${reasonOf(res.reason)}).`); setButtons(saveButton(), regenerateButton()); }
         });

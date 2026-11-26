@@ -6093,7 +6093,7 @@ Ticker rule `^[A-Z0-9][A-Z0-9&._-]{0,39}$`; text ≤ 60,000 UTF-8 bytes, refused
 | --- | --- |
 | `GET /api/framework-idea?ticker=X` | `{ ok: true, idea: { ticker, text, model, generatedAt } \| null, generating: { since } \| null }` — private, ETagged |
 | `GET /api/framework-idea?list=1` | `{ ok: true, ideas: [{ ticker, model, generatedAt }] }` — no text |
-| `POST { mode: 'set', ticker, text, model? }` | overwrite with a fresh generation (server time); clears the claim |
+| `POST { mode: 'set', ticker, text, model?, expect? }` | overwrite with a fresh generation (server time); clears the claim. With `expect` (a `generatedAt`, or `null` for "no copy") the replacement is conditional, checked by the store in the same step as the write: a row that no longer holds that version answers **409** `{ reason: 'stale', generatedAt: <current> }` and nothing is written. The browser sends `expect` when it re-saves a report it could not save earlier |
 | `POST { mode: 'seed', ticker, text, model?, generatedAt? }` | insert only if absent, keeping a plausible past `generatedAt`; `applied: false` otherwise |
 | `POST { mode: 'claim', ticker, id, force? }` | claim the generation — EXCLUSIVE: `acquired: false` (+ `since`) while another reader's unexpired claim holds; the browser then waits instead of generating. `force` is the reader's explicit "Generate anyway". Expires after 4 min; a set clears it |
 | `POST { mode: 'release', ticker, id }` | abandon a claim — only its owner's `id` frees it |

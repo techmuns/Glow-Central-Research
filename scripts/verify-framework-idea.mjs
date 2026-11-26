@@ -234,6 +234,20 @@ await (async () => {
     assert.equal(store.claim('HAL', { id: 'b' }).acquired, true, 'an expired claim is free to take');
   });
 
+  await test('a conditional set lands only while the row still holds the expected version', () => {
+    const store = makeStore();
+    assert.equal(store.set('INFY', { text: 'first', expect: null }).ok, true, 'expect null: there was no copy — lands');
+    const x = store.get('INFY').generatedAt;
+    assert.equal(store.set('INFY', { text: 'again', expect: null }).reason, 'stale', 'expect null over a row is refused');
+    store.set('INFY', { text: 'Y by another reader' });
+    const stale = store.set('INFY', { text: 'late re-save based on X', expect: x });
+    assert.equal(stale.ok, false);
+    assert.equal(stale.reason, 'stale');
+    assert.equal(stale.generatedAt, store.get('INFY').generatedAt, 'and names the current version');
+    assert.equal(store.get('INFY').text, 'Y by another reader', 'the newer copy is untouched');
+    assert.equal(store.set('INFY', { text: 'based on Y', expect: store.get('INFY').generatedAt }).ok, true, 'the matching version lands');
+  });
+
   await test('list carries every ticker and date and no report text', () => {
     const store = makeStore();
     store.set('INFY', { text: REPORT, model: 'claude' });
@@ -281,6 +295,17 @@ await (async () => {
     assert.equal((await post({ mode: 'release', ticker: 'INFY' })).status, 200);
     assert.deepEqual(saved, ['INFY', 'HAL']);
     assert.equal((await post({ mode: 'bogus', ticker: 'INFY' })).status, 400);
+  });
+
+  await test('a stale conditional set is a 409 naming the current version, and writes nothing', async () => {
+    const store = makeStore();
+    store.set('INFY', { text: 'Y' });
+    const res = await handleFrameworkIdea(req('POST', { body: JSON.stringify({ ticker: 'INFY', text: 'late', expect: '2026-01-01T00:00:00.000Z' }) }), mockEnv(store));
+    assert.equal(res.status, 409);
+    const body = await res.json();
+    assert.equal(body.reason, 'stale');
+    assert.equal(body.generatedAt, store.get('INFY').generatedAt);
+    assert.equal(store.get('INFY').text, 'Y');
   });
 
   await test('a report with many newlines and quotes still fits the request bound', async () => {
@@ -351,7 +376,7 @@ await (async () => {
   console.log('\n— the reader (public/js/data/framework-idea.js), end to end against the store —');
 
   // A simulated site: the real route over a real store, plus the committed archive as static files.
-  function site({ store, files = new Map(), apiStatus = null, malformed = false, failPosts = 0 } = {}) {
+  function site({ store, files = new Map(), apiStatus = null, getStatus = null, malformed = false, failPosts = 0 } = {}) {
     const env = mockEnv(store);
     const calls = [];
     let postsToFail = failPosts;
@@ -361,7 +386,7 @@ await (async () => {
       calls.push(`${method} ${url.pathname}${url.search}`);
       if (url.pathname === '/api/research') throw new Error('a read must never reach the AI writer');
       if (url.pathname === '/api/framework-idea') {
-        if (apiStatus) return new Response(JSON.stringify({ ok: false, reason: 'framework-idea-unavailable' }), { status: apiStatus });
+        if (apiStatus || (getStatus && method === 'GET')) return new Response(JSON.stringify({ ok: false, reason: 'framework-idea-unavailable' }), { status: apiStatus || getStatus });
         if (malformed) return new Response('{}', { status: 200 });
         if (method === 'POST' && postsToFail > 0) { postsToFail--; return new Response('{"ok":false,"reason":"framework-idea-unavailable"}', { status: 503 }); }
         const headers = { ...(init.headers || {}), origin: ORIGIN, 'sec-fetch-site': 'same-origin' };
@@ -595,6 +620,29 @@ await (async () => {
     assert.equal(out2.sync?.mode, 'set', 'a regeneration of exactly the desk copy replaces it, by server date');
     await out2.sync.promise;
     assert.equal(store.get('INFY').text, 'my unsaved regeneration');
+  });
+
+  await test('the store refuses a re-save that a stale archive read let through (live GET down, archive at X, store at Y)', async () => {
+    device();
+    const store = makeStore();
+    store.set('INFY', { text: 'X — archived' });
+    const x = store.get('INFY').generatedAt;
+    const files = new Map([
+      ['index.json', { schema: 1, ideas: { INFY: { generatedAt: x } } }],
+      ['INFY.json', { ticker: 'INFY', text: 'X — archived', model: null, generatedAt: x }],
+    ]);
+    store.set('INFY', { text: 'Y — saved by another device, not yet archived' });
+    idea.writeLocal('INFY', { text: 'my unsaved report based on X', at: Date.now(), unsaved: true, base: x });
+    const { fetchImpl } = site({ store, files, getStatus: 503 });   // GET fails, POST reaches the store
+    const read = await idea.readIdea('INFY', { fetchImpl });
+    assert.equal(read.idea.from, 'archive');
+    assert.equal(read.live, 'unreadable');
+    const { sync } = idea.reconcile('INFY', idea.readLocal('INFY'), read, { fetchImpl });
+    assert.equal(sync?.mode, 'set', 'the browser\'s own check passes on the stale archive copy…');
+    const res = await sync.promise;
+    assert.equal(res.ok, false);
+    assert.equal(res.reason, 'stale', '…and the store refuses it');
+    assert.equal(store.get('INFY').text, 'Y — saved by another device, not yet archived', 'Y survives');
   });
 
   console.log(`\n${failures ? 'FAILED' : 'PASSED'} — ${count - failures}/${count} checks\n`);
