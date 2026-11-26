@@ -75,6 +75,11 @@ export function concallEvidence(rows, ticker, { limit = 4 } = {}) {
         label: `Earnings-call highlights${d ? ` — ${d}` : ''}`,
         url: null, // no provider link: the brand stays off customer surfaces (the dashboard's standing rule)
         date: d,
+        // The call document's KEY (the feed's own row identity — two analyses of one call are two keys).
+        // Never shown to the model (renderEvidence prints label/date/url/text only) and never a link; the
+        // runner stamps it onto the model's citation (`attachCallDocuments`) so the dashboard opens the
+        // exact document the evidence came from rather than whichever shares the date.
+        doc: r.ssUrl ? String(r.ssUrl) : null,
         text: `Points discussed on the earnings call: ${points.join('; ')}.`,
       };
     })
@@ -104,6 +109,30 @@ export function brokerEvidence(rows, ticker, { limit = 6 } = {}) {
         text: `${r.broker || 'Broker'} research${stance}${upside}: ${String(r.points)}`,
       };
     });
+}
+
+/** Stamp each con-call citation in a validated answer with the document key of the evidence it was
+ *  read from. The model cites a call by its label and date only, so the key is attached here, and only
+ *  where it is certain: exactly one con-call evidence item (one document) carries that date. Where two
+ *  documents share the date the citation stays without a key — the dashboard then links neither rather
+ *  than guess. Mutates and returns `validated` ({ answers, gate }). Pure otherwise. */
+export function attachCallDocuments(validated, evidence) {
+  const byDate = new Map(); // date -> Set of document keys
+  for (const e of Array.isArray(evidence) ? evidence : []) {
+    if (e?.kind !== 'concall' || !e.date || !e.doc) continue;
+    if (!byDate.has(e.date)) byDate.set(e.date, new Set());
+    byDate.get(e.date).add(String(e.doc));
+  }
+  const stamp = (cites) => {
+    for (const c of Array.isArray(cites) ? cites : []) {
+      if (c?.kind !== 'concall' || c.doc) continue;
+      const docs = byDate.get(c.date);
+      if (docs && docs.size === 1) c.doc = [...docs][0];
+    }
+  };
+  for (const a of Object.values(validated?.answers || {})) stamp(a?.citations);
+  stamp(validated?.gate?.citations);
+  return validated;
 }
 
 /** Assemble the full evidence array for one company from whatever sources the runner passes: financials,
