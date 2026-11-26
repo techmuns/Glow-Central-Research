@@ -116,7 +116,7 @@ await assert.rejects(newsletterQueueAdmission({...queueOptions,...queueFetcher({
 await assert.rejects(newsletterQueueAdmission({...queueOptions,token:''}),/configuration/);
 await assert.rejects(newsletterQueueAdmission({...queueOptions,repo:'untrusted/other'}),/configuration/);
 const workflow=fs.readFileSync('.github/workflows/newsletter-refresh.yml','utf8');
-assert(workflow.includes('workflows: [Alert pool refresh, Announcement index refresh, Corporate announcements refresh, Market news refresh, RSS news refresh, TradingView portfolio news, Family book sync, Data refresh]'));
+assert(workflow.includes('workflows: [News capture recovery, Market news refresh, TradingView portfolio news, Family book sync, Data refresh]'));
 assert(workflow.includes("head_repository.full_name == github.repository"));assert(workflow.includes("head_branch == 'main'"));
 assert(workflow.includes("conclusion == 'success'"));assert(workflow.includes("if: needs.gate.outputs.run == 'true'"));
 const gateJob=workflow.slice(workflow.indexOf('  gate:'),workflow.indexOf('  process:'));
