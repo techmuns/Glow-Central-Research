@@ -6222,6 +6222,73 @@ are dropped for missing data so it is never silent. The config is device-remembe
 (`glow:funnel:config:v1`); it is a display preference and changes no capture, count or shared state.
 `node scripts/verify-funnel.mjs` is the offline test (parser + engine + the shipped snapshot).
 
+## Metric history — `public/data/metric-history/` (GLOW-OWNED, 26 November 2026)
+
+Each figure in "The numbers" on the Framework popup (`ui/framework-drill.js`) is a button that opens
+its history for the company: a chart with a range selector offering only the ranges the series fills
+(1Y / 3Y / 5Y / 10Y / Max), the latest figure and the change across the window, and in words how the
+series is built and where it came from. `ui/metric-history.js` draws it through `ui/series-chart.js`
+(inline SVG — no chart library); `data/metric-history.js` reads the files; **every shape and every
+derivation is `data/metric-history-shared.js`**, which the capture and the tests import too.
+
+**The capture** — `scripts/scrape-metric-history.mjs` (`lib/screener-metric-history.mjs` builds the
+record), workflow `metric-history-refresh.yml` (daily, 45-minute budget, resumable; re-reads anything
+older than `MH_STALE_DAYS`, default 7; optional `SCREENER_USERNAME` / `SCREENER_PASSWORD` login for a
+larger request budget). The universe is every company the Framework can open — the client's list
+(`framework.json`), the book (`portfolio-companies.json`) and the funnel universe — walked in that
+order. Three Screener.in reads per company, all reproduced, none recomputed:
+
+| read | gives |
+| --- | --- |
+| the company page (consolidated, else standalone; a consolidated shell with no headline figures is passed over) | the annual P&L (sales — revenue for lenders — net profit, EPS, dividend payout %), balance sheet (equity capital, reserves, borrowing, deposits, with the latest half-year column), cash flow (operating), the ratios table (ROCE % for most companies, ROE % for financials), and the day's market cap and price |
+| `api/company/<id>/schedules/?parent=Net Profit&section=profit-loss` | **Profit for EPS** per year — the profit the EPS is struck on |
+| `api/company/<id>/chart/?q=Price-Price to Earning-Price to book value&days=10000` | weekly price, P/E and P/B since 2005 or listing, split- and bonus-adjusted by Screener |
+
+**The chart answers on the STANDALONE figures unless asked with `&consolidated=`** — Reliance's P/E
+read 40.7 on standalone EPS against the page's 22.5 — so the basis travels with both API requests.
+(The older `fetchMedianPe` in `scrape-screener-fundamentals.mjs` does not pass it, so its "normal P/E"
+is a standalone median for a consolidated company — a known follow-up.)
+
+**Storage.** 256 shard files, `public/data/metric-history/<shard>.json` = `{ v, companies: { SYMBOL:
+record } }`, the shard chosen by `shardOf(symbol)` (FNV-1a) — one file per company would add ~1,800
+files to a static deploy already at ~14,500 of the 20,000 a Worker version may carry. A shard is ~7
+companies, ~50 KB gzipped; a chip reads only its company's. `index.json` lists `companies: { SYMBOL:
+{ readAt, basis, partial? } }` and `failed: { SYMBOL: { reason, at, kept } }`; the browser reads the
+index first and **never asks for a shard the index does not list** (a 404 is a console error). A record:
+
+```
+{ v, ticker, name, basis, sourceUrl,
+  current: { marketCapCr, price, pe, roce, roe, divYieldPct },          // the day of the read
+  weekly:  { from: 'YYYY-MM-DD', step: [days…], price: [], pe: [], pb: [], note },
+  annual:  { pl: { years, sales, salesLabel?, netProfit, eps, payoutPct, profitForEps },
+             bs: { years, equityCapital, reserves, borrowings, deposits? },
+             cf: { years, operating }, ratios: { years, rocePct?, roePct? } },
+  partial?: [ reasons ] }
+```
+
+Every value is a number or `null`. A record whose chart does not reconcile with its page (last
+price within 20%, columns the length of the dates) is refused and the previous one kept; an unchanged
+shard is not rewritten.
+
+**The series** (`seriesFor(record, key)`), each `reproduced` or `derived` and said so on the chart:
+
+| chip | series | kind |
+| --- | --- | --- |
+| P/E, P/B | Screener's weekly figure; a blank week is a gap | reproduced |
+| ROCE | Screener's annual ROCE %; a financial company has none and says why | reproduced |
+| ROE | Screener's ROE % row where printed (financials), else Profit for EPS ÷ average(opening, closing) net worth | reproduced / derived |
+| Mkt cap | weekly price × shares, shares = each year's Profit for EPS ÷ EPS (weighted average, on the adjusted basis); after the last reported year, today's count (market cap ÷ price). A year whose whole-crore profit could move the count by more than 2.5% (`SHARE_COUNT_TOLERANCE`) is a gap | derived |
+| Sales 3Y, Profit 3Y | each year over three years earlier, compound; only between two positive 12-month years ~3 years apart | derived |
+| D/E | borrowing ÷ net worth at each balance-sheet date; a bank's deposits count as debt, as the chip's figure does (HDFC Bank 6.49×) | derived |
+| Cash conv | operating cash ÷ net profit of the same year (labels matched on "Mon YYYY") | derived |
+| Div Y | that year's EPS × payout % ÷ the week's price, from the year's end until the next; a 0% payout is a real 0, a blank payout a gap | derived |
+
+The chip itself keeps showing the screen's current figure (`funnel-fundamentals.json`); the chart is
+the captured record and says so. `scripts/verify-metric-history.mjs` (offline: builders, every
+derivation and refusal, ranges, and the shipped capture — every record reconciles and the weekly P/E
+is on the page's basis) and `scripts/verify-metric-history-ui.mjs` (the popup in a browser) are the
+tests.
+
 ## AI Insights — the decision layer (GLOW-OWNED, 20 November 2026)
 
 The client asked the 5-minute read to open with a "decide in 30 seconds" call and to carry the

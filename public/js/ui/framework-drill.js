@@ -19,6 +19,8 @@ import { renderIdeaReport, quickSheetHtml, prettyDate } from './framework-idea-v
 // The "Full 5-minute idea" report block: one saved copy per company, shared with the whole desk. It draws
 // through renderReport below, so the one-pager view applies to saved, streamed and fallback copies alike.
 import { reportBlockHtml, wireIdeaReport } from './framework-idea-report.js';
+import { fundTone, isGood, isBad, scoreTone, gateTone, totalTone, levelWords, emphasizeFigures } from './framework-drill-tone.js';
+import { historyChipAttrs, wireMetricHistory } from './metric-history.js';
 
 // Confidence reads as a word plus a three-step meter, so low / medium / high can be told apart at a
 // glance down the column. An unrecognised word keeps the word and draws no meter.
@@ -62,11 +64,16 @@ function reportSourceResolver(ticker) {
 
 const SOURCE_TAG = { typed: 'desk', ai: 'AI read', auto: 'proxy' };
 
-function scoreDot(v) {
-  if (v === null || v === undefined) return '<span class="fwd-dot fwd-dot-na" title="Insufficient evidence to score this yet">—</span>';
+function scoreDot(v, small = false) {
+  const sm = small ? ' fwd-dot-sm' : '';
+  if (v === null || v === undefined) return `<span class="fwd-dot fwd-dot-na${sm}" title="Insufficient evidence to score this yet">—</span>`;
   const cls = v === 2 ? 'fwd-dot-2' : v === 1 ? 'fwd-dot-1' : 'fwd-dot-0';
-  return `<span class="fwd-dot ${cls}" title="Scores ${v} of 2">${v}</span>`;
+  return `<span class="fwd-dot ${cls}${sm}" title="Scores ${v} of 2">${v}</span>`;
 }
+
+// What each criterion reads as, at a glance: the score in its colour (2 green, 1 amber, 0 red), the
+// desk's own rubric words for that score, and the reason with its figures in bold. The tone is the
+// score itself — nothing here judges the reason text, which is model-produced and only escaped.
 
 function criterionRow(crit, row, ticker) {
   const v = row ? row.scores[crit.key] : null;
@@ -75,12 +82,14 @@ function criterionRow(crit, row, ticker) {
   const conf = src === 'ai' ? row.aiConfidence?.[crit.key] : null;
   const cites = src === 'ai' ? (row.aiCitations?.[crit.key] || []) : [];
   const tag = src ? `<span class="fwd-src fwd-src-${src}">${SOURCE_TAG[src] || src}</span>` : '';
-  return `<section class="fwd-crit">
+  const level = levelWords(crit, v);
+  return `<section class="fwd-crit" data-tone="${scoreTone(v)}" data-fwd-crit="${escapeHtml(crit.key)}" tabindex="-1">
     <div class="fwd-crit-mark">${scoreDot(v)}</div>
     <div class="fwd-crit-main">
-      <div class="fwd-crit-head"><h4>${escapeHtml(crit.label)}</h4>${tag}${conf ? confWord(conf) : ''}</div>
+      <div class="fwd-crit-head"><h4>${escapeHtml(crit.label)}</h4><span class="fwd-crit-meta">${tag}${conf ? confWord(conf) : ''}</span></div>
       ${crit.question ? `<p class="fwd-q">${escapeHtml(crit.question)}</p>` : ''}
-      ${reason ? `<p class="fwd-reason">${escapeHtml(reason)}</p>` : '<p class="fwd-reason fwd-muted">No reading yet — the evidence has not been read for this criterion.</p>'}
+      ${level ? `<p class="fwd-verdict">${escapeHtml(level)}</p>` : ''}
+      ${reason ? `<p class="fwd-reason">${emphasizeFigures(reason)}</p>` : '<p class="fwd-reason fwd-muted">No reading yet — the evidence has not been read for this criterion.</p>'}
       ${citesLine(cites, { ticker })}
     </div>
   </section>`;
@@ -88,22 +97,32 @@ function criterionRow(crit, row, ticker) {
 
 function financialsStrip(fund) {
   if (!fund) return '';
-  const chip = (label, v, fmt) => {
+  // A chip is green or red only where the 5-Minute Idea's own quick-read rule already calls that
+  // figure a strength or one to watch (ui/framework-drill-tone.js); everything else stays neutral.
+  const chip = (key, label, fmt) => {
+    const v = fund[key];
     if (v === null || v === undefined) return '';
     const txt = fmt === 'cr' ? fmtMetric('marketCapCr', v) : fmt === 'pct' ? `${v}%` : fmt === 'x' ? `${v}×` : String(v);
-    return `<div class="fwd-fchip"><span>${escapeHtml(label)}</span><b>${escapeHtml(txt)}</b></div>`;
+    const { tone, rule } = fundTone(key, v);
+    // A chip with a symbol behind it is a button that opens the figure's history (ui/metric-history.js).
+    const hist = historyChipAttrs(fund, key);
+    const el = hist ? 'button' : 'div';
+    const tag = `${el}${hist ? ` type="button"${hist}` : ''}`;
+    if (!tone) return `<${tag} class="fwd-fchip"><span>${escapeHtml(label)}</span><b>${escapeHtml(txt)}</b></${el}>`;
+    const word = tone === 'positive' ? 'A strength' : 'One to watch';
+    return `<${tag} class="fwd-fchip" data-tone="${tone}" title="${escapeHtml(`${word} on the quick read — ${rule}`)}"><span>${escapeHtml(label)}<i class="fwd-fmark" aria-hidden="true">${tone === 'positive' ? '+' : '–'}</i></span><b>${escapeHtml(txt)}</b><span class="sr-only">${word.toLowerCase()}</span></${el}>`;
   };
   const chips = [
-    chip('Mkt cap', fund.marketCapCr, 'cr'),
-    chip('ROCE', fund.roce, 'pct'),
-    chip('ROE', fund.roe, 'pct'),
-    chip('Sales 3Y', fund.salesGrowth3y, 'pct'),
-    chip('Profit 3Y', fund.profitVar3y, 'pct'),
-    chip('D/E', fund.debtToEquity, 'x'),
-    chip('Cash conv', fund.cashConversionPct, 'pct'),
-    chip('P/E', fund.pe, 'x'),
-    chip('P/B', fund.pb, 'x'),
-    chip('Div Y', fund.divYieldPct, 'pct'),
+    chip('marketCapCr', 'Mkt cap', 'cr'),
+    chip('roce', 'ROCE', 'pct'),
+    chip('roe', 'ROE', 'pct'),
+    chip('salesGrowth3y', 'Sales 3Y', 'pct'),
+    chip('profitVar3y', 'Profit 3Y', 'pct'),
+    chip('debtToEquity', 'D/E', 'x'),
+    chip('cashConversionPct', 'Cash conv', 'pct'),
+    chip('pe', 'P/E', 'x'),
+    chip('pb', 'P/B', 'x'),
+    chip('divYieldPct', 'Div Y', 'pct'),
   ].filter(Boolean).join('');
   if (!chips) return '';
   return `<div class="fwd-sh">The numbers</div><div class="fwd-fchips">${chips}</div>`;
@@ -122,17 +141,33 @@ function gateBlock(row, ticker) {
   const g = row.gate;
   const word = g === 'pass' ? 'Pass' : g === 'fail' ? 'Fail' : 'Not judged yet';
   const cls = g === 'pass' ? 'fwd-gate-pass' : g === 'fail' ? 'fwd-gate-fail' : 'fwd-gate-na';
-  const src = row.gateSource ? `<span class="fwd-src fwd-src-${row.gateSource}">${SOURCE_TAG[row.gateSource] || row.gateSource}</span>` : '';
-  const reason = row.gateBasis ? `<p class="fwd-reason">${escapeHtml(row.gateBasis)}</p>` : '';
   const glyph = g === 'pass' ? '✓' : g === 'fail' ? '✕' : '?';
-  return `<section class="fwd-gate-block ${cls}">
+  const src = row.gateSource ? `<span class="fwd-src fwd-src-${row.gateSource}">${SOURCE_TAG[row.gateSource] || row.gateSource}</span>` : '';
+  const reason = row.gateBasis ? `<p class="fwd-reason">${emphasizeFigures(row.gateBasis)}</p>` : '';
+  return `<section class="fwd-gate-block ${cls}" data-tone="${gateTone(g)}" data-fwd-crit="governance" tabindex="-1">
     <div class="fwd-crit-mark"><span class="fwd-gate-mark" aria-hidden="true">${glyph}</span></div>
     <div class="fwd-crit-main">
-      <div class="fwd-crit-head"><h4>Governance gate</h4><span class="fwd-gate">${word}</span>${src}</div>
+      <div class="fwd-crit-head"><h4>Governance gate</h4><span class="fwd-gate">${word}</span><span class="fwd-crit-meta">${src}</span></div>
       <p class="fwd-q">A Governance fail disqualifies the company whatever its criterion total.</p>
       ${reason}${citesLine(row.gateCitations, { ticker })}
     </div>
   </section>`;
+}
+
+// Every criterion and the gate in one line at the top, each in its colour — the whole read before
+// the detail. A chip jumps to its section below; it adds no figure the sections do not carry.
+function scorecard(criteria, row) {
+  if (!row || (!row.scoredCount && !row.gate) || !(criteria || []).length) return '';
+  const chips = criteria.map((c) => {
+    const v = row.scores[c.key];
+    const said = v === null || v === undefined ? 'not scored yet' : `${v} of 2`;
+    return `<button type="button" class="fwd-sc" data-tone="${scoreTone(v)}" data-fwd-jump="${escapeHtml(c.key)}" aria-label="${escapeHtml(`${c.label}: ${said}`)}">${scoreDot(v, true)}<span>${escapeHtml(c.label)}</span></button>`;
+  });
+  const g = row.gate;
+  const gMark = g === 'pass' ? '<span class="fwd-dot fwd-dot-2 fwd-dot-sm">✓</span>' : g === 'fail' ? '<span class="fwd-dot fwd-dot-0 fwd-dot-sm">✕</span>' : '<span class="fwd-dot fwd-dot-na fwd-dot-sm">—</span>';
+  const gSaid = g === 'pass' ? 'pass' : g === 'fail' ? 'fail' : 'not judged yet';
+  chips.push(`<button type="button" class="fwd-sc" data-tone="${gateTone(g)}" data-fwd-jump="governance" aria-label="Governance gate: ${gSaid}">${gMark}<span>Governance</span></button>`);
+  return `<nav class="fwd-scorecard" aria-label="Jump to a criterion">${chips.join('')}</nav>`;
 }
 
 // ---- The "5-Minute Idea" view ------------------------------------------------------------------
@@ -145,22 +180,24 @@ const critReason = (row, key) => {
   return src === 'ai' ? (row.aiBasis[key] || '') : src === 'auto' ? (row.autoBasis[key] || '') : (row.rationale?.[key] || '');
 };
 
+// The quick read's thresholds live in ui/framework-drill-tone.js (FUND_RULES) so "The numbers" chips
+// colour from the very same rules: a figure listed here is the figure painted green or red there.
 const likeFund = (f) => [
-  f.roce != null && f.roce >= 15 && `High return on capital — ROCE ${f.roce}%`,
-  f.roe != null && f.roe >= 15 && `Strong ROE ${f.roe}%`,
-  f.salesGrowth3y != null && f.salesGrowth3y >= 12 && `3-yr sales growth ${f.salesGrowth3y}%`,
-  f.profitVar3y != null && f.profitVar3y >= 12 && `3-yr profit growth ${f.profitVar3y}%`,
-  f.debtToEquity != null && f.debtToEquity <= 0.4 && `Low debt — D/E ${f.debtToEquity}×`,
-  f.cashConversionPct != null && f.cashConversionPct >= 80 && `Good cash conversion ${f.cashConversionPct}%`,
-  f.divYieldPct != null && f.divYieldPct >= 2.5 && `Dividend yield ${f.divYieldPct}%`,
+  isGood('roce', f.roce) && `High return on capital — ROCE ${f.roce}%`,
+  isGood('roe', f.roe) && `Strong ROE ${f.roe}%`,
+  isGood('salesGrowth3y', f.salesGrowth3y) && `3-yr sales growth ${f.salesGrowth3y}%`,
+  isGood('profitVar3y', f.profitVar3y) && `3-yr profit growth ${f.profitVar3y}%`,
+  isGood('debtToEquity', f.debtToEquity) && `Low debt — D/E ${f.debtToEquity}×`,
+  isGood('cashConversionPct', f.cashConversionPct) && `Good cash conversion ${f.cashConversionPct}%`,
+  isGood('divYieldPct', f.divYieldPct) && `Dividend yield ${f.divYieldPct}%`,
 ].filter(Boolean);
 
 const watchFund = (f) => [
-  f.debtToEquity != null && f.debtToEquity >= 1.5 && `High leverage — D/E ${f.debtToEquity}×`,
-  f.pe != null && f.pe >= 55 && `Expensive on earnings — P/E ${f.pe}×`,
-  f.cashConversionPct != null && f.cashConversionPct < 40 && `Weak cash conversion ${f.cashConversionPct}%`,
-  f.salesGrowth3y != null && f.salesGrowth3y < 0 && `Sales shrank over 3 yrs — ${f.salesGrowth3y}%`,
-  f.profitVar3y != null && f.profitVar3y < 0 && `Profit fell over 3 yrs — ${f.profitVar3y}%`,
+  isBad('debtToEquity', f.debtToEquity) && `High leverage — D/E ${f.debtToEquity}×`,
+  isBad('pe', f.pe) && `Expensive on earnings — P/E ${f.pe}×`,
+  isBad('cashConversionPct', f.cashConversionPct) && `Weak cash conversion ${f.cashConversionPct}%`,
+  isBad('salesGrowth3y', f.salesGrowth3y) && `Sales shrank over 3 yrs — ${f.salesGrowth3y}%`,
+  isBad('profitVar3y', f.profitVar3y) && `Profit fell over 3 yrs — ${f.profitVar3y}%`,
 ].filter(Boolean);
 
 function streetView(ticker) {
@@ -186,7 +223,7 @@ function streetView(ticker) {
 function ideaThesis(row, criteriaLen, name) {
   const who = name || 'This company';
   if (!row || (!row.scoredCount && !row.gate)) return `${who} is not scored on the desk framework yet — the quick read below is from its fundamentals and the Street.`;
-  if (row.gate === 'fail') return `Governance gate fails${row.gateBasis ? ` — ${row.gateBasis}` : ''}. The desk treats that as a disqualifier whatever the criterion total.`;
+  if (row.gate === 'fail') return `Governance gate fails${row.gateBasis ? ` — ${String(row.gateBasis).replace(/[.\s]+$/, '')}` : ''}. The desk treats that as a disqualifier whatever the criterion total.`;
   const band = row.total >= 7 ? 'scores well on the desk framework' : row.total >= 4 ? 'is a middling framework read' : 'is weak on the desk framework';
   const partial = row.scoredCount < criteriaLen ? `, ${row.scoredCount}/${criteriaLen} criteria scored so far` : '';
   return `${who} ${band} — ${row.total}/${row.max}${partial}.`;
@@ -207,6 +244,7 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
     thesis: ideaThesis(row, (criteria || []).length || 5, company.name || company.ticker),
     likes: [...likesC.map(crit(2)), ...numbers(fund ? likeFund(fund) : [])],
     dislikes: [...watchC.sort((a, b) => a.score - b.score).map((o) => crit(o.score)(o)), ...numbers(fund ? watchFund(fund) : [])],
+    tone: totalTone(row),   // the total badge's own bands (ui/framework-drill-tone.js), a gate fail red
   });
   // The detailed report needs an NSE symbol — the AI writer resolves the company from it. A company
   // with no symbol in our feeds gets the quick read only.
@@ -246,6 +284,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     <div class="fwd-body">
       <div data-fwd-panel="framework">
         <div class="fwd-sh">The framework</div>
+        ${scorecard(criteria, row)}
         ${(criteria || []).map((c) => criterionRow(c, row, company.ticker)).join('')}
         ${gateBlock(row, company.ticker)}
         ${financialsStrip(fund)}
@@ -254,7 +293,9 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
       <div data-fwd-panel="idea" hidden>${ideaBody({ company, criteria, row, fund, hasFull: !!onOpenFull })}</div>
     </div>
   </div>`;
-  openModal(html, { size: 'wide' });
+  // The history panels' chart listeners are released with the popup (ui/metric-history.js).
+  let disposeHistory = null;
+  openModal(html, { size: 'wide', onClose: () => { disposeHistory?.(); disposeHistory = null; } });
   const root = document.getElementById('modal-content') || document;
   const panels = [...root.querySelectorAll('[data-fwd-panel]')];
   const body = root.querySelector('.fwd-body');
@@ -264,10 +305,22 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     panels.forEach((p) => { p.hidden = p.dataset.fwdPanel !== view; });
     if (body) body.scrollTop = 0;
   }));
+  // The scorecard's chips jump to their section inside the popup's own scroller (never the page),
+  // and move focus there so a keyboard reader lands where they asked. Reduced motion jumps instantly.
+  root.querySelectorAll('[data-fwd-jump]').forEach((btn) => btn.addEventListener('click', () => {
+    const target = root.querySelector(`[data-fwd-crit="${CSS.escape(btn.dataset.fwdJump)}"]`);
+    if (!target || !body) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const top = body.scrollTop + target.getBoundingClientRect().top - body.getBoundingClientRect().top - 6;
+    body.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    target.focus({ preventScroll: true });
+  }));
   // The full research one-pager lives in the 5-Minute Idea panel, for a company that has one.
   if (onOpenFull) root.querySelector('[data-fwd-full]')?.addEventListener('click', () => { try { onOpenFull(); } catch {} });
   // The on-demand detailed AI report in the 5-Minute Idea panel.
   wireIdeaReport(root, company, { render: renderReport });
   // A con-call citation drawn before the con-call feed was held becomes its link once it is.
   upgradeCites(root);
+  // Each figure in "The numbers" opens its history — fetched only when a chip is pressed.
+  disposeHistory = wireMetricHistory(root, { ticker: company.ticker, name: company.name });
 }

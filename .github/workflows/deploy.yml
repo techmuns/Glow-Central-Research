@@ -46,6 +46,7 @@ on:
       - "Investor exchange disclosures"
       - "Investor holdings refresh"
       - "Market news refresh"
+      - "Metric history refresh"
       - "Mutual Fund disclosure capture"
       - "Private MF Scanner capture"
       - "NSE announcements refresh"

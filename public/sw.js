@@ -46,7 +46,7 @@ function moduleSpecifiers(source) {
 
 // Compose with every other module revision without editing their shared version lines.
 function releaseCacheKey() {
-  return `${RELEASE_CACHE_KEY}-${CMP_RELEASE}-2026-10-09-full-exchange-universe-v1-directory-recovery-v1-responsive-directory-v1-super-investor-clean-heading-v1-news-coverage-detail-v1-all-alerts-history-only-v1-super-investor-managers-v1-json-worker-v1-scoped-alert-pool-v4-glow-watchlist-parity-v1-funding-date-range-v1-nav-screener-core-v1-drop-bank-pilot-v1-framework-autoscore-v1-technical-entry-v1-broker-table-v1-recos-in-picker-v1-demerger-filter-v1-broker-pdf-v1`;
+  return `${RELEASE_CACHE_KEY}-${CMP_RELEASE}-2026-10-09-full-exchange-universe-v1-directory-recovery-v1-responsive-directory-v1-super-investor-clean-heading-v1-news-coverage-detail-v1-all-alerts-history-only-v1-super-investor-managers-v1-json-worker-v1-scoped-alert-pool-v4-glow-watchlist-parity-v1-funding-date-range-v1-nav-screener-core-v1-drop-bank-pilot-v1-framework-autoscore-v1-technical-entry-v1-broker-table-v1-recos-in-picker-v1-demerger-filter-v1-broker-pdf-v1-metric-history-v2`;
 }
 
 // Compose this UI revision without editing another release's version marker.
@@ -283,7 +283,7 @@ function sharedWorkspaceCacheKey() {
 
 // Version the tab dialog independently of concurrent table and navigation releases.
 function tabDialogCacheKey() {
-  return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-framework-funnel-ui-v1-funnel-declutter-v1-framework-scope-bar-v1-five-minute-idea-onepager-v1-framework-cites-v1-funnel-fold-colours-v1-framework-drill-readability-v1-steady-header-watch-v1`;
+  return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-framework-funnel-ui-v1-funnel-declutter-v1-framework-scope-bar-v1-five-minute-idea-onepager-v1-framework-cites-v1-framework-drill-emphasis-v1-funnel-fold-colours-v1-framework-drill-readability-v1-steady-header-watch-v1`;
 }
 
 function tableLayoutCacheKey() {
