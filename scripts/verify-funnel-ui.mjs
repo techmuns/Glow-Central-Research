@@ -155,6 +155,23 @@ try {
   assert.match(await page.locator('.fnl-ed-head h4').first().textContent(), /Exclude sectors/, 'sector editor shown');
   pass('stage click selects the stage and its editor');
 
+  // 3b) Sector exclude is alphabetical and searchable (client ask). The list reads A→Z, a search hides
+  //     the rows that do not match in place (no repaint), and clearing it restores every sector.
+  const sectorsAZ = await page.evaluate(() => [...document.querySelectorAll('[data-fnl-sector-list] .fnl-sector span')].map((s) => s.textContent.trim()));
+  assert.ok(sectorsAZ.length > 5, `sector list populated (${sectorsAZ.length})`);
+  assert.deepEqual(sectorsAZ, [...sectorsAZ].sort((a, b) => a.localeCompare(b)), 'sectors are listed alphabetically');
+  const probe = (sectorsAZ.find((s) => /bank|pharma|soft|auto|chemical|finance/i.test(s)) || sectorsAZ[0]).slice(0, 4);
+  await page.fill('[data-fnl-sector-search]', probe);
+  await page.waitForTimeout(250);
+  const vis = await page.evaluate(() => [...document.querySelectorAll('[data-fnl-sector-list] .fnl-sector')].filter((el) => !el.hidden).length);
+  const expected = sectorsAZ.filter((s) => s.toLowerCase().includes(probe.toLowerCase())).length;
+  assert.equal(vis, expected, `search "${probe}" shows only matching sectors (${vis}, expected ${expected})`);
+  assert.ok(vis > 0 && vis < sectorsAZ.length, `the search actually narrows (${vis} of ${sectorsAZ.length})`);
+  await page.fill('[data-fnl-sector-search]', '');
+  await page.waitForTimeout(150);
+  assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-fnl-sector-list] .fnl-sector')].filter((el) => !el.hidden).length), sectorsAZ.length, 'clearing the search restores every sector');
+  pass(`sector exclude: alphabetical + search (${sectorsAZ.length} sectors, "${probe}" → ${vis})`);
+
   // 4) A live threshold edit moves the quantitative count without a reload.
   await page.click('[data-fnl-stage="quant"]');
   await page.waitForTimeout(400);
@@ -173,6 +190,24 @@ try {
   assert.ok(anyCount >= after, `per-stage "any" loosens the quant cut (${after} -> ${anyCount})`);
   assert.equal(await page.locator('.fnl-editor [data-fnl-match="quant:any"]').getAttribute('aria-pressed'), 'true', 'the chosen mode is marked pressed');
   pass(`per-stage AND/OR: quant "any" loosens to ${anyCount}`);
+
+  // 5b) The Valuation stage offers the DCF upside cut (client ask: a valuation filter to narrow the
+  //     list). The metric picker lists it, and enabling "DCF upside ≥ 0" keeps only companies at or
+  //     below the model's fair value, so the valuation cut shrinks.
+  await page.click('[data-fnl-stage="valuation"]');
+  await page.waitForTimeout(400);
+  const hasDcf = await page.evaluate(() => [...document.querySelectorAll('.fnl-crit [data-fnl-field="metric"] option')].some((o) => o.value === 'dcfUpsidePct'));
+  assert.ok(hasDcf, 'the valuation metric picker offers DCF upside');
+  const dcfRowMetric = await page.locator('.fnl-crit[data-fnl-idx="0"] [data-fnl-field="metric"]').inputValue();
+  assert.equal(dcfRowMetric, 'dcfUpsidePct', 'the valuation stage leads with the DCF upside criterion');
+  const valBefore = await count(page, 'valuation');
+  await page.locator('.fnl-crit[data-fnl-idx="0"] [data-fnl-field="enabled"]').check();
+  await page.waitForTimeout(400);
+  const valAfter = await count(page, 'valuation');
+  assert.ok(valAfter < valBefore, `enabling DCF upside ≥ 0 narrows the valuation cut (${valBefore} -> ${valAfter})`);
+  await page.locator('.fnl-crit[data-fnl-idx="0"] [data-fnl-field="enabled"]').uncheck();
+  await page.waitForTimeout(300);
+  pass(`valuation DCF cut: enabling DCF upside ≥ 0 narrows ${valBefore} -> ${valAfter}`);
 
   // 6) A row opens the deep-dive drill with the Framework | 5-Minute Idea toggle; the Idea view
   //    carries the detailed-report block and the instant quick read; Generate falls back gracefully

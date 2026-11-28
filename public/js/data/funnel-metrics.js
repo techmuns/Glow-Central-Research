@@ -21,11 +21,17 @@ export const FUNDAMENTAL_METRICS = [
   { key: 'pb', label: 'P/B', unit: '×', better: 'low', fmt: 'x' },
   { key: 'divYieldPct', label: 'Dividend yield', unit: '%', better: 'high', fmt: 'pct' },
   { key: 'cmp', label: 'Price', unit: '', better: 'high', fmt: 'num' },
+  // DERIVED client-side from the row's own P/E, price and growth (data/dcf.js) — not scraped. A
+  // transparent two-stage DCF, a guide not a target: "DCF upside" is fair value vs price (higher =
+  // cheaper), "DCF implied growth" is the profit growth today's price is paying for (lower = cheaper).
+  { key: 'dcfUpsidePct', label: 'DCF upside', unit: '%', better: 'high', fmt: 'pctSigned', derived: true },
+  { key: 'dcfImpliedGrowthPct', label: 'DCF implied growth', unit: '%', better: 'low', fmt: 'pct', derived: true },
 ];
 
 export const METRIC_FMT = {
   cr: (v) => (v == null ? '—' : v >= 100000 ? `${(v / 100000).toFixed(2)}L Cr` : `${Math.round(v).toLocaleString('en-IN')} Cr`),
   pct: (v) => (v == null ? '—' : `${v}%`),
+  pctSigned: (v) => (v == null ? '—' : `${v > 0 ? '+' : ''}${v}%`),
   x: (v) => (v == null ? '—' : `${v}×`),
   num: (v) => (v == null ? '—' : Math.round(v).toLocaleString('en-IN')),
 };

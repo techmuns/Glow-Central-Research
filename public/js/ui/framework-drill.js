@@ -102,7 +102,12 @@ function financialsStrip(fund) {
   const chip = (key, label, fmt) => {
     const v = fund[key];
     if (v === null || v === undefined) return '';
-    const txt = fmt === 'cr' ? fmtMetric('marketCapCr', v) : fmt === 'pct' ? `${v}%` : fmt === 'x' ? `${v}×` : String(v);
+    const txt = fmt === 'cr' ? fmtMetric('marketCapCr', v)
+      : fmt === 'pct' ? `${v}%`
+      : fmt === 'pctSigned' ? `${v > 0 ? '+' : ''}${v}%`
+      : fmt === 'x' ? `${v}×`
+      : fmt === 'rs' ? `₹${Math.round(v).toLocaleString('en-IN')}`
+      : String(v);
     const { tone, rule } = fundTone(key, v);
     // A chip with a symbol behind it is a button that opens the figure's history (ui/metric-history.js).
     const hist = historyChipAttrs(fund, key);
@@ -123,9 +128,48 @@ function financialsStrip(fund) {
     chip('pe', 'P/E', 'x'),
     chip('pb', 'P/B', 'x'),
     chip('divYieldPct', 'Div Y', 'pct'),
+    // Derived (data/dcf.js), present only where a P/E and price let it be computed.
+    chip('dcfFairValue', 'DCF fair value', 'rs'),
+    chip('dcfUpsidePct', 'DCF upside', 'pctSigned'),
   ].filter(Boolean).join('');
   if (!chips) return '';
-  return `<div class="fwd-sh">The numbers</div><div class="fwd-fchips">${chips}</div>`;
+  const dcfNote = fund.dcfUpsidePct != null
+    ? '<p class="fwd-foot fwd-foot-tight">DCF fair value &amp; upside are a transparent model off the company’s own earnings and 3-year growth (12% discount, conservative capped growth) — a guide, not a price target.</p>'
+    : '';
+  return `<div class="fwd-sh">The numbers</div><div class="fwd-fchips">${chips}</div>${dcfNote}`;
+}
+
+// A compact look at revenue and net profit over the years the company has filed — the "how has it
+// trended" view the desk asked for, the same trajectory the AI-Insights one-pager shows, drawn here
+// from the funnel row's OWN annual series (₹ Cr, Screener). Deterministic: nothing modelled, nothing
+// forecast. A series of fewer than three years is left out rather than drawn as a line of two points.
+const fFinite = (n) => typeof n === 'number' && Number.isFinite(n);
+function sparkPath(series) {
+  const s = (series || []).filter(fFinite);
+  if (s.length < 2) return null;
+  const lo = Math.min(...s), hi = Math.max(...s), span = hi - lo || 1;
+  const W = 132, H = 30;
+  const d = s.map((v, i) => `${i ? 'L' : 'M'}${((i / (s.length - 1)) * W).toFixed(1)} ${(H - 2 - ((v - lo) / span) * (H - 4)).toFixed(1)}`).join(' ');
+  return { d, W, H, up: s[s.length - 1] >= s[0] };
+}
+function trajRow(label, series) {
+  const s = (series || []).filter(fFinite);
+  if (s.length < 3) return '';
+  const p = sparkPath(series);
+  const first = s[0], last = s[s.length - 1];
+  const spark = p ? `<svg class="fwd-spark fwd-spark-${p.up ? 'up' : 'down'}" viewBox="0 0 ${p.W} ${p.H}" preserveAspectRatio="none" aria-hidden="true"><path d="${p.d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>` : '';
+  return `<div class="fwd-traj">
+    <div class="fwd-traj-head"><span class="fwd-traj-lab">${escapeHtml(label)}</span><b class="fwd-traj-now">${escapeHtml(fmtMetric('marketCapCr', last))}</b></div>
+    ${spark}
+    <div class="fwd-traj-span">${s.length} yrs · ${escapeHtml(fmtMetric('marketCapCr', first))} → ${escapeHtml(fmtMetric('marketCapCr', last))} <span class="fwd-traj-dir-${p && p.up ? 'up' : 'down'}">${p && p.up ? '↑' : '↓'}</span></div>
+  </div>`;
+}
+function trajectoryBlock(fund) {
+  if (!fund) return '';
+  const rows = [trajRow('Revenue', fund.revenueSeries), trajRow('Net profit', fund.patSeries)].filter(Boolean).join('');
+  if (!rows) return '';
+  return `<div class="fwd-sh">The trajectory</div><div class="fwd-trajs">${rows}</div>
+    <p class="fwd-foot fwd-foot-tight">Annual revenue &amp; net profit (₹ Cr) from Screener — the trend over the years filed, not a forecast.</p>`;
 }
 
 function totalBadge(row, criteriaLen) {
@@ -288,6 +332,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
         ${(criteria || []).map((c) => criterionRow(c, row, company.ticker)).join('')}
         ${gateBlock(row, company.ticker)}
         ${financialsStrip(fund)}
+        ${trajectoryBlock(fund)}
         ${aiAt}
       </div>
       <div data-fwd-panel="idea" hidden>${ideaBody({ company, criteria, row, fund, hasFull: !!onOpenFull })}</div>

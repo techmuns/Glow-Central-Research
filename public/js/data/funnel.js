@@ -50,6 +50,10 @@ export function defaultConfig() {
     ],
     qualitative: { enabled: false, requireGovPass: true, minTotal: 0 },
     valuation: [
+      // DCF upside ≥ 0 keeps only companies trading at or below the model's fair value — the one-click
+      // "narrow to the cheap ones" cut. Off by default, like the rest; raise the bar (e.g. ≥ 15) for a
+      // margin of safety. It is a model guide, not a target — see data/dcf.js.
+      { metric: 'dcfUpsidePct', mode: 'gte', min: 0, max: null, enabled: false },
       { metric: 'pe', mode: 'lte', min: null, max: 40, enabled: false },
       { metric: 'pb', mode: 'lte', min: null, max: 8, enabled: false },
       { metric: 'divYieldPct', mode: 'gte', min: 0, max: null, enabled: false },
