@@ -1,5 +1,30 @@
 {
   "schema": 1,
-  "updatedAt": null,
-  "ideas": {}
+  "updatedAt": "2026-12-01T09:47:03.576Z",
+  "ideas": {
+    "ASTRAMICRO": {
+      "generatedAt": "2026-11-26T05:11:32.926Z",
+      "model": null
+    },
+    "AZAD": {
+      "generatedAt": "2026-11-26T05:12:45.114Z",
+      "model": null
+    },
+    "BAJAJ-AUTO": {
+      "generatedAt": "2026-11-26T05:10:43.937Z",
+      "model": null
+    },
+    "HAL": {
+      "generatedAt": "2026-11-26T05:10:00.000Z",
+      "model": null
+    },
+    "NEULANDLAB": {
+      "generatedAt": "2026-11-26T06:19:36.410Z",
+      "model": null
+    },
+    "THEJO": {
+      "generatedAt": "2026-12-01T09:46:34.337Z",
+      "model": null
+    }
+  }
 }
