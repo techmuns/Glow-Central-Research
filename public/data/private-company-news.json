@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-11-26T22:27:01.037Z",
+ "newsCapturedAt": "2026-12-01T08:48:29.851Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:business-standard:www.business-standard.com/markets/ipo/integris-medtech-pricesipo-at-450-473-share-mafatlal-sees-5-3-premium-126113001493_1.html:private:integrismedtech",
+   "entityId": "private:integrismedtech",
+   "company": "Integris Medtech",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-11-30T17:38:13.000Z",
+   "firstSeenAt": "2026-12-01T05:57:18.528Z",
+   "title": "Integris Medtech pricesIPO at ₹450-473/share; Mafatlal sees 5.3% premium",
+   "summary": "Encube Ethicals has set a price band of ₹625-657 per share for its initial public offering, which runs from December 3 to December 7",
+   "url": "https://www.business-standard.com/markets/ipo/integris-medtech-pricesipo-at-450-473-share-mafatlal-sees-5-3-premium-126113001493_1.html",
+   "publisher": "Business Standard"
+  },
   {
    "id": "pcn:mint:www.livemint.com/companies/news/swiggy-zepto-eternal-rivals-on-same-board-what-govts-new-gig-worker-welfare-panel-means-11794626752228.html:private:zepto",
    "entityId": "private:zepto",
@@ -231,5 +245,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-11-26T22:27:59.711Z"
+ "generatedAt": "2026-12-01T08:49:34.005Z"
 }
