@@ -13,7 +13,7 @@ import { startupJson } from './core/startup-data.js';
 import { watchAppUpdates, watchWorkerChanges } from './core/app-updates.js';
 import { mount } from './ui/shell.js';
 import { adaptUniverse } from './data/universe.js';
-import { prime as primeCoverage, restoreLastGood } from './data/coverage.js';
+import { prime as primeCoverage, restoreLastGood, revalidateBook } from './data/coverage.js';
 import { loadCompanyCaptureIndex } from './data/company-captures.js';
 import { startCaptureWatchdog } from './data/capture-watchdog.js';
 import { startWatchlistCapture } from './data/watchlist-capture.js';
@@ -166,6 +166,24 @@ async function boot() {
   // else is doing. It is a safety net rather than the mechanism: an edit made here is sent the
   // moment it is made. See js/core/watchlist.js.
   startWatchlistSync();
+
+  // KEEP THE PORTFOLIO BOOK CURRENT FOR A RETURNING READER. The committed book (portfolio-companies.json)
+  // is re-synced daily, but the service worker serves it cache-first and the app reads it once at
+  // bootstrap — so a reopened tab would otherwise run the whole session on the book it cached last time
+  // ("it doesn't know the current portfolio"). Re-read it network-first a moment after first paint (the
+  // bootstrap read was cache-first) and whenever the tab is shown again or regains focus, throttled, and
+  // repaint scoped tabs only when the membership actually changed. revalidateBook refreshes ONLY the
+  // committed fallback layer, so the live Family overlay's own visibility revalidation is untouched.
+  let lastBookCheck = Date.now();
+  const recheckBook = (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastBookCheck < 5 * 60 * 1000) return;
+    lastBookCheck = now;
+    void revalidateBook().catch(() => {});
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) recheckBook(); });
+  window.addEventListener('focus', () => recheckBook());
+  setTimeout(() => recheckBook(true), 3000);
 
   // Install the public app/data cache only after the dashboard is interactive.
   // It warms the complete module graph for future tab switches and repeat visits,

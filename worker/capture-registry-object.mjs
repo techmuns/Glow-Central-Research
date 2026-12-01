@@ -18,6 +18,7 @@ import { ConcallSummarySchedule } from './concall-summary-schedule.mjs';
 import { SharedWatchlistStore } from './watchlist-store.mjs';
 import { SharedPeerListStore } from './peer-list-store.mjs';
 import { FrameworkIdeaStore } from './framework-idea-store.mjs';
+import { FrameworkAnswerStore } from './framework-answer-store.mjs';
 import { ResearchSheetStore } from './research-sheet-store.mjs';
 import { FrameworkStore } from './framework-store.mjs';
 import { AiRunsStore } from './ai-runs-store.mjs';
@@ -132,6 +133,13 @@ export class CaptureRegistry extends DurableObject {
     if (mode === 'release') return s.release(ticker, payload);
     return { ok: false, reason: 'mode' };
   }
+  // The on-demand Framework AI answers (the "Regenerate with AI" button), one row per company, same durable
+  // pattern as the 5-Minute Idea above. The model call itself runs in the route (worker/framework-answer.mjs);
+  // this object only stores, claims and serves.
+  get frameworkAnswers() { return (this._frameworkAnswers ||= new FrameworkAnswerStore(this.ctx.storage)); }
+  frameworkAnswerState(ticker) { return this.frameworkAnswers.state(ticker); }
+  frameworkAnswerList() { return this.frameworkAnswers.list(); }
+  frameworkAnswerWrite(mode, ticker, payload) { return this.frameworkAnswers.write(mode, ticker, payload); }
   get workspaceStore() { return (this._workspaceStore ||= new WorkspaceStore(this.ctx.storage)); }
   workspaceSnapshot() { return this.workspaceStore.snapshot(); }
   workspaceApply(intent) { return this.workspaceStore.apply(intent); }

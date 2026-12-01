@@ -1479,6 +1479,17 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-fchip b { display: block; font-size: 15px; font-weight: 800; color: rgb(var(--text-slate-900, 26 24 48)); margin-top: 2px; font-variant-numeric: tabular-nums; }
 .fwd-foot { font-size: 12px; color: rgb(var(--text-slate-400, 115 111 136)); margin: 18px 0 0; line-height: 1.55; border-top: 1px solid rgb(var(--edge-slate-100, 239 234 221)); padding-top: 12px; }
 .fwd-foot.fwd-foot-tight { margin: 8px 0 0; padding-top: 8px; border-top: 0; font-size: 11px; }
+/* The "Regenerate with AI" control at the top of the Framework read (ui/framework-drill.js). */
+.fwd-regen { margin: 2px 0 12px; }
+.fwd-regen-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fwd-regen-btn { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border: 0; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--fwd-ink); cursor: pointer; background: linear-gradient(135deg, var(--fwd-gold), var(--fwd-gold-soft)); box-shadow: 0 2px 8px rgb(138 106 28 / .25); white-space: nowrap; transition: transform 160ms var(--fwd-ease); }
+.fwd-regen-btn:hover { transform: translateY(-1px); }
+.fwd-regen-btn:disabled, .fwd-regen-busy { cursor: default; opacity: .92; transform: none; }
+.fwd-regen-armed { background: linear-gradient(135deg, var(--caution, #d97706), var(--brand-end, #ec4899)); color: #fff; }
+.fwd-regen-ic { font-size: 13px; }
+.fwd-regen-spin { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--fwd-ink, #3a2d07) 25%, transparent); border-top-color: var(--fwd-ink, #3a2d07); animation: fwd-spin .7s linear infinite; }
+.fwd-regen-status { font-size: 12px; line-height: 1.45; color: rgb(var(--text-slate-500, 107 104 128)); }
+@media (prefers-reduced-motion: reduce) { .fwd-regen-spin { animation: none; } }
 .fwd-trajs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 .fwd-traj { border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); background: rgb(var(--surface-slate-50, 250 248 241)); border-radius: 11px; padding: 10px 12px; }
 .fwd-traj-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }

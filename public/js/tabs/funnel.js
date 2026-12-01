@@ -438,7 +438,10 @@ let onFunnelResize = null;
 
 // ---- stage editors ------------------------------------------------------------
 function stageEditor(id, stageRows) {
-  if (id === 'universe') return `<p class="fnl-help">The screenable universe: ${companies.length} companies with Screener fundamentals. Narrow it with the stages below — every threshold is editable.</p>`;
+  // The starting-point "universe" stage has nothing to edit — it is the full list before any screen. The
+  // descriptive line that used to sit here read as clutter under the funnel (client call), so it is gone;
+  // the funnel diagram and the table carry the count.
+  if (id === 'universe') return '';
   if (id === 'marketCap') return marketCapEditor();
   if (id === 'sector') return sectorEditor();
   if (id === 'quant') return criteriaEditor('quant', 'Quantitative screen', stageRows);

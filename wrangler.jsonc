@@ -29,7 +29,10 @@
       { "name": "PEER_LISTS", "class_name": "CaptureRegistry" },
       // The shared Framework "5-Minute Idea" detailed reports, one per company, on its own fixed
       // object name (framework-idea:v1). Same provisioned class, so no namespace migration.
-      { "name": "FRAMEWORK_IDEA", "class_name": "CaptureRegistry" }
+      { "name": "FRAMEWORK_IDEA", "class_name": "CaptureRegistry" },
+      // The on-demand Framework AI answers (the "Regenerate with AI" button), one row per company, on its
+      // own fixed object name (framework-answer:v1). Same provisioned class, so no namespace migration.
+      { "name": "FRAMEWORK_ANSWER", "class_name": "CaptureRegistry" }
     ]
   },
   "migrations": [{ "tag": "capture-registry-v1", "new_sqlite_classes": ["CaptureRegistry"] }],
