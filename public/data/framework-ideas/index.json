@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-01T09:47:03.576Z",
+  "updatedAt": "2026-12-01T10:14:25.188Z",
   "ideas": {
     "ASTRAMICRO": {
       "generatedAt": "2026-11-26T05:11:32.926Z",
@@ -12,6 +12,10 @@
     },
     "BAJAJ-AUTO": {
       "generatedAt": "2026-11-26T05:10:43.937Z",
+      "model": null
+    },
+    "GRWRHITECH": {
+      "generatedAt": "2026-12-01T10:14:09.454Z",
       "model": null
     },
     "HAL": {
