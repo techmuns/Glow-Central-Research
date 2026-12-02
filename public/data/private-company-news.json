@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-02T05:36:31.514Z",
+ "newsCapturedAt": "2026-12-02T10:01:57.668Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:14093757:private:integrismedtech",
+   "entityId": "private:integrismedtech",
+   "company": "Integris Medtech",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-02T06:55:27.000Z",
+   "firstSeenAt": "2026-12-02T10:01:57.668Z",
+   "title": "Subscribe for Integris Medtech Ltd IPO; Anand Rathi",
+   "summary": "Anand Rathi, has come out with its report on Integris Medtech Ltd The research firm has recommended to “ Subscribe” the ipo in its research report as on December 02, 2026.",
+   "url": "https://www.moneycontrol.com/news/business/ipo/subscribe-for-integris-medtech-ltd-ipo-anand-rathi-14093757.html",
+   "publisher": "Moneycontrol"
+  },
   {
    "id": "pcn:business-standard:www.business-standard.com/markets/ipo/integris-medtech-pricesipo-at-450-473-share-mafatlal-sees-5-3-premium-126113001493_1.html:private:integrismedtech",
    "entityId": "private:integrismedtech",
@@ -245,5 +259,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-02T05:37:36.295Z"
+ "generatedAt": "2026-12-02T10:03:02.419Z"
 }
