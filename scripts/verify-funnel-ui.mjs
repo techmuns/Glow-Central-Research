@@ -37,6 +37,11 @@ const server = createServer(async (req, res) => {
     return;
   }
   if (path.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
+  // The committed 5-Minute Idea archive (data/framework-ideas/) grows as the desk generates reports, and
+  // a company that has one shows a "Regenerate" button rather than "Generate" (ui/framework-idea-report.js,
+  // by design). Step 6 exercises the Generate path, so serve an EMPTY archive index — then no company
+  // resolves to a saved copy and the report block reaches Generate deterministically, whatever is committed.
+  if (path === '/data/framework-ideas/index.json') { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"ideas":{}}'); return; }
   try {
     const file = resolve(root, `.${path === '/' ? '/index.html' : path}`);
     if (file !== resolve(root, 'index.html') && !file.startsWith(root + sep)) throw Error('bad path');
