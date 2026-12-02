@@ -64,6 +64,15 @@ try {
   await page.locator('.news-card-table .news-story').waitFor();
   assert.equal(await page.locator('[data-legacy-news]').count(), 0, 'open reader replaces the legacy table automatically');
   assert(await page.locator('.news-story-thumbnail img').isVisible(), 'new image component is loaded through the upgraded graph');
+  // The parity upgrade swaps the card node and its stylesheet, so on a slow runner the vote-button
+  // colours are briefly unresolved — `.news-story` can momentarily be the pre-swap, now-detached card,
+  // whose computed colour reads empty. Wait for the CURRENT card's buttons to carry the feedback
+  // colours before reading them, so the assertion is not raced against the upgrade.
+  await page.waitForFunction(() => {
+    const card = document.querySelector('.news-story');
+    const read = value => { const button = card && card.querySelector('[data-vote="' + value + '"]'); return button && button.isConnected ? getComputedStyle(button).color : ''; };
+    return read('important') === 'rgb(4, 120, 87)' && read('not-important') === 'rgb(190, 18, 60)';
+  }, null, { timeout: 8000 });
   const colors = await page.locator('.news-story').evaluate(card => ['important','not-important'].map(value => getComputedStyle(card.querySelector('[data-vote="'+value+'"]')).color));
   assert.deepEqual(colors, ['rgb(4, 120, 87)','rgb(190, 18, 60)'], 'returning reader receives green/red feedback');
   const keys = await page.evaluate(() => caches.keys());
