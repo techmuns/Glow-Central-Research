@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-12-01T09:12:59.630Z",
-  "from": "2026-11-28",
-  "to": "2026-12-22",
+  "capturedAt": "2026-12-02T06:00:42.348Z",
+  "from": "2026-11-29",
+  "to": "2026-12-23",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2026-12-23",
+      "displayDate": "23 Dec",
+      "count": 0
+    },
     {
       "date": "2026-12-22",
       "displayDate": "22 Dec",
@@ -44,7 +49,7 @@
     {
       "date": "2026-12-15",
       "displayDate": "15 Dec",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2026-12-14",
@@ -109,7 +114,7 @@
     {
       "date": "2026-12-02",
       "displayDate": "02 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-01",
@@ -125,11 +130,6 @@
       "date": "2026-11-29",
       "displayDate": "29 Nov",
       "count": 0
-    },
-    {
-      "date": "2026-11-28",
-      "displayDate": "28 Nov",
-      "count": 2
     }
   ],
   "byDate": {
@@ -143,16 +143,35 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 191,
-          "changePct": -3.41,
-          "marketCap": 203.09,
+          "ltp": 185,
+          "changePct": -2.53,
+          "marketCap": 196.71,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 203.09
+          "mktCapAtBuild": 196.71
+        },
+        {
+          "scId": "APF02",
+          "name": "Anya Polytech Fertilizers",
+          "shortName": null,
+          "resultDate": "2026-12-15",
+          "displayDate": "15 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 14.5,
+          "changePct": -3.97,
+          "marketCap": 174,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
+          "ticker": "ANYA",
+          "fullName": "Anya Polytech",
+          "industry": "Packaging - Packaging Materials",
+          "shares": 120000000,
+          "mktCapAtBuild": 174
         },
         {
           "scId": "MP22",
@@ -162,23 +181,23 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 9.8,
-          "changePct": -4.85,
-          "marketCap": 17.32,
+          "ltp": 9.4,
+          "changePct": -4.08,
+          "marketCap": 16.61,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
           "ticker": "MONOPHARMA",
           "fullName": "Mono Pharmacare",
           "industry": "Trading",
           "shares": 17668564,
-          "mktCapAtBuild": 17.32
+          "mktCapAtBuild": 16.61
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 3,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "01/12/2026"
+      "asOnDate": "02/12/2026"
     },
     "2026-12-05": {
       "rows": [
@@ -190,9 +209,9 @@
           "displayDate": "5 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 7.99,
+          "ltp": 7.91,
           "changePct": 0.76,
-          "marketCap": 215.67,
+          "marketCap": 213.51,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/textiles-denim/rbdenims/RD03",
           "ticker": "RNBDENIMS",
@@ -206,7 +225,30 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "01/12/2026"
+      "asOnDate": "02/12/2026"
+    },
+    "2026-12-02": {
+      "rows": [
+        {
+          "scId": "AFE01",
+          "name": "A F Enterprises",
+          "shortName": null,
+          "resultDate": "2026-12-02",
+          "displayDate": "2 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 1.78,
+          "changePct": 0.56,
+          "marketCap": 3.45,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/afenterprises/AFE01"
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "02/12/2026"
     },
     "2026-11-30": {
       "rows": [
@@ -218,9 +260,9 @@
           "displayDate": "30 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 46.9,
-          "changePct": -4.96,
-          "marketCap": 66.1,
+          "ltp": 44.6,
+          "changePct": -4.9,
+          "marketCap": 62.85,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/aluminium-aluminium-products/gsmfoils/GFL01",
           "ticker": "GSMFOILS",
@@ -237,9 +279,9 @@
           "displayDate": "30 Nov",
           "quarter": "NA",
           "time": null,
-          "ltp": 13.4,
-          "changePct": -3.39,
-          "marketCap": 48.43,
+          "ltp": 13.34,
+          "changePct": -0.45,
+          "marketCap": 48.21,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/steel-sponge-iron/novaironsteel/NIS"
         }
@@ -248,49 +290,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "01/12/2026"
-    },
-    "2026-11-28": {
-      "rows": [
-        {
-          "scId": "TE03",
-          "name": "EBIX",
-          "shortName": null,
-          "resultDate": "2026-11-28",
-          "displayDate": "28 Nov",
-          "quarter": "Q1-2026",
-          "time": null,
-          "ltp": 15.75,
-          "changePct": 5,
-          "marketCap": 337.51,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/ebix/TE03",
-          "ticker": "EBIX",
-          "fullName": "EBIX",
-          "industry": "Miscellaneous",
-          "shares": 214294160,
-          "mktCapAtBuild": 337.51
-        },
-        {
-          "scId": "AFE01",
-          "name": "A F Enterprises",
-          "shortName": null,
-          "resultDate": "2026-11-28",
-          "displayDate": "28 Nov",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 1.72,
-          "changePct": -2.27,
-          "marketCap": 3.34,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/afenterprises/AFE01"
-        }
-      ],
-      "scheduledCount": 2,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "01/12/2026"
+      "asOnDate": "02/12/2026"
     }
   }
 }
