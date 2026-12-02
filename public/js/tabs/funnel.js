@@ -438,7 +438,10 @@ let onFunnelResize = null;
 
 // ---- stage editors ------------------------------------------------------------
 function stageEditor(id, stageRows) {
-  if (id === 'universe') return `<p class="fnl-help">The screenable universe: ${companies.length} companies with Screener fundamentals. Narrow it with the stages below — every threshold is editable.</p>`;
+  // The starting-point "universe" stage has nothing to edit — it is the full list before any screen. The
+  // descriptive line that used to sit here read as clutter under the funnel (client call), so it is gone;
+  // the funnel diagram and the table carry the count.
+  if (id === 'universe') return '';
   if (id === 'marketCap') return marketCapEditor();
   if (id === 'sector') return sectorEditor();
   if (id === 'quant') return criteriaEditor('quant', 'Quantitative screen', stageRows);
@@ -468,15 +471,19 @@ function marketCapEditor() {
 }
 
 function sectorEditor() {
-  const counts = sectorCounts(companies);
+  // Alphabetical, so a long list is scannable, with a search box to jump to one — the client asked for
+  // both. Ticking filters in place (see wireLeft) so the search text and caret survive a toggle.
+  const counts = sectorCounts(companies).slice().sort((a, b) => a.sector.localeCompare(b.sector));
   const excluded = new Set(cfg.excludeSectors);
   return `<div class="fnl-ed">
     <div class="fnl-ed-head"><h4>Exclude sectors</h4>
-      <span class="fnl-ed-note">${excluded.size} excluded</span></div>
+      <span class="fnl-ed-note" data-fnl-sector-count>${excluded.size} excluded</span></div>
     <p class="fnl-help">Tick a sector to drop it (commodity, AI-at-risk, hard-to-cover).</p>
-    <div class="fnl-sectors">
-      ${counts.map((s) => `<label class="fnl-sector"><input type="checkbox" data-fnl-sector="${escapeHtml(s.sector)}" ${excluded.has(s.sector) ? 'checked' : ''}><span>${escapeHtml(s.sector)}</span><em>${s.count}</em></label>`).join('')}
+    <input type="search" class="fnl-sector-search" data-fnl-sector-search placeholder="Search sectors…" aria-label="Search sectors" autocomplete="off">
+    <div class="fnl-sectors" data-fnl-sector-list>
+      ${counts.map((s) => `<label class="fnl-sector" data-fnl-sector-row="${escapeHtml(s.sector.toLowerCase())}"><input type="checkbox" data-fnl-sector="${escapeHtml(s.sector)}" ${excluded.has(s.sector) ? 'checked' : ''}><span>${escapeHtml(s.sector)}</span><em>${s.count}</em></label>`).join('')}
     </div>
+    <p class="fnl-help fnl-sector-empty" data-fnl-sector-empty hidden>No sector matches that.</p>
   </div>`;
 }
 
@@ -731,13 +738,32 @@ function wireLeft(root) {
     cfg.marketCap.enabled = true; saveCfg(); paint();
   }));
 
-  // Sector exclude.
+  // Sector exclude. Toggling updates the funnel in place (not a full repaint) so the search box below
+  // and whatever the reader has typed into it survive each tick.
   left.querySelectorAll('[data-fnl-sector]').forEach((c) => c.addEventListener('change', () => {
     const s = c.dataset.fnlSector;
     const set = new Set(cfg.excludeSectors);
     if (c.checked) set.add(s); else set.delete(s);
-    cfg.excludeSectors = [...set]; saveCfg(); paint();
+    cfg.excludeSectors = [...set]; saveCfg();
+    const note = left.querySelector('[data-fnl-sector-count]');
+    if (note) note.textContent = `${set.size} excluded`;
+    liveUpdate();
   }));
+  // Search within the sector list — pure client-side show/hide, no repaint, so focus and tick state hold.
+  const sectorSearch = left.querySelector('[data-fnl-sector-search]');
+  if (sectorSearch) {
+    const sectorList = left.querySelector('[data-fnl-sector-list]');
+    const sectorEmpty = left.querySelector('[data-fnl-sector-empty]');
+    sectorSearch.addEventListener('input', () => {
+      const q = sectorSearch.value.trim().toLowerCase();
+      let shown = 0;
+      sectorList?.querySelectorAll('[data-fnl-sector-row]').forEach((el) => {
+        const match = !q || el.dataset.fnlSectorRow.includes(q);
+        el.hidden = !match; if (match) shown += 1;
+      });
+      if (sectorEmpty) sectorEmpty.hidden = shown > 0;
+    });
+  }
 
   // Quantitative / Valuation criteria.
   left.querySelectorAll('[data-fnl-crit]').forEach((rowEl) => {

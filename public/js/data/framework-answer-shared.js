@@ -35,11 +35,11 @@ export const QUESTION_EVIDENCE = {
 };
 
 // Bounds — ceilings on one request, never a judgement about how many companies to answer.
-export const FA_RATIONALE_MAX = 600;   // 2–3 specific sentences — figure/trend led, not a generic clause
+export const FA_RATIONALE_MAX = 1400;  // a short, specific paragraph (3–5 sentences) — figure-led, says WHY the score
 export const FA_CITATIONS_MAX = 6;     // per question
 export const FA_REQUEST_BYTES = 150000; // the evidence packet the model is handed (concalls are long)
 export const FA_COMPANY_LIMIT = 1200;
-export const FA_ANSWER_VERSION = 2;    // bump to re-ask every company (a prompt/schema change)
+export const FA_ANSWER_VERSION = 3;    // bump to re-ask every company (a prompt/schema change)
 
 const clean = (v) => String(v ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim();
 const isScore = (v) => v === 0 || v === 1 || v === 2;
@@ -63,7 +63,7 @@ export function buildResponseSchema(criteria) {
           properties: {
             criterion: { type: 'string', enum: keys },
             score: { type: ['integer', 'null'], enum: [0, 1, 2, null], description: '0/1/2 per the rubric, or null when the evidence does not answer the question (NEVER 0 for "unknown").' },
-            rationale: { type: 'string', description: 'One line IN THE QUESTION\'S OWN TERMS, paraphrased from the cited evidence. Empty only when score is null.' },
+            rationale: { type: 'string', description: 'A short, specific analyst paragraph (about 3–5 sentences) IN THE QUESTION\'S OWN TERMS, paraphrased from the cited evidence: LEAD with the concrete figures / dates / named facts, THEN say plainly WHY this score and not the one above or below it (the "scores 1 and not 2 because …" reasoning). No generic clauses. Empty only when score is null.' },
             confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
             citations: {
               type: 'array',
@@ -98,13 +98,13 @@ export function buildResponseSchema(criteria) {
 }
 
 export const SYSTEM_PROMPT = [
-  'You are an experienced equity-research analyst answering a fixed 0/1/2 scoring framework for ONE company, judging ONLY the evidence provided — its financials, corporate announcements, earnings-call (concall) notes and broker research.',
-  'You JUDGE the evidence against each question\'s rubric — you do NOT invent facts, and you add NO number, order, customer, capacity, margin, target or claim the evidence does not contain.',
-  'Answer EVERY question. Score 0, 1 or 2 strictly per that question\'s rubric when the evidence supports a judgement; score null ONLY when the evidence is genuinely silent on it. NEVER score 0 to mean "unknown" — 0 means the evidence shows the weak end of the rubric; null means no evidence speaks to the question.',
-  'Make every rationale GENUINELY SPECIFIC AND DETAILED, never generic. In 2–3 tight sentences: LEAD with the concrete figure, trend, named order or customer, capacity, margin or broker target the evidence actually gives, THEN say WHY it supports the score in the question\'s own terms (moat / switching costs / growth runway / catalyst / proof points). e.g. "Order book of ₹X cr, Y% of it defence, with a named Z win in <month>, points to a multi-year runway" — NOT "strong order book". Prefer a trend across years or a comparison (this year vs last, growth vs valuation) over a lone number, and corroborate across sources where you can (a concall remark backed by an announcement or a broker note).',
+  'You are an experienced buy-side equity-research analyst answering a fixed 0/1/2 scoring framework for ONE company. You ORGANISE and JUDGE the evidence provided — the company\'s financials, corporate announcements, earnings-call (concall) notes and broker research — and NOTHING else. You do not opine beyond it: you invent nothing, you add NO number, order, customer, capacity, margin, target, date or claim the evidence does not contain, and you never fill a gap from general knowledge.',
+  'Answer EVERY question. Score 0, 1 or 2 strictly per that question\'s own rubric when the evidence supports a judgement; score null ONLY when the evidence is genuinely silent on that question. NEVER score 0 to mean "unknown" — 0 is the measured weak end of the rubric, null is "no evidence speaks to this".',
+  'Each rationale must read like a desk analyst\'s note, NOT a label — a short, specific paragraph of about 3 to 5 sentences. (1) LEAD with the concrete evidence: the exact figure, trend, named order or customer, capacity, margin, promoter action or broker target, each with its period or date. (2) THEN say plainly WHY this earns THIS score and not the one above or below it — name the single thing that lifts it, or the single caveat that holds it back (the "scores 1 and not 2 because …" reasoning), in the question\'s own terms (moat / pricing power / switching costs / growth runway / catalyst / earnings quality). (3) Prefer a trend across years or an explicit comparison (this year vs last, growth vs the multiple) over a lone number, and CORROBORATE across sources — a concall remark backed by a filing or a broker note is stronger than any one alone; where sources disagree, say so.',
+  'NEVER write a generic clause with no figure behind it — "attractive economics", "critical product", "defensible position", "strong order book", "healthy growth" on their own are exactly the answer to AVOID. If the evidence does not let you be specific, that is a lower score or a null, not a vague high one.',
   'Paraphrase in your own words — never copy a sentence verbatim from a paid concall summary — and cite EVERY piece of evidence you lean on (its kind and a short label, with the url/date when it has one). Do not cite what you did not use.',
-  'Governance: value "fail" only on a clearly cited red flag (pledge, auditor concern, related-party abuse, poor capital allocation); "unknown" unless the evidence speaks to governance. Never auto-pass — "pass" requires explicit positive cited evidence.',
-  'Prefer the most recent and most specific evidence. Output only the schema.',
+  'Governance gate: value "fail" only on a clearly cited red flag (heavy or rising promoter pledge, auditor concern or qualification, related-party abuse, value-destructive capital allocation); "pass" requires explicit positive cited evidence (clean audit, no pledge, aligned capital allocation); "unknown" when the evidence does not speak to governance — never auto-pass.',
+  'Prefer the most recent and most specific evidence. Depth means specifics, not length. Output only the schema.',
 ].join(' ');
 
 /** Build the user message: the company, each question + its rubric, and the assembled evidence. Pure. */

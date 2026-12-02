@@ -1301,6 +1301,11 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fnl-sector:hover { background: rgb(var(--surface-white, 255 255 255)); }
 .fnl-sector span { flex: 1; min-width: 0; }
 .fnl-sector em { font-style: normal; font-size: 11px; color: rgb(var(--text-slate-400, 148 163 184)); font-variant-numeric: tabular-nums; }
+.fnl-sector[hidden] { display: none; }
+.fnl-sector-search { width: 100%; margin: 2px 0 8px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); background: rgb(var(--surface-white, 255 255 255)); font-size: 12px; color: rgb(var(--text-slate-700, 51 65 85)); }
+.fnl-sector-search::placeholder { color: rgb(var(--text-slate-400, 148 163 184)); }
+.fnl-sector-search:focus { outline: none; border-color: var(--brand-600, #8a6a1c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-600, #8a6a1c) 18%, transparent); }
+.fnl-sector-empty { margin-top: 6px; }
 
 .fnl-crits { display: flex; flex-direction: column; gap: 7px; }
 .fnl-crit { display: flex; align-items: center; gap: 5px; }
@@ -1473,6 +1478,29 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-fchip span { display: block; font-size: 11px; font-weight: 600; color: rgb(var(--text-slate-500, 107 104 128)); }
 .fwd-fchip b { display: block; font-size: 15px; font-weight: 800; color: rgb(var(--text-slate-900, 26 24 48)); margin-top: 2px; font-variant-numeric: tabular-nums; }
 .fwd-foot { font-size: 12px; color: rgb(var(--text-slate-400, 115 111 136)); margin: 18px 0 0; line-height: 1.55; border-top: 1px solid rgb(var(--edge-slate-100, 239 234 221)); padding-top: 12px; }
+.fwd-foot.fwd-foot-tight { margin: 8px 0 0; padding-top: 8px; border-top: 0; font-size: 11px; }
+/* The "Regenerate with AI" control at the top of the Framework read (ui/framework-drill.js). */
+.fwd-regen { margin: 2px 0 12px; }
+.fwd-regen-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fwd-regen-btn { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border: 0; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--fwd-ink); cursor: pointer; background: linear-gradient(135deg, var(--fwd-gold), var(--fwd-gold-soft)); box-shadow: 0 2px 8px rgb(138 106 28 / .25); white-space: nowrap; transition: transform 160ms var(--fwd-ease); }
+.fwd-regen-btn:hover { transform: translateY(-1px); }
+.fwd-regen-btn:disabled, .fwd-regen-busy { cursor: default; opacity: .92; transform: none; }
+.fwd-regen-armed { background: linear-gradient(135deg, var(--caution, #d97706), var(--brand-end, #ec4899)); color: #fff; }
+.fwd-regen-ic { font-size: 13px; }
+.fwd-regen-spin { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--fwd-ink, #3a2d07) 25%, transparent); border-top-color: var(--fwd-ink, #3a2d07); animation: fwd-spin .7s linear infinite; }
+.fwd-regen-status { font-size: 12px; line-height: 1.45; color: rgb(var(--text-slate-500, 107 104 128)); }
+@media (prefers-reduced-motion: reduce) { .fwd-regen-spin { animation: none; } }
+.fwd-trajs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fwd-traj { border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); background: rgb(var(--surface-slate-50, 250 248 241)); border-radius: 11px; padding: 10px 12px; }
+.fwd-traj-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.fwd-traj-lab { font-size: 11px; font-weight: 700; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-traj-now { font-size: 14px; font-weight: 800; color: rgb(var(--text-slate-900, 26 24 48)); font-variant-numeric: tabular-nums; }
+.fwd-spark { width: 100%; height: 30px; display: block; margin: 7px 0 5px; }
+.fwd-spark-up { color: var(--positive, #059669); }
+.fwd-spark-down { color: var(--negative, #e11d48); }
+.fwd-traj-span { font-size: 11px; color: rgb(var(--text-slate-400, 115 111 136)); font-variant-numeric: tabular-nums; }
+.fwd-traj-dir-up { color: var(--positive, #059669); font-weight: 700; }
+.fwd-traj-dir-down { color: var(--negative, #e11d48); font-weight: 700; }
 /* Framework drill: the Framework | 5-Minute Idea toggle and the composed idea view. */
 .fwd-switch { display: inline-flex; gap: 4px; margin: 12px 24px 2px; padding: 4px; background: rgb(var(--surface-slate-100, 239 234 221)); border-radius: 11px; align-self: flex-start; }
 .fwd-seg { padding: 6px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; color: rgb(var(--text-slate-600, 85 81 107)); background: none; border: 0; cursor: pointer; transition: transform 160ms var(--fwd-ease); }

@@ -15,8 +15,29 @@
 // capture date rather than claiming "up to date".
 
 import { revalidatedJson } from '../core/store.js';
+import { dcf } from './dcf.js';
 
 const PATH = 'data/funnel-fundamentals.json';
+
+// Attach a transparent DCF reading to each row from its OWN P/E, price and 3-yr growth (data/dcf.js) —
+// derived here, once, so the funnel's valuation criteria, the table and the deep-dive drill all read
+// one number and cannot disagree. A loss-maker, or a row with no P/E or price, is simply left without
+// it: dcfUpsidePct stays absent and a DCF criterion then counts it a miss, never a fabricated zero.
+function decorateValuation(r) {
+  if (!r) return;
+  const pe = typeof r.pe === 'number' ? r.pe : null;
+  const cmp = typeof r.cmp === 'number' ? r.cmp : null;
+  if (!(pe > 0) || !(cmp > 0)) return;
+  const d = dcf(
+    { ratios: { pe, price: cmp }, growth: { profit: { y3: r.profitVar3y }, sales: { y3: r.salesGrowth3y } } },
+    { cmp },
+  );
+  if (!d.meaningful) return;
+  r.dcfUpsidePct = Math.round(d.upside * 100);
+  r.dcfImpliedGrowthPct = Math.round(d.impliedGrowth * 100);
+  r.dcfFairValue = Math.round(d.fairMid);
+  r.dcfTone = d.tone;
+}
 
 let loading = null;
 let rows = null;
@@ -28,6 +49,7 @@ function index(doc) {
   rows = list;
   byKey = new Map();
   for (const r of list) {
+    decorateValuation(r);
     const t = r && r.ticker ? String(r.ticker).toUpperCase() : null;
     if (t && !byKey.has(t)) byKey.set(t, r);
   }

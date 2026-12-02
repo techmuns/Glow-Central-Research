@@ -21,6 +21,8 @@ import { renderIdeaReport, quickSheetHtml, prettyDate } from './framework-idea-v
 import { reportBlockHtml, wireIdeaReport } from './framework-idea-report.js';
 import { fundTone, isGood, isBad, scoreTone, gateTone, totalTone, levelWords, emphasizeFigures } from './framework-drill-tone.js';
 import { historyChipAttrs, wireMetricHistory } from './metric-history.js';
+import { applyAiToRow } from '../data/framework-rows.js';
+import { readAnswer as readFwAnswer, generateAnswer as generateFwAnswer, inflightFor as fwAnswerInflight, shareable as fwShareable, normTicker } from '../data/framework-answer.js';
 
 // Confidence reads as a word plus a three-step meter, so low / medium / high can be told apart at a
 // glance down the column. An unrecognised word keeps the word and draws no meter.
@@ -102,7 +104,12 @@ function financialsStrip(fund) {
   const chip = (key, label, fmt) => {
     const v = fund[key];
     if (v === null || v === undefined) return '';
-    const txt = fmt === 'cr' ? fmtMetric('marketCapCr', v) : fmt === 'pct' ? `${v}%` : fmt === 'x' ? `${v}×` : String(v);
+    const txt = fmt === 'cr' ? fmtMetric('marketCapCr', v)
+      : fmt === 'pct' ? `${v}%`
+      : fmt === 'pctSigned' ? `${v > 0 ? '+' : ''}${v}%`
+      : fmt === 'x' ? `${v}×`
+      : fmt === 'rs' ? `₹${Math.round(v).toLocaleString('en-IN')}`
+      : String(v);
     const { tone, rule } = fundTone(key, v);
     // A chip with a symbol behind it is a button that opens the figure's history (ui/metric-history.js).
     const hist = historyChipAttrs(fund, key);
@@ -123,9 +130,48 @@ function financialsStrip(fund) {
     chip('pe', 'P/E', 'x'),
     chip('pb', 'P/B', 'x'),
     chip('divYieldPct', 'Div Y', 'pct'),
+    // Derived (data/dcf.js), present only where a P/E and price let it be computed.
+    chip('dcfFairValue', 'DCF fair value', 'rs'),
+    chip('dcfUpsidePct', 'DCF upside', 'pctSigned'),
   ].filter(Boolean).join('');
   if (!chips) return '';
-  return `<div class="fwd-sh">The numbers</div><div class="fwd-fchips">${chips}</div>`;
+  const dcfNote = fund.dcfUpsidePct != null
+    ? '<p class="fwd-foot fwd-foot-tight">DCF fair value &amp; upside are a transparent model off the company’s own earnings and 3-year growth (12% discount, conservative capped growth) — a guide, not a price target.</p>'
+    : '';
+  return `<div class="fwd-sh">The numbers</div><div class="fwd-fchips">${chips}</div>${dcfNote}`;
+}
+
+// A compact look at revenue and net profit over the years the company has filed — the "how has it
+// trended" view the desk asked for, the same trajectory the AI-Insights one-pager shows, drawn here
+// from the funnel row's OWN annual series (₹ Cr, Screener). Deterministic: nothing modelled, nothing
+// forecast. A series of fewer than three years is left out rather than drawn as a line of two points.
+const fFinite = (n) => typeof n === 'number' && Number.isFinite(n);
+function sparkPath(series) {
+  const s = (series || []).filter(fFinite);
+  if (s.length < 2) return null;
+  const lo = Math.min(...s), hi = Math.max(...s), span = hi - lo || 1;
+  const W = 132, H = 30;
+  const d = s.map((v, i) => `${i ? 'L' : 'M'}${((i / (s.length - 1)) * W).toFixed(1)} ${(H - 2 - ((v - lo) / span) * (H - 4)).toFixed(1)}`).join(' ');
+  return { d, W, H, up: s[s.length - 1] >= s[0] };
+}
+function trajRow(label, series) {
+  const s = (series || []).filter(fFinite);
+  if (s.length < 3) return '';
+  const p = sparkPath(series);
+  const first = s[0], last = s[s.length - 1];
+  const spark = p ? `<svg class="fwd-spark fwd-spark-${p.up ? 'up' : 'down'}" viewBox="0 0 ${p.W} ${p.H}" preserveAspectRatio="none" aria-hidden="true"><path d="${p.d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>` : '';
+  return `<div class="fwd-traj">
+    <div class="fwd-traj-head"><span class="fwd-traj-lab">${escapeHtml(label)}</span><b class="fwd-traj-now">${escapeHtml(fmtMetric('marketCapCr', last))}</b></div>
+    ${spark}
+    <div class="fwd-traj-span">${s.length} yrs · ${escapeHtml(fmtMetric('marketCapCr', first))} → ${escapeHtml(fmtMetric('marketCapCr', last))} <span class="fwd-traj-dir-${p && p.up ? 'up' : 'down'}">${p && p.up ? '↑' : '↓'}</span></div>
+  </div>`;
+}
+function trajectoryBlock(fund) {
+  if (!fund) return '';
+  const rows = [trajRow('Revenue', fund.revenueSeries), trajRow('Net profit', fund.patSeries)].filter(Boolean).join('');
+  if (!rows) return '';
+  return `<div class="fwd-sh">The trajectory</div><div class="fwd-trajs">${rows}</div>
+    <p class="fwd-foot fwd-foot-tight">Annual revenue &amp; net profit (₹ Cr) from Screener — the trend over the years filed, not a forecast.</p>`;
 }
 
 function totalBadge(row, criteriaLen) {
@@ -259,6 +305,116 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
   </div>`;
 }
 
+// ---- On-demand AI generation of the framework answers (the "Regenerate with AI" button) ------------
+// The read-out above shows each question's score from the committed AI answers or the financial proxy. This
+// control reads the company's OWN documents (con-calls, broker notes, filings, financials) and writes the
+// five answers freshly with the model, saving them for the whole desk (worker/framework-answer.mjs).
+
+const dateShort = (iso) => {
+  const ms = Date.parse(iso || '');
+  if (!Number.isFinite(ms)) return 'earlier';
+  try { return new Date(ms).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }); }
+  catch { return 'earlier'; }
+};
+
+// The AI-answers footnote under the framework read — who read what, and that the desk's score wins.
+function aiFootnote(row) {
+  return row?.aiAnsweredAt
+    ? `<p class="fwd-foot">AI answers read ${escapeHtml(String(row.aiAnsweredAt).slice(0, 10))}${row.aiModel ? ` · ${escapeHtml(row.aiModel)}` : ''}. Each answer is the AI's reading of the company's own documents; the desk's score always wins. Score or override on the Framework grid.</p>`
+    : '<p class="fwd-foot">Scores are an AI read of the company\'s documents where available, a financial proxy otherwise. Generate detailed answers above, or score/override on the Framework grid.</p>';
+}
+
+// The framework panel's repaintable body — everything that changes when a fresh AI answer lands. The
+// "Regenerate with AI" control sits ABOVE this and is wired once, never repainted.
+function frameworkBody(criteria, row, fund, company) {
+  return `${scorecard(criteria, row)}
+    ${(criteria || []).map((c) => criterionRow(c, row, company.ticker)).join('')}
+    ${gateBlock(row, company.ticker)}
+    ${financialsStrip(fund)}
+    ${trajectoryBlock(fund)}
+    ${aiFootnote(row)}`;
+}
+
+// Draw and wire the "Regenerate with AI" control into [data-fwd-regen-ai]. `applyAnswer(aiRec)` merges a
+// fresh answer into the live row and repaints the panel (the caller owns the row + repaint). A company with
+// no NSE symbol gets no control — the model resolves the company from its symbol.
+function wireRegenerateAnswers(root, { company, hasAi }, applyAnswer) {
+  const control = root.querySelector('[data-fwd-regen-ai]');
+  if (!control) return;
+  const ticker = normTicker(company?.ticker || '');
+  if (!ticker || !fwShareable(ticker)) { control.remove(); return; }
+  const alive = () => control.isConnected;
+  let unsubscribe = null, pollTimer = null, armed = null, hadAnswer = !!hasAi;
+  const stopPoll = () => { if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; } };
+  const idleLabel = () => (hadAnswer ? 'Regenerate with AI' : 'Generate detailed AI answers');
+
+  const paint = (label, { busy = false, two = false, status = '', tone = '' } = {}) => {
+    control.innerHTML = `<div class="fwd-regen-row">
+        <button type="button" class="fwd-regen-btn${busy ? ' fwd-regen-busy' : ''}${two ? ' fwd-regen-armed' : ''}" data-fwd-regen-btn${busy ? ' disabled aria-disabled="true"' : ''}>${busy ? '<span class="fwd-regen-spin" aria-hidden="true"></span>' : '<span class="fwd-regen-ic" aria-hidden="true">✦</span>'}${escapeHtml(label)}</button>
+        <span class="fwd-regen-status"${tone ? ` data-report-tone="${tone}"` : ''} role="status" aria-live="polite">${escapeHtml(status)}</span>
+      </div>`;
+    const btn = control.querySelector('[data-fwd-regen-btn]');
+    if (btn && !busy) btn.addEventListener('click', onClick);
+  };
+  const idle = (status = '') => { if (armed) { clearTimeout(armed); armed = null; } paint(idleLabel(), { status, tone: status ? 'info' : '' }); };
+
+  function onClick() {
+    // A regenerate (an answer already exists) is a two-step confirm so a stray click can't spend a run.
+    if (hadAnswer && !armed) {
+      paint('Replace for everyone?', { two: true, status: 'Runs the AI again and replaces the saved answers for the desk.', tone: 'info' });
+      armed = setTimeout(() => { armed = null; if (alive()) idle(); }, 4000);
+      return;
+    }
+    if (armed) { clearTimeout(armed); armed = null; }
+    start({ force: hadAnswer });
+  }
+
+  function attach(job) {
+    if (unsubscribe) unsubscribe();
+    paint('Writing the answers…', { busy: true, status: 'Reading the company’s documents…', tone: 'busy' });
+    unsubscribe = job.subscribe((j) => {
+      if (!alive()) { if (unsubscribe) { unsubscribe(); unsubscribe = null; } return; }
+      if (j.status === 'starting' || j.status === 'generating') {
+        paint('Writing the answers…', { busy: true, tone: 'busy',
+          status: j.since ? 'Someone on the desk is generating this now — it will appear when ready.' : 'Reading the con-calls, broker notes and filings, and writing the five answers — about half a minute.' });
+        return;
+      }
+      if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      if (j.status === 'done' && j.answer) { hadAnswer = true; applyAnswer(j.answer); idle('Updated just now · saved for the desk.'); return; }
+      if (j.status === 'no-store') { paint(idleLabel(), { status: 'On-demand AI isn’t available on this deployment yet.', tone: 'info' }); return; }
+      if (j.status === 'unconfigured') { paint(idleLabel(), { status: 'The AI answer writer isn’t switched on for this deployment.', tone: 'info' }); return; }
+      idle(`Couldn’t generate just now${j.reason ? ` (${String(j.reason)})` : ''} — try again.`);
+    });
+  }
+
+  function start({ force = false } = {}) { attach(generateFwAnswer({ ticker, name: company.name, force })); }
+
+  const pollSaved = () => {
+    stopPoll();
+    pollTimer = setTimeout(async () => {
+      pollTimer = null;
+      if (!alive()) return;
+      const read = await readFwAnswer(ticker);
+      if (!alive()) return;
+      if (read.status === 'found' && read.answer) { hadAnswer = true; applyAnswer(read.answer); idle('Updated just now · saved for the desk.'); }
+      else if (read.status === 'none' && read.generating) pollSaved();
+      else idle();
+    }, 6000);
+  };
+
+  // On open: attach to a run in flight, else show any saved answer (merged in), else offer Generate.
+  const running = fwAnswerInflight(ticker);
+  if (running) { attach(running); return; }
+  idle();
+  readFwAnswer(ticker).then((read) => {
+    if (!alive()) return;
+    if (read.status === 'found' && read.answer) { hadAnswer = true; applyAnswer(read.answer); idle(`Saved AI answers · generated ${dateShort(read.answer.answeredAt)}.`); }
+    else if (read.status === 'none' && read.generating) { paint('Writing the answers…', { busy: true, status: 'Someone on the desk is generating this now — it will appear when ready.', tone: 'busy' }); pollSaved(); }
+    else if (read.status === 'none') idle('No AI answers yet — Generate reads this company’s documents and saves them for the desk.');
+    else idle(); // no-store / unreadable: leave the Generate button quietly; a click still works
+  });
+}
+
 /**
  * Open the deep-dive popup.
  *   company : { name, ticker, sector }
@@ -271,11 +427,10 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
 export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull }) {
   const criteriaLen = (criteria || []).length || 5;
   const sub = `${company.ticker ? escapeHtml(company.ticker) : 'No NSE symbol in the feeds here'}${company.sector ? ' · ' + escapeHtml(company.sector) : ''}`;
-  const aiAt = row?.aiAnsweredAt ? `<p class="fwd-foot">AI answers read ${escapeHtml(String(row.aiAnsweredAt).slice(0, 10))}${row.aiModel ? ` · ${escapeHtml(row.aiModel)}` : ''}. Each answer is the AI's reading of the company's own documents; the desk's score always wins. Score or override on the Framework grid.</p>` : '<p class="fwd-foot">Scores are an AI read of the company\'s documents where available, a financial proxy otherwise. Score or override on the Framework grid.</p>';
   const html = `<div class="fwd" data-fwd-ticker="${escapeHtml(company.ticker || '')}">
     <header class="fwd-hero">
       <div class="fwd-hero-id"><h3>${escapeHtml(company.name || company.ticker || '')}</h3><p>${sub}</p></div>
-      <div class="fwd-hero-right">${totalBadge(row, criteriaLen)}<button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
+      <div class="fwd-hero-right"><span data-fwd-total>${totalBadge(row, criteriaLen)}</span><button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
     </header>
     <div class="fwd-switch" role="tablist" aria-label="View">
       <button type="button" class="fwd-seg fwd-seg-on" data-fwd-view="framework" role="tab" aria-selected="true">Framework</button>
@@ -284,11 +439,8 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     <div class="fwd-body">
       <div data-fwd-panel="framework">
         <div class="fwd-sh">The framework</div>
-        ${scorecard(criteria, row)}
-        ${(criteria || []).map((c) => criterionRow(c, row, company.ticker)).join('')}
-        ${gateBlock(row, company.ticker)}
-        ${financialsStrip(fund)}
-        ${aiAt}
+        <div class="fwd-regen" data-fwd-regen-ai></div>
+        <div data-fwd-fw-body>${frameworkBody(criteria, row, fund, company)}</div>
       </div>
       <div data-fwd-panel="idea" hidden>${ideaBody({ company, criteria, row, fund, hasFull: !!onOpenFull })}</div>
     </div>
@@ -305,9 +457,10 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     panels.forEach((p) => { p.hidden = p.dataset.fwdPanel !== view; });
     if (body) body.scrollTop = 0;
   }));
-  // The scorecard's chips jump to their section inside the popup's own scroller (never the page),
-  // and move focus there so a keyboard reader lands where they asked. Reduced motion jumps instantly.
-  root.querySelectorAll('[data-fwd-jump]').forEach((btn) => btn.addEventListener('click', () => {
+  // The scorecard's chips jump to their section inside the popup's own scroller (never the page), and move
+  // focus there so a keyboard reader lands where they asked. Re-bound after a repaint (the chips are rebuilt
+  // when a fresh AI answer lands). Reduced motion jumps instantly.
+  const bindJumps = () => root.querySelectorAll('[data-fwd-jump]').forEach((btn) => btn.addEventListener('click', () => {
     const target = root.querySelector(`[data-fwd-crit="${CSS.escape(btn.dataset.fwdJump)}"]`);
     if (!target || !body) return;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -315,6 +468,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     body.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
     target.focus({ preventScroll: true });
   }));
+  bindJumps();
   // The full research one-pager lives in the 5-Minute Idea panel, for a company that has one.
   if (onOpenFull) root.querySelector('[data-fwd-full]')?.addEventListener('click', () => { try { onOpenFull(); } catch {} });
   // The on-demand detailed AI report in the 5-Minute Idea panel.
@@ -323,4 +477,15 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   upgradeCites(root);
   // Each figure in "The numbers" opens its history — fetched only when a chip is pressed.
   disposeHistory = wireMetricHistory(root, { ticker: company.ticker, name: company.name });
+  // Repaint the framework read after a fresh AI answer lands (the "Regenerate with AI" button), without
+  // reopening: the criterion rows, the gate, the numbers, the footnote and the total badge.
+  let liveRow = row;
+  const repaintFramework = (newRow) => {
+    const fwBody = root.querySelector('[data-fwd-fw-body]');
+    if (fwBody) { fwBody.innerHTML = frameworkBody(criteria, newRow, fund, company); upgradeCites(fwBody); bindJumps(); }
+    const totalEl = root.querySelector('[data-fwd-total]');
+    if (totalEl) totalEl.innerHTML = totalBadge(newRow, criteriaLen);
+  };
+  const applyAnswer = (aiRec) => { if (!aiRec) return; liveRow = applyAiToRow(liveRow, criteria, aiRec); repaintFramework(liveRow); };
+  wireRegenerateAnswers(root, { company, hasAi: !!row?.aiAnsweredAt }, applyAnswer);
 }

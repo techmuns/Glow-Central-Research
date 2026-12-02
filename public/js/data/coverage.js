@@ -166,6 +166,43 @@ export function prime(payload) {
   return isLoaded();
 }
 
+/**
+ * Re-read the COMMITTED book (data/portfolio-companies.json) network-first and adopt it if its
+ * membership changed. For a RETURNING reader: the committed file is re-synced daily, but the service
+ * worker serves it cache-first, and the app reads it once at bootstrap — so a reopened tab would
+ * otherwise run the whole session on the book it cached last time ("it doesn't know the current
+ * portfolio"). Called on open and on return-to-visible (app.js), throttled there.
+ *
+ * It refreshes ONLY the committed fallback layer. The live Family overlay (useFamilyBook, the
+ * GlowVentures bridge) stays authoritative while present, so holdings() is unchanged — and this never
+ * disturbs that revalidation, aborts a pending refresh(), or touches syncStatus. A repaint fires only
+ * when the EFFECTIVE book actually changed (i.e. no Family overlay and the committed membership moved).
+ * Network-first via `cache: 'reload'` + the service worker's `x-sattva-refresh` path; never throws.
+ */
+export async function revalidateBook({ fetchImpl = fetch } = {}) {
+  let payload;
+  try {
+    const response = await fetchImpl('data/portfolio-companies.json', { cache: 'reload', headers: { accept: 'application/json', 'x-sattva-refresh': '1' } });
+    if (!response.ok) return false;
+    payload = await response.json();
+  } catch { return false; }
+  if (!payload || !Array.isArray(payload.holdings) || !payload.holdings.length) return false;
+  if (identitySignature(baseHoldings()) === identitySignature(payload.holdings)) {
+    // Committed membership is unchanged: no repaint, but keep Previously owned current if it moved.
+    if (Array.isArray(payload.previouslyOwned?.entries)) { previousRaw = payload.previouslyOwned; previousMemo = null; }
+    return false;
+  }
+  const before = identitySignature(holdings());
+  raw = payload;
+  if (Array.isArray(payload.previouslyOwned?.entries)) previousRaw = payload.previouslyOwned;
+  previousMemo = null;
+  // Repaint only when the EFFECTIVE book moved — i.e. no Family overlay is driving the scope. While a
+  // Family overlay is present it stays authoritative, so the committed re-read is silent.
+  const changed = before !== identitySignature(holdings());
+  if (changed) notify(true);
+  return changed;
+}
+
 // THE PREVIOUSLY OWNED LIST (GLOW-OWNED). Published with the book in portfolio-companies.json by
 // scripts/build-book.mjs. Held apart from `raw` so a payload that does not carry it (the Family
 // bridge's names-only book) cannot erase it, and re-read against the CURRENT book on every call:

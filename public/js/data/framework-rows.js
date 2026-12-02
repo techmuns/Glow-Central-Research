@@ -124,3 +124,53 @@ export function rankRows(rows) {
 export const rubricOf = (framework) => (framework?.criteria || []).map((c) => ({
   key: c.key, label: c.label, question: c.question || '', levels: Array.isArray(c.levels) ? c.levels : [],
 }));
+
+const isScoreVal = (v) => v === 0 || v === 1 || v === 2;
+
+/**
+ * Merge a freshly GENERATED AI answer record into an existing framework-rows row — for the drill's
+ * "Regenerate with AI" button, so the panel repaints with the new answer without reopening. `aiRec` is the
+ * framework-answer store / batch shape: `{ answers: { <key>: { score, rationale, confidence, citations } },
+ * gate: { value, rationale, citations }, model, answeredAt }`.
+ *
+ * TYPED > AI > PROXY still holds: a cell the desk TYPED is untouched. Every other cell takes the new AI
+ * score where the fresh answer has one, and KEEPS what it had where the fresh answer is silent — so a
+ * regeneration only ever adds or updates a reading, never drops one. Pure: returns a new row.
+ */
+export function applyAiToRow(row, criteria, aiRec) {
+  if (!row || !aiRec || !aiRec.answers) return row;
+  const next = {
+    ...row,
+    scores: { ...row.scores }, source: { ...row.source },
+    aiBasis: { ...row.aiBasis }, aiCitations: { ...row.aiCitations }, aiConfidence: { ...row.aiConfidence },
+    autoBasis: { ...row.autoBasis }, rationale: { ...row.rationale },
+  };
+  for (const crit of criteria || []) {
+    if (next.source[crit.key] === 'typed') continue; // the desk's score always wins
+    const a = aiRec.answers[crit.key];
+    if (a && isScoreVal(a.score)) {
+      next.scores[crit.key] = a.score;
+      next.source[crit.key] = 'ai';
+      next.aiBasis[crit.key] = a.rationale || null;
+      next.aiCitations[crit.key] = a.citations || [];
+      next.aiConfidence[crit.key] = a.confidence || null;
+    }
+  }
+  // Gate: an AI gate stands in only on an explicit pass/fail, and only where the desk has not typed one.
+  if (next.gateSource !== 'typed') {
+    const g = aiRec.gate;
+    if (g && (g.value === 'pass' || g.value === 'fail')) {
+      next.gate = g.value; next.gateSource = 'ai'; next.gateBasis = g.rationale || null; next.gateCitations = g.citations || [];
+    }
+  }
+  next.aiModel = aiRec.model || next.aiModel || null;
+  next.aiAnsweredAt = aiRec.answeredAt || next.aiAnsweredAt || null;
+  let total = 0, scoredCount = 0, typedCount = 0, autoCount = 0, aiCount = 0;
+  for (const crit of criteria || []) {
+    const s = next.scores[crit.key], src = next.source[crit.key];
+    if (isScoreVal(s)) { total += s; scoredCount++; }
+    if (src === 'typed') typedCount++; else if (src === 'ai') aiCount++; else if (src === 'auto') autoCount++;
+  }
+  next.total = total; next.scoredCount = scoredCount; next.typedCount = typedCount; next.autoCount = autoCount; next.aiCount = aiCount;
+  return next;
+}
