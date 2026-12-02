@@ -152,29 +152,32 @@ export function mergeUniverse(existingCsvText, discovered, { bandLo = 1000, band
   const iIsin = header.findIndex((h) => ISIN_KEYS.includes(headerKey(h)));
   const iCmp = header.findIndex((h) => CMP_KEYS.includes(headerKey(h)));
 
-  // Existing rows by NSE code (the funnel's key). Rows without an NSE code (BSE-only) are preserved
-  // as-is below — the export's membership is keyed on NSE, so we cannot reconcile them, and dropping
-  // them would lose data the filings feeds may still use.
-  const existingByNse = new Map();
-  const bseOnlyRows = [];
+  // Identity for a company: its NSE symbol if it has one, else its BSE code, else its ISIN. Keying on
+  // THIS (not NSE alone) is what keeps the BSE-only companies — the ~2,300 names that trade only on BSE
+  // and have no NSE symbol — instead of dropping them, so the funnel covers the full listed market. The
+  // export carries all of them with their BSE code and ISIN; the funnel marks each company's exchange.
+  const identOf = (nse, bse, isin) =>
+    (String(nse || '').trim() || String(bse || '').trim() || String(isin || '').trim()).toUpperCase();
+  const existingByIdent = new Map();
   for (const row of table.slice(1)) {
-    const t = cell(row[iNse]).toUpperCase();
-    if (t) existingByNse.set(t, row);
-    else bseOnlyRows.push(row);
+    const id = identOf(cell(row[iNse]), iBse >= 0 ? cell(row[iBse]) : '', iIsin >= 0 ? cell(row[iIsin]) : '');
+    if (id) existingByIdent.set(id, row);
   }
 
   const width = header.length;
   const blankRow = () => Array.from({ length: width }, () => '');
-  // Sanitize a NEW company's free-text cell so the funnel's naive CSV split (which skips rows whose field
-  // count differs from the header) can never drop it: no commas, quotes or newlines in an added row.
+  // Sanitize a NEW company's free-text cell so a stray comma/quote/newline can never misalign the row.
   const plain = (v) => cell(v).replace(/[",\n\r]+/g, ' ').replace(/\s+/g, ' ').trim();
 
   let kept = 0;
   let added = 0;
+  const seen = new Set();
   const out = [header];
   for (const d of discovered) {
-    if (!d.nseCode) continue;                         // membership is keyed on NSE; a no-NSE export row can't key
-    const prev = existingByNse.get(d.nseCode);
+    const id = identOf(d.nseCode, d.bseCode, d.isin);
+    if (!id || seen.has(id)) continue;                // need some identity; list a company at most once
+    seen.add(id);
+    const prev = existingByIdent.get(id);
     if (prev) {
       const row = prev.slice();
       row[iMcap] = String(d.marketCapCr);             // the one figure the export refreshes
@@ -184,21 +187,22 @@ export function mergeUniverse(existingCsvText, discovered, { bandLo = 1000, band
     } else {
       const row = blankRow();
       row[iName] = plain(d.name);
-      row[iNse] = d.nseCode;
-      if (iBse >= 0) row[iBse] = plain(d.bseCode);
-      if (iIsin >= 0) row[iIsin] = plain(d.isin);
+      if (d.nseCode) row[iNse] = d.nseCode;
+      if (iBse >= 0 && d.bseCode) row[iBse] = plain(d.bseCode);
+      if (iIsin >= 0 && d.isin) row[iIsin] = plain(d.isin);
       row[iMcap] = String(d.marketCapCr);
       if (iCmp >= 0 && d.cmp != null) row[iCmp] = String(d.cmp);
       out.push(row);
       added++;
     }
   }
-  for (const row of bseOnlyRows) out.push(row);       // keep BSE-only rows the NSE-keyed export can't speak to
 
-  const dropped = existingByNse.size - kept;
-  const inBand = discovered.filter((d) => d.nseCode && IN_BAND(d.marketCapCr, bandLo, bandHi)).length;
+  const dropped = existingByIdent.size - kept;
+  const withNse = discovered.filter((d) => d.nseCode).length;
+  const bseOnly = discovered.filter((d) => !d.nseCode && (d.bseCode || d.isin)).length;
+  const inBand = discovered.filter((d) => IN_BAND(d.marketCapCr, bandLo, bandHi)).length;
   return {
     csv: serializeCsvTable(out),
-    stats: { discovered: discovered.length, withNse: discovered.filter((d) => d.nseCode).length, inBand, kept, added, dropped, bseOnlyKept: bseOnlyRows.length },
+    stats: { discovered: discovered.length, withNse, bseOnly, inBand, kept, added, dropped },
   };
 }

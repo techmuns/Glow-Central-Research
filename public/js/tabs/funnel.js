@@ -584,9 +584,11 @@ function buildTable(rows, fwByKey) {
     key: (r) => r.key,
     watchKey: (r) => r.ticker || null,
     name: (r) => r.name || r.ticker,
-    sub: (r) => `${r.ticker || (r.reason ? 'no NSE symbol' : '')}${r.sector ? ' · ' + r.sector : ''}`,
+    // BSE-only companies (no NSE symbol) are keyed by their BSE code, so mark the exchange to make that
+    // clear — the identifier would otherwise read as a bare number.
+    sub: (r) => `${r.exchange === 'BSE' ? 'BSE ' : ''}${r.ticker || (r.reason ? 'no NSE symbol' : '')}${r.sector ? ' · ' + r.sector : ''}`,
     nameLabel: 'Company',
-    searchable: (r) => `${r.name || ''} ${r.ticker || ''} ${r.sector || ''} ${r.broadSector || ''}`,
+    searchable: (r) => `${r.name || ''} ${r.ticker || ''} ${r.sector || ''} ${r.broadSector || ''} ${r.exchange || ''}`,
     showRank: false,
     showAvatar: false,
     dense: true,
