@@ -11,7 +11,7 @@
 //
 //   node scripts/scrape-screener-universe.mjs                         # refresh the CSV in place
 //   UNIVERSE_DRY_RUN=1 node scripts/scrape-screener-universe.mjs      # log what the live export returns, write nothing
-//   SCREENER_UNIVERSE_FLOOR_CR=500 node scripts/scrape-screener-universe.mjs   # export market cap ≥ this (Cr)
+//   SCREENER_UNIVERSE_FLOOR_CR=500 node scripts/scrape-screener-universe.mjs   # export market cap > this (Cr); default 0 = the full market
 //   SCREENER_UNIVERSE_SCREEN_URL=https://www.screener.in/screens/NNN/.../  node scripts/...   # export a saved screen instead
 //
 // Needs SCREENER_USERNAME / SCREENER_PASSWORD (same secrets the funnel walk uses) and PLAYWRIGHT_ROOT.
@@ -26,7 +26,9 @@ import { parseUniverseExport, assertHealthy, mergeUniverse } from './lib/screene
 
 const CSV = 'scripts/fixtures/tracked-universe.csv';
 const ORIGIN = 'https://www.screener.in';
-const FLOOR_CR = Number(process.env.SCREENER_UNIVERSE_FLOOR_CR || 500);
+// Default 0 = export the FULL market (every listed company, "Market Capitalization > 0"). The client
+// applies their own market-cap filter inside the funnel, so the universe must not pre-drop anything.
+const FLOOR_CR = Number(process.env.SCREENER_UNIVERSE_FLOOR_CR || 0);
 const BAND_LO = Number(process.env.FUNIV_BAND_LO || 1000);
 const BAND_HI = Number(process.env.FUNIV_BAND_HI || 25000);
 const SCREEN_URL = (process.env.SCREENER_UNIVERSE_SCREEN_URL || '').trim();

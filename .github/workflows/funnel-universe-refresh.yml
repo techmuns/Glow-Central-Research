@@ -60,6 +60,7 @@ jobs:
           SCREENER_PASSWORD: ${{ secrets.SCREENER_PASSWORD }}
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/funnel-universe-browser/node_modules/playwright
           SCREENER_UNIVERSE_SCREEN_URL: ${{ vars.SCREENER_UNIVERSE_SCREEN_URL }}
+          SCREENER_UNIVERSE_FLOOR_CR: '0'   # 0 = the FULL market (every listed company); the saved-screen URL above, if set, still overrides
           UNIVERSE_DRY_RUN: ${{ inputs.dry_run }}
           DEBUG: ''
           PWDEBUG: ''
@@ -74,6 +75,7 @@ jobs:
           SCREENER_PASSWORD: ${{ secrets.SCREENER_PASSWORD }}
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/funnel-universe-browser/node_modules/playwright
           FUNIV_STALE_DAYS: ${{ inputs.stale_days }}
+          FUNIV_BAND: '0-2000000'   # walk the FULL market for rich metrics; a resumable walk fills it over successive runs
           DEBUG: ''
           PWDEBUG: ''
         run: node scripts/scrape-funnel-universe.mjs
