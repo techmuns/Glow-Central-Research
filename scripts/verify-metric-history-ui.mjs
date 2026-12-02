@@ -100,7 +100,9 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const pass = (m) => console.log('  PASS ', m);
 const ROW = '[data-table-scroll] tbody tr:not([aria-hidden="true"])';
-const FW = '[data-fwd-panel="framework"]';
+// "The numbers" strip was removed from the framework drill at the desk's request; the same figures and
+// their history now live only in the 5-Minute Idea view, so the metric-history coverage runs there.
+const FW = '[data-fwd-panel="idea"]';
 
 async function openPage({ colorScheme = 'light', reducedMotion = 'no-preference', viewport = { width: 1440, height: 950 } } = {}) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport, colorScheme, reducedMotion });
@@ -120,6 +122,10 @@ async function openCompany(page, company) {
   await page.waitForTimeout(400);
   await page.locator(ROW).filter({ hasText: company.ticker }).first().click();
   await page.locator('.fwd-switch').waitFor({ timeout: 8000 });
+  // The figures strip ("The numbers") is in the 5-Minute Idea view now, not the framework drill.
+  await page.locator('[data-fwd-view="idea"]').click();
+  await page.locator('[data-fwd-panel="idea"]').waitFor({ timeout: 8000 });
+  await page.waitForTimeout(150);
 }
 // The first Escape closes an open history panel; the next closes the popup.
 const closeModal = async (page) => {
@@ -215,11 +221,10 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement?.dataset?.mhMetric), 'pb');
   pass('Escape, Enter and × close the panel and return focus; the popup stays open');
 
-  // 7) The 5-Minute Idea view has its own strip and panel.
-  await page.locator('[data-fwd-view="idea"]').click();
-  await page.locator('[data-fwd-panel="idea"] button[data-mh-metric="divYieldPct"]').click();
-  await page.locator('[data-fwd-panel="idea"] .mh-panel [data-chart-line]').waitFor();
-  assert.match(await page.locator('[data-fwd-panel="idea"] .mh-note').innerText(), /payout/);
+  // 7) The dividend-yield figure also opens its history, with the payout note.
+  await page.locator(`${FW} button[data-mh-metric="divYieldPct"]`).click();
+  await page.locator(`${FW} .mh-panel [data-chart-line]`).waitFor();
+  assert.match(await page.locator(`${FW} .mh-note`).innerText(), /payout/);
   pass('the 5-Minute Idea view\'s strip opens its own history panel');
   await closeModal(page);
 

@@ -327,12 +327,12 @@ function aiFootnote(row) {
 // The framework panel's repaintable body — everything that changes when a fresh AI answer lands. The
 // "Regenerate with AI" control sits ABOVE this and is wired once, never repainted.
 function frameworkBody(criteria, row, fund, company) {
+  // "The numbers", "The trajectory" and the "AI answers read…" footer were removed from the drill at
+  // the desk's request (not needed here). The 5-Minute Idea popup keeps its own financials strip.
+  void fund;
   return `${scorecard(criteria, row)}
     ${(criteria || []).map((c) => criterionRow(c, row, company.ticker)).join('')}
-    ${gateBlock(row, company.ticker)}
-    ${financialsStrip(fund)}
-    ${trajectoryBlock(fund)}
-    ${aiFootnote(row)}`;
+    ${gateBlock(row, company.ticker)}`;
 }
 
 // Draw and wire the "Regenerate with AI" control into [data-fwd-regen-ai]. `applyAnswer(aiRec)` merges a
