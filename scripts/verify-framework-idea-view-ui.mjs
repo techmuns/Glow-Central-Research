@@ -26,6 +26,12 @@ const server = createServer((req, res) => {
     return;
   }
   if (url.pathname.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
+  // The committed 5-Minute Idea archive (data/framework-ideas/) holds reports for some companies, and a
+  // company with one shows the saved report rather than the quick read (by design). Step 5 opens a
+  // company with NO saved report to exercise the quick-read/Generate path, but the top-ranked non-TRAVELFOOD
+  // row is often an archived one. Serve an EMPTY archive index so only TRAVELFOOD (via the /api stub above)
+  // has a saved report, keeping which row ranks first from deciding the branch.
+  if (url.pathname === '/data/framework-ideas/index.json') { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"ideas":{}}'); return; }
   try {
     const file = resolve(root, `.${url.pathname === '/' ? '/index.html' : url.pathname}`);
     if (file !== resolve(root, 'index.html') && !file.startsWith(root + sep)) throw Error('bad path');
