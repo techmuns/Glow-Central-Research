@@ -301,7 +301,6 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
     ${streetView(company.ticker)}
     ${financialsStrip(fund)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
-    <p class="fwd-foot">The quick read is assembled instantly from the desk's framework answers, the company's fundamentals and recent broker calls — nothing invented. The full report is written on demand by the AI from the same sources plus the company's con-calls, filings and news; it does not browse the live web, and it reads each broker report's call and headline, not the full PDF body.</p>
   </div>`;
 }
 

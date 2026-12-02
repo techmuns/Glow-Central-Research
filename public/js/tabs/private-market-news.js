@@ -61,7 +61,8 @@ function scopeText(scope, matched) {
   }
   if (isPreviousScope(scope)) return 'Funding reported by Inc42 for the companies the family previously owned · matched by exact company name.';
   if (scope === 'watchlist') return 'Funding reported by Inc42 for your watchlist companies · matched by exact company name.';
-  return 'Funding rounds and M&A of Indian private companies from Inc42, Entrackr, Economic Times, Mint, Business Standard, YourStory, Hindustan Times, Times of India and more · one row per deal; where reports differ the more credible source is shown.';
+  // Universe: no description paragraph — the scope selector and the sources footer already say what this is.
+  return '';
 }
 function emptyText(scope, all) {
   if (!all.length) return 'Funding collection has not published readable rows yet. Coverage shows the latest attempt.';
