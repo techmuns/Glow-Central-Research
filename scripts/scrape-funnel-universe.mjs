@@ -11,7 +11,7 @@
 //
 //   node scripts/scrape-funnel-universe.mjs                       # the whole ₹1,000–25,000 universe
 //   FUNIV_LIMIT=5 node scripts/scrape-funnel-universe.mjs         # smoke run, first 5 (after login)
-//   FUNIV_BAND=1000-25000 node scripts/scrape-funnel-universe.mjs # the band to walk (market cap, Cr)
+//   FUNIV_BAND=1000-25000 node scripts/scrape-funnel-universe.mjs # the band to walk (market cap, Cr); default 0-2000000 = the full market
 //   FUNIV_STALE_DAYS=7 node scripts/scrape-funnel-universe.mjs    # re-read only entries older than this
 //
 // Resumable and honest: a company read this run is stored with its read time; a company that cannot be
@@ -30,7 +30,10 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const DELAY_MS = Number(process.env.FUNIV_DELAY_MS || 1400);
 const LIMIT = Number(process.env.FUNIV_LIMIT || 0);
 const STALE_DAYS = Number(process.env.FUNIV_STALE_DAYS || 7);
-const BAND = (process.env.FUNIV_BAND || '1000-25000').split('-').map(Number);
+// Default 0-2000000 = the FULL market: every company the client might filter to gets its rich metrics
+// (3-year growth, OPM, D/E, series). A company not yet walked carries nulls and is dropped at the
+// quantitative stage for MISSING DATA (surfaced), never on a faked figure, until a later run fills it.
+const BAND = (process.env.FUNIV_BAND || '0-2000000').split('-').map(Number);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : (v == null ? null : (Number.isFinite(Number(v)) ? Number(v) : null)));
