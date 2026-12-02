@@ -14,7 +14,7 @@
 // functions recorded responses.
 
 import { parseScreenerFundamentals, _internal } from './screener-fundamentals.mjs';
-import { encodeWeekly, periodEnd, periodKey, HISTORY_VERSION } from '../../public/js/data/metric-history-shared.js';
+import { encodeWeekly, decodeWeeklyDates, periodEnd, periodKey, HISTORY_VERSION } from '../../public/js/data/metric-history-shared.js';
 
 const { plRow, plYears, num } = _internal;
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -212,5 +212,25 @@ export function keepEarlierYears(rec, prev) {
   // Years, not balance-sheet dates (which include half-years): counted on the P&L where it exists.
   const keptYears = kept.pl || kept.ratios || kept.cf || 0;
   if (keptYears) rec.keptYears = keptYears; else delete rec.keptYears;
+  return rec;
+}
+
+/** The weekly record is retained history too. A chart that comes back starting LATER than the record
+ *  already held (a truncated answer, or the days=10000 window rolling past the first captured week)
+ *  keeps the earlier weeks: every held week before this answer's first date is put back in front of
+ *  it, price, P/E and P/B alike. Never across a change of basis. `keptWeeks` counts them. */
+export function keepEarlierWeeks(rec, prev) {
+  if (!rec?.weekly || !prev?.weekly) return rec;
+  if (prev.basis && rec.basis && prev.basis !== rec.basis) return rec;
+  const prevDates = decodeWeeklyDates(prev.weekly);
+  const nextDates = decodeWeeklyDates(rec.weekly);
+  if (!prevDates.length || !nextDates.length) return rec;
+  const cut = prevDates.findIndex((t) => t >= nextDates[0]);
+  const n = cut < 0 ? prevDates.length : cut;
+  if (n <= 0) { delete rec.keptWeeks; return rec; }
+  const take = (col) => [...(prev.weekly[col] || []).slice(0, n).map((v) => (typeof v === 'number' && Number.isFinite(v) ? v : null)), ...(rec.weekly[col] || [])];
+  const enc = encodeWeekly([...prevDates.slice(0, n), ...nextDates]);
+  rec.weekly = { ...rec.weekly, from: enc.from, step: enc.step, price: take('price'), pe: take('pe'), pb: take('pb') };
+  rec.keptWeeks = n;
   return rec;
 }
