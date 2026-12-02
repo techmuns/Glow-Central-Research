@@ -2,7 +2,7 @@
   "source": "Screener export (scripts/fixtures/tracked-universe.csv), companies at or above ₹500 Cr market cap, ordered by market cap",
   "floorCr": 500,
   "count": 1913,
-  "generatedAt": "2026-12-02T12:02:25.237Z",
+  "generatedAt": "2026-12-02T12:46:37.285Z",
   "companies": [
     {
       "ticker": "RELIANCE",
@@ -1047,7 +1047,7 @@
     {
       "ticker": "KRT",
       "name": "Knowledge Realty",
-      "marketCapCr": 49399.24
+      "marketCapCr": 49368.19
     },
     {
       "ticker": "TATACOMM",
@@ -1190,14 +1190,14 @@
       "marketCapCr": 40514.52
     },
     {
-      "ticker": "EMBASSY",
-      "name": "Embassy Off.REIT",
-      "marketCapCr": 40060.79
-    },
-    {
       "ticker": "ANANDRATHI",
       "name": "Anand Rathi Wea.",
       "marketCapCr": 40050.78
+    },
+    {
+      "ticker": "EMBASSY",
+      "name": "Embassy Off.REIT",
+      "marketCapCr": 40046.58
     },
     {
       "ticker": "SAILIFE",
@@ -1260,14 +1260,14 @@
       "marketCapCr": 36139.17
     },
     {
-      "ticker": "BAGMANE",
-      "name": "Bagmane Prime REIT",
-      "marketCapCr": 35934.67
-    },
-    {
       "ticker": "KEI",
       "name": "KEI Industries",
       "marketCapCr": 35924.48
+    },
+    {
+      "ticker": "BAGMANE",
+      "name": "Bagmane Prime REIT",
+      "marketCapCr": 35849.58
     },
     {
       "ticker": "IRCTC",
@@ -1367,7 +1367,7 @@
     {
       "ticker": "MINDSPACE",
       "name": "Mindspace Busine",
-      "marketCapCr": 32885.85
+      "marketCapCr": 32924.24
     },
     {
       "ticker": "NHIT",
@@ -1597,7 +1597,7 @@
     {
       "ticker": "BIRET",
       "name": "Brookfield India",
-      "marketCapCr": 26054.6
+      "marketCapCr": 26052.94
     },
     {
       "ticker": "KIRLOSENG",
@@ -1687,7 +1687,7 @@
     {
       "ticker": "NXST",
       "name": "Nexus Select",
-      "marketCapCr": 24289.73
+      "marketCapCr": 24223.12
     },
     {
       "ticker": "NIACL",
