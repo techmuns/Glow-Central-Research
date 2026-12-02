@@ -142,13 +142,15 @@ export function renderEvidence(evidence) {
 }
 
 /** One citation, validated — a named source, optional url/date. Throws on a bad shape. */
-function citation(raw) {
+function citation(raw, { lenient = false } = {}) {
   const kind = String(raw?.kind ?? '');
-  if (!EVIDENCE_KINDS.includes(kind)) throw new Error('Invalid citation kind');
+  if (!EVIDENCE_KINDS.includes(kind)) { if (lenient) return null; throw new Error('Invalid citation kind'); }
   const label = clean(raw?.label);
-  if (!label) throw new Error('Citation needs a label');
-  const url = raw?.url ? clean(raw.url) : null;
-  if (url && !/^https?:\/\//i.test(url)) throw new Error('Citation url must be http(s)');
+  if (!label) { if (lenient) return null; throw new Error('Citation needs a label'); }
+  let url = raw?.url ? clean(raw.url) : null;
+  // A non-http(s) "url" is usually the model naming a source rather than linking it. Strict rejects it;
+  // lenient keeps the citation as a named source and simply drops the unusable link.
+  if (url && !/^https?:\/\//i.test(url)) { if (lenient) url = null; else throw new Error('Citation url must be http(s)'); }
   const date = raw?.date ? clean(raw.date) : null;
   return { kind, label: label.slice(0, 160), url, date };
 }
@@ -159,29 +161,33 @@ function citation(raw) {
  * as null (never coerced to 0); a non-null score REQUIRES a rationale and >=1 citation.
  * Returns { answers: { <key>: { score, rationale, confidence, citations } }, gate: { value, rationale, citations } }.
  */
-export function validateAnswers(raw, criteria) {
+export function validateAnswers(raw, criteria, { lenient = false } = {}) {
   const keys = new Set(criteria.map((c) => c.key));
   const out = { answers: {}, gate: null, answerVersion: FA_ANSWER_VERSION };
+  // STRICT (default) throws on any contract violation — the batch runner and the tests rely on that.
+  // LENIENT (the user-facing on-demand route) salvages a mostly-good reply instead of failing the whole
+  // generation: a single malformed answer is recorded as null (unanswered) and a malformed citation is
+  // dropped. The honesty invariant is unchanged — a score we cannot stand behind (bad value, or missing
+  // its rationale/citation) is stored as null, never uncited.
+  const drop = (key, err) => { if (!lenient) throw err; out.answers[key] = { score: null, rationale: null, confidence: null, citations: [] }; };
   const list = Array.isArray(raw?.answers) ? raw.answers : [];
   for (const a of list) {
     const key = String(a?.criterion ?? '');
     if (!keys.has(key) || Object.hasOwn(out.answers, key)) continue; // unknown / duplicate -> skip (never misfile)
     const score = a?.score === null || a?.score === undefined ? null : Number(a.score);
-    if (score !== null && !isScore(score)) throw new Error(`Invalid framework score for ${key}`);
+    if (score !== null && !isScore(score)) { drop(key, new Error(`Invalid framework score for ${key}`)); continue; }
     const rationale = clean(a?.rationale).slice(0, FA_RATIONALE_MAX);
-    const citations = (Array.isArray(a?.citations) ? a.citations : []).slice(0, FA_CITATIONS_MAX).map(citation);
-    if (score !== null) {
-      if (!rationale) throw new Error(`A scored answer needs a rationale (${key})`);
-      if (!citations.length) throw new Error(`A scored answer needs >=1 citation (${key})`);
-    }
+    const citations = (Array.isArray(a?.citations) ? a.citations : []).slice(0, FA_CITATIONS_MAX).map((c) => citation(c, { lenient })).filter(Boolean);
+    if (score !== null && !rationale) { drop(key, new Error(`A scored answer needs a rationale (${key})`)); continue; }
+    if (score !== null && !citations.length) { drop(key, new Error(`A scored answer needs >=1 citation (${key})`)); continue; }
     const confidence = ['high', 'medium', 'low'].includes(a?.confidence) ? a.confidence : null;
     out.answers[key] = { score, rationale: rationale || null, confidence, citations };
   }
   const g = raw?.gate;
   if (g) {
-    const value = ['pass', 'fail', 'unknown'].includes(g.value) ? g.value : 'unknown';
-    const gcit = (Array.isArray(g.citations) ? g.citations : []).slice(0, FA_CITATIONS_MAX).map(citation);
-    if ((value === 'fail' || value === 'pass') && !gcit.length) throw new Error('A pass/fail gate needs a citation');
+    let value = ['pass', 'fail', 'unknown'].includes(g.value) ? g.value : 'unknown';
+    const gcit = (Array.isArray(g.citations) ? g.citations : []).slice(0, FA_CITATIONS_MAX).map((c) => citation(c, { lenient })).filter(Boolean);
+    if ((value === 'fail' || value === 'pass') && !gcit.length) { if (lenient) value = 'unknown'; else throw new Error('A pass/fail gate needs a citation'); }
     out.gate = { value, rationale: clean(g.rationale).slice(0, FA_RATIONALE_MAX) || null, citations: gcit };
   }
   return out;
