@@ -429,7 +429,16 @@ function fitFunnelTable() {
   const sc = root.querySelector('.fnl-right [data-table-scroll]');
   if (!sc) return;
   const top = sc.getBoundingClientRect().top;
-  const h = Math.max(360, Math.round(window.innerHeight - top - 20));
+  // Fill the viewport, but never end ABOVE the filter panel's bottom: a short/heavily-filtered list
+  // beside a tall filter box used to leave a big blank area on the right (the page looked broken).
+  // Reaching the panel's bottom keeps the two columns balanced. Falls back to the viewport when the
+  // panel is collapsed, hidden (client list), or stacked above the table on a narrow screen.
+  const left = root.querySelector('.fnl-left');
+  const leftRect = left ? left.getBoundingClientRect() : null;
+  const sideBySide = leftRect ? leftRect.bottom > top + 1 : false; // false when the panel sits above
+  const matchPanel = sideBySide ? leftRect.bottom - top : 0;
+  const viewportFill = window.innerHeight - top - 20;
+  const h = Math.max(360, Math.round(Math.max(viewportFill, matchPanel)));
   sc.style.height = `${h}px`;
   sc.style.maxHeight = `${h}px`;
   sc.style.overflowY = 'auto';
@@ -491,16 +500,15 @@ function criteriaEditor(which, title, stageRows) {
   const list = cfg[which] || [];
   const missing = missingDataCount(stageRows, list);
   const rows = list.map((f, i) => critRow(which, f, i)).join('');
-  const inflectionRow = which === 'quant'
-    ? `<label class="fnl-toggle fnl-inflection"><input type="checkbox" data-fnl-keepinflection ${cfg.keepInflection ? 'checked' : ''}><span>Keep companies at an inflection point (recent capex / new-product announcements) even if they fail these — <em>${inflection.size} flagged</em></span></label>`
-    : '';
+  // The "keep companies at an inflection point" toggle was removed at the desk's request: nothing feeds
+  // the inflection set yet, so it always flagged 0 and did nothing. The rescue logic stays in data/funnel.js
+  // (dormant) for when a capex / new-product signal is wired, but there is no UI control for it now.
   return `<div class="fnl-ed">
     <div class="fnl-ed-head"><h4>${escapeHtml(title)}</h4></div>
     ${matchControl(which)}
     <div class="fnl-crits">${rows}</div>
     <button type="button" class="fnl-add" data-fnl-add="${which}">+ Add criterion</button>
     ${missing > 0 ? `<p class="fnl-help fnl-missing">${missing} of these companies have no data for the enabled criteria and are dropped — never counted as a pass.</p>` : ''}
-    ${inflectionRow}
   </div>`;
 }
 
@@ -793,7 +801,6 @@ function wireLeft(root) {
     cfg[which].push({ metric: 'roe', mode: 'gte', min: null, max: null, enabled: true });
     saveCfg(); paint();
   }));
-  left.querySelector('[data-fnl-keepinflection]')?.addEventListener('change', (e) => { cfg.keepInflection = e.target.checked; saveCfg(); paint(); });
 
   // Qualitative.
   left.querySelector('[data-fnl-qual-enable]')?.addEventListener('change', (e) => { cfg.qualitative.enabled = e.target.checked; saveCfg(); paint(); });

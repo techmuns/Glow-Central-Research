@@ -68,6 +68,19 @@ jobs:
       - name: Refresh the tracked-universe list from the merged CSV
         if: ${{ inputs.dry_run != '1' }}
         run: node scripts/import-tracked-universe.mjs
+      # PUBLISH THE FULL LIST FIRST, before the long per-company walk. The universe (membership + the
+      # market-cap band the client filters on) goes live on THIS run no matter how far the walk gets.
+      # A company with no rich read yet carries nulls and is dropped at the quantitative stage for
+      # missing data (surfaced on the tab), never shown with a faked number.
+      - name: Build the funnel universe (full list; metrics filled where already known)
+        if: ${{ inputs.dry_run != '1' }}
+        run: node scripts/build-funnel-fundamentals.mjs
+      - name: Publish the universe list to main
+        if: ${{ inputs.dry_run != '1' }}
+        run: bash scripts/ci/commit-funnel-universe.sh list
+      # Now fill the rich metrics. The full market (~3,250 companies) is far more than one run can walk
+      # under the job timeout, so the walk is TIME-BOXED and CHECKPOINTS its progress; each run resumes
+      # where the last stopped and fills the universe over successive runs instead of restarting.
       - name: Walk the universe for rich per-company metrics
         if: ${{ inputs.dry_run != '1' }}
         env:
@@ -75,25 +88,16 @@ jobs:
           SCREENER_PASSWORD: ${{ secrets.SCREENER_PASSWORD }}
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/funnel-universe-browser/node_modules/playwright
           FUNIV_STALE_DAYS: ${{ inputs.stale_days }}
-          FUNIV_BAND: '0-2000000'   # walk the FULL market for rich metrics; a resumable walk fills it over successive runs
+          FUNIV_BAND: '0-2000000'      # the FULL market; the resumable, checkpointing walk fills it over runs
+          FUNIV_BUDGET_MS: '2280000'   # ~38 min — leaves the 55-min job room to rebuild + commit after
           DEBUG: ''
           PWDEBUG: ''
         run: node scripts/scrape-funnel-universe.mjs
-      - name: Rebuild the funnel universe file
-        if: ${{ inputs.dry_run != '1' }}
+      # always(): publish whatever the walk checkpointed even if it exited non-zero — the list is already
+      # live from the publish above, and a partial metrics fill is still progress worth committing.
+      - name: Rebuild the funnel universe with the freshly walked metrics
+        if: ${{ always() && inputs.dry_run != '1' }}
         run: node scripts/build-funnel-fundamentals.mjs
-      - name: Commit the refreshed universe to main
-        if: ${{ inputs.dry_run != '1' }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/funnel-fundamentals.json scripts/fixtures/funnel-universe-rich.json scripts/fixtures/tracked-universe.csv public/data/tracked-universe.json
-          if git diff --cached --quiet; then echo "No universe changes to commit."; exit 0; fi
-          git commit -m "Funnel universe refresh ($(date -u +%Y-%m-%dT%H:%MZ))"
-          for i in 1 2 3 4; do
-            if git push origin HEAD:main; then exit 0; fi
-            git fetch origin main && git rebase origin/main || git rebase --abort
-            sleep $((i * 5))
-          done
-          echo "::error::Could not push the funnel universe refresh after retries."
-          exit 1
+      - name: Publish the filled metrics to main
+        if: ${{ always() && inputs.dry_run != '1' }}
+        run: bash scripts/ci/commit-funnel-universe.sh metrics

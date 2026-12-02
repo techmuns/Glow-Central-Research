@@ -1338,7 +1338,11 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 /* Column headings carry their family's colour — Framework gold, returns sky, growth violet, balance
    sheet & cash teal, valuation fuchsia — as tinted text over a matching underline. */
 .fnl-right [data-table-head] { background: rgb(var(--surface-slate-50, 250 248 241)); }
-.fnl-right [data-table-head] th { --fam: var(--text-slate-500, 107 104 128); color: rgb(var(--fam)); box-shadow: inset 0 -2px 0 rgb(var(--fam) / .35); }
+/* Keep every heading on ONE line so they share a single baseline. Letting some wrap ("Sales 3Y",
+   "Framework" + its sort caret) forced a tall header row where one-line labels dropped to the bottom
+   and two-line labels stacked above them — a ragged, misaligned look. The table already scrolls
+   sideways at narrow widths, so nowrap costs no layout. */
+.fnl-right [data-table-head] th { --fam: var(--text-slate-500, 107 104 128); color: rgb(var(--fam)); box-shadow: inset 0 -2px 0 rgb(var(--fam) / .35); white-space: nowrap; vertical-align: bottom; }
 .fnl-right [data-table-head] th:is([data-sort="Framework"], [data-sort="Total"]) { --fam: var(--text-indigo-700, 125 95 22); }
 .fnl-right [data-table-head] th:is([data-sort="ROCE"], [data-sort="ROE"]) { --fam: var(--text-sky-700, 13 106 134); }
 .fnl-right [data-table-head] th:is([data-sort="Sales 3Y"], [data-sort="Profit 3Y"]) { --fam: var(--text-violet-700, 91 63 158); }

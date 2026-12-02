@@ -13,9 +13,14 @@
 //   FUNIV_LIMIT=5 node scripts/scrape-funnel-universe.mjs         # smoke run, first 5 (after login)
 //   FUNIV_BAND=1000-25000 node scripts/scrape-funnel-universe.mjs # the band to walk (market cap, Cr); default 0-2000000 = the full market
 //   FUNIV_STALE_DAYS=7 node scripts/scrape-funnel-universe.mjs    # re-read only entries older than this
+//   FUNIV_BUDGET_MS=2400000 node scripts/scrape-funnel-universe.mjs # stop the walk cleanly after this long
 //
 // Resumable and honest: a company read this run is stored with its read time; a company that cannot be
 // read KEEPS its previous entry (never dropped, never a guessed number) and is recorded in `failed`.
+// The full market is ~3,250 companies — far more than one run can walk under a CI timeout — so the walk
+// CHECKPOINTS its output every CHECKPOINT_EVERY companies and stops cleanly when FUNIV_BUDGET_MS elapses,
+// writing what it has. A later run resumes (it re-reads only missing/stale entries), filling the universe
+// over successive runs instead of restarting and timing out with nothing saved.
 // Credentials are deleted from the environment before Chromium starts and are never logged. No npm dep.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -34,6 +39,10 @@ const STALE_DAYS = Number(process.env.FUNIV_STALE_DAYS || 7);
 // (3-year growth, OPM, D/E, series). A company not yet walked carries nulls and is dropped at the
 // quantitative stage for MISSING DATA (surfaced), never on a faked figure, until a later run fills it.
 const BAND = (process.env.FUNIV_BAND || '0-2000000').split('-').map(Number);
+// Stop the walk cleanly after this long and write what it has, so a CI run that cannot finish the whole
+// market (far too big for one run) still checkpoints progress for the next run to resume. 0 = no budget.
+const BUDGET_MS = Number(process.env.FUNIV_BUDGET_MS || 0);
+const CHECKPOINT_EVERY = Number(process.env.FUNIV_CHECKPOINT_EVERY || 50);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : (v == null ? null : (Number.isFinite(Number(v)) ? Number(v) : null)));
@@ -152,24 +161,37 @@ async function main() {
   if (LIMIT) todo = todo.slice(0, LIMIT);
 
   const cookie = await login();
-  console.log(`[funnel-universe] ${cookie ? 'authenticated' : 'PUBLIC (no secrets — slower)'} walk of ${todo.length} of ${tickers.length} in-band companies (delay ${DELAY_MS}ms).`);
+  console.log(`[funnel-universe] ${cookie ? 'authenticated' : 'PUBLIC (no secrets — slower)'} walk of ${todo.length} of ${tickers.length} in-band companies (delay ${DELAY_MS}ms${BUDGET_MS ? `, budget ${Math.round(BUDGET_MS / 60000)}m` : ''}).`);
 
-  const failed = []; let ok = 0;
-  for (let i = 0; i < todo.length; i++) {
-    const t = todo[i];
-    try { companies[t] = flatten(await readCompany(t, cookie)); ok++; if (ok % 50 === 0) process.stdout.write(`  …${ok} read\n`); }
-    catch (e) { failed.push({ ticker: t, reason: e.reason || e.message }); if (e.rateLimited) { console.log('  rate-limited — backing off 30s'); await sleep(30000); } }
-    if (i < todo.length - 1) await sleep(DELAY_MS);
-  }
-
-  writeFileSync(OUT, JSON.stringify({
+  // Write the whole accumulated set (prior runs' entries plus this run's) — called at checkpoints and at
+  // the end, so a run stopped by its budget or killed between checkpoints still leaves resumable progress.
+  const writeOut = (ok, failed) => writeFileSync(OUT, JSON.stringify({
     generatedAt: new Date().toISOString(),
     source: 'Screener.in public company pages, authenticated session for request budget. Reproduced figures; '
       + '3-year growth is Screener\'s own or the compound growth of its own series. Cash conversion is Cash from '
       + 'Operating Activity ÷ net profit of the same financial year, both Screener\'s own. No figure is invented.',
     count: Object.keys(companies).length, okThisRun: ok, failedThisRun: failed.length, companies,
   }, null, 2));
-  console.log(`[funnel-universe] wrote ${OUT}: ${Object.keys(companies).length} companies (${ok} read this run, ${failed.length} failed). Now run build-funnel-fundamentals.mjs.`);
+
+  const started = Date.now();
+  const failed = []; let ok = 0; let stopped = false;
+  for (let i = 0; i < todo.length; i++) {
+    if (BUDGET_MS && Date.now() - started > BUDGET_MS) {
+      stopped = true;
+      console.log(`  budget reached after ${ok} read — stopping cleanly; the next run resumes the remaining ${todo.length - i}.`);
+      break;
+    }
+    const t = todo[i];
+    try {
+      companies[t] = flatten(await readCompany(t, cookie)); ok++;
+      if (ok % CHECKPOINT_EVERY === 0) { writeOut(ok, failed); process.stdout.write(`  …${ok} read (checkpointed)\n`); }
+    }
+    catch (e) { failed.push({ ticker: t, reason: e.reason || e.message }); if (e.rateLimited) { console.log('  rate-limited — backing off 30s'); await sleep(30000); } }
+    if (i < todo.length - 1) await sleep(DELAY_MS);
+  }
+
+  writeOut(ok, failed);
+  console.log(`[funnel-universe] wrote ${OUT}: ${Object.keys(companies).length} companies (${ok} read this run, ${failed.length} failed${stopped ? ', stopped at budget' : ''}). Now run build-funnel-fundamentals.mjs.`);
 }
 
 // Run the walk only when invoked directly — importing this module (e.g. a test of flatten()) must not scrape.
