@@ -62,36 +62,48 @@ test('a full export is healthy; a short or shrunken one is not', () => {
 
 console.log('\n— mergeUniverse —');
 
-test('refreshes caps, preserves sector/metrics, adds new, drops fallen, keeps BSE-only', () => {
+test('refreshes caps, adds new (NSE and BSE-only), drops fallen', () => {
   const discovered = [
     { name: 'Alpha Industries', nseCode: 'ALPHA', bseCode: '500001', isin: 'INE000A01001', marketCapCr: 1600, cmp: 260 },
     { name: 'Gamma Corp', nseCode: 'GAMMA', bseCode: '500003', isin: 'INE000A01003', marketCapCr: 12345.67, cmp: 10 },
+    // Zeta is BSE-only (no NSE symbol) and IS in the export → kept by its BSE-code identity, cap refreshed.
+    { name: 'Zeta BSE Only', nseCode: '', bseCode: '500099', isin: 'INE000A01099', marketCapCr: 650, cmp: 32 },
+    // Omega is a brand-new BSE-only entrant → added, keyed by its BSE code (the funnel now covers these).
+    { name: 'Omega BSE New', nseCode: '', bseCode: '500077', isin: 'INE000A01077', marketCapCr: 1200, cmp: 44 },
     // BETA is absent from the export → it has fallen below the floor / delisted → it leaves.
   ];
   const { csv, stats } = mergeUniverse(EXISTING_CSV, discovered, { bandLo: 1000, bandHi: 25000 });
   assert.deepEqual(
-    { kept: stats.kept, added: stats.added, dropped: stats.dropped, bseOnlyKept: stats.bseOnlyKept, inBand: stats.inBand },
-    { kept: 1, added: 1, dropped: 1, bseOnlyKept: 1, inBand: 2 },
+    { kept: stats.kept, added: stats.added, dropped: stats.dropped, bseOnly: stats.bseOnly, inBand: stats.inBand },
+    { kept: 2, added: 2, dropped: 1, bseOnly: 2, inBand: 3 },
   );
   const rows = parseCsvTable(csv);
   const header = rows[0];
   const iNse = header.indexOf('NSE Code');
+  const iBse = header.indexOf('BSE Code');
   const iMcap = header.indexOf('Market Capitalization');
   const iGroup = header.indexOf('Industry Group');
   const iRoce = header.indexOf('Return on capital employed');
-  const byNse = Object.fromEntries(rows.slice(1).map((r) => [r[iNse], r]));
+  const byNse = Object.fromEntries(rows.slice(1).filter((r) => r[iNse]).map((r) => [r[iNse], r]));
+  const byBse = Object.fromEntries(rows.slice(1).map((r) => [r[iBse], r]));
 
   // Alpha: kept, cap refreshed, sector + ROCE carried forward verbatim.
   assert.equal(byNse.ALPHA[iMcap], '1600', 'Alpha cap refreshed to the live figure');
   assert.equal(byNse.ALPHA[iGroup], 'Capital Goods', 'Alpha sector preserved');
   assert.equal(byNse.ALPHA[iRoce], '18.5', 'Alpha base metric preserved');
-  // Gamma: new entrant, identity + cap only, sector blank (filled later by the per-company walk).
+  // Gamma: new NSE entrant, identity + cap only, sector blank (filled later by the per-company walk).
   assert.equal(byNse.GAMMA[iMcap], '12345.67');
   assert.equal(byNse.GAMMA[iGroup], '', 'a new entrant has no sector yet — blank, not invented');
+  // Zeta: BSE-only, kept by its BSE-code identity, cap refreshed, sector preserved.
+  assert.equal(byBse['500099'][iNse], '', 'Zeta still has no NSE code');
+  assert.equal(byBse['500099'][iMcap], '650', 'Zeta cap refreshed');
+  assert.equal(byBse['500099'][iGroup], 'Textiles', 'surviving BSE-only sector preserved');
+  // Omega: brand-new BSE-only, added with identity + cap, blank sector.
+  assert.ok(byBse['500077'], 'Omega (new BSE-only) was added');
+  assert.equal(byBse['500077'][iNse], '', 'Omega has no NSE code');
+  assert.equal(byBse['500077'][iMcap], '1200');
   // Beta: fallen out, gone.
   assert.ok(!byNse.BETA, 'Beta left the universe');
-  // Zeta: BSE-only, preserved untouched.
-  assert.ok(rows.slice(1).some((r) => r[header.indexOf('BSE Code')] === '500099' && r[iNse] === ''), 'BSE-only row preserved');
 });
 
 test('a new company whose name has a comma is kept alignment-safe (no quoting needed)', () => {

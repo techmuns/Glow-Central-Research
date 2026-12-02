@@ -62,13 +62,17 @@ function cagr(series, years) {
 function universeTickers() {
   const table = parseCsvTable(readFileSync(CSV, 'utf8'));
   const h = table[0];
-  const nse = h.findIndex((x) => x.trim().toLowerCase() === 'nse code');
+  const iNse = h.findIndex((x) => x.trim().toLowerCase() === 'nse code');
+  const iBse = h.findIndex((x) => x.trim().toLowerCase() === 'bse code');
   const mc = h.findIndex((x) => x.trim().toLowerCase() === 'market capitalization');
   const out = [];
   for (let i = 1; i < table.length; i++) {
     const p = table[i]; if (p.length !== h.length) continue;
-    const t = (p[nse] || '').trim().toUpperCase(); const cap = Number(String(p[mc] ?? '').replace(/,/g, ''));
-    if (t && Number.isFinite(cap) && cap >= BAND[0] && cap <= BAND[1]) out.push(t);
+    // Screener resolves /company/<nse symbol>/ OR /company/<bse code>/, so a BSE-only company is walked
+    // by its BSE code — the same identity the funnel keys it under. NSE symbol wins where present.
+    const slug = (p[iNse] || '').trim().toUpperCase() || (iBse >= 0 ? (p[iBse] || '').trim() : '');
+    const cap = Number(String(p[mc] ?? '').replace(/,/g, ''));
+    if (slug && Number.isFinite(cap) && cap >= BAND[0] && cap <= BAND[1]) out.push(slug);
   }
   return [...new Set(out)];
 }

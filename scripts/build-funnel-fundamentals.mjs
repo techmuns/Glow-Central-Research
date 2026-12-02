@@ -61,7 +61,8 @@ function readCsvUniverse() {
   const header = table[0];
   const col = (name) => header.findIndex((h) => h.trim().toLowerCase() === name.toLowerCase());
   const idx = {
-    name: col('Name'), nse: col('NSE Code'), industryGroup: col('Industry Group'), industry: col('Industry'),
+    name: col('Name'), nse: col('NSE Code'), bse: col('BSE Code'), isin: col('ISIN Code'),
+    industryGroup: col('Industry Group'), industry: col('Industry'),
     cmp: col('Current Price'), mcap: col('Market Capitalization'), ebidt: col('EBIDT last year'),
     debt: col('Debt'), pledged: col('Pledged percentage'), pe: col('Price to Earning'), sales: col('Sales'),
     roce: col('Return on capital employed'), roe: col('Return on equity'), npm: col('NPM latest quarter'),
@@ -71,16 +72,26 @@ function readCsvUniverse() {
   for (let i = 1; i < table.length; i++) {
     const p = table[i];
     if (p.length !== header.length) continue;                    // a proper parse yields full rows; guard anyway
-    const ticker = (p[idx.nse] || '').trim().toUpperCase();
-    if (!ticker) continue;                                       // no NSE symbol → the funnel can't key it
+    const nse = (p[idx.nse] || '').trim().toUpperCase();
+    const bse = idx.bse >= 0 ? (p[idx.bse] || '').trim() : '';
+    const isin = idx.isin >= 0 ? (p[idx.isin] || '').trim().toUpperCase() : '';
+    // Identity: NSE symbol, else BSE code, else ISIN — so a BSE-only company (no NSE symbol) keeps its
+    // place in the universe. Screener resolves /company/<bse code>/ just as it does /company/<nse symbol>/.
+    const slug = nse || bse;
+    const ticker = slug || (isin ? `ISIN:${isin}` : '');
+    if (!ticker) continue;                                       // no identity at all → cannot place it
     const mcap = n(p[idx.mcap]);
     const sales = n(p[idx.sales]);
     const ebidt = n(p[idx.ebidt]);
     rows.push({
       ticker,
+      exchange: nse ? 'NSE' : 'BSE',
+      nseCode: nse || null,
+      bseCode: bse || null,
+      isin: isin || null,
       name: (p[idx.name] || '').trim(),
-      screenerSlug: ticker,
-      screenerUrl: `https://www.screener.in/company/${ticker}/`,
+      screenerSlug: slug || ticker,
+      screenerUrl: `https://www.screener.in/company/${slug || ticker}/`,
       marketCapCr: mcap,
       cmp: n(p[idx.cmp]),
       pe: n(p[idx.pe]),
