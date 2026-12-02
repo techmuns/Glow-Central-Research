@@ -55,6 +55,33 @@ ok('a pass/fail gate without a citation is refused; unknown without one is OK', 
   assert.throws(() => validateAnswers({ answers: [], gate: { value: 'fail', rationale: 'pledge', citations: [] } }, criteria), /gate needs a citation/);
   assert.equal(validateAnswers({ answers: [], gate: { value: 'unknown', rationale: '', citations: [] } }, criteria).gate.value, 'unknown');
 });
+
+// LENIENT mode (the user-facing on-demand "Regenerate with AI" route): a mostly-good model reply is
+// salvaged rather than discarded, so one imperfect field can't fail the whole generation (the bug behind
+// the live "bad-answer"). The honesty invariant still holds — an uncited/unsupported score becomes null.
+ok('lenient: an uncited scored answer becomes null, the valid one is kept, nothing throws', () => {
+  const v = validateAnswers({ answers: [
+    { criterion: keys[0], score: 2, rationale: 'specific, cited', confidence: 'high', citations: [goodCit] },
+    { criterion: keys[1], score: 1, rationale: 'scored but forgot to cite', citations: [] },
+  ], gate: null }, criteria, { lenient: true });
+  assert.equal(v.answers[keys[0]].score, 2, 'the good one stands');
+  assert.equal(v.answers[keys[1]].score, null, 'uncited score -> null');
+  assert.deepEqual(v.answers[keys[1]].citations, []);
+});
+ok('lenient: a non-http citation url is kept as a named source with the link dropped', () => {
+  const v = validateAnswers({ answers: [{ criterion: keys[0], score: 1, rationale: 'x', citations: [{ kind: 'concall', label: 'Q2 call', url: 'Screener' }] }] }, criteria, { lenient: true });
+  assert.equal(v.answers[keys[0]].score, 1, 'salvaged, not dropped');
+  assert.equal(v.answers[keys[0]].citations[0].label, 'Q2 call');
+  assert.equal(v.answers[keys[0]].citations[0].url, null);
+});
+ok('lenient: a citation with no label is dropped; a scored answer left with none becomes null', () =>
+  assert.equal(validateAnswers({ answers: [{ criterion: keys[0], score: 2, rationale: 'x', citations: [{ kind: 'concall', label: '' }] }] }, criteria, { lenient: true }).answers[keys[0]].score, null));
+ok('lenient: a pass/fail gate without a citation degrades to unknown, never throws', () =>
+  assert.equal(validateAnswers({ answers: [], gate: { value: 'fail', rationale: 'pledge', citations: [] } }, criteria, { lenient: true }).gate.value, 'unknown'));
+ok('lenient: a fully valid reply validates identically to strict', () => {
+  const raw = { answers: keys.map((k) => ({ criterion: k, score: 2, rationale: 'niche with switching costs', confidence: 'medium', citations: [goodCit] })), gate: { value: 'unknown', rationale: '', citations: [] } };
+  assert.deepEqual(validateAnswers(raw, criteria, { lenient: true }), validateAnswers(raw, criteria));
+});
 ok('a long rationale is bounded', () => {
   const v = validateAnswers({ answers: [{ criterion: keys[0], score: 1, rationale: 'x'.repeat(FA_RATIONALE_MAX + 200), citations: [goodCit] }] }, criteria);
   assert.ok(v.answers[keys[0]].rationale.length <= FA_RATIONALE_MAX);

@@ -105,8 +105,11 @@ async function runGeneration(env, store, { ticker, name, id }) {
     return { ok: false, reason: err?.reason || 'model-error' };
   }
 
+  // LENIENT: salvage a mostly-good model reply (a scored criterion that forgot its citation becomes
+  // unanswered, a malformed citation is dropped) rather than discarding the whole generation as
+  // 'bad-answer'. The store still refuses a result with nothing scored, so an empty reply fails honestly.
   let v;
-  try { v = attachCallDocuments(validateAnswers(raw, fw.criteria), evidence); }
+  try { v = attachCallDocuments(validateAnswers(raw, fw.criteria, { lenient: true }), evidence); }
   catch { await store.frameworkAnswerWrite('release', ticker, { id }).catch(() => {}); return { ok: false, reason: 'bad-answer' }; }
 
   const payload = {

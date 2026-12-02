@@ -125,16 +125,17 @@ const req = (method, { body, query = '' } = {}) => new Request(`${ORIGIN}/api/fr
   body: body === undefined ? undefined : JSON.stringify(body),
 });
 
+// The (stubbed) model's tool-call answer — overridable per test so a deliberately imperfect reply can
+// be exercised against the route's lenient validation.
+let modelAnswer = {
+  answers: [{ criterion: 'biz', score: 2, rationale: 'ROCE 25% with OPM 20% and 3-yr sales +15% — scores 2 and not 1 because returns and growth are both high.', confidence: 'high', citations: [{ kind: 'financials', label: 'Screener fundamentals' }] }],
+  gate: { value: 'unknown', rationale: '', citations: [] },
+};
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, opts) => {
   if (String(url).includes('bedrock-runtime')) {
-    return Response.json({
-      stop_reason: 'tool_use', model: 'claude-sonnet-5',
-      content: [{ type: 'tool_use', name: 'record_framework_answer', input: {
-        answers: [{ criterion: 'biz', score: 2, rationale: 'ROCE 25% with OPM 20% and 3-yr sales +15% — scores 2 and not 1 because returns and growth are both high.', confidence: 'high', citations: [{ kind: 'financials', label: 'Screener fundamentals' }] }],
-        gate: { value: 'unknown', rationale: '', citations: [] },
-      } }],
-    });
+    return Response.json({ stop_reason: 'tool_use', model: 'claude-sonnet-5',
+      content: [{ type: 'tool_use', name: 'record_framework_answer', input: modelAnswer }] });
   }
   return realFetch(url, opts);
 };
@@ -158,6 +159,25 @@ await test('POST generate → reads documents, runs the (stubbed) model, validat
   // and it was saved for the desk: a later GET returns it with no further model call
   const got = await (await handleFrameworkAnswer(req('GET', { query: '?ticker=TESTCO' }), env, null)).json();
   assert.equal(got.answer.answers.biz.score, 2);
+});
+
+// REGRESSION for the live "Couldn't generate just now (bad-answer)": a model reply with a non-http
+// citation url and an uncited fail gate used to throw in validateAnswers and fail the whole generation.
+// The route validates leniently now, so the answer is salvaged (link dropped, gate -> unknown) and saved.
+await test('POST generate salvages an imperfect model reply instead of failing with bad-answer', async () => {
+  const saved = modelAnswer;
+  modelAnswer = {
+    answers: [{ criterion: 'biz', score: 2, rationale: 'ROCE 25%, OPM 20%, 3-yr sales +15% — scores 2 not 1 because both are high.', confidence: 'high', citations: [{ kind: 'financials', label: 'Screener fundamentals', url: 'Screener' }] }],
+    gate: { value: 'fail', rationale: 'a general governance remark', citations: [] },
+  };
+  try {
+    const res = await handleFrameworkAnswer(req('POST', { body: { mode: 'generate', ticker: 'TESTCO', name: 'Test Co' } }), mockEnv(makeStore()), { waitUntil() {} });
+    const b = await res.json();
+    assert.equal(b.ok, true, `generate failed: ${b.reason}`);           // was 'bad-answer' before the lenient fix
+    assert.equal(b.answer.answers.biz.score, 2, 'the scored answer is kept');
+    assert.equal(b.answer.answers.biz.citations[0].url, null, 'the non-http link is dropped, the citation is kept');
+    assert.equal(b.answer.gate.value, 'unknown', 'an uncited fail gate degrades to unknown');
+  } finally { modelAnswer = saved; }
 });
 
 await test('POST generate while another reader holds the claim → started:false (do not pay twice)', async () => {
