@@ -679,6 +679,20 @@ export function plainHeadline(event) {
  */
 export function leadEvent(card) {
   const events = card?.events || [];
+  // INSIGHT-FIRST (desk request): an informative DEVELOPMENT — a filing, result, order, rating,
+  // corporate action, news, con-call, investor/insider move, price level that actually says
+  // something — leads over a pure price/volume move from the tape. A company should headline on
+  // what HAPPENED, not on how its price moved. Only when the card has no such development (its
+  // events are all tape moves, or type-only "General Updates" filings that name nothing) does it
+  // fall back to the strongest event, which may be the tape — the one concrete thing there. The
+  // demoted event keeps its evidence row; nothing is reordered or dropped.
+  const informative = (e) => e.feed !== 'technicals' && !isTypeOnly(plainHeadline(e)) && plainHeadline(e).trim();
+  const devs = events.filter(informative);
+  if (devs.length) {
+    const newestDev = [...devs].filter(e => e.importance === 'high' || isMaterialStoryUpdate(e)).sort((a, b) => compareStoryRecency(b, a))[0];
+    if (newestDev?.storyId && newestDev.storyChange !== 'new') return newestDev;
+    return devs[0];
+  }
   const newest = [...events].filter(e => e.importance === 'high' || isMaterialStoryUpdate(e)).sort((a, b) => compareStoryRecency(b, a))[0];
   if (newest?.storyId && newest.storyChange !== 'new' && !isTypeOnly(plainHeadline(newest))) return newest;
   return events.find((event) => !isTypeOnly(plainHeadline(event)))

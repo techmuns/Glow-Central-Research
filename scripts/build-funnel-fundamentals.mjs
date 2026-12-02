@@ -24,6 +24,11 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+// Use the RFC-4180 parser, NOT a naive split(','): the live universe export contains company names
+// with commas (e.g. "Xyz Industries, Ltd"), which mergeUniverse correctly double-quotes. A plain
+// split then mis-counts those rows and they were dropped — 177 companies, ~115 of them in the
+// ₹1,000–25,000 Cr band, which is why the funnel band read ~1,119 instead of ~1,234.
+import { parseCsvTable } from './lib/screener-universe.mjs';
 
 const CSV = 'scripts/fixtures/tracked-universe.csv';
 const RICH_ONEPAGER = 'public/data/fundamentals.json';          // nested per-company (annual series)
@@ -52,8 +57,8 @@ function cagr(series, years) {
 
 // ── 1. The universe + clean metrics, from the tracked-universe CSV ──────────────────────────────────
 function readCsvUniverse() {
-  const lines = readFileSync(CSV, 'utf8').split(/\r?\n/).filter((l) => l.trim() !== '');
-  const header = lines[0].split(',');
+  const table = parseCsvTable(readFileSync(CSV, 'utf8'));
+  const header = table[0];
   const col = (name) => header.findIndex((h) => h.trim().toLowerCase() === name.toLowerCase());
   const idx = {
     name: col('Name'), nse: col('NSE Code'), industryGroup: col('Industry Group'), industry: col('Industry'),
@@ -63,9 +68,9 @@ function readCsvUniverse() {
     pb: col('Price to book value'), fii: col('FII holding'), dii: col('DII holding'),
   };
   const rows = [];
-  for (let i = 1; i < lines.length; i++) {
-    const p = lines[i].split(',');
-    if (p.length !== header.length) continue;                    // skip any malformed row rather than mis-align
+  for (let i = 1; i < table.length; i++) {
+    const p = table[i];
+    if (p.length !== header.length) continue;                    // a proper parse yields full rows; guard anyway
     const ticker = (p[idx.nse] || '').trim().toUpperCase();
     if (!ticker) continue;                                       // no NSE symbol → the funnel can't key it
     const mcap = n(p[idx.mcap]);

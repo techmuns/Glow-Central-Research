@@ -27,6 +27,9 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseScreenerFundamentals } from './lib/screener-fundamentals.mjs';
+// RFC-4180 parser: the universe CSV double-quotes names/industries containing commas, so a naive
+// split(',') skips those companies and they never get walked for metrics. Use the shared parser.
+import { parseCsvTable } from './lib/screener-universe.mjs';
 
 const CSV = 'scripts/fixtures/tracked-universe.csv';
 const OUT = 'scripts/fixtures/funnel-universe-rich.json';
@@ -57,14 +60,14 @@ function cagr(series, years) {
 
 // The universe to walk: NSE symbols in the market-cap band, from the committed tracked-universe export.
 function universeTickers() {
-  const lines = readFileSync(CSV, 'utf8').split(/\r?\n/).filter((l) => l.trim() !== '');
-  const h = lines[0].split(',');
+  const table = parseCsvTable(readFileSync(CSV, 'utf8'));
+  const h = table[0];
   const nse = h.findIndex((x) => x.trim().toLowerCase() === 'nse code');
   const mc = h.findIndex((x) => x.trim().toLowerCase() === 'market capitalization');
   const out = [];
-  for (let i = 1; i < lines.length; i++) {
-    const p = lines[i].split(','); if (p.length !== h.length) continue;
-    const t = (p[nse] || '').trim().toUpperCase(); const cap = Number(p[mc]);
+  for (let i = 1; i < table.length; i++) {
+    const p = table[i]; if (p.length !== h.length) continue;
+    const t = (p[nse] || '').trim().toUpperCase(); const cap = Number(String(p[mc] ?? '').replace(/,/g, ''));
     if (t && Number.isFinite(cap) && cap >= BAND[0] && cap <= BAND[1]) out.push(t);
   }
   return [...new Set(out)];
