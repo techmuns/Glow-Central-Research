@@ -127,9 +127,11 @@ export const TAB_META = Object.freeze({
   },
   'private-market-news': {
     id: 'private-market-news', title: 'Private Market', navigationGroup: 'news-section',
-    subtitle: 'Indian startup funding from Inc42 Funding Galore.', subviews: [],
-    // GLOW-OWNED: the scope applies here. Portfolio is the family's private companies.
-    allowEmptyScope: true, savedViewAvailable: false,
+    subtitle: 'Indian startup funding and M&A, across Inc42, Entrackr, ET, Mint and a dozen more.', subviews: [],
+    // GLOW-OWNED: the scope applies here. Portfolio is the family's private companies. It is a
+    // saveable view like its News siblings (Public Market, Public Chatter) — so it appears in the
+    // "Build a Tab" picker. Dropping savedViewAvailable:false was the whole fix for the missing option.
+    allowEmptyScope: true,
   },
   'public-chatter': {
     id: 'public-chatter',
