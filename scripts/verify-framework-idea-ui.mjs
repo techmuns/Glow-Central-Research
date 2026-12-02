@@ -97,6 +97,10 @@ const server = createServer(async (req, res) => {
     return;
   }
   if (url.pathname.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
+  // This suite drives the shared STORE; the committed archive (data/framework-ideas/) is a separate
+  // fallback layer that would mask a down store (an archived company reads as a saved copy, not
+  // "unreadable"). Serve an empty archive index so the store is the only source the checks exercise.
+  if (url.pathname === '/data/framework-ideas/index.json') { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"ideas":{}}'); return; }
   if (url.pathname === '/js/data/ai-insights-live.js') { res.writeHead(200, { 'content-type': 'text/javascript' }); res.end(WRITER_STUB); return; }
   try {
     const file = resolve(root, `.${url.pathname === '/' ? '/index.html' : url.pathname}`);
