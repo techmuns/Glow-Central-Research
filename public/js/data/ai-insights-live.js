@@ -24,6 +24,7 @@ import * as brokers from './broker-reports.js';
 import { brokerHeadline, brokerDirection } from './broker-reports-shared.js';
 import { currentSymbol } from './announcement-identity.js';
 import { authHeaders } from '../core/host-context.js';
+import { DEEP_DIVE_CHAR_BUDGET } from '../research/evidence-shared.js';
 
 const TONE = { positive: 'good', negative: 'bad', neutral: 'watch' };
 
@@ -333,7 +334,9 @@ ${brief ? `\n${brief}\n` : ''}${brokerText ? `\n${brokerText}\n` : ''}`;
   let evidence;
   try {
     const estate = await import('../research/estate.js');
-    evidence = await estate.buildResearchEvidence({ question, scope });
+    // A deep-dive report reads the company's whole recent history, not Ask Research's Q&A sample —
+    // so it fits to the much larger DEEP_DIVE budget and tells the Worker to admit the bigger packet.
+    evidence = await estate.buildResearchEvidence({ question, scope, charBudget: DEEP_DIVE_CHAR_BUDGET });
   } catch { return { status: 'error', message: 'Could not gather the data to write from.' }; }
   if (!isCurrent()) return { status: 'stale' };
 
@@ -341,7 +344,7 @@ ${brief ? `\n${brief}\n` : ''}${brokerText ? `\n${brokerText}\n` : ''}`;
     const res = await fetch('api/research', {
       method: 'POST',
       headers: { accept: 'application/x-ndjson', 'content-type': 'application/json', ...authHeaders('api/research') },
-      body: JSON.stringify({ question, scope: evidence.scope || scope, webResearch: false, history: [], evidence }),
+      body: JSON.stringify({ question, scope: evidence.scope || scope, webResearch: false, deepDive: true, history: [], evidence }),
     });
     if (!res.ok || !res.body) {
       const e = await res.json().catch(() => ({}));
