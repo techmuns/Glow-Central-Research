@@ -8,10 +8,10 @@
     "financialYear": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=5"
   },
   "generator": "scripts/scrape-fpi-activity.mjs",
-  "capturedAt": "2026-11-26T23:13:47.064Z",
+  "capturedAt": "2026-12-03T16:45:16.496Z",
   "currency": "INR crore",
-  "asOn": "2026-11-26",
-  "flowsAsOn": "2026-11-26",
+  "asOn": "2026-12-03",
+  "flowsAsOn": "2026-12-03",
   "reportingDates": [
     "2024-01-01",
     "2024-01-02",
@@ -727,12 +727,17 @@
     "2026-11-20",
     "2026-11-23",
     "2026-11-25",
-    "2026-11-26"
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
   ],
   "archive": {
-    "count": 3346,
+    "count": 3351,
     "oldest": "2011-09-30",
-    "newest": "2026-11-26"
+    "newest": "2026-12-03"
   },
   "levels": [
     {
@@ -1359,6 +1364,61 @@
       "gsecVrr": 980.525,
       "sdlVrr": 0,
       "corpBondVrr": 149945,
+      "gsecLongTerm": null,
+      "layout": "single-line"
+    },
+    {
+      "date": "2026-11-27",
+      "gsec": 78342.6,
+      "sdl": 2819.714,
+      "corpBond": 119002,
+      "gsecVrr": 980.525,
+      "sdlVrr": 0,
+      "corpBondVrr": 150123,
+      "gsecLongTerm": null,
+      "layout": "single-line"
+    },
+    {
+      "date": "2026-11-30",
+      "gsec": 78287.79,
+      "sdl": 2819.714,
+      "corpBond": 118863,
+      "gsecVrr": 980.525,
+      "sdlVrr": 0,
+      "corpBondVrr": 150042,
+      "gsecLongTerm": null,
+      "layout": "single-line"
+    },
+    {
+      "date": "2026-12-01",
+      "gsec": 78091.64,
+      "sdl": 2794.714,
+      "corpBond": 118766,
+      "gsecVrr": 980.525,
+      "sdlVrr": 0,
+      "corpBondVrr": 150055,
+      "gsecLongTerm": null,
+      "layout": "single-line"
+    },
+    {
+      "date": "2026-12-02",
+      "gsec": 77188.576,
+      "sdl": 2833.214,
+      "corpBond": 118330,
+      "gsecVrr": 1280.525,
+      "sdlVrr": 0,
+      "corpBondVrr": 148255,
+      "gsecLongTerm": null,
+      "layout": "single-line"
+    },
+    {
+      "date": "2026-12-03",
+      "gsec": 76201.576,
+      "sdl": 2833.214,
+      "corpBond": 118435,
+      "gsecVrr": 1280.525,
+      "sdlVrr": 0,
+      "corpBondVrr": 148131,
       "gsecLongTerm": null,
       "layout": "single-line"
     }
@@ -2221,6 +2281,61 @@
       "mutualFunds": -15.74,
       "aifs": 0,
       "total": 3789.55
+    },
+    {
+      "date": "2026-11-27",
+      "equity": 8396.94,
+      "debtGeneral": -100.03,
+      "debtVrr": -56.68,
+      "debtFar": 582.97,
+      "hybrid": -2.91,
+      "mutualFunds": -33.63,
+      "aifs": 0,
+      "total": 8786.66
+    },
+    {
+      "date": "2026-11-30",
+      "equity": 2783.84,
+      "debtGeneral": 217.31,
+      "debtVrr": 51.01,
+      "debtFar": 139.59,
+      "hybrid": 7.25,
+      "mutualFunds": -54.8,
+      "aifs": 0,
+      "total": 3144.2
+    },
+    {
+      "date": "2026-12-01",
+      "equity": 10146.09,
+      "debtGeneral": -152.79,
+      "debtVrr": 33.07,
+      "debtFar": -4886.07,
+      "hybrid": -115.1,
+      "mutualFunds": 29.45,
+      "aifs": 0,
+      "total": 5054.65
+    },
+    {
+      "date": "2026-12-02",
+      "equity": 95.92,
+      "debtGeneral": -498.6,
+      "debtVrr": -612.48,
+      "debtFar": 710.95,
+      "hybrid": 11.84,
+      "mutualFunds": 147.21,
+      "aifs": 0,
+      "total": -145.16
+    },
+    {
+      "date": "2026-12-03",
+      "equity": 2043.12,
+      "debtGeneral": -458.47,
+      "debtVrr": 263.21,
+      "debtFar": 983.01,
+      "hybrid": 4.86,
+      "mutualFunds": -222.08,
+      "aifs": 0,
+      "total": 2613.65
     }
   ],
   "months": [
@@ -2578,19 +2693,35 @@
     },
     {
       "period": "2026-11",
-      "partial": true,
-      "equity": 145308,
-      "debtGeneral": 4628,
-      "debtVrr": -3915,
-      "debtFar": 6901,
-      "hybrid": -89,
-      "mfEquity": 622,
-      "mfDebt": 88,
-      "mfHybrid": -4,
+      "partial": false,
+      "equity": 156489,
+      "debtGeneral": 4745,
+      "debtVrr": -3921,
+      "debtFar": 7623,
+      "hybrid": -84,
+      "mfEquity": 614,
+      "mfDebt": 23,
+      "mfHybrid": -3,
       "mfSolutionOriented": 0,
-      "mfOther": 93,
+      "mfOther": 78,
       "aifs": -9,
-      "total": 153624
+      "total": 165555
+    },
+    {
+      "period": "2026-12",
+      "partial": true,
+      "equity": 12285,
+      "debtGeneral": -1110,
+      "debtVrr": -316,
+      "debtFar": -3192,
+      "hybrid": -98,
+      "mfEquity": -189,
+      "mfDebt": 0,
+      "mfHybrid": -1,
+      "mfSolutionOriented": 0,
+      "mfOther": 145,
+      "aifs": 0,
+      "total": 7523
     }
   ],
   "calendarYears": [
@@ -2613,18 +2744,18 @@
     {
       "period": "2026",
       "partial": true,
-      "equity": -149837,
-      "debtGeneral": 60930,
-      "debtVrr": -21410,
-      "debtFar": 29046,
-      "hybrid": -6691,
-      "mfEquity": 11469,
-      "mfDebt": -284,
+      "equity": -126371,
+      "debtGeneral": 59937,
+      "debtVrr": -21732,
+      "debtFar": 26576,
+      "hybrid": -6784,
+      "mfEquity": 11272,
+      "mfDebt": -349,
       "mfHybrid": -375,
       "mfSolutionOriented": 0,
-      "mfOther": 511,
+      "mfOther": 641,
       "aifs": -3,
-      "total": -76643
+      "total": -57189
     }
   ],
   "financialYears": [
@@ -2807,18 +2938,18 @@
     {
       "period": "2026-27",
       "partial": true,
-      "equity": -18716,
-      "debtGeneral": 56554,
-      "debtVrr": -23014,
-      "debtFar": 18691,
-      "hybrid": -4895,
-      "mfEquity": 11013,
-      "mfDebt": -6,
-      "mfHybrid": -76,
+      "equity": 4750,
+      "debtGeneral": 55562,
+      "debtVrr": -23336,
+      "debtFar": 16222,
+      "hybrid": -4989,
+      "mfEquity": 10815,
+      "mfDebt": -71,
+      "mfHybrid": -77,
       "mfSolutionOriented": 0,
-      "mfOther": 977,
+      "mfOther": 1107,
       "aifs": 1,
-      "total": 40529
+      "total": 59984
     }
   ],
   "monthlyCoverage": [
@@ -2934,7 +3065,12 @@
     },
     {
       "period": "2026-11",
-      "days": 17,
+      "days": 19,
+      "reconciles": true
+    },
+    {
+      "period": "2026-12",
+      "days": 3,
       "reconciles": true
     }
   ],
