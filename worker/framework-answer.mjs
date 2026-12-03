@@ -65,14 +65,26 @@ async function readRubric(env) {
   return fw && Array.isArray(fw.criteria) && fw.criteria.length ? fw : null;
 }
 
+// The two most recent company-news archive months to read (the committed `company-news/<YYYY-MM>.json`
+// files, each a flat `articles` array). Two months so a generation early in a month still sees recent news;
+// a missing file resolves to null and simply contributes nothing.
+function companyNewsMonths(now = Date.now(), n = 2) {
+  const d = new Date(now);
+  const out = [];
+  for (let i = 0; i < n; i++) { out.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`); d.setUTCMonth(d.getUTCMonth() - 1); }
+  return out;
+}
+
 /** Assemble ONE company's evidence from the committed feeds — identical inputs to the scheduled batch
  *  (scripts/answer-framework.mjs), via the shared pure assembler, so the button and the cron agree. */
-async function assembleCompanyEvidence(env, ticker) {
-  const [fund, ann, scans, brk] = await Promise.all([
+async function assembleCompanyEvidence(env, ticker, now = Date.now()) {
+  const months = companyNewsMonths(now);
+  const [fund, ann, scans, brk, ...newsFiles] = await Promise.all([
     readAsset(env, '/data/funnel-fundamentals.json'),
     readAsset(env, '/data/screener-announcements.json'),
     readAsset(env, '/data/concall-scans.json'),
     readAsset(env, '/data/broker-reports.json'),
+    ...months.map((m) => readAsset(env, `/data/company-news/${m}.json`)),
   ]);
   const fundArr = Array.isArray(fund) ? fund : fund?.companies || fund?.rows || [];
   const up = normTicker(ticker);
@@ -80,7 +92,8 @@ async function assembleCompanyEvidence(env, ticker) {
   const announcements = ann?.rows || ann?.announcements || (Array.isArray(ann) ? ann : []);
   const concalls = scans?.rows || scans?.scans || (Array.isArray(scans) ? scans : []);
   const brokers = brk?.reports || brk?.rows || (Array.isArray(brk) ? brk : []);
-  return assembleEvidence({ ticker: up, fundamentals, announcements, concalls, brokers });
+  const news = newsFiles.flatMap((mm) => (Array.isArray(mm?.articles) ? mm.articles : []));
+  return assembleEvidence({ ticker: up, fundamentals, announcements, concalls, brokers, news });
 }
 
 /** Read the company's documents, run the model, validate and SAVE. Returns { ok:true, answer } or

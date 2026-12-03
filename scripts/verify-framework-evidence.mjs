@@ -1,7 +1,7 @@
 // verify-framework-evidence.mjs — A7b: per-company evidence assembly from committed/free sources. Offline.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { financialEvidence, announcementEvidence, concallEvidence, brokerEvidence, assembleEvidence, attachCallDocuments } from './lib/framework-evidence.mjs';
+import { financialEvidence, announcementEvidence, concallEvidence, brokerEvidence, newsEvidence, assembleEvidence, attachCallDocuments } from './lib/framework-evidence.mjs';
 import { renderEvidence } from '../public/js/data/framework-answer-shared.js';
 
 const fund = JSON.parse(readFileSync(new URL('../public/data/funnel-fundamentals.json', import.meta.url)));
@@ -105,17 +105,35 @@ ok('brokerEvidence: by ticker, newest first, cited words kept, attributed + safe
   assert.equal(e[1].url, 'https://t.me/researchreportss/111', 'a public post link is kept');
   assert.ok(/\+24% stated upside/.test(e[1].text), 'a stated upside is attributed, not adopted');
 });
-ok('assembleEvidence combines financials + announcements + concalls + brokers, passes extra, drops bad', () => {
+const newsRows = [
+  { ticker: 'ABC', title: 'ABC wins marquee defence contract from the Ministry of Defence', url: 'https://news/1', date: '2026-11-22', source: 'Mint', discoverySource: 'google-news' },
+  { ticker: 'ABC', title: 'PDF', url: 'https://ir/x.pdf', date: '2026-11-25', discoverySource: 'official-ir' },      // generic doc title -> dropped
+  { ticker: 'ABC', title: 'Press Release', url: 'https://ir/y.pdf', date: '2026-11-26' },                            // generic -> dropped
+  { ticker: 'ABC', title: 'ABC Q2 profit jumps 40% on better margins', url: 'not-a-url', lastSeenAt: '2026-11-20T00:00:00Z' }, // non-http url, dated by lastSeenAt
+  { ticker: 'XYZ', title: 'Some other company raises a large round', url: 'https://news/2', date: '2026-11-27' },    // wrong ticker
+];
+ok('newsEvidence: by ticker, newest first, generic doc titles dropped, safe link, the headline is the evidence', () => {
+  const e = newsEvidence(newsRows, 'abc');
+  assert.equal(e.length, 2, 'two real headlines; the PDF / Press Release doc-type titles and the other company are dropped');
+  assert.equal(e[0].kind, 'news');
+  assert.equal(e[0].date, '2026-11-22', 'newest dated headline first');
+  assert.ok(/defence contract/.test(e[0].text) && /Mint/.test(e[0].text), 'the headline and its source are the evidence');
+  assert.equal(e[0].url, 'https://news/1');
+  assert.equal(e[1].url, null, 'a non-http url is dropped, never shown as a link');
+  assert.equal(e[1].date, null, 'no publication date -> null, never faked from a seen-at time');
+});
+ok('assembleEvidence combines financials + announcements + concalls + brokers + news, passes extra, drops bad', () => {
   const extra = [
     { kind: 'bogus', label: 'nope', text: 'x' },
     { kind: 'concall', label: 'empty', text: '' },
   ];
-  const items = assembleEvidence({ ticker: 'ABC', fundamentals: rec, announcements: rows, concalls: scans, brokers, extra });
+  const items = assembleEvidence({ ticker: 'ABC', fundamentals: rec, announcements: rows, concalls: scans, brokers, news: newsRows, extra });
   const kinds = items.map((i) => i.kind);
-  assert.ok(kinds.includes('financials') && kinds.includes('announcement') && kinds.includes('concall') && kinds.includes('broker'));
+  assert.ok(kinds.includes('financials') && kinds.includes('announcement') && kinds.includes('concall') && kinds.includes('broker') && kinds.includes('news'));
   assert.ok(!kinds.includes('bogus'));
   assert.equal(items.filter((i) => i.kind === 'concall').length, 2, 'both substantive calls are evidence');
   assert.equal(items.filter((i) => i.kind === 'broker').length, 2, 'both cited broker reports are evidence');
+  assert.equal(items.filter((i) => i.kind === 'news').length, 2, 'both real headlines are evidence');
 });
 
 console.log(`\nverify-framework-evidence: ${pass} passed, ${fail} failed`);

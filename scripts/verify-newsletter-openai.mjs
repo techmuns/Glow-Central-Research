@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { NewsletterNewsBudget } from '../worker/newsletter-news-budget.mjs';
-import { newsModelCall, NEWS_MODEL, NEWS_REVIEW_MODEL, objectSchema } from '../worker/newsletter-openai.mjs';
+import { newsModelCall, newsAiEnabled, NEWS_MODEL, NEWS_REVIEW_MODEL, objectSchema } from '../worker/newsletter-openai.mjs';
 import { readNewsAi, validateNews } from '../worker/newsletter-news-ai.mjs';
 import { readDocumentFacts, contentIdentity } from '../worker/newsletter-content.mjs';
 import { NewsletterContentStore } from '../worker/newsletter-content-store.mjs';
@@ -194,4 +194,38 @@ await test('requests crossing midnight use their actual admission day, not a sta
  assert.equal(b.status(old).dayUsedUsd,0.0006);assert.equal(b.status(clock).dayUsedUsd,0.0006);
  assert.equal(b.status(clock).monthUsedUsd,0.0012);
 });
-console.log(`${passed} OpenAI news checks passed; fixture replies do not certify live model accuracy.`);
+// ---- Bedrock news path: a Bedrock-only deployment (Glow) writes news notes through the same Claude
+// credential the filing summaries use, instead of falling back to headline-only. ----
+await test('a Bedrock-only deployment writes news notes through Claude, budgeted, no key leak', async () => {
+ assert.equal(newsAiEnabled({}), false);
+ assert.equal(newsAiEnabled({ CLAUDE_KEY: 'ABSKfixture1234567' }), true);   // Bedrock key satisfies the gate
+ assert.equal(newsAiEnabled({ OPENAI_API_KEY: 'x' }), true);
+ const bEnv = { CLAUDE_KEY: 'ABSKfixture1234567' };   // no OPENAI_API_KEY → the Bedrock branch
+ const b = budget();
+ const schema = objectSchema({ summary: { type: 'string' } });
+ let reqUrl = '', hadKey = '';
+ const out = await newsModelCall({ env: bEnv, budget: b, job: 'n1', now,
+  instructions: 'Summarise the article in one factual sentence.', input: { article: 'A short factual article.' }, schema,
+  fetcher: async (url, init) => {
+   reqUrl = String(url); hadKey = init.headers['x-api-key'];
+   assert.equal(init.redirect, 'manual');
+   assert.equal(init.headers['anthropic-version'], '2023-06-01');
+   const body = JSON.parse(init.body);
+   assert.equal(body.thinking.type, 'disabled');
+   assert.ok(body.system?.[0]?.text?.includes('JSON_SCHEMA'), 'the schema is supplied as a contract in the system text');
+   return Response.json({ stop_reason: 'end_turn', usage: { input_tokens: 800, output_tokens: 120 },
+    content: [{ type: 'text', text: JSON.stringify({ summary: 'It is a factual sentence.' }) }] });
+  } });
+ assert.ok(reqUrl.includes('bedrock-runtime'), `routed to Bedrock, not OpenAI (${reqUrl})`);
+ assert.equal(hadKey, 'ABSKfixture1234567');
+ assert.equal(out.data.summary, 'It is a factual sentence.');
+ assert.ok(/anthropic\.claude/.test(out.model));
+ assert.ok(b.status(now).dayUsedUsd > 0, 'Bedrock news spend is recorded on the shared $1/day news budget');
+ assert.ok(!JSON.stringify(b.status(now)).includes('ABSK'), 'no credential in the budget ledger');
+ // A non-end_turn reply is a failure, never a note; and a malformed body is unreadable, not a blank note.
+ await assert.rejects(newsModelCall({ env: bEnv, budget: budget(), job: 'n2', now, instructions: 'x', input: {}, schema,
+  fetcher: async () => Response.json({ stop_reason: 'max_tokens', content: [{ type: 'text', text: '{}' }] }) }), /incomplete-response/);
+ await assert.rejects(newsModelCall({ env: bEnv, budget: budget(), job: 'n3', now, instructions: 'x', input: {}, schema,
+  fetcher: async () => Response.json({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'not json at all' }] }) }), /unreadable/);
+});
+console.log(`${passed} news-AI checks passed (OpenAI + Bedrock paths); fixture replies do not certify live model accuracy.`);

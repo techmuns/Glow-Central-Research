@@ -862,7 +862,12 @@ await test('the AI notes: one bounded request per brief, JSON in and out, each n
   const storyUpdates = stats.companies.flatMap((c) => c.clusters.filter((k) => k.kind === 'story'));
   const referenceNotices=storyUpdates.filter(k=>k.main.headline==='Intimation of schedule of Investor Conference');
   assert.equal(referenceNotices.length,1,'This fixture includes one archived calendar-only notice');
-  assert.equal(asked.length,storyUpdates.length-referenceNotices.length,'Every eligible reading is asked about; the calendar-only notice consumes no summary allowance');
+  // With news-AI active (OpenAI, or Bedrock on a Glow deployment), published stories are summarised by
+  // the grounded news pipeline, so the bounded filing-notes request carries the exchange filings only —
+  // never a published story, and never the calendar-only notice.
+  assert.ok(asked.length >= 1 && asked.every(i => i.kind === 'exchange filing'),
+    `the filing-notes request is exchange filings only — published stories go to the news pipeline (${asked.length}: ${[...new Set(asked.map(i => i.kind))].join(', ')})`);
+  assert.ok(asked.length < storyUpdates.length - referenceNotices.length, 'published stories are moved off the filing-notes request to the grounded news pipeline');
   assert(!asked.some(i=>referenceNotices.some(k=>k.id===i.id)));
   assert(renderBriefHtml(brief).includes(referenceNotices[0].main.headline),'The excluded calendar notice remains in the complete source register');
   assert.ok(asked.every((i) => storyUpdates.some((k) => k.id === i.id)));
@@ -871,13 +876,19 @@ await test('the AI notes: one bounded request per brief, JSON in and out, each n
   assert.equal(project.kind, 'exchange filing');
   assert.ok(asked.every(i => i.SOURCE_EVIDENCE.some(s => s.facts.length && s.url)), 'the writer receives source facts, passages and links');
   assert.equal(brief.ai.ok, true);
-  assert.equal(brief.ai.requested, asked.length);
-  assert.equal(brief.ai.answered, asked.length);
+  // brief.ai reports the combined AI-notes coverage across both summary pipelines: requested counts every
+  // story reading (the exchange filings plus the published stories, the calendar-only notice excluded);
+  // answered counts the ones that got a note. This fixture stubs only the filing path, so the published
+  // stories are requested but unanswered here — the grounded news pipeline is exercised, on both the
+  // OpenAI and Bedrock routes, in verify-newsletter-openai.mjs.
+  const readings = storyUpdates.length - referenceNotices.length;
+  assert.equal(brief.ai.requested, readings, 'every story reading is counted, across both summary pipelines');
+  assert.equal(brief.ai.answered, asked.length, 'the filing notes are answered; the stubbed news pipeline adds none here');
   assert.ok(!brief.ai.items['NOT#1'], 'a note for an update nobody asked about is dropped');
   const html = renderBriefHtml(brief);
   assert.ok(html.includes('AI SUMMARY') && html.includes('POTENTIAL IMPACT · AI'), 'the notes are marked AI on their face');
   assert.ok(html.includes('What: Press Release titled &quot;Purav'), 'a note is escaped like any other text');
-  assert.ok(html.includes(`AI notes by global.anthropic.claude-sonnet-5 on ${asked.length} of ${asked.length} updates, written Thu 17 Sep, 16:00 IST`), 'the sources line names the model and the count');
+  assert.ok(html.includes(`AI notes by global.anthropic.claude-sonnet-5 on ${asked.length} of ${readings} updates, written Thu 17 Sep, 16:00 IST`), 'the sources line names the model and the count');
   assert.ok(html.includes('AI summaries use extracted source-document or article facts'), 'the footer says what the notes are');
   const text = renderBriefText(brief);
   assert.ok(text.includes('    AI summary: What: ') && text.includes('    Potential impact: Could add to revenue'));
@@ -903,7 +914,7 @@ await test('the AI notes: one bounded request per brief, JSON in and out, each n
   const partial = await build('partial');
   assert.equal(partial.brief.ai.ok, true);
   assert.equal(partial.brief.ai.answered, asked.length - 1, 'an update the model skipped has no note and keeps its own line');
-  assert.ok(renderBriefHtml(partial.brief).includes(`on ${asked.length - 1} of ${asked.length} updates`));
+  assert.ok(renderBriefHtml(partial.brief).includes(`on ${asked.length - 1} of ${readings} updates`));
 
   assert.deepEqual(parseAiNotes('```json\n[{"id":"A#1","summary":"s","impact":"i"},{"id":"A#1","summary":"dup","impact":"dup"},{"id":"A#2","summary":"","impact":"i"}]\n```', new Set(['A#1', 'A#2'])), { 'A#1': { summary: 's', impact: 'i' } }, 'fenced JSON is read, a duplicate id keeps the first, a note missing a line is dropped');
   assert.equal(parseAiNotes('no json here', new Set(['A#1'])), null);

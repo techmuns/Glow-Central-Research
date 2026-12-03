@@ -1778,6 +1778,22 @@ a transactional $1/day, $25/month news allowance. Keep pending work, source link
 The existing filing/PDF Claude path remains separate. Do not fallback to unbudgeted news calls
 when OpenAI fails. Run `verify-newsletter-openai.mjs` with the other newsletter checks.
 
+**News summaries on a Bedrock-only deployment (3 December 2026, GLOW-OWNED).** Glow carries no
+OpenAI key, only the Bedrock `CLAUDE_KEY`, so a news story in the brief used to get no AI summary
+at all (the client's Lupin note). `newsAiEnabled(env)` is now `openaiConfigured(env) ||
+bedrockConfigured(env) || env.NEWSLETTER_NEWS_AI_PROVIDER === 'openai'`, and `newsModelCall` routes
+to OpenAI where it is configured, else to a bounded Claude-on-Bedrock call (`bedrockNewsCall`) that
+reuses the filing path's `claudeCredential`/`bedrockConfig` and `parseModelJson`. It stays a NEWS
+call under the SAME allowance: the Bedrock tokens are reserved against the shared `$1/day ·
+$25/month` news budget at `NEWS_BEDROCK_PRICE` before the request, and a call handed no budget is
+refused (`news-budget-unavailable`) — so the "no unbudgeted news calls" rule above holds on Bedrock
+too, and the filing/PDF Claude path keeps its own separate, unbudgeted call. The repeated-news
+grouping pass (`newsletter-events.mjs`) stays gated on `openaiConfigured` for the shared-budget
+`newsModelCall` and falls to its own direct `bedrockConfigured` Claude call otherwise, so a
+Bedrock-only deployment both groups and summarises without an OpenAI key. `brief.ai` reports the
+combined coverage of both summary pipelines (`requested` counts every story reading, `answered` the
+ones that got a note). `verify-newsletter-openai.mjs` exercises both the OpenAI and Bedrock routes.
+
 **SOURCE CONTENT BEFORE AI NOTES (24 September 2026, GLOW-OWNED).** The first five steps of
 [Newsletter source reading](docs/NEWSLETTER-SOURCE-CONTENT.md) supersede the earlier headline-only
 contract. The existing newsletter object discovers captured portfolio filings/news hourly and

@@ -1559,12 +1559,32 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-sc:focus-visible { outline: 2px solid var(--accent-600, #4f46e5); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .fwd-sc:hover { background: var(--fwd-tone-surface, rgb(var(--surface-slate-50, 248 250 252))); } }
 @media (prefers-reduced-motion: reduce) { .fwd-sc { transition: none; } .fwd-sc:active { transform: none; } }
-.fwd-brks { display: flex; flex-direction: column; gap: 6px; }
-.fwd-brk { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 11px; border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); border-radius: 9px; }
-.fwd-brk-name { font-size: 13px; font-weight: 600; color: rgb(var(--text-slate-700, 61 58 82)); }
-.fwd-brk-call { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: rgb(var(--text-slate-600, 85 81 107)); }
-.fwd-brk-call.good { color: rgb(var(--text-emerald-700, 4 95 69)); }
-.fwd-brk-call.bad { color: rgb(var(--text-rose-700, 153 27 27)); }
+/* "What the Street says" — the broker valuation table (Recommendation · Target · Upside · Revenue
+   growth · EPS), shared in look with the AI-Insights tab's gi-brk table but in the fwd-* namespace
+   so the popup needs no tab CSS. Token-based, so it follows light/dark. */
+.fwd-street { margin-top: 4px; }
+.fwd-brk-wrap { overflow-x: auto; border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); border-radius: 12px; background: rgb(var(--surface-white, 255 255 255)); }
+.fwd-brk-tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fwd-brk-tbl th { text-align: left; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(var(--text-slate-500, 107 104 128)); background: rgb(var(--surface-slate-50, 248 247 243)); padding: 8px 10px; border-bottom: 1px solid rgb(var(--edge-slate-100, 239 234 221)); white-space: nowrap; }
+.fwd-brk-tbl td { padding: 9px 10px; border-bottom: 1px solid rgb(var(--edge-slate-100, 239 234 221)); font-size: 13px; color: rgb(var(--text-slate-800, 40 38 60)); vertical-align: top; }
+.fwd-brk-tbl tbody tr:last-child td { border-bottom: none; }
+.fwd-brk-row.good td:first-child { box-shadow: inset 3px 0 0 rgb(var(--positive, 5 150 105)); }
+.fwd-brk-row.bad td:first-child { box-shadow: inset 3px 0 0 rgb(var(--negative, 225 29 72)); }
+.fwd-brk-broker { min-width: 150px; }
+.fwd-brk-bname { font-weight: 800; color: rgb(var(--text-slate-900, 26 24 48)); text-decoration: none; }
+a.fwd-brk-bname:hover { text-decoration: underline; }
+.fwd-brk-note { font-size: 11px; color: rgb(var(--text-slate-500, 107 104 128)); margin-top: 3px; line-height: 1.35; max-width: 300px; }
+.fwd-brk-date { white-space: nowrap; color: rgb(var(--text-slate-600, 85 81 107)); font-weight: 600; font-size: 12px; }
+.fwd-brk-rec { display: inline-block; font-weight: 800; font-size: 11px; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 999px; background: rgb(var(--surface-slate-100, 241 238 230)); color: rgb(var(--text-slate-600, 85 81 107)); }
+.fwd-brk-rec.good { background: rgb(var(--surface-emerald-50, 236 253 245)); color: rgb(var(--text-emerald-700, 4 95 69)); }
+.fwd-brk-rec.bad { background: rgb(var(--surface-rose-50, 255 241 242)); color: rgb(var(--text-rose-700, 153 27 27)); }
+.fwd-brk-rec.init { background: rgb(var(--surface-indigo-50, 238 242 255)); color: rgb(var(--text-indigo-700, 67 56 202)); }
+.fwd-brk-prev { font-size: 11px; color: rgb(var(--text-slate-400, 139 148 167)); margin-top: 3px; white-space: nowrap; }
+.fwd-brk-tp { font-weight: 700; color: rgb(var(--text-slate-900, 15 23 42)); white-space: nowrap; }
+.fwd-brk-up .good { color: rgb(var(--text-emerald-700, 4 95 69)); font-weight: 700; }
+.fwd-brk-up .bad { color: rgb(var(--text-rose-700, 190 18 60)); font-weight: 700; }
+.fwd-brk-fig { color: rgb(var(--text-slate-700, 61 58 82)); max-width: 150px; }
+.fwd-brk-na { color: rgb(var(--text-slate-300, 182 189 204)); }
 
 /* 5-Minute Idea — the on-demand detailed AI report */
 .fwd-ai-tag { display: inline-block; margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; color: var(--fwd-ink); background: linear-gradient(135deg, var(--fwd-gold), var(--fwd-gold-soft)); vertical-align: middle; }

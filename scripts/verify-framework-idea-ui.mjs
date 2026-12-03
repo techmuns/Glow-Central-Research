@@ -154,6 +154,27 @@ try {
   const tickerA = await openIdea(A.page, 0);
   ok('the block opens on "Looking for a saved copy…", not on a button',
     (await shot(A.page, '1-checking'), true) && (await stateOf(A.page)) === 'checking' && /Looking for a saved copy/.test(await status(A.page)) && (await A.page.locator('[data-fwd-report] [data-fwd-run]').count()) === 0);
+  // The "What the Street says" broker valuation table in the 5-Minute Idea panel renders either the
+  // table (with the client's columns) or a NAMED absence — it never silently vanishes, which is what
+  // a company with no captured brokers used to do. Company-agnostic: the first funnel row may or may
+  // not carry broker reports, and the mount refills the block once the feed lands.
+  {
+    const body = A.page.locator('[data-fwd-street-body]');
+    await body.waitFor({ timeout: 8000 });
+    await A.page.waitForFunction(() => {
+      const el = document.querySelector('[data-fwd-street-body]');
+      return el && !/Reading broker reports/.test(el.textContent || '');
+    }, { timeout: 9000 }).catch(() => {});
+    if (await body.locator('.fwd-brk-tbl').count()) {
+      const heads = (await body.locator('.fwd-brk-tbl thead th').allInnerTexts()).map((h) => h.toLowerCase().trim());
+      ok(`Street table carries the client's columns (${heads.join(' | ')})`,
+        heads.includes('recommendation') && heads.includes('target') && heads.includes('revenue growth') && heads.includes('eps'));
+      ok('every Street <th> carries scope=col', (await body.locator('.fwd-brk-tbl thead th:not([scope="col"])').count()) === 0);
+    } else {
+      const note = (await body.locator('[data-fwd-street-note]').textContent().catch(() => '')) || '';
+      ok(`Street block names the absence rather than vanishing — ${note.slice(0, 54)}`, /No broker report naming/i.test(note));
+    }
+  }
   await waitState(A.page, 'none');
   readDelayMs = 0;
   ok('with nothing saved, the reader is told so and offered Generate',

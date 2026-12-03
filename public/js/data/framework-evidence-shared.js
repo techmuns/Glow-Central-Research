@@ -4,11 +4,12 @@
 // "Regenerate" button hand the model the IDENTICAL evidence and cannot drift about what a company's
 // answer is read from.
 //
-// Phase 1 uses the COMMITTED / free sources Glow already holds: financials (funnel-fundamentals.json) and
-// corporate announcements (screener-announcements.json / the filings captures). Concall summaries (private,
-// from collect-screener-summaries) and broker reports (Telegram) slot in later as more {kind} items — the
-// contract in framework-answer-shared.js already accepts them, so the model's inputs grow without a schema
-// change. Nothing here opines; it only arranges the figures and filings the questions read.
+// It uses the COMMITTED / free sources Glow already holds: financials (funnel-fundamentals.json), corporate
+// announcements (screener-announcements.json / the filings captures), earnings-call highlights (concall-scans.json),
+// broker research (broker-reports.json) and recent company news (the company-news monthly archive). Each kind
+// is a {kind} item the contract in framework-answer-shared.js lists in EVIDENCE_KINDS, so the model's inputs
+// grow without a schema rewrite. Nothing here opines; it only arranges the figures, filings and headlines the
+// questions read — and a news headline is search-matched, never verified, so the prompt judges its relevance.
 import { EVIDENCE_KINDS } from './framework-answer-shared.js';
 
 const n = (v, s = '') => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v * 10) / 10}${s}` : null);
@@ -117,6 +118,32 @@ export function brokerEvidence(rows, ticker, { limit = 6 } = {}) {
     });
 }
 
+/** Recent COMPANY NEWS for a ticker, from the committed company-news monthly archive (its flat `articles`
+ *  array), newest first, bounded. These are headlines a news search matched to the company — NOT verified
+ *  to be about it — so the evidence is the HEADLINE alone (the body is not read here), and the prompt tells
+ *  the model to lean on one only where it clearly concerns the company. News bears on the catalyst / growth
+ *  / earnings-materiality questions (a signed order, a new plant, a regulatory clearance, a downgrade).
+ *  Generic document-type rows ("PDF", "Press Release", "Presentation") and short/blank titles are dropped —
+ *  they are the company's own filings, already carried as announcements, not news. */
+export function newsEvidence(rows, ticker, { limit = 8 } = {}) {
+  const up = String(ticker || '').toUpperCase();
+  const GENERIC = /^(pdf|press release|media release|presentation|investor presentation|earnings call|concall|results|outcome of board meeting|annual report|transcript|intimation|disclosure|announcement|notice)\b/i;
+  const seen = new Set();
+  return (Array.isArray(rows) ? rows : [])
+    .filter((r) => String(r.ticker || '').toUpperCase() === up)
+    .filter((r) => { const t = String(r.title || '').trim(); return t.length >= 15 && !GENERIC.test(t); })
+    .filter((r) => { const u = String(r.url || r.title || ''); if (!u || seen.has(u)) return false; seen.add(u); return true; })
+    .sort((a, b) => String(b.date || b.lastSeenAt || b.firstSeenAt || '').localeCompare(String(a.date || a.lastSeenAt || a.firstSeenAt || '')))
+    .slice(0, limit)
+    .map((r) => ({
+      kind: 'news',
+      label: String(r.title).slice(0, 200),
+      url: /^https?:\/\//i.test(r.url || '') ? r.url : null,
+      date: r.date ? String(r.date).slice(0, 10) : null,
+      text: `${String(r.title)}${r.source ? ` — ${r.source}` : ''}`,
+    }));
+}
+
 /** Stamp each con-call citation in a validated answer with the document key of the evidence it was
  *  read from. The model cites a call by its label and date only, so the key is attached here, and only
  *  where it is certain: every con-call evidence item on that date carries a key, and they name exactly
@@ -146,13 +173,14 @@ export function attachCallDocuments(validated, evidence) {
 /** Assemble the full evidence array for one company from whatever sources the runner passes: financials,
  *  corporate announcements, concall highlights and broker research — all committed/free Glow feeds. `extra`
  *  stays open for any future {kind} the contract accepts, without touching callers. */
-export function assembleEvidence({ ticker, fundamentals, announcements, concalls, brokers, extra = [] } = {}) {
+export function assembleEvidence({ ticker, fundamentals, announcements, concalls, brokers, news, extra = [] } = {}) {
   const items = [];
   const fin = financialEvidence(fundamentals);
   if (fin) items.push(fin);
   items.push(...announcementEvidence(announcements, ticker));
   items.push(...concallEvidence(concalls, ticker));
   items.push(...brokerEvidence(brokers, ticker));
+  items.push(...newsEvidence(news, ticker));
   for (const e of extra) if (e && EVIDENCE_KINDS.includes(e.kind) && e.text) items.push({ kind: e.kind, label: String(e.label || e.kind), url: e.url || null, date: e.date || null, text: String(e.text) });
   return items;
 }
