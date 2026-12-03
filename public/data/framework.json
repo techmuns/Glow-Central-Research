@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T12:57:16.041Z",
+  "generatedAt": "2026-12-03T04:44:10.373Z",
   "source": "scripts/fixtures/framework.xlsx",
   "note": "Rubric and company list only; scores are typed on the dashboard. Nothing here is scored or invented.",
   "criteria": [
@@ -35,7 +35,7 @@
     },
     {
       "key": "catalyst-infelction",
-      "label": "Catalyst / inflection",
+      "label": "Catalyst/infelction",
       "levels": [
         "0 - no identifiable trigger",
         "1 - possible but unproven trigger",
@@ -62,8 +62,8 @@
   "maxScore": 10,
   "counts": {
     "companies": 338,
-    "resolved": 243,
-    "unresolved": 95
+    "resolved": 338,
+    "unresolved": 0
   },
   "companies": [
     {
@@ -88,10 +88,10 @@
       "reason": null
     },
     {
-      "key": "WEWORKIND",
+      "key": "WEWORK",
       "name": "Wework India",
-      "ticker": "WEWORKIND",
-      "resolvedBy": "checked by hand",
+      "ticker": "WEWORK",
+      "resolvedBy": "funnel-universe",
       "reason": null
     },
     {
@@ -102,25 +102,25 @@
       "reason": null
     },
     {
-      "key": "name:sunshine-picture",
+      "key": "SUNSHINE",
       "name": "Sunshine Picture",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "SUNSHINE",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:shilchar-tech",
+      "key": "SHILCTECH",
       "name": "Shilchar Tech.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "SHILCTECH",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:augmont-enterpri",
+      "key": "AUGMONT",
       "name": "Augmont Enterpri",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "AUGMONT",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "CRIZAC",
@@ -137,11 +137,11 @@
       "reason": null
     },
     {
-      "key": "name:millworks-technologies",
+      "key": "544826",
       "name": "Millworks Technologies",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "544826",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "GKENERGY",
@@ -172,25 +172,25 @@
       "reason": null
     },
     {
-      "key": "name:timex-group",
+      "key": "TIMEX",
       "name": "Timex Group",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "TIMEX",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:indian-energy-ex",
+      "key": "IEX",
       "name": "Indian Energy Ex",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "IEX",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:vivid-electromech",
+      "key": "VIVIDEL",
       "name": "Vivid Electromech",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "VIVIDEL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "CAMS",
@@ -221,25 +221,25 @@
       "reason": null
     },
     {
-      "key": "name:zelio-e-mobility",
+      "key": "544563",
       "name": "Zelio E-Mobility",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "544563",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:danish-power",
+      "key": "DANISH",
       "name": "Danish Power",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "DANISH",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:hawkins-cookers",
+      "key": "HAWKINCOOK",
       "name": "Hawkins Cookers",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "HAWKINCOOK",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "HBLENGINE",
@@ -256,11 +256,11 @@
       "reason": null
     },
     {
-      "key": "name:oriana-power-ltd",
+      "key": "ORIANA",
       "name": "Oriana Power Ltd",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "ORIANA",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "RAMBHAJO",
@@ -291,11 +291,11 @@
       "reason": null
     },
     {
-      "key": "name:concord-control",
+      "key": "543619",
       "name": "Concord Control",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "543619",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "MPSLTD",
@@ -368,25 +368,25 @@
       "reason": null
     },
     {
-      "key": "name:glass-wall-syst",
+      "key": "GLASSWALL",
       "name": "Glass Wall Syst.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "GLASSWALL",
+      "resolvedBy": "moneycontrol",
+      "reason": null
     },
     {
-      "key": "name:kanohar-elect",
+      "key": "KANOHAR",
       "name": "Kanohar Elect.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "KANOHAR",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:unimech-aero",
+      "key": "UNIMECH",
       "name": "Unimech Aero.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "UNIMECH",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "WEBELSOLAR",
@@ -417,18 +417,18 @@
       "reason": null
     },
     {
-      "key": "name:poojaa-precision-engg",
+      "key": "544844",
       "name": "Poojaa Precision Engg.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "544844",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:kesar-india",
+      "key": "543542",
       "name": "Kesar India",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "543542",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "TRANSRAILL",
@@ -438,18 +438,18 @@
       "reason": null
     },
     {
-      "key": "name:seshaasai-tech",
+      "key": "STYL",
       "name": "Seshaasai Tech.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "STYL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:yash-highvoltage",
+      "key": "544310",
       "name": "Yash Highvoltage",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "544310",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "DPABHUSHAN",
@@ -480,18 +480,18 @@
       "reason": null
     },
     {
-      "key": "name:v-marc-india",
+      "key": "VMARCIND",
       "name": "V-Marc India",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "VMARCIND",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:kp-green-engg",
+      "key": "544150",
       "name": "KP Green Engg.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "544150",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "UTLSOLAR",
@@ -501,11 +501,11 @@
       "reason": null
     },
     {
-      "key": "name:arkade",
+      "key": "ARKADE",
       "name": "Arkade",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "ARKADE",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "AJAXENGG",
@@ -522,11 +522,11 @@
       "reason": null
     },
     {
-      "key": "name:bls-internat",
+      "key": "BLS",
       "name": "BLS Internat.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "BLS",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "KFINTECH",
@@ -536,11 +536,11 @@
       "reason": null
     },
     {
-      "key": "name:sri-lotus",
+      "key": "LOTUSDEV",
       "name": "Sri Lotus",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "LOTUSDEV",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "TAALTECH",
@@ -599,11 +599,11 @@
       "reason": null
     },
     {
-      "key": "name:bonfiglioli-tran",
+      "key": "BONFIG",
       "name": "Bonfiglioli Tran",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "BONFIG",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "IIFLCAPS",
@@ -613,11 +613,11 @@
       "reason": null
     },
     {
-      "key": "name:tonbo-imaging",
+      "key": "TONBO",
       "name": "Tonbo Imaging",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "TONBO",
+      "resolvedBy": "moneycontrol",
+      "reason": null
     },
     {
       "key": "TBOTEK",
@@ -641,18 +641,18 @@
       "reason": null
     },
     {
-      "key": "name:lalithaa-jewel",
+      "key": "LALITHAA",
       "name": "Lalithaa Jewel",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "LALITHAA",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:airfloa-rail",
+      "key": "544516",
       "name": "Airfloa Rail",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "544516",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "INDIAMART",
@@ -662,39 +662,39 @@
       "reason": null
     },
     {
-      "key": "name:macpower-cnc",
+      "key": "MACPOWER",
       "name": "Macpower CNC",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "MACPOWER",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:afcom-holdings",
+      "key": "544224",
       "name": "Afcom Holdings",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "544224",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:prec-wires-i",
+      "key": "PRECWIRE",
       "name": "Prec. Wires (I)",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "PRECWIRE",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:volt-transform",
+      "key": "VOLTAMP",
       "name": "Volt.Transform.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "VOLTAMP",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:balu-forge",
+      "key": "BALUFORGE",
       "name": "Balu Forge",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "BALUFORGE",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "KINGFA",
@@ -732,11 +732,11 @@
       "reason": null
     },
     {
-      "key": "name:disa-india",
+      "key": "DISAQ",
       "name": "Disa India",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "DISAQ",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "ELECON",
@@ -746,11 +746,11 @@
       "reason": null
     },
     {
-      "key": "name:kirl-pneumatic",
+      "key": "KIRLPNU",
       "name": "Kirl.Pneumatic",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "KIRLPNU",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "SHRINGARMS",
@@ -781,11 +781,11 @@
       "reason": null
     },
     {
-      "key": "name:valiant-commun",
+      "key": "526775",
       "name": "Valiant Commun.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "526775",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "SHANTIGOLD",
@@ -795,11 +795,11 @@
       "reason": null
     },
     {
-      "key": "name:jnk",
+      "key": "JNKINDIA",
       "name": "JNK",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "JNKINDIA",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "ASKAUTOLTD",
@@ -816,11 +816,11 @@
       "reason": null
     },
     {
-      "key": "name:sedemac-mechatro",
+      "key": "SEDEMAC",
       "name": "Sedemac Mechatro",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "SEDEMAC",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "BUILDPRO",
@@ -858,11 +858,11 @@
       "reason": null
     },
     {
-      "key": "name:utssav-cz-gold",
+      "key": "UTSSAV",
       "name": "Utssav CZ Gold",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "UTSSAV",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "VADILALIND",
@@ -879,11 +879,11 @@
       "reason": null
     },
     {
-      "key": "name:guj-pipavav-port",
+      "key": "GPPL",
       "name": "Guj Pipavav Port",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "GPPL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "OBSCP",
@@ -900,11 +900,11 @@
       "reason": null
     },
     {
-      "key": "name:vesuvius-india",
+      "key": "VESUVIUS",
       "name": "Vesuvius India",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "VESUVIUS",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "EPACKPEB",
@@ -921,11 +921,11 @@
       "reason": null
     },
     {
-      "key": "name:karamtara-engg",
+      "key": "KARAMTARA",
       "name": "Karamtara Engg.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "KARAMTARA",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "KSB",
@@ -977,18 +977,18 @@
       "reason": null
     },
     {
-      "key": "name:p-n-gadgil-jewe",
+      "key": "PNGJL",
       "name": "P N Gadgil Jewe.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "PNGJL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:anawil-wire",
+      "key": "ANAWIL",
       "name": "Anawil Wire",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "ANAWIL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "PRICOLLTD",
@@ -998,11 +998,11 @@
       "reason": null
     },
     {
-      "key": "name:goldiam-intl",
+      "key": "GOLDIAM",
       "name": "Goldiam Intl.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "GOLDIAM",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "SSRETAIL",
@@ -1019,11 +1019,11 @@
       "reason": null
     },
     {
-      "key": "name:cff-fluid",
+      "key": "543920",
       "name": "CFF Fluid",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "543920",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "RRKABEL",
@@ -1033,18 +1033,18 @@
       "reason": null
     },
     {
-      "key": "name:kennametal-india",
+      "key": "KENNAMET",
       "name": "Kennametal India",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "KENNAMET",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:auto-corp-of-goa",
+      "key": "ACGL",
       "name": "Auto.Corp.of Goa",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "ACGL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "CARRARO",
@@ -1061,11 +1061,11 @@
       "reason": null
     },
     {
-      "key": "name:aeroflex",
+      "key": "AEROFLEX",
       "name": "Aeroflex",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "AEROFLEX",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "JASH",
@@ -1131,18 +1131,18 @@
       "reason": null
     },
     {
-      "key": "name:sky-gold-diam",
+      "key": "SKYGOLD",
       "name": "Sky Gold & Diam.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "SKYGOLD",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:t-r-i-l",
+      "key": "TARIL",
       "name": "T R I L",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "TARIL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "STUDDS",
@@ -1173,11 +1173,11 @@
       "reason": null
     },
     {
-      "key": "name:railtel-corpn",
+      "key": "RAILTEL",
       "name": "Railtel Corpn.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "RAILTEL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "POWERICA",
@@ -1194,11 +1194,11 @@
       "reason": null
     },
     {
-      "key": "name:knowledge-marine",
+      "key": "KMEW",
       "name": "Knowledge Marine",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "KMEW",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "RENTOMOJO",
@@ -1222,11 +1222,11 @@
       "reason": null
     },
     {
-      "key": "name:ahluwalia-contr",
+      "key": "AHLUCONT",
       "name": "Ahluwalia Contr.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "AHLUCONT",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "DATAPATTNS",
@@ -1236,11 +1236,11 @@
       "reason": null
     },
     {
-      "key": "name:l-g-balakrishnan",
+      "key": "LGBBROSLTD",
       "name": "L G Balakrishnan",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "LGBBROSLTD",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "MIDWESTLTD",
@@ -1285,18 +1285,18 @@
       "reason": null
     },
     {
-      "key": "name:ksh-internationa",
+      "key": "KSHINTL",
       "name": "KSH Internationa",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "KSHINTL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:efc-i",
+      "key": "EFCIL",
       "name": "EFC (I)",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "EFCIL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "SANDUMA",
@@ -1404,11 +1404,11 @@
       "reason": null
     },
     {
-      "key": "name:shree-refrigerat",
+      "key": "544458",
       "name": "Shree Refrigerat",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "544458",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "ASHAPURMIN",
@@ -1446,11 +1446,11 @@
       "reason": null
     },
     {
-      "key": "name:gala-precis-eng",
+      "key": "GALAPREC",
       "name": "Gala Precis. Eng",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "GALAPREC",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "SAMBHV",
@@ -1474,18 +1474,18 @@
       "reason": null
     },
     {
-      "key": "name:omnitech-engg",
+      "key": "OMNI",
       "name": "Omnitech Engg.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "OMNI",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:vinyas-innovativ",
+      "key": "VINYAS",
       "name": "Vinyas Innovativ",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "VINYAS",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "IRISDOREME",
@@ -1509,25 +1509,25 @@
       "reason": null
     },
     {
-      "key": "name:mrs-bectors",
+      "key": "BECTORFOOD",
       "name": "Mrs Bectors",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "BECTORFOOD",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:kpi-green-energy",
+      "key": "KPIGREEN",
       "name": "KPI Green Energy",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "KPIGREEN",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:thomas-cook-i",
+      "key": "THOMASCOOK",
       "name": "Thomas Cook (I)",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "THOMASCOOK",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "GRWRHITECH",
@@ -1537,11 +1537,11 @@
       "reason": null
     },
     {
-      "key": "name:antelopus-selan",
+      "key": "ANTELOPUS",
       "name": "Antelopus Selan",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "ANTELOPUS",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "ORIENTELEC",
@@ -1635,11 +1635,11 @@
       "reason": null
     },
     {
-      "key": "name:capacit-e-infra",
+      "key": "CAPACITE",
       "name": "Capacit'e Infra.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "CAPACITE",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "TIMETECHNO",
@@ -1656,11 +1656,11 @@
       "reason": null
     },
     {
-      "key": "name:motisons-jewel",
+      "key": "MOTISONS",
       "name": "Motisons Jewel",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "MOTISONS",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "IFBIND",
@@ -1684,11 +1684,11 @@
       "reason": null
     },
     {
-      "key": "name:pitti-engg",
+      "key": "PITTIENG",
       "name": "Pitti Engg.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "PITTIENG",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "MANAKCOAT",
@@ -1698,11 +1698,11 @@
       "reason": null
     },
     {
-      "key": "name:jojo",
+      "key": "531910",
       "name": "JOJO",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "531910",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "SARDAEN",
@@ -1719,11 +1719,11 @@
       "reason": null
     },
     {
-      "key": "name:moneyview",
+      "key": "MONEYVIEW",
       "name": "Moneyview",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "MONEYVIEW",
+      "resolvedBy": "moneycontrol",
+      "reason": null
     },
     {
       "key": "V2RETAIL",
@@ -1733,11 +1733,11 @@
       "reason": null
     },
     {
-      "key": "name:goodluck-india",
+      "key": "GOODLUCK",
       "name": "Goodluck India",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "GOODLUCK",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "PENIND",
@@ -1754,11 +1754,11 @@
       "reason": null
     },
     {
-      "key": "name:techno-elec-engg",
+      "key": "TECHNOE",
       "name": "Techno Elec.Engg",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "TECHNOE",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "RPTECH",
@@ -1768,11 +1768,11 @@
       "reason": null
     },
     {
-      "key": "name:ellen-indl-gas",
+      "key": "ELLEN",
       "name": "Ellen.Indl.Gas",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "ELLEN",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "MWL",
@@ -1782,11 +1782,11 @@
       "reason": null
     },
     {
-      "key": "name:india-nipp-elec",
+      "key": "INDNIPPON",
       "name": "India Nipp.Elec.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "INDNIPPON",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "ASIANENE",
@@ -1817,11 +1817,11 @@
       "reason": null
     },
     {
-      "key": "name:t-b-z",
+      "key": "TBZ",
       "name": "T B Z",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "TBZ",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "VAIBHAVGBL",
@@ -1908,11 +1908,11 @@
       "reason": null
     },
     {
-      "key": "name:aeroflex-enter",
+      "key": "AEROENTER",
       "name": "Aeroflex Enter.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "AEROENTER",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "SEAMECLTD",
@@ -1971,32 +1971,32 @@
       "reason": null
     },
     {
-      "key": "name:a-c-j-k-exports",
+      "key": "AEROPLANE",
       "name": "A C J K Exports",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "AEROPLANE",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:eimco-elecon-i",
+      "key": "EIMCOELECO",
       "name": "Eimco Elecon(I)",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "EIMCOELECO",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:welspun-special",
+      "key": "WELSPLSOL",
       "name": "Welspun Special.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "WELSPLSOL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:ratnaveer-precis",
+      "key": "RATNAVEER",
       "name": "Ratnaveer Precis",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "RATNAVEER",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "HPL",
@@ -2041,11 +2041,11 @@
       "reason": null
     },
     {
-      "key": "name:lemon-tree-hotel",
+      "key": "LEMONTREE",
       "name": "Lemon Tree Hotel",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "LEMONTREE",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "CHALET",
@@ -2069,11 +2069,11 @@
       "reason": null
     },
     {
-      "key": "name:modern-insulator",
+      "key": "515008",
       "name": "Modern Insulator",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "515008",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "BOROLTD",
@@ -2083,11 +2083,11 @@
       "reason": null
     },
     {
-      "key": "name:sandhar-tech",
+      "key": "SANDHAR",
       "name": "Sandhar Tech",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "SANDHAR",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "NIBE",
@@ -2118,11 +2118,11 @@
       "reason": null
     },
     {
-      "key": "name:awfis-space",
+      "key": "AWFIS",
       "name": "AWFIS Space",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "AWFIS",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "TEXRAIL",
@@ -2167,18 +2167,18 @@
       "reason": null
     },
     {
-      "key": "name:milky-mist-dairy",
+      "key": "MILKYMIST",
       "name": "Milky Mist Dairy",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "MILKYMIST",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:apeejay-surrend",
+      "key": "PARKHOTELS",
       "name": "Apeejay Surrend.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "PARKHOTELS",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "HITECH",
@@ -2202,11 +2202,11 @@
       "reason": null
     },
     {
-      "key": "name:arisinfra-solu",
+      "key": "ARIS",
       "name": "Arisinfra Solu.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "ARIS",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "ANANTRAJ",
@@ -2251,11 +2251,11 @@
       "reason": null
     },
     {
-      "key": "name:yuken-india",
+      "key": "YUKEN",
       "name": "Yuken India",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "YUKEN",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "ASHIANA",
@@ -2272,11 +2272,11 @@
       "reason": null
     },
     {
-      "key": "name:dec-gold-mines",
+      "key": "DECNGOLD",
       "name": "Dec.Gold Mines",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "DECNGOLD",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "NELCO",
@@ -2293,11 +2293,11 @@
       "reason": null
     },
     {
-      "key": "name:jindal-poly-film",
+      "key": "JINDALPOLY",
       "name": "Jindal Poly Film",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "JINDALPOLY",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "GRAPHITE",
@@ -2328,11 +2328,11 @@
       "reason": null
     },
     {
-      "key": "name:electrost-cast",
+      "key": "ELECTCAST",
       "name": "Electrost.Cast.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "ELECTCAST",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "SYMPHONY",
@@ -2363,11 +2363,11 @@
       "reason": null
     },
     {
-      "key": "name:bombay-dyeing",
+      "key": "BOMDYEING",
       "name": "Bombay Dyeing",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "BOMDYEING",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "ABREL",
@@ -2405,25 +2405,25 @@
       "reason": null
     },
     {
-      "key": "name:s-a-l-steel",
+      "key": "SALSTEEL",
       "name": "S.A.L Steel",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "SALSTEEL",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:pervasive-comm",
+      "key": "517172",
       "name": "Pervasive Comm.",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "517172",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
-      "key": "name:keto-motors",
+      "key": "537392",
       "name": "Keto Motors",
-      "ticker": null,
-      "resolvedBy": null,
-      "reason": "no NSE symbol for this name in the feeds this dashboard carries"
+      "ticker": "537392",
+      "resolvedBy": "funnel-universe",
+      "reason": null
     },
     {
       "key": "GIPCL",

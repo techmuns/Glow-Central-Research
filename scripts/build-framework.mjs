@@ -50,17 +50,44 @@ const gate = { key: 'governance', label: cell(rows[6], 0) || 'Governance', type:
 
 const index = buildIndex({ mc: read('mc-ticker-map.json'), tech: read('technicals.json'), book: read('portfolio-companies.json') });
 
+// THE FUNNEL UNIVERSE is this tab's own data source: the Framework table's financial columns (ROCE,
+// ROE, market cap, P/E, …) are joined from public/data/funnel-fundamentals.json by ticker. So a
+// company resolves for THIS tab only if its ticker is one the universe actually carries — a symbol the
+// mc/technicals index knows but the universe files differently (WEWORKIND where the universe has
+// WEWORK) still shows a line of dashes. The universe is captured from Screener, exactly like the
+// desk's workbook, so BOTH carry Screener's SAME (truncated) company names — which is what makes an
+// exact-name equality both reliable and the thing that guarantees the data joins. So the resolution
+// is: keep a resolved ticker the universe carries; otherwise take the universe's own row for this
+// exact name. Reviewed as a class, not guessed per company — every match is a unique, exact
+// normalised-name equality against the committed universe, and an ambiguous name matches nothing.
+const universe = read('funnel-fundamentals.json').companies || [];
+const uniTicker = new Set(universe.map((r) => String(r.ticker || '').toUpperCase()));
+const normName = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+const uniByName = new Map();
+for (const r of universe) {
+  const k = normName(r.name);
+  if (!k) continue;
+  uniByName.set(k, uniByName.has(k) ? null : r); // a repeated name is ambiguous: never match it
+}
+
 const seenKey = new Set();
 const companies = [];
+let viaUniverse = 0;
 for (let r = 7; r < rows.length; r++) {
   const name = cell(rows[r], 0);
   if (!name) continue;
-  const res = resolveTicker(index, name, { confirmed: CONFIRMED });
+  let { ticker, resolvedBy, reason } = resolveTicker(index, name, { confirmed: CONFIRMED });
+  // A ticker the universe does not carry shows no data here, so fall back to the universe's own row
+  // for this exact name (unique match only) — that symbol is the one the data is filed under.
+  if (!ticker || !uniTicker.has(String(ticker).toUpperCase())) {
+    const hit = uniByName.get(normName(name));
+    if (hit) { ticker = hit.ticker; resolvedBy = 'funnel-universe'; reason = null; viaUniverse++; }
+  }
   // Stable key: the resolved ticker, else a slug of the name (never a position), de-duplicated.
-  let key = res.ticker || `name:${slug(name)}`;
+  let key = ticker || `name:${slug(name)}`;
   while (seenKey.has(key)) key += '-x';
   seenKey.add(key);
-  companies.push({ key, name, ticker: res.ticker, resolvedBy: res.resolvedBy, reason: res.reason });
+  companies.push({ key, name, ticker: ticker || null, resolvedBy, reason: ticker ? null : reason });
 }
 
 const resolved = companies.filter((c) => c.ticker).length;
@@ -75,6 +102,6 @@ const out = {
   companies,
 };
 writeFileSync(resolve(dataDir, 'framework.json'), JSON.stringify(out, null, 2) + '\n');
-console.log(`framework.json: ${companies.length} companies, ${resolved} resolved to a ticker, ${companies.length - resolved} name-only.`);
+console.log(`framework.json: ${companies.length} companies, ${resolved} resolved to a ticker (${viaUniverse} via the funnel universe), ${companies.length - resolved} name-only.`);
 console.log(`criteria: ${criteria.map((c) => c.label).join(' | ')} | gate: ${gate.label} (${gate.type}) | maxScore ${out.maxScore}`);
 console.log('sample unresolved:', companies.filter((c) => !c.ticker).slice(0, 8).map((c) => c.name).join(', ') || 'none');

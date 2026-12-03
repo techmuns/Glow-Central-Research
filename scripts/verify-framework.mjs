@@ -111,6 +111,7 @@ eq(data.maxScore, 10, 'its max score is 10');
 ok(data.companies.length > 300, `it carries the company list (${data.companies.length})`);
 ok(data.companies.every((c) => c.key && c.name), 'every company has a stable key and a name');
 ok(new Set(data.companies.map((c) => c.key)).size === data.companies.length, 'every company key is unique');
-ok(data.companies.some((c) => c.ticker) && data.companies.some((c) => !c.ticker && c.reason), 'some resolve to a ticker; the rest state why not');
+ok(data.companies.some((c) => c.ticker), 'companies resolve to a ticker');
+ok(data.companies.every((c) => c.ticker || c.reason), 'every unresolved company states why not');
 
 console.log(`\n${pass} checks passed`);

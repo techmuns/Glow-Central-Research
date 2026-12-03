@@ -174,7 +174,7 @@ function paint() {
 
   ctx.root.innerHTML = `
     ${sectionHead({ title: meta.title })}
-    <div class="fnl-grid${clientMode ? ' fnl-grid-noleft' : ''}${collapsed ? ' fnl-collapsed' : ''}">
+    <div class="fnl-grid${clientMode ? ' fnl-grid-noleft' : (collapsed ? ' fnl-collapsed' : '')}">
       ${asideHtml()}
       <section class="fnl-right" style="${stageStyle()}">
         ${rightHead(rows.length)}
@@ -229,12 +229,16 @@ function rightHead(count) {
 // marked — so folding the panel away to read the table never hides which list is on screen, and a
 // pip still switches the stage without opening the panel back up.
 function asideHtml() {
-  const clientMode = listMode === 'client';
-  if (collapsed) return `<aside class="fnl-left fnl-left-rail" id="fnl-left">${railHtml(clientMode)}</aside>`;
+  // Client-list mode is a hand-given set, not a funnel to tune, so it shows NO left panel at all —
+  // the table takes the full width. The "Client list · N companies" identity is in the section head
+  // directly above the table (rightHead), so nothing is lost. The funnel's stages/editor and its
+  // folded rail are screened-mode only.
+  if (listMode === 'client') return '';
+  if (collapsed) return `<aside class="fnl-left fnl-left-rail" id="fnl-left">${railHtml(false)}</aside>`;
   return `<aside class="fnl-left" id="fnl-left">
-    ${clientMode ? clientAside() : `${leftHead()}
+    ${leftHead()}
     <div class="fnl-stages">${lastRes.steps.map((s, i) => stageBar(s, lastRes, i, lastRes.steps.length)).join('')}</div>
-    <div class="fnl-editor">${stageEditor(selectedStage, lastRes.byStage[selectedStage] || lastRes.survivors)}</div>`}
+    <div class="fnl-editor">${stageEditor(selectedStage, lastRes.byStage[selectedStage] || lastRes.survivors)}</div>
   </aside>`;
 }
 
@@ -329,15 +333,6 @@ function fwScreenMap() {
 }
 function frameworkListCompaniesScreened() {
   return companies.map((c) => ({ key: String(c.ticker).toUpperCase(), name: c.name || c.ticker, ticker: String(c.ticker).toUpperCase(), sector: c.sector || c.broadSector || null }));
-}
-
-function clientAside() {
-  const n = (fwData?.companies || []).length;
-  const withTicker = (fwData?.companies || []).filter((c) => c.ticker).length;
-  return `<div class="fnl-ed">
-    <div class="fnl-ed-head"><h4>Client list</h4><span class="fnl-ed-head-end"><span class="fnl-ed-note">${n} companies</span>${collapseButton()}</span></div>
-    <p class="fnl-help">The desk's own uploaded list, kept aside from the screen and scored on the same Framework. ${withTicker} carry an NSE symbol; the rest have no feed here yet. Switch back to <strong>Screened</strong> to tune the funnel.</p>
-  </div>`;
 }
 
 // ---- the two toggles ----------------------------------------------------------
