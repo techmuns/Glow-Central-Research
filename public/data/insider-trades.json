@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-03T04:05:59.484Z",
-  "oldestDataAt": "2026-12-03T04:05:59.484Z",
+  "capturedAt": "2026-12-03T05:25:41.157Z",
+  "oldestDataAt": "2026-12-03T05:25:41.157Z",
   "from": "2025-12-03",
   "to": "2026-12-03",
   "windowDays": 365,
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-03T04:05:59.484Z",
+      "capturedAt": "2026-12-03T05:25:41.157Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-03T04:05:59.484Z",
+      "capturedAt": "2026-12-03T05:25:41.157Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -49,12 +49,12 @@
       "label": "SAST",
       "url": "https://www.screener.in/trades/sast/?o=-2",
       "pagesRead": 2,
-      "latestDate": "2026-11-29",
+      "latestDate": "2026-12-02",
       "oldestDate": "2026-11-23",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-03T04:05:59.484Z",
+      "capturedAt": "2026-12-03T05:25:41.157Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,7 +67,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-03T04:05:59.484Z",
+      "capturedAt": "2026-12-03T05:25:41.157Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2409,
   "emptyCount": 0,
-  "rowCount": 28551,
+  "rowCount": 28555,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -295674,6 +295674,21 @@
     "PARIN": [
       {
         "ticker": "PARIN",
+        "date": "2026-12-02",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Parin Enterpris.",
+          "Insider": "P.P. Furniture Private Limted",
+          "Transaction": "Sell",
+          "Trade Shares": "7511",
+          "Broadcast Date": "2026-12-02",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "PARIN",
         "date": "2026-11-19",
         "url": "https://www.screener.in/trades/sast/?o=-2",
         "sourceId": "sast",
@@ -297047,6 +297062,21 @@
       }
     ],
     "VIVIANA": [
+      {
+        "ticker": "VIVIANA",
+        "date": "2026-12-02",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Viviana Power",
+          "Insider": "Priyanka Richi Choksi",
+          "Transaction": "Acquisition",
+          "Trade Shares": "14498",
+          "Broadcast Date": "2026-12-02",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "VIVIANA",
         "date": "2026-09-28",
@@ -459487,6 +459517,21 @@
     "ARVINDPORT": [
       {
         "ticker": "ARVINDPORT",
+        "date": "2026-12-02",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Arvind Port &",
+          "Insider": "Vinit Arvind Shah",
+          "Transaction": "Acquisition",
+          "Trade Shares": "1500",
+          "Broadcast Date": "2026-12-02",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ARVINDPORT",
         "date": "2026-11-27",
         "url": "https://www.screener.in/trades/sast/?o=-2&p=2",
         "sourceId": "sast",
@@ -540630,6 +540675,21 @@
       }
     ],
     "RILINFRA": [
+      {
+        "ticker": "RILINFRA",
+        "date": "2026-12-02",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Rachana Infra.",
+          "Insider": "Girishkumar Ochchhavlal Raval",
+          "Transaction": "Acquisition",
+          "Trade Shares": "2300",
+          "Broadcast Date": "2026-12-02",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "RILINFRA",
         "date": "2026-11-27",
