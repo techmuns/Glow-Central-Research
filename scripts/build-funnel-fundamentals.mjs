@@ -24,6 +24,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 // Use the RFC-4180 parser, NOT a naive split(','): the live universe export contains company names
 // with commas (e.g. "Xyz Industries, Ltd"), which mergeUniverse correctly double-quotes. A plain
 // split then mis-counts those rows and they were dropped — 177 companies, ~115 of them in the
@@ -164,7 +165,15 @@ function richFromWalk() {
   return out;
 }
 
-const RICH_FIELDS = ['salesGrowth3y', 'profitVar3y', 'epsGrowth3y', 'epsGrowth5y', 'opmPct', 'debtToEquity',
+// roce / roe / pe are in this list too, but note what `overlay()` below does with them: it fills a
+// field from the rich walk ONLY where the base (the CSV) left it null. The CSV carries clean roce / roe /
+// pe for the top ~2,000 by market cap and NOTHING for the ~3,600 below it — so without these three here,
+// every smaller company the authenticated walk has already read for roce / roe (2,061 of them, measured)
+// shows a dash on the tab while its figure sits unused in funnel-universe-rich.json. Adding them here
+// NEVER overrides the CSV's own clean value (the `!baseHas` guard keeps the CSV authoritative where it
+// has one); it only lets the walk fill the gap the CSV leaves. The other columns (3-year growth, D/E,
+// cash conversion, series) were already overlaid this way — roce / roe / pe were the omission.
+const RICH_FIELDS = ['roce', 'roe', 'pe', 'salesGrowth3y', 'profitVar3y', 'epsGrowth3y', 'epsGrowth5y', 'opmPct', 'debtToEquity',
   'intCoverage', 'currentRatio', 'cashConversionPct', 'divYieldPct', 'patSeries', 'revenueSeries',
   'patLy', 'revenueLy', 'cfOperationsLy', 'cfOperationsPy', 'chgFiiHold', 'chgDiiHold', 'chgPromHold', 'bookValue'];
 
@@ -222,4 +231,7 @@ function main() {
   console.log(`[funnel-universe] wrote ${OUT}: ${companies.length} companies, ${inBand} in ₹1,000–25,000 Cr band, ${withRich} with 3-year growth.`);
 }
 
-main();
+export { overlay, RICH_FIELDS };
+
+// Run only when invoked directly; importing (e.g. verify-funnel testing overlay()) must not rebuild.
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) main();
