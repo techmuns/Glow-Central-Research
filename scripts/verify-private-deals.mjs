@@ -176,4 +176,21 @@ try {
   writeFileSync(join(root, 'news.json'), '{');
   assert.equal(savedNews(root)[1].error, 'Saved news unavailable');
 } finally { rmSync(root, { recursive: true, force: true }); }
+for (const label of ['infrastructure', 'plant-based', 'factory-automation']) {
+  assert.equal(read('North Capital invests $10 million in ' + label + ' startup BuildCo').company, 'BuildCo');
+}
+assert.equal(read('North Capital to invest ₹500 crore in a plant in Delhi'), undefined);
+assert.equal(read('Clover raises $5 million to invest in product development').status, 'announced');
+assert.equal(read('Clover raises $5 million to buy equipment').status, 'announced');
+assert.equal(read('North Capital to invest $10 million in startup BuildCo').status, 'talks');
+const lower = read('Clover raised over $5 million in venture debt');
+assert.equal(lower.amount, 'Over $5 Mn');
+assert.equal(lower.amountValue, null);
+const undated = await collect(emptyCapture(), { ...options, feeds: [source],
+  fetcher: async () => ({ status: 200, body: xml.replace(/<pubDate>.*?<\/pubDate>/, '') }) });
+assert.equal(undated.ok, 1);
+assert.equal(undated.state.feeds[0].undated, 1);
+assert.equal(undated.state.observations[0].date, null);
+const redated = await collect(undated.state, options);
+assert.equal(redated.state.observations[0].date, '2026-11-12');
 console.log('PASS private deals: headline reading, India and listed filters, folding across sources, credibility-led fields, shown disagreements, merge-never-delete capture.');
