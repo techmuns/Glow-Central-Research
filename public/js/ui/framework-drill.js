@@ -301,7 +301,6 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
     ${streetView(company.ticker)}
     ${financialsStrip(fund)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
-    <p class="fwd-foot">The quick read is assembled instantly from the desk's framework answers, the company's fundamentals and recent broker calls — nothing invented. The full report is written on demand by the AI from the same sources plus the company's con-calls, filings and news; it does not browse the live web, and it reads each broker report's call and headline, not the full PDF body.</p>
   </div>`;
 }
 
@@ -344,9 +343,9 @@ function wireRegenerateAnswers(root, { company, hasAi }, applyAnswer) {
   const ticker = normTicker(company?.ticker || '');
   if (!ticker || !fwShareable(ticker)) { control.remove(); return; }
   const alive = () => control.isConnected;
-  let unsubscribe = null, pollTimer = null, armed = null, hadAnswer = !!hasAi;
+  let unsubscribe = null, pollTimer = null, hadAnswer = !!hasAi;
   const stopPoll = () => { if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; } };
-  const idleLabel = () => (hadAnswer ? 'Regenerate with AI' : 'Generate detailed AI answers');
+  const idleLabel = () => (hadAnswer ? 'Regenerate with AI' : 'Generate with AI');
 
   const paint = (label, { busy = false, two = false, status = '', tone = '' } = {}) => {
     control.innerHTML = `<div class="fwd-regen-row">
@@ -356,27 +355,20 @@ function wireRegenerateAnswers(root, { company, hasAi }, applyAnswer) {
     const btn = control.querySelector('[data-fwd-regen-btn]');
     if (btn && !busy) btn.addEventListener('click', onClick);
   };
-  const idle = (status = '') => { if (armed) { clearTimeout(armed); armed = null; } paint(idleLabel(), { status, tone: status ? 'info' : '' }); };
+  const idle = (status = '') => { paint(idleLabel(), { status, tone: status ? 'info' : '' }); };
 
-  function onClick() {
-    // A regenerate (an answer already exists) is a two-step confirm so a stray click can't spend a run.
-    if (hadAnswer && !armed) {
-      paint('Replace for everyone?', { two: true, status: 'Runs the AI again and replaces the saved answers for the desk.', tone: 'info' });
-      armed = setTimeout(() => { armed = null; if (alive()) idle(); }, 4000);
-      return;
-    }
-    if (armed) { clearTimeout(armed); armed = null; }
-    start({ force: hadAnswer });
-  }
+  // One click generates (or regenerates) and saves for the whole desk — no second "confirm" step.
+  // A run already in flight for this company is reused, not doubled (generateFwAnswer dedupes on ticker).
+  function onClick() { start({ force: hadAnswer }); }
 
   function attach(job) {
     if (unsubscribe) unsubscribe();
-    paint('Writing the answers…', { busy: true, status: 'Reading the company’s documents…', tone: 'busy' });
+    paint('Generating…', { busy: true, status: 'Reading this company’s con-calls, filings and broker notes…', tone: 'busy' });
     unsubscribe = job.subscribe((j) => {
       if (!alive()) { if (unsubscribe) { unsubscribe(); unsubscribe = null; } return; }
       if (j.status === 'starting' || j.status === 'generating') {
-        paint('Writing the answers…', { busy: true, tone: 'busy',
-          status: j.since ? 'Someone on the desk is generating this now — it will appear when ready.' : 'Reading the con-calls, broker notes and filings, and writing the five answers — about half a minute.' });
+        paint('Generating…', { busy: true, tone: 'busy',
+          status: j.since ? 'Someone on the desk is generating this now — it will appear here when ready.' : 'Writing the five detailed answers — about 30 seconds. They save for the whole desk and appear here when ready; you can close this and come back.' });
         return;
       }
       if (unsubscribe) { unsubscribe(); unsubscribe = null; }

@@ -88,3 +88,12 @@ export const PORTFOLIO_REASONING_CHAR_BUDGET = 30_000;
 export const businessContextShare = evidence => evidence?.businessContext?.kind === 'portfolio-reasoning' ? 0.65 : 0.35;
 // Transport headroom also accepts a bounded explicit client budget.
 export const PORTFOLIO_REASONING_MAX_CHARS = 37_000;
+
+// A single-company DEEP-DIVE report (the 5-Minute Idea's full write) reads that one company's whole
+// recent history across every source — far more than Ask Research's multi-company Q&A budget — so it
+// carries a much larger evidence packet. The report's length is bounded by the model's output, not its
+// input, so a richer input makes a better-GROUNDED report rather than a longer one. The browser fits to
+// DEEP_DIVE_CHAR_BUDGET; the Worker admits up to DEEP_DIVE_MAX_CHARS (slack, same as the 18k/19k pair).
+// Both are well under MAX_BODY_BYTES (180k) and the model's context window.
+export const DEEP_DIVE_CHAR_BUDGET = 90_000;
+export const DEEP_DIVE_MAX_CHARS = 95_000;
