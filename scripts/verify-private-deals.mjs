@@ -3,7 +3,10 @@
 // collector's merge-never-delete capture. No network.
 import assert from 'node:assert/strict';
 import { extractDeal, inIndia, parseAmount, credibilityOf, consolidateDeals, fromInc42Row, sameCompany, companyKey } from '../public/js/data/private-deals-shared.js';
-import { collect, parseItems, observe, emptyCapture } from './collect-private-deals.mjs';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { savedNews, CAPTURE_FEEDS, collect, parseItems, observe, emptyCapture } from './collect-private-deals.mjs';
 
 // --- Reading a headline ---------------------------------------------------------------------------
 const d1 = extractDeal('Specialty chemicals startup altM raises $10.3 Mn led by Rainmatter, Mela Ventures');
@@ -101,4 +104,102 @@ const later = await collect(first.state, { fetcher: async () => ({ status: 0, bo
 assert.equal(later.ok, 0); assert.equal(later.state.observations.length, 2, 'A failed read never deletes a captured report');
 assert.equal(later.state.feeds.find(f => f.id === 'entrackr').lastOkAt, '2026-11-12T10:00:00.000Z', 'A failed feed keeps its last good time');
 assert.equal(consolidateDeals(first.state.observations).length, 1, 'The two reports fold into one deal');
+
+const source = CAPTURE_FEEDS.find(f => f.id === 'indian-startup-news');
+const bs = CAPTURE_FEEDS.find(f => f.id === 'bs-startups');
+assert.equal(new Set(CAPTURE_FEEDS.map(f => f.id)).size, CAPTURE_FEEDS.length);
+assert.equal(source.url, 'https://indianstartupnews.com/rss');
+assert.equal(bs.url, 'https://www.business-standard.com/rss/companies/start-ups-10113.rss');
+const read = (title, feed = source) => observe({ title, publisher: feed.publisher, url: 'https://example.com/report' }, feed, { listed }).observation;
+const short = read('AI startup M has raised $9 million from RTP Global');
+assert.deepEqual([short.company, short.amount, short.investors, short.sector], ['M', '$9 Mn', 'RTP Global', 'AI']);
+assert.equal(read('US-based startup M raises $9 million'), undefined);
+assert.equal(read('B2B fintech startup Clover has secured ₹50 crore in a pre-IPO round').round, 'Pre-IPO');
+assert.equal(read('Clover has raised over $5 million in venture debt').round, 'Debt');
+assert.equal(read('Clover raises funds from North Capital').investors, 'North Capital');
+assert.equal(read('North Capital invests in fintech startup Clover').company, 'Clover');
+assert.equal(read('North Capital infuses ₹50 crore into Clover').amount, '₹50 Cr');
+assert.equal(read('North Capital buys 51% stake in Clover for ₹21 Cr').kind, 'acquisition');
+assert.equal(read('North Capital buys 50% stake in Clover').kind, 'funding');
+assert.equal(read('North Capital to buy 23% of Clover for ₹30 crore').status, 'talks');
+assert.equal(read('North Capital buys 52pc stake in Listed Co'), undefined);
+assert.equal(read('Bay raises $40 million in private credit', CAPTURE_FEEDS.find(f => f.id === 'google-credit')), undefined);
+for (const title of ['Clover raises ₹50 crore in IPO', 'Clover secures two letters of award worth ₹70 crore',
+  'Meet John Doe: Aerospace researcher raises $14 million', 'North buys villa plots for Rs 40 crore',
+  'Clover secures NBFC registration, targets ₹500 crore', 'Clover to invest ₹500 crore in 5 years']) {
+  assert.equal(read(title), undefined, title);
+}
+const headline = 'Indian B2B fintech startup Clover raises ₹50 crore in pre-IPO funding';
+const xml = rss([[headline, 'https://indianstartupnews.com/clover']]);
+const options = { feeds: [source, bs], listed, gapMs: 0, now: () => '2026-11-13T00:00:00Z',
+  fetcher: async url => url === source.url ? { status: 200, body: xml } : { status: 200, body: xml.replace('</rss>', '') } };
+const trial = await collect(emptyCapture(), options);
+assert.equal(trial.ok, 1);
+assert.equal(trial.added, 1);
+assert.equal(trial.state.feeds[1].ok, false);
+const [row] = trial.state.observations;
+assert.deepEqual([row.title, row.company, row.sector, row.businessModel, row.round], [headline, 'Clover', 'Fintech', 'B2B', 'Pre-IPO']);
+delete row.businessModel;
+row.sector = 'Reported sector';
+const repeated = await collect(trial.state, options);
+assert.equal(repeated.added, 0);
+assert.deepEqual(repeated.state.observations, [{ ...row, businessModel: 'B2B' }]);
+
+const stale = await collect(trial.state, { ...options, now: () => '2026-12-03T00:00:00Z' });
+assert.equal(stale.ok, 0);
+assert.equal(stale.state.feeds[0].lastOkAt, trial.state.feeds[0].lastOkAt);
+assert.equal(stale.state.observations.length, 1);
+assert.equal(read("Nikhil Kamath's WTF invests in beauty brand indē wild; says more").company, 'indē wild');
+const root = mkdtempSync(join(tmpdir(), 'deal-news-'));
+try {
+  const capturedAt = options.now();
+  const a = { publisher: 'Business Standard', title: 'Akasa Air secures fresh funding commitments from two global investors',
+    summary: 'The airline has signed agreements with Amansa Capital and MITIMCo, while existing investors returned.',
+    publishedAt: capturedAt, url: 'https://example.com/air' };
+  const b = { source: 'Business Standard', title: 'Physicswallah to buy 30% stake in College Vidya, 51% in TeamLease Edtech',
+    summary: 'Indian education company announces investments.', publishedAt: capturedAt, url: 'https://example.com/pair', ticker: 'PRIVATE-QUERY' };
+  const c = { ...b, title: 'PhysicsWallah to spend Rs 134 crore to acquire stakes in College Vidya and TeamLease EdTech',
+    summary: 'Indian company will buy a 30% stake in online platform College Vidya for Rs 60.01 crore and a 51% stake in TeamLease EdTech for Rs 74.14 crore.',
+    url: 'https://example.com/terms' };
+  writeFileSync(join(root, 'market-news.json'), JSON.stringify({ capturedAt, articles: [a, b] }));
+  writeFileSync(join(root, 'news.json'), JSON.stringify({ capturedAt, byTicker: { ABC: [b, c, { ...a, title: 'Company signs order', url: 'https://example.com/nondeal' }] } }));
+  const offline = { ...options, feeds: [], saved: savedNews(root), fetcher: () => assert.fail('unexpected request') };
+  const result = await collect(emptyCapture(), offline);
+  assert.equal(result.added, 5);
+  assert.ok(!JSON.stringify(result.state).includes('PRIVATE-QUERY'));
+  const folded = consolidateDeals(result.state.observations);
+  assert.equal(folded.length, 3);
+  assert.equal(folded.find(x => x.company === 'Akasa Air').status, 'announced');
+  assert.equal(folded.find(x => x.company === 'Akasa Air').investors, 'Amansa Capital and MITIMCo');
+  assert.equal(folded.find(x => x.kind === 'acquisition').amount, '₹74.14 Cr');
+  assert.equal(folded.find(x => x.company === 'College Vidya').amount, '₹60.01 Cr');
+  assert.equal((await collect(result.state, offline)).added, 0);
+  writeFileSync(join(root, 'news.json'), '{');
+  assert.equal(savedNews(root)[1].error, 'Saved news unavailable');
+} finally { rmSync(root, { recursive: true, force: true }); }
+for (const label of ['infrastructure', 'plant-based', 'factory-automation']) {
+  assert.equal(read('North Capital invests $10 million in ' + label + ' startup BuildCo').company, 'BuildCo');
+}
+assert.equal(read('North Capital to invest ₹500 crore in a plant in Delhi'), undefined);
+assert.equal(read('Clover raises $5 million to invest in product development').status, 'announced');
+assert.equal(read('Clover raises $5 million to buy equipment').status, 'announced');
+assert.equal(read('North Capital to invest $10 million in startup BuildCo').status, 'talks');
+const lower = read('Clover raised over $5 million in venture debt');
+assert.equal(lower.amount, 'Over $5 Mn');
+assert.equal(lower.amountValue, null);
+const undated = await collect(emptyCapture(), { ...options, feeds: [source],
+  fetcher: async () => ({ status: 200, body: xml.replace(/<pubDate>.*?<\/pubDate>/, '') }) });
+assert.equal(undated.ok, 1);
+assert.equal(undated.state.feeds[0].undated, 1);
+assert.equal(undated.state.observations[0].date, null);
+const redated = await collect(undated.state, options);
+assert.equal(redated.state.observations[0].date, '2026-11-12');
+const upper = read('North Capital signs agreement to acquire 51% stake in Clover for an Investment of up to ₹31.12 Crore');
+assert.deepEqual([upper.amount, upper.amountValue, upper.acquirer], ['Up to ₹31.12 Cr', null, 'North Capital']);
+assert.equal(read('North Capital agrees to buy 51% stake in Clover').acquirer, 'North Capital');
+const punctuation = await collect(emptyCapture(), { ...options, feeds: [source], fetcher: async () => ({ status: 200, body: rss([
+  ['North Capital to acquire Clover, a fintech startup for ₹30 crore', 'https://example.com/one'],
+  ['North Capital to acquire Clover, OtherCompany for ₹50 crore', 'https://example.com/both'],
+]) }) });
+assert.deepEqual(punctuation.state.observations.map(o => [o.company, o.amount]), [['Clover', '₹30 Cr']]);
 console.log('PASS private deals: headline reading, India and listed filters, folding across sources, credibility-led fields, shown disagreements, merge-never-delete capture.');
