@@ -39,6 +39,14 @@ export const CAPTURE_FEEDS = [
 // Keep the untouched headline and link in the observation. Adapt only explicit
 // transaction wording, then use the same issuer, currency and round rules.
 function readHeadline(title, summary) {
+  title = title.replace(/\bcloses (?:the |a )?deal to (?:acquire|buy)\b/i, 'acquires');
+  // "Fund leads Issuer’s ₹200 Cr Series B with ₹60 Cr": the amount
+  // before the stage is the round, the latter is the lead's contribution.
+  const led = /^(.+?) leads (.{2,60}?) ((?:INR|Rs\.?|₹|USD|\$)\s*[\d,.]+\s*(?:crores?|cr|mn|m|million|bn|billion)) ((?:pre[- ]?)?series [A-H]\d?|pre[- ]?seed|seed)(?: funding)?(?: round)?(?: with .+)?$/i.exec(title);
+  if (led) {
+    const issuer = led[2].replace(/['’]s$/i, '').replace(/^SatSures$/i, 'SatSure');
+    title = issuer + ' raises ' + led[3] + ' in ' + led[4] + ' round led by ' + led[1];
+  }
   const action = /\b(raises|raised|secures|secured|bags|closes|receives|invests|invested|to invest|to buy|buys|acquires|to acquire)\b/i.exec(title);
   const verb = action?.[1].toLowerCase();
   const investing = ['invests', 'invested', 'to invest'].includes(verb);
@@ -194,8 +202,8 @@ export function savedNews(root = 'public/data') {
       const rows = name === 'market-news' ? data.articles : Object.values(data.byTicker).flat();
       const items = [], seen = new Set();
       for (const row of rows) {
-        if (typeof row?.title !== 'string' || !row.title || !/^https:\/\//i.test(row.url) || !Number.isFinite(Date.parse(row.publishedAt)) || seen.has(row.url)) continue;
-        if (!/\b(?:raises?|raised|secured?|secures|funding|acquires?|acquired|invests?|invested|stakes? in|merges?|venture debt|pre-ipo|seed round|series [a-h])\b/i.test(row.title)) continue;
+        if (typeof row?.title !== 'string' || !row.title || !/^https:\/\//i.test(row.url) || seen.has(row.url)) continue;
+        if (!/\b(?:raises?|raised|secured?|secures|leads|funding|acquires?|acquired|invests?|invested|stakes? in|merges?|venture debt|pre-ipo|seed round|series [a-h])\b/i.test(row.title)) continue;
         // Broad listed-company news contains orders, capex, asset sales and
         // block trades. Only import explicit private-market signals.
         if (!/\b(?:start-?up|unlisted|private(?:ly held| equity| credit| limited)|venture (?:capital|debt)|seed (?:round|funding)|series [a-h]|pre-ipo|angel round|funding round|growth equity|funding commitments)\b/i.test(row.title + ' ' + String(row.summary || '').slice(0, 350))
@@ -203,7 +211,7 @@ export function savedNews(root = 'public/data') {
         const publisher = row.publisher || row.source;
         if (typeof publisher !== 'string' || !publisher) continue;
         seen.add(row.url);
-        items.push({ title: row.title, url: row.url, publishedAt: row.publishedAt, publisher, summary: String(row.summary || '').slice(0, 400) });
+        items.push({ title: row.title, url: row.url, publishedAt: row.publishedAt || null, publisher, summary: String(row.summary || '').slice(0, 400) });
       }
       return { id, publisher: 'Saved ' + name, items, capturedAt: data.capturedAt, scanned: rows.length,
         partial: data.failedCount > 0 || data.sources?.some(s => !s.ok || s.feedsOk < s.feeds) };
@@ -240,6 +248,8 @@ export async function collect(state, { fetcher = curlFetch, now = () => new Date
       entry.ok = !feed.error && age >= -600000 && age <= 4 * 3600000;
       entry.error = feed.error || (entry.ok ? null : 'Saved news stale or undated');
       if (entry.ok && feed.partial) { entry.ok = false; entry.error = 'Upstream news coverage partial'; }
+      entry.undated = items.filter(i => !Number.isFinite(Date.parse(i.publishedAt))).length;
+      if (entry.ok) ok++;
     } else if (res.status >= 200 && res.status < 300 && /<item[\s>]/i.test(res.body)) {
       items = parseItems(res.body, feed);
       entry.items = items.length;

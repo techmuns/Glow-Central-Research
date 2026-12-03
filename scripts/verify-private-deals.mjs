@@ -174,6 +174,15 @@ try {
   assert.equal(folded.find(x => x.kind === 'acquisition').amount, '₹74.14 Cr');
   assert.equal(folded.find(x => x.company === 'College Vidya').amount, '₹60.01 Cr');
   assert.equal((await collect(result.state, offline)).added, 0);
+  const unclocked = { ...a, title: 'Indian startup Aloe raises ₹6 crore in seed round', publishedAt: null, firstSeenAt: capturedAt };
+  writeFileSync(join(root, 'market-news.json'), JSON.stringify({ capturedAt, articles: [unclocked] }));
+  const recovered = await collect(emptyCapture(), { ...offline, saved: savedNews(root).slice(0, 1) });
+  assert.equal(recovered.state.observations[0].date, null);
+  assert.equal(recovered.state.feeds[0].undated, 1);
+  const onlySaved = await collect(recovered.state, { ...offline, saved: savedNews(root).slice(0, 1), feeds: [source], fetcher: async () => ({ status: 429 }) });
+  assert.equal(onlySaved.ok, 1);
+  assert.equal(onlySaved.added, 0);
+  assert.equal(onlySaved.state.feeds[1].lastOkAt, capturedAt);
   writeFileSync(join(root, 'news.json'), '{');
   assert.equal(savedNews(root)[1].error, 'Saved news unavailable');
 } finally { rmSync(root, { recursive: true, force: true }); }
@@ -202,4 +211,9 @@ const punctuation = await collect(emptyCapture(), { ...options, feeds: [source],
   ['North Capital to acquire Clover, OtherCompany for ₹50 crore', 'https://example.com/both'],
 ]) }) });
 assert.deepEqual(punctuation.state.observations.map(o => [o.company, o.amount]), [['Clover', '₹30 Cr']]);
+const led = read('Antariksh Venture Capital Fund Leads SatSures INR 200 Crore Series B with INR 60 Crore');
+assert.deepEqual([led.company, led.amount, led.round, led.leadInvestor], ['SatSure', '₹200 Cr', 'Series B', 'Antariksh Venture Capital Fund']);
+assert.equal(read('North Capital leads Atlas’s $10 million Series A round').company, 'Atlas');
+const closed = read('North Capital closes deal to acquire Clover');
+assert.deepEqual([closed.kind, closed.company, closed.acquirer, closed.status], ['acquisition', 'Clover', 'North Capital', 'announced']);
 console.log('PASS private deals: headline reading, India and listed filters, folding across sources, credibility-led fields, shown disagreements, merge-never-delete capture.');
