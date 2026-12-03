@@ -10,26 +10,20 @@ name: Private deals refresh
 # curl on a normal runner, not a Worker: Mint and Economic Times refuse node's fetch (see worker/rss-news.mjs).
 # Exit 2 = every feed failed: the committed capture is untouched and the run warns rather than fails.
 
-# ALWAYS CURRENT, THREE WAYS. (1) Hourly schedule. (2) GitHub sheds busy schedules, so an open
-# Private Market tab whose capture is over 75 minutes old starts this workflow through the Worker
-# (POST /api/private-deals/refresh, 20-minute edge cooldown, declined while a run is in flight).
-# (3) The tab re-reads the published file every five minutes and the moment a run lands.
+# Hourly by default. If GitHub misses a slot, the existing news recovery controller
+# can request a catch-up after 75 minutes, even with every dashboard closed.
+# An open Private Market tab can also request a catch-up and polls the published file.
 on:
   schedule:
     - cron: "23 * * * *"
-  # An existing public-news check can wake a missed hourly slot while the UI is closed.
-  workflow_run:
-    workflows: ["Market news refresh"]
-    branches: [main]
-    types: [completed]
   workflow_dispatch:
     inputs:
       source:
-        description: "Who asked for this run — cron, auto, button, or manual"
+        description: "Who asked for this run — auto, recovery, button, or manual"
         required: false
         default: "manual"
 
-run-name: Private deals refresh (${{ github.event_name == 'schedule' && 'github-cron' || github.event_name == 'workflow_run' && 'news-completed' || inputs.source || 'manual' }})
+run-name: Private deals refresh (${{ github.event_name == 'schedule' && 'github-cron' || inputs.source || 'manual' }})
 
 concurrency:
   group: private-deals-capture
@@ -37,11 +31,11 @@ concurrency:
 
 jobs:
   collect:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v5
         with:
@@ -52,17 +46,16 @@ jobs:
 
       - name: Skip overlapping automatic walks
         id: due
-        if: github.event_name != 'workflow_dispatch' || inputs.source == 'auto'
+        if: github.event_name == 'workflow_dispatch' && (inputs.source == 'auto' || inputs.source == 'recovery')
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
+          if (!fs.existsSync('public/data/private-deals.json')) process.exit(0);
           const { generatedAt } = JSON.parse(fs.readFileSync('public/data/private-deals.json', 'utf8'));
           const age = Date.now() - Date.parse(generatedAt);
-          // The existing cron keeps its hourly slot. The alternate wake only takes
-          // over after the 75-minute overdue threshold. Read after obtaining the
-          // serialized checkout so two simultaneous wakes cannot both do a walk.
-          const threshold = process.env.GITHUB_EVENT_NAME === 'schedule' ? 60 : 75;
-          if (age >= 0 && age < threshold * 60000) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'skip=true\n');
+          // The regular cron always runs. Recheck fallback requests after obtaining
+          // the shared concurrency slot so a recently completed walk is reused.
+          if (age >= 0 && age < 75 * 60000) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'skip=true\n');
           NODE
 
       - name: Materialize the collector and its saved inputs only when due
@@ -90,6 +83,7 @@ jobs:
           exit $code
 
       - name: Commit the capture to main
+        id: commit
         if: success() && steps.due.outputs.skip != 'true' && steps.capture.outputs.blocked != 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -108,3 +102,10 @@ jobs:
             sleep $((attempt * 2))
           done
           exit 1
+
+      - name: Request the follow-ups this run's completion cannot start
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/request-follow-ups.mjs --if-committed deploy.yml
