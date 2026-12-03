@@ -17,6 +17,11 @@ name: Private deals refresh
 on:
   schedule:
     - cron: "23 * * * *"
+  # An existing public-news check can wake a missed hourly slot while the UI is closed.
+  workflow_run:
+    workflows: ["Market news refresh"]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
     inputs:
       source:
@@ -24,7 +29,7 @@ on:
         required: false
         default: "manual"
 
-run-name: Private deals refresh (${{ github.event_name == 'schedule' && 'github-cron' || inputs.source || 'manual' }})
+run-name: Private deals refresh (${{ github.event_name == 'schedule' && 'github-cron' || github.event_name == 'workflow_run' && 'news-completed' || inputs.source || 'manual' }})
 
 concurrency:
   group: private-deals-capture
@@ -32,6 +37,7 @@ concurrency:
 
 jobs:
   collect:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -41,11 +47,28 @@ jobs:
         with:
           ref: main
 
+      - name: Skip overlapping automatic walks
+        id: due
+        if: github.event_name != 'workflow_dispatch' || inputs.source == 'auto'
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const { generatedAt } = JSON.parse(fs.readFileSync('public/data/private-deals.json', 'utf8'));
+          const age = Date.now() - Date.parse(generatedAt);
+          // The existing cron keeps its hourly slot. The alternate wake only takes
+          // over after the 75-minute overdue threshold. Read after obtaining the
+          // serialized checkout so two simultaneous wakes cannot both do a walk.
+          const threshold = process.env.GITHUB_EVENT_NAME === 'schedule' ? 60 : 75;
+          if (age >= 0 && age < threshold * 60000) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'skip=true\n');
+          NODE
+
       - uses: actions/setup-node@v5
+        if: steps.due.outputs.skip != 'true'
         with:
           node-version: "22"
 
       - name: Read funding and M&A headlines
+        if: steps.due.outputs.skip != 'true'
         id: capture
         run: |
           set +e
@@ -60,7 +83,7 @@ jobs:
           exit $code
 
       - name: Commit the capture to main
-        if: success() && steps.capture.outputs.blocked != 'true'
+        if: success() && steps.due.outputs.skip != 'true' && steps.capture.outputs.blocked != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
