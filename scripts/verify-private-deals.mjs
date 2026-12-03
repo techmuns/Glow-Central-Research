@@ -169,6 +169,7 @@ try {
   assert.ok(!JSON.stringify(result.state).includes('PRIVATE-QUERY'));
   const folded = consolidateDeals(result.state.observations);
   assert.equal(folded.length, 3);
+  assert.equal(folded.find(x => x.company === 'Akasa Air').status, 'announced');
   assert.equal(folded.find(x => x.company === 'Akasa Air').investors, 'Amansa Capital and MITIMCo');
   assert.equal(folded.find(x => x.kind === 'acquisition').amount, '₹74.14 Cr');
   assert.equal(folded.find(x => x.company === 'College Vidya').amount, '₹60.01 Cr');
@@ -193,4 +194,12 @@ assert.equal(undated.state.feeds[0].undated, 1);
 assert.equal(undated.state.observations[0].date, null);
 const redated = await collect(undated.state, options);
 assert.equal(redated.state.observations[0].date, '2026-11-12');
+const upper = read('North Capital signs agreement to acquire 51% stake in Clover for an Investment of up to ₹31.12 Crore');
+assert.deepEqual([upper.amount, upper.amountValue, upper.acquirer], ['Up to ₹31.12 Cr', null, 'North Capital']);
+assert.equal(read('North Capital agrees to buy 51% stake in Clover').acquirer, 'North Capital');
+const punctuation = await collect(emptyCapture(), { ...options, feeds: [source], fetcher: async () => ({ status: 200, body: rss([
+  ['North Capital to acquire Clover, a fintech startup for ₹30 crore', 'https://example.com/one'],
+  ['North Capital to acquire Clover, OtherCompany for ₹50 crore', 'https://example.com/both'],
+]) }) });
+assert.deepEqual(punctuation.state.observations.map(o => [o.company, o.amount]), [['Clover', '₹30 Cr']]);
 console.log('PASS private deals: headline reading, India and listed filters, folding across sources, credibility-led fields, shown disagreements, merge-never-delete capture.');
