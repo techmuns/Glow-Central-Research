@@ -111,6 +111,17 @@ assert.equal(newsRecoveryDecision(NEWS_RECOVERY_TARGETS[1], { capturedAt: iso(no
   { id: 'mint', capturedAt: iso(now) }, { id: 'moneycontrol', capturedAt: iso(now - 3600000) },
 ] }, [run(120)], { now }).due, true, 'fresh RSS cannot hide stale Moneycontrol');
 
+const deals = NEWS_RECOVERY_TARGETS.find(t => t.file === 'private-deals-refresh.yml');
+assert.equal(deals.path, 'private-deals.json');
+assert.equal(newsRecoveryDecision(deals, { generatedAt: iso(now - 74 * 60000) }, [], { now }).due, false);
+assert.equal(newsRecoveryDecision(deals, { generatedAt: iso(now - 75 * 60000), capturedAt: iso(now) }, [], { now }).due, true);
+assert.equal(newsRecoveryDecision(deals, { capturedAt: iso(now) }, [], { now }).due, true, 'only the deals capture clock is authoritative');
+assert.equal(newsRecoveryDecision(deals, {}, [{ status: 'in_progress' }], { now }).reason, 'already-running');
+const dealsWorkflow = readFileSync(new URL('../.github/workflows/private-deals-refresh.yml', import.meta.url), 'utf8');
+assert.match(dealsWorkflow, /cron: "23 \* \* \* \*"/);
+assert(dealsWorkflow.includes("if: github.event_name == 'workflow_dispatch' && (inputs.source == 'auto' || inputs.source == 'recovery')"),
+  'the serialized stale check only gates fallback requests, never the hourly cron');
+assert(!dealsWorkflow.includes('workflow_run:'), 'no per-article or per-news-run wake');
 const scratch = mkdtempSync(join(tmpdir(), 'news-recovery-fixture-'));
 try {
   let attempts = [];
