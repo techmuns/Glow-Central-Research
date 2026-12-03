@@ -25,13 +25,13 @@
 
 // The evidence kinds an answer may cite, and which questions each kind bears on (a hint for assembly and the
 // prompt — never a hard gate; the model uses whatever is present). Keys match framework.json criterion keys.
-export const EVIDENCE_KINDS = ['financials', 'announcement', 'concall', 'broker'];
+export const EVIDENCE_KINDS = ['financials', 'announcement', 'concall', 'broker', 'news'];
 export const QUESTION_EVIDENCE = {
-  'business-quality': ['financials', 'concall', 'announcement'],
-  differentiation: ['concall', 'announcement', 'broker'],
-  'growth-runway': ['concall', 'announcement', 'broker', 'financials'],
-  'catalyst-infelction': ['announcement', 'concall', 'broker'],
-  'earnings-materiality': ['announcement', 'concall', 'financials', 'broker'],
+  'business-quality': ['financials', 'concall', 'announcement', 'news'],
+  differentiation: ['concall', 'announcement', 'broker', 'news'],
+  'growth-runway': ['concall', 'announcement', 'broker', 'financials', 'news'],
+  'catalyst-infelction': ['announcement', 'concall', 'broker', 'news'],
+  'earnings-materiality': ['announcement', 'concall', 'financials', 'broker', 'news'],
 };
 
 // Bounds — ceilings on one request, never a judgement about how many companies to answer.
@@ -39,7 +39,7 @@ export const FA_RATIONALE_MAX = 1400;  // a short, specific paragraph (3–5 sen
 export const FA_CITATIONS_MAX = 6;     // per question
 export const FA_REQUEST_BYTES = 150000; // the evidence packet the model is handed (concalls are long)
 export const FA_COMPANY_LIMIT = 1200;
-export const FA_ANSWER_VERSION = 3;    // bump to re-ask every company (a prompt/schema change)
+export const FA_ANSWER_VERSION = 4;    // bump to re-ask every company (a prompt/schema change). v4: company news added as an evidence kind.
 
 const clean = (v) => String(v ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim();
 const isScore = (v) => v === 0 || v === 1 || v === 2;
@@ -98,7 +98,7 @@ export function buildResponseSchema(criteria) {
 }
 
 export const SYSTEM_PROMPT = [
-  'You are an experienced buy-side equity-research analyst answering a fixed 0/1/2 scoring framework for ONE company. You ORGANISE and JUDGE the evidence provided — the company\'s financials, corporate announcements, earnings-call (concall) notes and broker research — and NOTHING else. You do not opine beyond it: you invent nothing, you add NO number, order, customer, capacity, margin, target, date or claim the evidence does not contain, and you never fill a gap from general knowledge.',
+  'You are an experienced buy-side equity-research analyst answering a fixed 0/1/2 scoring framework for ONE company. You ORGANISE and JUDGE the evidence provided — the company\'s financials, corporate announcements, earnings-call (concall) notes, company news and broker research — and NOTHING else. You do not opine beyond it: you invent nothing, you add NO number, order, customer, capacity, margin, target, date or claim the evidence does not contain, and you never fill a gap from general knowledge. The COMPANY NEWS items are headlines matched to the company by a news search and are NOT verified to be about it: use one only where the headline itself clearly concerns THIS company, and never let a single headline outweigh the filings, financials and calls.',
   'Answer EVERY question. Score 0, 1 or 2 strictly per that question\'s own rubric when the evidence supports a judgement; score null ONLY when the evidence is genuinely silent on that question. NEVER score 0 to mean "unknown" — 0 is the measured weak end of the rubric, null is "no evidence speaks to this".',
   'Each rationale must read like a desk analyst\'s note, NOT a label — a short, specific paragraph of about 3 to 5 sentences. (1) LEAD with the concrete evidence: the exact figure, trend, named order or customer, capacity, margin, promoter action or broker target, each with its period or date. (2) THEN say plainly WHY this earns THIS score and not the one above or below it — name the single thing that lifts it, or the single caveat that holds it back (the "scores 1 and not 2 because …" reasoning), in the question\'s own terms (moat / pricing power / switching costs / growth runway / catalyst / earnings quality). (3) Prefer a trend across years or an explicit comparison (this year vs last, growth vs the multiple) over a lone number, and CORROBORATE across sources — a concall remark backed by a filing or a broker note is stronger than any one alone; where sources disagree, say so.',
   'NEVER write a generic clause with no figure behind it — "attractive economics", "critical product", "defensible position", "strong order book", "healthy growth" on their own are exactly the answer to AVOID. If the evidence does not let you be specific, that is a lower score or a null, not a vague high one.',
@@ -131,7 +131,7 @@ export function renderEvidence(evidence) {
   const groups = EVIDENCE_KINDS.map((kind) => {
     const items = (evidence || []).filter((e) => e.kind === kind);
     if (!items.length) return null;
-    const head = { financials: 'FINANCIALS', announcement: 'CORPORATE ANNOUNCEMENTS', concall: 'EARNINGS-CALL (concall) NOTES', broker: 'BROKER RESEARCH' }[kind] || kind.toUpperCase();
+    const head = { financials: 'FINANCIALS', announcement: 'CORPORATE ANNOUNCEMENTS', concall: 'EARNINGS-CALL (concall) NOTES', broker: 'BROKER RESEARCH', news: 'COMPANY NEWS (search-matched headlines — judge relevance; use only where the item clearly concerns the company)' }[kind] || kind.toUpperCase();
     const body = items
       .map((e) => `- ${clean(e.label)}${e.date ? ` (${e.date})` : ''}${e.url ? ` <${e.url}>` : ''}\n  ${clean(e.text).slice(0, 5000)}`)
       .join('\n');
