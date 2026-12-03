@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Exercise the shipped worker's immutable module cache from an already-open tab.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -14,7 +15,7 @@ import { coverageRows } from '/js/data/mutual-funds-coverage.js';
 import { sourceFreshness } from '/js/data/mutual-funds-freshness.js';
 import { comparisonStatus } from '/js/data/mutual-funds-status.js';
 import { netVolumeCr, fundHouseLead } from '/js/data/mutual-funds-insight.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 document.querySelector('#activity').textContent=String(readableOwnership({comparableFunds:1,netChange:999999}).netChange);
 document.querySelector('#default').textContent=DEFAULT_ROUTE.tab;
 document.querySelector('#views').textContent=fundMeta.subviews.map(v=>v.id).join(',');
@@ -26,7 +27,7 @@ const freshness=document.createElement('output');freshness.id='freshness';freshn
 const value=netVolumeCr({comparableFunds:1,netChange:250000},400), volume=document.createElement('output'), houses=document.createElement('strong');
 volume.id='net-volume';volume.textContent=value===null?'—':String(value);document.body.append(volume);
 houses.id='fund-houses';houses.textContent=fundHouseLead({comparableFunds:1,netChange:250000,fundHouses:[{id:'hdfc',name:'HDFC Mutual Fund',change:250000}]});document.body.append(houses);
-watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+
 await navigator.serviceWorker.register('/sw.js');
 await navigator.serviceWorker.ready;
 window.ready=true;
@@ -93,7 +94,7 @@ try {
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
   await page.waitForLoadState('networkidle');
   upgraded = true;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await page.waitForFunction(() => document.querySelector('#comparison')?.textContent === 'No disclosure' && document.querySelector('#reading')?.textContent === '—', { timeout: 30000 });
   assert.equal(await page.locator('#coverage').innerText(), 'Current');
   assert.equal(await page.locator('#freshness').innerText(), 'partial','Returning readers distinguish attempted-but-failed sources from missed checks');

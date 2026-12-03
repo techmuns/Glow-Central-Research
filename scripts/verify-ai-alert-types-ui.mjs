@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Local fixture, actual card renderer and service worker; no production writes or AI requests.
 import assert from 'node:assert/strict';
 import { useAiAlertsLayout } from './lib/ai-alerts-layout.mjs';
@@ -15,7 +16,7 @@ import * as tab from '/js/tabs/ai-alerts.js';
 import * as coverage from '/js/data/coverage.js';
 import * as holdingFilter from '/js/core/holding-filter.js';
 import * as scope from '/js/data/scope.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 window.categoryHoldings=[{isin:'INE000000001',ticker:'MIXED',name:'Mixed',holdingCategories:['direct-equity']},
   {isin:'INE000000002',ticker:'WARRANT',name:'Warrant',holdingCategories:['pms']},
   {isin:'INE000000003',ticker:'SCHEME',name:'Scheme',holdingCategories:['direct-equity','pms']}];
@@ -25,7 +26,7 @@ window.show = (scope='universe') => { window.shownScope=scope; tab.destroy(); ta
 // The Holding choice lives in the shell's header now; the shell repaints the tab when it changes.
 holdingFilter.onHoldingChange(() => window.show(window.shownScope));
 window.show();
-watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+
 await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
 </script></body></html>`;
 const feedModule = `
@@ -96,7 +97,7 @@ try {
   assert.equal(await page.locator('[data-ai-holding-category]').count(), 0);
   assert.equal(await page.locator('[data-ai-sort] option[value="holdings"]').count(), 0, 'old cached Universe menu hides Largest holdings');
   legacy = false;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await page.waitForSelector('[data-ai-types-menu]');
   await page.waitForLoadState('networkidle');
   await page.waitForFunction(async () => (await import('/js/research/portfolio-bridge.js')).portfolioConnectionState() === 'locked');

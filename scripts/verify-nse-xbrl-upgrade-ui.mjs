@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // A returning reader must replace warm immutable modules before the new link policy is visible.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -15,9 +16,9 @@ const html = `<!doctype html><link rel="stylesheet" href="/css/tailwind.css">
 <div id="modal-overlay" class="hidden"><div id="modal-container"><div id="modal-content"></div></div></div>
 <script type="module">
 import { installFilingReader, openFilingReader } from '/js/ui/xbrl-filing.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 installFilingReader();document.querySelector('#open').onclick=()=>openFilingReader(${JSON.stringify(src)});
-watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+
 await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
 </script>`;
 // Model the prior footer while serving the real dependency graph and real service worker.
@@ -64,7 +65,7 @@ try {
   const previousPage = await page.evaluate(async src => (await fetch('/filing?src=' + encodeURIComponent(src))).text(), src);
   assert.match(previousPage, /Older cached filing page/);
   upgraded = true;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await page.waitForFunction(() => window.ready && document.querySelector('#source').pathname === '/filing');
   const stillCached = await page.evaluate(async src => (await fetch('/filing?src=' + encodeURIComponent(src))).text(), src);
   assert.match(stillCached, /Older cached filing page/, 'the prior HTML really is in the browser HTTP cache');

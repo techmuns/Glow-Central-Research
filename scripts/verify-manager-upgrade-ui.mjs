@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Warm immutable module upgrade through the shipped SW, with synthetic private data only.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -14,9 +15,9 @@ const fixture = { version: 1, valuation: 'workbook', bookAsOf: openPeriod, liste
     values: { marketValue: 100, costBasis: 80, unrealised: 20, cashValue: 0, positionCount: 0 } }] };
 const html = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/tailwind.css"><main id="fixture" class="p-4"></main><script type="module">
 import { renderManagers } from '/js/investors/my-managers.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 const view = renderManagers({scope:'portfolio'}); fixture.innerHTML = view.html; view.wire(fixture, []);
-watchWorkerChanges(navigator.serviceWorker, () => location.reload());
+
 await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; window.ready = true;
 </script>`;
 const peerHtml = `<script>
@@ -66,7 +67,7 @@ try {
   assert.equal(await page.locator('[data-open-manager]').count(), 0, 'old cached future-period guard reproduces the unavailable view');
   const before = await page.evaluate(() => caches.keys()); assert(before.some(k => k.includes('previous-manager-release')));
   upgraded = true;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await page.waitForSelector('[data-open-manager="custodian-example"]');
   assert.match(await page.locator('[data-open-manager="custodian-example"]').innerText(), /open period/);
   assert.equal(await page.locator('[data-manager-unavailable]').count(), 0, 'already-open page reloads the new contract and recovers automatically');

@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Real editor, exchange data and service worker; no production calls or shared-list writes.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -15,11 +16,11 @@ const nse = JSON.parse(readFileSync(resolve(root, 'data/filing-capture/nse-ident
 const expected = buildExchangeUniverse(bse, nse).companies;
 const harness = `<script type="module">
 import { openScopeEditor } from '/js/ui/scope-editor.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 document.querySelector('#app').innerHTML = '<button id="open-universe">Edit Universe</button>';
 window.openUniverse = () => openScopeEditor({ scope: 'universe' });
 document.querySelector('#open-universe').onclick = window.openUniverse;
-watchWorkerChanges(navigator.serviceWorker, () => location.reload());
+
 await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
 window.ready = true; window.openUniverse();
 </script>`;
@@ -78,7 +79,7 @@ try {
   await page.evaluate(() => localStorage.setItem('sattva:universe-upgrade-proof', 'retained'));
   assert((await page.evaluate(() => caches.keys())).some(k => k.includes('previous-600-company-universe')));
   upgraded = true;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await countIs(expected.length);
   assert.equal(await page.evaluate(() => localStorage.getItem('sattva:universe-upgrade-proof')), 'retained');
   assert(!(await page.evaluate(() => caches.keys())).some(k => k.includes('previous-600-company-universe')));

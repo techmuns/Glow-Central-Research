@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -483,7 +484,7 @@ try {
   assert.equal(await returning.locator('#tabbar-mount [data-tab-id^="view-"]').count(), 0, 'warm previous modules do not read shared screens');
   assert((await returning.evaluate(() => caches.keys())).some(key => key.includes('previous-shared-workspace')));
   oldModules = false;
-  await returning.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(returning);
   // A fresh device keeps shared custom tabs in "More" until the reader turns them on (PR #1592), so
   // the upgraded modules must OFFER the shared tab there; turning it on puts it in the strip.
   for (let tries = 0; ; tries++) {

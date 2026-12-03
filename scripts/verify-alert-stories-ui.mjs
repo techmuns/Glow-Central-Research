@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Real AI Alerts, refresh/mute logic and immutable service-worker upgrade; local public fixtures only.
 import assert from 'node:assert/strict';
 import { useAiAlertsLayout } from './lib/ai-alerts-layout.mjs';
@@ -32,10 +33,10 @@ export async function collect({scope,onPartial}) { const r={scope,day:currentDay
 const html = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/tailwind.css"><link rel="stylesheet" href="/css/theme.css"></head>
 <body style="padding:24px;background:#f6f4fb"><main id="root" class="mx-auto max-w-7xl"></main><script>window.fixtureEvents=${JSON.stringify(initial)};</script><script type="module">
 import {normaliseEmailList} from '/js/data/newsletter-shared.js';window.newsletterBatchAvailable=typeof normaliseEmailList==='function';
-import * as tab from '/js/tabs/ai-alerts.js';import * as coverage from '/js/data/coverage.js';import {watchWorkerChanges} from '/js/core/app-updates.js';
+import * as tab from '/js/tabs/ai-alerts.js';import * as coverage from '/js/data/coverage.js';
 coverage.prime({holdings:[{ticker:'ALPHA',name:'Alpha Bank'}]});
 window.show=()=>tab.render({root:document.querySelector('#root'),scope:'universe',params:{}});window.show();
-watchWorkerChanges(navigator.serviceWorker,()=>location.reload());await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
+await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
 </script></body></html>`;
 const classify = reports => {
   const groups = new Map();
@@ -94,7 +95,7 @@ try {
   assert.match(await page.locator('[data-section-head]').innerText(), /retained evidence shown/);
   assert((await page.locator('[role="search"][aria-label="Search AI Alerts"]').boundingBox()).width > 700,
     'the warm reader starts with its cached full-width search styling');
-  upgraded=true;await page.evaluate(async()=>await(await navigator.serviceWorker.getRegistration()).update());
+  upgraded=true;await returnAfterWorkerUpdate(page);
   await page.waitForFunction(()=>document.querySelectorAll('[data-ai-evidence] [data-ai-related-source], [data-ai-evidence] [data-ai-story-source]').length===2&&document.querySelectorAll('[data-ai-timeline-row]').length===1);
   assert.equal(await card.locator('[data-ai-evidence] [data-ai-related-source], [data-ai-evidence] [data-ai-story-source]').count(),2);
   assert(!(await page.evaluate(()=>caches.keys())).some(k=>k.includes('before-story-grouping')));

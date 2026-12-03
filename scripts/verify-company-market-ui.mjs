@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Real shared tables, native service-worker upgrade and offline fixtures. No production calls.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -17,7 +18,7 @@ import { scoreTable } from '/js/ui/screener.js';
 import { exportRows } from '/js/ui/export.js';
 import * as market from '/js/data/company-market.js';
 import * as live from '/js/data/breakout-live.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 window.market=market;window.live=live;window.marketClock=Date.parse('${stamp}');Date.now=()=>window.marketClock;
 const rows=[{ticker:'ALPHA',isin:'${isin}',name:'Alpha',mcapCr:900},{scripCode:'500002',name:'BSE only'}, {name:'Unlisted issuer'},
  {id:'conflict',ticker:'ALPHA',isin:'INE000000002',name:'Conflicting issuer',mcapCr:12345}];
@@ -31,7 +32,7 @@ window.mount=(mode='cap')=>{
  document.querySelector('#root').innerHTML=window.table.html;window.dispose=window.table.wire(document.querySelector('#root'));
 };
 window.mount();
-if(!location.search.includes('no-worker')){watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+if(!location.search.includes('no-worker')){
 await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;}window.ready=true;
 </script>`;
 const server = createServer((req, res) => {
@@ -103,7 +104,7 @@ try {
   await page.waitForLoadState('networkidle');
   assert.equal(await page.locator('thead th').filter({ hasText: /^CMP$/ }).count(), 0);
   legacy = false;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await page.waitForSelector('th[data-sort="CMP"]');
   await page.waitForFunction(() => window.market.read({ticker:'ALPHA'}).cmp === 120);
   const headings = await page.locator('thead th').allTextContents();

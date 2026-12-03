@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Real immutable-cache upgrade and automatic capture recovery, with public local fixtures.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -16,11 +17,11 @@ const html = `<!doctype html><meta name="viewport" content="width=device-width,i
 import * as tab from '/js/tabs/super-investors.js';
 import * as investors from '/js/data/super-investors.js';
 import * as coverage from '/js/data/coverage.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 coverage.prime({holdings:[{ticker:'OWNED',name:'Owned company'}]}); await investors.load();
 if (!localStorage.getItem('sattva:investor-navigation:v1')) tab.applySavedView({investorAudience:'investors',investorView:'changes',investorPeriod:'quarter'});
 tab.render({root:fixture,scope:'portfolio',subview:'superstar-investors',params:{}});
-watchWorkerChanges(navigator.serviceWorker, () => location.reload());
+
 await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; window.ready = true;
 </script>`;
 const server = createServer((req, res) => {
@@ -60,7 +61,7 @@ try {
   await page.reload(); await page.waitForSelector('[data-old-changes]');
   assert((await page.evaluate(() => caches.keys())).some(k => k.includes('previous-investor-changes')));
   upgraded = true;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await page.waitForSelector('[data-changes-ready="true"]');
   assert.equal(await page.locator('[data-old-changes]').count(), 0);
   assert.equal(await page.locator('[data-investor-audience]').count(), 1);

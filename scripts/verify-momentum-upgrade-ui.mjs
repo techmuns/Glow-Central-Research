@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // A warm, already-open reader must replace the wrong baseline through the actual service worker.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -7,7 +8,7 @@ const {chromium}=await import(`${process.env.PLAYWRIGHT_ROOT}/index.mjs`);
 const root=resolve('public');let upgraded=false;
 const html=`<!doctype html><main id="reading"></main><script type="module">
 import * as momentum from '/js/scoring/momentum-live.js';
-import {watchWorkerChanges} from '/js/core/app-updates.js';
+
 const now=Date.parse('2026-10-09T06:30:00Z'),frame={value:80,avgGain:4,avgLoss:1,lastClose:100};
 const company={cmp:100,bar_date:'2026-10-08',sma20:90,sma50:85,sma100:80,sma200:75,above_20dma:true,avg_volume_10d:136606,
   rsi_multi:{daily:frame,weekly:frame,monthly:frame},macd:{ema12:110,ema26:100,line:10,signal:1},closeHistory:{sourceSymbol:'TEST.NS'}};
@@ -15,7 +16,7 @@ const quote={price:102,prevClose:100,volume:136606*1.73,sessionDate:'2026-10-09'
   volumeBase:{average:188762.5,from:'2026-09-24',to:'2026-10-08',count:10,exchange:'NSE'}};
 const values=momentum.scannerIndicators(company,quote,{now});
 reading.textContent=JSON.stringify({ratio:values.volRatio10d,pass:momentum.evaluateFilter('volume-momentum',values).pass});
-watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+
 await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
 </script>`;
 const oldModule=`export function scannerIndicators(c,q){return {volRatio10d:q.volume/c.avg_volume_10d};}
@@ -45,7 +46,7 @@ try {
   await page.reload();await page.waitForFunction(()=>window.ready);
   assert.deepEqual(JSON.parse(await page.locator('#reading').innerText()),{ratio:1.73,pass:true});
   assert((await page.evaluate(()=>caches.keys())).some(key=>key.includes('previous-momentum-release')));
-  upgraded=true;await page.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).update());
+  upgraded=true;await returnAfterWorkerUpdate(page);
   await page.waitForFunction(()=>JSON.parse(document.querySelector('#reading').textContent).pass===false);
   const reading=JSON.parse(await page.locator('#reading').innerText());assert(reading.ratio>1.25&&reading.ratio<1.26);
   assert(!(await page.evaluate(()=>caches.keys())).some(key=>key.includes('previous-momentum-release')));

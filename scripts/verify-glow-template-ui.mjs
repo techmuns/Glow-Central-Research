@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Local integration: a warm returning session, shared navigation/scopes, and Glow-only data.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -29,6 +30,14 @@ const server = createServer(async (req, res) => {
     const response = await (path === '/api/holding-sizes' ? handleGlowHoldingSizes : handleGlowPortfolio)(new Request(url), { ASSETS: assets });
     res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(await response.text()); return;
   }
+  if (path === '/embed-fixture') {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end('<!doctype html><iframe title="Research" width="1200" height="850" src="/#/research/funnel?scope=universe"></iframe>');
+    return;
+  }
+  if (path === '/data/funnel-fundamentals.json') return send(res, { companies: Array.from({ length: 150 }, (_, i) =>
+    ({ ticker: 'TEST' + i, name: 'Fixture company ' + i, marketCapCr: 5000 + i })) });
+  if (path === '/data/upgrade-probe.json') return send(res, { revision: previous ? 1 : 2 });
   if (path === '/api/watchlist') return send(res, { ok: true, ...watchlist.watchlistSnapshot() });
   if (path.startsWith('/api/') || path.startsWith('/data/') && !smallData.has(path)) return send(res, { ok: false }, 503);
   if (path === '/sdk-fixture') { res.writeHead(200, { 'content-type': 'text/javascript' }); res.end('// Local SDK'); return; }
@@ -87,8 +96,31 @@ try {
   await page.locator('[data-sheet-input]').fill('2024-02-28');
   assert.equal(await page.locator('.sheet-editor button[type="submit"]').count(), 1, 'reproduce the calendar that still requires Save');
   await page.locator('[data-sheet-cancel]').click();
+  // A reader in a second, embedded Framework session is mid-search when the release arrives.
+  const host = await context.newPage();
+  await host.goto(origin + '/embed-fixture');
+  const reader = host.frameLocator('iframe[title="Research"]');
+  await reader.locator('[data-fnl-stage="universe"]').first().click();
+  const search = reader.locator('[data-table-search]');
+  await search.fill('Fixture company');
+  const scroll = reader.locator('.fnl-right [data-table-scroll]');
+  await scroll.evaluate(el => { el.scrollTop = 150; });
+  const readState = () => search.evaluate(input => {
+    const box = document.querySelector('.fnl-right [data-table-scroll]');
+    return [performance.timeOrigin, input.value, document.activeElement === input, input.selectionStart, box.scrollTop];
+  });
+  const beforeUpdate = await readState();
+  assert(beforeUpdate[2] && beforeUpdate[4] > 0, 'test starts in a focused, scrolled table');
+  // Model an already deployed client: its old handler would reload if the new worker took control.
+  await search.evaluate(input => navigator.serviceWorker.addEventListener('controllerchange', () => location.reload()));
   previous = false;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page, { whileWaiting: async () => {
+    assert.deepEqual(await readState(), beforeUpdate, 'the embedded Framework keeps its document, search, caret and scroll');
+    const revision = await search.evaluate(async () => (await (await fetch('/data/upgrade-probe.json', { cache: 'reload' })).json()).revision);
+    assert.equal(revision, 2, 'current data is available while the app release waits');
+    assert.deepEqual(await readState(), beforeUpdate);
+    await host.close();
+  } });
   await page.locator('[data-scope-controls]').waitFor({ timeout: 30000 });
   await page.locator('[data-sheet-table="portfolio"] tbody tr[data-row-key]').first().waitFor();
   assert(await page.locator('[data-sheet-upload]').isVisible(), 'returning session receives Upload latest');

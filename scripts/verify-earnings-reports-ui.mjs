@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Local fixtures only: real renderer, document reader, and returning-session worker upgrade.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -44,7 +45,7 @@ const entry = `
 import * as tab from '/js/tabs/earnings-hub.js';
 import * as coverage from '/js/data/coverage.js';
 import * as feed from '/js/data/earnings-live.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 import { enterView, captureTableReading } from '/js/core/view-reading.js';
 coverage.prime({holdings:[{ticker:'HORIZONIND',name:'Horizon Ind'}]});
 window.ctx={scope:'portfolio',root:document.querySelector('main'),data:{},params:{},
@@ -55,7 +56,7 @@ window.enterView=enterView;
 window.captureReading=()=>captureTableReading(ctx.root);
 tab.render(ctx);
 if(new URL(location.href).searchParams.has('upgrade')) {
-  watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+
   await navigator.serviceWorker.register('/sw.js');
   await navigator.serviceWorker.ready;
 }
@@ -146,7 +147,7 @@ try {
   const before = await returning.evaluate(() => caches.keys());
   assert(before.some(key => key.includes('previous-earnings-release')));
   upgraded = true;
-  await returning.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(returning);
   await returning.waitForFunction(() => window.ready && document.querySelector('[data-view="reported"]') && !document.querySelector('[data-view="filings"]'));
   const after = await returning.evaluate(() => caches.keys());
   assert(after.some(key => !before.includes(key)));

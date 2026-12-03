@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Real pointer/touch gestures, browser preferences and a warm service-worker upgrade.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -13,7 +14,7 @@ ${readFileSync(resolve(root, 'index.html'), 'utf8').match(/<style>([\s\S]*?)<\/s
 body { padding: 20px; } #fixture { max-width: 1300px; }
 </style><link rel="stylesheet" href="/css/theme.css"></head><body><main id="fixture"></main><div id="reader">Reader unchanged</div><script type="module">
 import { tabBar } from '/js/ui/components.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 window.selections = []; window.mount = () => {
   window.dispose?.();
   const bar = tabBar({tabs: ${JSON.stringify(ids.map((id, i) => ({ id, label: labels[i] })))},
@@ -21,7 +22,7 @@ window.selections = []; window.mount = () => {
   fixture.innerHTML = bar.html; window.dispose = bar.wire(fixture);
 }; window.mount();
 if (location.search.includes('worker')) {
-  watchWorkerChanges(navigator.serviceWorker, () => location.reload());
+
   await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
 }
 window.ready = true;
@@ -252,7 +253,7 @@ try {
   assert.equal(await returning.locator('[data-tab-drag-handle]').count(), 0, 'old controlled reader has no grips');
   assert((await returning.evaluate(() => caches.keys())).some(key => key.includes('previous-tab-release')));
   previousRelease = false;
-  await returning.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(returning);
   await returning.locator('[data-tab-drag-handle]').first().waitFor();
   await drag(returning, 'news-section', 'alerts');
   await returning.reload(); await returning.waitForFunction(() => window.ready);

@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Isolated browser regression: all data and API responses are local synthetic fixtures.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -500,16 +501,12 @@ try {
   assert.equal(await returning.evaluate(() => window.stream.rows().some(r => r.title.includes('recovered arrival'))), false);
   assert.equal(await returning.locator('[data-announcement-search]').count(), 0, 'the previous immutable module still serves plain text search');
   assert.match(await returning.locator('[data-filings-info]').innerText(), /Some announcements may be missing/);
-  await returning.evaluate(async () => {
-    const { watchWorkerChanges } = await import('/js/core/app-updates.js');
-    watchWorkerChanges(navigator.serviceWorker, () => location.reload());
-  });
   // Navigation can start a soft update of the old worker. Finish that check before
   // changing versions, so update() cannot join a check that already read old bytes.
   await returning.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
   await returning.waitForLoadState('networkidle');
   legacy = false;
-  await returning.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(returning);
   try { await returning.locator('[data-announcement-search]').waitFor(); }
   catch (error) {
     console.error('Announcement upgrade diagnostics', JSON.stringify(await returning.evaluate(async () => {
