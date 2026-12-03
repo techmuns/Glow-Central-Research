@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Returning reader upgrade from a pre-stream cached module graph to the current release. Local only.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -54,7 +55,7 @@ try {
   assert.equal(await page.evaluate(() => window.upgrades), 0, 'new transport must warm before activating');
   assert((await page.evaluate(() => caches.keys())).includes(oldCache), 'old session remains usable during warm-up');
   releaseModule();
-  await page.waitForFunction(() => window.upgrades === 1 && navigator.serviceWorker.controller.state === 'activated');
+  await returnAfterWorkerUpdate(page, { alreadyChecking: true });
   await page.waitForFunction(async old => !(await caches.keys()).includes(old), oldCache);
   const newCache = await page.evaluate(async () => (await caches.keys()).find(k => k.startsWith('sattva-dashboard-')));
   const marker = current.match(/const CACHE_NAME = `\$\{CACHE_PREFIX\}([^`]+)`;/)[1];

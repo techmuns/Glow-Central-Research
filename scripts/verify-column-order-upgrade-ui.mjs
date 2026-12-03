@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // A genuinely warm, controlled page upgrades through the shipped service worker.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -7,10 +8,10 @@ const { chromium } = await import(`${process.env.PLAYWRIGHT_ROOT}/index.mjs`);
 const root=resolve('public');let upgraded=false;
 const html=`<!doctype html><main id="fixture"></main><script type="module">
 import { scoreTable } from '/js/ui/screener.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 const table=scoreTable({columnLayoutKey:'upgrade',rows:[{name:'Company',value:123}],showRank:false,showAvatar:false,name:r=>r.name,key:r=>r.name,columns:[{label:'Shares',get:r=>r.value}]});
 fixture.innerHTML=table.html;table.wire(fixture);
-watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+
 await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
 </script>`;
 const server=createServer((req,res)=>{
@@ -37,7 +38,7 @@ try{
  await page.reload();await page.waitForFunction(()=>window.ready);
  assert.equal(await page.locator('[data-column-reorder]').count(),0);
  const before=await page.evaluate(()=>caches.keys());assert(before.some(key=>key.includes('previous-column-release')));
- upgraded=true;await page.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).update());
+ upgraded=true;await returnAfterWorkerUpdate(page);
  await page.waitForSelector('[data-column-reorder]');
  await page.locator('th').first().focus();await page.keyboard.press('Alt+ArrowRight');
  assert.deepEqual((await page.locator('th').allTextContents()).map(s=>s.trim()),['Shares','Company']);

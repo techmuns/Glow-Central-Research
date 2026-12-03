@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Real browser cache upgrade: a separate Telegram revision and a later shared marker
 // both warm a fresh module graph before replacing the previous app cache. Local only.
 import assert from 'node:assert/strict';
@@ -78,8 +79,7 @@ try {
   assert((await page.evaluate(() => caches.keys())).includes(before[0]), 'the previous cache survives while the next module graph warms');
   assert.equal(await page.evaluate(() => window.controllerChanges), 0, 'an incomplete module graph cannot activate');
   releaseModule();
-  // controllerchange can fire as activation starts, before its waitUntil eviction finishes.
-  await page.waitForFunction(() => window.controllerChanges === 1 && navigator.serviceWorker.controller.state === 'activated');
+  await returnAfterWorkerUpdate(page, { alreadyChecking: true });
   assert(moduleRequested, 'the new release re-reads the Telegram module');
   const after = await page.evaluate(async () => (await caches.keys()).filter(name => name.startsWith('sattva-dashboard-')));
   assert.deepEqual(after, [before[0].replace(sharedMarker, 'fixture-next-release')], 'a later shared marker preserves module revisions and evicts the previous combined cache');

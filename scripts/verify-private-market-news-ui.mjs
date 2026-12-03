@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -34,11 +35,11 @@ const index=readFileSync('public/index.html','utf8');
 const overlays=index.slice(index.indexOf('    <div id="drill-overlay"'),index.indexOf('    <!--',index.indexOf('id="workspace-content"')));
 const html=`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/css/tailwind.css"><link rel="stylesheet" href="/css/theme.css"><main id="root"></main>${overlays}<script type="module">
 import * as tab from '/js/tabs/private-market-news.js';import * as feed from '/js/data/private-market-news.js';
-import {watchWorkerChanges} from '/js/core/app-updates.js';import {enterView,captureTableReading} from '/js/core/view-reading.js';
+import {enterView,captureTableReading} from '/js/core/view-reading.js';
 const root=document.querySelector('#root'),saved=JSON.parse(sessionStorage.getItem('funding-reading')||'null');
 enterView({root,key:'funding-fixture',preset:saved?{reading:saved}:null});
 window.fixture={tab,feed};tab.render({root,scope:'universe'});
-if(location.search.includes('worker-upgrade')){watchWorkerChanges(navigator.serviceWorker,()=>{sessionStorage.setItem('funding-reading',JSON.stringify(captureTableReading(root)));location.reload();});await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;}
+if(location.search.includes('worker-upgrade')){window.addEventListener('pagehide',()=>sessionStorage.setItem('funding-reading',JSON.stringify(captureTableReading(root))));await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;}
 window.fixtureReady=true;</script>`;
 const server=createServer((req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
@@ -67,7 +68,7 @@ try{
   await returning.reload();await returning.waitForFunction(()=>window.fixtureReady);
   const warmRounds=returning.getByRole('combobox',{name:'Round types',exact:true});
   await warmRounds.selectOption('Seed funding');assert((await warmRounds.locator('option').allTextContents()).includes('$1 Mn'),'Warm the actual prior dropdown with erroneous amount options');
-  legacy=false;await returning.evaluate(async()=>{await(await navigator.serviceWorker.getRegistration()).update();});
+  legacy=false;await returnAfterWorkerUpdate(returning);
   try { await returning.waitForFunction(()=>document.querySelector('[aria-label="Round types"]')?.value==='Seed'); }
   catch(error) {
     const state=await returning.evaluate(async()=>({ready:window.fixtureReady,reading:sessionStorage.getItem('funding-reading'),selects:[...document.querySelectorAll('select')].map(s=>({label:s.getAttribute('aria-label'),value:s.value,options:[...s.options].map(o=>o.value)})),caches:await caches.keys(),workers:(await navigator.serviceWorker.getRegistrations()).map(r=>({active:r.active?.state,waiting:r.waiting?.state,installing:r.installing?.state}))}));

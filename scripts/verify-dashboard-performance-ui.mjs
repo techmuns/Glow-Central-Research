@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Real service worker + browser cache behavior. All data is local; external calls are blocked.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -295,7 +296,7 @@ try {
     }
   });
   previousRelease = false;
-  await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); });
+  await returnAfterWorkerUpdate(page);
   try {
     await page.waitForFunction(() => globalThis.__performanceRelease === 'current', null, { timeout: 30000 });
   } catch (error) {

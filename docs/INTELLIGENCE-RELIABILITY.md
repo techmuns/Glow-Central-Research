@@ -642,3 +642,14 @@ source clocks still determine freshness after 304; transport checks do not move
 them. Glow caches each encrypted generation separately from the short-lived head
 pointer and opens its already parsed envelope directly. Retain authentication,
 fixed-source range/hash checks and ciphertext-only edge caches.
+
+## Dashboard releases during an open visit
+
+Check for app releases in the background. Once the complete module graph is installed,
+leave the replacement worker waiting while any tab or embedded dashboard still uses
+the previous one. During that time lazy imports stay on that visit's active release,
+and data checks continue at their normal cadence. Never navigate the open reader on a
+release, focus change, or reconnection. After the last controlled client leaves, normal
+browser activation makes the prepared release available on the next visit. The returning
+Framework/Portfolio browser test covers the document, search focus, caret, scrolling,
+a fresh data response, and adoption of the new code after leaving.

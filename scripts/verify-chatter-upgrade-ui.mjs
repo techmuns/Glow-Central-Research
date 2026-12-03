@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Exercise the shipped worker's immutable module cache from an already-open tab.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -11,13 +12,13 @@ import { normaliseEntry } from '/js/data/sentiment-shared.js';
 import { newestMentions } from '/js/data/chatter-mentions.js';
 import { chatterHighlightsCell } from '/js/ui/chatter-highlights.js';
 import { chatterHighlightReading } from '/js/data/chatter-highlight-reading.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 const row=normaliseEntry({ticker:'coforge',mentions:13,sentiment:{bullish:1,bearish:3,neutral:9,label:'bearish',labelText:'Bearish'}});
 document.querySelector('output').textContent=row.sentimentReading?.label || row.sentiment.label;
 document.querySelector('#order').textContent=newestMentions([{id:'older',at:'2026-09-21T10:00:00+05:30'},{id:'latest',at:'2026-09-21T05:00:00Z'}]).map(post=>post.id).join(',');
 document.querySelector('#highlights').innerHTML=chatterHighlightsCell({slug:'coforge',mentions:13});
 document.querySelector('#tone').textContent=chatterHighlightReading('HDFC Bank shares drop 15%').tone;
-watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+
 await navigator.serviceWorker.register('/sw.js');
 await navigator.serviceWorker.ready;
 window.ready=true;
@@ -65,7 +66,7 @@ try {
   const before = await page.evaluate(() => caches.keys());
   assert(before.some(key => key.includes('previous-chatter-release')));
   upgraded = true;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await page.waitForFunction(() => document.querySelector('output')?.textContent === 'mixed', { timeout: 30000 });
   assert.equal(await page.evaluate(() => !!navigator.serviceWorker.controller), true);
   assert.equal(await page.locator('#order').innerText(), 'latest,older', 'returning readers receive the corrected chronological ordering');

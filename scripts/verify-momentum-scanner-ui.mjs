@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 import {gzipSync} from 'node:zlib';
 import {BREAKOUT_REPO} from '../public/js/data/breakout-live-shared.js';
 // scripts/verify-momentum-scanner-ui.mjs — the Momentum Scanner's layout check, headless.
@@ -490,13 +491,13 @@ try {
     ok('returning-session fixture starts on the previous flat criteria panel', await page.locator('[data-mthreshold]').count() === 5 && await page.locator('[data-momentum-group]').count() === 0);
     ok('returning reader starts without an OI column', await page.locator('[data-sort="OI Δ%"]').count()===0);
     previousRelease = false;
-    await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+    await returnAfterWorkerUpdate(page);
     await page.waitForFunction(() => document.querySelector('#content-host [data-score-table]') && !document.querySelector('#content-host [data-section-head] [data-live-info]'), null, { timeout: 60000 });
     const upgradedView = await page.evaluate(readView);
-    ok('the already-open scanner automatically removes badges, summary cards and sector chart', !upgradedView.headerHasBadges && upgradedView.statCards.length === 0 && !upgradedView.sector);
+    ok('the returning scanner removes badges, summary cards and sector chart', !upgradedView.headerHasBadges && upgradedView.statCards.length === 0 && !upgradedView.sector);
     await page.waitForSelector('[data-momentum-group]');
-    ok('the already-open scanner receives the OI column and signed readings', await page.locator('[data-sort="OI Δ%"]').count()===1 && (await page.locator('#content-host tbody').innerText()).includes('+10.00%'));
-    ok('the already-open scanner receives grouped criteria and their matching stylesheet', await page.locator('[data-momentum-group]').count() === 2 &&
+    ok('the returning scanner receives the OI column and signed readings', await page.locator('[data-sort="OI Δ%"]').count()===1 && (await page.locator('#content-host tbody').innerText()).includes('+10.00%'));
+    ok('the returning scanner receives grouped criteria and their matching stylesheet', await page.locator('[data-momentum-group]').count() === 2 &&
       await page.locator('.momentum-rule-groups').evaluate(el => getComputedStyle(el).display === 'grid'));
     await page.click('#content-host [data-momentum-coverage]');
     ok('the upgraded reader can open the complete exception list', await page.locator('[data-momentum-exception-list] tbody tr').count() === 6);

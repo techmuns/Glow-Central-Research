@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // A warm immutable module cache must upgrade an already-open dashboard session.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -12,9 +13,9 @@ const server=createServer((req,res)=>{
   if(path==='/sdk-fixture')return send('// Local SDK fixture','text/javascript');
   if(path==='/upgrade-fixture')return send(`<!doctype html><title>MF upgrade</title><div id="views"></div><script type="module">
     import {meta} from '/js/tabs/mutual-funds.js';
-    import {watchWorkerChanges} from '/js/core/app-updates.js';
+
     document.querySelector('#views').textContent=meta.subviews.map(v=>v.label).join(' | ');
-    watchWorkerChanges(navigator.serviceWorker,()=>{sessionStorage.setItem('mf-upgraded','yes');location.reload();});
+
     navigator.serviceWorker.register('/sw.js');
   </script>`);
   if(path==='/sw.js')return send(worker.replace(/const MUNSHOT_SDK = '[^']+';/,`const MUNSHOT_SDK = '${origin}/sdk-fixture';`).replace('glow-mf-reliability-v2',upgraded?'glow-mf-reliability-v2':'glow-mf-before-upgrade'),'text/javascript');
@@ -40,8 +41,8 @@ try {
   assert.equal(await page.locator('#views').innerText(),'All Schemes | Category Performance');
   assert((await page.evaluate(()=>caches.keys())).some(k=>k.includes('glow-mf-before-upgrade')));
   upgraded=true;
-  await page.evaluate(()=>navigator.serviceWorker.getRegistration().then(r=>r.update()));
-  await page.waitForFunction(()=>sessionStorage.getItem('mf-upgraded')==='yes'&&document.querySelector('#views').textContent.includes('Company Holdings'));
+  await returnAfterWorkerUpdate(page);
+  await page.waitForFunction(()=>document.querySelector('#views').textContent.includes('Company Holdings'));
   const names=await page.evaluate(()=>caches.keys());
   assert(names.some(k=>k.includes('glow-mf-reliability-v2')));
   assert(!names.some(k=>k.includes('glow-mf-before-upgrade')));

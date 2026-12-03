@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Returning reader, real service worker and real Glow statement bridge. Local only.
 import assert from 'node:assert/strict';
 import { useAiAlertsLayout } from './lib/ai-alerts-layout.mjs';
@@ -110,12 +111,11 @@ try {
     document.querySelector('iframe').remove();
     localStorage.setItem('sattva:ai-alerts:sort:v1','holdings');
     sessionStorage.setItem('start-alerts','1');
-    const { watchWorkerChanges } = await import('/js/core/app-updates.js');
-    watchWorkerChanges(navigator.serviceWorker, () => { sessionStorage.setItem('upgraded','1'); location.reload(); });
+
   });
   legacy = false; holdBook = true;
-  await page.evaluate(() => { navigator.serviceWorker.getRegistration().then(registration => registration.update()); });
-  await page.waitForFunction(() => sessionStorage.getItem('upgraded') === '1' && !!document.querySelector('[data-ai-card]'));
+  await returnAfterWorkerUpdate(page);
+  await page.waitForFunction(() => !!document.querySelector('[data-ai-card]'));
   const sort = page.locator('[data-ai-sort]');
   assert.equal(await sort.inputValue(), 'newest', 'pending saved size sort displays the actual fallback');
   assert.equal(await sort.locator('[value="holdings"]').evaluate(option => option.disabled), true);

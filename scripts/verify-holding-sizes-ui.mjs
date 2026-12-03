@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 import assert from 'node:assert/strict';
 import { useAiAlertsLayout } from './lib/ai-alerts-layout.mjs';
 import { createServer } from 'node:http';
@@ -9,14 +10,14 @@ let upgraded = false, failed = false, checks = 0;
 const book = [0, 1].map(i => ({ isin: `INE${String(i).padStart(9, '0')}`, name: `Company ${i}`, sector: 'Test', ticker: `A${i}`, weightPct: i ? 80 : 20 }));
 const html = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/css/tailwind.css"><main id="root"></main><script type="module">
 import * as tab from '/js/tabs/ai-alerts.js';import * as coverage from '/js/data/coverage.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 import { currentDay } from '/js/ui/ai-alert-utils.js';
 coverage.prime({holdings:${JSON.stringify(book)}});
 window.fixtureEvents=${JSON.stringify(book)}.flatMap(h=>['earnings','announcements','insider'].map((feed,i)=>({id:h.ticker+feed,ticker:h.ticker,company:h.name,feed,feedLabel:feed,day:currentDay(),time:'12:00',headline:h.name+' material fraud risk '+i,keywordIds:['fraud'],importance:'high',direction:'negative',tab:'daily-alerts'})));
 window.ctx={root:document.querySelector('#root'),scope:'portfolio',params:{}};tab.render(window.ctx);
 window.hideAlerts=()=>{tab.destroy();document.querySelector('#root').innerHTML='';};window.showAlerts=()=>tab.render(window.ctx);
 window.refreshSizes=async()=>{await (await import('/js/core/refresh.js')).refreshAll();};
-watchWorkerChanges(navigator.serviceWorker,()=>location.reload());await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
+await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
 </script>`;
 const daily = `import {currentDay} from '../ui/ai-alert-utils.js';export const today=currentDay;export const onChange=()=>()=>{};export const readCachedAlertWindow=async()=>null;
 export async function collect({scope}){return {day:currentDay(),scope,events:window.fixtureEvents,feeds:['earnings','announcements','insider'].map(id=>({id,status:'ok',reachesToday:true})),pending:0};}`;
@@ -63,7 +64,7 @@ try{
   await page.reload();await page.waitForFunction(()=>window.ready);
   await page.locator('[data-ai-unlock]').waitFor();
   const before=await page.evaluate(()=>caches.keys());upgraded=true;
-  await page.evaluate(async()=> (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await page.locator('[data-ai-holding-size]').first().waitFor({timeout:30000});
   assert.equal(await page.locator('[data-ai-unlock]').count(),0);
   assert.equal(await page.locator('iframe').count(),0,'default sizes create no Family sign-in frame');

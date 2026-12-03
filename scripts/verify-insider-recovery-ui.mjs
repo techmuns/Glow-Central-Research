@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Isolated browser regression for failed opening reads, independent captures and returning readers.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -20,13 +21,13 @@ const html = `<!doctype html><link rel="stylesheet" href="/css/tailwind.css"><ma
 import * as tab from '/js/tabs/insider-trades.js';
 import { insider as feed } from '/js/data/filings.js';
 import * as coverage from '/js/data/coverage.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 coverage.prime({holdings:[{ticker:'TEST',name:'Test Company'}]});
 window.feed=feed; window.tab=tab;
 window.render=scope=>tab.render({root:document.querySelector('#root'),scope,data:{universe:[]},params:{},setParamsQuiet(){},live:{register(){},start(){},stop(){}}});
 window.render('universe');
 if (location.search.includes('upgrade')) {
-  watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+
   await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
 }
 window.ready=true;
@@ -146,7 +147,7 @@ try {
   assert.match(await warm.locator('#root').innerText(),/needs the Worker/);
   await warm.evaluate(() => localStorage.setItem('insider-reader-preference','retained'));
   upgraded = true;
-  await warm.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(warm);
   await warm.waitForFunction(() => !!document.querySelector('[data-score-table]'),null,{timeout:30000});
   assert.doesNotMatch(await warm.locator('#root').innerText(),/needs the Worker/);
   assert(await warm.getByRole('button',{name:'Filters',exact:true}).isVisible(),'returning readers receive the compact toolbar');

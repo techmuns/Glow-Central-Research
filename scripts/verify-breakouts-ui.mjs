@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Actual dashboard, local-only capture fixture, including a returning service-worker session.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -138,9 +139,8 @@ try{
  assert.equal(await page.evaluate(async()=>(await import('/js/ui/sources.js')).testRelease),1);
  assert.equal(await page.evaluate(async()=>(await import('/js/tabs/ai-alerts.js')).testRelease),1);
  revision=2;
- const upgraded=page.waitForEvent('framenavigated',{predicate:frame=>frame===page.mainFrame(),timeout:30000});
- await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update();});
- await upgraded;await cell.waitFor();
+ await returnAfterWorkerUpdate(page);
+ await cell.waitFor();
  assert.equal(await page.evaluate(async()=>(await import('/js/data/breakout-live.js')).testRelease),2);
  assert.equal(await page.evaluate(async()=>(await import('/js/data/alert-pool.js')).testRelease),2,'returning reader adopts the updated pool module');
  assert.equal(await page.evaluate(async()=>(await import('/js/data/filings.js')).testRelease),2,'returning reader receives source identity coverage metadata');

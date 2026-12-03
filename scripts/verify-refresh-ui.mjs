@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // Real browser + service worker. Every request stays on this local fixture server.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -15,8 +16,8 @@ const html = `<!doctype html><html><head><link rel="stylesheet" href="/css/tailw
 import { statusControl } from '/js/ui/components.js';
 import * as registry from '/js/core/refresh.js';
 import { conditionalJson } from '/js/core/store.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
-watchWorkerChanges(navigator.serviceWorker, () => location.reload());
+
+
 let context='news', changed=null, unregister=null;
 window.calls=0;
 const control=statusControl({getTimestamp:()=>null,getRefreshKey:()=>context,subscribeContext:fn=>{changed=fn;return()=>{};},
@@ -83,9 +84,8 @@ try {
   assert((await page.evaluate(async () => (await fetch('/js/core/store.js')).text())).includes(previousStoreMarker));
   await page.evaluate(() => localStorage.setItem('refresh-upgrade-reader-state', 'retained'));
   upgraded = true;
-  const upgradedNavigation = page.waitForEvent('framenavigated', { predicate: frame => frame === page.mainFrame() });
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
-  await upgradedNavigation;
+  await returnAfterWorkerUpdate(page);
+
   await page.waitForFunction(async () => !(await caches.keys()).some(key => key.includes('previous-conditional-read-release')));
   await page.waitForFunction(() => window.ready && navigator.serviceWorker.controller);
   assert.equal(await page.evaluate(async () => (await fetch('/js/core/store.js')).text()),

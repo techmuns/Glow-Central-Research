@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // AI Alerts retains KPI search and evidence after removing the card's KPI heading and chips.
 // The real tab and ranking read locally collected fixture events; no production requests.
 //
@@ -59,8 +60,7 @@ import * as coverage from '/js/data/coverage.js';
 coverage.prime({holdings:${JSON.stringify(holdings)}});
 tab.render({root:document.querySelector('#root'),scope:'portfolio',params:{}});
 if (new URLSearchParams(location.search).has('upgrade')) {
-  const { watchWorkerChanges } = await import('/js/core/app-updates.js');
-  watchWorkerChanges(navigator.serviceWorker, () => location.reload());
+
   await navigator.serviceWorker.register('/sw.js');
   await navigator.serviceWorker.ready;
   window.ready = true;
@@ -195,7 +195,7 @@ try {
   assert(oldCaches.length > 0, 'returning reader has a warm immutable cache');
   await returning.evaluate(() => localStorage.setItem('kpi-reader-state', 'retained'));
   legacy = false;
-  await returning.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(returning);
   await returning.waitForFunction(() => window.ready && document.querySelector('[data-ai-card]') && !document.querySelector('[data-ai-kpis]'));
   assert.equal(await returning.locator('[data-ai-kpi]').count(), 0, 'automatic reload removes the cached chips');
   assert.equal(await returning.evaluate(() => localStorage.getItem('kpi-reader-state')), 'retained');

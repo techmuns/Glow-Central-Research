@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // The real portfolio reader under a controlling service worker, including an
 // already-open legacy session. All assets/data are local; inference is a fixture.
 import { researchFixtureAsset } from './lib/research-ui-fixture.mjs';
@@ -81,15 +82,11 @@ try {
   console.log('Reproduced: a warm legacy cache serves the dashboard instead of the portfolio reader.');
   await page.evaluate(async () => {
     document.querySelector('iframe').remove();
-    const { watchWorkerChanges } = await import('/js/core/app-updates.js');
-    watchWorkerChanges(navigator.serviceWorker, () => { sessionStorage.setItem('portfolio-cache-upgraded', 'yes'); location.reload(); });
+
   });
   upgraded = true;
-  await Promise.all([
-    page.waitForEvent('domcontentloaded'),
-    page.evaluate(() => { navigator.serviceWorker.getRegistration().then(registration => registration.update()); }),
-  ]);
-  await page.waitForFunction(() => sessionStorage.getItem('portfolio-cache-upgraded') === 'yes' && document.title === 'Cache upgrade fixture');
+  await returnAfterWorkerUpdate(page);
+  await page.waitForFunction(() => document.title === 'Cache upgrade fixture');
   const cacheNames = await page.evaluate(() => caches.keys());
   assert(!cacheNames.some(name => name.includes('legacy-portfolio-fixture')), 'old cache is evicted during the existing-session upgrade');
   assert.equal(cacheNames.filter(name => name.startsWith('sattva-dashboard-')).length, 1, 'one new release replaces the legacy cache');

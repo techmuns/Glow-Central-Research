@@ -1,3 +1,4 @@
+import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
 // A returning, controlled reader upgrades the immutable News graph and semantic feedback.
 // All reads and votes are local fixtures; the test never starts a collector or touches production.
 import assert from 'node:assert/strict';
@@ -12,7 +13,7 @@ const html = `<!doctype html><link rel="stylesheet" href="/css/tailwind.css"><li
 import * as tab from '/js/tabs/news.js';
 import { recentNews as feed } from '/js/data/filings.js';
 import * as coverage from '/js/data/coverage.js';
-import { watchWorkerChanges } from '/js/core/app-updates.js';
+
 const company={ticker:'LTIM',isin:'INE214T01019',name:'LTI Mindtree Limited'};
 const rows=[{...company,company:company.name,title:'LTI Mindtree guidance update',source:'Mint',date:'2026-10-14',
  publishedAt:'2026-10-14T08:00:00+05:30',summary:'Original publisher standfirst.',url:'https://example.test/story',
@@ -21,7 +22,7 @@ Object.assign(feed,{rows:()=>rows,isLoaded:()=>true,setWindow:()=>false,setWante
  onChange:()=>()=>{},load:async()=>{},meta:()=>({kind:'news',loaded:true,covered:1,rowCount:1,rows,failed:0,pending:0,outstanding:0})});
 coverage.prime({holdings:[company]});
 tab.render({root:document.querySelector('#reading'),scope:'portfolio',live:{register(){},start(){},stop(){}}});
-watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+
 await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
 </script>`;
 // Old release marker and a legacy table module create a genuinely warm baseline.
@@ -60,7 +61,7 @@ try {
   assert.equal(await page.locator('[data-legacy-news]').count(), 1, 'returning reader starts on cached table');
   assert(!(await page.evaluate(() => caches.keys())).some(key => key.includes('news-card-parity-v1')));
   upgraded = true;
-  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await returnAfterWorkerUpdate(page);
   await page.locator('.news-card-table .news-story').waitFor();
   assert.equal(await page.locator('[data-legacy-news]').count(), 0, 'open reader replaces the legacy table automatically');
   assert(await page.locator('.news-story-thumbnail img').isVisible(), 'new image component is loaded through the upgraded graph');
