@@ -20,7 +20,7 @@ export const TAB_META = Object.freeze({
   framework: {
     id: 'framework',
     title: 'Framework',
-    subtitle: 'Every company scored on the desk’s framework and governance gate.',
+    subtitle: 'Every company scored on the desk’s framework — five criteria at 0–2 plus a governance gate.',
     // Folded into the unified Framework tab (id 'funnel', titled "Framework"): its Qualitative view and
     // deep-dive now live there. Kept routable (hidden from the tab bar) so the editable scoring grid and
     // saved/deep links still resolve. Two lists, one scorecard: the client's list and the best stocks.
