@@ -16,6 +16,7 @@ import { assembleEvidence, attachCallDocuments } from './lib/framework-evidence.
 import { answerModelCall, FRAMEWORK_MODEL } from './lib/framework-llm.mjs';
 import { screenerBestStocks } from '../public/js/data/funnel.js';
 import { claudeCredential } from '../worker/research-claude.mjs';
+import { webEvidenceFor } from '../worker/web-search.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const data = (f) => resolve(here, '../public/data', f);
@@ -57,14 +58,17 @@ export function selectDue(withTicker, prior, announcements, now, concalls, broke
 
 /** The pure orchestration — `modelCall` is injectable so it is testable offline with no key/network. Returns
  *  { store, summary }. A model/contract failure for one company is logged and skipped, never fatal. */
-export async function runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements, concalls = [], brokers = [], news = [], prior = {}, modelCall = answerModelCall, now = Date.now(), limit = 40, apiKey } = {}) {
+export async function runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements, concalls = [], brokers = [], news = [], prior = {}, modelCall = answerModelCall, webEvidence = async () => [], now = Date.now(), limit = 40, apiKey } = {}) {
   const schema = buildResponseSchema(criteria);
   const kept = { ...(prior.companies || {}) };
   const due = selectDue(companies.filter((c) => c.ticker), kept, announcements, now, concalls, brokers, news).slice(0, limit);
   let answered = 0, skippedNoEvidence = 0, failed = 0;
   const failures = [];
   for (const c of due) {
-    const evidence = assembleEvidence({ ticker: c.ticker, fundamentals: fundByTicker.get(String(c.ticker).toUpperCase()), announcements, concalls, brokers, news });
+    // An independent web-search governance pass as `extra`, OFF by default (webEvidence resolves to []),
+    // so the batch and the on-demand button hand the model identical evidence unless an operator enabled it.
+    const extra = await webEvidence(c).catch(() => []);
+    const evidence = assembleEvidence({ ticker: c.ticker, fundamentals: fundByTicker.get(String(c.ticker).toUpperCase()), announcements, concalls, brokers, news, extra });
     if (!evidence.length) { skippedNoEvidence++; continue; }  // never spend a model call on no evidence
     try {
       const { data: raw, model } = await modelCall({ apiKey, system: SYSTEM_PROMPT, user: buildUserPrompt({ company: c.name, ticker: c.ticker, criteria, gate, evidence }), schema });
@@ -118,9 +122,17 @@ async function main() {
     console.error('[framework-answers] no Bedrock key (set CLAUDE_KEY / AWS_BEARER_TOKEN_BEDROCK in the workflow). Nothing written.');
     process.exit(1);
   }
+  // Independent web-search governance pass (A7c), OFF unless an operator sets BOTH FRAMEWORK_WEB_SEARCH=1 and
+  // MUNS_TOKEN in the workflow env. When off this is undefined (the pure default resolves to [] per company),
+  // so the committed answers read the company's own documents exactly as before. Muns rejects unfamiliar
+  // source IPs, so whether a GitHub runner can reach it is for the operator to confirm when enabling; a failed
+  // call contributes [] and is never fatal.
+  const webEvidence = process.env.FRAMEWORK_WEB_SEARCH === '1' && process.env.MUNS_TOKEN
+    ? (c) => webEvidenceFor(process.env, { company: c.name, ticker: c.ticker }).then((r) => r.items)
+    : undefined;
   const { store, summary } = await runFrameworkAnswers({
     criteria: fw.criteria, gate: fw.gate, companies, fundByTicker, announcements, concalls, brokers, news, prior,
-    now: Date.now(), limit, apiKey,
+    webEvidence, now: Date.now(), limit, apiKey,
   });
   writeFileSync(data('framework-answers.json'), JSON.stringify(store, null, 2) + '\n');
   console.log(`[framework-answers] answered ${summary.answered}, skipped(no-evidence) ${summary.skippedNoEvidence}, failed ${summary.failed} of ${summary.due} due; store now ${store.counts.companies} companies.`);
