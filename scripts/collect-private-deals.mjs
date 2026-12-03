@@ -12,6 +12,7 @@
 // curl, not fetch: Mint and Economic Times refuse node's fetch with a 24-byte 403 (see worker/rss-news.mjs).
 // Exit 0 wrote (or nothing new), 2 every feed failed (the committed file is untouched), 1 a real fault.
 import fs from 'node:fs';
+import { readNewsJson } from './lib/news-json-storage.mjs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
@@ -57,8 +58,13 @@ function readHeadline(title, summary) {
   // A single-letter brand needs an explicit startup descriptor and amount.
   const single = /\b(?:startup|start-up|company|brand) ([A-Z]) (?=(?:raises|raised|secures|secured) (?:[$₹]|Rs\.?\s*\d|INR\s*\d))/.exec(head);
   // Parse terms separately from the explicitly identified short issuer.
+  const brand = /\binvest(?:s|ed) capital in (?:[\w-]+ ){0,3}brand ([\p{Ll}][\p{Ll}\p{M}-]*(?: [\p{Ll}][\p{Ll}\p{M}-]*){0,2})(?=[;,]|$)/u.exec(head);
+  // Only an explicit brand with a distinctive spelling, never a generic phrase.
+  const stylized = brand && /[^\x00-\x7f]/.test(brand[1]) ? brand[1] : '';
+  if (stylized) head = head.slice(0, brand.index) + brand[0].slice(0, -stylized.length) + 'Issuer';
   const deal = single ? extractDeal('Issuer ' + head.slice(single.index + single[0].length), summary) : extractDeal(head, summary);
   if (!deal) return null;
+  if (stylized && deal.company === 'Issuer') deal.company = stylized;
   if (single) {
     if (deal.kind !== 'funding' || deal.company !== 'Issuer') return null;
     deal.company = single[1];
@@ -126,10 +132,17 @@ export function observe(item, feed, { listed = new Set(), now = Date.now() } = {
   const at = Date.parse(item.publishedAt || '');
   if (Number.isFinite(at) && at > now + 600000) return { skip: 'future' };
   if (Number.isFinite(at) && now - at > MAX_AGE_DAYS * 86400000) return { skip: 'old' };
-  const deal = readHeadline(item.title, item.summary);
+  const deal = readHeadline(item.clause || item.title, item.summary);
   if (!deal) return { skip: 'not-a-deal' };
   const cred = credibilityOf(item.publisher);
-  if (!inIndia(item.title, item.summary, cred.id, { ...deal, publisher: item.publisher, indiaFeed: !!feed.india })) return { skip: 'not-india' };
+  // Exact domestic issuer for reports without a city/currency (Business
+  // Standard, 2 Dec 2026, aviation story 126120201258). No fuzzy aliases.
+  if (!(deal.company === 'Akasa Air' && deal.subject === 'Akasa Air') && !inIndia(item.title, item.summary, cred.id, { ...deal, publisher: item.publisher, indiaFeed: !!feed.india })) return { skip: 'not-india' };
+  if (/\bsecures (?:fresh )?funding commitments\b/i.test(item.title)) {
+    deal.status = 'talks';
+    const parties = /\bsigned agreements with ([A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,4} and [A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,4})(?=[,.])/u.exec(item.summary || '');
+    if (parties) deal.investors = parties[1];
+  }
   const key = companyKey(deal.company);
   if (listed.has(key)) return { skip: 'listed' };
   const day = Number.isFinite(at) ? new Date(at + 19800000).toISOString().slice(0, 10) : null;
@@ -140,7 +153,52 @@ export function observe(item, feed, { listed = new Set(), now = Date.now() } = {
 
 export function emptyCapture() { return { version: 1, generatedAt: null, feeds: [], observations: [] }; }
 
-export async function collect(state, { fetcher = curlFetch, now = () => new Date().toISOString(), feeds = CAPTURE_FEEDS, listed = listedNames(), gapMs = 400 } = {}) {
+// Only split unambiguous two-target announcements. Never allocate a combined
+// consideration to either target. The original URL and headline remain intact.
+function reports(item) {
+  const pair = /^(.+?) (?:to buy|to acquire|acquires|buys) (\d+(?:\.\d+)?%) stake in ([^,]+), (\d+(?:\.\d+)?%) (?:stake )?in ([^,;]+)$/i.exec(item.title);
+  if (pair) return [2, 4].map(i => ({ ...item, clause: pair[1] + ' ' + (/\bto (?:buy|acquire)\b/i.test(item.title) ? 'to buy' : 'buys') + ' ' + pair[i] + ' stake in ' + pair[i+1] }));
+  const both = /^(.+?) (?:to spend .{1,32} )?to (?:acquire|buy) stakes in (.+?) and (.+)$/i.exec(item.title);
+  if (both) {
+    const legs = [...String(item.summary || '').slice(0, 400).matchAll(/(\d+(?:\.\d+)?%) stake in (.{1,100}?) for ((?:Rs\.?|₹|INR)\s*[\d,.]+\s*(?:crore|cr)\b)/gi)];
+    if (legs.length === 2 && legs.every((leg, i) => leg[2].toLowerCase().endsWith(both[i+2].toLowerCase()))) {
+      return legs.map((leg, i) => ({ ...item, clause: both[1] + ' to buy ' + leg[1] + ' stake in ' + both[i+2] + ' for ' + leg[3] }));
+    }
+  }
+  // Unallocated aggregate amounts cannot be assigned to the first company.
+  if (/\b(?:buy|acquire) (?:stakes in [^,]+(?:,| and )|[^,]+, [^,]+ for (?:Rs\.?|₹|INR))/i.test(item.title)) return [];
+  return [item];
+}
+
+// Runner only. Read existing public snapshots once, never the reader's private
+// roster, never dispatch another collection. Do not copy full articles or query
+// metadata into the deal payload. A broken snapshot cannot block other desks.
+export function savedNews(root = 'public/data') {
+  return ['market-news', 'news'].map(name => {
+    const id = 'saved-' + name;
+    try {
+      const data = readNewsJson(path.join(root, name + '.json'));
+      const rows = name === 'market-news' ? data.articles : Object.values(data.byTicker).flat();
+      const items = [], seen = new Set();
+      for (const row of rows) {
+        if (typeof row?.title !== 'string' || !row.title || !/^https:\/\//i.test(row.url) || !Number.isFinite(Date.parse(row.publishedAt)) || seen.has(row.url)) continue;
+        if (!/\b(?:raises?|raised|secured?|secures|funding|acquires?|acquired|invests?|invested|stakes? in|merges?|venture debt|pre-ipo|seed round|series [a-h])\b/i.test(row.title)) continue;
+        // Broad listed-company news contains orders, capex, asset sales and
+        // block trades. Only import explicit private-market signals.
+        if (!/\b(?:start-?up|unlisted|private(?:ly held| equity| credit| limited)|venture (?:capital|debt)|seed (?:round|funding)|series [a-h]|pre-ipo|angel round|funding round|growth equity|funding commitments)\b/i.test(row.title + ' ' + String(row.summary || '').slice(0, 350))
+          && !/\d+% stake in .+?, \d+% (?:stake )?in |\bstakes in .+ and /i.test(row.title)) continue;
+        const publisher = row.publisher || row.source;
+        if (typeof publisher !== 'string' || !publisher) continue;
+        seen.add(row.url);
+        items.push({ title: row.title, url: row.url, publishedAt: row.publishedAt, publisher, summary: String(row.summary || '').slice(0, 400) });
+      }
+      return { id, publisher: 'Saved ' + name, items, capturedAt: data.capturedAt, scanned: rows.length,
+        partial: data.failedCount > 0 || data.sources?.some(s => !s.ok || s.feedsOk < s.feeds) };
+    } catch { return { id, publisher: 'Saved ' + name, items: [], error: 'Saved news unavailable' }; }
+  });
+}
+
+export async function collect(state, { fetcher = curlFetch, now = () => new Date().toISOString(), feeds = CAPTURE_FEEDS, saved = [], listed = listedNames(), gapMs = 400 } = {}) {
   // Fill only blanks from the retained original headline, on identical issuers.
   // No re-keying, deletion or re-dating of historical reports.
   const originalByReport = new Map();
@@ -155,13 +213,22 @@ export async function collect(state, { fetcher = curlFetch, now = () => new Date
   }));
   const report = [];
   let added = 0, ok = 0;
-  for (const feed of feeds) {
+  for (const feed of [...feeds, ...saved]) {
     let res;
-    try { res = await fetcher(feed.url); }
+    try { res = feed.items ? { status: null } : await fetcher(feed.url); }
     catch { res = { status: 0, error: 'unreachable' }; }
     const entry = { id: feed.id, publisher: feed.publisher, checkedAt: now(), status: res.status, ok: false, items: 0, deals: 0, added: 0, error: null };
-    if (res.status >= 200 && res.status < 300 && /<item[\s>]/i.test(res.body)) {
-      const items = parseItems(res.body, feed);
+    let items = [];
+    if (feed.items) {
+      items = feed.items;
+      entry.items = items.length; entry.scanned = feed.scanned; entry.sourceCapturedAt = feed.capturedAt || null;
+      const age = Date.parse(entry.checkedAt) - Date.parse(feed.capturedAt);
+      entry.checkedAt = entry.sourceCapturedAt;
+      entry.ok = !feed.error && age >= -600000 && age <= 4 * 3600000;
+      entry.error = feed.error || (entry.ok ? null : 'Saved news stale or undated');
+      if (entry.ok && feed.partial) { entry.ok = false; entry.error = 'Upstream news coverage partial'; }
+    } else if (res.status >= 200 && res.status < 300 && /<item[\s>]/i.test(res.body)) {
+      items = parseItems(res.body, feed);
       entry.items = items.length;
       const expected = res.body.match(/<item(?:\s|>)/gi).length;
       const checked = Date.parse(entry.checkedAt);
@@ -174,20 +241,20 @@ export async function collect(state, { fetcher = curlFetch, now = () => new Date
       } else if (Math.max(...dates) < checked - 14 * 86400000) {
         entry.ok = false; entry.error = 'No publication in 14 days; feed currency unconfirmed';
       } else ok++;
-      for (const item of items) {
-        const r = observe(item, feed, { listed, now: Date.parse(now()) });
-        if (!r.observation) continue;
-        entry.deals++;
-        // Re-parsing the very same article under a corrected issuer/kind
-        // must not append a second transaction under a different hash.
-        const priorId = originalByReport.get(item.url + '\n' + item.title);
-        const before = held.get(priorId || r.observation.id);
-        if (!before) { held.set(r.observation.id, { ...r.observation, firstSeenAt: now() }); entry.added++; added++; }
-      }
     } else entry.error = res.error || (res.status ? `HTTP ${res.status}` : 'unreachable') + (res.status === 200 ? ' — not an RSS document' : '');
+    for (const item of items.flatMap(reports)) {
+      const r = observe(item, feed, { listed, now: Date.parse(now()) });
+      if (!r.observation) continue;
+      entry.deals++;
+      // Re-parsing the very same article under a corrected issuer/kind
+      // must not append a second transaction under a different hash.
+      const priorId = !item.clause && originalByReport.get(item.url + '\n' + item.title);
+      const before = held.get(priorId || r.observation.id);
+      if (!before) { held.set(r.observation.id, { ...r.observation, firstSeenAt: now() }); entry.added++; added++; }
+    }
     report.push(entry);
     console.log(`${feed.id.padEnd(20)} ${entry.ok ? `${String(entry.items).padStart(3)} items · ${String(entry.deals).padStart(3)} deals · ${entry.added} new` : `FAILED ${entry.error}`}`);
-    if (gapMs) await new Promise(r => setTimeout(r, feed.google ? Math.max(2000, gapMs) : gapMs));
+    if (!feed.items && gapMs) await new Promise(r => setTimeout(r, feed.google ? Math.max(2000, gapMs) : gapMs));
   }
   const observations = [...held.values()].sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || '') || a.id.localeCompare(b.id));
   // A failed feed keeps its last good check time, so the page can say how old that source's read is.
@@ -199,7 +266,7 @@ export async function collect(state, { fetcher = curlFetch, now = () => new Date
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const state = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : emptyCapture();
   if (state.version !== 1 || !Array.isArray(state.observations)) { console.error('Unreadable private-deals capture; refusing to overwrite.'); process.exit(1); }
-  const { state: next, added, ok } = await collect(state);
+  const { state: next, added, ok } = await collect(state, { saved: savedNews() });
   if (!ok && !added) { console.error('Every deal feed failed; the committed capture is unchanged.'); process.exit(2); }
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
   fs.writeFileSync(FILE + '.tmp', JSON.stringify(next)); fs.renameSync(FILE + '.tmp', FILE);
