@@ -3,7 +3,7 @@
 // collector's merge-never-delete capture. No network.
 import assert from 'node:assert/strict';
 import { extractDeal, inIndia, parseAmount, credibilityOf, consolidateDeals, fromInc42Row, sameCompany, companyKey } from '../public/js/data/private-deals-shared.js';
-import { collect, parseItems, observe, emptyCapture } from './collect-private-deals.mjs';
+import { CAPTURE_FEEDS, collect, parseItems, observe, emptyCapture } from './collect-private-deals.mjs';
 
 // --- Reading a headline ---------------------------------------------------------------------------
 const d1 = extractDeal('Specialty chemicals startup altM raises $10.3 Mn led by Rainmatter, Mela Ventures');
@@ -101,4 +101,49 @@ const later = await collect(first.state, { fetcher: async () => ({ status: 0, bo
 assert.equal(later.ok, 0); assert.equal(later.state.observations.length, 2, 'A failed read never deletes a captured report');
 assert.equal(later.state.feeds.find(f => f.id === 'entrackr').lastOkAt, '2026-11-12T10:00:00.000Z', 'A failed feed keeps its last good time');
 assert.equal(consolidateDeals(first.state.observations).length, 1, 'The two reports fold into one deal');
+
+const source = CAPTURE_FEEDS.find(f => f.id === 'indian-startup-news');
+const bs = CAPTURE_FEEDS.find(f => f.id === 'bs-startups');
+assert.equal(new Set(CAPTURE_FEEDS.map(f => f.id)).size, CAPTURE_FEEDS.length);
+assert.equal(source.url, 'https://indianstartupnews.com/rss');
+assert.equal(bs.url, 'https://www.business-standard.com/rss/companies/start-ups-10113.rss');
+const read = (title, feed = source) => observe({ title, publisher: feed.publisher, url: 'https://example.com/report' }, feed, { listed }).observation;
+const short = read('AI startup M has raised $9 million from RTP Global');
+assert.deepEqual([short.company, short.amount, short.investors, short.sector], ['M', '$9 Mn', 'RTP Global', 'AI']);
+assert.equal(read('US-based startup M raises $9 million'), undefined);
+assert.equal(read('B2B fintech startup Clover has secured ₹50 crore in a pre-IPO round').round, 'Pre-IPO');
+assert.equal(read('Clover has raised over $5 million in venture debt').round, 'Debt');
+assert.equal(read('Clover raises funds from North Capital').investors, 'North Capital');
+assert.equal(read('North Capital invests in fintech startup Clover').company, 'Clover');
+assert.equal(read('North Capital infuses ₹50 crore into Clover').amount, '₹50 Cr');
+assert.equal(read('North Capital buys 51% stake in Clover for ₹21 Cr').kind, 'acquisition');
+assert.equal(read('North Capital buys 50% stake in Clover').kind, 'funding');
+assert.equal(read('North Capital to buy 23% of Clover for ₹30 crore').status, 'talks');
+assert.equal(read('North Capital buys 52pc stake in Listed Co'), undefined);
+assert.equal(read('Bay raises $40 million in private credit', CAPTURE_FEEDS.find(f => f.id === 'google-credit')), undefined);
+for (const title of ['Clover raises ₹50 crore in IPO', 'Clover secures two letters of award worth ₹70 crore',
+  'Meet John Doe: Aerospace researcher raises $14 million', 'North buys villa plots for Rs 40 crore',
+  'Clover secures NBFC registration, targets ₹500 crore', 'Clover to invest ₹500 crore in 5 years']) {
+  assert.equal(read(title), undefined, title);
+}
+const headline = 'Indian B2B fintech startup Clover raises ₹50 crore in pre-IPO funding';
+const xml = rss([[headline, 'https://indianstartupnews.com/clover']]);
+const options = { feeds: [source, bs], listed, gapMs: 0, now: () => '2026-11-13T00:00:00Z',
+  fetcher: async url => url === source.url ? { status: 200, body: xml } : { status: 200, body: xml.replace('</rss>', '') } };
+const trial = await collect(emptyCapture(), options);
+assert.equal(trial.ok, 1);
+assert.equal(trial.added, 1);
+assert.equal(trial.state.feeds[1].ok, false);
+const [row] = trial.state.observations;
+assert.deepEqual([row.title, row.company, row.sector, row.businessModel, row.round], [headline, 'Clover', 'Fintech', 'B2B', 'Pre-IPO']);
+delete row.businessModel;
+row.sector = 'Reported sector';
+const repeated = await collect(trial.state, options);
+assert.equal(repeated.added, 0);
+assert.deepEqual(repeated.state.observations, [{ ...row, businessModel: 'B2B' }]);
+
+const stale = await collect(trial.state, { ...options, now: () => '2026-12-03T00:00:00Z' });
+assert.equal(stale.ok, 0);
+assert.equal(stale.state.feeds[0].lastOkAt, trial.state.feeds[0].lastOkAt);
+assert.equal(stale.state.observations.length, 1);
 console.log('PASS private deals: headline reading, India and listed filters, folding across sources, credibility-led fields, shown disagreements, merge-never-delete capture.');
