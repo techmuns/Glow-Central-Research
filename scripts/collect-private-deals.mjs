@@ -59,7 +59,8 @@ function readHeadline(title, summary) {
   const stake = !raising && /^(.+?) (acquires|buys|takes|picks up|to acquire|to buy) (?:an? )?(\d+(?:\.\d+)?)\s*(?:%|pc\b|per cent\b|percent\b) (?:equity stake in |stake in |in |of )(.+)$/i.exec(head);
   if (stake) {
     if (!(+stake[3] > 0 && +stake[3] <= 100) || /^(?:shares|equity|assets|the shares|the assets)\b/i.test(stake[4])) return null;
-    head = stake[1] + ' acquires ' + (+stake[3] > 50 ? 'majority' : 'minority') + ' stake in ' + stake[4];
+    const buyer = stake[1].replace(/\s+(?:agrees|agreed|signs?|signed|enters? into|entered into)(?: (?:an? |the )?(?:definitive |binding |share purchase )*agreement)?$/i, '');
+    head = buyer + ' acquires ' + (+stake[3] > 50 ? 'majority' : 'minority') + ' stake in ' + stake[4];
   }
   // A single-letter brand needs an explicit startup descriptor and amount.
   const single = /\b(?:startup|start-up|company|brand) ([A-Z]) (?=(?:raises|raised|secures|secured) (?:[$₹]|Rs\.?\s*\d|INR\s*\d))/.exec(head);
@@ -77,8 +78,9 @@ function readHeadline(title, summary) {
     deal.subject = head.slice(0, single.index + single[0].length).trim();
   }
   if ((stake && /^to /i.test(stake[2])) || verb === 'to invest' || verb === 'to buy') deal.status = 'talks';
-  if (deal.amount && /\b(?:raised|raises|secured|secures) (?:over|more than) (?=[$₹]|Rs\.?\s*\d|INR\s*\d)/i.test(title)) {
-    deal.amount = 'Over ' + deal.amount;
+  const bound = /\b(up to|upto|at most|at least|over|more than|less than|under)\s+(?=[$₹€£]|(?:Rs\.?|INR|USD)\s*\d)/i.exec(title);
+  if (deal.amount && bound && !/(?:[$₹€£]|(?:Rs\.?|INR|USD)\s*)\s*\d/i.test(title.slice(0, bound.index))) {
+    deal.amount = bound[1][0].toUpperCase() + bound[1].slice(1).toLowerCase() + ' ' + deal.amount;
     deal.amountValue = null; // no exact value for numeric comparisons
   }
   // Only descriptors attached to the funding subject, never an investor's
@@ -149,7 +151,6 @@ export function observe(item, feed, { listed = new Set(), now = Date.now() } = {
   // Standard, 2 Dec 2026, aviation story 126120201258). No fuzzy aliases.
   if (!(deal.company === 'Akasa Air' && deal.subject === 'Akasa Air') && !inIndia(item.title, item.summary, cred.id, { ...deal, publisher: item.publisher, indiaFeed: !!feed.india })) return { skip: 'not-india' };
   if (/\bsecures (?:fresh )?funding commitments\b/i.test(item.title)) {
-    deal.status = 'talks';
     const parties = /\bsigned agreements with ([A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,4} and [A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,4})(?=[,.])/u.exec(item.summary || '');
     if (parties) deal.investors = parties[1];
   }
@@ -176,7 +177,9 @@ function reports(item) {
     }
   }
   // Unallocated aggregate amounts cannot be assigned to the first company.
-  if (/\b(?:buy|acquire) (?:stakes in [^,]+(?:,| and )|[^,]+, [^,]+ for (?:Rs\.?|₹|INR))/i.test(item.title)) return [];
+  if (/\b(?:buy|acquire) stakes in [^,]+(?:,| and )/i.test(item.title)) return [];
+  const second = /\b(?:buy|acquire) [^,]+, (.+?) for (?:Rs\.?|₹|INR)/i.exec(item.title);
+  if (second && !/^(?:an?|the)\s/i.test(second[1]) && /^[\p{Lu}][\w.-]*(?: [\p{Lu}][\w.-]*){0,4}$/u.test(second[1])) return [];
   return [item];
 }
 
