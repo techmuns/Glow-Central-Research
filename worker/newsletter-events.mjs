@@ -1,6 +1,6 @@
 import {newsletterRequest} from './newsletter-request.mjs';
 // A reading-only partition of a company's published filings and news. Never remove a source row or a delivery key.
-import { newsAiEnabled, newsModelCall, objectSchema } from './newsletter-openai.mjs';
+import { openaiConfigured, newsModelCall, objectSchema } from './newsletter-openai.mjs';
 import { boundedJson } from '../public/js/data/family-book-contract.js';
 import { bedrockConfig, bedrockConfigured, claudeCredential } from './research-claude.mjs';
 import { editorialPriority } from './newsletter-editorial.mjs';
@@ -196,7 +196,9 @@ async function reviewEventBatch({ candidates, batch = 0, env, fetcher = fetch, b
   const { reports, rows, eligible } = candidates;
   const base = { eligible, requested: reports.length, reviewed: 0, combined: 0 };
   const done = groups => { apply(groups, rows, batch); return { ...base, ok: true, reviewed: reports.length, combined: reports.length - groups.length }; };
-  if (newsAiEnabled(env)) {
+  // The budgeted newsModelCall path is OpenAI's; a Bedrock-only deployment uses this module's own
+  // direct Claude call below (EVENT_INSTRUCTIONS verbatim, max_tokens 4000, no shared news budget).
+  if (openaiConfigured(env)) {
     try {
       const input = JSON.stringify(reports);
       const id = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`events-v3:${input}`)))].map(b => b.toString(16).padStart(2,'0')).join('');

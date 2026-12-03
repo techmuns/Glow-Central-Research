@@ -1034,7 +1034,7 @@ export async function buildBrief({ edition, day, settings, env, fetcher = fetch,
   // Notes see the final groups, including every publisher's qualifications and source text.
   brief.ai = includeAi ? await readAiNotes({ env, fetcher, now, companies: briefStats(brief).companies, sectors: new Map(holdings.map((h) => [currentSymbol(h.ticker), h.sector && !/^unclassified$/i.test(h.sector) ? h.sector : null])) })
     : { ok: false, reason: 'preview', requested: 0, answered: 0, items: {} };
-  if (contentService && newsAiEnabled(env)) brief.newsAiBudget = contentService.newsBudget.status(now);
+  if (contentService?.newsBudget && newsAiEnabled(env)) brief.newsAiBudget = contentService.newsBudget.status(now);
   brief.reported = briefStories(brief).flatMap(s => (s.keys || []).map(key => ({ key, publishedAt: s.at })));
   return brief;
 }
