@@ -130,9 +130,12 @@ function financialsStrip(fund) {
     chip('pe', 'P/E', 'x'),
     chip('pb', 'P/B', 'x'),
     chip('divYieldPct', 'Div Y', 'pct'),
-    // Derived (data/dcf.js), present only where a P/E and price let it be computed.
+    // Derived (data/dcf.js), present only where a P/E and price let it be computed. The forward DCF
+    // (fair value + upside) and the REVERSE DCF (the annual earnings growth today's price is paying
+    // for, over 10 years) — the founder reads the reverse figure, so it stays on the detailed report.
     chip('dcfFairValue', 'DCF fair value', 'rs'),
     chip('dcfUpsidePct', 'DCF upside', 'pctSigned'),
+    chip('dcfImpliedGrowthPct', 'DCF implied growth', 'pct'),
   ].filter(Boolean).join('');
   if (!chips) return '';
   const dcfNote = fund.dcfUpsidePct != null
