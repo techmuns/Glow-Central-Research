@@ -9,6 +9,7 @@ import {
 import {
   runFunnel, defaultConfig, passesFilter, sectorCounts, missingDataCount,
 } from '../public/js/data/funnel.js';
+import { overlay, RICH_FIELDS } from './build-funnel-fundamentals.mjs';
 
 let pass = 0, fail = 0;
 const ok = (name, fn) => { try { fn(); pass++; } catch (e) { fail++; console.error(`✗ ${name}\n   ${e.message}`); } };
@@ -145,6 +146,23 @@ ok('sectorCounts + missingDataCount', () => {
   assert.equal(sc.find((s) => s.sector === 'Industrials').count, 4);
   const miss = missingDataCount(UNIV, defaultConfig().quant);
   assert.equal(miss, 1); // only E has all-null for the enabled criteria
+});
+
+// ---- the rich-walk overlay fills roce/roe/pe only where the CSV left them null ---
+ok('overlay fills roce/roe/pe from the walk ONLY where the base is null (never overrides the CSV)', () => {
+  // roce/roe/pe must be overlaid — this is the fix that lets the authenticated walk's small-cap
+  // figures reach the tab instead of sitting unused in funnel-universe-rich.json.
+  for (const k of ['roce', 'roe', 'pe']) assert.ok(RICH_FIELDS.includes(k), `${k} is overlaid`);
+  // a small-cap the CSV left blank: the walk fills it.
+  const gap = overlay({ roce: null, roe: null, pe: null, salesGrowth3y: null },
+    { roce: 8.93, roe: 6.02, pe: 17.7, salesGrowth3y: 12 });
+  assert.equal(gap.roce, 8.93); assert.equal(gap.roe, 6.02); assert.equal(gap.pe, 17.7);
+  // a large-cap the CSV already carries: the walk NEVER overrides it.
+  const csv = overlay({ roce: 31.97, roe: 23.97, pe: 34.91 }, { roce: 32, roe: 24, pe: 38.1 });
+  assert.equal(csv.roce, 31.97); assert.equal(csv.roe, 23.97); assert.equal(csv.pe, 34.91);
+  // a null in the walk never blanks a figure the base has, and null-over-null stays null.
+  assert.equal(overlay({ roce: 12 }, { roce: null }).roce, 12);
+  assert.equal(overlay({ roce: null }, { roce: null }).roce, null);
 });
 
 // ---- the shipped snapshot is well-formed --------------------------------------

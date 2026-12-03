@@ -164,7 +164,22 @@ async function main() {
   const companies = { ...(existing.companies || {}) };
   const freshCut = Date.now() - STALE_DAYS * 864e5;
   // Re-read only what is missing or stale, so a scheduled run resumes rather than restarts.
+  const neverRead = (t) => { const e = companies[t]; return !e || !e.readAt; };
   let todo = tickers.filter((t) => { const e = companies[t]; return !e || !e.readAt || new Date(e.readAt).getTime() < freshCut; });
+  // Order the work: NEVER-READ companies first (breadth), then stale refreshes oldest-first (even
+  // freshness). The CSV is market-cap-descending and a run's budget covers only the first ~1,600, so
+  // the old "CSV order" meant every weekly run re-read the largest companies — which all go stale between
+  // weekly runs — and NEVER reached the unwalked tail: it sat at ~2,618 of ~5,554 for exactly this reason.
+  // Never-read first lets the walk REACH the whole market over successive runs (largest uncovered first —
+  // the sort is stable, so market-cap order is kept among the never-read); then, once every company has
+  // an entry, refreshing the OLDEST first spreads freshness across the whole universe instead of forever
+  // re-reading the top by market cap and letting the tail rot.
+  todo.sort((a, b) => {
+    const na = neverRead(a); const nb = neverRead(b);
+    if (na !== nb) return na ? -1 : 1;           // never-read before stale
+    if (na) return 0;                            // both never-read: keep the CSV's market-cap order
+    return new Date(companies[a].readAt) - new Date(companies[b].readAt); // both stale: oldest first
+  });
   if (LIMIT) todo = todo.slice(0, LIMIT);
 
   const cookie = await login();
