@@ -12,8 +12,8 @@
 import { escapeHtml } from '../core/dom.js';
 import { openModal } from './screener.js';
 import { fmtMetric } from '../data/funnel-metrics.js';
-import { isLoaded as brokersLoaded, reports as brokerReportsAll } from '../data/broker-reports.js';
-import { brokerCall, brokerDirection } from '../data/broker-reports-shared.js';
+import { isLoaded as brokersLoaded, reports as brokerReportsAll, load as brokersLoad } from '../data/broker-reports.js';
+import { brokerDirection, mergeReports, BROKER_WINDOW_DAYS } from '../data/broker-reports-shared.js';
 import { citesLine, upgradeCites, resolveConcallDoc } from './framework-cites.js';
 import { renderIdeaReport, quickSheetHtml, prettyDate } from './framework-idea-view.js';
 // The "Full 5-minute idea" report block: one saved copy per company, shared with the whole desk. It draws
@@ -246,24 +246,81 @@ const watchFund = (f) => [
   isBad('profitVar3y', f.profitVar3y) && `Profit fell over 3 yrs — ${f.profitVar3y}%`,
 ].filter(Boolean);
 
-function streetView(ticker) {
-  try {
-    if (!ticker || !brokersLoaded()) return '';
-    const mine = brokerReportsAll().filter((r) => r.ticker === ticker && r.publishedAt);
-    if (!mine.length) return '';
-    const byBroker = new Map();
-    for (const r of [...mine].sort((a, b) => String(a.publishedAt).localeCompare(String(b.publishedAt)))) byBroker.set(r.broker, r);
-    const latest = [...byBroker.values()].sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
-    const pos = latest.filter((r) => brokerDirection(r) === 'positive').length;
-    const neg = latest.filter((r) => brokerDirection(r) === 'negative').length;
-    const consensus = `${latest.length} broker${latest.length > 1 ? 's' : ''} in the last 30 days${pos ? ` · ${pos} positive` : ''}${neg ? ` · ${neg} cautious` : ''}`;
-    const rows = latest.slice(0, 6).map((r) => {
-      const dir = brokerDirection(r), tone = dir === 'positive' ? 'good' : dir === 'negative' ? 'bad' : '';
-      const call = brokerCall(r);
-      return `<div class="fwd-brk"><span class="fwd-brk-name">${escapeHtml(r.broker)}</span><span class="fwd-brk-call ${tone}">${call ? escapeHtml(call) : 'report'}</span></div>`;
-    }).join('');
-    return `<div class="fwd-sh">What the Street says</div><p class="fwd-idea-note">${escapeHtml(consensus)}</p><div class="fwd-brks">${rows}</div>`;
-  } catch { return ''; }
+// "What the Street says" — the brokers' own calls on this company, as the valuation TABLE the desk
+// asked for: recommendation, target, upside and the revenue-growth / EPS a broker STATED, one row per
+// broker (digest and standalone folded, newest first), each row the broker's own latest note and a
+// link to the post it was read from. Nothing is modelled, averaged or derived — it is the Street's
+// view, not the desk's; a missing figure is an em dash whose title says so, never a 0. This mirrors
+// the AI-Insights tab's broker table (js/tabs/ai-insights.js), sharing its data rules through
+// broker-reports-shared.js; the markup is the fwd-* namespace so the popup needs no tab CSS.
+function brokerStatedCell(value, fromPdf) {
+  if (value) {
+    const src = fromPdf ? 'Read from the broker’s PDF report, verbatim' : 'Stated in the broker’s post, verbatim';
+    return `<td class="fwd-brk-fig"><span title="${escapeHtml(src)}">${escapeHtml(String(value))}</span></td>`;
+  }
+  return '<td class="fwd-brk-fig"><span class="fwd-brk-na" title="Not stated in the post, and its PDF report has not been read">—</span></td>';
+}
+
+function brokerRow(r) {
+  const dir = brokerDirection(r), tone = dir === 'positive' ? 'good' : dir === 'negative' ? 'bad' : '';
+  const rec = r.kind === 'initiation'
+    ? `<span class="fwd-brk-rec init" title="Initiated coverage">INITIATE${r.rating ? ` · ${escapeHtml(r.rating)}` : ''}</span>`
+    : r.rating ? `<span class="fwd-brk-rec ${tone}">${escapeHtml(r.rating)}</span>`
+    : '<span class="fwd-brk-na" title="No rating word in the post">—</span>';
+  const prev = r.previous?.rating
+    ? `<div class="fwd-brk-prev" title="The same broker’s previous rated report">was ${escapeHtml(r.previous.rating)}${r.previous.target != null ? ` · TP ₹${Number(r.previous.target).toLocaleString('en-IN')}` : ''} · ${escapeHtml(prettyDate(String(r.previous.publishedAt).slice(0, 10)))}</div>`
+    : '';
+  const target = r.target != null ? `₹${Number(r.target).toLocaleString('en-IN')}` : '<span class="fwd-brk-na" title="No target printed in the post">—</span>';
+  const upside = r.upsidePct != null
+    ? `<span class="${r.upsidePct < 0 ? 'bad' : r.upsidePct > 0 ? 'good' : ''}">${r.upsidePct < 0 ? '' : '+'}${escapeHtml(String(r.upsidePct))}%</span>`
+    : '<span class="fwd-brk-na">—</span>';
+  const note = r.points ? `<div class="fwd-brk-note">${escapeHtml(String(r.points))}</div>` : '';
+  const href = /^https:\/\//i.test(String(r.url || '')) ? r.url : null;
+  const name = href
+    ? `<a class="fwd-brk-bname" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(r.broker)}’s note ↗">${escapeHtml(r.broker)}</a>`
+    : `<span class="fwd-brk-bname">${escapeHtml(r.broker)}</span>`;
+  return `<tr class="fwd-brk-row ${tone}">
+    <td class="fwd-brk-broker">${name}${note}</td>
+    <td class="fwd-brk-date">${escapeHtml(prettyDate(String(r.publishedAt).slice(0, 10)))}</td>
+    <td class="fwd-brk-reccell">${rec}${prev}</td>
+    <td class="fwd-brk-tp">${target}</td>
+    <td class="fwd-brk-up">${upside}</td>
+    ${brokerStatedCell(r.revGrowth, r.figuresFromPdf)}
+    ${brokerStatedCell(r.eps, r.figuresFromPdf)}
+  </tr>`;
+}
+
+// The body of the Street block: reading / none-captured / the table. Returned on open and again by the
+// mount once the broker feed has loaded, so the block never silently vanishes on a company whose
+// brokers simply had not been read when the popup opened.
+function streetTable(ticker, name) {
+  if (!brokersLoaded()) return '<p class="fwd-idea-note" data-fwd-street-note>Reading broker reports…</p>';
+  const mine = brokerReportsAll().filter((r) => r.ticker === ticker && r.url && r.publishedAt);
+  const list = mergeReports(mine).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)) || String(b.id).localeCompare(String(a.id)));
+  if (!list.length) return `<p class="fwd-idea-note" data-fwd-street-note>No broker report naming ${escapeHtml(name || 'this company')} came through the research channel in the last ${BROKER_WINDOW_DAYS} days.</p>`;
+  const pos = list.filter((r) => brokerDirection(r) === 'positive').length;
+  const neg = list.filter((r) => brokerDirection(r) === 'negative').length;
+  const consensus = `${list.length} broker${list.length > 1 ? 's' : ''} in the last ${BROKER_WINDOW_DAYS} days${pos ? ` · ${pos} positive` : ''}${neg ? ` · ${neg} cautious` : ''} · rating and target are each broker’s own words`;
+  const rows = list.slice(0, 10).map(brokerRow).join('');
+  const extra = list.length - 10;
+  const more = extra > 0 ? `<p class="fwd-foot fwd-foot-tight">+${extra} more broker report${extra > 1 ? 's' : ''} in the window.</p>` : '';
+  return `<p class="fwd-idea-note" data-fwd-street-note>${escapeHtml(consensus)}</p>
+    <div class="fwd-brk-wrap" role="region" tabindex="0" aria-label="Broker calls" data-table-scroll>
+      <table class="fwd-brk-tbl">
+        <thead><tr>
+          <th scope="col">Broker</th><th scope="col">Report date</th><th scope="col">Recommendation</th>
+          <th scope="col">Target</th><th scope="col">Upside</th><th scope="col">Revenue growth</th><th scope="col">EPS</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>${more}
+    <p class="fwd-foot fwd-foot-tight">Each row is a broker’s own latest note — rating, target and upside as printed; revenue growth and EPS read verbatim from the post or its PDF, blank where neither states them, never derived.</p>`;
+}
+
+function streetView(ticker, name) {
+  if (!ticker) return '';   // no NSE symbol in our feeds → nothing to look up
+  return `<section class="fwd-street"><div class="fwd-sh">What the Street says</div>
+    <div data-fwd-street-body>${streetTable(ticker, name)}</div></section>`;
 }
 
 function ideaThesis(row, criteriaLen, name) {
@@ -298,7 +355,7 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
   return `<div class="fwd-idea">
     ${reportBlock}
     <div data-fwd-quick>${quick}</div>
-    ${streetView(company.ticker)}
+    ${streetView(company.ticker, company.name)}
     ${financialsStrip(fund)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
   </div>`;
@@ -465,6 +522,14 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   if (onOpenFull) root.querySelector('[data-fwd-full]')?.addEventListener('click', () => { try { onOpenFull(); } catch {} });
   // The on-demand detailed AI report in the 5-Minute Idea panel.
   wireIdeaReport(root, company, { render: renderReport });
+  // The broker valuation table fills whether or not the feed was loaded when the popup opened, so the
+  // "What the Street says" block never silently vanishes on a company whose brokers we hadn't read yet.
+  if (company.ticker && !brokersLoaded()) {
+    brokersLoad().then(() => {
+      const el = root.querySelector('[data-fwd-street-body]');
+      if (el?.isConnected) el.innerHTML = streetTable(company.ticker, company.name);
+    }).catch(() => {});
+  }
   // A con-call citation drawn before the con-call feed was held becomes its link once it is.
   upgradeCites(root);
   // Each figure in "The numbers" opens its history — fetched only when a chip is pressed.
