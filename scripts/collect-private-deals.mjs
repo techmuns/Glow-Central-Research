@@ -39,18 +39,24 @@ export const CAPTURE_FEEDS = [
 // Keep the untouched headline and link in the observation. Adapt only explicit
 // transaction wording, then use the same issuer, currency and round rules.
 function readHeadline(title, summary) {
-  if (/\b(?:to invest|invests?|invested)\b.*\bin (?:\d+ (?:years?|months?)\b|[^,;]*\b(?:plant|factory|infrastructure|capacity expansion)\b)/i.test(title)) return null;
+  const action = /\b(raises|raised|secures|secured|bags|closes|receives|invests|invested|to invest|to buy|buys|acquires|to acquire)\b/i.exec(title);
+  const verb = action?.[1].toLowerCase();
+  const investing = ['invests', 'invested', 'to invest'].includes(verb);
+  if (investing && /\bin (?:\d+ (?:years?|months?)\b|(?:[^,;]+ )?(?:plant|factory|infrastructure|capacity expansion)(?:$|[,;]| (?:in|at|to|over|for|by)\b))/i.test(title)) return null;
   if (/^Meet\s+.+:|\bletters? of award\b|\b(?:villa plots?|flat in|NBFC registration|raises (?:its )?stake in)\b/i.test(title)) return null;
   let head = title.replace(/^(?:Tech\d+\s*\|\s*)/i, '').replace(/\bhas (raised|secured|closed|acquired)\b/i, '$1')
     .replace(/\b(?:raises|raised|secures|secured) funds? (from|in|led by)\b/i, 'raises funding $1')
     .replace(/\braised over (?=[$₹]|Rs\.?\s*\d|INR\s*\d)/i, 'raised more than ')
     .replace(/\b(?:pumps|infuses) ((?:Rs\.?|INR|₹|\$|USD)\s*[\d,.]+\s*(?:crores?|cr|mn|million|bn|billion|m)?) into /i, 'invests $1 in ');
+  // If the raise comes first, a later planned purchase is use of proceeds.
+  const raising = ['raises', 'raised', 'secures', 'secured', 'bags', 'closes', 'receives'].includes(verb);
+  if (raising) head = head.split(/\s+to (?:buy|acquire|invest|merge)\b/i)[0];
   // In "invests in", the shared amount-first reader otherwise consumes the
   // separator. Require a named startup or brand, not a sector or a project.
   head = head.replace(/\b(invests|invested) in (?=(?:[\w-]+ ){0,3}(?:startup|brand|platform|company) )/i, '$1 capital in ');
   // Pre-IPO is private. Keep the public IPO, QIP and listing exclusions.
   head = head.replace(/\bpre[- ]ipo(?=\s+(?:funding|round|placement|investment|financing)\b)/ig, 'preIPO');
-  const stake = /^(.+?) (acquires|buys|takes|picks up|to acquire|to buy) (?:an? )?(\d+(?:\.\d+)?)\s*(?:%|pc\b|per cent\b|percent\b) (?:equity stake in |stake in |in |of )(.+)$/i.exec(head);
+  const stake = !raising && /^(.+?) (acquires|buys|takes|picks up|to acquire|to buy) (?:an? )?(\d+(?:\.\d+)?)\s*(?:%|pc\b|per cent\b|percent\b) (?:equity stake in |stake in |in |of )(.+)$/i.exec(head);
   if (stake) {
     if (!(+stake[3] > 0 && +stake[3] <= 100) || /^(?:shares|equity|assets|the shares|the assets)\b/i.test(stake[4])) return null;
     head = stake[1] + ' acquires ' + (+stake[3] > 50 ? 'majority' : 'minority') + ' stake in ' + stake[4];
@@ -70,7 +76,11 @@ function readHeadline(title, summary) {
     deal.company = single[1];
     deal.subject = head.slice(0, single.index + single[0].length).trim();
   }
-  if ((stake && /^to /i.test(stake[2])) || /\b(?:to invest|to buy)\b/i.test(title)) deal.status = 'talks';
+  if ((stake && /^to /i.test(stake[2])) || verb === 'to invest' || verb === 'to buy') deal.status = 'talks';
+  if (deal.amount && /\b(?:raised|raises|secured|secures) (?:over|more than) (?=[$₹]|Rs\.?\s*\d|INR\s*\d)/i.test(title)) {
+    deal.amount = 'Over ' + deal.amount;
+    deal.amountValue = null; // no exact value for numeric comparisons
+  }
   // Only descriptors attached to the funding subject, never an investor's
   // industry or a use of proceeds. Leave unreported classifications blank.
   if (deal.kind === 'funding' && !deal.acquirer && deal.subject.endsWith(deal.company)) {
@@ -233,12 +243,13 @@ export async function collect(state, { fetcher = curlFetch, now = () => new Date
       const expected = res.body.match(/<item(?:\s|>)/gi).length;
       const checked = Date.parse(entry.checkedAt);
       const dates = items.map(i => Date.parse(i.publishedAt)).filter(Number.isFinite);
+      entry.undated = items.length - dates.length;
       if (dates.length) entry.latestPublishedAt = new Date(Math.max(...dates)).toISOString();
       entry.ok = items.length === expected && /<\/rss\s*>/i.test(res.body);
       if (!entry.ok) entry.error = 'Partial RSS: ' + items.length + '/' + expected + ' items or missing closing tag';
-      else if (dates.length !== items.length || dates.some(at => at > checked + 600000)) {
-        entry.ok = false; entry.error = 'Missing or future publication dates';
-      } else if (Math.max(...dates) < checked - 14 * 86400000) {
+      else if (dates.some(at => at > checked + 600000)) {
+        entry.ok = false; entry.error = 'Future publication dates';
+      } else if (dates.length && Math.max(...dates) < checked - 14 * 86400000) {
         entry.ok = false; entry.error = 'No publication in 14 days; feed currency unconfirmed';
       } else ok++;
     } else entry.error = res.error || (res.status ? `HTTP ${res.status}` : 'unreachable') + (res.status === 200 ? ' — not an RSS document' : '');
@@ -250,6 +261,9 @@ export async function collect(state, { fetcher = curlFetch, now = () => new Date
       // must not append a second transaction under a different hash.
       const priorId = !item.clause && originalByReport.get(item.url + '\n' + item.title);
       const before = held.get(priorId || r.observation.id);
+      if (before && !before.publishedAt && r.observation.publishedAt && before.id === r.observation.id) {
+        held.set(before.id, { ...before, publishedAt: r.observation.publishedAt, date: r.observation.date });
+      }
       if (!before) { held.set(r.observation.id, { ...r.observation, firstSeenAt: now() }); entry.added++; added++; }
     }
     report.push(entry);
