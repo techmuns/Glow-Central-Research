@@ -3,7 +3,10 @@
 // collector's merge-never-delete capture. No network.
 import assert from 'node:assert/strict';
 import { extractDeal, inIndia, parseAmount, credibilityOf, consolidateDeals, fromInc42Row, sameCompany, companyKey } from '../public/js/data/private-deals-shared.js';
-import { CAPTURE_FEEDS, collect, parseItems, observe, emptyCapture } from './collect-private-deals.mjs';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { savedNews, CAPTURE_FEEDS, collect, parseItems, observe, emptyCapture } from './collect-private-deals.mjs';
 
 // --- Reading a headline ---------------------------------------------------------------------------
 const d1 = extractDeal('Specialty chemicals startup altM raises $10.3 Mn led by Rainmatter, Mela Ventures');
@@ -146,4 +149,31 @@ const stale = await collect(trial.state, { ...options, now: () => '2026-12-03T00
 assert.equal(stale.ok, 0);
 assert.equal(stale.state.feeds[0].lastOkAt, trial.state.feeds[0].lastOkAt);
 assert.equal(stale.state.observations.length, 1);
+assert.equal(read("Nikhil Kamath's WTF invests in beauty brand indē wild; says more").company, 'indē wild');
+const root = mkdtempSync(join(tmpdir(), 'deal-news-'));
+try {
+  const capturedAt = options.now();
+  const a = { publisher: 'Business Standard', title: 'Akasa Air secures fresh funding commitments from two global investors',
+    summary: 'The airline has signed agreements with Amansa Capital and MITIMCo, while existing investors returned.',
+    publishedAt: capturedAt, url: 'https://example.com/air' };
+  const b = { source: 'Business Standard', title: 'Physicswallah to buy 30% stake in College Vidya, 51% in TeamLease Edtech',
+    summary: 'Indian education company announces investments.', publishedAt: capturedAt, url: 'https://example.com/pair', ticker: 'PRIVATE-QUERY' };
+  const c = { ...b, title: 'PhysicsWallah to spend Rs 134 crore to acquire stakes in College Vidya and TeamLease EdTech',
+    summary: 'Indian company will buy a 30% stake in online platform College Vidya for Rs 60.01 crore and a 51% stake in TeamLease EdTech for Rs 74.14 crore.',
+    url: 'https://example.com/terms' };
+  writeFileSync(join(root, 'market-news.json'), JSON.stringify({ capturedAt, articles: [a, b] }));
+  writeFileSync(join(root, 'news.json'), JSON.stringify({ capturedAt, byTicker: { ABC: [b, c, { ...a, title: 'Company signs order', url: 'https://example.com/nondeal' }] } }));
+  const offline = { ...options, feeds: [], saved: savedNews(root), fetcher: () => assert.fail('unexpected request') };
+  const result = await collect(emptyCapture(), offline);
+  assert.equal(result.added, 5);
+  assert.ok(!JSON.stringify(result.state).includes('PRIVATE-QUERY'));
+  const folded = consolidateDeals(result.state.observations);
+  assert.equal(folded.length, 3);
+  assert.equal(folded.find(x => x.company === 'Akasa Air').investors, 'Amansa Capital and MITIMCo');
+  assert.equal(folded.find(x => x.kind === 'acquisition').amount, '₹74.14 Cr');
+  assert.equal(folded.find(x => x.company === 'College Vidya').amount, '₹60.01 Cr');
+  assert.equal((await collect(result.state, offline)).added, 0);
+  writeFileSync(join(root, 'news.json'), '{');
+  assert.equal(savedNews(root)[1].error, 'Saved news unavailable');
+} finally { rmSync(root, { recursive: true, force: true }); }
 console.log('PASS private deals: headline reading, India and listed filters, folding across sources, credibility-led fields, shown disagreements, merge-never-delete capture.');
