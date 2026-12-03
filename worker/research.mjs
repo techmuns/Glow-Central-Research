@@ -4,7 +4,7 @@
 // This route keeps the provider credential off the device, applies the final evidence-only
 // instruction, and normalises the provider's NDJSON stream to the dashboard's small NDJSON events.
 
-import { providerEvidence, researchEvidenceChars, PORTFOLIO_REASONING_MAX_CHARS, PORTFOLIO_POSITIONS_MAX_CHARS } from '../public/js/research/evidence-shared.js';
+import { providerEvidence, researchEvidenceChars, PORTFOLIO_REASONING_MAX_CHARS, PORTFOLIO_POSITIONS_MAX_CHARS, DEEP_DIVE_MAX_CHARS } from '../public/js/research/evidence-shared.js';
 import { questionNeedsPortfolio, validPositionSizes } from '../public/js/research/portfolio-bridge.js';
 import { finalAnswerFilter } from './research-answer.mjs';
 import { researchHistory } from '../public/js/research/history.js';
@@ -206,7 +206,13 @@ export function validateResearchBody(body) {
       return { ok: false, status: 409, error: 'invalid_portfolio_positions', message: 'Fresh, complete holdings context is required. Please ask again.' };
     }
   }
-  if (researchEvidenceChars(evidence) > ((evidence.businessContext?.kind === 'portfolio-reasoning' || evidence.sources?.some(source => source.id === 'mutual-funds' && source.status === 'ready')) ? PORTFOLIO_REASONING_MAX_CHARS : MAX_EVIDENCE_CHARS)) {
+  // A single-company deep-dive report (the 5-Minute Idea's full write) deliberately carries the
+  // company's whole recent history, so it admits a much larger packet than a Q&A. Same-origin only,
+  // and still bounded by MAX_BODY_BYTES above, so the flag only raises the evidence ceiling.
+  const evidenceBound = body.deepDive ? DEEP_DIVE_MAX_CHARS
+    : (evidence.businessContext?.kind === 'portfolio-reasoning' || evidence.sources?.some(source => source.id === 'mutual-funds' && source.status === 'ready')) ? PORTFOLIO_REASONING_MAX_CHARS
+    : MAX_EVIDENCE_CHARS;
+  if (researchEvidenceChars(evidence) > evidenceBound) {
     return { ok: false, status: 413, error: 'evidence_too_large', message: 'The dashboard evidence packet is too large. Narrow the question and try again.' };
   }
 

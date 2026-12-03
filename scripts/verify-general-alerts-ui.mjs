@@ -18,6 +18,14 @@ const data = (path) => JSON.parse(readFileSync(resolve(root, `data/${path}`)));
 const IST_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });
 const UPCOMING_DAY = IST_DAY.format(new Date(Date.now() + 5 * 86400000));
 const UPCOMING_FAR_DAY = IST_DAY.format(new Date(Date.now() + 40 * 86400000));
+// The "original retained" NSE rows must stay OLD retained history — older than 30 days (so the
+// Last-30/This-month windows exclude them) yet inside the ~90-day retention window (so All history
+// keeps them). A literal date rots: 2026-09-04 was 89 days old on 2 Dec (in-window, green) and 90 on
+// 3 Dec (out-of-window, red) — the same expiry the UPCOMING fixture above was fixed for. 60 days is
+// safely between 31 and 89, so it never drifts into a narrower window or out of retention.
+const RETAINED_DAY = IST_DAY.format(new Date(Date.now() - 60 * 86400000));
+// The event-day string the app prints for that old date (daily-alerts.js: en-GB, day/month/year, UTC).
+const RETAINED_DISPLAY = new Date(`${RETAINED_DAY}T08:00:00Z`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const newsCases = JSON.parse(readFileSync(new URL('./fixtures/company-news-attribution.json', import.meta.url))).cases
   .filter(test => ['accent', 'ticker-brand', 'no-keyword', 'snippet-only', 'reported-mismatch'].includes(test.id));
 // Attribution examples must stay inside News' 30-day reader window as the test runs over time.
@@ -101,10 +109,10 @@ const server = createServer((req, res) => {
     }
     if (url.pathname === '/api/super-investors') { const x = data('super-investors.json'); json({ ok: true, investors: x.investors, fetchedAt: x.capturedAt }); return; }
     if (url.pathname === '/api/nse-announcements') { json({ capturedAt: '2026-09-04T08:00:00Z', rows: [
-      { company: 'Sterlite Technologies', ticker: 'STLTECH', publishedAt: '2026-09-04T07:00:00Z', subject: 'Analyst day complete source record', description: 'Original analyst presentation', url: 'https://example.test/analyst.pdf' },
-      { company: 'Sterlite Technologies', ticker: 'STLTECH', publishedAt: '2026-09-04T07:01:00Z', subject: 'Fraud/Default/Arrest & defaultValue <img src=x onerror="window.alertHeadlineInjection=true">', description: 'Original risk disclosure', url: 'https://example.test/risk.pdf' },
+      { company: 'Sterlite Technologies', ticker: 'STLTECH', publishedAt: `${RETAINED_DAY}T07:00:00Z`, subject: 'Analyst day complete source record', description: 'Original analyst presentation', url: 'https://example.test/analyst.pdf' },
+      { company: 'Sterlite Technologies', ticker: 'STLTECH', publishedAt: `${RETAINED_DAY}T07:01:00Z`, subject: 'Fraud/Default/Arrest & defaultValue <img src=x onerror="window.alertHeadlineInjection=true">', description: 'Original risk disclosure', url: 'https://example.test/risk.pdf' },
       { company: 'Undated issuer', ticker: null, publishedAt: null, subject: 'Undated retained item', url: 'https://example.test/undated.pdf' },
-      ...(version > 1 ? [{ company: 'Sterlite Technologies', ticker: 'STLTECH', publishedAt: '2026-09-04T08:00:00Z', subject: 'Newly arrived NSE record', url: 'https://example.test/new.pdf' }] : []),
+      ...(version > 1 ? [{ company: 'Sterlite Technologies', ticker: 'STLTECH', publishedAt: `${RETAINED_DAY}T08:00:00Z`, subject: 'Newly arrived NSE record', url: 'https://example.test/new.pdf' }] : []),
       ...(version > 2 ? [
         { company: 'Sterlite Technologies', ticker: 'STLTECH', publishedAt: `${IST_DAY.format(new Date())}T18:26:00Z`, subject: 'Stream batch first arrival', url: 'https://example.test/stream-first.pdf' },
         { company: 'Sterlite Technologies', ticker: 'STLTECH', publishedAt: `${IST_DAY.format(new Date())}T18:27:00Z`, subject: 'Stream batch second arrival', url: 'https://example.test/stream-second.pdf' },
@@ -421,7 +429,7 @@ try {
   assert.equal((await page.locator('[data-table-search]').inputValue()).toLowerCase(), 'newly arrived nse record');
   await page.waitForFunction(() => document.querySelector('tbody tr[data-row-key] [data-arrival-badge]'));
   assert.equal(await page.locator('[data-arrival-badge]').count(), 1, 'newly received filing is highlighted in the existing table');
-  assert((await page.locator('tbody [data-event-day]').innerText()).includes('4 Sept 2026'), 'old source dates never become published-now claims');
+  assert((await page.locator('tbody [data-event-day]').innerText()).includes(RETAINED_DISPLAY), 'old source dates never become published-now claims');
   if (process.env.GENERAL_ALERTS_ARRIVAL_SCREENSHOT) await page.screenshot({ path: process.env.GENERAL_ALERTS_ARRIVAL_SCREENSHOT });
   await search('no matching arrival');
   assert.equal(await page.locator('[data-arrivals-announcement]').textContent(), '', 'receipt announcements respect search filters');

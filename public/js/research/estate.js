@@ -54,7 +54,7 @@ import { filterCompanyNewsByScope } from '../data/company-news-identity.js';
 import { attributionFor } from '../data/company-news-attribution.js';
 import { telegramCompanyRows, chatterPostEvidence, postExcerpt } from './social.js';
 import { questionWindow, questionTopics, rowContext } from './query-context.js';
-import { PORTFOLIO_REASONING_CHAR_BUDGET, businessContextShare } from './evidence-shared.js';
+import { PORTFOLIO_REASONING_CHAR_BUDGET, businessContextShare, DEEP_DIVE_CHAR_BUDGET } from './evidence-shared.js';
 import { reasoningReadings, portfolioReasoningContext, reasoningSourceSamples } from './reasoning-context.js';
 import { businessIntent, holdingForBusinessRow, businessReadings, portfolioBusinessContext, fitBusinessContext, businessPeerSamples } from './business-context.js';
 import { yieldToInput } from '../core/slices.js';
@@ -89,6 +89,11 @@ const tabOf = (id) => SOURCE_BY_ID.get(id)?.tab || id;
 export const LOADER_TIMEOUT_MS = 6_000;
 const DEFAULT_ROW_LIMIT = 8;
 const MATCH_ROW_LIMIT = 14;
+// A single-company DEEP-DIVE report lifts the per-source row cap so it reads the company's recent
+// HISTORY, not a 14-row sample. Rows are already relevance/recency-ordered, so these take the most
+// recent ones; the char budget (DEEP_DIVE_CHAR_BUDGET) is then the real limiter across sources.
+const DEEP_DIVE_MATCH_ROW_LIMIT = 60;
+const DEEP_DIVE_DEFAULT_ROW_LIMIT = 20;
 
 // Research rows have their own provider-facing allowance. The complete private
 // holdings set is validated separately and compacted without dropping entries.
@@ -414,7 +419,7 @@ export function chooseRows(rows, plan, mapRow, compare = null) {
     item.companyOrder = companyOrder.get(key) ?? companyOrder.size;
   }
   if (companyOrder.size > 1) scored.sort((a, b) => tierOf(a) - tierOf(b) || (tierOf(a) === 0 ? a.companyPass - b.companyPass || a.companyOrder - b.companyOrder : 0) || byRelevance(a, b));
-  const picked = scored.slice(0, matchedRows ? MATCH_ROW_LIMIT : DEFAULT_ROW_LIMIT);
+  const picked = scored.slice(0, matchedRows ? (plan.rowLimit?.match || MATCH_ROW_LIMIT) : (plan.rowLimit?.default || DEFAULT_ROW_LIMIT));
   return {
     ...(plan.business ? { businessReadings: businessReadings(scored.map(item => item.row), plan),
       reasoningRows: scored.map(item => item.row) } : {}),
@@ -1414,6 +1419,9 @@ export async function buildResearchEvidence({ question, scope = 'portfolio', por
   // Phase two: the question, resolved once against everything that loaded.
   const identities = companyIndex(deferred);
   const plan = queryPlan(question, identities, { scope, holdings, history, portfolio, portfolioPositions });
+  // A deep-dive report (large char budget) lifts the per-source row cap so each source contributes its
+  // recent history rather than a 14-row sample; the char budget is then the real limiter across sources.
+  if (Number(charBudget) >= DEEP_DIVE_CHAR_BUDGET) plan.rowLimit = { match: DEEP_DIVE_MATCH_ROW_LIMIT, default: DEEP_DIVE_DEFAULT_ROW_LIMIT };
   // Resolve the question before fetching company-specific discussion. Finish bounded I/O before
   // synchronous estate ranking: a busy main thread must not consume the network deadline before
   // even an immediate post response has a chance to be handled.
