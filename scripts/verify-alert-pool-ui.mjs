@@ -99,7 +99,13 @@ const alertSnapshot = page => page.evaluate(() => {
   const count = document.querySelector('[data-row-count]')?.textContent.trim() || '';
   const chips = Object.fromEntries([...document.querySelectorAll('[data-feed]')].map(chip =>
     [chip.dataset.feed, chip.textContent.trim().replace(/\s+/g, ' ')]));
-  const empty = /^No loaded event\b/.test(document.querySelector('tbody')?.textContent.trim() || '') && /^0\b/.test(count);
+  // A settled 0-count IS the empty result, whatever empty-state copy the table carries: on an empty
+  // day a leftover per-company marker leaves one source "pending", so the message is the honest
+  // "sources still being checked" one rather than the plain "No loaded event". Settledness is proven
+  // by the four conditions below (chips present, nothing "reading…", not busy, not collecting, no
+  // table-loading overlay), not by the copy — and the real assertion (no live capture downloaded) runs
+  // at the call sites regardless. Matches the waitForFunction gate in settledAlerts.
+  const empty = /^0\b/.test(count);
   const ready = (keys.length > 0 || empty) && Object.keys(chips).length > 0 &&
     !Object.values(chips).some(label => label.includes('reading…')) &&
     document.querySelector('[data-alerts-workspace]')?.getAttribute('aria-busy') === 'false' &&
@@ -123,10 +129,13 @@ const settledAlerts = async (page) => {
   await page.waitForFunction(() => {
     const rows = document.querySelectorAll('tbody tr[data-row-key]').length;
     const chips = [...document.querySelectorAll('[data-feed]')];
-    // Today is empty after IST midnight until something dated today is captured: settled then means
-    // the table's own empty state over a zero count, never the placeholders of a read still running.
-    const empty = /^No loaded event\b/.test(document.querySelector('tbody')?.textContent.trim() || '')
-      && /^0\b/.test(document.querySelector('[data-row-count]')?.textContent.trim() || '');
+    // Today is empty after IST midnight until something dated today is captured. A settled collection
+    // (checked below: not collecting, no feed still "reading", no table-loading overlay) with a zero
+    // count IS that settled-empty result, whatever empty-state copy it carries. On an empty day a
+    // leftover per-company marker leaves one source "pending", so the table shows the honest "sources
+    // still being checked" empty message rather than the plain "No loaded event" one — both are
+    // settled, not a read in flight. The real assertion (no live capture downloaded) still runs below.
+    const empty = /^0\b/.test(document.querySelector('[data-row-count]')?.textContent.trim() || '');
     // The feeds may be ready while sliced story grouping still shows the original reports.
     // Compare completed line items, never a fixed-delay sample of an intermediate count.
     return (rows > 0 || empty) && chips.length > 0 && !chips.some((chip) => chip.textContent.includes('reading…'))
