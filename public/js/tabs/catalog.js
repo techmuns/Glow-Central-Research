@@ -20,7 +20,7 @@ export const TAB_META = Object.freeze({
   framework: {
     id: 'framework',
     title: 'Framework',
-    subtitle: 'Score every company on the desk’s framework — five criteria at 0–2 plus a Governance gate. Typed by the desk, shared.',
+    subtitle: 'Every company scored on the desk’s framework and governance gate.',
     // Folded into the unified Framework tab (id 'funnel', titled "Framework"): its Qualitative view and
     // deep-dive now live there. Kept routable (hidden from the tab bar) so the editable scoring grid and
     // saved/deep links still resolve. Two lists, one scorecard: the client's list and the best stocks.
@@ -38,7 +38,7 @@ export const TAB_META = Object.freeze({
   funnel: {
     id: 'funnel',
     title: 'Framework',
-    subtitle: 'Screen the universe in stages down to a short, high-conviction list — then flip the table to the desk’s qualitative Framework (five criteria at 0–2 plus a Governance gate), ranked. Every threshold is editable.',
+    subtitle: 'Screen the universe to a short list, then rank it on the desk’s framework.',
     subviews: [],
     scopeIndependent: true,
     // Keep the header still: Scope and Holding stay visible here, as on the two sheets (shell.js).
@@ -84,7 +84,7 @@ export const TAB_META = Object.freeze({
     title: 'All Alerts',
     navigationGroup: 'alerts',
     layout: 'table',
-    subtitle: 'Opens on Today (IST); older retained alerts remain available through All history.',
+    subtitle: 'Every research feed in one newest-first stream.',
     // No rail. This is one stream and splitting it by feed would rebuild the tabs it exists to
     // collapse — the feed filter in the toolbar does that job without costing a navigation.
     subviews: [],
@@ -98,7 +98,7 @@ export const TAB_META = Object.freeze({
     // AI Insights "open one-pager" links and saved routes still resolve and it can return later.
     hideFromNavigation: true,
     layout: 'table',
-    subtitle: 'Ideas to research from the universe, screened on published fundamentals — each shown with its basis.',
+    subtitle: 'Ideas to research, screened on published fundamentals.',
     subviews: [],
     scopeIndependent: true,
     keepScopeControls: true,
@@ -111,7 +111,7 @@ export const TAB_META = Object.freeze({
     title: 'Earnings Hub',
     navigationTitle: 'Results',
     navigationGroup: 'earnings',
-    subtitle: 'Live quarterly results across the listed universe, updated as companies report.',
+    subtitle: 'Live quarterly results, updated as companies report.',
     // No sub-views: this tab is one table. The shell hides the rail entirely when this is empty.
     subviews: [],
   },
@@ -120,14 +120,14 @@ export const TAB_META = Object.freeze({
     title: 'Con-call',
     navigationTitle: 'Concall',
     navigationGroup: 'earnings',
-    subtitle: 'The complete Screener concall document index, enriched with current-quarter third-party analysis.',
+    subtitle: 'The Screener concall index, with third-party quarterly analysis.',
     // No sub-views: the shell hides the rail entirely when this is empty and the table spans the
     // full width. The schedule is an overlay, not a second page.
     subviews: [],
   },
   'private-market-news': {
     id: 'private-market-news', title: 'Private Market', navigationGroup: 'news-section',
-    subtitle: 'Indian startup funding and M&A, across Inc42, Entrackr, ET, Mint and a dozen more.', subviews: [],
+    subtitle: 'Indian startup funding and M&A.', subviews: [],
     // GLOW-OWNED: the scope applies here. Portfolio is the family's private companies. It is a
     // saveable view like its News siblings (Public Market, Public Chatter) — so it appears in the
     // "Build a Tab" picker. Dropping savedViewAvailable:false was the whole fix for the missing option.
@@ -137,7 +137,7 @@ export const TAB_META = Object.freeze({
     id: 'public-chatter',
     title: 'Public Chatter',
     navigationGroup: 'news-section',
-    subtitle: 'What retail is actually discussing, across ValuePickr, TradingQnA and Google News.',
+    subtitle: 'What retail is actually discussing.',
     // Coverage and Telegram are simple tabs inside this page.
     subviews: [],
     // Telegram has no company scope, so an empty watchlist must not hide the page. Coverage keeps
@@ -147,7 +147,7 @@ export const TAB_META = Object.freeze({
   'breakouts': {
     id: 'breakouts',
     title: 'Screens',
-    subtitle: 'Daily technical scoring and captured prices across the NSE 500 and every listed holding — 16 rules, 24 points.',
+    subtitle: 'Daily technical scans across the NSE 500 and every holding.',
     subviewNavigation: 'tabs',
     subviews: [
       { id: 'momentum-scanner', label: 'Momentum Scanner' },
@@ -159,7 +159,7 @@ export const TAB_META = Object.freeze({
   'super-investors': {
     id: 'super-investors',
     title: 'Super Investors',
-    subtitle: 'Superstar-investor and institutional holdings, quarter on quarter and month on month.',
+    subtitle: 'Superstar-investor and institutional holdings.',
     subviewNavigation: 'toolbar',
     subviews: [
       { id: 'superstar-investors', label: 'Superstar Investors' },
@@ -171,12 +171,10 @@ export const TAB_META = Object.freeze({
     title: 'News',
     navigationTitle: 'Public Market',
     navigationGroup: 'news-section',
-    subtitle:
-      'Company news, updated automatically. Opens on Today (IST); choose another period up to 30 days or This month. ' +
-      'Undated stories have their own filter; older news stays saved in All Alerts.',
+    subtitle: 'Company news, updated automatically.',
     subviews: [],
   },
-  'ipos': { id: 'ipos', title: 'IPOs', navigationGroup: 'announcements', subtitle: 'Official public-issue filings, including unlisted issuers. Newest filings first.', allowEmptyScope: true, subviews: [] },
+  'ipos': { id: 'ipos', title: 'IPOs', navigationGroup: 'announcements', subtitle: 'Official public-issue filings, newest first.', allowEmptyScope: true, subviews: [] },
   'corp-announcements': {
     id: 'corp-announcements',
     title: 'Corp Announcements',
@@ -189,7 +187,7 @@ export const TAB_META = Object.freeze({
     id: 'corporate-actions',
     title: 'Corporate Actions',
     navigationGroup: 'announcements',
-    subtitle: 'One deduplicated feed of NSE actions, enriched with Screener ratios, terms, prices and additional records.',
+    subtitle: 'A deduplicated feed of NSE corporate actions.',
     subviews: [],
   },
   'nse-filings': {
@@ -197,7 +195,7 @@ export const TAB_META = Object.freeze({
     title: 'NSE Filings',
     // Retain saved filing routes and source history without a separate tab button.
     hideFromNavigation: true,
-    subtitle: 'Search captured NSE filing history by company or ticker, with live updates.',
+    subtitle: 'Search captured NSE filing history, with live updates.',
     subviews: [],
   },
   'insider-trades': {

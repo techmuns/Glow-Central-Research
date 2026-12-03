@@ -30,6 +30,10 @@ export function reportBlockHtml(company) {
       </div>
       <p class="fwd-report-status" data-report-tone="busy" data-fwd-status role="status" aria-live="polite">Looking for a saved copy…</p>
       <div class="fwd-report-out" data-fwd-report-out></div>
+      <div class="fwd-report-load" data-fwd-load hidden aria-hidden="true">
+        <span class="fwd-report-spin" aria-hidden="true"></span>
+        <p class="fwd-report-load-cap" data-fwd-load-cap>Writing the report…</p>
+      </div>
     </div>`;
 }
 
@@ -74,8 +78,21 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
   const actions = block.querySelector('[data-fwd-actions]');
   const status = block.querySelector('[data-fwd-status]');
   const out = block.querySelector('[data-fwd-report-out]');
+  const loadEl = block.querySelector('[data-fwd-load]');
+  const loadCap = block.querySelector('[data-fwd-load-cap]');
   const quick = root.querySelector('[data-fwd-quick]');
   if (!actions || !status || !out) return;
+  // The frosted "thinking" overlay (#22): shown only while the report is being prepared and NO text
+  // is on screen yet (checking / starting / waiting / writing-before-first-chunk). The moment the
+  // model's text begins streaming it is hidden so the reader watches the report appear, and it is
+  // never shown over a finished report, an idle Generate button or an error. The generation itself
+  // is owned by data/framework-idea.js and finishes even if this popup closes — the overlay reassures
+  // the reader of that; it does not gate the work.
+  const loading = (on, cap) => {
+    if (!loadEl) return;
+    if (on && cap != null && loadCap) loadCap.textContent = cap;
+    loadEl.hidden = !on;
+  };
   const ticker = normTicker(company.ticker);
   const alive = () => block.isConnected;
   let shown = null;
@@ -92,6 +109,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
   let streamFrame = 0, streamText = '';
   const endStream = () => { if (streamFrame) cancelAnimationFrame(streamFrame); streamFrame = 0; };
   const show = (text, streaming = false) => {
+    loading(false);   // text is on screen now — never blur a report the reader can read
     if (streaming) {
       shown = null;
       streamText = text;
@@ -111,7 +129,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     render(out, text, false);
     if (quick) quick.hidden = true;
   };
-  const unshow = () => { endStream(); shown = null; out.replaceChildren(); if (quick) quick.hidden = false; };
+  const unshow = () => { endStream(); loading(false); shown = null; out.replaceChildren(); if (quick) quick.hidden = false; };
   const setButtons = (...list) => actions.replaceChildren(...list.filter(Boolean));
   const button = (label, cls, attrs, onClick) => {
     const b = document.createElement('button');
@@ -219,6 +237,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
   const waitFor = (since) => {
     state('waiting');
     say('busy', `Someone on the desk is writing this report now (started ${agoOf(since)}) — it will appear here when it’s ready.`);
+    if (!shown) loading(true, 'Someone on the desk is writing this report…');   // don't blur an older copy already on screen
     setButtons(generateButton('Generate anyway', false, true));
     poll = setTimeout(async () => {
       poll = null;
@@ -243,6 +262,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
       const changed = j.status !== last;
       last = j.status;
       if (j.status === 'starting') {
+        if (!shown) loading(true, 'Starting the report…');
         if (changed) { state('writing'); say('busy', 'Starting the report…'); setButtons(busyButton('Starting…')); }
         return;
       }
@@ -255,6 +275,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
       }
       if (j.status === 'writing') {
         if (j.text) show(j.text, true);
+        else if (!shown) loading(true, 'Writing the report — saved for the desk even if you close this.');
         if (changed) {
           state('writing');
           say('busy', 'Writing the report — about half a minute. It’s saved for everyone when it finishes, even if you close this.');
@@ -301,7 +322,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     state('checking');
     setButtons();
     if (local) { show(local.text); say('busy', `This device’s copy · generated ${dateOf(local.at)} · checking the desk’s copy…`); }
-    else say('busy', 'Looking for a saved copy…');
+    else { say('busy', 'Looking for a saved copy…'); loading(true, 'Looking for a saved copy…'); }
     const read = await readIdea(ticker);
     if (!alive()) return;
     const meanwhile = inflightFor(ticker);

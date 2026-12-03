@@ -36,7 +36,7 @@ import { paintDirectEquity, equityProvenanceHtml } from './family-book-equity.js
 export const meta = {
   id: 'family-book',
   title: 'Family Book',
-  subtitle: 'The family office book as the wealth platforms’ statements print it — every account, consolidated, synced daily from GlowVentures.',
+  subtitle: 'The family office book, consolidated across every account.',
   subviews: VIEWS,
   // The switch is two words on the title row, not a 70px white card above a table whose whole
   // point is the rows. The shell still routes #/research/family-book/<view>; see
