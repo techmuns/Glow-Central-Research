@@ -98,9 +98,18 @@ try {
   await page.locator('[data-sheet-cancel]').click();
   // A reader in a second, embedded Framework session is mid-search when the release arrives.
   const host = await context.newPage();
+  host.setDefaultTimeout(30000);
+  host.on('pageerror', error => errors.push(error.message));
   await host.goto(origin + '/embed-fixture');
   const reader = host.frameLocator('iframe[title="Research"]');
-  await reader.locator('[data-fnl-stage="universe"]').first().click();
+  const stage = reader.locator('[data-fnl-stage="universe"]').first();
+  try { await stage.click(); }
+  catch (error) {
+    console.error('Embedded Framework failed to open', await Promise.all(host.frames().map(f =>
+      f.evaluate(() => ({ path: location.pathname, route: location.hash, title: document.title,
+        heading: document.querySelector('main h2, main h1')?.textContent })).catch(() => null))), errors);
+    throw error;
+  }
   const search = reader.locator('[data-table-search]');
   await search.fill('Fixture company');
   const scroll = reader.locator('.fnl-right [data-table-scroll]');

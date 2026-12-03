@@ -94,10 +94,11 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true }), page = await context.newPage(), errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.fulfill({ status: 503, body: '{}' }));
-  await page.addInitScript(() => {
+  await page.addInitScript(fixtureOrigin => {
+    if (location.origin !== fixtureOrigin) return;
     if (!localStorage.getItem('dashboard:column-layout:v1:company-market-fixture')) localStorage.setItem('dashboard:column-layout:v1:company-market-fixture',
       JSON.stringify({ '$': ['$/Subject:0', '$/Market%20cap:0', '$/name:0'] }));
-  });
+  }, origin);
   await page.goto(origin); await page.waitForFunction(() => window.ready && navigator.serviceWorker.controller);
   await page.reload(); await page.waitForFunction(() => window.ready);
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());

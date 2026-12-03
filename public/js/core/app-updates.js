@@ -3,6 +3,8 @@ export function watchAppUpdates(registration, {
   doc = document, win = window, now = Date.now, intervalMs = 5 * 60 * 1000,
   schedule = setInterval, cancel = clearInterval,
 } = {}) {
+  // Some embedded or policy-restricted browsers expose the API without a usable registration.
+  if (typeof registration?.update !== 'function') return () => {};
   let last = now(), pending = false, stopped = false;
   const check = async () => {
     if (stopped || pending || registration.waiting || doc.visibilityState === 'hidden' || now() - last < intervalMs) return;

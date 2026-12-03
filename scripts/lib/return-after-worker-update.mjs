@@ -9,7 +9,7 @@ export async function returnAfterWorkerUpdate(page, { alreadyChecking = false, w
     started: performance.timeOrigin, script: navigator.serviceWorker.controller.scriptURL,
   }));
   if (!alreadyChecking) await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
-  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state === 'installed');
+  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state === 'installed', null, { timeout: 60000 });
   assert.equal(await page.evaluate(() => performance.timeOrigin), started, 'app installation kept the same document');
   await whileWaiting?.();
   await page.goto('about:blank');

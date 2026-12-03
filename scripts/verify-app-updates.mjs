@@ -6,6 +6,9 @@ import { watchAppUpdates } from '../public/js/core/app-updates.js';
 
 const doc = new EventTarget(), win = new EventTarget();
 doc.visibilityState = 'visible';
+for (const unavailable of [undefined, null, {}]) {
+  watchAppUpdates(unavailable, { doc, win, schedule: () => assert.fail('unavailable worker started a timer') })();
+}
 let clock = 0, callback, cancelled = 0, calls = 0, resolve;
 const registration = { update: () => { calls++; return new Promise(done => { resolve = done; }); } };
 const stop = watchAppUpdates(registration, { doc, win, now: () => clock, intervalMs: 300000,
