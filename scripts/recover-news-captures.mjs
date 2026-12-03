@@ -20,6 +20,7 @@ export const NEWS_RECOVERY_TARGETS = [
   { file: 'company-news-refresh.yml', path: 'news.json', interval: 130, inputs: { scope: 'book' } },
   { file: 'twitter-refresh.yml', path: 'twitter-posts.json', interval: 30 },
   { file: 'telegram-refresh.yml', path: 'telegram-posts.json', interval: 30 },
+  { file: 'private-deals-refresh.yml', path: 'private-deals.json', interval: 75, captureClock: 'generatedAt' },
 ];
 const timestamp = (value, now) => {
   const parsed = Date.parse(value || '');
@@ -33,7 +34,7 @@ export function newsRecoveryDecision(target, snapshot, runs, { now, blockedUntil
   // Moneycontrol's overnight target is hourly. An RSS write cannot reset its capture clock.
   const interval = target.file === 'market-news-refresh.yml' && (new Date(now).getUTCHours() < 3 || new Date(now).getUTCHours() >= 15) ? 60 : target.interval;
   const sourceTimes = target.sources?.map(id => timestamp(snapshot?.sources?.find(s => s.id === id)?.capturedAt, now));
-  const captured = sourceTimes ? Math.min(...sourceTimes) : timestamp(snapshot?.capturedAt, now);
+  const captured = sourceTimes ? Math.min(...sourceTimes) : timestamp(snapshot?.[target.captureClock || 'capturedAt'], now);
   const ordered = [...runs].sort((a, b) => timestamp(b.createdAt, now) - timestamp(a.createdAt, now));
   const latest = ordered[0];
   if (latest && !timestamp(latest.createdAt, now)) throw Error('Latest workflow creation time is invalid');
