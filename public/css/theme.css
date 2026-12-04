@@ -413,6 +413,21 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
   .theme-toggle, .header-bookmarks { display: none; }
 }
 
+/* G12 — the 5-Minute Idea PDF export (browser print-to-PDF). The node is built on demand, forced to
+   the light theme (hard rule 5) and hidden on screen; in print it is the only thing shown. */
+#fwi-print { display: none; }
+@media print {
+  body > *:not(#fwi-print) { display: none !important; }
+  #fwi-print { display: block !important; margin: 0; color: rgb(var(--text-slate-900, 26 24 48)); }
+  .fwi-print-head { display: flex; align-items: center; gap: 16px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid var(--brand-600, #8a6a1c); break-inside: avoid; }
+  .fwi-print-logo { height: 34px; width: auto; }
+  .fwi-print-id h1 { margin: 0; font-size: 20px; font-weight: 800; color: rgb(var(--text-slate-900, 26 24 48)); }
+  .fwi-print-id p { margin: 3px 0 0; font-size: 12px; color: rgb(var(--text-slate-500, 107 104 128)); }
+  .fwi-print-foot { margin-top: 20px; padding-top: 10px; border-top: 1px solid rgb(var(--edge-slate-200, 228 221 205)); font-size: 10.5px; line-height: 1.5; color: rgb(var(--text-slate-500, 107 104 128)); break-inside: avoid; }
+  #fwi-print .fwi-box, #fwi-print .fwi-tile, #fwi-print .fwi-theme, #fwi-print .fwi-figs, #fwi-print .fwi-sources { break-inside: avoid; }
+  @page { margin: 14mm 14mm 16mm; }
+}
+
 /* Quiet header notifications: one unread dot, a reader-opened inbox, no arrival overlays. */
 .notification-bell { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 36px; min-height: 36px; padding: 0; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 999px; background: rgb(var(--surface-white, 255 255 255)); color: var(--ink-600); }
 .notification-bell:hover, .notification-bell[aria-expanded="true"] { background: rgb(var(--surface-indigo-50, 238 242 255)); color: var(--accent-600); }
@@ -1461,6 +1476,9 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
    tags, then the question (quiet), then the reading (the thing to read), then the sources as chips. */
 .fwd-crit, .fwd-gate-block { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; padding: 16px 0; border-top: 1px solid rgb(var(--edge-slate-100, 239 234 221)); }
 .fwd-sh + .fwd-crit { border-top: 0; padding-top: 10px; }
+/* G8 — the 5-Minute Idea's single numbers block: canonical chips, then the revenue/profit trend. */
+.fwd-numbers { margin: 0 0 4px; }
+.fwd-trend-lab { margin: 15px 0 7px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: rgb(var(--text-slate-500, 107 104 128)); }
 .fwd-crit-mark { padding-top: 1px; }
 .fwd-crit-main { min-width: 0; }
 .fwd-crit-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 28px; }
@@ -1612,6 +1630,13 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwd-brk-up .bad { color: rgb(var(--text-rose-700, 190 18 60)); font-weight: 700; }
 .fwd-brk-fig { color: rgb(var(--text-slate-700, 61 58 82)); max-width: 150px; }
 .fwd-brk-na { color: rgb(var(--text-slate-300, 182 189 204)); }
+/* G6 — the forward EPS CAGR cell and the Street-EPS consensus line. */
+.fwd-brk-cagr { font-weight: 800; color: rgb(var(--text-slate-800, 40 38 60)); white-space: nowrap; }
+.fwd-brk-cagr.good { color: rgb(var(--text-emerald-700, 4 95 69)); }
+.fwd-brk-cagr.bad { color: rgb(var(--text-rose-700, 190 18 60)); }
+.fwd-brk-cagr small { font-weight: 700; font-size: 10px; letter-spacing: 0.02em; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-street-eps { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 12.5px; line-height: 1.5; color: rgb(var(--text-slate-700, 61 58 82)); margin: 0 0 8px; }
+.fwd-street-eps-lab { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: rgb(var(--surface-indigo-50, 238 242 255)); color: rgb(var(--text-indigo-700, 67 56 202)); }
 
 /* 5-Minute Idea — the on-demand detailed AI report */
 .fwd-ai-tag { display: inline-block; margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; color: var(--fwd-ink); background: linear-gradient(135deg, var(--fwd-gold), var(--fwd-gold-soft)); vertical-align: middle; }
@@ -1715,6 +1740,13 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwi-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 @container (max-width: 620px) { .fwi-cols { grid-template-columns: minmax(0, 1fr); } }
 .fwi-box { --fwi-ink: rgb(var(--text-slate-600, 85 81 107)); --fwi-wash: rgb(var(--surface-white, 255 255 255)); --fwi-edge: rgb(var(--edge-slate-200, 228 221 205)); min-width: 0; padding: 14px 16px 16px; border-radius: 16px; background: var(--fwi-wash); box-shadow: inset 0 0 0 1px var(--fwi-edge); }
+/* G11 Executive summary + G10 "What would make us buy" thesis — the IC-note opener, above the columns. */
+.fwi-summary .fwi-para { font-size: 13.5px; line-height: 1.6; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwi-summary .fwi-para + .fwi-para { margin-top: 7px; }
+.fwi-thesis-box { background: color-mix(in srgb, var(--brand-500, #6366f1) 7%, rgb(var(--surface-white, 255 255 255))); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-500, #6366f1) 32%, transparent); }
+.fwi-thesis-box .fwi-box-head h4 { color: var(--brand-600, #4f46e5); }
+.fwi-thesis-box .fwi-box-icon { background: var(--brand-600, #4f46e5); color: #fff; }
+.fwi-thesis-box .fwi-points li { color: rgb(var(--text-slate-700, 61 58 82)); }
 .fwi-like { --fwi-ink: rgb(var(--text-emerald-700, 4 95 69)); --fwi-wash: rgb(var(--surface-emerald-50, 232 243 238)); --fwi-edge: rgb(var(--edge-emerald-200, 169 211 192) / .6); }
 .fwi-dislike { --fwi-ink: rgb(var(--text-rose-700, 153 27 27)); --fwi-wash: rgb(var(--surface-rose-50, 253 236 236)); --fwi-edge: rgb(var(--edge-rose-200, 244 180 180) / .65); }
 .fwi-box-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
@@ -1781,6 +1813,11 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
    toolbar (title + Regenerate) above the one-pager. */
 .fwd-report { background: linear-gradient(135deg, rgb(var(--surface-indigo-50, 251 247 236)), rgb(var(--surface-white, 255 255 255)) 62%); border-color: rgb(var(--edge-slate-200, 228 221 205)); }
 .fwd-report:has(.fwi-sheet) { padding: 0; border: 0; border-radius: 0; background: none; }
+/* G13 — before any report exists, keep the "Generate" invite compact: the button sits level with
+   its note (no dead air to its lower-right) and the box hugs its content rather than the report box. */
+.fwd-report:not(:has(.fwi-sheet)) { padding: 12px 14px; }
+.fwd-report:not(:has(.fwi-sheet)) .fwd-report-head { align-items: center; }
+.fwd-report:not(:has(.fwi-sheet)) .fwd-report-status { margin-top: 8px; }
 .fwd-report:has(.fwi-sheet) .fwd-report-head { align-items: center; flex-wrap: wrap; gap: 8px 14px; padding-bottom: 12px; border-bottom: 1px solid rgb(var(--edge-slate-100, 239 234 221)); }
 .fwd-report:has(.fwi-sheet) .fwd-report-head .fwd-idea-note { display: none; }
 .fwd-report:has(.fwi-sheet) .fwd-report-head .fwd-sh { margin: 0; font-size: 14px; white-space: nowrap; }

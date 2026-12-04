@@ -168,7 +168,7 @@ try {
     if (await body.locator('.fwd-brk-tbl').count()) {
       const heads = (await body.locator('.fwd-brk-tbl thead th').allInnerTexts()).map((h) => h.toLowerCase().trim());
       ok(`Street table carries the client's columns (${heads.join(' | ')})`,
-        heads.includes('recommendation') && heads.includes('target') && heads.includes('revenue growth') && heads.includes('eps'));
+        heads.includes('recommendation') && heads.includes('target') && heads.includes('revenue growth') && heads.some((h) => h.includes('eps')));
       ok('every Street <th> carries scope=col', (await body.locator('.fwd-brk-tbl thead th:not([scope="col"])').count()) === 0);
     } else {
       const note = (await body.locator('[data-fwd-street-note]').textContent().catch(() => '')) || '';

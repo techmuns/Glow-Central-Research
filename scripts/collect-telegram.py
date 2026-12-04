@@ -37,6 +37,25 @@ def require_reviewed_channel(name=None):
 # and polite to Telegram, and a run never re-reads a PDF it already read (figures are retained).
 BROKER_PDF_PER_RUN = int(os.environ.get('TELEGRAM_BROKER_PDF_PER_RUN', '20'))
 BROKER_PDF_MAX_BYTES = 8_000_000
+# G6 — the figures schema grew a FORWARD EPS series/CAGR (broker_pdf.figuresVersion). A report read
+# before that was captured carries the broker's own forward EPS inside a PDF we already downloaded but
+# only scalar-read, so it is worth ONE re-read to pull the series out — a legitimate exception to "never
+# downloaded twice" (we need MORE from the same file, not the figures we already have). A SEPARATE, small
+# per-run budget backfills these so it never starves the new-report reads above, and once a report is at
+# the current version it is never re-read again — the backfill is one-time and self-limiting.
+BROKER_FIGURES_VERSION = 2
+BROKER_PDF_REREAD_PER_RUN = int(os.environ.get('TELEGRAM_BROKER_PDF_REREAD_PER_RUN', '8'))
+
+
+def _needs_figures_backfill(post):
+    """A broker report already read, but at a figures version older than the current one — a PDF whose
+    forward EPS we have not pulled yet. The empty-dict 'too large to read' marker is left alone."""
+    figures = post.get('brokerFigures')
+    if not isinstance(figures, dict) or not figures:
+        return False
+    if int(figures.get('figuresVersion') or 0) >= BROKER_FIGURES_VERSION:
+        return False
+    return is_broker_document(post)
 
 def stamp(value=None):
     return (value or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
@@ -117,6 +136,30 @@ async def read_broker_figures(client, message, post):
     except Exception:
         return False                             # transient download failure — read again next run
 
+
+async def reread_broker_figures(client, message, post):
+    """G6 one-time backfill: re-read an already-read PDF to pull its forward EPS. Returns True if a read
+    was spent. The fresh figures are MERGED over the old (a scalar the old read caught but a fresh pass
+    misses is kept), and the version is stamped so the report is never re-read again. A download failure
+    leaves the old figures untouched and returns False (tried again next run)."""
+    try:
+        file = getattr(message, 'file', None)
+        if file and file.size and file.size > BROKER_PDF_MAX_BYTES:
+            post['brokerFigures'] = {**post['brokerFigures'], 'figuresVersion': BROKER_FIGURES_VERSION}
+            return True                          # too large now too; stamp so it is not retried
+        buffer = BytesIO()
+        await client.download_media(message, file=buffer)
+        fresh = extract_broker_figures(buffer.getvalue())
+        merged = dict(post.get('brokerFigures') or {})
+        for k, v in fresh.items():
+            if v is not None or k == 'figuresVersion':
+                merged[k] = v
+        post['brokerFigures'] = merged
+        return True
+    except Exception:
+        return False
+
+
 async def collect(client, entity, prior, history_limit=180, forward_limit=300, now=lambda: datetime.now(timezone.utc)):
     held = held_capture(prior, now())
     if held:
@@ -135,10 +178,11 @@ async def collect(client, entity, prior, history_limit=180, forward_limit=300, n
     synced = api.get('newestSyncedId', 0)
     count = 0
     broker_budget = BROKER_PDF_PER_RUN
+    reread_budget = BROKER_PDF_REREAD_PER_RUN
     failure = None
     safety = None
     async def keep(m):
-        nonlocal count, broker_budget
+        nonlocal count, broker_budget, reread_budget
         if not isinstance(m.id, int) or m.id <= 0 or not getattr(m, 'date', None):
             raise ValueError('Telegram returned an invalid message')
         post = normalize(m, posts.get(m.id))
@@ -147,6 +191,9 @@ async def collect(client, entity, prior, history_limit=180, forward_limit=300, n
         # A9: read this broker report's PDF figures once, up to the per-run budget.
         if broker_budget > 0 and await read_broker_figures(client, m, post):
             broker_budget -= 1
+        # G6: one-time backfill of forward EPS on an already-read report, on its own small budget.
+        elif reread_budget > 0 and _needs_figures_backfill(post) and await reread_broker_figures(client, m, post):
+            reread_budget -= 1
     async def read():
         nonlocal latest_verified, history_done, history_offset, synced
         # Always ask Telegram for the actual head, including on quiet weekends.

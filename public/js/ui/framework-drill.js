@@ -46,19 +46,40 @@ function renderReport(out, text, streaming) {
   } catch { if (out) out.textContent = String(text || ''); }
 }
 
-// Which of a report's "[Dashboard: …]" citations can be opened. A con-call citation dated to a call
-// opens that call's document when the con-call feed this app holds settles exactly one for the company
-// on that date — the same exact-document rule as the Framework view's sources (`resolveConcallDoc` in
-// ./framework-cites.js: two documents, or a same-date row with no document key, is never a guess);
-// otherwise it opens the Con-call tab on the company. Anything else stays plain text.
+// Which of a report's "[Dashboard: …]" citations can be opened, and where (G2 — "make the citation
+// numbers clickable"). A con-call citation dated to a call opens that call's document when the con-call
+// feed this app holds settles exactly one for the company on that date — the same exact-document rule as
+// the Framework view's sources (`resolveConcallDoc` in ./framework-cites.js: two documents, or a
+// same-date row with no document key, is never a guess); otherwise it opens the Con-call tab on the
+// company. Every OTHER source the writer cites (broker reports, announcements, news, exchange filings,
+// earnings, chatter, insider trades) opens that company on the matching research tab, in the route
+// format the rest of the app uses (`#/research/<tab>?company=X`). A source with no per-company tab —
+// the reproduced Screener fundamentals block — stays plain text with its hover note, never a link that
+// goes nowhere (a dead citation is what the desk read as broken).
+const REPORT_SOURCE_TABS = [
+  [/broker/i, 'ai-insights', 'broker reports'],
+  [/announc/i, 'corp-announcements', 'exchange announcements'],
+  [/\b(?:nse|bse)\b|filing/i, 'nse-filings', 'exchange filings'],
+  [/news/i, 'news', 'news'],
+  [/chatter|telegram|forum|social/i, 'public-chatter', 'public chatter'],
+  [/insider|bulk|block|promoter/i, 'insider-trades', 'insider & bulk/block deals'],
+  [/earning|result/i, 'earnings-hub', 'reported earnings'],
+];
 function reportSourceResolver(ticker) {
   const t = String(ticker || '').toUpperCase();
   return ({ name, date }) => {
-    if (!t || !/con-?call|earnings[- ]?call/i.test(String(name || ''))) return null;
-    const tab = { href: `#/research/concall?company=${encodeURIComponent(t)}`, title: `Open ${t} on the Con-call tab` };
-    if (!date) return tab;
-    const { url } = resolveConcallDoc(t, date);
-    return url ? { href: url, title: `Opens the ${prettyDate(date)} earnings-call document` } : tab;
+    if (!t) return null;
+    const n = String(name || '');
+    if (/con-?call|earnings[- ]?call/i.test(n)) {
+      const tab = { href: `#/research/concall?company=${encodeURIComponent(t)}`, title: `Open ${t} on the Con-call tab` };
+      if (!date) return tab;
+      const { url } = resolveConcallDoc(t, date);
+      return url ? { href: url, title: `Opens the ${prettyDate(date)} earnings-call document` } : tab;
+    }
+    for (const [re, tab, what] of REPORT_SOURCE_TABS) {
+      if (re.test(n)) return { href: `#/research/${tab}?company=${encodeURIComponent(t)}`, title: `See ${t}’s ${what} on the dashboard` };
+    }
+    return null; // Screener fundamentals and any unrecognised source: hover note, no link.
   };
 }
 
@@ -177,6 +198,24 @@ function trajectoryBlock(fund) {
     <p class="fwd-foot fwd-foot-tight">Annual revenue &amp; net profit (₹ Cr) from Screener — the trend over the years filed, not a forecast.</p>`;
 }
 
+// G8 + G4 — the 5-Minute Idea's ONE numbers section. The canonical screen metrics (each chip opens its
+// own history, ui/metric-history.js) and, beneath them, the revenue & net-profit TREND over the filed
+// years. It is placed right under the report so the numbers read together rather than split above and
+// below the broker table. The operational KPIs the report itself names (occupancy, RevPAR, a one-off
+// tax credit) have no captured history, so they stay in the report's own tiles with no trend line — an
+// honest gap, never a faked one.
+function numbersSection(fund) {
+  if (!fund) return '';
+  const strip = financialsStrip(fund);
+  const rows = [trajRow('Revenue', fund.revenueSeries), trajRow('Net profit', fund.patSeries)].filter(Boolean).join('');
+  const trend = rows
+    ? `<div class="fwd-trend-lab">Revenue &amp; net-profit trend</div><div class="fwd-trajs">${rows}</div>
+       <p class="fwd-foot fwd-foot-tight">Annual revenue &amp; net profit (₹ Cr, Screener) — the trend over the years filed, not a forecast. Each metric chip above opens its own history.</p>`
+    : '';
+  if (!strip && !trend) return '';
+  return `<div class="fwd-numbers">${strip}${trend}</div>`;
+}
+
 function totalBadge(row, criteriaLen) {
   if (!row || (!row.scoredCount && !row.gate)) return '<span class="fwd-total fwd-total-na" title="Not scored yet">— / 10</span>';
   if (row.gate === 'fail') return '<span class="fwd-total fwd-total-fail" title="Governance fail — disqualified whatever the total">Gov ✕</span>';
@@ -264,6 +303,68 @@ function brokerStatedCell(value, fromPdf) {
   return '<td class="fwd-brk-fig"><span class="fwd-brk-na" title="Not stated in the post, and its PDF report has not been read">—</span></td>';
 }
 
+// G6 — the broker's FORWARD EPS. The desk asked to replace a single EPS point with "EPS CAGR FY26→FY28/29
+// … and the number of brokers behind the range" (client, 40:46). The CAGR is read from the broker's own
+// PDF (broker-reports: epsCagr, 'stated' where the broker printed the CAGR, 'derived' where it is
+// compounded from the broker's own FY-labelled EPS series) — never modelled by the desk. Where no forward
+// series was captured, the broker's single stated EPS point is shown, as before.
+const fy2 = (y) => `FY${String(y).slice(2)}`;
+const fmtSignedPct = (p) => `${p > 0 ? '+' : ''}${Number(p).toFixed(1)}%`;
+const epsNum = (v) => Number(v).toLocaleString('en-IN', { maximumFractionDigits: 1 });
+
+// A single numeric EPS point out of a broker's verbatim string ("EPS 22.4"), or null for a revision /
+// growth phrase ("cut EPS estimates", "EPS growth of 20%") that is not an EPS value.
+function epsPoint(s) {
+  if (!s || /\b(?:cagr|growth|cut|rais|lower|trim|revis|hike|upgrade|downgrade)\b/i.test(String(s))) return null;
+  const m = /(\d[\d,]*(?:\.\d+)?)/.exec(String(s));
+  if (!m) return null;
+  const v = Number(m[1].replace(/,/g, ''));
+  return Number.isFinite(v) && v > 0 ? v : null;
+}
+
+function epsSeriesText(series) {
+  if (!series || typeof series !== 'object') return '';
+  return Object.keys(series).sort().map((y) => `${fy2(Number(y))} ₹${epsNum(series[y])}`).join(' · ');
+}
+
+// The EPS cell: the forward CAGR where the broker printed/implies one (toned by sign, the series in the
+// title), else the single verbatim EPS point, else an em dash.
+function brokerEpsCell(r) {
+  const c = r.epsCagr;
+  if (c && Number.isFinite(c.pct)) {
+    const span = `${fy2(c.from)}→${fy2(c.to)}`;
+    const tone = c.pct > 0 ? 'good' : c.pct < 0 ? 'bad' : '';
+    const how = c.kind === 'stated'
+      ? `The broker printed this EPS CAGR${r.epsLine ? `: “${r.epsLine}”` : ''}`
+      : `Compounded from the broker’s own forward EPS${epsSeriesText(r.epsSeries) ? ` — ${epsSeriesText(r.epsSeries)}` : ''}${r.epsLine ? ` (“${r.epsLine}”)` : ''}`;
+    return `<td class="fwd-brk-fig"><span class="fwd-brk-cagr ${tone}" title="${escapeHtml(how)}">${escapeHtml(fmtSignedPct(c.pct))} <small>${escapeHtml(span)}</small></span></td>`;
+  }
+  return brokerStatedCell(r.eps, r.figuresFromPdf);
+}
+
+// The one-line EPS consensus above the table — a forward CAGR with the number of brokers behind it, or,
+// until the forward series is captured, the brokers' single EPS points. Incomparable point values (a
+// face-value difference makes ₹5 and ₹234 not a range) are never spread into one range.
+function streetEpsClause(list) {
+  const cagrs = list.map((r) => r.epsCagr).filter((c) => c && Number.isFinite(c.pct));
+  if (cagrs.length) {
+    const pcts = cagrs.map((c) => c.pct);
+    const lo = Math.min(...pcts), hi = Math.max(...pcts);
+    const spans = [...new Set(cagrs.map((c) => `${fy2(c.from)}→${fy2(c.to)}`))];
+    const range = lo === hi ? fmtSignedPct(lo) : `${fmtSignedPct(lo)} to ${fmtSignedPct(hi)}`;
+    const span = spans.length === 1 ? ` (${spans[0]})` : ' (FY spans vary — see table)';
+    return `forward EPS CAGR ${range}${span} · ${cagrs.length} broker${cagrs.length > 1 ? 's' : ''}`;
+  }
+  const pts = list.map((r) => epsPoint(r.eps)).filter((v) => v != null);
+  if (pts.length) {
+    const lo = Math.min(...pts), hi = Math.max(...pts);
+    const body = pts.length === 1 || lo === hi ? `₹${epsNum(pts[0])}`
+      : hi / lo < 3 ? `₹${epsNum(lo)}–₹${epsNum(hi)}` : 'estimates vary — see table';
+    return `EPS estimate${pts.length > 1 ? 's' : ''} ${body} · ${pts.length} broker${pts.length > 1 ? 's' : ''} (single-year, not yet a captured forward series)`;
+  }
+  return '';
+}
+
 function brokerRow(r) {
   const dir = brokerDirection(r), tone = dir === 'positive' ? 'good' : dir === 'negative' ? 'bad' : '';
   const rec = r.kind === 'initiation'
@@ -289,7 +390,7 @@ function brokerRow(r) {
     <td class="fwd-brk-tp">${target}</td>
     <td class="fwd-brk-up">${upside}</td>
     ${brokerStatedCell(r.revGrowth, r.figuresFromPdf)}
-    ${brokerStatedCell(r.eps, r.figuresFromPdf)}
+    ${brokerEpsCell(r)}
   </tr>`;
 }
 
@@ -303,21 +404,31 @@ function streetTable(ticker, name) {
   if (!list.length) return `<p class="fwd-idea-note" data-fwd-street-note>No broker report naming ${escapeHtml(name || 'this company')} came through the research channel in the last ${BROKER_WINDOW_DAYS} days.</p>`;
   const pos = list.filter((r) => brokerDirection(r) === 'positive').length;
   const neg = list.filter((r) => brokerDirection(r) === 'negative').length;
-  const consensus = `${list.length} broker${list.length > 1 ? 's' : ''} in the last ${BROKER_WINDOW_DAYS} days${pos ? ` · ${pos} positive` : ''}${neg ? ` · ${neg} cautious` : ''} · rating and target are each broker’s own words`;
+  // G6b — the broker COUNT read as a confidence signal: two brokers is a thin, concentrated view;
+  // many is a broad consensus. The desk asked for this explicitly ("2 brokers vs 10 brokers").
+  const strength = list.length <= 2 ? 'thin — a concentrated view' : list.length >= 6 ? 'broad consensus' : 'moderate coverage';
+  const targets = list.map((r) => r.target).filter((t) => Number.isFinite(t));
+  const tRange = targets.length >= 2 && Math.min(...targets) !== Math.max(...targets)
+    ? ` · targets ₹${Math.min(...targets).toLocaleString('en-IN')}–₹${Math.max(...targets).toLocaleString('en-IN')}` : '';
+  const consensus = `${list.length} broker${list.length > 1 ? 's' : ''} (${strength}) in the last ${BROKER_WINDOW_DAYS} days${pos ? ` · ${pos} positive` : ''}${neg ? ` · ${neg} cautious` : ''}${tRange} · each broker’s own words`;
+  // G6 — the EPS consensus line: a forward CAGR with the broker count, or the brokers' single EPS points.
+  const epsClause = streetEpsClause(list);
+  const epsLine = epsClause ? `<p class="fwd-street-eps" data-fwd-street-eps><span class="fwd-street-eps-lab">Street EPS</span>${escapeHtml(epsClause)}</p>` : '';
   const rows = list.slice(0, 10).map(brokerRow).join('');
   const extra = list.length - 10;
   const more = extra > 0 ? `<p class="fwd-foot fwd-foot-tight">+${extra} more broker report${extra > 1 ? 's' : ''} in the window.</p>` : '';
   return `<p class="fwd-idea-note" data-fwd-street-note>${escapeHtml(consensus)}</p>
+    ${epsLine}
     <div class="fwd-brk-wrap" role="region" tabindex="0" aria-label="Broker calls" data-table-scroll>
       <table class="fwd-brk-tbl">
         <thead><tr>
           <th scope="col">Broker</th><th scope="col">Report date</th><th scope="col">Recommendation</th>
-          <th scope="col">Target</th><th scope="col">Upside</th><th scope="col">Revenue growth</th><th scope="col">EPS</th>
+          <th scope="col">Target</th><th scope="col">Upside</th><th scope="col">Revenue growth</th><th scope="col">EPS · fwd CAGR</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>${more}
-    <p class="fwd-foot fwd-foot-tight">Each row is a broker’s own latest note — rating, target and upside as printed; revenue growth and EPS read verbatim from the post or its PDF, blank where neither states them, never derived.</p>`;
+    <p class="fwd-foot fwd-foot-tight">Each row is a broker’s own latest note — rating, target and upside as printed; revenue growth read verbatim. EPS shows the broker’s forward EPS CAGR where its report states or implies one (compounded from the broker’s own FY-labelled EPS; hover for the series), else its single stated EPS. Blank where neither is stated, never derived by the desk.</p>`;
 }
 
 function streetView(ticker, name) {
@@ -358,8 +469,8 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
   return `<div class="fwd-idea">
     ${reportBlock}
     <div data-fwd-quick>${quick}</div>
+    ${numbersSection(fund)}
     ${streetView(company.ticker, company.name)}
-    ${financialsStrip(fund)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
   </div>`;
 }

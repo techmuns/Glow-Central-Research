@@ -202,7 +202,7 @@ function fundamentalsBrief(sym, name) {
   const f = fundamentals.byTicker(sym);
   if (!f) return '';
   const r = f.ratios || {}; const g = f.growth || {}; const a = f.annual || {};
-  const L = [`FUNDAMENTALS (Screener, reproduced; ${f.basis}) — use these exact figures:`];
+  const L = [`FUNDAMENTALS (Screener, reproduced; ${f.basis}) — cite as [Dashboard: Screener]; use these exact figures:`];
   const rat = [];
   if (Number.isFinite(r.marketCap)) rat.push(`Market cap ₹${r.marketCap} cr`);
   if (Number.isFinite(r.pe)) rat.push(`P/E ${r.pe}`);
@@ -255,7 +255,7 @@ function brokerBrief(sym) {
     const latest = [...byBroker.values()].sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
     const pos = latest.filter((r) => brokerDirection(r) === 'positive').length;
     const neg = latest.filter((r) => brokerDirection(r) === 'negative').length;
-    const L = ['BROKER NOTES (the desk\'s captured broker research, reproduced — rating, target, the report\'s own headline and any figures parsed from it; latest report per broker. Use these verbatim; never invent a rating, target, figure, or a headwind/tailwind that is not stated here):'];
+    const L = ['BROKER NOTES (the desk\'s captured broker research, reproduced — cite as [Dashboard: Broker reports]; rating, target, the report\'s own headline and any figures parsed from it; latest report per broker. Use these verbatim; never invent a rating, target, figure, or a headwind/tailwind that is not stated here):'];
     for (const r of latest.slice(0, 12)) {
       const bits = [brokerHeadline(r)];
       if (r.points) bits.push(`titled "${String(r.points).replace(/\s+/g, ' ').trim().slice(0, 120)}"`);
@@ -295,7 +295,9 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
 
   const question = `You are an experienced equity analyst writing a sharp, specific "5-minute stock idea" on ${label} (${sym}) for a professional investor. Use ONLY the dashboard's own data, the sources (its con-calls, exchange filings, announcements, news and holdings), and the FUNDAMENTALS and BROKER NOTES blocks below. Never invent, estimate or guess a number — but DO cite the specific figures you are given. Where the broker notes carry a rating or target, weigh what the Street thinks against the numbers; never invent a rating or price target that is not printed below.
 
-Make it genuinely insightful, not generic. Rules for every point:
+SOURCES — SHOW EVERY ONE YOU USE. After a claim, name the dashboard source it rests on in square brackets, exactly like [Dashboard: Con-call], [Dashboard: Broker reports], [Dashboard: Announcements], [Dashboard: News], [Dashboard: Screener], [Dashboard: Earnings] or [Dashboard: Filings] — whichever you actually drew that figure or fact from. The FUNDAMENTALS block below is [Dashboard: Screener]; the BROKER NOTES block is [Dashboard: Broker reports]; con-call, filing, announcement and news facts carry their own names. Cite EACH source you lean on at least once, so the reader sees the full basis — not only con-calls and fundamentals. Never cite a source that is not in the data below or the evidence provided, and do NOT write a "Sources" section of your own — the reader is shown one complete sources list automatically.
+
+Make it genuinely insightful, not generic, and DETAILED — a thorough analyst's note, not a summary. Surface EVERY substantive point the evidence supports: the more specific, complete figures and trends you draw from the fundamentals, broker notes, con-calls, filings and news below, the better. Do not stop short. Rules for every point:
 - Lead with the SPECIFIC figure or trend, then say WHY it matters for earnings, returns or risk. "OPM slipped from 16% to 14% over two years, squeezing operating profit growth below sales growth" — not "margins are under pressure". "Trades at 17x earnings versus ~22x a year ago despite 20% three-year profit growth, so the de-rating looks overdone" — not "valuation is reasonable".
 - Prefer a trend across years, or a comparison (this year vs last, growth vs valuation, profit growth vs sales growth, ROE vs cost of capital) over a lone number.
 - Group "What we like" and "What we don't like" into THEMES, like a sell-side one-pager: each theme is a short sub-heading (3-6 words that make a claim, e.g. "Deep technical moat and approvals", "Defence orders make earnings lumpy"), then 2-3 tight bullets that prove it.
@@ -303,21 +305,31 @@ Make it genuinely insightful, not generic. Rules for every point:
 - Keep each bullet to one or two short sentences; a single generic clause is not enough.
 - End the LAST bullet of every theme with the ONE metric or sector KPI the theme rests on, in square brackets exactly like [KPI: Order book → sales] or [KPI: Operating margin]. Keep the label 2-4 words; it is the specific thing the theme is about, never a restatement of the sentence.
 
-Format EXACTLY like this, with these exact headings and nothing before the first line:
+Write it like an INVESTMENT COMMITTEE (IC) note: it opens with a short executive summary and the
+investment thesis, then the detail. Format EXACTLY like this, with these exact headings and nothing
+before the first line:
 
 VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most important reason>
+
+## Executive summary
+<2 to 4 sentences a partner could read in twenty seconds: what the company does, the one or two numbers that matter most, and the call. Specific figures, no filler.>
+
+## Investment thesis
+- <what would make us buy this: a specific condition, catalyst or fact that makes it a buy, tied to a figure or event>
+- <a second such line>
+(3 to 4 short lines, each a different, concrete reason — this is the "what will make me buy this company" box)
 
 ## What we like
 ### <theme: a 3-6 word claim naming the strength>
 - <the specific figure or trend, and why it matters>
 - <a second point that backs the same theme> [KPI: <the one metric this theme rests on>]
-(3 to 5 themes, each a different idea, each with 2-3 bullets)
+(AT LEAST FIVE substantive, distinct points here — aim for four to six themes, each a different idea, each with 2-3 bullets. Be exhaustive and specific; never stop at three, and never pad with filler.)
 
 ## What we don't like
 ### <theme: a 3-6 word claim naming the concern>
 - <the specific figure or trend, and why it matters>
 - <a second point that backs the same theme> [KPI: <the one metric this theme rests on>]
-(2 to 5 themes, each a different idea, each with 2-3 bullets)
+(AT LEAST FIVE substantive concerns or risks where the evidence supports them — aim for three to six themes, each a different idea, each with 2-3 bullets. Do not soften, skip or merge real negatives.)
 
 ## Key financials
 | Metric | Value |
