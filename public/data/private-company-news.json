@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-04T12:16:07.864Z",
+ "newsCapturedAt": "2026-12-04T14:21:59.143Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:economic-times:economictimes.indiatimes.com/news/new-updates/zepto-delivery-partner-earning-rs-15000-a-month-rejects-rs-20000-office-job-says-i-love-riding-a-bike-cant-sit-in-one-place/articlesho:private:zepto",
+   "entityId": "private:zepto",
+   "company": "Zepto",
+   "categories": [
+    "unlisted"
+   ],
+   "at": "2026-12-04T10:36:46.000Z",
+   "firstSeenAt": "2026-12-04T12:18:05.091Z",
+   "title": "Zepto rider chooses bike over ₹20,000 office job",
+   "summary": "",
+   "url": "https://economictimes.indiatimes.com/news/new-updates/zepto-delivery-partner-earning-rs-15000-a-month-rejects-rs-20000-office-job-says-i-love-riding-a-bike-cant-sit-in-one-place/articleshow/136449142.cms",
+   "publisher": "Economic Times"
+  },
   {
    "id": "pcn:14095607:private:integrismedtech",
    "entityId": "private:integrismedtech",
@@ -287,5 +301,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-04T12:17:11.274Z"
+ "generatedAt": "2026-12-04T14:23:00.342Z"
 }
