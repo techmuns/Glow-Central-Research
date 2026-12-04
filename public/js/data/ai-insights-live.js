@@ -297,7 +297,7 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
 
 SOURCES — SHOW EVERY ONE YOU USE. After a claim, name the dashboard source it rests on in square brackets, exactly like [Dashboard: Con-call], [Dashboard: Broker reports], [Dashboard: Announcements], [Dashboard: News], [Dashboard: Screener], [Dashboard: Earnings] or [Dashboard: Filings] — whichever you actually drew that figure or fact from. The FUNDAMENTALS block below is [Dashboard: Screener]; the BROKER NOTES block is [Dashboard: Broker reports]; con-call, filing, announcement and news facts carry their own names. Cite EACH source you lean on at least once, so the reader sees the full basis — not only con-calls and fundamentals. Never cite a source that is not in the data below or the evidence provided, and do NOT write a "Sources" section of your own — the reader is shown one complete sources list automatically.
 
-Make it genuinely insightful, not generic. Rules for every point:
+Make it genuinely insightful, not generic, and DETAILED — a thorough analyst's note, not a summary. Surface EVERY substantive point the evidence supports: the more specific, complete figures and trends you draw from the fundamentals, broker notes, con-calls, filings and news below, the better. Do not stop short. Rules for every point:
 - Lead with the SPECIFIC figure or trend, then say WHY it matters for earnings, returns or risk. "OPM slipped from 16% to 14% over two years, squeezing operating profit growth below sales growth" — not "margins are under pressure". "Trades at 17x earnings versus ~22x a year ago despite 20% three-year profit growth, so the de-rating looks overdone" — not "valuation is reasonable".
 - Prefer a trend across years, or a comparison (this year vs last, growth vs valuation, profit growth vs sales growth, ROE vs cost of capital) over a lone number.
 - Group "What we like" and "What we don't like" into THEMES, like a sell-side one-pager: each theme is a short sub-heading (3-6 words that make a claim, e.g. "Deep technical moat and approvals", "Defence orders make earnings lumpy"), then 2-3 tight bullets that prove it.
@@ -323,13 +323,13 @@ VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most import
 ### <theme: a 3-6 word claim naming the strength>
 - <the specific figure or trend, and why it matters>
 - <a second point that backs the same theme> [KPI: <the one metric this theme rests on>]
-(3 to 5 themes, each a different idea, each with 2-3 bullets)
+(AT LEAST FIVE substantive, distinct points here — aim for four to six themes, each a different idea, each with 2-3 bullets. Be exhaustive and specific; never stop at three, and never pad with filler.)
 
 ## What we don't like
 ### <theme: a 3-6 word claim naming the concern>
 - <the specific figure or trend, and why it matters>
 - <a second point that backs the same theme> [KPI: <the one metric this theme rests on>]
-(2 to 5 themes, each a different idea, each with 2-3 bullets)
+(AT LEAST FIVE substantive concerns or risks where the evidence supports them — aim for three to six themes, each a different idea, each with 2-3 bullets. Do not soften, skip or merge real negatives.)
 
 ## Key financials
 | Metric | Value |
