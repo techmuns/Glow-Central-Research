@@ -1,11 +1,21 @@
 {
-  "capturedAt": "2026-12-02T06:00:42.348Z",
-  "from": "2026-11-29",
-  "to": "2026-12-23",
+  "capturedAt": "2026-12-04T02:47:05.923Z",
+  "from": "2026-12-01",
+  "to": "2026-12-25",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2026-12-25",
+      "displayDate": "25 Dec",
+      "count": 0
+    },
+    {
+      "date": "2026-12-24",
+      "displayDate": "24 Dec",
+      "count": 0
+    },
     {
       "date": "2026-12-23",
       "displayDate": "23 Dec",
@@ -99,17 +109,17 @@
     {
       "date": "2026-12-05",
       "displayDate": "05 Dec",
-      "count": 1
+      "count": 3
     },
     {
       "date": "2026-12-04",
       "displayDate": "04 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-03",
       "displayDate": "03 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-02",
@@ -119,16 +129,6 @@
     {
       "date": "2026-12-01",
       "displayDate": "01 Dec",
-      "count": 0
-    },
-    {
-      "date": "2026-11-30",
-      "displayDate": "30 Nov",
-      "count": 2
-    },
-    {
-      "date": "2026-11-29",
-      "displayDate": "29 Nov",
       "count": 0
     }
   ],
@@ -143,16 +143,16 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 185,
-          "changePct": -2.53,
-          "marketCap": 196.71,
+          "ltp": 175.35,
+          "changePct": -5.22,
+          "marketCap": 186.45,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 196.71
+          "mktCapAtBuild": 186.45
         },
         {
           "scId": "APF02",
@@ -162,16 +162,16 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 14.5,
-          "changePct": -3.97,
-          "marketCap": 174,
+          "ltp": 13.9,
+          "changePct": 0.72,
+          "marketCap": 166.8,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
           "ticker": "ANYA",
-          "fullName": "Anya Polytech",
+          "fullName": "Anya Polytech &",
           "industry": "Packaging - Packaging Materials",
           "shares": 120000000,
-          "mktCapAtBuild": 174
+          "mktCapAtBuild": 166.8
         },
         {
           "scId": "MP22",
@@ -181,26 +181,45 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 9.4,
-          "changePct": -4.08,
-          "marketCap": 16.61,
+          "ltp": 8.95,
+          "changePct": -4.79,
+          "marketCap": 15.81,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
           "ticker": "MONOPHARMA",
           "fullName": "Mono Pharmacare",
           "industry": "Trading",
           "shares": 17668564,
-          "mktCapAtBuild": 16.61
+          "mktCapAtBuild": 15.81
         }
       ],
       "scheduledCount": 3,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "02/12/2026"
+      "asOnDate": "04/12/2026"
     },
     "2026-12-05": {
       "rows": [
+        {
+          "scId": "ML04",
+          "name": "SpiceJet",
+          "shortName": null,
+          "resultDate": "2026-12-05",
+          "displayDate": "5 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 8.9,
+          "changePct": -3.05,
+          "marketCap": 1140.7,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/transport-logistics/spicejet/SJ01",
+          "ticker": "SPICEJET",
+          "fullName": "Spicejet",
+          "industry": "Airlines",
+          "shares": 1281685703,
+          "mktCapAtBuild": 4062.94
+        },
         {
           "scId": "RD03",
           "name": "RB Denims",
@@ -209,9 +228,9 @@
           "displayDate": "5 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 7.91,
-          "changePct": 0.76,
-          "marketCap": 213.51,
+          "ltp": 8.01,
+          "changePct": -0.62,
+          "marketCap": 216.21,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/textiles-denim/rbdenims/RD03",
           "ticker": "RNBDENIMS",
@@ -219,13 +238,78 @@
           "industry": "Textiles & Apparel",
           "shares": 269920320,
           "mktCapAtBuild": 241.04
+        },
+        {
+          "scId": "DPC",
+          "name": "Mitshi India",
+          "shortName": null,
+          "resultDate": "2026-12-05",
+          "displayDate": "5 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 11.88,
+          "changePct": 20,
+          "marketCap": 10.45,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/paints-varnishes/mitshiindia/DPC"
+        }
+      ],
+      "scheduledCount": 3,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "04/12/2026"
+    },
+    "2026-12-04": {
+      "rows": [
+        {
+          "scId": "VEV",
+          "name": "Victory Electric Vehicles International",
+          "shortName": null,
+          "resultDate": "2026-12-04",
+          "displayDate": "4 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 10.9,
+          "changePct": 4.81,
+          "marketCap": 26.26,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/automobile-2-3-wheelers/victoryelectricvehiclesinternational/VEV",
+          "ticker": "VICTORYEV",
+          "fullName": "Victory Electri",
+          "industry": "Automobile - 2 & 3 Wheelers",
+          "shares": 24090000,
+          "mktCapAtBuild": 26.26
         }
       ],
       "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "02/12/2026"
+      "asOnDate": "04/12/2026"
+    },
+    "2026-12-03": {
+      "rows": [
+        {
+          "scId": "JLF",
+          "name": "Alexander Stamps And Coin",
+          "shortName": null,
+          "resultDate": "2026-12-03",
+          "displayDate": "3 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 7.9,
+          "changePct": 2.6,
+          "marketCap": 7.36,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-investments/alexanderstampscoin/JLF"
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "04/12/2026"
     },
     "2026-12-02": {
       "rows": [
@@ -237,9 +321,9 @@
           "displayDate": "2 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 1.78,
+          "ltp": 1.74,
           "changePct": 0.56,
-          "marketCap": 3.45,
+          "marketCap": 3.38,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/afenterprises/AFE01"
         }
@@ -248,49 +332,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "02/12/2026"
-    },
-    "2026-11-30": {
-      "rows": [
-        {
-          "scId": "GFL01",
-          "name": "GSM Foils",
-          "shortName": null,
-          "resultDate": "2026-11-30",
-          "displayDate": "30 Nov",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 44.6,
-          "changePct": -4.9,
-          "marketCap": 62.85,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/aluminium-aluminium-products/gsmfoils/GFL01",
-          "ticker": "GSMFOILS",
-          "fullName": "GSM Foils",
-          "industry": "Aluminium & Aluminium Products",
-          "shares": 14092814,
-          "mktCapAtBuild": 160.45
-        },
-        {
-          "scId": "NIS",
-          "name": "Nova Iron & Steel",
-          "shortName": null,
-          "resultDate": "2026-11-30",
-          "displayDate": "30 Nov",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 13.34,
-          "changePct": -0.45,
-          "marketCap": 48.21,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/steel-sponge-iron/novaironsteel/NIS"
-        }
-      ],
-      "scheduledCount": 2,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "02/12/2026"
+      "asOnDate": "04/12/2026"
     }
   }
 }

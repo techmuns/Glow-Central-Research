@@ -1,11 +1,39 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-03T05:53:03.719Z",
+ "newsCapturedAt": "2026-12-04T08:03:10.207Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:14095607:private:integrismedtech",
+   "entityId": "private:integrismedtech",
+   "company": "Integris Medtech",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-04T04:02:44.000Z",
+   "firstSeenAt": "2026-12-04T07:17:08.500Z",
+   "title": "Integris Medtech IPO: A play on India's evolving medical devices ecosystem",
+   "summary": "Strong cardiovascular franchise and global expansion offer growth potential, but profitability remains a concern",
+   "url": "https://www.moneycontrol.com/news/business/moneycontrol-research/integris-medtech-ipo-a-play-on-india-s-evolving-medical-devices-ecosystem-14095607.html",
+   "publisher": "Moneycontrol"
+  },
+  {
+   "id": "pcn:economic-times:economictimes.indiatimes.com/markets/ipos/fpos/kkr-backed-incred-holdings-seeks-1-billion-valuation-in-india-ipo/articleshow/136438222.cms:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-04T02:42:52.000Z",
+   "firstSeenAt": "2026-12-04T07:18:27.375Z",
+   "title": "KKR-backed InCred Holdings sets IPO price band, eyes $1 billion valuation",
+   "summary": "InCred Holdings has announced a price band for its IPO, seeking a valuation up to $1.02 billion. The IPO subscription will run from December 9 to December 11, with anchor investor bidding on December 8. Additionally, InCred has reduced its fresh issue size and offer for sale volume without providing reasons. Proceeds from the IPO will strengthen capital for lending growth and regulatory requiremen",
+   "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/kkr-backed-incred-holdings-seeks-1-billion-valuation-in-india-ipo/articleshow/136438222.cms",
+   "publisher": "Economic Times"
+  },
   {
    "id": "pcn:14093757:private:integrismedtech",
    "entityId": "private:integrismedtech",
@@ -259,5 +287,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-03T05:54:04.764Z"
+ "generatedAt": "2026-12-04T08:04:21.001Z"
 }

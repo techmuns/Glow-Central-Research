@@ -30,6 +30,7 @@ import { FRAMEWORK_ANSWER_OBJECT, FRAMEWORK_ANSWER_MAX_BYTES, FRAMEWORK_ANSWER_T
 import { SYSTEM_PROMPT, buildUserPrompt, buildResponseSchema, validateAnswers } from '../public/js/data/framework-answer-shared.js';
 import { assembleEvidence, attachCallDocuments } from '../public/js/data/framework-evidence-shared.js';
 import { answerModelCall } from './framework-answer-model.mjs';
+import { webEvidenceFor } from './web-search.mjs';
 
 const MODES = new Set(['generate', 'claim', 'release', 'seed', 'set']);
 const fail = (reason, status) => Response.json({ ok: false, reason }, { status, headers: { 'cache-control': 'no-store' } });
@@ -76,8 +77,11 @@ function companyNewsMonths(now = Date.now(), n = 2) {
 }
 
 /** Assemble ONE company's evidence from the committed feeds — identical inputs to the scheduled batch
- *  (scripts/answer-framework.mjs), via the shared pure assembler, so the button and the cron agree. */
-async function assembleCompanyEvidence(env, ticker, now = Date.now()) {
+ *  (scripts/answer-framework.mjs), via the shared pure assembler, so the button and the cron agree. Plus an
+ *  independent web-search governance pass as `extra` web evidence, which is OFF unless an operator enabled it
+ *  (webSearchConfigured): disabled or failed, it contributes [] and the answer reads the company's own
+ *  documents exactly as before. `name` sharpens the web query so results concern this company. */
+async function assembleCompanyEvidence(env, ticker, name = null, now = Date.now()) {
   const months = companyNewsMonths(now);
   const [fund, ann, scans, brk, ...newsFiles] = await Promise.all([
     readAsset(env, '/data/funnel-fundamentals.json'),
@@ -93,7 +97,8 @@ async function assembleCompanyEvidence(env, ticker, now = Date.now()) {
   const concalls = scans?.rows || scans?.scans || (Array.isArray(scans) ? scans : []);
   const brokers = brk?.reports || brk?.rows || (Array.isArray(brk) ? brk : []);
   const news = newsFiles.flatMap((mm) => (Array.isArray(mm?.articles) ? mm.articles : []));
-  return assembleEvidence({ ticker: up, fundamentals, announcements, concalls, brokers, news });
+  const web = await webEvidenceFor(env, { company: name || up, ticker: up }).catch(() => ({ items: [] }));
+  return assembleEvidence({ ticker: up, fundamentals, announcements, concalls, brokers, news, extra: web.items });
 }
 
 /** Read the company's documents, run the model, validate and SAVE. Returns { ok:true, answer } or
@@ -102,7 +107,7 @@ async function runGeneration(env, store, { ticker, name, id }) {
   const fw = await readRubric(env).catch(() => null);
   if (!fw) { await store.frameworkAnswerWrite('release', ticker, { id }).catch(() => {}); return { ok: false, reason: 'no-rubric' }; }
   let evidence;
-  try { evidence = await assembleCompanyEvidence(env, ticker); }
+  try { evidence = await assembleCompanyEvidence(env, ticker, name); }
   catch { await store.frameworkAnswerWrite('release', ticker, { id }).catch(() => {}); return { ok: false, reason: 'evidence-error' }; }
   if (!evidence.length) { await store.frameworkAnswerWrite('release', ticker, { id }).catch(() => {}); return { ok: false, reason: 'no-evidence' }; }
 

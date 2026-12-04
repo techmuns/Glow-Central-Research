@@ -1,0 +1,66 @@
+// worker/web-search.mjs — the SERVER-SIDE Muns web-search caller for the Framework governance pass (A7c).
+// GLOW-OWNED. Holds no token of its own: it reads env.MUNS_TOKEN, exactly as worker/muns.mjs and
+// worker/finology.mjs do, because a reader's/credential token must NEVER reach the browser (the host-token
+// allow-list rule). That is the one deliberate departure from the CGChecklist consumer build, which calls
+// Muns straight from the browser with a hardcoded token — here the call is made from the Worker.
+//
+// It POSTs one free-text prompt to Munshot's web-search-enabled chat endpoint and gets back a single
+// `<ans>...</ans>` markdown table, which web-search-shared.js parses into `web` evidence items. Bounded by an
+// absolute deadline, and OFF unless explicitly enabled (see webSearchConfigured) so no Muns spend happens
+// until an operator turns it on. Every failure is swallowed to an empty result with a reason — a governance
+// web pass that cannot run must leave the rest of the Framework answer exactly as it was, never throw.
+
+import { buildGovernanceQuery, webEvidenceFromAns, WEB_SEARCH_MAX_ROWS } from '../public/js/data/web-search-shared.js';
+
+const CHAT_MUNS_URL = 'https://devde.muns.io/chat/chat-muns';
+export const WEB_SEARCH_DEADLINE_MS = 20_000;
+
+/** On only when a token is present AND the flag is explicitly set — so the default (and CI, and any
+ *  static origin) spends nothing. Enable by setting the Worker var FRAMEWORK_WEB_SEARCH=1 (with MUNS_TOKEN
+ *  present); for the scheduled batch, the same two as workflow env/secret. */
+export function webSearchConfigured(env) {
+  return !!(env && env.MUNS_TOKEN) && String(env?.FRAMEWORK_WEB_SEARCH || '') === '1';
+}
+
+/** POST the prompt to chat-muns and return the raw response text. Throws a reason-tagged error on a missing
+ *  token or a non-2xx (401/403 -> 'unauthorised', else 'upstream'); the caller turns any throw into []. */
+export async function fetchChatMuns(env, prompt, { deadlineMs = WEB_SEARCH_DEADLINE_MS, fetchImpl = fetch } = {}) {
+  const token = env?.MUNS_TOKEN;
+  if (!token) throw Object.assign(new Error('no-token'), { reason: 'no-token' });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), deadlineMs);
+  try {
+    const res = await fetchImpl(CHAT_MUNS_URL, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        tasks: [prompt],
+        query_context: { WEB_SEARCH_ENABLED: true, mode: 'fast', chatHistory: [] },
+        autoAddUpcoming: false,
+        urls: [],
+      }),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) {
+      throw Object.assign(new Error(`chat-muns ${res.status}`), { reason: res.status === 401 || res.status === 403 ? 'unauthorised' : 'upstream', status: res.status });
+    }
+    return await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** The governance web-evidence for one company: build the query, call Muns, parse the `<ans>` table into
+ *  `web` evidence items. Returns { items, reason } and NEVER throws — a disabled/failed pass returns [] so
+ *  the Framework answer falls back to the company's own documents unchanged. `reason` is for logging only.
+ *  'disabled' (off), 'ok' (items found), 'empty' (ran, nothing credible), or the failure reason. */
+export async function webEvidenceFor(env, { company, ticker, toDate } = {}, { fetchImpl = fetch, limit = WEB_SEARCH_MAX_ROWS } = {}) {
+  if (!webSearchConfigured(env)) return { items: [], reason: 'disabled' };
+  try {
+    const body = await fetchChatMuns(env, buildGovernanceQuery({ company, ticker, toDate }), { fetchImpl });
+    const items = webEvidenceFromAns(body, { limit });
+    return { items, reason: items.length ? 'ok' : 'empty' };
+  } catch (err) {
+    return { items: [], reason: err?.reason || 'error' };
+  }
+}

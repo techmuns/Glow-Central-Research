@@ -27,7 +27,7 @@ import * as cal from '../data/econ-calendar.js';
 export const meta = {
   id: 'economy-macro',
   title: 'Economy & Macro',
-  subtitle: 'Growth, inflation, labour, government, fixed income, banking, housing, household, consumption and capital-market series — with the data release calendar.',
+  subtitle: 'India’s macro series, with the data-release calendar.',
   subviews: [],
   // Scope does not apply here, so an EMPTY watchlist must not replace the tab with the shell's
   // "add companies" panel — the same opt-out Ask Research uses.
