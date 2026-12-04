@@ -2,7 +2,7 @@
   "source": "Screener export (scripts/fixtures/tracked-universe.csv), companies at or above ₹500 Cr market cap, ordered by market cap",
   "floorCr": 500,
   "count": 1916,
-  "generatedAt": "2026-12-04T13:55:28.368Z",
+  "generatedAt": "2026-12-04T14:04:28.099Z",
   "companies": [
     {
       "ticker": "RELIANCE",
