@@ -2,7 +2,7 @@
   "source": "Screener export (scripts/fixtures/tracked-universe.csv), companies at or above ₹500 Cr market cap, ordered by market cap",
   "floorCr": 500,
   "count": 1916,
-  "generatedAt": "2026-12-04T11:53:15.478Z",
+  "generatedAt": "2026-12-04T12:33:13.203Z",
   "companies": [
     {
       "ticker": "RELIANCE",
@@ -1045,14 +1045,14 @@
       "marketCapCr": 50180.36
     },
     {
+      "ticker": "KRT",
+      "name": "Knowledge Realty",
+      "marketCapCr": 49465.84
+    },
+    {
       "ticker": "GLAXO",
       "name": "Glaxosmi. Pharma",
       "marketCapCr": 49401.96
-    },
-    {
-      "ticker": "KRT",
-      "name": "Knowledge Realty",
-      "marketCapCr": 49221.84
     },
     {
       "ticker": "SWIGGY",
@@ -1197,7 +1197,7 @@
     {
       "ticker": "EMBASSY",
       "name": "Embassy Off.REIT",
-      "marketCapCr": 40099.73
+      "marketCapCr": 40102.57
     },
     {
       "ticker": "MEDANTA",
@@ -1262,7 +1262,7 @@
     {
       "ticker": "BAGMANE",
       "name": "Bagmane Prime REIT",
-      "marketCapCr": 36203.45
+      "marketCapCr": 36172.83
     },
     {
       "ticker": "ANGELONE",
@@ -1362,7 +1362,7 @@
     {
       "ticker": "MINDSPACE",
       "name": "Mindspace Busine",
-      "marketCapCr": 32911.5
+      "marketCapCr": 32948.64
     },
     {
       "ticker": "ASTRAL",
@@ -1582,7 +1582,7 @@
     {
       "ticker": "BIRET",
       "name": "Brookfield India",
-      "marketCapCr": 26219.55
+      "marketCapCr": 26216.23
     },
     {
       "ticker": "NETWEB",
@@ -1677,7 +1677,7 @@
     {
       "ticker": "NXST",
       "name": "Nexus Select",
-      "marketCapCr": 24309.62
+      "marketCapCr": 24289.94
     },
     {
       "ticker": "REDINGTON",
