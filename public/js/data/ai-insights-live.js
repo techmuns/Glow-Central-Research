@@ -202,7 +202,7 @@ function fundamentalsBrief(sym, name) {
   const f = fundamentals.byTicker(sym);
   if (!f) return '';
   const r = f.ratios || {}; const g = f.growth || {}; const a = f.annual || {};
-  const L = [`FUNDAMENTALS (Screener, reproduced; ${f.basis}) — use these exact figures:`];
+  const L = [`FUNDAMENTALS (Screener, reproduced; ${f.basis}) — cite as [Dashboard: Screener]; use these exact figures:`];
   const rat = [];
   if (Number.isFinite(r.marketCap)) rat.push(`Market cap ₹${r.marketCap} cr`);
   if (Number.isFinite(r.pe)) rat.push(`P/E ${r.pe}`);
@@ -255,7 +255,7 @@ function brokerBrief(sym) {
     const latest = [...byBroker.values()].sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
     const pos = latest.filter((r) => brokerDirection(r) === 'positive').length;
     const neg = latest.filter((r) => brokerDirection(r) === 'negative').length;
-    const L = ['BROKER NOTES (the desk\'s captured broker research, reproduced — rating, target, the report\'s own headline and any figures parsed from it; latest report per broker. Use these verbatim; never invent a rating, target, figure, or a headwind/tailwind that is not stated here):'];
+    const L = ['BROKER NOTES (the desk\'s captured broker research, reproduced — cite as [Dashboard: Broker reports]; rating, target, the report\'s own headline and any figures parsed from it; latest report per broker. Use these verbatim; never invent a rating, target, figure, or a headwind/tailwind that is not stated here):'];
     for (const r of latest.slice(0, 12)) {
       const bits = [brokerHeadline(r)];
       if (r.points) bits.push(`titled "${String(r.points).replace(/\s+/g, ' ').trim().slice(0, 120)}"`);
@@ -294,6 +294,8 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
   const brokerText = brokerBrief(sym);
 
   const question = `You are an experienced equity analyst writing a sharp, specific "5-minute stock idea" on ${label} (${sym}) for a professional investor. Use ONLY the dashboard's own data, the sources (its con-calls, exchange filings, announcements, news and holdings), and the FUNDAMENTALS and BROKER NOTES blocks below. Never invent, estimate or guess a number — but DO cite the specific figures you are given. Where the broker notes carry a rating or target, weigh what the Street thinks against the numbers; never invent a rating or price target that is not printed below.
+
+SOURCES — SHOW EVERY ONE YOU USE. After a claim, name the dashboard source it rests on in square brackets, exactly like [Dashboard: Con-call], [Dashboard: Broker reports], [Dashboard: Announcements], [Dashboard: News], [Dashboard: Screener], [Dashboard: Earnings] or [Dashboard: Filings] — whichever you actually drew that figure or fact from. The FUNDAMENTALS block below is [Dashboard: Screener]; the BROKER NOTES block is [Dashboard: Broker reports]; con-call, filing, announcement and news facts carry their own names. Cite EACH source you lean on at least once, so the reader sees the full basis — not only con-calls and fundamentals. Never cite a source that is not in the data below or the evidence provided, and do NOT write a "Sources" section of your own — the reader is shown one complete sources list automatically.
 
 Make it genuinely insightful, not generic. Rules for every point:
 - Lead with the SPECIFIC figure or trend, then say WHY it matters for earnings, returns or risk. "OPM slipped from 16% to 14% over two years, squeezing operating profit growth below sales growth" — not "margins are under pressure". "Trades at 17x earnings versus ~22x a year ago despite 20% three-year profit growth, so the de-rating looks overdone" — not "valuation is reasonable".

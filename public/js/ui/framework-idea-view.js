@@ -467,6 +467,12 @@ function mastNode({ call, word, thesis, eyebrow }, book) {
       h('span', { class: 'fwi-thesis-text' }, inlineNodes(segments, book))));
 }
 
+// G3 — ONE sources list, always LAST. The view already collects every "[Dashboard: …]" citation into a
+// numbered list at the bottom (sourcesNode), so a model that wrote its own "## Sources" / "## References"
+// section would print the sources twice, and mid-report. Drop that section; the automatic list stands.
+const SOURCES_HEADING = /^(sources?|references?|citations?|cited sources?|source list|bibliography)$/i;
+const isSourcesHeading = (title) => SOURCES_HEADING.test(plainHeading(title || '').trim());
+
 function sourcesNode(book) {
   const list = book.list();
   if (!list.length) return null;
@@ -500,7 +506,7 @@ export function buildReportSheet(parsed, { streaming = false, resolve = null } =
     boxNode('dislike', dislike, book, { pending: streaming && !dislike, empty: 'The report names no concerns.' }));
   const figs = figures ? figuresNode(figures, book) : null;
   const watchBox = watch ? boxNode('watch', watch, book) : null;
-  const others = parsed.sections.filter((s) => s.kind === 'other').map((s) => otherNode(s, book)).filter(Boolean);
+  const others = parsed.sections.filter((s) => s.kind === 'other' && !isSourcesHeading(s.title)).map((s) => otherNode(s, book)).filter(Boolean);
   return h('div', { class: 'fwi-sheet', 'data-fwi-kind': 'report' },
     mast, cols, figs, watchBox, others, sourcesNode(book));
 }

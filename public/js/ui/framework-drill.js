@@ -46,19 +46,40 @@ function renderReport(out, text, streaming) {
   } catch { if (out) out.textContent = String(text || ''); }
 }
 
-// Which of a report's "[Dashboard: …]" citations can be opened. A con-call citation dated to a call
-// opens that call's document when the con-call feed this app holds settles exactly one for the company
-// on that date — the same exact-document rule as the Framework view's sources (`resolveConcallDoc` in
-// ./framework-cites.js: two documents, or a same-date row with no document key, is never a guess);
-// otherwise it opens the Con-call tab on the company. Anything else stays plain text.
+// Which of a report's "[Dashboard: …]" citations can be opened, and where (G2 — "make the citation
+// numbers clickable"). A con-call citation dated to a call opens that call's document when the con-call
+// feed this app holds settles exactly one for the company on that date — the same exact-document rule as
+// the Framework view's sources (`resolveConcallDoc` in ./framework-cites.js: two documents, or a
+// same-date row with no document key, is never a guess); otherwise it opens the Con-call tab on the
+// company. Every OTHER source the writer cites (broker reports, announcements, news, exchange filings,
+// earnings, chatter, insider trades) opens that company on the matching research tab, in the route
+// format the rest of the app uses (`#/research/<tab>?company=X`). A source with no per-company tab —
+// the reproduced Screener fundamentals block — stays plain text with its hover note, never a link that
+// goes nowhere (a dead citation is what the desk read as broken).
+const REPORT_SOURCE_TABS = [
+  [/broker/i, 'ai-insights', 'broker reports'],
+  [/announc/i, 'corp-announcements', 'exchange announcements'],
+  [/\b(?:nse|bse)\b|filing/i, 'nse-filings', 'exchange filings'],
+  [/news/i, 'news', 'news'],
+  [/chatter|telegram|forum|social/i, 'public-chatter', 'public chatter'],
+  [/insider|bulk|block|promoter/i, 'insider-trades', 'insider & bulk/block deals'],
+  [/earning|result/i, 'earnings-hub', 'reported earnings'],
+];
 function reportSourceResolver(ticker) {
   const t = String(ticker || '').toUpperCase();
   return ({ name, date }) => {
-    if (!t || !/con-?call|earnings[- ]?call/i.test(String(name || ''))) return null;
-    const tab = { href: `#/research/concall?company=${encodeURIComponent(t)}`, title: `Open ${t} on the Con-call tab` };
-    if (!date) return tab;
-    const { url } = resolveConcallDoc(t, date);
-    return url ? { href: url, title: `Opens the ${prettyDate(date)} earnings-call document` } : tab;
+    if (!t) return null;
+    const n = String(name || '');
+    if (/con-?call|earnings[- ]?call/i.test(n)) {
+      const tab = { href: `#/research/concall?company=${encodeURIComponent(t)}`, title: `Open ${t} on the Con-call tab` };
+      if (!date) return tab;
+      const { url } = resolveConcallDoc(t, date);
+      return url ? { href: url, title: `Opens the ${prettyDate(date)} earnings-call document` } : tab;
+    }
+    for (const [re, tab, what] of REPORT_SOURCE_TABS) {
+      if (re.test(n)) return { href: `#/research/${tab}?company=${encodeURIComponent(t)}`, title: `See ${t}’s ${what} on the dashboard` };
+    }
+    return null; // Screener fundamentals and any unrecognised source: hover note, no link.
   };
 }
 
