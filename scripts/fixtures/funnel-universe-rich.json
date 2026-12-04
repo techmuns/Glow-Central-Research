@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-04T14:04:42.719Z",
+  "generatedAt": "2026-12-04T14:07:11.392Z",
   "source": "Screener.in public company pages, authenticated session for request budget. Reproduced figures; 3-year growth is Screener's own or the compound growth of its own series. Cash conversion is Cash from Operating Activity ÷ net profit of the same financial year, both Screener's own. No figure is invented.",
   "count": 5557,
-  "okThisRun": 1,
+  "okThisRun": 0,
   "failedThisRun": 3,
   "companies": {
     "500012": {
