@@ -222,7 +222,22 @@ export function mergeReports(reports, key = (r) => r.ticker || `name:${broker(r.
     held.targetRevision ||= r.targetRevision;
     held.ratingChangeWords ||= r.ratingChangeWords;
   }
-  return [...byKey.values()];
+  // G7 — fold the SAME report relayed across channels on DIFFERENT days into one row: same broker,
+  // same company AND the same rating, target and upside (a changed target or rating is a different
+  // report and is kept apart). The earliest post leads; every link and stated figure is carried over.
+  // This is what removes the client's "22% upside appearing three times" — one call, three channels.
+  const across = new Map();
+  for (const r of [...byKey.values()].sort((a, b) => String(a.publishedAt).localeCompare(String(b.publishedAt)) || a.postId - b.postId)) {
+    const id = `${broker(r.broker)}|${key(r)}|${r.rating || ''}|${r.target ?? ''}|${r.upsidePct ?? ''}`;
+    const held = across.get(id);
+    if (!held) { across.set(id, r); continue; }
+    for (const u of r.urls || [r.url]) if (!held.urls.includes(u)) held.urls.push(u);
+    for (const field of ['stance', 'revGrowth', 'eps', 'points', 'reportTitle', 'figuresFromPdf']) if (held[field] == null && r[field] != null) held[field] = r[field];
+    if (r.kind === 'initiation') held.kind = 'initiation';
+    held.targetRevision ||= r.targetRevision;
+    held.ratingChangeWords ||= r.ratingChangeWords;
+  }
+  return [...across.values()];
 }
 
 /**

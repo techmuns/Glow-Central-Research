@@ -324,7 +324,13 @@ function streetTable(ticker, name) {
   if (!list.length) return `<p class="fwd-idea-note" data-fwd-street-note>No broker report naming ${escapeHtml(name || 'this company')} came through the research channel in the last ${BROKER_WINDOW_DAYS} days.</p>`;
   const pos = list.filter((r) => brokerDirection(r) === 'positive').length;
   const neg = list.filter((r) => brokerDirection(r) === 'negative').length;
-  const consensus = `${list.length} broker${list.length > 1 ? 's' : ''} in the last ${BROKER_WINDOW_DAYS} days${pos ? ` · ${pos} positive` : ''}${neg ? ` · ${neg} cautious` : ''} · rating and target are each broker’s own words`;
+  // G6b — the broker COUNT read as a confidence signal: two brokers is a thin, concentrated view;
+  // many is a broad consensus. The desk asked for this explicitly ("2 brokers vs 10 brokers").
+  const strength = list.length <= 2 ? 'thin — a concentrated view' : list.length >= 6 ? 'broad consensus' : 'moderate coverage';
+  const targets = list.map((r) => r.target).filter((t) => Number.isFinite(t));
+  const tRange = targets.length >= 2 && Math.min(...targets) !== Math.max(...targets)
+    ? ` · targets ₹${Math.min(...targets).toLocaleString('en-IN')}–₹${Math.max(...targets).toLocaleString('en-IN')}` : '';
+  const consensus = `${list.length} broker${list.length > 1 ? 's' : ''} (${strength}) in the last ${BROKER_WINDOW_DAYS} days${pos ? ` · ${pos} positive` : ''}${neg ? ` · ${neg} cautious` : ''}${tRange} · each broker’s own words`;
   const rows = list.slice(0, 10).map(brokerRow).join('');
   const extra = list.length - 10;
   const more = extra > 0 ? `<p class="fwd-foot fwd-foot-tight">+${extra} more broker report${extra > 1 ? 's' : ''} in the window.</p>` : '';
