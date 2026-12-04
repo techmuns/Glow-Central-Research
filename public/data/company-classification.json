@@ -2,7 +2,7 @@
  "_provenance": "NSE four-level industry classification as printed by Screener: the NSE-500 export for index members, each company's public page for the rest. Read by scripts/build-sector-kpis.mjs; see docs/DATA-CONTRACTS.md → Sector KPIs.",
  "source": "Screener (NSE industry classification)",
  "generator": "scripts/classify-companies.mjs",
- "capturedAt": "2026-11-26T10:00:42.246Z",
+ "capturedAt": "2026-12-04T02:31:11.409Z",
  "scope": "book",
  "counts": {
   "companies": 641,
