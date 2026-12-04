@@ -413,6 +413,21 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
   .theme-toggle, .header-bookmarks { display: none; }
 }
 
+/* G12 — the 5-Minute Idea PDF export (browser print-to-PDF). The node is built on demand, forced to
+   the light theme (hard rule 5) and hidden on screen; in print it is the only thing shown. */
+#fwi-print { display: none; }
+@media print {
+  body > *:not(#fwi-print) { display: none !important; }
+  #fwi-print { display: block !important; margin: 0; color: rgb(var(--text-slate-900, 26 24 48)); }
+  .fwi-print-head { display: flex; align-items: center; gap: 16px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid var(--brand-600, #8a6a1c); break-inside: avoid; }
+  .fwi-print-logo { height: 34px; width: auto; }
+  .fwi-print-id h1 { margin: 0; font-size: 20px; font-weight: 800; color: rgb(var(--text-slate-900, 26 24 48)); }
+  .fwi-print-id p { margin: 3px 0 0; font-size: 12px; color: rgb(var(--text-slate-500, 107 104 128)); }
+  .fwi-print-foot { margin-top: 20px; padding-top: 10px; border-top: 1px solid rgb(var(--edge-slate-200, 228 221 205)); font-size: 10.5px; line-height: 1.5; color: rgb(var(--text-slate-500, 107 104 128)); break-inside: avoid; }
+  #fwi-print .fwi-box, #fwi-print .fwi-tile, #fwi-print .fwi-theme, #fwi-print .fwi-figs, #fwi-print .fwi-sources { break-inside: avoid; }
+  @page { margin: 14mm 14mm 16mm; }
+}
+
 /* Quiet header notifications: one unread dot, a reader-opened inbox, no arrival overlays. */
 .notification-bell { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 36px; min-height: 36px; padding: 0; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 999px; background: rgb(var(--surface-white, 255 255 255)); color: var(--ink-600); }
 .notification-bell:hover, .notification-bell[aria-expanded="true"] { background: rgb(var(--surface-indigo-50, 238 242 255)); color: var(--accent-600); }

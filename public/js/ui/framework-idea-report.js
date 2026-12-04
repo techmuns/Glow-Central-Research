@@ -146,6 +146,46 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     button(label, primary ? 'fwd-run' : 'fwd-regen', { 'data-fwd-run': '' }, () => start({ force }));
   const busyButton = (label) => button(label, 'fwd-run fwd-run-busy', { disabled: '', 'aria-disabled': 'true' });
   const recheckButton = () => button('Check again', 'fwd-run', { 'data-fwd-recheck': '' }, () => load());
+  // G12 — download the report as a Glow-branded PDF through the browser's own print-to-PDF. No bundler
+  // and no jsPDF (hard rule 2): a dedicated #fwi-print node carries a branded header, a clone of the
+  // rendered report and a footer; the @media print block hides everything else, and the document is
+  // forced light (hard rule 5 — printing stays light). afterprint tears it down and restores the theme.
+  const printReport = () => {
+    const sheet = out.querySelector('.fwi-sheet');
+    if (!sheet) return;
+    const prevTheme = document.documentElement.getAttribute('data-theme');
+    const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+    const idLine = [company.ticker, company.sector].filter(Boolean).join(' · ');
+    const root = document.createElement('div');
+    root.id = 'fwi-print';
+    root.setAttribute('role', 'document');
+    const head = document.createElement('header');
+    head.className = 'fwi-print-head';
+    head.innerHTML = '<img class="fwi-print-logo" src="/assets/brand/glow-ventures-wordmark.svg" alt="Glow Ventures" /><div class="fwi-print-id"><h1></h1><p></p></div>';
+    head.querySelector('h1').textContent = company.name || company.ticker || '';
+    head.querySelector('p').textContent = `${idLine ? idLine + ' · ' : ''}5-Minute Idea${base ? ` · generated ${dateOf(Date.parse(base))}` : ''}`;
+    root.appendChild(head);
+    root.appendChild(sheet.cloneNode(true));
+    const foot = document.createElement('p');
+    foot.className = 'fwi-print-foot';
+    foot.textContent = `Glow Central Research · 5-Minute Idea · printed ${today}. Figures are reproduced from the dashboard’s own sources; this is research for the desk, not investment advice.`;
+    root.appendChild(foot);
+    document.body.appendChild(root);
+    document.documentElement.setAttribute('data-theme', 'light');
+    let done = false;
+    const cleanup = () => {
+      if (done) return;
+      done = true;
+      root.remove();
+      if (prevTheme) document.documentElement.setAttribute('data-theme', prevTheme);
+      else document.documentElement.removeAttribute('data-theme');
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    setTimeout(() => { try { window.print(); } catch { cleanup(); } }, 50);
+    setTimeout(cleanup, 60000);   // a browser that never fires afterprint still tidies up
+  };
+  const pdfButton = () => button('Save as PDF', 'fwd-regen fwd-pdf', { 'data-fwd-pdf': '', title: 'Download this report as a Glow-branded PDF — your browser’s print dialog opens; choose “Save as PDF”.' }, printReport);
   // Prominent (the desk asked for it to be easy to find) and deliberate by construction: the first
   // press only asks "Replace for everyone?", the second within four seconds runs.
   const regenerateButton = () => {
@@ -180,7 +220,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     if (res.ok) {
       const at = Date.parse(res.generatedAt || '') || local.at;
       writeLocal(ticker, { text: local.text, at, model: local.model });
-      state('saved'); say('ok', `Saved for everyone · generated ${dateOf(at)}`); setButtons(regenerateButton());
+      state('saved'); say('ok', `Saved for everyone · generated ${dateOf(at)}`); setButtons(pdfButton(), regenerateButton());
     } else {
       say('warn', `Still couldn’t save it for the desk (${reasonOf(res.reason)}). It’s kept on this device.`);
       if (e.currentTarget?.isConnected) e.currentTarget.disabled = false;
@@ -209,7 +249,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
         });
       } else if (read.status === 'no-store') say('info', `This device’s copy · generated ${when} · ${read.reason === 'symbol' ? 'this symbol can’t be shared' : 'this deployment has no shared store'}`);
       else say('warn', `This device’s copy · generated ${when} — couldn’t check the desk’s copy just now (${reasonOf(read.reason)}).`);
-      setButtons(regenerateButton());
+      setButtons(pdfButton(), regenerateButton());
       return;
     }
     unshow();
@@ -285,11 +325,11 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
       }
       if (unsubscribe && j.status !== 'saving') { unsubscribe(); unsubscribe = null; }
       if (j.status === 'saving') { show(j.text); say('busy', 'Saving it for the desk…'); setButtons(busyButton('Saving…')); return; }
-      if (j.status === 'saved') { show(j.text); state('saved'); say('ok', `Saved for everyone · generated ${dateOf(j.generatedAt)}`); setButtons(regenerateButton()); return; }
+      if (j.status === 'saved') { show(j.text); state('saved'); say('ok', `Saved for everyone · generated ${dateOf(j.generatedAt)}`); setButtons(pdfButton(), regenerateButton()); return; }
       if (j.status === 'unsaved') {
         show(j.text); state('unsaved');
         say('warn', `Written, but not saved for the desk yet (${reasonOf(j.saved?.reason)}). It’s kept on this device and will be offered to the desk the next time it’s opened.`);
-        setButtons(saveButton(), regenerateButton());
+        setButtons(pdfButton(), saveButton(), regenerateButton());
         return;
       }
       if (j.status === 'unconfigured') {
@@ -301,7 +341,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
       if (before) {
         show(before.text); state('saved');
         say('warn', `Couldn’t write a new report just now${why} — the saved copy from ${dateOf(before.at)} is still here.`);
-        setButtons(regenerateButton());
+        setButtons(pdfButton(), regenerateButton());
         return;
       }
       unshow(); state('failed');
