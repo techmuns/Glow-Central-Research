@@ -42,6 +42,9 @@ const SECTION_KINDS = [
   // "what we don't like" first: it contains "like".
   ['dislike', /^(what we (?:don['’]?t|do not) like|what we dislike|what we don['’]?t love|concerns?|key concerns|risks?|key risks|negatives|bear case|what worries us|the bad)$/],
   ['like', /^(what we like|what we love|positives|strengths|bull case|the good|what works)$/],
+  // G11 (IC-report opener) / G10 (the "what would make me buy this" box).
+  ['summary', /^(executive summary|exec(?:utive)? summary|the (?:investment )?case|investment case|in brief|overview|snapshot)$/],
+  ['thesis', /^(investment thesis|thesis|what (?:would|will) make (?:us|me|you) buy(?:\s+this(?:\s+company)?)?|why (?:we|i|you) (?:would |could |should )?buy|the buy case)$/],
   ['figures', /^(key (?:financials?|numbers|figures|metrics)|financials|the numbers|numbers|key data)$/],
   ['watch', /^(what to watch(?: for)?|things to watch|watch ?list|watch|key monitorables|monitorables|catalysts|what to track)$/],
 ];
@@ -484,6 +487,20 @@ function sourcesNode(book) {
         : h('span', { title: 'Cited from the dashboard; this source carries no link' }, h('span', { class: 'fwi-src-n' }, String(s.n)), h('span', { class: 'fwi-src-t' }, sourceText(s)))))));
 }
 
+// G10/G11 — the IC-note's Executive summary and the "what would make us buy" Investment thesis, each a
+// prose box. Summary prose goes to paras; a 3-4 line thesis to items; both render and nothing is
+// reworded. Returns null when the section is absent, so a report without them is unchanged.
+function proseBox(sec, book, { title, cls, icon = null }) {
+  if (!sec) return null;
+  const body = [];
+  for (const p of sec.paras) body.push(h('p', { class: 'fwi-para' }, inlineNodes(inlineSegments(p).segments, book)));
+  if (sec.items.length) body.push(h('ul', { class: 'fwi-points' }, sec.items.map((p) => pointNode(p, book))));
+  if (!body.length) return null;
+  return h('section', { class: `fwi-box ${cls}`, 'aria-label': title },
+    h('header', { class: 'fwi-box-head' }, icon ? h('span', { class: 'fwi-box-icon', 'aria-hidden': 'true' }, icon) : null, h('h4', {}, title)),
+    body);
+}
+
 /**
  * The AI report's one-pager as a tree (pure). `parsed` is parseIdeaReport's result. `resolve`
  * ({ name, date }) => { href, title } | null decides which cited sources can be opened.
@@ -501,6 +518,8 @@ export function buildReportSheet(parsed, { streaming = false, resolve = null } =
   const figures = merged('figures');
   const v = parsed.verdict;
   const mast = (v?.word || parsed.thesis) ? mastNode({ call: v?.call, word: v?.word, thesis: parsed.thesis, eyebrow: 'The verdict' }, book) : null;
+  const summaryNode = proseBox(merged('summary'), book, { title: 'Executive summary', cls: 'fwi-summary' });
+  const thesisNode = proseBox(merged('thesis'), book, { title: 'What would make us buy', cls: 'fwi-thesis-box', icon: '★' });
   const cols = h('div', { class: 'fwi-cols' },
     boxNode('like', like, book, { pending: streaming && !like, empty: 'The report names nothing it likes yet.' }),
     boxNode('dislike', dislike, book, { pending: streaming && !dislike, empty: 'The report names no concerns.' }));
@@ -508,7 +527,7 @@ export function buildReportSheet(parsed, { streaming = false, resolve = null } =
   const watchBox = watch ? boxNode('watch', watch, book) : null;
   const others = parsed.sections.filter((s) => s.kind === 'other' && !isSourcesHeading(s.title)).map((s) => otherNode(s, book)).filter(Boolean);
   return h('div', { class: 'fwi-sheet', 'data-fwi-kind': 'report' },
-    mast, cols, figs, watchBox, others, sourcesNode(book));
+    mast, summaryNode, thesisNode, cols, figs, watchBox, others, sourcesNode(book));
 }
 
 /**

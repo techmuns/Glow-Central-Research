@@ -1715,6 +1715,13 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwi-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 @container (max-width: 620px) { .fwi-cols { grid-template-columns: minmax(0, 1fr); } }
 .fwi-box { --fwi-ink: rgb(var(--text-slate-600, 85 81 107)); --fwi-wash: rgb(var(--surface-white, 255 255 255)); --fwi-edge: rgb(var(--edge-slate-200, 228 221 205)); min-width: 0; padding: 14px 16px 16px; border-radius: 16px; background: var(--fwi-wash); box-shadow: inset 0 0 0 1px var(--fwi-edge); }
+/* G11 Executive summary + G10 "What would make us buy" thesis — the IC-note opener, above the columns. */
+.fwi-summary .fwi-para { font-size: 13.5px; line-height: 1.6; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwi-summary .fwi-para + .fwi-para { margin-top: 7px; }
+.fwi-thesis-box { background: color-mix(in srgb, var(--brand-500, #6366f1) 7%, rgb(var(--surface-white, 255 255 255))); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-500, #6366f1) 32%, transparent); }
+.fwi-thesis-box .fwi-box-head h4 { color: var(--brand-600, #4f46e5); }
+.fwi-thesis-box .fwi-box-icon { background: var(--brand-600, #4f46e5); color: #fff; }
+.fwi-thesis-box .fwi-points li { color: rgb(var(--text-slate-700, 61 58 82)); }
 .fwi-like { --fwi-ink: rgb(var(--text-emerald-700, 4 95 69)); --fwi-wash: rgb(var(--surface-emerald-50, 232 243 238)); --fwi-edge: rgb(var(--edge-emerald-200, 169 211 192) / .6); }
 .fwi-dislike { --fwi-ink: rgb(var(--text-rose-700, 153 27 27)); --fwi-wash: rgb(var(--surface-rose-50, 253 236 236)); --fwi-edge: rgb(var(--edge-rose-200, 244 180 180) / .65); }
 .fwi-box-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }

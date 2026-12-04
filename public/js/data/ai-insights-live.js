@@ -305,9 +305,19 @@ Make it genuinely insightful, not generic. Rules for every point:
 - Keep each bullet to one or two short sentences; a single generic clause is not enough.
 - End the LAST bullet of every theme with the ONE metric or sector KPI the theme rests on, in square brackets exactly like [KPI: Order book → sales] or [KPI: Operating margin]. Keep the label 2-4 words; it is the specific thing the theme is about, never a restatement of the sentence.
 
-Format EXACTLY like this, with these exact headings and nothing before the first line:
+Write it like an INVESTMENT COMMITTEE (IC) note: it opens with a short executive summary and the
+investment thesis, then the detail. Format EXACTLY like this, with these exact headings and nothing
+before the first line:
 
 VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most important reason>
+
+## Executive summary
+<2 to 4 sentences a partner could read in twenty seconds: what the company does, the one or two numbers that matter most, and the call. Specific figures, no filler.>
+
+## Investment thesis
+- <what would make us buy this: a specific condition, catalyst or fact that makes it a buy, tied to a figure or event>
+- <a second such line>
+(3 to 4 short lines, each a different, concrete reason — this is the "what will make me buy this company" box)
 
 ## What we like
 ### <theme: a 3-6 word claim naming the strength>
