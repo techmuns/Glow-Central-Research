@@ -303,6 +303,68 @@ function brokerStatedCell(value, fromPdf) {
   return '<td class="fwd-brk-fig"><span class="fwd-brk-na" title="Not stated in the post, and its PDF report has not been read">—</span></td>';
 }
 
+// G6 — the broker's FORWARD EPS. The desk asked to replace a single EPS point with "EPS CAGR FY26→FY28/29
+// … and the number of brokers behind the range" (client, 40:46). The CAGR is read from the broker's own
+// PDF (broker-reports: epsCagr, 'stated' where the broker printed the CAGR, 'derived' where it is
+// compounded from the broker's own FY-labelled EPS series) — never modelled by the desk. Where no forward
+// series was captured, the broker's single stated EPS point is shown, as before.
+const fy2 = (y) => `FY${String(y).slice(2)}`;
+const fmtSignedPct = (p) => `${p > 0 ? '+' : ''}${Number(p).toFixed(1)}%`;
+const epsNum = (v) => Number(v).toLocaleString('en-IN', { maximumFractionDigits: 1 });
+
+// A single numeric EPS point out of a broker's verbatim string ("EPS 22.4"), or null for a revision /
+// growth phrase ("cut EPS estimates", "EPS growth of 20%") that is not an EPS value.
+function epsPoint(s) {
+  if (!s || /\b(?:cagr|growth|cut|rais|lower|trim|revis|hike|upgrade|downgrade)\b/i.test(String(s))) return null;
+  const m = /(\d[\d,]*(?:\.\d+)?)/.exec(String(s));
+  if (!m) return null;
+  const v = Number(m[1].replace(/,/g, ''));
+  return Number.isFinite(v) && v > 0 ? v : null;
+}
+
+function epsSeriesText(series) {
+  if (!series || typeof series !== 'object') return '';
+  return Object.keys(series).sort().map((y) => `${fy2(Number(y))} ₹${epsNum(series[y])}`).join(' · ');
+}
+
+// The EPS cell: the forward CAGR where the broker printed/implies one (toned by sign, the series in the
+// title), else the single verbatim EPS point, else an em dash.
+function brokerEpsCell(r) {
+  const c = r.epsCagr;
+  if (c && Number.isFinite(c.pct)) {
+    const span = `${fy2(c.from)}→${fy2(c.to)}`;
+    const tone = c.pct > 0 ? 'good' : c.pct < 0 ? 'bad' : '';
+    const how = c.kind === 'stated'
+      ? `The broker printed this EPS CAGR${r.epsLine ? `: “${r.epsLine}”` : ''}`
+      : `Compounded from the broker’s own forward EPS${epsSeriesText(r.epsSeries) ? ` — ${epsSeriesText(r.epsSeries)}` : ''}${r.epsLine ? ` (“${r.epsLine}”)` : ''}`;
+    return `<td class="fwd-brk-fig"><span class="fwd-brk-cagr ${tone}" title="${escapeHtml(how)}">${escapeHtml(fmtSignedPct(c.pct))} <small>${escapeHtml(span)}</small></span></td>`;
+  }
+  return brokerStatedCell(r.eps, r.figuresFromPdf);
+}
+
+// The one-line EPS consensus above the table — a forward CAGR with the number of brokers behind it, or,
+// until the forward series is captured, the brokers' single EPS points. Incomparable point values (a
+// face-value difference makes ₹5 and ₹234 not a range) are never spread into one range.
+function streetEpsClause(list) {
+  const cagrs = list.map((r) => r.epsCagr).filter((c) => c && Number.isFinite(c.pct));
+  if (cagrs.length) {
+    const pcts = cagrs.map((c) => c.pct);
+    const lo = Math.min(...pcts), hi = Math.max(...pcts);
+    const spans = [...new Set(cagrs.map((c) => `${fy2(c.from)}→${fy2(c.to)}`))];
+    const range = lo === hi ? fmtSignedPct(lo) : `${fmtSignedPct(lo)} to ${fmtSignedPct(hi)}`;
+    const span = spans.length === 1 ? ` (${spans[0]})` : ' (FY spans vary — see table)';
+    return `forward EPS CAGR ${range}${span} · ${cagrs.length} broker${cagrs.length > 1 ? 's' : ''}`;
+  }
+  const pts = list.map((r) => epsPoint(r.eps)).filter((v) => v != null);
+  if (pts.length) {
+    const lo = Math.min(...pts), hi = Math.max(...pts);
+    const body = pts.length === 1 || lo === hi ? `₹${epsNum(pts[0])}`
+      : hi / lo < 3 ? `₹${epsNum(lo)}–₹${epsNum(hi)}` : 'estimates vary — see table';
+    return `EPS estimate${pts.length > 1 ? 's' : ''} ${body} · ${pts.length} broker${pts.length > 1 ? 's' : ''} (single-year, not yet a captured forward series)`;
+  }
+  return '';
+}
+
 function brokerRow(r) {
   const dir = brokerDirection(r), tone = dir === 'positive' ? 'good' : dir === 'negative' ? 'bad' : '';
   const rec = r.kind === 'initiation'
@@ -328,7 +390,7 @@ function brokerRow(r) {
     <td class="fwd-brk-tp">${target}</td>
     <td class="fwd-brk-up">${upside}</td>
     ${brokerStatedCell(r.revGrowth, r.figuresFromPdf)}
-    ${brokerStatedCell(r.eps, r.figuresFromPdf)}
+    ${brokerEpsCell(r)}
   </tr>`;
 }
 
@@ -349,20 +411,24 @@ function streetTable(ticker, name) {
   const tRange = targets.length >= 2 && Math.min(...targets) !== Math.max(...targets)
     ? ` · targets ₹${Math.min(...targets).toLocaleString('en-IN')}–₹${Math.max(...targets).toLocaleString('en-IN')}` : '';
   const consensus = `${list.length} broker${list.length > 1 ? 's' : ''} (${strength}) in the last ${BROKER_WINDOW_DAYS} days${pos ? ` · ${pos} positive` : ''}${neg ? ` · ${neg} cautious` : ''}${tRange} · each broker’s own words`;
+  // G6 — the EPS consensus line: a forward CAGR with the broker count, or the brokers' single EPS points.
+  const epsClause = streetEpsClause(list);
+  const epsLine = epsClause ? `<p class="fwd-street-eps" data-fwd-street-eps><span class="fwd-street-eps-lab">Street EPS</span>${escapeHtml(epsClause)}</p>` : '';
   const rows = list.slice(0, 10).map(brokerRow).join('');
   const extra = list.length - 10;
   const more = extra > 0 ? `<p class="fwd-foot fwd-foot-tight">+${extra} more broker report${extra > 1 ? 's' : ''} in the window.</p>` : '';
   return `<p class="fwd-idea-note" data-fwd-street-note>${escapeHtml(consensus)}</p>
+    ${epsLine}
     <div class="fwd-brk-wrap" role="region" tabindex="0" aria-label="Broker calls" data-table-scroll>
       <table class="fwd-brk-tbl">
         <thead><tr>
           <th scope="col">Broker</th><th scope="col">Report date</th><th scope="col">Recommendation</th>
-          <th scope="col">Target</th><th scope="col">Upside</th><th scope="col">Revenue growth</th><th scope="col">EPS</th>
+          <th scope="col">Target</th><th scope="col">Upside</th><th scope="col">Revenue growth</th><th scope="col">EPS · fwd CAGR</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>${more}
-    <p class="fwd-foot fwd-foot-tight">Each row is a broker’s own latest note — rating, target and upside as printed; revenue growth and EPS read verbatim from the post or its PDF, blank where neither states them, never derived.</p>`;
+    <p class="fwd-foot fwd-foot-tight">Each row is a broker’s own latest note — rating, target and upside as printed; revenue growth read verbatim. EPS shows the broker’s forward EPS CAGR where its report states or implies one (compounded from the broker’s own FY-labelled EPS; hover for the series), else its single stated EPS. Blank where neither is stated, never derived by the desk.</p>`;
 }
 
 function streetView(ticker, name) {

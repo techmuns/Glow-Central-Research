@@ -1630,6 +1630,13 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwd-brk-up .bad { color: rgb(var(--text-rose-700, 190 18 60)); font-weight: 700; }
 .fwd-brk-fig { color: rgb(var(--text-slate-700, 61 58 82)); max-width: 150px; }
 .fwd-brk-na { color: rgb(var(--text-slate-300, 182 189 204)); }
+/* G6 — the forward EPS CAGR cell and the Street-EPS consensus line. */
+.fwd-brk-cagr { font-weight: 800; color: rgb(var(--text-slate-800, 40 38 60)); white-space: nowrap; }
+.fwd-brk-cagr.good { color: rgb(var(--text-emerald-700, 4 95 69)); }
+.fwd-brk-cagr.bad { color: rgb(var(--text-rose-700, 190 18 60)); }
+.fwd-brk-cagr small { font-weight: 700; font-size: 10px; letter-spacing: 0.02em; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-street-eps { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 12.5px; line-height: 1.5; color: rgb(var(--text-slate-700, 61 58 82)); margin: 0 0 8px; }
+.fwd-street-eps-lab { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: rgb(var(--surface-indigo-50, 238 242 255)); color: rgb(var(--text-indigo-700, 67 56 202)); }
 
 /* 5-Minute Idea — the on-demand detailed AI report */
 .fwd-ai-tag { display: inline-block; margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; color: var(--fwd-ink); background: linear-gradient(135deg, var(--fwd-gold), var(--fwd-gold-soft)); vertical-align: middle; }

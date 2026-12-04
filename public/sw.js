@@ -282,7 +282,7 @@ function sharedWorkspaceCacheKey() {
 
 // Version the tab dialog independently of concurrent table and navigation releases.
 function tabDialogCacheKey() {
-  return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-framework-funnel-ui-v1-funnel-declutter-v1-framework-scope-bar-v1-five-minute-idea-onepager-v1-framework-cites-v1-framework-drill-emphasis-v1-funnel-fold-colours-v1-framework-drill-readability-v1-steady-header-watch-v1-ai-alerts-top-anchor-v2-client-list-no-banner-v1-framework-quant-columns-d-v1-five-minute-idea-sources-ic-numbers-pdf-g-v1`;
+  return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-framework-funnel-ui-v1-funnel-declutter-v1-framework-scope-bar-v1-five-minute-idea-onepager-v1-framework-cites-v1-framework-drill-emphasis-v1-funnel-fold-colours-v1-framework-drill-readability-v1-steady-header-watch-v1-ai-alerts-top-anchor-v2-client-list-no-banner-v1-framework-quant-columns-d-v1-five-minute-idea-sources-ic-numbers-pdf-g-v1-street-eps-cagr-g6-v1`;
 }
 
 function tableLayoutCacheKey() {

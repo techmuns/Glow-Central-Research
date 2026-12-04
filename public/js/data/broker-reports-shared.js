@@ -217,7 +217,7 @@ export function mergeReports(reports, key = (r) => r.ticker || `name:${broker(r.
     const held = byKey.get(id);
     if (!held) { byKey.set(id, { ...r, urls: [r.url] }); continue; }
     if (!held.urls.includes(r.url)) held.urls.push(r.url);
-    for (const field of ['rating', 'stance', 'target', 'upsidePct', 'revGrowth', 'eps', 'points', 'reportTitle', 'figuresFromPdf']) if (held[field] == null && r[field] != null) held[field] = r[field];
+    for (const field of ['rating', 'stance', 'target', 'upsidePct', 'revGrowth', 'eps', 'epsCagr', 'epsSeries', 'epsLine', 'points', 'reportTitle', 'figuresFromPdf']) if (held[field] == null && r[field] != null) held[field] = r[field];
     if (r.kind === 'initiation') held.kind = 'initiation';
     held.targetRevision ||= r.targetRevision;
     held.ratingChangeWords ||= r.ratingChangeWords;
@@ -232,7 +232,7 @@ export function mergeReports(reports, key = (r) => r.ticker || `name:${broker(r.
     const held = across.get(id);
     if (!held) { across.set(id, r); continue; }
     for (const u of r.urls || [r.url]) if (!held.urls.includes(u)) held.urls.push(u);
-    for (const field of ['stance', 'revGrowth', 'eps', 'points', 'reportTitle', 'figuresFromPdf']) if (held[field] == null && r[field] != null) held[field] = r[field];
+    for (const field of ['stance', 'revGrowth', 'eps', 'epsCagr', 'epsSeries', 'epsLine', 'points', 'reportTitle', 'figuresFromPdf']) if (held[field] == null && r[field] != null) held[field] = r[field];
     if (r.kind === 'initiation') held.kind = 'initiation';
     held.targetRevision ||= r.targetRevision;
     held.ratingChangeWords ||= r.ratingChangeWords;

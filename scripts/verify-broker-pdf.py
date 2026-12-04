@@ -50,8 +50,13 @@ ok('no rating invented (lowercase "buy" is not a rating)', figures_from_text('we
 
 # 4) A downside call carries a negative sign; a scan / empty text yields all None.
 ok('downside is negative', figures_from_text('sees 8% DOWNSIDE')['upsidePct'] == -8.0)
+# Every DATA field is None on empty text; figuresVersion is a schema marker, not read-off data.
+def data_vals(d):
+    return [v for k, v in d.items() if k != 'figuresVersion']
+
+
 blank = figures_from_text('')
-ok('empty text (scan) → every field None', all(v is None for v in blank.values()))
+ok('empty text (scan) → every field None', all(v is None for v in data_vals(blank)))
 
 # 5) Extracted figures are verbatim substrings of the source text (never reworded).
 src = 'Antique maintains BUY | TP 2,340 | Cut FY27 EPS estimates on cost pressure; sales growth of 11%.'
@@ -95,7 +100,7 @@ if have_pypdf:
     ok('PDF round trip: target', pf['target'] == 11935.0)
     ok('PDF round trip: revGrowth', 'revenue growth of 18%' in (pf['revGrowth'] or '').lower())
     ok('PDF round trip: eps', 'eps of rs 620' in (pf['eps'] or '').lower())
-    ok('an unreadable/empty PDF yields all None', all(v is None for v in extract_broker_figures(b'not a pdf').values()))
+    ok('an unreadable/empty PDF yields all None', all(v is None for v in data_vals(extract_broker_figures(b'not a pdf'))))
 else:
     print('  SKIP  PDF round trip (pypdf not installed here; the pure figure logic above still ran)')
 
@@ -137,6 +142,47 @@ try:
     ok('allow-list refuses an unreviewed channel', refused)
 except Exception as exc:  # pragma: no cover
     print(f'  SKIP  collect-telegram allow-list ({type(exc).__name__}: {exc})')
+
+# 9) G6 — the broker's FORWARD EPS: a series + CAGR, read verbatim, with no fabrication on garbled text.
+from broker_pdf import eps_series_from_text  # noqa: E402
+
+# A CAGR the broker PRINTED is reproduced, not recomputed, with its own year span.
+s = eps_series_from_text('We see a strong runway. EPS CAGR of 24% over FY26-28E drives the re-rating.')
+ok('stated EPS CAGR read verbatim', s and s['cagr']['pct'] == 24.0 and s['cagr']['kind'] == 'stated')
+ok('stated CAGR carries its FY span', s and s['cagr']['from'] == 2026 and s['cagr']['to'] == 2028)
+s2 = eps_series_from_text('A ~22.5% EPS CAGR over FY26-FY29 underpins our Buy.')
+ok('stated CAGR, other word order + FY-FY span', s2 and s2['cagr']['pct'] == 22.5 and s2['cagr']['to'] == 2029)
+
+# Two explicit endpoints -> CAGR DERIVED and marked derived.
+s3 = eps_series_from_text('EPS rises from Rs 17.6 in FY26 to Rs 25.9 in FY28 on margin gains.')
+ok('from/to endpoints parsed', s3 and s3['series'].get(2026) == 17.6 and s3['series'].get(2028) == 25.9)
+ok('derived CAGR from endpoints (~21.3%)', s3 and s3['cagr']['kind'] == 'derived' and abs(s3['cagr']['pct'] - 21.3) < 0.2)
+
+# An EPS-anchored run of FY->value pairs -> consecutive years, derived CAGR.
+s4 = eps_series_from_text('Estimates | EPS (Rs): FY26E 17.6 FY27E 21.2 FY28E 25.9 | We reiterate BUY.')
+ok('FY->value run parsed to 3 years', s4 and sorted(s4['series']) == [2026, 2027, 2028])
+ok('run CAGR derived from base to end', s4 and s4['cagr']['from'] == 2026 and s4['cagr']['to'] == 2028 and s4['cagr']['kind'] == 'derived')
+ok('run CAGR value ~21.3%', s4 and abs(s4['cagr']['pct'] - 21.3) < 0.3)
+
+# NO FABRICATION — the dangerous cases must yield nothing rather than a wrong CAGR.
+ok('a lone EPS point gives no series/CAGR', eps_series_from_text('FY27E EPS of Rs 21.2. BUY.') is None)
+ok('non-consecutive FY labels are refused (FY26 then FY30)',
+   eps_series_from_text('EPS FY26E 17.6 FY30E 40.0') is None)
+ok('a SALES row right after a lone EPS is not read as an EPS series',
+   eps_series_from_text('EPS of Rs 17.6. Sales FY26 1200 FY27 1500 FY28 1800.') is None)
+sales_near = eps_series_from_text('TP Rs 500. Revenue FY26E 1200 FY27E 1500 FY28E 1800. BUY.')
+ok('a revenue-only table (no EPS anchor) gives no EPS series', sales_near is None)
+ok('empty / scanned text gives None', eps_series_from_text('') is None and eps_series_from_text('Constructive view, no numbers.') is None)
+# The window stops at the next metric word, so a target right after EPS cannot pollute the run.
+ok('window stops at the next metric (target after EPS)',
+   (lambda r: r is None or 2500 not in [int(v) for v in r['series'].values()])(
+       eps_series_from_text('EPS FY26E 17.6 FY27E 21.2 target Rs 2500 over FY28')))
+
+# figures_from_text surfaces the new fields with string year keys (JSON-safe) and a schema marker.
+ff = figures_from_text('BUY | TP 1,055. EPS CAGR of 24% over FY26-28E.')
+ok('figures_from_text carries epsCagr', ff.get('epsCagr') and ff['epsCagr']['pct'] == 24.0)
+ok('figures_from_text carries figuresVersion marker', ff.get('figuresVersion') == 2)
+ok('a report with no forward EPS carries epsCagr None', figures_from_text('BUY | TP 500. Good quarter.').get('epsCagr') is None)
 
 print(f'\nverify-broker-pdf: {passed} passed, {failed} failed')
 sys.exit(1 if failed else 0)

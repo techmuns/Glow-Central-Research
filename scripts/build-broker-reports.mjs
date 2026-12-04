@@ -121,9 +121,14 @@ for (const post of allPosts) {
         stance: rating ? STANCE_OF[rating] : r.stance,
         revGrowth: pdf.revGrowth ?? r.revGrowth,
         eps: pdf.eps ?? r.eps,
+        // G6 — the forward EPS series + CAGR the broker printed in its PDF (verbatim / derived). Only the
+        // PDF carries these; the post caption never does, so there is nothing on `r` to fall back to.
+        epsSeries: pdf.epsSeries && Object.keys(pdf.epsSeries).length ? pdf.epsSeries : undefined,
+        epsCagr: pdf.epsCagr || undefined,
+        epsLine: pdf.epsLine || undefined,
         target: r.target ?? (typeof pdf.target === 'number' ? pdf.target : null),
         upsidePct: r.upsidePct ?? (typeof pdf.upsidePct === 'number' ? pdf.upsidePct : null),
-        figuresFromPdf: (pdf.revGrowth != null || pdf.eps != null) ? true : undefined,
+        figuresFromPdf: (pdf.revGrowth != null || pdf.eps != null || pdf.epsCagr != null) ? true : undefined,
       };
     }
     all.push({ ...withPdf, ticker: ticker || null, company: ticker ? names.get(ticker) || r.named : r.named });
@@ -165,7 +170,8 @@ if (!recent.length && previousFile?.reports?.length) {
 const compact = (r) => Object.fromEntries(Object.entries({
   id: `${r.postId}:${r.ticker || r.named}`.replace(/\s+/g, ' '), broker: r.broker, ticker: r.ticker, company: r.company, named: r.named,
   kind: r.kind, upsidePct: r.upsidePct, rating: r.rating, stance: r.stance, target: r.target,
-  revGrowth: r.revGrowth, eps: r.eps, figuresFromPdf: r.figuresFromPdf || undefined, points: r.points, reportTitle: r.reportTitle,
+  revGrowth: r.revGrowth, eps: r.eps, epsCagr: r.epsCagr || undefined, epsSeries: r.epsSeries || undefined, epsLine: r.epsLine || undefined,
+  figuresFromPdf: r.figuresFromPdf || undefined, points: r.points, reportTitle: r.reportTitle,
   targetRevision: r.targetRevision || undefined, ratingChangeWords: r.ratingChangeWords || undefined,
   publishedAt: r.publishedAt, url: r.url, urls: r.urls.length > 1 ? r.urls : undefined,
   previous: r.previous?.rating ? r.previous : undefined,

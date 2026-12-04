@@ -38,6 +38,114 @@ _TARGET = re.compile(r'\b(?:TP|target\s*price|target)\b\s*[:\-]?\s*(?:₹|rs\.?\
 _UPSIDE = re.compile(r'(-?\d+(?:\.\d+)?)\s*%\s*(upside|downside)', re.I)
 _NUM = re.compile(r'[^\d.]')
 
+# --- G6: the broker's own FORWARD EPS, as a multi-year series and a CAGR --------------------------
+# The desk asked for "EPS CAGR FY26→FY28/29 … and the number of brokers" instead of one broker's single
+# EPS point (client, 40:46). A single scalar cannot give a CAGR, and the real multi-year estimates live
+# in the broker's PDF table — so this reads them from the PDF text, VERBATIM, with two safe sources, in
+# order of trust:
+#   1) a CAGR the broker PRINTED ("EPS CAGR of 22% over FY26-28E") — reproduced, never recomputed;
+#   2) FY-labelled EPS VALUES that parse 1:1 into >=2 consecutive years with a positive base — the CAGR
+#      is then DERIVED (end/base compounded) and marked as such.
+# Anything ambiguous — a lone value, mismatched year/value counts, non-consecutive years, a value out of
+# a sane EPS band — yields NO series, so a garbled pypdf table can never produce a wrong CAGR. This is the
+# same honesty rule as the rest of the file: a figure only where the broker stated it, never invented.
+_FY = r'FY\s?\d{2,4}'
+
+
+def _fy_year(token):
+    """'FY26' / 'FY26E' / 'FY2026' / 'FY 27E' -> the 4-digit year int, else None."""
+    m = re.search(r'(\d{2,4})', token or '')
+    if not m:
+        return None
+    n = int(m.group(1))
+    if n < 100:
+        n += 2000
+    return n if 2000 <= n <= 2099 else None
+
+
+# A CAGR the broker printed, either order: "EPS CAGR of ~22% over FY26-28E" / "22% EPS CAGR over FY26-29".
+_EPS_CAGR_A = re.compile(
+    r'EPS\s+CAGR\s+of\s+~?\s*(\d+(?:\.\d+)?)\s*%\s+(?:over|during|across|through|for)\s+'
+    r'(FY\s?\d{2,4})\s*[-–—to ]+\s*(?:FY\s?)?(\d{2,4})', re.I)
+_EPS_CAGR_B = re.compile(
+    r'(\d+(?:\.\d+)?)\s*%\s+EPS\s+CAGR\s+(?:over|during|across|through|for)\s+'
+    r'(FY\s?\d{2,4})\s*[-–—to ]+\s*(?:FY\s?)?(\d{2,4})', re.I)
+# "EPS … from Rs 17.6 in FY26 to Rs 25.9 in FY28" — two explicit endpoints.
+_EPS_FROM_TO = re.compile(
+    r'EPS\b[^.]{0,80}?(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)\s+in\s+(FY\s?\d{2,4})[^.]{0,40}?to\s+'
+    r'(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)\s+in\s+(?:FY\s?)?(\d{2,4})', re.I)
+# One FY label sitting directly beside one EPS value — collected into a year->value map.
+_FY_VAL = re.compile(r'(FY\s?\d{2,4})E?\s*[:=]?\s*(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)', re.I)
+
+
+def _sane_eps(v):
+    return isinstance(v, (int, float)) and 0 < v < 10000
+
+
+def _cagr(base, end, years):
+    """Compound annual growth rate as a percentage, or None when it cannot be struck honestly."""
+    if not (_sane_eps(base) and _sane_eps(end)) or years < 1:
+        return None
+    return round(((end / base) ** (1.0 / years) - 1) * 100, 1)
+
+
+def eps_series_from_text(text):
+    """The broker's forward EPS, read verbatim. Returns {series, cagr, line} or None.
+
+    `series` is a {year: value} map of FY-labelled EPS estimates the PDF printed; `cagr` is
+    {pct, from, to, kind} where kind is 'stated' (the broker printed the CAGR) or 'derived' (compounded
+    from `series`); `line` is the short verbatim snippet it was read from. None where nothing safe parses.
+    """
+    text = re.sub(r'\s+', ' ', text or '')
+    if not text:
+        return None
+
+    # 1) A CAGR the broker printed — reproduced verbatim (most trustworthy; no arithmetic of ours).
+    for pat in (_EPS_CAGR_A, _EPS_CAGR_B):
+        m = pat.search(text)
+        if m:
+            pct = float(m.group(1))
+            y0, y1 = _fy_year(m.group(2)), _fy_year(m.group(3))
+            if y0 and y1 and y1 > y0 and 0 < pct < 200:
+                return {'series': {}, 'cagr': {'pct': round(pct, 1), 'from': y0, 'to': y1, 'kind': 'stated'},
+                        'line': re.sub(r'\s+', ' ', m.group(0)).strip(' .,;:')[:160]}
+
+    # 2) Two explicit endpoints: "EPS … from X in FYa to Y in FYb".
+    m = _EPS_FROM_TO.search(text)
+    if m:
+        base, y0 = float(m.group(1)), _fy_year(m.group(2))
+        end, y1 = float(m.group(3)), _fy_year(m.group(4))
+        if y0 and y1 and y1 > y0 and _sane_eps(base) and _sane_eps(end):
+            pct = _cagr(base, end, y1 - y0)
+            if pct is not None:
+                return {'series': {y0: base, y1: end},
+                        'cagr': {'pct': pct, 'from': y0, 'to': y1, 'kind': 'derived'},
+                        'line': re.sub(r'\s+', ' ', m.group(0)).strip(' .,;:')[:160]}
+
+    # 3) An EPS-anchored run of FY→value pairs. Only the window right after an "EPS" anchor is read, so a
+    #    sales or target row cannot be mistaken for it; the run must parse to >=2 consecutive years.
+    for anchor in re.finditer(r'\bEPS\b(?:\s*\(?(?:rs|₹|inr)\b[^)]*\)?)?', text, re.I):
+        window = text[anchor.end(): anchor.end() + 90]
+        # stop the window at the next distinct metric word, so we never cross into another row
+        cut = re.search(r'\b(sales|revenue|ebitda|pat|target|tp|book\s*value|bvps|roe|roce|p/?e)\b', window, re.I)
+        if cut:
+            window = window[:cut.start()]
+        pairs = [(_fy_year(fy), float(v)) for fy, v in _FY_VAL.findall(window)]
+        pairs = [(y, v) for y, v in pairs if y and _sane_eps(v)]
+        series = {}
+        for y, v in pairs:
+            series.setdefault(y, v)
+        years = sorted(series)
+        # require >=2 years, all consecutive (FY26,27,28 — not FY26 then FY30), a real span
+        if len(years) >= 2 and years[-1] - years[0] == len(years) - 1:
+            pct = _cagr(series[years[0]], series[years[-1]], years[-1] - years[0])
+            if pct is not None:
+                snippet = text[anchor.start(): anchor.end() + 90]
+                return {'series': series,
+                        'cagr': {'pct': pct, 'from': years[0], 'to': years[-1], 'kind': 'derived'},
+                        'line': re.sub(r'\s+', ' ', snippet).strip(' .,;:')[:160]}
+    return None
+
 
 def _first(text, patterns):
     """The first pattern that matches, returned verbatim (collapsed whitespace), else None."""
@@ -68,12 +176,19 @@ def figures_from_text(text):
     text = text or ''
     rating_match = _RATING.search(text)
     upside = _UPSIDE.search(text)
+    eps_fwd = eps_series_from_text(text)
     return {
         'revGrowth': _first(text, _REV_GROWTH),
         'eps': _first(text, _EPS),
         'target': _target_value(text),
         'rating': rating_match.group(1).upper() if rating_match else None,
         'upsidePct': (float(upside.group(1)) * (-1 if upside.group(2).lower() == 'downside' else 1)) if upside else None,
+        # G6 — the forward EPS series + CAGR, where the broker printed one (verbatim / derived); else None.
+        # JSON keys must be strings, so the series is emitted with string years.
+        'epsSeries': {str(y): v for y, v in eps_fwd['series'].items()} if eps_fwd and eps_fwd['series'] else None,
+        'epsCagr': eps_fwd['cagr'] if eps_fwd else None,
+        'epsLine': eps_fwd['line'] if eps_fwd else None,
+        'figuresVersion': 2,  # schema marker: lets the collector backfill forward EPS on an older read
     }
 
 
