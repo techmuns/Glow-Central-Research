@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T08:43:53.509Z",
-  "capturedAt": "2026-12-04T08:05:40Z",
+  "generatedAt": "2026-12-04T09:19:26.533Z",
+  "capturedAt": "2026-12-04T08:05:40+00:00",
   "source": "Screener.in tracked-universe export (universe + clean metrics) merged with the per-company feeds (3-year growth and series). Every figure is Screener's own, reproduced; OPM is EBIDT ÷ Sales. A company with no rich per-company read yet carries null for the 3-year fields — never 0 — and the funnel drops it at the quantitative stage for missing data, not on a faked number.",
   "note": "5582 companies (1299 in the ₹1,000–25,000 Cr band). 4844 carry 3-year growth from a per-company read; the rest await the scheduled authenticated walk.",
   "count": 5582,
@@ -10687,8 +10687,8 @@
       "npmPct": 13.64,
       "opmPct": 16.6,
       "pledgedPct": 0,
-      "salesGrowth3y": 41,
-      "profitVar3y": 43,
+      "salesGrowth3y": 24,
+      "profitVar3y": 41,
       "epsGrowth3y": 44.7,
       "epsGrowth5y": 24.7,
       "debtToEquity": 0.11,
@@ -10728,7 +10728,60 @@
       "broadSector": "Beverages",
       "sector": "Beverages",
       "broadIndustry": "Breweries & Distilleries",
-      "industry": "Breweries & Distilleries"
+      "industry": "Breweries & Distilleries",
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 13
+        },
+        {
+          "fy": "FY25",
+          "v": 16
+        },
+        {
+          "fy": "FY26",
+          "v": 24
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 10.7
+        },
+        {
+          "fy": "FY25",
+          "v": 12.6
+        },
+        {
+          "fy": "FY26",
+          "v": 18.2
+        }
+      ],
+      "salesCagrFy19": 16.6,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 17.6,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0.07,
+      "deInclLease": 0.11,
+      "leaseLiabLy": 147,
+      "fcfLy": 504,
+      "fcfPctEbitda": 49.3,
+      "fcfExFinLiab": 465,
+      "fcfExFinLiabPct": 45.5,
+      "evEbitda": 48.6,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026",
+        "TTM"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "ATGL",
@@ -13929,14 +13982,14 @@
       "opmPct": 20,
       "pledgedPct": 0,
       "salesGrowth3y": 2,
-      "profitVar3y": 11,
+      "profitVar3y": 2,
       "epsGrowth3y": 8.9,
       "epsGrowth5y": 4.4,
       "debtToEquity": 0.05,
       "intCoverage": null,
       "currentRatio": null,
       "cashConversionPct": 127.9,
-      "divYieldPct": 0.42,
+      "divYieldPct": 0.41,
       "patSeries": [
         335,
         377,
@@ -13969,7 +14022,59 @@
       "broadSector": "Textiles & Apparels",
       "sector": "Textiles & Apparels",
       "broadIndustry": "Other Textile Products",
-      "industry": "Other Textile Products"
+      "industry": "Other Textile Products",
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 21
+        },
+        {
+          "fy": "FY25",
+          "v": 20
+        },
+        {
+          "fy": "FY26",
+          "v": 20
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 18.5
+        },
+        {
+          "fy": "FY25",
+          "v": 16.3
+        },
+        {
+          "fy": "FY26",
+          "v": 15.2
+        }
+      ],
+      "salesCagrFy19": 10.1,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 14.5,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0.05,
+      "deInclLease": 0.05,
+      "fcfLy": 856,
+      "fcfPctEbitda": 67.6,
+      "fcfExFinLiab": 856,
+      "fcfExFinLiabPct": 67.6,
+      "evEbitda": 26.9,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026",
+        "TTM"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "AJANTPHARM",
@@ -14286,15 +14391,15 @@
       "npmPct": 10.33,
       "opmPct": 14.8,
       "pledgedPct": 0,
-      "salesGrowth3y": 3,
-      "profitVar3y": -10,
+      "salesGrowth3y": 7,
+      "profitVar3y": 3,
       "epsGrowth3y": 1.8,
       "epsGrowth5y": 3.1,
       "debtToEquity": 0.01,
       "intCoverage": null,
       "currentRatio": null,
       "cashConversionPct": 128.4,
-      "divYieldPct": 1.11,
+      "divYieldPct": 1.17,
       "patSeries": [
         449,
         467,
@@ -14327,7 +14432,60 @@
       "broadSector": "Industrial Products",
       "sector": "Industrial Products",
       "broadIndustry": "Plastic Products - Industrial",
-      "industry": "Plastic Products - Industrial"
+      "industry": "Plastic Products - Industrial",
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 29
+        },
+        {
+          "fy": "FY25",
+          "v": 22
+        },
+        {
+          "fy": "FY26",
+          "v": 21
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 20.9
+        },
+        {
+          "fy": "FY25",
+          "v": 17
+        },
+        {
+          "fy": "FY26",
+          "v": 15.5
+        }
+      ],
+      "salesCagrFy19": 10.4,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 11.4,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0,
+      "deInclLease": 0.01,
+      "leaseLiabLy": 80,
+      "fcfLy": 416,
+      "fcfPctEbitda": 26.8,
+      "fcfExFinLiab": 385,
+      "fcfExFinLiabPct": 24.8,
+      "evEbitda": 22.4,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026",
+        "TTM"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "JKCEMENT",
@@ -16326,8 +16484,8 @@
       "npmPct": 7.62,
       "opmPct": 16,
       "pledgedPct": 0,
-      "salesGrowth3y": 6,
-      "profitVar3y": -14,
+      "salesGrowth3y": 8,
+      "profitVar3y": 6,
       "epsGrowth3y": 1.3,
       "epsGrowth5y": 3.2,
       "debtToEquity": 0.08,
@@ -16367,7 +16525,60 @@
       "broadSector": "Industrial Products",
       "sector": "Industrial Products",
       "broadIndustry": "Plastic Products - Industrial",
-      "industry": "Plastic Products - Industrial"
+      "industry": "Plastic Products - Industrial",
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 23
+        },
+        {
+          "fy": "FY25",
+          "v": 20
+        },
+        {
+          "fy": "FY26",
+          "v": 19
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 17.1
+        },
+        {
+          "fy": "FY25",
+          "v": 14.3
+        },
+        {
+          "fy": "FY26",
+          "v": 13.2
+        }
+      ],
+      "salesCagrFy19": 14.8,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 15.3,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0.05,
+      "deInclLease": 0.08,
+      "leaseLiabLy": 135,
+      "fcfLy": 661,
+      "fcfPctEbitda": 62.2,
+      "fcfExFinLiab": 623,
+      "fcfExFinLiabPct": 58.7,
+      "evEbitda": 29.9,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026",
+        "TTM"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "THERMAX",
@@ -17644,15 +17855,15 @@
       "npmPct": 40.19,
       "opmPct": 57.3,
       "pledgedPct": 0,
-      "salesGrowth3y": 18,
-      "profitVar3y": 15,
+      "salesGrowth3y": 27,
+      "profitVar3y": 18,
       "epsGrowth3y": 6.4,
       "epsGrowth5y": 10.2,
       "debtToEquity": 0,
       "intCoverage": null,
       "currentRatio": null,
       "cashConversionPct": 102.6,
-      "divYieldPct": 0.89,
+      "divYieldPct": 0.9,
       "patSeries": [
         115,
         107,
@@ -17685,7 +17896,60 @@
       "broadSector": "Capital Markets",
       "sector": "Capital Markets",
       "broadIndustry": "Depositories, Clearing Houses and Other Intermediaries",
-      "industry": "Depositories, Clearing Houses and Other Intermediaries"
+      "industry": "Depositories, Clearing Houses and Other Intermediaries",
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 40
+        },
+        {
+          "fy": "FY25",
+          "v": 42
+        },
+        {
+          "fy": "FY26",
+          "v": 32
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 28.7
+        },
+        {
+          "fy": "FY25",
+          "v": 29.9
+        },
+        {
+          "fy": "FY26",
+          "v": 23.2
+        }
+      ],
+      "salesCagrFy19": 28.7,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 21.7,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0,
+      "deInclLease": 0,
+      "leaseLiabLy": 1.68,
+      "fcfLy": 346,
+      "fcfPctEbitda": 59.5,
+      "fcfExFinLiab": 345,
+      "fcfExFinLiabPct": 59.3,
+      "evEbitda": 43.7,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026",
+        "TTM"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "CENTRALBK",
@@ -21035,7 +21299,7 @@
       "opmPct": 18.1,
       "pledgedPct": 0,
       "salesGrowth3y": 9.3,
-      "profitVar3y": 1,
+      "profitVar3y": 4.9,
       "epsGrowth3y": 5,
       "epsGrowth5y": 6.7,
       "debtToEquity": 0,
@@ -21075,7 +21339,43 @@
       "broadSector": "Industrial Products",
       "sector": "Industrial Products",
       "broadIndustry": "Abrasives & Bearings",
-      "industry": "Abrasives & Bearings"
+      "industry": "Abrasives & Bearings",
+      "roce3": [
+        {
+          "fy": "FY26",
+          "v": 19
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY25",
+          "v": 15.9
+        },
+        {
+          "fy": "FY26",
+          "v": 14.2
+        }
+      ],
+      "deExLease": 0,
+      "deInclLease": 0,
+      "leaseLiabLy": 13.51,
+      "fcfLy": 149,
+      "fcfPctEbitda": 23.6,
+      "fcfExFinLiab": 145,
+      "fcfExFinLiabPct": 22.9,
+      "evEbitda": 31.7,
+      "annualYears": [
+        "Mar 2019 (S)",
+        "Mar 2020 (S)",
+        "Mar 2021 (S)",
+        "Mar 2022 (S)",
+        "Mar 2023 (S)",
+        "Mar 2024 (S)",
+        "Mar 2025",
+        "Mar 2026",
+        "TTM"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "ACC",
@@ -23086,15 +23386,15 @@
       "npmPct": 18.06,
       "opmPct": 51.5,
       "pledgedPct": 31.91,
-      "salesGrowth3y": 60,
-      "profitVar3y": 15,
+      "salesGrowth3y": 35,
+      "profitVar3y": 60,
       "epsGrowth3y": 25.7,
       "epsGrowth5y": null,
       "debtToEquity": 0.7,
       "intCoverage": null,
       "currentRatio": null,
       "cashConversionPct": 165.4,
-      "divYieldPct": 0.23,
+      "divYieldPct": 0.22,
       "patSeries": [
         -8,
         100,
@@ -23127,7 +23427,59 @@
       "broadSector": "Leisure Services",
       "sector": "Leisure Services",
       "broadIndustry": "Hotels & Resorts",
-      "industry": "Hotels & Resorts"
+      "industry": "Hotels & Resorts",
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 10
+        },
+        {
+          "fy": "FY25",
+          "v": 11
+        },
+        {
+          "fy": "FY26",
+          "v": 17
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 15
+        },
+        {
+          "fy": "FY25",
+          "v": 4.7
+        },
+        {
+          "fy": "FY26",
+          "v": 17.4
+        }
+      ],
+      "salesCagrFy19": 15.9,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "from-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0.69,
+      "deInclLease": 0.7,
+      "leaseLiabLy": 41,
+      "fcfLy": 729,
+      "fcfPctEbitda": 61.4,
+      "fcfExFinLiab": 719,
+      "fcfExFinLiabPct": 60.5,
+      "evEbitda": 22.6,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026",
+        "TTM"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "DEEPAKFERT",
@@ -32294,7 +32646,7 @@
       "npmPct": 6.94,
       "opmPct": 10.9,
       "pledgedPct": 0,
-      "salesGrowth3y": -10,
+      "salesGrowth3y": 6,
       "profitVar3y": -10,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
@@ -32302,7 +32654,7 @@
       "intCoverage": null,
       "currentRatio": null,
       "cashConversionPct": null,
-      "divYieldPct": 1.42,
+      "divYieldPct": 1.56,
       "patSeries": [
         401,
         496,
@@ -32335,7 +32687,59 @@
       "broadSector": "Consumer Durables",
       "sector": "Consumer Durables",
       "broadIndustry": "Household Appliances",
-      "industry": "Household Appliances"
+      "industry": "Household Appliances",
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 16
+        },
+        {
+          "fy": "FY25",
+          "v": 19
+        },
+        {
+          "fy": "FY26",
+          "v": 18
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 14.7
+        },
+        {
+          "fy": "FY25",
+          "v": 16.6
+        },
+        {
+          "fy": "FY26",
+          "v": -7.8
+        }
+      ],
+      "salesCagrFy19": 8.8,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "to-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0,
+      "deInclLease": 0.07,
+      "leaseLiabLy": 203,
+      "fcfLy": 644,
+      "fcfPctEbitda": 77.9,
+      "fcfExFinLiab": 581,
+      "fcfExFinLiabPct": 70.3,
+      "evEbitda": 13.5,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026",
+        "TTM"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "PARAS",
