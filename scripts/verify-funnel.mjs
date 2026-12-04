@@ -10,6 +10,8 @@ import {
   runFunnel, defaultConfig, passesFilter, sectorCounts, missingDataCount,
 } from '../public/js/data/funnel.js';
 import { overlay, RICH_FIELDS } from './build-funnel-fundamentals.mjs';
+import { _internal as screenerInternal } from './lib/screener-fundamentals.mjs';
+import { flatten } from './scrape-funnel-universe.mjs';
 
 let pass = 0, fail = 0;
 const ok = (name, fn) => { try { fn(); pass++; } catch (e) { fail++; console.error(`✗ ${name}\n   ${e.message}`); } };
@@ -177,6 +179,104 @@ ok('shipped screener-fundamentals.json is well-formed', () => {
   }
   const res = runFunnel(doc.companies, defaultConfig(), {});
   assert.ok(res.survivors.length > 0 && res.survivors.length < doc.companies.length, 'funnel narrows the real universe');
+});
+
+// ---- the compounded-growth parse reads the table it names (not the NEXT one) ------------------------
+// Regression: Screener stacks the Sales / Profit / Price-CAGR tables, each with its label in its OWN
+// <th>. The old "label then the next <table>" grabbed the following table, so Sales read Profit's 3-year
+// number — feeding a wrong growth figure into the funnel's filters.
+ok('rangesTable reads its own stacked table, not the next (Sales ≠ Profit)', () => {
+  const html = `
+    <table class="ranges-table"><tbody>
+      <tr><th colspan="2">Compounded Sales Growth</th></tr>
+      <tr><td>10 Years:</td><td>17%</td></tr><tr><td>5 Years:</td><td>58%</td></tr>
+      <tr><td>3 Years:</td><td>35%</td></tr><tr><td>TTM:</td><td>-17%</td></tr>
+    </tbody></table>
+    <table class="ranges-table"><tbody>
+      <tr><th colspan="2">Compounded Profit Growth</th></tr>
+      <tr><td>10 Years:</td><td>23%</td></tr><tr><td>5 Years:</td><td>46%</td></tr>
+      <tr><td>3 Years:</td><td>60%</td></tr><tr><td>TTM:</td><td>3%</td></tr>
+    </tbody></table>`;
+  const sales = screenerInternal.rangesTable(html, 'Compounded Sales Growth');
+  const profit = screenerInternal.rangesTable(html, 'Compounded Profit Growth');
+  assert.equal(sales.y3, 35, 'Sales 3Y reads its own 35, not Profit\'s 60');
+  assert.equal(sales.ttm, -17);
+  assert.equal(profit.y3, 60, 'Profit 3Y reads its own 60');
+  assert.equal(profit.ttm, 3);
+});
+
+// ---- flatten() emits the desk's section-D fields, honestly ------------------------------------------
+const YEARS = ['Mar 2019', 'Mar 2020', 'Mar 2021', 'Mar 2022', 'Mar 2023', 'Mar 2024', 'Mar 2025', 'Mar 2026', 'TTM'];
+const BS_YEARS = YEARS.slice(0, 8); // balance sheet / cash flow carry no TTM column
+function fixtureParsed(overrides = {}) {
+  return {
+    annual: {
+      years: YEARS,
+      sales: [100, 110, 90, 120, 150, 160, 175, 200, 205],
+      operatingProfit: [20, 22, 15, 25, 30, 33, 37, 42, 43],
+      opm: [20, 20, 17, 21, 20, 20, 21, 21, 21],
+      netProfit: [-10, 2, -5, 8, 12, 16, 20, 28, 29], // FY19 is a loss
+      eps: [-1, 0.2, -0.5, 0.8, 1.2, 1.6, 2, 2.8, 2.9],
+      ...(overrides.annual || {}),
+    },
+    ratiosAnnual: { years: ['Mar 2024', 'Mar 2025', 'Mar 2026'], roce: [10, 11, 17] },
+    balanceSheet: {
+      years: BS_YEARS,
+      equityCapital: [10, 10, 10, 10, 10, 10, 10, 10],
+      reserves: [50, 52, 48, 60, 80, 100, 130, 170], // net worth 60..180
+      borrowings: [40, 42, 45, 50, 55, 60, 65, 70],
+      investments: [5, 5, 5, 5, 5, 5, 5, 5],
+    },
+    cashFlow: { years: BS_YEARS, operating: [8, 5, 6, 14, 20, 26, 35, 46], freeCashFlow: [5, -2, 3, 10, 15, 20, 30, 40] },
+    borrowingsSplit: { longTerm: { v: 40 }, shortTerm: { v: 10 }, lease: { v: 5 } },
+    financialLiabilities: { v: -3 },
+    ratios: { marketCap: 1000, debtToEquity: 0.4, pe: 25, roce: 17, roe: 15.6 },
+    ...overrides,
+  };
+}
+ok('flatten D1/D2: ROCE and derived ROE trends are the latest three fiscal years', () => {
+  const f = flatten(fixtureParsed());
+  assert.deepEqual(f.roce3, [{ fy: 'FY24', v: 10 }, { fy: 'FY25', v: 11 }, { fy: 'FY26', v: 17 }]);
+  // ROE = net profit ÷ (equity + reserves): FY24 16/110=14.5, FY25 20/140=14.3, FY26 28/180=15.6
+  assert.deepEqual(f.roe3Derived, [{ fy: 'FY24', v: 14.5 }, { fy: 'FY25', v: 14.3 }, { fy: 'FY26', v: 15.6 }]);
+});
+ok('flatten D3: sales CAGR from FY19 is the long-base compound (FY19→FY26)', () => {
+  const f = flatten(fixtureParsed());
+  assert.equal(f.salesCagrFy19, 10.4); // (200/100)^(1/7)-1
+  assert.equal(f.salesCagrFy19Span, 'FY19→FY26');
+});
+ok('flatten D4: a profit CAGR across a loss is n/a with its reason — never a fabricated %', () => {
+  const loss = flatten(fixtureParsed()); // FY19 netProfit -10
+  assert.equal(loss.profitCagrFy19, null);
+  assert.equal(loss.profitCagrFy19Kind, 'from-loss');
+  // and when the base year is a real profit, it computes normally
+  const pos = flatten(fixtureParsed({ annual: { years: YEARS, sales: [100, 110, 90, 120, 150, 160, 175, 200, 205], operatingProfit: [20, 22, 15, 25, 30, 33, 37, 42, 43], opm: [20, 20, 17, 21, 20, 20, 21, 21, 21], netProfit: [10, 2, 5, 8, 12, 16, 20, 28, 29], eps: [1, 0.2, 0.5, 0.8, 1.2, 1.6, 2, 2.8, 2.9] } }));
+  assert.equal(pos.profitCagrFy19Kind, 'ok');
+  assert.equal(pos.profitCagrFy19, 15.8); // (28/10)^(1/7)-1
+});
+ok('flatten D5/D6/D7/D8: D/E ex-lease, FCF, FCF-ex-financing and EV/EBITDA', () => {
+  const f = flatten(fixtureParsed());
+  assert.equal(f.deExLease, 0.28);        // (40+10)/180 net worth
+  assert.equal(f.deInclLease, 0.4);       // Screener's own D/E, reproduced
+  assert.equal(f.leaseLiabLy, 5);
+  assert.equal(f.fcfLy, 40);              // Screener's own FCF, Mar 2026
+  assert.equal(f.fcfPctEbitda, 95.2);    // 40 / operatingProfit(Mar 2026)=42
+  assert.equal(f.fcfExFinLiab, 37);      // 40 + (-3) financing lease repayment
+  assert.equal(f.evEbitda, 24.8);        // (1000 + 70 − 5) / 43 (TTM operating profit)
+  assert.equal(f.latestFy, 'FY26');
+});
+ok('flatten never invents a figure when its inputs are missing', () => {
+  const f = flatten({ annual: { years: ['Mar 2026', 'TTM'], sales: [200, 205], netProfit: [28, 29], operatingProfit: [42, 43], opm: [21, 21], eps: [2.8, 2.9] }, ratios: {}, cashFlow: {}, balanceSheet: {} });
+  assert.equal(f.roce3.length, 0);       // no ratiosAnnual → empty, never zeros
+  assert.equal(f.salesCagrFy19, null);   // no FY19 column → null, never a short window relabelled
+  assert.equal(f.deExLease, null);       // no borrowings split → null
+  assert.equal(f.fcfLy, null);           // no cash-flow FCF → null
+  assert.equal(f.evEbitda, null);        // no market cap / borrowings → null
+});
+ok('the section-D fields are overlaid from the walk (reach the tab)', () => {
+  for (const k of ['roce3', 'roe3Derived', 'salesCagrFy19', 'profitCagrFy19', 'deExLease', 'fcfLy', 'fcfPctEbitda', 'evEbitda']) {
+    assert.ok(RICH_FIELDS.includes(k), `${k} is overlaid into funnel-fundamentals.json`);
+  }
 });
 
 console.log(`\nverify-funnel: ${pass} passed, ${fail} failed`);

@@ -42,6 +42,9 @@ export function defaultConfig() {
     keepInflection: true,
     quant: [
       { metric: 'roce', mode: 'gte', min: 15, max: null, enabled: true },
+      // ROE is a quantitative criterion (the desk asked for it here, beside ROCE), ready to switch on;
+      // off by default so the standard screen's survivor count is unchanged until the desk enables it.
+      { metric: 'roe', mode: 'gte', min: 15, max: null, enabled: false },
       { metric: 'salesGrowth3y', mode: 'gte', min: 10, max: null, enabled: true },
       { metric: 'profitVar3y', mode: 'gte', min: 10, max: null, enabled: true },
       { metric: 'debtToEquity', mode: 'lte', min: null, max: 1, enabled: true },

@@ -46,24 +46,32 @@ function topRatios(html) {
   return out;
 }
 
-/** A labelled compounded-growth table ("Compounded Sales Growth", …) → { y10, y5, y3, ttm/y1 }. */
+/** A labelled compounded-growth table ("Compounded Sales Growth", …) → { y10, y5, y3, ttm/y1 }.
+ * Screener prints the label INSIDE the table's own <th colspan="2"> header and stacks the four tables
+ * (Sales, Profit, Price CAGR, ROE) one after another. So we must pick the ranges-table whose header
+ * carries the label — matching "label then the next <table>" grabbed the FOLLOWING table and shifted
+ * every row by one (Sales read Profit's numbers), which fed wrong growth into the funnel's filters. */
 function rangesTable(html, label) {
-  const re = new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s\\S]*?<table[^>]*class="[^"]*ranges-table[^"]*"[^>]*>([\\s\\S]*?)<\\/table>', 'i');
-  const m = html.match(re);
-  if (!m) return null;
-  const out = {};
-  for (const tr of m[1].match(/<tr>[\s\S]*?<\/tr>/gi) || []) {
-    const tds = (tr.match(/<td[^>]*>([\s\S]*?)<\/td>/gi) || []).map((c) => clean(c.replace(/<\/?td[^>]*>/gi, '')));
-    if (tds.length < 2) continue;
-    const key = tds[0].toLowerCase();
-    const v = num(tds[1]);
-    if (/10\s*year/.test(key)) out.y10 = v;
-    else if (/5\s*year/.test(key)) out.y5 = v;
-    else if (/3\s*year/.test(key)) out.y3 = v;
-    else if (/ttm/.test(key)) out.ttm = v;
-    else if (/1\s*year|last\s*year/.test(key)) out.y1 = v;
+  const lab = label.toLowerCase();
+  const tables = html.match(/<table[^>]*class="[^"]*ranges-table[^"]*"[^>]*>[\s\S]*?<\/table>/gi) || [];
+  for (const tbl of tables) {
+    const head = clean(((tbl.match(/<th[^>]*>([\s\S]*?)<\/th>/i) || [])[1]) || '').toLowerCase();
+    if (!head.includes(lab)) continue;
+    const out = {};
+    for (const tr of tbl.match(/<tr>[\s\S]*?<\/tr>/gi) || []) {
+      const tds = (tr.match(/<td[^>]*>([\s\S]*?)<\/td>/gi) || []).map((c) => clean(c.replace(/<\/?td[^>]*>/gi, '')));
+      if (tds.length < 2) continue;
+      const key = tds[0].toLowerCase();
+      const v = num(tds[1]);
+      if (/10\s*year/.test(key)) out.y10 = v;
+      else if (/5\s*year/.test(key)) out.y5 = v;
+      else if (/3\s*year/.test(key)) out.y3 = v;
+      else if (/ttm/.test(key)) out.ttm = v;
+      else if (/1\s*year|last\s*year/.test(key)) out.y1 = v;
+    }
+    return Object.keys(out).length ? out : null;
   }
-  return Object.keys(out).length ? out : null;
+  return null;
 }
 
 /** One row of the annual P&L, by its leading label → an array of Numbers (oldest → newest, incl TTM). */
@@ -146,6 +154,9 @@ export function parseScreenerFundamentals(html, { symbol, basis = 'consolidated'
     reserves: plRow(bs, 'Reserves'),
     borrowings: plRow(bs, 'Borrowings'),
     totalLiabilities: plRow(bs, 'Total Liabilities'),
+    // Investments (the balance-sheet summary row) — used to net cash-like assets off enterprise value
+    // for a derived EV/EBITDA. Reproduced; a company whose page omits it gets an empty array.
+    investments: plRow(bs, 'Investments'),
   };
   const lastNum = (arr) => { for (let i = (arr || []).length - 1; i >= 0; i--) { const v = arr[i]; if (typeof v === 'number' && Number.isFinite(v)) return v; } return null; };
   const eqC = lastNum(balanceSheet.equityCapital);
@@ -170,6 +181,22 @@ export function parseScreenerFundamentals(html, { symbol, basis = 'consolidated'
     investing: plRow(cf, 'Cash from Investing Activity'),
     financing: plRow(cf, 'Cash from Financing Activity'),
     netCashFlow: plRow(cf, 'Net Cash Flow'),
+    // Screener prints these two summary rows on the PUBLIC cash-flow section (no login): its OWN Free
+    // Cash Flow (Cr) and CFO/EBITDA (%). Reproduced, never recomputed — the funnel's FCF column IS
+    // Screener's figure. Same row shape as the P&L, so plRow reads them. A company whose page omits
+    // the row simply gets an empty array — never a guessed number.
+    freeCashFlow: plRow(cf, 'Free Cash Flow'),
+    cfoEbitda: plRow(cf, 'CFO/EBITDA'),
+  };
+
+  // The RATIOS section (id="ratios") prints ROCE % per financial year — the multi-year ROCE that the
+  // top ribbon carries only as a single latest value. Same row shape as the P&L, so plRow/plYears read
+  // it. (Debtor/Inventory/Payable Days, Cash Conversion Cycle and Working Capital Days are also here;
+  // only ROCE is read for now.) Reproduced from Screener, never recomputed.
+  const rt = (html.match(/<section[^>]*id="ratios"[\s\S]*?<\/section>/i) || [''])[0];
+  const ratiosAnnual = {
+    years: plYears(rt),
+    roce: plRow(rt, 'ROCE %'),
   };
 
   return {
@@ -188,6 +215,7 @@ export function parseScreenerFundamentals(html, { symbol, basis = 'consolidated'
       roe: rangesTable(section || html, 'Return on Equity'),
     },
     annual,
+    ratiosAnnual,
     // TTM EPS is the last EPS column (the one Screener labels TTM); fall back to the newest annual.
     epsTtm: eps.length ? eps[eps.length - 1] : null,
     pros: prosCons(html, 'pros'),

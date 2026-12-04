@@ -175,7 +175,12 @@ function richFromWalk() {
 // cash conversion, series) were already overlaid this way — roce / roe / pe were the omission.
 const RICH_FIELDS = ['roce', 'roe', 'pe', 'salesGrowth3y', 'profitVar3y', 'epsGrowth3y', 'epsGrowth5y', 'opmPct', 'debtToEquity',
   'intCoverage', 'currentRatio', 'cashConversionPct', 'divYieldPct', 'patSeries', 'revenueSeries',
-  'patLy', 'revenueLy', 'cfOperationsLy', 'cfOperationsPy', 'chgFiiHold', 'chgDiiHold', 'chgPromHold', 'bookValue'];
+  'patLy', 'revenueLy', 'cfOperationsLy', 'cfOperationsPy', 'chgFiiHold', 'chgDiiHold', 'chgPromHold', 'bookValue',
+  // The desk's extra quantitative columns (section D). Only the per-company walk produces these — the
+  // CSV carries none of them — so each always comes from the overlay (the !baseHas guard never fires).
+  'roce3', 'roe3Derived', 'salesCagrFy19', 'salesCagrFy19Span', 'profitCagrFy19', 'profitCagrFy19Kind',
+  'profitCagrFy19Span', 'deExLease', 'deInclLease', 'leaseLiabLy', 'fcfLy', 'fcfPctEbitda', 'fcfExFinLiab',
+  'fcfExFinLiabPct', 'evEbitda', 'annualYears', 'latestFy'];
 
 function overlay(base, rich) {
   if (!rich) return base;

@@ -21,6 +21,17 @@ export const FUNDAMENTAL_METRICS = [
   { key: 'pb', label: 'P/B', unit: '×', better: 'low', fmt: 'x' },
   { key: 'divYieldPct', label: 'Dividend yield', unit: '%', better: 'high', fmt: 'pct' },
   { key: 'cmp', label: 'Price', unit: '', better: 'high', fmt: 'num' },
+  // The desk's extra quantitative screens (section D). Each is Screener's own figure reproduced, except
+  // EV/EBITDA, which is derived (and labelled so). The FY19-base CAGRs answer "growth off a pre-COVID
+  // base" — a plain 3-year CAGR off the FY21/FY22 trough flatters a recovery. Debt/equity ex-lease
+  // strips the Ind-AS 116 lease liability that inflates the all-in ratio for asset-light operators.
+  { key: 'salesCagrFy19', label: 'Sales CAGR (FY19)', unit: '%', better: 'high', fmt: 'pct' },
+  { key: 'profitCagrFy19', label: 'Profit CAGR (FY19)', unit: '%', better: 'high', fmt: 'pct' },
+  { key: 'deExLease', label: 'Debt / equity (ex-lease)', unit: '×', better: 'low', fmt: 'x' },
+  { key: 'fcfLy', label: 'Free cash flow', unit: 'Cr', better: 'high', fmt: 'cr' },
+  { key: 'fcfPctEbitda', label: 'FCF / EBITDA', unit: '%', better: 'high', fmt: 'pct' },
+  { key: 'fcfExFinLiab', label: 'FCF after lease repayment', unit: 'Cr', better: 'high', fmt: 'cr' },
+  { key: 'evEbitda', label: 'EV / EBITDA', unit: '×', better: 'low', fmt: 'x', derived: true },
   // DERIVED client-side from the row's own P/E, price and growth (data/dcf.js) — not scraped. A
   // transparent two-stage DCF, a guide not a target: "DCF upside" is fair value vs price (higher =
   // cheaper), "DCF implied growth" is the profit growth today's price is paying for (lower = cheaper).

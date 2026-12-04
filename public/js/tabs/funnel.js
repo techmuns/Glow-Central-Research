@@ -43,6 +43,7 @@ const STAGE_KEY = 'glow:funnel:stage:v1';
 const TABLEMODE_KEY = 'glow:funnel:tablemode:v1'; // 'financial' | 'qualitative'
 const LISTMODE_KEY = 'glow:funnel:list:v1';       // 'screened' | 'client'
 const COLLAPSE_KEY = 'glow:funnel:collapsed:v1';  // '1' when the left panel is folded to its rail
+const COLS_KEY = 'glow:funnel:cols:v1';           // which financial columns the reader has chosen (D9)
 
 let ctxRef = null;
 let cfg = defaultConfig();
@@ -60,6 +61,8 @@ let lastRes = null;
 let tableView = null;
 let tableOff = null;
 let loaded = false;
+let visibleCols = null;          // Set<colId> — which financial columns show (D9), device-remembered
+let colMenuOpen = false;         // the Columns picker popover open/closed (not persisted)
 
 // ---- device-remembered config -------------------------------------------------
 function loadCfg() {
@@ -87,6 +90,16 @@ function saveStage() { try { localStorage.setItem(STAGE_KEY, selectedStage); } c
 function saveTableMode() { try { localStorage.setItem(TABLEMODE_KEY, tableMode); } catch {} }
 function saveListMode() { try { localStorage.setItem(LISTMODE_KEY, listMode); } catch {} }
 function saveCollapsed() { try { localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0'); } catch {} }
+// D9: the chosen financial columns. A saved value is reconciled against the catalog (an id the catalog
+// no longer carries is dropped), so an older build's list can never show a column that no longer exists.
+function loadCols() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(COLS_KEY) || 'null');
+    if (Array.isArray(raw)) { const ok = raw.filter((id) => FIN_COLS.some((c) => c.id === id)); if (ok.length) return new Set(ok); }
+  } catch {}
+  return new Set(DEFAULT_COLS);
+}
+function saveCols() { try { localStorage.setItem(COLS_KEY, JSON.stringify([...visibleCols])); } catch {} }
 
 // ---- render -------------------------------------------------------------------
 export function render(ctx) {
@@ -97,6 +110,7 @@ export function render(ctx) {
   try { const m = localStorage.getItem(TABLEMODE_KEY); if (m === 'financial' || m === 'qualitative') tableMode = m; } catch {}
   try { const l = localStorage.getItem(LISTMODE_KEY); if (l === 'screened' || l === 'client') listMode = l; } catch {}
   try { collapsed = localStorage.getItem(COLLAPSE_KEY) === '1'; } catch {}
+  if (!visibleCols) visibleCols = loadCols();
 
   if (!loaded) {
     ctx.root.innerHTML = `${sectionHead({ title: meta.title })}
@@ -124,6 +138,7 @@ export function render(ctx) {
 export function destroy() {
   tableOff?.();
   tableOff = null;
+  closeColMenu();
   if (onFunnelResize) { window.removeEventListener('resize', onFunnelResize); onFunnelResize = null; }
   ctxRef = null;
 }
@@ -348,6 +363,36 @@ function modeToggles() {
       ${seg('listmode', 'screened', listMode, 'Screened')}
       ${seg('listmode', 'client', listMode, 'Client list')}
     </div>
+    ${tableMode === 'financial' ? columnPicker() : ''}
+  </div>`;
+}
+
+// D9 — the Columns picker: a popover of every catalog column, the chosen ones ticked. A column a filter
+// forces on (D10) is ticked and locked, with a note saying the filter is why — unticking it would hide
+// the figure being screened on. "Reset" returns to the default set. Financial view only (the qualitative
+// view's columns are the Framework criteria, which are fixed).
+function columnPicker() {
+  const forced = filterForcedCols();
+  const chosen = visibleCols || new Set(DEFAULT_COLS);
+  const n = effectiveCols().length;
+  const rows = FIN_COLS.map((c) => {
+    const isForced = forced.has(c.id);
+    const on = isForced || chosen.has(c.id);
+    return `<label class="fnl-colopt${isForced ? ' fnl-colopt-forced' : ''}">
+      <input type="checkbox" data-fnl-col="${escapeHtml(c.id)}" ${on ? 'checked' : ''} ${isForced ? 'disabled' : ''}>
+      <span>${escapeHtml(c.label)}${c.derived ? ' <em class="fnl-colopt-d">derived</em>' : ''}</span>
+      ${isForced ? '<em class="fnl-colopt-lock" title="Shown because a filter uses it">filter</em>' : ''}
+    </label>`;
+  }).join('');
+  return `<div class="fnl-colpick" data-fnl-colpick>
+    <button type="button" class="fnl-colpick-btn" data-fnl-colmenu aria-haspopup="true" aria-expanded="${colMenuOpen}" title="Choose which financial columns show">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M6.5 2.5v11M10 2.5v11"/></svg>
+      Columns <span class="fnl-colpick-n">${n}</span>
+    </button>
+    <div class="fnl-colmenu" data-fnl-colmenu-panel ${colMenuOpen ? '' : 'hidden'} role="group" aria-label="Choose columns">
+      <div class="fnl-colmenu-head"><span>Financial columns</span><button type="button" class="fnl-colmenu-reset" data-fnl-colreset>Reset</button></div>
+      <div class="fnl-colmenu-list">${rows}</div>
+    </div>
   </div>`;
 }
 
@@ -537,6 +582,82 @@ function qualitativeEditor() {
   </div>`;
 }
 
+// ---- the financial column catalog (D1–D10) ------------------------------------
+// The columns the reader can show in the Financial view. The Framework column always leads and is not
+// in here (it is the rank, so it stays). Every column below is opt-in through the Columns picker (D9),
+// and an enabled quant/valuation filter force-shows its own metric's column (D10) so the figure you
+// screen on is always visible. `trend` columns render the latest three fiscal years (D1/D2); `cagrKind`
+// renders a sign-aware long-base CAGR that reads "n/a" when it spans a loss (D4). The rest are plain
+// metric cells formatted from FUNDAMENTAL_METRICS. Catalog order is the on-screen column order.
+const FIN_COLS = [
+  { id: 'marketCapCr', label: 'Mkt cap' },
+  { id: 'roce', label: 'ROCE' },
+  { id: 'roce3', label: 'ROCE 3Y', trend: true },                                 // D1
+  { id: 'roe', label: 'ROE' },
+  { id: 'roe3Derived', label: 'ROE 3Y', trend: true, derived: true },             // D2
+  { id: 'salesGrowth3y', label: 'Sales 3Y' },
+  { id: 'salesCagrFy19', label: 'Sales FY19' },                                   // D3
+  { id: 'profitVar3y', label: 'Profit 3Y' },
+  { id: 'profitCagrFy19', label: 'Profit FY19', cagrKind: true },                 // D4
+  { id: 'debtToEquity', label: 'D/E' },
+  { id: 'deExLease', label: 'D/E ex-lease' },                                      // D5
+  { id: 'cashConversionPct', label: 'Cash conv' },
+  { id: 'fcfLy', label: 'FCF' },                                                   // D6
+  { id: 'fcfPctEbitda', label: 'FCF/EBITDA' },                                     // D6
+  { id: 'fcfExFinLiab', label: 'FCF ex-fin' },                                     // D7
+  { id: 'evEbitda', label: 'EV/EBITDA', derived: true },                           // D8
+  { id: 'pe', label: 'P/E' },
+  { id: 'pb', label: 'P/B' },
+  { id: 'divYieldPct', label: 'Div Y' },
+  { id: 'opmPct', label: 'OPM' },
+  { id: 'epsGrowth3y', label: 'EPS 3Y' },
+  { id: 'epsGrowth5y', label: 'EPS 5Y' },
+];
+// The default on-screen set — the columns the tab has always shown, so nothing regresses for a reader
+// who never opens the picker.
+const DEFAULT_COLS = ['marketCapCr', 'roce', 'roe', 'salesGrowth3y', 'profitVar3y', 'debtToEquity', 'cashConversionPct', 'pe', 'pb', 'divYieldPct'];
+const FMT_OF = new Map(FUNDAMENTAL_METRICS.map((m) => [m.key, m.fmt]));
+
+// The ids actually shown: the reader's chosen set, PLUS any enabled quant/valuation filter's metric that
+// the catalog carries (D10). Returned in catalog order so columns never reshuffle.
+function effectiveCols() {
+  const chosen = new Set(visibleCols || DEFAULT_COLS);
+  for (const which of ['quant', 'valuation']) {
+    for (const f of cfg[which] || []) {
+      if (f && f.enabled && FIN_COLS.some((c) => c.id === f.metric)) chosen.add(f.metric);
+    }
+  }
+  return FIN_COLS.filter((c) => chosen.has(c.id));
+}
+// Which columns are on because a filter forces them (not the reader's own pick) — so the picker can mark
+// them and explain why they cannot simply be unticked.
+function filterForcedCols() {
+  const out = new Set();
+  for (const which of ['quant', 'valuation']) {
+    for (const f of cfg[which] || []) if (f && f.enabled && FIN_COLS.some((c) => c.id === f.metric)) out.add(f.metric);
+  }
+  return out;
+}
+
+// D1/D2 — the latest three fiscal years as "10·11·17", latest bold, each year named in the title. An
+// empty series is a dash, never a zero. `derived` adds a note that this dashboard computed the figure.
+function trendCell(arr, label, derived) {
+  if (!Array.isArray(arr) || !arr.length) return '<span class="fnl-v fnl-v-none">—</span>';
+  const parts = arr.map((p, i) => `<span class="fnl-tr-pt${i === arr.length - 1 ? ' fnl-tr-last' : ''}">${escapeHtml(String(p.v))}</span>`).join('<span class="fnl-tr-sep">·</span>');
+  const title = `${label}${derived ? ' (derived)' : ''} — ${arr.map((p) => `${p.fy}: ${p.v}%`).join(', ')}`;
+  return `<span class="fnl-trend" title="${escapeHtml(title)}">${parts}</span>`;
+}
+// D4 — a long-base CAGR that refuses to invent a rate across a loss. A value prints normally; a null with
+// a `kind` prints "n/a" with the reason (the sign-change rule), never a dash that reads as missing data.
+const CAGR_KIND_WHY = { 'from-loss': 'base year was a loss — no growth rate', 'to-loss': 'latest year is a loss — no growth rate', 'both-loss': 'loss in both years — no growth rate', na: 'not enough history' };
+function cagrKindCell(r, bands) {
+  const v = r.profitCagrFy19;
+  if (typeof v === 'number') return cell(v, 'pct', 'profitCagrFy19', 'Profit CAGR (FY19)', bands);
+  const kind = r.profitCagrFy19Kind;
+  if (kind && CAGR_KIND_WHY[kind]) return `<span class="fnl-v fnl-v-na" title="${escapeHtml(`Profit CAGR (FY19) — ${CAGR_KIND_WHY[kind]}`)}">n/a</span>`;
+  return '<span class="fnl-v fnl-v-none">—</span>';
+}
+
 // ---- the table ----------------------------------------------------------------
 function buildTable(rows, fwByKey) {
   const qualitative = tableMode === 'qualitative';
@@ -550,19 +671,28 @@ function buildTable(rows, fwByKey) {
     get: (r) => cell(r[key], fmt, key, label, bands),
     sortValue: (r) => (typeof r[key] === 'number' ? r[key] : -Infinity),
   });
+  // The Framework leads (it is what the list is ranked by), then the reader's chosen columns in catalog
+  // order (D9), plus any column a filter forces on (D10). A trend column shows three years; the Profit
+  // FY19 column reads its sign-aware kind; every other column is a plain metric cell.
   const financialCols = [
-    // The Framework leads: it is what the list is ranked by, so it sits beside the name it ranks.
     { label: 'Framework', html: true, get: (r) => fwTotalCell(fwOf(r)), sortValue: (r) => fwSort(fwOf(r)) },
-    finCol('Mkt cap', 'marketCapCr', 'cr'),
-    finCol('ROCE', 'roce', 'pct'),
-    finCol('ROE', 'roe', 'pct'),
-    finCol('Sales 3Y', 'salesGrowth3y', 'pct'),
-    finCol('Profit 3Y', 'profitVar3y', 'pct'),
-    finCol('D/E', 'debtToEquity', 'x'),
-    finCol('Cash conv', 'cashConversionPct', 'pct'),
-    finCol('P/E', 'pe', 'x'),
-    finCol('P/B', 'pb', 'x'),
-    finCol('Div Y', 'divYieldPct', 'pct'),
+    ...effectiveCols().map((c) => {
+      if (c.trend) {
+        return {
+          label: c.label, align: 'right', html: true,
+          get: (r) => trendCell(r[c.id], c.label, c.derived),
+          sortValue: (r) => { const a = r[c.id]; return Array.isArray(a) && a.length ? a[a.length - 1].v : -Infinity; },
+        };
+      }
+      if (c.cagrKind) {
+        return {
+          label: c.label, align: 'right', html: true,
+          get: (r) => cagrKindCell(r, bands),
+          sortValue: (r) => (typeof r[c.id] === 'number' ? r[c.id] : -Infinity),
+        };
+      }
+      return finCol(c.label, c.id, FMT_OF.get(c.id) || 'num');
+    }),
   ];
   const qualitativeCols = [
     ...criteria.map((crit) => ({
@@ -650,8 +780,8 @@ function fwSort(f) {
 //
 // A growth figure below zero is red at any list size: that reading is the sign of the figure itself
 // and needs no comparison, so TONE_MIN_ROWS (which guards the fifths) does not apply to it.
-const TONE_DIR = { roce: 1, roe: 1, salesGrowth3y: 1, profitVar3y: 1, cashConversionPct: 1, debtToEquity: -1 };
-const SHRINKS = new Set(['salesGrowth3y', 'profitVar3y']);
+const TONE_DIR = { roce: 1, roe: 1, salesGrowth3y: 1, profitVar3y: 1, salesCagrFy19: 1, profitCagrFy19: 1, cashConversionPct: 1, fcfPctEbitda: 1, debtToEquity: -1, deExLease: -1 };
+const SHRINKS = new Set(['salesGrowth3y', 'profitVar3y', 'salesCagrFy19', 'profitCagrFy19']);
 const TONE_MIN_ROWS = 10; // fewer than this and a "fifth" is one or two companies — no fifths shown
 
 function toneBands(rows, scope) {
@@ -703,12 +833,69 @@ function cell(v, fmt, key, label, bands) {
 function wireHead(root) {
   root.querySelectorAll('[data-fnl-tablemode]').forEach((b) => b.addEventListener('click', () => {
     const next = b.dataset.fnlTablemode;
-    if (next && next !== tableMode) { tableMode = next; saveTableMode(); tableView = null; paint(); }
+    if (next && next !== tableMode) { closeColMenu(); tableMode = next; saveTableMode(); tableView = null; paint(); }
   }));
   root.querySelectorAll('[data-fnl-listmode]').forEach((b) => b.addEventListener('click', () => {
     const next = b.dataset.fnlListmode;
-    if (next && next !== listMode) { listMode = next; saveListMode(); tableView = null; paint(); }
+    if (next && next !== listMode) { closeColMenu(); listMode = next; saveListMode(); tableView = null; paint(); }
   }));
+
+  // D9 — the Columns picker.
+  root.querySelector('[data-fnl-colmenu]')?.addEventListener('click', (e) => { e.stopPropagation(); setColMenu(!colMenuOpen, root); });
+  root.querySelectorAll('[data-fnl-col]').forEach((cb) => cb.addEventListener('change', () => {
+    const id = cb.dataset.fnlCol;
+    if (!visibleCols) visibleCols = loadCols();
+    if (cb.checked) visibleCols.add(id); else visibleCols.delete(id);
+    saveCols();
+    tableView = null;
+    repaintTable();     // rebuild the table (and the picker) in place, keeping the menu open
+  }));
+  root.querySelector('[data-fnl-colreset]')?.addEventListener('click', () => {
+    visibleCols = new Set(DEFAULT_COLS); saveCols(); tableView = null; repaintTable();
+  });
+}
+
+// Rebuild only the right section (the head + table) from the current funnel result — for a column
+// change, which alters the table's columns but not the funnel's stages or the left panel.
+function repaintTable() {
+  const ctx = ctxRef; if (!ctx) return;
+  const fw = frameworkRowsFor(frameworkListCompanies());
+  const rows = orderedRows(activeDisplayRows(), fw);
+  const host = ctx.root.querySelector('.fnl-right');
+  if (!host) return;
+  const table = buildTable(rows, fw.byKey);
+  host.innerHTML = `${rightHead(rows.length)}${table.html}`;
+  tableOff?.();
+  tableView = table.view;
+  tableOff = table.wire(ctx.root);
+  wireHead(ctx.root);
+  requestAnimationFrame(fitFunnelTable);
+}
+
+// The Columns popover's open/close, with a document-level outside-click and Escape to dismiss. The
+// listeners use a stable reference and capture phase, so a table rebuild (which re-runs wireHead) never
+// stacks duplicates, and closeColMenu() always detaches them (also on destroy()).
+function onColDocClick(e) { const root = ctxRef?.root; if (root && !e.target.closest('[data-fnl-colpick]')) closeColMenu(); }
+function onColKey(e) { if (e.key === 'Escape') { const root = ctxRef?.root; closeColMenu(); root?.querySelector('[data-fnl-colmenu]')?.focus(); } }
+function setColMenu(open, root) {
+  colMenuOpen = open;
+  const panel = root.querySelector('[data-fnl-colmenu-panel]');
+  const btn = root.querySelector('[data-fnl-colmenu]');
+  if (panel) panel.hidden = !open;
+  if (btn) btn.setAttribute('aria-expanded', String(open));
+  document.removeEventListener('click', onColDocClick, true);
+  document.removeEventListener('keydown', onColKey, true);
+  if (open) { document.addEventListener('click', onColDocClick, true); document.addEventListener('keydown', onColKey, true); }
+}
+function closeColMenu() {
+  colMenuOpen = false;
+  const root = ctxRef?.root;
+  const panel = root?.querySelector('[data-fnl-colmenu-panel]');
+  const btn = root?.querySelector('[data-fnl-colmenu]');
+  if (panel) panel.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  document.removeEventListener('click', onColDocClick, true);
+  document.removeEventListener('keydown', onColKey, true);
 }
 
 function wireLeft(root) {
