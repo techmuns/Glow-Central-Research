@@ -1788,6 +1788,11 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
    toolbar (title + Regenerate) above the one-pager. */
 .fwd-report { background: linear-gradient(135deg, rgb(var(--surface-indigo-50, 251 247 236)), rgb(var(--surface-white, 255 255 255)) 62%); border-color: rgb(var(--edge-slate-200, 228 221 205)); }
 .fwd-report:has(.fwi-sheet) { padding: 0; border: 0; border-radius: 0; background: none; }
+/* G13 — before any report exists, keep the "Generate" invite compact: the button sits level with
+   its note (no dead air to its lower-right) and the box hugs its content rather than the report box. */
+.fwd-report:not(:has(.fwi-sheet)) { padding: 12px 14px; }
+.fwd-report:not(:has(.fwi-sheet)) .fwd-report-head { align-items: center; }
+.fwd-report:not(:has(.fwi-sheet)) .fwd-report-status { margin-top: 8px; }
 .fwd-report:has(.fwi-sheet) .fwd-report-head { align-items: center; flex-wrap: wrap; gap: 8px 14px; padding-bottom: 12px; border-bottom: 1px solid rgb(var(--edge-slate-100, 239 234 221)); }
 .fwd-report:has(.fwi-sheet) .fwd-report-head .fwd-idea-note { display: none; }
 .fwd-report:has(.fwi-sheet) .fwd-report-head .fwd-sh { margin: 0; font-size: 14px; white-space: nowrap; }
