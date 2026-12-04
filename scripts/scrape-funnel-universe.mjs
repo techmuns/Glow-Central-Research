@@ -46,6 +46,11 @@ const BAND = (process.env.FUNIV_BAND || '0-2000000').split('-').map(Number);
 // market (far too big for one run) still checkpoints progress for the next run to resume. 0 = no budget.
 const BUDGET_MS = Number(process.env.FUNIV_BUDGET_MS || 0);
 const CHECKPOINT_EVERY = Number(process.env.FUNIV_CHECKPOINT_EVERY || 50);
+// Bump when flatten() changes shape or the parser fixes a value, so the resumable walk re-reads EVERY
+// company (not just stale ones) and the fix reaches the whole universe over successive runs. v2 adds the
+// desk's section-D fields (ROCE/ROE trend, FY19-base CAGRs, D/E ex-lease, FCF, EV/EBITDA) and corrects
+// the compounded-growth parse that had Sales reading Profit's number.
+const SCHEMA_VERSION = 2;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : (v == null ? null : (Number.isFinite(Number(v)) ? Number(v) : null)));
@@ -81,6 +86,41 @@ function universeTickers() {
 // else the compound growth of its own series. Never a 0 for a missing figure.
 const lastFinite = (arr) => { for (let i = (arr || []).length - 1; i >= 0; i--) { const v = arr[i]; if (typeof v === 'number' && Number.isFinite(v)) return { v, i }; } return null; };
 
+// 'Mar 2024' → 'FY24'; a non-financial-year label (TTM, an interim like 'Sep 2026') → null.
+const fyLabel = (lbl) => { const m = /^Mar (\d{4})$/.exec(String(lbl || '')); return m ? `FY${m[1].slice(2)}` : null; };
+// The index of the latest COMPLETED financial year (a 'Mar YYYY' column — never the trailing TTM).
+const latestMarchIdx = (yrs) => { for (let i = (yrs || []).length - 1; i >= 0; i--) if (/^Mar \d{4}$/.test(yrs[i])) return i; return -1; };
+// The latest balance-sheet column of ANY kind (a year-end OR an interim like 'Sep 2026'), to pair net
+// worth with the borrowings split, which Screener reports at that same latest column.
+const latestBsIdx = (yrs) => { for (let i = (yrs || []).length - 1; i >= 0; i--) if (/^(Mar|Jun|Sep|Dec) \d{4}$/.test(yrs[i])) return i; return -1; };
+
+// A CAGR that REFUSES to cross zero — a growth rate between a loss and a profit is meaningless (the
+// sign-change rule the dashboard already applies to Moneycontrol growth). Returns the rate only when
+// both ends are positive; otherwise null with a `kind` naming why, so the cell can say "from loss"
+// rather than print a fabricated percentage.
+function signAwareCagr(start, end, years) {
+  if (!Number.isFinite(start) || !Number.isFinite(end) || years <= 0) return { v: null, kind: 'na' };
+  if (start <= 0 && end <= 0) return { v: null, kind: 'both-loss' };
+  if (start <= 0) return { v: null, kind: 'from-loss' };
+  if (end <= 0) return { v: null, kind: 'to-loss' };
+  return { v: round((Math.pow(end / start, 1 / years) - 1) * 100, 1), kind: 'ok' };
+}
+// CAGR of `series` from the column labelled `baseLabel` (e.g. 'Mar 2019') to the latest completed year.
+function cagrFromLabel(years, series, baseLabel) {
+  if (!Array.isArray(years) || !Array.isArray(series)) return null;
+  const bi = years.indexOf(baseLabel); const li = latestMarchIdx(years);
+  if (bi < 0 || li < 0 || li <= bi) return null;
+  const r = signAwareCagr(series[bi], series[li], li - bi);
+  return { v: r.v, kind: r.kind, from: fyLabel(years[bi]), to: fyLabel(years[li]), years: li - bi };
+}
+// The latest up-to-3 completed fiscal years of a per-year series → [{ fy:'FY24', v:10 }, …] (newest last).
+function lastThreeFy(years, series) {
+  if (!Array.isArray(years) || !Array.isArray(series)) return [];
+  const out = [];
+  for (let i = 0; i < years.length; i++) { const fy = fyLabel(years[i]); const v = series[i]; if (fy && Number.isFinite(v)) out.push({ fy, v: round(v, 1) }); }
+  return out.slice(-3);
+}
+
 export function flatten(f) {
   const a = f.annual || {}; const g = f.growth || {}; const r = f.ratios || {}; const cf = f.cashFlow || {};
   const sales = a.sales || []; const pat = a.netProfit || a.pat || []; const eps = a.eps || []; const opm = a.opm || [];
@@ -103,6 +143,42 @@ export function flatten(f) {
   const cashConversionPct = cfOperationsLy != null && patForCf != null && patForCf > 0
     ? round((cfOperationsLy / patForCf) * 100, 1) : null;
 
+  // ---- the desk's extra quantitative columns (section D). Screener's own figures reproduced where it
+  // prints them; a few are DERIVED and headed as such. Every field is null (never a guessed number)
+  // when its inputs are missing. ----
+  const bs = f.balanceSheet || {}; const ra = f.ratiosAnnual || {}; const plY = plYrs;
+  const roce3 = lastThreeFy(ra.years, ra.roce);                                   // D1 reproduced
+  const roe3 = (() => {                                                           // D2 derived PAT ÷ net worth
+    const out = [];
+    for (let i = 0; i < plY.length; i++) {
+      const fy = fyLabel(plY[i]); if (!fy) continue;
+      const bix = (bs.years || []).indexOf(plY[i]); if (bix < 0) continue;
+      const nw = (Number.isFinite(bs.equityCapital?.[bix]) && Number.isFinite(bs.reserves?.[bix])) ? bs.equityCapital[bix] + bs.reserves[bix] : null;
+      if (nw != null && nw > 0 && Number.isFinite(pat[i])) out.push({ fy, v: round((pat[i] / nw) * 100, 1) });
+    }
+    return out.slice(-3);
+  })();
+  const salesFy19 = cagrFromLabel(plY, sales, 'Mar 2019');                        // D3
+  const profitFy19 = cagrFromLabel(plY, pat, 'Mar 2019');                         // D4 (sign-aware)
+  const biBs = latestBsIdx(bs.years);                                            // D5
+  const nwLast = (biBs >= 0 && Number.isFinite(bs.equityCapital?.[biBs]) && Number.isFinite(bs.reserves?.[biBs])) ? bs.equityCapital[biBs] + bs.reserves[biBs] : null;
+  const split = f.borrowingsSplit;
+  const exLeaseDebt = split ? ((split.longTerm?.v || 0) + (split.shortTerm?.v || 0)) : null;
+  const deExLease = (exLeaseDebt != null && nwLast != null && nwLast > 0) ? round(exLeaseDebt / nwLast, 2) : null;
+  const fcfCell = lastFinite(cf.freeCashFlow);                                    // D6 Screener's own FCF
+  const fcfLy = fcfCell ? Math.round(fcfCell.v) : null;
+  const fcfYear = fcfCell ? (cf.years || [])[fcfCell.i] : null;
+  const ebIdx = fcfYear && plY.indexOf(fcfYear) >= 0 ? plY.indexOf(fcfYear) : latestMarchIdx(plY);
+  const ebitdaFcf = (ebIdx >= 0 && Number.isFinite(a.operatingProfit?.[ebIdx])) ? a.operatingProfit[ebIdx] : null;
+  const fcfPctEbitda = (fcfLy != null && ebitdaFcf != null && ebitdaFcf > 0) ? round((fcfLy / ebitdaFcf) * 100, 1) : null;
+  const finLiab = f.financialLiabilities?.v ?? null;                             // D7 (negative = outflow)
+  const fcfExFin = (fcfLy != null) ? (finLiab != null ? fcfLy + finLiab : fcfLy) : null;
+  const fcfExFinPct = (fcfExFin != null && ebitdaFcf != null && ebitdaFcf > 0) ? round((fcfExFin / ebitdaFcf) * 100, 1) : null;
+  const mcap = n(r.marketCap); const totDebt = lastFinite(bs.borrowings)?.v ?? null;   // D8 derived EV/EBITDA
+  const inv = lastFinite(bs.investments)?.v ?? 0; const ebitdaTtm = lastFinite(a.operatingProfit)?.v ?? null;
+  const ev = (mcap != null && totDebt != null) ? mcap + totDebt - (inv || 0) : null;
+  const evEbitda = (ev != null && ebitdaTtm != null && ebitdaTtm > 0) ? round(ev / ebitdaTtm, 1) : null;
+
   return {
     salesGrowth3y: pick(g.sales?.y3, sales, 3),
     profitVar3y: pick(g.profit?.y3, pat, 3),
@@ -116,6 +192,27 @@ export function flatten(f) {
     revenueSeries: sales.slice(-9), patSeries: pat.slice(-9),
     revenueLy: sales.length ? sales[sales.length - 1] : null, patLy: pat.length ? pat[pat.length - 1] : null,
     cfOperationsLy, cfOperationsPy, cashConversionPct,
+
+    // ---- section D: the desk's extra quantitative columns. Reproduced where Screener prints it,
+    // DERIVED (and so named on the column) otherwise, null whenever an input is missing. ----
+    roce3,                                              // D1 [{fy,v}] latest 3 completed years, reproduced
+    roe3Derived: roe3,                                  // D2 [{fy,v}] derived PAT ÷ (equity + reserves)
+    salesCagrFy19: salesFy19 ? salesFy19.v : null,      // D3 longer-base sales CAGR (FY19 → latest)
+    salesCagrFy19Span: salesFy19 ? `${salesFy19.from}→${salesFy19.to}` : null,
+    profitCagrFy19: profitFy19 ? profitFy19.v : null,   // D4 longer-base profit CAGR, sign-aware
+    profitCagrFy19Kind: profitFy19 ? profitFy19.kind : null,
+    profitCagrFy19Span: profitFy19 ? `${profitFy19.from}→${profitFy19.to}` : null,
+    deExLease,                                          // D5 debt/equity excluding lease liabilities
+    deInclLease: round(n(r.debtToEquity), 2),           // the all-in D/E beside it (Screener's own)
+    leaseLiabLy: split?.lease?.v ?? null,
+    fcfLy,                                              // D6 Screener's own Free Cash Flow (Cr), reproduced
+    fcfPctEbitda,                                       // D6 FCF as a % of that year's operating profit
+    fcfExFinLiab: fcfExFin,                             // D7 FCF after the financing lease repayment
+    fcfExFinLiabPct: fcfExFinPct,
+    evEbitda,                                           // D8 DERIVED (market cap + debt − investments) ÷ EBITDA
+    annualYears: plY.slice(-9),                         // FY labels aligned to revenueSeries/patSeries
+    latestFy: (() => { const li = latestMarchIdx(plY); return li >= 0 ? fyLabel(plY[li]) : null; })(),
+    schemaVersion: SCHEMA_VERSION,
     readAt: new Date().toISOString(),
   };
 }
@@ -142,6 +239,34 @@ export async function login() {
   } finally { await browser.close().catch(() => {}); }
 }
 
+// Screener's balance-sheet "Borrowings +" and cash-flow "Financing +" breakdowns are lazy "+" schedules
+// loaded on click — not in the base page HTML. Their PUBLIC JSON endpoint returns every year as a
+// label→"value" map (commas, blanks for a year with no figure). We keep only the LATEST figure of each
+// row we need: the Long-term / Short-term / Lease split (for debt-to-equity EXCLUDING lease) and the
+// financing "Financial liabilities" (the lease repayment the desk wants netted off free cash flow).
+// One small extra request each; a failure leaves the field null — never a guessed number, never fatal.
+async function fetchSchedule(companyId, parent, section, consolidated, cookie) {
+  if (!companyId) return null;
+  const q = `parent=${encodeURIComponent(parent)}&section=${section}&consolidated=${consolidated ? 'true' : 'false'}`;
+  try {
+    const res = await fetch(`${ORIGIN}/api/company/${companyId}/schedules/?${q}`, {
+      headers: { 'user-agent': UA, accept: 'application/json', ...(cookie ? { cookie } : {}) },
+    });
+    if (res.status !== 200) return null;
+    return await res.json();
+  } catch { return null; }
+}
+// The latest non-blank figure of a schedule row → { year, v } | null.
+function latestOf(scheduleRow) {
+  if (!scheduleRow || typeof scheduleRow !== 'object') return null;
+  const ks = Object.keys(scheduleRow);
+  for (let i = ks.length - 1; i >= 0; i--) {
+    const v = String(scheduleRow[ks[i]] ?? '').replace(/,/g, '').trim();
+    if (v !== '' && Number.isFinite(Number(v))) return { year: ks[i], v: Number(v) };
+  }
+  return null;
+}
+
 async function readCompany(ticker, cookie) {
   for (const path of [`${ticker}/consolidated/`, `${ticker}/`]) {
     let res;
@@ -153,7 +278,20 @@ async function readCompany(ticker, cookie) {
     const text = await res.text();
     const basis = /\/consolidated\//.test(res.url) ? 'consolidated' : 'standalone';
     const parsed = parseScreenerFundamentals(text, { symbol: ticker, basis, url: res.url });
-    if (parsed && (parsed.ratios?.pe != null || parsed.epsTtm != null || (parsed.annual?.years?.length > 0))) return parsed;
+    if (parsed && (parsed.ratios?.pe != null || parsed.epsTtm != null || (parsed.annual?.years?.length > 0))) {
+      const con = basis === 'consolidated';
+      const [bor, fin] = await Promise.all([
+        fetchSchedule(parsed.companyId, 'Borrowings', 'balance-sheet', con, cookie),
+        fetchSchedule(parsed.companyId, 'Cash from Financing Activity', 'cash-flow', con, cookie),
+      ]);
+      parsed.borrowingsSplit = bor ? {
+        longTerm: latestOf(bor['Long term Borrowings']),
+        shortTerm: latestOf(bor['Short term Borrowings']),
+        lease: latestOf(bor['Lease Liabilities']),
+      } : null;
+      parsed.financialLiabilities = fin ? latestOf(fin['Financial liabilities']) : null;
+      return parsed;
+    }
   }
   throw Object.assign(new Error('no-data'), { reason: 'no readable company page' });
 }
@@ -164,8 +302,13 @@ async function main() {
   const companies = { ...(existing.companies || {}) };
   const freshCut = Date.now() - STALE_DAYS * 864e5;
   // Re-read only what is missing or stale, so a scheduled run resumes rather than restarts.
-  const neverRead = (t) => { const e = companies[t]; return !e || !e.readAt; };
-  let todo = tickers.filter((t) => { const e = companies[t]; return !e || !e.readAt || new Date(e.readAt).getTime() < freshCut; });
+  const neverRead = (t) => { const e = companies[t]; return !e || !e.readAt || e.schemaVersion !== SCHEMA_VERSION; };
+  // FUNIV_ONLY=A,B,C forces a re-read of exactly those tickers (bypassing the stale check) — for
+  // validating a parser change against named companies without re-walking the whole market.
+  const only = (process.env.FUNIV_ONLY || '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);
+  let todo = only.length
+    ? only
+    : tickers.filter((t) => { const e = companies[t]; return !e || !e.readAt || e.schemaVersion !== SCHEMA_VERSION || new Date(e.readAt).getTime() < freshCut; });
   // Order the work: NEVER-READ companies first (breadth), then stale refreshes oldest-first (even
   // freshness). The CSV is market-cap-descending and a run's budget covers only the first ~1,600, so
   // the old "CSV order" meant every weekly run re-read the largest companies — which all go stale between

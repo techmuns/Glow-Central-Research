@@ -1398,6 +1398,33 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fnl-seg { padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; color: rgb(var(--text-slate-600, 71 85 105)); white-space: nowrap; }
 .fnl-seg-on { background: rgb(var(--surface-white, 255 255 255)); color: rgb(var(--text-indigo-700, 67 56 202)); box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
 
+/* A long-base CAGR that spans a loss: "n/a" with the reason in its title — never a dash (missing data)
+   and never a fabricated % across a sign change. */
+.fnl-v-na { color: rgb(var(--text-slate-400, 128 123 148)); font-style: italic; }
+
+/* D1/D2 — the three-year trend cell: "10·11·17", the latest year bold, the earlier years muted. */
+.fnl-trend { display: inline-flex; align-items: baseline; gap: 3px; font-variant-numeric: tabular-nums; }
+.fnl-tr-pt { font-size: 12px; color: rgb(var(--text-slate-400, 128 123 148)); }
+.fnl-tr-pt.fnl-tr-last { font-size: 13px; font-weight: 700; color: rgb(var(--text-slate-700, 51 65 85)); }
+.fnl-tr-sep { color: rgb(var(--text-slate-300, 146 141 161)); font-size: 10px; }
+
+/* D9 — the Columns picker: a button in the mode row and a popover of catalog columns beneath it. */
+.fnl-colpick { position: relative; display: inline-flex; }
+.fnl-colpick-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 10px; background: rgb(var(--surface-white, 255 255 255)); font-size: 12px; font-weight: 600; color: rgb(var(--text-slate-600, 71 85 105)); white-space: nowrap; }
+.fnl-colpick-btn:hover { border-color: rgb(var(--edge-slate-300, 203 213 225)); color: rgb(var(--text-indigo-700, 67 56 202)); }
+.fnl-colpick-n { min-width: 18px; padding: 0 5px; border-radius: 999px; background: rgb(var(--surface-slate-100, 241 245 249)); font-size: 11px; font-weight: 700; text-align: center; }
+.fnl-colmenu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 40; width: 236px; max-height: min(62vh, 440px); overflow: auto; padding: 8px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 12px; background: rgb(var(--surface-white, 255 255 255)); box-shadow: 0 12px 30px rgb(15 23 42 / .16); }
+.fnl-colmenu[hidden] { display: none; }
+.fnl-colmenu-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: rgb(var(--text-slate-500, 107 104 128)); border-bottom: 1px solid rgb(var(--edge-slate-100, 241 245 249)); margin-bottom: 4px; }
+.fnl-colmenu-reset { font-size: 11px; font-weight: 600; text-transform: none; letter-spacing: 0; color: rgb(var(--text-indigo-700, 67 56 202)); }
+.fnl-colmenu-list { display: flex; flex-direction: column; gap: 1px; }
+.fnl-colopt { display: flex; align-items: center; gap: 8px; padding: 6px 6px; border-radius: 8px; font-size: 13px; color: rgb(var(--text-slate-700, 51 65 85)); cursor: pointer; }
+.fnl-colopt:hover { background: rgb(var(--surface-slate-50, 248 250 252)); }
+.fnl-colopt span { flex: 1; }
+.fnl-colopt-forced { color: rgb(var(--text-slate-500, 107 104 128)); }
+.fnl-colopt-d { font-style: normal; font-size: 10px; font-weight: 600; color: rgb(var(--text-slate-400, 128 123 148)); }
+.fnl-colopt-lock { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: rgb(var(--text-indigo-600, 79 70 229)); }
+
 /* Client-list mode has no funnel to tune, so the left pane collapses and the table spans the column. */
 .fnl-grid-noleft { grid-template-columns: 1fr; }
 .fnl-grid-noleft:not(.fnl-collapsed) .fnl-left { position: static; }
