@@ -198,6 +198,24 @@ function trajectoryBlock(fund) {
     <p class="fwd-foot fwd-foot-tight">Annual revenue &amp; net profit (₹ Cr) from Screener — the trend over the years filed, not a forecast.</p>`;
 }
 
+// G8 + G4 — the 5-Minute Idea's ONE numbers section. The canonical screen metrics (each chip opens its
+// own history, ui/metric-history.js) and, beneath them, the revenue & net-profit TREND over the filed
+// years. It is placed right under the report so the numbers read together rather than split above and
+// below the broker table. The operational KPIs the report itself names (occupancy, RevPAR, a one-off
+// tax credit) have no captured history, so they stay in the report's own tiles with no trend line — an
+// honest gap, never a faked one.
+function numbersSection(fund) {
+  if (!fund) return '';
+  const strip = financialsStrip(fund);
+  const rows = [trajRow('Revenue', fund.revenueSeries), trajRow('Net profit', fund.patSeries)].filter(Boolean).join('');
+  const trend = rows
+    ? `<div class="fwd-trend-lab">Revenue &amp; net-profit trend</div><div class="fwd-trajs">${rows}</div>
+       <p class="fwd-foot fwd-foot-tight">Annual revenue &amp; net profit (₹ Cr, Screener) — the trend over the years filed, not a forecast. Each metric chip above opens its own history.</p>`
+    : '';
+  if (!strip && !trend) return '';
+  return `<div class="fwd-numbers">${strip}${trend}</div>`;
+}
+
 function totalBadge(row, criteriaLen) {
   if (!row || (!row.scoredCount && !row.gate)) return '<span class="fwd-total fwd-total-na" title="Not scored yet">— / 10</span>';
   if (row.gate === 'fail') return '<span class="fwd-total fwd-total-fail" title="Governance fail — disqualified whatever the total">Gov ✕</span>';
@@ -385,8 +403,8 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
   return `<div class="fwd-idea">
     ${reportBlock}
     <div data-fwd-quick>${quick}</div>
+    ${numbersSection(fund)}
     ${streetView(company.ticker, company.name)}
-    ${financialsStrip(fund)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
   </div>`;
 }

@@ -1461,6 +1461,9 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
    tags, then the question (quiet), then the reading (the thing to read), then the sources as chips. */
 .fwd-crit, .fwd-gate-block { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; padding: 16px 0; border-top: 1px solid rgb(var(--edge-slate-100, 239 234 221)); }
 .fwd-sh + .fwd-crit { border-top: 0; padding-top: 10px; }
+/* G8 — the 5-Minute Idea's single numbers block: canonical chips, then the revenue/profit trend. */
+.fwd-numbers { margin: 0 0 4px; }
+.fwd-trend-lab { margin: 15px 0 7px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: rgb(var(--text-slate-500, 107 104 128)); }
 .fwd-crit-mark { padding-top: 1px; }
 .fwd-crit-main { min-width: 0; }
 .fwd-crit-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 28px; }
