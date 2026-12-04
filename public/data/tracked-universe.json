@@ -2,7 +2,7 @@
   "source": "Screener export (scripts/fixtures/tracked-universe.csv), companies at or above ₹500 Cr market cap, ordered by market cap",
   "floorCr": 500,
   "count": 1916,
-  "generatedAt": "2026-12-04T13:14:11.591Z",
+  "generatedAt": "2026-12-04T13:55:28.368Z",
   "companies": [
     {
       "ticker": "RELIANCE",
@@ -812,7 +812,7 @@
     {
       "ticker": "KALYANKJIL",
       "name": "Kalyan Jewellers",
-      "marketCapCr": 70019.63
+      "marketCapCr": 70019.62
     },
     {
       "ticker": "OIL",
