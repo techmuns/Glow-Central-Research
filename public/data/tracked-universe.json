@@ -2,7 +2,7 @@
   "source": "Screener export (scripts/fixtures/tracked-universe.csv), companies at or above ₹500 Cr market cap, ordered by market cap",
   "floorCr": 500,
   "count": 1916,
-  "generatedAt": "2026-12-04T12:33:13.203Z",
+  "generatedAt": "2026-12-04T13:14:11.591Z",
   "companies": [
     {
       "ticker": "RELIANCE",
@@ -2197,7 +2197,7 @@
     {
       "ticker": "PGEL",
       "name": "PG Electroplast",
-      "marketCapCr": 16160.12
+      "marketCapCr": 16160.11
     },
     {
       "ticker": "SARDAEN",
@@ -3742,7 +3742,7 @@
     {
       "ticker": "ORCHPHARMA",
       "name": "Orchid Pharma",
-      "marketCapCr": 6499.34
+      "marketCapCr": 6499.33
     },
     {
       "ticker": "GMMPFAUDLR",
