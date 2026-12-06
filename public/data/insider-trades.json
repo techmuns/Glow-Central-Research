@@ -3,10 +3,10 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-06T13:52:12.174Z",
-  "oldestDataAt": "2026-12-06T13:52:12.174Z",
-  "from": "2025-12-06",
-  "to": "2026-12-06",
+  "capturedAt": "2026-12-06T20:30:11.666Z",
+  "oldestDataAt": "2026-12-06T20:30:11.666Z",
+  "from": "2025-12-07",
+  "to": "2026-12-07",
   "windowDays": 365,
   "coverageFrom": "2026-09-08",
   "scope": "exchange",
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-06T13:52:12.174Z",
+      "capturedAt": "2026-12-06T20:30:11.666Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-06T13:52:12.174Z",
+      "capturedAt": "2026-12-06T20:30:11.666Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-06T13:52:12.174Z",
+      "capturedAt": "2026-12-06T20:30:11.666Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,7 +67,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-06T13:52:12.174Z",
+      "capturedAt": "2026-12-06T20:30:11.666Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2430,
   "emptyCount": 0,
-  "rowCount": 29074,
+  "rowCount": 29069,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -199384,28 +199384,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "ALKYLAMINE",
-        "date": "2025-12-06",
-        "cells": {
-          "Company": "Alkyl Amines Chemicals Ltd-$",
-          "Insider": "Girish Naik",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "2000",
-          "Trade %": "0",
-          "Trade Value": "3313400",
-          "Post Holding Shares": "705",
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-02",
-          "To Date": "2025-12-02",
-          "Broadcast Date": "2025-12-06",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "PGIL": [
@@ -299722,28 +299700,6 @@
       },
       {
         "ticker": "SARLAPOLY",
-        "date": "2025-12-06",
-        "cells": {
-          "Company": "Sarla Performance Fibers Ltd-$",
-          "Insider": "Hindustan Cotton Company",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "16975",
-          "Trade %": "0.02",
-          "Trade Value": "1496722",
-          "Post Holding Shares": "47590586",
-          "Post Holding %": "56.99",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-05",
-          "To Date": "2025-12-05",
-          "Broadcast Date": "2025-12-06",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SARLAPOLY",
         "date": null,
         "cells": {
           "Company": "Limited",
@@ -301914,28 +301870,6 @@
           "To Date": "2025-12-04",
           "Broadcast Date": "2025-12-10",
           "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "BAJAJST",
-        "date": "2025-12-06",
-        "cells": {
-          "Company": "Bajaj Steel Industries Ltd",
-          "Insider": "Vidarbha Tradelinks Private Limited",
-          "Category": "Other",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "26400",
-          "Trade %": "0.13",
-          "Trade Value": "20000",
-          "Post Holding Shares": "1698400",
-          "Post Holding %": "8.17",
-          "Mode": "Scheme of Amalgamation/Merger/Demerger/Arrangement",
-          "From Date": "2025-12-04",
-          "To Date": "2025-12-04",
-          "Broadcast Date": "2025-12-06",
-          "Source": "BSE",
           "Trade Category": "Insider trade"
         }
       }
@@ -307123,50 +307057,6 @@
           "From Date": "2025-12-08",
           "To Date": "2025-12-08",
           "Broadcast Date": "2025-12-11",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "COFFEEDAY",
-        "date": "2025-12-06",
-        "cells": {
-          "Company": "Coffee Day Enterprises Ltd",
-          "Insider": "Malavika Hegde",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "178995",
-          "Trade %": "0.08",
-          "Trade Value": "6143943",
-          "Post Holding Shares": "2358065",
-          "Post Holding %": "1.12",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-03",
-          "To Date": "2025-12-03",
-          "Broadcast Date": "2025-12-06",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "COFFEEDAY",
-        "date": "2025-12-06",
-        "cells": {
-          "Company": "Coffee Day Enterprises Ltd",
-          "Insider": "Malavika Hegde",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "209489",
-          "Trade %": "0.1",
-          "Trade Value": "7055881",
-          "Post Holding Shares": "2148576",
-          "Post Holding %": "1.02",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-04",
-          "To Date": "2025-12-04",
-          "Broadcast Date": "2025-12-06",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
