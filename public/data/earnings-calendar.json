@@ -1,11 +1,26 @@
 {
-  "capturedAt": "2026-12-04T02:47:05.923Z",
-  "from": "2026-12-01",
-  "to": "2026-12-25",
+  "capturedAt": "2026-12-07T10:33:02.160Z",
+  "from": "2026-12-04",
+  "to": "2026-12-28",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2026-12-28",
+      "displayDate": "28 Dec",
+      "count": 0
+    },
+    {
+      "date": "2026-12-27",
+      "displayDate": "27 Dec",
+      "count": 0
+    },
+    {
+      "date": "2026-12-26",
+      "displayDate": "26 Dec",
+      "count": 0
+    },
     {
       "date": "2026-12-25",
       "displayDate": "25 Dec",
@@ -59,7 +74,7 @@
     {
       "date": "2026-12-15",
       "displayDate": "15 Dec",
-      "count": 3
+      "count": 2
     },
     {
       "date": "2026-12-14",
@@ -94,12 +109,12 @@
     {
       "date": "2026-12-08",
       "displayDate": "08 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-07",
       "displayDate": "07 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-06",
@@ -115,21 +130,6 @@
       "date": "2026-12-04",
       "displayDate": "04 Dec",
       "count": 1
-    },
-    {
-      "date": "2026-12-03",
-      "displayDate": "03 Dec",
-      "count": 1
-    },
-    {
-      "date": "2026-12-02",
-      "displayDate": "02 Dec",
-      "count": 1
-    },
-    {
-      "date": "2026-12-01",
-      "displayDate": "01 Dec",
-      "count": 0
     }
   ],
   "byDate": {
@@ -143,35 +143,16 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 175.35,
-          "changePct": -5.22,
-          "marketCap": 186.45,
+          "ltp": 126.3,
+          "changePct": -9.98,
+          "marketCap": 134.29,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 186.45
-        },
-        {
-          "scId": "APF02",
-          "name": "Anya Polytech Fertilizers",
-          "shortName": null,
-          "resultDate": "2026-12-15",
-          "displayDate": "15 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 13.9,
-          "changePct": 0.72,
-          "marketCap": 166.8,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
-          "ticker": "ANYA",
-          "fullName": "Anya Polytech &",
-          "industry": "Packaging - Packaging Materials",
-          "shares": 120000000,
-          "mktCapAtBuild": 166.8
+          "mktCapAtBuild": 134.29
         },
         {
           "scId": "MP22",
@@ -181,23 +162,79 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 8.95,
-          "changePct": -4.79,
-          "marketCap": 15.81,
+          "ltp": 9.3,
+          "changePct": 3.91,
+          "marketCap": 16.43,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
           "ticker": "MONOPHARMA",
           "fullName": "Mono Pharmacare",
           "industry": "Trading",
           "shares": 17668564,
-          "mktCapAtBuild": 15.81
+          "mktCapAtBuild": 16.43
         }
       ],
-      "scheduledCount": 3,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "04/12/2026"
+      "asOnDate": "07/12/2026"
+    },
+    "2026-12-08": {
+      "rows": [
+        {
+          "scId": "CCP02",
+          "name": "Crystal Crop Protection",
+          "shortName": null,
+          "resultDate": "2026-12-08",
+          "displayDate": "8 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 255.58,
+          "changePct": 0.14,
+          "marketCap": 4170.49,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pesticides-agrochemicals/crystalcropprotection/CCP02",
+          "ticker": "CRYSTALCP",
+          "fullName": "Crystal Crop",
+          "industry": "Pesticides & Agrochemicals",
+          "shares": 163177583,
+          "mktCapAtBuild": 4170.49
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "07/12/2026"
+    },
+    "2026-12-07": {
+      "rows": [
+        {
+          "scId": "RI12",
+          "name": "HAMPTON SKY REALTY",
+          "shortName": null,
+          "resultDate": "2026-12-07",
+          "displayDate": "7 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 7.21,
+          "changePct": 3.44,
+          "marketCap": 197.7,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/real-estate-operations/hamptonskyrealty/RPI04",
+          "ticker": "HAMPTON",
+          "fullName": "HAMPTON SKY",
+          "industry": "Real Estate Operations",
+          "shares": 274207700,
+          "mktCapAtBuild": 197.7
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "07/12/2026"
     },
     "2026-12-05": {
       "rows": [
@@ -209,9 +246,9 @@
           "displayDate": "5 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 8.9,
-          "changePct": -3.05,
-          "marketCap": 1140.7,
+          "ltp": 8.04,
+          "changePct": -4.96,
+          "marketCap": 1030.48,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/transport-logistics/spicejet/SJ01",
           "ticker": "SPICEJET",
@@ -228,9 +265,9 @@
           "displayDate": "5 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 8.01,
-          "changePct": -0.62,
-          "marketCap": 216.21,
+          "ltp": 7.93,
+          "changePct": -1.86,
+          "marketCap": 214.05,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/textiles-denim/rbdenims/RD03",
           "ticker": "RNBDENIMS",
@@ -247,9 +284,9 @@
           "displayDate": "5 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 11.88,
-          "changePct": 20,
-          "marketCap": 10.45,
+          "ltp": 11.99,
+          "changePct": 7.05,
+          "marketCap": 10.55,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/paints-varnishes/mitshiindia/DPC"
         }
@@ -258,7 +295,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "04/12/2026"
+      "asOnDate": "07/12/2026"
     },
     "2026-12-04": {
       "rows": [
@@ -270,69 +307,23 @@
           "displayDate": "4 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 10.9,
-          "changePct": 4.81,
-          "marketCap": 26.26,
+          "ltp": 11.95,
+          "changePct": 4.82,
+          "marketCap": 28.79,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/automobile-2-3-wheelers/victoryelectricvehiclesinternational/VEV",
           "ticker": "VICTORYEV",
           "fullName": "Victory Electri",
           "industry": "Automobile - 2 & 3 Wheelers",
           "shares": 24090000,
-          "mktCapAtBuild": 26.26
+          "mktCapAtBuild": 28.79
         }
       ],
       "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "04/12/2026"
-    },
-    "2026-12-03": {
-      "rows": [
-        {
-          "scId": "JLF",
-          "name": "Alexander Stamps And Coin",
-          "shortName": null,
-          "resultDate": "2026-12-03",
-          "displayDate": "3 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 7.9,
-          "changePct": 2.6,
-          "marketCap": 7.36,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-investments/alexanderstampscoin/JLF"
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "04/12/2026"
-    },
-    "2026-12-02": {
-      "rows": [
-        {
-          "scId": "AFE01",
-          "name": "A F Enterprises",
-          "shortName": null,
-          "resultDate": "2026-12-02",
-          "displayDate": "2 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 1.74,
-          "changePct": 0.56,
-          "marketCap": 3.38,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/afenterprises/AFE01"
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "04/12/2026"
+      "asOnDate": "07/12/2026"
     }
   }
 }
