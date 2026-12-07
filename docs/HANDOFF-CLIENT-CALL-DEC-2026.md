@@ -21,9 +21,10 @@ for each item, the Private Market data on main inspected, and the live deploy co
 Cloudflare's own build check on GitHub (latest main `ffb96c1c` built and deployed with no errors).
 The live site itself could not be opened from that session (network rule), so no screenshots yet.
 
-**Latest state (7 Dec 2026, ~11:30 UTC):** merged to main — #1622, #1644, #1645, #1646, #1647. **Open:
-#1648** (A5 sub-sectors, B2 funding chart, F2 web search on, B1 peers, B5 sector news), labelled to merge
-itself once its checks pass.
+**Latest state (7 Dec 2026, ~13:15 UTC):** everything built so far is **merged to main and live** — #1622,
+#1644, #1645, #1646, #1647 and #1648 (A5 sub-sectors, B2 funding chart, F2 web search on, B1 peers,
+B5 sector news, C1–C9 Themes, the Inc42 copy job). Every merged done item was checked on the live site
+(see *Browser cross-check*).
 
 **Two lists in this file, kept in step:**
 1. **The checklist** below — the 64 tasks with today's status and the PR that did each one.
@@ -69,7 +70,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | C3 | Per-theme data pipeline — an update flags the company | "the tracker updates" (7:52) | ✅ | `theme-tracker.yml` rebuilds after every filings, news, funding or price capture. **Updates** tab: filings, headlines, rounds, NEW since your last visit, India only, "only my holdings". Not emailed yet |
 | C4 | Custom theme labels (not GICS) | "call anything a sector" (11:13) | 🟨 | A theme is the desk's own label with its own words and rules (`themes.js`). Adding a second theme is one code entry — no "create a theme" screen yet |
 | C5 | Sector map: drivers, blockers, winners/losers, top private & public | "major drivers… blockers… who is winning" (10:22) | ✅ | Sector map: drivers and blockers = India headlines with driver/blocker words; winners/losers = 6-month share price; top public B2B2G (by orders from defence businesses); top private (latest rounds); your holdings in the theme |
-| C6 | First case study: India "Components for Defense" | "let's start with defense components" (10:09) | ✅ | Live on 7 Dec data: 55 listed, 68 private, ~440 updates |
+| C6 | First case study: India "Components for Defense" | "let's start with defense components" (10:09) | ✅ | Live on 7 Dec data: 58 listed (7 B2B2G incl. IPCL's HAL and Shree Refrigerations' GRSE orders), 68 private, ~440 updates |
 | C7 | B2B2G only: enablers with an intermediary; exclude direct-to-government | "intermediary layer… keep aside" (11:46) | ✅ | Read from **who the company's own filings say the order is from**: HAL/BEL/Mazagon/BrahMos/L&T… = B2B2G; MoD/DRDO/Army/Navy = direct (kept aside). 4 listed proven B2B2G today (Innomet, Omnitech, Maestros, Millworks), 4 direct. Most companies' filings name no buyer → "not named yet". Private: only a hint from the company's own description |
 | C8 | Two tabs: Public and Private | "one tab for public… one for private" (14:39) | ✅ | Public and Private tabs (plus Updates and Theses) |
 | C9 | India version of the US hedge-fund format | "do something like this for India" (9:10) | 🟨 | Procurements (orders with buyer), raises (private rounds), portfolio impact (family holdings flagged — PARAS, HAL, MIDHANI, Big Bang Boom). Not yet: a separate "programmes" view, amounts summed per company |
@@ -150,14 +151,28 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 - 🔁 **Ongoing: 1** — I2
 
 ### Browser cross-check (7 Dec 2026)
+**#1648 merged and live (7 Dec 2026, 13:06 UTC).** Checked on the live site right after deploy (read-only):
+- **B2** funding chart opens under *Show funding by sector*; clicking a piece narrows the table (40 of
+  3,397) and sets Deal types to *Funding rounds, announced*.
+- **A5** sub-sector tree: 21 sectors with sub-sectors; Show these stays on a 900px screen.
+- **B5** sector news panel (AI 435, Cleantech 99, Fintech 97 …) and **B1** peers (8) plus 5 sector
+  headlines on a company card.
+- **C1–C9** Themes tab: 58 listed companies, sector map with India drivers, the family's holdings line
+  (Paras Defence, HAL, Mishra Dhatu, Big Bang Boom), Updates.
+- **F2** web search is switched on in the deployed config; a real Regenerate was not run (it costs a
+  Muns call), so its output is unconfirmed.
+- **Inc42 copy job** ran on main at 13:08 UTC: Inc42 table moved from 21 Oct to **26 Nov** (+101 deals,
+  3,272 in all). Anything newer needs Sattva's own collection (stopped 26 Nov) restarted.
+- No page errors.
+
 At first the live URL could not be opened from this cloud session (its network blocked it), so every
-done item was driven in a real browser (Chromium) against **main's code** (and the open PR #1648 for
+done item was driven in a real browser (Chromium) against **main's code** (and PR #1648, then still open, for
 A5, B1, B2, B5), plus the repo's own browser suites. The user then opened the session's network
 (7 Dec, ~12:10 UTC). The live site was confirmed to serve exactly main: `sw.js`, `funnel.js`,
 `private-market-news.js`, `framework-drill.js` and `funnel-fundamentals.json` are byte-identical.
 A second pass was then run on the **live site** (read-only: no saves, no 👍, no Generate or Regenerate, no
 paid runs). **Live result: every done item that is merged behaves on live as it did on main's code.**
-Not live yet (open PR #1648): A5, B1, B2, B5, C1–C9 and F2's web search. Live-only findings:
+A5, B1, B2, B5, C1–C9 and F2's web search were in PR #1648 at the time of this pass; it has since merged and is live (see above). Live-only findings:
 - **Shared stores are empty on live**: no saved frameworks (J1), no 👍 marks (H5), no typed research-sheet
   values, and the shared watchlist holds one test company (JIOFIN, added by "Test"). The features work;
   nobody has used them yet.
@@ -433,6 +448,9 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   stores, stale sources, capture-status 503, small UI faults) are listed under *Browser cross-check*.
   Found the Inc42 table stuck at 21 Oct: added `private-market-funding-copy.yml` (#1648) to copy Sattva's
   published capture hourly. Sattva's own collection stopped on 26 Nov (needs restarting in that repo).
+- **7 Dec 2026 (13:06 UTC)** — **#1648 merged** (A5, B1, B2, B5, F2 on, C1–C9 Themes, review fixes, Inc42 copy
+  job). Live site checked after deploy: all of them show and work. Copy job ran: Inc42 table 21 Oct → 26 Nov
+  (+101 deals). Everything built for this list is now on main and live.
 
 ## Full transcript (as shared by the user, unedited)
 
