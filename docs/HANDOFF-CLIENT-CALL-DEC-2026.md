@@ -21,6 +21,16 @@ for each item, the Private Market data on main inspected, and the live deploy co
 Cloudflare's own build check on GitHub (latest main `ffb96c1c` built and deployed with no errors).
 The live site itself could not be opened from that session (network rule), so no screenshots yet.
 
+**Latest state (7 Dec 2026, 10:35 UTC):** every PR for this call is merged — #1622, #1644, #1645 and
+**#1646** (merge commit `fa6d2049`). Cloudflare's production build of that merge passed, so it is live.
+Nothing from this call is waiting in an open PR.
+
+**Two lists in this file, kept in step:**
+1. **The checklist** below — the 64 tasks with today's status and the PR that did each one.
+2. **The original 64-task list**, word for word as the user shared it (after the checklist). It is the
+   source of truth for *what* was asked; the checklist is the source of truth for *where it stands*.
+   Same numbers (A1–K1) in both.
+
 ---
 
 ## Checklist — the 64-task list (numbering from the other session's tasklist)
@@ -132,7 +142,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026, after the quick fixes)
+### Totals (7 Dec 2026, after #1646 merged)
 - ✅ **Done: 37** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
 - 🟨 **Partly: 4** — B3, F2, F4, G4
 - ❌ **Not done: 15** — A5, B1, B2, B5, C1–C9, E1, I1
@@ -140,8 +150,8 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 - 🔁 **Ongoing: 1** — I2
 
 ### Suggested order for what is left
-1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done 7 Dec (#1646)**.
-2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~, ~~H5~~ (done, #1646).
+1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
+2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~, ~~H5~~ — **done, #1646 merged 7 Dec**.
 3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
 4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
 5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
@@ -150,16 +160,114 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 ### Housekeeping found on 7 Dec 2026
 
 - PR #1622 (metric-history follow-up) was finished and waiting; **merged 7 Dec**.
+- PR #1646 (all the quick fixes and Framework features above) went through nine rounds of automatic
+  code review; every finding was fixed with a test. **Merged 7 Dec**, production build passed.
 - Still open: #1376 (old test fix, now conflicts with main — refresh or close), #1572 and #1555 (automatic data backups opened by the robot, some checks failing — look at why).
 - Cloudflare's **preview** build fails on every pull request (#1641–#1644, #1572, #1555), so no PR gets a working preview link. Production builds on main pass.
 - Section G (#1643) said "not to be merged until the desk approved" but was merged on 4 Dec — show it to the desk.
 
 ---
 
-## Update log
-- 7 Dec 2026 — Review round 9: a saved-framework save that finishes while the reader types the next name no longer wipes that name.
-- 7 Dec 2026 — Review round 8: a tab still writing a 5-Minute Idea or an Ask Research answer is no longer refreshed by a new release; it moves once the work has finished and been saved (`holdAppReload` in `core/app-updates.js`).
+## The original 64-task list (as the user shared it, word for word)
 
+This is the tasklist the other session produced from the transcript and the user shared on
+7 Dec 2026. It is copied here unchanged so both sessions follow the same list. Status for each task is
+in the checklist above; nothing below is edited.
+
+```text
+64 tasks across 11 areas. Legend: ☐ to do · ◐ extend existing · ⚑ needs clarification · ✎ decision · ✓ confirm existing.
+
+A. Private Market — Deal/Fundraising Tracker
+#	Task	Client's words (time)	Flag
+A1	Link each transaction to its source document (client's docs folder/link; reconcile per tranche)	"on transactions we need to link it to the source document… multiple tranches" (0:31)	☐ needs their folder
+A2	Private portfolio template: subsequent valuation/funding rounds, stake offered	"subsequent valuation rounds when you offer stake… populate… get the template running" (1:09)	☐
+A3	Add business description to each deal's detail	"add a business description over here in about itself" (19:14)	☐
+A4	Sector filter multi-select (now single)	"multiple selection option… only one sector at a time" (19:33)	☐
+A5	Sector filter category→subcategory (Tracxn-style)	"subcategories… consumer and within consumer sub sector… Tracxn's categorization" (19:51)	☐
+A6	Clean up/dedupe sector list (Logistics ×, Enterprise tech ×)	"we'll have to clean this up… reconcile this" (20:40)	☐
+A7	Confirm tracker name ("private investments")	"just say private investments" (16:35)	⚑
+A8	Stale-cache bug — old view until hard refresh; bust SW cache on deploy	"I'm seeing framework portfolio test… old cache may be there" (18:16)	☐
+B. Private Market — Intelligence
+#	Task	Client's words (time)	Flag
+B1	Peers / "more like this" — private peers in the same sector to reach out to	"Netflix more like this… peers… same sector which we may be able to talk to" (21:47)	☐
+B2	Sector funding-trend bar chart (quarter-wise, split by sector, ~1–2 yrs)	"which sector received how much funding… bar chart quarter wise… split sector wise" (22:15)	☐
+B3	Apply public news/announcement pipeline to private companies (company + sector) → dashboard/email	"anything related to the sector or the company… captured and displayed… or email" (1:59)	◐
+B4	Weekly email for private markets (portfolio companies first)	"Do you want a weekly email for the private markets" (2:31)	◐ confirm vs existing
+B5	Capture sector-level news for private (not just company keyword)	"sector insight sector activity… anything happening in the sector" (2:47)	☐
+C. Sector Intelligence / Targeting engine (public + private) — flagship
+#	Task	Client's words (time)	Flag
+C1	Theme engine: aggregate what VCs + sellside (Goldman) say about a theme into one place; works bottom-up & top-down	"track every VC… Sequoia machine 2.0… Goldman… one single place"; "work both ways" (4:45, 7:23)	☐
+C2	List 1st/2nd-order beneficiaries, public or private, with a filter	"beneficiaries… first order second order… public or private… a filter" (5:40)	☐
+C3	Per-theme data pipeline — any update flags the company	"data pipelines… tracker updates… this company has been [mentioned]" (7:52)	☐
+C4	Custom theme/sector labels (not GICS) for public & private	"call anything a sector… it's basically a theme" (11:13)	☐
+C5	Sector-map page: drivers, blockers, winners/losers, top private & public	"major drivers… blockers… who is winning… top private top public" (10:22)	☐
+C6	First India case study: "Components for Defense"; reuse model for others	"let's start with defense components… as a test or case study" (10:09)	☐
+C7	B2B2G screen: include component/tech enablers w/ intermediary layer; EXCLUDE direct-to-govt (separate vertical)	"intermediary layer between the business and government… selling directly to government… keep aside" (11:46)	☐
+C8	Two tabs: Public and Private in this view	"one tab for public and another tab for private" (14:39)	☐
+C9	Replicate US-hedge-fund format for India (procurements, raises, program, portfolio impact)	"do something like this for India… how does it affect our portfolio" (9:10)	☐
+D. Framework/Funnel — Quantitative columns & filters
+#	Task	Client's words (time)	Flag
+D1	ROCE 3 individual years FY24/25/26	"Yamini wanted 3 years… 24 25 26" (26:34)	☐
+D2	ROE 3 individual years FY24/25/26	"same for ROE 24 25 26" (26:43)	☐
+D3	Sales CAGR 3yr + 7yr (7yr base = FY19, not COVID yrs)	"sales K 7 year… take FI19 as benchmark… 20 to 22 was covid" (26:51)	☐
+D4	Profit CAGR 3yr + 7yr (FY19 base)	"for sales and profit… add two more columns" (27:21)	☐
+D5	D/E excl. lease liabilities (short+long-term borrowings only)	"exclude that lease liability… stick to short-term and long-term" (27:29)	☐
+D6	Add Free Cash Flow column (keep cash-conv)	"add one more column which is free cash flow" (28:39)	☐
+D7	FCF − financial liabilities as % of EBITDA/PATIDA	"free cash flow minus financial liabilities… patida is a better number" (28:52)	☐
+D8	Add EV/EBITDA column (cross-check formula)	"add EVA over here… EVA custom… cross check it once" (30:00)	☐
+D9	Column selector (exhaustive add/remove dropdown)	"exhaustive list of columns… a selector" (29:45)	☐
+D10	Every filter also as a column (e.g. DCF upside)	"a column for every single filter" (56:35)	☐
+D11	Move ROE: Valuation → Quantitative	"move roe to quantitative" (50:33)	☐
+D12	Sector classification source = Screener	"as per screener… update to screener only" (25:33)	✓
+E. Valuation / DCF
+#	Task	Client's words (time)	Flag
+E1	Wire DCF to existing DCF/Reverse-DCF dashboard (single source of truth)	"wire it to the dashboard we already created for DCF and reverse DCF" (56:56)	☐
+E2	DCF upside as a % number column (missing)	"is this percent… that is a missing item" (57:46)	☐
+E3	Fix valuation formatting (values "separated out")	"the formatting… separated out… needs to be fixed" (57:56)	☐
+F. Quality Framework (5 criteria + Governance gate)
+#	Task	Client's words (time)	Flag
+F1	Per-criterion min-score selector (pick criteria + min score each)	"selector for business differentiation growth catalyst… mark individual numbers" (37:11)	☐
+F2	Governance gate: wire India panel etc. (ref other dashboard)	"wiring up India panel… governance gate like we have other dashboard" (33:20)	◐
+F3	Remove placeholders — only real content after Generate	"remove all the placeholders… why show the placeholder" (59:26)	☐
+F4	Framework numbers are real AI-run (not high-level)	"not high level… run the framework in the AI… yes" (59:42)	✓
+G. 5-Minute Idea / Framework Report
+#	Task	Client's words (time)	Flag
+G1	Show ALL sources per paragraph (con-call, broker, announcements, web)	"add all the sources… otherwise confusion where this is coming from" (32:52)	☐
+G2	Clickable source numbers	"once a number is there, can you link… I'll make it clickable" (35:43)	☐
+G3	Sources → bottom of report	"these sources need to be at the bottom" (55:14)	☐
+G4	Sector KPIs (from KPI Excel) + 5yr / 8-qtr trend	"KPIs from the Excel… not just latest… five year trend or last eight quarters" (39:36)	☐
+G5	Keep broker TP range	"broker TP range is useful" (40:35)	✓
+G6	EPS CAGR (FY26→28/29) + number of brokers behind range	"EPS keer FI26 to 29… mention the number of brokers" (40:46)	☐
+G7	Reconcile duplicate broker targets; verify "22% upside"	"appearing twice/three… different channels… needs to be reconciled" (36:01)	☐
+G8	Merge KPI + financial numbers into one section	"merge the numbers KPI and the financial numbers together" (42:28)	☐
+G9	Metric trend-on-click (works — just shipped)	"click on number… see the trend… very useful" (42:45)	✓
+G10	Investment Thesis box ("what will make me buy", 3–4 lines)	"what will make you buy this company… three or four lines" (45:29)	☐
+G11	Report reads like an IC report (Exec Summary + thesis)	"like an IC report… executive summary… what will make me buy" (60:06)	☐
+G12	Download PDF, Glow-Ventures branded	"downloadable PDF… branding of Glow Ventures… Investment report, executive summary on AFCOM" (60:16)	☐
+G13	Move Generate button to top; remove wasted space	"button needs to move on top… wasted real estate" (55:19)	☐
+G14	Fix a specific odd-looking section	"Check on this. This looks kind of strange" (55:05)	⚑ which section
+H. Announcements → Report loop
+#	Task	Client's words (time)	Flag
+H1	Plug latest announcement into regenerated report	"the announcement should capture that essence… you just have to plug it" (44:33)	☐
+H2	"Does this announcement change my thesis?" one-liner	"will this announcement change the thesis which I already have" (45:52)	☐
+H3	Build MANUAL loop first, not auto-for-all (too heavy)	"we see the announcement… go to the company… run… has our thesis changed… let's stick to that" (46:50)	✎ decision
+H4	Short analysis on the email's ~70 portfolio announcements (not universe)	"70 odd announcements… run that analysis… shorter output… only portfolio" (48:36)	⚑ vs H3
+H5	Thumbs-up an idea found via the system	"I found this using the system and we said thumbs up" (49:43)	◐ maybe existing feedback
+I. Models / Process
+#	Task	Client's words (time)	Flag
+I1	Try "Moonshot chat" for output quality vs Bedrock	"Try output quality with moonshot chat… may be better than bedrock API" (54:37)	⚑ Moonshot vs Munshot
+I2	Focus on OUTPUT QUALITY now; review Thursday	"only focus on the quality of the output now" (60:45)	✎ priority
+J. Saved Frameworks
+#	Task	Client's words (time)	Flag
+J1	Save/name multiple frameworks (filter sets, sector-wise)	"save it as a framework one… create framework two… rename… my construction companies framework" (58:18)	☐
+K. Email follow-up
+#	Task	Client's words (time)	Flag
+K1	Verify/implement private-portfolio layout from last month's email (+ reminder); client sees old format	"changes we requested last month… how the private portfolio should look… still the old format" (23:52)	⚑ need the email
+```
+
+---
+
+## Update log
 - **7 Dec 2026** — Handoff created. Every item checked against merged PRs and the code on main.
   #1622 merged. A personal cloud environment `glow-central-research` was created that allows the
   live dashboard, so a new session can screenshot it.
@@ -208,6 +316,17 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 - **7 Dec 2026 (sixth review round, A8)** — #1646: after Refresh in one tab, other open tabs now switch
   to the new version too, so a tab never mixes old and new parts. A tab where someone is typing waits
   until they finish.
+- **7 Dec 2026 (seventh review round, A8)** — #1646: a first visit is never reloaded by the
+  new-version notice; only a tab that was already running an older version moves.
+- **7 Dec 2026 (eighth review round, A8)** — #1646: a tab still writing a 5-Minute Idea or an Ask
+  Research answer is not refreshed by a new release; it moves once the work has finished and been
+  saved (`holdAppReload` in `core/app-updates.js`).
+- **7 Dec 2026 (ninth review round, J1)** — #1646: a saved-framework save that finishes while you type
+  the next name no longer wipes that name.
+- **7 Dec 2026 (merged)** — **#1646 merged to main** (`fa6d2049`); Cloudflare production build passed.
+  Totals unchanged: 37 done, 4 partly, 15 not done, 7 waiting/unclear, 1 ongoing. The original 64-task
+  list was added to this file word for word, so both lists sit side by side. Next: answers on **I1**
+  and **F2**, then **A5, B2, B1, B5**, then **C1–C9**.
 
 ---
 
