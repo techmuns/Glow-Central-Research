@@ -191,6 +191,10 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
   saved frameworks are fixed. A save into a full list, or a rename of something a colleague deleted,
   now says it was not saved. Two quick edits can no longer undo each other. An open Framework tab
   picks up colleagues' saves within a minute, and at once when you come back to it.
+- **7 Dec 2026 (second review round)** — #1646: five more fixes. A save that fails to reach the server
+  now says so. A saved framework with no rules in a stage stays that way when loaded. Colleagues' 👍
+  marks reach an open Framework tab within a minute. An old saved Private Market filter like "Health
+  Tech" still works after the rename. A switched-off criterion's minimum no longer blocks companies.
 
 ---
 
