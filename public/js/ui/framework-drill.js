@@ -511,7 +511,7 @@ function frameworkBody(criteria, row, fund, company) {
 // Draw and wire the "Regenerate with AI" control into [data-fwd-regen-ai]. `applyAnswer(aiRec)` merges a
 // fresh answer into the live row and repaints the panel (the caller owns the row + repaint). A company with
 // no NSE symbol gets no control — the model resolves the company from its symbol.
-function wireRegenerateAnswers(root, { company, hasAi }, applyAnswer) {
+function wireRegenerateAnswers(root, { company, hasAi, row }, applyAnswer) {
   const control = root.querySelector('[data-fwd-regen-ai]');
   if (!control) return;
   const ticker = normTicker(company?.ticker || '');
@@ -576,7 +576,11 @@ function wireRegenerateAnswers(root, { company, hasAi }, applyAnswer) {
     if (!alive()) return;
     if (read.status === 'found' && read.answer) { hadAnswer = true; applyAnswer(read.answer); idle(`Saved AI answers · generated ${dateShort(read.answer.answeredAt)}.`); }
     else if (read.status === 'none' && read.generating) { paint('Writing the answers…', { busy: true, status: 'Someone on the desk is generating this now — it will appear when ready.', tone: 'busy' }); pollSaved(); }
-    else if (read.status === 'none') idle('No AI answers yet — Generate reads this company’s documents and saves them for the desk.');
+    // The desk's shared store holds no on-demand answer, but the panel may already be showing the
+    // scheduled read's committed answers (framework-answers.json) — say so rather than "none yet".
+    else if (read.status === 'none') idle(hadAnswer
+      ? `Showing the scheduled AI read${row?.aiAnsweredAt ? ` of ${dateShort(row.aiAnsweredAt)}` : ''} — Regenerate re-reads the latest documents.`
+      : 'No AI answers yet — Generate reads this company’s documents and saves them for the desk.');
     else idle(); // no-store / unreadable: leave the Generate button quietly; a click still works
   });
 }
@@ -663,5 +667,5 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     if (totalEl) totalEl.innerHTML = totalBadge(newRow, criteriaLen);
   };
   const applyAnswer = (aiRec) => { if (!aiRec) return; liveRow = applyAiToRow(liveRow, criteria, aiRec); repaintFramework(liveRow); };
-  wireRegenerateAnswers(root, { company, hasAi: !!row?.aiAnsweredAt }, applyAnswer);
+  wireRegenerateAnswers(root, { company, hasAi: !!row?.aiAnsweredAt, row }, applyAnswer);
 }

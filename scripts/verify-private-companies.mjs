@@ -72,6 +72,20 @@ for (const event of [story, round]) {
   assert.equal(matchesAlertScope(event, { scope: 'universe', wanted: null, entityIds: new Set() }), true);
   assert.equal(matchesAlertScope(event, { scope: 'watchlist', wanted: new Set(), entityIds: new Set() }), false);
 }
+// A name in a headline is not always news about the company (the live AI Alerts list, 7 Dec 2026, raised
+// "Zepto rider chooses bike over ₹20,000 office job" as Important). Such a headline stays an alert row at
+// low importance and opens no AI card; a regulator, funding, listing or closure headline stays high.
+const { privateHeadlineIsMaterial } = await import('../public/js/data/private-company-alerts.js');
+for (const t of ['Zepto rider chooses bike over ₹20,000 office job', 'New credit card offers 7.5% cashback on DMart, Blinkit, Zepto, BigBasket',
+  'Dhanteras 2026: Buying gold and silver coins on Blinkit, Zepto or Instamart? 5 things to check before placing an order']) {
+  assert.equal(privateHeadlineIsMaterial(t), false, t);
+  const e = newsRecord({ id: 'pcn:x', entityId: zepto.id, at: '2026-10-19T10:12:00Z', title: t, url: 'https://example.test/z' }, zepto);
+  assert.equal(e.importance, 'low'); assert.equal(e.aiEligible, false); assert.match(e.importanceReason, /no business development/);
+}
+for (const t of ['FSSAI issues notice to Zepto over alleged delivery of expired besan', 'Integris Medtech pricesIPO at ₹450-473/share',
+  'Zepto Cafe cuts footprint across cities, scales back menu after expansion', 'AssetGro Fintech to file DRHP with Sebi for Rs 2,000-2,500 cr IPO']) {
+  assert.equal(privateHeadlineIsMaterial(t), true, t);
+}
 assert.equal(round.headline, 'Hoopr raised $451K · Pre-Series A (reported by Inc42)');
 assert(!/Lead:/.test(round.detail), 'a dash is not a lead investor');
 const feeds = [{ id: 'private-companies', status: 'ok', reachesToday: true }];

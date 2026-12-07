@@ -7,6 +7,7 @@
 // is Inc42's report, and neither carries a direction of ours: every event is neutral.
 import { revalidatedJson } from '../core/store.js';
 import { record, istDay } from './alert-records.js';
+import { matchKeywords } from './news-keywords.js';
 import * as funding from './private-market-news.js';
 import { privateCompanyMatcher, readPrivateCompanies } from './private-companies.js';
 
@@ -32,11 +33,26 @@ export function load() {
 const fields = (company) => ({ entityId: company.id, familyPrivate: true, holdingCategories: company.categories || [],
   privateHolding: { name: company.name, holdingCategories: company.categories || [] } });
 
+// A private company carries no exchange filing, so a headline is most of what the desk hears — but a
+// name in a headline is not always news ABOUT the company: "Zepto rider chooses bike over ₹20,000 office
+// job", "New credit card offers 7.5% cashback on … Zepto" and Dhanteras shopping tips all name one. Such
+// a headline stays in All Alerts at low importance and opens no AI Alerts card; it is raised only when
+// its headline carries a tracked topic (news-keywords.js) or a business development a private company
+// has in place of filings: regulators and licences, funding, valuation, listing, layoffs and closures.
+const PRIVATE_DEVELOPMENT = /\b(?:fssai|sebi|rbi|cci|regulat\w*|licen[cs]es?|notices?|penal\w*|fines?d?|suspend\w*|ban(?:s|ned)?|raid\w*|probe\w*|funding|raises?d?|rais(?:ing)|valuation|valued|unicorn|ipo|drhp|listing|lists?|pre-ipo|invest(?:s|ed|ment)|layoffs?|lay(?:s|ing)? off|job cuts?|cuts? (?:footprint|jobs|staff)|shut(?:s|ting)? down|closes?|closure|exits?|revenue|losses?|profit\w*|board|ceo|founders?|co-founders?|appoint\w*|resign\w*|steps? down|acquir\w*|merg\w*)\b/i;
+export function privateHeadlineIsMaterial(title) {
+  const text = String(title || '');
+  return matchKeywords(text).length > 0 || PRIVATE_DEVELOPMENT.test(text) || /ipo\b/i.test(text); // "pricesIPO" as printed
+}
+
 export function newsRecord(event, company) {
+  const material = privateHeadlineIsMaterial(event.title);
   return record({ id: event.id, row: event, at: event.at || event.firstSeenAt, company: company.name,
     headline: event.title, detail: [event.publisher, event.summary].filter(Boolean).join(' · '), url: event.url, kind: 'news',
-    importance: 'high', aiEligible: true, namesCompany: true,
-    importanceReason: `The headline names ${company.name}, one of the family’s private companies.`,
+    importance: material ? 'high' : 'low', aiEligible: material, namesCompany: true,
+    importanceReason: material
+      ? `The headline names ${company.name}, one of the family’s private companies, and reports a business development.`
+      : `The headline names ${company.name}, one of the family’s private companies, but reports no business development of it (no tracked topic, regulator, funding, valuation, listing or management change).`,
     signalReason: 'A name in a headline, not a verified event; no direction is inferred.', ...fields(company) });
 }
 

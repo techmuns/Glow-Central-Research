@@ -5988,7 +5988,7 @@ not be read are three stated answers. `verify-private-company-profiles.mjs` and
 **The family's private companies in AI Alerts (GLOW-OWNED, 28 October 2026).** The
 `private-companies` alert source (`js/data/private-company-alerts.js`, in `ADDITIONAL_SOURCES`)
 turns headlines and Inc42 rounds that name a family private company into ordinary alert events:
-`entityId: private:<name>`, no ticker, `familyPrivate: true`, neutral, high importance, and the
+`entityId: private:<name>`, no ticker, `familyPrivate: true`, neutral, high importance (a headline only when it reports a business development — `privateHeadlineIsMaterial`; a lifestyle mention stays a low row with no AI card), and the
 company's Unlisted / Private Investment categories. Headlines are matched once per news capture by
 `scripts/build-private-company-news.mjs` into `public/data/private-company-news.json`
 (`private-company-news.yml`, after each news capture and the book sync), so the browser never reads

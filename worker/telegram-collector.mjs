@@ -144,6 +144,16 @@ export async function readTelegramCollector({
     const key = attempt === 1 ? run.id : `${run.id}#${attempt}`;
     if (!jobs.has(key)) jobs.set(key, json(`/actions/runs/${run.id}/attempts/${attempt}/jobs?per_page=10`));
     const inventory = await jobs.get(key);
+    // An attempt GitHub cancelled while it was still pending in the shared concurrency group has no job
+    // at all: nothing ran, so it never reached Telegram. (broker-channels-refresh shares that group, and
+    // a new pending run replaces an older pending one, so this recurs.) It is accepted only when the
+    // attempt's own record says completed + cancelled, for this run and this attempt — zero jobs on a
+    // failed, queued or running attempt is still missing evidence and fails shut.
+    if (inventory && inventory.total_count === 0 && Array.isArray(inventory.jobs) && inventory.jobs.length === 0) {
+      const meta = await json(`/actions/runs/${run.id}/attempts/${attempt}`).catch(() => null); // unreadable = not proven
+      return !!meta && meta.id === run.id && meta.run_attempt === attempt && meta.status === 'completed' &&
+        meta.conclusion === 'cancelled' && meta.head_branch === run.head_branch && meta.path === run.path;
+    }
     if (!inventory || inventory.total_count !== 1 || !Array.isArray(inventory.jobs) || inventory.jobs.length !== 1) return false;
     const job = inventory.jobs[0];
     if (job.name !== 'collect' || job.run_id !== run.id || (job.run_attempt != null && job.run_attempt !== attempt) ||

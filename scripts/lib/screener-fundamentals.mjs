@@ -123,6 +123,12 @@ export function parseScreenerFundamentals(html, { symbol, basis = 'consolidated'
     opm: plRow(section, 'OPM %'),
     netProfit: plRow(section, 'Net Profit'),
     eps,
+    // D10: interest cover needs the P&L's own Interest and Profit-before-tax rows. A bank's or NBFC's
+    // P&L ("Revenue / Interest / Expenses / Financing Profit") books interest as its cost of goods, so
+    // interest cover means nothing there and the flag lets the flattener leave it null.
+    interest: plRow(section, 'Interest'),
+    profitBeforeTax: plRow(section, 'Profit before tax'),
+    financier: plRow(section, 'Financing Profit').length > 0,
   };
 
   const ratios = {

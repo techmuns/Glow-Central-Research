@@ -24,7 +24,7 @@ The live site itself could not be opened from that session (network rule), so no
 **Latest state (7 Dec 2026, ~13:15 UTC):** everything built so far is **merged to main and live** — #1622,
 #1644, #1645, #1646, #1647 and #1648 (A5 sub-sectors, B2 funding chart, F2 web search on, B1 peers,
 B5 sector news, C1–C9 Themes, the Inc42 copy job). Every merged done item was checked on the live site
-(see *Browser cross-check*).
+(see *Browser cross-check*). The gaps that check found are fixed in code — see *Live-gap fixes* below.
 
 **Two lists in this file, kept in step:**
 1. **The checklist** below — the 64 tasks with today's status and the PR that did each one.
@@ -89,7 +89,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | D7 | FCF − financing lease, % of EBITDA | ✅ | #1642 |
 | D8 | EV/EBITDA | ✅ | #1642 (derived, labelled) |
 | D9 | Column picker | ✅ | #1642 (28 columns as of 7 Dec) |
-| D10 | Every filter also shows as a column | 🟨 | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on. **Gap (browser check 7 Dec):** Interest cover is blank for all 5,586 companies — no capture carries interest figures yet (needs the Screener P&L interest line in the universe walk) |
+| D10 | Every filter also shows as a column | 🟨 | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on. **Gap (browser check 7 Dec):** Interest cover is blank for all 5,586 companies — no capture carried interest figures. **Fixed in code (live-gap fixes):** the universe walk now reads Screener's Interest and Profit-before-tax lines (blank for banks/NBFCs, where interest is a cost of goods); the figures fill as the walk re-reads every company |
 | D11 | Move ROE to Quantitative | ✅ | ROE is a Quantitative criterion (`data/funnel.js`) |
 | D12 | Sector classification = Screener | ✅ | #1642 |
 
@@ -203,6 +203,41 @@ Results of the main-code pass:
 - **Not checkable here (needs the Worker or a model):** B4 email sending, F2's live web search, live
   5-Minute Idea generation (G10, G11, H1, H2 are checked with a test report; no saved report has the
   new sections yet because all saved reports pre-date #1643/#1646).
+
+### Live-gap fixes (7 Dec 2026, after the browser cross-check)
+What the live check found, and what was done:
+- **D10 interest cover blank** → the universe walk now captures interest and profit before tax and works
+  out interest cover (PBT + interest) ÷ interest on the latest full year. Banks and NBFCs stay blank on
+  purpose. Data fills once the weekly walk (`funnel-universe-refresh.yml`) re-reads every company.
+- **D3/D4 FY19 thin — real cause found and fixed.** Screener tags years it filled from the standalone
+  statement "Mar 2026 (S)". The walk matched only "Mar 2026", so **1,989 of 5,557 companies** had no
+  year at all, and every year-based figure (FY19 growth, ROCE trend, FCF, interest cover) was blank for
+  them. The walk now reads those years and records which ones were standalone (`standaloneFy`).
+  Checked on Data Patterns: interest cover 31.3x, sales growth from FY19 32.2%, profit 65.4%.
+- **Telegram + broker reports stuck since 26 Nov — code bug, fixed.** One Telegram run was cancelled by
+  GitHub while waiting in the queue (a newer broker-channels run replaced it), so it had zero jobs. The
+  restore safety check treated "zero jobs" as missing proof and stopped every later run for 11 days.
+  It now accepts a zero-job attempt only when GitHub's own record says it was cancelled. Replayed on
+  the real run history: the restore now picks up the good 26 Nov copy (32,589 posts). Broker reports
+  use the same restore, so they unblock too. Health stays "degraded" until the next normal run publishes
+  fresh posts.
+- **"Catalyst/infelction" typo** → fixed in the label at build time, so a rebuild from the desk's sheet
+  cannot bring it back (the internal key is unchanged).
+- **All Alerts Earnings chip showed "1796645580542"** → now reads "07 Dec 2026, 05:43 pm IST".
+- **Framework panel said "No AI answers yet" above AI answers** → now says it is showing the scheduled
+  AI read and its date.
+- **Business models filter listed B2B/B2C eight ways** → each model is offered once (B2B, B2C, B2B2C,
+  B2G, D2C); a deal shows under every model it names; the cell keeps the source's wording.
+- **Zepto lifestyle headline marked Important** → a private-company headline is Important only when it
+  reports a business development (regulator action, funding, IPO, closure, management change, a tracked
+  topic). Lifestyle mentions stay in All Alerts as low and open no AI Alerts card.
+- **Broker note cited as "Con-call" in the 5-Minute Idea** → the writer's instructions now say a broker's
+  rating, target or headline is always "Broker reports". Saved reports keep their wording until
+  regenerated.
+- **`/api/capture-status` 503** → was momentary; 5 of 5 later checks returned 200. No change.
+- **Not fixed here:** Public chatter dated 4 Nov (outside upstream API), company news "partial" (some
+  searches fail upstream), B4 weekly email "delivery-uncertain" (its source last checked 26 Nov — needs
+  Sattva's funding collection restarted), G6 forward EPS CAGR (not in broker data).
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
@@ -451,6 +486,12 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
 - **7 Dec 2026 (13:06 UTC)** — **#1648 merged** (A5, B1, B2, B5, F2 on, C1–C9 Themes, review fixes, Inc42 copy
   job). Live site checked after deploy: all of them show and work. Copy job ran: Inc42 table 21 Oct → 26 Nov
   (+101 deals). Everything built for this list is now on main and live.
+
+- **7 Dec 2026 (live-gap fixes)** — fixed in code what the live check found: D10 interest cover data,
+  the "(S)" year bug that blanked FY19 and other year figures for 1,989 companies, the Telegram/broker
+  restore deadlock (since 26 Nov), the typo, the raw timestamp, the Framework "No AI answers" message,
+  Business models duplicates, private-company lifestyle headlines, broker-vs-con-call labels. Totals
+  unchanged until the data refills (D10 stays partly until interest cover shows on live).
 
 ## Full transcript (as shared by the user, unedited)
 
