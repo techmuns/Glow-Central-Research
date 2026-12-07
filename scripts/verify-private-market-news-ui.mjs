@@ -198,6 +198,12 @@ try{
   assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI','a click narrows to the sector');
   assert.match(await page.getByRole('combobox',{name:'Funding period'}).inputValue(),/^range:2026-10-01:2026-12-31$/,'and to its quarter');
   assert.match(await page.locator('main').innerText(),/\b249 of 500/,'the table shows that sector and quarter');
+  // An "Other sectors" piece narrows to the sectors it groups, not to the sector chosen before it.
+  const ht=await page.locator('[data-fund-legend]').evaluateAll(b=>b.map(x=>x.dataset.sector).find(x=>x!=='AI'));
+  await page.locator('[data-fund-chart] svg').evaluate((svg,ht)=>{const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('data-fund-piece','');r.setAttribute('data-sector','Other sectors');r.setAttribute('data-quarter','2026-Q4');r.setAttribute('data-sectors',JSON.stringify([ht]));r.setAttribute('width','40');r.setAttribute('height','40');svg.appendChild(r);},ht);
+  await page.locator('[data-fund-piece][data-sector="Other sectors"]').dispatchEvent('click');
+  assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),ht,'an Other piece narrows to its grouped sectors');
+  assert.match(await page.locator('main').innerText(),/\b250 of 500/,'the table shows the grouped sectors only');
   await page.locator('[data-fund-toggle]').click();
   assert.equal(await page.locator('[data-fund-chart]').count(),0,'Hide closes it');
   await page.getByRole('combobox',{name:'Funding period'}).selectOption('latest');

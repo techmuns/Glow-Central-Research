@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // B2 (client call, Dec 2026): Private Market funding by quarter and sector. Offline; pure functions.
 import assert from 'node:assert/strict';
+import { sectorFundingChartHtml, wireSectorFundingChart } from '../public/js/ui/sector-funding-chart.js';
 import { sectorFunding, quarterKey, quarterLabel, quarterRange, recentQuarters, formatUsdMn, OTHER } from '../public/js/data/sector-funding.js';
 
 assert.equal(quarterKey('2026-07-01'), '2026-Q3'); assert.equal(quarterKey('2026-12-31'), '2026-Q4');
@@ -36,4 +37,25 @@ assert.equal(f.notes.noAmount, 1); assert.equal(f.notes.otherCurrency, 1); asser
 const byCount = sectorFunding(rows, { today: '2026-12-07', quarters: 2, top: 1, measure: 'count' });
 assert.deepEqual(byCount.sectors, ['Fintech', OTHER], 'the count measure ranks by number of deals');
 assert.deepEqual(sectorFunding([], { today: '2026-12-07' }).sectors, [], 'no rows, no sectors');
+// The chart's SVG colours are theme tokens (light and dark), not Tailwind fill/stroke utilities the
+// committed stylesheet does not carry (review, 7 Dec 2026).
+const html = sectorFundingChartHtml(f);
+assert.doesNotMatch(html, /class="[^"]*\b(fill|stroke)-slate-/, 'no fill-/stroke-slate utility classes in the chart');
+assert.match(html, /stroke:rgb\(var\(--edge-slate-200/, 'grid lines use the shared edge token');
+assert.match(html, /fill:rgb\(var\(--text-slate-500/, 'axis labels use the shared text token');
+// An "Other sectors" piece carries the sectors it groups, and a click reports them.
+const g = sectorFunding(rows, { today: '2026-12-07', quarters: 2, top: 2, measure: 'count' });
+const otherAttr = sectorFundingChartHtml(g).match(/data-fund-piece data-sector="Other sectors" data-sectors="([^"]*)"/);
+assert(otherAttr, 'the Other piece names its grouped sectors');
+const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+assert.deepEqual(JSON.parse(unesc(otherAttr[1])), g.otherSectors);
+const picks = [], listeners = {};
+const fakeRoot = { addEventListener: (t, fn) => { listeners[t] = fn; }, removeEventListener() {} };
+wireSectorFundingChart(fakeRoot, (p) => picks.push(p));
+const fakeEl = (dataset) => ({ dataset, closest: () => fakeEl.self, matches: () => true });
+fakeEl.self = fakeEl({ sector: OTHER, quarter: '2026-Q3', sectors: unesc(otherAttr[1]) });
+listeners.click({ target: fakeEl.self });
+fakeEl.self = fakeEl({ sector: 'AI', quarter: '2026-Q4' });
+listeners.click({ target: fakeEl.self });
+assert.deepEqual(picks, [{ sector: OTHER, quarter: '2026-Q3', sectors: g.otherSectors }, { sector: 'AI', quarter: '2026-Q4', sectors: ['AI'] }], 'a click on Other reports its grouped sectors');
 console.log('PASS sector funding: quarters, to-date marker, dollars only in USD, M&A/talks/undated left out, top sectors + Other');

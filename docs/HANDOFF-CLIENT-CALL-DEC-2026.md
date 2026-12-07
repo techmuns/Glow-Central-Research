@@ -358,6 +358,10 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   sector-filed rounds a quarter. Headline-read deals with no sector are left out — they include loans,
   IPO plans and foreign takeovers that would have swamped the chart. Now 39 done, 13 not done. CG
   checklist link planned (needs the muns.io address). Next: B1, B5.
+- **7 Dec 2026 (#1648 review round 2)** — Two chart fixes from code review: (1) the chart's lines and
+  labels now use the shared theme colours, so they read in dark mode too (they were invisible/black
+  before); (2) clicking "Other sectors" now filters the table to exactly the sectors grouped there
+  (before it kept the old sector or showed all). Tests added for both.
 
 ---
 

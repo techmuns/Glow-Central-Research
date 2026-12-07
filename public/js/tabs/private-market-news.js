@@ -393,15 +393,21 @@ function chartCard(all) {
   return { btn, html };
 }
 // Clicking the chart narrows the table: the sector (if it is one sector) and the quarter (if a bar piece).
-function narrowTo({ sector, quarter }) {
+// An "Other sectors" piece narrows to exactly the sectors it groups (a multi-sector value), never to the
+// sector chosen before it or to every sector.
+function narrowTo({ sector, quarter, sectors }) {
   const root = ctxRef?.root; if (!root) return;
   const setFilter = (index, value, label) => {
     const select = root.querySelector(`[data-table-filter="${index}"]`); if (!select) return;
+    if (index === 1) { const custom = v => isSectorSet(v) || isSubValue(v); [...select.options].filter(o => custom(o.value) && o.value !== value).forEach(o => o.remove()); }
     if (![...select.options].some(o => o.value === value)) select.add(new Option(label, value));
     if (select.value !== value) { select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })); }
   };
   if (quarter) { const { from, to } = quarterRange(quarter); const v = rangeValue(from, to); setFilter(0, v, rangeLabel(v)); }
-  if (sector && sector !== OTHER_SECTORS) setFilter(1, sector, sector);
+  if (sector === OTHER_SECTORS) {
+    const group = (sectors || []).filter(Boolean);
+    if (group.length) { const v = sectorSetValue(group); setFilter(1, v, sectorValueLabel(v)); }
+  } else if (sector) setFilter(1, sector, sector);
   root.querySelector('[data-table-scroll]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function wireChart(root) {
