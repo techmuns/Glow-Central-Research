@@ -319,6 +319,10 @@ VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most import
 - <a second such line>
 (3 to 4 short lines, each a different, concrete reason — this is the "what will make me buy this company" box)
 
+## Latest announcement vs thesis
+- <the most recent material announcement, filing or news item about ${label} in the evidence, with its date and source in brackets> — <then exactly one of "Strengthens the thesis", "Weakens the thesis" or "Does not change the thesis", and in one sentence why, measured against the Investment thesis lines above>
+(EXACTLY ONE bullet. Pick the item that matters most to the thesis, not merely the newest routine filing. If the evidence holds no announcement, filing or news about ${label} from the last 90 days, write exactly: "- No recent announcement in the data.")
+
 ## What we like
 ### <theme: a 3-6 word claim naming the strength>
 - <the specific figure or trend, and why it matters>

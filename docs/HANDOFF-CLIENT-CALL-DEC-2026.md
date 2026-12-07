@@ -119,7 +119,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | H1 | Latest announcement plugged into a regenerated report | ✅ | announcements and news are in the evidence (#1632) |
-| H2 | "Does this announcement change my thesis?" line | ❌ | not in the prompt (`data/ai-insights-live.js`) |
+| H2 | "Does this announcement change my thesis?" line | ✅ | #1646: the 5-Minute Idea report now has a **"Latest announcement — does it change the thesis?"** box right under "What would make us buy": the most important recent announcement/news with date and source, then Strengthens / Weakens / Does not change, and why (green / red edge). Runs when Generate is pressed — manual loop, as agreed (H3) |
 | H3 | Manual loop first (decision) | ✅ | the loop works by hand; nothing auto-runs |
 | H4 | Short analysis of the ~70 portfolio announcements in the email | ❓ | founder said stick to the manual loop first — confirm whether to build |
 | H5 | Thumbs-up an idea found via the system | ❌ | no thumbs on the Framework / 5-Minute Idea (only on alerts) |
@@ -133,15 +133,15 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
 ### Totals (7 Dec 2026, after the quick fixes)
-- ✅ **Done: 35** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H3, J1
+- ✅ **Done: 36** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, J1
 - 🟨 **Partly: 4** — B3, F2, F4, G4
-- ❌ **Not done: 17** — A5, B1, B2, B5, C1–C9, E1, H2, H5, I1
+- ❌ **Not done: 16** — A5, B1, B2, B5, C1–C9, E1, H5, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done 7 Dec (#1646)**.
-2. Framework features: ~~F1~~, ~~J1~~ (done, #1646), **H2** (thesis-change line), **H5** (thumbs-up).
+2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~ (done, #1646), **H5** (thumbs-up).
 3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
 4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
 5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
@@ -172,6 +172,11 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 - **7 Dec 2026 (J1)** — #1646: saved frameworks (save/name/switch/rename/delete the Framework filters).
   Kept on this device; ask the client whether the desk wants them shared. Now 35 done, 17 not done.
   Next: H2, H5.
+- **7 Dec 2026 (H2 + a bug)** — #1646: "Latest announcement — does it change the thesis?" box in the
+  5-Minute Idea report. **Bug found while doing it:** the report prompt was 5,700–7,800 characters for
+  big companies but the server only accepted 6,000, so "Generate" failed for companies with many
+  broker notes (L&T and HAL measured). The report now gets a 12,000 allowance (typed questions stay
+  at 6,000). Now 36 done, 16 not done. Next: H5 (thumbs-up).
 
 ---
 

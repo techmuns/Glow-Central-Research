@@ -151,6 +151,33 @@ test('the quick read is the same one-pager', () => {
   assert.equal(count(html, /class="fwi-fig"/g), 3);
 });
 
+test('H2: the latest announcement is weighed against the thesis, under the buy box', () => {
+  assert.equal(sectionKind('## Latest announcement vs thesis'), 'thesisChange');
+  assert.equal(sectionKind('Does this announcement change the thesis?'), 'thesisChange');
+  assert.equal(sectionKind('Thesis'), 'thesis', 'the buy box keeps its own heading');
+  const md = `VERDICT: Buy — orders are compounding.
+
+## Investment thesis
+- Order book at 3x sales.
+
+## Latest announcement vs thesis
+- Won a ₹420 Cr defence order on 2026-12-02 [Dashboard: Announcements] — Strengthens the thesis: it lifts the order book further.
+
+## What we like
+### Strong orders
+- Order book 3x sales.`;
+  const html = toHtml(buildReportSheet(parseIdeaReport(md)));
+  assert.ok(html.includes('Latest announcement — does it change the thesis?'), 'the box is titled for the question asked');
+  assert.ok(html.includes('fwi-thesis-change-pos'), '"Strengthens" tones it positive');
+  assert.ok(html.indexOf('What would make us buy') < html.indexOf('does it change the thesis') && html.indexOf('does it change the thesis') < html.indexOf('fwi-cols'), 'it sits right under the buy box');
+  const weak = toHtml(buildReportSheet(parseIdeaReport(md.replace('Strengthens the thesis', 'Weakens the thesis'))));
+  assert.ok(weak.includes('fwi-thesis-change-neg'));
+  const none = toHtml(buildReportSheet(parseIdeaReport(md.replace(/## Latest announcement vs thesis\n[^\n]+\n/, ''))));
+  assert.ok(!none.includes('fwi-thesis-change'), 'an older report without the section is unchanged');
+  const prompt = readFileSync(new URL('../public/js/data/ai-insights-live.js', import.meta.url), 'utf8');
+  assert.ok(prompt.includes('## Latest announcement vs thesis') && /Strengthens the thesis/.test(prompt), 'the writer is asked for it');
+});
+
 test('dates print readably', () => {
   assert.equal(prettyDate('2026-11-13'), '13 Nov 2026');
   assert.equal(prettyDate('soon'), 'soon');

@@ -1860,3 +1860,10 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fnl-saved-primary { background: var(--accent-600, #4f46e5); border-color: var(--accent-600, #4f46e5); color: #fff; }
 .fnl-saved-primary:hover { color: #fff; filter: brightness(1.08); }
 .fnl-saved-note { margin: 0; font-size: 11px; color: rgb(var(--text-slate-500, 100 116 139)); }
+/* H2 — "Latest announcement — does it change the thesis?" under the buy box (client call, Dec 2026). */
+.fwi-thesis-change { box-shadow: inset 0 0 0 1px rgb(var(--edge-slate-200, 226 232 240)); }
+.fwi-thesis-change .fwi-box-icon { background: rgb(var(--text-slate-500, 100 116 139)); color: #fff; }
+.fwi-thesis-change-pos { box-shadow: inset 3px 0 0 var(--positive, #059669), inset 0 0 0 1px rgb(var(--edge-slate-200, 226 232 240)); }
+.fwi-thesis-change-pos .fwi-box-icon { background: var(--positive, #059669); }
+.fwi-thesis-change-neg { box-shadow: inset 3px 0 0 var(--negative, #e11d48), inset 0 0 0 1px rgb(var(--edge-slate-200, 226 232 240)); }
+.fwi-thesis-change-neg .fwi-box-icon { background: var(--negative, #e11d48); }

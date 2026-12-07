@@ -870,3 +870,11 @@ in `docs/THEME-EXPOSURES.md`.
 - No credential, route, schedule or model call. Deployment is the existing merge pipeline. The
   first pool build after the merge writes `portfolio-pool-v2` slices. Until then, readers use the
   complete AI pool.
+
+## 5-Minute Idea prompt allowance (7 December 2026, GLOW-OWNED)
+
+`worker/research.mjs` admits a question of up to 12,000 characters when the request carries
+`deepDive: true` (the 5-Minute Idea's full report), and keeps 6,000 for every typed question. The
+report prompt (IC-note template + fundamentals brief + up to twelve broker notes) measured
+5,700–7,800 characters across seven large companies, so LT and HAL could not be generated at 6,000.
+A template sync must keep `MAX_DEEP_DIVE_QUESTION_CHARS`; `verify-deep-dive-question.mjs` is the test.
