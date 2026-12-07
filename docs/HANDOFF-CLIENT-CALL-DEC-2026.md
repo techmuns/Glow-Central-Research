@@ -89,7 +89,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | D7 | FCF − financing lease, % of EBITDA | ✅ | #1642 |
 | D8 | EV/EBITDA | ✅ | #1642 (derived, labelled) |
 | D9 | Column picker | ✅ | #1642 (28 columns as of 7 Dec) |
-| D10 | Every filter also shows as a column | 🟨 | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on. **Gap (browser check 7 Dec):** Interest cover is blank for all 5,586 companies — no capture carried interest figures. **Fixed in code (#1650):** the universe walk now reads Screener's Interest and Profit-before-tax lines (blank for banks/NBFCs, where interest is a cost of goods); the figures fill as the walk re-reads every company |
+| D10 | Every filter also shows as a column | ✅ | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on. **Gap (browser check 7 Dec):** Interest cover is blank for all 5,586 companies — no capture carried interest figures. **Fixed in code (#1650):** the universe walk now reads Screener's Interest and Profit-before-tax lines (blank for banks/NBFCs, where interest is a cost of goods); the figures fill as the walk re-reads every company. **Filled (7 Dec, 19:45 UTC):** six chained walks re-read all 5,558 companies; interest cover is now on 4,359 of 5,586 (the rest have no debt, are banks/NBFCs/insurers, or carry no interest line). Live browser check: Framework → Int cover column shows figures (e.g. 31.3×, 94.6×) on 39 of the first 42 rows |
 | D11 | Move ROE to Quantitative | ✅ | ROE is a Quantitative criterion (`data/funnel.js`) |
 | D12 | Sector classification = Screener | ✅ | #1642 |
 
@@ -143,9 +143,9 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026, after A5, F2, B2, B1, B5, C1–C9 and the browser cross-check)
-- ✅ **Done: 45** — A3, A4, A5, A6, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D9, D11, D12, E2, F1, F3, G1–G3, G5, G7–G13, H1, H2, H3, H5, J1
-- 🟨 **Partly: 9** — B3, C1, C4, C9, D10 (interest cover has no data), F2 (switched on; live check pending), F4, G4, G6 (no forward EPS CAGR in the data)
+### Totals (7 Dec 2026, after A5, F2, B2, B1, B5, C1–C9, the browser cross-check and the interest-cover fill)
+- ✅ **Done: 46** — A3, A4, A5, A6, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D12, E2, F1, F3, G1–G3, G5, G7–G13, H1, H2, H3, H5, J1
+- 🟨 **Partly: 8** — B3, C1, C4, C9, F2 (switched on; live check pending), F4, G4, G6 (no forward EPS CAGR in the data)
 - ❌ **Not done: 2** — E1, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
@@ -246,6 +246,10 @@ What the live check found, and what was done:
   new posts (32,589 → 32,715). Broker reports then rebuilt on their own: **469 reports in 30 days, newest
   from today** (was stuck at 26 Nov). The company-data walk re-reads every company (the data format
   changed), 38 minutes per run, so interest cover and the standalone years fill over several runs.
+- **Interest cover filled (7 Dec, 19:45 UTC):** six walk runs, chained one after another, re-read all
+  5,558 companies. Interest cover is now on 4,359 of 5,586 companies; the rest are debt-free, banks, NBFCs or
+  insurers, or show no interest line, and stay blank rather than zero. Checked in a browser on the live
+  Framework screen: the Int cover column shows figures. **D10 is done.**
 - **NSE changed its document address (7 Dec, ~14:54 UTC)** — new filings link to `nsearchives.nseindia.in`
   instead of `.com`. Every allow-list refused it, so AI Read, the email's source reading and the readable
   XBRL view failed on each new NSE filing (CI caught it). Fixed in #1651: an `.in` address is mapped to the
@@ -512,6 +516,9 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   company-data walk. Test helper hardened so a stalled background worker cannot freeze CI for 30 minutes.
   Telegram run succeeded (32,715 posts); broker reports fresh again (469, newest today).
   NSE moved document links to `nseindia.in`; mapped back to `.com` so AI Read and the email keep reading them.
+- **7 Dec 2026 (19:45 UTC)** — interest-cover fill finished (6 chained walk runs, all 5,558 companies
+  re-read; 4,359 now carry interest cover). Checked on the live Framework screen. D10 moved to done.
+  Now 46 done, 8 partly, 2 not done, 7 waiting/unclear, 1 ongoing.
 
 ## Full transcript (as shared by the user, unedited)
 
