@@ -242,6 +242,10 @@ What the live check found, and what was done:
   run 47853340848) and the company-data walk started (run 47853346607) so interest cover and the
   standalone years refill. A CI test (`verify-glow-portfolio-cache-ui.mjs`) once hung 26 minutes on a
   runner; the shared helper now puts a time limit on each wait so it fails fast instead.
+- **Results (7 Dec, 15:25 UTC):** Telegram run **succeeded** — it restored the 26 Nov copy and collected
+  new posts (32,589 → 32,715). Broker reports then rebuilt on their own: **469 reports in 30 days, newest
+  from today** (was stuck at 26 Nov). The company-data walk re-reads every company (the data format
+  changed), 38 minutes per run, so interest cover and the standalone years fill over several runs.
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
@@ -498,6 +502,7 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   unchanged until the data refills (D10 stays partly until interest cover shows on live).
 - **7 Dec 2026 (15:22 UTC)** — #1650 merged. Started by hand: Telegram collection (user approved) and the
   company-data walk. Test helper hardened so a stalled background worker cannot freeze CI for 30 minutes.
+  Telegram run succeeded (32,715 posts); broker reports fresh again (469, newest today).
 
 ## Full transcript (as shared by the user, unedited)
 
