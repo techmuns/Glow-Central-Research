@@ -62,6 +62,14 @@ r = store.apply([{ op: 'clear', key: 'TIPSMUSIC', field: 'score:business-quality
 ok(r.outcomes[0].outcome === 'cleared' && !r.snapshot.values.TIPSMUSIC['score:business-quality'], 'a cleared cell is removed');
 r = store.apply([{ op: 'clear', key: 'TIPSMUSIC', field: 'score:business-quality' }]);
 eq(r.outcomes[0].outcome, 'unchanged', 'clearing an absent cell is not a change');
+// H5: the shared 👍 "idea found via the system" mark — who and when come from the record itself.
+ok(isField('idea'), 'the idea field is a framework field');
+eq(fieldValue('idea', 'UP'), 'up', 'a thumbs-up normalises to up');
+assert.throws(() => fieldValue('idea', 'down'), 'only up is a valid idea mark'); console.log('  PASS only up is a valid idea mark'); pass++;
+r = store.apply([{ op: 'set', key: 'TIPSMUSIC', field: 'idea', value: 'up', by: 'Pratik' }]);
+ok(r.snapshot.values.TIPSMUSIC.idea.value === 'up' && r.snapshot.values.TIPSMUSIC.idea.by === 'Pratik' && r.snapshot.values.TIPSMUSIC.idea.at, 'a 👍 is stored with who and when');
+r = store.apply([{ op: 'clear', key: 'TIPSMUSIC', field: 'idea', by: 'Pratik' }]);
+ok(!r.snapshot.values.TIPSMUSIC.idea, 'a 👍 can be removed');
 // a failed transaction leaves the held snapshot intact (never a copy of what it undid)
 const backing = storage();
 const good = new FrameworkStore(backing, { now: () => (clock += 1000) });

@@ -122,26 +122,26 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | H2 | "Does this announcement change my thesis?" line | ✅ | #1646: the 5-Minute Idea report now has a **"Latest announcement — does it change the thesis?"** box right under "What would make us buy": the most important recent announcement/news with date and source, then Strengthens / Weakens / Does not change, and why (green / red edge). Runs when Generate is pressed — manual loop, as agreed (H3) |
 | H3 | Manual loop first (decision) | ✅ | the loop works by hand; nothing auto-runs |
 | H4 | Short analysis of the ~70 portfolio announcements in the email | ❓ | founder said stick to the manual loop first — confirm whether to build |
-| H5 | Thumbs-up an idea found via the system | ❌ | no thumbs on the Framework / 5-Minute Idea (only on alerts) |
+| H5 | Thumbs-up an idea found via the system | ✅ | #1646: **"👍 Idea found via the system"** button in each company popup on the Framework tab — shared with the team, with the name of who marked it and the date; a **👍 Ideas** filter on the Framework table lists them; one click removes it |
 
 ### I, J, K
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | I1 | Try Munshot chat vs Bedrock for quality | ❌ | report uses Claude on Bedrock; no comparison run |
 | I2 | Focus on output quality; review Thursday | 🔁 | ongoing |
-| J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar at the top of the Framework filters — Save (named, e.g. "Construction companies"), Save as new, Save changes, Rename, Delete, switch with one click. Kept **on this device** for now; sharing across the desk would be a follow-up |
+| J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
 ### Totals (7 Dec 2026, after the quick fixes)
-- ✅ **Done: 36** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, J1
+- ✅ **Done: 37** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
 - 🟨 **Partly: 4** — B3, F2, F4, G4
-- ❌ **Not done: 16** — A5, B1, B2, B5, C1–C9, E1, H5, I1
+- ❌ **Not done: 15** — A5, B1, B2, B5, C1–C9, E1, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done 7 Dec (#1646)**.
-2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~ (done, #1646), **H5** (thumbs-up).
+2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~, ~~H5~~ (done, #1646).
 3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
 4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
 5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
@@ -177,6 +177,11 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
   big companies but the server only accepted 6,000, so "Generate" failed for companies with many
   broker notes (L&T and HAL measured). The report now gets a 12,000 allowance (typed questions stay
   at 6,000). Now 36 done, 16 not done. Next: H5 (thumbs-up).
+- **7 Dec 2026 (H5 + J1 shared + review fixes)** — #1646: 👍 "Idea found via the system" (shared, named,
+  dated, with a 👍 Ideas filter); saved frameworks now shared with the whole team. Two bugs found by
+  the code reviewer and fixed: the new-version notice could miss an update another tab had started;
+  a 60-character duplicate framework name froze the page. Now 37 done, 15 not done. Next: I1 (Munshot
+  chat comparison) and F2 (web search on — needs spend approval), then A5, B2, B1, B5, then C1–C9.
 
 ---
 

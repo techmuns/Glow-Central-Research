@@ -21,6 +21,7 @@ import { FrameworkIdeaStore } from './framework-idea-store.mjs';
 import { FrameworkAnswerStore } from './framework-answer-store.mjs';
 import { ResearchSheetStore } from './research-sheet-store.mjs';
 import { FrameworkStore } from './framework-store.mjs';
+import { SavedFrameworksStore } from './saved-frameworks-store.mjs';
 import { AiRunsStore } from './ai-runs-store.mjs';
 import { WorkspaceStore } from './workspace-store.mjs';
 import { BreakoutStore } from './breakout-store.mjs';
@@ -114,6 +115,9 @@ export class CaptureRegistry extends DurableObject {
   get framework() { return (this._framework ||= new FrameworkStore(this.ctx.storage)); }
   frameworkSnapshot() { return this.framework.snapshot(); }
   frameworkApply(intents) { return this.framework.apply(intents); }
+  get savedFrameworks() { return (this._savedFrameworks ||= new SavedFrameworksStore(this.ctx.storage)); }
+  savedFrameworksSnapshot() { return this.savedFrameworks.snapshot(); }
+  savedFrameworksApply(intents) { return this.savedFrameworks.apply(intents); }
   get aiRuns() { return (this._aiRuns ||= new AiRunsStore(this.ctx.storage)); }
   aiRunsSnapshot() { return this.aiRuns.snapshot(); }
   aiRunsApply(intents) { return this.aiRuns.apply(intents); }

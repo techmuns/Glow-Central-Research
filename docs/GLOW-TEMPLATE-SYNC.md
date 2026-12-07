@@ -878,3 +878,19 @@ in `docs/THEME-EXPOSURES.md`.
 report prompt (IC-note template + fundamentals brief + up to twelve broker notes) measured
 5,700–7,800 characters across seven large companies, so LT and HAL could not be generated at 6,000.
 A template sync must keep `MAX_DEEP_DIVE_QUESTION_CHARS`; `verify-deep-dive-question.mjs` is the test.
+
+## Saved frameworks and the 👍 idea mark (7 December 2026, GLOW-OWNED)
+
+**Saved frameworks (J1)** are shared by the whole desk: `GET`/`POST /api/saved-frameworks`
+(`worker/saved-frameworks.mjs`, `worker/saved-frameworks-store.mjs` on the fixed object
+`saved-frameworks:v1` of the provisioned `CaptureRegistry` class, no migration). Edits are intents
+(`save` / `rename` / `delete`, `public/js/data/saved-frameworks.js`), reads are private and ETagged,
+writes same-origin and rate-limited on the shared watchlist's limiter, and a failed read is never an
+empty list. `public/js/core/saved-frameworks.js` keeps a device copy and an outbox; which framework is
+selected stays per device. Saves made on a device before sharing are sent once.
+
+**The 👍 "idea found via the system" mark (H5)** is the `idea` field (`'up'`) on the shared Framework
+record (`/api/framework`), so it carries the record's own who and when. `public/js/ui/idea-thumb.js`
+draws it in the company popup (name asked inline — a second popup would replace the first) and the
+Framework table offers a **👍 Ideas** filter. `verify-saved-frameworks.mjs`, `verify-framework.mjs`
+and `verify-funnel-ui.mjs` are the tests.

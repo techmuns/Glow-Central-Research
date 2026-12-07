@@ -60,3 +60,58 @@ export function removeSaved(list, id) { return list.filter((e) => e.id !== id); 
 
 /** Whether the filters on screen are the ones a saved framework holds (both already normalised). */
 export const sameFilters = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// ---- shared across the desk (the user, 7 Dec 2026: share them like the watchlist) ---------------
+// One record for the whole desk on a fixed object of the provisioned CaptureRegistry class. Edits are
+// INTENTS applied to the list as it is now — never a whole list written back, which would delete a
+// colleague's save. The browser half is core/saved-frameworks.js; the server half is
+// worker/saved-frameworks-store.mjs + worker/saved-frameworks.mjs. Both import these rules.
+export const SAVED_FRAMEWORKS_OBJECT = 'saved-frameworks:v1';
+export const SF_REQUEST_BYTES = 65536;
+export const SF_INTENT_BATCH = 20;
+export const SF_CFG_BYTES = 16384;
+const ID_RE = /^fw-[a-z0-9-]{1,40}$/;
+const PERSON_MAX = 60;
+const personOf = (raw) => {
+  const out = String(raw ?? '').split('').map((ch) => (ch.charCodeAt(0) < 32 || ch.charCodeAt(0) === 127 ? ' ' : ch)).join('').replace(/\s+/g, ' ').trim().slice(0, PERSON_MAX);
+  return out || null;
+};
+
+/**
+ * One edit, validated (throws on anything the server should refuse):
+ *   { op: 'save',   id, name, cfg, by? }   create or overwrite a saved framework
+ *   { op: 'rename', id, name, by? }
+ *   { op: 'delete', id, by? }
+ */
+export function savedIntent(input) {
+  const op = String(input?.op ?? '');
+  if (!['save', 'rename', 'delete'].includes(op)) throw new Error('Invalid saved-framework operation');
+  const id = String(input?.id ?? '');
+  if (!ID_RE.test(id)) throw new Error('Invalid saved-framework id');
+  const by = personOf(input?.by);
+  if (op === 'delete') return { op, id, by };
+  const name = cleanName(input?.name);
+  if (!name) throw new Error('Invalid saved-framework name');
+  if (op === 'rename') return { op, id, name, by };
+  const cfg = input?.cfg;
+  if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) throw new Error('Invalid saved-framework filters');
+  const json = JSON.stringify(cfg);
+  if (json.length > SF_CFG_BYTES) throw new Error('Invalid saved-framework filters');
+  return { op, id, name, cfg: JSON.parse(json), by };
+}
+export function savedIntents(input) {
+  if (!Array.isArray(input) || !input.length || input.length > SF_INTENT_BATCH) throw new Error('Invalid saved-framework batch');
+  return input.map(savedIntent);
+}
+/** Apply intents to a list (the browser's optimistic view; the server applies the same rules). */
+export function applySavedIntents(list, intents, at = null) {
+  let out = [...list];
+  for (const i of intents) {
+    const idx = out.findIndex((e) => e.id === i.id);
+    if (i.op === 'delete') { if (idx >= 0) out.splice(idx, 1); continue; }
+    if (i.op === 'rename') { if (idx >= 0) out[idx] = { ...out[idx], name: i.name }; continue; }
+    const entry = { id: i.id, name: i.name, cfg: i.cfg, savedAt: at || new Date().toISOString(), savedBy: i.by || null };
+    if (idx >= 0) out[idx] = { ...out[idx], ...entry }; else out.push(entry);
+  }
+  return out;
+}
