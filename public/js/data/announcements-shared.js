@@ -1,4 +1,5 @@
 import { normaliseAnnouncement, pickField } from './filings-shared.js';
+import { canonicalNseUrl } from './nse-xbrl-shared.js';
 import { runSteps, runStepsInSlices, sortSteps } from '../core/slices.js';
 
 export function announcementRange(fromDate, toDate) {
@@ -26,7 +27,7 @@ function announcementUrlInfo(value) {
   if (cacheable && urlInfoCache.has(value)) return urlInfoCache.get(value);
   let info = null;
   try {
-    const u = new URL(value);
+    const u = new URL(canonicalNseUrl(value));
     if (['http:', 'https:'].includes(u.protocol) && !u.username && !u.password) {
       const pdf = /(^|\.)bseindia\.com$/i.test(u.hostname)
         && u.href.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.pdf/i);
