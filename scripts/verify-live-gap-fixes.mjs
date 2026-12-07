@@ -14,6 +14,7 @@ const { businessModelsOf } = await import('../public/js/tabs/private-market-news
 const { canonicalNseUrl, readableFilingUrl } = await import('../public/js/data/nse-xbrl-shared.js');
 const { announcementDocumentIdentity } = await import('../public/js/data/announcements-shared.js');
 const { contentUrl } = await import('../worker/newsletter-content.mjs');
+const { mergeFilings } = await import('../public/js/data/nse-history-shared.js');
 const { parseAnnouncements } = await import('../worker/nse-ann.mjs');
 let passed = 0;
 const ok = (name, fn) => { fn(); passed++; console.log(`✓ ${name}`); };
@@ -40,10 +41,20 @@ ok('nothing else is widened: other hosts, http, credentials and ports come back 
   for (const v of ['https://evil.nseindia.in/corporate/a.pdf', 'https://nsearchives.nseindia.in.evil.com/a.pdf',
     'http://nsearchives.nseindia.in/a.pdf', 'https://u:p@nsearchives.nseindia.in/a.pdf', 'https://nsearchives.nseindia.in:8443/a.pdf',
     'https://www.bseindia.com/a.pdf', 'not a url', '', null]) assert.equal(canonicalNseUrl(v), v, String(v));
-  assert.equal(contentUrl('https://evil.nseindia.in/corporate/a.pdf', 'filing'), null);
+  assert.equal(contentUrl(canonicalNseUrl('https://evil.nseindia.in/corporate/a.pdf'), 'filing'), null);
 });
-ok('the document reader accepts a new .in filing and fetches the .com copy', () => {
-  assert.equal(contentUrl('https://nsearchives.nseindia.in/corporate/ENDURANCE_x.pdf', 'filing'), 'https://nsearchives.nseindia.com/corporate/ENDURANCE_x.pdf');
+ok('the shared document reader, unchanged, accepts the mapped .com copy of a new .in filing', () => {
+  assert.equal(contentUrl('https://nsearchives.nseindia.in/corporate/ENDURANCE_x.pdf', 'filing'), null); // the locked host list
+  assert.equal(contentUrl(canonicalNseUrl('https://nsearchives.nseindia.in/corporate/ENDURANCE_x.pdf'), 'filing'),
+    'https://nsearchives.nseindia.com/corporate/ENDURANCE_x.pdf');
+});
+ok('retained .in rows are stored under .com and merge with a later .com capture', () => {
+  const rows = mergeFilings(
+    [{ company: 'Endurance Technologies Limited', url: 'https://nsearchives.nseindia.in/corporate/E_1.pdf', publishedAt: '2026-12-07T14:50:21Z', observedAt: '2026-12-07T14:54:00Z' }],
+    [{ company: 'Endurance Technologies Limited', url: 'https://nsearchives.nseindia.com/corporate/E_1.pdf', publishedAt: '2026-12-07T14:50:21Z', observedAt: '2026-12-07T15:54:00Z', ticker: 'ENDURANCE' }]);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].url, 'https://nsearchives.nseindia.com/corporate/E_1.pdf');
+  assert.equal(rows[0].ticker, 'ENDURANCE');
 });
 ok('one document keeps one identity whichever host spelling a row carries', () => assert.equal(
   announcementDocumentIdentity('https://nsearchives.nseindia.in/corporate/A_1.pdf'),

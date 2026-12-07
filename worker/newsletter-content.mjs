@@ -1,6 +1,6 @@
 import {newsletterRequest} from './newsletter-request.mjs';
 // Source reading for the portfolio brief. Source bytes never carry credentials or instructions.
-import { canonicalNseUrl, isXbrlFilingUrl, parseXbrlFiling } from '../public/js/data/nse-xbrl-shared.js';
+import { isXbrlFilingUrl, parseXbrlFiling } from '../public/js/data/nse-xbrl-shared.js';
 import { announcementDocumentIdentity } from '../public/js/data/announcements-shared.js';
 import { newsAiEnabled } from './newsletter-openai.mjs';
 import { readNewsAi, NEWS_POLICY_VERSION } from './newsletter-news-ai.mjs';
@@ -24,7 +24,7 @@ export const contentReason = error => error?.reason || (/abort|timeout/i.test(er
 
 export function contentUrl(value, kind) {
   try {
-    const url = new URL(canonicalNseUrl(value));
+    const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password || (url.port && url.port !== '443')) return null;
     const host = url.hostname.toLowerCase();
     const allowed = EXCHANGE_HOSTS.includes(host) || (kind === 'news' && ARTICLE_HOSTS.some(h => host === h || host.endsWith(`.${h}`)));

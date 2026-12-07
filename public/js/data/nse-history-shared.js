@@ -1,4 +1,5 @@
 // Captured history is additive. Absence from NSE's latest RSS window is not a deletion.
+import { canonicalNseUrl } from './nse-xbrl-shared.js';
 export const HISTORY_DAYS = [7, 30, 90];
 const DAY_MS = 86400000;
 const IST_MS = 19800000;
@@ -24,8 +25,12 @@ export function capturedRows(payload) {
 export function mergeFilings(...lists) {
   const byId = new Map();
   for (const list of lists) {
-    for (const row of Array.isArray(list) ? list : []) {
-      if (!row || typeof row.company !== 'string' || !row.company.trim()) continue;
+    for (const found of Array.isArray(list) ? list : []) {
+      if (!found || typeof found.company !== 'string' || !found.company.trim()) continue;
+      // Rows captured while NSE linked `nsearchives.nseindia.in` (7 Dec 2026) are stored under the
+      // `.com` host every reader trusts, so the retained copy and a later `.com` capture are one filing.
+      const url = canonicalNseUrl(found.url);
+      const row = url === found.url ? found : { ...found, url };
       const key = filingKey(row);
       const previous = byId.get(key);
       const older = (Date.parse(row.observedAt || '') || 0) < (Date.parse(previous?.observedAt || '') || 0);

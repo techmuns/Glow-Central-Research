@@ -84,7 +84,7 @@ import { readScreenerConcallCollector } from './screener-concalls-collector.mjs'
 import { bedrockConfig, bedrockConfigured, claudeCredential } from './research-claude.mjs';
 import { reviewNewsEvents, relatedNewsReports, compatibleReports, newsEventsNote } from './newsletter-events.mjs';
 import { attributeNewsRow } from '../public/js/data/company-news-attribution.js';
-import { canonicalNseUrl, isXbrlFilingUrl, readableFilingUrl } from '../public/js/data/nse-xbrl-shared.js';
+import { isXbrlFilingUrl, readableFilingUrl } from '../public/js/data/nse-xbrl-shared.js';
 import { announcementDocumentIdentity } from '../public/js/data/announcements-shared.js';
 import { newsAiEnabled } from './newsletter-openai.mjs';
 import { attachContent, sameContentEvent } from './newsletter-content.mjs';
@@ -393,7 +393,7 @@ export async function readAnnouncements({ env, fetcher = fetch, now = Date.now()
   const filingVenue = (a, fallback = 'Captured filing') => {
     if (['NSE', 'BSE'].includes(upper(a.source))) return upper(a.source);
     if (upper(a.source) === 'SCREENER') return 'Screener';
-    try { const host = new URL(canonicalNseUrl(a.url)).hostname;
+    try { const host = new URL(a.url).hostname;
       if (['www.bseindia.com', 'bseindia.com'].includes(host)) return 'BSE';
       if (['nsearchives.nseindia.com', 'archives.nseindia.com', 'www.nseindia.com'].includes(host)) return 'NSE';
     } catch { /* An unlinked retained filing stays explicit. */ }
@@ -1604,7 +1604,7 @@ const caps = (text, extra = '') => `<span style="font-family:${SANS};font-size:1
 // filing never takes the reader away from the brief they were working down.
 const NEW_TAB = 'target="_blank" rel="noopener noreferrer"';
 const link = (url, inner, style) => (url ? `<a href="${esc(url)}" ${NEW_TAB} style="${style}text-decoration:none;">${inner}</a>` : inner);
-export const readableUrl = (url, dashboardUrl = PRODUCTION_ORIGIN) => (isXbrlFilingUrl(canonicalNseUrl(url)) && dashboardUrl
+export const readableUrl = (url, dashboardUrl = PRODUCTION_ORIGIN) => (isXbrlFilingUrl(url) && dashboardUrl
   ? `${dashboardUrl}${readableFilingUrl(url)}` : url);
 
 /** The dashboard's All Alerts view, narrowed to one company — the same route the host ticker chip opens. */

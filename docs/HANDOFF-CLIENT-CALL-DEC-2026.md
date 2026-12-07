@@ -250,7 +250,10 @@ What the live check found, and what was done:
   instead of `.com`. Every allow-list refused it, so AI Read, the email's source reading and the readable
   XBRL view failed on each new NSE filing (CI caught it). Fixed in #1651: an `.in` address is mapped to the
   `.com` host (same file, checked byte for byte), so no new domain is trusted and one filing keeps one
-  identity.
+  identity. The mapping is applied where NSE rows are parsed and merged (so today's stored `.in` rows turn
+  into `.com` on the next hourly capture) and in AI Read. The newsletter files shared with Sattva are left
+  untouched (their source lock still matches). **Sattva likely has the same NSE problem** — it reads the
+  same feed — and needs its own fix in its repository.
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
