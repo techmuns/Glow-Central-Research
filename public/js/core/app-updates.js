@@ -66,9 +66,12 @@ export function offerAppUpdate(registration, { doc = document, win = window, sw 
       try { waiting.postMessage({ type: 'skip-waiting' }); } catch { win.location.reload(); }
     });
   };
+  const watching = new WeakSet();
   const onFound = () => {
     const next = registration.installing;
-    next?.addEventListener?.('statechange', () => { if (next.state === 'installed') offer(); });
+    if (!next || watching.has(next)) return;
+    watching.add(next);
+    next.addEventListener?.('statechange', () => { if (next.state === 'installed') offer(); });
   };
   const onControl = () => {
     if (asked) { win.location.reload(); return; }
@@ -76,6 +79,8 @@ export function offerAppUpdate(registration, { doc = document, win = window, sw 
   };
   registration.addEventListener?.('updatefound', onFound);
   sw.addEventListener('controllerchange', onControl);
+  // An update another tab already started is past its `updatefound`: watch that installing worker too.
+  onFound();
   offer();
   return () => {
     stopped = true; bar?.remove(); bar = null;

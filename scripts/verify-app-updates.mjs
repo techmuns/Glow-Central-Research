@@ -103,6 +103,15 @@ console.log('PASS failed/successful installs preserve the open reader, cache han
   sw2.dispatchEvent(new Event('controllerchange'));
   assert.equal(reloads, 1, 'another tab is never reloaded under its reader');
   assert.equal(doc.body.children.length, 1, 'it is told the new version is active');
+  // An update another tab already started (installing, its updatefound already fired) is still offered.
+  const sw3 = new EventTarget(); sw3.controller = {}; const reg3 = new EventTarget();
+  const installing = new EventTarget(); installing.state = 'installing'; reg3.installing = installing;
+  doc.body.children = [];
+  offerAppUpdate(reg3, { doc, win, sw: sw3 });
+  assert.equal(doc.body.children.length, 0, 'nothing to offer while it is still installing');
+  installing.state = 'installed'; reg3.installing = null; reg3.waiting = { postMessage() {} };
+  installing.dispatchEvent(new Event('statechange'));
+  assert.equal(doc.body.children.length, 1, 'an update already installing when the tab opened is offered once it waits');
   // The worker honours the explicit request.
   listeners.get('message')({ data: { type: 'skip-waiting' } });
   listeners.get('message')({ data: { type: 'other' } });
