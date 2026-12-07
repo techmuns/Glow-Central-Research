@@ -1,0 +1,96 @@
+#!/usr/bin/env node
+// C1–C9: the Themes view in a browser, against a fixed tracker file. Serves public/ itself.
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { extname, resolve, sep } from 'node:path';
+const { chromium } = await import(`${process.env.PLAYWRIGHT_ROOT}/index.mjs`);
+
+const root = resolve('public');
+const today = new Date().toISOString().slice(0, 10);
+const old = '2026-01-05';
+const ev = (date, text, customer, customerKind) => ({ date, text, url: 'https://www.bseindia.com/x.pdf', source: 'BSE', customer, customerKind, order: !!customer });
+const fixture = {
+  version: 1, themeId: 'defence-components', generatedAt: new Date().toISOString(),
+  inputs: { filingsFrom: '2026-09-01', filingsTo: today, filingDays: 180, filings: 1000, newsCapturedAt: new Date().toISOString(), newsDays: 60, fundingDeals: 50, pricesAsOf: today, bookAsOf: today },
+  public: [
+    { key: 'SUPP', ticker: 'SUPP', name: 'Supplier <b>Precision</b> Ltd', reading: 'b2b2g', why: ['its filings mention defence'], themeFilings: 2, orders: 2, primeOrders: 2, govOrders: 0, customers: [{ name: 'HAL', kind: 'prime', count: 2 }], lastFilingAt: today, evidence: [ev(today, 'Received order from HAL for precision parts', 'HAL', 'prime')], marketCap: '900 Cr.', industry: 'Industrial', return6m: 40.5, cmp: 100, inBook: true },
+    { key: 'GOVT', ticker: 'GOVT', name: 'Govt Seller Ltd', reading: 'direct', why: ['its filings mention defence'], themeFilings: 1, orders: 1, primeOrders: 0, govOrders: 1, customers: [{ name: 'DRDO', kind: 'government', count: 1 }], lastFilingAt: old, evidence: [ev(old, 'Order from DRDO, Ministry of Defence', 'DRDO', 'government')], marketCap: '500 Cr.', industry: null, return6m: -12, cmp: 50, inBook: false },
+    { key: 'BIGP', ticker: 'BIGP', name: 'Big Prime Ltd', reading: 'prime', why: ['a defence business that sells to the forces (others supply it)'], themeFilings: 0, orders: 0, primeOrders: 0, govOrders: 0, customers: [], lastFilingAt: null, evidence: [], marketCap: '90,000 Cr.', industry: 'Aerospace & Defense', return6m: 5, cmp: 300, inBook: false },
+  ],
+  private: [{ key: 'droneco', name: 'DroneCo', why: ['filed under Defence Tech'], sector: 'Advanced Hardware & Technology', subsector: 'Defence Tech', deals: 1, latest: { round: 'Seed', amount: '$2 Mn', date: today, url: 'https://inc42.com/x', publisher: 'Inc42 Funding Galore' }, about: null, customerHint: null, family: null }],
+  signals: [
+    { kind: 'news', date: today, title: 'DAC clears procurement of drones for India', url: 'https://example.com/n1', source: 'Mint', company: null, ticker: null, portfolio: false, bucket: 'driver', india: true },
+    { kind: 'filing', date: today, title: 'Received order from HAL for precision parts', url: 'https://www.bseindia.com/x.pdf', source: 'BSE', company: 'Supplier Precision Ltd', ticker: 'SUPP', customerKind: 'prime', portfolio: true, bucket: 'driver', india: true },
+    { kind: 'news', date: old, title: 'Pentagon seeks budget for munitions', url: 'https://example.com/n2', source: 'Reuters', company: null, ticker: null, portfolio: false, bucket: 'driver', india: false },
+    { kind: 'news', date: old, title: 'Missile programme delayed again in India', url: 'https://example.com/n3', source: 'ET', company: null, ticker: null, portfolio: false, bucket: 'blocker', india: true },
+  ],
+  signalCount: 4,
+};
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/json' };
+let fail = false;
+const server = createServer((req, res) => {
+  const path = new URL(req.url, 'http://x').pathname;
+  if (path === '/data/themes/defence-components.json') { if (fail) { res.writeHead(503); res.end('{}'); return; } res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(fixture)); return; }
+  const file = resolve(root, `.${path === '/' ? '/index.html' : path}`);
+  if (!file.startsWith(root + sep)) { res.writeHead(404); res.end(); return; }
+  try { res.setHeader('content-type', types[extname(file)] || 'application/octet-stream'); res.end(readFileSync(file)); } catch { res.writeHead(404); res.end(); }
+}).listen(0);
+const origin = `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
+  await ctx.addInitScript(() => localStorage.setItem('glow:themes:seen:v1', JSON.stringify({ 'defence-components': '2026-06-01' })));
+  const page = await ctx.newPage();
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+  await page.goto(`${origin}/#/research/themes`);
+  await page.locator('[data-theme-map]').waitFor({ timeout: 30000 });
+  // The rule (C7), in the client's words, and the portfolio line (C9).
+  assert.match(await page.locator('[data-theme-rule]').innerText(), /intermediary layer[\s\S]*Kept aside: Businesses that sell directly to the government/);
+  assert.match(await page.locator('[data-theme-mine]').innerText(), /Supplier <b>Precision<\/b> Ltd/, 'family holdings in the theme are named, as text');
+  // The sector map (C5): drivers from India news only, blockers, top B2B2G, winners and losers by price.
+  const map = await page.locator('[data-theme-map]').innerText();
+  assert.match(map, /DRIVERS · 1[\s\S]*DAC clears procurement/i, 'drivers are India news headlines only');
+  assert.doesNotMatch(map, /Pentagon/, 'a non-India headline is not an India driver');
+  assert.match(map, /BLOCKERS · 1[\s\S]*Missile programme delayed/i);
+  assert.match(map, /TOP PUBLIC · B2B2G · 1[\s\S]*2 orders from HAL/i);
+  assert.match(map, /WINNING[\s\S]*Supplier <b>Precision<\/b> Ltd \+40\.5%/i);
+  assert.match(map, /LOSING[\s\S]*Govt Seller Ltd -12\.0%/i);
+  // Public (C2, C7, C8): every company with its reading; the Order filter narrows to 2nd order.
+  assert.equal(await page.locator('tbody tr[data-row-key]').count(), 3);
+  await page.getByRole('combobox', { name: 'Order' }).selectOption('b2b2g');
+  assert.equal(await page.locator('tbody tr[data-row-key]').count(), 1, 'the 2nd-order filter keeps the B2B2G supplier only');
+  await page.locator('tbody tr[data-row-key]').first().click();
+  const drill = page.locator('[data-theme-company]');
+  await drill.waitFor();
+  assert.match(await drill.innerText(), /Supplies defence businesses \(B2B2G\)[\s\S]*2nd order[\s\S]*customer: HAL \(a defence business\)/);
+  await page.keyboard.press('Escape');
+  // Private (C8).
+  await page.locator('[data-theme-view="private"]').click();
+  await page.locator('tbody tr[data-row-key]', { hasText: 'DroneCo' }).waitFor();
+  assert.match(await page.locator('main').innerText(), /Not stated yet/);
+  // Updates (C3): NEW since the last visit, India only by default, and the holding filter.
+  await page.locator('[data-theme-view="updates"]').click();
+  const updates = page.locator('[data-theme-updates]');
+  assert.equal(await updates.locator('[data-theme-signal]').count(), 3, 'India only hides the Pentagon headline');
+  assert.equal(await updates.getByText('NEW', { exact: true }).count(), 2, 'today’s two items are new since the last visit');
+  await page.locator('[data-theme-india]').uncheck();
+  assert.equal(await updates.locator('[data-theme-signal]').count(), 4);
+  await page.locator('[data-theme-mine-only]').check();
+  assert.equal(await updates.locator('[data-theme-signal]').count(), 1, 'only the update naming a family holding');
+  const u = await updates.innerText(); assert.match(u, /Your holding/); assert.match(u, /Order from a defence business/);
+  // Theses (C1).
+  await page.locator('[data-theme-view="theses"]').click();
+  assert(await page.locator('[data-theme-thesis]').count() >= 8);
+  assert.match(await page.locator('[data-theme-theses]').innerText(), /VC · Blume Ventures[\s\S]*Sell-side · Goldman Sachs/i);
+  assert.equal(await page.locator('main b').count(), 0, 'nothing from the data is markup');
+  // A failed read is said, not shown as an empty theme.
+  fail = true;
+  const p2 = await ctx.newPage();
+  await p2.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+  await p2.goto(`${origin}/#/research/themes?fresh=1`);
+  await p2.getByText(/could not be read .*This is a failed read, not an empty theme/).waitFor({ timeout: 30000 });
+  assert(errors.length === 0, errors.join('\n'));
+  console.log('PASS themes browser: rule and portfolio line, sector map (India drivers/blockers, top B2B2G, winners/losers), 1st/2nd-order filter, evidence drill, private tab, updates (NEW, India only, my holdings), theses, escaped text');
+} finally { await browser.close(); server.close(); }

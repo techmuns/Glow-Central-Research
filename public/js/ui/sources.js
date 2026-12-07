@@ -809,7 +809,19 @@ export function sourceGroups() {
     feeds:'The short “what does this company do” line on each Private Market company card.',
     details:['Reproduced from the company’s own homepage description, Wikipedia’s lead or Wikidata — never written or reworded here, and linked to its source.',
       'A guessed homepage counts only when its own title is the company’s name; a parked page is refused. “Not found”, “not looked up yet” and “could not be read” are stated separately on the card.'],
-    file:'data/private-company-profiles.json · private-company-profiles.yml' }, privateDealsSource()] });
+    file:'data/private-company-profiles.json · private-company-profiles.yml' }, privateDealsSource(), {
+    id:'private-sector-news', name:'Sector news — headlines by private-market sector', url:'https://www.moneycontrol.com/news/business/stocks/', status:'live', readState:'unchecked',
+    cadence:'Rebuilt after every market-news capture (private-company-news.yml).',
+    feeds:'Private Market: the Show sector news panel and “In the sector” on each company card.',
+    details:['Headlines from the news we already capture that carry a sector’s reviewed words (public/js/data/private-sector-terms.js), in the headline only; share-price chatter left out.',
+      'A topic match on a headline — not a verified event and not a story about any one company.'],
+    file:'data/private-sector-news.json · build-private-sector-news.mjs' }, {
+    id:'theme-tracker', name:'Theme tracker — Components for Defence (India)', url:'https://www.bseindia.com/corporates/ann.html', status:'live', readState:'unchecked',
+    cadence:'Rebuilt after each filings, news or funding capture (theme-tracker.yml), hourly fallback.',
+    feeds:'News · Themes: the sector map, Public, Private, Updates and Theses.',
+    details:['Built from the captured exchange filings, market news and private funding reports under the rules in public/js/data/themes.js. Nothing is fetched or generated.',
+      'A listed company’s B2B2G reading comes only from the buyer its own filings name (a defence business, or the government). A filing that names no buyer decides nothing.'],
+    file:'data/themes/defence-components.json · build-theme-tracker.mjs' }] });
   groups.find(g => g.title === 'Earnings & filings').items.push(screenerInsightsSource());
   const x = twitterNews.meta();
   groups.find(g => g.id === 'twitter').items.unshift({ id: 'x-portfolio-search', name: 'X — portfolio-wide company searches',

@@ -5954,6 +5954,16 @@ Private Market follows the scope switch (GLOW-OWNED): Portfolio = rounds of the 
 companies from the GlowVentures book, Watchlist = watched companies, Universe = everything; exact
 company names only. See *Private Market scope* in `docs/GLOW-TEMPLATE-SYNC.md`.
 
+**Themes (GLOW-OWNED, 7 December 2026, C1–C9).** News · Themes is the desk's own sector label (not GICS),
+first theme Components for Defence (India), screened B2B2G at the client's request: target = suppliers to
+the defence businesses that sell to government; direct-to-government is kept aside. `data/themes.js` holds
+each theme's words, its buyer lists and its sourced theses; `scripts/build-theme-tracker.mjs`
+(`theme-tracker.yml`) builds `data/themes/<id>.json` from committed captures only. A listed company's
+reading comes only from the buyer its own filings name — never inferred; a private company's only from a
+word in its own description, labelled a hint. Drivers/blockers are headline words. Sector map, Public,
+Private, Updates (NEW since last visit, India only, my holdings) and Theses. Add a theme by adding one
+entry to `THEMES`. `verify-themes.mjs` and `verify-themes-ui.mjs` are the tests.
+
 **Private Market: many publishers, one row per deal (GLOW-OWNED, 12 November 2026).** Universe tracks
 funding and M&A of Indian private companies from Inc42's table plus Entrackr, ET, Mint, Business
 Standard, BusinessLine, YourStory, HT, TOI, TechCrunch, Tech in Asia and Google News searches

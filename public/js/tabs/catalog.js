@@ -133,6 +133,13 @@ export const TAB_META = Object.freeze({
     // "Build a Tab" picker. Dropping savedViewAvailable:false was the whole fix for the missing option.
     allowEmptyScope: true,
   },
+  'themes': {
+    id: 'themes', title: 'Themes', navigationGroup: 'news-section',
+    subtitle: 'Your own sector themes — who benefits, public and private, and what changed.',
+    // GLOW-OWNED (C1–C9, client call Dec 2026). Market-wide: a theme is the desk's own label over every
+    // listed and private company, so the scope selector does not narrow it; family holdings are marked.
+    subviews: [], scopeIndependent: true, allowEmptyScope: true, savedViewAvailable: false,
+  },
   'public-chatter': {
     id: 'public-chatter',
     title: 'Public Chatter',

@@ -61,18 +61,18 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | B4 | Weekly private-markets email | "a weekly email for the private markets" (2:31) | ✅ | exists since 21 Oct, Monday 09:00 IST (`docs/PRIVATE-MARKETS-INTELLIGENCE.md`) |
 | B5 | Sector-level news for private companies | "sector insight sector activity" (2:47) | ✅ | #1648: **Show sector news** panel on Private Market (sectors follow the scope: Portfolio = the family's private companies' sectors) and **In the sector** on the company card. One reviewed word list per sector, headline words only, share-price chatter left out; rebuilt after every news capture. Only 12 of the family's 51 private companies have a sector on a captured deal — the rest show no sector news. Not yet in the weekly private-markets email |
 
-### C. Sector intelligence / targeting engine (flagship) — none built yet
-| # | Task | Client's words | Status |
-|---|---|---|---|
-| C1 | Theme engine: VC + sell-side theses in one place; works both ways | "Sequoia machine 2.0… Goldman… one single place" (4:45) | ❌ |
-| C2 | 1st / 2nd-order beneficiaries, public or private, with a filter | "first order second order… public or private" (5:40) | ❌ |
-| C3 | Per-theme data pipeline — an update flags the company | "the tracker updates" (7:52) | ❌ |
-| C4 | Custom theme labels (not GICS) | "call anything a sector" (11:13) | ❌ |
-| C5 | Sector map: drivers, blockers, winners/losers, top private & public | "major drivers… blockers… who is winning" (10:22) | ❌ |
-| C6 | First case study: India "Components for Defense" | "let's start with defense components" (10:09) | ❌ |
-| C7 | B2B2G only: enablers with an intermediary; exclude direct-to-government | "intermediary layer… keep aside" (11:46) | ❌ |
-| C8 | Two tabs: Public and Private | "one tab for public… one for private" (14:39) | ❌ |
-| C9 | India version of the US hedge-fund format | "do something like this for India" (9:10) | ❌ |
+### C. Sector intelligence / targeting engine (flagship) — built as **News · Themes** (#1648)
+| # | Task | Client's words | Status | Notes |
+|---|---|---|---|---|
+| C1 | Theme engine: VC + sell-side theses in one place; works both ways | "Sequoia machine 2.0… Goldman… one single place" (4:45) | 🟨 | **Theses** tab: 10 real published sources (Blume Ventures, Goldman Sachs via press, Morgan Stanley via press, Inc42, Business Today, Zetwerk, Mergermarket, KPMG), each linked with a labelled one-line summary. Found by web search; no Sequoia/Peak XV defence thesis exists publicly. Not yet automatic (new blog posts are not fetched), and a new theme is added by one code entry, not from the screen |
+| C2 | 1st / 2nd-order beneficiaries, public or private, with a filter | "first order second order… public or private" (5:40) | ✅ | **Order** filter: 2nd order = supplies defence businesses (B2B2G), 1st order = sells to government / is a defence business; Public and Private tabs |
+| C3 | Per-theme data pipeline — an update flags the company | "the tracker updates" (7:52) | ✅ | `theme-tracker.yml` rebuilds after every filings, news, funding or price capture. **Updates** tab: filings, headlines, rounds, NEW since your last visit, India only, "only my holdings". Not emailed yet |
+| C4 | Custom theme labels (not GICS) | "call anything a sector" (11:13) | 🟨 | A theme is the desk's own label with its own words and rules (`themes.js`). Adding a second theme is one code entry — no "create a theme" screen yet |
+| C5 | Sector map: drivers, blockers, winners/losers, top private & public | "major drivers… blockers… who is winning" (10:22) | ✅ | Sector map: drivers and blockers = India headlines with driver/blocker words; winners/losers = 6-month share price; top public B2B2G (by orders from defence businesses); top private (latest rounds); your holdings in the theme |
+| C6 | First case study: India "Components for Defense" | "let's start with defense components" (10:09) | ✅ | Live on 7 Dec data: 55 listed, 68 private, ~440 updates |
+| C7 | B2B2G only: enablers with an intermediary; exclude direct-to-government | "intermediary layer… keep aside" (11:46) | ✅ | Read from **who the company's own filings say the order is from**: HAL/BEL/Mazagon/BrahMos/L&T… = B2B2G; MoD/DRDO/Army/Navy = direct (kept aside). 4 listed proven B2B2G today (Innomet, Omnitech, Maestros, Millworks), 4 direct. Most companies' filings name no buyer → "not named yet". Private: only a hint from the company's own description |
+| C8 | Two tabs: Public and Private | "one tab for public… one for private" (14:39) | ✅ | Public and Private tabs (plus Updates and Theses) |
+| C9 | India version of the US hedge-fund format | "do something like this for India" (9:10) | 🟨 | Procurements (orders with buyer), raises (private rounds), portfolio impact (family holdings flagged — PARAS, HAL, MIDHANI, Big Bang Boom). Not yet: a separate "programmes" view, amounts summed per company |
 
 (`theme-exposures.js` is a small reviewed GLP-1 map, not this engine.)
 
@@ -142,10 +142,10 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026, after A5, F2, B2, B1 and B5)
-- ✅ **Done: 41** — A3, A4, A5, A6, A8, B1, B2, B4, B5, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
-- 🟨 **Partly: 4** — B3, F2 (switched on; live check pending), F4, G4
-- ❌ **Not done: 11** — C1–C9, E1, I1
+### Totals (7 Dec 2026, after A5, F2, B2, B1, B5 and C1–C9)
+- ✅ **Done: 47** — A3, A4, A5, A6, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
+- 🟨 **Partly: 7** — B3, C1, C4, C9, F2 (switched on; live check pending), F4, G4
+- ❌ **Not done: 2** — E1, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
@@ -154,7 +154,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~, ~~H5~~ — **done, #1646 merged 7 Dec**.
 3. Before Thursday's quality review: **I1** (Munshot chat comparison); ~~switch on the web-search pass (**F2**)~~ — switched on 7 Dec, confirm it works live.
 4. Private Market intelligence: ~~**A5**~~, ~~**B2**~~, ~~**B1**~~, ~~**B5**~~ — all done (#1648). Possible next: put sector news in the weekly private-markets email; give the 39 family private companies with no captured deal a sector.
-5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
+5. The flagship: ~~**C1–C9**~~ built as News · Themes (#1648), Components for Defence first. Next for it: a "create a theme" screen (C4), automatic thesis collection (C1), a programmes view (C9), theme updates in the email.
 6. Ask the client: **A7** (rename?), **E3** and **G14** (screenshots), **H4** (build or not), **K1** (the email), **E1** (where the DCF dashboard lives).
 
 ### F2 and the CG checklist (7 Dec 2026)
@@ -210,11 +210,11 @@ A7	Confirm tracker name ("private investments")	"just say private investments" (
 A8	Stale-cache bug — old view until hard refresh; bust SW cache on deploy	"I'm seeing framework portfolio test… old cache may be there" (18:16)	☐
 B. Private Market — Intelligence
 #	Task	Client's words (time)	Flag
-B1	Peers / "more like this" — private peers in the same sector to reach out to	"Netflix more like this… peers… same sector which we may be able to talk to" (21:47)	☑
+B1	Peers / "more like this" — private peers in the same sector to reach out to	"Netflix more like this… peers… same sector which we may be able to talk to" (21:47)	☐
 B2	Sector funding-trend bar chart (quarter-wise, split by sector, ~1–2 yrs)	"which sector received how much funding… bar chart quarter wise… split sector wise" (22:15)	☐
 B3	Apply public news/announcement pipeline to private companies (company + sector) → dashboard/email	"anything related to the sector or the company… captured and displayed… or email" (1:59)	◐
 B4	Weekly email for private markets (portfolio companies first)	"Do you want a weekly email for the private markets" (2:31)	◐ confirm vs existing
-B5	Capture sector-level news for private (not just company keyword)	"sector insight sector activity… anything happening in the sector" (2:47)	☑
+B5	Capture sector-level news for private (not just company keyword)	"sector insight sector activity… anything happening in the sector" (2:47)	☐
 C. Sector Intelligence / Targeting engine (public + private) — flagship
 #	Task	Client's words (time)	Flag
 C1	Theme engine: aggregate what VCs + sellside (Goldman) say about a theme into one place; works bottom-up & top-down	"track every VC… Sequoia machine 2.0… Goldman… one single place"; "work both ways" (4:45, 7:23)	☐
@@ -368,6 +368,12 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   already capture, with one reviewed word list per sector (~1,000 headlines in 30 days across 18 sectors;
   share-price chatter dropped). Limit: only 12 of the family's 51 private companies have a sector on a
   captured deal. Now 41 done, 11 not done. Next: C1–C9.
+- **7 Dec 2026 (C1–C9)** — Built **News · Themes**, first theme *Components for Defence (India)*, B2B2G.
+  Listed companies are read from who their own filings say the order is from (defence business = target,
+  government = kept aside). Sector map, Public / Private / Updates / Theses tabs, family holdings flagged,
+  rebuilt after every capture. 10 real published theses (VC + sell-side via press). Now 47 done, 7 partly,
+  2 not done. The live URL could not be opened from this session (network), so checks were run on main's
+  code, which GitHub shows Cloudflare built successfully.
 
 ---
 
