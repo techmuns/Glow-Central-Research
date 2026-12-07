@@ -8,7 +8,7 @@ import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
 import * as refreshRegistry from '../core/refresh.js';
 import { revalidatedJson } from '../core/store.js';
-import { withCanonicalSector, isSectorSet, sectorSetValue, sectorSetOf, sectorSetLabel, canonicalSectorValue } from '../data/private-sectors.js';
+import { withCanonicalSectors, isSectorSet, isSubValue, sectorSetValue, sectorSetOf, sectorValueLabel, sectorValueMatches, sectorTree, subValue, canonicalSectorValue } from '../data/private-sectors.js';
 import * as watchlist from '../core/watchlist.js';
 import { nameKey, privateCompanyMatcher, readPrivateCompanies } from '../data/private-companies.js';
 import { holdingMembership, watchScopeCompanies, isPreviousScope } from '../data/scope.js';
@@ -245,9 +245,10 @@ function newsCoverage() {
     <p class="mt-2 text-sm">Kept current automatically: GitHub reads every feed hourly; if this page finds the capture more than 75 minutes old it starts a fresh read itself (at most every 30 minutes); and the page re-reads the published file every five minutes, and every minute while a read is running.</p>
     <details class="mt-2"><summary class="text-sm">Feed status</summary>${rows}</details>`;
 }
-// A6: every deal row shows its sector under one clean name (data/private-sectors.js); the source's own
-// spelling stays on the row as `sectorAsPublished` and in the export's original source fields.
-const dealRows = () => dealFeed.consolidated(feed.rows()).map(withCanonicalSector);
+// A6 + A5: every deal row shows its sector and sub-sector under one clean name each
+// (data/private-sectors.js); the source's own spellings stay on the row (`sectorAsPublished`,
+// `subsectorAsPublished`) and in the export's original source fields.
+const dealRows = () => withCanonicalSectors(dealFeed.consolidated(feed.rows()));
 
 // A4: the Sectors filter takes one sector from its dropdown OR several from this picker. Several are
 // written into the same filter value (`sectors:A|B`), so the count, the saved view and the export all
@@ -256,16 +257,16 @@ const dealRows = () => dealFeed.consolidated(feed.rows()).map(withCanonicalSecto
 function sectorFilter(rows) {
   const names = [...new Set(rows.map(r => r.sector).filter(v => v && !/^[-–—_]$/.test(v)))].sort((a, b) => a.localeCompare(b));
   return { label:'Sectors', options:[{ value:'all', label:'All sectors' }, ...names.map(value => ({ value, label:value }))],
-    normalizeValue:canonicalSectorValue, accepts:isSectorSet, optionFor:value => ({ value, label:sectorSetLabel(value) }),
-    match:(r, v) => !v || v === 'all' || sectorSetOf(v).includes(r.sector) };
+    normalizeValue:canonicalSectorValue, accepts:v => isSectorSet(v) || isSubValue(v), optionFor:value => ({ value, label:sectorValueLabel(value) }),
+    match:sectorValueMatches };
 }
 // The list is read when the picker opens, from the rows the table holds now, so a capture that lands
 // after the toolbar was drawn is never missing from it.
 let pickerRows = [];
 function sectorPicker(rows) {
   pickerRows = rows;
-  const html = `<button type="button" data-sector-pick aria-haspopup="true" aria-expanded="false" title="Choose several sectors"
-    class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">Several sectors…</button>`;
+  const html = `<button type="button" data-sector-pick aria-haspopup="true" aria-expanded="false" title="Choose sectors and sub-sectors"
+    class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">Sectors &amp; sub-sectors…</button>`;
   return { html, wire(host) {
     const select = host.querySelector('[data-table-filter="1"]'), btn = host.querySelector('[data-sector-pick]');
     if (!select || !btn) return null;
@@ -281,32 +282,72 @@ function sectorPicker(rows) {
     const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); close(true); } };
     const apply = list => {
       const value = sectorSetValue(list);
-      [...select.options].filter(o => isSectorSet(o.value) && o.value !== value).forEach(o => o.remove());
-      if (isSectorSet(value) && ![...select.options].some(o => o.value === value)) select.add(new Option(sectorSetLabel(value), value));
+      const custom = v => isSectorSet(v) || isSubValue(v);
+      [...select.options].filter(o => custom(o.value) && o.value !== value).forEach(o => o.remove());
+      if (custom(value) && ![...select.options].some(o => o.value === value)) select.add(new Option(sectorValueLabel(value), value));
       if (select.value !== value) { select.value = value; select.dispatchEvent(new Event('change', { bubbles:true })); }
     };
+    // A5: a tree — each sector with its deal count, opening to the sub-sectors its deals were filed
+    // under. Ticking a sector takes all of it; ticking sub-sectors takes just those. A find box narrows
+    // the list, because 30 sectors and ~200 sub-sectors is the "long list" the client asked to tame.
     const open = () => {
       const chosen = new Set(sectorSetOf(select.value));
-      const counts = new Map();
-      for (const r of pickerRows) if (r.sector) counts.set(r.sector, (counts.get(r.sector) || 0) + 1);
-      const names = [...counts.keys()].sort((a, b) => a.localeCompare(b));
+      const tree = sectorTree(pickerRows);
       menu = document.createElement('div');
-      menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'Choose sectors');
+      menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'Choose sectors and sub-sectors');
       menu.dataset.sectorMenu = '';
       menu.className = 'z-50 rounded-xl bg-white p-3 shadow-lg ring-1 ring-slate-200';
       const r = btn.getBoundingClientRect();
-      Object.assign(menu.style, { position:'fixed', top:`${Math.round(r.bottom + 6)}px`, left:`${Math.round(Math.max(8, Math.min(r.left, window.innerWidth - 288)))}px`, width:'280px' });
-      menu.innerHTML = `<p class="text-xs font-semibold text-slate-700">Choose one or more sectors</p>
-        <div class="mt-2 max-h-72 overflow-y-auto">${names.map(n => `<label class="flex items-center gap-2 rounded-md px-2 py-1 text-sm text-slate-700 hover:bg-slate-50">
-          <input type="checkbox" class="accent-indigo-600" value="${esc(n)}"${chosen.has(n) ? ' checked' : ''}><span>${esc(n)}</span><span class="ml-auto text-xs tabular-nums text-slate-400">${counts.get(n)}</span></label>`).join('')}</div>
+      Object.assign(menu.style, { position:'fixed', top:`${Math.round(r.bottom + 6)}px`, left:`${Math.round(Math.max(8, Math.min(r.left, window.innerWidth - 348)))}px`, width:'340px' });
+      const node = n => {
+        const whole = chosen.has(n.sector), some = n.subs.some(s => chosen.has(subValue(n.sector, s.name)));
+        return `<div data-sector-node="${esc(n.sector)}">
+          <div class="flex items-center gap-2 rounded-md px-2 py-1 text-sm text-slate-700 hover:bg-slate-50">
+            <label class="flex min-w-0 flex-1 items-center gap-2"><input type="checkbox" class="accent-indigo-600" data-sector-box value="${esc(n.sector)}"${whole ? ' checked' : ''}><span class="truncate">${esc(n.sector)}</span></label>
+            <span class="text-xs tabular-nums text-slate-400">${n.count}</span>
+            ${n.subs.length ? `<button type="button" data-sector-expand aria-expanded="${some ? 'true' : 'false'}" title="Show its sub-sectors" class="rounded px-1 text-xs font-semibold text-indigo-600 hover:bg-indigo-50">${some ? '▾' : '▸'} ${n.subs.length}</button>` : ''}
+          </div>
+          <div data-sector-subs class="ml-6 border-l border-slate-100 pl-2"${some ? '' : ' hidden'}>${n.subs.map(s => `<label data-sub-row class="flex items-center gap-2 rounded-md px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-50">
+            <input type="checkbox" class="accent-indigo-600" data-sub-box value="${esc(subValue(n.sector, s.name))}"${whole || chosen.has(subValue(n.sector, s.name)) ? ' checked' : ''}><span class="truncate">${esc(s.name)}</span><span class="ml-auto tabular-nums text-slate-400">${s.count}</span></label>`).join('')}</div></div>`;
+      };
+      menu.innerHTML = `<p class="text-xs font-semibold text-slate-700">Choose sectors, or open one to pick its sub-sectors</p>
+        <input type="search" data-sector-find placeholder="Find a sector or sub-sector" aria-label="Find a sector or sub-sector" class="mt-2 w-full rounded-md border border-slate-200 px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <div class="mt-2 max-h-80 overflow-y-auto">${tree.map(node).join('')}</div>
         <div class="mt-2 flex items-center justify-between border-t pt-2">
           <button type="button" data-sector-clear class="rounded-md px-2 py-1 text-sm font-semibold text-slate-700 hover:bg-slate-50">Clear</button>
           <button type="button" data-sector-apply class="rounded-md bg-indigo-600 px-3 py-1 text-sm font-semibold text-white">Show these</button></div>`;
       document.body.appendChild(menu);
       btn.setAttribute('aria-expanded', 'true');
+      const sync = n => { // the sector box reads its sub-sectors: all ticked, some (half), or none
+        const subs = [...n.querySelectorAll('[data-sub-box]')], box = n.querySelector('[data-sector-box]');
+        if (!subs.length) return;
+        const on = subs.filter(b => b.checked).length;
+        box.checked = on === subs.length; box.indeterminate = on > 0 && on < subs.length;
+      };
+      menu.querySelectorAll('[data-sector-node]').forEach(n => {
+        sync(n);
+        n.querySelector('[data-sector-box]').addEventListener('change', e => { n.querySelectorAll('[data-sub-box]').forEach(b => { b.checked = e.target.checked; }); e.target.indeterminate = false; });
+        n.querySelectorAll('[data-sub-box]').forEach(b => b.addEventListener('change', () => sync(n)));
+        const ex = n.querySelector('[data-sector-expand]'), list = n.querySelector('[data-sector-subs]');
+        ex?.addEventListener('click', () => { const show = list.hidden; list.hidden = !show; ex.setAttribute('aria-expanded', String(show)); ex.textContent = `${show ? '▾' : '▸'} ${n.querySelectorAll('[data-sub-box]').length}`; });
+      });
+      menu.querySelector('[data-sector-find]').addEventListener('input', e => {
+        const q = e.target.value.trim().toLowerCase();
+        menu.querySelectorAll('[data-sector-node]').forEach(n => {
+          const hit = n.dataset.sectorNode.toLowerCase().includes(q);
+          let subHit = false;
+          n.querySelectorAll('[data-sub-row]').forEach(row => { const m = !q || hit || row.textContent.toLowerCase().includes(q); row.hidden = !m; subHit ||= !!q && !hit && m; });
+          n.hidden = !!q && !hit && !subHit;
+          if (subHit) n.querySelector('[data-sector-subs]').hidden = false;
+        });
+      });
+      const picked = () => [...menu.querySelectorAll('[data-sector-node]')].flatMap(n => {
+        const box = n.querySelector('[data-sector-box]');
+        return box.checked ? [box.value] : [...n.querySelectorAll('[data-sub-box]:checked')].map(b => b.value);
+      });
       menu.querySelector('[data-sector-clear]').onclick = () => { apply([]); close(true); };
-      menu.querySelector('[data-sector-apply]').onclick = () => { apply([...menu.querySelectorAll('input:checked')].map(i => i.value)); close(true); };
-      (menu.querySelector('input') || menu.querySelector('button'))?.focus();
+      menu.querySelector('[data-sector-apply]').onclick = () => { apply(picked()); close(true); };
+      (menu.querySelector('[data-sector-find]') || menu.querySelector('button'))?.focus();
       document.addEventListener('mousedown', outside, true); document.addEventListener('keydown', onKey, true);
     };
     const toggle = () => (menu ? close() : open());

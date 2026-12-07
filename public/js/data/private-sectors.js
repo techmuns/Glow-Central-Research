@@ -115,6 +115,128 @@ export const sectorSetLabel = (v) => {
  */
 export function canonicalSectorValue(v) {
   if (typeof v !== 'string' || !v || v === 'all') return v;
-  if (isSectorSet(v)) return sectorSetValue(sectorSetOf(v).map((s) => canonicalSector(s) || s));
-  return canonicalSector(v) || v;
+  // A sub-sector item keeps its sub-sector and moves its sector to today's name.
+  const one = (s) => (s.includes(' › ') ? `${canonicalSector(s.slice(0, s.indexOf(' › '))) || s.slice(0, s.indexOf(' › '))}${s.slice(s.indexOf(' › '))}` : canonicalSector(s) || s);
+  if (isSectorSet(v)) return sectorSetValue(sectorSetOf(v).map(one));
+  return one(v);
+}
+
+// ---- A5: sector → sub-sector, Tracxn-style ("consumer and within consumer sub sector… right now it's
+// a long list", client call Dec 2026). The deal sources print a sub-sector beside each sector (236
+// spellings on the 7 Dec 2026 capture), so the tree is the source's own: each sector lists the
+// sub-sectors its deals were filed under. Sub-sector spellings get the same clean-up as sectors: case,
+// spacing, plurals and plain typos only; two different sub-sectors are never folded together.
+
+const SUB_SEP = ' › ';
+// Display name ← the published spellings that mean it (typos and plain synonyms only).
+const SUB_FIX = {
+  'Lending Tech': ['Lendingtech', 'Lendigtech', 'Lendinghtech', 'Leadingtech', 'Lendintech', 'Lendigntech'],
+  'Application Layer': ['Aplication Layer'],
+  'Manufacturing Solutions': ['Manufacturing Soutions', 'Mnaufacturing Solutions'],
+  'Electric Vehicles': ['Electric Vehical', 'Electirc Vehicle', 'EV'],
+  'Hyperlocal Services': ['Hyperlocal Serives', 'Hyperlocal Serices', 'Hypelocal Services'],
+  'Social Networking Platform': ['Social Netwroking Platform'],
+  'Transport Tech': ['Transpor Tech', 'Transportech'],
+  'Aerial Vehicles': ['Aerial Vechicle', 'Aeriel Vehicles'],
+  'Vertical Marketplace': ['Verticle Marketplace', 'Vertial Marketplace'],
+  'Quick Commerce': ['Quick Commercce'],
+  'Gaming': ['Gamming'],
+  'Digital Content': ['Digital Contnet'],
+  'Market Linkage': ['Market Linkange', 'Maket Linkage'],
+  'Investment Tech': ['Investmen Tech', 'Invest Tech'],
+  'Accommodation': ['Accomodation'],
+  'In-Clinic Healthcare': ['In-Clincal Heathcare'],
+  'Test Preparation': ['Test Preperation'],
+  'Enterprise Services': ['Entetprise Services'],
+  'Space Tech': ['Spacetech'],
+  'Drone Tech': ['Dronetech', 'Drones'],
+  'Defence Tech': ['Defencetech', 'Defense Tech', 'Defensetech'],
+  'K-12': ['K12'],
+  'Lifesciences': ['Lifescience'],
+  'Listing & Discovery': ['Listing & Discoveries'],
+  'Last Mile Delivery': ['Last mile deliveries'],
+  'Logistics SaaS': ['Logistic SaaS'],
+  'Internet of Things (IoT) & Hardware': ['Internet Of Things(IoT) & Hardware'],
+  'Wealth Tech': ['Wealthtech'],
+  'Semiconductors': ['Semiconductor'],
+  'Solar Tech': ['SolarTech'],
+  'Medtech': ['MedTech'],
+  'Ride Hailing': ['Ride-Hailing'],
+};
+// Letters only, lower case, one trailing plural "s" dropped: "Climate tech" = "Climate Tech",
+// "Electric Vehicle" = "Electric Vehicles".
+const subNorm = (raw) => String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/s$/, '');
+const SUB_ALIAS = new Map();
+for (const [name, spellings] of Object.entries(SUB_FIX)) for (const s of [name, ...spellings]) SUB_ALIAS.set(subNorm(s), name);
+
+/** A published sub-sector tidied of stray marks and line breaks; '' when the source left it blank. */
+export function tidySubsector(raw) {
+  const text = String(raw ?? '').replace(/\*+/g, '').replace(/\s+/g, ' ').replace(/\(\s+/g, '(').trim();
+  return !text || /^[-–—_]+$/.test(text) ? '' : text;
+}
+
+/**
+ * A namer for one capture: each sub-sector shown under one name — the fixed name for a known typo
+ * or synonym, otherwise the spelling the capture uses most (ties: alphabetical), so "Climate tech"
+ * shows as "Climate Tech" when that is how most deals print it.
+ */
+export function subsectorNamer(rows) {
+  const counts = new Map();
+  for (const r of rows || []) {
+    const text = tidySubsector(r?.subsector); if (!text) continue;
+    const key = SUB_ALIAS.has(subNorm(text)) ? `fix:${SUB_ALIAS.get(subNorm(text))}` : subNorm(text);
+    const m = counts.get(key) || new Map(); m.set(text, (m.get(text) || 0) + 1); counts.set(key, m);
+  }
+  const shown = new Map();
+  for (const [key, m] of counts) shown.set(key, key.startsWith('fix:') ? key.slice(4) : [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0]);
+  return (raw) => {
+    const text = tidySubsector(raw); if (!text) return '';
+    const fixed = SUB_ALIAS.get(subNorm(text)); if (fixed) return fixed;
+    return shown.get(subNorm(text)) || text;
+  };
+}
+
+/** Rows with sector and sub-sector shown under one name each; the source's own words kept beside. */
+export function withCanonicalSectors(rows) {
+  const name = subsectorNamer(rows);
+  return (rows || []).map((row) => {
+    const r = withCanonicalSector(row);
+    if (!r || typeof r !== 'object') return r;
+    const sub = name(r.subsector);
+    return sub === (r.subsector ?? '') ? r : { ...r, subsector: sub, subsectorAsPublished: row.subsector };
+  });
+}
+
+export const subValue = (sector, sub) => `${sector}${SUB_SEP}${sub}`;
+export const isSubValue = (v) => typeof v === 'string' && !isSectorSet(v) && v.includes(SUB_SEP);
+const subPart = (item) => (item.includes(SUB_SEP) ? item.slice(item.indexOf(SUB_SEP) + SUB_SEP.length) : item);
+
+/** One predicate for the Sectors filter: a whole sector, or one sub-sector within its sector. */
+export function sectorValueMatches(row, v) {
+  if (!v || v === 'all') return true;
+  const set = sectorSetOf(v);
+  return set.includes(row?.sector) || (!!row?.subsector && set.includes(subValue(row.sector, row.subsector)));
+}
+
+/** The label a chosen value reads as on the dropdown. */
+export function sectorValueLabel(v) {
+  const list = sectorSetOf(v);
+  const subs = list.filter((x) => x.includes(SUB_SEP)).length;
+  if (list.length === 1) return list[0];
+  if (list.length === 2) return list.map(subPart).join(' + ');
+  return subs ? `${list.length} sectors / sub-sectors` : `${list.length} sectors`;
+}
+
+/** The tree the picker shows: every sector with its deal count, and its sub-sectors with theirs. */
+export function sectorTree(rows) {
+  const tree = new Map();
+  for (const r of rows || []) {
+    if (!r?.sector) continue;
+    const node = tree.get(r.sector) || { sector: r.sector, count: 0, subs: new Map() };
+    node.count += 1;
+    if (r.subsector) node.subs.set(r.subsector, (node.subs.get(r.subsector) || 0) + 1);
+    tree.set(r.sector, node);
+  }
+  return [...tree.values()].sort((a, b) => a.sector.localeCompare(b.sector))
+    .map((n) => ({ sector: n.sector, count: n.count, subs: [...n.subs].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name, count]) => ({ name, count })) }));
 }
