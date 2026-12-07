@@ -182,6 +182,11 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
   the code reviewer and fixed: the new-version notice could miss an update another tab had started;
   a 60-character duplicate framework name froze the page. Now 37 done, 15 not done. Next: I1 (Munshot
   chat comparison) and F2 (web search on — needs spend approval), then A5, B2, B1, B5, then C1–C9.
+- **7 Dec 2026 (CI blocker)** — #1646: one research check was failing on main too, not only on this
+  PR. Belrise's newest Google News link was 1,244 characters long and pushed its IPO and insider-trade
+  rows out of the research packet. Now an over-long link on another source's row is dropped (never
+  cut short) before a source loses its only row. The row keeps its date and title. A fixed test
+  covers it.
 
 ---
 
