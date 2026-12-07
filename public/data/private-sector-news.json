@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-07T14:48:58.880Z",
+ "newsCapturedAt": "2026-12-07T15:43:40.949Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 97,
+   "count": 98,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms",
+     "title": "StockGro parent AssetGro Fintech gets Sebi nod to float IPO",
+     "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-07T14:41:43.000Z",
+     "firstSeenAt": "2026-12-07T15:43:40.949Z",
+     "term": "Fintech"
+    },
     {
      "id": "14097401",
      "title": "Will tighter monetary policy threaten NBFC margins, deepen sector divergence?",
@@ -268,15 +277,6 @@
      "at": "2026-11-25T08:04:16.000Z",
      "firstSeenAt": "2026-11-25T08:51:39.826Z",
      "term": "UPI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/strong-economic-growth-supportive-policies-to-sustain-nbfc-credit-demand-fitch/articleshow/136151230.cms",
-     "title": "Strong economic growth, supportive policies to sustain NBFC credit demand: Fitch",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/strong-economic-growth-supportive-policies-to-sustain-nbfc-credit-demand-fitch/articleshow/136151230.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-25T07:56:03.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 437,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/education/from-data-to-decisions-why-business-leaders-need-to-understand-analytics-and-ai/articleshow/136531713.cms",
+     "title": "From data to decisions: Why business leaders need to understand analytics and AI",
+     "url": "https://economictimes.indiatimes.com/industry/services/education/from-data-to-decisions-why-business-leaders-need-to-understand-analytics-and-ai/articleshow/136531713.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-07T13:48:54.000Z",
+     "firstSeenAt": "2026-12-07T14:52:05.404Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/centre-alerts-to-threat-from-ai-agents-for-indias-banking-financial-sector/articleshow/136521457.cms",
      "title": "Centre alerts to threat from AI agents for India's banking, financial sector",
@@ -1578,15 +1587,6 @@
      "url": "https://www.livemint.com/companies/ai-coding-startup-cognition-valued-at-78-billion-in-new-round-11796323183963.html",
      "publisher": "Mint",
      "at": "2026-12-03T18:39:43.000Z",
-     "firstSeenAt": "2026-12-04T02:01:21.689Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/ai-upgrade-may-spare-indias-cctv-network-a-costly-overhaul/articleshow/136421137.cms",
-     "title": "AI may save India's CCTV network a costly overhaul",
-     "url": "https://economictimes.indiatimes.com/ai/ai-insights/ai-upgrade-may-spare-indias-cctv-network-a-costly-overhaul/articleshow/136421137.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-03T13:36:10.000Z",
      "firstSeenAt": "2026-12-04T02:01:21.689Z",
      "term": "AI"
     }
@@ -1936,8 +1936,17 @@
    ]
   },
   "Deeptech": {
-   "count": 30,
+   "count": 31,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/bitcoin-vs-gold-should-investors-sell-cryptocurrency-and-buy-gold-amid-quantum-computing-security-concerns-11796654043046.html",
+     "title": "Bitcoin vs gold: Should investors sell cryptocurrency and buy gold amid quantum computing security concerns?",
+     "url": "https://www.livemint.com/money/personal-finance/bitcoin-vs-gold-should-investors-sell-cryptocurrency-and-buy-gold-amid-quantum-computing-security-concerns-11796654043046.html",
+     "publisher": "Mint",
+     "at": "2026-12-07T14:40:29.000Z",
+     "firstSeenAt": "2026-12-07T14:52:05.404Z",
+     "term": "quantum computing"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/nvidia-chips-trained-ai-for-iranian-owned-chinese-satellite-that-targeted-us-bases-report-11796361335617.html",
      "title": "Nvidia chips trained AI for Iranian-owned Chinese satellite that targeted US bases: Report",
@@ -2198,15 +2207,6 @@
      "at": "2026-11-10T01:00:06.000Z",
      "firstSeenAt": "2026-11-10T03:08:33.617Z",
      "term": "satellite"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/nasa-s-swift-burns-up-highlighting-challenges-of-boosting-satellites-126110800490_1.html",
-     "title": "Nasa's Swift burns up, highlighting challenges of boosting satellites",
-     "url": "https://www.business-standard.com/technology/tech-news/nasa-s-swift-burns-up-highlighting-challenges-of-boosting-satellites-126110800490_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-08T13:03:59.000Z",
-     "firstSeenAt": "2026-11-08T13:42:03.149Z",
-     "term": "satellites"
     }
    ]
   },
@@ -3163,8 +3163,17 @@
    ]
   },
   "Logistics": {
-   "count": 15,
+   "count": 16,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/propstack-inks-pact-with-knight-frank-india-to-provide-data-on-office-warehousing-assets/articleshow/136529900.",
+     "title": "Propstack inks pact with Knight Frank India to provide data on office, warehousing assets",
+     "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/propstack-inks-pact-with-knight-frank-india-to-provide-data-on-office-warehousing-assets/articleshow/136529900.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-07T12:45:49.000Z",
+     "firstSeenAt": "2026-12-07T14:52:05.404Z",
+     "term": "warehousing"
+    },
     {
      "id": "mint:www.livemint.com/companies/electronics-startups-join-hands-to-overcome-supply-chain-disruptions-11796272098204.html",
      "title": "Electronics startups join hands to overcome supply chain disruptions",
@@ -3597,5 +3606,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-07T14:50:14.788Z"
+ "generatedAt": "2026-12-07T15:44:42.619Z"
 }

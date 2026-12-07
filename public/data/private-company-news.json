@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-07T14:48:58.880Z",
+ "newsCapturedAt": "2026-12-07T15:43:40.949Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:economic-times:economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms:private:assetgrofintech",
+   "entityId": "private:assetgrofintech",
+   "company": "Assetgro Fintech",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-07T14:41:43.000Z",
+   "firstSeenAt": "2026-12-07T15:43:40.949Z",
+   "title": "StockGro parent AssetGro Fintech gets Sebi nod to float IPO",
+   "summary": "AssetGro Fintech Ltd has secured approval from the Securities and Exchange Board of India (Sebi) for its upcoming initial public offering, aiming to raise between Rs 2,000 and Rs 2,500 crore. This IPO will feature about Rs 800 crore in new issues alongside an offer-for-sale from current shareholders. With its platform StockGro, AssetGro provides valuable stock analysis and tools for investors, coi",
+   "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms",
+   "publisher": "Economic Times"
+  },
   {
    "id": "pcn:economic-times:economictimes.indiatimes.com/news/new-updates/zepto-delivery-partner-earning-rs-15000-a-month-rejects-rs-20000-office-job-says-i-love-riding-a-bike-cant-sit-in-one-place/articlesho:private:zepto",
    "entityId": "private:zepto",
@@ -301,5 +315,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-07T14:50:14.037Z"
+ "generatedAt": "2026-12-07T15:44:41.803Z"
 }
