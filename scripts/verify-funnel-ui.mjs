@@ -214,6 +214,31 @@ try {
   await page.waitForTimeout(300);
   pass(`valuation DCF cut: enabling DCF upside ≥ 0 narrows ${valBefore} -> ${valAfter}`);
 
+  // 5c) F1 (client call): the Framework filter offers each criterion with its own minimum score;
+  //     unticking two leaves the total out of 6, and "Must be 2" on one narrows the cut.
+  await page.click('[data-fnl-stage="qualitative"]');
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-qual-crit]').count(), 5, 'one tick box per Framework criterion');
+  await page.locator('[data-fnl-qual-enable]').check(); await page.waitForTimeout(400);
+  const qualAll = await count(page, 'qualitative');
+  const keys = await page.locator('[data-fnl-qual-crit]').evaluateAll((els) => els.map((e) => e.dataset.fnlQualCrit));
+  await page.locator(`[data-fnl-qual-crit="${keys[3]}"]`).uncheck(); await page.waitForTimeout(300);
+  await page.locator(`[data-fnl-qual-crit="${keys[4]}"]`).uncheck(); await page.waitForTimeout(300);
+  assert.match(await page.locator('.fnl-ed .fnl-range-single').textContent(), /out of 6/, 'the minimum total is out of the ticked criteria');
+  assert.ok(await page.locator(`[data-fnl-qual-crit-min="${keys[3]}"]`).isDisabled(), 'an unticked criterion has no minimum');
+  await page.locator(`[data-fnl-qual-crit-min="${keys[0]}"]`).selectOption('2'); await page.waitForTimeout(400);
+  const qualMin2 = await count(page, 'qualitative');
+  assert.ok(qualMin2 <= qualAll, `"Must be 2" on one criterion never widens the cut (${qualAll} -> ${qualMin2})`);
+  await page.reload(); await page.waitForTimeout(800);
+  await page.click('[data-fnl-stage="qualitative"]'); await page.waitForTimeout(300);
+  assert.equal(await page.locator(`[data-fnl-qual-crit-min="${keys[0]}"]`).inputValue(), '2', 'the choice is remembered');
+  assert.equal(await page.locator(`[data-fnl-qual-crit="${keys[3]}"]`).isChecked(), false);
+  // Put the default back for the rest of the suite.
+  for (const k of keys) await page.locator(`[data-fnl-qual-crit="${k}"]`).check().then(() => page.waitForTimeout(150));
+  await page.locator(`[data-fnl-qual-crit-min="${keys[0]}"]`).selectOption('0'); await page.waitForTimeout(200);
+  await page.locator('[data-fnl-qual-enable]').uncheck(); await page.waitForTimeout(400);
+  pass(`F1 per-criterion Framework filter: ${qualAll} -> ${qualMin2} with business ≥ 2 on three criteria`);
+
   // 6) A row opens the deep-dive drill with the Framework | 5-Minute Idea toggle; the Idea view
   //    carries the detailed-report block (no placeholder before Generate); Generate falls back gracefully
   //    when the AI writer is not configured (the /api stub here), revealing the quick read as the fallback.

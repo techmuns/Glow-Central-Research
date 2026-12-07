@@ -92,7 +92,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 ### F. Quality framework (5 criteria + governance gate)
 | # | Task | Status | Evidence |
 |---|---|---|---|
-| F1 | Pick criteria + a minimum score each | ❌ | only "minimum total" and "governance not Fail" (`qualitativeEditor`) |
+| F1 | Pick criteria + a minimum score each | ✅ | #1646: the Framework filter now lists the five criteria — tick the ones to look at, set "Any / At least 1 / Must be 2" on each; the minimum total is out of the ticked ones (two ticked → out of 4). Remembered on the device |
 | F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass built (#1641) but **switched off** |
 | F3 | Remove placeholders — only real content after Generate | ✅ | #1646: the quick read is hidden on the 5-Minute Idea; only the generated report shows. It comes back only as a fallback when the report cannot be written |
 | F4 | Framework numbers are a real AI run | 🟨 | AI answers on file for **380** companies (covers the 338-company client list); the rest of the ~5,564 show a financial proxy until "Regenerate with AI" is clicked |
@@ -133,15 +133,15 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
 ### Totals (7 Dec 2026, after the quick fixes)
-- ✅ **Done: 33** — A3, A4, A6, A8, B4, D1–D12, E2, F3, G1–G3, G5–G13, H1, H3
+- ✅ **Done: 34** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H3
 - 🟨 **Partly: 4** — B3, F2, F4, G4
-- ❌ **Not done: 19** — A5, B1, B2, B5, C1–C9, E1, F1, H2, H5, I1, J1
+- ❌ **Not done: 18** — A5, B1, B2, B5, C1–C9, E1, H2, H5, I1, J1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done 7 Dec (#1646)**.
-2. Framework features: **F1** (per-criterion filter), **J1** (saved frameworks), **H2** (thesis-change line), **H5** (thumbs-up).
+2. Framework features: ~~F1~~ (done, #1646), **J1** (saved frameworks), **H2** (thesis-change line), **H5** (thumbs-up).
 3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
 4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
 5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
@@ -166,6 +166,9 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 - **7 Dec 2026 (quick fixes)** — #1646: D10, E2 (DCF and other filter columns), F3 (placeholder hidden),
   A6 (sector names cleaned), A4 (several sectors at once), A8 ("new version ready — Refresh" notice).
   Now 33 done, 4 partly, 19 not done, 7 waiting/unclear, 1 ongoing. Next: F1, J1, H2, H5.
+- **7 Dec 2026 (F1)** — #1646: per-criterion Framework filter (tick criteria, minimum score on each,
+  total out of the ticked ones). Now 34 done, 18 not done. Note: the criterion label
+  "Catalyst/infelction" is spelt that way in the desk's own framework file. Next: J1, H2, H5.
 
 ---
 

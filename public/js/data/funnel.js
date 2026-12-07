@@ -108,12 +108,33 @@ function passesSector(company, excluded) {
   return !set.has(company.broadSector) && !set.has(company.sector);
 }
 
-function passesQualitative(company, q, framework) {
+// F1 (client call, Dec 2026): "I don't want to look at catalyst and earnings… I want to pick companies
+// which score two on business, differentiation and growth." `q.criteria` is keyed by criterion key:
+// { on: false } leaves that criterion out entirely (it neither counts toward the total nor blocks),
+// { min: 1 | 2 } requires at least that score on it. A criterion not named is on with no minimum, so a
+// config saved before this existed screens exactly as it did. With some criteria off, the minimum total
+// is out of the criteria still on (two criteria → out of 4).
+export function selectedCriteria(q, keys) {
+  const all = [...(keys || [])];
+  const on = all.filter((k) => q?.criteria?.[k]?.on !== false);
+  return on.length ? on : all; // switching every criterion off means "no criterion chosen", not "none pass"
+}
+
+export function passesQualitative(company, q, framework) {
   if (!q || !q.enabled) return true;
   const fw = framework ? framework.get(String(company.ticker || '').toUpperCase()) : null;
   if (!fw) return false; // required but unscored => can't confirm
   if (q.requireGovPass && fw.gate === 'fail') return false;
-  if (num(q.minTotal) != null && (num(fw.total) == null || fw.total < q.minTotal)) return false;
+  const scores = fw.scores && typeof fw.scores === 'object' ? fw.scores : null;
+  const keys = scores ? selectedCriteria(q, Object.keys(scores)) : null;
+  for (const k of keys || []) {
+    const min = num(q.criteria?.[k]?.min);
+    if (min != null && min > 0 && (num(scores[k]) == null || scores[k] < min)) return false; // unscored is not a pass
+  }
+  const total = keys && keys.length < Object.keys(scores).length
+    ? keys.reduce((sum, k) => sum + (num(scores[k]) ?? 0), 0)
+    : num(fw.total);
+  if (num(q.minTotal) != null && num(q.minTotal) > 0 && (total == null || total < q.minTotal)) return false;
   return true;
 }
 

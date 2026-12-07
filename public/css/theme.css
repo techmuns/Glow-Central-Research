@@ -1841,3 +1841,10 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
   .fnl-right-head { flex-wrap: wrap; }
   .fnl-modes { width: 100%; }
 }
+
+/* F1 — the Framework filter's per-criterion picker (client call, Dec 2026). */
+.fnl-qcrits { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 2px; }
+.fnl-qcrit { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fnl-qcrit select { flex: none; padding: 4px 6px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 7px; background: rgb(var(--surface-white, 255 255 255)); color: rgb(var(--text-slate-800, 30 41 59)); font-size: 12px; }
+.fnl-qcrit-off .fnl-toggle span { color: rgb(var(--text-slate-400, 148 163 184)); text-decoration: line-through; }
+.fnl-qcrit select:disabled { opacity: .5; }

@@ -27,7 +27,7 @@ import { escapeHtml } from '../core/dom.js';
 import { revalidatedJson } from '../core/store.js';
 import { TAB_META } from './catalog.js';
 import * as fundamentals from '../data/funnel-fundamentals.js';
-import { runFunnel, defaultConfig, STAGES, sectorCounts, missingDataCount } from '../data/funnel.js';
+import { runFunnel, defaultConfig, STAGES, sectorCounts, missingDataCount, selectedCriteria } from '../data/funnel.js';
 import { FUNDAMENTAL_METRICS, fmtMetric } from '../data/funnel-metrics.js';
 import { loadFramework, record as frameworkRecord } from '../core/framework.js';
 import { frameworkRows, rankRows } from '../data/framework-rows.js';
@@ -342,7 +342,7 @@ function fwScreenMap() {
   try {
     if (!fwData || !(fwData.criteria || []).length) return map;
     const rows = frameworkRows({ ...fwData, companies: frameworkListCompaniesScreened() }, frameworkRecord(), autoIndex, aiAnswers);
-    for (const r of rows) { const t = (r.ticker || '').toUpperCase(); if (t) map.set(t, { total: r.total, gate: r.gate, scoredCount: r.scoredCount }); }
+    for (const r of rows) { const t = (r.ticker || '').toUpperCase(); if (t) map.set(t, { total: r.total, gate: r.gate, scoredCount: r.scoredCount, scores: r.scores }); }
   } catch {}
   return map;
 }
@@ -577,9 +577,29 @@ function qualitativeEditor() {
       <label class="fnl-toggle"><input type="checkbox" data-fnl-qual-enable ${q.enabled ? 'checked' : ''}><span>On</span></label></div>
     <p class="fnl-help">Reads the shared Framework scores. ${scored} of ${companies.length} companies are scored so far — turning this on screens only the scored ones. See the scores with the <strong>Qualitative</strong> toggle above the table.</p>
     <label class="fnl-toggle"><input type="checkbox" data-fnl-qual-gov ${q.requireGovPass ? 'checked' : ''}><span>Require governance not to be a Fail</span></label>
-    <label class="fnl-range-single">Minimum total (out of 10)
-      <input type="number" inputmode="numeric" data-fnl-qual-min value="${q.minTotal ?? ''}" min="0" max="10" placeholder="0"></label>
+    ${criteriaPicker(q)}
+    <label class="fnl-range-single">Minimum total (out of ${2 * qualKeysOn(q).length})
+      <input type="number" inputmode="numeric" data-fnl-qual-min value="${q.minTotal ?? ''}" min="0" max="${2 * qualKeysOn(q).length}" placeholder="0"></label>
   </div>`;
+}
+
+// F1: pick which Framework criteria count, and a minimum score on each (0–2 per criterion).
+const qualCriteria = () => (fwData?.criteria || []).filter((c) => c && c.key);
+const qualKeysOn = (q) => selectedCriteria(q, qualCriteria().map((c) => c.key));
+function criteriaPicker(q) {
+  const crit = qualCriteria();
+  if (!crit.length) return '';
+  const rows = crit.map((c) => {
+    const st = q.criteria?.[c.key] || {};
+    const on = st.on !== false, min = Number(st.min) || 0;
+    const opt = (v, label) => `<option value="${v}"${min === v ? ' selected' : ''}>${label}</option>`;
+    return `<div class="fnl-qcrit${on ? '' : ' fnl-qcrit-off'}">
+      <label class="fnl-toggle"><input type="checkbox" data-fnl-qual-crit="${escapeHtml(c.key)}" ${on ? 'checked' : ''}><span>${escapeHtml(c.label || c.key)}</span></label>
+      <select data-fnl-qual-crit-min="${escapeHtml(c.key)}" aria-label="Minimum score for ${escapeHtml(c.label || c.key)}"${on ? '' : ' disabled'}>${opt(0, 'Any score')}${opt(1, 'At least 1')}${opt(2, 'Must be 2')}</select>
+    </div>`;
+  }).join('');
+  return `<div class="fnl-qcrits" role="group" aria-label="Framework criteria">
+    <p class="fnl-help">Tick the criteria to look at and set a minimum score for each (each is scored 0–2). Unticked criteria are ignored.</p>${rows}</div>`;
 }
 
 // ---- the financial column catalog (D1–D10) ------------------------------------
@@ -1000,6 +1020,13 @@ function wireLeft(root) {
   left.querySelector('[data-fnl-qual-gov]')?.addEventListener('change', (e) => { cfg.qualitative.requireGovPass = e.target.checked; saveCfg(); paint(); });
   const qMin = left.querySelector('[data-fnl-qual-min]');
   qMin?.addEventListener('input', () => { cfg.qualitative.minTotal = numOrNull(qMin.value); saveCfg(); liveUpdate(); });
+  const critState = (key) => { cfg.qualitative.criteria = { ...(cfg.qualitative.criteria || {}) }; return (cfg.qualitative.criteria[key] = { ...(cfg.qualitative.criteria[key] || {}) }); };
+  left.querySelectorAll('[data-fnl-qual-crit]').forEach((box) => box.addEventListener('change', () => {
+    critState(box.dataset.fnlQualCrit).on = box.checked; saveCfg(); paint();
+  }));
+  left.querySelectorAll('[data-fnl-qual-crit-min]').forEach((sel) => sel.addEventListener('change', () => {
+    critState(sel.dataset.fnlQualCritMin).min = Number(sel.value) || 0; saveCfg(); paint();
+  }));
 }
 
 // Recompute and update counts + table in place (keeps text-input focus). Only the Screened funnel edits
