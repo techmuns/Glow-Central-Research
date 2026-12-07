@@ -31,7 +31,14 @@ export function uniqueName(list, wanted) {
   const taken = new Set(list.map((e) => e.name.toLowerCase()));
   const base = cleanName(wanted);
   if (base && !taken.has(base.toLowerCase())) return base;
-  if (base) { for (let n = 2; ; n++) { const c = cleanName(`${base} (${n})`); if (!taken.has(c.toLowerCase())) return c; } }
+  if (base) {
+    for (let n = 2; ; n++) {
+      // Shorten the base to leave room for the suffix, so a 60-character name still becomes unique.
+      const suffix = ` (${n})`;
+      const c = `${base.slice(0, MAX_NAME - suffix.length).trimEnd()}${suffix}`;
+      if (!taken.has(c.toLowerCase())) return c;
+    }
+  }
   for (let n = 1; ; n++) { const c = `Framework ${n}`; if (!taken.has(c.toLowerCase())) return c; }
 }
 

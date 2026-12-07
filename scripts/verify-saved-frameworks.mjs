@@ -23,6 +23,14 @@ const back = readSaved(JSON.stringify([...list, null, { id: 'x' }, { id: list[0]
 assert.deepEqual(back.map((e) => e.name), list.map((e) => e.name));
 assert.deepEqual(readSaved('not json'), []); assert.deepEqual(readSaved(null), []);
 assert.equal(cleanName('x'.repeat(200)).length, 60);
+// A duplicate of a full-length (60-character) name must still become unique — this used to loop for ever.
+const long = 'L'.repeat(60);
+let twice = addSaved(addSaved([], long, {}).list, long, {}).list;
+assert.equal(twice.length, 2); assert.notEqual(twice[0].name, twice[1].name);
+assert.ok(twice[1].name.length <= 60 && twice[1].name.endsWith(' (2)'), 'the suffix fits inside the 60-character limit');
+const withShort = addSaved(twice, 'short', {}).list;
+const renamed = renameSaved(withShort, withShort[2].id, long);
+assert.equal(new Set(renamed.map((e) => e.name.toLowerCase())).size, 3, 'renaming to a taken 60-character name also stays unique');
 let full = []; for (let i = 0; i < MAX_SAVED; i++) full = addSaved(full, `F${i}`, {}, i).list;
 assert.equal(addSaved(full, 'one more', {}).entry, null, 'the limit is stated, never silently dropped');
 assert(sameFilters({ a: 1 }, { a: 1 }) && !sameFilters({ a: 1 }, { a: 2 }));
