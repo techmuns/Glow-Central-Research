@@ -108,3 +108,13 @@ export const sectorSetLabel = (v) => {
   const list = sectorSetOf(v);
   return list.length <= 2 ? list.join(' + ') : `${list.length} sectors`;
 };
+
+/**
+ * A saved Sectors filter value under today's names: a screen saved as `Health Tech` (or a set holding
+ * it) restores as `Healthtech`, so it keeps narrowing to that sector instead of falling back to All.
+ */
+export function canonicalSectorValue(v) {
+  if (typeof v !== 'string' || !v || v === 'all') return v;
+  if (isSectorSet(v)) return sectorSetValue(sectorSetOf(v).map((s) => canonicalSector(s) || s));
+  return canonicalSector(v) || v;
+}

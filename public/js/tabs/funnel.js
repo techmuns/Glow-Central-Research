@@ -30,9 +30,9 @@ import * as fundamentals from '../data/funnel-fundamentals.js';
 import { runFunnel, defaultConfig, STAGES, sectorCounts, missingDataCount, selectedCriteria } from '../data/funnel.js';
 import { FUNDAMENTAL_METRICS, fmtMetric } from '../data/funnel-metrics.js';
 import { ACTIVE_KEY, addSaved, renameSaved, sameFilters, uniqueName } from '../data/saved-frameworks.js';
-import { savedFrameworks, loadSavedFrameworks, editSavedFrameworks, onSavedFrameworksChange, watchSavedFrameworks, origin as savedOrigin } from '../core/saved-frameworks.js';
+import { savedFrameworks, loadSavedFrameworks, editSavedFrameworks, onSavedFrameworksChange, watchSavedFrameworks } from '../core/saved-frameworks.js';
 import * as people from '../core/watchlist-people.js';
-import { loadFramework, record as frameworkRecord, onFrameworkChange } from '../core/framework.js';
+import { loadFramework, record as frameworkRecord, onFrameworkChange, watchFramework } from '../core/framework.js';
 import { ideaCell } from '../ui/idea-thumb.js';
 import { frameworkRows, rankRows } from '../data/framework-rows.js';
 import { autoScoreIndex } from '../data/framework-autoscore.js';
@@ -71,6 +71,7 @@ let colMenuOpen = false;         // the Columns picker popover open/closed (not 
 const IDEAS_KEY = 'glow:funnel:ideas-only:v1';
 let ideasOnly = false;
 let offIdeas = null;
+let offFrameworkWatch = null;   // re-reads the shared record so colleagues' 👍 marks reach an open view
 
 // ---- device-remembered config -------------------------------------------------
 function loadCfg() {
@@ -80,13 +81,15 @@ function loadCfg() {
   } catch {}
   return defaultConfig();
 }
-function mergeCfg(base, saved) {
+// `keepEmpty`: a NAMED framework restores exactly what was saved, so a stage whose rules were all
+// deleted stays empty rather than coming back as the default rules (which would screen differently).
+function mergeCfg(base, saved, { keepEmpty = false } = {}) {
   const out = { ...base, ...saved };
   out.marketCap = { ...base.marketCap, ...(saved.marketCap || {}) };
   out.qualitative = { ...base.qualitative, ...(saved.qualitative || {}) };
   out.excludeSectors = Array.isArray(saved.excludeSectors) ? saved.excludeSectors : base.excludeSectors;
-  out.quant = Array.isArray(saved.quant) && saved.quant.length ? saved.quant : base.quant;
-  out.valuation = Array.isArray(saved.valuation) && saved.valuation.length ? saved.valuation : base.valuation;
+  out.quant = Array.isArray(saved.quant) && (saved.quant.length || keepEmpty) ? saved.quant : base.quant;
+  out.valuation = Array.isArray(saved.valuation) && (saved.valuation.length || keepEmpty) ? saved.valuation : base.valuation;
   // Per-stage combine mode, migrating an older single `match` onto both stages. Drop the legacy key.
   out.quantMatch = (saved.quantMatch ?? saved.match) === 'any' ? 'any' : 'all';
   out.valuationMatch = (saved.valuationMatch ?? saved.match) === 'any' ? 'any' : 'all';
@@ -128,7 +131,9 @@ function shareSaved(intent, done) {
     if (refused.length) {
       savedNote = REFUSAL_NOTE[refused[0].outcome] || 'Not saved — the shared list refused this change.';
       if (!savedList().some((e) => e.id === savedActive)) { savedActive = null; storeSaved(); }
-    } else if (!accepted && savedOrigin() !== 'live') savedNote = 'Kept on this device — will be shared when the server is reachable.';
+    // Not accepted and not refused means the send did not get through (an outage, a rate limit) —
+    // whatever an earlier read said, so the success note is replaced rather than left standing.
+    } else if (!accepted) savedNote = 'Kept on this device — will be shared when the server is reachable.';
     refreshSavedBar();
   }).catch(() => {});
   savedNote = done;
@@ -140,7 +145,7 @@ function refreshSavedBar() {
   bar.outerHTML = savedBar();
   const left = root.querySelector('.fnl-left'); if (left) wireSaved(left);
 }
-const normCfg = (c) => mergeCfg(defaultConfig(), JSON.parse(JSON.stringify(c || {})));
+const normCfg = (c) => mergeCfg(defaultConfig(), JSON.parse(JSON.stringify(c || {})), { keepEmpty: true });
 const activeEntry = () => savedList().find((e) => e.id === savedActive) || null;
 const savedEdited = () => { const e = activeEntry(); return !!e && !sameFilters(normCfg(e.cfg), normCfg(cfg)); };
 // D9: the chosen financial columns. A saved value is reconciled against the catalog (an id the catalog
@@ -163,6 +168,7 @@ export function render(ctx) {
   try { ideasOnly = localStorage.getItem(IDEAS_KEY) === '1'; } catch {}
   // A 👍 marked in the company popup (or by a colleague) reaches the table without a reload.
   offIdeas ||= onFrameworkChange(() => { if (ctxRef && loaded) paint(); });
+  offFrameworkWatch ||= watchFramework();
   try { const s = localStorage.getItem(STAGE_KEY); if (s && STAGES.some((x) => x.id === s)) selectedStage = s; } catch {}
   try { const m = localStorage.getItem(TABLEMODE_KEY); if (m === 'financial' || m === 'qualitative') tableMode = m; } catch {}
   try { const l = localStorage.getItem(LISTMODE_KEY); if (l === 'screened' || l === 'client') listMode = l; } catch {}
@@ -196,6 +202,7 @@ export function destroy() {
   offSaved?.(); offSaved = null;
   offSavedWatch?.(); offSavedWatch = null;
   offIdeas?.(); offIdeas = null;
+  offFrameworkWatch?.(); offFrameworkWatch = null;
   tableOff?.();
   tableOff = null;
   closeColMenu();

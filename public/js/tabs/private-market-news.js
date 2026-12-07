@@ -8,7 +8,7 @@ import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
 import * as refreshRegistry from '../core/refresh.js';
 import { revalidatedJson } from '../core/store.js';
-import { withCanonicalSector, isSectorSet, sectorSetValue, sectorSetOf, sectorSetLabel } from '../data/private-sectors.js';
+import { withCanonicalSector, isSectorSet, sectorSetValue, sectorSetOf, sectorSetLabel, canonicalSectorValue } from '../data/private-sectors.js';
 import * as watchlist from '../core/watchlist.js';
 import { nameKey, privateCompanyMatcher, readPrivateCompanies } from '../data/private-companies.js';
 import { holdingMembership, watchScopeCompanies, isPreviousScope } from '../data/scope.js';
@@ -256,7 +256,7 @@ const dealRows = () => dealFeed.consolidated(feed.rows()).map(withCanonicalSecto
 function sectorFilter(rows) {
   const names = [...new Set(rows.map(r => r.sector).filter(v => v && !/^[-–—_]$/.test(v)))].sort((a, b) => a.localeCompare(b));
   return { label:'Sectors', options:[{ value:'all', label:'All sectors' }, ...names.map(value => ({ value, label:value }))],
-    accepts:isSectorSet, optionFor:value => ({ value, label:sectorSetLabel(value) }),
+    normalizeValue:canonicalSectorValue, accepts:isSectorSet, optionFor:value => ({ value, label:sectorSetLabel(value) }),
     match:(r, v) => !v || v === 'all' || sectorSetOf(v).includes(r.sector) };
 }
 // The list is read when the picker opens, from the rows the table holds now, so a capture that lands

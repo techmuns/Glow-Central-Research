@@ -122,4 +122,38 @@ ok(new Set(data.companies.map((c) => c.key)).size === data.companies.length, 'ev
 ok(data.companies.some((c) => c.ticker), 'companies resolve to a ticker');
 ok(data.companies.every((c) => c.ticker || c.reason), 'every unresolved company states why not');
 
+// ---- an open view re-checks the shared record (a colleague's 👍 reaches it) ----------------------
+console.log('— re-check while open —');
+{
+  const mem = new Map();
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  let clk = 0;
+  const shared = new FrameworkStore(storage(), { now: () => (clk += 1000) });
+  let gets = 0;
+  globalThis.fetch = async (url, init = {}) => {
+    const json = (b) => new Response(JSON.stringify(b), { headers: { 'content-type': 'application/json' } });
+    if ((init.method || 'GET') === 'GET') { gets += 1; return json({ ok: true, ...shared.snapshot() }); }
+    const r = shared.apply(JSON.parse(init.body).intents); return json({ ok: true, ...r.snapshot, outcomes: r.outcomes });
+  };
+  const client = await import('../public/js/core/framework.js?watch-test');
+  let changes = 0; const off = client.onFrameworkChange(() => { changes += 1; });
+  await client.loadFramework();
+  ok(changes === 1, 'the first read of a session announces itself');
+  const doc = new EventTarget(); doc.visibilityState = 'visible';
+  const win = new EventTarget();
+  const stop = client.watchFramework({ intervalMs: 60_000, doc, win });
+  const settle = () => new Promise((r) => setTimeout(r, 20));
+  win.dispatchEvent(new Event('focus')); await settle();
+  ok(changes === 1, 'a re-check that finds nothing new repaints nothing');
+  shared.apply([{ op: 'set', key: 'TIPSMUSIC', field: 'idea', value: 'up', by: 'Mira' }]);
+  const before = gets;
+  win.dispatchEvent(new Event('focus')); await settle();
+  ok(gets > before && changes === 2, 'returning to the page re-reads the record and announces a colleague’s change');
+  ok(client.record().valueFor('TIPSMUSIC', 'idea') === 'up', 'a colleague’s 👍 reaches an open view');
+  stop(); off();
+  const afterStop = gets;
+  win.dispatchEvent(new Event('focus')); doc.dispatchEvent(new Event('visibilitychange')); await settle();
+  ok(gets === afterStop, 'after teardown the view stops re-checking');
+}
+
 console.log(`\n${pass} checks passed`);

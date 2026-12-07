@@ -128,6 +128,9 @@ export function passesQualitative(company, q, framework) {
   const scores = fw.scores && typeof fw.scores === 'object' ? fw.scores : null;
   const keys = scores ? selectedCriteria(q, Object.keys(scores)) : null;
   for (const k of keys || []) {
+    // A criterion switched off is ignored, minimum and all — even when every criterion is off and the
+    // total falls back to all of them; its remembered minimum is disabled on screen and must not bite.
+    if (q.criteria?.[k]?.on === false) continue;
     const min = num(q.criteria?.[k]?.min);
     if (min != null && min > 0 && (num(scores[k]) == null || scores[k] < min)) return false; // unscored is not a pass
   }

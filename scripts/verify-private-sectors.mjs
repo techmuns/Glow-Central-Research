@@ -24,6 +24,13 @@ assert.deepEqual(sectorSetOf(v), ['AI', 'Fintech']); assert.deepEqual(sectorSetO
 assert.equal(sectorSetLabel(v), 'AI + Fintech');
 assert.equal(sectorSetLabel(sectorSetValue(['A', 'B', 'C'])), '3 sectors');
 
+// A screen saved under an old spelling keeps narrowing after the rename (never falls back to All).
+const { canonicalSectorValue } = await import('../public/js/data/private-sectors.js');
+assert.equal(canonicalSectorValue('Health Tech'), canonicalSector('Health Tech'), 'a saved single sector is restored under its one name');
+assert.equal(canonicalSectorValue('all'), 'all');
+assert.deepEqual(sectorSetOf(canonicalSectorValue('sectors:Fintech|Health Tech')), [canonicalSector('Fintech'), canonicalSector('Health Tech')].sort((a, b) => a.localeCompare(b)), 'a saved sector set is restored under today\'s names');
+assert.equal(canonicalSectorValue('Some New Sector'), 'Some New Sector', 'an unknown sector is kept as saved');
+
 // On the shipped capture: the spellings collapse to far fewer names, and nothing is lost.
 let rows = [];
 try { const d = JSON.parse(readFileSync(new URL('../public/data/private-deals.json', import.meta.url), 'utf8')); rows = d.observations || d.deals || d.rows || []; } catch {}

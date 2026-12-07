@@ -166,6 +166,10 @@ ok('F1: pick criteria and a minimum score on each', () => {
   assert.equal(pass('B', { criteria: { business: { on: false, min: 2 } } }), true);
   // Unticking everything means "no criterion chosen", not "nothing passes".
   assert.deepEqual(selectedCriteria({ criteria: { a: { on: false }, b: { on: false } } }, ['a', 'b']), ['a', 'b']);
+  // …and a remembered minimum on a switched-off criterion stays switched off even then.
+  const allOff = Object.fromEntries(['business', 'diff', 'growth', 'catalyst', 'earnings'].map((k) => [k, { on: false }]));
+  allOff.business.min = 2;
+  assert.equal(pass('B', { criteria: allOff, minTotal: 0 }), true, 'a disabled minimum does not reject a company when every criterion is off');
 });
 ok('sectorCounts + missingDataCount', () => {
   const sc = sectorCounts(UNIV);
