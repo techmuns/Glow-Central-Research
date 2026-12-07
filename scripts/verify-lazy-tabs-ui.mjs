@@ -225,7 +225,7 @@ try {
     await page.locator('[data-active-tab="news"]').waitFor();
     assert.deepEqual(await page.locator('#subview-mount [data-tab-id]').evaluateAll(tabs =>
       tabs.map(tab => [tab.dataset.tabId, tab.textContent.trim()])),
-      [['news', 'Public Market'], ['private-market-news', 'Private Market'], ['public-chatter', 'Public Chatter']]);
+      [['news', 'Public Market'], ['private-market-news', 'Private Market'], ['themes', 'Themes'], ['public-chatter', 'Public Chatter']]);
     await page.evaluate(() => { window.newsSubtabs = document.querySelector('#subview-mount [data-tab-list]'); });
     await page.locator('#subview-mount [data-tab-id="news"]').focus();
     await page.keyboard.press('ArrowRight');
@@ -236,6 +236,10 @@ try {
     assert(await page.locator('#subview-mount [data-tab-id="private-market-news"]').evaluate(tab => document.activeElement === tab));
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#subview-mount [aria-selected="true"]').getAttribute('data-tab-id'), 'private-market-news');
+    await page.keyboard.press('Enter');
+    await page.locator('[data-active-tab="themes"]').waitFor();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('#subview-mount [aria-selected="true"]').getAttribute('data-tab-id'), 'themes');
     await page.keyboard.press('Enter');
     await page.locator('[data-active-tab="public-chatter"]').waitFor();
     assert(await page.evaluate(() => window.newsSubtabs === document.querySelector('#subview-mount [data-tab-list]')));
