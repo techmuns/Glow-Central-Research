@@ -87,8 +87,8 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | D6 | Free cash flow column | ✅ | #1642 |
 | D7 | FCF − financing lease, % of EBITDA | ✅ | #1642 |
 | D8 | EV/EBITDA | ✅ | #1642 (derived, labelled) |
-| D9 | Column picker | ✅ | #1642 (22 columns) |
-| D10 | Every filter also shows as a column | ✅ | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on |
+| D9 | Column picker | ✅ | #1642 (28 columns as of 7 Dec) |
+| D10 | Every filter also shows as a column | 🟨 | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on. **Gap (browser check 7 Dec):** Interest cover is blank for all 5,586 companies — no capture carries interest figures yet (needs the Screener P&L interest line in the universe walk) |
 | D11 | Move ROE to Quantitative | ✅ | ROE is a Quantitative criterion (`data/funnel.js`) |
 | D12 | Sector classification = Screener | ✅ | #1642 |
 
@@ -115,7 +115,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | G3 | Sources at the bottom | ✅ | #1643 |
 | G4 | Sector KPIs + 5-yr / 8-qtr trend | 🟨 | financial trend ✅; operational KPIs (hotel keys, occupancy) not captured |
 | G5 | Broker TP range | ✅ | street table |
-| G6 | EPS CAGR FY26→28/29 + number of brokers | ✅ | #1643 (G6 commits) |
+| G6 | EPS CAGR FY26→28/29 + number of brokers | 🟨 | #1643 (G6 commits): broker count and the column are there. **Gap (browser check 7 Dec):** 0 of 1,123 captured broker reports carry a forward EPS CAGR, so the popup shows a single-year EPS only |
 | G7 | Reconcile duplicate broker targets ("22% upside") | ✅ | #1643 |
 | G8 | Merge KPI + financial numbers | ✅ | #1643 |
 | G9 | Trend on click | ✅ | #1607 |
@@ -142,12 +142,28 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026, after A5, F2, B2, B1, B5 and C1–C9)
-- ✅ **Done: 47** — A3, A4, A5, A6, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
-- 🟨 **Partly: 7** — B3, C1, C4, C9, F2 (switched on; live check pending), F4, G4
+### Totals (7 Dec 2026, after A5, F2, B2, B1, B5, C1–C9 and the browser cross-check)
+- ✅ **Done: 45** — A3, A4, A5, A6, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D9, D11, D12, E2, F1, F3, G1–G3, G5, G7–G13, H1, H2, H3, H5, J1
+- 🟨 **Partly: 9** — B3, C1, C4, C9, D10 (interest cover has no data), F2 (switched on; live check pending), F4, G4, G6 (no forward EPS CAGR in the data)
 - ❌ **Not done: 2** — E1, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
+
+### Browser cross-check (7 Dec 2026)
+The live URL cannot be opened from this cloud session (its network blocks it). GitHub's production
+build checks ("Workers Builds") show main deploying successfully, so main's code is what is live. Every
+done item was then driven in a real browser (Chromium) against **main** (and the open PR #1648 for
+A5, B1, B2, B5), plus the repo's own browser suites. Results:
+- **Pass:** A3, A4, A5, A6, A8, B1, B2, B3 (company part), B5, D1, D2, D5–D9, D11, D12, E2, F1, F3, F4, G1–G5, G7–G13, H5 and J1 (UI; shared store needs the Worker).
+- **Gaps found:** D10 interest cover blank for every company (no data); G6 no forward EPS CAGR in any
+  broker report; D3/D4 FY19 figures thin (sales FY19 on 1,677 of 5,586, profit FY19 on 1,218);
+  B5 sector news sometimes matches a company name as a sector word (labelled as a topic match, but noise);
+  the Business models filter still lists eight spellings of B2B/B2C (A6 cleaned sectors only).
+- **Fixed from the check:** the A5 Sectors & sub-sectors picker ran off a 900px screen — it now fits the
+  window (PR #1648, round 3).
+- **Not checkable here (needs the Worker or a model):** B4 email sending, F2's live web search, live
+  5-Minute Idea generation (G10, G11, H1, H2 are checked with a test report; no saved report has the
+  new sections yet because all saved reports pre-date #1643/#1646).
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
@@ -376,6 +392,10 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   code, which GitHub shows Cloudflare built successfully.
 
 ---
+- **7 Dec 2026 (round 3 + browser cross-check)** — #1648: sector news now refreshes on an open page;
+  a chart click counts exactly what the chart counts; the sub-sector picker fits the window. Browser
+  check of every done item against main: D10 and G6 moved to partly (data gaps), other gaps listed under
+  *Browser cross-check*. Now 45 done, 9 partly, 2 not done, 7 waiting/unclear, 1 ongoing.
 
 ## Full transcript (as shared by the user, unedited)
 
