@@ -142,8 +142,18 @@ function refreshSavedBar() {
   const root = ctxRef?.root;
   const bar = root?.querySelector('[data-fnl-saved-bar]');
   if (!bar) return;
+  // An earlier save can finish while the reader is typing a name for the next one: repaint the bar
+  // (its note and list may have changed) but keep what they typed, and where the caret was.
+  const box = bar.querySelector('[data-fnl-saved-name]');
+  const draft = box ? { value: box.value, start: box.selectionStart, end: box.selectionEnd, focused: root.ownerDocument?.activeElement === box } : null;
   bar.outerHTML = savedBar();
   const left = root.querySelector('.fnl-left'); if (left) wireSaved(left);
+  const next = draft && root.querySelector('[data-fnl-saved-name]');
+  if (next) {
+    next.value = draft.value;
+    try { next.setSelectionRange(draft.start, draft.end); } catch {}
+    if (!draft.focused) next.blur();
+  }
 }
 const normCfg = (c) => mergeCfg(defaultConfig(), JSON.parse(JSON.stringify(c || {})), { keepEmpty: true });
 const activeEntry = () => savedList().find((e) => e.id === savedActive) || null;

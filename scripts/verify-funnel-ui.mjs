@@ -15,6 +15,7 @@ const root = resolve('public');
 // show a save made in one browser reaching another.
 const { SavedFrameworksStore } = await import('../worker/saved-frameworks-store.mjs');
 const { handleSavedFrameworks } = await import('../worker/saved-frameworks.mjs');
+let sfSlowMs = 0;
 const { DatabaseSync } = await import('node:sqlite');
 const sfDb = new DatabaseSync(':memory:');
 const sfStore = new SavedFrameworksStore({
@@ -50,6 +51,7 @@ const server = createServer(async (req, res) => {
   }
   if (path === '/api/saved-frameworks') {
     const chunks = []; for await (const c of req) chunks.push(c);
+    if (req.method === 'POST' && sfSlowMs) await sleep(sfSlowMs);
     const host = `http://${req.headers.host}`;
     const reply = await handleSavedFrameworks(new Request(host + req.url, { method: req.method, headers: req.headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined }), sfEnv);
     res.writeHead(reply.status, Object.fromEntries(reply.headers)); res.end(Buffer.from(await reply.arrayBuffer())); return;
@@ -286,6 +288,20 @@ try {
   await page.click('[data-fnl-saved-act="delete"]'); await page.waitForTimeout(300);
   assert.equal(await page.locator('[data-fnl-saved] option').count(), 2, 'delete removes one');
   pass(`J1 saved frameworks: save, edit (${finalBefore} -> ${finalChanged}), save as new, switch back, reload, delete`);
+
+  // 5d-ii) A save that finishes while the reader is typing the next name must not wipe that name.
+  sfSlowMs = 1500;
+  await page.click('[data-fnl-saved-act="new"]'); await page.fill('[data-fnl-saved-name]', 'Slow save');
+  await page.click('[data-fnl-saved-act="confirm"]'); await page.waitForTimeout(200);
+  await page.click('[data-fnl-saved-act="new"]'); await page.fill('[data-fnl-saved-name]', 'Draft being typed');
+  await page.waitForTimeout(2200);
+  sfSlowMs = 0;
+  assert.equal(await page.locator('[data-fnl-saved-name]').inputValue(), 'Draft being typed', 'a finishing save keeps the name being typed');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+  page.once('dialog', (d) => d.accept());
+  await page.click('[data-fnl-saved-act="delete"]'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-saved] option').count(), 2, 'the extra save is deleted again');
+  pass('J1 saved frameworks: a save finishing mid-typing keeps the new name');
 
   // 5e) H5 (client call): 👍 "idea found via the system" from the company popup, then the 👍 Ideas filter.
   await page.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().click();
