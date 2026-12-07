@@ -30,7 +30,7 @@ import * as fundamentals from '../data/funnel-fundamentals.js';
 import { runFunnel, defaultConfig, STAGES, sectorCounts, missingDataCount, selectedCriteria } from '../data/funnel.js';
 import { FUNDAMENTAL_METRICS, fmtMetric } from '../data/funnel-metrics.js';
 import { ACTIVE_KEY, addSaved, renameSaved, sameFilters, uniqueName } from '../data/saved-frameworks.js';
-import { savedFrameworks, loadSavedFrameworks, editSavedFrameworks, onSavedFrameworksChange, origin as savedOrigin } from '../core/saved-frameworks.js';
+import { savedFrameworks, loadSavedFrameworks, editSavedFrameworks, onSavedFrameworksChange, watchSavedFrameworks, origin as savedOrigin } from '../core/saved-frameworks.js';
 import * as people from '../core/watchlist-people.js';
 import { loadFramework, record as frameworkRecord, onFrameworkChange } from '../core/framework.js';
 import { ideaCell } from '../ui/idea-thumb.js';
@@ -105,19 +105,30 @@ let savedActive = null;      // id of the saved framework the filters were loade
 let savedForm = null;        // null | 'new' | 'rename' — the inline name box
 let savedNote = '';          // one line saying what just happened (or why it could not)
 let offSaved = null;
+let offSavedWatch = null;
 const savedList = () => savedFrameworks();
 function loadSaved() {
   try { savedActive = localStorage.getItem(ACTIVE_KEY) || null; } catch { savedActive = null; }
-  // The shared list lands after the first paint; a colleague's save reaches an open tab the same way.
-  offSaved ||= onSavedFrameworksChange(() => { if (ctxRef && loaded) refreshSavedBar(); });
+  // The shared list lands after the first paint; a colleague's save reaches an open tab the same way —
+  // re-checked every minute while visible and at once on return (watchSavedFrameworks). A repaint
+  // waits while the name box is open, so a re-check never takes what the reader is typing.
+  offSaved ||= onSavedFrameworksChange(() => { if (ctxRef && loaded && !savedForm) refreshSavedBar(); });
+  offSavedWatch ||= watchSavedFrameworks();
   loadSavedFrameworks().catch(() => {});
 }
 function storeSaved() {
   try { if (savedActive) localStorage.setItem(ACTIVE_KEY, savedActive); else localStorage.removeItem(ACTIVE_KEY); } catch {}
 }
+const REFUSAL_NOTE = {
+  limit: 'Not saved — the shared list is full. Delete a framework you no longer use, then save again.',
+  missing: 'Not renamed — a colleague has deleted this framework.',
+};
 function shareSaved(intent, done) {
-  editSavedFrameworks([{ ...intent, by: people.me() || null }]).then((ok) => {
-    if (!ok && savedOrigin() !== 'live') savedNote = 'Kept on this device — will be shared when the server is reachable.';
+  editSavedFrameworks([{ ...intent, by: people.me() || null }]).then(({ accepted, refused }) => {
+    if (refused.length) {
+      savedNote = REFUSAL_NOTE[refused[0].outcome] || 'Not saved — the shared list refused this change.';
+      if (!savedList().some((e) => e.id === savedActive)) { savedActive = null; storeSaved(); }
+    } else if (!accepted && savedOrigin() !== 'live') savedNote = 'Kept on this device — will be shared when the server is reachable.';
     refreshSavedBar();
   }).catch(() => {});
   savedNote = done;
@@ -183,6 +194,7 @@ export function render(ctx) {
 
 export function destroy() {
   offSaved?.(); offSaved = null;
+  offSavedWatch?.(); offSavedWatch = null;
   offIdeas?.(); offIdeas = null;
   tableOff?.();
   tableOff = null;

@@ -87,3 +87,85 @@ console.log('PASS saved frameworks: named saves, unique names, copies not refere
   assert.equal(res.status, 503); assert.equal((await res.json()).items, undefined, 'a failed read carries no list');
   console.log('PASS shared saved frameworks: rules, durable store (save/rename/delete, no clobbering), conditional reads, same-origin writes, failure is never an empty list');
 }
+
+// ---- the browser half: refusals are reported, flushes never overlap, an open page re-checks -------
+{
+  const { SavedFrameworksStore } = await import('../worker/saved-frameworks-store.mjs');
+  const { MAX_SAVED: LIMIT } = await import('../public/js/data/saved-frameworks.js');
+  const { DatabaseSync } = await import('node:sqlite');
+  const storage = () => {
+    const db = new DatabaseSync(':memory:');
+    return {
+      sql: { exec: (sql, ...args) => { const rows = db.prepare(sql).all(...args); return { toArray: () => rows }; } },
+      transactionSync: (fn) => { db.exec('BEGIN'); try { const out = fn(); db.exec('COMMIT'); return out; } catch (e) { db.exec('ROLLBACK'); throw e; } },
+    };
+  };
+  const mem = new Map();
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  let clock = 0;
+  const store = new SavedFrameworksStore(storage(), { now: () => (clock += 1000) });
+  let inFlight = 0, maxInFlight = 0, gets = 0;
+  const gate = [];   // pending POSTs are released by the test, in reverse order when two are queued
+  globalThis.fetch = async (url, init = {}) => {
+    const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } });
+    if ((init.method || 'GET') === 'GET') { gets += 1; return json({ ok: true, ...store.snapshot() }); }
+    inFlight += 1; maxInFlight = Math.max(maxInFlight, inFlight);
+    await new Promise((resolve) => gate.push(resolve));
+    const r = store.apply(JSON.parse(init.body).intents);
+    inFlight -= 1;
+    return json({ ok: true, ...r.snapshot, outcomes: r.outcomes });
+  };
+  const release = async () => { for (let n = 0; n < 50; n += 1) { while (gate.length) gate.pop()(); await new Promise((r) => setTimeout(r, 1)); } };
+  const client = await import('../public/js/core/saved-frameworks.js?client-test');
+  await client.loadSavedFrameworks();
+
+  // Two edits made back to back: one request at a time, in order, so the rename survives.
+  const first = client.editSavedFrameworks([{ op: 'save', id: 'fw-order', name: 'First name', cfg: { a: 1 } }]);
+  const second = client.editSavedFrameworks([{ op: 'rename', id: 'fw-order', name: 'Renamed' }]);
+  await release();
+  const [r1, r2] = await Promise.all([first, second]);
+  assert.equal(maxInFlight, 1, 'saved-framework edits are sent one request at a time');
+  assert(r1.accepted && r2.accepted, 'both edits are accepted');
+  assert.deepEqual(store.snapshot().items.map((e) => e.name), ['Renamed'], 'an earlier save never undoes a later rename');
+  assert.equal(client.pendingCount(), 0);
+
+  // A refusal is reported, not acknowledged: a rename of an entry a colleague deleted, and a full list.
+  store.apply([{ op: 'delete', id: 'fw-order' }]);
+  const gone = client.editSavedFrameworks([{ op: 'rename', id: 'fw-order', name: 'Too late' }]);
+  await release();
+  const rGone = await gone;
+  assert.equal(rGone.accepted, false); assert.equal(rGone.refused[0].outcome, 'missing', 'renaming a deleted framework is reported as missing');
+  store.apply(Array.from({ length: 20 }, (_, i) => ({ op: 'save', id: `fw-fill-${i}`, name: `Fill ${i}`, cfg: {} })));
+  store.apply(Array.from({ length: 20 }, (_, i) => ({ op: 'save', id: `fw-fill-b${i}`, name: `Fill b${i}`, cfg: {} })));
+  store.apply(Array.from({ length: LIMIT - 40 }, (_, i) => ({ op: 'save', id: `fw-fill-c${i}`, name: `Fill c${i}`, cfg: {} })));
+  assert.equal(store.snapshot().items.length, LIMIT);
+  const full = client.editSavedFrameworks([{ op: 'save', id: 'fw-over', name: 'One too many', cfg: {} }]);
+  await release();
+  const rFull = await full;
+  assert.equal(rFull.accepted, false); assert.equal(rFull.refused[0].outcome, 'limit', 'a save into a full shared list is reported as refused');
+  assert.equal(client.pendingCount(), 0, 'a refusal leaves the outbox (resending cannot change it)');
+  assert(!client.savedFrameworks().some((e) => e.id === 'fw-over'), 'a refused save is not shown as saved');
+
+  // An open page re-checks: on focus, while visible, and stops when the view tears down.
+  const doc = new EventTarget(); doc.visibilityState = 'visible';
+  const win = new EventTarget();
+  let changes = 0; const off = client.onSavedFrameworksChange(() => { changes += 1; });
+  const stop = client.watchSavedFrameworks({ intervalMs: 60_000, doc, win });
+  store.apply([{ op: 'delete', id: 'fw-fill-0' }, { op: 'save', id: 'fw-colleague', name: 'A colleague’s list', cfg: {} }]);
+  const before = gets;
+  win.dispatchEvent(new Event('focus'));
+  await new Promise((r) => setTimeout(r, 20));
+  assert(gets > before, 'returning to the page re-reads the shared list');
+  assert(client.savedFrameworks().some((e) => e.id === 'fw-colleague'), 'a colleague’s save reaches an open page');
+  assert(changes >= 1, 'the open view is told the list changed');
+  const quiet = changes;
+  win.dispatchEvent(new Event('focus'));
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(changes, quiet, 'a re-check that finds nothing new repaints nothing');
+  stop(); off();
+  const afterStop = gets;
+  win.dispatchEvent(new Event('focus')); doc.dispatchEvent(new Event('visibilitychange'));
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(gets, afterStop, 'after teardown the page stops re-checking');
+  console.log('PASS saved frameworks in the browser: one request at a time, refusals reported (full list, deleted entry), open page re-checks on return and stops on teardown');
+}

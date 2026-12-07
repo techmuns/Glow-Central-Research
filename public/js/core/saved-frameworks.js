@@ -58,47 +58,104 @@ function start() {
   } catch { /* storage off: nothing to migrate */ }
 }
 
+// The server answers every intent with an outcome, in order. Two of them are refusals that resending
+// cannot change: `limit` (the shared list is full) and `missing` (a rename of an entry a colleague has
+// since deleted). They leave the outbox — the server did answer — and are reported, never acknowledged.
+const REFUSED = new Set(['limit', 'missing']);
+const refusals = new Map(); // intent -> outcome, read by the edit that queued it
+
 async function post(batch) {
   try {
     const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ intents: batch }) });
     if (!res.ok) return false;
     const data = await res.json().catch(() => null);
-    if (data && data.ok === true) { confirmed = true; adopt(data); return true; }
+    if (data && data.ok === true) {
+      confirmed = true;
+      adopt(data);
+      const outcomes = Array.isArray(data.outcomes) ? data.outcomes : [];
+      batch.forEach((intent, i) => { const o = outcomes[i]?.outcome; if (REFUSED.has(o)) refusals.set(intent, o); });
+      return true;
+    }
   } catch { /* stays queued */ }
   return false;
 }
 
-async function flush() {
+// ONE FLUSH AT A TIME. Two overlapping flushes would both send the same pending save, and if the
+// server applied them out of order the older one would undo a newer rename or bring back a deleted
+// entry. So every caller shares the drain in flight, and the drain takes what is queued in order —
+// including edits queued while it was sending — until the outbox is empty or a send fails.
+let draining = null;
+async function drain() {
   while (outbox.length) {
     const batch = outbox.slice(0, 20);
-    if (!(await post(batch))) return;
+    if (!(await post(batch))) return false;
     outbox = outbox.filter((i) => !batch.includes(i));
     writeLS(OUTBOX, outbox);
   }
+  return true;
 }
+function flush() {
+  if (!draining) draining = drain().finally(() => { draining = null; });
+  return draining;
+}
+
+const listKey = () => JSON.stringify(savedFrameworks());
+let watchedOnce = false;
 
 /** Read the shared list (mirror first, then the server), and send anything queued. */
 export async function loadSavedFrameworks() {
   start();
+  const before = listKey();
   try {
     const res = await fetch(API, { headers: { accept: 'application/json' }, cache: 'no-cache' });
     if (res.ok && /application\/json/i.test(res.headers.get('content-type') || '')) {
       const data = await res.json();
-      if (data && data.ok === true && Array.isArray(data.items)) { confirmed = true; adopt(data); await flush(); }
+      if (data && data.ok === true && Array.isArray(data.items)) { confirmed = true; adopt(data); }
     }
   } catch { /* keep the device copy */ }
-  emit();
+  // Edits queued during an outage are retried on every read, not only on the next edit.
+  if (outbox.length) await flush();
+  // A re-check that found nothing new repaints nothing (a reader may be typing a name).
+  if (listKey() !== before || !watchedOnce) emit();
+  watchedOnce = true;
   return savedFrameworks();
 }
 
-/** Apply edits here at once, then share them. Resolves true when the shared list accepted them. */
+/**
+ * Keep an open page current: a colleague's save, rename or delete reaches it within a minute while
+ * the page is visible, at once when the reader returns to it or the network comes back. Returns the
+ * teardown; the caller holds it for the life of its view.
+ */
+export function watchSavedFrameworks({ intervalMs = 60_000, doc = globalThis.document, win = globalThis } = {}) {
+  const check = () => { if (!doc || doc.visibilityState !== 'hidden') loadSavedFrameworks().catch(() => {}); };
+  const onVisible = () => { if (doc?.visibilityState === 'visible') check(); };
+  const timer = setInterval(check, intervalMs);
+  doc?.addEventListener?.('visibilitychange', onVisible);
+  win?.addEventListener?.('focus', check);
+  win?.addEventListener?.('online', check);
+  return () => {
+    clearInterval(timer);
+    doc?.removeEventListener?.('visibilitychange', onVisible);
+    win?.removeEventListener?.('focus', check);
+    win?.removeEventListener?.('online', check);
+  };
+}
+
+/**
+ * Apply edits here at once, then share them. Resolves `{ accepted, refused }`: `accepted` is true when
+ * the shared list took every edit; `refused` names each edit the server answered but would not apply
+ * (`limit` or `missing`), which is shown rather than reported as saved.
+ */
 export async function editSavedFrameworks(intents) {
   start();
   const parsed = (Array.isArray(intents) ? intents : [intents]).map(savedIntent);
   outbox.push(...parsed);
   writeLS(OUTBOX, outbox);
   emit();
-  await flush();
+  // An edit queued as a drain was finishing is picked up by one more pass — never after a failed send.
+  if ((await flush()) && outbox.some((i) => parsed.includes(i))) await flush();
+  const refused = parsed.filter((i) => refusals.has(i)).map((i) => ({ op: i.op, id: i.id, name: i.name || null, outcome: refusals.get(i) }));
+  for (const i of parsed) refusals.delete(i);
   emit();
-  return !outbox.some((i) => parsed.includes(i));
+  return { accepted: !refused.length && !outbox.some((i) => parsed.includes(i)), refused };
 }
