@@ -89,7 +89,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | D7 | FCF − financing lease, % of EBITDA | ✅ | #1642 |
 | D8 | EV/EBITDA | ✅ | #1642 (derived, labelled) |
 | D9 | Column picker | ✅ | #1642 (28 columns as of 7 Dec) |
-| D10 | Every filter also shows as a column | 🟨 | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on. **Gap (browser check 7 Dec):** Interest cover is blank for all 5,586 companies — no capture carried interest figures. **Fixed in code (live-gap fixes):** the universe walk now reads Screener's Interest and Profit-before-tax lines (blank for banks/NBFCs, where interest is a cost of goods); the figures fill as the walk re-reads every company |
+| D10 | Every filter also shows as a column | 🟨 | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on. **Gap (browser check 7 Dec):** Interest cover is blank for all 5,586 companies — no capture carried interest figures. **Fixed in code (#1650):** the universe walk now reads Screener's Interest and Profit-before-tax lines (blank for banks/NBFCs, where interest is a cost of goods); the figures fill as the walk re-reads every company |
 | D11 | Move ROE to Quantitative | ✅ | ROE is a Quantitative criterion (`data/funnel.js`) |
 | D12 | Sector classification = Screener | ✅ | #1642 |
 
@@ -204,7 +204,7 @@ Results of the main-code pass:
   5-Minute Idea generation (G10, G11, H1, H2 are checked with a test report; no saved report has the
   new sections yet because all saved reports pre-date #1643/#1646).
 
-### Live-gap fixes (7 Dec 2026, after the browser cross-check)
+### Live-gap fixes (7 Dec 2026, after the browser cross-check) — PR #1650
 What the live check found, and what was done:
 - **D10 interest cover blank** → the universe walk now captures interest and profit before tax and works
   out interest cover (PBT + interest) ÷ interest on the latest full year. Banks and NBFCs stay blank on
@@ -487,7 +487,7 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   job). Live site checked after deploy: all of them show and work. Copy job ran: Inc42 table 21 Oct → 26 Nov
   (+101 deals). Everything built for this list is now on main and live.
 
-- **7 Dec 2026 (live-gap fixes)** — fixed in code what the live check found: D10 interest cover data,
+- **7 Dec 2026 (live-gap fixes, #1650)** — fixed in code what the live check found: D10 interest cover data,
   the "(S)" year bug that blanked FY19 and other year figures for 1,989 companies, the Telegram/broker
   restore deadlock (since 26 Nov), the typo, the raw timestamp, the Framework "No AI answers" message,
   Business models duplicates, private-company lifestyle headlines, broker-vs-con-call labels. Totals
