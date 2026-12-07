@@ -1,0 +1,631 @@
+# Handoff — client call: Framework, 5-Minute Idea, Private Market (Dec 2026)
+
+**This is the living handoff for the latest client call.** Keep it updated as work lands: change the
+status, add the PR number, and add a line to the *Update log* at the bottom. The full transcript is at
+the end so every item can be traced back to what the client actually said.
+
+- **Who was on the call:** Pratik (client — the Framework / 5-Minute Idea user), Gaurav (client side,
+  family office — private investments), Vipul / "Vipple" (Munshot dev, demoed), the Munshot founder.
+- **Date:** the call happened before 2 Dec 2026 (the other session started shipping its items on
+  2 Dec). Exact date to be filled in.
+- **Next review:** "next Thursday" — Pratik will judge the **quality of the output**. Founder's
+  instruction to Vipul: *"only focus on the quality of the output now."*
+- **Earlier call (20 Nov 2026):** `docs/WORKLOG-RESEARCH-OVERHAUL-2026-11-20.md` and
+  `docs/CLIENT-REQUIREMENTS.md`. This file covers the newer call only.
+
+Status words: **DONE** (merged to main and live) · **PARTLY** · **NOT DONE** · **WAITING ON CLIENT** ·
+**BUILT, SWITCHED OFF** · **DECIDED NOT NOW** · **TO CONFIRM**.
+
+How it was checked (7 Dec 2026): every merged PR since 19 Nov read on GitHub, the code on main read
+for each item, the Private Market data on main inspected, and the live deploy confirmed through
+Cloudflare's own build check on GitHub (latest main `ffb96c1c` built and deployed with no errors).
+The live site itself could not be opened from that session (network rule), so no screenshots yet.
+
+---
+
+## Checklist
+
+### A. Private Market (Gaurav)
+
+| # | Task | What the client said | Status | Where / PR |
+|---|---|---|---|---|
+| PM1 | Link each private transaction to its source document | "on transactions we need to link it to the source document… we are organizing document folder… multiple tranches… we need to reconcile against each tranche" / "we will store in a folder at our end and we may give a link to that folder" | **WAITING ON CLIENT** (they are building the folder) | — |
+| PM2 | Private portfolio: later valuation rounds, stake, etc. | "subsequent evaluation valuation rounds when you offer stake all of that is also missed… we are working to populate all that information" | **WAITING ON CLIENT** (data); GlowVentures repo | — |
+| PM3a | News about the family's private companies, on the dashboard and by email | "anything related to the sector or related to the company any public new announcement should be captured and either displayed… or through email" | **DONE** for company names (AI Alerts, Private Market Portfolio scope, weekly Monday email) | Oct 21 weekly email; Oct 28 private-company alerts |
+| PM3b | …and news about their **sectors** | "sector is more important company is easy" | **NOT DONE** — only exact company names are matched today | — |
+| PM4 | Thematic sector tracker (like the US hedge-fund demo), first theme **India defence components** | Track VC blogs (e.g. Sequoia) + sell-side (e.g. Goldman) theses + news + procurement for a theme; map drivers, blockers, winners, losers; **first- and second-order beneficiaries**; **one tab Public, one tab Private**; updates by itself. Only **B2B2G** — suppliers to defence companies, NOT companies selling directly to government (avoid lumpy, government-payment risk). Examples: Apsis Aerocom (precision parts), a bearings maker supplying Bharat Forge. "Can we do something like this for India? Let's start with defense components." | **NOT DONE** (the existing `theme-exposures.js` is a small reviewed map for GLP-1 only) | — |
+| PM5 | Sector filter: pick several sectors at once | "Would be good to have multiple selection option… right now you can select only one sector" | **NOT DONE** (single choice) | `tabs/private-market-news.js` |
+| PM6 | Sector → sub-sector categories | "maybe you have a consumer and within consumer you can have sub sector… right now it's a long list" | **NOT DONE** (flat list) | — |
+| PM7 | Clean duplicate sector names | "look at logistics… logistic, logistics, logistics tech… enterprise tech is appearing multiple times" | **NOT DONE** — measured on main: **70 spellings for ~30 real sectors** (e.g. Enterprise Tech spelt 8 ways, AI 5 ways) | `public/data/private-market-news.json` |
+| PM8 | Business description on the company card | "Business description as well" | **DONE** (fills in as the daily job finds each company) | 12 Nov, private company profiles |
+| PM9 | "More like this" — peers of a funded company | "if a company has been funded who are the other peers in private market operating in the same sector which we may be able to talk to" | **NOT DONE** | — |
+| PM10 | Sector funding trend chart | "last 3 months which sector has received how much funding… bar chart quarter wise… split into sector wise… two years or one year" | **NOT DONE** | — |
+| PM11 | Private portfolio's new format (requested by email last month) | "I was seeing still the old format" | **TO CONFIRM** — lives in the GlowVentures family-office dashboard, not this repo. Vipul: "let me check and get back to you." | GlowVentures |
+
+### B. Framework tab — funnel and columns (Pratik)
+
+| # | Task | What the client said | Status | Where / PR |
+|---|---|---|---|---|
+| F1 | Sector classification = Screener's | "this sector classification is as per screener?" | **DONE** | #1642 (D12) |
+| F2 | ROCE for FY24, FY25, FY26 separately | "Yamini wanted 3 years… 24 25 26" | **DONE** | #1642 (D1) |
+| F3 | ROE for FY24–26 | "same for ROE 24 25 26" | **DONE** (derived, labelled) | #1642 (D2) |
+| F4 | Sales CAGR 3-yr + long CAGR from **FY19** (skip COVID years) | "take FI 19 as a benchmark… 20 to 22 was a covid period" | **DONE** | #1642 (D3) |
+| F5 | Profit CAGR, same two | "for sales and profit you can do that" | **DONE** (loss years read "n/a") | #1642 (D4) |
+| F6 | Debt/Equity without lease liabilities | "exclude that lease liability… stick to short-term and long-term" | **DONE** | #1642 (D5) |
+| F7 | Free cash flow column | "add one more column which is free cash flow" | **DONE** | #1642 (D6) |
+| F8 | FCF minus lease payments, as % of EBITDA | "free cash flow minus financial liabilities… as a percentage of EBITDA" | **DONE** | #1642 (D7) |
+| F9 | EV/EBITDA (cross-check the formula) | "You can add EV/EBITDA… just cross check it once" | **DONE** (computed here, labelled *derived*) | #1642 (D8) |
+| F10 | Column picker with every column | "exhaustive list of columns drop down… add and delete" | **DONE** (22 columns) | #1642 (D9) |
+| F11 | Every filter you switch on shows its column | "you need to add those columns over here… if I've selected DCF upside more than 25% it clearly shows as a number" | **PARTLY** — works for the financial metrics; **DCF upside / DCF implied growth filters still have no column** (the exact case shown on the call) | `tabs/funnel.js` |
+| F12 | DCF linked to the existing DCF / reverse-DCF dashboard (one source of truth) | "wire it to the dashboard we already have created for DCF and reverse DCF… every single place there is a single source of truth" | **NOT DONE** (the funnel still uses its own simple DCF in `data/dcf.js`) | — |
+| F13 | Fix the filter formatting | "the formatting of this as well like these are separated out… this also needs to be fixed" | **TO CONFIRM** — not clear which control; need a screenshot | — |
+| F14 | Qualitative filter: choose individual criteria (e.g. only Differentiation + Growth) with a minimum score | "I want to pick companies which score two on business differentiation and growth and I don't care about catalyst and earnings" | **NOT DONE** — only "minimum total" and "governance not Fail" today | `tabs/funnel.js` → `qualitativeEditor` |
+| F15 | Save a filter set as a named framework (Framework 1, 2…, rename e.g. "Construction companies") | "save filter… you can create a framework two… you can rename it" | **NOT DONE** | — |
+| F16 | Show every source behind each AI framework answer | "maybe add all the sources because otherwise confusion where this is coming from" | **DONE** (source chips, con-call links) | #1603, #1609 |
+| F17 | Open web search as a source | "broker reports… and then open web search" | **BUILT, SWITCHED OFF** — needs `FRAMEWORK_WEB_SEARCH=1` on the Worker (costs per call; get approval) | #1641 (A7c) |
+| F18 | Pratik's 338-company list with final numbers + Excel export | "I'll compare both the numbers" | **DONE** | #1634 |
+| F19 | Add all filters, not only some | "here you have to add all the filters" | **PARTLY** — many metrics are filterable; confirm with Pratik which are missing | `data/funnel-metrics.js` |
+
+### C. 5-Minute Idea report (Pratik)
+
+| # | Task | What the client said | Status | Where / PR |
+|---|---|---|---|---|
+| R1 | Broker figures link to the broker report | "once the number is there can you link?" | **DONE** | #1643 |
+| R2 | Remove duplicate broker rows ("22% upside" three times) | "everybody has a 22% upside. Is this correct?… this needs to be reconciled" | **DONE** (cross-channel dedupe) | #1643 (G7) |
+| R3 | Sector-specific KPIs with a 5-year or 8-quarter trend (e.g. hotels: keys, occupancy, margin) | "pull out those KPIs [from the Excel] and populate it… maybe a five year trend or last eight quarters" | **PARTLY** — financial numbers have trends and click-for-chart; **operational KPIs (keys, occupancy) are not captured** | #1643 (G4/G8) |
+| R4 | Broker target-price range | "broker TP range is useful" | **DONE** | street table |
+| R5 | EPS CAGR FY26→28/29 + number of brokers | "EPS CAGR… and just mention the number of brokers" | **DONE** where brokers print EPS; otherwise the broker count only | #1643 (G6) |
+| R6 | Full source list, at the bottom | "the entire source maybe you can show and move it to the bottom" | **DONE** | #1643 (G1–G3) |
+| R7 | Merge KPI and financial numbers into one section | "merge the numbers KPI and the financial numbers together" | **DONE** | #1643 (G8) |
+| R8 | Click a number for its trend | "when you click on number you could see the trend… very useful" | **DONE** | #1607 |
+| R9 | Executive summary, IC-note style | "like an IC report… executive summary" | **DONE** | #1643 (G10) |
+| R10 | "What would make us buy" thesis box (3–4 lines) | "what will make you buy this company. Give me the answer in three or four lines" | **DONE** | #1643 (G11) |
+| R11 | Generate button at the top, no wasted space | "the button needs to move on top… wasted real estate" | **DONE** | #1643 (G13) |
+| R12 | Remove placeholders before a report is generated | "let's just remove all the placeholders… when we click on generate report at that time you run the report, why show the placeholder" | **NOT DONE** — the quick read (e.g. "ROCE 33") still shows under the report block | `ui/framework-drill.js` → `ideaBody` |
+| R13 | Glow Ventures–branded PDF download | "downloading PDF as a feature with the branding of Glow Ventures" | **DONE** | #1643 (G12) |
+| R14 | Regenerate reads the company's latest announcements | "plug the data which you have along with this five minute report" | **DONE** (announcements and news are in the evidence) | #1632 |
+| R15 | After an announcement, say whether it changes the thesis | "the question should be: will this announcement change the thesis which I already have" | **NOT DONE** | `data/ai-insights-live.js` (prompt) |
+| R16 | Try the Munshot chat model vs Bedrock for quality | "try output quality with moonshot chat as well. That may be better than Bedrock API" | **NOT DONE** (report uses Claude on Bedrock) | — |
+| R17 | At least five points each in likes / dislikes | (report depth) | **DONE** | #1643 |
+| R18 | Quality of the output | "only focus on the quality of the output now" | **ONGOING** — reviewed with Pratik next Thursday | — |
+
+### D. Email and the alert → report loop
+
+| # | Task | What the client said | Status |
+|---|---|---|---|
+| E1 | Short analysis on every announcement in the portfolio email (~70 a day) | Pratik: "is it possible to run that analysis on that 70 announcements and give a shorter output?" | **DECIDED NOT NOW** — founder: stick to the manual loop first (see alert → open company → regenerate), then perfect it. News summaries already improved in #1637. |
+| E2 | The loop: alert catches the eye → open the company → regenerate → thesis | founder: "Let's stick to that… once that loop is completed, then we can perfect the loop" | **MOSTLY IN PLACE** (R14); missing piece is R15 |
+
+### Counts (7 Dec 2026)
+
+- **DONE:** 27 (PM3a, PM8, F1–F10, F16, F18, R1, R2, R4–R11, R13, R14, R17)
+- **PARTLY / BUILT BUT OFF:** 5 (F11, F17, F19, R3, E2)
+- **NOT DONE:** 13 (PM3b, PM4, PM5, PM6, PM7, PM9, PM10, F12, F14, F15, R12, R15, R16)
+- **WAITING ON CLIENT / TO CONFIRM:** 4 (PM1, PM2, PM11, F13)
+- **ONGOING / DECIDED NOT NOW:** 2 (R18 output quality, E1 email analysis)
+
+### Suggested order for what is left
+
+1. Quick fixes the client saw live: **F11** (DCF column), **R12** (remove placeholders), **PM7** (sector clean-up), **PM5** (multi-select).
+2. Framework features: **F14** (per-criterion qualitative filter), **F15** (saved named frameworks).
+3. Report quality before next Thursday: **R15** (thesis-change line), **R16** (Munshot chat comparison), **F17** (switch on web search — needs spend approval).
+4. Private Market intelligence: **PM6**, **PM10**, **PM9**, **PM3b**.
+5. The big one: **PM4** thematic tracker, starting with India defence components (B2B2G).
+6. Ask: Pratik/Vipul for a screenshot for **F13**; the founder for where the DCF dashboard lives (**F12**); GlowVentures check for **PM11**.
+
+### Housekeeping found on 7 Dec 2026
+
+- PR #1622 (metric-history follow-up) was finished and waiting; **merged 7 Dec**.
+- Still open: #1376 (old test fix, now conflicts with main — refresh or close), #1572 and #1555 (automatic data backups opened by the robot, some checks failing — look at why).
+- Section G (#1643) said "not to be merged until the desk approved" but was merged on 4 Dec — show it to the desk.
+
+---
+
+## Update log
+
+- **7 Dec 2026** — Handoff created. Every item checked against merged PRs and the code on main.
+  #1622 merged. A personal cloud environment `glow-central-research` was created that allows the
+  live dashboard, so a new session can screenshot it.
+
+---
+
+## Full transcript (as shared by the user, unedited)
+
+```
+Now that I'm going through it, it's very different. [laughter] It's fine.
+0:055 secondsYeah. Yeah. We'll sail through. Sail through. Yeah. But um uh before uh Pratik comes, um we have something for
+0:1313 secondsyou. Uh Vipple, do you want to share your screen and show the private market fundraising tracker? I'm sure. Yeah.
+0:2222 secondsSo, Gor, we've done all the changes.
+0:2424 secondsWe've got the We also got the private market sheet, right?
+0:3131 secondsUm what we require now is on transactions we need to link it to the source document so that nothing. So
+0:3838 secondsbasically we are in parallel what we are doing is we are uh organizing document folder at a okay right so there are a lot of information
+0:4646 secondswe just want to make sure we are uploading relevant information documents okay that we are doing internally that will take some time because it's very complex there multiple tranches so we need to
+0:5555 secondsreconcile against each and every tranch okay so but yeah we are working on that so once we have that two one obviously do
+1:021 minute, 2 secondsand second other thing that we mentioned as well for the uh private portfolio right now you just have the indust detail right
+1:091 minute, 9 secondssubsequent evaluation valuation rounds when you offer stake all of that is also messed so you know that we are working to
+1:181 minute, 18 secondspopulate all that information okay what you can get the template running dash running and over time we start feeding all the information as well
+1:271 minute, 27 secondsperfect so we have the template running of sorts um and we have for some like zeppto and all we have all the data for example when the funding rounds took
+1:361 minute, 36 secondsplace because we are collecting ing all the funding rounds on the startup what is happening all the news XY Z so the idea is once we collect our own internal
+1:431 minute, 43 secondsdata we'll be able to crossorrelate market you'll be in a real time able to see the value of the portfolio
+1:511 minute, 51 secondsI think one thing that I think we've discussed this in the past but just wanted to make sure we are capturing that
+1:591 minute, 59 secondsso whatever you're doing for public right so for all these portfolios for private right so anything related to the sector or related to the company any
+2:062 minutes, 6 secondspublic new announcement should be captured and either uh displayed somewhere on the dashboard or through email to us as well. So the kind of you
+2:162 minutes, 16 secondsknow tracking we are building for public watch list or portfolio similar tracking for private as well. I think the back end logic will be same we just need to
+2:252 minutes, 25 secondsapply the filter or that pipe to uh private companies as well.
+2:292 minutes, 29 secondsYes absolutely. So what we'll start is uh we send this v uh daily email to the public markets. Do you want um a weekly
+2:382 minutes, 38 secondsemail for the private markets because the information we can start with portfolio companies
+2:472 minutes, 47 secondsif there is any news anything how do we capture sector sector is more important company is easy you
+2:552 minutes, 55 secondsjust keyword the name of the company and you search your database based on those uh the company name what about sector
+3:033 minutes, 3 secondssector insight sector activity sector uh yeah anything that's happening in the sector. So what what I've seen is
+3:113 minutes, 11 secondsusually sector news article but reports like we have a lot of reports on the sector right I'm sure you are also
+3:193 minutes, 19 secondsgetting a reports on the sector if there is some source of those reports uh that we like to where do you like to go for
+3:273 minutes, 27 secondssector reports or sector understanding for example manually what would you do
+3:353 minutes, 35 secondsbasically sector report is easy you talk to all these advisor consultant they do reports and you get access to the ports,
+3:423 minutes, 42 secondsright? But something like uh you know it's a broader uh thing but let's say if you have something in
+3:503 minutes, 50 secondselectronics and some sector is there's some announcement for sector which is a customer for something like this for a
+3:583 minutes, 58 secondsbusiness those kind of news is what I'm talking about or irrespective any other because now what I'm trying to get to is
+4:064 minutes, 6 secondssome kind of intelligence features as well right so right now we will focus on private investment from tracking perspective Okay. Now I want to add a
+4:144 minutes, 14 secondslayer of targeting. What that means is you know what are the team within those teams? What kind of opportunities? What are players something like that?
+4:254 minutes, 25 secondsSo the objective is I I'm just trying to understand the objective once the objective is to uh find more companies
+4:324 minutes, 32 secondsin the downstream or upstream or help our existing companies vertical horizontal downstream upstream whatever.
+4:384 minutes, 38 secondsOkay. find more companies which will benefit because of a sector. Yeah. Way we can evaluate invest.
+4:454 minutes, 45 secondsSo there are two ways which I see. One we track every single VC who's out there who is talking about a sector or has invested in a sector. We go to their blogs.
+4:544 minutes, 54 secondsYeah we do that.
+4:554 minutes, 55 secondsHow do you like what kind of output is shared based on that tracking?
+5:005 minutesI'll tell you for example let's say SEOA is talking about uh machines. Okay.
+5:045 minutes, 4 secondsMachine 2.0 for example industrialization of India. Now they write all these blogs, articles here and
+5:115 minutes, 11 secondsthere, right? So um we can build a system which goes and fetches out that particular theme and sector and puts it
+5:195 minutes, 19 secondsout. Then we also have sellside for example Goldman Sachs is also talking about machines 2.0 For example, public market may take that
+5:265 minutes, 26 secondstake Goldman Sachs, take SEOA, take five, 10 more VCs that we like who are bullish on a particular sector who have
+5:345 minutes, 34 secondsa sector thesis get all of that data and show us in a one single place and okay so the sector comes and the
+5:405 minutes, 40 secondsbeneficiaries of the sector let's say uh first order second order beneficiaries the first order beneficiaries will be who are directly in that sector and the
+5:495 minutes, 49 secondssecond order beneficiaries will be as the sector grows For example, data centers is growing but maintenance repair overall companies will also do
+5:585 minutes, 58 secondswell for example. So these are new startups which are coming in MRO right? So it shows the second order beneficiaries list out the name of
+6:056 minutes, 5 secondspublic or private that is a filter with us very simply stated that's all this is it uh we go look out what
+6:126 minutes, 12 secondsI think this is something that we need as well. So now I mean starting point can be general announcement but now what we are doing is your your source is funds what funds are talking about.
+6:216 minutes, 21 secondsYeah, based on that which I think is fine. So I'll give example right now I really want to explore something on the
+6:296 minutes, 29 secondscomponents for defense sector that there's so much happening on defense but in defense from private investment perspective difficult to pick the winner
+6:366 minutes, 36 secondsright different team different product government angle lumpy businesses so there are concerns there's opportunity but one business that will do well
+6:446 minutes, 44 secondsthere's anyone who is selling key components critical components to these businesses and there's a funibility right what that means is someone is
+6:526 minutes, 52 secondssupplying component that those components will go to all kind of defense businesses not just specific to drone or any other uh business right so
+7:017 minutes, 1 secondnow I actually want to explore that as a segment now how do we do that using your database
+7:087 minutes, 8 secondsyeah so the way would be and we can that as a test or case study for this as well and once that is we can
+7:157 minutes, 15 secondsuse the same template or uh search model for other thesis as well absolutely so for example if so there are multiple ways of doing this
+7:237 minutes, 23 secondsone is what you mentioned that is a good starting point. Second is I have a view on something I want to uh do a primary research on that. Right. So it has to work both ways.
+7:317 minutes, 31 secondsYeah. So one is a data collection engine which is the primary data key. Um one of course you can simply go chat GPT blah
+7:407 minutes, 40 secondsblah blah you'll get some idea but that is not that is not going to the right sources to collect the exact data on which the thesis is. For example let's say five VCs or 10 investors have a thesis on components for defense sector.
+7:527 minutes, 52 secondsRight? We also have that. Now that becomes a first target. What we do is we create such data pipelines so that anything which comes on components for
+7:597 minutes, 59 secondsdefense sector data internally news articles updates which companies
+8:098 minutes, 9 secondshave been talked about which will be the beneficiary first order second order clearly tracker and whenever there is an
+8:168 minutes, 16 secondsupdate on any of the data sources for components for defense sectors the tracker updates and shows us this company has been
+8:248 minutes, 24 secondsNow can we see a live example how will this be reflected on the yeah I we did this we did this for
+8:318 minutes, 31 secondswe can come to this later before this if you want if you have some I mean I'm sure you have something for agenda today what you want to discuss display and I think has some questions as well
+8:408 minutes, 40 secondsof course I I will just show you this uh once because we did it for you stop at 2 10 250 maximum
+8:498 minutes, 49 secondsno worries at all I just want to show you we did for a US uh hedge fund this
+8:588 minutes, 58 secondsso you'll be able to get the gist of it how it should should look and function.
+9:079 minutes, 7 secondsCan you see my screen? Yeah.
+9:109 minutes, 10 secondsOkay. So, um maybe I'll just increase the height a little bit. But for example, this week these are the sectors
+9:179 minutes, 17 secondsthat we were mapping. Autonomous systems, counter drone, uh AI mission software, missile defense base. For example, this
+9:269 minutes, 26 secondsis one of the sectors that we like is there what we see what are the procurements in the sector. Which company is procure getting bought order
+9:359 minutes, 35 secondswhich are the public companies and how are they now enduring has raised a series G for example that was their last funding. Why is the price in dollars?
+9:459 minutes, 45 secondsOh, this this we did for a US hedge fund. I'm just showing you an example.
+9:499 minutes, 49 secondsIndia well not a big challenge. We we just have the framework. We just have to
+9:569 minutes, 56 secondsreplicate it. And then the signals for example um which company raised how much money when what uh program
+10:0510 minutes, 5 secondsand uh yeah how does it affect our portfolio?
+10:0910 minutes, 9 secondsNo. So this is good start together. Can we do something like this for India? Let's start with defense components.
+10:1410 minutes, 14 secondsYeah. Yeah. And I think it'll be good to good as well in this
+10:2210 minutes, 22 secondsunless [snorts] you are looking at it separately or differently. Sector by sector this is the sector map. Basically what are the major drivers? What are the blockers? Who is winning in this sector?
+10:3210 minutes, 32 secondsWho is losing? Which are the private companies in this sector? Which are the public companies in this sector? Top private, top public.
+10:4010 minutes, 40 secondsSo basically we can dig deep onto each just as an example.
+10:4610 minutes, 46 secondsThis is defense tech defense technology not pure defense OEM.
+10:5110 minutes, 51 secondsYeah. Yeah. These are basically the sectors that the hedge fund wanted. They wanted all the sectors like autonomous drone systems, counter drone systems,
+11:0011 minutesmissile defense, electronic warfare, sensing, drone manufacturing. So sector choose there are any subsector or sector that we can choose.
+11:1011 minutes, 10 secondsSo basically for public and private we can lab sectors as well.
+11:1311 minutes, 13 secondsYeah. Yeah. Yeah. It's basically a theme. There is no what we realize is if we don't go by the GICS right we can
+11:2111 minutes, 21 secondschoose any we can call anything a sector for example. Correct.
+11:2811 minutes, 28 secondsSo we can we can do it. Uh Gorav so which sector you said components for defense manufacturing India. Let's start with components for defense.
+11:3711 minutes, 37 secondsDone.
+11:3711 minutes, 37 secondsSo it can be tech. So I don't want suppliers to government right. So even if it's a tech because we so competence
+11:4611 minutes, 46 secondsis straightforward easy to differentiate when I say defense tech I want technology which is going into defense equipment which is finally being sold to the government or ultimate users.
+11:5811 minutes, 58 secondsAnyone who is saying defense tech selling it directly to the government is something that we want to keep aside or evaluate that as a separate vertical.
+12:0612 minutes, 6 secondsMhm. Because what I'm trying to capture is businesses which are not directly feeding to or selling to government
+12:1312 minutes, 13 secondsbut to other businesses who are selling to government. So acting as enabler or component supplier or technology provider to defense businesses.
+12:2112 minutes, 21 secondsUnderstood. B2 B2G. Understood. B2 B2G. Correct.
+12:2612 minutes, 26 secondsUnderstood. Uh so for example hacking will be straightforward but when you say defense technology you'll have to be careful in your screening because there'll be certain businesses they'll
+12:3512 minutes, 35 secondscall them defense tech but selling directly to government. Makes sense. That will be a separate vertical. Give me one example.
+12:4212 minutes, 42 secondsYeah example it will be difficult basically but what I can say is say for example if someone is doing drone or something some equipment which requires
+12:4912 minutes, 49 secondssome kind of software if I'm selling that software to that particular business then I'm a defense tech business.
+12:5512 minutes, 55 secondsYeah. Yeah. If I'm selling that component which has a software to government, I want this to be excluded
+13:0313 minutes, 3 secondsfrom the filter. But this is selling directly to government. Understood?
+13:0613 minutes, 6 secondsSo there has to be intermediary layer between the business and the government. Understood?
+13:1213 minutes, 12 secondsSo what I'm trying to avoid is lumpy businesses which is dependent on government payment issues from government. So all of that can be
+13:1913 minutes, 19 secondseliminated if you take go one step below below. Yeah. uh in the down state.
+13:2613 minutes, 26 secondsMakes sense. Makes sense. So there is so for example uh Pratik, do you know about this company called Absis Aeroomcom? APSIS.
+13:3513 minutes, 35 secondsSo basically it's a I'll show you it's a it's a precision manufacturing company
+13:4313 minutes, 43 secondswhich sells uh which basically sells your uh engineered uh precision engineering uh products to the defense
+13:5113 minutes, 51 secondssector. Now this is a very small cap aerospace and defense precision engineering. Would this be one as an
+13:5913 minutes, 59 secondsexample if this was a private company this would be a good target right?
+14:0314 minutes, 3 secondsSo any yeah so so for example a bearings company which supplies to maybe bat forge and
+14:1214 minutes, 12 secondsthen bat forge supplies a vehicle to defense.
+14:1514 minutes, 15 secondsSo bat forge is exposed to government but a company supplying component to barat forge
+14:2214 minutes, 22 secondscan be of interest but even this one looks similar to what I'm saying as well yeah like manufacturer produces complex high precision metal components for
+14:3014 minutes, 30 secondsaerospace defense and healthcare sector similar kind correct so a good hit good hit probably
+14:3914 minutes, 39 secondsnow this is public but se private companies private So we'll have one tab for public and another tab for private.
+14:4714 minutes, 47 secondsOne tab for private. T understood.
+14:4914 minutes, 49 secondsUnderstood. I I've taken a position a pretty big position in this company. Uh the same company you mentioned when we met, right?
+14:5714 minutes, 57 secondsYes. Yes. Uh the thesis was same. Uh no need for government uh reg issues. They
+15:0515 minutes, 5 secondssell to defense guys and defense guys do the lobbing and figure out however the sale needs to happen.
+15:1215 minutes, 12 secondsMakes sense. Precision engineering is a pretty big theme I'm seeing I'm hearing these days as well. [snorts] Do you know the founders here as well or
+15:2015 minutes, 20 secondsI know I know the management founder Mik Bangalore. Okay. Can we meet them?
+15:2715 minutes, 27 secondsSure. Uh I can ask my I can ask one of my other family office friends. He can introduce
+15:3615 minutes, 36 secondsstock is very small. I mean they have what 20 crline currently that is the yeah that's that's our hope
+15:4415 minutes, 44 secondsthat that becomes the guidance is for 100 plus yeah sorry not 2030 March was 13
+15:5215 minutes, 52 secondsthis year first quarter was 20 so yeah [snorts] that's the hope is that that the guidance goes very nice
+16:0316 minutes, 3 secondswhat we have been up to just give me one Uh uh why okay because we have to quickly go private market.
+16:3516 minutes, 35 secondsYeah, if you can see my screen um this is updated private market just say private investments
+16:4216 minutes, 42 secondstake this private done this is basically a updated tracker of all the private deals that are taking
+16:5116 minutes, 51 secondsplace even in top okay sorry so this is your general news tracking uh okay this is your deal tracking uh this is not a deal this is a tracker
+16:5916 minutes, 59 secondswhich what is happening in the marketplace exactly yeah your deals are uh suddenly back this is a port and I was looking the name and all this portfolio.
+17:0817 minutes, 8 secondsBasically, last time you said no, some some deals were missing. So, we enriched the tracker to include more sources.
+17:1817 minutes, 18 secondsSo, 66 sources like Simply Smart funding talks series C
+17:3017 minutes, 30 seconds42 million PXV. So if you like simply smart if you have if you're developing some thesis we can actually reach out
+17:3817 minutes, 38 secondsright concis we have we noting down everything in this tracker which is uh right here and then you can filter by sector go to
+17:4717 minutes, 47 secondsall sectors uh first one first filter yeah yeah yeah I need to share my full screen
+17:5317 minutes, 53 secondsfor this so you can see can you see my screen.
+18:0518 minutes, 5 secondsYeah. Yeah. So, these are all the sectors.
+18:1618 minutes, 16 secondsI can't I can't see this. I'm seeing framework portfolio test. Uh just refresh your uh dashboard once.
+18:2318 minutes, 23 secondsSo, uh the old cacher may be there. So, this is agree text based on last week. We can go to all captured history.
+18:3118 minutes, 31 secondsThey'll show you all the agree tech deals.
+18:3918 minutes, 39 secondsRecently this one has happened. Far who are the investors? Who were the lead investors?
+18:5118 minutes, 51 seconds[snorts]
+18:5418 minutes, 54 secondsYes.
+18:5618 minutes, 56 secondsYeah. If you click on the you can see more data. Understood.
+19:0319 minutes, 3 secondsAgree tech CDC 2.8 million 29th May 2024.
+19:1319 minutes, 13 secondsBusiness description as well.
+19:1419 minutes, 14 secondsYeah, we can add a business description over here in about itself. Okay. Yeah.
+19:2219 minutes, 22 secondslike Bman, Kishi.
+19:2819 minutes, 28 secondsSo this is done. Uh you have a lot of sectors whichever you want.
+19:3319 minutes, 33 secondsWould be good to have multiple selection uh option right? Right now you can select only one sector at a time.
+19:3919 minutes, 39 secondsYeah. Yeah. Yeah. Sure. We can give multi select. No worries.
+19:4319 minutes, 43 secondsIn fact here you can choose the round you can choose the business model
+19:5119 minutes, 51 secondsand you can choose the deal type funding [snorts] round sector of classification does this standard classification or can we have a subcategories as well right but right
+19:5919 minutes, 59 secondsnow it's a long list so maybe you have a consumer and within consumer you can have sub sector of consumer you can fg subseycle of f3g something like that but
+20:0720 minutes, 7 secondsright now it's a long list okay we have given it yeah we can Yeah, we can have that. We have right
+20:1520 minutes, 15 secondsnow following uh traction's uh uh categorization of primary they have listed everything in one filter or they have categories and subcategories.
+20:2420 minutes, 24 secondsWe can give category subcategories.
+20:2620 minutes, 26 secondsRight now we thought we'll just give macro filters.
+20:2920 minutes, 29 secondsSo look at logistics. There are two there's one logistic one with s and then there's another uh tech travel tech.
+20:3820 minutes, 38 secondsNo logistic tech is what I'm saying.
+20:4020 minutes, 40 secondsLogistic tech. And then we have fourth logistics at the bottom after web three as well.
+20:4420 minutes, 44 secondsOkay. Okay. Okay. No, we'll have to clean this up.
+20:4820 minutes, 48 secondsYeah, I'll I'll clean it up and I'll give the enterprise tech is appearing multiple times is I don't think it's twice.
+20:5620 minutes, 56 secondsYeah. Yeah, we'll have to just reconcile this. No worries. Thanks for pointing this out. We'll get this done. So, this is your uh fundraising tracker.
+21:0521 minutes, 5 secondsHow do we now uh my question to you Goro was what what intelligence do we build on top of this?
+21:1221 minutes, 12 secondsYeah. No one I'm think I was thinking actually same thing is one is it has like sectors and more like this you know so if I like some sector and there that
+21:1921 minutes, 19 secondshas happened in that sector right so what are the other similar businesses that can become a target because but this is good to know but this is
+21:2721 minutes, 27 secondssomething that we have missed you know most likely you know because they're already talking to someone for funding or they announced the funding wrong right it's a good to know kind of a uh
+21:3621 minutes, 36 secondsinformation but we really cannot act on most of this information 99% of this is something which we cannot act Yeah, this has already happened.
+21:4421 minutes, 44 secondsThis has already happened or about to happen.
+21:4721 minutes, 47 secondsSo if I have to act on something like this, then what are the other themes of companies that I can give? Right. So it's like Netflix has a more like this kind of a feature.
+21:5721 minutes, 57 secondsUnderstood. So peers peers if a company has been funded who are the other peers uh in private market
+22:0522 minutes, 5 secondswho are operating in the same sector which we may be able to talk to.
+22:1022 minutes, 10 secondsCorrect. That is one level that you know that of intelligence that we can add to this.
+22:1522 minutes, 15 secondsSure. Sure. What else once we've got sector wise also? So last 3 months you
+22:2222 minutes, 22 secondsknow which sector has received how much funding that's something that could be interesting.
+22:2822 minutes, 28 secondsYeah. So that will help us see which sectors are increasing in terms of
+22:3522 minutes, 35 secondstrend. Maybe maybe have a you know something like a um
+22:4122 minutes, 41 secondsyou know bar chart you know quarter wise um how much funding has come in and m
+22:4922 minutes, 49 secondsthen again further split into sector wise sure so maybe maybe two two years I don't know two years or one year you know whatever is feasible
+22:5822 minutes, 58 secondsum that may be useful because ultimately we are following the same pattern right which is the sector
+23:0523 minutes, 5 secondswhich is the sub sector where is the fund flow going in that fund flow which companies have been funded in and [snorts] who are the peers of those funded companies and who can we reach
+23:1423 minutes, 14 secondsout to is that the whole cycle right yeah looks looks okay to me
+23:2123 minutes, 21 secondsperfect we'll we'll get this we'll get this upgraded done um I will show you the other parts now
+23:3023 minutes, 30 secondsuh can you quickly share your screen and show the framework once Yeah, it's my Yeah.
+23:5223 minutes, 52 secondsthose changes which uh you know we requested last month. Yeah.
+23:5623 minutes, 56 secondsOn how the uh private portfolio should look like. Um you remember I sent an email also sent a reminder a couple of days back.
+24:0624 minutes, 6 secondsYes.
+24:0624 minutes, 6 secondsSo that's that has been implemented or still in uh No, it must have been done. Uh let me just check and get back to you. I think it's done.
+24:1724 minutes, 17 secondsSure. But I was seeing still the old format.
+24:2224 minutes, 22 secondsSo that is why I was wondering whether I am seeing the old format or it's still the old format. So you're talking about Globe Ventures family office dashboard and the private market.
+24:3124 minutes, 31 secondsI think we will store in a in a folder at our end and we may give a link to that folder.
+24:3924 minutes, 39 secondsYeah, Goro was telling me about that. You guys are structuring that out. Okay. Okay. Yeah, no worries.
+24:4524 minutes, 45 secondsYippul, can you please share? Uh it's just lagging.
+24:5524 minutes, 55 secondsOkay. Um so so yeah so this is the this is for you. Yeah. Yeah.
+25:0125 minutes, 1 secondYeah. So mostly 5,564 listed companies n and then what we can do is for example if I just click on market cap.
+25:0925 minutes, 9 secondsYeah.
+25:0925 minutes, 9 secondsSo it will give me a filter to select between market cap. So let's say if I turn it to 500 or thousand and it will show me all the companies here between
+25:1725 minutes, 17 secondsthat particular gap. Right now there were more to the funnel like when I go to sector exclude. So let's say if there are some sectors that I
+25:2525 minutes, 25 secondswant to personally exclude. I don't want to look at aerospace, aerospace and defense and agriculture. So I just need to click on it and basically drop this
+25:3325 minutes, 33 secondsuh this sector classification is as per screener or something else as per screener as of now. But we can update to screener only.
+25:4425 minutes, 44 secondsOkay. So whenever I choose any particular sector you can see the list shrinking and all the companies will basically drop right and then I go when
+25:5425 minutes, 54 secondsI go to quantitative then we have more of a filters the screen filters that we have ROC sales growth profit growth
+26:0026 minutesadity and I can add more criterias to it and this um these numbers again these
+26:0826 minutes, 8 secondsare being pulled from uh screener. Yeah, these numbers are being pulled from screener. All those numbers like market cap, ROC, sales, uh cash convert, PB,
+26:1726 minutes, 17 secondseverything is coming from this ROC number which is 21.92 data pattern. This is for uh FI26 or some 3ear average something like that.
+26:2726 minutes, 27 secondsUh FI26 the most recent year. But uh if you if you want to add more volumes to it, we can definitely
+26:3426 minutes, 34 secondsYeah, maybe do it for uh so Yamini wanted 3 years.
+26:3926 minutes, 39 secondsOkay. individual. So 24 25 26 and
+26:4226 minutes, 42 seconds[snorts]
+26:4326 minutes, 43 secondsokay and same for ROE 24 25 26 and then sales K 3 year uh 3 year and then maybe
+26:5126 minutes, 51 secondsyou can add another column sales K of 7 year not five year 7 year so from
+26:5826 minutes, 58 secondstake FI 19 as a benchmark don't take FI 20 21 22 take FI 19 because 20 to 22 was
+27:0527 minutes, 5 secondsa covid period so 21 was band 22 was a recovery year. So both 21 and 22 would
+27:1327 minutes, 13 secondsnot be the right uh base. So 23 and 19 is what is useful. Okay.
+27:2127 minutes, 21 secondsRight. So for sales and profit you can do that. Add you know two more um columns over here. Debt equity is uh
+27:2927 minutes, 29 secondsdebt equity the only challenge is basically you have lease liabilities also. So
+27:3627 minutes, 36 secondsuh I don't know how you you will do it but if within the debt just take two
+27:4427 minutes, 44 secondstwo items long-term debt and short-term debt. So once you click on borrowings plus sign you get typically three layers
+27:5227 minutes, 52 secondsshort-term borrowing long-term borrowing and least liability right so if you can exclude that least liability right and just stick to shortterm and
+27:5927 minutes, 59 secondslong-term that should be that that would be more accurate actually yes it's doable that's part
+28:0728 minutes, 7 secondsthen a cash conversion again cash conversion is I think you're taking
+28:1328 minutes, 13 secondsuh OCF by aida maybe OCF by open cash flow right
+28:2028 minutes, 20 secondsum so here you'll have to make um just one second.
+28:3928 minutes, 39 secondsSo here um in cash conversion um you can show this is uh this is fine uh just add one more column which is free cash flow.
+28:5128 minutes, 51 secondsMhm.
+28:5228 minutes, 52 secondsOkay. And then remove uh financial liabilities from cash flow from financing. Okay.
+29:0029 minutesSo that is basically lease uh payment expenses principle and interest. Now the
+29:0829 minutes, 8 secondsproblem with screener is that lease payment interest gets clubbed into interest expenses of debt. So it at
+29:1629 minutes, 16 secondstimes for certain companies it is not accurate but broadly I mean if you take financial liabilities and gives a sense
+29:2329 minutes, 23 secondsof you know what the actual free cash flow is. So take add one more column free cash flow minus financial
+29:3029 minutes, 30 secondsliabilities. Okay. As a as a percentage of uh you can take anything eida or uh
+29:3729 minutes, 37 secondsyou know patida is a better number you can take every sure with basically we will give a exhaustive list
+29:4529 minutes, 45 secondsof columns uh drop down which we can add in the table right like a selector this I hope this won't make the the
+29:5329 minutes, 53 secondsplatform no no we are already processing all of that data it's just going to be there for you to see
+30:0030 minutesokay then P is fine. Price to book is fine. Dividend G is fine. You can add EVA over here. Okay. EVA custom.
+30:1230 minutes, 12 secondsI guess now it's all public, right? So yes, got Yeah, it's all public.
+30:1930 minutes, 19 secondsAida is actually I don't think it's a screener
+30:2630 minutes, 26 secondscalculation. It is someone else's someone else has entered the formulas and made it public. So I am not sure but
+30:3530 minutes, 35 secondsjust cross check it once then that is also okay. But again the problem with that number will be it may
+30:4230 minutes, 42 secondsinclude the lease liabilities over there but just have it in case you know for certain companies where the lease liability is very low.
+30:5030 minutes, 50 secondsSo it may not matter you know for a steel company or a cement company that thing will not matter. So yeah so I
+30:5630 minutes, 56 secondsthink this till now it is fine let's move to quality yeah so now this is the quality framework so you just sent us a excel on
+31:0531 minutes, 5 secondsexcel on the mail so for example when I click on data pattern right yeah so I click on data pattern and so these are the questions what is the
+31:1231 minutes, 12 secondsbusiness quality differentiation like for example I will show you a good output that I generated there are two types of outputs I will show you uh
+31:2031 minutes, 20 secondschalet hotels when I go to chalet hotels then this is the output so for example If you want to track the business quality then this is the particular framework we are tracking. So what we
+31:2931 minutes, 29 secondsare doing is we are reading just
+31:5731 minutes, 57 seconds[snorts]
+31:5931 minutes, 59 secondsOkay. And source are basically two conference call and fundamental.
+32:0532 minutes, 5 secondsYeah. The earning on calls, broker reports also. We are also reading the broker reports that are coming from the telegram and then open web search.
+32:1332 minutes, 13 secondsSo it will read all the sources and give you an answer from this. And what we have done is we have divided into two parts. Uh like you just have to click on regenerate with AI because we are not running all those companies.
+32:2332 minutes, 23 seconds5,000 companies with AI to click on it.
+32:2632 minutes, 26 secondsSo so it will just take 15 to 20 seconds and it will give you a detailed output.
+32:3132 minutes, 31 secondsSo it will go to websites and broker reports and wherever it can find the relevant data and we'll fill this. So,
+32:3932 minutes, 39 secondsso the um the above one about this growth runway [clears throat]
+32:4632 minutes, 46 secondsabout this growth runway right okay so this [clears throat] this
+32:5232 minutes, 52 secondsdifferentiation sources are basically earnings for and yes security so this this paragraph is prepared using these
+33:0033 minutestwo as a source yes these two and also a website so maybe multiple websites combining three to four websites and page But I will add
+33:0933 minutes, 9 secondsall the sources if you want. Maybe just uh Yeah, maybe add all the sources because otherwise confusion where this um thing is coming from.
+33:1833 minutes, 18 secondsSure. Sure. Right.
+33:2033 minutes, 20 secondsSo I'll go through Yeah, I'll go through some of the companies which I'm aware of. So pretty much uh make sure you just click on regenerate with AI once. Uh so it will
+33:2933 minutes, 29 secondsgive you a detailed answer and then governance gate. So wiring up India panel and all those uh things to governance gate like we have other dashboard. So just taking the reference
+33:3833 minutes, 38 secondsbut it will show like for example this is showing that the promoter page is 31.9% this particular company. So it gave it a as a hard fail and then what
+33:4733 minutes, 47 secondsit will show you it will give you a score when I click on quality details.
+33:5033 minutes, 50 secondsSo for all those 5,000 companies it will show you a score 222 and the top companies and all and then you can uh
+33:5833 minutes, 58 secondsbasically filter out. So for example if you want to uh check a company who minimum total of eight then it will show
+34:0534 minutes, 5 secondsall the companies above eight right wonderful you can filter out and there was one more thing in the framework
+34:1234 minutes, 12 secondsthere was a list of 338 companies that you gave to us so the are those companies fcom holding extra microwave now uh what you can do
+34:2034 minutes, 20 secondsis for example if you want to track just check for fcom holdings if you want to there are two options you can have a detailed framework and then you can have
+34:2734 minutes, 27 secondsa 5m minute idea are detailed. So you just have to click on generate reports on both the side. So and this just one second. So on
+34:3534 minutes, 35 secondsframework framework this this right now is not run this this has to be generated.
+34:4334 minutes, 43 secondsYes, this has to be generated. This is basically a basic data that we have on the dashboard.
+34:4834 minutes, 48 secondsBut if you want to generate AI insight from this particular thing quick screening and then if you want to generate a detailed output it'll take 15
+34:5634 minutes, 56 seconds20 seconds. You click generate with AI and you'll get the output. Can you click on it once and show it? Yeah.
+35:0135 minutes, 1 secondUh I will just show you one output that we have ran. So it will take uh 40 to 45 seconds just when I go to screen
+35:1135 minutes, 11 secondsand uh
+35:2235 minutes, 22 secondsidea. So this is the output currently uh we can see. So it is going to broker reports, con calls
+35:2935 minutes, 29 secondsand different more sources web search as well. Then what we what else we have is uh street estimates. So these are the
+35:3835 minutes, 38 secondsstreet estimates what is currently saying and potential
+35:4335 minutes, 43 secondsand report. So once I number is there is there can you link?
+35:5335 minutes, 53 secondsYeah I will just make it clickable. So when when you click just uh just click on securities.
+36:0136 minutes, 1 secondOkay. So everybody has a 22% upside. Is this correct? Um we'll check let's check this once maybe.
+36:1136 minutes, 11 secondsYeah. And then appearing twice 14 15. So maybe okay.
+36:2336 minutes, 23 secondsSo is actually three 13 14 15. So I think different channels must have received different
+36:3236 minutes, 32 secondsright yeah this needs to be reconciled with yeah sure sure and um yeah so we have what to watch the
+36:4036 minutes, 40 secondskey numbers and then again uh what we like and what we don't like. So for this also we have wired up reports. It is
+36:4836 minutes, 48 secondsgoing going into broker reporting it and also the on call the recent calls recent two to three calls and uh again the announcements.
+37:0037 minutesOkay just one more thing um if you go back to that u uh this framework again close this one.
+37:1137 minutes, 11 secondsYeah, here if we can if we can have this um option to maybe um you know select so if
+37:1937 minutes, 19 secondsI want to say for example if I don't want to look at catalyst and earnings right but I want to pick companies which
+37:2737 minutes, 27 secondsscore two on business differentiation and growth okay and I don't care about catalyst and
+37:3437 minutes, 34 secondsthe earnings yeah yeah yeah can that can that be absolutely sole go to Qualitative framework filter.
+37:4537 minutes, 45 secondsYeah. Uh over here scroll down over here just give uh a selector for the business differentiation growth catalyst and uh
+37:5337 minutes, 53 secondswhere people can uh mark individual individual numbers. Got it? Yeah.
+37:5837 minutes, 58 secondsFor example, I want minimum I want uh if all five are select all all are selected right now. If I just select business and
+38:0538 minutes, 5 secondsdifferentiation then only two will show with the minimum score of out of four then. Okay.
+38:1438 minutes, 14 secondsYeah.
+38:1438 minutes, 14 secondsRight. And um Okay. Just open that report once again. Any company?
+38:2038 minutes, 20 secondsUm yeah, this is a uh
+38:3538 minutes, 35 secondsum yeah, five minute idea. Yeah. Yeah. Five minute idea. So yeah.
+38:4438 minutes, 44 secondsOkay. Start from the start.
+38:4738 minutes, 47 seconds[clears throat]
+38:4838 minutes, 48 secondsOkay. So you have shown a you watch description afterwards.
+39:1639 minutes, 16 secondsOkay. Go down.
+39:1839 minutes, 18 secondsYep. And he finally
+39:3639 minutes, 36 secondsyou'll have to tweak it. Um this you can maybe have consistent for
+39:4339 minutes, 43 secondssectors, right? So um so for example hospitality may you can have several things like total number of keys.
+39:5239 minutes, 52 secondsYeah.
+39:5339 minutes, 53 secondsFor this hotel and then uh occupancy um
+39:5939 minutes, 59 secondsand then um the margin. Yeah. So we need the KPIs
+40:0640 minutes, 6 secondsfrom the list the Excel which you have if you can pull out those KPIs and populate it over here.
+40:1440 minutes, 14 secondsYeah.
+40:1540 minutes, 15 secondsAnd not just for one the latest number but maybe a five year sort of a trend or say last eight quarters per trend.
+40:2240 minutes, 22 secondsYeah. M if if it is feasible I don't know how feasible that is but if it is feasible for you then would be much useful.
+40:3240 minutes, 32 secondsYeah.
+40:3540 minutes, 35 secondsNo we we try to do TP range uh broker TP range is useful.
+40:4040 minutes, 40 secondsYeah this is good. Um then PL capital EPS estimate. So here again
+40:4640 minutes, 46 secondsbroken TP range and then uh instead of showing a EPS estimate maybe you can
+40:5440 minutes, 54 secondshave EPS keer from FI 26 to 29 3 K whatever I don't know how much data
+41:0241 minutes, 2 secondswe have but you know maybe 2 year keer 26 to 28 or 26 to 29
+41:0941 minutes, 9 secondswhatever is available and just mention just mention the number of brokers that have been
+41:1741 minutes, 17 secondsyou know used at this range. Yeah.
+41:2041 minutes, 20 secondsSo it could be maybe could be one broker could be five brokers could be 10 brokers we don't know. Sure.
+41:2641 minutes, 26 secondsSo that would be useful. So in case it is a two broker then you know that you know we're just looking at two brokers each. Sure.
+41:3241 minutes, 32 secondsBut if it's 10 10 brokers then it's I mean then the consensus becomes much more useful. Yeah. Right.
+41:4041 minutes, 40 secondsWhat to watch face of available completion?
+41:5041 minutes, 50 secondsUh this is useful what to watch and then sources. Sources uh is what exactly?
+41:5641 minutes, 56 secondsUm sources basically where we are reading the data from but it is currently showing only the phone calls.
+42:0142 minutes, 1 secondUh but we have had broker reports announcements as well. Yeah. Yeah. We'll have a detail.
+42:0642 minutes, 6 secondsI think the entire entire source maybe you can show and move it. Uh to the last to the bottoms to the bottom. Yeah.
+42:1342 minutes, 13 secondsOkay. And then what the tree says uh this is
+42:2042 minutes, 20 secondslooking better now. Um go down. Yeah.
+42:2842 minutes, 28 secondsthe numbers again you can merge the numbers KPI and you know the financial numbers together and then um
+42:3742 minutes, 37 secondsyeah I think this is this is useful and then we'll see how any changes are required once you use it then we'll know you know how much
+42:4542 minutes, 45 secondsuseful it is how many changes we would need yeah sure and this is we have the trend as well so when you click on number okay
+42:5342 minutes, 53 secondsyou could see the trend yeah this is this is very useful Okay. Yeah.
+43:0143 minutes, 1 second[snorts]
+43:0243 minutes, 2 secondsYeah. So, uh this was it basically on your companies as well. 338 companies.
+43:0743 minutes, 7 secondsWe got a list of 338 companies that you can see to the client list.
+43:1043 minutes, 10 secondsWhat is this 338 companies Pratik? The so this is the framework which I
+43:1743 minutes, 17 secondsprepared. I shortlisted these companies you know and then I wanted to compare the numbers which you are getting over
+43:2643 minutes, 26 secondshere the the scoring with the scoring which I have.
+43:3043 minutes, 30 secondsSo once I download this list export excel. Yeah.
+43:3343 minutes, 33 secondsSo is this so will these numbers under change once I click on uh no these are the final numbers.
+43:4143 minutes, 41 secondsYeah these are the final numbers.
+43:4543 minutes, 45 secondsOkay, then I'll see you I'll compare both the the numbers and see um you know which one is more useful. The problem
+43:5343 minutes, 53 secondswith the data which I have is basically um I will have to run it manually.
+44:0044 minutesH right and this is automated. So this is where it is much more useful for me rather than I going on know some AI
+44:0744 minutes, 7 secondsplatform and trying to run it manually for each company. Right? So here it is much more useful. Here it is much more automated also. Yeah.
+44:1544 minutes, 15 secondsSo for example if you know if any corporate announcement comes up in any company and if the company here is
+44:2444 minutes, 24 secondsscoring say five on 10 then I want to spend time on it but if the company here is scoring say eight on 10 then it may be worth looking at you
+44:3344 minutes, 33 secondsknow what the announcement is and then we can run this summary. So the next step here would be once the announcement comes in right and
+44:4144 minutes, 41 secondsI click on again click on this uh regenerate the report finite ID then ideally this the announcement
+44:4944 minutes, 49 secondsshould capture that uh you know the the essence into that report.
+44:5644 minutes, 56 secondsYeah is what the idea is.
+44:5844 minutes, 58 secondsYeah because the the system is already getting all the announcements. You just have to tie it up.
+45:0445 minutes, 4 secondsYou just have to plug it. Yeah. plug the the data which you have along with this this five minute report now the thing which I've been saying
+45:1345 minutes, 13 secondsthe five minute report which you have right if the next day would be a thesis on it you know what is the investment
+45:2145 minutes, 21 secondsthesis on this company so idea is if you put this question in you know the AI
+45:2945 minutes, 29 secondsas a problem what will make you buy this company right that will give you the thesis H
+45:3645 minutes, 36 secondsjust mention what will make you buy this company. Give me the answer in three or four lines.
+45:4145 minutes, 41 secondsThat that forms a pass with thesis. Have that also in the in the in this five minute idea in our report.
+45:4945 minutes, 49 secondsYeah. Once the announcement comes in. Yeah.
+45:5245 minutes, 52 secondsRight. The question should be is will this announcement change the thesis which I already have. Yeah.
+46:0046 minutesRight. This is how you can you know plug all these two or three things. Makes sense.
+46:0446 minutes, 4 secondsOnce that is done once yeah once that is done then it becomes much more smoother seamless also. So as when the announcement come in we run a report on a company and then we get an idea.
+46:1646 minutes, 16 secondsYep. We see an announcement in the email ID. We suddenly go back to the dashboard. We click on the company. We click generate report. We are able to see the whole analysis. Correct.
+46:2646 minutes, 26 secondsYeah. But but not not in the email in your AI alerts. So the AI alerts which you see you see an announcement or a news right.
+46:3646 minutes, 36 secondsMhm.
+46:3646 minutes, 36 secondsUm ideally system should self you know generate that five minute
+46:4346 minutes, 43 secondssorry club club that announcement into that five minute report and then give you a one line thesis whether it's moving the thesis or not.
+46:5046 minutes, 50 secondsEvery day you will output should be in the email. That's correct. But every day Pratik you'll get thousands of announcements. Some worth
+46:5846 minutes, 58 secondsmoving the thesis, some not worth moving the thesis which will have to be run by AI. Right. The now that is a very heavy
+47:0647 minutes, 6 secondssystem. The right way would be we see the announcement in the alerts something catches our eye which we think based on
+47:1347 minutes, 13 secondsour analysis we go to the company we run click the run and the announcement is taken in. Everything is taken in and so
+47:2147 minutes, 21 secondswe have the complete view on has our thesis changed or not and that is coming as an email that is the manual part of it.
+47:2847 minutes, 28 secondsDo we does that make sense?
+47:3147 minutes, 31 secondsSee um if you if you look at this I had shown you this website TV profit I think um
+47:3947 minutes, 39 secondsthis month or last of last month there how are they doing it? Do you think it
+47:4547 minutes, 45 secondsis manual or it is once they you know uh shortlist the announcements is it is it
+47:5347 minutes, 53 secondsdone manually or is it done through can it be done through here?
+47:5647 minutes, 56 secondsUm so you saying which but they don't have a thesis right announcement it is just an announcement
+48:0348 minutes, 3 secondsannouncement analysis we are already doing you what you get on the email is actually announcement analysis news and announcement analysis.
+48:1248 minutes, 12 secondsNo again you know the problem is we are getting a lot of company so some of the companies have that analysis
+48:1948 minutes, 19 secondsbut some of the company again it's a dump so if you remember I think two or three days back I sent certain companies yeah
+48:2748 minutes, 27 secondsso so that is a problem yeah so either we run that analysis for every single email that we are sending
+48:3648 minutes, 36 secondsso typically there are I think 70 odd announcements right in a in an email Yeah. Okay.
+48:4148 minutes, 41 secondsIs it possible to run that analysis on that 70 announcements? Uh and give a out give a shorter output.
+48:4948 minutes, 49 secondsUh but this is only portfolio. The problem is universe. Exactly. That's 5,000 companies.
+48:5448 minutes, 54 secondsUh Pratik think about what you will be able to consume. AI can do it [laughter] right. But what is relevant for us? How
+49:0249 minutes, 2 secondsare we actually finding the idea? We see the announcement framework. We see the announcement. We get excited. We
+49:1149 minutes, 11 secondsunderstand that this announcement is going to change something fundamentally for this company. We come back and we run an analysis on the company and we
+49:1849 minutes, 18 secondssee everything right. We see the numbers. We see the thesis. We see XY Z.
+49:2349 minutes, 23 secondsLet's stick to that. Let us try to hrame ideas.
+49:3549 minutes, 35 secondsOnce that loop is completed, then we can perfect the loop. Otherwise we'll just be stuck in perfecting and we may never be able to complete the loop of key boss
+49:4349 minutes, 43 secondsI found this using the system and we said thumbs up
+49:5049 minutes, 50 secondsthis valuation also last um tile after the qualitative framework this
+49:5749 minutes, 57 secondsvaluation below go to the framework once Uh
+50:0850 minutes, 8 secondsI think that is a better idea once we have an announcement and then we we have to manually then go and click on it.
+50:1650 minutes, 16 secondsHuh? My thought is complete
+50:2650 minutes, 26 secondsright multiple times better
+50:3350 minutes, 33 secondsthen valuation okay you have a valuation you don't need ro actually you
+50:4150 minutes, 41 secondscan move ro to quantitative no no these are this is like a drop-own Just out of whipple, you need to share your whole screen so you can show the drop down.
+50:5150 minutes, 51 secondsI'm showing the whole screen. So click on the drop down of roe. Yeah. No one can see anything right now.
+50:5950 minutes, 59 secondsYou're not sharing the screen. You're sharing the tab. Uh just a second.
+51:2851 minutes, 28 secondsPratik, what is looking exciting in the market? Anything looking exciting?
+51:3851 minutes, 38 secondsNo, it's a very it's a very tough market right now. Um so basically
+51:4551 minutes, 45 secondslast one month I think this is my personal opinion I think people have been taken by surprise the kind of flows which have come in last uh month or so.
+51:5751 minutes, 57 secondsM so earlier small midcaps were probably on the higher side and the expensive side now
+52:0652 minutes, 6 secondslarge caps have also sort of run out. So it's it's a bottle of market. I think
+52:1352 minutes, 13 secondsI think the easy money phase is gone now. Yeah.
+52:1652 minutes, 16 secondsThat's why the market is is becoming more challenging.
+52:1952 minutes, 19 secondsH are you tracking the US job reports, inflation report, rate hike, rate cut
+52:2852 minutes, 28 secondsonly the headlines I mean analysis is is you know why the money has flown into India right?
+52:3652 minutes, 36 secondsYeah. the just the AI enough. Yeah. Yeah.
+52:4352 minutes, 43 secondsBut that is actually know that is so there are two parts to it right. One is you have to separate the fundamentals and the market noise.
+52:5452 minutes, 54 secondsSo question is whether I am dependent upon AI not working over there or you know
+53:0453 minutes, 4 secondsthe money is coming on on my own strengths. H whe
+53:1653 minutes, 16 secondsthe money is coming in on my own strength. Yeah. Yes. I need to get my charger. Yeah. Yeah. Yeah. No worries.
+53:2653 minutes, 26 secondsYeah. Vipul, you're seeing something.
+53:3153 minutes, 31 secondsYeah. Can you can you share your screen once?
+53:3453 minutes, 34 seconds[sighs]
+53:3553 minutes, 35 secondsNetwork lag.
+53:3753 minutes, 37 secondsUh you just have to uh show that particular filter.
+53:4553 minutes, 45 secondsCan you see my screen? Is my screen visible?
+53:5753 minutes, 57 secondsNot yet. Uh yeah, it is visible now. Yeah.
+54:0354 minutes, 3 secondsHere you have to add all the filters whipple
+54:1054 minutes, 10 secondsand here you have to add all the columns that we can add and delete. Okay.
+54:1954 minutes, 19 secondsYeah.
+54:2254 minutes, 22 secondsAnd uh you have to tie up the output with all the announcements that we are getting in alerts on a company. Okay.
+54:3154 minutes, 31 secondsOkay. Sure. [clears throat] Sure.
+54:3754 minutes, 37 secondsAre you using uh moonshot chat in this or bedrock API? No, not bedrock API.
+54:4554 minutes, 45 secondsTry an output quality with moonshot chat as well. That may be better than better API.
+54:5354 minutes, 53 secondsH we'll take this. Yeah. and get the output in the format that uh Pratik has discussed.
+55:0555 minutes, 5 secondsRight. Check on this. This looks kind of strange. Yes. Okay.
+55:1455 minutes, 14 secondsAnd these sources need to be at the bottom. Okay.
+55:1955 minutes, 19 secondsand uh investment thesis uh box which answers uh as Pratik said right and the button
+55:2755 minutes, 27 secondsneeds to move on top right the space is wasted wasted real estate okay
+55:4055 minutes, 40 secondsso we can continue yeah Pratik you see this basically as you keep coming right like qualitative quantitative valuation
+55:4855 minutes, 48 secondsYou can basically we have given similar filters any filter you can you can select understood
+55:5455 minutes, 54 secondslet's say I want to do valuation uh DCF upside for example
+56:0456 minutes, 4 secondsgreater than so I can greater than less than in between
+56:1056 minutes, 10 seconds[clears throat]
+56:1056 minutes, 10 secondswhatever let's say for example 25.
+56:1956 minutes, 19 secondsSo 66 companies were dropped only 13 remain and these other 13
+56:2656 minutes, 26 secondsthe like the list is dynamically where is where is this but where is this um ECF website is there a column over here?
+56:3556 minutes, 35 secondsNo no there's no column it's filtering it uh like we can actually give a column for every single filter that we have over here. Okay.
+56:4656 minutes, 46 secondsOkay. So that in this DCF DCF thing is linked to the one which you showed me earlier which is there in another page.
+56:5356 minutes, 53 secondsYeah. Five minute idea.
+56:5656 minutes, 56 secondsFive minute idea may uh no he's are you asking about the DCF dashboard that we have reverse DCF and DCF dashboard.
+57:0457 minutes, 4 secondsYeah. Yeah. Is it linked to that? Yeah.
+57:0757 minutes, 7 secondsUh join the sources. Okay. for DCF and DCF DCF upside.
+57:1357 minutes, 13 secondsUh basically we have taken some sort of assumptions like when we click on five minute idea and click on generate report.
+57:1957 minutes, 19 secondsSo from there it is coming but maybe we can wire it to the the dashboard we already have created for uh uh DCF and reverse DC. Yeah.
+57:2757 minutes, 27 secondsThat would be useful.
+57:2857 minutes, 28 secondsYeah. So that every single place there is a single source of truth and also you need to uh when I'm selecting filters you need to add those columns over here.
+57:4057 minutes, 40 secondsOkay.
+57:4057 minutes, 40 secondsOkay. So then I can know okay if I've selected DCF filter DCF upside 20 more
+57:4657 minutes, 46 secondsthan 25% uh it clearly shows as a number right and is this percent is this what
+57:5357 minutes, 53 secondsthat is a missing item okay and and uh the and the formatting
+58:0158 minutes, 1 secondof this as well like these are separated out so this also needs to be fixed yeah Sure.
+58:1158 minutes, 11 secondsCool. So ultimately the uh idea is um
+58:1758 minutes, 17 seconds[clears throat]
+58:1858 minutes, 18 secondsum Pratik that we see something with the announcement. We have this whole
+58:2258 minutes, 22 seconds[clears throat]
+58:2358 minutes, 23 secondsfiltering. We can save it as a framework one. We also want to give you that. Now this is saved as a framework one which
+58:3058 minutes, 30 secondsis showing you let's say 13 companies, right? You can create a framework two.
+58:3458 minutes, 34 secondsYou can create a framework three and so on. So you can filters. Yeah. filter
+58:4058 minutes, 40 secondssave filter save filter what what is showing in what so then we
+58:4858 minutes, 48 secondscan create sector wise sub sector wise because here you can like you can rename it like this is my
+58:5558 minutes, 55 secondsconstruction companies framework and so on and so forth this is exactly how you know I was trying to create it
+59:0259 minutes, 2 secondsso now the the only thing is basically I just want to check the quality in terms of the structure is there
+59:0959 minutes, 9 secondsyou know what is being thrown up you know or what is being shown in the you know five minute idea or the the framework is
+59:1859 minutes, 18 secondsso right now if you look at this after modeling so this is quality what we like RSC 33 so this is this is a place to be yeah this is a
+59:2659 minutes, 26 secondsplaceholder actually I suggest let's just remove all the placeholders we don't need that when we come here we click on generate report at that time
+59:3559 minutes, 35 secondsyou run the report why show the placeholder right it doesn't serve any purpose just one thing I just want to make sure
+59:4259 minutes, 42 secondsthat whatever numbers which we are seeing right now in the framework for the companies that is not high level right that is you
+59:5159 minutes, 51 secondshave run the framework at you know in the AI and then numbers have been shown yes
+59:5959 minutes, 59 secondsright is key quality improve then we'll have the whole template we'll just have the whole template of our five minute report this is basically
+1:00:061 hour, 6 secondslike an IC report, right? Executive summary. Executive summary.
+1:00:111 hour, 11 secondsLike to discuss, you know, what will make me buy the stock? Take that responsibility.
+1:00:161 hour, 16 secondsYeah. Yeah. And Ripple also give a downloading uh PDF as a feature with the branding of Glow Ventures uh uh
+1:00:241 hour, 24 secondsinvestment report, executive summary on AFCOM Holdings for example. Make sense? Yes.
+1:00:321 hour, 32 secondsPratik. Yeah. Yeah.
+1:00:351 hour, 35 secondsDone. I think this is good enough. The next step is basically to uh assess the quality which you know I'll spend some time with the next quality of the output
+1:00:421 hour, 42 secondsnext Thursday. Yeah, the next Thursday we can have our discussion.
+1:00:451 hour, 45 secondsVul only focus on the quality of the output now. Okay. Sure.
+1:00:501 hour, 50 secondsApart from all the changes I think that's good Pratik. [clears throat] Cool.
+1:00:541 hour, 54 secondsYeah. Yeah. Yeah. Good. Thanks for listening.
+1:00:561 hour, 56 secondsSolid pleasure. Pleasure Pratik. I'll see you Pratik for one or two calls.
+1:01:001 hour, 1 minuteMaybe Vipple just joins in because uh I'm on family way. So, uh, he'll take you through all the updates. Yeah, no problem. No problem.
+1:01:081 hour, 1 minute, 8 secondsOkay, perfect. Thank you. See you guys. Okay, thanks. Bye. Bye. Bye. Bye.
+```

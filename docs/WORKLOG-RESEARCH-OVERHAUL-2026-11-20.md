@@ -4,6 +4,10 @@ This is the living handoff/worklog for the work briefed on the **client call** a
 **founder discussion** of 20 Nov 2026, plus the **Framework.xlsx** and the **Groww** UI reference.
 Keep updating this file as work proceeds so nothing is lost across the session.
 
+> **Newer call (Dec 2026):** the latest client call — Framework columns, 5-Minute Idea, Private Market,
+> thematic tracker — has its own living handoff with the full transcript and a status checklist:
+> [`HANDOFF-CLIENT-CALL-DEC-2026.md`](HANDOFF-CLIENT-CALL-DEC-2026.md).
+
 ## Who's who
 - **Jaisinghani family** — the family office (owners: Ajay Jaisinghani, Bharat Jaisinghani (PolyCab), etc.).
 - **Ankita** — family principal; wants the family-office PDF report (summary view, charts), reviews over weekend.
