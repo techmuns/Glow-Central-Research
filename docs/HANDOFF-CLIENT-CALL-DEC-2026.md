@@ -21,9 +21,9 @@ for each item, the Private Market data on main inspected, and the live deploy co
 Cloudflare's own build check on GitHub (latest main `ffb96c1c` built and deployed with no errors).
 The live site itself could not be opened from that session (network rule), so no screenshots yet.
 
-**Latest state (7 Dec 2026, 10:35 UTC):** every PR for this call is merged — #1622, #1644, #1645 and
-**#1646** (merge commit `fa6d2049`). Cloudflare's production build of that merge passed, so it is live.
-Nothing from this call is waiting in an open PR.
+**Latest state (7 Dec 2026, ~11:30 UTC):** merged to main — #1622, #1644, #1645, #1646, #1647. **Open:
+#1648** (A5 sub-sectors, B2 funding chart, F2 web search on, B1 peers, B5 sector news), labelled to merge
+itself once its checks pass.
 
 **Two lists in this file, kept in step:**
 1. **The checklist** below — the 64 tasks with today's status and the PR that did each one.
@@ -47,7 +47,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | A2 | Private portfolio: later valuation rounds, stake offered | "subsequent valuation rounds… populate" (1:09) | ⏳ | client data; GlowVentures |
 | A3 | Business description in each deal's detail | "add a business description" (19:14) | ✅ | company card, 12 Nov (`private-company-profiles`) |
 | A4 | Sector filter: pick several | "only one sector at a time" (19:33) | ✅ | #1646: **Several sectors…** button beside the Sectors filter — tick any number, the table, count and export follow |
-| A5 | Sector → sub-sector (Tracxn-style) | "consumer… sub sector" (19:51) | ❌ | flat list |
+| A5 | Sector → sub-sector (Tracxn-style) | "consumer… sub sector" (19:51) | ✅ | **Sectors & sub-sectors…** picker is a tree: each sector opens to the sub-sectors its deals were filed under; tick a whole sector or just some sub-sectors; a find box narrows the list. Sub-sector names cleaned (235 spellings → 166) |
 | A6 | Clean up duplicate sector names | "we'll have to clean this up" (20:40) | ✅ | #1646: one name per sector (`data/private-sectors.js`) — Logistic / Logistics / Logistics Tech → **Logistics**, Enterprise Tech eight ways → one, AI five ways → one; different sectors never merged, the source's own spelling kept on the row |
 | A7 | Tab name "Private investments" | "just say private investments" (16:35) | ❓ | tab is still called **Private Market** |
 | A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ✅ | #1646: a small **"A new version of the dashboard is ready — Refresh"** notice appears when a release is waiting; one press switches to it. Nothing changes until the reader presses it; then any other open tab moves too (once its reader stops typing), so no tab mixes two versions |
@@ -55,24 +55,24 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 ### B. Private Market — intelligence
 | # | Task | Client's words | Status | Evidence |
 |---|---|---|---|---|
-| B1 | Peers / "more like this" | "Netflix more like this… peers" (21:47) | ❌ | — |
-| B2 | Sector funding-trend bar chart (quarterly, by sector, 1–2 yrs) | "bar chart quarter wise" (22:15) | ❌ | — |
+| B1 | Peers / "more like this" | "Netflix more like this… peers" (21:47) | ✅ | #1648: **More like this · peers** on the company card — every other company with deals in the same sector, closest first (same sub-sector, then same business model, then newest deal), the reason printed, each name opens its own card |
+| B2 | Sector funding-trend bar chart (quarterly, by sector, 1–2 yrs) | "bar chart quarter wise" (22:15) | ✅ | **Show funding by sector** on Private Market: one stacked bar per calendar quarter, split into the top 8 sectors + Other; Amount ($) or Number of deals; 1 year or 2 years. Clicking a piece shows that sector's deals for that quarter in the table. Dollars add only USD rounds; acquisitions, talks, undated deals and headline deals with no sector are left out and counted in the note |
 | B3 | Public news pipeline applied to private companies (company + sector) → dashboard / email | "anything related to the sector or the company" (1:59) | 🟨 | company names ✅ (AI Alerts, 28 Oct); sectors ❌ |
 | B4 | Weekly private-markets email | "a weekly email for the private markets" (2:31) | ✅ | exists since 21 Oct, Monday 09:00 IST (`docs/PRIVATE-MARKETS-INTELLIGENCE.md`) |
-| B5 | Sector-level news for private companies | "sector insight sector activity" (2:47) | ❌ | only exact company names are matched |
+| B5 | Sector-level news for private companies | "sector insight sector activity" (2:47) | ✅ | #1648: **Show sector news** panel on Private Market (sectors follow the scope: Portfolio = the family's private companies' sectors) and **In the sector** on the company card. One reviewed word list per sector, headline words only, share-price chatter left out; rebuilt after every news capture. Only 12 of the family's 51 private companies have a sector on a captured deal — the rest show no sector news. Not yet in the weekly private-markets email |
 
-### C. Sector intelligence / targeting engine (flagship) — none built yet
-| # | Task | Client's words | Status |
-|---|---|---|---|
-| C1 | Theme engine: VC + sell-side theses in one place; works both ways | "Sequoia machine 2.0… Goldman… one single place" (4:45) | ❌ |
-| C2 | 1st / 2nd-order beneficiaries, public or private, with a filter | "first order second order… public or private" (5:40) | ❌ |
-| C3 | Per-theme data pipeline — an update flags the company | "the tracker updates" (7:52) | ❌ |
-| C4 | Custom theme labels (not GICS) | "call anything a sector" (11:13) | ❌ |
-| C5 | Sector map: drivers, blockers, winners/losers, top private & public | "major drivers… blockers… who is winning" (10:22) | ❌ |
-| C6 | First case study: India "Components for Defense" | "let's start with defense components" (10:09) | ❌ |
-| C7 | B2B2G only: enablers with an intermediary; exclude direct-to-government | "intermediary layer… keep aside" (11:46) | ❌ |
-| C8 | Two tabs: Public and Private | "one tab for public… one for private" (14:39) | ❌ |
-| C9 | India version of the US hedge-fund format | "do something like this for India" (9:10) | ❌ |
+### C. Sector intelligence / targeting engine (flagship) — built as **News · Themes** (#1648)
+| # | Task | Client's words | Status | Notes |
+|---|---|---|---|---|
+| C1 | Theme engine: VC + sell-side theses in one place; works both ways | "Sequoia machine 2.0… Goldman… one single place" (4:45) | 🟨 | **Theses** tab: 10 real published sources (Blume Ventures, Goldman Sachs via press, Morgan Stanley via press, Inc42, Business Today, Zetwerk, Mergermarket, KPMG), each linked with a labelled one-line summary. Found by web search; no Sequoia/Peak XV defence thesis exists publicly. Not yet automatic (new blog posts are not fetched), and a new theme is added by one code entry, not from the screen |
+| C2 | 1st / 2nd-order beneficiaries, public or private, with a filter | "first order second order… public or private" (5:40) | ✅ | **Order** filter: 2nd order = supplies defence businesses (B2B2G), 1st order = sells to government / is a defence business; Public and Private tabs |
+| C3 | Per-theme data pipeline — an update flags the company | "the tracker updates" (7:52) | ✅ | `theme-tracker.yml` rebuilds after every filings, news, funding or price capture. **Updates** tab: filings, headlines, rounds, NEW since your last visit, India only, "only my holdings". Not emailed yet |
+| C4 | Custom theme labels (not GICS) | "call anything a sector" (11:13) | 🟨 | A theme is the desk's own label with its own words and rules (`themes.js`). Adding a second theme is one code entry — no "create a theme" screen yet |
+| C5 | Sector map: drivers, blockers, winners/losers, top private & public | "major drivers… blockers… who is winning" (10:22) | ✅ | Sector map: drivers and blockers = India headlines with driver/blocker words; winners/losers = 6-month share price; top public B2B2G (by orders from defence businesses); top private (latest rounds); your holdings in the theme |
+| C6 | First case study: India "Components for Defense" | "let's start with defense components" (10:09) | ✅ | Live on 7 Dec data: 55 listed, 68 private, ~440 updates |
+| C7 | B2B2G only: enablers with an intermediary; exclude direct-to-government | "intermediary layer… keep aside" (11:46) | ✅ | Read from **who the company's own filings say the order is from**: HAL/BEL/Mazagon/BrahMos/L&T… = B2B2G; MoD/DRDO/Army/Navy = direct (kept aside). 4 listed proven B2B2G today (Innomet, Omnitech, Maestros, Millworks), 4 direct. Most companies' filings name no buyer → "not named yet". Private: only a hint from the company's own description |
+| C8 | Two tabs: Public and Private | "one tab for public… one for private" (14:39) | ✅ | Public and Private tabs (plus Updates and Theses) |
+| C9 | India version of the US hedge-fund format | "do something like this for India" (9:10) | 🟨 | Procurements (orders with buyer), raises (private rounds), portfolio impact (family holdings flagged — PARAS, HAL, MIDHANI, Big Bang Boom). Not yet: a separate "programmes" view, amounts summed per company |
 
 (`theme-exposures.js` is a small reviewed GLP-1 map, not this engine.)
 
@@ -87,8 +87,8 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | D6 | Free cash flow column | ✅ | #1642 |
 | D7 | FCF − financing lease, % of EBITDA | ✅ | #1642 |
 | D8 | EV/EBITDA | ✅ | #1642 (derived, labelled) |
-| D9 | Column picker | ✅ | #1642 (22 columns) |
-| D10 | Every filter also shows as a column | ✅ | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on |
+| D9 | Column picker | ✅ | #1642 (28 columns as of 7 Dec) |
+| D10 | Every filter also shows as a column | 🟨 | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on. **Gap (browser check 7 Dec):** Interest cover is blank for all 5,586 companies — no capture carries interest figures yet (needs the Screener P&L interest line in the universe walk) |
 | D11 | Move ROE to Quantitative | ✅ | ROE is a Quantitative criterion (`data/funnel.js`) |
 | D12 | Sector classification = Screener | ✅ | #1642 |
 
@@ -103,7 +103,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | F1 | Pick criteria + a minimum score each | ✅ | #1646: the Framework filter now lists the five criteria — tick the ones to look at, set "Any / At least 1 / Must be 2" on each; the minimum total is out of the ticked ones (two ticked → out of 4). Remembered on the device |
-| F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass built (#1641) but **switched off** |
+| F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass **switched on** 7 Dec (`FRAMEWORK_WEB_SEARCH` in wrangler.jsonc, spend approved) and its search now asks for the CG checklist's web red flags (ED/CBI/SFIO/SEBI cases, directors' past frauds, family disputes, political dependence, PE exits, Reg 30 fines, operator-like moves). Still to do: confirm the live Muns call works after deploy; the full 51-item CG checklist score is not ported (see note below) |
 | F3 | Remove placeholders — only real content after Generate | ✅ | #1646: the quick read is hidden on the 5-Minute Idea; only the generated report shows. It comes back only as a fallback when the report cannot be written |
 | F4 | Framework numbers are a real AI run | 🟨 | AI answers on file for **380** companies (covers the 338-company client list); the rest of the ~5,564 show a financial proxy until "Regenerate with AI" is clicked |
 
@@ -115,7 +115,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | G3 | Sources at the bottom | ✅ | #1643 |
 | G4 | Sector KPIs + 5-yr / 8-qtr trend | 🟨 | financial trend ✅; operational KPIs (hotel keys, occupancy) not captured |
 | G5 | Broker TP range | ✅ | street table |
-| G6 | EPS CAGR FY26→28/29 + number of brokers | ✅ | #1643 (G6 commits) |
+| G6 | EPS CAGR FY26→28/29 + number of brokers | 🟨 | #1643 (G6 commits): broker count and the column are there. **Gap (browser check 7 Dec):** 0 of 1,123 captured broker reports carry a forward EPS CAGR, so the popup shows a single-year EPS only |
 | G7 | Reconcile duplicate broker targets ("22% upside") | ✅ | #1643 |
 | G8 | Merge KPI + financial numbers | ✅ | #1643 |
 | G9 | Trend on click | ✅ | #1607 |
@@ -142,20 +142,81 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026, after #1646 merged)
-- ✅ **Done: 37** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
-- 🟨 **Partly: 4** — B3, F2, F4, G4
-- ❌ **Not done: 15** — A5, B1, B2, B5, C1–C9, E1, I1
+### Totals (7 Dec 2026, after A5, F2, B2, B1, B5, C1–C9 and the browser cross-check)
+- ✅ **Done: 45** — A3, A4, A5, A6, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D9, D11, D12, E2, F1, F3, G1–G3, G5, G7–G13, H1, H2, H3, H5, J1
+- 🟨 **Partly: 9** — B3, C1, C4, C9, D10 (interest cover has no data), F2 (switched on; live check pending), F4, G4, G6 (no forward EPS CAGR in the data)
+- ❌ **Not done: 2** — E1, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
+
+### Browser cross-check (7 Dec 2026)
+At first the live URL could not be opened from this cloud session (its network blocked it), so every
+done item was driven in a real browser (Chromium) against **main's code** (and the open PR #1648 for
+A5, B1, B2, B5), plus the repo's own browser suites. The user then opened the session's network
+(7 Dec, ~12:10 UTC). The live site was confirmed to serve exactly main: `sw.js`, `funnel.js`,
+`private-market-news.js`, `framework-drill.js` and `funnel-fundamentals.json` are byte-identical.
+A second pass was then run on the **live site** (read-only: no saves, no 👍, no Generate or Regenerate, no
+paid runs). **Live result: every done item that is merged behaves on live as it did on main's code.**
+Not live yet (open PR #1648): A5, B1, B2, B5, C1–C9 and F2's web search. Live-only findings:
+- **Shared stores are empty on live**: no saved frameworks (J1), no 👍 marks (H5), no typed research-sheet
+  values, and the shared watchlist holds one test company (JIOFIN, added by "Test"). The features work;
+  nobody has used them yet.
+- **No saved 5-Minute Idea has the new sections** (G10 Executive summary, G11 thesis, H2 latest
+  announcement): all 10 saved reports date 26 Nov–3 Dec, before #1643/#1646. They appear once a report
+  is regenerated.
+- **Stale sources on live**: the Inc42 funding table (21 Oct, fixed by the new copy job below), broker
+  reports (26 Nov, 11 days, behind G5–G7), Public chatter (4 Nov); company news "partial".
+- **`/api/capture-status` answers 503** (`prepared-status-unavailable`), so the stale-capture watchdog has
+  no status to read.
+- **B4**: the weekly private-markets email for 7 Dec is `delivery-uncertain`, its source last checked 26 Nov.
+- **Small UI faults**: the DATAPATTNS Framework panel says "No AI answers yet" above criteria that show AI
+  answers; All Alerts' Earnings chip tooltip prints a raw number ("Source as of 1796645580542"); the
+  criterion label "Catalyst/infelction" is misspelt; a Zepto lifestyle headline is marked Important on
+  AI Alerts; DATAPATTNS's sources are all labelled "Con-call", including a broker headline.
+- No console errors on any live page.
+
+Results of the main-code pass:
+- **Pass:** A3, A4, A5, A6, A8, B1, B2, B3 (company part), B5, D1, D2, D5–D9, D11, D12, E2, F1, F3, F4, G1–G5, G7–G13, H5 and J1 (UI; shared store needs the Worker).
+- **Gaps found:** D10 interest cover blank for every company (no data); G6 no forward EPS CAGR in any
+  broker report; D3/D4 FY19 figures thin (sales FY19 on 1,677 of 5,586, profit FY19 on 1,218);
+  B5 sector news sometimes matches a company name as a sector word (labelled as a topic match, but noise);
+  the Business models filter still lists eight spellings of B2B/B2C (A6 cleaned sectors only).
+- **Fixed from the check:** the A5 Sectors & sub-sectors picker ran off a 900px screen — it now fits the
+  window (PR #1648, round 3). The Inc42 funding table had not updated since 21 Oct: a new hourly copy job
+  (#1648) copies Sattva's published capture (newest: 26 Nov). Sattva's own collection has not run since
+  26 Nov; restarting it is needed for anything newer.
+- **Not checkable here (needs the Worker or a model):** B4 email sending, F2's live web search, live
+  5-Minute Idea generation (G10, G11, H1, H2 are checked with a test report; no saved report has the
+  new sections yet because all saved reports pre-date #1643/#1646).
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
 2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~, ~~H5~~ — **done, #1646 merged 7 Dec**.
-3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
-4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
-5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
+3. Before Thursday's quality review: **I1** (Munshot chat comparison); ~~switch on the web-search pass (**F2**)~~ — switched on 7 Dec, confirm it works live.
+4. Private Market intelligence: ~~**A5**~~, ~~**B2**~~, ~~**B1**~~, ~~**B5**~~ — all done (#1648). Possible next: put sector news in the weekly private-markets email; give the 39 family private companies with no captured deal a sector.
+5. The flagship: ~~**C1–C9**~~ built as News · Themes (#1648), Components for Defence first. Next for it: a "create a theme" screen (C4), automatic thesis collection (C1), a programmes view (C9), theme updates in the email.
 6. Ask the client: **A7** (rename?), **E3** and **G14** (screenshots), **H4** (build or not), **K1** (the email), **E1** (where the DCF dashboard lives).
+
+### F2 and the CG checklist (7 Dec 2026)
+
+The user pointed at the **CGChecklist** dashboard (`ceekay-munshot/CGChecklist`) as "the other dashboard". What it is:
+51 governance questions in 8 sections (Board, Audit, Stakeholders, Employee, Industry & Promoter, Stock
+Exchange, Other Regulatory, Financials), each scored 0 / 0.25 / 0.5; overall % → Strong ≥80, Good ≥65,
+Moderate ≥50, Weak below; no hard-fail rule. Answers come from Muns chat (with web search) plus a Claude
+judge reading annual reports and filings. There is no "India panel" in it — "India" is just its default
+country and Indian rules (SEBI LODR, ED/SFIO, Companies Act).
+
+What Glow's gate does now: fails on pledge ≥ 50% or D/E ≥ 3 (automatic), and the AI answer can pass or
+fail it on cited evidence — which now includes a web search for the CG checklist's web-sourced red flags.
+**Decided 7 Dec:** do not port the 51 items; add a link instead. Plan (waiting for the muns.io address):
+an **"Open full CG checklist ↗"** button in the Governance gate box of each company's Framework popup.
+The button points to our own path `/go/cg-checklist?ticker=…`; the Worker keeps the real muns.io address
+as a private setting and forwards the click, so the page never shows the address and never the
+`workers.dev` deployment link. With no address set, the button is not shown.
+
+**Not done:** porting the full 51-item scored checklist into the Framework drill. That is a bigger job
+(about 53 Muns calls per company in CGChecklist) — ask the desk whether they want the full score here, or
+a link to the CGChecklist dashboard from each company.
 
 ### Housekeeping found on 7 Dec 2026
 
@@ -327,8 +388,51 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   Totals unchanged: 37 done, 4 partly, 15 not done, 7 waiting/unclear, 1 ongoing. The original 64-task
   list was added to this file word for word, so both lists sit side by side. Next: answers on **I1**
   and **F2**, then **A5, B2, B1, B5**, then **C1–C9**.
+- **7 Dec 2026 (A5 + F2)** — A5: the Private Market Sectors picker opens each sector to its sub-sectors
+  (tick a whole sector or some sub-sectors; find box; sub-sector names cleaned, 235 → 166). F2: the
+  web-search governance pass is switched on (spend approved by the user) and asks for the CG checklist's
+  web red flags; the full 51-item CG score is not ported — see *F2 and the CG checklist*. Now 38 done,
+  4 partly, 14 not done, 7 waiting/unclear, 1 ongoing. Next: B2, B1, B5, then C1–C9.
+- **7 Dec 2026 (B2)** — Private Market: funding by sector, quarter by quarter (stacked bars, $ or deal
+  count, 1 or 2 years, click to filter the table). Measured on the shipped data: about $2–4 Bn and ~250
+  sector-filed rounds a quarter. Headline-read deals with no sector are left out — they include loans,
+  IPO plans and foreign takeovers that would have swamped the chart. Now 39 done, 13 not done. CG
+  checklist link planned (needs the muns.io address). Next: B1, B5.
+- **7 Dec 2026 (#1648 review round 2)** — Two chart fixes from code review: (1) the chart's lines and
+  labels now use the shared theme colours, so they read in dark mode too (they were invisible/black
+  before); (2) clicking "Other sectors" now filters the table to exactly the sectors grouped there
+  (before it kept the old sector or showed all). Tests added for both.
+- **7 Dec 2026 (B1 + B5)** — Private Market company card now has **More like this · peers** (same-sector
+  companies, closest first, reason printed, click to open) and **In the sector · latest news**. The tab
+  has a **Show sector news** panel whose sectors follow the scope. Sector news is read from the news we
+  already capture, with one reviewed word list per sector (~1,000 headlines in 30 days across 18 sectors;
+  share-price chatter dropped). Limit: only 12 of the family's 51 private companies have a sector on a
+  captured deal. Now 41 done, 11 not done. Next: C1–C9.
+- **7 Dec 2026 (C1–C9)** — Built **News · Themes**, first theme *Components for Defence (India)*, B2B2G.
+  Listed companies are read from who their own filings say the order is from (defence business = target,
+  government = kept aside). Sector map, Public / Private / Updates / Theses tabs, family holdings flagged,
+  rebuilt after every capture. 10 real published theses (VC + sell-side via press). Now 47 done, 7 partly,
+  2 not done. The live URL could not be opened from this session (network), so checks were run on main's
+  code, which GitHub shows Cloudflare built successfully.
 
 ---
+- **7 Dec 2026 (round 3 + browser cross-check)** — #1648: sector news now refreshes on an open page;
+  a chart click counts exactly what the chart counts; the sub-sector picker fits the window. Browser
+  check of every done item against main: D10 and G6 moved to partly (data gaps), other gaps listed under
+  *Browser cross-check*. Now 45 done, 9 partly, 2 not done, 7 waiting/unclear, 1 ongoing.
+- **7 Dec 2026 (Themes review round 1)** — #1648: Codex found five issues in C1–C9, all fixed with tests.
+  (1) An order from a defence-only buyer (HAL, GRSE, DRDO, the forces) now admits a company even with
+  no theme words. This adds Investment & Precision Castings (HAL), Shree Refrigerations (GRSE) and L&T
+  (GRSE corvettes); L&T or "Government of India" alone still does not count. (2) The tracker re-reads
+  while the tab is open (5-minute tick, return to the page, Refresh). (3) NEW badges stay for the whole
+  visit. (4) Public and Private keep their own search and filters. (5) Updates beyond 150 are reachable
+  with Show more. A test for the four-tab News section was also updated. Live site now reachable from
+  this session; live cross-check started.
+- **7 Dec 2026 (live check + Inc42 copy job)** — Network opened by the user; the live site serves exactly
+  main. Every merged done item was checked on live: all behave as on main's code; findings (empty shared
+  stores, stale sources, capture-status 503, small UI faults) are listed under *Browser cross-check*.
+  Found the Inc42 table stuck at 21 Oct: added `private-market-funding-copy.yml` (#1648) to copy Sattva's
+  published capture hourly. Sattva's own collection stopped on 26 Nov (needs restarting in that repo).
 
 ## Full transcript (as shared by the user, unedited)
 

@@ -57,6 +57,11 @@
     "GH_REPO": "techmuns/Glow-Central-Research",
     "BREAKOUT_LIVE_RUNTIME": "github",
     "GH_REF": "main",
+    // F2 (client call, Dec 2026; spend approved by the desk 7 Dec 2026): the Framework's AI answer
+    // also reads an independent web search for governance red flags — one Muns chat-muns call per
+    // "Regenerate with AI" (claimed per company, rate-limited, 12 rows, 20 s). Needs MUNS_TOKEN too;
+    // set to "0" to switch it off. See worker/web-search.mjs.
+    "FRAMEWORK_WEB_SEARCH": "1",
 
     // Ask Research uses Claude Sonnet 5 through AWS Bedrock when the CLAUDE_KEY Worker
     // secret is present. The key is never a build variable or browser credential.

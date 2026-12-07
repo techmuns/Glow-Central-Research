@@ -3,6 +3,7 @@
 // egress, no token: the Muns call is stubbed. Covers the pure `<ans>` parser + mapper (web-search-shared.js),
 // the server-side caller's gating and failure handling (worker/web-search.mjs, with an injected fetch), and
 // the contract wiring (framework-answer-shared.js / framework-evidence-shared.js) that lets a `web` item flow.
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert';
 import {
   parseAnsTable, ansRowsToObjects, webEvidenceFromAns, buildGovernanceQuery,
@@ -81,6 +82,8 @@ ok('buildGovernanceQuery names the company + ticker, scopes to governance, asks 
   assert.match(q, /governance/i);
   assert.match(q, /SEBI/);
   assert.match(q, /<ans>/, 'asks for the parseable table wrapper');
+  // F2: the CG checklist's web-sourced red flags are asked for too.
+  for (const re of [/ED, CBI, SFIO/, /past frauds, defaults/, /family disputes/, /political/, /PE funds or HNIs exiting/, /Regulation 30/, /operator-like/]) assert.match(q, re);
 });
 
 ok('webSearchConfigured is OFF without the flag, ON only with flag + token', () => {
@@ -88,6 +91,9 @@ ok('webSearchConfigured is OFF without the flag, ON only with flag + token', () 
   assert.equal(webSearchConfigured({ MUNS_TOKEN: 'x' }), false, 'token but no flag -> off (no accidental spend)');
   assert.equal(webSearchConfigured({ FRAMEWORK_WEB_SEARCH: '1' }), false, 'flag but no token -> off');
   assert.equal(webSearchConfigured({ MUNS_TOKEN: 'x', FRAMEWORK_WEB_SEARCH: '1' }), true, 'both -> on');
+  // F2: the deployment switches it on (the desk approved the spend on 7 Dec 2026).
+  const vars = readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
+  assert.match(vars, /"FRAMEWORK_WEB_SEARCH":\s*"1"/, 'wrangler.jsonc switches the web-search pass on');
 });
 
 ok('webEvidenceFor is a no-op when disabled (no fetch, [] with reason disabled)', async () => {

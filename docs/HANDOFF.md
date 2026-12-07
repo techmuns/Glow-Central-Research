@@ -83,8 +83,9 @@ broker research and financials in more depth (`FA_REQUEST_BYTES` 120k → 150k, 
 text per item in `scripts/lib/framework-evidence.mjs`). `FA_ANSWER_VERSION` 1 → 2 re-answers every
 company on the next scheduled `framework-answers-refresh` run (M/W/F, needs `CLAUDE_KEY`). The browser
 does not gate on the version, so the existing answers stay visible until the richer ones replace them.
-Live web search is still not wired; the detailed 5-Minute report already reads news through the research
-engine, the framework answers read the desk's captured documents.
+Live web search is wired into the on-demand framework answer (F2, `worker/web-search.mjs`, switched on
+by `FRAMEWORK_WEB_SEARCH` in wrangler.jsonc since 7 Dec 2026); the scheduled batch still runs without it.
+The detailed 5-Minute report reads news through the research engine.
 
 ---
 

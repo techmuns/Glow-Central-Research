@@ -71,7 +71,7 @@ jobs:
       - name: Verify investor quarterly evidence and aggregation
         run: node scripts/verify-super-investors.mjs && node scripts/verify-holdings-integrity.mjs && node scripts/verify-investor-changes.mjs && node scripts/verify-managers.mjs && node scripts/verify-manager-reader.mjs && node scripts/verify-public-holdings.mjs && node scripts/verify-investor-publishing.mjs && node scripts/verify-super-investor-capture.mjs
       - name: Verify shared public funding capture fidelity and budgets
-        run: node scripts/verify-private-market-news.mjs && node scripts/verify-private-deals.mjs && node scripts/verify-funding-period.mjs && node scripts/verify-private-sectors.mjs && node scripts/verify-saved-frameworks.mjs
+        run: node scripts/verify-private-market-news.mjs && node scripts/verify-private-market-funding-copy.mjs && node scripts/verify-private-deals.mjs && node scripts/verify-funding-period.mjs && node scripts/verify-private-sectors.mjs && node scripts/verify-sector-funding.mjs && node scripts/verify-private-peers.mjs && node scripts/verify-private-sector-news.mjs && node scripts/verify-themes.mjs && node scripts/verify-saved-frameworks.mjs
       - name: Verify refresh ownership and source targeting
         run: node scripts/verify-refresh.mjs
       - name: Verify evidence-based public chatter summaries
@@ -328,7 +328,7 @@ jobs:
         if: ${{ matrix.part == 3 }}
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
-        run: node scripts/verify-private-market-news-ui.mjs && node scripts/verify-newsletter-ui.mjs && NEWSLETTER_LAYOUT=1 node scripts/verify-newsletter-reading.mjs && NEWSLETTER_LAYOUT=1 node scripts/verify-newsletter-email.mjs
+        run: node scripts/verify-private-market-news-ui.mjs && node scripts/verify-themes-ui.mjs && node scripts/verify-newsletter-ui.mjs && NEWSLETTER_LAYOUT=1 node scripts/verify-newsletter-reading.mjs && NEWSLETTER_LAYOUT=1 node scripts/verify-newsletter-email.mjs
       - name: Verify light and dark appearance across dashboard surfaces
         if: ${{ matrix.part == 1 }}
         env:

@@ -6053,6 +6053,57 @@ checked developments, and `sourceEvents` remains the ungrouped searchable input 
 The original capture/feed contracts and All Alerts exports are unchanged. The alert pool v3 adds
 company-news `storyText` so pooled and direct readers classify the same supplied facts.
 
+## Theme trackers — `themes/<theme-id>.json` (GLOW-OWNED, C1–C9, 7 December 2026)
+
+One file per theme in `public/js/data/themes.js`, built by `scripts/build-theme-tracker.mjs`
+(`theme-tracker.yml`, after each filings, news, funding or price capture; hourly fallback) from committed
+captures only: the BSE announcement archive and NSE day files (last 180 days), market news (60 days), the
+consolidated private deals, `technicals.json` (6-month return), `portfolio-companies.json` (family
+holdings, listed and private) and `private-company-profiles.json`.
+
+```json
+{ "version": 1, "themeId": "defence-components", "generatedAt": "ISO",
+  "inputs": { "filingsFrom", "filingsTo", "filingDays", "filings", "newsCapturedAt", "newsDays", "fundingDeals", "pricesAsOf", "bookAsOf" },
+  "public":  [ { "key", "ticker", "name", "reading": "b2b2g|direct|prime|both|unknown", "why": [], "themeFilings", "orders",
+                 "primeOrders", "govOrders", "customers": [ { "name", "kind": "prime|government", "count" } ],
+                 "lastFilingAt", "evidence": [ { "date", "text", "url", "source", "customer", "customerKind", "order" } ],
+                 "marketCap", "industry", "return6m", "cmp", "inBook" } ],
+  "private": [ { "key", "name", "why": [], "sector", "subsector", "deals", "latest": { "round", "amount", "date", "url", "publisher" },
+                 "about": { "text", "url", "kind" } | null, "customerHint": { "kind", "phrase" } | null, "family": "name" | null } ],
+  "signals": [ { "kind": "filing|news|funding", "date", "at", "title", "url", "source", "company", "ticker", "customerKind",
+                 "portfolio", "bucket": "driver|blocker|null", "india" } ],
+  "signalCount": 442 }
+```
+
+A listed company's `reading` comes ONLY from the buyer its own filings name (`customerOf`): an order from
+a defence business (`defencePrimes`) is B2B2G, from the ministry, DRDO or the forces (`governmentBuyers`)
+is direct to government; a filing that names no buyer, or a buyer outside both lists, decides nothing. A
+company on the defence-business list itself reads `prime` (first order). `customerHint` for a private
+company is a word in its own reproduced description, never a guess. `bucket` is a word in the headline,
+not a verdict. Theses (C1) live in `themes.js`, each a real published link with our one-line, labelled
+summary. `verify-themes.mjs` and `verify-themes-ui.mjs` are the tests.
+
+## Private Market sector news — `private-sector-news.json` (GLOW-OWNED, B5, 7 December 2026)
+
+Built by `scripts/build-private-sector-news.mjs` (in `private-company-news.yml`, after each news capture)
+from the committed market-news capture; nothing is fetched. For each private-market sector with a
+reviewed word list (`public/js/data/private-sector-terms.js`), the newest headlines in the last 30 days
+that carry one of its words — in the HEADLINE only, acronyms (AI, EV, UPI, GCC…) in capitals only —
+with share-price chatter left out (`MARKET_CHATTER`). One syndicated headline is one item.
+
+```json
+{ "version": 1, "newsCapturedAt": "ISO", "windowDays": 30, "keepPerSector": 30, "generatedAt": "ISO",
+  "sectors": { "Fintech": { "count": 97, "items": [ { "id", "title", "url", "publisher", "at", "firstSeenAt", "term" } ] } } }
+```
+
+`count` is every matching headline in the window; `items` the newest `keepPerSector`. `term` is the word
+that put the headline in the sector. A topic reading on a headline: not a verified event, not about any
+one company, never a direction. Read by the Private Market tab (the *Show sector news* panel, whose
+sectors follow the scope, and *In the sector* on the company card). A failed read is said, never shown as
+a quiet sector. `verify-private-sector-news.mjs` is the test. The company card's *More like this* peers
+(B1) need no file: `public/js/data/private-peers.js` reads the deal rows the table holds
+(`verify-private-peers.mjs`).
+
 ## Private company descriptions — `private-company-profiles.json` (GLOW-OWNED, 12 November 2026)
 
 The short description on Private Market's company card. Written on a GitHub runner by

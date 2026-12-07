@@ -62,6 +62,15 @@ reads the single public Sattva funding release in its existing automatic static
 publication pipeline; it never scrapes Inc42 a second time or copies Sattva
 private portfolios, subscribers, credentials or newsletter state.
 
+**The copy job (7 Dec 2026, GLOW-OWNED).** The deploy-time install of that release left the committed
+`public/data/private-market-news.json` at 21 Oct 2026, which is what the site served. So
+`.github/workflows/private-market-funding-copy.yml` (hourly at :17) runs
+`scripts/copy-private-market-funding.mjs`: it reads the newest published capture through the shared,
+hash-checked transport and commits it to main only when it is newer, complete (not a mid-walk
+reservation) and holds no fewer deals than the file on disk. `verify-private-market-funding-copy.mjs`
+is the test. It can only be as fresh as Sattva's own collection: on 7 Dec the newest published capture
+was 26 Nov, and Sattva's scheduled collection had not run since.
+
 Private Market’s Round types filter groups spelling, hyphenation and footnote
 variants, series sub-rounds/extensions, Credit/Debt and mixed equity/debt labels.
 Pre-Series stages remain distinct from their Series stages. Missing, misplaced

@@ -14,10 +14,12 @@ let capture=emptyCapture(), unavailable=false, reads=0, legacy=true;
 const privateCompanies=[{id:'private:fixturecompany3',name:'Fixture Company 3',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['fixture-company-3-a-person'],bookNames:['Fixture Company 3 - A Person']},
   {id:'private:fixturebrand',name:'Fixture Brand',legalName:'Fixture Company 7 Private Limited',aliases:[],categories:['unlisted'],isins:[],securityKeys:['fixture-brand'],bookNames:['Fixture Brand']},
   {id:'private:unfunded',name:'Unfunded Holding',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['unfunded'],bookNames:['Unfunded Holding']}];
+// B5: sector news, as scripts/build-private-sector-news.mjs writes it.
+const sectorNewsFile={version:1,newsCapturedAt:'2026-12-07T10:00:00Z',windowDays:30,keepPerSector:30,sectors:{Healthtech:{count:2,items:[{id:'h1',title:'Hospitals add <b>beds</b> as diagnostics demand grows',url:'https://example.com/h1',publisher:'Mint',at:'2026-12-06T08:00:00Z',term:'diagnostics'},{id:'h2',title:'Medtech exports rise',url:'https://example.com/h2',publisher:'Economic Times',at:'2026-12-05T08:00:00Z',term:'Medtech'}]},AI:{count:0,items:[]}}};
 capture.generatedAt=new Date().toISOString();capture.sourceCheckedAt=capture.generatedAt;capture.archive.complete=true;
 capture.articles=[{url:sourceUrl,title:'Fixture funding this week',status:'ok',publishedAt:'2026-10-17T09:00:00+05:30',notes:['* Mix of equity and debt']}];
 const variants=['Series A1','series A','Series A**','Seed funding','Seed Round','$1 Mn','bp Ventures','Pre-Series A','pre–Series A','Credit','Debt'];
-const row=(i,round=variants[i]||'Series A')=>({id:i.toString(16).padStart(24,'0'),company:`Fixture Company ${i}`,date:i===499?'01 Jan 2020':'16 Oct 2026',dateISO:i===499?'2020-01-01':'2026-10-16',sector:i%2?'AI':'Health Tech',subsector:'Software',businessModel:'B2B',amount:'$11.4 Mn *',round,investors:i===499?'Older History Investor':'Fixture Investor',leadInvestor:'Fixture Investor',sourceFields:{Date:'16 Oct 2026',Name:`Fixture Company ${i}`,'Funding Round Type':round},sourceUrl:i===499?'https://inc42.com/buzz/older-funding-this-week/':sourceUrl,sourceTitle:'Fixture funding this week',publishedAt:i===499?'2020-01-04T09:00:00+05:30':'2026-10-17T09:00:00+05:30',firstSeenAt:capture.generatedAt,updatedAt:capture.generatedAt,revisions:[]});
+const row=(i,round=variants[i]||'Series A')=>({id:i.toString(16).padStart(24,'0'),company:`Fixture Company ${i}`,date:i===499?'01 Jan 2020':'16 Oct 2026',dateISO:i===499?'2020-01-01':'2026-10-16',sector:i%2?'AI':'Health Tech',subsector:i%2?(i%4===1?'Application Layer':'AI infrastructure & Development'):(i%6===0?'':'Software'),businessModel:'B2B',amount:'$11.4 Mn *',round,investors:i===499?'Older History Investor':'Fixture Investor',leadInvestor:'Fixture Investor',sourceFields:{Date:'16 Oct 2026',Name:`Fixture Company ${i}`,'Funding Round Type':round},sourceUrl:i===499?'https://inc42.com/buzz/older-funding-this-week/':sourceUrl,sourceTitle:'Fixture funding this week',publishedAt:i===499?'2020-01-04T09:00:00+05:30':'2026-10-17T09:00:00+05:30',firstSeenAt:capture.generatedAt,updatedAt:capture.generatedAt,revisions:[]});
 capture.deals=Array.from({length:500},(_,i)=>row(i));
 // Company descriptions as the runner writes them: one found on the company's own site, one checked
 // and not found; every other company has not been looked up yet.
@@ -49,6 +51,7 @@ const server=createServer((req,res)=>{
   if(pathname==='/sdk-fixture.js'){res.setHeader('content-type','text/javascript');res.end('/* fixture */');return;}
   if(pathname==='/data/private-company-profiles.json'){res.setHeader('content-type','application/json');if(profilesUnavailable){res.writeHead(503);res.end('{}');}else res.end(JSON.stringify(profileFile));return;}
   if(pathname==='/api/private-deals/refresh'&&req.method==='POST'){dealDispatches++;res.setHeader('content-type','application/json');res.end(JSON.stringify({ok:true,dispatched:true,reason:'dispatched'}));return;}
+  if(pathname==='/data/private-sector-news.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(sectorNewsFile));return;}
   if(pathname==='/data/private-deals.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(newsDeals));return;}
   if(pathname==='/data/private-market-news.json'){reads++;res.setHeader('content-type','application/json');if(unavailable){res.writeHead(503);res.end('{}');}else res.end(JSON.stringify(capture));return;}
   const path=resolve(root,`.${pathname}`);if(!path.startsWith(root+sep)){res.writeHead(404);res.end();return;}
@@ -117,8 +120,42 @@ try{
   assert.equal(await card.locator('a[href="https://www.wikidata.org/wiki/Q42"]').count(),1,'Other sources are linked');
   assert.match(await card.textContent(),/Funding rounds · 1 captured/);assert.equal(await card.locator('[data-company-round]').count(),1);
   assert.match(await card.innerText(),/Healthtech/);assert.match(await card.innerText(),/the record you opened/);
+  // B1: more like this — same-sector companies, closest first, each opening its own card.
+  const peers=card.locator('[data-company-peers]');
+  assert.match(await peers.innerText(),/MORE LIKE THIS · PEERS · 249 IN HEALTHTECH/i,'every other same-sector company is counted');
+  assert.equal(await peers.locator('[data-peer]').count(),8,'the closest eight are listed');
+  assert.match(await peers.innerText(),/Why listed: same sector \(Healthtech\) · same business model/);
+  assert.doesNotMatch(await peers.innerText(),/Fixture Company 0\b/,'the company is not its own peer');
+  // B5: what is happening in the sector, from the sector-news file, escaped.
+  const sn=card.locator('[data-company-sector-news]');
+  await sn.locator('[data-sector-news-item]').first().waitFor();
+  assert.match(await sn.innerText(),/Healthtech · 2 headlines in 30 days/);
+  assert.match(await sn.innerText(),/matched “diagnostics”/);assert.equal(await sn.locator('b').count(),0,'a headline is text, never markup');
+  const firstPeer=await peers.locator('[data-peer]').first().innerText();
+  await peers.locator('[data-peer]').first().click();
+  await page.locator('#drill-content .text-xl',{hasText:firstPeer}).waitFor();
+  assert.match(await card.innerText(),new RegExp(`${firstPeer}[\\s\\S]*More like this`,'i'),'a peer opens its own card');
   await page.screenshot({path:resolve(output,'company-card.png')});
   await page.keyboard.press('Escape');
+  // Sub-sector peers come first.
+  await page.getByText('Fixture Company 1',{exact:true}).click();
+  assert.match(await card.locator('[data-company-peers] li').first().innerText(),/same sub-sector \(Application Layer\)/,'a same sub-sector peer leads');
+  assert.match(await card.locator('[data-company-sector-news]').innerText(),/AI: no headline in the last 30 days/,'a quiet sector says so');
+  await page.keyboard.press('Escape');
+  // The tab's sector-news panel follows the scope and lists the chosen sector's headlines.
+  await page.locator('[data-sector-news-toggle]').click();
+  await page.locator('[data-sector-news-pick="Healthtech"]').click();
+  assert.equal(await page.locator('[data-sector-news] [data-sector-news-item]').count(),2);
+  assert.match(await page.locator('[data-sector-news]').innerText(),/Every sector with a word list/);
+  // A newer sector-news capture reaches an open page on return to it (and on the 5-minute tick and
+  // Refresh), not only on the first read.
+  sectorNewsFile.newsCapturedAt='2026-12-07T11:00:00Z';sectorNewsFile.generatedAt='2026-12-07T11:01:00Z';
+  sectorNewsFile.sectors.Healthtech={count:3,items:[{id:'h3',title:'Diagnostics chain opens new labs',url:'https://example.com/h3',publisher:'Mint',at:'2026-12-07T09:00:00Z',term:'diagnostics'},...sectorNewsFile.sectors.Healthtech.items]};
+  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await page.waitForFunction(()=>document.querySelectorAll('[data-sector-news] [data-sector-news-item]').length===3,null,{timeout:10000});
+  assert.match(await page.locator('[data-sector-news]').innerText(),/Diagnostics chain opens new labs/,'the newer capture is shown without a reload');
+  await page.locator('[data-sector-news-toggle]').click();
+  assert.equal(await page.locator('[data-sector-news]').count(),0,'Hide closes the panel');
   await page.getByText('Fixture Company 2',{exact:true}).click();
   await card.getByText(/^No description found\. Checked Wikidata and Wikipedia/).waitFor();
   await page.keyboard.press('Escape');
@@ -154,6 +191,68 @@ try{
   assert.match(await page.locator('main').innerText(),/499 of 500/,'AI + Healthtech keep every latest row');
   await page.locator('[data-sector-pick]').click();assert(await box('AI').isChecked(),'The picker reopens with the chosen sectors ticked');await box('Healthtech').uncheck();await page.locator('[data-sector-apply]').click();
   assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI');
+  await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');
+  // A5: sector → sub-sector. AI opens to its two sub-sectors; ticking one narrows to it alone, and the
+  // AI box reads "some" (half-ticked) rather than all or none.
+  await page.locator('[data-sector-pick]').click();
+  const aiNode=page.locator('[data-sector-menu] [data-sector-node="AI"]');
+  await aiNode.locator('[data-sector-expand]').click();
+  assert.deepEqual((await aiNode.locator('[data-sub-row] span.truncate').allTextContents()).sort(),['AI infrastructure & Development','Application Layer'],'AI lists its own sub-sectors');
+  assert.equal(await aiNode.locator('[data-sub-box]').count(),2,'AI has two sub-sectors');
+  await box('AI › Application Layer').check();
+  assert(await aiNode.locator('[data-sector-box]').evaluate(b=>b.indeterminate&&!b.checked),'one of two sub-sectors reads as "some"');
+  await page.locator('[data-sector-apply]').click();
+  assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI › Application Layer','one sub-sector is the filter value');
+  const subCount=await page.locator('main').innerText();
+  assert.match(subCount,/\b125 of 500/,'only the Application Layer deals stay');
+  // The find box: typing a sub-sector name shows its sector, opened to the match.
+  await page.locator('[data-sector-pick]').click();
+  await page.locator('[data-sector-find]').fill('infrastructure');
+  assert(await aiNode.isVisible(),'AI stays for a matching sub-sector');
+  assert(!(await page.locator('[data-sector-menu] [data-sector-node="Healthtech"]').isVisible()),'a sector with no match hides');
+  assert(!(await aiNode.locator('[data-sub-box][value="AI › Application Layer"]').isVisible()),'a non-matching sub-sector really hides');
+  // Healthtech's deals with no sub-sector are their own child, so its children add up to the sector.
+  await page.locator('[data-sector-find]').fill('');
+  const htNode=page.locator('[data-sector-menu] [data-sector-node="Healthtech"]');
+  await htNode.locator('[data-sector-expand]').click();
+  assert.deepEqual(await htNode.locator('[data-sub-row] span.truncate').allTextContents(),['Software','Not sub-classified'],'unfiled deals are their own child, listed last');
+  // On a short window the picker's Clear / Show these row stays on screen (it used to run off the bottom).
+  await page.locator('[data-sector-pick]').click();await page.setViewportSize({width:1440,height:560});
+  await page.locator('[data-sector-pick]').click();await aiNode.locator('[data-sector-expand]').click();
+  await page.locator('[data-sector-pick]').click();await page.locator('[data-sector-pick]').click();
+  const applyBox=await page.locator('[data-sector-apply]').boundingBox(),pickBox=await page.locator('[data-sector-pick]').boundingBox();
+  assert(applyBox&&applyBox.y>=0&&applyBox.y+applyBox.height<=560,`Show these is inside the window (button at ${pickBox?.y}, Show these ${applyBox?.y}–${applyBox&&applyBox.y+applyBox.height})`);
+  await page.setViewportSize({width:1440,height:1000});
+  // Ticking the whole sector takes all of it again.
+  await page.locator('[data-sector-find]').fill('');await aiNode.locator('[data-sector-box]').check();
+  assert.equal(await aiNode.locator('[data-sub-box]:checked').count(),2,'ticking the sector ticks its sub-sectors');
+  await page.locator('[data-sector-apply]').click();
+  assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI','a whole sector is one sector');
+  await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');
+  // B2: funding by sector, quarter by quarter. Opens on request, stacks each quarter by sector, and a
+  // click on a piece narrows the table to that sector and quarter.
+  assert.equal(await page.locator('[data-fund-chart]').count(),0,'the chart is closed until asked for');
+  await page.locator('[data-fund-toggle]').click();
+  await page.locator('[data-fund-chart] svg').waitFor();
+  assert(await page.locator('[data-fund-piece][data-sector="AI"]').count()>=1,'AI has a bar piece');
+  assert.match(await page.locator('[data-fund-chart]').innerText(),/US dollars/,'the chart says only dollars are added');
+  await page.locator('[data-fund-measure="count"]').click();
+  assert.equal(await page.locator('[data-fund-measure="count"]').getAttribute('aria-pressed'),'true','the measure switch holds');
+  await page.locator('[data-fund-piece][data-sector="AI"]').last().click();
+  assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI','a click narrows to the sector');
+  assert.match(await page.getByRole('combobox',{name:'Funding period'}).inputValue(),/^range:2026-10-01:2026-12-31$/,'and to its quarter');
+  assert.match(await page.locator('main').innerText(),/\b249 of 500/,'the table shows that sector and quarter');
+  assert.equal(await page.getByRole('combobox',{name:'Deal types'}).inputValue(),'announced-funding','the drill-down counts what the chart counts: announced funding rounds only');
+  // An "Other sectors" piece narrows to the sectors it groups, not to the sector chosen before it.
+  const ht=await page.locator('[data-fund-legend]').evaluateAll(b=>b.map(x=>x.dataset.sector).find(x=>x!=='AI'));
+  await page.locator('[data-fund-chart] svg').evaluate((svg,ht)=>{const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('data-fund-piece','');r.setAttribute('data-sector','Other sectors');r.setAttribute('data-quarter','2026-Q4');r.setAttribute('data-sectors',JSON.stringify([ht]));r.setAttribute('width','40');r.setAttribute('height','40');svg.appendChild(r);},ht);
+  await page.locator('[data-fund-piece][data-sector="Other sectors"]').dispatchEvent('click');
+  assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),ht,'an Other piece narrows to its grouped sectors');
+  assert.match(await page.locator('main').innerText(),/\b250 of 500/,'the table shows the grouped sectors only');
+  await page.locator('[data-fund-toggle]').click();
+  assert.equal(await page.locator('[data-fund-chart]').count(),0,'Hide closes it');
+  await page.getByRole('combobox',{name:'Deal types'}).selectOption('all');
+  await page.getByRole('combobox',{name:'Funding period'}).selectOption('latest');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('AI');await rounds.selectOption('Series A');await search.fill('Fixture Investor');
   // The 5-minute tick reaches the source through load(), which joins a read already in flight. A
