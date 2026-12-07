@@ -8,7 +8,7 @@ import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
 import * as refreshRegistry from '../core/refresh.js';
 import { revalidatedJson } from '../core/store.js';
-import { withCanonicalSectors, isSectorSet, isSubValue, sectorSetValue, sectorSetOf, sectorValueLabel, sectorValueMatches, sectorTree, subValue, canonicalSectorValue } from '../data/private-sectors.js';
+import { withCanonicalSectors, isSectorSet, isSubValue, sectorSetValue, sectorSetOf, sectorValueLabel, sectorValueMatches, sectorTree, subValue, sameSubItem, canonicalSectorValue } from '../data/private-sectors.js';
 import * as watchlist from '../core/watchlist.js';
 import { sectorFunding, quarterRange, OTHER as OTHER_SECTORS } from '../data/sector-funding.js';
 import { sectorFundingChartHtml, wireSectorFundingChart } from '../ui/sector-funding-chart.js';
@@ -307,8 +307,10 @@ function sectorPicker(rows) {
       menu.className = 'z-50 rounded-xl bg-white p-3 shadow-lg ring-1 ring-slate-200';
       const r = btn.getBoundingClientRect();
       Object.assign(menu.style, { position:'fixed', top:`${Math.round(r.bottom + 6)}px`, left:`${Math.round(Math.max(8, Math.min(r.left, window.innerWidth - 348)))}px`, width:'340px' });
+      // A saved choice is matched by sub-sector identity, not spelling, so it stays ticked after a refresh.
+      const isChosen = (sector, sub) => [...chosen].some(item => sameSubItem(item, sector, sub));
       const node = n => {
-        const whole = chosen.has(n.sector), some = n.subs.some(s => chosen.has(subValue(n.sector, s.name)));
+        const whole = chosen.has(n.sector), some = n.subs.some(s => isChosen(n.sector, s.name));
         return `<div data-sector-node="${esc(n.sector)}">
           <div class="flex items-center gap-2 rounded-md px-2 py-1 text-sm text-slate-700 hover:bg-slate-50">
             <label class="flex min-w-0 flex-1 items-center gap-2"><input type="checkbox" class="accent-indigo-600" data-sector-box value="${esc(n.sector)}"${whole ? ' checked' : ''}><span class="truncate">${esc(n.sector)}</span></label>
@@ -316,7 +318,7 @@ function sectorPicker(rows) {
             ${n.subs.length ? `<button type="button" data-sector-expand aria-expanded="${some ? 'true' : 'false'}" title="Show its sub-sectors" class="rounded px-1 text-xs font-semibold text-indigo-600 hover:bg-indigo-50">${some ? '▾' : '▸'} ${n.subs.length}</button>` : ''}
           </div>
           <div data-sector-subs class="ml-6 border-l border-slate-100 pl-2"${some ? '' : ' hidden'}>${n.subs.map(s => `<label data-sub-row class="flex items-center gap-2 rounded-md px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-50">
-            <input type="checkbox" class="accent-indigo-600" data-sub-box value="${esc(subValue(n.sector, s.name))}"${whole || chosen.has(subValue(n.sector, s.name)) ? ' checked' : ''}><span class="truncate">${esc(s.name)}</span><span class="ml-auto tabular-nums text-slate-400">${s.count}</span></label>`).join('')}</div></div>`;
+            <input type="checkbox" class="accent-indigo-600" data-sub-box value="${esc(subValue(n.sector, s.name))}"${whole || isChosen(n.sector, s.name) ? ' checked' : ''}><span class="truncate">${esc(s.name)}</span><span class="ml-auto tabular-nums text-slate-400">${s.count}</span></label>`).join('')}</div></div>`;
       };
       menu.innerHTML = `<p class="text-xs font-semibold text-slate-700">Choose sectors, or open one to pick its sub-sectors</p>
         <input type="search" data-sector-find placeholder="Find a sector or sub-sector" aria-label="Find a sector or sub-sector" class="mt-2 w-full rounded-md border border-slate-200 px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -344,8 +346,9 @@ function sectorPicker(rows) {
         menu.querySelectorAll('[data-sector-node]').forEach(n => {
           const hit = n.dataset.sectorNode.toLowerCase().includes(q);
           let subHit = false;
-          n.querySelectorAll('[data-sub-row]').forEach(row => { const m = !q || hit || row.textContent.toLowerCase().includes(q); row.hidden = !m; subHit ||= !!q && !hit && m; });
-          n.hidden = !!q && !hit && !subHit;
+          // The `hidden` utility, not the attribute: a row's own `flex` class would win over [hidden].
+          n.querySelectorAll('[data-sub-row]').forEach(row => { const m = !q || hit || row.textContent.toLowerCase().includes(q); row.classList.toggle('hidden', !m); subHit ||= !!q && !hit && m; });
+          n.classList.toggle('hidden', !!q && !hit && !subHit);
           if (subHit) n.querySelector('[data-sector-subs]').hidden = false;
         });
       });

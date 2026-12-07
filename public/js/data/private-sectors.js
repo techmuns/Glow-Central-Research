@@ -208,6 +208,17 @@ export function withCanonicalSectors(rows) {
 }
 
 export const subValue = (sector, sub) => `${sector}${SUB_SEP}${sub}`;
+/** The child that holds a sector's deals the source filed with no sub-sector, so that ticking every child
+ *  is the same as ticking the whole sector. */
+export const NO_SUB = 'Not sub-classified';
+/** A sub-sector's identity, independent of which spelling a capture happens to show: a saved filter keeps
+ *  matching when a refresh changes the most-used spelling ("Climate Tech" ↔ "Climate tech"). */
+export function subIdentity(text) {
+  const t = tidySubsector(text);
+  if (!t || t === NO_SUB) return '';
+  const fixed = SUB_ALIAS.get(subNorm(t));
+  return fixed ? subNorm(fixed) : subNorm(t);
+}
 export const isSubValue = (v) => typeof v === 'string' && !isSectorSet(v) && v.includes(SUB_SEP);
 const subPart = (item) => (item.includes(SUB_SEP) ? item.slice(item.indexOf(SUB_SEP) + SUB_SEP.length) : item);
 
@@ -215,8 +226,18 @@ const subPart = (item) => (item.includes(SUB_SEP) ? item.slice(item.indexOf(SUB_
 export function sectorValueMatches(row, v) {
   if (!v || v === 'all') return true;
   const set = sectorSetOf(v);
-  return set.includes(row?.sector) || (!!row?.subsector && set.includes(subValue(row.sector, row.subsector)));
+  if (set.includes(row?.sector)) return true;
+  const mine = subIdentity(row?.subsector);
+  return set.some((item) => {
+    const at = item.indexOf(SUB_SEP);
+    return at > 0 && item.slice(0, at) === row?.sector && subIdentity(item.slice(at + SUB_SEP.length)) === mine;
+  });
 }
+/** True when `item` (a `Sector › Sub` value) names the same sub-sector as `sector` + `sub`, whatever spelling. */
+export const sameSubItem = (item, sector, sub) => {
+  const at = item.indexOf(SUB_SEP);
+  return at > 0 && item.slice(0, at) === sector && subIdentity(item.slice(at + SUB_SEP.length)) === subIdentity(sub);
+};
 
 /** The label a chosen value reads as on the dropdown. */
 export function sectorValueLabel(v) {
@@ -234,9 +255,15 @@ export function sectorTree(rows) {
     if (!r?.sector) continue;
     const node = tree.get(r.sector) || { sector: r.sector, count: 0, subs: new Map() };
     node.count += 1;
-    if (r.subsector) node.subs.set(r.subsector, (node.subs.get(r.subsector) || 0) + 1);
+    const sub = r.subsector || NO_SUB;
+    node.subs.set(sub, (node.subs.get(sub) || 0) + 1);
     tree.set(r.sector, node);
   }
-  return [...tree.values()].sort((a, b) => a.sector.localeCompare(b.sector))
-    .map((n) => ({ sector: n.sector, count: n.count, subs: [...n.subs].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name, count]) => ({ name, count })) }));
+  // A sector whose deals carry no sub-sector at all has no children; otherwise its unfiled deals are a
+  // child of their own ("Not sub-classified", listed last), so the children always add up to the sector.
+  return [...tree.values()].sort((a, b) => a.sector.localeCompare(b.sector)).map((n) => {
+    const subs = [...n.subs].filter(([name]) => name !== NO_SUB).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name, count]) => ({ name, count }));
+    if (subs.length && n.subs.has(NO_SUB)) subs.push({ name: NO_SUB, count: n.subs.get(NO_SUB) });
+    return { sector: n.sector, count: n.count, subs };
+  });
 }

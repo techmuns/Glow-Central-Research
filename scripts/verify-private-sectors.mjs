@@ -55,7 +55,7 @@ const tree = S.sectorTree(S.withCanonicalSectors([
   { sector: 'Fintech', subsector: 'Lendingtech' }, { sector: 'FIntech', subsector: 'Lending Tech' }, { sector: 'Fintech', subsector: 'Payments' },
   { sector: 'Health Tech', subsector: 'Telemedicine' }, { sector: 'Healthtech', subsector: '–' }]));
 assert.deepEqual(tree.map(n => [n.sector, n.count, n.subs.map(x => `${x.name}:${x.count}`)]),
-  [['Fintech', 3, ['Lending Tech:2', 'Payments:1']], ['Healthtech', 2, ['Telemedicine:1']]], 'each sector lists its own sub-sectors with counts');
+  [['Fintech', 3, ['Lending Tech:2', 'Payments:1']], ['Healthtech', 2, ['Telemedicine:1', 'Not sub-classified:1']]], 'each sector lists its own sub-sectors with counts');
 const sub = S.subValue('Fintech', 'Payments');
 assert(S.isSubValue(sub) && !S.isSubValue('Fintech') && !S.isSubValue(S.sectorSetValue(['A', 'B'])));
 assert(S.sectorValueMatches({ sector: 'Fintech', subsector: 'Payments' }, sub));
@@ -67,6 +67,17 @@ assert(S.sectorValueMatches({ sector: 'Healthtech' }, mix) && S.sectorValueMatch
 assert.equal(S.sectorValueLabel(sub), 'Fintech › Payments');
 assert.equal(S.sectorValueLabel(mix), 'Payments + Healthtech');
 assert.equal(S.sectorValueLabel(S.sectorSetValue(['A', 'B', sub])), '3 sectors / sub-sectors');
+// Review fixes: deals with no sub-sector are a child of their own, so ticking every child equals the sector.
+const t2 = S.sectorTree([{ sector: 'Alcoholic Beverages', subsector: 'Beer' }, { sector: 'Alcoholic Beverages', subsector: '' }, { sector: 'Alcoholic Beverages', subsector: 'Beer' }, { sector: 'Solo', subsector: '' }]);
+assert.deepEqual(t2.map(n => [n.sector, n.subs.map(x => `${x.name}:${x.count}`)]), [['Alcoholic Beverages', ['Beer:2', `${S.NO_SUB}:1`]], ['Solo', []]], 'unfiled deals are listed last as their own child; a sector with none filed has no children');
+assert(S.sectorValueMatches({ sector: 'Alcoholic Beverages', subsector: '' }, S.subValue('Alcoholic Beverages', S.NO_SUB)));
+assert(!S.sectorValueMatches({ sector: 'Alcoholic Beverages', subsector: 'Beer' }, S.subValue('Alcoholic Beverages', S.NO_SUB)));
+assert(!S.sectorValueMatches({ sector: 'Alcoholic Beverages', subsector: '' }, S.subValue('Alcoholic Beverages', 'Beer')), 'a named child never takes the unfiled deals');
+// ...and a saved sub-sector keeps matching when a refresh changes the spelling most deals use.
+assert(S.sectorValueMatches({ sector: 'Cleantech', subsector: 'Climate tech' }, S.subValue('Cleantech', 'Climate Tech')), 'spelling-independent match');
+assert(S.sectorValueMatches({ sector: 'Fintech', subsector: 'Lending Tech' }, S.subValue('Fintech', 'Lendingtech')));
+assert(!S.sectorValueMatches({ sector: 'Fintech', subsector: 'Payments' }, S.subValue('Fintech', 'Lendingtech')));
+assert(S.sameSubItem(S.subValue('Cleantech', 'Climate tech'), 'Cleantech', 'Climate Tech'));
 assert.equal(S.canonicalSectorValue('Health Tech › Telemedicine'), 'Healthtech › Telemedicine', 'a saved sub-sector moves to today\'s sector name');
 // On the shipped Inc42 capture: far fewer sub-sector names, none lost.
 try {
