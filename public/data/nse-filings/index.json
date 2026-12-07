@@ -1,13 +1,18 @@
 {
   "version": 1,
   "note": "Filings retained from successful NSE captures, not a complete exchange history. Dates are IST. Undated notices are kept separately.",
-  "capturedAt": "2026-12-04T16:45:11.697Z",
-  "count": 82581,
+  "capturedAt": "2026-12-07T14:54:22.115Z",
+  "count": 83508,
   "days": [
     {
       "day": "undated",
       "count": 1,
       "revision": "c5cff7704e95dd29"
+    },
+    {
+      "day": "2026-12-07",
+      "count": 927,
+      "revision": "ed39ee2a2622a7d9"
     },
     {
       "day": "2026-12-04",
