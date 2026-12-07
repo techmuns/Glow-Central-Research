@@ -150,10 +150,12 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 - 🔁 **Ongoing: 1** — I2
 
 ### Browser cross-check (7 Dec 2026)
-The live URL cannot be opened from this cloud session (its network blocks it). GitHub's production
-build checks ("Workers Builds") show main deploying successfully, so main's code is what is live. Every
-done item was then driven in a real browser (Chromium) against **main** (and the open PR #1648 for
-A5, B1, B2, B5), plus the repo's own browser suites. Results:
+At first the live URL could not be opened from this cloud session (its network blocked it), so every
+done item was driven in a real browser (Chromium) against **main's code** (and the open PR #1648 for
+A5, B1, B2, B5), plus the repo's own browser suites. The user then opened the session's network
+(7 Dec, ~12:10 UTC). The live site was confirmed to serve exactly main: `sw.js`, `funnel.js`,
+`private-market-news.js`, `framework-drill.js` and `funnel-fundamentals.json` are byte-identical.
+A second pass on the **live site** is under way (results to be added below). Results of the main-code pass:
 - **Pass:** A3, A4, A5, A6, A8, B1, B2, B3 (company part), B5, D1, D2, D5–D9, D11, D12, E2, F1, F3, F4, G1–G5, G7–G13, H5 and J1 (UI; shared store needs the Worker).
 - **Gaps found:** D10 interest cover blank for every company (no data); G6 no forward EPS CAGR in any
   broker report; D3/D4 FY19 figures thin (sales FY19 on 1,677 of 5,586, profit FY19 on 1,218);
@@ -396,6 +398,14 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   a chart click counts exactly what the chart counts; the sub-sector picker fits the window. Browser
   check of every done item against main: D10 and G6 moved to partly (data gaps), other gaps listed under
   *Browser cross-check*. Now 45 done, 9 partly, 2 not done, 7 waiting/unclear, 1 ongoing.
+- **7 Dec 2026 (Themes review round 1)** — #1648: Codex found five issues in C1–C9, all fixed with tests.
+  (1) An order from a defence-only buyer (HAL, GRSE, DRDO, the forces) now admits a company even with
+  no theme words. This adds Investment & Precision Castings (HAL), Shree Refrigerations (GRSE) and L&T
+  (GRSE corvettes); L&T or "Government of India" alone still does not count. (2) The tracker re-reads
+  while the tab is open (5-minute tick, return to the page, Refresh). (3) NEW badges stay for the whole
+  visit. (4) Public and Private keep their own search and filters. (5) Updates beyond 150 are reachable
+  with Show more. A test for the four-tab News section was also updated. Live site now reachable from
+  this session; live cross-check started.
 
 ## Full transcript (as shared by the user, unedited)
 
