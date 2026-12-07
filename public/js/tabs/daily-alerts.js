@@ -807,6 +807,18 @@ function fmtDay(day) {
 // The coverage panel — one row per feed
 // ---------------------------------------------------------------------------------------
 
+// A source's as-of time arrives as epoch milliseconds from some feeds and an ISO string from others; the
+// chip's tooltip printed the first as a raw 13-digit number. A timestamp reads as a date and an IST time,
+// a bare date as a date, and anything else (a period label) as the source wrote it.
+const AS_OF_IST = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+const AS_OF_DAY = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric' });
+export function asOfText(v) {
+  const isTime = typeof v === 'number' || (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(v));
+  if (isTime && Number.isFinite(new Date(v).getTime())) return `${AS_OF_IST.format(new Date(v))} IST`;
+  if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return AS_OF_DAY.format(new Date(`${v}T12:00:00+05:30`));
+  return String(v);
+}
+
 function coveragePanel(feeds, visibleCount, rep, day) {
   const box = (on) => `
     <span class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border transition-all ${
@@ -830,7 +842,7 @@ function coveragePanel(feeds, visibleCount, rep, day) {
     const st = feedState(f);
     const detail = st.short(f);
     const on = !!picked && picked.has(f.id);
-    const title = `Filter alerts to ${f.label}. ${st.label}.${f.asOf ? ` Source as of ${f.asOf}.` : ''}${f.note ? ` ${f.note}` : ''}`;
+    const title = `Filter alerts to ${f.label}. ${st.label}.${f.asOf ? ` Source as of ${asOfText(f.asOf)}.` : ''}${f.note ? ` ${f.note}` : ''}`;
     chips.push(`
       <button type="button" data-feed-toggle="${escapeHtml(f.id)}" data-feed="${escapeHtml(f.id)}"
         role="checkbox" aria-checked="${on}" title="${escapeHtml(title)}"

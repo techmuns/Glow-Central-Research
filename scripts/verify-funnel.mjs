@@ -293,6 +293,28 @@ ok('flatten D5/D6/D7/D8: D/E ex-lease, FCF, FCF-ex-financing and EV/EBITDA', () 
   assert.equal(f.evEbitda, 24.8);        // (1000 + 70 − 5) / 43 (TTM operating profit)
   assert.equal(f.latestFy, 'FY26');
 });
+ok('flatten D10: interest cover is (PBT + interest) / interest on the latest March year; n/a for a financier or no interest', () => {
+  const withRows = (extra) => { const p = fixtureParsed(); p.annual = { ...p.annual, ...extra }; return flatten(p); };
+  const rows = { interest: [1, 1, 1, 1, 1, 1, 2, 4, 4], profitBeforeTax: [-8, 3, -4, 10, 15, 20, 25, 36, 37] };
+  assert.equal(withRows(rows).intCoverage, 10);                     // (36 + 4) / 4 on Mar 2026, never TTM
+  assert.equal(withRows({ ...rows, financier: true }).intCoverage, null); // a lender's interest is its cost of goods
+  assert.equal(withRows({ ...rows, interest: [0, 0, 0, 0, 0, 0, 0, 0, 0] }).intCoverage, null); // nothing to cover, never Infinity
+  assert.equal(flatten(fixtureParsed()).intCoverage, null);          // rows not captured → null, never 0
+});
+ok('flatten reads a year Screener marks standalone ("Mar 2026 (S)") and names it, rather than blanking every year-based field', () => {
+  const p = fixtureParsed();
+  const mark = (ys) => ys.map((y) => (/^Mar/.test(y) ? `${y} (S)` : y));
+  p.annual = { ...p.annual, years: mark(p.annual.years), interest: [1, 1, 1, 1, 1, 1, 2, 4, 4], profitBeforeTax: [-8, 3, -4, 10, 15, 20, 25, 36, 37] };
+  p.balanceSheet = { ...p.balanceSheet, years: mark(p.balanceSheet.years) };
+  p.cashFlow = { ...p.cashFlow, years: mark(p.cashFlow.years) };
+  const f = flatten(p);
+  assert.equal(f.latestFy, 'FY26');
+  assert.equal(f.salesCagrFy19, 10.4);
+  assert.equal(f.intCoverage, 10);
+  assert.equal(f.fcfLy, 40);
+  assert.ok(f.standaloneFy.includes('FY26') && f.standaloneFy.includes('FY19'));
+  assert.deepEqual(flatten(fixtureParsed()).standaloneFy, []);
+});
 ok('flatten never invents a figure when its inputs are missing', () => {
   const f = flatten({ annual: { years: ['Mar 2026', 'TTM'], sales: [200, 205], netProfit: [28, 29], operatingProfit: [42, 43], opm: [21, 21], eps: [2.8, 2.9] }, ratios: {}, cashFlow: {}, balanceSheet: {} });
   assert.equal(f.roce3.length, 0);       // no ratiosAnnual → empty, never zeros

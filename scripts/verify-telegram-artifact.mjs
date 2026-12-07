@@ -112,6 +112,10 @@ function deliveryFixture(definitions) {
     const attempt=String(url).match(/actions\/runs\/(\d+)\/attempts\/(\d+)\/jobs/);
     if(attempt){const def=definitions.find(item=>item.id===Number(attempt[1]));
       return Response.json(def?.jobsByAttempt?.[Number(attempt[2])] || def?.jobs || {total_count:0,jobs:[]});}
+    const attemptMeta=String(url).match(/actions\/runs\/(\d+)\/attempts\/(\d+)$/);
+    if(attemptMeta){const def=definitions.find(item=>item.id===Number(attemptMeta[1]));
+      const meta=def?.attemptMeta?.[Number(attemptMeta[2])];
+      return meta?Response.json({...run,id:def.id,run_attempt:Number(attemptMeta[2]),...meta}):new Response('{}',{status:404});}
     const runId=String(url).match(/actions\/runs\/(\d+)\/artifacts/);
     if(runId)return Response.json({artifacts:records.get(Number(runId[1]))||[]});
     const artifactId=String(url).match(/artifacts\/(\d+)\/zip$/);
@@ -217,6 +221,27 @@ assert.equal((await readFixture(rerunBeforeSource,{purpose:'restore'})).source.c
   'a rerun proven pre-source on every attempt is skipped');
 assert(rerunBeforeSource.calls.some(url=>url.includes('/attempts/2/jobs')) &&
   rerunBeforeSource.calls.some(url=>url.includes('/attempts/1/jobs')),'every attempt of a rerun is proven before it is skipped');
+// An attempt GitHub cancelled while it was still PENDING in the shared concurrency group (a newer pending
+// run replaced it) has no job at all, so it never reached Telegram. On 26 Nov 2026 exactly this stopped
+// every restore for eleven days. It is skipped only on the attempt's own completed+cancelled record.
+const zeroJobs={total_count:0,jobs:[]};
+const pendingCancelled=deliveryFixture([{id:3,conclusion:'failure',run_attempt:2,
+  jobsByAttempt:{1:zeroJobs,2:preSourceFailureJobs(3)},attemptMeta:{1:{status:'completed',conclusion:'cancelled'}}},{id:2,artifacts:[{}]}]);
+assert.equal((await readFixture(pendingCancelled,{purpose:'restore'})).source.collectorRunId,2,
+  'an attempt cancelled before any job existed is skipped to the retained baseline');
+assert(pendingCancelled.calls.some(url=>/\/runs\/3\/attempts\/1$/.test(url)),'the zero-job attempt is proven by its own record');
+for (const [why,jobs,meta] of [
+  ['a zero-job attempt that FAILED',zeroJobs,{1:{status:'completed',conclusion:'failure'}}],
+  ['a zero-job attempt still in progress',zeroJobs,{1:{status:'in_progress',conclusion:null}}],
+  ['a zero-job attempt whose record cannot be read',zeroJobs,undefined],
+  ['a zero-job attempt recorded for another branch',zeroJobs,{1:{status:'completed',conclusion:'cancelled',head_branch:'other'}}],
+  ['an inventory claiming zero jobs while listing one',{total_count:0,jobs:[preSourceFailureJobs(3).jobs[0]]},{1:{status:'completed',conclusion:'cancelled'}}],
+]) {
+  const fixture=deliveryFixture([{id:3,conclusion:'failure',run_attempt:2,
+    jobsByAttempt:{1:jobs,2:preSourceFailureJobs(3)},...(meta?{attemptMeta:meta}:{})},{id:2,artifacts:[{}]}]);
+  await assert.rejects(()=>readFixture(fixture,{purpose:'restore'}),/safety/,`${why} still fails shut`);
+  assert(!fixture.calls.some(url=>url.includes('/runs/2/artifacts')),`${why} cannot unlock the retained baseline`);
+}
 // SAFETY: a rerun whose EARLIER attempt reached collection still fails shut, even though its latest
 // attempt stopped before source — the earlier attempt may have recorded an unknown source pause.
 const earlierReached=preSourceFailureJobs(3);earlierReached.jobs[0].steps[5].conclusion='success';

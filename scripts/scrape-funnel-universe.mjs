@@ -50,7 +50,8 @@ const CHECKPOINT_EVERY = Number(process.env.FUNIV_CHECKPOINT_EVERY || 50);
 // company (not just stale ones) and the fix reaches the whole universe over successive runs. v2 adds the
 // desk's section-D fields (ROCE/ROE trend, FY19-base CAGRs, D/E ex-lease, FCF, EV/EBITDA) and corrects
 // the compounded-growth parse that had Sales reading Profit's number.
-const SCHEMA_VERSION = 2;
+// 3: adds interest cover (D10), so every company is re-read once, largest first.
+const SCHEMA_VERSION = 3;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : (v == null ? null : (Number.isFinite(Number(v)) ? Number(v) : null)));
@@ -121,7 +122,22 @@ function lastThreeFy(years, series) {
   return out.slice(-3);
 }
 
+// Screener marks a year it could only fill from the standalone statement with " (S)" inside a consolidated
+// table ("Mar 2026 (S)"). The figure is Screener's own, so the year is matched without the marker and the
+// years it was on are reported (standaloneFy) — before this, 1,989 of 5,557 companies matched no year at
+// all, and every year-based field (D1–D10, latestFy) came out blank for them.
+const STANDALONE_MARK = /\s*\(S\)\s*$/;
+const yearsOf = (ys) => (Array.isArray(ys) ? ys.map((y) => String(y).replace(STANDALONE_MARK, '')) : ys);
+
 export function flatten(f) {
+  const rawPlYears = Array.isArray(f.annual?.years) ? f.annual.years : [];
+  f = {
+    ...f,
+    annual: f.annual && { ...f.annual, years: yearsOf(f.annual.years) },
+    cashFlow: f.cashFlow && { ...f.cashFlow, years: yearsOf(f.cashFlow.years) },
+    balanceSheet: f.balanceSheet && { ...f.balanceSheet, years: yearsOf(f.balanceSheet.years) },
+    ratiosAnnual: f.ratiosAnnual && { ...f.ratiosAnnual, years: yearsOf(f.ratiosAnnual.years) },
+  };
   const a = f.annual || {}; const g = f.growth || {}; const r = f.ratios || {}; const cf = f.cashFlow || {};
   const sales = a.sales || []; const pat = a.netProfit || a.pat || []; const eps = a.eps || []; const opm = a.opm || [];
   const plYrs = Array.isArray(a.years) ? a.years : [];
@@ -178,6 +194,12 @@ export function flatten(f) {
   const inv = lastFinite(bs.investments)?.v ?? 0; const ebitdaTtm = lastFinite(a.operatingProfit)?.v ?? null;
   const ev = (mcap != null && totDebt != null) ? mcap + totDebt - (inv || 0) : null;
   const evEbitda = (ev != null && ebitdaTtm != null && ebitdaTtm > 0) ? round(ev / ebitdaTtm, 1) : null;
+  // D10 DERIVED interest cover = EBIT ÷ interest, EBIT = profit before tax + interest, on the latest
+  // completed financial year (never TTM). Null for a financier (interest is its cost of goods), for no
+  // interest (nothing to cover — not an infinite ratio) and wherever either row is missing.
+  const icIdx = latestMarchIdx(plY);
+  const intLy = icIdx >= 0 ? a.interest?.[icIdx] : null, pbtLy = icIdx >= 0 ? a.profitBeforeTax?.[icIdx] : null;
+  const intCoverage = !a.financier && Number.isFinite(intLy) && intLy > 0 && Number.isFinite(pbtLy) ? round((pbtLy + intLy) / intLy, 1) : null;
 
   return {
     salesGrowth3y: pick(g.sales?.y3, sales, 3),
@@ -210,8 +232,10 @@ export function flatten(f) {
     fcfExFinLiab: fcfExFin,                             // D7 FCF after the financing lease repayment
     fcfExFinLiabPct: fcfExFinPct,
     evEbitda,                                           // D8 DERIVED (market cap + debt − investments) ÷ EBITDA
+    intCoverage,                                        // D10 DERIVED EBIT ÷ interest, latest completed FY
     annualYears: plY.slice(-9),                         // FY labels aligned to revenueSeries/patSeries
     latestFy: (() => { const li = latestMarchIdx(plY); return li >= 0 ? fyLabel(plY[li]) : null; })(),
+    standaloneFy: rawPlYears.filter((y) => STANDALONE_MARK.test(String(y))).map((y) => fyLabel(String(y).replace(STANDALONE_MARK, ''))).filter(Boolean),
     schemaVersion: SCHEMA_VERSION,
     readAt: new Date().toISOString(),
   };

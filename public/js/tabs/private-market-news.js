@@ -89,6 +89,12 @@ function emptyText(scope, all) {
   if (scope === 'watchlist') return 'None of your watchlist companies appears in the captured funding records.';
   return 'No funding deals match these filters.';
 }
+export const BUSINESS_MODELS = ['B2B', 'B2C', 'B2B2C', 'B2G', 'D2C'];
+// The models a source's business-model text names, longest token first so "B2B2C" is not read as B2B + B2C.
+export function businessModelsOf(text) {
+  const found = String(text || '').toUpperCase().match(/B2B2C|B2B|B2C|B2G|D2C/g) || [];
+  return BUSINESS_MODELS.filter(m => found.includes(m));
+}
 const fields = [['date','Deal date'],['company','Company'],['kind','Deal'],['sector','Sector'],['subsector','Subsector'],['businessModel','Business model'],['amount','Round size'],['round','Round type'],['investors','Investors / acquirer'],['leadInvestor','Lead investor']];
 const KIND = { funding:'Funding', acquisition:'Acquisition', merger:'Merger' };
 const dealText = r => `${KIND[r.kind] || 'Funding'}${r.status === 'talks' ? ' · in talks' : ''}`;
@@ -567,6 +573,14 @@ function paint() {
   offTable?.(); offTable = null;
   const latestArticle = [...(m.articles || [])].filter(a => a.status === 'ok').sort((a,b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))[0];
   const weekEnd = latestWeekEnd(rows, istToday());
+  // Business model: the sources spell one mix many ways ("B2B-B2C", "B2B, B2C", "B2C/B2B", "B2B – B2C"),
+  // which listed the same choice up to a dozen times. Each model is offered once and a deal matches every
+  // model it names; the cell still shows the source's own wording.
+  const modelCounts = new Map();
+  for (const r of rows) for (const m of businessModelsOf(r.businessModel)) modelCounts.set(m, (modelCounts.get(m) || 0) + 1);
+  const businessModelFilter = { label:'Business models', options:[{ value:'all', label:'All business models' },
+    ...BUSINESS_MODELS.filter(m => modelCounts.has(m)).map(m => ({ value:m, label:`${m} (${modelCounts.get(m)})` }))],
+    match:(r, v) => v === 'all' || !v || businessModelsOf(r.businessModel).includes(v) };
   const options = (key, label) => ({ label, options:[{ value:'all', label:`All ${label.toLowerCase()}` }, ...[...new Set(rows.map(r => r[key]).filter(v => v && !/^[-–—_]$/.test(v)))].sort().map(value => ({ value,label:value }))], match:(r,v) => v === 'all' || !v || r[key] === v });
   // Funding period: quick picks plus a From–To range, on each deal's own funding date (funding-period.js).
   const today = istToday(), days = rows.map(fundingDay).filter(Boolean).sort();
@@ -583,7 +597,7 @@ function paint() {
       { label:'Sources', get:sourcesCell, html:true, sortable:true, sortValue:r => sourceList(r).length }],
     initialSort:{ key:'Deal date', dir:'desc' }, initialView:view,
     filters:[periodFilter,
-      sectorFilter(rows), fundingRoundFilter(rows), options('businessModel','Business models'),
+      sectorFilter(rows), fundingRoundFilter(rows), businessModelFilter,
       // Appended last, so a view saved before it existed keeps every earlier filter in its place.
       { label:'Deal types', options:[{ value:'all', label:'All deal types' }, { value:'funding', label:'Funding rounds' }, { value:'mna', label:'Acquisitions & mergers' }, { value:'talks', label:'In talks (reported)' }, { value:'announced-funding', label:'Funding rounds, announced (as in the chart)' }], match:(r,v) => !v || v === 'all' ? true : v === 'announced-funding' ? isFundingRound(r) : v === 'funding' ? r.kind === 'funding' || !r.kind : v === 'mna' ? r.kind === 'acquisition' || r.kind === 'merger' : r.status === 'talks' }],
     toolbarControls:bothControls(periodRange, sectorPicker(rows)),

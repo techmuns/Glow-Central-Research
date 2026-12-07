@@ -88,6 +88,13 @@ job steps, read per attempt, must prove that every skipped run — whether it fa
 cancelled, or was re-run — stopped before either Telegram-contacting step on every attempt;
 a run that reached collection, or whose evidence is missing or ambiguous, still fails shut.
 This stops a run interrupted before collection from deadlocking the next collection.
+An attempt GitHub cancelled while it was still **pending** in the shared
+`telegram-account-collection` concurrency group (broker-channels-refresh shares it, and a
+newer pending run replaces an older one) has **zero jobs**: no step ran. It counts as stopped
+before source only when the attempt's own record reads completed + cancelled for this run,
+attempt, branch and workflow; zero jobs on a failed, queued, running or unreadable attempt is
+still missing evidence. Before this (7 Dec 2026) one such attempt — run 45769399292 on
+26 Nov — failed every restore for eleven days, Telegram and broker reports alike.
 The audit never jumps directly to an old successful baseline. This replaces the ten-run
 window which let repeated failed restores crowd out their own recovery checkpoint.
 

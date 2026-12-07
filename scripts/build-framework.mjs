@@ -40,11 +40,16 @@ const wb = readWorkbook(readFileSync(resolve(here, 'fixtures/framework.xlsx')));
 const sheet = wb.sheets ? wb.sheets[0] : wb.Sheet || Object.values(wb)[0];
 const rows = sheet.rows || sheet.cells || sheet.data || sheet;
 
+// The desk's sheet spells one criterion "Catalyst/infelction". The KEY keeps that spelling (it joins the
+// committed answers and the scoring bands); only the label the reader sees is corrected, at build time,
+// so a rebuild from the sheet cannot bring the typo back.
+const LABEL_FIXES = { 'Catalyst/infelction': 'Catalyst / inflection' };
+const displayLabel = (s) => LABEL_FIXES[String(s || '').trim()] || s;
 // r1..r5: the five scored criteria (label, 0/1/2 rubric, guiding question). r6: the Governance gate.
 const CRITERIA_ROWS = [1, 2, 3, 4, 5];
 const criteria = CRITERIA_ROWS.map((r) => {
   const row = rows[r];
-  return { key: slug(cell(row, 0)), label: cell(row, 0), levels: [cell(row, 1), cell(row, 2), cell(row, 3)], question: cell(row, 4) };
+  return { key: slug(cell(row, 0)), label: displayLabel(cell(row, 0)), levels: [cell(row, 1), cell(row, 2), cell(row, 3)], question: cell(row, 4) };
 });
 const gate = { key: 'governance', label: cell(rows[6], 0) || 'Governance', type: cell(rows[6], 1) || 'Pass/Fail' };
 
