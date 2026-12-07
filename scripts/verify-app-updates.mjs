@@ -96,13 +96,25 @@ console.log('PASS failed/successful installs preserve the open reader, cache han
   sw.dispatchEvent(new Event('controllerchange'));
   assert.equal(reloads, 1, 'the tab that asked reloads into the new release');
   stop();
-  // Another tab: the new version took over without its reader asking — say so, do not reload.
+  // Another tab: it may not keep running the old release (its later module loads would come from
+  // the new one), so it moves too — at once when idle, after the reader finishes typing otherwise.
   const sw2 = new EventTarget(); sw2.controller = {}; const reg2 = new EventTarget();
   doc.body.children = [];
   offerAppUpdate(reg2, { doc, win, sw: sw2 });
   sw2.dispatchEvent(new Event('controllerchange'));
-  assert.equal(reloads, 1, 'another tab is never reloaded under its reader');
-  assert.equal(doc.body.children.length, 1, 'it is told the new version is active');
+  assert.equal(reloads, 2, 'an idle other tab moves to the new release at once');
+  const typingDoc = Object.assign(new EventTarget(), { body: node(), createElement: () => node(), visibilityState: 'visible', activeElement: { tagName: 'INPUT' } });
+  const sw4 = new EventTarget(); sw4.controller = {};
+  offerAppUpdate(new EventTarget(), { doc: typingDoc, win, sw: sw4 });
+  sw4.dispatchEvent(new Event('controllerchange'));
+  assert.equal(reloads, 2, 'a tab whose reader is typing is not reloaded under them');
+  assert.equal(typingDoc.body.children.length, 1, 'it is told it will refresh when they finish typing');
+  typingDoc.activeElement = null;
+  typingDoc.dispatchEvent(new Event('focusout'));
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(reloads, 3, 'and it moves as soon as they leave the field');
+  typingDoc.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(reloads, 3, 'and only once');
   // An update another tab already started (installing, its updatefound already fired) is still offered.
   const sw3 = new EventTarget(); sw3.controller = {}; const reg3 = new EventTarget();
   const installing = new EventTarget(); installing.state = 'installing'; reg3.installing = installing;
@@ -116,5 +128,5 @@ console.log('PASS failed/successful installs preserve the open reader, cache han
   listeners.get('message')({ data: { type: 'skip-waiting' } });
   listeners.get('message')({ data: { type: 'other' } });
   assert.equal(skipped, 1, 'only an explicit skip-waiting message moves the release');
-  console.log('PASS new-version notice: shown only when a release waits, moves only on the reader press, other tabs told not reloaded');
+  console.log('PASS new-version notice: shown only when a release waits, moves only on the reader press, other tabs move too, never under a reader who is typing');
 }

@@ -40,7 +40,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | A5 | Sector → sub-sector (Tracxn-style) | "consumer… sub sector" (19:51) | ❌ | flat list |
 | A6 | Clean up duplicate sector names | "we'll have to clean this up" (20:40) | ✅ | #1646: one name per sector (`data/private-sectors.js`) — Logistic / Logistics / Logistics Tech → **Logistics**, Enterprise Tech eight ways → one, AI five ways → one; different sectors never merged, the source's own spelling kept on the row |
 | A7 | Tab name "Private investments" | "just say private investments" (16:35) | ❓ | tab is still called **Private Market** |
-| A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ✅ | #1646: a small **"A new version of the dashboard is ready — Refresh"** notice appears when a release is waiting; one press switches to it. Nothing changes until the reader presses it |
+| A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ✅ | #1646: a small **"A new version of the dashboard is ready — Refresh"** notice appears when a release is waiting; one press switches to it. Nothing changes until the reader presses it; then any other open tab moves too (once its reader stops typing), so no tab mixes two versions |
 
 ### B. Private Market — intelligence
 | # | Task | Client's words | Status | Evidence |
@@ -203,6 +203,9 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 - **7 Dec 2026 (fifth review round)** — #1646: when one tab sends another tab's edit and the server
   refuses it, the tab that made the edit is now told. Several large saves made during an outage are
   sent in pieces small enough for the server, so the queue can't get stuck.
+- **7 Dec 2026 (sixth review round, A8)** — #1646: after Refresh in one tab, other open tabs now switch
+  to the new version too, so a tab never mixes old and new parts. A tab where someone is typing waits
+  until they finish.
 
 ---
 

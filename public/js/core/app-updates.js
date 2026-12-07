@@ -32,8 +32,12 @@ export function watchAppUpdates(registration, {
 // #1638 a new release waits until every dashboard tab has closed, so a reader who keeps one tab open
 // all day never saw new work and nothing said so. This offers the waiting release as one small
 // notice. Nothing changes until the reader presses Refresh: the waiting worker is then told to take
-// over and this tab reloads into it. Another tab still open on the old release is not reloaded under
-// the reader; its notice changes to say the new version is now active.
+// over and this tab reloads into it.
+//
+// ANOTHER TAB MAY NOT KEEP RUNNING THE OLD RELEASE. Once the new worker takes over, the old release
+// cache is gone and any module that tab loads later comes from the new release, mixed into its old
+// module graph. So it moves too: at once when it is hidden or idle, and — when its reader is typing in
+// a field — as soon as they leave that field or the tab, with a notice saying so and a Refresh now.
 export function offerAppUpdate(registration, { doc = document, win = window, sw = navigator.serviceWorker } = {}) {
   if (!registration || !sw || typeof sw.addEventListener !== 'function') return () => {};
   let bar = null, asked = false, stopped = false;
@@ -73,9 +77,18 @@ export function offerAppUpdate(registration, { doc = document, win = window, sw 
     watching.add(next);
     next.addEventListener?.('statechange', () => { if (next.state === 'installed') offer(); });
   };
+  const typing = () => {
+    const el = doc.activeElement;
+    return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName || ''));
+  };
+  let moving = false;
+  const moveNow = () => { if (moving) return; moving = true; win.location.reload(); };
   const onControl = () => {
-    if (asked) { win.location.reload(); return; }
-    show('A new version is now active.', 'Refresh', () => win.location.reload());
+    if (asked || doc.visibilityState === 'hidden' || !typing()) { moveNow(); return; }
+    show('A new version is now active — this tab will refresh when you finish typing.', 'Refresh now', moveNow);
+    const later = () => { if (doc.visibilityState === 'hidden' || !typing()) moveNow(); };
+    doc.addEventListener('visibilitychange', later);
+    doc.addEventListener('focusout', () => setTimeout(later, 0));
   };
   registration.addEventListener?.('updatefound', onFound);
   sw.addEventListener('controllerchange', onControl);
