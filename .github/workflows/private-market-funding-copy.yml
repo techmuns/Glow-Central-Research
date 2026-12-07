@@ -1,0 +1,66 @@
+name: Private market funding copy (Inc42 table from Sattva)
+
+# GLOW-OWNED. Copies the Inc42 "Funding Galore" table that Sattva's own job captures and publishes as a
+# public GitHub release (techmuns/Sattva-Central-Research, tag private-market-news-data) into
+# public/data/private-market-news.json, the table behind News -> Private Market, its funding chart,
+# peers, the private-company alerts and the Themes tracker. Glow never scrapes Inc42 itself.
+#
+# Before this job existed nothing in Glow refreshed that file, so the table stood at 21 Oct 2026.
+# Sattva walks the source at most every six hours; copying hourly picks each walk up within the hour.
+# Only a newer, hash-checked, complete capture is written (scripts/copy-private-market-funding.mjs).
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: private-market-funding-copy
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Copy Sattva's published Inc42 capture when it is newer
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/copy-private-market-funding.mjs
+
+      - name: Commit the copy to main
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/private-market-news.json
+          if git diff --cached --quiet; then
+            echo "No newer Inc42 capture to copy."
+            exit 0
+          fi
+          git commit -m "Private market funding copy ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rejected (attempt $attempt) — rebasing onto fresh main..."
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep $((attempt * 2))
+          done
+          exit 1
+
+      - name: Request the follow-ups this run's completion cannot start
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/request-follow-ups.mjs --if-committed deploy.yml

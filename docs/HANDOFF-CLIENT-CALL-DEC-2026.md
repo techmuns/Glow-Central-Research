@@ -155,14 +155,36 @@ done item was driven in a real browser (Chromium) against **main's code** (and t
 A5, B1, B2, B5), plus the repo's own browser suites. The user then opened the session's network
 (7 Dec, ~12:10 UTC). The live site was confirmed to serve exactly main: `sw.js`, `funnel.js`,
 `private-market-news.js`, `framework-drill.js` and `funnel-fundamentals.json` are byte-identical.
-A second pass on the **live site** is under way (results to be added below). Results of the main-code pass:
+A second pass was then run on the **live site** (read-only: no saves, no 👍, no Generate or Regenerate, no
+paid runs). **Live result: every done item that is merged behaves on live as it did on main's code.**
+Not live yet (open PR #1648): A5, B1, B2, B5, C1–C9 and F2's web search. Live-only findings:
+- **Shared stores are empty on live**: no saved frameworks (J1), no 👍 marks (H5), no typed research-sheet
+  values, and the shared watchlist holds one test company (JIOFIN, added by "Test"). The features work;
+  nobody has used them yet.
+- **No saved 5-Minute Idea has the new sections** (G10 Executive summary, G11 thesis, H2 latest
+  announcement): all 10 saved reports date 26 Nov–3 Dec, before #1643/#1646. They appear once a report
+  is regenerated.
+- **Stale sources on live**: the Inc42 funding table (21 Oct, fixed by the new copy job below), broker
+  reports (26 Nov, 11 days, behind G5–G7), Public chatter (4 Nov); company news "partial".
+- **`/api/capture-status` answers 503** (`prepared-status-unavailable`), so the stale-capture watchdog has
+  no status to read.
+- **B4**: the weekly private-markets email for 7 Dec is `delivery-uncertain`, its source last checked 26 Nov.
+- **Small UI faults**: the DATAPATTNS Framework panel says "No AI answers yet" above criteria that show AI
+  answers; All Alerts' Earnings chip tooltip prints a raw number ("Source as of 1796645580542"); the
+  criterion label "Catalyst/infelction" is misspelt; a Zepto lifestyle headline is marked Important on
+  AI Alerts; DATAPATTNS's sources are all labelled "Con-call", including a broker headline.
+- No console errors on any live page.
+
+Results of the main-code pass:
 - **Pass:** A3, A4, A5, A6, A8, B1, B2, B3 (company part), B5, D1, D2, D5–D9, D11, D12, E2, F1, F3, F4, G1–G5, G7–G13, H5 and J1 (UI; shared store needs the Worker).
 - **Gaps found:** D10 interest cover blank for every company (no data); G6 no forward EPS CAGR in any
   broker report; D3/D4 FY19 figures thin (sales FY19 on 1,677 of 5,586, profit FY19 on 1,218);
   B5 sector news sometimes matches a company name as a sector word (labelled as a topic match, but noise);
   the Business models filter still lists eight spellings of B2B/B2C (A6 cleaned sectors only).
 - **Fixed from the check:** the A5 Sectors & sub-sectors picker ran off a 900px screen — it now fits the
-  window (PR #1648, round 3).
+  window (PR #1648, round 3). The Inc42 funding table had not updated since 21 Oct: a new hourly copy job
+  (#1648) copies Sattva's published capture (newest: 26 Nov). Sattva's own collection has not run since
+  26 Nov; restarting it is needed for anything newer.
 - **Not checkable here (needs the Worker or a model):** B4 email sending, F2's live web search, live
   5-Minute Idea generation (G10, G11, H1, H2 are checked with a test report; no saved report has the
   new sections yet because all saved reports pre-date #1643/#1646).
@@ -406,6 +428,11 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   visit. (4) Public and Private keep their own search and filters. (5) Updates beyond 150 are reachable
   with Show more. A test for the four-tab News section was also updated. Live site now reachable from
   this session; live cross-check started.
+- **7 Dec 2026 (live check + Inc42 copy job)** — Network opened by the user; the live site serves exactly
+  main. Every merged done item was checked on live: all behave as on main's code; findings (empty shared
+  stores, stale sources, capture-status 503, small UI faults) are listed under *Browser cross-check*.
+  Found the Inc42 table stuck at 21 Oct: added `private-market-funding-copy.yml` (#1648) to copy Sattva's
+  published capture hourly. Sattva's own collection stopped on 26 Nov (needs restarting in that repo).
 
 ## Full transcript (as shared by the user, unedited)
 
