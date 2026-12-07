@@ -612,6 +612,14 @@ const FIN_COLS = [
   { id: 'opmPct', label: 'OPM' },
   { id: 'epsGrowth3y', label: 'EPS 3Y' },
   { id: 'epsGrowth5y', label: 'EPS 5Y' },
+  // D10 / E2 (client call, Dec 2026): "a column for every single filter" — these were filterable with no
+  // column, so a DCF-upside screen narrowed the list without showing the figure it screened on.
+  { id: 'npmPct', label: 'NPM' },
+  { id: 'intCoverage', label: 'Int cover' },
+  { id: 'pledgedPct', label: 'Pledge' },
+  { id: 'cmp', label: 'Price' },
+  { id: 'dcfUpsidePct', label: 'DCF upside', derived: true },
+  { id: 'dcfImpliedGrowthPct', label: 'DCF implied growth', derived: true },
 ];
 // The default on-screen set — the columns the tab has always shown, so nothing regresses for a reader
 // who never opens the picker.
@@ -817,6 +825,7 @@ function cell(v, fmt, key, label, bands) {
     const m = /^(.*?)(\s*Cr)$/.exec(txt);
     num = m ? m[1] : txt; unit = m ? m[2] : '';
   } else if (fmt === 'pct') unit = '%';
+  else if (fmt === 'pctSigned') { unit = '%'; if (typeof v === 'number' && v > 0) num = `+${v}`; }
   else if (fmt === 'x') unit = '×';
   const tone = typeof v === 'number' ? toneOf(key, v, bands) : '';
   const b = bands?.[key];

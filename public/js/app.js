@@ -10,7 +10,7 @@ import { $ } from './core/dom.js';
 import { setData, setDataError, setDeferredData } from './core/state.js';
 import { revalidatedJson } from './core/store.js';
 import { startupJson } from './core/startup-data.js';
-import { watchAppUpdates } from './core/app-updates.js';
+import { watchAppUpdates, offerAppUpdate } from './core/app-updates.js';
 import { mount } from './ui/shell.js';
 import { adaptUniverse } from './data/universe.js';
 import { prime as primeCoverage, restoreLastGood, revalidateBook } from './data/coverage.js';
@@ -192,7 +192,7 @@ async function boot() {
     // A release warms in the background. The browser switches to it after the last
     // controlled dashboard closes, keeping this document and its lazy imports together.
     const register = () => navigator.serviceWorker.register('/sw.js', { scope: '/' })
-      .then(registration => { watchAppUpdates(registration); })
+      .then(registration => { watchAppUpdates(registration); offerAppUpdate(registration); })
       .catch((err) => console.warn('[app] repeat-visit cache unavailable', err));
     if (typeof requestIdleCallback === 'function') requestIdleCallback(register, { timeout: 2000 });
     else setTimeout(register, 0);

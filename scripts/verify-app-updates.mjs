@@ -69,3 +69,43 @@ listeners.get('fetch')({ request: new Request(url('/data/quotes.json'), { cache:
   respondWith: promise => { reply = promise; } });
 assert.deepEqual(await (await reply).json(), { revision: 2 });
 console.log('PASS failed/successful installs preserve the open reader, cache handoff on activation, network-first data refresh');
+
+// A8: a waiting release is offered as a notice, and only the reader's press moves it forward.
+{
+  const { offerAppUpdate } = await import('../public/js/core/app-updates.js');
+  const made = [];
+  const node = () => { const n = new EventTarget(); n.children = []; n.attrs = {}; n.style = {};
+    n.setAttribute = (k, v) => { n.attrs[k] = v; }; n.append = (...c) => n.children.push(...c);
+    n.appendChild = c => { n.children.push(c); return c; }; n.remove = () => { n.removed = true; };
+    Object.defineProperty(n, 'innerHTML', { set() { n.children = []; } }); return n; };
+  const doc = { body: node(), createElement: () => { const n = node(); made.push(n); return n; } };
+  let reloads = 0; const win = { location: { reload: () => { reloads++; } } };
+  const posted = [];
+  const sw = new EventTarget(); sw.controller = null;
+  const reg = new EventTarget(); reg.waiting = { postMessage: m => posted.push(m) };
+  offerAppUpdate(reg, { doc, win, sw })();
+  assert.equal(doc.body.children.length, 0, 'first install (no controller) shows nothing');
+  sw.controller = {};
+  const stop = offerAppUpdate(reg, { doc, win, sw });
+  const bar = doc.body.children[0];
+  assert(bar && 'data-app-update' in bar.attrs, 'a waiting release shows the notice');
+  assert.equal(posted.length, 0, 'nothing moves until the reader presses Refresh');
+  const refresh = bar.children.find(c => 'data-app-update-refresh' in c.attrs);
+  refresh.dispatchEvent(new Event('click'));
+  assert.deepEqual(posted, [{ type: 'skip-waiting' }]);
+  sw.dispatchEvent(new Event('controllerchange'));
+  assert.equal(reloads, 1, 'the tab that asked reloads into the new release');
+  stop();
+  // Another tab: the new version took over without its reader asking — say so, do not reload.
+  const sw2 = new EventTarget(); sw2.controller = {}; const reg2 = new EventTarget();
+  doc.body.children = [];
+  offerAppUpdate(reg2, { doc, win, sw: sw2 });
+  sw2.dispatchEvent(new Event('controllerchange'));
+  assert.equal(reloads, 1, 'another tab is never reloaded under its reader');
+  assert.equal(doc.body.children.length, 1, 'it is told the new version is active');
+  // The worker honours the explicit request.
+  listeners.get('message')({ data: { type: 'skip-waiting' } });
+  listeners.get('message')({ data: { type: 'other' } });
+  assert.equal(skipped, 1, 'only an explicit skip-waiting message moves the release');
+  console.log('PASS new-version notice: shown only when a release waits, moves only on the reader press, other tabs told not reloaded');
+}

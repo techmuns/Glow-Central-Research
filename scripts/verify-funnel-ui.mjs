@@ -215,8 +215,8 @@ try {
   pass(`valuation DCF cut: enabling DCF upside ≥ 0 narrows ${valBefore} -> ${valAfter}`);
 
   // 6) A row opens the deep-dive drill with the Framework | 5-Minute Idea toggle; the Idea view
-  //    carries the detailed-report block and the instant quick read; Generate falls back gracefully
-  //    when the AI writer is not configured (the /api stub here), keeping the quick read.
+  //    carries the detailed-report block (no placeholder before Generate); Generate falls back gracefully
+  //    when the AI writer is not configured (the /api stub here), revealing the quick read as the fallback.
   await page.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().click();
   await page.locator('.fwd-switch').waitFor({ timeout: 8000 });
   assert.equal(await page.locator('.fwd-switch [data-fwd-view]').count(), 2, 'the drill has a two-way view toggle');
@@ -226,10 +226,11 @@ try {
   // answered (here the /api stub's `{}` is not a readable answer, so it is "Generate anyway").
   await page.locator('[data-fwd-report] [data-fwd-run]').waitFor({ state: 'visible', timeout: 8000 });
   assert.ok(await page.locator('[data-fwd-report] [data-fwd-run]').isVisible(), 'the 5-Minute Idea view offers a Generate report button');
-  assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'the instant quick read is shown before any report');
+  // F3 (client call, Dec 2026): no placeholder before Generate — the quick read waits as a fallback.
+  assert.ok((await page.locator('[data-fwd-quick]').getAttribute('hidden')) !== null, 'no placeholder quick read is shown before a report is generated');
   await page.click('[data-fwd-run]');
   await page.waitForTimeout(1200);
-  assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'an unconfigured AI writer keeps the quick read visible');
+  assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'an unconfigured AI writer reveals the quick read as the fallback');
   assert.match(await page.locator('[data-fwd-report]').textContent(), /switched on|Could/i, 'the report block degrades to an honest message');
   await page.keyboard.press('Escape');
   pass('drill toggle: Framework | 5-Minute Idea with the report block and a graceful fallback');

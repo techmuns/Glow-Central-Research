@@ -465,10 +465,12 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
   });
   // The detailed report needs an NSE symbol — the AI writer resolves the company from it. A company
   // with no symbol in our feeds gets the quick read only.
+  // F3: where a report CAN be written, the quick read starts hidden — no placeholder before Generate. The
+  // report block reveals it only as a fallback (writer off, or a failed generation).
   const reportBlock = reportBlockHtml(company);
   return `<div class="fwd-idea">
     ${reportBlock}
-    <div data-fwd-quick>${quick}</div>
+    <div data-fwd-quick${reportBlock ? ' hidden' : ''}>${quick}</div>
     ${numbersSection(fund)}
     ${streetView(company.ticker, company.name)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}

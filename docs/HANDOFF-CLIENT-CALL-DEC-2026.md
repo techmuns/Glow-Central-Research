@@ -36,11 +36,11 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | A1 | Link each transaction to its source document (per tranche) | "link it to the source document… multiple tranches" (0:31) | ⏳ | client is building the folder |
 | A2 | Private portfolio: later valuation rounds, stake offered | "subsequent valuation rounds… populate" (1:09) | ⏳ | client data; GlowVentures |
 | A3 | Business description in each deal's detail | "add a business description" (19:14) | ✅ | company card, 12 Nov (`private-company-profiles`) |
-| A4 | Sector filter: pick several | "only one sector at a time" (19:33) | ❌ | still a single dropdown in `tabs/private-market-news.js` |
+| A4 | Sector filter: pick several | "only one sector at a time" (19:33) | ✅ | PR #QF: **Several sectors…** button beside the Sectors filter — tick any number, the table, count and export follow |
 | A5 | Sector → sub-sector (Tracxn-style) | "consumer… sub sector" (19:51) | ❌ | flat list |
-| A6 | Clean up duplicate sector names | "we'll have to clean this up" (20:40) | ❌ | measured: **70 spellings for ~30 sectors** in `private-market-news.json` |
+| A6 | Clean up duplicate sector names | "we'll have to clean this up" (20:40) | ✅ | PR #QF: one name per sector (`data/private-sectors.js`) — Logistic / Logistics / Logistics Tech → **Logistics**, Enterprise Tech eight ways → one, AI five ways → one; different sectors never merged, the source's own spelling kept on the row |
 | A7 | Tab name "Private investments" | "just say private investments" (16:35) | ❓ | tab is still called **Private Market** |
-| A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ❌ | #1638 (3 Dec) now makes a new release **wait until every dashboard tab is closed**, and there is no "new version — refresh" notice |
+| A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ✅ | PR #QF: a small **"A new version of the dashboard is ready — Refresh"** notice appears when a release is waiting; one press switches to it. Nothing changes until the reader presses it |
 
 ### B. Private Market — intelligence
 | # | Task | Client's words | Status | Evidence |
@@ -78,7 +78,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | D7 | FCF − financing lease, % of EBITDA | ✅ | #1642 |
 | D8 | EV/EBITDA | ✅ | #1642 (derived, labelled) |
 | D9 | Column picker | ✅ | #1642 (22 columns) |
-| D10 | Every filter also shows as a column | 🟨 | works for financial metrics; **DCF upside / implied growth have no column** |
+| D10 | Every filter also shows as a column | ✅ | PR #QF: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on |
 | D11 | Move ROE to Quantitative | ✅ | ROE is a Quantitative criterion (`data/funnel.js`) |
 | D12 | Sector classification = Screener | ✅ | #1642 |
 
@@ -86,7 +86,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | E1 | Wire DCF to the existing DCF / reverse-DCF dashboard | ❌ | funnel still uses its own `data/dcf.js` |
-| E2 | DCF upside as a % column | ❌ | same gap as D10 |
+| E2 | DCF upside as a % column | ✅ | PR #QF: **DCF upside** shows as a +/- % column whenever the DCF filter is used |
 | E3 | Fix valuation formatting ("separated out") | ❓ | not clear which control — need a screenshot |
 
 ### F. Quality framework (5 criteria + governance gate)
@@ -94,7 +94,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 |---|---|---|---|
 | F1 | Pick criteria + a minimum score each | ❌ | only "minimum total" and "governance not Fail" (`qualitativeEditor`) |
 | F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass built (#1641) but **switched off** |
-| F3 | Remove placeholders — only real content after Generate | ❌ | the quick read (e.g. "ROCE 33") still shows under the report (`ideaBody`) |
+| F3 | Remove placeholders — only real content after Generate | ✅ | PR #QF: the quick read is hidden on the 5-Minute Idea; only the generated report shows. It comes back only as a fallback when the report cannot be written |
 | F4 | Framework numbers are a real AI run | 🟨 | AI answers on file for **380** companies (covers the 338-company client list); the rest of the ~5,564 show a financial proxy until "Regenerate with AI" is clicked |
 
 ### G. 5-Minute Idea / Framework report
@@ -132,15 +132,15 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ❌ | — |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026)
-- ✅ **Done: 27** — A3, B4, D1–D9, D11, D12, G1–G3, G5–G13, H1, H3
-- 🟨 **Partly: 5** — B3, D10, F2, F4, G4
-- ❌ **Not done: 24** — A4, A5, A6, A8, B1, B2, B5, C1–C9, E1, E2, F1, F3, H2, H5, I1, J1
+### Totals (7 Dec 2026, after the quick fixes)
+- ✅ **Done: 33** — A3, A4, A6, A8, B4, D1–D12, E2, F3, G1–G3, G5–G13, H1, H3
+- 🟨 **Partly: 4** — B3, F2, F4, G4
+- ❌ **Not done: 19** — A5, B1, B2, B5, C1–C9, E1, F1, H2, H5, I1, J1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
 ### Suggested order for what is left
-1. Quick fixes the client saw on the call: **D10 / E2** (DCF column), **F3** (placeholders), **A6** (sector clean-up), **A4** (multi-select), **A8** (tell readers a new version is ready).
+1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done 7 Dec (PR #QF)**.
 2. Framework features: **F1** (per-criterion filter), **J1** (saved frameworks), **H2** (thesis-change line), **H5** (thumbs-up).
 3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
 4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
@@ -163,6 +163,9 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
   live dashboard, so a new session can screenshot it.
 - **7 Dec 2026 (later)** — Checklist switched to the other session's 64-task numbering (A1–K1) and every
   item re-checked: 27 done, 5 partly, 24 not done, 7 waiting/unclear, 1 ongoing.
+- **7 Dec 2026 (quick fixes)** — PR #QF: D10, E2 (DCF and other filter columns), F3 (placeholder hidden),
+  A6 (sector names cleaned), A4 (several sectors at once), A8 ("new version ready — Refresh" notice).
+  Now 33 done, 4 partly, 19 not done, 7 waiting/unclear, 1 ongoing. Next: F1, J1, H2, H5.
 
 ---
 
