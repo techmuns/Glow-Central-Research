@@ -29,6 +29,7 @@ import { TAB_META } from './catalog.js';
 import * as fundamentals from '../data/funnel-fundamentals.js';
 import { runFunnel, defaultConfig, STAGES, sectorCounts, missingDataCount, selectedCriteria } from '../data/funnel.js';
 import { FUNDAMENTAL_METRICS, fmtMetric } from '../data/funnel-metrics.js';
+import { SAVED_KEY, ACTIVE_KEY, readSaved, addSaved, updateSaved, renameSaved, removeSaved, sameFilters, uniqueName } from '../data/saved-frameworks.js';
 import { loadFramework, record as frameworkRecord } from '../core/framework.js';
 import { frameworkRows, rankRows } from '../data/framework-rows.js';
 import { autoScoreIndex } from '../data/framework-autoscore.js';
@@ -90,6 +91,26 @@ function saveStage() { try { localStorage.setItem(STAGE_KEY, selectedStage); } c
 function saveTableMode() { try { localStorage.setItem(TABLEMODE_KEY, tableMode); } catch {} }
 function saveListMode() { try { localStorage.setItem(LISTMODE_KEY, listMode); } catch {} }
 function saveCollapsed() { try { localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0'); } catch {} }
+
+// ---- J1: saved frameworks (named filter sets, kept on this device) -------------------------------
+let savedList = [];
+let savedActive = null;      // id of the saved framework the filters were loaded from / saved as
+let savedForm = null;        // null | 'new' | 'rename' — the inline name box
+let savedNote = '';          // one line saying what just happened (or why it could not)
+function loadSaved() {
+  try { savedList = readSaved(localStorage.getItem(SAVED_KEY)); } catch { savedList = []; }
+  try { const a = localStorage.getItem(ACTIVE_KEY); savedActive = savedList.some((e) => e.id === a) ? a : null; } catch { savedActive = null; }
+}
+function storeSaved() {
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(savedList));
+    if (savedActive) localStorage.setItem(ACTIVE_KEY, savedActive); else localStorage.removeItem(ACTIVE_KEY);
+    return true;
+  } catch { savedNote = 'Could not save — this browser is not keeping data for this site.'; return false; }
+}
+const normCfg = (c) => mergeCfg(defaultConfig(), JSON.parse(JSON.stringify(c || {})));
+const activeEntry = () => savedList.find((e) => e.id === savedActive) || null;
+const savedEdited = () => { const e = activeEntry(); return !!e && !sameFilters(normCfg(e.cfg), normCfg(cfg)); };
 // D9: the chosen financial columns. A saved value is reconciled against the catalog (an id the catalog
 // no longer carries is dropped), so an older build's list can never show a column that no longer exists.
 function loadCols() {
@@ -106,6 +127,7 @@ export function render(ctx) {
   ctxRef = ctx;
   if (!onFunnelResize) { onFunnelResize = () => requestAnimationFrame(fitFunnelTable); window.addEventListener('resize', onFunnelResize); }
   cfg = loadCfg();
+  loadSaved();
   try { const s = localStorage.getItem(STAGE_KEY); if (s && STAGES.some((x) => x.id === s)) selectedStage = s; } catch {}
   try { const m = localStorage.getItem(TABLEMODE_KEY); if (m === 'financial' || m === 'qualitative') tableMode = m; } catch {}
   try { const l = localStorage.getItem(LISTMODE_KEY); if (l === 'screened' || l === 'client') listMode = l; } catch {}
@@ -252,6 +274,7 @@ function asideHtml() {
   if (collapsed) return `<aside class="fnl-left fnl-left-rail" id="fnl-left">${railHtml(false)}</aside>`;
   return `<aside class="fnl-left" id="fnl-left">
     ${leftHead()}
+    ${savedBar()}
     <div class="fnl-stages">${lastRes.steps.map((s, i) => stageBar(s, lastRes, i, lastRes.steps.length)).join('')}</div>
     <div class="fnl-editor">${stageEditor(selectedStage, lastRes.byStage[selectedStage] || lastRes.survivors)}</div>
   </aside>`;
@@ -393,6 +416,28 @@ function columnPicker() {
       <div class="fnl-colmenu-head"><span>Financial columns</span><button type="button" class="fnl-colmenu-reset" data-fnl-colreset>Reset</button></div>
       <div class="fnl-colmenu-list">${rows}</div>
     </div>
+  </div>`;
+}
+
+function savedBar() {
+  const active = activeEntry(), edited = savedEdited();
+  const opts = savedList.map((e) => `<option value="${escapeHtml(e.id)}"${e.id === savedActive ? ' selected' : ''}>${escapeHtml(e.name)}</option>`).join('');
+  const btn = (act, label, title) => `<button type="button" class="fnl-saved-btn" data-fnl-saved-act="${act}" title="${title}">${label}</button>`;
+  const form = savedForm ? `<div class="fnl-saved-form">
+      <input type="text" data-fnl-saved-name maxlength="60" aria-label="Framework name" placeholder="e.g. Construction companies"
+        value="${escapeHtml(savedForm === 'rename' ? (active?.name || '') : uniqueName(savedList, ''))}">
+      <button type="button" class="fnl-saved-btn fnl-saved-primary" data-fnl-saved-act="confirm">${savedForm === 'rename' ? 'Rename' : 'Save'}</button>
+      <button type="button" class="fnl-saved-btn" data-fnl-saved-act="cancel">Cancel</button></div>` : '';
+  return `<div class="fnl-saved" data-fnl-saved-bar data-edited="${edited}">
+    <label class="fnl-saved-pick"><span>Saved frameworks</span>
+      <select data-fnl-saved aria-label="Saved frameworks"><option value="">${savedList.length ? (active ? 'Unsaved filters' : 'Unsaved filters (current)') : 'None saved yet'}</option>${opts}</select></label>
+    <div class="fnl-saved-actions">
+      ${active && edited ? btn('update', 'Save changes', `Overwrite “${escapeHtml(active.name)}” with the filters on screen`) : ''}
+      ${btn('new', active ? 'Save as new' : 'Save', 'Save the filters on screen under a name')}
+      ${active ? btn('rename', 'Rename', 'Rename this framework') + btn('delete', 'Delete', 'Delete this saved framework (the filters on screen stay)') : ''}
+    </div>
+    ${form}
+    ${active && edited ? '<p class="fnl-saved-note">Filters changed since this was saved.</p>' : savedNote ? `<p class="fnl-saved-note">${escapeHtml(savedNote)}</p>` : ''}
   </div>`;
 }
 
@@ -927,6 +972,47 @@ function closeColMenu() {
   document.removeEventListener('keydown', onColKey, true);
 }
 
+function wireSaved(left) {
+  left.querySelector('[data-fnl-saved]')?.addEventListener('change', (e) => {
+    const entry = savedList.find((x) => x.id === e.target.value);
+    savedForm = null; savedNote = '';
+    if (entry) { cfg = normCfg(entry.cfg); savedActive = entry.id; saveCfg(); }
+    else savedActive = null;
+    storeSaved(); paint();
+  });
+  const nameBox = left.querySelector('[data-fnl-saved-name]');
+  const confirmName = () => {
+    const name = nameBox?.value || '';
+    if (savedForm === 'rename' && savedActive) { savedList = renameSaved(savedList, savedActive, name); savedNote = 'Renamed.'; }
+    else {
+      const { list, entry } = addSaved(savedList, name, cfg);
+      if (!entry) savedNote = 'You have reached the limit of saved frameworks — delete one first.';
+      else { savedList = list; savedActive = entry.id; savedNote = `Saved as “${entry.name}”.`; }
+    }
+    savedForm = null; storeSaved(); paint();
+  };
+  nameBox?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); confirmName(); }
+    else if (e.key === 'Escape') { e.preventDefault(); savedForm = null; paint(); }
+  });
+  if (nameBox) { nameBox.focus(); nameBox.select(); }
+  left.querySelectorAll('[data-fnl-saved-act]').forEach((b) => b.addEventListener('click', () => {
+    const act = b.dataset.fnlSavedAct;
+    savedNote = '';
+    if (act === 'new' || act === 'rename') savedForm = act;
+    else if (act === 'cancel') savedForm = null;
+    else if (act === 'confirm') return confirmName();
+    else if (act === 'update' && savedActive) { savedList = updateSaved(savedList, savedActive, cfg); savedNote = 'Changes saved.'; storeSaved(); }
+    else if (act === 'delete' && savedActive) {
+      const name = activeEntry()?.name || 'this framework';
+      if (!window.confirm(`Delete “${name}”? The filters on screen stay as they are.`)) return;
+      savedList = removeSaved(savedList, savedActive); savedActive = null; savedNote = `Deleted “${name}”.`; storeSaved();
+    }
+    paint();
+  }));
+
+}
+
 function wireLeft(root) {
   const left = root.querySelector('.fnl-left');
   if (!left) return;
@@ -935,6 +1021,8 @@ function wireLeft(root) {
   left.querySelectorAll('[data-fnl-stage]').forEach((b) => b.addEventListener('click', () => {
     selectedStage = b.dataset.fnlStage; saveStage(); paint();
   }));
+
+  wireSaved(left);
 
   // Per-stage AND/OR + Reset.
   left.querySelectorAll('[data-fnl-match]').forEach((b) => b.addEventListener('click', () => {
@@ -1035,6 +1123,13 @@ function liveUpdate() {
   const ctx = ctxRef;
   if (!ctx) return;
   lastRes = runFunnel(companies, cfg, { framework: fwScreenMap(), inflection });
+  // J1: a typed edit can move the filters away from (or back to) the saved framework — redraw just that bar.
+  const bar = ctx.root.querySelector('[data-fnl-saved-bar]');
+  if (bar && bar.dataset.edited !== String(savedEdited())) {
+    savedNote = '';
+    bar.outerHTML = savedBar();
+    const left = ctx.root.querySelector('.fnl-left'); if (left) wireSaved(left);
+  }
   const base = lastRes.steps[0].after || 1;
   for (const step of lastRes.steps) {
     const c = ctx.root.querySelector(`[data-fnl-count="${step.id}"]`);

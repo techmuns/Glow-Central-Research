@@ -239,6 +239,28 @@ try {
   await page.locator('[data-fnl-qual-enable]').uncheck(); await page.waitForTimeout(400);
   pass(`F1 per-criterion Framework filter: ${qualAll} -> ${qualMin2} with business ≥ 2 on three criteria`);
 
+  // 5d) J1 (client call): save the filters as a named framework, change them, switch back.
+  await page.click('[data-fnl-stage="marketCap"]'); await page.waitForTimeout(300);
+  const finalBefore = await count(page, 'valuation');
+  await page.click('[data-fnl-saved-act="new"]');
+  await page.fill('[data-fnl-saved-name]', 'Construction companies');
+  await page.click('[data-fnl-saved-act="confirm"]'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-saved] option:checked').textContent(), 'Construction companies', 'the save is selected under its name');
+  await page.locator('[data-fnl-mc-enable]').setChecked(!(await page.locator('[data-fnl-mc-enable]').isChecked())); await page.waitForTimeout(400);
+  assert.equal(await page.locator('[data-fnl-saved-act="update"]').count(), 1, 'a change offers "Save changes"');
+  const finalChanged = await count(page, 'valuation');
+  await page.click('[data-fnl-saved-act="new"]'); await page.fill('[data-fnl-saved-name]', 'Second'); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-saved] option').count(), 3, 'two saved frameworks plus "Unsaved"');
+  const firstId = await page.locator('[data-fnl-saved] option', { hasText: 'Construction companies' }).getAttribute('value');
+  await page.selectOption('[data-fnl-saved]', firstId); await page.waitForTimeout(500);
+  assert.equal(await count(page, 'valuation'), finalBefore, 'switching back restores that framework\'s result');
+  await page.reload(); await page.waitForTimeout(800);
+  assert.equal(await page.locator('[data-fnl-saved] option:checked').textContent(), 'Construction companies', 'saves and the choice survive a reload');
+  page.once('dialog', (d) => d.accept());
+  await page.click('[data-fnl-saved-act="delete"]'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-saved] option').count(), 2, 'delete removes one');
+  pass(`J1 saved frameworks: save, edit (${finalBefore} -> ${finalChanged}), save as new, switch back, reload, delete`);
+
   // 6) A row opens the deep-dive drill with the Framework | 5-Minute Idea toggle; the Idea view
   //    carries the detailed-report block (no placeholder before Generate); Generate falls back gracefully
   //    when the AI writer is not configured (the /api stub here), revealing the quick read as the fallback.

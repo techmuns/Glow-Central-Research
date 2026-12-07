@@ -1848,3 +1848,15 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fnl-qcrit select { flex: none; padding: 4px 6px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 7px; background: rgb(var(--surface-white, 255 255 255)); color: rgb(var(--text-slate-800, 30 41 59)); font-size: 12px; }
 .fnl-qcrit-off .fnl-toggle span { color: rgb(var(--text-slate-400, 148 163 184)); text-decoration: line-through; }
 .fnl-qcrit select:disabled { opacity: .5; }
+
+/* J1 — saved frameworks bar at the top of the Framework filter panel (client call, Dec 2026). */
+.fnl-saved { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; margin: 0 0 8px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 10px; background: rgb(var(--surface-slate-50, 248 250 252)); }
+.fnl-saved-pick { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; color: rgb(var(--text-slate-500, 100 116 139)); }
+.fnl-saved-pick select, .fnl-saved-form input { width: 100%; padding: 6px 8px; border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); border-radius: 8px; background: rgb(var(--surface-white, 255 255 255)); color: rgb(var(--text-slate-800, 30 41 59)); font-size: 13px; }
+.fnl-saved-actions, .fnl-saved-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fnl-saved-form input { flex: 1 1 140px; width: auto; }
+.fnl-saved-btn { padding: 4px 9px; border-radius: 7px; font-size: 12px; font-weight: 600; color: rgb(var(--text-slate-700, 51 65 85)); border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); background: rgb(var(--surface-white, 255 255 255)); }
+.fnl-saved-btn:hover { color: var(--accent-600); }
+.fnl-saved-primary { background: var(--accent-600, #4f46e5); border-color: var(--accent-600, #4f46e5); color: #fff; }
+.fnl-saved-primary:hover { color: #fff; filter: brightness(1.08); }
+.fnl-saved-note { margin: 0; font-size: 11px; color: rgb(var(--text-slate-500, 100 116 139)); }

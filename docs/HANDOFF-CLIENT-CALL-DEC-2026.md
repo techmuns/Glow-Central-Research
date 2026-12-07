@@ -129,19 +129,19 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 |---|---|---|---|
 | I1 | Try Munshot chat vs Bedrock for quality | ❌ | report uses Claude on Bedrock; no comparison run |
 | I2 | Focus on output quality; review Thursday | 🔁 | ongoing |
-| J1 | Save / name multiple frameworks | ❌ | — |
+| J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar at the top of the Framework filters — Save (named, e.g. "Construction companies"), Save as new, Save changes, Rename, Delete, switch with one click. Kept **on this device** for now; sharing across the desk would be a follow-up |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
 ### Totals (7 Dec 2026, after the quick fixes)
-- ✅ **Done: 34** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H3
+- ✅ **Done: 35** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H3, J1
 - 🟨 **Partly: 4** — B3, F2, F4, G4
-- ❌ **Not done: 18** — A5, B1, B2, B5, C1–C9, E1, H2, H5, I1, J1
+- ❌ **Not done: 17** — A5, B1, B2, B5, C1–C9, E1, H2, H5, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done 7 Dec (#1646)**.
-2. Framework features: ~~F1~~ (done, #1646), **J1** (saved frameworks), **H2** (thesis-change line), **H5** (thumbs-up).
+2. Framework features: ~~F1~~, ~~J1~~ (done, #1646), **H2** (thesis-change line), **H5** (thumbs-up).
 3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
 4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
 5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
@@ -169,6 +169,9 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 - **7 Dec 2026 (F1)** — #1646: per-criterion Framework filter (tick criteria, minimum score on each,
   total out of the ticked ones). Now 34 done, 18 not done. Note: the criterion label
   "Catalyst/infelction" is spelt that way in the desk's own framework file. Next: J1, H2, H5.
+- **7 Dec 2026 (J1)** — #1646: saved frameworks (save/name/switch/rename/delete the Framework filters).
+  Kept on this device; ask the client whether the desk wants them shared. Now 35 done, 17 not done.
+  Next: H2, H5.
 
 ---
 
