@@ -23,100 +23,135 @@ The live site itself could not be opened from that session (network rule), so no
 
 ---
 
-## Checklist
+## Checklist — the 64-task list (numbering from the other session's tasklist)
 
-### A. Private Market (Gaurav)
+This uses the **same numbering (A1–K1)** as the tasklist the other session gave the user, so both
+sessions talk about the same item by the same name. Status was checked on main on 7 Dec 2026.
 
-| # | Task | What the client said | Status | Where / PR |
+Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ needs clarification · 🔁 ongoing
+
+### A. Private Market — deal / fundraising tracker
+| # | Task | Client's words | Status | Evidence |
 |---|---|---|---|---|
-| PM1 | Link each private transaction to its source document | "on transactions we need to link it to the source document… we are organizing document folder… multiple tranches… we need to reconcile against each tranche" / "we will store in a folder at our end and we may give a link to that folder" | **WAITING ON CLIENT** (they are building the folder) | — |
-| PM2 | Private portfolio: later valuation rounds, stake, etc. | "subsequent evaluation valuation rounds when you offer stake all of that is also missed… we are working to populate all that information" | **WAITING ON CLIENT** (data); GlowVentures repo | — |
-| PM3a | News about the family's private companies, on the dashboard and by email | "anything related to the sector or related to the company any public new announcement should be captured and either displayed… or through email" | **DONE** for company names (AI Alerts, Private Market Portfolio scope, weekly Monday email) | Oct 21 weekly email; Oct 28 private-company alerts |
-| PM3b | …and news about their **sectors** | "sector is more important company is easy" | **NOT DONE** — only exact company names are matched today | — |
-| PM4 | Thematic sector tracker (like the US hedge-fund demo), first theme **India defence components** | Track VC blogs (e.g. Sequoia) + sell-side (e.g. Goldman) theses + news + procurement for a theme; map drivers, blockers, winners, losers; **first- and second-order beneficiaries**; **one tab Public, one tab Private**; updates by itself. Only **B2B2G** — suppliers to defence companies, NOT companies selling directly to government (avoid lumpy, government-payment risk). Examples: Apsis Aerocom (precision parts), a bearings maker supplying Bharat Forge. "Can we do something like this for India? Let's start with defense components." | **NOT DONE** (the existing `theme-exposures.js` is a small reviewed map for GLP-1 only) | — |
-| PM5 | Sector filter: pick several sectors at once | "Would be good to have multiple selection option… right now you can select only one sector" | **NOT DONE** (single choice) | `tabs/private-market-news.js` |
-| PM6 | Sector → sub-sector categories | "maybe you have a consumer and within consumer you can have sub sector… right now it's a long list" | **NOT DONE** (flat list) | — |
-| PM7 | Clean duplicate sector names | "look at logistics… logistic, logistics, logistics tech… enterprise tech is appearing multiple times" | **NOT DONE** — measured on main: **70 spellings for ~30 real sectors** (e.g. Enterprise Tech spelt 8 ways, AI 5 ways) | `public/data/private-market-news.json` |
-| PM8 | Business description on the company card | "Business description as well" | **DONE** (fills in as the daily job finds each company) | 12 Nov, private company profiles |
-| PM9 | "More like this" — peers of a funded company | "if a company has been funded who are the other peers in private market operating in the same sector which we may be able to talk to" | **NOT DONE** | — |
-| PM10 | Sector funding trend chart | "last 3 months which sector has received how much funding… bar chart quarter wise… split into sector wise… two years or one year" | **NOT DONE** | — |
-| PM11 | Private portfolio's new format (requested by email last month) | "I was seeing still the old format" | **TO CONFIRM** — lives in the GlowVentures family-office dashboard, not this repo. Vipul: "let me check and get back to you." | GlowVentures |
+| A1 | Link each transaction to its source document (per tranche) | "link it to the source document… multiple tranches" (0:31) | ⏳ | client is building the folder |
+| A2 | Private portfolio: later valuation rounds, stake offered | "subsequent valuation rounds… populate" (1:09) | ⏳ | client data; GlowVentures |
+| A3 | Business description in each deal's detail | "add a business description" (19:14) | ✅ | company card, 12 Nov (`private-company-profiles`) |
+| A4 | Sector filter: pick several | "only one sector at a time" (19:33) | ❌ | still a single dropdown in `tabs/private-market-news.js` |
+| A5 | Sector → sub-sector (Tracxn-style) | "consumer… sub sector" (19:51) | ❌ | flat list |
+| A6 | Clean up duplicate sector names | "we'll have to clean this up" (20:40) | ❌ | measured: **70 spellings for ~30 sectors** in `private-market-news.json` |
+| A7 | Tab name "Private investments" | "just say private investments" (16:35) | ❓ | tab is still called **Private Market** |
+| A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ❌ | #1638 (3 Dec) now makes a new release **wait until every dashboard tab is closed**, and there is no "new version — refresh" notice |
 
-### B. Framework tab — funnel and columns (Pratik)
-
-| # | Task | What the client said | Status | Where / PR |
+### B. Private Market — intelligence
+| # | Task | Client's words | Status | Evidence |
 |---|---|---|---|---|
-| F1 | Sector classification = Screener's | "this sector classification is as per screener?" | **DONE** | #1642 (D12) |
-| F2 | ROCE for FY24, FY25, FY26 separately | "Yamini wanted 3 years… 24 25 26" | **DONE** | #1642 (D1) |
-| F3 | ROE for FY24–26 | "same for ROE 24 25 26" | **DONE** (derived, labelled) | #1642 (D2) |
-| F4 | Sales CAGR 3-yr + long CAGR from **FY19** (skip COVID years) | "take FI 19 as a benchmark… 20 to 22 was a covid period" | **DONE** | #1642 (D3) |
-| F5 | Profit CAGR, same two | "for sales and profit you can do that" | **DONE** (loss years read "n/a") | #1642 (D4) |
-| F6 | Debt/Equity without lease liabilities | "exclude that lease liability… stick to short-term and long-term" | **DONE** | #1642 (D5) |
-| F7 | Free cash flow column | "add one more column which is free cash flow" | **DONE** | #1642 (D6) |
-| F8 | FCF minus lease payments, as % of EBITDA | "free cash flow minus financial liabilities… as a percentage of EBITDA" | **DONE** | #1642 (D7) |
-| F9 | EV/EBITDA (cross-check the formula) | "You can add EV/EBITDA… just cross check it once" | **DONE** (computed here, labelled *derived*) | #1642 (D8) |
-| F10 | Column picker with every column | "exhaustive list of columns drop down… add and delete" | **DONE** (22 columns) | #1642 (D9) |
-| F11 | Every filter you switch on shows its column | "you need to add those columns over here… if I've selected DCF upside more than 25% it clearly shows as a number" | **PARTLY** — works for the financial metrics; **DCF upside / DCF implied growth filters still have no column** (the exact case shown on the call) | `tabs/funnel.js` |
-| F12 | DCF linked to the existing DCF / reverse-DCF dashboard (one source of truth) | "wire it to the dashboard we already have created for DCF and reverse DCF… every single place there is a single source of truth" | **NOT DONE** (the funnel still uses its own simple DCF in `data/dcf.js`) | — |
-| F13 | Fix the filter formatting | "the formatting of this as well like these are separated out… this also needs to be fixed" | **TO CONFIRM** — not clear which control; need a screenshot | — |
-| F14 | Qualitative filter: choose individual criteria (e.g. only Differentiation + Growth) with a minimum score | "I want to pick companies which score two on business differentiation and growth and I don't care about catalyst and earnings" | **NOT DONE** — only "minimum total" and "governance not Fail" today | `tabs/funnel.js` → `qualitativeEditor` |
-| F15 | Save a filter set as a named framework (Framework 1, 2…, rename e.g. "Construction companies") | "save filter… you can create a framework two… you can rename it" | **NOT DONE** | — |
-| F16 | Show every source behind each AI framework answer | "maybe add all the sources because otherwise confusion where this is coming from" | **DONE** (source chips, con-call links) | #1603, #1609 |
-| F17 | Open web search as a source | "broker reports… and then open web search" | **BUILT, SWITCHED OFF** — needs `FRAMEWORK_WEB_SEARCH=1` on the Worker (costs per call; get approval) | #1641 (A7c) |
-| F18 | Pratik's 338-company list with final numbers + Excel export | "I'll compare both the numbers" | **DONE** | #1634 |
-| F19 | Add all filters, not only some | "here you have to add all the filters" | **PARTLY** — many metrics are filterable; confirm with Pratik which are missing | `data/funnel-metrics.js` |
+| B1 | Peers / "more like this" | "Netflix more like this… peers" (21:47) | ❌ | — |
+| B2 | Sector funding-trend bar chart (quarterly, by sector, 1–2 yrs) | "bar chart quarter wise" (22:15) | ❌ | — |
+| B3 | Public news pipeline applied to private companies (company + sector) → dashboard / email | "anything related to the sector or the company" (1:59) | 🟨 | company names ✅ (AI Alerts, 28 Oct); sectors ❌ |
+| B4 | Weekly private-markets email | "a weekly email for the private markets" (2:31) | ✅ | exists since 21 Oct, Monday 09:00 IST (`docs/PRIVATE-MARKETS-INTELLIGENCE.md`) |
+| B5 | Sector-level news for private companies | "sector insight sector activity" (2:47) | ❌ | only exact company names are matched |
 
-### C. 5-Minute Idea report (Pratik)
-
-| # | Task | What the client said | Status | Where / PR |
-|---|---|---|---|---|
-| R1 | Broker figures link to the broker report | "once the number is there can you link?" | **DONE** | #1643 |
-| R2 | Remove duplicate broker rows ("22% upside" three times) | "everybody has a 22% upside. Is this correct?… this needs to be reconciled" | **DONE** (cross-channel dedupe) | #1643 (G7) |
-| R3 | Sector-specific KPIs with a 5-year or 8-quarter trend (e.g. hotels: keys, occupancy, margin) | "pull out those KPIs [from the Excel] and populate it… maybe a five year trend or last eight quarters" | **PARTLY** — financial numbers have trends and click-for-chart; **operational KPIs (keys, occupancy) are not captured** | #1643 (G4/G8) |
-| R4 | Broker target-price range | "broker TP range is useful" | **DONE** | street table |
-| R5 | EPS CAGR FY26→28/29 + number of brokers | "EPS CAGR… and just mention the number of brokers" | **DONE** where brokers print EPS; otherwise the broker count only | #1643 (G6) |
-| R6 | Full source list, at the bottom | "the entire source maybe you can show and move it to the bottom" | **DONE** | #1643 (G1–G3) |
-| R7 | Merge KPI and financial numbers into one section | "merge the numbers KPI and the financial numbers together" | **DONE** | #1643 (G8) |
-| R8 | Click a number for its trend | "when you click on number you could see the trend… very useful" | **DONE** | #1607 |
-| R9 | Executive summary, IC-note style | "like an IC report… executive summary" | **DONE** | #1643 (G10) |
-| R10 | "What would make us buy" thesis box (3–4 lines) | "what will make you buy this company. Give me the answer in three or four lines" | **DONE** | #1643 (G11) |
-| R11 | Generate button at the top, no wasted space | "the button needs to move on top… wasted real estate" | **DONE** | #1643 (G13) |
-| R12 | Remove placeholders before a report is generated | "let's just remove all the placeholders… when we click on generate report at that time you run the report, why show the placeholder" | **NOT DONE** — the quick read (e.g. "ROCE 33") still shows under the report block | `ui/framework-drill.js` → `ideaBody` |
-| R13 | Glow Ventures–branded PDF download | "downloading PDF as a feature with the branding of Glow Ventures" | **DONE** | #1643 (G12) |
-| R14 | Regenerate reads the company's latest announcements | "plug the data which you have along with this five minute report" | **DONE** (announcements and news are in the evidence) | #1632 |
-| R15 | After an announcement, say whether it changes the thesis | "the question should be: will this announcement change the thesis which I already have" | **NOT DONE** | `data/ai-insights-live.js` (prompt) |
-| R16 | Try the Munshot chat model vs Bedrock for quality | "try output quality with moonshot chat as well. That may be better than Bedrock API" | **NOT DONE** (report uses Claude on Bedrock) | — |
-| R17 | At least five points each in likes / dislikes | (report depth) | **DONE** | #1643 |
-| R18 | Quality of the output | "only focus on the quality of the output now" | **ONGOING** — reviewed with Pratik next Thursday | — |
-
-### D. Email and the alert → report loop
-
-| # | Task | What the client said | Status |
+### C. Sector intelligence / targeting engine (flagship) — none built yet
+| # | Task | Client's words | Status |
 |---|---|---|---|
-| E1 | Short analysis on every announcement in the portfolio email (~70 a day) | Pratik: "is it possible to run that analysis on that 70 announcements and give a shorter output?" | **DECIDED NOT NOW** — founder: stick to the manual loop first (see alert → open company → regenerate), then perfect it. News summaries already improved in #1637. |
-| E2 | The loop: alert catches the eye → open the company → regenerate → thesis | founder: "Let's stick to that… once that loop is completed, then we can perfect the loop" | **MOSTLY IN PLACE** (R14); missing piece is R15 |
+| C1 | Theme engine: VC + sell-side theses in one place; works both ways | "Sequoia machine 2.0… Goldman… one single place" (4:45) | ❌ |
+| C2 | 1st / 2nd-order beneficiaries, public or private, with a filter | "first order second order… public or private" (5:40) | ❌ |
+| C3 | Per-theme data pipeline — an update flags the company | "the tracker updates" (7:52) | ❌ |
+| C4 | Custom theme labels (not GICS) | "call anything a sector" (11:13) | ❌ |
+| C5 | Sector map: drivers, blockers, winners/losers, top private & public | "major drivers… blockers… who is winning" (10:22) | ❌ |
+| C6 | First case study: India "Components for Defense" | "let's start with defense components" (10:09) | ❌ |
+| C7 | B2B2G only: enablers with an intermediary; exclude direct-to-government | "intermediary layer… keep aside" (11:46) | ❌ |
+| C8 | Two tabs: Public and Private | "one tab for public… one for private" (14:39) | ❌ |
+| C9 | India version of the US hedge-fund format | "do something like this for India" (9:10) | ❌ |
 
-### Counts (7 Dec 2026)
+(`theme-exposures.js` is a small reviewed GLP-1 map, not this engine.)
 
-- **DONE:** 27 (PM3a, PM8, F1–F10, F16, F18, R1, R2, R4–R11, R13, R14, R17)
-- **PARTLY / BUILT BUT OFF:** 5 (F11, F17, F19, R3, E2)
-- **NOT DONE:** 13 (PM3b, PM4, PM5, PM6, PM7, PM9, PM10, F12, F14, F15, R12, R15, R16)
-- **WAITING ON CLIENT / TO CONFIRM:** 4 (PM1, PM2, PM11, F13)
-- **ONGOING / DECIDED NOT NOW:** 2 (R18 output quality, E1 email analysis)
+### D. Framework / funnel — columns and filters
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| D1 | ROCE FY24 / 25 / 26 | ✅ | #1642 |
+| D2 | ROE FY24 / 25 / 26 | ✅ | #1642 (derived, labelled) |
+| D3 | Sales CAGR 3-yr + from FY19 | ✅ | #1642 |
+| D4 | Profit CAGR 3-yr + from FY19 | ✅ | #1642 |
+| D5 | D/E without lease liabilities | ✅ | #1642 |
+| D6 | Free cash flow column | ✅ | #1642 |
+| D7 | FCF − financing lease, % of EBITDA | ✅ | #1642 |
+| D8 | EV/EBITDA | ✅ | #1642 (derived, labelled) |
+| D9 | Column picker | ✅ | #1642 (22 columns) |
+| D10 | Every filter also shows as a column | 🟨 | works for financial metrics; **DCF upside / implied growth have no column** |
+| D11 | Move ROE to Quantitative | ✅ | ROE is a Quantitative criterion (`data/funnel.js`) |
+| D12 | Sector classification = Screener | ✅ | #1642 |
+
+### E. Valuation / DCF
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| E1 | Wire DCF to the existing DCF / reverse-DCF dashboard | ❌ | funnel still uses its own `data/dcf.js` |
+| E2 | DCF upside as a % column | ❌ | same gap as D10 |
+| E3 | Fix valuation formatting ("separated out") | ❓ | not clear which control — need a screenshot |
+
+### F. Quality framework (5 criteria + governance gate)
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| F1 | Pick criteria + a minimum score each | ❌ | only "minimum total" and "governance not Fail" (`qualitativeEditor`) |
+| F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass built (#1641) but **switched off** |
+| F3 | Remove placeholders — only real content after Generate | ❌ | the quick read (e.g. "ROCE 33") still shows under the report (`ideaBody`) |
+| F4 | Framework numbers are a real AI run | 🟨 | AI answers on file for **380** companies (covers the 338-company client list); the rest of the ~5,564 show a financial proxy until "Regenerate with AI" is clicked |
+
+### G. 5-Minute Idea / Framework report
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| G1 | All sources per claim | ✅ | #1643 (web search source is off, see F2) |
+| G2 | Clickable source / broker numbers | ✅ | #1643 |
+| G3 | Sources at the bottom | ✅ | #1643 |
+| G4 | Sector KPIs + 5-yr / 8-qtr trend | 🟨 | financial trend ✅; operational KPIs (hotel keys, occupancy) not captured |
+| G5 | Broker TP range | ✅ | street table |
+| G6 | EPS CAGR FY26→28/29 + number of brokers | ✅ | #1643 (G6 commits) |
+| G7 | Reconcile duplicate broker targets ("22% upside") | ✅ | #1643 |
+| G8 | Merge KPI + financial numbers | ✅ | #1643 |
+| G9 | Trend on click | ✅ | #1607 |
+| G10 | "What would make us buy" box | ✅ | #1643 |
+| G11 | IC-report style, executive summary | ✅ | #1643 |
+| G12 | Glow Ventures–branded PDF | ✅ | #1643 |
+| G13 | Generate button at top | ✅ | #1643 |
+| G14 | "This looks kind of strange" section | ❓ | which section is not known |
+
+### H. Announcements → report loop
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| H1 | Latest announcement plugged into a regenerated report | ✅ | announcements and news are in the evidence (#1632) |
+| H2 | "Does this announcement change my thesis?" line | ❌ | not in the prompt (`data/ai-insights-live.js`) |
+| H3 | Manual loop first (decision) | ✅ | the loop works by hand; nothing auto-runs |
+| H4 | Short analysis of the ~70 portfolio announcements in the email | ❓ | founder said stick to the manual loop first — confirm whether to build |
+| H5 | Thumbs-up an idea found via the system | ❌ | no thumbs on the Framework / 5-Minute Idea (only on alerts) |
+
+### I, J, K
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| I1 | Try Munshot chat vs Bedrock for quality | ❌ | report uses Claude on Bedrock; no comparison run |
+| I2 | Focus on output quality; review Thursday | 🔁 | ongoing |
+| J1 | Save / name multiple frameworks | ❌ | — |
+| K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
+
+### Totals (7 Dec 2026)
+- ✅ **Done: 27** — A3, B4, D1–D9, D11, D12, G1–G3, G5–G13, H1, H3
+- 🟨 **Partly: 5** — B3, D10, F2, F4, G4
+- ❌ **Not done: 24** — A4, A5, A6, A8, B1, B2, B5, C1–C9, E1, E2, F1, F3, H2, H5, I1, J1
+- ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
+- 🔁 **Ongoing: 1** — I2
 
 ### Suggested order for what is left
-
-1. Quick fixes the client saw live: **F11** (DCF column), **R12** (remove placeholders), **PM7** (sector clean-up), **PM5** (multi-select).
-2. Framework features: **F14** (per-criterion qualitative filter), **F15** (saved named frameworks).
-3. Report quality before next Thursday: **R15** (thesis-change line), **R16** (Munshot chat comparison), **F17** (switch on web search — needs spend approval).
-4. Private Market intelligence: **PM6**, **PM10**, **PM9**, **PM3b**.
-5. The big one: **PM4** thematic tracker, starting with India defence components (B2B2G).
-6. Ask: Pratik/Vipul for a screenshot for **F13**; the founder for where the DCF dashboard lives (**F12**); GlowVentures check for **PM11**.
+1. Quick fixes the client saw on the call: **D10 / E2** (DCF column), **F3** (placeholders), **A6** (sector clean-up), **A4** (multi-select), **A8** (tell readers a new version is ready).
+2. Framework features: **F1** (per-criterion filter), **J1** (saved frameworks), **H2** (thesis-change line), **H5** (thumbs-up).
+3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
+4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
+5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
+6. Ask the client: **A7** (rename?), **E3** and **G14** (screenshots), **H4** (build or not), **K1** (the email), **E1** (where the DCF dashboard lives).
 
 ### Housekeeping found on 7 Dec 2026
 
 - PR #1622 (metric-history follow-up) was finished and waiting; **merged 7 Dec**.
 - Still open: #1376 (old test fix, now conflicts with main — refresh or close), #1572 and #1555 (automatic data backups opened by the robot, some checks failing — look at why).
+- Cloudflare's **preview** build fails on every pull request (#1641–#1644, #1572, #1555), so no PR gets a working preview link. Production builds on main pass.
 - Section G (#1643) said "not to be merged until the desk approved" but was merged on 4 Dec — show it to the desk.
 
 ---
@@ -126,6 +161,8 @@ The live site itself could not be opened from that session (network rule), so no
 - **7 Dec 2026** — Handoff created. Every item checked against merged PRs and the code on main.
   #1622 merged. A personal cloud environment `glow-central-research` was created that allows the
   live dashboard, so a new session can screenshot it.
+- **7 Dec 2026 (later)** — Checklist switched to the other session's 64-task numbering (A1–K1) and every
+  item re-checked: 27 done, 5 partly, 24 not done, 7 waiting/unclear, 1 ongoing.
 
 ---
 
