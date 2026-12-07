@@ -238,6 +238,10 @@ What the live check found, and what was done:
 - **Not fixed here:** Public chatter dated 4 Nov (outside upstream API), company news "partial" (some
   searches fail upstream), B4 weekly email "delivery-uncertain" (its source last checked 26 Nov — needs
   Sattva's funding collection restarted), G6 forward EPS CAGR (not in broker data).
+- **After merge (7 Dec, 15:22 UTC):** #1650 merged. Telegram collection started by hand (user's go-ahead,
+  run 47853340848) and the company-data walk started (run 47853346607) so interest cover and the
+  standalone years refill. A CI test (`verify-glow-portfolio-cache-ui.mjs`) once hung 26 minutes on a
+  runner; the shared helper now puts a time limit on each wait so it fails fast instead.
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
@@ -492,6 +496,8 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   restore deadlock (since 26 Nov), the typo, the raw timestamp, the Framework "No AI answers" message,
   Business models duplicates, private-company lifestyle headlines, broker-vs-con-call labels. Totals
   unchanged until the data refills (D10 stays partly until interest cover shows on live).
+- **7 Dec 2026 (15:22 UTC)** — #1650 merged. Started by hand: Telegram collection (user approved) and the
+  company-data walk. Test helper hardened so a stalled background worker cannot freeze CI for 30 minutes.
 
 ## Full transcript (as shared by the user, unedited)
 
