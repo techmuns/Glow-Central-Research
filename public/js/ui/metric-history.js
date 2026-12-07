@@ -99,6 +99,7 @@ function caveats(series, state) {
   const lastWeek = (() => { const d = decodeWeeklyDates(record?.weekly); return d.length ? d[d.length - 1] : null; })();
   if (kept.includes('weekly') && series.kind === 'weekly') out.push(`The latest read could not fetch Screener's price chart, so this is the chart an earlier read captured${lastWeek ? `, to ${dayWord(lastWeek)}` : ''}.`);
   if (kept.includes('profitForEps') && ['marketCapCr', 'roe'].includes(series.key)) out.push('The latest read could not fetch the profit schedule, so the yearly Profit for EPS figures are an earlier read\'s.');
+  if (record?.keptWeeks && series.kind === 'weekly') out.push(`Screener's latest chart starts later than the record; the earliest ${record.keptWeeks} weeks are kept as an earlier read captured them.`);
   if (record?.keptYears && series.kind === 'annual') out.push(`Screener's page now shows a shorter window; the ${record.keptYears === 1 ? 'earliest year is' : `earliest ${record.keptYears} years are`} kept as an earlier read captured them.`);
   const partial = (record?.partial || []).filter((p) => !(kept.length && /chart|schedule/.test(p)));
   if (partial.length) out.push(`The latest read was partial: ${partial.join('; ')}.`);

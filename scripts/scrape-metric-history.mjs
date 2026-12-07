@@ -29,7 +29,7 @@
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { parsePageForHistory, buildRecord, weeklyFromChart, keepEarlierYears } from './lib/screener-metric-history.mjs';
+import { parsePageForHistory, buildRecord, weeklyFromChart, keepEarlierYears, keepEarlierWeeks } from './lib/screener-metric-history.mjs';
 import { shardOf, reconcile, periodKey, HISTORY_VERSION } from '../public/js/data/metric-history-shared.js';
 import { renamedTo, RENAMED_SYMBOLS } from '../public/js/data/announcement-identity.js';
 
@@ -202,18 +202,15 @@ export function keepLastGood(rec, prev) {
   return rec;
 }
 
-/** A record kept under a symbol NSE has since renamed (HEG) moves to the current symbol (HEGAM): it is
- *  returned as the previous record, and removed from its old shard and from the index. */
-function adoptRenamed(ticker, companies, failed) {
+/** A record kept under a symbol NSE has since renamed (HEG) for a company now keyed by its current
+ *  symbol (HEGAM): returned as the previous record, with the old key it came from. It is removed from
+ *  the old shard and the index only AFTER the read under the new symbol has been written (see main),
+ *  so a failed first read never loses the only history the company has. */
+function renamedPrev(ticker) {
   for (const [old, now] of Object.entries(RENAMED_SYMBOLS)) {
     if (now !== ticker) continue;
-    const oldShard = shardOf(old);
-    const rec = readShard(oldShard)[old];
-    if (!rec) continue;
-    dropRecord(oldShard, old);
-    delete companies[old];
-    delete failed[old];
-    return { ...rec, ticker };
+    const rec = readShard(shardOf(old))[old];
+    if (rec) return { rec: { ...rec, ticker }, old };
   }
   return null;
 }
@@ -259,13 +256,16 @@ async function main() {
     const c = todo[n];
     const shard = shardOf(c.ticker);
     try {
-      const prev = readShard(shard)[c.ticker] || adoptRenamed(c.ticker, companies, failed);
-      const rec = keepEarlierYears(keepLastGood(await readCompany(c, cookie), prev), prev);
+      const renamed = readShard(shard)[c.ticker] ? null : renamedPrev(c.ticker);
+      const prev = readShard(shard)[c.ticker] || renamed?.rec || null;
+      const rec = keepEarlierWeeks(keepEarlierYears(keepLastGood(await readCompany(c, cookie), prev), prev), prev);
       const problems = reconcile(rec);
       if (problems.length) throw new ReadError(`did not reconcile: ${problems.join('; ')}`);
       if (!writeRecord(shard, c.ticker, rec)) unchanged++;
       companies[c.ticker] = { readAt: today(), basis: rec.basis, ...(rec.partial ? { partial: true } : {}) };
       delete failed[c.ticker];
+      // The record now lives under the current symbol: only now does the old key go.
+      if (renamed) { dropRecord(shardOf(renamed.old), renamed.old); delete companies[renamed.old]; delete failed[renamed.old]; }
       ok++;
       rateHits = 0;
     } catch (e) {

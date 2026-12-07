@@ -22,7 +22,10 @@ function read(path) {
   const held = reads.get(path);
   if (held && Date.now() - held.at < REUSE_MS) return held.promise;
   const entry = { at: Date.now(), promise: null };
-  entry.promise = revalidatedJson(path).catch((err) => { if (reads.get(path) === entry) reads.delete(path); throw err; });
+  // A re-read after the window must reach the server: the service worker answers a plain no-cache
+  // read from its held copy and refreshes only behind it, which would paint the old history for
+  // another whole window. `fresh` is the store's own path past it.
+  entry.promise = revalidatedJson(path, held ? { fresh: true } : {}).catch((err) => { if (reads.get(path) === entry) reads.delete(path); throw err; });
   reads.set(path, entry);
   return entry.promise;
 }
@@ -44,13 +47,15 @@ export async function loadHistory(ticker) {
   const t = renamedTo(raw) || raw;
   let index;
   try { index = await loadIndex(); } catch (e) { return { status: 'error', message: `the history index could not be read (${e?.message || e})` }; }
-  const entry = index?.companies?.[t];
-  if (!entry) return { status: 'not-captured', failed: index?.failed?.[t] || null, generatedAt: index?.generatedAt || null };
+  // A renamed company not yet read under its new symbol is still found under the old one.
+  const key = index?.companies?.[t] ? t : index?.companies?.[raw] ? raw : t;
+  const entry = index?.companies?.[key];
+  if (!entry) return { status: 'not-captured', failed: index?.failed?.[t] || index?.failed?.[raw] || null, generatedAt: index?.generatedAt || null };
   let shard;
-  try { shard = await loadShard(shardOf(t)); } catch (e) { return { status: 'error', message: `the history file could not be read (${e?.message || e})` }; }
-  const record = shard?.companies?.[t];
-  if (!record) return { status: 'not-captured', failed: index?.failed?.[t] || null, generatedAt: index?.generatedAt || null };
-  return { status: 'ok', record, entry, failed: index?.failed?.[t] || null };
+  try { shard = await loadShard(shardOf(key)); } catch (e) { return { status: 'error', message: `the history file could not be read (${e?.message || e})` }; }
+  const record = shard?.companies?.[key];
+  if (!record) return { status: 'not-captured', failed: index?.failed?.[key] || null, generatedAt: index?.generatedAt || null };
+  return { status: 'ok', record, entry, failed: index?.failed?.[key] || null };
 }
 
 /** Test hook: forget what was read, so a suite can serve a different fixture. */
