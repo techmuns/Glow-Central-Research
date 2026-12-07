@@ -200,6 +200,9 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
   a framework name you are still typing.
 - **7 Dec 2026 (fourth review round)** — #1646: two tabs now take turns sending saved-framework edits,
   so an older save can't undo a newer rename. A full browser storage no longer drops a new save.
+- **7 Dec 2026 (fifth review round)** — #1646: when one tab sends another tab's edit and the server
+  refuses it, the tab that made the edit is now told. Several large saves made during an outage are
+  sent in pieces small enough for the server, so the queue can't get stuck.
 
 ---
 

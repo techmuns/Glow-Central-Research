@@ -265,3 +265,60 @@ console.log('PASS saved frameworks: named saves, unique names, copies not refere
   delete globalThis.navigator;
   console.log('PASS saved frameworks: one drain at a time across tabs (Web Locks), a full storage never drops a save');
 }
+
+// ---- a refusal reaches the tab that queued the edit; a backlog of large saves never sticks ---------
+{
+  const { SavedFrameworksStore } = await import('../worker/saved-frameworks-store.mjs');
+  const { SF_REQUEST_BYTES } = await import('../public/js/data/saved-frameworks.js');
+  const { DatabaseSync } = await import('node:sqlite');
+  const makeStore = () => {
+    const db = new DatabaseSync(':memory:');
+    return new SavedFrameworksStore({
+      sql: { exec: (sql, ...args) => { const rows = db.prepare(sql).all(...args); return { toArray: () => rows }; } },
+      transactionSync: (fn) => { db.exec('BEGIN'); try { const out = fn(); db.exec('COMMIT'); return out; } catch (e) { db.exec('ROLLBACK'); throw e; } },
+    }, { now: () => Date.now() });
+  };
+  const chains = new Map();
+  const locks = { request: (name, fn) => { const run = (chains.get(name) || Promise.resolve()).then(() => fn()); chains.set(name, run.catch(() => {})); return run; } };
+  Object.defineProperty(globalThis, 'navigator', { value: { locks }, configurable: true, writable: true });
+  const mem = new Map();
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  const store = makeStore();
+  let online = true, tooBig = 0;
+  const gate = [];
+  globalThis.fetch = async (url, init = {}) => {
+    if (!online) throw new TypeError('offline');
+    const json = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json' } });
+    if ((init.method || 'GET') === 'GET') return json({ ok: true, ...store.snapshot() });
+    if (new TextEncoder().encode(init.body).length > SF_REQUEST_BYTES) { tooBig += 1; return json({ ok: false, error: 'too large' }, 400); }
+    await new Promise((resolve) => gate.push(resolve));
+    const r = store.apply(JSON.parse(init.body).intents);
+    return json({ ok: true, ...r.snapshot, outcomes: r.outcomes });
+  };
+  const release = async () => { for (let n = 0; n < 60; n += 1) { while (gate.length) gate.shift()(); await new Promise((r) => setTimeout(r, 1)); } };
+  const tabA = await import('../public/js/core/saved-frameworks.js?refuse-a');
+  const tabB = await import('../public/js/core/saved-frameworks.js?refuse-b');
+  await tabA.loadSavedFrameworks(); await tabB.loadSavedFrameworks();
+  // Tab A is mid-send when tab B queues a rename of a framework that no longer exists; A's drain sends it.
+  const a = tabA.editSavedFrameworks([{ op: 'save', id: 'fw-r-a', name: 'A', cfg: {} }]);
+  await new Promise((r) => setTimeout(r, 5));
+  const b = tabB.editSavedFrameworks([{ op: 'rename', id: 'fw-r-none', name: 'Renamed' }]);
+  await release();
+  const [, rb] = await Promise.all([a, b]);
+  assert.equal(rb.accepted, false, 'an edit another tab sent and the server refused is not reported as accepted');
+  assert.equal(rb.refused[0]?.outcome, 'missing', 'the refusal reaches the tab that queued the edit');
+
+  // Five large saves queued during an outage: sent in batches the route accepts, none stuck.
+  online = false;
+  const big = (n) => ({ op: 'save', id: `fw-big-${n}`, name: `Big ${n}`, cfg: { note: 'x'.repeat(15000) } });
+  const pending = [1, 2, 3, 4, 5].map((n) => tabA.editSavedFrameworks([big(n)]));
+  await Promise.all(pending);
+  online = true;
+  const sync = tabA.loadSavedFrameworks();
+  await release(); await sync;
+  assert.equal(tooBig, 0, 'no request is larger than the route accepts');
+  assert(['fw-big-1', 'fw-big-2', 'fw-big-3', 'fw-big-4', 'fw-big-5'].every((id) => store.snapshot().items.some((e) => e.id === id)), 'every large save reaches the shared list');
+  assert.equal(tabA.pendingCount(), 0, 'and nothing is left stuck in the queue');
+  delete globalThis.navigator;
+  console.log('PASS saved frameworks: a refusal reaches the tab that queued the edit; large backlogs are sent in route-sized batches');
+}

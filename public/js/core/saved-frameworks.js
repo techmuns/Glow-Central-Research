@@ -14,12 +14,13 @@
 // change to the queue re-reads it from storage first and touches only its own entries, so two tabs
 // saving during an outage both keep their edit, and an edit acknowledged by one tab is removed by id
 // without disturbing another tab's. With storage off, the queue lives in this tab's memory alone.
-import { savedIntent, applySavedIntents, readSaved, SAVED_KEY } from '../data/saved-frameworks.js';
+import { savedIntent, applySavedIntents, readSaved, SAVED_KEY, SF_REQUEST_BYTES, SF_INTENT_BATCH } from '../data/saved-frameworks.js';
 
 const API = '/api/saved-frameworks';
 const MIRROR = 'glow:saved-frameworks:v1';
 const OUTBOX = 'glow:saved-frameworks:outbox:v1';
 const MIGRATED = 'glow:saved-frameworks:migrated:v1';
+const REFUSALS = 'glow:saved-frameworks:refused:v1';
 
 let server = { items: [], revision: 0, updatedAt: null };
 let outbox = [];        // this tab's latest view of the shared queue
@@ -94,7 +95,30 @@ function start() {
 // cannot change: `limit` (the shared list is full) and `missing` (a rename of an entry a colleague has
 // since deleted). They leave the outbox — the server did answer — and are reported, never acknowledged.
 const REFUSED = new Set(['limit', 'missing']);
-const refusals = new Map(); // qid -> outcome, read by the edit that queued it
+// A refusal is recorded by qid where every tab can read it, because the tab that drains the queue
+// may be sending another tab's edit: the tab that queued it reads its own outcome back from here.
+const memoryRefusals = new Map(); // used when storage is unavailable
+const REFUSAL_TTL_MS = 24 * 60 * 60 * 1000;
+function readRefusals() {
+  const raw = readLS(REFUSALS);
+  const now = Date.now();
+  const kept = Object.entries(raw && typeof raw === 'object' ? raw : {}).filter(([, v]) => v && REFUSED.has(v.outcome) && now - (v.at || 0) < REFUSAL_TTL_MS);
+  return new Map([...kept, ...memoryRefusals]);
+}
+function recordRefusal(qid, outcome) {
+  const all = readRefusals();
+  all.set(qid, { outcome, at: Date.now() });
+  if (!writeLS(REFUSALS, Object.fromEntries(all))) memoryRefusals.set(qid, { outcome, at: Date.now() });
+}
+function takeRefusals(qids) {
+  const all = readRefusals();
+  const mine = new Map(qids.filter((q) => all.has(q)).map((q) => [q, all.get(q).outcome]));
+  if (mine.size) {
+    for (const q of mine.keys()) { all.delete(q); memoryRefusals.delete(q); }
+    writeLS(REFUSALS, Object.fromEntries([...all].filter(([q]) => !memoryRefusals.has(q))));
+  }
+  return mine;
+}
 
 async function post(batch) {
   try {
@@ -105,7 +129,7 @@ async function post(batch) {
       confirmed = true;
       adopt(data);
       const outcomes = Array.isArray(data.outcomes) ? data.outcomes : [];
-      batch.forEach((intent, i) => { const o = outcomes[i]?.outcome; if (REFUSED.has(o)) refusals.set(intent.qid, o); });
+      batch.forEach((intent, i) => { const o = outcomes[i]?.outcome; if (REFUSED.has(o)) recordRefusal(intent.qid, o); });
       return true;
     }
   } catch { /* stays queued */ }
@@ -118,12 +142,26 @@ async function post(batch) {
 // including edits queued while it was sending — until the queue is empty or a send fails. Each pass
 // re-reads the queue, so another tab's pending edits are sent too (every operation is idempotent).
 let draining = null;
+// A batch is bounded by the route's own limits — intent count AND encoded request bytes — so edits
+// queued during an outage can never add up to a request the server refuses and the queue sticks on.
+// One valid intent always fits (its filters are capped well below the request limit).
+const encoder = new TextEncoder();
+const requestBytes = (batch) => encoder.encode(JSON.stringify({ intents: batch.map(strip) })).length;
+function nextBatch(queue) {
+  const batch = [];
+  for (const intent of queue) {
+    if (batch.length >= SF_INTENT_BATCH) break;
+    if (batch.length && requestBytes([...batch, intent]) > SF_REQUEST_BYTES) break;
+    batch.push(intent);
+  }
+  return batch;
+}
 async function drain() {
   for (;;) {
     const queue = readQueue();
     outbox = queue;
     if (!queue.length) return true;
-    const batch = queue.slice(0, 20);
+    const batch = nextBatch(queue);
     if (!(await post(batch))) return false;
     dequeue(new Set(batch.map((i) => i.qid)));
   }
@@ -208,8 +246,8 @@ export async function editSavedFrameworks(intents) {
   const pending = () => readQueue().some((i) => mine.has(i.qid));
   // An edit queued as a drain was finishing is picked up by one more pass — never after a failed send.
   if ((await flush()) && pending()) await flush();
-  const refused = parsed.filter((i) => refusals.has(i.qid)).map((i) => ({ op: i.op, id: i.id, name: i.name || null, outcome: refusals.get(i.qid) }));
-  for (const i of parsed) refusals.delete(i.qid);
+  const outcomes = takeRefusals(parsed.map((i) => i.qid));
+  const refused = parsed.filter((i) => outcomes.has(i.qid)).map((i) => ({ op: i.op, id: i.id, name: i.name || null, outcome: outcomes.get(i.qid) }));
   outbox = readQueue();
   emit();
   return { accepted: !refused.length && !pending(), refused };
