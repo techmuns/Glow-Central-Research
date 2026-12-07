@@ -198,6 +198,8 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 - **7 Dec 2026 (third review round)** — #1646: two more. With two tabs open and no internet, a save
   made in one tab is no longer lost when the other tab saves. A colleague's change no longer wipes out
   a framework name you are still typing.
+- **7 Dec 2026 (fourth review round)** — #1646: two tabs now take turns sending saved-framework edits,
+  so an older save can't undo a newer rename. A full browser storage no longer drops a new save.
 
 ---
 

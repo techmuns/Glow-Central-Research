@@ -22,7 +22,6 @@ const OUTBOX = 'glow:saved-frameworks:outbox:v1';
 const MIGRATED = 'glow:saved-frameworks:migrated:v1';
 
 let server = { items: [], revision: 0, updatedAt: null };
-let memoryQueue = [];   // used only when storage is unavailable
 let outbox = [];        // this tab's latest view of the shared queue
 let confirmed = false;
 let started = false;
@@ -40,18 +39,27 @@ export const savedFrameworks = () => applySavedIntents(server.items || [], outbo
 export const pendingCount = () => outbox.length;
 export const origin = () => (confirmed ? 'live' : (server.items || []).length ? 'store' : outbox.length ? 'local' : 'empty');
 
-/** The queue as stored now (every tab's pending edits), each with a qid; invalid entries are dropped. */
+/**
+ * The queue as it stands now: every tab's stored pending edits, plus any of this tab's edits that
+ * storage refused (full, or switched off), which stay in this tab's memory rather than vanish.
+ */
+let localOnly = new Map(); // qid -> intent this tab could not persist
 function readQueue() {
-  if (!storageOn()) return memoryQueue;
-  const raw = readLS(OUTBOX);
-  const valid = (Array.isArray(raw) ? raw : []).filter((i) => { try { savedIntent(i); return true; } catch { return false; } });
-  let changed = false;
-  const q = valid.map((i) => (i.qid ? i : (changed = true, { ...i, qid: newQid() })));
-  if (changed) writeLS(OUTBOX, q);
-  return q;
+  let stored = [];
+  if (storageOn()) {
+    const raw = readLS(OUTBOX);
+    const valid = (Array.isArray(raw) ? raw : []).filter((i) => { try { savedIntent(i); return true; } catch { return false; } });
+    let changed = false;
+    stored = valid.map((i) => (i.qid ? i : (changed = true, { ...i, qid: newQid() })));
+    if (changed) writeLS(OUTBOX, stored);
+  }
+  const ids = new Set(stored.map((i) => i.qid));
+  return [...stored, ...[...localOnly.values()].filter((i) => !ids.has(i.qid))];
 }
 function writeQueue(q) {
-  if (!storageOn() || !writeLS(OUTBOX, q)) memoryQueue = q;
+  // A successful write holds the whole queue; a refused one keeps it in this tab, never drops it.
+  if (storageOn() && writeLS(OUTBOX, q)) localOnly = new Map();
+  else localOnly = new Map(q.map((i) => [i.qid, i]));
   outbox = q;
 }
 function enqueue(items) { writeQueue([...readQueue(), ...items]); }
@@ -120,8 +128,16 @@ async function drain() {
     dequeue(new Set(batch.map((i) => i.qid)));
   }
 }
+// …AND ONE AT A TIME ACROSS TABS. Every tab drains the same stored queue, so two tabs sending at once
+// could deliver an older save after a newer rename. The browser's Web Locks serialise the drains of
+// every tab on this origin; the second waits, then re-reads a queue the first has already emptied.
+const DRAIN_LOCK = 'glow:saved-frameworks:drain';
+const withDrainLock = (fn) => {
+  const locks = globalThis.navigator?.locks;
+  return locks?.request ? locks.request(DRAIN_LOCK, fn) : fn();
+};
 function flush() {
-  if (!draining) draining = drain().finally(() => { draining = null; });
+  if (!draining) draining = Promise.resolve(withDrainLock(() => drain())).catch(() => false).finally(() => { draining = null; });
   return draining;
 }
 

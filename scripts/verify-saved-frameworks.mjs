@@ -203,3 +203,65 @@ console.log('PASS saved frameworks: named saves, unique names, copies not refere
   assert.equal(reopened.pendingCount(), 0, 'and leave the queue');
   console.log('PASS saved frameworks across tabs: two offline saves both kept, both shared on reconnect');
 }
+
+// ---- across tabs, one drain at a time; a full storage never drops a save ---------------------------
+{
+  const { SavedFrameworksStore } = await import('../worker/saved-frameworks-store.mjs');
+  const { DatabaseSync } = await import('node:sqlite');
+  const makeStore = () => {
+    const db = new DatabaseSync(':memory:');
+    return new SavedFrameworksStore({
+      sql: { exec: (sql, ...args) => { const rows = db.prepare(sql).all(...args); return { toArray: () => rows }; } },
+      transactionSync: (fn) => { db.exec('BEGIN'); try { const out = fn(); db.exec('COMMIT'); return out; } catch (e) { db.exec('ROLLBACK'); throw e; } },
+    }, { now: () => Date.now() });
+  };
+  // A Web Locks stand-in: requests under one name run one after another, as the browser runs them.
+  const chains = new Map();
+  const locks = { request: (name, fn) => { const run = (chains.get(name) || Promise.resolve()).then(() => fn()); chains.set(name, run.catch(() => {})); return run; } };
+  Object.defineProperty(globalThis, 'navigator', { value: { locks }, configurable: true, writable: true });
+
+  const store = makeStore();
+  const mem = new Map();
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  let inFlight = 0, maxInFlight = 0;
+  const gate = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const json = (b) => new Response(JSON.stringify(b), { headers: { 'content-type': 'application/json' } });
+    if ((init.method || 'GET') === 'GET') return json({ ok: true, ...store.snapshot() });
+    inFlight += 1; maxInFlight = Math.max(maxInFlight, inFlight);
+    await new Promise((resolve) => gate.push(resolve));
+    const r = store.apply(JSON.parse(init.body).intents);
+    inFlight -= 1;
+    return json({ ok: true, ...r.snapshot, outcomes: r.outcomes });
+  };
+  const release = async () => { for (let n = 0; n < 60; n += 1) { while (gate.length) gate.pop()(); await new Promise((r) => setTimeout(r, 1)); } };
+  const tabA = await import('../public/js/core/saved-frameworks.js?lock-a');
+  const tabB = await import('../public/js/core/saved-frameworks.js?lock-b');
+  await tabA.loadSavedFrameworks(); await tabB.loadSavedFrameworks();
+  const a = tabA.editSavedFrameworks([{ op: 'save', id: 'fw-x-tab', name: 'Original', cfg: {} }]);
+  await new Promise((r) => setTimeout(r, 5));
+  const b = tabB.editSavedFrameworks([{ op: 'rename', id: 'fw-x-tab', name: 'Renamed in tab B' }]);
+  await release();
+  const [ra, rb] = await Promise.all([a, b]);
+  assert.equal(maxInFlight, 1, 'two tabs never send at the same time');
+  assert(ra.accepted && rb.accepted, 'both tabs’ edits are accepted');
+  assert.deepEqual(store.snapshot().items.map((e) => e.name), ['Renamed in tab B'], 'a save from one tab never undoes a later rename from another');
+
+  // Storage that accepts a small probe but refuses the queue (full): the save is still sent.
+  const full = new Map();
+  globalThis.localStorage = { getItem: (k) => (full.has(k) ? full.get(k) : null),
+    setItem: (k, v) => { if (k.includes('outbox')) throw new Error('QuotaExceededError'); full.set(k, String(v)); }, removeItem: (k) => full.delete(k) };
+  const store2 = makeStore();
+  globalThis.fetch = async (url, init = {}) => {
+    const json = (bdy) => new Response(JSON.stringify(bdy), { headers: { 'content-type': 'application/json' } });
+    if ((init.method || 'GET') === 'GET') return json({ ok: true, ...store2.snapshot() });
+    const r = store2.apply(JSON.parse(init.body).intents); return json({ ok: true, ...r.snapshot, outcomes: r.outcomes });
+  };
+  const tabFull = await import('../public/js/core/saved-frameworks.js?full-storage');
+  await tabFull.loadSavedFrameworks();
+  const rf = await tabFull.editSavedFrameworks([{ op: 'save', id: 'fw-full', name: 'Saved with full storage', cfg: {} }]);
+  assert(rf.accepted, 'a save is accepted even when storage refuses the queue');
+  assert.deepEqual(store2.snapshot().items.map((e) => e.id), ['fw-full'], 'and it reaches the shared list rather than vanishing');
+  delete globalThis.navigator;
+  console.log('PASS saved frameworks: one drain at a time across tabs (Web Locks), a full storage never drops a save');
+}
