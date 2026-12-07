@@ -47,7 +47,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | A2 | Private portfolio: later valuation rounds, stake offered | "subsequent valuation rounds… populate" (1:09) | ⏳ | client data; GlowVentures |
 | A3 | Business description in each deal's detail | "add a business description" (19:14) | ✅ | company card, 12 Nov (`private-company-profiles`) |
 | A4 | Sector filter: pick several | "only one sector at a time" (19:33) | ✅ | #1646: **Several sectors…** button beside the Sectors filter — tick any number, the table, count and export follow |
-| A5 | Sector → sub-sector (Tracxn-style) | "consumer… sub sector" (19:51) | ❌ | flat list |
+| A5 | Sector → sub-sector (Tracxn-style) | "consumer… sub sector" (19:51) | ✅ | **Sectors & sub-sectors…** picker is a tree: each sector opens to the sub-sectors its deals were filed under; tick a whole sector or just some sub-sectors; a find box narrows the list. Sub-sector names cleaned (235 spellings → 166) |
 | A6 | Clean up duplicate sector names | "we'll have to clean this up" (20:40) | ✅ | #1646: one name per sector (`data/private-sectors.js`) — Logistic / Logistics / Logistics Tech → **Logistics**, Enterprise Tech eight ways → one, AI five ways → one; different sectors never merged, the source's own spelling kept on the row |
 | A7 | Tab name "Private investments" | "just say private investments" (16:35) | ❓ | tab is still called **Private Market** |
 | A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ✅ | #1646: a small **"A new version of the dashboard is ready — Refresh"** notice appears when a release is waiting; one press switches to it. Nothing changes until the reader presses it; then any other open tab moves too (once its reader stops typing), so no tab mixes two versions |
@@ -103,7 +103,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | F1 | Pick criteria + a minimum score each | ✅ | #1646: the Framework filter now lists the five criteria — tick the ones to look at, set "Any / At least 1 / Must be 2" on each; the minimum total is out of the ticked ones (two ticked → out of 4). Remembered on the device |
-| F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass built (#1641) but **switched off** |
+| F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass **switched on** 7 Dec (`FRAMEWORK_WEB_SEARCH` in wrangler.jsonc, spend approved) and its search now asks for the CG checklist's web red flags (ED/CBI/SFIO/SEBI cases, directors' past frauds, family disputes, political dependence, PE exits, Reg 30 fines, operator-like moves). Still to do: confirm the live Muns call works after deploy; the full 51-item CG checklist score is not ported (see note below) |
 | F3 | Remove placeholders — only real content after Generate | ✅ | #1646: the quick read is hidden on the 5-Minute Idea; only the generated report shows. It comes back only as a fallback when the report cannot be written |
 | F4 | Framework numbers are a real AI run | 🟨 | AI answers on file for **380** companies (covers the 338-company client list); the rest of the ~5,564 show a financial proxy until "Regenerate with AI" is clicked |
 
@@ -142,20 +142,35 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026, after #1646 merged)
-- ✅ **Done: 37** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
-- 🟨 **Partly: 4** — B3, F2, F4, G4
-- ❌ **Not done: 15** — A5, B1, B2, B5, C1–C9, E1, I1
+### Totals (7 Dec 2026, after A5 and F2)
+- ✅ **Done: 38** — A3, A4, A5, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
+- 🟨 **Partly: 4** — B3, F2 (switched on; live check pending), F4, G4
+- ❌ **Not done: 14** — B1, B2, B5, C1–C9, E1, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
 2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~, ~~H5~~ — **done, #1646 merged 7 Dec**.
-3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
-4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
+3. Before Thursday's quality review: **I1** (Munshot chat comparison); ~~switch on the web-search pass (**F2**)~~ — switched on 7 Dec, confirm it works live.
+4. Private Market intelligence: ~~**A5**~~ (done), **B2**, **B1**, **B5**.
 5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
 6. Ask the client: **A7** (rename?), **E3** and **G14** (screenshots), **H4** (build or not), **K1** (the email), **E1** (where the DCF dashboard lives).
+
+### F2 and the CG checklist (7 Dec 2026)
+
+The user pointed at the **CGChecklist** dashboard (`ceekay-munshot/CGChecklist`) as "the other dashboard". What it is:
+51 governance questions in 8 sections (Board, Audit, Stakeholders, Employee, Industry & Promoter, Stock
+Exchange, Other Regulatory, Financials), each scored 0 / 0.25 / 0.5; overall % → Strong ≥80, Good ≥65,
+Moderate ≥50, Weak below; no hard-fail rule. Answers come from Muns chat (with web search) plus a Claude
+judge reading annual reports and filings. There is no "India panel" in it — "India" is just its default
+country and Indian rules (SEBI LODR, ED/SFIO, Companies Act).
+
+What Glow's gate does now: fails on pledge ≥ 50% or D/E ≥ 3 (automatic), and the AI answer can pass or
+fail it on cited evidence — which now includes a web search for the CG checklist's web-sourced red flags.
+**Not done:** porting the full 51-item scored checklist into the Framework drill. That is a bigger job
+(about 53 Muns calls per company in CGChecklist) — ask the desk whether they want the full score here, or
+a link to the CGChecklist dashboard from each company.
 
 ### Housekeeping found on 7 Dec 2026
 
@@ -327,6 +342,11 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   Totals unchanged: 37 done, 4 partly, 15 not done, 7 waiting/unclear, 1 ongoing. The original 64-task
   list was added to this file word for word, so both lists sit side by side. Next: answers on **I1**
   and **F2**, then **A5, B2, B1, B5**, then **C1–C9**.
+- **7 Dec 2026 (A5 + F2)** — A5: the Private Market Sectors picker opens each sector to its sub-sectors
+  (tick a whole sector or some sub-sectors; find box; sub-sector names cleaned, 235 → 166). F2: the
+  web-search governance pass is switched on (spend approved by the user) and asks for the CG checklist's
+  web red flags; the full 51-item CG score is not ported — see *F2 and the CG checklist*. Now 38 done,
+  4 partly, 14 not done, 7 waiting/unclear, 1 ongoing. Next: B2, B1, B5, then C1–C9.
 
 ---
 
