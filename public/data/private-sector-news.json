@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-07T10:22:26.568Z",
+ "newsCapturedAt": "2026-12-07T12:36:37.942Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/iit-delhi-graduate-co-founded-flipkart-with-rs-4-lakh-company-grew-from-rs-46-crore-to-rs-460-crore-but-its-sixth-year-in-particular-b",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 435,
+   "count": 436,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/centre-alerts-to-threat-from-ai-agents-for-indias-banking-financial-sector/articleshow/136521457.cms",
@@ -1345,6 +1345,15 @@
      "publisher": "Economic Times",
      "at": "2026-12-07T06:50:43.000Z",
      "firstSeenAt": "2026-12-07T09:55:38.837Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/it-gains-amid-ai-pains-infosys-tcs-ltm-other-stocks-jump-up-to-5-as-ai-worries-grow-louder-after-nvidias-delayed-filing/articleshow",
+     "title": "IT gains amid AI pains! Big tech scare has a silver lining",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/it-gains-amid-ai-pains-infosys-tcs-ltm-other-stocks-jump-up-to-5-as-ai-worries-grow-louder-after-nvidias-delayed-filing/articleshow/136517755.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-07T06:50:12.000Z",
+     "firstSeenAt": "2026-12-07T11:59:44.590Z",
      "term": "AI"
     },
     {
@@ -1578,15 +1587,6 @@
      "url": "https://economictimes.indiatimes.com/ai/ai-insights/ai-upgrade-may-spare-indias-cctv-network-a-costly-overhaul/articleshow/136421137.cms",
      "publisher": "Economic Times",
      "at": "2026-12-03T13:36:10.000Z",
-     "firstSeenAt": "2026-12-04T02:01:21.689Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/anthropic-to-open-ai-lab-in-india-by-early-2027-plans-to-work-with-government-and-local-institutions-11796302308172.html",
-     "title": "Anthropic to open AI lab in India by early 2027, plans to work with government and local institutions",
-     "url": "https://www.livemint.com/companies/anthropic-to-open-ai-lab-in-india-by-early-2027-plans-to-work-with-government-and-local-institutions-11796302308172.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T13:28:38.000Z",
      "firstSeenAt": "2026-12-04T02:01:21.689Z",
      "term": "AI"
     }
@@ -3597,5 +3597,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-07T11:18:03.195Z"
+ "generatedAt": "2026-12-07T14:16:22.192Z"
 }
