@@ -10,7 +10,7 @@ import * as refreshRegistry from '../core/refresh.js';
 import { revalidatedJson } from '../core/store.js';
 import { withCanonicalSectors, isSectorSet, isSubValue, sectorSetValue, sectorSetOf, sectorValueLabel, sectorValueMatches, sectorTree, subValue, sameSubItem, canonicalSectorValue } from '../data/private-sectors.js';
 import * as watchlist from '../core/watchlist.js';
-import { sectorFunding, quarterRange, OTHER as OTHER_SECTORS } from '../data/sector-funding.js';
+import { sectorFunding, quarterRange, isFundingRound, OTHER as OTHER_SECTORS } from '../data/sector-funding.js';
 import { sectorFundingChartHtml, wireSectorFundingChart } from '../ui/sector-funding-chart.js';
 import { nameKey, privateCompanyMatcher, readPrivateCompanies } from '../data/private-companies.js';
 import { holdingMembership, watchScopeCompanies, isPreviousScope } from '../data/scope.js';
@@ -231,15 +231,15 @@ function details(row) {
     content.addEventListener('click', onPeer);
     offPeerClick = () => { content.removeEventListener('click', onPeer); offPeerClick = null; };
   }
-  if (sectorNews.status() !== 'ready') {
-    offSectorNews?.();
-    offSectorNews = sectorNews.onChange(() => {
-      const box = document.querySelector(`#drill-content [data-company-sector-news="${CSS.escape(key)}"]`);
-      if (box) box.outerHTML = sectorNewsCardHtml(row.company);
-      if (sectorNews.status() === 'ready' || sectorNews.status() === 'failed') { offSectorNews?.(); offSectorNews = null; }
-    });
-    void sectorNews.load();
-  }
+  // Every card opening revalidates the sector news (a conditional GET), so a newer capture reaches an
+  // open page; the card's box is redrawn once that read settles.
+  offSectorNews?.();
+  offSectorNews = sectorNews.onChange(() => {
+    const box = document.querySelector(`#drill-content [data-company-sector-news="${CSS.escape(key)}"]`);
+    if (box) box.outerHTML = sectorNewsCardHtml(row.company);
+    if (sectorNews.status() === 'ready' || sectorNews.status() === 'failed') { offSectorNews?.(); offSectorNews = null; }
+  });
+  void sectorNews.load();
   // The description file is read once, on the first card; when it lands, only the About block of
   // the card still showing this company is redrawn — a reader scrolled into the rounds stays put.
   if (profiles.status() !== 'ready') {
@@ -382,11 +382,22 @@ function sectorPicker(rows) {
       };
       menu.innerHTML = `<p class="text-xs font-semibold text-slate-700">Choose sectors, or open one to pick its sub-sectors</p>
         <input type="search" data-sector-find placeholder="Find a sector or sub-sector" aria-label="Find a sector or sub-sector" class="mt-2 w-full rounded-md border border-slate-200 px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        <div class="mt-2 max-h-80 overflow-y-auto">${tree.map(node).join('')}</div>
+        <div data-sector-list class="mt-2 max-h-80 overflow-y-auto">${tree.map(node).join('')}</div>
         <div class="mt-2 flex items-center justify-between border-t pt-2">
           <button type="button" data-sector-clear class="rounded-md px-2 py-1 text-sm font-semibold text-slate-700 hover:bg-slate-50">Clear</button>
           <button type="button" data-sector-apply class="rounded-md bg-indigo-600 px-3 py-1 text-sm font-semibold text-white">Show these</button></div>`;
       document.body.appendChild(menu);
+      // The picker never runs off the window: the list shrinks to the room below the button (Clear and
+      // Show these stay on screen), and opens above the button when there is more room there.
+      const fit = () => {
+        const list = menu.querySelector('[data-sector-list]'); list.style.maxHeight = '';
+        const b = btn.getBoundingClientRect(), chrome = menu.offsetHeight - list.offsetHeight, margin = 8;
+        const below = window.innerHeight - b.bottom - 6 - margin, above = b.top - 6 - margin;
+        const up = menu.offsetHeight > below && above > below;
+        list.style.maxHeight = `${Math.max(96, Math.min(list.offsetHeight, (up ? above : below) - chrome))}px`;
+        menu.style.top = `${Math.round(up ? Math.max(margin, b.top - 6 - menu.offsetHeight) : b.bottom + 6)}px`;
+      };
+      fit();
       btn.setAttribute('aria-expanded', 'true');
       const sync = n => { // the sector box reads its sub-sectors: all ticked, some (half), or none
         const subs = [...n.querySelectorAll('[data-sub-box]')], box = n.querySelector('[data-sector-box]');
@@ -498,7 +509,7 @@ function wireNewsPanel(root) {
   offNewsPanel?.(); offNewsPanel = null;
   root.querySelector('[data-sector-news-toggle]')?.addEventListener('click', () => {
     newsPanel = { ...newsPanel, open: !newsPanel.open }; saveNews();
-    if (newsPanel.open && sectorNews.status() !== 'ready') void sectorNews.load();
+    if (newsPanel.open) void sectorNews.load();
     paint();
   });
   root.querySelectorAll('[data-sector-news-pick]').forEach(b => b.addEventListener('click', () => { newsPanel = { ...newsPanel, sector: b.dataset.sectorNewsPick }; saveNews(); paint(); }));
@@ -514,6 +525,10 @@ function narrowTo({ sector, quarter, sectors }) {
     if (![...select.options].some(o => o.value === value)) select.add(new Option(label, value));
     if (select.value !== value) { select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })); }
   };
+  // The chart counts announced funding rounds only (no acquisitions, mergers or talks), so its drill-down
+  // narrows the deal type the same way; the table's count and export then describe the piece clicked.
+  const types = [...root.querySelectorAll('[data-table-filter]')].find(x => x.getAttribute('aria-label') === 'Deal types');
+  if (types) { const v = 'announced-funding'; if (types.value !== v && [...types.options].some(o => o.value === v)) { types.value = v; types.dispatchEvent(new Event('change', { bubbles: true })); } }
   if (quarter) { const { from, to } = quarterRange(quarter); const v = rangeValue(from, to); setFilter(0, v, rangeLabel(v)); }
   if (sector === OTHER_SECTORS) {
     const group = (sectors || []).filter(Boolean);
@@ -570,7 +585,7 @@ function paint() {
     filters:[periodFilter,
       sectorFilter(rows), fundingRoundFilter(rows), options('businessModel','Business models'),
       // Appended last, so a view saved before it existed keeps every earlier filter in its place.
-      { label:'Deal types', options:[{ value:'all', label:'All deal types' }, { value:'funding', label:'Funding rounds' }, { value:'mna', label:'Acquisitions & mergers' }, { value:'talks', label:'In talks (reported)' }], match:(r,v) => !v || v === 'all' ? true : v === 'funding' ? r.kind === 'funding' || !r.kind : v === 'mna' ? r.kind === 'acquisition' || r.kind === 'merger' : r.status === 'talks' }],
+      { label:'Deal types', options:[{ value:'all', label:'All deal types' }, { value:'funding', label:'Funding rounds' }, { value:'mna', label:'Acquisitions & mergers' }, { value:'talks', label:'In talks (reported)' }, { value:'announced-funding', label:'Funding rounds, announced (as in the chart)' }], match:(r,v) => !v || v === 'all' ? true : v === 'announced-funding' ? isFundingRound(r) : v === 'funding' ? r.kind === 'funding' || !r.kind : v === 'mna' ? r.kind === 'acquisition' || r.kind === 'merger' : r.status === 'talks' }],
     toolbarControls:bothControls(periodRange, sectorPicker(rows)),
     loading:!m.generatedAt && !m.readError,
     emptyMessage:emptyText(scope, all),
@@ -595,13 +610,17 @@ export function render(ctx) {
   ctxRef = ctx;
   if (!disposers.length) {
     // The multi-publisher capture is re-read on the same visible-page cadence as the Inc42 table.
-    const timer = setInterval(() => { if (document.visibilityState !== 'hidden') void dealFeed.load(); }, 5 * 60000);
-    disposers = [feed.onChange(paint), dealFeed.onChange(paint), feed.bindLifecycle(), () => clearInterval(timer),
+    // Sector news rides the same visible-page cadence once it has been read, and on return to the page.
+    const recheckNews = () => { if (sectorNews.status() !== 'idle') void sectorNews.load(); };
+    const timer = setInterval(() => { if (document.visibilityState !== 'hidden') { void dealFeed.load(); recheckNews(); } }, 5 * 60000);
+    const onVisible = () => { if (document.visibilityState === 'visible') recheckNews(); };
+    document.addEventListener('visibilitychange', onVisible);
+    disposers = [feed.onChange(paint), dealFeed.onChange(paint), feed.bindLifecycle(), () => clearInterval(timer), () => document.removeEventListener('visibilitychange', onVisible),
       sectorNews.onChange(() => { if (newsPanel.open) paint(); }),
-      refreshRegistry.register('private-market-news', { label:'Private Market', refresh:() => Promise.all([feed.refresh(), dealFeed.refresh()]).then(([r]) => r) })];
+      refreshRegistry.register('private-market-news', { label:'Private Market', refresh:() => Promise.all([feed.refresh(), dealFeed.refresh(), sectorNews.status() !== 'idle' ? sectorNews.load() : null]).then(([r]) => r) })];
   }
   paint(); void feed.load(); void dealFeed.load();
-  if (newsPanel.open && sectorNews.status() !== 'ready') void sectorNews.load();
+  if (newsPanel.open || sectorNews.status() !== 'idle') void sectorNews.load();
   if ((ctx.scope === 'portfolio' || heldCategory()) && !privateCompanies) void loadPrivateCompanies();
 }
 export function destroy() { offChart?.(); offChart = null; offNewsPanel?.(); offPeerClick?.(); offSectorNews?.(); offSectorNews = null; offProfiles?.(); offProfiles = null; ctxRef = null; view = table?.view || view; offTable?.(); offTable = null; table = null; disposers.forEach(fn => fn()); disposers = []; }

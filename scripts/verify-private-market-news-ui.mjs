@@ -147,6 +147,13 @@ try{
   await page.locator('[data-sector-news-pick="Healthtech"]').click();
   assert.equal(await page.locator('[data-sector-news] [data-sector-news-item]').count(),2);
   assert.match(await page.locator('[data-sector-news]').innerText(),/Every sector with a word list/);
+  // A newer sector-news capture reaches an open page on return to it (and on the 5-minute tick and
+  // Refresh), not only on the first read.
+  sectorNewsFile.newsCapturedAt='2026-12-07T11:00:00Z';sectorNewsFile.generatedAt='2026-12-07T11:01:00Z';
+  sectorNewsFile.sectors.Healthtech={count:3,items:[{id:'h3',title:'Diagnostics chain opens new labs',url:'https://example.com/h3',publisher:'Mint',at:'2026-12-07T09:00:00Z',term:'diagnostics'},...sectorNewsFile.sectors.Healthtech.items]};
+  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await page.waitForFunction(()=>document.querySelectorAll('[data-sector-news] [data-sector-news-item]').length===3,null,{timeout:10000});
+  assert.match(await page.locator('[data-sector-news]').innerText(),/Diagnostics chain opens new labs/,'the newer capture is shown without a reload');
   await page.locator('[data-sector-news-toggle]').click();
   assert.equal(await page.locator('[data-sector-news]').count(),0,'Hide closes the panel');
   await page.getByText('Fixture Company 2',{exact:true}).click();
@@ -209,6 +216,13 @@ try{
   const htNode=page.locator('[data-sector-menu] [data-sector-node="Healthtech"]');
   await htNode.locator('[data-sector-expand]').click();
   assert.deepEqual(await htNode.locator('[data-sub-row] span.truncate').allTextContents(),['Software','Not sub-classified'],'unfiled deals are their own child, listed last');
+  // On a short window the picker's Clear / Show these row stays on screen (it used to run off the bottom).
+  await page.locator('[data-sector-pick]').click();await page.setViewportSize({width:1440,height:560});
+  await page.locator('[data-sector-pick]').click();await aiNode.locator('[data-sector-expand]').click();
+  await page.locator('[data-sector-pick]').click();await page.locator('[data-sector-pick]').click();
+  const applyBox=await page.locator('[data-sector-apply]').boundingBox(),pickBox=await page.locator('[data-sector-pick]').boundingBox();
+  assert(applyBox&&applyBox.y>=0&&applyBox.y+applyBox.height<=560,`Show these is inside the window (button at ${pickBox?.y}, Show these ${applyBox?.y}–${applyBox&&applyBox.y+applyBox.height})`);
+  await page.setViewportSize({width:1440,height:1000});
   // Ticking the whole sector takes all of it again.
   await page.locator('[data-sector-find]').fill('');await aiNode.locator('[data-sector-box]').check();
   assert.equal(await aiNode.locator('[data-sub-box]:checked').count(),2,'ticking the sector ticks its sub-sectors');
@@ -228,6 +242,7 @@ try{
   assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI','a click narrows to the sector');
   assert.match(await page.getByRole('combobox',{name:'Funding period'}).inputValue(),/^range:2026-10-01:2026-12-31$/,'and to its quarter');
   assert.match(await page.locator('main').innerText(),/\b249 of 500/,'the table shows that sector and quarter');
+  assert.equal(await page.getByRole('combobox',{name:'Deal types'}).inputValue(),'announced-funding','the drill-down counts what the chart counts: announced funding rounds only');
   // An "Other sectors" piece narrows to the sectors it groups, not to the sector chosen before it.
   const ht=await page.locator('[data-fund-legend]').evaluateAll(b=>b.map(x=>x.dataset.sector).find(x=>x!=='AI'));
   await page.locator('[data-fund-chart] svg').evaluate((svg,ht)=>{const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('data-fund-piece','');r.setAttribute('data-sector','Other sectors');r.setAttribute('data-quarter','2026-Q4');r.setAttribute('data-sectors',JSON.stringify([ht]));r.setAttribute('width','40');r.setAttribute('height','40');svg.appendChild(r);},ht);
@@ -236,6 +251,7 @@ try{
   assert.match(await page.locator('main').innerText(),/\b250 of 500/,'the table shows the grouped sectors only');
   await page.locator('[data-fund-toggle]').click();
   assert.equal(await page.locator('[data-fund-chart]').count(),0,'Hide closes it');
+  await page.getByRole('combobox',{name:'Deal types'}).selectOption('all');
   await page.getByRole('combobox',{name:'Funding period'}).selectOption('latest');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('AI');await rounds.selectOption('Series A');await search.fill('Fixture Investor');

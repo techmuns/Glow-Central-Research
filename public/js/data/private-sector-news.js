@@ -8,14 +8,18 @@ const listeners = new Set();
 export const onChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 const emit = () => listeners.forEach((fn) => { try { fn(); } catch {} });
 
+// Every call revalidates (a conditional GET, 304 when unmoved), so a reader who keeps the page open
+// sees each new capture. Listeners hear only a change: a new file, or a read starting, failing or recovering.
+const stamp = (v) => (v ? `${v.generatedAt || ''}|${v.newsCapturedAt || ''}` : '');
 export function load() {
   if (pending) return pending;
+  const before = `${state}|${error || ''}|${stamp(data)}`;
   if (state === 'idle' || state === 'failed') { state = 'loading'; emit(); }
   pending = revalidatedJson('data/private-sector-news.json').then((value) => {
     if (value?.version !== 1 || !value.sectors || typeof value.sectors !== 'object') throw Error('Invalid sector news file');
-    data = value; state = 'ready'; error = null;
+    data = stamp(value) === stamp(data) ? data : value; state = 'ready'; error = null;
   }).catch((e) => { error = e?.message || 'unreadable'; state = data ? 'ready' : 'failed'; })
-    .finally(() => { pending = null; emit(); });
+    .finally(() => { pending = null; if (`${state}|${error || ''}|${stamp(data)}` !== before) emit(); });
   return pending;
 }
 export const status = () => state;
