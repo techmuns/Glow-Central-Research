@@ -27,6 +27,9 @@ const fixture = {
   ],
   signalCount: 4,
 };
+// 200 older non-India funding items, so "Show more" has a second page to reach (India only hides them).
+for (let i = 0; i < 200; i++) fixture.signals.push({ kind: 'funding', date: '2025-12-01', title: `Overseas drone round ${i}`, url: `https://example.com/f${i}`, source: 'Inc42', company: `Foreign Drone ${i}`, ticker: null, portfolio: false, bucket: null, india: false });
+fixture.signalCount = fixture.signals.length;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/json' };
 let fail = false;
 const server = createServer((req, res) => {
@@ -66,9 +69,17 @@ try {
   await drill.waitFor();
   assert.match(await drill.innerText(), /Supplies defence businesses \(B2B2G\)[\s\S]*2nd order[\s\S]*customer: HAL \(a defence business\)/);
   await page.keyboard.press('Escape');
+  // Each view keeps its own search and filters: a Public search does not follow the reader into Private.
+  await page.locator('[data-table-search]').fill('Supplier');
   // Private (C8).
   await page.locator('[data-theme-view="private"]').click();
-  await page.locator('tbody tr[data-row-key]', { hasText: 'DroneCo' }).waitFor();
+  await page.locator('tbody tr[data-row-key]', { hasText: 'DroneCo' }).waitFor({ timeout: 5000 });
+  assert.equal(await page.locator('[data-table-search]').inputValue(), '', 'Private does not inherit the Public search');
+  await page.locator('[data-theme-view="public"]').click();
+  assert.match(await page.locator('[data-table-search]').inputValue(), /^supplier$/i, 'Public keeps its own search');
+  assert.equal(await page.getByRole('combobox', { name: 'Order' }).inputValue(), 'b2b2g', 'and its Order filter');
+  await page.locator('[data-theme-view="private"]').click();
+  await page.locator('tbody tr[data-row-key]', { hasText: 'DroneCo' }).waitFor({ timeout: 5000 });
   assert.match(await page.locator('main').innerText(), /Not stated yet/);
   // Updates (C3): NEW since the last visit, India only by default, and the holding filter.
   await page.locator('[data-theme-view="updates"]').click();
@@ -76,7 +87,11 @@ try {
   assert.equal(await updates.locator('[data-theme-signal]').count(), 3, 'India only hides the Pentagon headline');
   assert.equal(await updates.getByText('NEW', { exact: true }).count(), 2, 'today’s two items are new since the last visit');
   await page.locator('[data-theme-india]').uncheck();
-  assert.equal(await updates.locator('[data-theme-signal]').count(), 4);
+  assert.equal(await updates.getByText('NEW', { exact: true }).count(), 2, 'NEW stays fixed for this visit through a filter change');
+  assert.equal(await updates.locator('[data-theme-signal]').count(), 150, 'the first page of 204');
+  assert.match(await updates.innerText(), /Showing the newest 150 of 204/);
+  await updates.locator('[data-theme-more]').click();
+  assert.equal(await updates.locator('[data-theme-signal]').count(), 204, 'every counted update is reachable');
   await page.locator('[data-theme-mine-only]').check();
   assert.equal(await updates.locator('[data-theme-signal]').count(), 1, 'only the update naming a family holding');
   const u = await updates.innerText(); assert.match(u, /Your holding/); assert.match(u, /Order from a defence business/);
@@ -85,6 +100,14 @@ try {
   assert(await page.locator('[data-theme-thesis]').count() >= 8);
   assert.match(await page.locator('[data-theme-theses]').innerText(), /VC · Blume Ventures[\s\S]*Sell-side · Goldman Sachs/i);
   assert.equal(await page.locator('main b').count(), 0, 'nothing from the data is markup');
+  // An open tab re-reads the tracker on return to the page: a newer build reaches it without a reload.
+  await page.locator('[data-theme-view="public"]').click();
+  await page.locator('[data-table-search]').fill('');
+  await page.getByRole('combobox', { name: 'Order' }).selectOption('all');
+  fixture.generatedAt = new Date(Date.now() + 60000).toISOString();
+  fixture.public.push({ ...fixture.public[0], key: 'NEWC', ticker: 'NEWC', name: 'Newly Added Castings Ltd', inBook: false });
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.locator('tbody tr[data-row-key]', { hasText: 'Newly Added Castings' }).waitFor({ timeout: 10000 });
   // A failed read is said, not shown as an empty theme.
   fail = true;
   const p2 = await ctx.newPage();

@@ -3,7 +3,7 @@
 // Offline: no server, no network.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { THEMES, themeById, isThemeText, customerOf, isOrderText, bucketOf, readingOf, READING_LABEL, ORDER_OF } from '../public/js/data/themes.js';
+import { THEMES, themeById, isThemeText, customerOf, isOrderText, bucketOf, readingOf, READING_LABEL, ORDER_OF, isDefenceOnlyBuyer } from '../public/js/data/themes.js';
 
 const t = themeById('defence-components');
 assert(t && THEMES[0] === t, 'the client’s case study is the first theme');
@@ -20,6 +20,9 @@ assert.equal(cust('BEL receives orders worth Rs.648 Crore'), null, 'a filing tha
 assert.equal(cust('Receipt of order from Utkal Alumina International Ltd'), null, 'a buyer outside the theme decides nothing');
 assert.equal(cust('Hindustan Aeronautics board meeting outcome'), null, 'no order, no customer');
 assert(isOrderText('We have received a purchase order from Bharat Forge'));
+// A defence-only buyer places a company in the theme on its own; a diversified or generic one does not.
+for (const b of ['HAL', 'GRSE', 'DRDO', 'Indian Navy', 'Mazagon Dock', 'BrahMos']) assert(isDefenceOnlyBuyer(t, b), `${b} is a defence-only buyer`);
+for (const b of ['L&T', 'Larsen & Toubro', 'BEML', 'Government of India', 'GoI', 'Directorate General', 'Boeing']) assert(!isDefenceOnlyBuyer(t, b), `${b} is not a defence-only buyer`);
 assert(!isOrderText('Notice of annual general meeting'));
 
 // The theme's words, and the words that only look like them.
@@ -70,4 +73,8 @@ for (const s of d.signals) {
 }
 const stamps = d.signals.map((s) => s.date); assert.deepEqual(stamps, [...stamps].sort().reverse(), 'signals newest first');
 assert(d.private.every((p) => !/[:?!]/.test(p.name)), 'no headline fragment is a company name');
+// An order from a defence-only buyer admits the company even with none of the theme's words in the filing.
+assert(d.public.some((r) => /Investment & Precision Castings/i.test(r.name) && r.reading === 'b2b2g'), 'IPCL’s HAL order puts it in the theme');
+assert(d.public.some((r) => /Shree Refrigerations/i.test(r.name) && r.reading === 'b2b2g'), 'Shree Refrigerations’ GRSE order puts it in the theme');
+assert(!d.public.some((r) => /^(?:Seamec|Artson|Chiraharit|Midwest|Mstc)/i.test(r.name)), 'a diversified or generic buyer alone does not admit a company');
 console.log(`PASS themes: B2B2G read from the buyer a filing names (HAL Offshore, unnamed and non-defence buyers decide nothing), theme words and noise, drivers/blockers, 1st/2nd order, sourced theses; shipped tracker ${d.public.length} listed / ${d.private.length} private / ${d.signals.length} signals all re-read the same way`);

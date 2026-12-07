@@ -40,6 +40,20 @@ const DEFENCE_PRIMES = [
   'Honeywell Aerospace', 'Leonardo', '\\bMBDA\\b', 'Saab', 'Embraer', 'Data Patterns?', 'Astra Microwave', 'Zen Technologies',
 ];
 
+/** Buyers whose orders are defence work by their nature: an order from one of these places a company in
+ *  the theme even when the filing uses none of the theme's words. Diversified buyers (L&T, BEML, Bharat
+ *  Forge, Cochin Shipyard, foreign aircraft makers) and generic government names (Government of India,
+ *  a Directorate General) are left out: their orders count only when the filing itself is about defence. */
+const DEFENCE_ONLY_BUYERS = [
+  '\\bHAL\\b(?!\\s+Offshore)', 'Hindustan Aeronautics', '\\bBEL\\b', 'Bharat Electronics', '\\bBDL\\b', 'Bharat Dynamics',
+  'Mazagon Dock', 'Garden Reach', '\\bGRSE\\b', 'Goa Shipyard', 'BrahMos', 'Tata Advanced Systems', '\\bTASL\\b', 'Kalyani Strategic',
+  'Adani Defen[cs]e', 'Mahindra Defen[cs]e', 'Solar Defen[cs]e', 'Munitions India', 'Armoured Vehicles Nigam',
+  'Advanced Weapons and Equipment India', 'Yantra India', 'Gliders India', 'India Optel', 'Troop Comforts',
+  'Ministry of Defen[cs]e', '\\bMoD\\b', 'Department of Military Affairs', 'Department of Defen[cs]e(?: Production| Research)?',
+  '\\bDRDO\\b', 'Defen[cs]e Research (?:and|&) Development', 'Indian Army', 'Indian Navy', 'Indian Air Force', '\\bIAF\\b',
+  'Coast Guard', 'Border Security Force', '\\bBSF\\b', 'Army (?:Base|Ordnance|Headquarters)', 'Naval Dockyard', 'Military Engineer Services',
+];
+
 export const THEMES = [{
   id: 'defence-components',
   label: 'Components for Defence (India)',
@@ -65,6 +79,7 @@ export const THEMES = [{
   privateSubsectors: rx('^(?:defen[cs]e ?tech|drone ?tech|drones?|aerial vehicles|aeriel vehicles|aerospace)$'),
   governmentBuyers: rx(GOVERNMENT_BUYERS.join('|')),
   defencePrimes: rx(DEFENCE_PRIMES.join('|')),
+  defenceOnlyBuyers: rx(DEFENCE_ONLY_BUYERS.join('|')),
   // C5: the sector map's drivers and blockers, as WORDS in a headline (a topic reading, never a verdict).
   driverWords: rx('\\b(?:approv(?:es|ed|al|als)|clears?|cleared|DAC|AoN|acceptance of necessity|orders?|contracts?|exports?|indigeni[sz]ation|Make in India|self-reliance|Atmanirbhar|budget|capex|procurement|tenders?|positive indigenisation list|emergency procurement|L1)\\b'),
   blockerWords: rx('\\b(?:delays?|delayed|cancel(?:s|led|lation)?|scrap(?:s|ped)?|probe|penalty|blacklist(?:ed)?|shortages?|import dependence|bottlenecks?|cuts?|halt(?:s|ed)?|bans?|banned|default(?:s|ed)?|slowdown|setback|grounded)\\b'),
@@ -145,3 +160,5 @@ export const READING_LABEL = {
 };
 /** C2: first-order (directly in the sector, selling to the government) vs second-order (supplies them). */
 export const ORDER_OF = { prime: '1st order', b2b2g: '2nd order', direct: '1st order', both: '1st & 2nd order', unknown: 'Not known' };
+/** True when the named buyer's orders are defence work by nature (see DEFENCE_ONLY_BUYERS). */
+export const isDefenceOnlyBuyer = (theme, name) => !!name && theme.defenceOnlyBuyers.test(name);

@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rename
 import { resolve, join } from 'node:path';
 import { readNewsJson } from './lib/news-json-storage.mjs';
 import { loadEverything } from './lib/news-store.mjs';
-import { THEMES, isThemeText, customerOf, isOrderText, bucketOf, readingOf } from '../public/js/data/themes.js';
+import { THEMES, isThemeText, isDefenceOnlyBuyer, customerOf, isOrderText, bucketOf, readingOf } from '../public/js/data/themes.js';
 import { MARKET_CHATTER } from '../public/js/data/private-sector-terms.js';
 import { consolidateDeals, fromInc42Row } from '../public/js/data/private-deals-shared.js';
 import { readPrivateCompanies, privateCompanyMatcher, nameKey } from '../public/js/data/private-companies.js';
@@ -100,12 +100,20 @@ function build(theme) {
     const themed = isThemeText(theme, text);
     const resolved = (r.ticker && !/^BSE:/.test(r.ticker) ? r.ticker : tickerOfName.get(nameKey(r.company))) || null;
     const known = members.has(resolved || `name:${nameKey(r.company)}`);
-    if (!byName && !themed && !known) continue;
+    // The buyer an order names is read BEFORE the theme gate: an order from HAL or GRSE admits the
+    // company on the buyer-based rule even when the filing uses none of the theme's words (Investment &
+    // Precision Castings' HAL order, Shree Refrigerations' GRSE order). A company is never its own buyer.
+    const order = isOrderText(r.text);
+    const named0 = order ? customerOf(theme, r.text) : null;
+    const notSelf = named0 && !String(r.company || '').toLowerCase().includes(named0.name.toLowerCase()) ? named0 : null;
+    // A diversified buyer (L&T, a generic "Government of India") counts only on a filing about defence;
+    // a defence-only buyer (HAL, GRSE, DRDO, the forces) counts on its own.
+    const customer = notSelf && (themed || isDefenceOnlyBuyer(theme, notSelf.name)) ? notSelf : null;
+    if (!byName && !themed && !known && !customer) continue;
     const m = member(r.ticker, r.company); named(m, r.company);
     if (byName) m.why.add('its name says aerospace or defence');
     if (themed) { m.why.add('its filings mention defence'); m.themeFilings += 1; }
-    const order = isOrderText(r.text);
-    const customer = order ? customerOf(theme, r.text) : null;
+    if (customer) m.why.add(customer.kind === 'prime' ? 'a filed order from a defence business' : 'a filed order from a government defence buyer');
     // An order counts only when it is a defence order: the filing mentions defence or names a defence or
     // government buyer. BEML's Coal India order is not defence work.
     if (order && (themed || customer)) m.orders += 1;

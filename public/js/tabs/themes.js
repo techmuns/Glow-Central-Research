@@ -13,6 +13,7 @@
 import { TAB_META } from './catalog.js';
 import { THEMES, themeById, READING_LABEL, ORDER_OF } from '../data/themes.js';
 import * as tracker from '../data/theme-tracker.js';
+import * as refreshRegistry from '../core/refresh.js';
 import { sectionHead, scoreTable, openDrill } from '../ui/screener.js';
 import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
@@ -20,7 +21,14 @@ import { exportRows } from '../ui/export.js';
 export const meta = TAB_META.themes;
 const VIEWS = [['public', 'Public'], ['private', 'Private'], ['updates', 'Updates'], ['theses', 'Theses']];
 const STATE_KEY = 'glow:themes:view:v1';
-let ctxRef = null, table = null, tableView = {}, offData = null;
+let ctxRef = null, table = null, tableOwner = null, tableView = {}, offData = null, lifecycle = [];
+// The NEW baseline is fixed for the mounted visit: read once per theme before this visit marks anything
+// seen, so a repaint (a filter, a background re-read) keeps the badges; the stored watermark moves on
+// for the next visit only.
+let baseline = {};
+// Updates show a page at a time; every counted row is reachable through "Show more".
+const UPDATES_PAGE = 150;
+let updatesShown = UPDATES_PAGE;
 let state = (() => { try { const v = JSON.parse(localStorage.getItem(STATE_KEY) || 'null'); if (v && typeof v === 'object') return { theme: themeById(v.theme) ? v.theme : THEMES[0].id, view: VIEWS.some(([id]) => id === v.view) ? v.view : 'public', india: v.india !== false, kind: ['all', 'filing', 'news', 'funding'].includes(v.kind) ? v.kind : 'all', mine: v.mine === true }; } catch {} return { theme: THEMES[0].id, view: 'public', india: true, kind: 'all', mine: false }; })();
 const save = () => { try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {} };
 
@@ -148,7 +156,7 @@ function updatesHtml(d, seenBefore) {
       <label class="inline-flex items-center gap-1.5 text-xs text-slate-700"><input type="checkbox" data-theme-mine-only ${state.mine ? 'checked' : ''}> Only my holdings</label>
       <span class="text-xs text-slate-500">${rows.length} of ${d.signals.length} shown${d.signalCount > d.signals.length ? ` (the newest ${d.signals.length} of ${d.signalCount} kept)` : ''}</span>
     </div>
-    ${rows.length ? `<ol class="mt-3 space-y-2 overflow-y-auto pr-1 scrollbar-thin" style="max-height:min(720px, calc(100vh - 260px))">${rows.slice(0, 150).map(item).join('')}</ol>` : '<p class="mt-3 text-sm text-slate-600">No update matches these choices.</p>'}
+    ${rows.length ? `<ol class="mt-3 space-y-2 overflow-y-auto pr-1 scrollbar-thin" style="max-height:min(720px, calc(100vh - 260px))">${rows.slice(0, updatesShown).map(item).join('')}</ol>${rows.length > updatesShown ? `<div class="mt-2 flex items-center gap-2 text-xs text-slate-500"><span>Showing the newest ${updatesShown} of ${rows.length}.</span><button type="button" data-theme-more class="rounded-md px-2 py-1 font-semibold text-brand-600 ring-1 ring-slate-200 hover:bg-slate-50">Show ${Math.min(UPDATES_PAGE, rows.length - updatesShown)} more</button></div>` : ''}` : '<p class="mt-3 text-sm text-slate-600">No update matches these choices.</p>'}
     <p class="mt-3 text-xs text-slate-500">Filings of companies in the theme, headlines with the theme’s words (share-price chatter left out) and funding rounds, newest first. “Driver” and “Blocker” are words in the headline, not a verdict. NEW means newer than your last visit to this tab on this device.</p></section>`;
 }
 function thesesHtml(theme) {
@@ -162,20 +170,22 @@ function thesesHtml(theme) {
 function paint() {
   if (!ctxRef) return;
   const root = ctxRef.root, theme = themeById(state.theme) || THEMES[0];
-  if (table) { tableView[state.view] = table.view; }
+  if (table) { tableView[tableOwner] = table.view; }
   const st = tracker.status(theme.id), d = tracker.data(theme.id);
   const picker = THEMES.length > 1 ? `<select data-theme-pick aria-label="Theme" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm">${THEMES.map((t) => `<option value="${esc(t.id)}" ${t.id === theme.id ? 'selected' : ''}>${esc(t.label)}</option>`).join('')}</select>` : `<span class="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100">${esc(theme.label)}</span>`;
   const rule = `<div data-theme-rule class="mb-4 grid gap-2 md:grid-cols-2">
     <p class="rounded-xl bg-emerald-50/60 px-3 py-2 text-xs text-emerald-900 ring-1 ring-emerald-100"><strong>In the theme (the target):</strong> ${esc(theme.include)}</p>
     <p class="rounded-xl bg-amber-50/60 px-3 py-2 text-xs text-amber-900 ring-1 ring-amber-100"><strong>Kept aside:</strong> ${esc(theme.exclude)}</p></div>`;
   const head = sectionHead({ title: 'Themes', description: `${esc(theme.askedBy)} Your own label, not a GICS sector.`, meta: picker });
-  if (st === 'idle' || st === 'loading') { root.innerHTML = `${head}${rule}<p class="text-sm text-slate-500">Reading the theme tracker…</p>`; table = null; wire(root); return; }
-  if (st === 'failed') { root.innerHTML = `${head}${rule}<p class="text-sm text-slate-600">The theme tracker could not be read (${esc(tracker.readError(theme.id) || 'unreadable')}). This is a failed read, not an empty theme.</p>`; table = null; wire(root); return; }
-  const seenBefore = tracker.lastSeen(theme.id);
+  if (st === 'idle' || st === 'loading') { root.innerHTML = `${head}${rule}<p class="text-sm text-slate-500">Reading the theme tracker…</p>`; table = null; tableOwner = null; wire(root); return; }
+  if (st === 'failed') { root.innerHTML = `${head}${rule}<p class="text-sm text-slate-600">The theme tracker could not be read (${esc(tracker.readError(theme.id) || 'unreadable')}). This is a failed read, not an empty theme.</p>`; table = null; tableOwner = null; wire(root); return; }
+  if (!Object.hasOwn(baseline, theme.id)) baseline[theme.id] = tracker.lastSeen(theme.id);
+  const seenBefore = baseline[theme.id];
   const fresh = d.signals.filter((s) => seenBefore && s.date > seenBefore).length;
   const counts = { public: d.public.length, private: d.private.length, updates: fresh ? `${fresh} new` : d.signals.length, theses: theme.theses.length };
   const tabs = `<div data-theme-views class="mb-3 inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${VIEWS.map(([id, label]) => seg('data-theme-view', id, `${label} <span class="${state.view === id ? 'text-indigo-100' : 'text-slate-400'}">${counts[id]}</span>`, state.view === id)).join('')}</div>`;
   table = state.view === 'public' ? publicTable(d) : state.view === 'private' ? privateTable(d) : null;
+  tableOwner = table ? state.view : null;
   const body = table ? table.html : state.view === 'updates' ? updatesHtml(d, seenBefore) : thesesHtml(theme);
   root.innerHTML = `${head}${rule}${sectorMap(d)}${tabs}${body}
     <p class="mt-3 text-xs text-slate-500">Tracker built ${esc(day(d.generatedAt))} from ${d.inputs.filings.toLocaleString('en-IN')} exchange filings (${esc(day(d.inputs.filingsFrom))} – ${esc(day(d.inputs.filingsTo))}), the news capture and ${d.inputs.fundingDeals.toLocaleString('en-IN')} private funding reports; rebuilt after each capture. A listed company’s reading comes from the buyer its own filings name: an order from HAL, BEL, Mazagon Dock or another defence business means it supplies them (B2B2G); an order from the Ministry of Defence, DRDO or the forces means it sells to government directly.</p>`;
@@ -184,16 +194,36 @@ function paint() {
   if (state.view === 'updates') tracker.markSeen(theme.id, d.signals[0]?.date);
 }
 function wire(root) {
+  root.querySelector('[data-theme-more]')?.addEventListener('click', () => {
+    const list = root.querySelector('[data-theme-updates] ol'), top = list?.scrollTop;
+    updatesShown += UPDATES_PAGE; paint();
+    const next = ctxRef?.root.querySelector('[data-theme-updates] ol'); if (next && top != null) next.scrollTop = top;
+  });
   root.querySelector('[data-theme-pick]')?.addEventListener('change', (e) => { state = { ...state, theme: e.target.value }; save(); void tracker.load(state.theme); paint(); });
-  root.querySelectorAll('[data-theme-view]').forEach((b) => b.addEventListener('click', () => { if (table) tableView[state.view] = table.view; state = { ...state, view: b.dataset.themeView }; save(); paint(); }));
-  root.querySelectorAll('[data-theme-kind]').forEach((b) => b.addEventListener('click', () => { state = { ...state, kind: b.dataset.themeKind }; save(); paint(); }));
-  root.querySelector('[data-theme-india]')?.addEventListener('change', (e) => { state = { ...state, india: e.target.checked }; save(); paint(); });
-  root.querySelector('[data-theme-mine-only]')?.addEventListener('change', (e) => { state = { ...state, mine: e.target.checked }; save(); paint(); });
+  root.querySelectorAll('[data-theme-view]').forEach((b) => b.addEventListener('click', () => { if (table) tableView[tableOwner] = table.view; table = null; tableOwner = null; state = { ...state, view: b.dataset.themeView }; save(); paint(); }));
+  root.querySelectorAll('[data-theme-kind]').forEach((b) => b.addEventListener('click', () => { state = { ...state, kind: b.dataset.themeKind }; updatesShown = UPDATES_PAGE; save(); paint(); }));
+  root.querySelector('[data-theme-india]')?.addEventListener('change', (e) => { state = { ...state, india: e.target.checked }; updatesShown = UPDATES_PAGE; save(); paint(); });
+  root.querySelector('[data-theme-mine-only]')?.addEventListener('change', (e) => { state = { ...state, mine: e.target.checked }; updatesShown = UPDATES_PAGE; save(); paint(); });
 }
 export function render(ctx) {
   ctxRef = ctx;
   offData ||= tracker.onChange(() => paint());
+  if (!lifecycle.length) {
+    // The tracker is rebuilt after every capture, so an open tab re-reads it on the visible-page tick,
+    // on return to the page (sleep, another tab) and from the header's Refresh.
+    const recheck = () => { if (document.visibilityState !== 'hidden') void tracker.load(state.theme); };
+    const timer = setInterval(recheck, 5 * 60000);
+    const onVisible = () => { if (document.visibilityState === 'visible') recheck(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('online', recheck);
+    lifecycle = [() => clearInterval(timer), () => document.removeEventListener('visibilitychange', onVisible), () => window.removeEventListener('online', recheck),
+      refreshRegistry.register('themes', { label: 'Themes', refresh: () => tracker.load(state.theme).then(() => (tracker.readError(state.theme) ? { failed: 1, error: tracker.readError(state.theme) } : { checked: 1 })) })];
+  }
   paint();
   void tracker.load(state.theme);
 }
-export function destroy() { offData?.(); offData = null; if (table) tableView[state.view] = table.view; table = null; ctxRef = null; }
+export function destroy() {
+  offData?.(); offData = null; lifecycle.forEach((fn) => fn()); lifecycle = [];
+  if (table) tableView[tableOwner] = table.view; table = null; tableOwner = null; ctxRef = null;
+  baseline = {}; updatesShown = UPDATES_PAGE;
+}

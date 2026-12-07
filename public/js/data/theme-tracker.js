@@ -9,15 +9,21 @@ export const onChange = (fn) => { listeners.add(fn); return () => listeners.dele
 const emit = () => listeners.forEach((fn) => { try { fn(); } catch {} });
 const entry = (id) => cache.get(id) || cache.set(id, { state: 'idle', data: null, error: null, pending: null }).get(id);
 
+// Every call revalidates (a conditional GET, 304 when unmoved): the tab calls it on mount, on the
+// visible-page tick, on return to the page and from Refresh. Listeners hear only a change — a new
+// file, or a read starting, failing or recovering — so an unchanged tick never repaints the tab.
+const stamp = (v) => (v ? `${v.generatedAt || ''}|${v.signalCount ?? ''}` : '');
 export function load(id) {
   const e = entry(id);
   if (e.pending) return e.pending;
+  const before = `${e.state}|${e.error || ''}|${stamp(e.data)}`;
   if (e.state !== 'ready') { e.state = 'loading'; emit(); }
   e.pending = revalidatedJson(`data/themes/${encodeURIComponent(id)}.json`).then((value) => {
     if (value?.version !== 1 || value.themeId !== id || !Array.isArray(value.public) || !Array.isArray(value.private) || !Array.isArray(value.signals)) throw Error('Invalid theme tracker file');
-    e.data = value; e.state = 'ready'; e.error = null;
+    if (stamp(value) !== stamp(e.data)) e.data = value;
+    e.state = 'ready'; e.error = null;
   }).catch((error) => { e.error = error?.message || 'unreadable'; e.state = e.data ? 'ready' : 'failed'; })
-    .finally(() => { e.pending = null; emit(); });
+    .finally(() => { e.pending = null; if (`${e.state}|${e.error || ''}|${stamp(e.data)}` !== before) emit(); });
   return e.pending;
 }
 export const status = (id) => entry(id).state;
