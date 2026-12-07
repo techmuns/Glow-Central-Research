@@ -1,3 +1,4 @@
+import { holdAppReload } from '../core/app-updates.js';
 import { TAB_META } from './catalog.js';
 import * as refreshRegistry from '../core/refresh.js';
 import { pauseFamilySession } from '../data/family-session.js';
@@ -1075,6 +1076,8 @@ async function submitCurrent(retryQuestion) {
   // "whatever scope is mounted right now" would change meaning mid-answer.
   const generation = { controller: new AbortController(), paintQueued: false, scope: ctxRef?.scope || state.scope, question, startedAt: performance.now() };
   generations.set(session.id, generation);
+  // An answer being written must finish before a new release reloads this tab.
+  generation.releaseReload = holdAppReload();
   watchEvidenceInvalidation();
   setPhase(session, 'Opening every dashboard source…');
   paintAll();
@@ -1170,6 +1173,7 @@ async function submitCurrent(retryQuestion) {
     clearTimeout(generation.deadline);
     resumePortfolioSync();
     generations.delete(session.id);
+    generation.releaseReload?.();
     if (session.status === 'answering') session.status = 'idle';
     if (activeId === session.id && ctxRef) {
       const transcript = ctxRef.root.querySelector('[data-research-transcript]');

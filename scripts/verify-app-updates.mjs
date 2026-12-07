@@ -121,6 +121,21 @@ console.log('PASS failed/successful installs preserve the open reader, cache han
   assert.equal(reloads, 3, 'and it moves as soon as they leave the field');
   typingDoc.dispatchEvent(new Event('visibilitychange'));
   assert.equal(reloads, 3, 'and only once');
+  // Work in flight (a paid report being written, an answer streaming) holds the move even when idle
+  // or hidden, and the tab moves as soon as the work has finished.
+  const { holdAppReload, appReloadHeld } = await import('../public/js/core/app-updates.js');
+  let finish; const report = new Promise((r) => { finish = r; });
+  holdAppReload(report);
+  assert(appReloadHeld(), 'a report being written holds the reload');
+  const busyDoc = Object.assign(new EventTarget(), { body: node(), createElement: () => node(), visibilityState: 'hidden', activeElement: null });
+  const sw5 = new EventTarget(); sw5.controller = {};
+  offerAppUpdate(new EventTarget(), { doc: busyDoc, win, sw: sw5 });
+  sw5.dispatchEvent(new Event('controllerchange'));
+  assert.equal(reloads, 3, 'a tab writing a report is not reloaded, even hidden');
+  assert.equal(busyDoc.body.children.length, 1, 'it says it will refresh once the report is saved');
+  finish();
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(reloads, 4, 'and moves as soon as the report has finished');
   // An update another tab already started (installing, its updatefound already fired) is still offered.
   const sw3 = new EventTarget(); sw3.controller = {}; const reg3 = new EventTarget();
   const installing = new EventTarget(); installing.state = 'installing'; reg3.installing = installing;

@@ -37,7 +37,28 @@ export function watchAppUpdates(registration, {
 // ANOTHER TAB MAY NOT KEEP RUNNING THE OLD RELEASE. Once the new worker takes over, the old release
 // cache is gone and any module that tab loads later comes from the new release, mixed into its old
 // module graph. So it moves too: at once when it is hidden or idle, and — when its reader is typing in
-// a field — as soon as they leave that field or the tab, with a notice saying so and a Refresh now.
+// a field, or a report or answer is still being written (holdAppReload) — as soon as that is over,
+// with a notice saying so and a Refresh now.
+// WORK IN FLIGHT HOLDS THE MOVE. A report being written (a paid model call) or an answer streaming
+// must finish and save before this tab reloads, so anything that must not be cut off registers here.
+// `holdAppReload(promise)` holds until the promise settles; with no promise it returns a release
+// function to call when the work ends.
+const holds = new Set();
+const holdWaiters = new Set();
+export function holdAppReload(promise) {
+  const token = {};
+  holds.add(token);
+  let released = false;
+  const release = () => {
+    if (released) return; released = true;
+    holds.delete(token);
+    if (!holds.size) for (const fn of [...holdWaiters]) { try { fn(); } catch { /* a closed notice */ } }
+  };
+  if (promise && typeof promise.then === 'function') promise.then(release, release);
+  return release;
+}
+export const appReloadHeld = () => holds.size > 0;
+
 export function offerAppUpdate(registration, { doc = document, win = window, sw = navigator.serviceWorker } = {}) {
   if (!registration || !sw || typeof sw.addEventListener !== 'function') return () => {};
   let bar = null, asked = false, stopped = false;
@@ -86,13 +107,17 @@ export function offerAppUpdate(registration, { doc = document, win = window, sw 
   // A first visit has no controller yet: the first worker's claim is an install, not a new release,
   // and reloading a page the reader is already using would interrupt them for nothing.
   let hadController = !!sw.controller;
+  const safe = () => !holds.size && (doc.visibilityState === 'hidden' || !typing());
   const onControl = () => {
     if (!hadController) { hadController = true; return; }
-    if (asked || doc.visibilityState === 'hidden' || !typing()) { moveNow(); return; }
-    show('A new version is now active — this tab will refresh when you finish typing.', 'Refresh now', moveNow);
-    const later = () => { if (doc.visibilityState === 'hidden' || !typing()) moveNow(); };
+    if (asked || safe()) { moveNow(); return; }
+    show(holds.size
+      ? 'A new version is now active — this tab will refresh when the report it is writing has finished and been saved.'
+      : 'A new version is now active — this tab will refresh when you finish typing.', 'Refresh now', moveNow);
+    const later = () => { if (!moving && safe()) moveNow(); };
     doc.addEventListener('visibilitychange', later);
     doc.addEventListener('focusout', () => setTimeout(later, 0));
+    holdWaiters.add(() => setTimeout(later, 0));
   };
   registration.addEventListener?.('updatefound', onFound);
   sw.addEventListener('controllerchange', onControl);

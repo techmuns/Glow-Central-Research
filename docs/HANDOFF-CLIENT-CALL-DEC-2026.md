@@ -157,6 +157,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 ---
 
 ## Update log
+- 7 Dec 2026 — Review round 8: a tab still writing a 5-Minute Idea or an Ask Research answer is no longer refreshed by a new release; it moves once the work has finished and been saved (`holdAppReload` in `core/app-updates.js`).
 
 - **7 Dec 2026** — Handoff created. Every item checked against merged PRs and the code on main.
   #1622 merged. A personal cloud environment `glow-central-research` was created that allows the

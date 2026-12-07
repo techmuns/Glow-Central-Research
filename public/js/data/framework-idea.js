@@ -21,6 +21,7 @@
 // its writer's browser. So here: a read has FOUR answers and they are never merged (found / none /
 // unreadable / no-store); a save retries and says whether it landed; a generation runs to completion
 // and saves itself whatever the popup does; and a device holding a copy the desk lacks offers it.
+import { holdAppReload } from '../core/app-updates.js';
 
 export const IDEA_ROUTE = 'api/framework-idea';
 export const ARCHIVE_DIR = 'data/framework-ideas';
@@ -280,5 +281,7 @@ export function generateIdea({ ticker, name, base = null, force = false }, { wri
     notify();
     return job;
   })().finally(() => { inflight.delete(t); });
+  // A report being written must finish and save before a new release reloads this tab.
+  holdAppReload(job.done);
   return job;
 }
