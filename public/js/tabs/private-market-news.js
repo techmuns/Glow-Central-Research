@@ -16,6 +16,8 @@ import { nameKey, privateCompanyMatcher, readPrivateCompanies } from '../data/pr
 import { holdingMembership, watchScopeCompanies, isPreviousScope } from '../data/scope.js';
 import * as profiles from '../data/private-company-profiles.js';
 import { profileKey, roundsFor, hostOf, safeHttpUrl } from '../data/private-company-profiles-shared.js';
+import { peersFor } from '../data/private-peers.js';
+import * as sectorNews from '../data/private-sector-news.js';
 
 export const meta = TAB_META['private-market-news'];
 let ctxRef = null, table = null, view = null, offTable = null, disposers = [], viewScope = null;
@@ -172,6 +174,47 @@ function recordHtml(row) {
     ${row.sourceMissing ? '<p class="mt-3 text-sm">Retained observation: this row is absent from the latest successful read of its article.</p>' : ''}
     ${row.revisions?.length ? `<details class="mt-3 text-xs"><summary>${row.revisions.length} earlier source version(s)</summary>${row.revisions.map(v => `<p class="mt-3"><strong>Captured ${esc(time(v.capturedAt))}</strong><br>${Object.entries(v.sourceFields || {}).map(([label,value]) => `${esc(label)}: ${esc(value)}`).join('<br>')}</p>`).join('')}</details>` : ''}<p class="mt-4">${link(row)} · ${esc(row.sourceTitle || row.title || '')}</p></details>`;
 }
+// B1: MORE LIKE THIS — other companies whose deals are filed under the same sector, closest first.
+// Each name opens that company's own card. The reason a peer is listed is printed beside it.
+let peerRows = new Map(), offPeerClick = null, offSectorNews = null;
+function peersHtml(name) {
+  const { peers, total, sectors } = peersFor(name, dealRows());
+  peerRows = new Map(peers.map(p => [p.latest.id, p.latest]));
+  const box = body => `<section data-company-peers class="mt-5"><h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">More like this · peers${total ? ` · ${total} in ${esc(sectors.join(' · '))}` : ''}</h3>${body}</section>`;
+  if (!sectors.length) return box('<p class="mt-2 text-sm text-slate-600">No sector is reported on this company’s captured deals, so peers cannot be listed.</p>');
+  if (!peers.length) return box(`<p class="mt-2 text-sm text-slate-600">No other company in ${esc(sectors.join(' · '))} has a captured deal yet.</p>`);
+  const item = p => {
+    const r = p.latest, round = r.kind && r.kind !== 'funding' ? dealText(r) : (r.round && !/^[-–—_]$/.test(r.round) ? r.round : 'Round type not stated');
+    return `<li class="rounded-xl p-2.5 ring-1 ring-slate-100">
+      <div class="flex flex-wrap items-baseline justify-between gap-2"><button type="button" data-peer="${esc(r.id)}" class="text-left text-sm font-semibold text-brand-600 hover:underline">${esc(p.name)}</button><span class="text-xs tabular-nums text-slate-600">${esc(round)} · ${esc(r.amount && !/^[-–—_]$/.test(r.amount) ? r.amount : 'amount not stated')} · ${esc(isoDay(r.dateISO) || 'date not stated')}</span></div>
+      <p class="mt-0.5 text-xs text-slate-500">${esc([p.subsector, p.businessModel].filter(Boolean).join(' · ') || p.sector)}${p.deals > 1 ? ` · ${p.deals} deals captured` : ''}</p>
+      <p class="mt-0.5 text-xs text-slate-600">Why listed: ${esc(p.why)}</p></li>`;
+  };
+  return box(`<ol class="mt-2 space-y-2">${peers.map(item).join('')}</ol>
+    <p class="mt-2 text-xs text-slate-500">Companies whose captured deals are filed under the same sector, closest first: same sub-sector, then same business model, then the most recent deal. Showing ${peers.length} of ${total}. A shared sector label, not a judgement that the businesses compete.</p>`);
+}
+// B5: what is happening in this company's sector — the newest headlines carrying the sector's words.
+const SECTOR_NEWS_ON_CARD = 5;
+function newsItemHtml(item) {
+  const url = safeHttpUrl(item.url), when = day(item.at || item.firstSeenAt);
+  const title = url ? `<a data-norow href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">${esc(item.title)} ↗</a>` : esc(item.title);
+  return `<li data-sector-news-item class="text-sm text-slate-800">${title}<span class="block text-xs text-slate-500">${esc([item.publisher, when || 'time not published'].filter(Boolean).join(' · '))} · matched “${esc(item.term)}”</span></li>`;
+}
+function sectorNewsCardHtml(name) {
+  const sectors = distinct(roundsFor(name, dealRows()).map(r => r.sector));
+  const box = body => `<section data-company-sector-news="${esc(profileKey(name))}" class="mt-5"><h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">In the sector · latest news</h3>${body}</section>`;
+  if (!sectors.length) return box('<p class="mt-2 text-sm text-slate-600">No sector is reported on this company’s deals, so there is no sector news to show.</p>');
+  const state = sectorNews.status();
+  if (state === 'idle' || state === 'loading') return box('<p class="mt-2 text-sm text-slate-500">Reading sector news…</p>');
+  if (state === 'failed') return box('<p class="mt-2 text-sm text-slate-600">Sector news could not be read right now. This is a failed read, not a quiet sector.</p>');
+  const blocks = sectors.slice(0, 2).map(sector => {
+    const bucket = sectorNews.forSector(sector);
+    if (!bucket) return `<p class="mt-2 text-sm text-slate-600"><strong>${esc(sector)}</strong>: no word list is kept for this sector yet, so its news is not read.</p>`;
+    if (!bucket.items.length) return `<p class="mt-2 text-sm text-slate-600"><strong>${esc(sector)}</strong>: no headline in the last ${sectorNews.meta().windowDays} days carries this sector’s words.</p>`;
+    return `<p class="mt-2 text-xs font-semibold text-slate-700">${esc(sector)} · ${bucket.count} headline${bucket.count === 1 ? '' : 's'} in ${sectorNews.meta().windowDays} days</p><ul class="mt-1 space-y-2">${bucket.items.slice(0, SECTOR_NEWS_ON_CARD).map(newsItemHtml).join('')}</ul>`;
+  }).join('');
+  return box(`${blocks}<p class="mt-2 text-xs text-slate-500">Headlines that carry the sector’s words, newest first; market chatter about share prices is left out. A topic match, not a story about this company.</p>`);
+}
 let offProfiles = null;
 function details(row) {
   const rounds = roundsFor(row.company, dealRows());
@@ -179,7 +222,24 @@ function details(row) {
   const key = profileKey(row.company), site = safeHttpUrl(profiles.profileFor(row.company)?.website);
   openDrill({ name: row.company, sub: `Private company · ${rounds.length} deal${rounds.length === 1 ? '' : 's'} captured`,
     link: site, linkLabel: site ? `${hostOf(site)} ↗` : undefined,
-    beforeGroupsHtml: `${aboutHtml(row.company)}${themeHtml(rounds)}${roundsHtml(rounds, row)}${recordHtml(row)}` });
+    beforeGroupsHtml: `${aboutHtml(row.company)}${themeHtml(rounds)}${roundsHtml(rounds, row)}${peersHtml(row.company)}${sectorNewsCardHtml(row.company)}${recordHtml(row)}` });
+  // A peer's name opens that company's own card (the drill is one panel; its content is replaced).
+  offPeerClick?.();
+  const content = document.getElementById('drill-content');
+  if (content) {
+    const onPeer = e => { const b = e.target.closest('[data-peer]'); if (!b) return; const next = peerRows.get(b.dataset.peer); if (next) { e.preventDefault(); details(next); } };
+    content.addEventListener('click', onPeer);
+    offPeerClick = () => { content.removeEventListener('click', onPeer); offPeerClick = null; };
+  }
+  if (sectorNews.status() !== 'ready') {
+    offSectorNews?.();
+    offSectorNews = sectorNews.onChange(() => {
+      const box = document.querySelector(`#drill-content [data-company-sector-news="${CSS.escape(key)}"]`);
+      if (box) box.outerHTML = sectorNewsCardHtml(row.company);
+      if (sectorNews.status() === 'ready' || sectorNews.status() === 'failed') { offSectorNews?.(); offSectorNews = null; }
+    });
+    void sectorNews.load();
+  }
   // The description file is read once, on the first card; when it lands, only the About block of
   // the card still showing this company is redrawn — a reader scrolled into the rounds stays put.
   if (profiles.status() !== 'ready') {
@@ -392,6 +452,57 @@ function chartCard(all) {
   </section>`;
   return { btn, html };
 }
+// B5: SECTOR NEWS on the tab — "anything that's happening in the sector". The sectors offered are the
+// ones the current scope's deals are filed under (Portfolio: the family's private companies; Watchlist:
+// watched companies; Universe: every sector with a word list), so the panel follows the scope switch.
+const NEWS_KEY = 'glow:private-market:sector-news:v1';
+let newsPanel = (() => { try { const v = JSON.parse(localStorage.getItem(NEWS_KEY) || 'null'); if (v && typeof v === 'object') return { open: v.open === true, sector: typeof v.sector === 'string' ? v.sector : '' }; } catch {} return { open: false, sector: '' }; })();
+const saveNews = () => { try { localStorage.setItem(NEWS_KEY, JSON.stringify(newsPanel)); } catch {} };
+let offNewsPanel = null;
+function sectorNewsPanel(scope, rows) {
+  const btn = `<button type="button" data-sector-news-toggle aria-expanded="${newsPanel.open}" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">${newsPanel.open ? 'Hide' : 'Show'} sector news</button>`;
+  if (!newsPanel.open) return { btn, html: '' };
+  const state = sectorNews.status();
+  const card = body => `<section data-sector-news class="mb-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+    <h3 class="font-display text-sm font-bold text-slate-900">What is happening in the sector</h3>${body}</section>`;
+  if (state === 'idle' || state === 'loading') return { btn, html: card('<p class="mt-2 text-sm text-slate-500">Reading sector news…</p>') };
+  if (state === 'failed') return { btn, html: card(`<p class="mt-2 text-sm text-slate-600">Sector news could not be read right now (${esc(sectorNews.readError() || 'unreadable')}). This is a failed read, not a quiet sector.</p>`) };
+  const counts = new Map();
+  for (const r of rows) if (r.sector && !/^[-–—_]$/.test(r.sector)) counts.set(r.sector, (counts.get(r.sector) || 0) + 1);
+  const known = new Set(sectorNews.sectorsByCount());
+  const inScope = scope === 'universe' ? sectorNews.sectorsByCount() : [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([x]) => x);
+  const offered = inScope.filter(x => known.has(x));
+  const unread = inScope.filter(x => !known.has(x));
+  const companies = scope === 'universe' ? 0 : new Set(rows.map(r => profileKey(r.company))).size;
+  const withSector = scope === 'universe' ? 0 : new Set(rows.filter(r => counts.has(r.sector)).map(r => profileKey(r.company))).size;
+  if (!offered.length) {
+    const why = scope === 'portfolio' ? 'None of the family’s private companies has a sector on its captured deals, so there is no sector to read news for.'
+      : scope === 'watchlist' ? 'None of your watchlist companies has a sector on a captured deal, so there is no sector to read news for.' : 'No sector news has been built yet.';
+    return { btn, html: card(`<p class="mt-2 text-sm text-slate-600">${why}</p>`) };
+  }
+  const sector = offered.includes(newsPanel.sector) ? newsPanel.sector : offered[0];
+  const bucket = sectorNews.forSector(sector), m = sectorNews.meta();
+  const pill = x => { const b = sectorNews.forSector(x); const on = x === sector; return `<button type="button" data-sector-news-pick="${esc(x)}" aria-pressed="${on}" class="rounded-full px-2.5 py-1 text-xs font-semibold ${on ? 'bg-indigo-600 text-white' : 'bg-slate-50 text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100'}">${esc(x)} <span class="${on ? 'text-indigo-100' : 'text-slate-500'}">${b.count}</span></button>`; };
+  const scopeNote = scope === 'universe' ? 'Every sector with a word list.'
+    : `Sectors of ${scope === 'portfolio' ? 'the family’s private companies' : 'your watchlist companies'} with a captured deal (${withSector} of ${companies} matched companies carry a sector).`;
+  const items = bucket.items.length ? `<ul class="mt-3 space-y-2 overflow-y-auto pr-1 scrollbar-thin" style="max-height:420px">${bucket.items.map(newsItemHtml).join('')}</ul>` : `<p class="mt-3 text-sm text-slate-600">No headline in the last ${m.windowDays} days carries ${esc(sector)}’s words.</p>`;
+  const html = card(`<p class="text-xs text-slate-500">${scopeNote} Headlines that carry a sector’s words, newest first, last ${m.windowDays} days; share-price chatter is left out. A topic match, not a verified event or a story about any one company.</p>
+    <div class="mt-3 flex flex-wrap gap-1.5" data-sector-news-pills>${offered.map(pill).join('')}</div>
+    ${items}
+    ${bucket.count > bucket.items.length ? `<p class="mt-2 text-xs text-slate-500">Showing the newest ${bucket.items.length} of ${bucket.count}.</p>` : ''}
+    ${unread.length ? `<p class="mt-2 text-xs text-slate-500">No word list yet for: ${esc(unread.join(', '))} — their news is not read.</p>` : ''}
+    <p class="mt-1 text-xs text-slate-500">News capture ${esc(time(m.newsCapturedAt))} · words per sector are kept in one reviewed list.</p>`);
+  return { btn, html };
+}
+function wireNewsPanel(root) {
+  offNewsPanel?.(); offNewsPanel = null;
+  root.querySelector('[data-sector-news-toggle]')?.addEventListener('click', () => {
+    newsPanel = { ...newsPanel, open: !newsPanel.open }; saveNews();
+    if (newsPanel.open && sectorNews.status() !== 'ready') void sectorNews.load();
+    paint();
+  });
+  root.querySelectorAll('[data-sector-news-pick]').forEach(b => b.addEventListener('click', () => { newsPanel = { ...newsPanel, sector: b.dataset.sectorNewsPick }; saveNews(); paint(); }));
+}
 // Clicking the chart narrows the table: the sector (if it is one sector) and the quarter (if a bar piece).
 // An "Other sectors" piece narrows to exactly the sectors it groups (a multi-sector value), never to the
 // sector chosen before it or to every sector.
@@ -470,10 +581,10 @@ function paint() {
         { key:'sources', header:'Reported by (most credible first)', get:r => sourceList(r).map(src => `${src.publisher}: ${src.url}`).join('\n'), width:60 }, { key:'conflicts', header:'Where sources differ', get:r => (r.conflicts || []).map(c => `${c.field}: shown ${c.chosen.value} (${c.chosen.publisher}); also ${c.others.map(o => `${o.value} (${o.publisher})`).join(', ')}`).join('\n'), width:50 }, ...['sourceUrl','sourceTitle','publishedAt','firstSeenAt','updatedAt','sourceMissing'].map(key => ({ key,header:key,get:r => String(r[key] ?? '') })),
         { key:'notes',header:'Source footnotes',get:r => (m.articles || []).find(a => a.url === r.sourceUrl)?.notes?.join('\n') || '' }, { key:'sourceFields',header:'All original source fields',get:r => JSON.stringify(r.sourceFields) }, { key:'revisions',header:'Prior source versions',get:r => JSON.stringify(r.revisions || []) }] }),
   });
-  const fund = chartCard(all);
-  root.innerHTML = `${sectionHead({ title:'Private Market', description:scopeText(scope, matched), meta:`<span class="inline-flex items-center gap-3">${fund.btn}<span class="text-xs text-slate-500">${esc(h.label)}</span></span>` })}
-    ${fund.html}${table.html}<p class="mt-3 text-xs text-slate-500">Latest Inc42 roundup published ${esc(time(latestArticle?.publishedAt))} · Inc42 listing checked ${esc(time(m.sourceCheckedAt))} · ${newsLine()} · <button type="button" data-private-market-coverage class="text-brand-600 hover:underline">Coverage & source notes</button></p>`;
-  offTable = table.wire(root); wireChart(root); root.querySelector('[data-private-market-coverage]').onclick = coverage;
+  const fund = chartCard(all), news = sectorNewsPanel(scope, rows);
+  root.innerHTML = `${sectionHead({ title:'Private Market', description:scopeText(scope, matched), meta:`<span class="inline-flex flex-wrap items-center gap-2">${news.btn}${fund.btn}<span class="text-xs text-slate-500">${esc(h.label)}</span></span>` })}
+    ${news.html}${fund.html}${table.html}<p class="mt-3 text-xs text-slate-500">Latest Inc42 roundup published ${esc(time(latestArticle?.publishedAt))} · Inc42 listing checked ${esc(time(m.sourceCheckedAt))} · ${newsLine()} · <button type="button" data-private-market-coverage class="text-brand-600 hover:underline">Coverage & source notes</button></p>`;
+  offTable = table.wire(root); wireChart(root); wireNewsPanel(root); root.querySelector('[data-private-market-coverage]').onclick = coverage;
   const next = root.querySelector('[data-table-scroll]'); if (position && next) { next.scrollTop = position.top; next.scrollLeft = position.left; }
   const search = root.querySelector('input'); if (search && searchText != null) search.value = searchText;
   if (edge) root.querySelector(`[data-period-edge="${edge}"]`)?.focus({ preventScroll:true });
@@ -486,9 +597,11 @@ export function render(ctx) {
     // The multi-publisher capture is re-read on the same visible-page cadence as the Inc42 table.
     const timer = setInterval(() => { if (document.visibilityState !== 'hidden') void dealFeed.load(); }, 5 * 60000);
     disposers = [feed.onChange(paint), dealFeed.onChange(paint), feed.bindLifecycle(), () => clearInterval(timer),
+      sectorNews.onChange(() => { if (newsPanel.open) paint(); }),
       refreshRegistry.register('private-market-news', { label:'Private Market', refresh:() => Promise.all([feed.refresh(), dealFeed.refresh()]).then(([r]) => r) })];
   }
   paint(); void feed.load(); void dealFeed.load();
+  if (newsPanel.open && sectorNews.status() !== 'ready') void sectorNews.load();
   if ((ctx.scope === 'portfolio' || heldCategory()) && !privateCompanies) void loadPrivateCompanies();
 }
-export function destroy() { offChart?.(); offChart = null; offProfiles?.(); offProfiles = null; ctxRef = null; view = table?.view || view; offTable?.(); offTable = null; table = null; disposers.forEach(fn => fn()); disposers = []; }
+export function destroy() { offChart?.(); offChart = null; offNewsPanel?.(); offPeerClick?.(); offSectorNews?.(); offSectorNews = null; offProfiles?.(); offProfiles = null; ctxRef = null; view = table?.view || view; offTable?.(); offTable = null; table = null; disposers.forEach(fn => fn()); disposers = []; }

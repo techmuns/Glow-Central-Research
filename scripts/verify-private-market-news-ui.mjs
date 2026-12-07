@@ -14,6 +14,8 @@ let capture=emptyCapture(), unavailable=false, reads=0, legacy=true;
 const privateCompanies=[{id:'private:fixturecompany3',name:'Fixture Company 3',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['fixture-company-3-a-person'],bookNames:['Fixture Company 3 - A Person']},
   {id:'private:fixturebrand',name:'Fixture Brand',legalName:'Fixture Company 7 Private Limited',aliases:[],categories:['unlisted'],isins:[],securityKeys:['fixture-brand'],bookNames:['Fixture Brand']},
   {id:'private:unfunded',name:'Unfunded Holding',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['unfunded'],bookNames:['Unfunded Holding']}];
+// B5: sector news, as scripts/build-private-sector-news.mjs writes it.
+const sectorNewsFile={version:1,newsCapturedAt:'2026-12-07T10:00:00Z',windowDays:30,keepPerSector:30,sectors:{Healthtech:{count:2,items:[{id:'h1',title:'Hospitals add <b>beds</b> as diagnostics demand grows',url:'https://example.com/h1',publisher:'Mint',at:'2026-12-06T08:00:00Z',term:'diagnostics'},{id:'h2',title:'Medtech exports rise',url:'https://example.com/h2',publisher:'Economic Times',at:'2026-12-05T08:00:00Z',term:'Medtech'}]},AI:{count:0,items:[]}}};
 capture.generatedAt=new Date().toISOString();capture.sourceCheckedAt=capture.generatedAt;capture.archive.complete=true;
 capture.articles=[{url:sourceUrl,title:'Fixture funding this week',status:'ok',publishedAt:'2026-10-17T09:00:00+05:30',notes:['* Mix of equity and debt']}];
 const variants=['Series A1','series A','Series A**','Seed funding','Seed Round','$1 Mn','bp Ventures','Pre-Series A','pre–Series A','Credit','Debt'];
@@ -49,6 +51,7 @@ const server=createServer((req,res)=>{
   if(pathname==='/sdk-fixture.js'){res.setHeader('content-type','text/javascript');res.end('/* fixture */');return;}
   if(pathname==='/data/private-company-profiles.json'){res.setHeader('content-type','application/json');if(profilesUnavailable){res.writeHead(503);res.end('{}');}else res.end(JSON.stringify(profileFile));return;}
   if(pathname==='/api/private-deals/refresh'&&req.method==='POST'){dealDispatches++;res.setHeader('content-type','application/json');res.end(JSON.stringify({ok:true,dispatched:true,reason:'dispatched'}));return;}
+  if(pathname==='/data/private-sector-news.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(sectorNewsFile));return;}
   if(pathname==='/data/private-deals.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(newsDeals));return;}
   if(pathname==='/data/private-market-news.json'){reads++;res.setHeader('content-type','application/json');if(unavailable){res.writeHead(503);res.end('{}');}else res.end(JSON.stringify(capture));return;}
   const path=resolve(root,`.${pathname}`);if(!path.startsWith(root+sep)){res.writeHead(404);res.end();return;}
@@ -117,8 +120,35 @@ try{
   assert.equal(await card.locator('a[href="https://www.wikidata.org/wiki/Q42"]').count(),1,'Other sources are linked');
   assert.match(await card.textContent(),/Funding rounds · 1 captured/);assert.equal(await card.locator('[data-company-round]').count(),1);
   assert.match(await card.innerText(),/Healthtech/);assert.match(await card.innerText(),/the record you opened/);
+  // B1: more like this — same-sector companies, closest first, each opening its own card.
+  const peers=card.locator('[data-company-peers]');
+  assert.match(await peers.innerText(),/MORE LIKE THIS · PEERS · 249 IN HEALTHTECH/i,'every other same-sector company is counted');
+  assert.equal(await peers.locator('[data-peer]').count(),8,'the closest eight are listed');
+  assert.match(await peers.innerText(),/Why listed: same sector \(Healthtech\) · same business model/);
+  assert.doesNotMatch(await peers.innerText(),/Fixture Company 0\b/,'the company is not its own peer');
+  // B5: what is happening in the sector, from the sector-news file, escaped.
+  const sn=card.locator('[data-company-sector-news]');
+  await sn.locator('[data-sector-news-item]').first().waitFor();
+  assert.match(await sn.innerText(),/Healthtech · 2 headlines in 30 days/);
+  assert.match(await sn.innerText(),/matched “diagnostics”/);assert.equal(await sn.locator('b').count(),0,'a headline is text, never markup');
+  const firstPeer=await peers.locator('[data-peer]').first().innerText();
+  await peers.locator('[data-peer]').first().click();
+  await page.locator('#drill-content .text-xl',{hasText:firstPeer}).waitFor();
+  assert.match(await card.innerText(),new RegExp(`${firstPeer}[\\s\\S]*More like this`,'i'),'a peer opens its own card');
   await page.screenshot({path:resolve(output,'company-card.png')});
   await page.keyboard.press('Escape');
+  // Sub-sector peers come first.
+  await page.getByText('Fixture Company 1',{exact:true}).click();
+  assert.match(await card.locator('[data-company-peers] li').first().innerText(),/same sub-sector \(Application Layer\)/,'a same sub-sector peer leads');
+  assert.match(await card.locator('[data-company-sector-news]').innerText(),/AI: no headline in the last 30 days/,'a quiet sector says so');
+  await page.keyboard.press('Escape');
+  // The tab's sector-news panel follows the scope and lists the chosen sector's headlines.
+  await page.locator('[data-sector-news-toggle]').click();
+  await page.locator('[data-sector-news-pick="Healthtech"]').click();
+  assert.equal(await page.locator('[data-sector-news] [data-sector-news-item]').count(),2);
+  assert.match(await page.locator('[data-sector-news]').innerText(),/Every sector with a word list/);
+  await page.locator('[data-sector-news-toggle]').click();
+  assert.equal(await page.locator('[data-sector-news]').count(),0,'Hide closes the panel');
   await page.getByText('Fixture Company 2',{exact:true}).click();
   await card.getByText(/^No description found\. Checked Wikidata and Wikipedia/).waitFor();
   await page.keyboard.press('Escape');

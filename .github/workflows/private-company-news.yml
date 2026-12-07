@@ -36,11 +36,14 @@ jobs:
       - name: Match headlines to the family's private companies
         run: node scripts/build-private-company-news.mjs
 
+      - name: Sector news for the Private Market (B5)
+        run: node scripts/build-private-sector-news.mjs
+
       - name: Commit the headline file to main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/private-company-news.json
+          git add public/data/private-company-news.json public/data/private-sector-news.json
           if git diff --cached --quiet; then
             echo "No change in the private-company headlines."
             exit 0

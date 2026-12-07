@@ -21,9 +21,9 @@ for each item, the Private Market data on main inspected, and the live deploy co
 Cloudflare's own build check on GitHub (latest main `ffb96c1c` built and deployed with no errors).
 The live site itself could not be opened from that session (network rule), so no screenshots yet.
 
-**Latest state (7 Dec 2026, 10:35 UTC):** every PR for this call is merged — #1622, #1644, #1645 and
-**#1646** (merge commit `fa6d2049`). Cloudflare's production build of that merge passed, so it is live.
-Nothing from this call is waiting in an open PR.
+**Latest state (7 Dec 2026, ~11:30 UTC):** merged to main — #1622, #1644, #1645, #1646, #1647. **Open:
+#1648** (A5 sub-sectors, B2 funding chart, F2 web search on, B1 peers, B5 sector news), labelled to merge
+itself once its checks pass.
 
 **Two lists in this file, kept in step:**
 1. **The checklist** below — the 64 tasks with today's status and the PR that did each one.
@@ -55,11 +55,11 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 ### B. Private Market — intelligence
 | # | Task | Client's words | Status | Evidence |
 |---|---|---|---|---|
-| B1 | Peers / "more like this" | "Netflix more like this… peers" (21:47) | ❌ | — |
+| B1 | Peers / "more like this" | "Netflix more like this… peers" (21:47) | ✅ | #1648: **More like this · peers** on the company card — every other company with deals in the same sector, closest first (same sub-sector, then same business model, then newest deal), the reason printed, each name opens its own card |
 | B2 | Sector funding-trend bar chart (quarterly, by sector, 1–2 yrs) | "bar chart quarter wise" (22:15) | ✅ | **Show funding by sector** on Private Market: one stacked bar per calendar quarter, split into the top 8 sectors + Other; Amount ($) or Number of deals; 1 year or 2 years. Clicking a piece shows that sector's deals for that quarter in the table. Dollars add only USD rounds; acquisitions, talks, undated deals and headline deals with no sector are left out and counted in the note |
 | B3 | Public news pipeline applied to private companies (company + sector) → dashboard / email | "anything related to the sector or the company" (1:59) | 🟨 | company names ✅ (AI Alerts, 28 Oct); sectors ❌ |
 | B4 | Weekly private-markets email | "a weekly email for the private markets" (2:31) | ✅ | exists since 21 Oct, Monday 09:00 IST (`docs/PRIVATE-MARKETS-INTELLIGENCE.md`) |
-| B5 | Sector-level news for private companies | "sector insight sector activity" (2:47) | ❌ | only exact company names are matched |
+| B5 | Sector-level news for private companies | "sector insight sector activity" (2:47) | ✅ | #1648: **Show sector news** panel on Private Market (sectors follow the scope: Portfolio = the family's private companies' sectors) and **In the sector** on the company card. One reviewed word list per sector, headline words only, share-price chatter left out; rebuilt after every news capture. Only 12 of the family's 51 private companies have a sector on a captured deal — the rest show no sector news. Not yet in the weekly private-markets email |
 
 ### C. Sector intelligence / targeting engine (flagship) — none built yet
 | # | Task | Client's words | Status |
@@ -142,10 +142,10 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026, after A5, F2 and B2)
-- ✅ **Done: 39** — A3, A4, A5, A6, A8, B2, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
+### Totals (7 Dec 2026, after A5, F2, B2, B1 and B5)
+- ✅ **Done: 41** — A3, A4, A5, A6, A8, B1, B2, B4, B5, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
 - 🟨 **Partly: 4** — B3, F2 (switched on; live check pending), F4, G4
-- ❌ **Not done: 13** — B1, B5, C1–C9, E1, I1
+- ❌ **Not done: 11** — C1–C9, E1, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
@@ -153,7 +153,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
 2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~, ~~H5~~ — **done, #1646 merged 7 Dec**.
 3. Before Thursday's quality review: **I1** (Munshot chat comparison); ~~switch on the web-search pass (**F2**)~~ — switched on 7 Dec, confirm it works live.
-4. Private Market intelligence: ~~**A5**~~, ~~**B2**~~ (done), **B1**, **B5**.
+4. Private Market intelligence: ~~**A5**~~, ~~**B2**~~, ~~**B1**~~, ~~**B5**~~ — all done (#1648). Possible next: put sector news in the weekly private-markets email; give the 39 family private companies with no captured deal a sector.
 5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
 6. Ask the client: **A7** (rename?), **E3** and **G14** (screenshots), **H4** (build or not), **K1** (the email), **E1** (where the DCF dashboard lives).
 
@@ -210,11 +210,11 @@ A7	Confirm tracker name ("private investments")	"just say private investments" (
 A8	Stale-cache bug — old view until hard refresh; bust SW cache on deploy	"I'm seeing framework portfolio test… old cache may be there" (18:16)	☐
 B. Private Market — Intelligence
 #	Task	Client's words (time)	Flag
-B1	Peers / "more like this" — private peers in the same sector to reach out to	"Netflix more like this… peers… same sector which we may be able to talk to" (21:47)	☐
+B1	Peers / "more like this" — private peers in the same sector to reach out to	"Netflix more like this… peers… same sector which we may be able to talk to" (21:47)	☑
 B2	Sector funding-trend bar chart (quarter-wise, split by sector, ~1–2 yrs)	"which sector received how much funding… bar chart quarter wise… split sector wise" (22:15)	☐
 B3	Apply public news/announcement pipeline to private companies (company + sector) → dashboard/email	"anything related to the sector or the company… captured and displayed… or email" (1:59)	◐
 B4	Weekly email for private markets (portfolio companies first)	"Do you want a weekly email for the private markets" (2:31)	◐ confirm vs existing
-B5	Capture sector-level news for private (not just company keyword)	"sector insight sector activity… anything happening in the sector" (2:47)	☐
+B5	Capture sector-level news for private (not just company keyword)	"sector insight sector activity… anything happening in the sector" (2:47)	☑
 C. Sector Intelligence / Targeting engine (public + private) — flagship
 #	Task	Client's words (time)	Flag
 C1	Theme engine: aggregate what VCs + sellside (Goldman) say about a theme into one place; works bottom-up & top-down	"track every VC… Sequoia machine 2.0… Goldman… one single place"; "work both ways" (4:45, 7:23)	☐
@@ -362,6 +362,12 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   labels now use the shared theme colours, so they read in dark mode too (they were invisible/black
   before); (2) clicking "Other sectors" now filters the table to exactly the sectors grouped there
   (before it kept the old sector or showed all). Tests added for both.
+- **7 Dec 2026 (B1 + B5)** — Private Market company card now has **More like this · peers** (same-sector
+  companies, closest first, reason printed, click to open) and **In the sector · latest news**. The tab
+  has a **Show sector news** panel whose sectors follow the scope. Sector news is read from the news we
+  already capture, with one reviewed word list per sector (~1,000 headlines in 30 days across 18 sectors;
+  share-price chatter dropped). Limit: only 12 of the family's 51 private companies have a sector on a
+  captured deal. Now 41 done, 11 not done. Next: C1–C9.
 
 ---
 
