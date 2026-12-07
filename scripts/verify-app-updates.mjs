@@ -85,6 +85,12 @@ console.log('PASS failed/successful installs preserve the open reader, cache han
   const reg = new EventTarget(); reg.waiting = { postMessage: m => posted.push(m) };
   offerAppUpdate(reg, { doc, win, sw })();
   assert.equal(doc.body.children.length, 0, 'first install (no controller) shows nothing');
+  { // …and the first worker claiming the page on a first visit is not a release change: no reload.
+    const swFirst = new EventTarget(); swFirst.controller = null;
+    offerAppUpdate(new EventTarget(), { doc, win, sw: swFirst });
+    swFirst.controller = {}; swFirst.dispatchEvent(new Event('controllerchange'));
+    assert.equal(reloads, 0, 'a first visit is never reloaded when its first worker takes control');
+  }
   sw.controller = {};
   const stop = offerAppUpdate(reg, { doc, win, sw });
   const bar = doc.body.children[0];

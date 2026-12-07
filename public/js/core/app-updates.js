@@ -83,7 +83,11 @@ export function offerAppUpdate(registration, { doc = document, win = window, sw 
   };
   let moving = false;
   const moveNow = () => { if (moving) return; moving = true; win.location.reload(); };
+  // A first visit has no controller yet: the first worker's claim is an install, not a new release,
+  // and reloading a page the reader is already using would interrupt them for nothing.
+  let hadController = !!sw.controller;
   const onControl = () => {
+    if (!hadController) { hadController = true; return; }
     if (asked || doc.visibilityState === 'hidden' || !typing()) { moveNow(); return; }
     show('A new version is now active — this tab will refresh when you finish typing.', 'Refresh now', moveNow);
     const later = () => { if (doc.visibilityState === 'hidden' || !typing()) moveNow(); };
