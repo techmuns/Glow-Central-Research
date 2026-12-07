@@ -1,6 +1,7 @@
 // One requested document, one browser flight. Keep the shared read alive across popup closures.
 import { announcementDocumentIdentity } from './announcements-shared.js';
 import { READ_VERSION } from './announcement-read-shared.js';
+import { canonicalNseUrl } from './nse-xbrl-shared.js';
 import * as fundamentals from './fundamentals.js';
 
 // #363/#396 — the company's latest TTM financials for the AI Read, so it can size a disclosed
@@ -27,7 +28,7 @@ const unavailable = () => ({ state: 'failed', reason: 'read-unavailable' });
 function keyFor(row) {
   for (const value of [row.url, ...(row.sourceUrls || []).map((s) => typeof s === 'string' ? s : s?.url)]) {
     try {
-      const url = new URL(value);
+      const url = new URL(canonicalNseUrl(value));
       if (url.protocol !== 'https:' || !EXCHANGES.has(url.hostname) || url.username || url.password || (url.port && url.port !== '443')) continue;
       url.hash = '';
       return `${READ_VERSION}:${announcementDocumentIdentity(url.href) || url.href}`;

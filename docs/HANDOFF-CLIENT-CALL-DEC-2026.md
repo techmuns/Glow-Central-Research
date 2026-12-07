@@ -238,6 +238,22 @@ What the live check found, and what was done:
 - **Not fixed here:** Public chatter dated 4 Nov (outside upstream API), company news "partial" (some
   searches fail upstream), B4 weekly email "delivery-uncertain" (its source last checked 26 Nov — needs
   Sattva's funding collection restarted), G6 forward EPS CAGR (not in broker data).
+- **After merge (7 Dec, 15:22 UTC):** #1650 merged. Telegram collection started by hand (user's go-ahead,
+  run 47853340848) and the company-data walk started (run 47853346607) so interest cover and the
+  standalone years refill. A CI test (`verify-glow-portfolio-cache-ui.mjs`) once hung 26 minutes on a
+  runner; the shared helper now puts a time limit on each wait so it fails fast instead.
+- **Results (7 Dec, 15:25 UTC):** Telegram run **succeeded** — it restored the 26 Nov copy and collected
+  new posts (32,589 → 32,715). Broker reports then rebuilt on their own: **469 reports in 30 days, newest
+  from today** (was stuck at 26 Nov). The company-data walk re-reads every company (the data format
+  changed), 38 minutes per run, so interest cover and the standalone years fill over several runs.
+- **NSE changed its document address (7 Dec, ~14:54 UTC)** — new filings link to `nsearchives.nseindia.in`
+  instead of `.com`. Every allow-list refused it, so AI Read, the email's source reading and the readable
+  XBRL view failed on each new NSE filing (CI caught it). Fixed in #1651: an `.in` address is mapped to the
+  `.com` host (same file, checked byte for byte), so no new domain is trusted and one filing keeps one
+  identity. The mapping is applied where NSE rows are parsed and merged (so today's stored `.in` rows turn
+  into `.com` on the next hourly capture) and in AI Read. The newsletter files shared with Sattva are left
+  untouched (their source lock still matches). **Sattva likely has the same NSE problem** — it reads the
+  same feed — and needs its own fix in its repository.
 
 ### Suggested order for what is left
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
@@ -492,6 +508,10 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   restore deadlock (since 26 Nov), the typo, the raw timestamp, the Framework "No AI answers" message,
   Business models duplicates, private-company lifestyle headlines, broker-vs-con-call labels. Totals
   unchanged until the data refills (D10 stays partly until interest cover shows on live).
+- **7 Dec 2026 (15:22 UTC)** — #1650 merged. Started by hand: Telegram collection (user approved) and the
+  company-data walk. Test helper hardened so a stalled background worker cannot freeze CI for 30 minutes.
+  Telegram run succeeded (32,715 posts); broker reports fresh again (469, newest today).
+  NSE moved document links to `nseindia.in`; mapped back to `.com` so AI Read and the email keep reading them.
 
 ## Full transcript (as shared by the user, unedited)
 

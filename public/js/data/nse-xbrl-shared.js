@@ -29,6 +29,27 @@
 
 /** The one host and path shape these filings come from. Anything else is not one. */
 export const XBRL_HOST = 'nsearchives.nseindia.com';
+
+/**
+ * NSE's own announcements feed began linking every attachment under `nsearchives.nseindia.in` on
+ * 7 December 2026 (from about 14:54 UTC; the capture before it, 10:23 UTC, was all `.com`). The
+ * same path on `nsearchives.nseindia.com` serves the byte-identical file (checked: equal SHA-256 on
+ * a PDF from that day). So an `.in` address is MAPPED to the `.com` host every allow-list already
+ * names, rather than the `.in` domain being added to them: nothing here fetches from a host it did
+ * not trust before, and one document keeps one identity whichever spelling a row arrived with.
+ * Anything that is not exactly one of these two hosts, over https, with no credentials or odd
+ * port, comes back unchanged.
+ */
+const NSE_MIRRORS = new Map([['nsearchives.nseindia.in', 'nsearchives.nseindia.com'], ['archives.nseindia.in', 'archives.nseindia.com']]);
+export function canonicalNseUrl(value) {
+  if (typeof value !== 'string' || !/nseindia\.in/i.test(value)) return value;
+  let u;
+  try { u = new URL(value); } catch { return value; }
+  const to = NSE_MIRRORS.get(u.hostname.toLowerCase());
+  if (!to || u.protocol !== 'https:' || u.username || u.password || (u.port && u.port !== '443')) return value;
+  u.hostname = to;
+  return u.href;
+}
 const XBRL_PATH = '/corporate/xbrl/';
 
 /**
@@ -52,8 +73,8 @@ export function isXbrlFilingUrl(url) {
 }
 
 /** Version the rendered view to bypass older day-cached HTML; source identities stay at NSE. */
-export const readableFilingUrl = (url) => isXbrlFilingUrl(url)
-  ? `/filing?src=${encodeURIComponent(url)}&view=2` : url;
+export const readableFilingUrl = (url) => isXbrlFilingUrl(canonicalNseUrl(url))
+  ? `/filing?src=${encodeURIComponent(canonicalNseUrl(url))}&view=2` : url;
 
 const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 

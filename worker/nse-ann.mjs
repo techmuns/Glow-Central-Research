@@ -32,6 +32,8 @@ export class NseAnnError extends Error {
   }
 }
 
+import { canonicalNseUrl } from '../public/js/data/nse-xbrl-shared.js';
+
 export const FEED_URL = 'https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml';
 
 // A full desktop UA is required — Akamai refuses a blank or short one with a 430-byte "Access
@@ -104,7 +106,7 @@ export function parseAnnouncements(xml) {
     // see on their holdings. A row with no link renders without an "open filing" action, the same way
     // the market-news list keeps a story whose URL it cannot use.
     if (!company) continue;
-    const url = el(it, 'link') || null;
+    const url = canonicalNseUrl(el(it, 'link')) || null;
     const description = el(it, 'description');
     out.push({
       company,

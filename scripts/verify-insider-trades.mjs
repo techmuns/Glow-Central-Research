@@ -325,7 +325,7 @@ try {
     'public/js/core/json-reader.js', 'public/js/core/json-codec.js', 'public/js/core/json-worker.js',
     'public/js/data/news-query-index.js', 'public/js/data/news-window.js',
     'scripts/lib/active-portfolio.mjs', 'public/js/data/family-book-contract.js',
-    'public/js/data/filings-shared.js', 'public/js/data/insider-history.js', 'public/js/data/announcements-shared.js', 'public/js/data/announcement-identity.js', 'public/js/data/exchange-universe.js', 'public/js/data/market-identity.js', 'public/js/data/company-security-identities.js', 'public/js/data/domestic-filings-shared.js', 'public/js/data/company-news-identity.js', 'public/js/data/company-news-reviewed.js']) {
+    'public/js/data/filings-shared.js', 'public/js/data/insider-history.js', 'public/js/data/announcements-shared.js', 'public/js/data/nse-xbrl-shared.js', 'public/js/data/announcement-identity.js', 'public/js/data/exchange-universe.js', 'public/js/data/market-identity.js', 'public/js/data/company-security-identities.js', 'public/js/data/domestic-filings-shared.js', 'public/js/data/company-news-identity.js', 'public/js/data/company-news-reviewed.js']) {
     await mkdir(dirname(join(scratch, file)), { recursive: true });
     await copyFile(new URL(`../${file}`, import.meta.url), join(scratch, file));
   }

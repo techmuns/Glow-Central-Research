@@ -18,7 +18,7 @@
 // Bedrock endpoint (research-claude.mjs). Nothing here reads private records.
 import { boundedJson } from '../public/js/data/family-book-contract.js';
 import { announcementDocumentIdentity } from '../public/js/data/announcements-shared.js';
-import { isXbrlFilingUrl, parseXbrlFiling } from '../public/js/data/nse-xbrl-shared.js';
+import { canonicalNseUrl, isXbrlFilingUrl, parseXbrlFiling } from '../public/js/data/nse-xbrl-shared.js';
 import { READ_VERSION, READ_INSTRUCTIONS, readRequest, readContext, parseRead, parseReadProgress } from '../public/js/data/announcement-read-shared.js';
 import { contentUrl, fetchContent, contentReason, articleText, CONTENT_TEXT_CHARS } from './newsletter-content.mjs';
 import { bedrockConfig, bedrockConfigured, claudeCredential, consumeClaudeStream } from './research-claude.mjs';
@@ -89,7 +89,9 @@ export class AnnouncementReadStore {
    */
   async read(raw, onProgress = null) {
     const item = readRequest(raw);
-    const url = item.urls.map((u) => contentUrl(u, 'filing')).find(Boolean);
+    // NSE's `.in` attachment host is read from its `.com` twin (see canonicalNseUrl); contentUrl is a
+    // shared newsletter module and keeps its own host list.
+    const url = item.urls.map((u) => contentUrl(canonicalNseUrl(u), 'filing')).find(Boolean);
     if (!url) return { ok: true, state: 'failed', reason: item.urls.length ? 'unsupported-source' : 'no-document', retryAt: null };
     const document = announcementDocumentIdentity(url) || url;
     const key = await sha256(JSON.stringify([READ_VERSION, document]));
