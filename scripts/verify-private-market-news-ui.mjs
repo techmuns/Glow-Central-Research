@@ -116,7 +116,7 @@ try{
   assert.match(await card.innerText(),/From fixture0\.in, the company’s own website description/);
   assert.equal(await card.locator('a[href="https://www.wikidata.org/wiki/Q42"]').count(),1,'Other sources are linked');
   assert.match(await card.textContent(),/Funding rounds · 1 captured/);assert.equal(await card.locator('[data-company-round]').count(),1);
-  assert.match(await card.innerText(),/Health Tech/);assert.match(await card.innerText(),/the record you opened/);
+  assert.match(await card.innerText(),/Healthtech/);assert.match(await card.innerText(),/the record you opened/);
   await page.screenshot({path:resolve(output,'company-card.png')});
   await page.keyboard.press('Escape');
   await page.getByText('Fixture Company 2',{exact:true}).click();
@@ -147,6 +147,14 @@ try{
   await period.selectOption('12m');assert(await from.inputValue(),'A quick pick shows its own From date');assert.match(await page.locator('main').innerText(),/499 of 500/);
   await period.selectOption('all');assert.equal(await from.inputValue(),'');
   await period.selectOption('latest');
+  // A4: several sectors at once, through one filter value the table, count and export all read.
+  await page.locator('[data-sector-pick]').click();const box=v=>page.locator(`[data-sector-menu] input[value="${v}"]`);
+  await box('AI').check();await box('Healthtech').check();await page.locator('[data-sector-apply]').click();
+  assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'sectors:AI|Healthtech','Several sectors are one filter value');
+  assert.match(await page.locator('main').innerText(),/499 of 500/,'AI + Healthtech keep every latest row');
+  await page.locator('[data-sector-pick]').click();assert(await box('AI').isChecked(),'The picker reopens with the chosen sectors ticked');await box('Healthtech').uncheck();await page.locator('[data-sector-apply]').click();
+  assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI');
+  await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('AI');await rounds.selectOption('Series A');await search.fill('Fixture Investor');
   // The 5-minute tick reaches the source through load(), which joins a read already in flight. A
   // read begun by an earlier focus check could still be carrying the previous capture when the tick

@@ -118,4 +118,23 @@ const excerpt = postExcerpt(longPost, ['Hexaware Technologies', 'ceo']);
 assert(excerpt.text.includes('Vivek Jetley to take over as CEO'), 'a late event mention survives an earlier company-name match');
 assert(excerpt.textTruncated, 'excerpting is disclosed instead of representing a partial post as complete');
 
+// A SOURCE'S ONLY ROW OUTRANKS ANOTHER ROW'S OVER-LONG ADDRESS (7 December 2026). Google News serves
+// company stories through 1,000+ character redirects; one pushed IPOs and Insider Trades, the last
+// sources listed, out of a Belrise packet. The link goes (never truncated), its row keeps its date
+// and title, and with room to spare nothing is touched.
+const longUrl = 'https://news.google.com/rss/articles/' + 'C'.repeat(1200) + '?oc=5';
+const squeeze = () => [
+  { id: 'company-news', status: 'ready', rowCount: 1, companyRows: 1, rows: [{ ticker: 'HEXT', date: '2026-12-03', title: 'Hexaware picked by a broker', url: longUrl }], rowTiers: [0] },
+  { id: 'announcements', status: 'ready', rowCount: 1, companyRows: 1, rows: [{ ticker: 'HEXT', date: '2026-12-02', title: 'Board meeting outcome', url: 'https://www.bseindia.com/a.pdf' }], rowTiers: [0] },
+  { id: 'insider-trades', status: 'ready', rowCount: 1, companyRows: 1, rows: [{ ticker: 'HEXT', date: '2026-12-01', person: 'Promoter', action: 'Buy' }], rowTiers: [0] },
+];
+const roomy = fitEvidenceToBudget({ generatedAt: now, sources: squeeze() }, 20000);
+assert.equal(roomy.sources[0].rows[0].url, longUrl, 'with room to spare an over-long link is kept whole');
+const tight = fitEvidenceToBudget({ generatedAt: now, sources: squeeze() }, roomy.selection.evidenceChars - 60);
+assert.equal(tight.sources.find(s => s.id === 'insider-trades').includedRows, 1, 'the last source listed keeps its only company row');
+assert.equal(tight.sources[0].rows[0].url, undefined, 'the over-long link gives way, whole, rather than truncated');
+assert.equal(tight.sources[0].rows[0].title, 'Hexaware picked by a broker', 'the row that gave up its link keeps its title');
+assert.equal(tight.sources[1].rows[0].url, 'https://www.bseindia.com/a.pdf', 'an ordinary link is never dropped');
+assert(tight.selection.evidenceChars <= tight.selection.evidenceCharBudget, 'the packet still fits its budget');
+
 console.log('PASS: outside-scope company identity, CEO/management synonyms, recent 60-day priority, retained history, custom periods, global evidence budget, literal text, intact citations and conservative post identity.');

@@ -169,17 +169,19 @@ try {
     await ctx.close();
   }
 
-  // 5) A company with no saved report: the quick read is the same one-pager, with Generate offered.
+  // 5) A company with no saved report: Generate is offered and NO placeholder is shown (F3, client call
+  //    Dec 2026). The quick read is still built as the same one-pager, held back as the fallback.
   {
     // Any company but TRAVELFOOD, the one the stub holds a saved report for.
     const { ctx, page, errors } = await openIdea({ search: null, avoid: 'TRAVELFOOD' });
     await page.waitForTimeout(400);
-    assert.ok(await page.locator('[data-fwd-quick] .fwi-sheet-quick').isVisible(), 'the quick read is drawn as the one-pager');
+    assert.ok(await page.locator('[data-fwd-quick]').isHidden(), 'no placeholder quick read before a report is generated');
+    assert.equal(await page.locator('[data-fwd-quick] .fwi-sheet-quick').count(), 1, 'the fallback quick read is built as the one-pager');
     assert.equal(await page.locator('[data-fwd-quick] .fwi-box').count(), 2, 'with both boxes');
     assert.ok(await page.locator('[data-fwd-report] [data-fwd-run]').isVisible(), 'Generate report is offered');
     assert.equal(await page.locator('.fwd-report-out .fwi-sheet').count(), 0, 'no report is drawn for a company without one');
     assert.deepEqual(errors, [], `no console errors: ${errors.join(' | ')}`);
-    pass('no saved report: the quick read uses the same two boxes, Generate offered');
+    pass('no saved report: no placeholder, Generate offered, fallback quick read held back');
     await ctx.close();
   }
 } catch (e) {

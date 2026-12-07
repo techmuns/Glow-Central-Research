@@ -8,6 +8,7 @@ import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
 import * as refreshRegistry from '../core/refresh.js';
 import { revalidatedJson } from '../core/store.js';
+import { withCanonicalSector, isSectorSet, sectorSetValue, sectorSetOf, sectorSetLabel, canonicalSectorValue } from '../data/private-sectors.js';
 import * as watchlist from '../core/watchlist.js';
 import { nameKey, privateCompanyMatcher, readPrivateCompanies } from '../data/private-companies.js';
 import { holdingMembership, watchScopeCompanies, isPreviousScope } from '../data/scope.js';
@@ -165,7 +166,7 @@ function recordHtml(row) {
 }
 let offProfiles = null;
 function details(row) {
-  const rounds = roundsFor(row.company, dealFeed.consolidated(feed.rows()));
+  const rounds = roundsFor(row.company, dealRows());
   if (!rounds.length) rounds.push({ ...row, observations:[{ id:row.id, row, sourceUrl:row.sourceUrl }] });
   const key = profileKey(row.company), site = safeHttpUrl(profiles.profileFor(row.company)?.website);
   openDrill({ name: row.company, sub: `Private company · ${rounds.length} deal${rounds.length === 1 ? '' : 's'} captured`,
@@ -244,9 +245,83 @@ function newsCoverage() {
     <p class="mt-2 text-sm">Kept current automatically: GitHub reads every feed hourly; if this page finds the capture more than 75 minutes old it starts a fresh read itself (at most every 30 minutes); and the page re-reads the published file every five minutes, and every minute while a read is running.</p>
     <details class="mt-2"><summary class="text-sm">Feed status</summary>${rows}</details>`;
 }
+// A6: every deal row shows its sector under one clean name (data/private-sectors.js); the source's own
+// spelling stays on the row as `sectorAsPublished` and in the export's original source fields.
+const dealRows = () => dealFeed.consolidated(feed.rows()).map(withCanonicalSector);
+
+// A4: the Sectors filter takes one sector from its dropdown OR several from this picker. Several are
+// written into the same filter value (`sectors:A|B`), so the count, the saved view and the export all
+// read one predicate. The list opens on <body>, positioned from the button, so the table card cannot
+// clip it.
+function sectorFilter(rows) {
+  const names = [...new Set(rows.map(r => r.sector).filter(v => v && !/^[-–—_]$/.test(v)))].sort((a, b) => a.localeCompare(b));
+  return { label:'Sectors', options:[{ value:'all', label:'All sectors' }, ...names.map(value => ({ value, label:value }))],
+    normalizeValue:canonicalSectorValue, accepts:isSectorSet, optionFor:value => ({ value, label:sectorSetLabel(value) }),
+    match:(r, v) => !v || v === 'all' || sectorSetOf(v).includes(r.sector) };
+}
+// The list is read when the picker opens, from the rows the table holds now, so a capture that lands
+// after the toolbar was drawn is never missing from it.
+let pickerRows = [];
+function sectorPicker(rows) {
+  pickerRows = rows;
+  const html = `<button type="button" data-sector-pick aria-haspopup="true" aria-expanded="false" title="Choose several sectors"
+    class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">Several sectors…</button>`;
+  return { html, wire(host) {
+    const select = host.querySelector('[data-table-filter="1"]'), btn = host.querySelector('[data-sector-pick]');
+    if (!select || !btn) return null;
+    select.after(btn);
+    let menu = null;
+    const close = (focusBack = false) => {
+      if (!menu) return;
+      menu.remove(); menu = null; btn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('mousedown', outside, true); document.removeEventListener('keydown', onKey, true);
+      if (focusBack) btn.focus();
+    };
+    const outside = e => { if (menu && !menu.contains(e.target) && e.target !== btn) close(); };
+    const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); close(true); } };
+    const apply = list => {
+      const value = sectorSetValue(list);
+      [...select.options].filter(o => isSectorSet(o.value) && o.value !== value).forEach(o => o.remove());
+      if (isSectorSet(value) && ![...select.options].some(o => o.value === value)) select.add(new Option(sectorSetLabel(value), value));
+      if (select.value !== value) { select.value = value; select.dispatchEvent(new Event('change', { bubbles:true })); }
+    };
+    const open = () => {
+      const chosen = new Set(sectorSetOf(select.value));
+      const counts = new Map();
+      for (const r of pickerRows) if (r.sector) counts.set(r.sector, (counts.get(r.sector) || 0) + 1);
+      const names = [...counts.keys()].sort((a, b) => a.localeCompare(b));
+      menu = document.createElement('div');
+      menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'Choose sectors');
+      menu.dataset.sectorMenu = '';
+      menu.className = 'z-50 rounded-xl bg-white p-3 shadow-lg ring-1 ring-slate-200';
+      const r = btn.getBoundingClientRect();
+      Object.assign(menu.style, { position:'fixed', top:`${Math.round(r.bottom + 6)}px`, left:`${Math.round(Math.max(8, Math.min(r.left, window.innerWidth - 288)))}px`, width:'280px' });
+      menu.innerHTML = `<p class="text-xs font-semibold text-slate-700">Choose one or more sectors</p>
+        <div class="mt-2 max-h-72 overflow-y-auto">${names.map(n => `<label class="flex items-center gap-2 rounded-md px-2 py-1 text-sm text-slate-700 hover:bg-slate-50">
+          <input type="checkbox" class="accent-indigo-600" value="${esc(n)}"${chosen.has(n) ? ' checked' : ''}><span>${esc(n)}</span><span class="ml-auto text-xs tabular-nums text-slate-400">${counts.get(n)}</span></label>`).join('')}</div>
+        <div class="mt-2 flex items-center justify-between border-t pt-2">
+          <button type="button" data-sector-clear class="rounded-md px-2 py-1 text-sm font-semibold text-slate-700 hover:bg-slate-50">Clear</button>
+          <button type="button" data-sector-apply class="rounded-md bg-indigo-600 px-3 py-1 text-sm font-semibold text-white">Show these</button></div>`;
+      document.body.appendChild(menu);
+      btn.setAttribute('aria-expanded', 'true');
+      menu.querySelector('[data-sector-clear]').onclick = () => { apply([]); close(true); };
+      menu.querySelector('[data-sector-apply]').onclick = () => { apply([...menu.querySelectorAll('input:checked')].map(i => i.value)); close(true); };
+      (menu.querySelector('input') || menu.querySelector('button'))?.focus();
+      document.addEventListener('mousedown', outside, true); document.addEventListener('keydown', onKey, true);
+    };
+    const toggle = () => (menu ? close() : open());
+    btn.addEventListener('click', toggle);
+    return () => { btn.removeEventListener('click', toggle); close(); };
+  } };
+}
+const bothControls = (a, b) => ({ html:`${a.html}${b.html}`, wire(host) {
+  const offA = a.wire(host), offB = b.wire(host);
+  return () => { offA?.(); offB?.(); };
+} });
+
 function paint() {
   if (!ctxRef) return;
-  const root = ctxRef.root, m = feed.meta(), all = dealFeed.consolidated(feed.rows()), h = feed.health();
+  const root = ctxRef.root, m = feed.meta(), all = dealRows(), h = feed.health();
   // A holding category narrows Universe to the family's private companies held that way, so it reads
   // as Portfolio here; the period default and the text follow it.
   const scope = ['portfolio', 'watchlist'].includes(ctxRef.scope) ? ctxRef.scope : heldCategory() ? 'portfolio' : 'universe';
@@ -282,10 +357,10 @@ function paint() {
       { label:'Sources', get:sourcesCell, html:true, sortable:true, sortValue:r => sourceList(r).length }],
     initialSort:{ key:'Deal date', dir:'desc' }, initialView:view,
     filters:[periodFilter,
-      options('sector','Sectors'), fundingRoundFilter(rows), options('businessModel','Business models'),
+      sectorFilter(rows), fundingRoundFilter(rows), options('businessModel','Business models'),
       // Appended last, so a view saved before it existed keeps every earlier filter in its place.
       { label:'Deal types', options:[{ value:'all', label:'All deal types' }, { value:'funding', label:'Funding rounds' }, { value:'mna', label:'Acquisitions & mergers' }, { value:'talks', label:'In talks (reported)' }], match:(r,v) => !v || v === 'all' ? true : v === 'funding' ? r.kind === 'funding' || !r.kind : v === 'mna' ? r.kind === 'acquisition' || r.kind === 'merger' : r.status === 'talks' }],
-    toolbarControls:periodRange,
+    toolbarControls:bothControls(periodRange, sectorPicker(rows)),
     loading:!m.generatedAt && !m.readError,
     emptyMessage:emptyText(scope, all),
     countNoun:'deals', fillMode:'windowed', stickyHead:'max(320px, calc(100vh - 340px))', onRowClick:details,

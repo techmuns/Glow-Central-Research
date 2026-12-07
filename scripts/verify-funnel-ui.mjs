@@ -11,6 +11,19 @@ import { resolve, extname, sep } from 'node:path';
 
 const { chromium } = await import(`${process.env.PLAYWRIGHT_ROOT || '/opt/node22/lib/node_modules/playwright'}/index.mjs`);
 const root = resolve('public');
+// J1: a real shared saved-frameworks store behind /api/saved-frameworks (in memory), so the suite can
+// show a save made in one browser reaching another.
+const { SavedFrameworksStore } = await import('../worker/saved-frameworks-store.mjs');
+const { handleSavedFrameworks } = await import('../worker/saved-frameworks.mjs');
+let sfSlowMs = 0;
+const { DatabaseSync } = await import('node:sqlite');
+const sfDb = new DatabaseSync(':memory:');
+const sfStore = new SavedFrameworksStore({
+  sql: { exec: (sql, ...args) => { const rows = sfDb.prepare(sql).all(...args); return { toArray: () => rows }; } },
+  transactionSync: (fn) => { sfDb.exec('BEGIN'); try { const out = fn(); sfDb.exec('COMMIT'); return out; } catch (e) { sfDb.exec('ROLLBACK'); throw e; } },
+});
+const sfEnv = { CAPTURE_REGISTRY: { getByName: () => ({ savedFrameworksSnapshot: () => sfStore.snapshot(), savedFrameworksApply: (i) => sfStore.apply(i) }) },
+  SHARED_WATCHLIST_LIMITER: { limit: async () => ({ success: true }) } };
 const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff' };
 
 // Step 8 switches the AI writer on and streams a long 5-Minute Idea slowly, a chunk at a time, so
@@ -35,6 +48,13 @@ const server = createServer(async (req, res) => {
     }
     res.end(`${JSON.stringify({ type: 'done' })}\n`);
     return;
+  }
+  if (path === '/api/saved-frameworks') {
+    const chunks = []; for await (const c of req) chunks.push(c);
+    if (req.method === 'POST' && sfSlowMs) await sleep(sfSlowMs);
+    const host = `http://${req.headers.host}`;
+    const reply = await handleSavedFrameworks(new Request(host + req.url, { method: req.method, headers: req.headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined }), sfEnv);
+    res.writeHead(reply.status, Object.fromEntries(reply.headers)); res.end(Buffer.from(await reply.arrayBuffer())); return;
   }
   if (path.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
   // The committed 5-Minute Idea archive (data/framework-ideas/) grows as the desk generates reports, and
@@ -214,9 +234,99 @@ try {
   await page.waitForTimeout(300);
   pass(`valuation DCF cut: enabling DCF upside ≥ 0 narrows ${valBefore} -> ${valAfter}`);
 
+  // 5c) F1 (client call): the Framework filter offers each criterion with its own minimum score;
+  //     unticking two leaves the total out of 6, and "Must be 2" on one narrows the cut.
+  await page.click('[data-fnl-stage="qualitative"]');
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-qual-crit]').count(), 5, 'one tick box per Framework criterion');
+  await page.locator('[data-fnl-qual-enable]').check(); await page.waitForTimeout(400);
+  const qualAll = await count(page, 'qualitative');
+  const keys = await page.locator('[data-fnl-qual-crit]').evaluateAll((els) => els.map((e) => e.dataset.fnlQualCrit));
+  await page.locator(`[data-fnl-qual-crit="${keys[3]}"]`).uncheck(); await page.waitForTimeout(300);
+  await page.locator(`[data-fnl-qual-crit="${keys[4]}"]`).uncheck(); await page.waitForTimeout(300);
+  assert.match(await page.locator('.fnl-ed .fnl-range-single').textContent(), /out of 6/, 'the minimum total is out of the ticked criteria');
+  assert.ok(await page.locator(`[data-fnl-qual-crit-min="${keys[3]}"]`).isDisabled(), 'an unticked criterion has no minimum');
+  await page.locator(`[data-fnl-qual-crit-min="${keys[0]}"]`).selectOption('2'); await page.waitForTimeout(400);
+  const qualMin2 = await count(page, 'qualitative');
+  assert.ok(qualMin2 <= qualAll, `"Must be 2" on one criterion never widens the cut (${qualAll} -> ${qualMin2})`);
+  await page.reload(); await page.waitForTimeout(800);
+  await page.click('[data-fnl-stage="qualitative"]'); await page.waitForTimeout(300);
+  assert.equal(await page.locator(`[data-fnl-qual-crit-min="${keys[0]}"]`).inputValue(), '2', 'the choice is remembered');
+  assert.equal(await page.locator(`[data-fnl-qual-crit="${keys[3]}"]`).isChecked(), false);
+  // Put the default back for the rest of the suite.
+  for (const k of keys) await page.locator(`[data-fnl-qual-crit="${k}"]`).check().then(() => page.waitForTimeout(150));
+  await page.locator(`[data-fnl-qual-crit-min="${keys[0]}"]`).selectOption('0'); await page.waitForTimeout(200);
+  await page.locator('[data-fnl-qual-enable]').uncheck(); await page.waitForTimeout(400);
+  pass(`F1 per-criterion Framework filter: ${qualAll} -> ${qualMin2} with business ≥ 2 on three criteria`);
+
+  // 5d) J1 (client call): save the filters as a named framework, change them, switch back.
+  await page.click('[data-fnl-stage="marketCap"]'); await page.waitForTimeout(300);
+  const finalBefore = await count(page, 'valuation');
+  await page.click('[data-fnl-saved-act="new"]');
+  await page.fill('[data-fnl-saved-name]', 'Construction companies');
+  await page.click('[data-fnl-saved-act="confirm"]'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-saved] option:checked').textContent(), 'Construction companies', 'the save is selected under its name');
+  await page.locator('[data-fnl-mc-enable]').setChecked(!(await page.locator('[data-fnl-mc-enable]').isChecked())); await page.waitForTimeout(400);
+  assert.equal(await page.locator('[data-fnl-saved-act="update"]').count(), 1, 'a change offers "Save changes"');
+  const finalChanged = await count(page, 'valuation');
+  await page.click('[data-fnl-saved-act="new"]'); await page.fill('[data-fnl-saved-name]', 'Second'); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-saved] option').count(), 3, 'two saved frameworks plus "Unsaved"');
+  const firstId = await page.locator('[data-fnl-saved] option', { hasText: 'Construction companies' }).getAttribute('value');
+  await page.selectOption('[data-fnl-saved]', firstId); await page.waitForTimeout(500);
+  assert.equal(await count(page, 'valuation'), finalBefore, 'switching back restores that framework\'s result');
+  await page.reload(); await page.waitForTimeout(800);
+  assert.equal(await page.locator('[data-fnl-saved] option:checked').textContent(), 'Construction companies', 'saves and the choice survive a reload');
+  // Shared with the team: a second, separate browser sees the same saved frameworks.
+  const other = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
+  const otherPage = await other.newPage();
+  await otherPage.goto(`${origin}/#/research/funnel?scope=universe`);
+  await otherPage.waitForFunction(() => document.querySelectorAll('[data-fnl-saved] option').length >= 3, null, { timeout: 30000 });
+  const seen = await otherPage.locator('[data-fnl-saved] option').allTextContents();
+  assert.ok(seen.includes('Construction companies') && seen.includes('Second'), `another browser sees the team's saves (${seen.join(', ')})`);
+  await other.close();
+  page.once('dialog', (d) => d.accept());
+  await page.click('[data-fnl-saved-act="delete"]'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-saved] option').count(), 2, 'delete removes one');
+  pass(`J1 saved frameworks: save, edit (${finalBefore} -> ${finalChanged}), save as new, switch back, reload, delete`);
+
+  // 5d-ii) A save that finishes while the reader is typing the next name must not wipe that name.
+  sfSlowMs = 1500;
+  await page.click('[data-fnl-saved-act="new"]'); await page.fill('[data-fnl-saved-name]', 'Slow save');
+  await page.click('[data-fnl-saved-act="confirm"]'); await page.waitForTimeout(200);
+  await page.click('[data-fnl-saved-act="new"]'); await page.fill('[data-fnl-saved-name]', 'Draft being typed');
+  await page.waitForTimeout(2200);
+  sfSlowMs = 0;
+  assert.equal(await page.locator('[data-fnl-saved-name]').inputValue(), 'Draft being typed', 'a finishing save keeps the name being typed');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+  page.once('dialog', (d) => d.accept());
+  await page.click('[data-fnl-saved-act="delete"]'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-fnl-saved] option').count(), 2, 'the extra save is deleted again');
+  pass('J1 saved frameworks: a save finishing mid-typing keeps the new name');
+
+  // 5e) H5 (client call): 👍 "idea found via the system" from the company popup, then the 👍 Ideas filter.
+  await page.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().click();
+  await page.locator('.fwd-hero [data-idea-act="mark"]').waitFor({ timeout: 8000 });
+  await page.click('.fwd-hero [data-idea-act="mark"]');
+  await page.fill('.fwd-hero [data-idea-name]', 'Test Analyst');
+  await page.click('.fwd-hero .idea-thumb-go');
+  await page.locator('.fwd-hero .idea-thumb-on').waitFor({ timeout: 4000 });
+  assert.match(await page.locator('.fwd-hero .idea-thumb-on').textContent(), /👍 Idea · Test Analyst/, 'the mark names who made it');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+  await page.click('[data-fnl-ideas]'); await page.waitForTimeout(500);
+  assert.equal(await page.locator('[data-table-scroll] tbody tr[data-row-key]').count(), 1, 'the 👍 Ideas filter shows the one marked company');
+  assert.match(await page.locator('[data-fnl-ideas]').textContent(), /\(1\)/, 'the filter button counts the marked companies');
+  await page.locator('[data-table-scroll] tbody tr[data-row-key]').first().click();
+  await page.locator('.fwd-hero .idea-thumb-on').waitFor({ timeout: 4000 });
+  await page.click('.fwd-hero .idea-thumb-on'); await page.waitForTimeout(300);
+  assert.equal(await page.locator('.fwd-hero [data-idea-act="mark"]').count(), 1, 'one click removes the mark; the next mark needs no name');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+  assert.equal(await page.locator('[data-table-scroll] tbody tr[data-row-key]').count(), 0, 'with no 👍 left the filtered list is empty');
+  await page.click('[data-fnl-ideas]'); await page.waitForTimeout(400);
+  pass('H5 👍 idea: marked with a name from the popup, filtered on the table, removed in one click');
+
   // 6) A row opens the deep-dive drill with the Framework | 5-Minute Idea toggle; the Idea view
-  //    carries the detailed-report block and the instant quick read; Generate falls back gracefully
-  //    when the AI writer is not configured (the /api stub here), keeping the quick read.
+  //    carries the detailed-report block (no placeholder before Generate); Generate falls back gracefully
+  //    when the AI writer is not configured (the /api stub here), revealing the quick read as the fallback.
   await page.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().click();
   await page.locator('.fwd-switch').waitFor({ timeout: 8000 });
   assert.equal(await page.locator('.fwd-switch [data-fwd-view]').count(), 2, 'the drill has a two-way view toggle');
@@ -226,10 +336,11 @@ try {
   // answered (here the /api stub's `{}` is not a readable answer, so it is "Generate anyway").
   await page.locator('[data-fwd-report] [data-fwd-run]').waitFor({ state: 'visible', timeout: 8000 });
   assert.ok(await page.locator('[data-fwd-report] [data-fwd-run]').isVisible(), 'the 5-Minute Idea view offers a Generate report button');
-  assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'the instant quick read is shown before any report');
+  // F3 (client call, Dec 2026): no placeholder before Generate — the quick read waits as a fallback.
+  assert.ok((await page.locator('[data-fwd-quick]').getAttribute('hidden')) !== null, 'no placeholder quick read is shown before a report is generated');
   await page.click('[data-fwd-run]');
   await page.waitForTimeout(1200);
-  assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'an unconfigured AI writer keeps the quick read visible');
+  assert.ok(!(await page.locator('[data-fwd-quick]').getAttribute('hidden')), 'an unconfigured AI writer reveals the quick read as the fallback');
   assert.match(await page.locator('[data-fwd-report]').textContent(), /switched on|Could/i, 'the report block degrades to an honest message');
   await page.keyboard.press('Escape');
   pass('drill toggle: Framework | 5-Minute Idea with the report block and a graceful fallback');

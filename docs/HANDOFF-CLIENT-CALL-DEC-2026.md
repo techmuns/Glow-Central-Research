@@ -36,11 +36,11 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | A1 | Link each transaction to its source document (per tranche) | "link it to the source document… multiple tranches" (0:31) | ⏳ | client is building the folder |
 | A2 | Private portfolio: later valuation rounds, stake offered | "subsequent valuation rounds… populate" (1:09) | ⏳ | client data; GlowVentures |
 | A3 | Business description in each deal's detail | "add a business description" (19:14) | ✅ | company card, 12 Nov (`private-company-profiles`) |
-| A4 | Sector filter: pick several | "only one sector at a time" (19:33) | ❌ | still a single dropdown in `tabs/private-market-news.js` |
+| A4 | Sector filter: pick several | "only one sector at a time" (19:33) | ✅ | #1646: **Several sectors…** button beside the Sectors filter — tick any number, the table, count and export follow |
 | A5 | Sector → sub-sector (Tracxn-style) | "consumer… sub sector" (19:51) | ❌ | flat list |
-| A6 | Clean up duplicate sector names | "we'll have to clean this up" (20:40) | ❌ | measured: **70 spellings for ~30 sectors** in `private-market-news.json` |
+| A6 | Clean up duplicate sector names | "we'll have to clean this up" (20:40) | ✅ | #1646: one name per sector (`data/private-sectors.js`) — Logistic / Logistics / Logistics Tech → **Logistics**, Enterprise Tech eight ways → one, AI five ways → one; different sectors never merged, the source's own spelling kept on the row |
 | A7 | Tab name "Private investments" | "just say private investments" (16:35) | ❓ | tab is still called **Private Market** |
-| A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ❌ | #1638 (3 Dec) now makes a new release **wait until every dashboard tab is closed**, and there is no "new version — refresh" notice |
+| A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ✅ | #1646: a small **"A new version of the dashboard is ready — Refresh"** notice appears when a release is waiting; one press switches to it. Nothing changes until the reader presses it; then any other open tab moves too (once its reader stops typing), so no tab mixes two versions |
 
 ### B. Private Market — intelligence
 | # | Task | Client's words | Status | Evidence |
@@ -78,7 +78,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | D7 | FCF − financing lease, % of EBITDA | ✅ | #1642 |
 | D8 | EV/EBITDA | ✅ | #1642 (derived, labelled) |
 | D9 | Column picker | ✅ | #1642 (22 columns) |
-| D10 | Every filter also shows as a column | 🟨 | works for financial metrics; **DCF upside / implied growth have no column** |
+| D10 | Every filter also shows as a column | ✅ | #1646: DCF upside, DCF implied growth, NPM, interest cover, pledge and price now show as columns when their filter is on |
 | D11 | Move ROE to Quantitative | ✅ | ROE is a Quantitative criterion (`data/funnel.js`) |
 | D12 | Sector classification = Screener | ✅ | #1642 |
 
@@ -86,15 +86,15 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | E1 | Wire DCF to the existing DCF / reverse-DCF dashboard | ❌ | funnel still uses its own `data/dcf.js` |
-| E2 | DCF upside as a % column | ❌ | same gap as D10 |
+| E2 | DCF upside as a % column | ✅ | #1646: **DCF upside** shows as a +/- % column whenever the DCF filter is used |
 | E3 | Fix valuation formatting ("separated out") | ❓ | not clear which control — need a screenshot |
 
 ### F. Quality framework (5 criteria + governance gate)
 | # | Task | Status | Evidence |
 |---|---|---|---|
-| F1 | Pick criteria + a minimum score each | ❌ | only "minimum total" and "governance not Fail" (`qualitativeEditor`) |
+| F1 | Pick criteria + a minimum score each | ✅ | #1646: the Framework filter now lists the five criteria — tick the ones to look at, set "Any / At least 1 / Must be 2" on each; the minimum total is out of the ticked ones (two ticked → out of 4). Remembered on the device |
 | F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass built (#1641) but **switched off** |
-| F3 | Remove placeholders — only real content after Generate | ❌ | the quick read (e.g. "ROCE 33") still shows under the report (`ideaBody`) |
+| F3 | Remove placeholders — only real content after Generate | ✅ | #1646: the quick read is hidden on the 5-Minute Idea; only the generated report shows. It comes back only as a fallback when the report cannot be written |
 | F4 | Framework numbers are a real AI run | 🟨 | AI answers on file for **380** companies (covers the 338-company client list); the rest of the ~5,564 show a financial proxy until "Regenerate with AI" is clicked |
 
 ### G. 5-Minute Idea / Framework report
@@ -119,29 +119,29 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | H1 | Latest announcement plugged into a regenerated report | ✅ | announcements and news are in the evidence (#1632) |
-| H2 | "Does this announcement change my thesis?" line | ❌ | not in the prompt (`data/ai-insights-live.js`) |
+| H2 | "Does this announcement change my thesis?" line | ✅ | #1646: the 5-Minute Idea report now has a **"Latest announcement — does it change the thesis?"** box right under "What would make us buy": the most important recent announcement/news with date and source, then Strengthens / Weakens / Does not change, and why (green / red edge). Runs when Generate is pressed — manual loop, as agreed (H3) |
 | H3 | Manual loop first (decision) | ✅ | the loop works by hand; nothing auto-runs |
 | H4 | Short analysis of the ~70 portfolio announcements in the email | ❓ | founder said stick to the manual loop first — confirm whether to build |
-| H5 | Thumbs-up an idea found via the system | ❌ | no thumbs on the Framework / 5-Minute Idea (only on alerts) |
+| H5 | Thumbs-up an idea found via the system | ✅ | #1646: **"👍 Idea found via the system"** button in each company popup on the Framework tab — shared with the team, with the name of who marked it and the date; a **👍 Ideas** filter on the Framework table lists them; one click removes it |
 
 ### I, J, K
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | I1 | Try Munshot chat vs Bedrock for quality | ❌ | report uses Claude on Bedrock; no comparison run |
 | I2 | Focus on output quality; review Thursday | 🔁 | ongoing |
-| J1 | Save / name multiple frameworks | ❌ | — |
+| J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026)
-- ✅ **Done: 27** — A3, B4, D1–D9, D11, D12, G1–G3, G5–G13, H1, H3
-- 🟨 **Partly: 5** — B3, D10, F2, F4, G4
-- ❌ **Not done: 24** — A4, A5, A6, A8, B1, B2, B5, C1–C9, E1, E2, F1, F3, H2, H5, I1, J1
+### Totals (7 Dec 2026, after the quick fixes)
+- ✅ **Done: 37** — A3, A4, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
+- 🟨 **Partly: 4** — B3, F2, F4, G4
+- ❌ **Not done: 15** — A5, B1, B2, B5, C1–C9, E1, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
 ### Suggested order for what is left
-1. Quick fixes the client saw on the call: **D10 / E2** (DCF column), **F3** (placeholders), **A6** (sector clean-up), **A4** (multi-select), **A8** (tell readers a new version is ready).
-2. Framework features: **F1** (per-criterion filter), **J1** (saved frameworks), **H2** (thesis-change line), **H5** (thumbs-up).
+1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done 7 Dec (#1646)**.
+2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~, ~~H5~~ (done, #1646).
 3. Before Thursday's quality review: **I1** (Munshot chat comparison), switch on the web-search pass (**F2**, needs spend approval).
 4. Private Market intelligence: **A5**, **B2**, **B1**, **B5**.
 5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
@@ -157,12 +157,57 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 ---
 
 ## Update log
+- 7 Dec 2026 — Review round 9: a saved-framework save that finishes while the reader types the next name no longer wipes that name.
+- 7 Dec 2026 — Review round 8: a tab still writing a 5-Minute Idea or an Ask Research answer is no longer refreshed by a new release; it moves once the work has finished and been saved (`holdAppReload` in `core/app-updates.js`).
 
 - **7 Dec 2026** — Handoff created. Every item checked against merged PRs and the code on main.
   #1622 merged. A personal cloud environment `glow-central-research` was created that allows the
   live dashboard, so a new session can screenshot it.
 - **7 Dec 2026 (later)** — Checklist switched to the other session's 64-task numbering (A1–K1) and every
   item re-checked: 27 done, 5 partly, 24 not done, 7 waiting/unclear, 1 ongoing.
+- **7 Dec 2026 (quick fixes)** — #1646: D10, E2 (DCF and other filter columns), F3 (placeholder hidden),
+  A6 (sector names cleaned), A4 (several sectors at once), A8 ("new version ready — Refresh" notice).
+  Now 33 done, 4 partly, 19 not done, 7 waiting/unclear, 1 ongoing. Next: F1, J1, H2, H5.
+- **7 Dec 2026 (F1)** — #1646: per-criterion Framework filter (tick criteria, minimum score on each,
+  total out of the ticked ones). Now 34 done, 18 not done. Note: the criterion label
+  "Catalyst/infelction" is spelt that way in the desk's own framework file. Next: J1, H2, H5.
+- **7 Dec 2026 (J1)** — #1646: saved frameworks (save/name/switch/rename/delete the Framework filters).
+  Kept on this device; ask the client whether the desk wants them shared. Now 35 done, 17 not done.
+  Next: H2, H5.
+- **7 Dec 2026 (H2 + a bug)** — #1646: "Latest announcement — does it change the thesis?" box in the
+  5-Minute Idea report. **Bug found while doing it:** the report prompt was 5,700–7,800 characters for
+  big companies but the server only accepted 6,000, so "Generate" failed for companies with many
+  broker notes (L&T and HAL measured). The report now gets a 12,000 allowance (typed questions stay
+  at 6,000). Now 36 done, 16 not done. Next: H5 (thumbs-up).
+- **7 Dec 2026 (H5 + J1 shared + review fixes)** — #1646: 👍 "Idea found via the system" (shared, named,
+  dated, with a 👍 Ideas filter); saved frameworks now shared with the whole team. Two bugs found by
+  the code reviewer and fixed: the new-version notice could miss an update another tab had started;
+  a 60-character duplicate framework name froze the page. Now 37 done, 15 not done. Next: I1 (Munshot
+  chat comparison) and F2 (web search on — needs spend approval), then A5, B2, B1, B5, then C1–C9.
+- **7 Dec 2026 (CI blocker)** — #1646: one research check was failing on main too, not only on this
+  PR. Belrise's newest Google News link was 1,244 characters long and pushed its IPO and insider-trade
+  rows out of the research packet. Now an over-long link on another source's row is dropped (never
+  cut short) before a source loses its only row. The row keeps its date and title. A fixed test
+  covers it.
+- **7 Dec 2026 (review fixes, J1 shared)** — #1646: three bugs the code reviewer found in shared
+  saved frameworks are fixed. A save into a full list, or a rename of something a colleague deleted,
+  now says it was not saved. Two quick edits can no longer undo each other. An open Framework tab
+  picks up colleagues' saves within a minute, and at once when you come back to it.
+- **7 Dec 2026 (second review round)** — #1646: five more fixes. A save that fails to reach the server
+  now says so. A saved framework with no rules in a stage stays that way when loaded. Colleagues' 👍
+  marks reach an open Framework tab within a minute. An old saved Private Market filter like "Health
+  Tech" still works after the rename. A switched-off criterion's minimum no longer blocks companies.
+- **7 Dec 2026 (third review round)** — #1646: two more. With two tabs open and no internet, a save
+  made in one tab is no longer lost when the other tab saves. A colleague's change no longer wipes out
+  a framework name you are still typing.
+- **7 Dec 2026 (fourth review round)** — #1646: two tabs now take turns sending saved-framework edits,
+  so an older save can't undo a newer rename. A full browser storage no longer drops a new save.
+- **7 Dec 2026 (fifth review round)** — #1646: when one tab sends another tab's edit and the server
+  refuses it, the tab that made the edit is now told. Several large saves made during an outage are
+  sent in pieces small enough for the server, so the queue can't get stuck.
+- **7 Dec 2026 (sixth review round, A8)** — #1646: after Refresh in one tab, other open tabs now switch
+  to the new version too, so a tab never mixes old and new parts. A tab where someone is typing waits
+  until they finish.
 
 ---
 

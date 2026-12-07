@@ -61,6 +61,7 @@ export async function loadFramework() {
     const saved = readLS(OUTBOX);
     if (Array.isArray(saved)) outbox = saved.filter((i) => i && i.op);
   }
+  const before = stateKey();
   try {
     const res = await fetch(API, { headers: { accept: 'application/json' }, cache: 'no-cache' });
     if (res.ok && /application\/json/i.test(res.headers.get('content-type') || '')) {
@@ -69,8 +70,32 @@ export async function loadFramework() {
     }
   } catch { /* keep the device copy; a failed read is never an empty record */ }
   deriveOrigin();
-  emit();
+  // A re-check that found nothing new repaints nothing; the first read of a session always announces.
+  if (!announced || stateKey() !== before) emit();
+  announced = true;
   return record();
+}
+let announced = false;
+const stateKey = () => `${server.revision}|${outbox.length}|${origin}`;
+
+/**
+ * Keep an open view current with colleagues' edits (scores, the gate, the 👍 idea mark): re-read the
+ * shared record every minute while the page is visible, and at once on return, focus or reconnect.
+ * Returns the teardown; the caller holds it for the life of its view.
+ */
+export function watchFramework({ intervalMs = 60_000, doc = globalThis.document, win = globalThis } = {}) {
+  const check = () => { if (!doc || doc.visibilityState !== 'hidden') loadFramework().catch(() => {}); };
+  const onVisible = () => { if (doc?.visibilityState === 'visible') check(); };
+  const timer = setInterval(check, intervalMs);
+  doc?.addEventListener?.('visibilitychange', onVisible);
+  win?.addEventListener?.('focus', check);
+  win?.addEventListener?.('online', check);
+  return () => {
+    clearInterval(timer);
+    doc?.removeEventListener?.('visibilitychange', onVisible);
+    win?.removeEventListener?.('focus', check);
+    win?.removeEventListener?.('online', check);
+  };
 }
 
 // Push any queued edits the server has not confirmed. Fire-and-forget; a failure keeps them queued.

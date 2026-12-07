@@ -503,6 +503,8 @@ function trimSkeleton(sources, measure, ceiling) {
  * rows it has in scope and how many are present, so a row that is not shown can never be read as
  * an absent fact.
  */
+/** A link longer than this may be dropped (never truncated) to keep another source's only row. */
+const LONG_URL_CHARS = 300;
 /** The prose a row can give up under budget pressure, in place; identity, dates and links stay. */
 function shrinkRow(row) {
   for (const field of ['detail', 'summary', 'headline', 'text']) {
@@ -597,6 +599,18 @@ export function fitEvidenceToBudget(evidence, charBudget = RESEARCH_EVIDENCE_CHA
             if (measure() <= charBudget) break;
             shrinkRow(row);
             if (measure() > charBudget) { delete row.detail; delete row.summary; }
+          }
+          // AN ADDRESS LONGER THAN ITS ROW IS THE LAST THING IN THE WAY. Google News serves
+          // company stories through encoded redirects of 1,000+ characters; measured on the
+          // 7 December 2026 capture, one Belrise headline's link was 1,244 of its row's 1,869
+          // characters and pushed IPOs and Insider Trades — the last sources listed — out of the
+          // packet. Only an over-long link on ANOTHER source's first row goes, longest first;
+          // the row keeps its date, title and source, and is never given a truncated address.
+          const longLinks = firstRows.filter((row) => typeof row.url === 'string' && row.url.length > LONG_URL_CHARS)
+            .sort((a, b) => b.url.length - a.url.length);
+          for (const row of longLinks) {
+            if (measure() <= charBudget) break;
+            delete row.url;
           }
         }
         if (measure() > charBudget) {

@@ -7,7 +7,7 @@ import {
   parseCr, parsePct, parseNum, parseSeries, screenerSlug, normaliseScreenRow,
 } from './lib/funnel-fundamentals.mjs';
 import {
-  runFunnel, defaultConfig, passesFilter, sectorCounts, missingDataCount,
+  runFunnel, defaultConfig, passesFilter, sectorCounts, missingDataCount, passesQualitative, selectedCriteria,
 } from '../public/js/data/funnel.js';
 import { overlay, RICH_FIELDS } from './build-funnel-fundamentals.mjs';
 import { _internal as screenerInternal } from './lib/screener-fundamentals.mjs';
@@ -142,6 +142,34 @@ ok('qualitative gate uses the framework map when enabled', () => {
   assert.equal(q.includes('A'), true);   // scored 8, gov pass
   assert.equal(q.includes('C'), false);  // gov fail (also excluded earlier if commodity, but gate would drop it)
   assert.equal(q.includes('B'), false);  // unscored -> can't confirm
+});
+ok('F1: pick criteria and a minimum score on each', () => {
+  const scores = (b, d, g, c, e) => ({ business: b, diff: d, growth: g, catalyst: c, earnings: e });
+  const fw = new Map([
+    ['A', { total: 6, gate: 'pass', scores: scores(2, 2, 2, 0, 0) }],
+    ['B', { total: 8, gate: 'pass', scores: scores(1, 2, 2, 2, 1) }],
+    ['C', { total: 5, gate: 'pass', scores: scores(2, 2, null, 1, 0) }],
+  ]);
+  const pass = (t, q) => passesQualitative({ ticker: t }, { enabled: true, requireGovPass: true, ...q }, fw);
+  // Old saved config (no criteria): exactly as before — total out of 10.
+  assert.equal(pass('A', { minTotal: 7 }), false); assert.equal(pass('B', { minTotal: 7 }), true);
+  // "I don't care about catalyst and earnings… score two on business, differentiation and growth"
+  const only3 = { catalyst: { on: false }, earnings: { on: false }, business: { min: 2 }, diff: { min: 2 }, growth: { min: 2 } };
+  assert.equal(pass('A', { criteria: only3 }), true, 'all three at 2');
+  assert.equal(pass('B', { criteria: only3 }), false, 'business is only 1');
+  assert.equal(pass('C', { criteria: only3 }), false, 'an unscored criterion is not a pass');
+  // Total is over the ticked criteria only: business + differentiation, minimum 4 out of 4.
+  const two = { growth: { on: false }, catalyst: { on: false }, earnings: { on: false } };
+  assert.equal(pass('A', { criteria: two, minTotal: 4 }), true);
+  assert.equal(pass('B', { criteria: two, minTotal: 4 }), false, '1 + 2 = 3 < 4 even though its full total is 8');
+  // An unticked criterion with a minimum on it does not block.
+  assert.equal(pass('B', { criteria: { business: { on: false, min: 2 } } }), true);
+  // Unticking everything means "no criterion chosen", not "nothing passes".
+  assert.deepEqual(selectedCriteria({ criteria: { a: { on: false }, b: { on: false } } }, ['a', 'b']), ['a', 'b']);
+  // …and a remembered minimum on a switched-off criterion stays switched off even then.
+  const allOff = Object.fromEntries(['business', 'diff', 'growth', 'catalyst', 'earnings'].map((k) => [k, { on: false }]));
+  allOff.business.min = 2;
+  assert.equal(pass('B', { criteria: allOff, minTotal: 0 }), true, 'a disabled minimum does not reject a company when every criterion is off');
 });
 ok('sectorCounts + missingDataCount', () => {
   const sc = sectorCounts(UNIV);

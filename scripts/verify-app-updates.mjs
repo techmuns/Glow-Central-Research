@@ -69,3 +69,85 @@ listeners.get('fetch')({ request: new Request(url('/data/quotes.json'), { cache:
   respondWith: promise => { reply = promise; } });
 assert.deepEqual(await (await reply).json(), { revision: 2 });
 console.log('PASS failed/successful installs preserve the open reader, cache handoff on activation, network-first data refresh');
+
+// A8: a waiting release is offered as a notice, and only the reader's press moves it forward.
+{
+  const { offerAppUpdate } = await import('../public/js/core/app-updates.js');
+  const made = [];
+  const node = () => { const n = new EventTarget(); n.children = []; n.attrs = {}; n.style = {};
+    n.setAttribute = (k, v) => { n.attrs[k] = v; }; n.append = (...c) => n.children.push(...c);
+    n.appendChild = c => { n.children.push(c); return c; }; n.remove = () => { n.removed = true; };
+    Object.defineProperty(n, 'innerHTML', { set() { n.children = []; } }); return n; };
+  const doc = { body: node(), createElement: () => { const n = node(); made.push(n); return n; } };
+  let reloads = 0; const win = { location: { reload: () => { reloads++; } } };
+  const posted = [];
+  const sw = new EventTarget(); sw.controller = null;
+  const reg = new EventTarget(); reg.waiting = { postMessage: m => posted.push(m) };
+  offerAppUpdate(reg, { doc, win, sw })();
+  assert.equal(doc.body.children.length, 0, 'first install (no controller) shows nothing');
+  { // …and the first worker claiming the page on a first visit is not a release change: no reload.
+    const swFirst = new EventTarget(); swFirst.controller = null;
+    offerAppUpdate(new EventTarget(), { doc, win, sw: swFirst });
+    swFirst.controller = {}; swFirst.dispatchEvent(new Event('controllerchange'));
+    assert.equal(reloads, 0, 'a first visit is never reloaded when its first worker takes control');
+  }
+  sw.controller = {};
+  const stop = offerAppUpdate(reg, { doc, win, sw });
+  const bar = doc.body.children[0];
+  assert(bar && 'data-app-update' in bar.attrs, 'a waiting release shows the notice');
+  assert.equal(posted.length, 0, 'nothing moves until the reader presses Refresh');
+  const refresh = bar.children.find(c => 'data-app-update-refresh' in c.attrs);
+  refresh.dispatchEvent(new Event('click'));
+  assert.deepEqual(posted, [{ type: 'skip-waiting' }]);
+  sw.dispatchEvent(new Event('controllerchange'));
+  assert.equal(reloads, 1, 'the tab that asked reloads into the new release');
+  stop();
+  // Another tab: it may not keep running the old release (its later module loads would come from
+  // the new one), so it moves too — at once when idle, after the reader finishes typing otherwise.
+  const sw2 = new EventTarget(); sw2.controller = {}; const reg2 = new EventTarget();
+  doc.body.children = [];
+  offerAppUpdate(reg2, { doc, win, sw: sw2 });
+  sw2.dispatchEvent(new Event('controllerchange'));
+  assert.equal(reloads, 2, 'an idle other tab moves to the new release at once');
+  const typingDoc = Object.assign(new EventTarget(), { body: node(), createElement: () => node(), visibilityState: 'visible', activeElement: { tagName: 'INPUT' } });
+  const sw4 = new EventTarget(); sw4.controller = {};
+  offerAppUpdate(new EventTarget(), { doc: typingDoc, win, sw: sw4 });
+  sw4.dispatchEvent(new Event('controllerchange'));
+  assert.equal(reloads, 2, 'a tab whose reader is typing is not reloaded under them');
+  assert.equal(typingDoc.body.children.length, 1, 'it is told it will refresh when they finish typing');
+  typingDoc.activeElement = null;
+  typingDoc.dispatchEvent(new Event('focusout'));
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(reloads, 3, 'and it moves as soon as they leave the field');
+  typingDoc.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(reloads, 3, 'and only once');
+  // Work in flight (a paid report being written, an answer streaming) holds the move even when idle
+  // or hidden, and the tab moves as soon as the work has finished.
+  const { holdAppReload, appReloadHeld } = await import('../public/js/core/app-updates.js');
+  let finish; const report = new Promise((r) => { finish = r; });
+  holdAppReload(report);
+  assert(appReloadHeld(), 'a report being written holds the reload');
+  const busyDoc = Object.assign(new EventTarget(), { body: node(), createElement: () => node(), visibilityState: 'hidden', activeElement: null });
+  const sw5 = new EventTarget(); sw5.controller = {};
+  offerAppUpdate(new EventTarget(), { doc: busyDoc, win, sw: sw5 });
+  sw5.dispatchEvent(new Event('controllerchange'));
+  assert.equal(reloads, 3, 'a tab writing a report is not reloaded, even hidden');
+  assert.equal(busyDoc.body.children.length, 1, 'it says it will refresh once the report is saved');
+  finish();
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(reloads, 4, 'and moves as soon as the report has finished');
+  // An update another tab already started (installing, its updatefound already fired) is still offered.
+  const sw3 = new EventTarget(); sw3.controller = {}; const reg3 = new EventTarget();
+  const installing = new EventTarget(); installing.state = 'installing'; reg3.installing = installing;
+  doc.body.children = [];
+  offerAppUpdate(reg3, { doc, win, sw: sw3 });
+  assert.equal(doc.body.children.length, 0, 'nothing to offer while it is still installing');
+  installing.state = 'installed'; reg3.installing = null; reg3.waiting = { postMessage() {} };
+  installing.dispatchEvent(new Event('statechange'));
+  assert.equal(doc.body.children.length, 1, 'an update already installing when the tab opened is offered once it waits');
+  // The worker honours the explicit request.
+  listeners.get('message')({ data: { type: 'skip-waiting' } });
+  listeners.get('message')({ data: { type: 'other' } });
+  assert.equal(skipped, 1, 'only an explicit skip-waiting message moves the release');
+  console.log('PASS new-version notice: shown only when a release waits, moves only on the reader press, other tabs move too, never under a reader who is typing');
+}

@@ -21,6 +21,7 @@ import { renderIdeaReport, quickSheetHtml, prettyDate } from './framework-idea-v
 import { reportBlockHtml, wireIdeaReport } from './framework-idea-report.js';
 import { fundTone, isGood, isBad, scoreTone, gateTone, totalTone, levelWords, emphasizeFigures } from './framework-drill-tone.js';
 import { historyChipAttrs, wireMetricHistory } from './metric-history.js';
+import { thumbHtml, wireThumbs } from './idea-thumb.js';
 import { applyAiToRow } from '../data/framework-rows.js';
 import { readAnswer as readFwAnswer, generateAnswer as generateFwAnswer, inflightFor as fwAnswerInflight, shareable as fwShareable, normTicker } from '../data/framework-answer.js';
 
@@ -465,10 +466,12 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
   });
   // The detailed report needs an NSE symbol — the AI writer resolves the company from it. A company
   // with no symbol in our feeds gets the quick read only.
+  // F3: where a report CAN be written, the quick read starts hidden — no placeholder before Generate. The
+  // report block reveals it only as a fallback (writer off, or a failed generation).
   const reportBlock = reportBlockHtml(company);
   return `<div class="fwd-idea">
     ${reportBlock}
-    <div data-fwd-quick>${quick}</div>
+    <div data-fwd-quick${reportBlock ? ' hidden' : ''}>${quick}</div>
     ${numbersSection(fund)}
     ${streetView(company.ticker, company.name)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
@@ -592,7 +595,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   const sub = `${company.ticker ? escapeHtml(company.ticker) : 'No NSE symbol in the feeds here'}${company.sector ? ' · ' + escapeHtml(company.sector) : ''}`;
   const html = `<div class="fwd" data-fwd-ticker="${escapeHtml(company.ticker || '')}">
     <header class="fwd-hero">
-      <div class="fwd-hero-id"><h3>${escapeHtml(company.name || company.ticker || '')}</h3><p>${sub}</p></div>
+      <div class="fwd-hero-id"><h3>${escapeHtml(company.name || company.ticker || '')}</h3><p>${sub}</p>${thumbHtml(row?.key || company.key || company.ticker)}</div>
       <div class="fwd-hero-right"><span data-fwd-total>${totalBadge(row, criteriaLen)}</span><button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
     </header>
     <div class="fwd-switch" role="tablist" aria-label="View">
@@ -609,8 +612,8 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     </div>
   </div>`;
   // The history panels' chart listeners are released with the popup (ui/metric-history.js).
-  let disposeHistory = null;
-  openModal(html, { size: 'wide', onClose: () => { disposeHistory?.(); disposeHistory = null; } });
+  let disposeHistory = null, disposeThumb = null;
+  openModal(html, { size: 'wide', onClose: () => { disposeHistory?.(); disposeHistory = null; disposeThumb?.(); disposeThumb = null; } });
   const root = document.getElementById('modal-content') || document;
   const panels = [...root.querySelectorAll('[data-fwd-panel]')];
   const body = root.querySelector('.fwd-body');
@@ -644,6 +647,8 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
       if (el?.isConnected) el.innerHTML = streetTable(company.ticker, company.name);
     }).catch(() => {});
   }
+  // H5: the shared 👍 "idea found via the system" mark in the header.
+  disposeThumb = wireThumbs(root.querySelector('.fwd-hero') || root);
   // A con-call citation drawn before the con-call feed was held becomes its link once it is.
   upgradeCites(root);
   // Each figure in "The numbers" opens its history — fetched only when a chip is pressed.

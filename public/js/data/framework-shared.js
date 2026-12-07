@@ -44,9 +44,13 @@ const WHY_RE = /^why:[a-z0-9][a-z0-9-]{0,47}$/;
 const TEXT_MAX = { industry: 120, summary: 400, note: 600 };
 const WHY_MAX = 600;
 
+// H5 (client call, Dec 2026): "I found this using the system and we said thumbs up." `idea` = 'up'
+// marks a company the desk found through this dashboard; the record's own `by`/`at` say who and when.
+export const IDEA_FIELD = 'idea';
+
 export const isField = (field) => {
   const f = String(field ?? '');
-  return f === 'gate' || SCORE_RE.test(f) || WHY_RE.test(f) || Object.hasOwn(TEXT_MAX, f);
+  return f === 'gate' || f === IDEA_FIELD || SCORE_RE.test(f) || WHY_RE.test(f) || Object.hasOwn(TEXT_MAX, f);
 };
 
 // Strip control characters by code point (same rule as the watchlist/research contracts), so this
@@ -73,6 +77,10 @@ export function fieldValue(field, raw) {
     const v = String(raw ?? '').toLowerCase().trim();
     if (v !== 'pass' && v !== 'fail') throw new Error('Invalid framework value');
     return v;
+  }
+  if (f === IDEA_FIELD) {
+    if (String(raw ?? '').toLowerCase().trim() !== 'up') throw new Error('Invalid framework value');
+    return 'up';
   }
   if (SCORE_RE.test(f)) {
     if (typeof raw !== 'number' || !Number.isInteger(raw) || raw < 0 || raw > 2) throw new Error('Invalid framework value');

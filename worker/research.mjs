@@ -29,6 +29,11 @@ const MAX_EVIDENCE_CHARS = 19_000;
 // lines. That runs ~2k chars of instructions + ~2k of brief, so the cap is sized for it while still
 // far under LOCAL_PROMPT_CHAR_LIMIT and MAX_BODY_BYTES.
 const MAX_QUESTION_CHARS = 6_000;
+// The 5-Minute Idea's full report (deepDive) sends the IC-note template plus the fundamentals brief and
+// up to twelve broker notes. Measured on 7 Dec 2026 across RELIANCE, HDFCBANK, TCS, LT, INFY, BEL and
+// HAL: 5,700–7,800 characters — LT and HAL were already over 6,000 and so could never be generated.
+// The deep-dive flag raises only this ceiling; MAX_BODY_BYTES still bounds the whole request.
+const MAX_DEEP_DIVE_QUESTION_CHARS = 12_000;
 const MAX_UPSTREAM_ERROR_BYTES = 8_000;
 const REQUEST_TIMEOUT_MS = 45_000;
 
@@ -183,8 +188,9 @@ async function readRequestJson(request) {
 export function validateResearchBody(body) {
   const question = typeof body?.question === 'string' ? body.question.trim() : '';
   if (!question) return { ok: false, status: 400, error: 'missing_question', message: 'Enter a question to research.' };
-  if (question.length > MAX_QUESTION_CHARS) {
-    return { ok: false, status: 400, error: 'question_too_long', message: `Keep the question under ${MAX_QUESTION_CHARS.toLocaleString()} characters.` };
+  const questionBound = body?.deepDive === true ? MAX_DEEP_DIVE_QUESTION_CHARS : MAX_QUESTION_CHARS;
+  if (question.length > questionBound) {
+    return { ok: false, status: 400, error: 'question_too_long', message: `Keep the question under ${questionBound.toLocaleString()} characters.` };
   }
 
   const evidence = body?.evidence && typeof body.evidence === 'object' ? body.evidence : null;

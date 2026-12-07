@@ -45,6 +45,8 @@ const SECTION_KINDS = [
   // G11 (IC-report opener) / G10 (the "what would make me buy this" box).
   ['summary', /^(executive summary|exec(?:utive)? summary|the (?:investment )?case|investment case|in brief|overview|snapshot)$/],
   ['thesis', /^(investment thesis|thesis|what (?:would|will) make (?:us|me|you) buy(?:\s+this(?:\s+company)?)?|why (?:we|i|you) (?:would |could |should )?buy|the buy case)$/],
+  // H2 (client call, Dec 2026): "will this announcement change the thesis which I already have?"
+  ['thesisChange', /^(latest announcement (?:vs\.?|versus|and|against) (?:the )?thesis|does (?:the|this) (?:latest )?announcement change (?:the|my|our) thesis\??|announcement (?:vs\.?|versus) thesis|thesis check)$/],
   ['figures', /^(key (?:financials?|numbers|figures|metrics)|financials|the numbers|numbers|key data)$/],
   ['watch', /^(what to watch(?: for)?|things to watch|watch ?list|watch|key monitorables|monitorables|catalysts|what to track)$/],
 ];
@@ -520,6 +522,12 @@ export function buildReportSheet(parsed, { streaming = false, resolve = null } =
   const mast = (v?.word || parsed.thesis) ? mastNode({ call: v?.call, word: v?.word, thesis: parsed.thesis, eyebrow: 'The verdict' }, book) : null;
   const summaryNode = proseBox(merged('summary'), book, { title: 'Executive summary', cls: 'fwi-summary' });
   const thesisNode = proseBox(merged('thesis'), book, { title: 'What would make us buy', cls: 'fwi-thesis-box', icon: '★' });
+  // H2: one line — the latest material announcement and whether it moves the thesis above. The word the
+  // model chose (Strengthens / Weakens / Does not change) tones the box; nothing is reworded.
+  const change = merged('thesisChange');
+  const changeText = change ? [...change.paras, ...change.items].join(' ') : '';
+  const changeTone = /\bweakens?\b/i.test(changeText) ? 'neg' : /\bstrengthens?\b/i.test(changeText) ? 'pos' : null;
+  const changeNode = proseBox(change, book, { title: 'Latest announcement — does it change the thesis?', cls: `fwi-thesis-change${changeTone ? ` fwi-thesis-change-${changeTone}` : ''}`, icon: '⟳' });
   const cols = h('div', { class: 'fwi-cols' },
     boxNode('like', like, book, { pending: streaming && !like, empty: 'The report names nothing it likes yet.' }),
     boxNode('dislike', dislike, book, { pending: streaming && !dislike, empty: 'The report names no concerns.' }));
@@ -527,7 +535,7 @@ export function buildReportSheet(parsed, { streaming = false, resolve = null } =
   const watchBox = watch ? boxNode('watch', watch, book) : null;
   const others = parsed.sections.filter((s) => s.kind === 'other' && !isSourcesHeading(s.title)).map((s) => otherNode(s, book)).filter(Boolean);
   return h('div', { class: 'fwi-sheet', 'data-fwi-kind': 'report' },
-    mast, summaryNode, thesisNode, cols, figs, watchBox, others, sourcesNode(book));
+    mast, summaryNode, thesisNode, changeNode, cols, figs, watchBox, others, sourcesNode(book));
 }
 
 /**

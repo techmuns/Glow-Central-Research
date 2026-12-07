@@ -27,9 +27,13 @@ import { escapeHtml } from '../core/dom.js';
 import { revalidatedJson } from '../core/store.js';
 import { TAB_META } from './catalog.js';
 import * as fundamentals from '../data/funnel-fundamentals.js';
-import { runFunnel, defaultConfig, STAGES, sectorCounts, missingDataCount } from '../data/funnel.js';
+import { runFunnel, defaultConfig, STAGES, sectorCounts, missingDataCount, selectedCriteria } from '../data/funnel.js';
 import { FUNDAMENTAL_METRICS, fmtMetric } from '../data/funnel-metrics.js';
-import { loadFramework, record as frameworkRecord } from '../core/framework.js';
+import { ACTIVE_KEY, addSaved, renameSaved, sameFilters, uniqueName } from '../data/saved-frameworks.js';
+import { savedFrameworks, loadSavedFrameworks, editSavedFrameworks, onSavedFrameworksChange, watchSavedFrameworks } from '../core/saved-frameworks.js';
+import * as people from '../core/watchlist-people.js';
+import { loadFramework, record as frameworkRecord, onFrameworkChange, watchFramework } from '../core/framework.js';
+import { ideaCell } from '../ui/idea-thumb.js';
 import { frameworkRows, rankRows } from '../data/framework-rows.js';
 import { autoScoreIndex } from '../data/framework-autoscore.js';
 import { scorePill, gateBadge, shortLabel } from '../ui/framework-pills.js';
@@ -63,6 +67,11 @@ let tableOff = null;
 let loaded = false;
 let visibleCols = null;          // Set<colId> — which financial columns show (D9), device-remembered
 let colMenuOpen = false;         // the Columns picker popover open/closed (not persisted)
+// H5: show only the companies the desk marked 👍 "idea found via the system" (device-remembered).
+const IDEAS_KEY = 'glow:funnel:ideas-only:v1';
+let ideasOnly = false;
+let offIdeas = null;
+let offFrameworkWatch = null;   // re-reads the shared record so colleagues' 👍 marks reach an open view
 
 // ---- device-remembered config -------------------------------------------------
 function loadCfg() {
@@ -72,13 +81,15 @@ function loadCfg() {
   } catch {}
   return defaultConfig();
 }
-function mergeCfg(base, saved) {
+// `keepEmpty`: a NAMED framework restores exactly what was saved, so a stage whose rules were all
+// deleted stays empty rather than coming back as the default rules (which would screen differently).
+function mergeCfg(base, saved, { keepEmpty = false } = {}) {
   const out = { ...base, ...saved };
   out.marketCap = { ...base.marketCap, ...(saved.marketCap || {}) };
   out.qualitative = { ...base.qualitative, ...(saved.qualitative || {}) };
   out.excludeSectors = Array.isArray(saved.excludeSectors) ? saved.excludeSectors : base.excludeSectors;
-  out.quant = Array.isArray(saved.quant) && saved.quant.length ? saved.quant : base.quant;
-  out.valuation = Array.isArray(saved.valuation) && saved.valuation.length ? saved.valuation : base.valuation;
+  out.quant = Array.isArray(saved.quant) && (saved.quant.length || keepEmpty) ? saved.quant : base.quant;
+  out.valuation = Array.isArray(saved.valuation) && (saved.valuation.length || keepEmpty) ? saved.valuation : base.valuation;
   // Per-stage combine mode, migrating an older single `match` onto both stages. Drop the legacy key.
   out.quantMatch = (saved.quantMatch ?? saved.match) === 'any' ? 'any' : 'all';
   out.valuationMatch = (saved.valuationMatch ?? saved.match) === 'any' ? 'any' : 'all';
@@ -90,6 +101,63 @@ function saveStage() { try { localStorage.setItem(STAGE_KEY, selectedStage); } c
 function saveTableMode() { try { localStorage.setItem(TABLEMODE_KEY, tableMode); } catch {} }
 function saveListMode() { try { localStorage.setItem(LISTMODE_KEY, listMode); } catch {} }
 function saveCollapsed() { try { localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0'); } catch {} }
+
+// ---- J1: saved frameworks — named filter sets SHARED by the whole desk (core/saved-frameworks.js);
+// which one is selected stays per device.
+let savedActive = null;      // id of the saved framework the filters were loaded from / saved as
+let savedForm = null;        // null | 'new' | 'rename' — the inline name box
+let savedNote = '';          // one line saying what just happened (or why it could not)
+let offSaved = null;
+let offSavedWatch = null;
+const savedList = () => savedFrameworks();
+function loadSaved() {
+  try { savedActive = localStorage.getItem(ACTIVE_KEY) || null; } catch { savedActive = null; }
+  // The shared list lands after the first paint; a colleague's save reaches an open tab the same way —
+  // re-checked every minute while visible and at once on return (watchSavedFrameworks). A repaint
+  // waits while the name box is open, so a re-check never takes what the reader is typing.
+  offSaved ||= onSavedFrameworksChange(() => { if (ctxRef && loaded && !savedForm) refreshSavedBar(); });
+  offSavedWatch ||= watchSavedFrameworks();
+  loadSavedFrameworks().catch(() => {});
+}
+function storeSaved() {
+  try { if (savedActive) localStorage.setItem(ACTIVE_KEY, savedActive); else localStorage.removeItem(ACTIVE_KEY); } catch {}
+}
+const REFUSAL_NOTE = {
+  limit: 'Not saved — the shared list is full. Delete a framework you no longer use, then save again.',
+  missing: 'Not renamed — a colleague has deleted this framework.',
+};
+function shareSaved(intent, done) {
+  editSavedFrameworks([{ ...intent, by: people.me() || null }]).then(({ accepted, refused }) => {
+    if (refused.length) {
+      savedNote = REFUSAL_NOTE[refused[0].outcome] || 'Not saved — the shared list refused this change.';
+      if (!savedList().some((e) => e.id === savedActive)) { savedActive = null; storeSaved(); }
+    // Not accepted and not refused means the send did not get through (an outage, a rate limit) —
+    // whatever an earlier read said, so the success note is replaced rather than left standing.
+    } else if (!accepted) savedNote = 'Kept on this device — will be shared when the server is reachable.';
+    refreshSavedBar();
+  }).catch(() => {});
+  savedNote = done;
+}
+function refreshSavedBar() {
+  const root = ctxRef?.root;
+  const bar = root?.querySelector('[data-fnl-saved-bar]');
+  if (!bar) return;
+  // An earlier save can finish while the reader is typing a name for the next one: repaint the bar
+  // (its note and list may have changed) but keep what they typed, and where the caret was.
+  const box = bar.querySelector('[data-fnl-saved-name]');
+  const draft = box ? { value: box.value, start: box.selectionStart, end: box.selectionEnd, focused: root.ownerDocument?.activeElement === box } : null;
+  bar.outerHTML = savedBar();
+  const left = root.querySelector('.fnl-left'); if (left) wireSaved(left);
+  const next = draft && root.querySelector('[data-fnl-saved-name]');
+  if (next) {
+    next.value = draft.value;
+    try { next.setSelectionRange(draft.start, draft.end); } catch {}
+    if (!draft.focused) next.blur();
+  }
+}
+const normCfg = (c) => mergeCfg(defaultConfig(), JSON.parse(JSON.stringify(c || {})), { keepEmpty: true });
+const activeEntry = () => savedList().find((e) => e.id === savedActive) || null;
+const savedEdited = () => { const e = activeEntry(); return !!e && !sameFilters(normCfg(e.cfg), normCfg(cfg)); };
 // D9: the chosen financial columns. A saved value is reconciled against the catalog (an id the catalog
 // no longer carries is dropped), so an older build's list can never show a column that no longer exists.
 function loadCols() {
@@ -106,6 +174,13 @@ export function render(ctx) {
   ctxRef = ctx;
   if (!onFunnelResize) { onFunnelResize = () => requestAnimationFrame(fitFunnelTable); window.addEventListener('resize', onFunnelResize); }
   cfg = loadCfg();
+  loadSaved();
+  try { ideasOnly = localStorage.getItem(IDEAS_KEY) === '1'; } catch {}
+  // A 👍 marked in the company popup (or by a colleague) reaches the table without a reload.
+  // While the saved-framework name box is open the repaint waits (it would replace the reader's typing);
+  // closing the box repaints, which brings the colleague's change in then.
+  offIdeas ||= onFrameworkChange(() => { if (ctxRef && loaded && !savedForm) paint(); });
+  offFrameworkWatch ||= watchFramework();
   try { const s = localStorage.getItem(STAGE_KEY); if (s && STAGES.some((x) => x.id === s)) selectedStage = s; } catch {}
   try { const m = localStorage.getItem(TABLEMODE_KEY); if (m === 'financial' || m === 'qualitative') tableMode = m; } catch {}
   try { const l = localStorage.getItem(LISTMODE_KEY); if (l === 'screened' || l === 'client') listMode = l; } catch {}
@@ -136,6 +211,10 @@ export function render(ctx) {
 }
 
 export function destroy() {
+  offSaved?.(); offSaved = null;
+  offSavedWatch?.(); offSavedWatch = null;
+  offIdeas?.(); offIdeas = null;
+  offFrameworkWatch?.(); offFrameworkWatch = null;
   tableOff?.();
   tableOff = null;
   closeColMenu();
@@ -158,6 +237,10 @@ function frameworkRowsFor(listCompanies) {
 // The companies behind the active list, as {key,ticker,name,sector} rows the table renders. Screened =
 // the funnel's survivors at the selected stage; Client = the client's uploaded list (framework.json).
 function activeDisplayRows() {
+  const rows = baseDisplayRows();
+  return ideasOnly ? rows.filter((r) => ideaCell(r.key || r.ticker)) : rows;
+}
+function baseDisplayRows() {
   if (listMode === 'client') {
     return (fwData?.companies || []).map((c) => {
       const fund = c.ticker ? (fundByTicker.get(String(c.ticker).toUpperCase()) || {}) : {};
@@ -235,8 +318,14 @@ function rightHead(count) {
     <div class="fnl-right-title"><span class="fnl-right-dot" aria-hidden="true"></span>
       <span class="fnl-right-stage">${escapeHtml(clientMode ? 'Client list' : stageLabel(selectedStage))}</span>
       <span class="fnl-right-count">${count} companies</span></div>
+    <button type="button" class="fnl-seg fnl-ideas-toggle${ideasOnly ? ' fnl-seg-on' : ''}" data-fnl-ideas aria-pressed="${ideasOnly}"
+      title="Show only the companies the desk marked 👍 — ideas found via the system">👍 Ideas${ideasCount() ? ` (${ideasCount()})` : ''}</button>
     ${modeToggles()}
   </div>`;
+}
+
+function ideasCount() {
+  try { return baseDisplayRows().filter((r) => ideaCell(r.key || r.ticker)).length; } catch { return 0; }
 }
 
 // ---- the left panel: the full funnel, or (folded) a slim rail ------------------
@@ -252,6 +341,7 @@ function asideHtml() {
   if (collapsed) return `<aside class="fnl-left fnl-left-rail" id="fnl-left">${railHtml(false)}</aside>`;
   return `<aside class="fnl-left" id="fnl-left">
     ${leftHead()}
+    ${savedBar()}
     <div class="fnl-stages">${lastRes.steps.map((s, i) => stageBar(s, lastRes, i, lastRes.steps.length)).join('')}</div>
     <div class="fnl-editor">${stageEditor(selectedStage, lastRes.byStage[selectedStage] || lastRes.survivors)}</div>
   </aside>`;
@@ -342,7 +432,7 @@ function fwScreenMap() {
   try {
     if (!fwData || !(fwData.criteria || []).length) return map;
     const rows = frameworkRows({ ...fwData, companies: frameworkListCompaniesScreened() }, frameworkRecord(), autoIndex, aiAnswers);
-    for (const r of rows) { const t = (r.ticker || '').toUpperCase(); if (t) map.set(t, { total: r.total, gate: r.gate, scoredCount: r.scoredCount }); }
+    for (const r of rows) { const t = (r.ticker || '').toUpperCase(); if (t) map.set(t, { total: r.total, gate: r.gate, scoredCount: r.scoredCount, scores: r.scores }); }
   } catch {}
   return map;
 }
@@ -393,6 +483,28 @@ function columnPicker() {
       <div class="fnl-colmenu-head"><span>Financial columns</span><button type="button" class="fnl-colmenu-reset" data-fnl-colreset>Reset</button></div>
       <div class="fnl-colmenu-list">${rows}</div>
     </div>
+  </div>`;
+}
+
+function savedBar() {
+  const active = activeEntry(), edited = savedEdited();
+  const opts = savedList().map((e) => `<option value="${escapeHtml(e.id)}"${e.id === savedActive ? ' selected' : ''}${e.savedBy ? ` title="Saved by ${escapeHtml(e.savedBy)}"` : ''}>${escapeHtml(e.name)}</option>`).join('');
+  const btn = (act, label, title) => `<button type="button" class="fnl-saved-btn" data-fnl-saved-act="${act}" title="${title}">${label}</button>`;
+  const form = savedForm ? `<div class="fnl-saved-form">
+      <input type="text" data-fnl-saved-name maxlength="60" aria-label="Framework name" placeholder="e.g. Construction companies"
+        value="${escapeHtml(savedForm === 'rename' ? (active?.name || '') : uniqueName(savedList(), ''))}">
+      <button type="button" class="fnl-saved-btn fnl-saved-primary" data-fnl-saved-act="confirm">${savedForm === 'rename' ? 'Rename' : 'Save'}</button>
+      <button type="button" class="fnl-saved-btn" data-fnl-saved-act="cancel">Cancel</button></div>` : '';
+  return `<div class="fnl-saved" data-fnl-saved-bar data-edited="${edited}">
+    <label class="fnl-saved-pick"><span>Saved frameworks <em class="fnl-saved-shared">· shared with the team</em></span>
+      <select data-fnl-saved aria-label="Saved frameworks"><option value="">${savedList().length ? (active ? 'Unsaved filters' : 'Unsaved filters (current)') : 'None saved yet'}</option>${opts}</select></label>
+    <div class="fnl-saved-actions">
+      ${active && edited ? btn('update', 'Save changes', `Overwrite “${escapeHtml(active.name)}” with the filters on screen`) : ''}
+      ${btn('new', active ? 'Save as new' : 'Save', 'Save the filters on screen under a name')}
+      ${active ? btn('rename', 'Rename', 'Rename this framework') + btn('delete', 'Delete', 'Delete this saved framework (the filters on screen stay)') : ''}
+    </div>
+    ${form}
+    ${active && edited ? '<p class="fnl-saved-note">Filters changed since this was saved.</p>' : savedNote ? `<p class="fnl-saved-note">${escapeHtml(savedNote)}</p>` : ''}
   </div>`;
 }
 
@@ -577,9 +689,29 @@ function qualitativeEditor() {
       <label class="fnl-toggle"><input type="checkbox" data-fnl-qual-enable ${q.enabled ? 'checked' : ''}><span>On</span></label></div>
     <p class="fnl-help">Reads the shared Framework scores. ${scored} of ${companies.length} companies are scored so far — turning this on screens only the scored ones. See the scores with the <strong>Qualitative</strong> toggle above the table.</p>
     <label class="fnl-toggle"><input type="checkbox" data-fnl-qual-gov ${q.requireGovPass ? 'checked' : ''}><span>Require governance not to be a Fail</span></label>
-    <label class="fnl-range-single">Minimum total (out of 10)
-      <input type="number" inputmode="numeric" data-fnl-qual-min value="${q.minTotal ?? ''}" min="0" max="10" placeholder="0"></label>
+    ${criteriaPicker(q)}
+    <label class="fnl-range-single">Minimum total (out of ${2 * qualKeysOn(q).length})
+      <input type="number" inputmode="numeric" data-fnl-qual-min value="${q.minTotal ?? ''}" min="0" max="${2 * qualKeysOn(q).length}" placeholder="0"></label>
   </div>`;
+}
+
+// F1: pick which Framework criteria count, and a minimum score on each (0–2 per criterion).
+const qualCriteria = () => (fwData?.criteria || []).filter((c) => c && c.key);
+const qualKeysOn = (q) => selectedCriteria(q, qualCriteria().map((c) => c.key));
+function criteriaPicker(q) {
+  const crit = qualCriteria();
+  if (!crit.length) return '';
+  const rows = crit.map((c) => {
+    const st = q.criteria?.[c.key] || {};
+    const on = st.on !== false, min = Number(st.min) || 0;
+    const opt = (v, label) => `<option value="${v}"${min === v ? ' selected' : ''}>${label}</option>`;
+    return `<div class="fnl-qcrit${on ? '' : ' fnl-qcrit-off'}">
+      <label class="fnl-toggle"><input type="checkbox" data-fnl-qual-crit="${escapeHtml(c.key)}" ${on ? 'checked' : ''}><span>${escapeHtml(c.label || c.key)}</span></label>
+      <select data-fnl-qual-crit-min="${escapeHtml(c.key)}" aria-label="Minimum score for ${escapeHtml(c.label || c.key)}"${on ? '' : ' disabled'}>${opt(0, 'Any score')}${opt(1, 'At least 1')}${opt(2, 'Must be 2')}</select>
+    </div>`;
+  }).join('');
+  return `<div class="fnl-qcrits" role="group" aria-label="Framework criteria">
+    <p class="fnl-help">Tick the criteria to look at and set a minimum score for each (each is scored 0–2). Unticked criteria are ignored.</p>${rows}</div>`;
 }
 
 // ---- the financial column catalog (D1–D10) ------------------------------------
@@ -612,6 +744,14 @@ const FIN_COLS = [
   { id: 'opmPct', label: 'OPM' },
   { id: 'epsGrowth3y', label: 'EPS 3Y' },
   { id: 'epsGrowth5y', label: 'EPS 5Y' },
+  // D10 / E2 (client call, Dec 2026): "a column for every single filter" — these were filterable with no
+  // column, so a DCF-upside screen narrowed the list without showing the figure it screened on.
+  { id: 'npmPct', label: 'NPM' },
+  { id: 'intCoverage', label: 'Int cover' },
+  { id: 'pledgedPct', label: 'Pledge' },
+  { id: 'cmp', label: 'Price' },
+  { id: 'dcfUpsidePct', label: 'DCF upside', derived: true },
+  { id: 'dcfImpliedGrowthPct', label: 'DCF implied growth', derived: true },
 ];
 // The default on-screen set — the columns the tab has always shown, so nothing regresses for a reader
 // who never opens the picker.
@@ -705,13 +845,14 @@ function buildTable(rows, fwByKey) {
   ];
 
   return scoreTable({
+    ...(ideasOnly ? { emptyMessage: "No company in this list is marked 👍 yet — open a company and press \"👍 Idea found via the system\"." } : {}),
     rows,
     key: (r) => r.key,
     watchKey: (r) => r.ticker || null,
     name: (r) => r.name || r.ticker,
     // BSE-only companies (no NSE symbol) are keyed by their BSE code, so mark the exchange to make that
     // clear — the identifier would otherwise read as a bare number.
-    sub: (r) => `${r.exchange === 'BSE' ? 'BSE ' : ''}${r.ticker || (r.reason ? 'no NSE symbol' : '')}${r.sector ? ' · ' + r.sector : ''}`,
+    sub: (r) => `${ideaCell(r.key || r.ticker) ? '👍 Idea · ' : ''}${r.exchange === 'BSE' ? 'BSE ' : ''}${r.ticker || (r.reason ? 'no NSE symbol' : '')}${r.sector ? ' · ' + r.sector : ''}`,
     nameLabel: 'Company',
     searchable: (r) => `${r.name || ''} ${r.ticker || ''} ${r.sector || ''} ${r.broadSector || ''} ${r.exchange || ''}`,
     showRank: false,
@@ -817,6 +958,7 @@ function cell(v, fmt, key, label, bands) {
     const m = /^(.*?)(\s*Cr)$/.exec(txt);
     num = m ? m[1] : txt; unit = m ? m[2] : '';
   } else if (fmt === 'pct') unit = '%';
+  else if (fmt === 'pctSigned') { unit = '%'; if (typeof v === 'number' && v > 0) num = `+${v}`; }
   else if (fmt === 'x') unit = '×';
   const tone = typeof v === 'number' ? toneOf(key, v, bands) : '';
   const b = bands?.[key];
@@ -831,6 +973,10 @@ function cell(v, fmt, key, label, bands) {
 
 // ---- wiring -------------------------------------------------------------------
 function wireHead(root) {
+  root.querySelector('[data-fnl-ideas]')?.addEventListener('click', () => {
+    ideasOnly = !ideasOnly; try { localStorage.setItem(IDEAS_KEY, ideasOnly ? '1' : '0'); } catch {}
+    tableView = null; paint();
+  });
   root.querySelectorAll('[data-fnl-tablemode]').forEach((b) => b.addEventListener('click', () => {
     const next = b.dataset.fnlTablemode;
     if (next && next !== tableMode) { closeColMenu(); tableMode = next; saveTableMode(); tableView = null; paint(); }
@@ -898,6 +1044,52 @@ function closeColMenu() {
   document.removeEventListener('keydown', onColKey, true);
 }
 
+function wireSaved(left) {
+  left.querySelector('[data-fnl-saved]')?.addEventListener('change', (e) => {
+    const entry = savedList().find((x) => x.id === e.target.value);
+    savedForm = null; savedNote = '';
+    if (entry) { cfg = normCfg(entry.cfg); savedActive = entry.id; saveCfg(); }
+    else savedActive = null;
+    storeSaved(); paint();
+  });
+  const nameBox = left.querySelector('[data-fnl-saved-name]');
+  const confirmName = () => {
+    const name = nameBox?.value || '';
+    const list = savedList();
+    if (savedForm === 'rename' && savedActive) {
+      const renamed = renameSaved(list, savedActive, name).find((e) => e.id === savedActive);
+      if (renamed) shareSaved({ op: 'rename', id: savedActive, name: renamed.name }, 'Renamed.');
+    } else {
+      const { entry } = addSaved(list, name, cfg);
+      if (!entry) savedNote = 'You have reached the limit of saved frameworks — delete one first.';
+      else { savedActive = entry.id; shareSaved({ op: 'save', id: entry.id, name: entry.name, cfg: entry.cfg }, `Saved as “${entry.name}” for the whole team.`); }
+    }
+    savedForm = null; storeSaved(); paint();
+  };
+  nameBox?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); confirmName(); }
+    else if (e.key === 'Escape') { e.preventDefault(); savedForm = null; paint(); }
+  });
+  if (nameBox) { nameBox.focus(); nameBox.select(); }
+  left.querySelectorAll('[data-fnl-saved-act]').forEach((b) => b.addEventListener('click', () => {
+    const act = b.dataset.fnlSavedAct;
+    savedNote = '';
+    if (act === 'new' || act === 'rename') savedForm = act;
+    else if (act === 'cancel') savedForm = null;
+    else if (act === 'confirm') return confirmName();
+    else if (act === 'update' && savedActive) {
+      const e = activeEntry();
+      if (e) shareSaved({ op: 'save', id: e.id, name: e.name, cfg: JSON.parse(JSON.stringify(cfg)) }, 'Changes saved.');
+    } else if (act === 'delete' && savedActive) {
+      const name = activeEntry()?.name || 'this framework';
+      if (!window.confirm(`Delete “${name}” for the whole team? The filters on screen stay as they are.`)) return;
+      const id = savedActive; savedActive = null; storeSaved();
+      shareSaved({ op: 'delete', id }, `Deleted “${name}”.`);
+    }
+    paint();
+  }));
+}
+
 function wireLeft(root) {
   const left = root.querySelector('.fnl-left');
   if (!left) return;
@@ -906,6 +1098,8 @@ function wireLeft(root) {
   left.querySelectorAll('[data-fnl-stage]').forEach((b) => b.addEventListener('click', () => {
     selectedStage = b.dataset.fnlStage; saveStage(); paint();
   }));
+
+  wireSaved(left);
 
   // Per-stage AND/OR + Reset.
   left.querySelectorAll('[data-fnl-match]').forEach((b) => b.addEventListener('click', () => {
@@ -991,6 +1185,13 @@ function wireLeft(root) {
   left.querySelector('[data-fnl-qual-gov]')?.addEventListener('change', (e) => { cfg.qualitative.requireGovPass = e.target.checked; saveCfg(); paint(); });
   const qMin = left.querySelector('[data-fnl-qual-min]');
   qMin?.addEventListener('input', () => { cfg.qualitative.minTotal = numOrNull(qMin.value); saveCfg(); liveUpdate(); });
+  const critState = (key) => { cfg.qualitative.criteria = { ...(cfg.qualitative.criteria || {}) }; return (cfg.qualitative.criteria[key] = { ...(cfg.qualitative.criteria[key] || {}) }); };
+  left.querySelectorAll('[data-fnl-qual-crit]').forEach((box) => box.addEventListener('change', () => {
+    critState(box.dataset.fnlQualCrit).on = box.checked; saveCfg(); paint();
+  }));
+  left.querySelectorAll('[data-fnl-qual-crit-min]').forEach((sel) => sel.addEventListener('change', () => {
+    critState(sel.dataset.fnlQualCritMin).min = Number(sel.value) || 0; saveCfg(); paint();
+  }));
 }
 
 // Recompute and update counts + table in place (keeps text-input focus). Only the Screened funnel edits
@@ -999,6 +1200,13 @@ function liveUpdate() {
   const ctx = ctxRef;
   if (!ctx) return;
   lastRes = runFunnel(companies, cfg, { framework: fwScreenMap(), inflection });
+  // J1: a typed edit can move the filters away from (or back to) the saved framework — redraw just that bar.
+  const bar = ctx.root.querySelector('[data-fnl-saved-bar]');
+  if (bar && bar.dataset.edited !== String(savedEdited())) {
+    savedNote = '';
+    bar.outerHTML = savedBar();
+    const left = ctx.root.querySelector('.fnl-left'); if (left) wireSaved(left);
+  }
   const base = lastRes.steps[0].after || 1;
   for (const step of lastRes.steps) {
     const c = ctx.root.querySelector(`[data-fnl-count="${step.id}"]`);

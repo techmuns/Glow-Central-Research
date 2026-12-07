@@ -129,7 +129,11 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     render(out, text, false);
     if (quick) quick.hidden = true;
   };
-  const unshow = () => { endStream(); loading(false); shown = null; out.replaceChildren(); if (quick) quick.hidden = false; };
+  // F3 (client call, Dec 2026): "remove all the placeholders… when we click generate report, run the
+  // report — why show the placeholder". The rule-based quick read is NOT shown before a report exists;
+  // it is offered only as a fallback (`reveal`) when no report can be written: the writer is switched
+  // off for this deployment, or a generation failed.
+  const unshow = (reveal = false) => { endStream(); loading(false); shown = null; out.replaceChildren(); if (quick) quick.hidden = !reveal; };
   const setButtons = (...list) => actions.replaceChildren(...list.filter(Boolean));
   const button = (label, cls, attrs, onClick) => {
     const b = document.createElement('button');
@@ -256,7 +260,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     if (read.status === 'none' && read.generating) return waitFor(read.generating.since);
     if (read.status === 'none') {
       state('none');
-      say('info', 'No report yet for this company. Generating one saves it for everyone on the desk.');
+      say('info', 'No report yet for this company. Generate reads its con-calls, broker notes, filings and news, and saves the report for everyone on the desk.');
       setButtons(generateButton());
       return;
     }
@@ -334,7 +338,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
       }
       if (j.status === 'unconfigured') {
         if (before) { show(before.text); state('saved'); say('info', 'The AI report writer isn’t switched on for this deployment — the saved copy below stands.'); setButtons(); return; }
-        unshow(); state('off'); say('info', 'The AI report writer isn’t switched on for this deployment yet — the quick read below stands.'); setButtons();
+        unshow(true); state('off'); say('info', 'The AI report writer isn’t switched on for this deployment yet — the quick read below stands.'); setButtons();
         return;
       }
       const why = j.result?.message ? ` (${j.result.message})` : '';
@@ -344,7 +348,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
         setButtons(pdfButton(), regenerateButton());
         return;
       }
-      unshow(); state('failed');
+      unshow(true); state('failed');
       say('warn', `Couldn’t write the report just now${why}. The quick read below still stands.`);
       setButtons(generateButton('Try again →'));
     };
