@@ -187,6 +187,10 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
   rows out of the research packet. Now an over-long link on another source's row is dropped (never
   cut short) before a source loses its only row. The row keeps its date and title. A fixed test
   covers it.
+- **7 Dec 2026 (review fixes, J1 shared)** — #1646: three bugs the code reviewer found in shared
+  saved frameworks are fixed. A save into a full list, or a rename of something a colleague deleted,
+  now says it was not saved. Two quick edits can no longer undo each other. An open Framework tab
+  picks up colleagues' saves within a minute, and at once when you come back to it.
 
 ---
 
