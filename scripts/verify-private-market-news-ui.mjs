@@ -179,6 +179,23 @@ try{
   await page.locator('[data-sector-apply]').click();
   assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI','a whole sector is one sector');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');
+  // B2: funding by sector, quarter by quarter. Opens on request, stacks each quarter by sector, and a
+  // click on a piece narrows the table to that sector and quarter.
+  assert.equal(await page.locator('[data-fund-chart]').count(),0,'the chart is closed until asked for');
+  await page.locator('[data-fund-toggle]').click();
+  await page.locator('[data-fund-chart] svg').waitFor();
+  assert(await page.locator('[data-fund-piece][data-sector="AI"]').count()>=1,'AI has a bar piece');
+  assert.match(await page.locator('[data-fund-chart]').innerText(),/US dollars/,'the chart says only dollars are added');
+  await page.locator('[data-fund-measure="count"]').click();
+  assert.equal(await page.locator('[data-fund-measure="count"]').getAttribute('aria-pressed'),'true','the measure switch holds');
+  await page.locator('[data-fund-piece][data-sector="AI"]').last().click();
+  assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI','a click narrows to the sector');
+  assert.match(await page.getByRole('combobox',{name:'Funding period'}).inputValue(),/^range:2026-10-01:2026-12-31$/,'and to its quarter');
+  assert.match(await page.locator('main').innerText(),/\b249 of 500/,'the table shows that sector and quarter');
+  await page.locator('[data-fund-toggle]').click();
+  assert.equal(await page.locator('[data-fund-chart]').count(),0,'Hide closes it');
+  await page.getByRole('combobox',{name:'Funding period'}).selectOption('latest');
+  await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('AI');await rounds.selectOption('Series A');await search.fill('Fixture Investor');
   // The 5-minute tick reaches the source through load(), which joins a read already in flight. A
   // read begun by an earlier focus check could still be carrying the previous capture when the tick

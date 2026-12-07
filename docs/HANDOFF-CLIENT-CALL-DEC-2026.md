@@ -56,7 +56,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | # | Task | Client's words | Status | Evidence |
 |---|---|---|---|---|
 | B1 | Peers / "more like this" | "Netflix more like this… peers" (21:47) | ❌ | — |
-| B2 | Sector funding-trend bar chart (quarterly, by sector, 1–2 yrs) | "bar chart quarter wise" (22:15) | ❌ | — |
+| B2 | Sector funding-trend bar chart (quarterly, by sector, 1–2 yrs) | "bar chart quarter wise" (22:15) | ✅ | **Show funding by sector** on Private Market: one stacked bar per calendar quarter, split into the top 8 sectors + Other; Amount ($) or Number of deals; 1 year or 2 years. Clicking a piece shows that sector's deals for that quarter in the table. Dollars add only USD rounds; acquisitions, talks, undated deals and headline deals with no sector are left out and counted in the note |
 | B3 | Public news pipeline applied to private companies (company + sector) → dashboard / email | "anything related to the sector or the company" (1:59) | 🟨 | company names ✅ (AI Alerts, 28 Oct); sectors ❌ |
 | B4 | Weekly private-markets email | "a weekly email for the private markets" (2:31) | ✅ | exists since 21 Oct, Monday 09:00 IST (`docs/PRIVATE-MARKETS-INTELLIGENCE.md`) |
 | B5 | Sector-level news for private companies | "sector insight sector activity" (2:47) | ❌ | only exact company names are matched |
@@ -142,10 +142,10 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026, after A5 and F2)
-- ✅ **Done: 38** — A3, A4, A5, A6, A8, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
+### Totals (7 Dec 2026, after A5, F2 and B2)
+- ✅ **Done: 39** — A3, A4, A5, A6, A8, B2, B4, D1–D12, E2, F1, F3, G1–G3, G5–G13, H1, H2, H3, H5, J1
 - 🟨 **Partly: 4** — B3, F2 (switched on; live check pending), F4, G4
-- ❌ **Not done: 14** — B1, B2, B5, C1–C9, E1, I1
+- ❌ **Not done: 13** — B1, B5, C1–C9, E1, I1
 - ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
@@ -153,7 +153,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 1. ~~Quick fixes: D10 / E2, F3, A6, A4, A8~~ — **done, #1646 merged 7 Dec**.
 2. Framework features: ~~F1~~, ~~J1~~, ~~H2~~, ~~H5~~ — **done, #1646 merged 7 Dec**.
 3. Before Thursday's quality review: **I1** (Munshot chat comparison); ~~switch on the web-search pass (**F2**)~~ — switched on 7 Dec, confirm it works live.
-4. Private Market intelligence: ~~**A5**~~ (done), **B2**, **B1**, **B5**.
+4. Private Market intelligence: ~~**A5**~~, ~~**B2**~~ (done), **B1**, **B5**.
 5. The flagship: **C1–C9**, starting with India defence components (B2B2G).
 6. Ask the client: **A7** (rename?), **E3** and **G14** (screenshots), **H4** (build or not), **K1** (the email), **E1** (where the DCF dashboard lives).
 
@@ -168,6 +168,12 @@ country and Indian rules (SEBI LODR, ED/SFIO, Companies Act).
 
 What Glow's gate does now: fails on pledge ≥ 50% or D/E ≥ 3 (automatic), and the AI answer can pass or
 fail it on cited evidence — which now includes a web search for the CG checklist's web-sourced red flags.
+**Decided 7 Dec:** do not port the 51 items; add a link instead. Plan (waiting for the muns.io address):
+an **"Open full CG checklist ↗"** button in the Governance gate box of each company's Framework popup.
+The button points to our own path `/go/cg-checklist?ticker=…`; the Worker keeps the real muns.io address
+as a private setting and forwards the click, so the page never shows the address and never the
+`workers.dev` deployment link. With no address set, the button is not shown.
+
 **Not done:** porting the full 51-item scored checklist into the Framework drill. That is a bigger job
 (about 53 Muns calls per company in CGChecklist) — ask the desk whether they want the full score here, or
 a link to the CGChecklist dashboard from each company.
@@ -347,6 +353,11 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   web-search governance pass is switched on (spend approved by the user) and asks for the CG checklist's
   web red flags; the full 51-item CG score is not ported — see *F2 and the CG checklist*. Now 38 done,
   4 partly, 14 not done, 7 waiting/unclear, 1 ongoing. Next: B2, B1, B5, then C1–C9.
+- **7 Dec 2026 (B2)** — Private Market: funding by sector, quarter by quarter (stacked bars, $ or deal
+  count, 1 or 2 years, click to filter the table). Measured on the shipped data: about $2–4 Bn and ~250
+  sector-filed rounds a quarter. Headline-read deals with no sector are left out — they include loans,
+  IPO plans and foreign takeovers that would have swamped the chart. Now 39 done, 13 not done. CG
+  checklist link planned (needs the muns.io address). Next: B1, B5.
 
 ---
 
