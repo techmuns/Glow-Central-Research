@@ -167,7 +167,9 @@ export function render(ctx) {
   loadSaved();
   try { ideasOnly = localStorage.getItem(IDEAS_KEY) === '1'; } catch {}
   // A 👍 marked in the company popup (or by a colleague) reaches the table without a reload.
-  offIdeas ||= onFrameworkChange(() => { if (ctxRef && loaded) paint(); });
+  // While the saved-framework name box is open the repaint waits (it would replace the reader's typing);
+  // closing the box repaints, which brings the colleague's change in then.
+  offIdeas ||= onFrameworkChange(() => { if (ctxRef && loaded && !savedForm) paint(); });
   offFrameworkWatch ||= watchFramework();
   try { const s = localStorage.getItem(STAGE_KEY); if (s && STAGES.some((x) => x.id === s)) selectedStage = s; } catch {}
   try { const m = localStorage.getItem(TABLEMODE_KEY); if (m === 'financial' || m === 'qualitative') tableMode = m; } catch {}

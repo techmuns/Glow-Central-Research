@@ -9,6 +9,11 @@
 //     here so far (`local`);
 //   • it never throws; a static origin (no Worker) keeps every save on this device.
 // Which saved framework is SELECTED stays per device (the funnel tab holds it).
+//
+// THE OUTBOX IS SHARED BY EVERY TAB OF THIS BROWSER. Each queued edit carries its own `qid`; every
+// change to the queue re-reads it from storage first and touches only its own entries, so two tabs
+// saving during an outage both keep their edit, and an edit acknowledged by one tab is removed by id
+// without disturbing another tab's. With storage off, the queue lives in this tab's memory alone.
 import { savedIntent, applySavedIntents, readSaved, SAVED_KEY } from '../data/saved-frameworks.js';
 
 const API = '/api/saved-frameworks';
@@ -17,19 +22,40 @@ const OUTBOX = 'glow:saved-frameworks:outbox:v1';
 const MIGRATED = 'glow:saved-frameworks:migrated:v1';
 
 let server = { items: [], revision: 0, updatedAt: null };
-let outbox = [];
+let memoryQueue = [];   // used only when storage is unavailable
+let outbox = [];        // this tab's latest view of the shared queue
 let confirmed = false;
 let started = false;
 const listeners = new Set();
 const readLS = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
-const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage off: this visit still holds it */ } };
+const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const storageOn = () => { try { const k = 'glow:sf:probe'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return true; } catch { return false; } };
 const emit = () => { for (const fn of listeners) { try { fn(); } catch (e) { console.error('[saved-frameworks] listener failed', e); } } };
+const newQid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+const strip = ({ qid, ...intent }) => intent;
 
 export const onSavedFrameworksChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
-/** The list as this device should show it: the shared list with this device's unsent edits applied. */
+/** The list as this device should show it: the shared list with this browser's unsent edits applied. */
 export const savedFrameworks = () => applySavedIntents(server.items || [], outbox);
 export const pendingCount = () => outbox.length;
 export const origin = () => (confirmed ? 'live' : (server.items || []).length ? 'store' : outbox.length ? 'local' : 'empty');
+
+/** The queue as stored now (every tab's pending edits), each with a qid; invalid entries are dropped. */
+function readQueue() {
+  if (!storageOn()) return memoryQueue;
+  const raw = readLS(OUTBOX);
+  const valid = (Array.isArray(raw) ? raw : []).filter((i) => { try { savedIntent(i); return true; } catch { return false; } });
+  let changed = false;
+  const q = valid.map((i) => (i.qid ? i : (changed = true, { ...i, qid: newQid() })));
+  if (changed) writeLS(OUTBOX, q);
+  return q;
+}
+function writeQueue(q) {
+  if (!storageOn() || !writeLS(OUTBOX, q)) memoryQueue = q;
+  outbox = q;
+}
+function enqueue(items) { writeQueue([...readQueue(), ...items]); }
+function dequeue(qids) { writeQueue(readQueue().filter((i) => !qids.has(i.qid))); }
 
 function adopt(data) {
   if (!data || !Array.isArray(data.items)) return;
@@ -43,17 +69,15 @@ function start() {
   started = true;
   const mirror = readLS(MIRROR);
   if (mirror && Array.isArray(mirror.items)) server = { items: mirror.items, revision: mirror.revision || 0, updatedAt: mirror.updatedAt || null };
-  const q = readLS(OUTBOX);
-  if (Array.isArray(q)) outbox = q.filter((i) => { try { savedIntent(i); return true; } catch { return false; } });
+  outbox = readQueue();
   // Saves made on this device before the list was shared join the shared list once.
   try {
     if (!localStorage.getItem(MIGRATED)) {
       const known = new Set(savedFrameworks().map((e) => e.id));
-      for (const e of readSaved(localStorage.getItem(SAVED_KEY))) {
-        if (!known.has(e.id)) outbox.push({ op: 'save', id: e.id, name: e.name, cfg: e.cfg, by: null });
-      }
+      const legacy = readSaved(localStorage.getItem(SAVED_KEY)).filter((e) => !known.has(e.id))
+        .map((e) => ({ op: 'save', id: e.id, name: e.name, cfg: e.cfg, by: null, qid: newQid() }));
       localStorage.setItem(MIGRATED, '1');
-      writeLS(OUTBOX, outbox);
+      if (legacy.length) enqueue(legacy);
     }
   } catch { /* storage off: nothing to migrate */ }
 }
@@ -62,18 +86,18 @@ function start() {
 // cannot change: `limit` (the shared list is full) and `missing` (a rename of an entry a colleague has
 // since deleted). They leave the outbox — the server did answer — and are reported, never acknowledged.
 const REFUSED = new Set(['limit', 'missing']);
-const refusals = new Map(); // intent -> outcome, read by the edit that queued it
+const refusals = new Map(); // qid -> outcome, read by the edit that queued it
 
 async function post(batch) {
   try {
-    const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ intents: batch }) });
+    const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ intents: batch.map(strip) }) });
     if (!res.ok) return false;
     const data = await res.json().catch(() => null);
     if (data && data.ok === true) {
       confirmed = true;
       adopt(data);
       const outcomes = Array.isArray(data.outcomes) ? data.outcomes : [];
-      batch.forEach((intent, i) => { const o = outcomes[i]?.outcome; if (REFUSED.has(o)) refusals.set(intent, o); });
+      batch.forEach((intent, i) => { const o = outcomes[i]?.outcome; if (REFUSED.has(o)) refusals.set(intent.qid, o); });
       return true;
     }
   } catch { /* stays queued */ }
@@ -83,16 +107,18 @@ async function post(batch) {
 // ONE FLUSH AT A TIME. Two overlapping flushes would both send the same pending save, and if the
 // server applied them out of order the older one would undo a newer rename or bring back a deleted
 // entry. So every caller shares the drain in flight, and the drain takes what is queued in order —
-// including edits queued while it was sending — until the outbox is empty or a send fails.
+// including edits queued while it was sending — until the queue is empty or a send fails. Each pass
+// re-reads the queue, so another tab's pending edits are sent too (every operation is idempotent).
 let draining = null;
 async function drain() {
-  while (outbox.length) {
-    const batch = outbox.slice(0, 20);
+  for (;;) {
+    const queue = readQueue();
+    outbox = queue;
+    if (!queue.length) return true;
+    const batch = queue.slice(0, 20);
     if (!(await post(batch))) return false;
-    outbox = outbox.filter((i) => !batch.includes(i));
-    writeLS(OUTBOX, outbox);
+    dequeue(new Set(batch.map((i) => i.qid)));
   }
-  return true;
 }
 function flush() {
   if (!draining) draining = drain().finally(() => { draining = null; });
@@ -113,7 +139,8 @@ export async function loadSavedFrameworks() {
       if (data && data.ok === true && Array.isArray(data.items)) { confirmed = true; adopt(data); }
     }
   } catch { /* keep the device copy */ }
-  // Edits queued during an outage are retried on every read, not only on the next edit.
+  // Edits queued during an outage (by any tab) are retried on every read, not only on the next edit.
+  outbox = readQueue();
   if (outbox.length) await flush();
   // A re-check that found nothing new repaints nothing (a reader may be typing a name).
   if (listKey() !== before || !watchedOnce) emit();
@@ -123,21 +150,31 @@ export async function loadSavedFrameworks() {
 
 /**
  * Keep an open page current: a colleague's save, rename or delete reaches it within a minute while
- * the page is visible, at once when the reader returns to it or the network comes back. Returns the
- * teardown; the caller holds it for the life of its view.
+ * the page is visible, at once when the reader returns to it or the network comes back, and another
+ * tab's change on this browser at once. Returns the teardown; the caller holds it for its view.
  */
 export function watchSavedFrameworks({ intervalMs = 60_000, doc = globalThis.document, win = globalThis } = {}) {
   const check = () => { if (!doc || doc.visibilityState !== 'hidden') loadSavedFrameworks().catch(() => {}); };
   const onVisible = () => { if (doc?.visibilityState === 'visible') check(); };
+  const onStorage = (e) => {
+    if (e?.key !== MIRROR && e?.key !== OUTBOX) return;
+    const before = listKey();
+    const mirror = readLS(MIRROR);
+    if (mirror && Array.isArray(mirror.items)) adopt(mirror);
+    outbox = readQueue();
+    if (listKey() !== before) emit();
+  };
   const timer = setInterval(check, intervalMs);
   doc?.addEventListener?.('visibilitychange', onVisible);
   win?.addEventListener?.('focus', check);
   win?.addEventListener?.('online', check);
+  win?.addEventListener?.('storage', onStorage);
   return () => {
     clearInterval(timer);
     doc?.removeEventListener?.('visibilitychange', onVisible);
     win?.removeEventListener?.('focus', check);
     win?.removeEventListener?.('online', check);
+    win?.removeEventListener?.('storage', onStorage);
   };
 }
 
@@ -148,14 +185,16 @@ export function watchSavedFrameworks({ intervalMs = 60_000, doc = globalThis.doc
  */
 export async function editSavedFrameworks(intents) {
   start();
-  const parsed = (Array.isArray(intents) ? intents : [intents]).map(savedIntent);
-  outbox.push(...parsed);
-  writeLS(OUTBOX, outbox);
+  const parsed = (Array.isArray(intents) ? intents : [intents]).map((i) => ({ ...savedIntent(i), qid: newQid() }));
+  const mine = new Set(parsed.map((i) => i.qid));
+  enqueue(parsed);
   emit();
+  const pending = () => readQueue().some((i) => mine.has(i.qid));
   // An edit queued as a drain was finishing is picked up by one more pass — never after a failed send.
-  if ((await flush()) && outbox.some((i) => parsed.includes(i))) await flush();
-  const refused = parsed.filter((i) => refusals.has(i)).map((i) => ({ op: i.op, id: i.id, name: i.name || null, outcome: refusals.get(i) }));
-  for (const i of parsed) refusals.delete(i);
+  if ((await flush()) && pending()) await flush();
+  const refused = parsed.filter((i) => refusals.has(i.qid)).map((i) => ({ op: i.op, id: i.id, name: i.name || null, outcome: refusals.get(i.qid) }));
+  for (const i of parsed) refusals.delete(i.qid);
+  outbox = readQueue();
   emit();
-  return { accepted: !refused.length && !outbox.some((i) => parsed.includes(i)), refused };
+  return { accepted: !refused.length && !pending(), refused };
 }

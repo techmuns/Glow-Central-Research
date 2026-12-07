@@ -169,3 +169,37 @@ console.log('PASS saved frameworks: named saves, unique names, copies not refere
   assert.equal(gets, afterStop, 'after teardown the page stops re-checking');
   console.log('PASS saved frameworks in the browser: one request at a time, refusals reported (full list, deleted entry), open page re-checks on return and stops on teardown');
 }
+
+// ---- two tabs during an outage: both pending saves survive, and both reach the shared list --------
+{
+  const { SavedFrameworksStore } = await import('../worker/saved-frameworks-store.mjs');
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(':memory:');
+  const store = new SavedFrameworksStore({
+    sql: { exec: (sql, ...args) => { const rows = db.prepare(sql).all(...args); return { toArray: () => rows }; } },
+    transactionSync: (fn) => { db.exec('BEGIN'); try { const out = fn(); db.exec('COMMIT'); return out; } catch (e) { db.exec('ROLLBACK'); throw e; } },
+  }, { now: () => Date.now() });
+  const mem = new Map();
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  let online = false;
+  globalThis.fetch = async (url, init = {}) => {
+    if (!online) throw new TypeError('offline');
+    const json = (b) => new Response(JSON.stringify(b), { headers: { 'content-type': 'application/json' } });
+    if ((init.method || 'GET') === 'GET') return json({ ok: true, ...store.snapshot() });
+    const r = store.apply(JSON.parse(init.body).intents); return json({ ok: true, ...r.snapshot, outcomes: r.outcomes });
+  };
+  const tabA = await import('../public/js/core/saved-frameworks.js?tab-a');
+  const tabB = await import('../public/js/core/saved-frameworks.js?tab-b');
+  await tabA.loadSavedFrameworks(); await tabB.loadSavedFrameworks();
+  const ra = await tabA.editSavedFrameworks([{ op: 'save', id: 'fw-tab-a', name: 'From tab A', cfg: {} }]);
+  const rb = await tabB.editSavedFrameworks([{ op: 'save', id: 'fw-tab-b', name: 'From tab B', cfg: {} }]);
+  assert(!ra.accepted && !rb.accepted && !ra.refused.length, 'offline saves are kept, not accepted');
+  const reopened = await import('../public/js/core/saved-frameworks.js?tab-c');
+  await reopened.loadSavedFrameworks();
+  assert.deepEqual(reopened.savedFrameworks().map((e) => e.id).sort(), ['fw-tab-a', 'fw-tab-b'], 'a save made in one tab is not overwritten by a save made in another');
+  online = true;
+  await reopened.loadSavedFrameworks();
+  assert.deepEqual(store.snapshot().items.map((e) => e.id).sort(), ['fw-tab-a', 'fw-tab-b'], 'once back online both tabs’ saves reach the shared list');
+  assert.equal(reopened.pendingCount(), 0, 'and leave the queue');
+  console.log('PASS saved frameworks across tabs: two offline saves both kept, both shared on reconnect');
+}

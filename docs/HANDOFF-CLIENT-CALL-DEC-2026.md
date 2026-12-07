@@ -195,6 +195,9 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
   now says so. A saved framework with no rules in a stage stays that way when loaded. Colleagues' 👍
   marks reach an open Framework tab within a minute. An old saved Private Market filter like "Health
   Tech" still works after the rename. A switched-off criterion's minimum no longer blocks companies.
+- **7 Dec 2026 (third review round)** — #1646: two more. With two tabs open and no internet, a save
+  made in one tab is no longer lost when the other tab saves. A colleague's change no longer wipes out
+  a framework name you are still typing.
 
 ---
 
