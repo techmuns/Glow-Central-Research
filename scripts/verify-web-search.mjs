@@ -14,7 +14,10 @@ import { EVIDENCE_KINDS, QUESTION_EVIDENCE, FA_ANSWER_VERSION, renderEvidence } 
 import { assembleEvidence } from '../public/js/data/framework-evidence-shared.js';
 
 let pass = 0, fail = 0;
-const ok = (name, fn) => { try { fn(); pass++; console.log(`  PASS  ${name}`); } catch (e) { fail++; console.log(`  FAIL  ${name}\n        ${e.message}`); } };
+// Checks run in order and an async check is AWAITED — before, its assertions resolved after the count was
+// printed, so a failing async check could never fail the suite.
+const queue = [];
+const ok = (name, fn) => { queue.push([name, fn]); };
 
 // A realistic chat-muns response body: prose + tool tags around one <ans> markdown table, mixed cell quality.
 const SAMPLE = `<task>
@@ -125,10 +128,14 @@ ok('webEvidenceFor enabled: a 403 is a named failure, not a crash, and contribut
   assert.equal(r.reason, 'unauthorised');
 });
 
-ok('webEvidenceFor enabled: a thrown fetch (timeout/host_not_allowed) contributes [] with reason error', async () => {
-  const r = await webEvidenceFor({ MUNS_TOKEN: 't', FRAMEWORK_WEB_SEARCH: '1' }, { ticker: 'ACME' }, { fetchImpl: async () => { throw new Error('aborted'); } });
+ok('webEvidenceFor enabled: a thrown fetch (host_not_allowed) contributes [] with reason network', async () => {
+  const r = await webEvidenceFor({ MUNS_TOKEN: 't', FRAMEWORK_WEB_SEARCH: '1' }, { ticker: 'ACME' }, { fetchImpl: async () => { throw new Error('refused'); } });
   assert.deepEqual(r.items, []);
-  assert.equal(r.reason, 'error');
+  assert.equal(r.reason, 'network');
+});
+ok('fetchChatMuns past its deadline reads as a timeout, not a failure', async () => {
+  const hang = (url, init) => new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted'))));
+  await assert.rejects(() => fetchChatMuns({ MUNS_TOKEN: 't' }, 'q', { deadlineMs: 20, fetchImpl: hang }), (e) => e.reason === 'timeout');
 });
 
 ok('fetchChatMuns without a token throws a no-token reason (never a bare crash)', async () => {
@@ -163,5 +170,8 @@ ok('renderEvidence prints a WEB SEARCH section when a web item is present', () =
   assert.match(text, /SEBI notice/);
 });
 
+for (const [name, fn] of queue) {
+  try { await fn(); pass++; console.log(`  PASS  ${name}`); } catch (e) { fail++; console.log(`  FAIL  ${name}\n        ${e.message}`); }
+}
 console.log(`\nverify-web-search: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

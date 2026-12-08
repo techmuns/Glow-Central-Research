@@ -40,6 +40,10 @@ export async function fetchChatMuns(env, prompt, { deadlineMs = WEB_SEARCH_DEADL
         urls: [],
       }),
       signal: ctrl.signal,
+    }).catch((err) => {
+      // A deadline abort is its own reason, so a saved answer can say the search ran out of time rather
+      // than that it failed.
+      throw Object.assign(new Error(ctrl.signal.aborted ? 'timeout' : 'network'), { reason: ctrl.signal.aborted ? 'timeout' : 'network' });
     });
     if (!res.ok) {
       throw Object.assign(new Error(`chat-muns ${res.status}`), { reason: res.status === 401 || res.status === 403 ? 'unauthorised' : 'upstream', status: res.status });
