@@ -109,5 +109,57 @@ async def test():
         result = subprocess.run([sys.executable, str(Path(__file__).with_name('collect-telegram.py'))], env=env, capture_output=True, text=True)
         assert result.returncode == 0 and 'no connection attempted' in result.stdout, 'Operator resume cannot bypass a flood wait'
         assert json.loads(target.read_text())['apiSafety'] == safety
+    # G6 (8 Dec 2026): recent broker reports whose PDF was never read, or read before the EPS table
+    # reader, are fetched BY ID after the head is verified — newest first, recent only, on a budget.
+    now = datetime(2026, 12, 8, tzinfo=timezone.utc)
+    def doc_post(id, days_ago, figures=None):
+        post = {'id': id, 'text': 'Report', 'publishedAt': m.stamp(now - timedelta(days=days_ago)),
+                'mediaType': 'document', 'url': f'https://t.me/equity_reports/{id}',
+                'attachments': [{'name': f'R{id}.pdf'}]}
+        if figures is not None:
+            post['brokerFigures'] = figures
+        return post
+    book = {1: doc_post(1, 2), 2: doc_post(2, 3, {'eps': 'x', 'figuresVersion': 2}),
+            3: doc_post(3, 4, {'eps': 'x', 'figuresVersion': m.BROKER_FIGURES_VERSION}),
+            4: doc_post(4, 90), 5: doc_post(5, 1, {})}
+    picked = m.broker_catchup_ids(book, now)
+    assert picked == [2, 1], picked                 # unread + stale-version only; old, current, too-large skipped
+    assert m.broker_catchup_ids(book, now, limit=1) == [2]
+    class IdClient:
+        def __init__(self, newest):
+            self.messages = [message(i) for i in range(1, newest + 1)]
+            self.asked = []
+        async def get_messages(self, entity, limit=None, ids=None):
+            if ids is not None:
+                self.asked.append(list(ids))
+                by_id = {x.id: x for x in self.messages}
+                return [by_id.get(i) for i in ids]
+            return list(reversed(self.messages))[:limit]
+        async def iter_messages(self, *a, **k):
+            if False:
+                yield None
+        async def download_media(self, message, file=None):
+            file.write(b'%PDF')
+    real_extract = m.extract_broker_figures
+    m.extract_broker_figures = lambda b: {'eps': None, 'epsCagr': {'pct': 12.0, 'from': 2026, 'to': 2028, 'kind': 'derived'},
+                                          'figuresVersion': m.BROKER_FIGURES_VERSION}
+    try:
+        # Posts 1/2 sit below the newest 100 the head read covers, so only the catch-up can reach them.
+        older = {**{i: doc_post(i, 2 + i / 100) for i in (1, 2)}}
+        older[2]['brokerFigures'] = {'eps': 'kept', 'figuresVersion': 2}
+        client = IdClient(300)
+        caught = await m.collect(client, Obj(username='researchreportss', broadcast=True),
+                                 {'channel': 'researchreportss', 'posts': list(older.values()),
+                                  'apiState': {'newestSyncedId': 300}}, history_limit=0, now=lambda: now)
+        rows = {p['id']: p for p in caught['posts']}
+        assert client.asked and set(client.asked[0]) == {1, 2}, client.asked
+        assert rows[1]['brokerFigures']['epsCagr']['pct'] == 12.0               # first read
+        assert rows[2]['brokerFigures']['eps'] == 'kept' and rows[2]['brokerFigures']['epsCagr']['pct'] == 12.0  # merged re-read
+        assert rows[2]['brokerFigures']['figuresVersion'] == m.BROKER_FIGURES_VERSION
+        again = await m.collect(IdClient(300), Obj(username='researchreportss', broadcast=True), caught,
+                                history_limit=0, now=lambda: now)
+        assert m.broker_catchup_ids({p['id']: p for p in again['posts']}, now) == []   # never re-read twice
+    finally:
+        m.extract_broker_figures = real_extract
     print('PASS Telegram API: authoritative latest read, resumable history/bursts, quiet checks, failure recovery, public channel boundary, documents')
 asyncio.run(test())

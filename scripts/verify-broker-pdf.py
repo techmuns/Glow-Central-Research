@@ -181,8 +181,53 @@ ok('window stops at the next metric (target after EPS)',
 # figures_from_text surfaces the new fields with string year keys (JSON-safe) and a schema marker.
 ff = figures_from_text('BUY | TP 1,055. EPS CAGR of 24% over FY26-28E.')
 ok('figures_from_text carries epsCagr', ff.get('epsCagr') and ff['epsCagr']['pct'] == 24.0)
-ok('figures_from_text carries figuresVersion marker', ff.get('figuresVersion') == 2)
+ok('figures_from_text carries figuresVersion marker', ff.get('figuresVersion') == 3)
 ok('a report with no forward EPS carries epsCagr None', figures_from_text('BUY | TP 500. Good quarter.').get('epsCagr') is None)
+
+# 10) G6 (8 Dec 2026) — the KEY-FINANCIALS TABLE, in the layouts measured on real broker PDFs. Each case
+# below is the text pypdf returned for a real report (Motilal Oswal, PL Capital, ICICI Direct), trimmed.
+from broker_pdf import eps_table_from_text  # noqa: E402
+mosl = ('Financials & Valuations (INR b)\nY/E MARCH FY26 FY27E FY28E \nSales 76.2 92.1 108.0 \n'
+        'EBITDA 6.2 8.5 10.4 \nCons. Adj. EPS (INR) 44.8 67.8 84.8 \nEPS Gr. (%) 62.7 51.3 25.0 \n')
+t = eps_table_from_text(mosl)
+ok('Motilal table: FY26→FY28 series read', t and t['series'] == {2026: 44.8, 2027: 67.8, 2028: 84.8})
+ok('Motilal table: CAGR derived and marked', t and t['cagr'] == {'pct': 37.6, 'from': 2026, 'to': 2028, 'kind': 'derived'})
+ok('the EPS growth row is never read as EPS', t and 62.7 not in t['series'].values())
+pl = ('Key Financials - Standalone\nY/e Mar FY25 FY26 FY27E FY28E \nSales (Rs. m) 1 2 3 4\n'
+      'EPS (INR) 106.7 126.2 132.4 173.7 \n')
+t = eps_table_from_text(pl)
+ok('PL table: FY26 base used though FY25 is printed', t and t['cagr']['from'] == 2026 and t['cagr']['pct'] == 17.3)
+ok('PL table: series starts at the base year', t and min(t['series']) == 2026)
+icici = ('(Year-end March) FY26 FY27E FY28E\nNet Sales 267021 286525 302641\nAdj. EPS (₹) 146 152 161\n')
+t = eps_table_from_text(icici)
+ok('ICICI table: rupee label read', t and t['series'] == {2026: 146.0, 2027: 152.0, 2028: 161.0} and t['cagr']['pct'] == 5.0)
+yr4 = 'Y/E March 2026 2027E 2028E \nEPS (INR) 53.6 71.0 89.0 \n'
+ok('four-digit years read', (eps_table_from_text(yr4) or {}).get('series') == {2026: 53.6, 2027: 71.0, 2028: 89.0})
+# Refusals: each would otherwise produce a wrong figure.
+changes = ' FY27E FY28E FY27E FY28E \nEPS (INR) 12.6 15.3 11.9 14.4 \n'
+ok('a new-vs-old estimates table (repeated years) is refused', eps_table_from_text(changes) is None)
+quarters = 'Y/e Mar Q2FY26 Q3FY26 Q4FY26 Q1FY27 \nEPS (INR) 1.0 3.3 3.5 2.8 \n'
+ok('a quarterly table is refused', eps_table_from_text(quarters) is None)
+cagr_cols = '₹ crore FY24 FY25 FY26  5 year CAGR \nAdj. EPS (₹) 125.9 134.2 146.0 10.2\n'
+ok('a header carrying other numbers (a CAGR column) is refused', eps_table_from_text(cagr_cols) is None)
+history = 'Y/E March FY23 FY24 FY25 FY26 \nEPS (INR) 10 12 14 16 \n'
+ok('a purely historical table is not a forecast', eps_table_from_text(history) is None)
+mismatch = 'Y/E March FY26 FY27E FY28E \nEPS (INR) 10 12 \n'
+ok('a row with fewer values than years is refused', eps_table_from_text(mismatch) is None)
+other_page = 'Y/E March FY26 FY27E FY28E \n\fEPS (INR) 10 12 14 \n'
+ok('a header on another page is never paired with the row', eps_table_from_text(other_page) is None)
+cash = 'Y/E March FY26 FY27E FY28E \nCash EPS 15.9 23.0 22.1 \n'
+ok('a cash EPS row is not EPS', eps_table_from_text(cash) is None)
+loss = 'Y/E March FY26 FY27E FY28E \nEPS -2.7 -0.7 0.9 \n'
+t = eps_table_from_text(loss)
+ok('a loss-making base keeps the series but strikes no CAGR', t and t['series'][2026] == -2.7 and t['cagr'] is None)
+paren = 'Y/E MARCH FY26 FY27E FY28E \nEPS (INR) (22.3) 45.0 20.1 \n'
+ok('a bracketed value reads as negative', (eps_table_from_text(paren) or {}).get('series', {}).get(2026) == -22.3)
+ff = figures_from_text(mosl)
+ok('figures_from_text uses the table (string years, derived CAGR)', ff['epsSeries'] == {'2026': 44.8, '2027': 67.8, '2028': 84.8} and ff['epsCagr']['pct'] == 37.6)
+ok('a compilation PDF does not read its table', figures_from_text(mosl, read_table=False)['epsCagr'] is None)
+ok('a sentence CAGR still reads when the table is not read',
+   figures_from_text('EPS CAGR of 24% over FY26-28E.', read_table=False)['epsCagr']['pct'] == 24.0)
 
 print(f'\nverify-broker-pdf: {passed} passed, {failed} failed')
 sys.exit(1 if failed else 0)
