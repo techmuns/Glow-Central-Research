@@ -18,7 +18,7 @@ import * as profiles from '../data/private-company-profiles.js';
 import { profileKey, roundsFor, hostOf, safeHttpUrl } from '../data/private-company-profiles-shared.js';
 import { peersFor } from '../data/private-peers.js';
 import * as sectorNews from '../data/private-sector-news.js';
-import { familySectors } from '../data/family-private-sectors.js';
+import { familySectors, unplacedWhy } from '../data/family-private-sectors.js';
 
 export const meta = TAB_META['private-market-news'];
 let ctxRef = null, table = null, view = null, offTable = null, disposers = [], viewScope = null;
@@ -514,8 +514,8 @@ function sectorNewsPanel(scope, rows, holdingOf = () => null) {
     : family ? `Sectors of the family’s private companies (${withSector} of ${companies} have a known sector — from their own captured deal, else a reviewed list).`
     : `Sectors of your watchlist companies with a captured deal (${withSector} of ${companies} matched companies carry a sector).`;
   const members = family?.bySector.get(sector) || [];
-  const memberLine = family ? `<p class="mt-2 text-xs text-slate-600" data-sector-news-companies><span class="font-semibold text-slate-700">Family companies in ${esc(sector)}:</span> ${members.map(x => `<span title="${esc(x.from === 'deal' ? 'Sector from its own captured deal' : `Sector from the reviewed list: ${x.basis || ''}`)}">${esc(x.name)}</span>`).join(', ')}</p>` : '';
-  const unknownLine = family?.unknown.length ? `<p class="mt-1 text-xs text-slate-500" data-sector-news-unknown>Sector not known, so no sector news is read for: ${esc(family.unknown.join(', '))}.</p>` : '';
+  const memberLine = family ? `<p class="mt-2 text-xs text-slate-600" data-sector-news-companies><span class="font-semibold text-slate-700">Family companies in ${esc(sector)}:</span> ${members.map(x => { const why = x.from === 'deal' ? 'Sector from its own captured funding round' : `Sector from the reviewed list: ${x.basis || ''}`; const url = x.source && safeUrl(x.source); return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="underline decoration-dotted underline-offset-2 hover:text-indigo-700" title="${esc(`${why} — source`)}">${esc(x.name)}</a>` : `<span title="${esc(why)}">${esc(x.name)}</span>`; }).join(', ')}</p>` : '';
+  const unknownLine = family?.unknown.length ? `<p class="mt-1 text-xs text-slate-500" data-sector-news-unknown>Sector not known, so no sector news is read for: ${family.unknown.map(n => { const why = unplacedWhy(n); return why ? `${esc(n)} <span class="text-slate-400">(${esc(why)})</span>` : esc(n); }).join('; ')}.</p>` : '';
   const items = bucket.items.length ? `<ul class="mt-3 space-y-2 overflow-y-auto pr-1 scrollbar-thin" style="max-height:420px">${bucket.items.map(newsItemHtml).join('')}</ul>` : `<p class="mt-3 text-sm text-slate-600">No headline in the last ${m.windowDays} days carries ${esc(sector)}’s words.</p>`;
   const html = card(`<p class="text-xs text-slate-500">${scopeNote} Headlines that carry a sector’s words, newest first, last ${m.windowDays} days; share-price chatter is left out. A topic match, not a verified event or a story about any one company.</p>
     <div class="mt-3 flex flex-wrap gap-1.5" data-sector-news-pills>${offered.map(pill).join('')}</div>

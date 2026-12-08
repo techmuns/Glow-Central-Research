@@ -13,7 +13,8 @@
 import { buildGovernanceQuery, webEvidenceFromAns, WEB_SEARCH_MAX_ROWS } from '../public/js/data/web-search-shared.js';
 
 const CHAT_MUNS_URL = 'https://devde.muns.io/chat/chat-muns';
-export const WEB_SEARCH_DEADLINE_MS = 20_000;
+// 40s (was 20s): a Muns web search often runs past 20s; the answer POST waits 70s and then polls up to 120s.
+export const WEB_SEARCH_DEADLINE_MS = 40_000;
 
 /** On only when a token is present AND the flag is explicitly set — so the default (and CI, and any
  *  static origin) spends nothing. Enable by setting the Worker var FRAMEWORK_WEB_SEARCH=1 (with MUNS_TOKEN
