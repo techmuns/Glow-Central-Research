@@ -131,7 +131,13 @@ ok('webEvidenceFor enabled: a 403 is a named failure, not a crash, and contribut
 ok('webEvidenceFor enabled: an upstream error keeps its status and the provider\'s own message, one short line', async () => {
   const r = await webEvidenceFor({ MUNS_TOKEN: 't', FRAMEWORK_WEB_SEARCH: '1' }, { ticker: 'ACME' }, { fetchImpl: async () => ({ ok: false, status: 500, text: async () => `{"statusCode":500,\n "message":"Internal error"}${'x'.repeat(400)}` }) });
   assert.equal(r.reason, 'upstream'); assert.equal(r.status, 500);
-  assert.match(r.detail, /^\{"statusCode":500, "message":"Internal error"\}/); assert.equal(r.detail.length, 200);
+  assert.match(r.detail, /^\{"statusCode":500, "message":"Internal error"\}/); assert.equal(r.detail.length, 300);
+});
+
+ok('webEvidenceFor enabled: Muns\' nested { message: { message } } is kept as the reason, not the header', async () => {
+  const body = JSON.stringify({ statusCode: 400, timestamp: 't', path: '/chat/chat-muns', requestId: 'r', sessionId: 's', message: { message: ['tasks must be a string'], error: 'Bad Request', statusCode: 400 } });
+  const r = await webEvidenceFor({ MUNS_TOKEN: 't', FRAMEWORK_WEB_SEARCH: '1' }, { ticker: 'ACME' }, { fetchImpl: async () => ({ ok: false, status: 400, text: async () => body }) });
+  assert.equal(r.status, 400); assert.equal(r.detail, '["tasks must be a string"]');
 });
 
 ok('webEvidenceFor enabled: a thrown fetch (host_not_allowed) contributes [] with reason network', async () => {
