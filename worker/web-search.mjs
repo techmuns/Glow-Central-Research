@@ -49,7 +49,11 @@ export async function fetchChatMuns(env, prompt, { deadlineMs = WEB_SEARCH_DEADL
     if (!res.ok) {
       // Keep the status and a short, cleaned piece of the provider's own message, so a saved answer says
       // WHY the search failed (one line, no secrets: the request carried the token, the reply does not).
-      const detail = (await res.text().catch(() => '')).replace(/\s+/g, ' ').trim().slice(0, 200);
+      const raw = await res.text().catch(() => '');
+      // Muns wraps its reason as { message: { message: ... } } after a long header; keep the reason itself.
+      let reason = raw;
+      try { const j = JSON.parse(raw); const m = j?.message?.message ?? j?.message ?? j?.error ?? raw; reason = typeof m === 'string' ? m : JSON.stringify(m); } catch { /* not JSON: keep the text */ }
+      const detail = String(reason).replace(/\s+/g, ' ').trim().slice(0, 300);
       throw Object.assign(new Error(`chat-muns ${res.status}`), { reason: res.status === 401 || res.status === 403 ? 'unauthorised' : 'upstream', status: res.status, detail });
     }
     return await res.text();
