@@ -95,5 +95,9 @@ await ok('a stored con-call citation carries the exact call document it was read
   assert.equal(a[keys[1]].citations[0].doc, 'as-aaa-nov.pdf', 'one document on the cited date -> its key is stored');
   assert.equal(a[keys[0]].citations[0].doc, undefined, 'two documents on the cited date -> no key, never a guess');
 });
+await ok('F4: within a rank the family\'s own holdings are answered first', async () => {
+  const list = [{ key: 'AAA', ticker: 'AAA' }, { key: 'ZZZ', ticker: 'ZZZ', book: true }, { key: 'MMM', ticker: 'MMM' }];
+  assert.deepEqual(selectDue(list, {}, [], T1).map((c) => c.ticker), ['ZZZ', 'AAA', 'MMM']);
+});
 console.log(`\nverify-answer-framework: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
