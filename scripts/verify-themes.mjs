@@ -2,7 +2,10 @@
 // C1–C9 (client call, Dec 2026): the theme engine's rules and the shipped Components-for-Defence tracker.
 // Offline: no server, no network.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { THEMES, themeById, isThemeText, customerOf, isOrderText, bucketOf, readingOf, READING_LABEL, ORDER_OF, isDefenceOnlyBuyer, orderValueOf, programmesOf, themeFromDefinition } from '../public/js/data/themes.js';
 import { customThemeIntents, validCustomThemes, themeIdOf, wordList } from '../public/js/data/custom-themes-shared.js';
 
@@ -150,11 +153,17 @@ assert.equal(customerOf(ev, 'order from HAL'), null, 'a custom theme has no buye
   res = await handleCustomThemes(new Request('https://glow.test/api/custom-themes'), broken);
   assert.equal(res.status, 503); assert.equal((await res.json()).themes, undefined, 'a failed read carries no list');
 }
-// The shipped tracker carries the programmes, the theses found and order values, each re-readable.
-assert(Array.isArray(d.programmes) && d.programmes.length === t.programmes.length);
-for (const pr of d.programmes) for (const x of pr.latest) assert(t.programmes.find((q) => q.id === pr.id).re.test(x.title), `${pr.label}: ${x.title}`);
-for (const th of d.thesesFound || []) assert(t.thesisHouses.test(th.title) && isThemeText(t, th.title) && t.india.test(th.title), th.title);
-for (const r of d.public) if (r.orderValueCr != null) { assert(r.ordersWithValue > 0 && r.ordersWithValue <= r.orders, r.name); assert(r.largestOrder && orderValueOf(r.largestOrder.stated).crore === r.largestOrder.crore, r.name); }
+// A tracker built now by this builder (from the committed captures) carries the programmes, the theses
+// found and order values, each re-readable. Built fresh rather than read from the shipped file: main's
+// theme job rewrites that file every half hour with whatever builder main has, so a change to the builder
+// is checked on its own output, and the shipped file catches up on main's next run.
+const freshDir = mkdtempSync(join(tmpdir(), 'theme-tracker-'));
+execFileSync(process.execPath, ['scripts/build-theme-tracker.mjs'], { env: { ...process.env, THEME_OUT_DIR: freshDir }, stdio: 'ignore' });
+const fresh = JSON.parse(readFileSync(join(freshDir, 'defence-components.json'), 'utf8'));
+assert(Array.isArray(fresh.programmes) && fresh.programmes.length === t.programmes.length);
+for (const pr of fresh.programmes) for (const x of pr.latest) assert(t.programmes.find((q) => q.id === pr.id).re.test(x.title), `${pr.label}: ${x.title}`);
+for (const th of fresh.thesesFound || []) assert(t.thesisHouses.test(th.title) && isThemeText(t, th.title) && t.india.test(th.title), th.title);
+for (const r of fresh.public) if (r.orderValueCr != null) { assert(r.ordersWithValue > 0 && r.ordersWithValue <= r.orders, r.name); assert(r.largestOrder && orderValueOf(r.largestOrder.stated).crore === r.largestOrder.crore, r.name); }
 // Review fixes (#1659): a short word typed in capitals counts only in capitals ("it" is not IT), every
 // other word in any case; two amounts that round to the same crore stay two amounts.
 const it = themeFromDefinition({ id: 'my-it', label: 'IT services', words: ['IT', 'software services'], excludeWords: [] });
@@ -164,5 +173,5 @@ assert.notEqual(orderValueOf('order worth Rs 1,01,000').exact, orderValueOf('ord
 assert.equal(orderValueOf('an order worth Rs 1.2 lakh crore').crore, 120000, '"lakh crore" is read before "lakh"');
 assert.equal(orderValueOf('order of Rs 5 lakh').crore, 0.05);
 // A headline naming a programme but no other theme word still counts under Programmes (and only there).
-for (const p of d.programmes) for (const x of p.latest) assert(t.programmes.find((q) => q.id === p.id).re.test(x.title), x.title);
-console.log(`PASS themes C9/C1/C4: order values (rupees in crore, another currency kept apart), programmes (no person or namesake), theses found in the news, custom-theme contract/store/route (server-made id, one name one theme, same-origin, build on create, failure never empty); ${d.programmes.filter((p) => p.count).length} programmes named, ${d.thesesFoundCount} theses found, ${d.public.filter((r) => r.orderValueCr != null).length} companies with stated order values`);
+for (const p of fresh.programmes) for (const x of p.latest) assert(t.programmes.find((q) => q.id === p.id).re.test(x.title), x.title);
+console.log(`PASS themes C9/C1/C4: order values (rupees in crore, another currency kept apart), programmes (no person or namesake), theses found in the news, custom-theme contract/store/route (server-made id, one name one theme, same-origin, build on create, failure never empty); ${fresh.programmes.filter((p) => p.count).length} programmes named, ${fresh.thesesFoundCount} theses found, ${fresh.public.filter((r) => r.orderValueCr != null).length} companies with stated order values`);
