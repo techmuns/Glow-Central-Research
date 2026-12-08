@@ -146,9 +146,13 @@ try{
   await page.keyboard.press('Escape');
   // The tab's sector-news panel follows the scope and lists the chosen sector's headlines.
   await page.locator('[data-sector-news-toggle]').click();
-  await page.locator('[data-sector-news-pick="Healthtech"]').click();
+  const pickSector=async(x)=>{const d=page.locator('[data-sector-news-select]');if(!(await d.evaluate(e=>e.open)))await d.locator('summary').click();await d.locator(`[data-sector-news-box][value="${x}"]`).check();};const allSectors=async()=>{const d=page.locator('[data-sector-news-select]');if(!(await d.evaluate(e=>e.open)))await d.locator('summary').click();await d.locator('[data-sector-news-all]').check();};
+  await allSectors();
+  await pickSector('Healthtech');
   assert.equal(await page.locator('[data-sector-news] [data-sector-news-item]').count(),2);
-  assert.match(await page.locator('[data-sector-news]').innerText(),/Every sector with a word list/);
+  assert.match(await page.locator('[data-sector-news-select] summary').innerText(),/Sector: Healthtech/);
+  assert.match(await page.locator('[data-sector-news] thead').innerText(),/Date\s+Headline\s+Sector\s+Source/i,'the headlines are a table');
+  assert.equal(await page.locator('[data-sector-news] [data-sector-news-item] b').count(),0,'escaped headline');
   // A newer sector-news capture reaches an open page on return to it (and on the 5-minute tick and
   // Refresh), not only on the first read.
   sectorNewsFile.newsCapturedAt='2026-12-07T11:00:00Z';sectorNewsFile.generatedAt='2026-12-07T11:01:00Z';
@@ -291,15 +295,18 @@ try{
   // B3: under Portfolio the sector-news panel places every family company — its deal's sector, else
   // the reviewed list — names the companies under the chosen sector, and names the ones with none.
   await page.locator('[data-sector-news-toggle]').click();
-  await page.locator('[data-sector-news] [data-sector-news-pills]').waitFor();
-  assert.deepEqual(await page.locator('[data-sector-news-pick]').evaluateAll(b=>b.map(x=>x.dataset.sectorNewsPick)),['AI','Healthtech'],'Portfolio offers the family companies\' sectors, most companies first');
-  await page.locator('[data-sector-news-pick="AI"]').click();
-  assert.match(await page.locator('[data-sector-news-companies]').innerText(),/Family companies in AI: Fixture Brand, Fixture Company 3/);
-  await page.locator('[data-sector-news-pick="Healthtech"]').click();
-  assert.match(await page.locator('[data-sector-news-companies]').innerText(),/Family companies in Healthtech: Integris Medtech/,'a company with no captured round gets its reviewed sector');
+  await page.locator('[data-sector-news-select]').waitFor();
+  assert.deepEqual(await page.locator('[data-sector-news-box]').evaluateAll(b=>b.map(x=>x.value)),['AI','Healthtech'],'Portfolio offers the family companies\' sectors, most companies first');
+  await allSectors();
+  assert.match(await page.locator('[data-sector-news-companies]').innerText(),/AI\s+Fixture Brand, Fixture Company 3/);
+  assert.match(await page.locator('[data-sector-news-companies]').innerText(),/Healthtech\s+Integris Medtech/,'a company with no captured round gets its reviewed sector');
+  await pickSector('Healthtech');
   assert.equal(await page.locator('[data-sector-news] [data-sector-news-item]').count(),3,'and that sector\'s headlines');
-  assert.match(await page.locator('[data-sector-news-unknown]').innerText(),/Sector not known, so no sector news is read for: Unfunded Holding/);
-  assert.match(await page.locator('[data-sector-news]').innerText(),/3 of 4 have a known sector/);
+  assert.doesNotMatch(await page.locator('[data-sector-news-companies]').innerText(),/Fixture Brand/,'only the chosen sectors are listed');
+  await pickSector('AI');
+  assert.match(await page.locator('[data-sector-news-select] summary').innerText(),/AI, Healthtech|Healthtech, AI/,'several sectors at once');
+  assert.match(await page.locator('[data-sector-news-unknown]').innerText(),/Not known\s+Unfunded Holding/);
+  assert.match(await page.locator('[data-sector-news]').innerText(),/3 of 4 family companies have a known sector/);
   await page.locator('[data-sector-news-toggle]').click();
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'watchlist'});});
   await page.getByText('None of your watchlist companies appears in the captured funding records.').waitFor();

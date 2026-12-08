@@ -80,16 +80,21 @@ try {
   await page.goto(`${origin}/#/research/themes`);
   await page.locator('[data-theme-map]').waitFor({ timeout: 30000 });
   // The rule (C7), in the client's words, and the portfolio line (C9).
+  assert.doesNotMatch(await page.locator('[data-section-head]').innerText(), /Client call|GICS/, 'no description line under the heading');
+  assert(!(await page.locator('[data-theme-rule]').evaluate((e) => e.open)), 'the rule is behind one click, not on the page');
+  await page.locator('[data-theme-rule] summary').click();
   assert.match(await page.locator('[data-theme-rule]').innerText(), /intermediary layer[\s\S]*Kept aside: Businesses that sell directly to the government/);
+  await page.locator('[data-theme-rule] summary').click();
   assert.match(await page.locator('[data-theme-mine]').innerText(), /Supplier <b>Precision<\/b> Ltd/, 'family holdings in the theme are named, as text');
   // The sector map (C5): drivers from India news only, blockers, top B2B2G, winners and losers by price.
   const map = await page.locator('[data-theme-map]').innerText();
-  assert.match(map, /DRIVERS · 1[\s\S]*DAC clears procurement/i, 'drivers are India news headlines only');
+  assert.match(map, /Drivers 1 · Blockers 1/i);
+  assert.match(map, /DAC clears procurement[\s\S]*Driver/i, 'drivers are India news headlines only');
   assert.doesNotMatch(map, /Pentagon/, 'a non-India headline is not an India driver');
-  assert.match(map, /BLOCKERS · 1[\s\S]*Missile programme delayed/i);
-  assert.match(map, /TOP PUBLIC · B2B2G · 1[\s\S]*2 orders from HAL/i);
-  assert.match(map, /WINNING[\s\S]*Supplier <b>Precision<\/b> Ltd \+40\.5%/i);
-  assert.match(map, /LOSING[\s\S]*Govt Seller Ltd -12\.0%/i);
+  assert.match(map, /Missile programme delayed[\s\S]*Blocker/i);
+  assert.match(map, /Top public · B2B2G[\s\S]*Supplier <b>Precision<\/b> Ltd\s+2\s+HAL/i);
+  assert.match(map, /Share price · 6 months[\s\S]*Supplier <b>Precision<\/b> Ltd\s+\+40\.5%[\s\S]*Govt Seller Ltd\s+-12\.0%/i);
+  assert.equal(await page.locator('[data-theme-map] table').count(), 4, 'each panel is a table');
   // Public (C2, C7, C8): every company with its reading; the Order filter narrows to 2nd order.
   assert.equal(await page.locator('tbody tr[data-row-key]').count(), 3);
   await page.getByRole('combobox', { name: 'Order' }).selectOption('b2b2g');
@@ -163,7 +168,9 @@ try {
   assert.match(await page.locator('[data-theme-notice]').innerText(), /being built now/);
   assert.equal(dispatched, 1, 'creating a theme starts one build');
   assert.equal(await page.locator('[data-theme-pick]').inputValue(), 'my-electric-vehicles');
+  await page.locator('[data-theme-rule] summary').click();
   assert.match(await page.locator('[data-theme-rule]').innerText(), /EV, electric vehicle/, 'the rule says which words put a record in the theme');
+  await page.locator('[data-theme-rule] summary').click();
   // Review fix (#1659): a tracker built for an EARLIER theme of the same name (deleted and made again) is
   // held back, not shown under the new words.
   customBuilt = true;
@@ -175,7 +182,7 @@ try {
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await page.locator('tbody tr[data-row-key="EVCO"]').waitFor({ timeout: 15000 });
-  const heads = await page.locator('thead').innerText();
+  const heads = await page.locator('thead[data-table-head]').innerText();
   assert.match(heads, /Filings with the theme’s words/i); assert.doesNotMatch(heads, /Reading|Orders from defence/i, 'a custom theme has no buyer reading');
   assert.equal(await page.locator('[data-theme-view="programmes"]').count(), 0, 'no programmes for a custom theme');
   assert.match(await page.locator('main').innerText(), /A company is in the theme when its name or its own exchange filings carry the theme’s words \(EV, electric vehicle\)/);
