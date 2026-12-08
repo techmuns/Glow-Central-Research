@@ -93,6 +93,22 @@ export function load() {
   return loading;
 }
 
+// Re-read the screen and the DCF dashboard copy for a page that stays open (the Framework tab's return and
+// while-visible checks). The new rows replace the old in one synchronous step only once BOTH reads are in
+// hand; a failed read changes nothing, so a refresh can never empty the table. Resolves to true when the
+// rows were replaced.
+export function refresh() {
+  // fresh: the service worker would otherwise answer from the copy it holds, one capture late.
+  const dashRead = revalidatedJson(DCF_DASH_PATH, { optional: true, fresh: true }).catch(() => null);
+  return Promise.all([revalidatedJson(PATH, { optional: true, fresh: true }), dashRead])
+    .then(([doc, dashDoc]) => {
+      if (!doc) return false;
+      index(doc, dashDoc);
+      return true;
+    })
+    .catch(() => false);
+}
+
 export function all() { return rows || []; }
 export function byTicker(sym) { return byKey && sym ? byKey.get(String(sym).toUpperCase()) || null : null; }
 export function has(sym) { return !!(byKey && sym && byKey.has(String(sym).toUpperCase())); }

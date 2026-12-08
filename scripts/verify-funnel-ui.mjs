@@ -34,6 +34,9 @@ const streamBullets = (label, n) => Array.from({ length: n }, (_, i) => `- **${l
 const STREAM_REPORT = `VERDICT: Watch — a deliberately long streamed report.\n\n## What we like\n${streamBullets('Strength', 8)}\n\n## What we don't like\n${streamBullets('Concern', 8)}\n\n## Key financials\n| Metric | Value |\n| --- | --- |\n| EBITDA margin | 37.1% |\n| Outlets | 518 |\n\n## What to watch\n${streamBullets('Watch', 4)}\n- ${STREAM_END}`;
 const STREAM_CHUNK = 48, STREAM_DELAY_MS = 110;
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+// Step 10 swaps the DCF dashboard copy while a page stays open: the served body and its ETag change, and
+// the open table must pick the new figure up without a reload.
+let dcfOverride = null;
 
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://x').pathname;
@@ -61,6 +64,10 @@ const server = createServer(async (req, res) => {
   // a company that has one shows a "Regenerate" button rather than "Generate" (ui/framework-idea-report.js,
   // by design). Step 6 exercises the Generate path, so serve an EMPTY archive index — then no company
   // resolves to a saved copy and the report block reaches Generate deterministically, whatever is committed.
+  if (path === '/data/dcf-dash.json') {
+    res.setHeader('etag', dcfOverride ? '"dcf-v2"' : '"dcf-v1"');
+    if (dcfOverride) { res.setHeader('content-type', 'application/json'); res.end(req.method === 'HEAD' ? undefined : dcfOverride); return; }
+  }
   if (path === '/data/framework-ideas/index.json') { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"ideas":{}}'); return; }
   try {
     const file = resolve(root, `.${path === '/' ? '/index.html' : path}`);
@@ -476,6 +483,41 @@ try {
   assert.deepEqual(streamErrors, [], `no page errors while streaming: ${streamErrors.join(' | ')}`);
   await streamPage.close();
   pass(`drill scrolls mid-stream (${atStart.top} -> ${scrolled.top}, held at ${later.top} after more chunks; longest task ${Math.round(longest)}ms)`);
+  // 10) A page that stays open picks up a rebuilt file (Codex review on #1654; hard rule 6). The DCF
+  //     dashboard copy is replaced on the server with a new ETag; on return to the tab the table shows the
+  //     new figure without a reload, and an unchanged check re-reads nothing.
+  const freshPage = await context.newPage();
+  const freshErrors = [];
+  freshPage.on('pageerror', (e) => freshErrors.push(e.message));
+  await freshPage.addInitScript(() => localStorage.setItem('glow:funnel:cols:v1', JSON.stringify(['marketCapCr', 'dcfDashUpsidePct'])));
+  await freshPage.clock.install();
+  const dataReads = [];
+  freshPage.on('request', (r) => { if (r.method() === 'GET' && /\/data\/(dcf-dash|funnel-fundamentals|framework|framework-answers)\.json/.test(r.url())) dataReads.push(r.url()); });
+  await freshPage.goto(`${origin}/#/research/funnel?scope=universe`);
+  await freshPage.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().waitFor({ timeout: 30000 });
+  await freshPage.waitForTimeout(1500);
+  const marker = '+777.7%';
+  const hasMarker = () => freshPage.evaluate((m) => [...document.querySelectorAll('[data-table-scroll] tbody td')].some((td) => td.textContent.trim() === m), marker);
+  assert.equal(await hasMarker(), false, 'the marker figure is not on screen before the file changes');
+  // An unchanged check reads nothing.
+  const readsBefore = dataReads.length;
+  await freshPage.clock.fastForward('02:00');
+  await freshPage.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await freshPage.waitForTimeout(1500);
+  assert.equal(dataReads.length, readsBefore, `an unchanged check re-reads no data file (${dataReads.slice(readsBefore).join(', ')})`);
+  // Now the server's copy changes.
+  const dash = JSON.parse(readFileSync(resolve(root, 'data/dcf-dash.json'), 'utf8'));
+  for (const c of Object.values(dash.companies)) c.upsidePct = 777.7;
+  dcfOverride = JSON.stringify(dash);
+  await freshPage.clock.fastForward('02:00');
+  await freshPage.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await freshPage.waitForFunction((m) => [...document.querySelectorAll('[data-table-scroll] tbody td')].some((td) => td.textContent.trim() === m), marker, { timeout: 15000 });
+  assert.ok(dataReads.slice(readsBefore).some((u) => u.includes('dcf-dash.json')), 'the changed file was read again');
+  assert.ok(!dataReads.slice(readsBefore).some((u) => /framework(-answers)?\.json/.test(u)), 'the unchanged framework files were not read again');
+  assert.deepEqual(freshErrors, [], `no page errors on the freshness check: ${freshErrors.join(' | ')}`);
+  dcfOverride = null;
+  await freshPage.close();
+  pass('an open Framework tab picks up a rebuilt DCF dashboard file without a reload');
 } catch (e) {
   failed = 1;
   console.error('  FAIL  ', e.message);

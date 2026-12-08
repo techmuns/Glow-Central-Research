@@ -65,6 +65,19 @@ let lastRes = null;
 let tableView = null;
 let tableOff = null;
 let loaded = false;
+// Freshness for a page that stays open (Codex review on #1654; hard rule 6). The tab's four files are each
+// rebuilt on a schedule — the screen and the DCF dashboard copy daily, the AI answers and framework.json on
+// their own runs — and were read once per page. A HEAD check on return and every REVALIDATE_MS while
+// visible compares each file's validator with the one held; only a changed (or newly readable) file is read
+// again, so an unchanged check costs four header-only requests and no JSON parse.
+const REVALIDATE_MS = 10 * 60 * 1000;   // the while-visible cadence
+const RETURN_MIN_MS = 60 * 1000;         // a return re-checks at most once a minute
+const FRESHNESS_FILES = ['data/funnel-fundamentals.json', 'data/dcf-dash.json', 'data/framework.json', 'data/framework-answers.json'];
+let fileTags = new Map();     // path -> validator seen at the last successful read (null = could not read)
+let lastCheckAt = 0;
+let checking = null;
+let freshTimer = null;
+let onFreshVisible = null;
 let visibleCols = null;          // Set<colId> — which financial columns show (D9), device-remembered
 let colMenuOpen = false;         // the Columns picker popover open/closed (not persisted)
 // H5: show only the companies the desk marked 👍 "idea found via the system" (device-remembered).
@@ -197,17 +210,86 @@ export function render(ctx) {
       revalidatedJson('data/framework-answers.json').catch(() => null),
       loadFramework().catch(() => null),
     ]).then(([rows, fw, answers]) => {
-      companies = (rows || []).filter((c) => c && c.ticker);
-      fundByTicker = new Map(companies.map((c) => [String(c.ticker).toUpperCase(), c]));
-      fwData = fw && fw.criteria ? fw : { criteria: [], companies: [] };
-      aiAnswers = answers?.companies || null;
-      autoIndex = autoScoreIndex(companies);
+      applyData(rows, fw, answers);
       loaded = true;
+      lastCheckAt = Date.now();
+      recordTags();
       if (ctxRef === ctx) paint();
     });
+    watchFreshness();
     return;
   }
   paint();
+  watchFreshness();
+  revalidate();
+}
+
+function applyData(rows, fw, answers) {
+  companies = (rows || []).filter((c) => c && c.ticker);
+  fundByTicker = new Map(companies.map((c) => [String(c.ticker).toUpperCase(), c]));
+  fwData = fw && fw.criteria ? fw : { criteria: [], companies: [] };
+  aiAnswers = answers?.companies || null;
+  autoIndex = autoScoreIndex(companies);
+}
+
+// A file's validator from a header-only request: the ETag where the server sends one, else its
+// Last-Modified and length. null when the file cannot be read (a 404 before a first run, an outage).
+function tagOf(path) {
+  return fetch(path, { method: 'HEAD', cache: 'no-cache', signal: AbortSignal.timeout(15000) })
+    .then((res) => (res.ok ? (res.headers.get('etag') || `${res.headers.get('last-modified') || ''}|${res.headers.get('content-length') || ''}`) : null))
+    .catch(() => undefined);   // undefined = the check itself failed; never read as "changed"
+}
+function recordTags() {
+  Promise.all(FRESHNESS_FILES.map((p) => tagOf(p))).then((tags) => {
+    FRESHNESS_FILES.forEach((p, i) => { if (tags[i] !== undefined) fileTags.set(p, tags[i]); });
+  });
+}
+
+// Re-check the four files and re-read only when one changed or became readable. The table keeps the
+// reader's search, sort and scroll (paint() reuses tableView), and a repaint waits while the saved-name
+// box is open. A failed check or read keeps what is on screen and is tried again at the next check.
+function revalidate(minGap = RETURN_MIN_MS) {
+  if (!loaded || checking) return checking || Promise.resolve(false);
+  if (Date.now() - lastCheckAt < minGap) return Promise.resolve(false);
+  lastCheckAt = Date.now();
+  checking = Promise.all(FRESHNESS_FILES.map((p) => tagOf(p))).then(async (tags) => {
+    const changed = new Set();
+    FRESHNESS_FILES.forEach((p, i) => {
+      const now = tags[i];
+      if (now === undefined || now === null) return;                 // unreadable now: keep what we have
+      if (!fileTags.has(p) || fileTags.get(p) !== now) changed.add(p);
+    });
+    if (!changed.size) return false;
+    const needScreen = changed.has('data/funnel-fundamentals.json') || changed.has('data/dcf-dash.json');
+    const [screenOk, fw, answers] = await Promise.all([
+      needScreen ? fundamentals.refresh() : Promise.resolve(false),
+      changed.has('data/framework.json') ? revalidatedJson('data/framework.json', { fresh: true }).catch(() => null) : Promise.resolve(null),
+      changed.has('data/framework-answers.json') ? revalidatedJson('data/framework-answers.json', { fresh: true }).catch(() => null) : Promise.resolve(null),
+    ]);
+    const nextFw = fw && fw.criteria ? fw : fwData;
+    const nextAnswers = answers ? answers : { companies: aiAnswers };
+    if (!screenOk && !fw && !answers) return false;                   // every re-read failed: nothing moves
+    applyData(screenOk ? fundamentals.all() : companies, nextFw, nextAnswers);
+    FRESHNESS_FILES.forEach((p, i) => {
+      const ok = p === 'data/framework.json' ? !!fw : p === 'data/framework-answers.json' ? !!answers : screenOk;
+      if (changed.has(p) && ok) fileTags.set(p, tags[i]);
+    });
+    // The data is already swapped in; the repaint waits while the reader is typing in the tab (it would
+    // take their caret) — their next action repaints with the new figures.
+    const active = ctxRef?.root?.ownerDocument?.activeElement;
+    const typing = !!(active && ctxRef?.root?.contains(active) && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
+    if (ctxRef && !savedForm && !typing) paint();
+    return true;
+  }).catch(() => false).finally(() => { checking = null; });
+  return checking;
+}
+
+function watchFreshness() {
+  if (!onFreshVisible) {
+    onFreshVisible = () => { if (document.visibilityState === 'visible') revalidate(); };
+    document.addEventListener('visibilitychange', onFreshVisible);
+  }
+  if (!freshTimer) freshTimer = setInterval(() => { if (document.visibilityState === 'visible') revalidate(REVALIDATE_MS); }, REVALIDATE_MS);
 }
 
 export function destroy() {
@@ -219,6 +301,8 @@ export function destroy() {
   tableOff = null;
   closeColMenu();
   if (onFunnelResize) { window.removeEventListener('resize', onFunnelResize); onFunnelResize = null; }
+  if (onFreshVisible) { document.removeEventListener('visibilitychange', onFreshVisible); onFreshVisible = null; }
+  if (freshTimer) { clearInterval(freshTimer); freshTimer = null; }
   ctxRef = null;
 }
 
