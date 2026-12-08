@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // B5 (client call, Dec 2026): sector news for the Private Market. Offline.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { sectorsOfHeadline, SECTOR_TERMS, MARKET_CHATTER } from '../public/js/data/private-sector-terms.js';
 import { SECTORS_WITH_TERMS } from '../public/js/data/private-sector-terms.js';
 
@@ -29,7 +32,11 @@ assert(SECTORS_WITH_TERMS.length >= 18 && Object.values(SECTOR_TERMS).every((t) 
 
 // The shipped file: shape, newest first, every item carries a word of its own sector, and the
 // chatter rule holds on every item.
-const file = JSON.parse(readFileSync('public/data/private-sector-news.json', 'utf8'));
+// Built now by this builder from the committed news capture: main's job rewrites the shipped file after
+// every capture with main's word lists, so a change to the lists is checked on its own output.
+const freshOut = join(mkdtempSync(join(tmpdir(), 'sector-news-')), 'private-sector-news.json');
+execFileSync(process.execPath, ['scripts/build-private-sector-news.mjs'], { env: { ...process.env, PRIVATE_SECTOR_NEWS_OUT: freshOut }, stdio: 'ignore' });
+const file = JSON.parse(readFileSync(freshOut, 'utf8'));
 assert.equal(file.version, 1); assert.equal(file.windowDays, 30);
 assert.deepEqual(Object.keys(file.sectors).sort(), [...SECTORS_WITH_TERMS].sort(), 'one bucket per sector with a word list');
 for (const [sector, { count, items }] of Object.entries(file.sectors)) {
