@@ -278,7 +278,13 @@ function paint() {
   const picker = `<div class="flex flex-wrap items-center gap-2"><select data-theme-pick aria-label="Theme" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm"><optgroup label="Built in">${THEMES.map(opt).join('')}</optgroup>${customs.length ? `<optgroup label="The desk’s own">${customs.map(opt).join('')}</optgroup>` : ''}</select>
     <button type="button" data-theme-new-open ${canCreate ? '' : 'disabled title="Themes are created on the shared store, which this copy of the dashboard cannot reach right now."'} class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:text-slate-400">+ New theme</button>
     ${theme.custom && canCreate ? `<button type="button" data-theme-delete="${esc(theme.id)}" class="rounded-lg px-2 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">Delete theme</button>` : ''}</div>`;
-  const noticeHtml = notice ? `<p data-theme-notice class="mb-3 rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800 ring-1 ring-indigo-100">${esc(notice)}</p>` : '';
+  // A failed re-check of the desk's themes keeps the themes on hand and says so (C4): a theme another reader
+  // deleted may still be listed until the shared list answers again.
+  const storeErr = customThemes.readError();
+  const storeNote = storeErr && customThemes.storeStatus() !== 'none'
+    ? `<p data-theme-store-error class="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 ring-1 ring-amber-100">The desk’s own themes could not be re-checked (${esc(storeErr)}). ${customThemes.storeStatus() === 'ready' ? 'Showing the list from the last good check — a change made since may not show yet.' : 'Showing the themes from the last tracker build instead.'}</p>`
+    : '';
+  const noticeHtml = storeNote + (notice ? `<p data-theme-notice class="mb-3 rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800 ring-1 ring-indigo-100">${esc(notice)}</p>` : '');
   const rule = `<div data-theme-rule class="mb-4 grid gap-2 md:grid-cols-2">
     <p class="rounded-xl bg-emerald-50/60 px-3 py-2 text-xs text-emerald-900 ring-1 ring-emerald-100"><strong>In the theme (the target):</strong> ${esc(theme.include)}</p>
     <p class="rounded-xl bg-amber-50/60 px-3 py-2 text-xs text-amber-900 ring-1 ring-amber-100"><strong>Kept aside:</strong> ${esc(theme.exclude)}</p></div>`;

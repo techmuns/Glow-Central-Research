@@ -52,10 +52,11 @@ let dispatched = 0;
 for (let i = 0; i < 200; i++) fixture.signals.push({ kind: 'funding', date: '2025-12-01', title: `Overseas drone round ${i}`, url: `https://example.com/f${i}`, source: 'Inc42', company: `Foreign Drone ${i}`, ticker: null, portfolio: false, bucket: null, india: false });
 fixture.signalCount = fixture.signals.length;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/json' };
-let fail = false;
+let fail = false, storeFail = false;
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://x').pathname;
   if (path === '/api/custom-themes') {
+    if (storeFail && req.method === 'GET') { res.writeHead(503, { 'content-type': 'application/json' }); res.end(JSON.stringify({ ok: false, reason: 'store-unavailable' })); return; }
     const chunks = []; for await (const c of req) chunks.push(c);
     const request = new Request(`${origin}${req.url}`, { method: req.method, headers: req.headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined });
     const out = await handleCustomThemes(request, themeEnv, { onCreated: async () => { dispatched += 1; return { dispatched: true }; } });
@@ -189,6 +190,15 @@ try {
   await page.locator('[data-theme-notice]', { hasText: 'Theme deleted.' }).waitFor({ timeout: 10000 });
   assert.equal(await page.locator('[data-theme-pick]').inputValue(), 'defence-components');
   assert.deepEqual(themeStore.snapshot().themes, []);
+  // A failed re-check of the shared theme list is said, and the page keeps working.
+  storeFail = true;
+  const p3 = await ctx.newPage();
+  await p3.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+  await p3.goto(`${origin}/#/research/themes?fresh=1`);
+  await p3.locator('[data-theme-store-error]', { hasText: /could not be re-checked \(store-unavailable\).*last tracker build/ }).waitFor({ timeout: 30000 });
+  assert(await p3.locator('[data-theme-new-open]').isDisabled(), 'creating needs the shared list');
+  await p3.close();
+  storeFail = false;
   // A failed read is said, not shown as an empty theme.
   fail = true;
   const p2 = await ctx.newPage();
