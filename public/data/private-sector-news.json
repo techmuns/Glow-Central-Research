@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-08T07:20:14.750Z",
+ "newsCapturedAt": "2026-12-08T10:12:49.466Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 47,
+   "count": 46,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/india-it-stocks-ai-bubble-cybersecurity-quantum-computing-cryptography-11796633137436.html",
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/these-aipicked-healthcare-plays-are-now-up-64-and-26-5745274",
+     "title": "These AI-picked healthcare plays are now up +64% and +26%",
+     "url": "https://in.investing.com/news/stock-market-news/these-aipicked-healthcare-plays-are-now-up-64-and-26-5745274",
+     "publisher": "Investing.com",
+     "at": "2026-12-08T01:34:11.000Z",
+     "firstSeenAt": "2026-12-08T08:39:12.792Z",
+     "term": "healthcare"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/lords-mark-industries-ventures-beyond-human-healthcare-with-lords-vetcare/articleshow/136521292.cms",
      "title": "Lord’s Mark Industries Ventures Beyond Human Healthcare with Lord’s VetCare",
@@ -1309,8 +1318,26 @@
    ]
   },
   "AI": {
-   "count": 439,
+   "count": 442,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/mark-to-market/tech-mahindra-techm-ai-strategy-growth-margin-targets-share-price-outlook-11796712977336.html",
+     "title": "TechM's AI pivot is exciting, but the road isn’t smooth",
+     "url": "https://www.livemint.com/market/mark-to-market/tech-mahindra-techm-ai-strategy-growth-margin-targets-share-price-outlook-11796712977336.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T07:44:35.000Z",
+     "firstSeenAt": "2026-12-08T08:39:12.792Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/asia-first-look-another-morning-another-ai-hangover-200641667",
+     "title": "Asia First Look: Another Morning, Another AI Hangover",
+     "url": "https://in.investing.com/analysis/asia-first-look-another-morning-another-ai-hangover-200641667",
+     "publisher": "Investing.com",
+     "at": "2026-12-08T07:38:00.000Z",
+     "firstSeenAt": "2026-12-08T08:39:12.792Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/education/national-intelligence-test-2026-test-your-childs-iq-aptitude-and-ai-awareness/articleshow/136550160.cms",
      "title": "National Intelligence Test 2026: Test your child’s IQ, aptitude and AI awareness",
@@ -1318,6 +1345,15 @@
      "publisher": "Economic Times",
      "at": "2026-12-08T06:14:36.000Z",
      "firstSeenAt": "2026-12-08T06:52:46.668Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/can-nvidia-overcome-mounting-challenges-to-its-ai-growth-story/slideshow/136551433.cms",
+     "title": "Can Nvidia overcome mounting challenges to its AI growth story?",
+     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/can-nvidia-overcome-mounting-challenges-to-its-ai-growth-story/slideshow/136551433.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T06:01:14.000Z",
+     "firstSeenAt": "2026-12-08T08:39:12.792Z",
      "term": "AI"
     },
     {
@@ -1552,33 +1588,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-04T12:58:30.000Z",
      "firstSeenAt": "2026-12-04T14:24:41.876Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/microsofts-60000-employee-voluntary-buyout-could-ai-eventually-lead-to-layoffs-ceo-satya-nadella-replies/articleshow/136447309.cms",
-     "title": "Could AI lead to layoffs? Satya Nadella replies",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/microsofts-60000-employee-voluntary-buyout-could-ai-eventually-lead-to-layoffs-ceo-satya-nadella-replies/articleshow/136447309.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T10:08:11.000Z",
-     "firstSeenAt": "2026-12-04T12:18:05.091Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/wealth/spend/air-india-updates-complimentary-airport-lounge-access-rules-whats-changing-for-you-from-december-5/articleshow/136416503.cms",
-     "title": "New lounge access rules for AI flyers from Dec 5",
-     "url": "https://economictimes.indiatimes.com/wealth/spend/air-india-updates-complimentary-airport-lounge-access-rules-whats-changing-for-you-from-december-5/articleshow/136416503.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T08:28:01.000Z",
-     "firstSeenAt": "2026-12-04T09:09:28.540Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/nvidia-chips-trained-ai-for-iranian-owned-chinese-satellite-that-targeted-us-bases-report-11796361335617.html",
-     "title": "Nvidia chips trained AI for Iranian-owned Chinese satellite that targeted US bases: Report",
-     "url": "https://www.livemint.com/companies/news/nvidia-chips-trained-ai-for-iranian-owned-chinese-satellite-that-targeted-us-bases-report-11796361335617.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T05:25:08.000Z",
-     "firstSeenAt": "2026-12-04T07:18:27.375Z",
      "term": "AI"
     }
    ]
@@ -2446,7 +2455,7 @@
    ]
   },
   "Traveltech": {
-   "count": 51,
+   "count": 50,
    "items": [
     {
      "id": "14097447",
@@ -2721,7 +2730,7 @@
    ]
   },
   "Agritech": {
-   "count": 40,
+   "count": 38,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/food/dairy-crisis-india-faces-severe-shortages-of-butter-ghee-and-paneer-amid-rising-demand-and-supply-chain-issues/articleshow/",
@@ -3163,8 +3172,17 @@
    ]
   },
   "Logistics": {
-   "count": 17,
+   "count": 18,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/et-awards/product-of-the-year/from-faster-fulfilment-to-smarter-warehouses-is-your-product-solving-indias-logistics-challenge/articleshow/136551102.cms",
+     "title": "Is your product solving India's logistics challenge?",
+     "url": "https://economictimes.indiatimes.com/et-awards/product-of-the-year/from-faster-fulfilment-to-smarter-warehouses-is-your-product-solving-indias-logistics-challenge/articleshow/136551102.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T06:53:54.000Z",
+     "firstSeenAt": "2026-12-08T08:39:12.792Z",
+     "term": "logistics"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/news/cyberattacks-disrupt-global-business-factory-logistics-cos-hit-ipo-cancelled/articleshow/136545541.cms",
      "title": "Cyberattacks disrupt global business; factory, logistics cos hit, IPO cancelled",
@@ -3615,5 +3633,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-08T07:21:33.234Z"
+ "generatedAt": "2026-12-08T10:14:01.633Z"
 }
