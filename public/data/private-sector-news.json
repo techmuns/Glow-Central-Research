@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 53,
+   "count": 52,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/iit-delhi-graduate-co-founded-flipkart-with-rs-4-lakh-company-grew-from-rs-46-crore-to-rs-460-crore-but-its-sixth-year-in-particular-b",
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/lords-mark-industries-ventures-beyond-human-healthcare-with-lords-vetcare/articleshow/136521292.cms",
@@ -1305,15 +1305,6 @@
      "at": "2026-11-08T17:50:12.000Z",
      "firstSeenAt": "2026-11-08T18:54:06.734Z",
      "term": "healthcare"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/nmc-healthcare-founder-br-shetty-held-liable-for-5-4-billion-fraud-in-abu-dhabi-all-you-need-to-know-about-the-case-11794107578149.html",
-     "title": "NMC Healthcare founder BR Shetty held liable for $5.4 billion fraud in Abu Dhabi - All you need to know about the case",
-     "url": "https://www.livemint.com/companies/news/nmc-healthcare-founder-br-shetty-held-liable-for-5-4-billion-fraud-in-abu-dhabi-all-you-need-to-know-about-the-case-11794107578149.html",
-     "publisher": "Mint",
-     "at": "2026-11-08T03:31:13.000Z",
-     "firstSeenAt": "2026-11-08T06:19:27.536Z",
-     "term": "Healthcare"
     }
    ]
   },
@@ -3624,5 +3615,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-08T02:46:59.346Z"
+ "generatedAt": "2026-12-08T03:49:32.382Z"
 }
