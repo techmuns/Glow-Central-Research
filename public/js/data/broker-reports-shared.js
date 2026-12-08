@@ -140,9 +140,17 @@ function digestLine(line) {
 // A broker channel that posts the report as a PDF with no caption carries the report's title in the
 // file name ("Yes Securities sees 19% UPSIDE in Chalet Hotels Ltd-.pdf") — the same shape the caption
 // channels print. The trailing "-"/spaces a truncated file name leaves behind are dropped.
+const MOFSL_DOC = /^([A-Z][A-Z0-9&]{1,19})-20\d{6}-MO(?:FSL|SL)-(IC|RU|CU)-PG\d+/;
 function brokerDocTitle(post) {
   const doc = (post?.attachments || []).find((a) => /\.pdf$/i.test(String(a?.name || '')));
-  return doc ? String(doc.name).replace(/\.pdf$/i, '').replace(/[\s\-–—]+$/, '').trim() : '';
+  if (!doc) return '';
+  const base = String(doc.name).replace(/\.pdf$/i, '');
+  // G6: Motilal Oswal names its single-company reports "<CODE>-<yyyymmdd>-MOFSL-<IC|RU|CU>-PG<n>" —
+  // initiating coverage, result update, company update. Read as the same title the caption channels print;
+  // MOFSL's code goes to the name resolver like any other name (an unknown code is counted unresolved).
+  if (MOFSL_DOC.test(base)) return base;
+  // A file name often spells its spaces as underscores ("Elara_Securities_Initiating_Coverage_on_…").
+  return base.replace(/_/g, ' ').replace(/\s+/g, ' ').replace(/[\s\-–—,]+$/, '').trim();
 }
 
 /**
@@ -156,6 +164,8 @@ export function parseBrokerPost(post) {
   const lines = text.split('\n').map((line) => line.trim()).filter(Boolean);
   const header = clean(lines[0]);
   if (/\bIPO\s+No\w*\b/i.test(header)) return [];
+  const mo = !String(post?.text || '').trim() && header.match(MOFSL_DOC);
+  if (mo) return [report(post, { broker: 'Motilal Oswal', company: mo[1], points: null, upsidePct: null, initiation: mo[2] === 'IC' })];
 
   // "<Broker> sees 33% UPSIDE in <Company>- <points>"
   const sees = header.match(/^(.+?)\s+sees\s+(-?\d+(?:\.\d+)?)\s*%\s*(UPSIDE|DOWNSIDE)\s+in\s+(.+)$/i);

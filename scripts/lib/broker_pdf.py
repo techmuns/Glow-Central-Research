@@ -51,7 +51,7 @@ _NUM = re.compile(r'[^\d.]')
 # same honesty rule as the rest of the file: a figure only where the broker stated it, never invented.
 _FY = r'FY\s?\d{2,4}'
 # Bumped when the figures a PDF yields change, so the collector re-reads earlier reads once (G6).
-FIGURES_VERSION = 3
+FIGURES_VERSION = 4
 # A single-company note runs to ~6–20 pages; a daily pack or sector reprint runs to 28–70.
 COMPILATION_PAGES = 24
 
@@ -162,7 +162,12 @@ def _eps_row(line):
 
 
 def eps_table_from_text(text):
-    """The broker's forward EPS from its key-financials table. Returns {series, cagr, line} or None.
+    """The broker's forward EPS from its key-financials table. Returns {series, cagr, line} or None."""
+    return next(_eps_tables(text), None)
+
+
+def _eps_tables(text):
+    """Every qualifying forward-EPS table in the text, in reading order (see eps_table_from_text).
 
     Pages are separated by form feeds; a header is only looked for on the EPS row's own page. The CAGR
     is DERIVED from the table (FY26 base where the table has it, else its first year, to the last year)
@@ -191,10 +196,9 @@ def eps_table_from_text(text):
             end_year = years[-1]
             pct = _cagr(series[base_year], series[end_year], end_year - base_year)
             snippet = re.sub(r'\s+', ' ', f'{lines[k].strip()} | {line.strip()}')[:160]
-            return {'series': {y: series[y] for y in years if y >= base_year},
-                    'cagr': {'pct': pct, 'from': base_year, 'to': end_year, 'kind': 'derived'} if pct is not None else None,
-                    'line': snippet}
-    return None
+            yield {'series': {y: series[y] for y in years if y >= base_year},
+                   'cagr': {'pct': pct, 'from': base_year, 'to': end_year, 'kind': 'derived'} if pct is not None else None,
+                   'line': snippet}
 
 
 def eps_series_from_text(text):
@@ -350,7 +354,23 @@ def extract_broker_figures(pdf_bytes):
     necessarily the one the post is about: its table is not read (the sentence patterns still are).
     """
     text, pages = _pdf_pages(pdf_bytes, 6)
-    return figures_from_text(text, read_table=pages <= COMPILATION_PAGES)
+    return figures_from_text(text, read_table=pages <= COMPILATION_PAGES or single_company_initiation(text))
+
+
+# G6: an INITIATING-COVERAGE report is one company however long it runs (a 60-page initiation is common),
+# so a long PDF is read for its table when its first page says it initiates coverage AND the pages read
+# hold exactly ONE distinct forward-EPS table. A daily pack or sector reprint names several companies'
+# tables (two different EPS rows) and stays unread; an initiation whose pages hold two different tables
+# is refused too, rather than guessed.
+_INITIATION = re.compile(r'initiat\w*\s+coverage', re.I)
+
+
+def single_company_initiation(text):
+    pages = (text or '').split('\f')
+    if not pages or not _INITIATION.search(pages[0]):
+        return False
+    distinct = {tuple(sorted(t['series'].items())) for t in _eps_tables(text)}
+    return len(distinct) == 1
 
 
 # Only a post that is a broker research report AND carries a PDF is worth downloading. The filename or
