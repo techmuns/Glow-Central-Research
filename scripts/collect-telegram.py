@@ -44,7 +44,7 @@ BROKER_PDF_MAX_BYTES = 8_000_000
 # per-run budget backfills these so it never starves the new-report reads above, and once a report is at
 # the current version it is never re-read again — the backfill is one-time and self-limiting.
 BROKER_FIGURES_VERSION = FIGURES_VERSION
-BROKER_PDF_REREAD_PER_RUN = int(os.environ.get('TELEGRAM_BROKER_PDF_REREAD_PER_RUN', '8'))
+BROKER_PDF_REREAD_PER_RUN = int(os.environ.get('TELEGRAM_BROKER_PDF_REREAD_PER_RUN', '24'))
 # G6 (8 Dec 2026) — the reads above only see the messages a run iterates (the newest ~100, a forward
 # catch-up and the one-time history walk), so a report that arrived in a burst, or one read before the
 # EPS table reader existed, was never (re-)read again: 866 of 8,149 broker PDFs had been read, and 3
@@ -79,7 +79,12 @@ def _needs_figures_backfill(post):
     figures = post.get('brokerFigures')
     if not isinstance(figures, dict) or not figures:
         return False
-    if int(figures.get('figuresVersion') or 0) >= BROKER_FIGURES_VERSION:
+    version = int(figures.get('figuresVersion') or 0)
+    if version >= BROKER_FIGURES_VERSION:
+        return False
+    # Version 4 only reads more tables (a long single-company initiation), so a report that already
+    # yielded its forward EPS at version 3 has nothing more to give and is not downloaded again.
+    if version >= 3 and figures.get('epsSeries'):
         return False
     return is_broker_document(post)
 

@@ -17,7 +17,7 @@ export const SECTOR_TERMS = {
   Fintech: w('fintech', 'fintechs', 'digital lending', 'digital lender', 'digital payments', 'UPI', 'payment aggregator', 'payment aggregators', 'neobank', 'NBFC', 'NBFCs', 'microfinance', 'BNPL', 'buy now pay later', 'insurtech', 'wealthtech', 'payments bank', 'credit card', 'credit cards'),
   Ecommerce: w('e-commerce', 'ecommerce', 'quick commerce', 'q-commerce', 'quick-commerce', 'online retail', 'D2C', 'direct-to-consumer', 'Flipkart', 'Meesho', 'Blinkit', 'Instamart', 'Zepto', 'online shopping', 'festive sale', 'festive sales'),
   'Enterprise Tech': w('SaaS', 'enterprise software', 'cybersecurity', 'cyber security', 'cloud computing', 'data centre', 'data centres', 'data center', 'data centers'),
-  Cleantech: w('EV', 'EVs', 'electric vehicle', 'electric vehicles', 'electric two-wheeler', 'electric two-wheelers', 'solar', 'renewable', 'renewables', 'green hydrogen', 'battery storage', 'BESS', 'wind energy', 'wind power', 'clean energy', 'carbon credit', 'carbon credits', 'net zero', 'net-zero', 'cleantech'),
+  Cleantech: w('EV', 'EVs', 'electric vehicle', 'electric vehicles', 'electric two-wheeler', 'electric two-wheelers', 'solar', 'renewable', 'renewables', 'green hydrogen', 'battery storage', 'BESS', 'wind energy', 'wind power', 'clean energy', 'carbon credit', 'carbon credits', 'net zero', 'net-zero', 'cleantech', 'waste management', 'solid waste'),
   Healthtech: w('healthtech', 'health tech', 'telemedicine', 'digital health', 'medtech', 'medical devices', 'medical device', 'diagnostics', 'healthcare'),
   AI: w('AI', 'GenAI', 'artificial intelligence', 'generative AI', 'LLM', 'LLMs', 'large language model', 'AI agents', 'agentic'),
   'Consumer Services': w('food delivery', 'ride-hailing', 'ride hailing', 'cab aggregator', 'cab aggregators', 'home services', 'gig workers', 'gig worker'),
@@ -32,6 +32,14 @@ export const SECTOR_TERMS = {
   'Enterprise Services': w('staffing', 'global capability centre', 'global capability centres', 'global capability center', 'global capability centers', 'GCC', 'GCCs', 'outsourcing'),
   Foodtech: w('foodtech', 'food tech', 'food delivery', 'cloud kitchen', 'cloud kitchens', 'QSR', 'restaurant', 'restaurants'),
   'Alcoholic Beverages': w('liquor', 'alcobev', 'beer', 'whisky', 'whiskey', 'spirits', 'wine'),
+  // B3 (8 Dec 2026): sectors the family's own private companies are in that the deal feed has no name for —
+  // each found by a web search of the company (sources in data/family-private-sectors.js).
+  Manufacturing: w('manufacturing', 'auto components', 'auto component', 'auto parts', 'fasteners', 'capital goods', 'engineering goods', 'machine tools', 'PLI scheme', 'factory output', 'industrial production'),
+  'Oil & Gas': w('crude oil', 'oil and gas', 'oil & gas', 'natural gas', 'LNG', 'upstream', 'oil exploration', 'OALP', 'ONGC', 'oilfield', 'oilfields'),
+  'Financial Services': w('wealth management', 'mutual fund', 'mutual funds', 'AMFI', 'SIP inflows', 'unlisted shares', 'AIF', 'AIFs', 'PMS', 'NBFC', 'NBFCs', 'wealth managers'),
+  'Power & Electrical Equipment': w('transformer', 'transformers', 'power transmission', 'transmission lines', 'power grid', 'discom', 'discoms', 'electricity demand', 'power demand', 'peak demand', 'substation', 'substations'),
+  Infrastructure: w('infrastructure', 'construction', 'EPC', 'MEP', 'infra projects', 'metro rail', 'highway', 'highways'),
+  Retail: w('retailer', 'retailers', 'retail chain', 'retail chains', 'retail store', 'retail stores', 'retail space', 'supermarket', 'supermarkets', 'grocery', 'hypermarket', 'gourmet', 'modern trade'),
 };
 
 // Headlines about trading in a listed stock or the market, not about the sector.

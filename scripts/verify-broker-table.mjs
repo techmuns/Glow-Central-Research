@@ -74,5 +74,23 @@ ok('extracted figures are verbatim substrings of the post text', () => {
   assert.match(r.eps || '', /EPS estimates/i);
 });
 
+// G6 (8 Dec 2026): uncaptioned PDFs are named by their file — underscores as spaces, and Motilal Oswal's
+// "<CODE>-<date>-MOFSL-<IC|RU|CU>" single-company reports; a daily pack or a commodity note is not a report.
+const doc = (name, text = null) => parseBrokerPost({ url: 'https://t.me/x/9', text, publishedAt: '2026-12-08T00:00:00Z', attachments: [{ type: 'document', name }] });
+ok('file name: underscores read as spaces', () => {
+  const [r] = doc('Elara_Securities_Initiating_Coverage_on_Milky_Mist_Dairy_Food,_with.pdf');
+  assert.equal(r.broker, 'Elara Securities'); assert.equal(r.named, 'Milky Mist Dairy Food');
+});
+ok('file name: Motilal Oswal single-company reports', () => {
+  const [ic] = doc('LOHIA-20261207-MOFSL-IC-PG028_261208_091039.pdf');
+  assert.equal(ic.broker, 'Motilal Oswal'); assert.equal(ic.named, 'LOHIA'); assert.equal(ic.kind, 'initiation');
+  assert.equal(doc('TITAN-20261205-MOFSL-RU-PG012.pdf')[0].named, 'TITAN');
+});
+ok('file name: packs and notes stay out', () => {
+  for (const n of ['MORNING_INDIA-20261208-MOFSL-MI-PG030.pdf', 'IBJA_Bullion Daily Report - 08-12-2026.pdf', 'Commodity Outlook - December_08_2026.pdf', '4QFY26_REVIEW_STRATEGY-20260530-MOFSL-SU-PG102.pdf'])
+    assert.equal(doc(n).length, 0, n);
+  assert.equal(doc('TITAN-20261205-MOFSL-RU-PG012.pdf', 'Good morning').length, 0, 'a caption wins over the file name');
+});
+
 console.log(`\nverify-broker-table: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -24,7 +24,7 @@ const readJson = (p, d = null) => (existsSync(p) ? JSON.parse(readFileSync(p, 'u
 
 /** Which companies to (re)answer this run. Unanswered / stale-prompt-version first, then companies with
  *  NEW EVIDENCE since they were last answered — a new announcement OR a new earnings call — ordered by
- *  ticker. Bounded by the caller. */
+ *  ticker — within each, the family's own holdings (`book: true`) first. Bounded by the caller. */
 export function selectDue(withTicker, prior, announcements, now, concalls, brokers, news) {
   const latest = new Map();
   const note = (list, dateOf) => {
@@ -53,7 +53,7 @@ export function selectDue(withTicker, prior, announcements, now, concalls, broke
     return -1;                                                                      // up to date -> not due
   };
   return withTicker.map((c) => ({ c, r: rank(c) })).filter((x) => x.r >= 0)
-    .sort((a, b) => a.r - b.r || String(a.c.ticker).localeCompare(String(b.c.ticker))).map((x) => x.c);
+    .sort((a, b) => a.r - b.r || (a.c.book ? 0 : 1) - (b.c.book ? 0 : 1) || String(a.c.ticker).localeCompare(String(b.c.ticker))).map((x) => x.c);
 }
 
 /** The pure orchestration — `modelCall` is injectable so it is testable offline with no key/network. Returns
@@ -104,7 +104,16 @@ async function main() {
   const survivors = screenerBestStocks(fundArr).filter((s) => s.ticker)
     .map((s) => ({ key: String(s.ticker).toUpperCase(), name: s.name || s.ticker, ticker: String(s.ticker).toUpperCase(), sector: s.sector || s.broadSector || null }));
   const clientKeys = new Set((fw.companies || []).map((c) => c.key));
-  const companies = [...(fw.companies || []), ...survivors.filter((s) => !clientKeys.has(s.key))];
+  // F4 (8 Dec 2026): the family's own listed holdings join the queue too — only 38 of 167 had an answer,
+  // because the queue was the client's list plus the screener's survivors. Same per-run cap, so the
+  // spend per run is unchanged; within each rank the book is answered first.
+  const book = (readJson(data('portfolio-companies.json'), {}).holdings || []).filter((h) => h.ticker)
+    .map((h) => ({ key: String(h.ticker).toUpperCase(), name: h.name || h.ticker, ticker: String(h.ticker).toUpperCase(), sector: h.sector || null, book: true }));
+  const bookKeys = new Set(book.map((b) => b.key));
+  const merged = [...(fw.companies || []).map((c) => (bookKeys.has(c.key) ? { ...c, book: true } : c))];
+  const seen = new Set(merged.map((c) => c.key));
+  for (const c of [...book, ...survivors]) if (!seen.has(c.key)) { seen.add(c.key); merged.push(c); }
+  const companies = merged;
   const ann = readJson(data('screener-announcements.json'), { rows: [] });
   const announcements = ann.rows || ann.announcements || (Array.isArray(ann) ? ann : []);
   const scans = readJson(data('concall-scans.json'), { rows: [] });

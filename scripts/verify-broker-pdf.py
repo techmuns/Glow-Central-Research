@@ -181,7 +181,7 @@ ok('window stops at the next metric (target after EPS)',
 # figures_from_text surfaces the new fields with string year keys (JSON-safe) and a schema marker.
 ff = figures_from_text('BUY | TP 1,055. EPS CAGR of 24% over FY26-28E.')
 ok('figures_from_text carries epsCagr', ff.get('epsCagr') and ff['epsCagr']['pct'] == 24.0)
-ok('figures_from_text carries figuresVersion marker', ff.get('figuresVersion') == 3)
+ok('figures_from_text carries figuresVersion marker', ff.get('figuresVersion') == 4)
 ok('a report with no forward EPS carries epsCagr None', figures_from_text('BUY | TP 500. Good quarter.').get('epsCagr') is None)
 
 # 10) G6 (8 Dec 2026) — the KEY-FINANCIALS TABLE, in the layouts measured on real broker PDFs. Each case
@@ -234,6 +234,15 @@ ok('figures_from_text uses the table (string years, derived CAGR)', ff['epsSerie
 ok('a compilation PDF does not read its table', figures_from_text(mosl, read_table=False)['epsCagr'] is None)
 ok('a sentence CAGR still reads when the table is not read',
    figures_from_text('EPS CAGR of 24% over FY26-28E.', read_table=False)['epsCagr']['pct'] == 24.0)
+
+# G6 (8 Dec 2026): a long INITIATING-COVERAGE report is one company, so its table is read when its first
+# page says it initiates coverage and the pages hold one distinct EPS table; a pack with two is not.
+from broker_pdf import single_company_initiation  # noqa: E402
+init = 'Initiating coverage with a BUY\f' + mosl + '\f' + mosl
+ok('a long initiation with one EPS table is read', single_company_initiation(init))
+pack = 'Initiating coverage on X; results of Y\f' + mosl + '\fY/E MARCH FY26 FY27E FY28E \nEPS (INR) 10.0 12.0 15.0 \n'
+ok('two different EPS tables are a pack, not one company', not single_company_initiation(pack))
+ok('no initiation on page one: not read', not single_company_initiation('Morning India\f' + mosl))
 
 print(f'\nverify-broker-pdf: {passed} passed, {failed} failed')
 sys.exit(1 if failed else 0)

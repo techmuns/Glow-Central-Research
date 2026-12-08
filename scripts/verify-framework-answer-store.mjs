@@ -203,6 +203,14 @@ await test('a cross-origin POST is refused (same-origin writes only)', async () 
   assert.equal(res.status, 403);
 });
 
+await test('F2: the web-search record survives a save → read round trip', () => {
+  const s = makeStore();
+  s.set('WEBCO', { payload: { ...PAYLOAD(2), webSearch: { reason: 'timeout', items: 0 } }, model: 'm' });
+  assert.deepEqual(s.get('WEBCO').webSearch, { reason: 'timeout', items: 0 });
+  s.set('OLDCO', { payload: PAYLOAD(2), model: 'm' });
+  assert.equal(s.get('OLDCO').webSearch, null, 'an answer saved before the record existed reads null, not a made-up reason');
+});
+
 globalThis.fetch = realFetch;
 console.log(`\nverify-framework-answer-store: ${count - failures}/${count} passed`);
 process.exit(failures ? 1 : 0);

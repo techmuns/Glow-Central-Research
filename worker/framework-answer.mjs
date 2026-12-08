@@ -97,8 +97,12 @@ async function assembleCompanyEvidence(env, ticker, name = null, now = Date.now(
   const concalls = scans?.rows || scans?.scans || (Array.isArray(scans) ? scans : []);
   const brokers = brk?.reports || brk?.rows || (Array.isArray(brk) ? brk : []);
   const news = newsFiles.flatMap((mm) => (Array.isArray(mm?.articles) ? mm.articles : []));
-  const web = await webEvidenceFor(env, { company: name || up, ticker: up }).catch(() => ({ items: [] }));
-  return assembleEvidence({ ticker: up, fundamentals, announcements, concalls, brokers, news, extra: web.items });
+  const web = await webEvidenceFor(env, { company: name || up, ticker: up }).catch(() => ({ items: [], reason: 'error' }));
+  const evidence = assembleEvidence({ ticker: up, fundamentals, announcements, concalls, brokers, news, extra: web.items });
+  // F2: what the governance web search answered — 'ok', 'empty', 'disabled', or why it failed — saved with
+  // the answer, so "did the web search run on this answer" is read off the answer itself.
+  evidence.webSearch = { reason: web.reason || 'error', items: web.items.length };
+  return evidence;
 }
 
 /** Read the company's documents, run the model, validate and SAVE. Returns { ok:true, answer } or
@@ -133,6 +137,7 @@ async function runGeneration(env, store, { ticker, name, id }) {
   const payload = {
     answers: v.answers, gate: v.gate, answerVersion: v.answerVersion, name: name || null,
     evidenceKinds: [...new Set(evidence.map((e) => e.kind))], sourceCount: evidence.length,
+    webSearch: evidence.webSearch || null,
   };
   const saved = await store.frameworkAnswerWrite('set', ticker, { payload, model });
   if (!saved?.ok) return { ok: false, reason: saved?.reason || 'store-error' };

@@ -14,7 +14,7 @@ const fixture = {
   version: 1, themeId: 'defence-components', generatedAt: new Date().toISOString(),
   inputs: { filingsFrom: '2026-09-01', filingsTo: today, filingDays: 180, filings: 1000, newsCapturedAt: new Date().toISOString(), newsDays: 60, fundingDeals: 50, pricesAsOf: today, bookAsOf: today },
   public: [
-    { key: 'SUPP', ticker: 'SUPP', name: 'Supplier <b>Precision</b> Ltd', reading: 'b2b2g', why: ['its filings mention defence'], themeFilings: 2, orders: 2, primeOrders: 2, govOrders: 0, customers: [{ name: 'HAL', kind: 'prime', count: 2 }], lastFilingAt: today, evidence: [ev(today, 'Received order from HAL for precision parts', 'HAL', 'prime')], marketCap: '900 Cr.', industry: 'Industrial', return6m: 40.5, cmp: 100, inBook: true },
+    { key: 'SUPP', ticker: 'SUPP', name: 'Supplier <b>Precision</b> Ltd', reading: 'b2b2g', why: ['its filings mention defence'], themeFilings: 2, orders: 2, primeOrders: 2, govOrders: 0, customers: [{ name: 'HAL', kind: 'prime', count: 2 }], lastFilingAt: today, evidence: [ev(today, 'Received order from HAL for precision parts', 'HAL', 'prime')], marketCap: '900 Cr.', industry: 'Industrial', return6m: 40.5, cmp: 100, inBook: true, orderValueCr: 26.44, ordersWithValue: 1, foreignOrders: 0, largestOrder: { crore: 26.44, stated: 'Rs. 26.44 Crore', date: today, text: 'order', url: 'https://www.bseindia.com/x.pdf' } },
     { key: 'GOVT', ticker: 'GOVT', name: 'Govt Seller Ltd', reading: 'direct', why: ['its filings mention defence'], themeFilings: 1, orders: 1, primeOrders: 0, govOrders: 1, customers: [{ name: 'DRDO', kind: 'government', count: 1 }], lastFilingAt: old, evidence: [ev(old, 'Order from DRDO, Ministry of Defence', 'DRDO', 'government')], marketCap: '500 Cr.', industry: null, return6m: -12, cmp: 50, inBook: false },
     { key: 'BIGP', ticker: 'BIGP', name: 'Big Prime Ltd', reading: 'prime', why: ['a defence business that sells to the forces (others supply it)'], themeFilings: 0, orders: 0, primeOrders: 0, govOrders: 0, customers: [], lastFilingAt: null, evidence: [], marketCap: '90,000 Cr.', industry: 'Aerospace & Defense', return6m: 5, cmp: 300, inBook: false },
   ],
@@ -26,14 +26,44 @@ const fixture = {
     { kind: 'news', date: old, title: 'Missile programme delayed again in India', url: 'https://example.com/n3', source: 'ET', company: null, ticker: null, portfolio: false, bucket: 'blocker', india: true },
   ],
   signalCount: 4,
+  programmes: [
+    { id: 'tejas', label: 'Tejas / LCA fighter', count: 2, filings: 1, news: 1, companies: [{ name: 'Supplier Precision Ltd', n: 1 }], portfolio: true, latest: [{ kind: 'news', date: today, title: 'HAL hands over Tejas Mk1A jets', url: 'https://example.com/t1', source: 'Mint', company: null }] },
+    { id: 'amca', label: 'AMCA stealth fighter', count: 0, filings: 0, news: 0, companies: [], portfolio: false, latest: [] },
+  ],
+  thesesFound: [{ date: today, at: null, title: 'Jefferies picks 5 defence stocks after DAC approvals', url: 'https://example.com/j1', publisher: 'ET', house: 'Jefferies' }], thesesFoundCount: 1,
 };
+// C4: the desk's own theme, once its tracker is built.
+const customFixture = { version: 1, themeId: 'my-electric-vehicles', generatedAt: new Date().toISOString(),
+  custom: { label: 'Electric vehicles', words: ['EV', 'electric vehicle'], excludeWords: [], include: '', exclude: '', createdBy: 'Asha', createdAt: new Date().toISOString() },
+  inputs: fixture.inputs,
+  public: [{ key: 'EVCO', ticker: 'EVCO', name: 'EV Motors Ltd', reading: 'unknown', why: ['its filings carry the theme’s words'], themeFilings: 3, orders: 1, primeOrders: 0, govOrders: 0, customers: [], lastFilingAt: today, evidence: [ev(today, 'Launch of electric vehicle plant')], marketCap: '1,200 Cr.', industry: 'Auto', return6m: 10, cmp: 100, inBook: false, orderValueCr: null, ordersWithValue: 0, foreignOrders: 0, largestOrder: null }],
+  private: [], signals: [{ kind: 'news', date: today, title: 'EV sales rise in India', url: 'https://example.com/e1', source: 'Mint', company: null, ticker: null, portfolio: false, bucket: null, india: true }], signalCount: 1,
+  programmes: [], thesesFound: [], thesesFoundCount: 0 };
+let customBuilt = false;
+const { CustomThemesStore } = await import('../worker/custom-themes-store.mjs');
+const { handleCustomThemes } = await import('../worker/custom-themes.mjs');
+const { DatabaseSync } = await import('node:sqlite');
+const db = new DatabaseSync(':memory:');
+const themeStore = new CustomThemesStore({ sql: { exec: (sql, ...args) => { const rows = db.prepare(sql).all(...args); return { toArray: () => rows }; } },
+  transactionSync: (fn) => { db.exec('BEGIN'); try { const out = fn(); db.exec('COMMIT'); return out; } catch (e) { db.exec('ROLLBACK'); throw e; } } });
+const themeEnv = { CAPTURE_REGISTRY: { getByName: () => ({ customThemesSnapshot: () => themeStore.snapshot(), customThemesApply: (i) => themeStore.apply(i) }) }, SHARED_WATCHLIST_LIMITER: { limit: async () => ({ success: true }) } };
+let dispatched = 0;
 // 200 older non-India funding items, so "Show more" has a second page to reach (India only hides them).
 for (let i = 0; i < 200; i++) fixture.signals.push({ kind: 'funding', date: '2025-12-01', title: `Overseas drone round ${i}`, url: `https://example.com/f${i}`, source: 'Inc42', company: `Foreign Drone ${i}`, ticker: null, portfolio: false, bucket: null, india: false });
 fixture.signalCount = fixture.signals.length;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/json' };
-let fail = false;
-const server = createServer((req, res) => {
+let fail = false, storeFail = false;
+const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://x').pathname;
+  if (path === '/api/custom-themes') {
+    if (storeFail && req.method === 'GET') { res.writeHead(503, { 'content-type': 'application/json' }); res.end(JSON.stringify({ ok: false, reason: 'store-unavailable' })); return; }
+    const chunks = []; for await (const c of req) chunks.push(c);
+    const request = new Request(`${origin}${req.url}`, { method: req.method, headers: req.headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined });
+    const out = await handleCustomThemes(request, themeEnv, { onCreated: async () => { dispatched += 1; return { dispatched: true }; } });
+    res.writeHead(out.status, Object.fromEntries(out.headers)); res.end(Buffer.from(await out.arrayBuffer())); return;
+  }
+  if (path === '/data/themes/custom-themes.json') { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ version: 1, themes: customBuilt ? themeStore.snapshot().themes : [] })); return; }
+  if (path === '/data/themes/my-electric-vehicles.json') { if (!customBuilt) { res.writeHead(404); res.end(); return; } res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(customFixture)); return; }
   if (path === '/data/themes/defence-components.json') { if (fail) { res.writeHead(503); res.end('{}'); return; } res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(fixture)); return; }
   const file = resolve(root, `.${path === '/' ? '/index.html' : path}`);
   if (!file.startsWith(root + sep)) { res.writeHead(404); res.end(); return; }
@@ -50,16 +80,21 @@ try {
   await page.goto(`${origin}/#/research/themes`);
   await page.locator('[data-theme-map]').waitFor({ timeout: 30000 });
   // The rule (C7), in the client's words, and the portfolio line (C9).
+  assert.doesNotMatch(await page.locator('[data-section-head]').innerText(), /Client call|GICS/, 'no description line under the heading');
+  assert(!(await page.locator('[data-theme-rule]').evaluate((e) => e.open)), 'the rule is behind one click, not on the page');
+  await page.locator('[data-theme-rule] summary').click();
   assert.match(await page.locator('[data-theme-rule]').innerText(), /intermediary layer[\s\S]*Kept aside: Businesses that sell directly to the government/);
+  await page.locator('[data-theme-rule] summary').click();
   assert.match(await page.locator('[data-theme-mine]').innerText(), /Supplier <b>Precision<\/b> Ltd/, 'family holdings in the theme are named, as text');
   // The sector map (C5): drivers from India news only, blockers, top B2B2G, winners and losers by price.
   const map = await page.locator('[data-theme-map]').innerText();
-  assert.match(map, /DRIVERS · 1[\s\S]*DAC clears procurement/i, 'drivers are India news headlines only');
+  assert.match(map, /Drivers 1 · Blockers 1/i);
+  assert.match(map, /DAC clears procurement[\s\S]*Driver/i, 'drivers are India news headlines only');
   assert.doesNotMatch(map, /Pentagon/, 'a non-India headline is not an India driver');
-  assert.match(map, /BLOCKERS · 1[\s\S]*Missile programme delayed/i);
-  assert.match(map, /TOP PUBLIC · B2B2G · 1[\s\S]*2 orders from HAL/i);
-  assert.match(map, /WINNING[\s\S]*Supplier <b>Precision<\/b> Ltd \+40\.5%/i);
-  assert.match(map, /LOSING[\s\S]*Govt Seller Ltd -12\.0%/i);
+  assert.match(map, /Missile programme delayed[\s\S]*Blocker/i);
+  assert.match(map, /Top public · B2B2G[\s\S]*Supplier <b>Precision<\/b> Ltd\s+2\s+HAL/i);
+  assert.match(map, /Share price · 6 months[\s\S]*Supplier <b>Precision<\/b> Ltd\s+\+40\.5%[\s\S]*Govt Seller Ltd\s+-12\.0%/i);
+  assert.equal(await page.locator('[data-theme-map] table').count(), 4, 'each panel is a table');
   // Public (C2, C7, C8): every company with its reading; the Order filter narrows to 2nd order.
   assert.equal(await page.locator('tbody tr[data-row-key]').count(), 3);
   await page.getByRole('combobox', { name: 'Order' }).selectOption('b2b2g');
@@ -95,19 +130,82 @@ try {
   await page.locator('[data-theme-mine-only]').check();
   assert.equal(await updates.locator('[data-theme-signal]').count(), 1, 'only the update naming a family holding');
   const u = await updates.innerText(); assert.match(u, /Your holding/); assert.match(u, /Order from a defence business/);
-  // Theses (C1).
+  // Theses (C1), with the ones found in the news.
   await page.locator('[data-theme-view="theses"]').click();
   assert(await page.locator('[data-theme-thesis]').count() >= 8);
-  assert.match(await page.locator('[data-theme-theses]').innerText(), /VC · Blume Ventures[\s\S]*Sell-side · Goldman Sachs/i);
+  const theses = await page.locator('[data-theme-theses]').innerText();
+  assert.match(theses, /VC · Blume Ventures[\s\S]*Sell-side · Goldman Sachs/i);
+  assert.match(theses, /Found in the news · updated automatically[\s\S]*JEFFERIES[\s\S]*Jefferies picks 5 defence stocks/i, 'theses found in the news are listed with the house');
+  // Programmes (C9): named programmes with their mentions; quiet ones listed by name.
+  await page.locator('[data-theme-view="programmes"]').click();
+  const prog = await page.locator('[data-theme-programmes]').innerText();
+  assert.match(prog, /Tejas \/ LCA fighter[\s\S]*2 mentions · 1 filing · 1 headline[\s\S]*Names one of your holdings[\s\S]*HAL hands over Tejas/);
+  assert.match(prog, /Not named in the window: AMCA stealth fighter/);
   assert.equal(await page.locator('main b').count(), 0, 'nothing from the data is markup');
   // An open tab re-reads the tracker on return to the page: a newer build reaches it without a reload.
   await page.locator('[data-theme-view="public"]').click();
+  // C9: the stated order value, with how many orders state one.
+  assert.match(await page.locator('tbody tr[data-row-key="SUPP"]').innerText(), /₹26\.44 Cr[\s\S]*1 of 2 orders state a value/);
   await page.locator('[data-table-search]').fill('');
   await page.getByRole('combobox', { name: 'Order' }).selectOption('all');
   fixture.generatedAt = new Date(Date.now() + 60000).toISOString();
   fixture.public.push({ ...fixture.public[0], key: 'NEWC', ticker: 'NEWC', name: 'Newly Added Castings Ltd', inBook: false });
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await page.locator('tbody tr[data-row-key]', { hasText: 'Newly Added Castings' }).waitFor({ timeout: 10000 });
+  // C4: create a theme on the screen; it builds, then opens as its own tracker.
+  await page.locator('[data-theme-new-open]').click();
+  const form = page.locator('[data-theme-new]');
+  await form.locator('[name="label"]').fill('E');
+  await form.locator('[name="words"]').fill('EV');
+  await page.evaluate(() => document.querySelector('[data-theme-new-label]').removeAttribute('minlength'));
+  await form.locator('[data-theme-new-save]').click();
+  await form.locator('[data-theme-new-error]').getByText(/name/).waitFor({ timeout: 5000 });
+  await form.locator('[name="label"]').fill('Electric vehicles');
+  await form.locator('[name="words"]').fill('EV, electric vehicle');
+  await form.locator('[name="createdBy"]').fill('Asha');
+  await form.locator('[data-theme-new-save]').click();
+  await page.locator('[data-theme-building]').waitFor({ timeout: 10000 });
+  assert.match(await page.locator('[data-theme-notice]').innerText(), /being built now/);
+  assert.equal(dispatched, 1, 'creating a theme starts one build');
+  assert.equal(await page.locator('[data-theme-pick]').inputValue(), 'my-electric-vehicles');
+  await page.locator('[data-theme-rule] summary').click();
+  assert.match(await page.locator('[data-theme-rule]').innerText(), /EV, electric vehicle/, 'the rule says which words put a record in the theme');
+  await page.locator('[data-theme-rule] summary').click();
+  // Review fix (#1659): a tracker built for an EARLIER theme of the same name (deleted and made again) is
+  // held back, not shown under the new words.
+  customBuilt = true;
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.locator('[data-theme-building]', { hasText: 'earlier theme of the same name' }).waitFor({ timeout: 15000 });
+  assert.equal(await page.locator('tbody tr[data-row-key="EVCO"]').count(), 0, 'the old theme\'s companies are not shown');
+  customFixture.custom.createdAt = themeStore.snapshot().themes[0].createdAt;   // now rebuilt for this theme
+  customFixture.generatedAt = new Date(Date.now() + 1000).toISOString();
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.locator('tbody tr[data-row-key="EVCO"]').waitFor({ timeout: 15000 });
+  const heads = await page.locator('thead[data-table-head]').innerText();
+  assert.match(heads, /Filings with the theme’s words/i); assert.doesNotMatch(heads, /Reading|Orders from defence/i, 'a custom theme has no buyer reading');
+  assert.equal(await page.locator('[data-theme-view="programmes"]').count(), 0, 'no programmes for a custom theme');
+  assert.match(await page.locator('main').innerText(), /A company is in the theme when its name or its own exchange filings carry the theme’s words \(EV, electric vehicle\)/);
+  // Review fix (#1659): an unchanged background read does not repaint (the table keeps its place).
+  await page.evaluate(() => { document.querySelector('[data-table-scroll]').dataset.sameNode = '1'; });
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.waitForTimeout(1500);
+  assert.equal(await page.locator('[data-table-scroll][data-same-node="1"]').count(), 1, 'the table was not rebuilt');
+  // Deleting is two steps and returns to the first theme.
+  await page.locator('[data-theme-delete]').click();
+  await page.locator('[data-theme-delete]', { hasText: 'Delete for the whole desk?' }).click();
+  await page.locator('[data-theme-notice]', { hasText: 'Theme deleted.' }).waitFor({ timeout: 10000 });
+  assert.equal(await page.locator('[data-theme-pick]').inputValue(), 'defence-components');
+  assert.deepEqual(themeStore.snapshot().themes, []);
+  // A failed re-check of the shared theme list is said, and the page keeps working.
+  storeFail = true;
+  const p3 = await ctx.newPage();
+  await p3.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+  await p3.goto(`${origin}/#/research/themes?fresh=1`);
+  await p3.locator('[data-theme-store-error]', { hasText: /could not be re-checked \(store-unavailable\).*last tracker build/ }).waitFor({ timeout: 30000 });
+  assert(await p3.locator('[data-theme-new-open]').isDisabled(), 'creating needs the shared list');
+  await p3.close();
+  storeFail = false;
   // A failed read is said, not shown as an empty theme.
   fail = true;
   const p2 = await ctx.newPage();
@@ -115,5 +213,5 @@ try {
   await p2.goto(`${origin}/#/research/themes?fresh=1`);
   await p2.getByText(/could not be read .*This is a failed read, not an empty theme/).waitFor({ timeout: 30000 });
   assert(errors.length === 0, errors.join('\n'));
-  console.log('PASS themes browser: rule and portfolio line, sector map (India drivers/blockers, top B2B2G, winners/losers), 1st/2nd-order filter, evidence drill, private tab, updates (NEW, India only, my holdings), theses, escaped text');
+  console.log('PASS themes browser: rule and portfolio line, sector map (India drivers/blockers, top B2B2G, winners/losers), 1st/2nd-order filter, evidence drill, private tab, updates (NEW, India only, my holdings), theses (+ found in the news), programmes, stated order value, create → build → open → delete a custom theme, escaped text');
 } finally { await browser.close(); server.close(); }
