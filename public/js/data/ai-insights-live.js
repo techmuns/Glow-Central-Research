@@ -290,10 +290,18 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
   const label = name || sym;
   try { await fundamentals.load(); } catch { /* the brief is optional; the alert/earnings evidence still stands */ }
   try { await brokers.load(); } catch { /* broker notes are optional too */ }
+  // G4: Screener's sector-KPI table (stores, SSSG, order book …) — optional, like the two above.
+  let kpiText = '';
+  try {
+    const [{ load: kpisLoad, forTicker: kpiFor }, { kpiBrief }] = await Promise.all([import('./screener-kpis.js'), import('./screener-kpis-shared.js')]);
+    await kpisLoad();
+    const hit = kpiFor(sym);
+    kpiText = hit ? kpiBrief(hit.company, label) : '';
+  } catch { /* no KPI table: the report is written without it */ }
   const brief = fundamentalsBrief(sym, label);
   const brokerText = brokerBrief(sym);
 
-  const question = `You are an experienced equity analyst writing a sharp, specific "5-minute stock idea" on ${label} (${sym}) for a professional investor. Use ONLY the dashboard's own data, the sources (its con-calls, exchange filings, announcements, news and holdings), and the FUNDAMENTALS and BROKER NOTES blocks below. Never invent, estimate or guess a number — but DO cite the specific figures you are given. Where the broker notes carry a rating or target, weigh what the Street thinks against the numbers; never invent a rating or price target that is not printed below.
+  const question = `You are an experienced equity analyst writing a sharp, specific "5-minute stock idea" on ${label} (${sym}) for a professional investor. Use ONLY the dashboard's own data, the sources (its con-calls, exchange filings, announcements, news and holdings), and the FUNDAMENTALS, BROKER NOTES and SECTOR KPIs blocks below. Where a SECTOR KPIs block is given, use its operating metrics (stores, same-store growth, order book, volumes, market share and the like) in the analysis and in the KPI tags. Never invent, estimate or guess a number — but DO cite the specific figures you are given. Where the broker notes carry a rating or target, weigh what the Street thinks against the numbers; never invent a rating or price target that is not printed below.
 
 SOURCES — SHOW EVERY ONE YOU USE. After a claim, name the dashboard source it rests on in square brackets, exactly like [Dashboard: Con-call], [Dashboard: Broker reports], [Dashboard: Announcements], [Dashboard: News], [Dashboard: Screener], [Dashboard: Earnings] or [Dashboard: Filings] — whichever you actually drew that figure or fact from. The FUNDAMENTALS block below is [Dashboard: Screener]; the BROKER NOTES block is [Dashboard: Broker reports]; con-call, filing, announcement and news facts carry their own names. A broker's rating, target, estimate or headline (Systematix, ICICI Securities, Choice Equities and the like) is ALWAYS [Dashboard: Broker reports], dated to that note — never [Dashboard: Con-call], even when the note discusses a quarter or a call. Cite EACH source you lean on at least once, so the reader sees the full basis — not only con-calls and fundamentals. Never cite a source that is not in the data below or the evidence provided, and do NOT write a "Sources" section of your own — the reader is shown one complete sources list automatically.
 
@@ -345,7 +353,7 @@ VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most import
 (2 to 4 bullets)
 
 If a section genuinely lacks data, say specifically what is missing rather than padding — but never leave a section blank or invent content.
-${brief ? `\n${brief}\n` : ''}${brokerText ? `\n${brokerText}\n` : ''}`;
+${brief ? `\n${brief}\n` : ''}${brokerText ? `\n${brokerText}\n` : ''}${kpiText ? `\n${kpiText}\n` : ''}`;
 
   let evidence;
   try {

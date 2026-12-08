@@ -1,0 +1,81 @@
+name: Screener KPI table (premium, named companies)
+
+# G4 (client call, Dec 2026): re-read Screener's Insights table for a short, named list of companies with
+# the desk's PREMIUM login and commit public/data/screener-kpi-focus.json, which the 5-Minute Idea reads.
+# Run by hand only — slow, one company at a time, and it stops at the first refusal or rate limit — so the
+# premium account is never pushed hard. Leave `tickers` empty to read scripts/fixtures/screener-kpi-focus-list.json.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: 'Comma-separated NSE symbols (empty = the saved focus list)'
+        required: false
+        type: string
+        default: ''
+
+run-name: Screener KPI table (${{ inputs.tickers || 'focus list' }})
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screener-kpi-focus
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install pinned browser runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kpi-browser" --no-save --package-lock=false playwright@1.62.1
+          node "$RUNNER_TEMP/kpi-browser/node_modules/playwright/cli.js" install --with-deps chromium
+
+      - name: Read the named companies
+        env:
+          SCREENER_PREMIUM_EMAIL: ${{ secrets.SCREENER_PREMIUM_EMAIL }}
+          SCREENER_PREMIUM_PASSWORD: ${{ secrets.SCREENER_PREMIUM_PASSWORD }}
+          PLAYWRIGHT_ROOT: ${{ runner.temp }}/kpi-browser/node_modules/playwright
+          KPI_TICKERS: ${{ inputs.tickers }}
+        run: |
+          set +e
+          node scripts/collect-screener-kpi-focus.mjs
+          code=$?
+          if [ "$code" = "3" ]; then
+            echo "::error::Add SCREENER_PREMIUM_EMAIL and SCREENER_PREMIUM_PASSWORD as repository secrets."
+            exit 1
+          fi
+          echo "collector_exit=$code" >> "$GITHUB_ENV"
+          node scripts/verify-screener-kpis.mjs || exit 1
+
+      - name: Commit the table to main
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/screener-kpi-focus.json
+          if git diff --cached --quiet; then
+            echo "No KPI table changes to commit."
+          else
+            git commit -m "Screener KPI table ($(date -u +%Y-%m-%d))"
+            pushed=0
+            for attempt in 1 2 3 4; do
+              if git push origin HEAD:main; then pushed=1; break; fi
+              git fetch origin main
+              git rebase origin/main || { git rebase --abort; exit 1; }
+              sleep $((attempt * 2))
+            done
+            [ "$pushed" = "1" ] || exit 1
+          fi
+          # A run that read nothing fails visibly, after keeping whatever it recorded.
+          [ "${collector_exit:-0}" = "0" ] || exit 1
