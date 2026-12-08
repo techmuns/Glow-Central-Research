@@ -6004,3 +6004,6 @@ and Universe (not Watchlist), keep their place when listed position sizes arrive
 Holding filter offers Unlisted / Private Investment while the book lists a private company held that
 way (`coverage.privateCompanies()`); choosing one narrows these cards and Private Market to it. The card reads
 *Private company* and carries no price box. `verify-private-companies.mjs` covers it.
+Sector news under Portfolio (B3, 8 Dec 2026): every family private company is placed in a sector — its
+own captured deal's sector, else the reviewed list in `data/family-private-sectors.js` (name or known
+business only) — the panel names the companies under each sector and names those with no known sector.

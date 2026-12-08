@@ -13,7 +13,9 @@ let capture=emptyCapture(), unavailable=false, reads=0, legacy=true;
 // matched through its legal name, one with no captured round.
 const privateCompanies=[{id:'private:fixturecompany3',name:'Fixture Company 3',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['fixture-company-3-a-person'],bookNames:['Fixture Company 3 - A Person']},
   {id:'private:fixturebrand',name:'Fixture Brand',legalName:'Fixture Company 7 Private Limited',aliases:[],categories:['unlisted'],isins:[],securityKeys:['fixture-brand'],bookNames:['Fixture Brand']},
-  {id:'private:unfunded',name:'Unfunded Holding',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['unfunded'],bookNames:['Unfunded Holding']}];
+  {id:'private:unfunded',name:'Unfunded Holding',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['unfunded'],bookNames:['Unfunded Holding']},
+  // B3: no captured round, but its sector is on the reviewed list.
+  {id:'private:integrismedtech',name:'Integris Medtech',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['integris-medtech'],bookNames:['Integris Medtech']}];
 // B5: sector news, as scripts/build-private-sector-news.mjs writes it.
 const sectorNewsFile={version:1,newsCapturedAt:'2026-12-07T10:00:00Z',windowDays:30,keepPerSector:30,sectors:{Healthtech:{count:2,items:[{id:'h1',title:'Hospitals add <b>beds</b> as diagnostics demand grows',url:'https://example.com/h1',publisher:'Mint',at:'2026-12-06T08:00:00Z',term:'diagnostics'},{id:'h2',title:'Medtech exports rise',url:'https://example.com/h2',publisher:'Economic Times',at:'2026-12-05T08:00:00Z',term:'Medtech'}]},AI:{count:0,items:[]}}};
 capture.generatedAt=new Date().toISOString();capture.sourceCheckedAt=capture.generatedAt;capture.archive.complete=true;
@@ -282,10 +284,23 @@ try{
   assert.equal(await page.getByText('Family holding · Fixture Company 3').count(),0,'A row named as the holding is not named twice');
   assert.deepEqual((await page.locator('tbody tr[data-row-key]').evaluateAll(rows=>rows.map(r=>r.dataset.rowKey))).sort(),[capture.deals[3].id,capture.deals[7].id],'Portfolio keeps only the family companies, a legal-name match joining its brand');
   assert.equal(await page.getByRole('combobox',{name:'Funding period',exact:true}).inputValue(),'all','Portfolio opens on all captured history');
-  assert.match(await page.locator('main').innerText(),/2 of 3 have a captured round/,'The denominator names every private company');
+  assert.match(await page.locator('main').innerText(),/2 of 4 have a captured round/,'The denominator names every private company');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');await rounds.selectOption('all');await search.fill('');
   assert.equal(await page.locator('tbody tr[data-row-key]').count(),2,'Clearing every filter still shows only the family companies');
   assert(!(await page.locator('main').innerText()).includes('Fixture Company 30'),'Exact names only: no prefix match');
+  // B3: under Portfolio the sector-news panel places every family company — its deal's sector, else
+  // the reviewed list — names the companies under the chosen sector, and names the ones with none.
+  await page.locator('[data-sector-news-toggle]').click();
+  await page.locator('[data-sector-news] [data-sector-news-pills]').waitFor();
+  assert.deepEqual(await page.locator('[data-sector-news-pick]').evaluateAll(b=>b.map(x=>x.dataset.sectorNewsPick)),['AI','Healthtech'],'Portfolio offers the family companies\' sectors, most companies first');
+  await page.locator('[data-sector-news-pick="AI"]').click();
+  assert.match(await page.locator('[data-sector-news-companies]').innerText(),/Family companies in AI: Fixture Brand, Fixture Company 3/);
+  await page.locator('[data-sector-news-pick="Healthtech"]').click();
+  assert.match(await page.locator('[data-sector-news-companies]').innerText(),/Family companies in Healthtech: Integris Medtech/,'a company with no captured round gets its reviewed sector');
+  assert.equal(await page.locator('[data-sector-news] [data-sector-news-item]').count(),3,'and that sector\'s headlines');
+  assert.match(await page.locator('[data-sector-news-unknown]').innerText(),/Sector not known, so no sector news is read for: Unfunded Holding/);
+  assert.match(await page.locator('[data-sector-news]').innerText(),/3 of 4 have a known sector/);
+  await page.locator('[data-sector-news-toggle]').click();
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'watchlist'});});
   await page.getByText('None of your watchlist companies appears in the captured funding records.').waitFor();
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'universe'});});

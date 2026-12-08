@@ -42,3 +42,22 @@ for (const [sector, { count, items }] of Object.entries(file.sectors)) {
   }
 }
 console.log('PASS private sector news: one reviewed word list per sector, headline-only whole-word matches, capital acronyms, share-price chatter left out; shipped file consistent');
+
+// B3: every family private company is placed in a sector — its own deal's sector first, else the
+// reviewed list — and a company on neither is named, never guessed.
+const { familySectors, reviewedSectorOf, FAMILY_PRIVATE_SECTORS } = await import('../public/js/data/family-private-sectors.js');
+assert(FAMILY_PRIVATE_SECTORS.every((x) => SECTORS_WITH_TERMS.includes(x.sector) && x.basis), 'every reviewed sector is a sector with a word list, with its reason');
+const book = JSON.parse(readFileSync('public/data/portfolio-companies.json', 'utf8')).privateCompanies;
+const bookNames = new Set(book.map((c) => c.name));
+assert(FAMILY_PRIVATE_SECTORS.every((x) => bookNames.has(x.name)), 'every reviewed name is a company in the book');
+assert.equal(reviewedSectorOf({ name: 'Perplexity' })?.sector, 'AI');
+assert.equal(reviewedSectorOf({ name: 'Perplexity Pvt Ltd' })?.sector, 'AI', 'legal suffixes do not matter');
+assert.equal(reviewedSectorOf({ name: 'A K Enterprises' }), null, 'a trading firm is not given a sector');
+const placed = familySectors([{ id: 'a', name: 'Perplexity' }, { id: 'b', name: 'Zepto' }, { id: 'c', name: 'A K Enterprises' }],
+  (c) => (c.id === 'b' ? 'Consumer Services' : c.id === 'a' ? 'Enterprise Tech' : null));
+assert.deepEqual(placed.bySector.get('Enterprise Tech'), [{ name: 'Perplexity', from: 'deal', basis: null }], 'a captured deal\'s sector wins over the reviewed list');
+assert.deepEqual(placed.bySector.get('Consumer Services').map((x) => x.name), ['Zepto']);
+assert.deepEqual(placed.unknown, ['A K Enterprises']);
+const real = familySectors(book);
+assert(real.bySector.size >= 8 && real.unknown.length + [...real.bySector.values()].flat().length === book.length, 'the shipped book: every company either placed or named');
+console.log(`PASS family private sectors: ${book.length - real.unknown.length} of ${book.length} placed by the reviewed list alone; the rest named`);
