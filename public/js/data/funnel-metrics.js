@@ -37,6 +37,10 @@ export const FUNDAMENTAL_METRICS = [
   // cheaper), "DCF implied growth" is the profit growth today's price is paying for (lower = cheaper).
   { key: 'dcfUpsidePct', label: 'DCF upside', unit: '%', better: 'high', fmt: 'pctSigned', derived: true },
   { key: 'dcfImpliedGrowthPct', label: 'DCF implied growth', unit: '%', better: 'low', fmt: 'pct', derived: true },
+  // E1 — the desk's own DCF dashboard (ceekay-munshot/dcfdash), REPRODUCED: its fair value and the upside
+  // it published against its own price on its own (weekly) build date. Not derived here, so not marked so.
+  { key: 'dcfDashFair', label: 'DCF dashboard fair value', unit: '', better: 'high', fmt: 'num' },
+  { key: 'dcfDashUpsidePct', label: 'DCF dashboard upside', unit: '%', better: 'high', fmt: 'pctSigned' },
 ];
 
 export const METRIC_FMT = {

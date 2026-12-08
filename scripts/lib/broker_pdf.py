@@ -50,6 +50,10 @@ _NUM = re.compile(r'[^\d.]')
 # a sane EPS band — yields NO series, so a garbled pypdf table can never produce a wrong CAGR. This is the
 # same honesty rule as the rest of the file: a figure only where the broker stated it, never invented.
 _FY = r'FY\s?\d{2,4}'
+# Bumped when the figures a PDF yields change, so the collector re-reads earlier reads once (G6).
+FIGURES_VERSION = 3
+# A single-company note runs to ~6–20 pages; a daily pack or sector reprint runs to 28–70.
+COMPILATION_PAGES = 24
 
 
 def _fy_year(token):
@@ -89,6 +93,110 @@ def _cagr(base, end, years):
     return round(((end / base) ** (1.0 / years) - 1) * 100, 1)
 
 
+# --- G6 (8 Dec 2026): the broker's KEY-FINANCIALS TABLE, read row by row ------------------------
+# Measured on real reports (Motilal Oswal, PL Capital, ICICI Direct and the Business Standard broker
+# reprints): the forward EPS is not a sentence but a table — a year row ("Y/E March FY26 FY27E FY28E",
+# "(Year-end March) 2026 2027E 2028E") and, below it, an EPS row with exactly one value per year
+# ("Cons. Adj. EPS (INR) 44.8 67.8 84.8"). pypdf keeps each row on one line, so the table is read line by
+# line, page by page. The rules keep a garbled or foreign row from ever producing a figure:
+#   - the year row is the NEAREST year-like line above the EPS row on the same page; if that line is not a
+#     clean header (only year tokens, strictly consecutive, no quarter like Q1FY27, at least one forecast
+#     year) the EPS row is skipped — we never reach further up into a different table;
+#   - the EPS row's label names EPS and is not a growth/cash/dividend/book row, and it carries exactly as
+#     many numbers as the header has years;
+#   - the first such row in the report wins (the front-page summary, which is the broker's headline view).
+_YEAR_TOKEN = re.compile(r"(?:FY\s?(\d{2}|20\d{2})|(?<![\d.,])(20\d{2})|Mar[\'’\-\s]?(\d{2}))(?:([AEP])(?![A-Za-z]))?(?![\d.,%])", re.I)
+_QUARTER = re.compile(r'\b[1-4]Q\s?FY|\bQ[1-4]\s?FY|\bH[12]\s?FY|\b9M\s?FY', re.I)
+_EPS_LABEL_BAD = re.compile(r'cash|\bgr\b|gr\.|growth|cagr|chg|change|%|yoy|qoq|\bdps\b|bvps|\bbv\b|ceps|payout|consensus|/', re.I)
+_TABLE_NUM = re.compile(r'^\(?-?[\d,]*\.?\d+\)?$')
+
+
+def _header_years(line):
+    """A clean year row -> [(year, is_forecast)], else None."""
+    if _QUARTER.search(line):
+        return None
+    years = []
+    for m in _YEAR_TOKEN.finditer(line):
+        raw = m.group(1) or m.group(2) or m.group(3)
+        n = int(raw)
+        years.append((n + 2000 if n < 100 else n, (m.group(4) or '').upper() in ('E', 'P')))
+    if len(years) < 2:
+        return None
+    rest = _YEAR_TOKEN.sub(' ', line)
+    if re.search(r'\d', rest):  # any other number on the line: not a pure year row ("5 year CAGR")
+        return None
+    ys = [y for y, _ in years]
+    if any(b - a != 1 for a, b in zip(ys, ys[1:])) or not (2000 <= ys[0] <= 2099):
+        return None
+    return years
+
+
+def _looks_like_header(line):
+    return len(list(_YEAR_TOKEN.finditer(line))) >= 2
+
+
+def _table_value(token):
+    neg = token.startswith('(') and token.endswith(')')
+    try:
+        v = float(token.strip('()').replace(',', ''))
+    except ValueError:
+        return None
+    return -v if neg else v
+
+
+def _eps_row(line):
+    """'Adj. EPS (INR) 17.2 21.9 24.9' -> (label, [values]) when the row is an EPS row, else None."""
+    tokens = line.split()
+    i = len(tokens)
+    while i > 0 and _TABLE_NUM.match(tokens[i - 1]):
+        i -= 1
+    label, nums = ' '.join(tokens[:i]), tokens[i:]
+    if not nums or not re.search(r'\bEPS\b', label) or len(label) > 40 or _EPS_LABEL_BAD.search(label):
+        return None
+    if re.search(r'\d', label):
+        return None
+    values = [_table_value(t) for t in nums]
+    if any(v is None for v in values):
+        return None
+    return label, values
+
+
+def eps_table_from_text(text):
+    """The broker's forward EPS from its key-financials table. Returns {series, cagr, line} or None.
+
+    Pages are separated by form feeds; a header is only looked for on the EPS row's own page. The CAGR
+    is DERIVED from the table (FY26 base where the table has it, else its first year, to the last year)
+    and marked 'derived'; a non-positive base or end leaves the series but no CAGR.
+    """
+    for page in (text or '').split('\f'):
+        lines = page.split('\n')
+        for j, line in enumerate(lines):
+            row = _eps_row(line)
+            if not row:
+                continue
+            header = None
+            for k in range(j - 1, max(-1, j - 30), -1):
+                if _looks_like_header(lines[k]):
+                    header = _header_years(lines[k])
+                    break
+            if not header or len(header) != len(row[1]):
+                continue
+            if not any(f for _, f in header) or header[-1][0] < 2027:
+                continue  # a purely historical table is not a forecast
+            series = {y: v for (y, _), v in zip(header, row[1])}
+            if not all(abs(v) < 10000 for v in series.values()):
+                continue
+            years = sorted(series)
+            base_year = 2026 if 2026 in series and 2026 < years[-1] else years[0]
+            end_year = years[-1]
+            pct = _cagr(series[base_year], series[end_year], end_year - base_year)
+            snippet = re.sub(r'\s+', ' ', f'{lines[k].strip()} | {line.strip()}')[:160]
+            return {'series': {y: series[y] for y in years if y >= base_year},
+                    'cagr': {'pct': pct, 'from': base_year, 'to': end_year, 'kind': 'derived'} if pct is not None else None,
+                    'line': snippet}
+    return None
+
+
 def eps_series_from_text(text):
     """The broker's forward EPS, read verbatim. Returns {series, cagr, line} or None.
 
@@ -96,9 +204,24 @@ def eps_series_from_text(text):
     {pct, from, to, kind} where kind is 'stated' (the broker printed the CAGR) or 'derived' (compounded
     from `series`); `line` is the short verbatim snippet it was read from. None where nothing safe parses.
     """
+    table = eps_table_from_text(text)
+    if table and table['cagr']:
+        return table
     text = re.sub(r'\s+', ' ', text or '')
     if not text:
-        return None
+        return table
+    sentence = _eps_from_sentences(text)
+    if table:
+        # A table whose CAGR cannot be struck (a loss year at an end) keeps its series and provenance; a
+        # sentence may ADD a printed CAGR beside it, never erase the series.
+        if sentence and sentence['cagr'] and sentence['cagr'].get('kind') == 'stated':
+            return {**table, 'cagr': sentence['cagr']}
+        return table
+    return sentence
+
+
+def _eps_from_sentences(text):
+    """The sentence forms (a printed CAGR, two endpoints, an EPS-anchored run). Whitespace already collapsed."""
 
     # 1) A CAGR the broker printed — reproduced verbatim (most trustworthy; no arithmetic of ours).
     for pat in (_EPS_CAGR_A, _EPS_CAGR_B):
@@ -167,7 +290,7 @@ def _target_value(text):
     return value if value > 0 else None
 
 
-def figures_from_text(text):
+def figures_from_text(text, read_table=True):
     """The broker's stated figures, read verbatim from the report's text. Every field may be None.
 
     Returns {revGrowth, eps, target, rating, upsidePct}. `target` is a number (where a target price is
@@ -176,7 +299,7 @@ def figures_from_text(text):
     text = text or ''
     rating_match = _RATING.search(text)
     upside = _UPSIDE.search(text)
-    eps_fwd = eps_series_from_text(text)
+    eps_fwd = eps_series_from_text(text) if read_table else eps_series_from_text(re.sub(r'[\f\n]', ' ', text))
     return {
         'revGrowth': _first(text, _REV_GROWTH),
         'eps': _first(text, _EPS),
@@ -186,18 +309,14 @@ def figures_from_text(text):
         # G6 — the forward EPS series + CAGR, where the broker printed one (verbatim / derived); else None.
         # JSON keys must be strings, so the series is emitted with string years.
         'epsSeries': {str(y): v for y, v in eps_fwd['series'].items()} if eps_fwd and eps_fwd['series'] else None,
-        'epsCagr': eps_fwd['cagr'] if eps_fwd else None,
+        'epsCagr': (eps_fwd['cagr'] or None) if eps_fwd else None,
         'epsLine': eps_fwd['line'] if eps_fwd else None,
-        'figuresVersion': 2,  # schema marker: lets the collector backfill forward EPS on an older read
+        'figuresVersion': FIGURES_VERSION,  # schema marker: lets the collector backfill forward EPS on an older read
     }
 
 
-def pdf_to_text(pdf_bytes, max_pages=6):
-    """Extract the text of the first `max_pages` pages of a PDF, or '' when it cannot be read.
-
-    A scanned PDF (image only) yields little or no text, which is honest: the figures then read None
-    rather than being invented. Uses pypdf, a runner-only dependency.
-    """
+def _pdf_pages(pdf_bytes, max_pages):
+    """(text of the first `max_pages` pages joined by form feeds, total page count), or ('', 0)."""
     try:
         from io import BytesIO
         from pypdf import PdfReader
@@ -207,15 +326,31 @@ def pdf_to_text(pdf_bytes, max_pages=6):
             try:
                 parts.append(page.extract_text() or '')
             except Exception:
-                continue
-        return '\n'.join(parts)
+                parts.append('')
+        return '\f'.join(parts), len(reader.pages)
     except Exception:
-        return ''
+        return '', 0
+
+
+def pdf_to_text(pdf_bytes, max_pages=6):
+    """Extract the text of the first `max_pages` pages of a PDF, or '' when it cannot be read.
+
+    Pages are separated by a form feed (so a table row is never paired with another page's header).
+    A scanned PDF (image only) yields little or no text, which is honest: the figures then read None
+    rather than being invented. Uses pypdf, a runner-only dependency.
+    """
+    return _pdf_pages(pdf_bytes, max_pages)[0]
 
 
 def extract_broker_figures(pdf_bytes):
-    """Read a broker PDF's own figures. Returns the figures dict, or an empty-valued one if unreadable."""
-    return figures_from_text(pdf_to_text(pdf_bytes))
+    """Read a broker PDF's own figures. Returns the figures dict, or an empty-valued one if unreadable.
+
+    A long PDF (more than COMPILATION_PAGES pages) is a multi-company compilation — a daily pack or a
+    sector reprint — so its first EPS table belongs to whichever company happens to lead it, not
+    necessarily the one the post is about: its table is not read (the sentence patterns still are).
+    """
+    text, pages = _pdf_pages(pdf_bytes, 6)
+    return figures_from_text(text, read_table=pages <= COMPILATION_PAGES)
 
 
 # Only a post that is a broker research report AND carries a PDF is worth downloading. The filename or

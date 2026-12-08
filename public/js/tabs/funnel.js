@@ -752,6 +752,8 @@ const FIN_COLS = [
   { id: 'cmp', label: 'Price' },
   { id: 'dcfUpsidePct', label: 'DCF upside', derived: true },
   { id: 'dcfImpliedGrowthPct', label: 'DCF implied growth', derived: true },
+  { id: 'dcfDashFair', label: 'DCF dash fair value' },                              // E1
+  { id: 'dcfDashUpsidePct', label: 'DCF dash upside' },                             // E1
 ];
 // The default on-screen set — the columns the tab has always shown, so nothing regresses for a reader
 // who never opens the picker.

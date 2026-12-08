@@ -17,7 +17,7 @@ from io import BytesIO
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
-from broker_pdf import extract_broker_figures, is_broker_document  # noqa: E402
+from broker_pdf import FIGURES_VERSION, extract_broker_figures, is_broker_document  # noqa: E402
 
 # A9 multi-channel — the REVIEWED set of broker research channels this collector may read, and nothing
 # else: a mis-set env var cannot point it at an arbitrary chat. `researchreportss` is the original
@@ -43,8 +43,34 @@ BROKER_PDF_MAX_BYTES = 8_000_000
 # downloaded twice" (we need MORE from the same file, not the figures we already have). A SEPARATE, small
 # per-run budget backfills these so it never starves the new-report reads above, and once a report is at
 # the current version it is never re-read again — the backfill is one-time and self-limiting.
-BROKER_FIGURES_VERSION = 2
+BROKER_FIGURES_VERSION = FIGURES_VERSION
 BROKER_PDF_REREAD_PER_RUN = int(os.environ.get('TELEGRAM_BROKER_PDF_REREAD_PER_RUN', '8'))
+# G6 (8 Dec 2026) — the reads above only see the messages a run iterates (the newest ~100, a forward
+# catch-up and the one-time history walk), so a report that arrived in a burst, or one read before the
+# EPS table reader existed, was never (re-)read again: 866 of 8,149 broker PDFs had been read, and 3
+# carried a forward EPS series. This catch-up fetches exactly those reports BY ID — recent ones only, the
+# broker table's window plus a margin — newest first, on its own budget, after the head is verified.
+BROKER_CATCHUP_DAYS = int(os.environ.get('TELEGRAM_BROKER_CATCHUP_DAYS', '45'))
+BROKER_PDF_CATCHUP_PER_RUN = int(os.environ.get('TELEGRAM_BROKER_PDF_CATCHUP_PER_RUN', '30'))
+BROKER_CATCHUP_SECONDS = 180
+
+
+def broker_catchup_ids(posts, now, limit=None):
+    """Ids of recent broker reports whose PDF still needs a first read or a forward-EPS re-read, newest
+    first, at most `limit`. Pure, so the selection is tested without Telegram."""
+    limit = BROKER_PDF_CATCHUP_PER_RUN if limit is None else limit
+    since = now - timedelta(days=BROKER_CATCHUP_DAYS)
+    due = []
+    for post in posts.values():
+        try:
+            at = datetime.fromisoformat(str(post.get('publishedAt') or '').replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        if at < since or not is_broker_document(post):
+            continue
+        if post.get('brokerFigures') is None or _needs_figures_backfill(post):
+            due.append(post['id'])
+    return sorted(due, reverse=True)[:max(0, limit)]
 
 
 def _needs_figures_backfill(post):
@@ -194,6 +220,33 @@ async def collect(client, entity, prior, history_limit=180, forward_limit=300, n
         # G6: one-time backfill of forward EPS on an already-read report, on its own small budget.
         elif reread_budget > 0 and _needs_figures_backfill(post) and await reread_broker_figures(client, m, post):
             reread_budget -= 1
+    async def catch_up_broker_pdfs():
+        ids = broker_catchup_ids(posts, now())
+        if not ids:
+            return
+        found = await client.get_messages(entity, ids=ids)
+        found = list(found or [])
+        returned = {getattr(m, 'id', None) for m in found if m is not None}
+        for wanted in ids:
+            # Telegram answers None for a deleted or inaccessible message. Record it as unavailable (any
+            # earlier figures kept, the current version stamped) so it cannot hold the queue for ever.
+            if wanted not in returned and wanted in posts:
+                held = posts[wanted].get('brokerFigures') or {}
+                posts[wanted]['brokerFigures'] = {**held, 'figuresVersion': BROKER_FIGURES_VERSION, 'unavailable': True}
+        for message in found:
+            if message is None or not isinstance(getattr(message, 'id', None), int) or message.id not in posts:
+                continue
+            # Normalise first, exactly as keep() does: an edited post gets its new text and attachment,
+            # and figures read from the old text are dropped, so a replacement PDF is never filed under
+            # the company the earlier text named.
+            post = normalize(message, posts.get(message.id))
+            posts[message.id] = post
+            if not is_broker_document(post):
+                continue
+            if post.get('brokerFigures') is None:
+                await read_broker_figures(client, message, post)
+            elif _needs_figures_backfill(post):
+                await reread_broker_figures(client, message, post)
     async def read():
         nonlocal latest_verified, history_done, history_offset, synced
         # Always ask Telegram for the actual head, including on quiet weekends.
@@ -215,6 +268,13 @@ async def collect(client, entity, prior, history_limit=180, forward_limit=300, n
                 synced = max(synced, message.id)
         if synced >= newest:
             latest_verified = stamp(now())
+        if latest_verified:
+            try:
+                # Its own time box: a slow PDF catch-up ends early (work so far is kept, the rest is
+                # read next run) and never turns a verified head read into a failed run.
+                await asyncio.wait_for(catch_up_broker_pdfs(), timeout=BROKER_CATCHUP_SECONDS)
+            except asyncio.TimeoutError:
+                pass
         if history_limit and not history_done and latest_verified:
             received = 0
             async for message in client.iter_messages(entity, offset_id=history_offset, limit=history_limit, wait_time=2):

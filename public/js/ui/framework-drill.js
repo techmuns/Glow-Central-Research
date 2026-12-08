@@ -158,12 +158,18 @@ function financialsStrip(fund) {
     chip('dcfFairValue', 'DCF fair value', 'rs'),
     chip('dcfUpsidePct', 'DCF upside', 'pctSigned'),
     chip('dcfImpliedGrowthPct', 'DCF implied growth', 'pct'),
+    // E1 — the desk's own DCF dashboard, reproduced beside our transparent model (never blended with it).
+    chip('dcfDashFair', 'DCF dashboard fair value', 'rs'),
+    chip('dcfDashUpsidePct', 'DCF dashboard upside', 'pctSigned'),
   ].filter(Boolean).join('');
   if (!chips) return '';
   const dcfNote = fund.dcfUpsidePct != null
     ? '<p class="fwd-foot fwd-foot-tight">DCF fair value &amp; upside are a transparent model off the company’s own earnings and 3-year growth (12% discount, conservative capped growth) — a guide, not a price target.</p>'
     : '';
-  return `<div class="fwd-sh">The numbers</div><div class="fwd-fchips">${chips}</div>${dcfNote}`;
+  const dashNote = fund.dcfDashFair != null
+    ? `<p class="fwd-foot fwd-foot-tight">DCF dashboard figures are the desk’s DCF dashboard’s own (${fund.dcfDashMethod === 'ddm' ? 'a dividend model, used for financials' : 'a full cash-flow DCF'}), rebuilt weekly; its upside is against its price of ₹${escapeHtml(Math.round(fund.dcfDashPrice || 0).toLocaleString('en-IN'))} on ${fund.dcfDashBuiltAt ? escapeHtml(new Date(fund.dcfDashBuiltAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })) : 'its build date'}.</p>`
+    : '';
+  return `<div class="fwd-sh">The numbers</div><div class="fwd-fchips">${chips}</div>${dcfNote}${dashNote}`;
 }
 
 // A compact look at revenue and net profit over the years the company has filed — the "how has it
