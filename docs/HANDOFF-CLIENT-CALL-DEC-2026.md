@@ -525,6 +525,10 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   shown beside ours in the Framework table and popup, synced daily. G6 fixed in code: broker PDFs' EPS
   tables are now read (fills as the broker channels run). Now 48 done, 8 partly, 1 not done,
   6 waiting/unclear, 1 ongoing.
+- **8 Dec 2026 (07:08 UTC)** — #1654 merged (G6 table reader, E1 DCF dashboard). Follow-up from its
+  review: an open Framework tab now re-checks its four data files (screen, DCF dashboard, framework
+  scores, AI answers) on return and every 10 minutes, and re-reads only a file that changed, so a tab
+  left open all day no longer shows yesterday's figures. Totals unchanged.
 
 ## Full transcript (as shared by the user, unedited)
 
