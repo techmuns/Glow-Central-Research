@@ -145,9 +145,21 @@ async def test():
                                           'figuresVersion': m.BROKER_FIGURES_VERSION}
     try:
         # Posts 1/2 sit below the newest 100 the head read covers, so only the catch-up can reach them.
-        older = {**{i: doc_post(i, 2 + i / 100) for i in (1, 2)}}
-        older[2]['brokerFigures'] = {'eps': 'kept', 'figuresVersion': 2}
+        def pdf_message(id, text='BUY | TP 500'):
+            msg = message(id, text)
+            msg.file = Obj(name=f'R{id}.pdf', size=1000)
+            msg.document = True
+            return msg
+        def stored(id, figures=None, text='BUY | TP 500'):
+            post = m.normalize(pdf_message(id, text))
+            post['publishedAt'] = m.stamp(now - timedelta(days=2))
+            if figures is not None:
+                post['brokerFigures'] = figures
+            return post
+        older = {1: stored(1), 2: stored(2, {'eps': 'kept', 'figuresVersion': 2})}
         client = IdClient(300)
+        for i in (1, 2):
+            client.messages[i - 1] = pdf_message(i)
         caught = await m.collect(client, Obj(username='researchreportss', broadcast=True),
                                  {'channel': 'researchreportss', 'posts': list(older.values()),
                                   'apiState': {'newestSyncedId': 300}}, history_limit=0, now=lambda: now)
@@ -156,9 +168,33 @@ async def test():
         assert rows[1]['brokerFigures']['epsCagr']['pct'] == 12.0               # first read
         assert rows[2]['brokerFigures']['eps'] == 'kept' and rows[2]['brokerFigures']['epsCagr']['pct'] == 12.0  # merged re-read
         assert rows[2]['brokerFigures']['figuresVersion'] == m.BROKER_FIGURES_VERSION
-        again = await m.collect(IdClient(300), Obj(username='researchreportss', broadcast=True), caught,
+        again = await m.collect(client, Obj(username='researchreportss', broadcast=True), caught,
                                 history_limit=0, now=lambda: now)
         assert m.broker_catchup_ids({p['id']: p for p in again['posts']}, now) == []   # never re-read twice
+        # A deleted message (Telegram answers None) is recorded as unavailable, keeping earlier figures,
+        # so it cannot take the batch on every run.
+        gone = {3: stored(3), 4: stored(4, {'eps': 'kept', 'figuresVersion': 2})}
+        client = IdClient(300)
+        client.messages = [x for x in client.messages if x.id not in (3, 4)]
+        dropped = await m.collect(client, Obj(username='researchreportss', broadcast=True),
+                                  {'channel': 'researchreportss', 'posts': list(gone.values()),
+                                   'apiState': {'newestSyncedId': 300}}, history_limit=0, now=lambda: now)
+        rows = {p['id']: p for p in dropped['posts']}
+        assert rows[3]['brokerFigures'] == {'figuresVersion': m.BROKER_FIGURES_VERSION, 'unavailable': True}
+        assert rows[4]['brokerFigures']['eps'] == 'kept' and rows[4]['brokerFigures']['unavailable']
+        assert m.broker_catchup_ids(rows, now) == []
+        # An edited post is normalised first: its new text replaces the old, and the old figures (read
+        # from the report the old text named) are dropped before the replacement PDF is read.
+        edited = {5: stored(5, {'eps': 'old report', 'figuresVersion': 2}, text='BUY | TP 500 OLDCO')}
+        client = IdClient(300)
+        client.messages[4] = pdf_message(5, 'SELL | TP 90 NEWCO')
+        fixed = await m.collect(client, Obj(username='researchreportss', broadcast=True),
+                                {'channel': 'researchreportss', 'posts': list(edited.values()),
+                                 'apiState': {'newestSyncedId': 300}}, history_limit=0, now=lambda: now)
+        row = [p for p in fixed['posts'] if p['id'] == 5][0]
+        assert row['text'] == 'SELL | TP 90 NEWCO'
+        assert 'eps' not in row['brokerFigures'] or row['brokerFigures'].get('eps') != 'old report'
+        assert row['brokerFigures']['epsCagr']['pct'] == 12.0
     finally:
         m.extract_broker_figures = real_extract
     print('PASS Telegram API: authoritative latest read, resumable history/bursts, quiet checks, failure recovery, public channel boundary, documents')

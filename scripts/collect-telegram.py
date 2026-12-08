@@ -225,10 +225,24 @@ async def collect(client, entity, prior, history_limit=180, forward_limit=300, n
         if not ids:
             return
         found = await client.get_messages(entity, ids=ids)
-        for message in found or []:
+        found = list(found or [])
+        returned = {getattr(m, 'id', None) for m in found if m is not None}
+        for wanted in ids:
+            # Telegram answers None for a deleted or inaccessible message. Record it as unavailable (any
+            # earlier figures kept, the current version stamped) so it cannot hold the queue for ever.
+            if wanted not in returned and wanted in posts:
+                held = posts[wanted].get('brokerFigures') or {}
+                posts[wanted]['brokerFigures'] = {**held, 'figuresVersion': BROKER_FIGURES_VERSION, 'unavailable': True}
+        for message in found:
             if message is None or not isinstance(getattr(message, 'id', None), int) or message.id not in posts:
                 continue
-            post = posts[message.id]
+            # Normalise first, exactly as keep() does: an edited post gets its new text and attachment,
+            # and figures read from the old text are dropped, so a replacement PDF is never filed under
+            # the company the earlier text named.
+            post = normalize(message, posts.get(message.id))
+            posts[message.id] = post
+            if not is_broker_document(post):
+                continue
             if post.get('brokerFigures') is None:
                 await read_broker_figures(client, message, post)
             elif _needs_figures_backfill(post):

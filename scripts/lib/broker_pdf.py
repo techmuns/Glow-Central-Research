@@ -209,7 +209,19 @@ def eps_series_from_text(text):
         return table
     text = re.sub(r'\s+', ' ', text or '')
     if not text:
-        return None
+        return table
+    sentence = _eps_from_sentences(text)
+    if table:
+        # A table whose CAGR cannot be struck (a loss year at an end) keeps its series and provenance; a
+        # sentence may ADD a printed CAGR beside it, never erase the series.
+        if sentence and sentence['cagr'] and sentence['cagr'].get('kind') == 'stated':
+            return {**table, 'cagr': sentence['cagr']}
+        return table
+    return sentence
+
+
+def _eps_from_sentences(text):
+    """The sentence forms (a printed CAGR, two endpoints, an EPS-anchored run). Whitespace already collapsed."""
 
     # 1) A CAGR the broker printed — reproduced verbatim (most trustworthy; no arithmetic of ours).
     for pat in (_EPS_CAGR_A, _EPS_CAGR_B):

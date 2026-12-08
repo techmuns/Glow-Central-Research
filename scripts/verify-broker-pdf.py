@@ -221,6 +221,12 @@ ok('a cash EPS row is not EPS', eps_table_from_text(cash) is None)
 loss = 'Y/E March FY26 FY27E FY28E \nEPS -2.7 -0.7 0.9 \n'
 t = eps_table_from_text(loss)
 ok('a loss-making base keeps the series but strikes no CAGR', t and t['series'][2026] == -2.7 and t['cagr'] is None)
+fl = figures_from_text(loss)
+ok('figures keep a loss-year series and its line though no CAGR is struck',
+   fl['epsSeries'] == {'2026': -2.7, '2027': -0.7, '2028': 0.9} and fl['epsCagr'] is None and 'EPS -2.7' in (fl['epsLine'] or ''))
+fs = figures_from_text(loss + 'We expect an EPS CAGR of 40% over FY26-28E.')
+ok('a printed CAGR may be added beside a loss-year series, never erasing it',
+   fs['epsSeries'] == {'2026': -2.7, '2027': -0.7, '2028': 0.9} and fs['epsCagr']['kind'] == 'stated')
 paren = 'Y/E MARCH FY26 FY27E FY28E \nEPS (INR) (22.3) 45.0 20.1 \n'
 ok('a bracketed value reads as negative', (eps_table_from_text(paren) or {}).get('series', {}).get(2026) == -22.3)
 ff = figures_from_text(mosl)
