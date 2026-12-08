@@ -128,6 +128,12 @@ ok('webEvidenceFor enabled: a 403 is a named failure, not a crash, and contribut
   assert.equal(r.reason, 'unauthorised');
 });
 
+ok('webEvidenceFor enabled: an upstream error keeps its status and the provider\'s own message, one short line', async () => {
+  const r = await webEvidenceFor({ MUNS_TOKEN: 't', FRAMEWORK_WEB_SEARCH: '1' }, { ticker: 'ACME' }, { fetchImpl: async () => ({ ok: false, status: 500, text: async () => `{"statusCode":500,\n "message":"Internal error"}${'x'.repeat(400)}` }) });
+  assert.equal(r.reason, 'upstream'); assert.equal(r.status, 500);
+  assert.match(r.detail, /^\{"statusCode":500, "message":"Internal error"\}/); assert.equal(r.detail.length, 200);
+});
+
 ok('webEvidenceFor enabled: a thrown fetch (host_not_allowed) contributes [] with reason network', async () => {
   const r = await webEvidenceFor({ MUNS_TOKEN: 't', FRAMEWORK_WEB_SEARCH: '1' }, { ticker: 'ACME' }, { fetchImpl: async () => { throw new Error('refused'); } });
   assert.deepEqual(r.items, []);

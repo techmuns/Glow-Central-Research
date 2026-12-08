@@ -47,7 +47,10 @@ export async function fetchChatMuns(env, prompt, { deadlineMs = WEB_SEARCH_DEADL
       throw Object.assign(new Error(ctrl.signal.aborted ? 'timeout' : 'network'), { reason: ctrl.signal.aborted ? 'timeout' : 'network' });
     });
     if (!res.ok) {
-      throw Object.assign(new Error(`chat-muns ${res.status}`), { reason: res.status === 401 || res.status === 403 ? 'unauthorised' : 'upstream', status: res.status });
+      // Keep the status and a short, cleaned piece of the provider's own message, so a saved answer says
+      // WHY the search failed (one line, no secrets: the request carried the token, the reply does not).
+      const detail = (await res.text().catch(() => '')).replace(/\s+/g, ' ').trim().slice(0, 200);
+      throw Object.assign(new Error(`chat-muns ${res.status}`), { reason: res.status === 401 || res.status === 403 ? 'unauthorised' : 'upstream', status: res.status, detail });
     }
     return await res.text();
   } finally {
@@ -66,6 +69,6 @@ export async function webEvidenceFor(env, { company, ticker, toDate } = {}, { fe
     const items = webEvidenceFromAns(body, { limit });
     return { items, reason: items.length ? 'ok' : 'empty' };
   } catch (err) {
-    return { items: [], reason: err?.reason || 'error' };
+    return { items: [], reason: err?.reason || 'error', ...(err?.status ? { status: err.status } : {}), ...(err?.detail ? { detail: err.detail } : {}) };
   }
 }
