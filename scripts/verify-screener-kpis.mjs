@@ -40,13 +40,22 @@ ok('both tables come back with the read date', () => {
   assert.equal(t.checkedAt, '2026-12-03T00:00:00Z');
   assert.equal(kpiTables(company('A', '2026-12-03T00:00:00Z', [])), null);
 });
-ok('the newer copy with a table wins; a failed or empty read never does', () => {
+ok('the newer copy with a table wins; an empty read never does', () => {
   const old = company('A', '2026-10-01T00:00:00Z', rows);
   const fresh = company('A', '2026-12-08T00:00:00Z', rows);
   assert.equal(pickKpiCompany(old, fresh), fresh);
-  assert.equal(pickKpiCompany(old, { ...fresh, readStatus: 'failed' }), old);
   assert.equal(pickKpiCompany(old, { ...fresh, rows: [] }), old);
   assert.equal(pickKpiCompany(null, undefined), null);
+});
+ok('a copy whose latest check failed keeps its last good rows eligible, under their own read date', () => {
+  const retained = { ...company('A', '2026-10-01T00:00:00Z', rows), readStatus: 'failed' };
+  assert.equal(pickKpiCompany(retained, null), retained);
+  const newer = company('A', '2026-12-08T00:00:00Z', rows);
+  assert.equal(pickKpiCompany(retained, newer), newer);
+});
+ok('a successful read that found no table is a valid focus entry', () => {
+  const doc = mergeKpiFocus(null, { companies: [company('WABAG', '2026-12-08T00:00:00Z', [])] }, '2026-12-08T00:00:00Z');
+  assert.equal(doc.companies[0].rows.length, 0);
 });
 ok('a merge replaces a company read now, keeps the rest, and records failures', () => {
   const base = mergeKpiFocus(null, { companies: [company('A', '2026-10-01T00:00:00Z', rows), company('B', '2026-10-01T00:00:00Z', rows)] }, '2026-10-01T00:00:00Z');
@@ -83,8 +92,12 @@ const shipped = new URL('../public/data/screener-kpi-focus.json', import.meta.ur
 if (existsSync(shipped)) {
   const doc = JSON.parse(readFileSync(shipped, 'utf8'));
   ok('the shipped focus file is valid', () => validateKpiFocus(doc));
-  ok('every shipped company carries a table and a read date', () => {
-    for (const c of doc.companies) assert.ok(c.rows.length && Number.isFinite(Date.parse(c.checkedAt)), c.companyKey);
+  ok('every shipped company carries a read date, and a table unless Screener printed none', () => {
+    for (const c of doc.companies) {
+      assert.ok(Number.isFinite(Date.parse(c.checkedAt)) && Array.isArray(c.rows), c.companyKey);
+      if (!c.rows.length) assert.notEqual(c.readStatus, 'failed', `${c.companyKey}: an empty entry must be a successful read`);
+    }
+    assert.ok(doc.companies.some((c) => c.rows.length), 'at least one company carries a table');
   });
   const list = JSON.parse(readFileSync(new URL('./fixtures/screener-kpi-focus-list.json', import.meta.url), 'utf8')).tickers;
   ok('every shipped company is on the focus list or was asked for by name', () => {

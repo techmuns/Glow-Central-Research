@@ -44,6 +44,11 @@ function nameIndex() {
 
 async function login(chromium, email, password) {
   const browser = await chromium.launch({ headless: true });
+  try { return await signIn(browser, email, password); }
+  catch (error) { await browser.close().catch(() => {}); throw error; }   // never leave Chromium running
+}
+
+async function signIn(browser, email, password) {
   const context = await browser.newContext();
   const page = await context.newPage();
   page.setDefaultTimeout(30_000);

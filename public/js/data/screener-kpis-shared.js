@@ -30,11 +30,15 @@ export function validateKpiFocus(doc) {
   return doc;
 }
 
-/** The newer of the copies that actually carry a table (a failed or empty read never replaces rows). */
+/**
+ * The newer of the copies that carry a table. A copy whose latest check FAILED still carries its last good
+ * rows under their original read date (the capture keeps them so), so it stays eligible — the caller says
+ * that the latest check failed. An empty read never wins over rows.
+ */
 export function pickKpiCompany(...candidates) {
   let best = null;
   for (const c of candidates) {
-    if (!c || c.readStatus === 'failed' || !Array.isArray(c.rows) || !c.rows.length) continue;
+    if (!c || !Array.isArray(c.rows) || !c.rows.length) continue;
     if (!best || time(c.checkedAt) > time(best.checkedAt)) best = c;
   }
   return best;
