@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T06:29:24.286Z",
+  "capturedAt": "2026-12-08T12:28:53.603Z",
   "from": "2026-12-05",
   "to": "2026-12-29",
   "pageSize": 20,
@@ -79,7 +79,7 @@
     {
       "date": "2026-12-15",
       "displayDate": "15 Dec",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2026-12-14",
@@ -136,6 +136,25 @@
     "2026-12-15": {
       "rows": [
         {
+          "scId": "APF02",
+          "name": "Anya Polytech Fertilizers",
+          "shortName": null,
+          "resultDate": "2026-12-15",
+          "displayDate": "15 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 13.75,
+          "changePct": -2.83,
+          "marketCap": 165,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
+          "ticker": "ANYA",
+          "fullName": "Anya Polytech",
+          "industry": "Packaging - Packaging Materials",
+          "shares": 120000000,
+          "mktCapAtBuild": 165
+        },
+        {
           "scId": "RI45",
           "name": "RBM Infracon",
           "shortName": null,
@@ -143,16 +162,16 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 131.75,
-          "changePct": 4.32,
-          "marketCap": 140.09,
+          "ltp": 134.2,
+          "changePct": 6.25,
+          "marketCap": 142.69,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 140.09
+          "mktCapAtBuild": 142.69
         },
         {
           "scId": "MP22",
@@ -162,19 +181,19 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 9.35,
-          "changePct": 0.54,
-          "marketCap": 16.52,
+          "ltp": 8.9,
+          "changePct": -4.3,
+          "marketCap": 15.73,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
           "ticker": "MONOPHARMA",
           "fullName": "Mono Pharmacare",
           "industry": "Trading",
           "shares": 17668564,
-          "mktCapAtBuild": 16.52
+          "mktCapAtBuild": 15.73
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 3,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
@@ -190,16 +209,16 @@
           "displayDate": "8 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 257.51,
-          "changePct": 0.76,
-          "marketCap": 4201.99,
+          "ltp": 257.03,
+          "changePct": 0.57,
+          "marketCap": 4194.15,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pesticides-agrochemicals/crystalcropprotection/CCP02",
           "ticker": "CRYSTALCP",
           "fullName": "Crystal Crop",
           "industry": "Pesticides & Agrochemicals",
           "shares": 163177583,
-          "mktCapAtBuild": 4201.99
+          "mktCapAtBuild": 4194.15
         },
         {
           "scId": "SFI06",
@@ -237,16 +256,16 @@
           "displayDate": "7 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 7.13,
-          "changePct": -1.11,
-          "marketCap": 195.51,
+          "ltp": 7.11,
+          "changePct": -1.39,
+          "marketCap": 194.96,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/real-estate-operations/hamptonskyrealty/RPI04",
           "ticker": "HAMPTON",
           "fullName": "HAMPTON SKY",
           "industry": "Real Estate Operations",
           "shares": 274207700,
-          "mktCapAtBuild": 195.51
+          "mktCapAtBuild": 194.96
         }
       ],
       "scheduledCount": 1,
@@ -284,9 +303,9 @@
           "displayDate": "5 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 7.79,
-          "changePct": -1.77,
-          "marketCap": 210.27,
+          "ltp": 7.77,
+          "changePct": -2.02,
+          "marketCap": 209.73,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/textiles-denim/rbdenims/RD03",
           "ticker": "RNBDENIMS",
@@ -303,9 +322,9 @@
           "displayDate": "5 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 12.99,
-          "changePct": 9.07,
-          "marketCap": 11.43,
+          "ltp": 11.75,
+          "changePct": -1.34,
+          "marketCap": 10.34,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/paints-varnishes/mitshiindia/DPC"
         }
