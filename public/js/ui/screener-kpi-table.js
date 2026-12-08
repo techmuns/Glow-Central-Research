@@ -38,7 +38,7 @@ export function kpiBodyHtml(ticker, name) {
   if (!t) return `<p class="fwd-idea-note" data-fwk-note>No Screener KPI table is held for ${escapeHtml(name || ticker)} yet — Screener prints one only for some companies, and the desk keeps copies for its top companies and about 550 others.</p>`;
   const screener = safeHref(t.companyUrl);
   const when = kpiReadDate(t.checkedAt);
-  const failedNote = hit.company.readStatus === 'failed' ? ' · the latest check could not be read, so this is the last good copy' : '';
+  const failedNote = hit.lastCheckFailed ? ' · the latest check could not be read, so this is the last good copy' : '';
   const meta = `<p class="fwk-meta" data-fwk-meta>Screener’s Insights table, from the company’s own filings and presentations${when ? ` · read ${escapeHtml(when)}` : ''}${failedNote}${screener ? ` · <a href="${escapeHtml(screener)}" target="_blank" rel="noopener noreferrer">Open on Screener ↗</a>` : ''}</p>`;
   return `${meta}${tableHtml(t.quarterly, 'quarterly')}${tableHtml(t.yearly, 'yearly')}`;
 }

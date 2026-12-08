@@ -197,9 +197,16 @@ const fillHandle = (page, kind, key, field) => table(page, kind).locator(`[data-
 async function dragFill(page, kind, source, target, field, { cancel = false, during = null } = {}) {
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   const handle = fillHandle(page, kind, source, field);
-  await handle.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
-  await handle.hover();
-  const a = await handle.boundingBox();
+  // A background repaint (a shared-sheet sync or a price tick) can replace the row between hover() and the
+  // measurement, and boundingBox() of a node detached at that instant is null. Re-resolve until it holds.
+  let a = null;
+  for (let tries = 0; !a && tries < 10; tries += 1) {
+    if (tries) await page.evaluate(() => new Promise(done => requestAnimationFrame(done)));
+    await handle.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
+    await handle.hover();
+    a = await handle.boundingBox();
+  }
+  if (!a) throw Error(`the fill handle for ${source} ${field} never had a box`);
   const b = await cell(page, kind, target, field).evaluate(el => { const r = el.closest('td').getBoundingClientRect(); return { y: r.y + r.height / 2 }; });
   await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
   await page.mouse.down();
