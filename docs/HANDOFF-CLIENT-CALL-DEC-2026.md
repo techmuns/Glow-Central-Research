@@ -104,7 +104,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | F1 | Pick criteria + a minimum score each | ✅ | #1646: the Framework filter now lists the five criteria — tick the ones to look at, set "Any / At least 1 / Must be 2" on each; the minimum total is out of the ticked ones (two ticked → out of 4). Remembered on the device |
-| F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass switched on 7 Dec and asks for the CG checklist's web red flags. **Live check 8 Dec:** a fresh AI answer came back with **no web results**. Fix (#1659): the search now gets 40s (was shorter) and every answer records *why* the web search gave nothing (timeout / network / empty / refused), so the cause is visible on the first live answer after deploy and can be fixed. Not done until a live answer carries web findings. The full 51-item CG score is not ported (see note below) |
+| F2 | Governance gate wired like the other dashboard | 🟨 | automatic gate on pledge + leverage ✅; web-search governance pass switched on 7 Dec and asks for the CG checklist's web red flags. **Root cause found live (8 Dec, #1661–#1663):** Muns first refused the request with 400 *"user_index is required in the request body for service token requests"*; #1663 now sends `user_index: 124` (the value the stock-search route already uses with this token). Muns then answers **500 Internal server error** on every call (HAL, TCS). The Framework answers still come back from the company's own documents. **Needs Muns:** the right `user_index` for chat-muns with this service token, or a fix on their side. Earlier note — **Live check 8 Dec:** a fresh AI answer came back with **no web results**. Fix (#1659): the search now gets 40s (was shorter) and every answer records *why* the web search gave nothing (timeout / network / empty / refused), so the cause is visible on the first live answer after deploy and can be fixed. Not done until a live answer carries web findings. The full 51-item CG score is not ported (see note below) |
 | F3 | Remove placeholders — only real content after Generate | ✅ | #1646: the quick read is hidden on the 5-Minute Idea; only the generated report shows. It comes back only as a fallback when the report cannot be written |
 | F4 | Framework numbers are a real AI run | 🟨 | AI answers on file for **380** companies (covers the 338-company client list). **#1659:** the daily AI job now does the family's own holdings first. Covering all ~5,564 companies needs the user's spend approval; until then the rest show a financial proxy until "Regenerate with AI" is clicked |
 
@@ -558,6 +558,10 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   `webSearch.reason = upstream` — Muns' chat endpoint answers the Worker with an error (not a timeout, not
   a refused token). #1661 records its status and message so the cause can be fixed. **G6 live:** 4 of 472
   broker reports now carry an EPS CAGR (was 1), filling as PDFs are re-read.
+- **8 Dec 2026 (14:15 UTC, F2)** — #1661 and #1662 save why the web search failed; #1663 sends the
+  `user_index` Muns asked for. Live: the 400 is gone, Muns now answers 500 "Internal server error" for
+  every governance search (HAL, TCS). Answers still arrive from the company's documents (TCS: 5 answers).
+  Blocked on Muns: the correct `user_index` for chat-muns with our service token, or their fix.
 
 ## Full transcript (as shared by the user, unedited)
 
