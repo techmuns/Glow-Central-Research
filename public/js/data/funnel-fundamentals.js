@@ -29,8 +29,14 @@ const DCF_DASH_PATH = 'data/dcf-dash.json';
 // never recomputed: the upside is the one it measured against its price on its build date, which
 // meta().dcfDash carries. A company it does not cover (or values below zero) simply has neither field.
 function decorateDcfDash(r, dash, builtAt) {
-  const d = dash && r && r.ticker ? dash[String(r.ticker).toUpperCase()] : null;
-  if (!d) return;
+  if (!r) return;
+  const d = dash && r.ticker ? dash[String(r.ticker).toUpperCase()] : null;
+  // A re-index runs over rows already decorated, so a company the new snapshot no longer covers must lose
+  // its old figures — never keep a withdrawn fair value on screen or under a valuation filter.
+  if (!d) {
+    delete r.dcfDashFair; delete r.dcfDashUpsidePct; delete r.dcfDashMethod; delete r.dcfDashPrice; delete r.dcfDashBuiltAt;
+    return;
+  }
   r.dcfDashFair = d.fair;
   r.dcfDashUpsidePct = d.upsidePct;
   r.dcfDashMethod = d.method;

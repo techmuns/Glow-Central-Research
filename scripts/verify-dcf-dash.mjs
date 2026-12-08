@@ -39,4 +39,35 @@ if (existsSync(shipped)) {
     for (const [sym, r] of Object.entries(file.companies)) assert.ok(r.fair > 0 && Number.isFinite(r.upsidePct), sym);
   });
 }
+// The Framework tab's refresh (funnel-fundamentals.js): a dashboard re-read that drops a company clears its
+// old figures, and one that fails keeps the last good ones (reviews on #1655).
+{
+  let dashDoc = { sourceGeneratedAt: '2026-12-06T00:00:00Z', count: 1, companies: { AAA: { fair: 100, upsidePct: 10, price: 90, method: 'dcf' } } };
+  let dashFails = false;
+  const screenDoc = { companies: [{ ticker: 'AAA' }, { ticker: 'BBB' }] };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (p) => {
+    if (String(p).includes('dcf-dash') && dashFails) return new Response('', { status: 500 });
+    return new Response(JSON.stringify(String(p).includes('dcf-dash') ? dashDoc : screenDoc), { headers: { 'content-type': 'application/json' } });
+  };
+  const ff = await import('../public/js/data/funnel-fundamentals.js');
+  await ff.load();
+  ok('the dashboard figure is joined on load', () => assert.equal(ff.byTicker('AAA').dcfDashFair, 100));
+  dashFails = true;
+  const failed = await ff.refresh({ screen: false, dash: true });
+  ok('a failed dashboard re-read reports it and keeps the last good figures', () => {
+    assert.deepEqual(failed, { screenOk: false, dashOk: false });
+    assert.equal(ff.byTicker('AAA').dcfDashFair, 100);
+  });
+  dashFails = false;
+  dashDoc = { sourceGeneratedAt: '2026-12-13T00:00:00Z', count: 0, companies: {} };
+  const dropped = await ff.refresh({ screen: false, dash: true });
+  ok('a company the new snapshot no longer covers loses its old figures', () => {
+    assert.deepEqual(dropped, { screenOk: false, dashOk: true });
+    const r = ff.byTicker('AAA');
+    for (const k of ['dcfDashFair', 'dcfDashUpsidePct', 'dcfDashMethod', 'dcfDashPrice', 'dcfDashBuiltAt']) assert.equal(r[k], undefined, k);
+    assert.equal(ff.meta().dcfDash.builtAt, '2026-12-13T00:00:00Z');
+  });
+  globalThis.fetch = realFetch;
+}
 console.log(`\nverify-dcf-dash: ${passed} passed, 0 failed`);
