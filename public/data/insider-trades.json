@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-08T00:48:41.584Z",
-  "oldestDataAt": "2026-12-08T00:48:41.584Z",
+  "capturedAt": "2026-12-08T05:21:24.540Z",
+  "oldestDataAt": "2026-12-08T05:21:24.540Z",
   "from": "2025-12-08",
   "to": "2026-12-08",
   "windowDays": 365,
@@ -22,13 +22,13 @@
       "id": "bulk",
       "label": "Bulk deal",
       "url": "https://www.screener.in/trades/bulk/?o=-2",
-      "pagesRead": 10,
+      "pagesRead": 2,
       "latestDate": "2026-12-07",
-      "oldestDate": "2026-12-04",
+      "oldestDate": "2026-12-07",
       "bootstrapDays": null,
       "ok": true,
-      "rowCount": 250,
-      "capturedAt": "2026-12-08T00:48:41.584Z",
+      "rowCount": 50,
+      "capturedAt": "2026-12-08T05:21:24.540Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-08T00:48:41.584Z",
+      "capturedAt": "2026-12-08T05:21:24.540Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -49,25 +49,25 @@
       "label": "SAST",
       "url": "https://www.screener.in/trades/sast/?o=-2",
       "pagesRead": 2,
-      "latestDate": "2026-12-06",
-      "oldestDate": "2026-11-26",
+      "latestDate": "2026-12-07",
+      "oldestDate": "2026-11-27",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-08T00:48:41.584Z",
+      "capturedAt": "2026-12-08T05:21:24.540Z",
       "coverageFrom": "2026-08-18"
     },
     {
       "id": "insiders",
       "label": "Insider trade",
       "url": "https://www.screener.in/trades/insiders/?o=-2",
-      "pagesRead": 3,
+      "pagesRead": 2,
       "latestDate": "2026-12-07",
-      "oldestDate": "2026-12-05",
+      "oldestDate": "2026-12-07",
       "bootstrapDays": null,
       "ok": true,
-      "rowCount": 75,
-      "capturedAt": "2026-12-08T00:48:41.584Z",
+      "rowCount": 50,
+      "capturedAt": "2026-12-08T05:21:24.540Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2443,
   "emptyCount": 0,
-  "rowCount": 29396,
+  "rowCount": 29400,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -233289,6 +233289,21 @@
     "ZOTA": [
       {
         "ticker": "ZOTA",
+        "date": "2026-12-07",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Zota Health Care",
+          "Insider": "Himanshu Muktilal Zota",
+          "Transaction": "Creation",
+          "Trade Shares": "3135580",
+          "Broadcast Date": "2026-12-07",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ZOTA",
         "date": "2026-07-02",
         "cells": {
           "Company": "ZOTA HEALTH CARE LIMITED",
@@ -466495,6 +466510,21 @@
     "HINDCON": [
       {
         "ticker": "HINDCON",
+        "date": "2026-12-07",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Hindcon Chemical",
+          "Insider": "Sanjay Goenka",
+          "Transaction": "Acquisition",
+          "Trade Shares": "5052",
+          "Broadcast Date": "2026-12-07",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "HINDCON",
         "date": "2026-11-27",
         "url": "https://www.screener.in/trades/sast/?o=-2",
         "sourceId": "sast",
@@ -499627,6 +499657,21 @@
       }
     ],
     "KAPSTON": [
+      {
+        "ticker": "KAPSTON",
+        "date": "2026-12-07",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Kapston Services",
+          "Insider": "SRIKANTH KODALI",
+          "Transaction": "Sell",
+          "Trade Shares": "50372",
+          "Broadcast Date": "2026-12-07",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "KAPSTON",
         "date": "2026-11-19",
@@ -553327,6 +553372,21 @@
       }
     ],
     "RILINFRA": [
+      {
+        "ticker": "RILINFRA",
+        "date": "2026-12-07",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Rachana Infra.",
+          "Insider": "Girishkumar Ochchhavlal Raval",
+          "Transaction": "Acquisition",
+          "Trade Shares": "5100",
+          "Broadcast Date": "2026-12-07",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "RILINFRA",
         "date": "2026-12-02",
