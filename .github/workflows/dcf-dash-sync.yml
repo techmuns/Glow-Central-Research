@@ -1,0 +1,58 @@
+name: DCF dashboard sync
+
+# E1 (client call, Dec 2026): copy the desk's DCF dashboard (ceekay-munshot/dcfdash, public, rebuilt
+# weekly) into public/data/dcf-dash.json, which the Framework shows beside its own DCF as "DCF dashboard"
+# fair value and upside (scripts/sync-dcf-dash.mjs). Daily, so a weekly rebuild arrives within a day;
+# an unchanged index writes nothing. A failed read keeps the committed copy and turns the run red.
+on:
+  schedule:
+    - cron: "37 3 * * *"
+  workflow_dispatch:
+
+run-name: DCF dashboard sync (${{ github.event_name == 'schedule' && 'github-cron' || 'manual' }})
+
+concurrency:
+  group: dcf-dash-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Copy the DCF dashboard index
+        run: node scripts/sync-dcf-dash.mjs && node scripts/verify-dcf-dash.mjs
+
+      - name: Commit the copy to main
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/dcf-dash.json
+          if git diff --cached --quiet; then
+            echo "No DCF dashboard changes to commit."
+            exit 0
+          fi
+          git commit -m "DCF dashboard sync ($(date -u +%Y-%m-%d))"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Push succeeded on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt) — fetching + rebasing onto fresh main..."
+            git fetch origin main
+            git rebase origin/main || { echo "Rebase failed — aborting."; git rebase --abort; exit 1; }
+            sleep $((attempt * 2))
+          done
+          echo "Push failed after 4 attempts."
+          exit 1

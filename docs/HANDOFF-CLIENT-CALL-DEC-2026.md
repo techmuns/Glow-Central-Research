@@ -96,7 +96,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 ### E. Valuation / DCF
 | # | Task | Status | Evidence |
 |---|---|---|---|
-| E1 | Wire DCF to the existing DCF / reverse-DCF dashboard | ❌ | funnel still uses its own `data/dcf.js`. **Found (8 Dec):** the DCF dashboard is `ceekay-munshot/dcfdash` (public) — a weekly refresh of 2,170 Indian companies (fair value + upside per company, valueinvesting.io model, `public/data/index.json`). It has no reverse DCF, so Glow's own reverse DCF stays. Plan: copy its index weekly and show its fair value/upside beside ours |
+| E1 | Wire DCF to the existing DCF / reverse-DCF dashboard | ✅ | funnel still uses its own `data/dcf.js`. **Found (8 Dec):** the DCF dashboard is `ceekay-munshot/dcfdash` (public) — a weekly refresh of 2,170 Indian companies (fair value + upside per company, valueinvesting.io model, `public/data/index.json`). It has no reverse DCF, so Glow's own reverse DCF stays. Plan: copy its index weekly and show its fair value/upside beside ours. **Done (8 Dec, user said go ahead):** `scripts/sync-dcf-dash.mjs` copies its index daily (`dcf-dash-sync.yml`) into `public/data/dcf-dash.json` — 1,809 NSE companies with a positive fair value (361 the model values below zero are counted and left out). The Framework table offers "DCF dash fair value" and "DCF dash upside" columns, and the company popup shows both chips beside our own DCF with the build date and the price its upside was measured against (e.g. TCS: ₹1,288 fair, −49.4% vs ₹2,546 on 6 Dec 2026). Reproduced, never blended with ours; our reverse DCF stays |
 | E2 | DCF upside as a % column | ✅ | #1646: **DCF upside** shows as a +/- % column whenever the DCF filter is used |
 | E3 | Fix valuation formatting ("separated out") | ❓ | not clear which control — need a screenshot |
 
@@ -144,9 +144,9 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
 ### Totals (7 Dec 2026, after A5, F2, B2, B1, B5, C1–C9, the browser cross-check and the interest-cover fill)
-- ✅ **Done: 47** — A3, A4, A5, A6, A7, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D12, E2, F1, F3, G1–G3, G5, G7–G13, H1, H2, H3, H5, J1
+- ✅ **Done: 48** — A3, A4, A5, A6, A7, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D12, E1, E2, F1, F3, G1–G3, G5, G7–G13, H1, H2, H3, H5, J1
 - 🟨 **Partly: 8** — B3, C1, C4, C9, F2 (switched on; live check pending), F4, G4, G6 (no forward EPS CAGR in the data)
-- ❌ **Not done: 2** — E1, I1
+- ❌ **Not done: 1** — I1
 - ⏳❓ **Waiting / unclear: 6** — A1, A2, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
@@ -521,6 +521,10 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   Now 46 done, 8 partly, 2 not done, 7 waiting/unclear, 1 ongoing.
 - **8 Dec 2026** — A7 marked done: the user created the "Private investments" tab themselves.
   Now 47 done, 8 partly, 2 not done, 6 waiting/unclear, 1 ongoing.
+- **8 Dec 2026 (user: go ahead with G6 and E1)** — E1 done: the DCF dashboard's fair value and upside
+  shown beside ours in the Framework table and popup, synced daily. G6 fixed in code: broker PDFs' EPS
+  tables are now read (fills as the broker channels run). Now 48 done, 8 partly, 1 not done,
+  6 waiting/unclear, 1 ongoing.
 
 ## Full transcript (as shared by the user, unedited)
 

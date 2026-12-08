@@ -18,11 +18,26 @@ import { revalidatedJson } from '../core/store.js';
 import { dcf } from './dcf.js';
 
 const PATH = 'data/funnel-fundamentals.json';
+// E1 — the desk's DCF dashboard (ceekay-munshot/dcfdash), copied daily by scripts/sync-dcf-dash.mjs.
+const DCF_DASH_PATH = 'data/dcf-dash.json';
 
 // Attach a transparent DCF reading to each row from its OWN P/E, price and 3-yr growth (data/dcf.js) —
 // derived here, once, so the funnel's valuation criteria, the table and the deep-dive drill all read
 // one number and cannot disagree. A loss-maker, or a row with no P/E or price, is simply left without
 // it: dcfUpsidePct stays absent and a DCF criterion then counts it a miss, never a fabricated zero.
+// E1 — attach the DCF dashboard's own fair value and published upside, keyed by NSE symbol. Reproduced,
+// never recomputed: the upside is the one it measured against its price on its build date, which
+// meta().dcfDash carries. A company it does not cover (or values below zero) simply has neither field.
+function decorateDcfDash(r, dash, builtAt) {
+  const d = dash && r && r.ticker ? dash[String(r.ticker).toUpperCase()] : null;
+  if (!d) return;
+  r.dcfDashFair = d.fair;
+  r.dcfDashUpsidePct = d.upsidePct;
+  r.dcfDashMethod = d.method;
+  r.dcfDashPrice = d.price;
+  r.dcfDashBuiltAt = builtAt || null;
+}
+
 function decorateValuation(r) {
   if (!r) return;
   const pe = typeof r.pe === 'number' ? r.pe : null;
@@ -44,12 +59,14 @@ let rows = null;
 let byKey = null;
 let metaInfo = { count: 0, capturedAt: null, source: null, origin: 'empty' };
 
-function index(doc) {
+function index(doc, dashDoc = null) {
   const list = Array.isArray(doc) ? doc : (doc && doc.companies) || [];
+  const dash = dashDoc && dashDoc.companies && typeof dashDoc.companies === 'object' ? dashDoc.companies : null;
   rows = list;
   byKey = new Map();
   for (const r of list) {
     decorateValuation(r);
+    decorateDcfDash(r, dash, dashDoc && dashDoc.sourceGeneratedAt);
     const t = r && r.ticker ? String(r.ticker).toUpperCase() : null;
     if (t && !byKey.has(t)) byKey.set(t, r);
   }
@@ -59,6 +76,7 @@ function index(doc) {
     generatedAt: (doc && doc.generatedAt) || null,
     source: (doc && doc.source) || 'Screener.in',
     origin: 'snapshot',
+    dcfDash: dash ? { count: dashDoc.count || 0, builtAt: dashDoc.sourceGeneratedAt || null, syncedAt: dashDoc.syncedAt || null } : null,
   };
   return rows;
 }
@@ -66,8 +84,10 @@ function index(doc) {
 export function load() {
   if (rows) return Promise.resolve(rows);
   if (loading) return loading;
-  loading = revalidatedJson(PATH, { optional: true })
-    .then((doc) => (doc ? index(doc) : (rows = rows || [], byKey = byKey || new Map(), rows)))
+  // The DCF dashboard copy is optional: if it cannot be read the screen still loads, just without it.
+  const dashRead = revalidatedJson(DCF_DASH_PATH, { optional: true }).catch(() => null);
+  loading = Promise.all([revalidatedJson(PATH, { optional: true }), dashRead])
+    .then(([doc, dashDoc]) => (doc ? index(doc, dashDoc) : (rows = rows || [], byKey = byKey || new Map(), rows)))
     .catch(() => { rows = rows || []; byKey = byKey || new Map(); return rows; })
     .finally(() => { loading = null; });
   return loading;
