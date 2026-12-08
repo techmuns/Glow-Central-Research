@@ -114,7 +114,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | G1 | All sources per claim | ✅ | #1643 (web search source is off, see F2) |
 | G2 | Clickable source / broker numbers | ✅ | #1643 |
 | G3 | Sources at the bottom | ✅ | #1643 |
-| G4 | Sector KPIs + 5-yr / 8-qtr trend | 🟨 | financial trend ✅; operational KPIs not shown yet. **Found (8 Dec):** a Screener Insights collector already exists (`screener-insights-refresh.yml`, the table the user screenshotted — e.g. Devyani KFC ADS/SSSG/store count) and holds KPI rows for 550 companies (99 portfolio), but Screener has refused the stored login (403) 16 times in a row, so reads are from Sep–Dec. Plan: user adds fresh Screener Premium credentials, then show these KPI rows in the 5-Minute Idea **Built (8 Dec):** the 5-Minute Idea (normal and detailed, and its PDF) now shows Screener's Insights table as "Sector KPIs (Screener)" — quarterly and yearly, each figure linked to its source document — and the AI writer gets it as a SECTOR KPIs block. Read from the newer of the daily capture (550 companies) and a committed focus file (`public/data/screener-kpi-focus.json`, kept after the subscription ends). The stored login was refused with "Requires Premium" on 7 Dec; a new hand-run job (`screener-kpi-focus.yml`, secrets `SCREENER_PREMIUM_EMAIL` / `SCREENER_PREMIUM_PASSWORD`) re-reads only the named companies — the top 10 of the client list and of Screener best stocks (12 companies; 8 held, 4 to read: WABAG, SJS, KERNEX, KRN). Waiting on the user's premium secrets |
+| G4 | Sector KPIs + 5-yr / 8-qtr trend | ✅ | financial trend ✅; operational KPIs not shown yet. **Found (8 Dec):** a Screener Insights collector already exists (`screener-insights-refresh.yml`, the table the user screenshotted — e.g. Devyani KFC ADS/SSSG/store count) and holds KPI rows for 550 companies (99 portfolio), but Screener has refused the stored login (403) 16 times in a row, so reads are from Sep–Dec. Plan: user adds fresh Screener Premium credentials, then show these KPI rows in the 5-Minute Idea **Built (8 Dec):** the 5-Minute Idea (normal and detailed, and its PDF) now shows Screener's Insights table as "Sector KPIs (Screener)" — quarterly and yearly, each figure linked to its source document — and the AI writer gets it as a SECTOR KPIs block. Read from the newer of the daily capture (550 companies) and a committed focus file (`public/data/screener-kpi-focus.json`, kept after the subscription ends). The stored login was refused with "Requires Premium" on 7 Dec; a new hand-run job (`screener-kpi-focus.yml`, secrets `SCREENER_PREMIUM_EMAIL` / `SCREENER_PREMIUM_PASSWORD`) re-reads only the named companies — the top 10 of the client list and of Screener best stocks (12 companies; 8 held, 4 to read: WABAG, SJS, KERNEX, KRN). **Done (8 Dec):** #1657 merged; the premium job read all 12 companies on 8 Dec (0 failures) and each shows its table live in the 5-Minute Idea (quarterly 3–9 and yearly 5–9 metrics, every figure linked). The other ~550 companies show the daily capture's older copy until Screener's daily login works again |
 | G5 | Broker TP range | ✅ | street table |
 | G6 | EPS CAGR FY26→28/29 + number of brokers | 🟨 | #1643 (G6 commits): broker count and the column are there. **Gap (browser check 7 Dec):** 0 of 1,123 captured broker reports carry a forward EPS CAGR, so the popup shows a single-year EPS only. **Fixed in code (8 Dec, user said go ahead):** web research found no free source licensed for automated reuse (Trendlyne's terms forbid storing its data; Yahoo/MarketScreener block scripts), so we read the brokers' own PDFs. The reader now reads the key-financials table (year row + EPS row) — checked on real Motilal Oswal, PL Capital and ICICI Direct PDFs (e.g. TCS ₹146→₹161, +5.0% FY26→28; L&T +17.3%); multi-company packs are skipped. The collector also catches up recent reports it never read (866 of 8,149 broker PDFs had been read). Figures fill as the broker channels run every 30 minutes |
 | G7 | Reconcile duplicate broker targets ("22% upside") | ✅ | #1643 |
@@ -143,9 +143,9 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | J1 | Save / name multiple frameworks | ✅ | #1646: **Saved frameworks** bar on the Framework filters — Save (named), Save as new, Save changes, Rename, Delete, one-click switch. **Shared with the whole team** (server store `/api/saved-frameworks`); which one is selected stays per person |
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
-### Totals (7 Dec 2026, after A5, F2, B2, B1, B5, C1–C9, the browser cross-check and the interest-cover fill)
-- ✅ **Done: 48** — A3, A4, A5, A6, A7, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D12, E1, E2, F1, F3, G1–G3, G5, G7–G13, H1, H2, H3, H5, J1
-- 🟨 **Partly: 8** — B3, C1, C4, C9, F2 (switched on; live check pending), F4, G4, G6 (no forward EPS CAGR in the data)
+### Totals (7 Dec 2026, after A5, F2, B2, B1, B5, C1–C9, the browser cross-check and the interest-cover fill; G4 on 8 Dec)
+- ✅ **Done: 49** — A3, A4, A5, A6, A7, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D12, E1, E2, F1, F3, G1–G5, G7–G13, H1, H2, H3, H5, J1
+- 🟨 **Partly: 7** — B3, C1, C4, C9, F2 (switched on; live check pending), F4, G6 (no forward EPS CAGR in the data)
 - ❌ **Not done: 1** — I1
 - ⏳❓ **Waiting / unclear: 6** — A1, A2, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
@@ -536,6 +536,12 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   and PDF). Shows today for the companies already captured; the premium re-read of the 12 top companies
   waits on the user adding `SCREENER_PREMIUM_EMAIL` / `SCREENER_PREMIUM_PASSWORD`. G4 stays partly done
   until those four companies are read and checked live.
+- **8 Dec 2026 (G4 done)** — the premium job (`screener-kpi-focus.yml`) read all 12 named companies
+  (DATAPATTNS, KFINTECH, AZAD, GRWRHITECH, ASTRAMICRO, QPOWER, WABAG, GRAVITA, SJS, KERNEX, TRAVELFOOD,
+  KRN; 0 failures). Each was opened live: the 5-Minute Idea shows its quarterly and yearly KPI table,
+  read 8 Dec 2026, with source links. Azad sits on the Client list (not the Screened list). Follow-up
+  #1658: if a later premium check fails, the table says so and keeps its own read date. G4 ✅;
+  totals now 49 done / 7 partly.
 
 ## Full transcript (as shared by the user, unedited)
 
