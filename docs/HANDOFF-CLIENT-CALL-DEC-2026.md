@@ -549,6 +549,15 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   F4: the family's holdings go first in the daily AI job. G6: long initiation reports and caption-less
   Motilal Oswal PDFs now read. Eight review findings fixed. Now 53 done, 3 partly (F2, F4, G6),
   1 not done (I1), 6 waiting/unclear, 1 ongoing.
+- **8 Dec 2026 (13:30 UTC, live check)** — #1660 merged (carries #1659, closed as superseded): sector news
+  is one multi-select sector dropdown and a Date · Headline · Sector · Source table; Themes has no
+  description line or rule boxes (rule behind "What's in it"), and the sector map is four tables. Checked
+  on the live site: Themes shows 4 tables, Programmes 8, 20 theses found, 7 companies with order values,
+  + New theme enabled; Private Market Portfolio shows "42 of 51 family companies have a known sector" with
+  the sector-by-company table; no page errors. **F2 live:** a fresh HAL answer recorded
+  `webSearch.reason = upstream` — Muns' chat endpoint answers the Worker with an error (not a timeout, not
+  a refused token). #1661 records its status and message so the cause can be fixed. **G6 live:** 4 of 472
+  broker reports now carry an EPS CAGR (was 1), filling as PDFs are re-read.
 
 ## Full transcript (as shared by the user, unedited)
 
