@@ -425,6 +425,11 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
   .fwi-print-id p { margin: 3px 0 0; font-size: 12px; color: rgb(var(--text-slate-500, 107 104 128)); }
   .fwi-print-foot { margin-top: 20px; padding-top: 10px; border-top: 1px solid rgb(var(--edge-slate-200, 228 221 205)); font-size: 10.5px; line-height: 1.5; color: rgb(var(--text-slate-500, 107 104 128)); break-inside: avoid; }
   #fwi-print .fwi-box, #fwi-print .fwi-tile, #fwi-print .fwi-theme, #fwi-print .fwi-figs, #fwi-print .fwi-sources { break-inside: avoid; }
+  #fwi-print .fwd-kpis { margin-top: 18px; }
+  #fwi-print .fwk-scroll { overflow: visible; }
+  #fwi-print .fwk-table .fwk-metric { position: static; }
+  #fwi-print .fwk-block { break-inside: avoid; }
+  #fwi-print .fwd-sh { font-size: 13px; font-weight: 800; margin: 0 0 6px; }
   @page { margin: 14mm 14mm 16mm; }
 }
 
@@ -1637,6 +1642,27 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwd-brk-cagr small { font-weight: 700; font-size: 10px; letter-spacing: 0.02em; color: rgb(var(--text-slate-500, 107 104 128)); }
 .fwd-street-eps { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 12.5px; line-height: 1.5; color: rgb(var(--text-slate-700, 61 58 82)); margin: 0 0 8px; }
 .fwd-street-eps-lab { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: rgb(var(--surface-indigo-50, 238 242 255)); color: rgb(var(--text-indigo-700, 67 56 202)); }
+/* G4 — Screener's sector-KPI (Insights) table in the 5-Minute Idea: metric rows, period columns, the
+   metric name pinned while the periods scroll sideways. Token-based, so it follows light/dark. */
+.fwd-kpis { margin-top: 14px; }
+.fwk-meta { font-size: 12px; line-height: 1.5; color: rgb(var(--text-slate-500, 107 104 128)); margin: 0 0 8px; }
+.fwk-meta a { color: rgb(var(--text-indigo-700, 67 56 202)); font-weight: 600; text-decoration: none; }
+.fwk-meta a:hover { text-decoration: underline; }
+.fwk-block + .fwk-block { margin-top: 10px; }
+.fwk-kind { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(var(--text-slate-500, 107 104 128)); margin: 0 0 5px; }
+.fwk-scroll { overflow-x: auto; border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); border-radius: 12px; background: rgb(var(--surface-white, 255 255 255)); }
+.fwk-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fwk-table th, .fwk-table td { padding: 7px 10px; border-bottom: 1px solid rgb(var(--edge-slate-100, 239 234 221)); font-size: 12.5px; text-align: right; white-space: nowrap; }
+.fwk-table thead th { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(var(--text-slate-500, 107 104 128)); background: rgb(var(--surface-slate-50, 248 247 243)); }
+.fwk-table tbody tr:last-child th, .fwk-table tbody tr:last-child td { border-bottom: none; }
+.fwk-table td { color: rgb(var(--text-slate-800, 40 38 60)); }
+.fwk-table td a { color: inherit; text-decoration: none; border-bottom: 1px dotted rgb(var(--text-slate-300, 182 189 204)); }
+.fwk-table td a:hover { color: rgb(var(--text-indigo-700, 67 56 202)); border-bottom-color: currentColor; }
+.fwk-table .fwk-metric { text-align: left; position: sticky; left: 0; background: rgb(var(--surface-white, 255 255 255)); min-width: 180px; max-width: 260px; white-space: normal; z-index: 1; }
+.fwk-table thead .fwk-metric { background: rgb(var(--surface-slate-50, 248 247 243)); }
+.fwk-table tbody .fwk-metric span { display: block; font-weight: 700; color: rgb(var(--text-slate-900, 26 24 48)); font-size: 12.5px; text-transform: none; letter-spacing: 0; }
+.fwk-table tbody .fwk-metric small { display: block; font-size: 10.5px; font-weight: 500; color: rgb(var(--text-slate-500, 107 104 128)); margin-top: 1px; }
+.fwk-empty { color: rgb(var(--text-slate-300, 182 189 204)); }
 
 /* 5-Minute Idea — the on-demand detailed AI report */
 .fwd-ai-tag { display: inline-block; margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; color: var(--fwd-ink); background: linear-gradient(135deg, var(--fwd-gold), var(--fwd-gold-soft)); vertical-align: middle; }

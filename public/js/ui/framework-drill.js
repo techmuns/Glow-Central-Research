@@ -10,6 +10,8 @@
 // document data.
 
 import { escapeHtml } from '../core/dom.js';
+import { kpiSectionHtml, kpiBodyHtml } from './screener-kpi-table.js';
+import { load as kpisLoad, loaded as kpisLoaded } from '../data/screener-kpis.js';
 import { openModal } from './screener.js';
 import { fmtMetric } from '../data/funnel-metrics.js';
 import { isLoaded as brokersLoaded, reports as brokerReportsAll, load as brokersLoad } from '../data/broker-reports.js';
@@ -480,6 +482,7 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
     <div data-fwd-quick${reportBlock ? ' hidden' : ''}>${quick}</div>
     ${numbersSection(fund)}
     ${streetView(company.ticker, company.name)}
+    ${kpiSectionHtml(company.ticker, company.name)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
   </div>`;
 }
@@ -655,6 +658,13 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     brokersLoad().then(() => {
       const el = root.querySelector('[data-fwd-street-body]');
       if (el?.isConnected) el.innerHTML = streetTable(company.ticker, company.name);
+    }).catch(() => {});
+  }
+  // G4: Screener's sector-KPI table — read on first open (the focus file and the device-cached capture).
+  if (company.ticker && !kpisLoaded()) {
+    kpisLoad().then(() => {
+      const el = root.querySelector('[data-fwd-kpis-body]');
+      if (el?.isConnected) el.innerHTML = kpiBodyHtml(company.ticker, company.name);
     }).catch(() => {});
   }
   // H5: the shared 👍 "idea found via the system" mark in the header.

@@ -37,14 +37,16 @@ const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 // Step 10 swaps the DCF dashboard copy while a page stays open: the served body and its ETag change, and
 // the open table must pick the new figure up without a reload.
 let dcfOverride = null;
-let dcfFail = false;   // HEAD answers with a new ETag but the body read fails (step 10)
+let dcfFail = false;
+let lastResearchBody = '';   // the 5-Minute Idea writer's request, for step 9's KPI check   // HEAD answers with a new ETag but the body read fails (step 10)
 
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://x').pathname;
   res.setHeader('cache-control', 'no-cache');
   if (streamResearch && path === '/api/research') {
-    req.resume();
-    if (req.method !== 'POST') { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"configured":true}'); return; }
+    if (req.method !== 'POST') { req.resume(); res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"configured":true}'); return; }
+    const chunks = []; for await (const c of req) chunks.push(c);
+    lastResearchBody = Buffer.concat(chunks).toString('utf8');
     res.writeHead(200, { 'content-type': 'application/x-ndjson' });
     for (let i = 0; i < STREAM_REPORT.length && !res.destroyed; i += STREAM_CHUNK) {
       res.write(`${JSON.stringify({ type: 'text', text: STREAM_REPORT.slice(i, i + STREAM_CHUNK) })}\n`);
@@ -483,6 +485,11 @@ try {
   const longest = await streamPage.evaluate((from) => Math.max(0, ...window.__fwdLongTasks.filter((t) => t.at >= from).map((t) => t.ms)), streamStart);
   assert.ok(longest < 5000, `no task over 5s while the report streamed (longest ${Math.round(longest)}ms)`);
   assert.deepEqual(streamErrors, [], `no page errors while streaming: ${streamErrors.join(' | ')}`);
+  // G4: the company's Screener KPI table reached the writer as its own block (Data Patterns is in the focus file).
+  const streamedTicker = (/\(([A-Z0-9&-]+)\) for a professional investor/.exec(lastResearchBody) || [])[1] || '';
+  const focusKeys = JSON.parse(readFileSync(resolve(root, 'data/screener-kpi-focus.json'), 'utf8')).companies.map((c) => c.companyKey);
+  if (focusKeys.includes(streamedTicker)) assert.match(lastResearchBody, /SECTOR KPIs/, `the writer was given ${streamedTicker}'s KPI table`);
+  console.log(`  INFO  writer KPI block for ${streamedTicker || '?'}: ${focusKeys.includes(streamedTicker) ? (/SECTOR KPIs/.test(lastResearchBody) ? 'present' : 'MISSING') : 'not in focus file'}`);
   await streamPage.close();
   pass(`drill scrolls mid-stream (${atStart.top} -> ${scrolled.top}, held at ${later.top} after more chunks; longest task ${Math.round(longest)}ms)`);
   // 10) A page that stays open picks up a rebuilt file (Codex reviews on #1654 / #1655; hard rule 6).
@@ -555,6 +562,34 @@ try {
   dcfOverride = null;
   await freshPage.close();
   pass(`an open Framework tab picks up a rebuilt file without a reload (fresh baseline, failed read kept, waits for typing, scroll ${tableTop} -> ${scrollAfter})`);
+  // 11) G4: the 5-Minute Idea shows Screener's sector-KPI table — quarterly and yearly, every figure linked
+  //     to the document Screener cites — from the committed focus file, even with no /api capture.
+  const kpiPage = await context.newPage();
+  const kpiErrors = [];
+  kpiPage.on('pageerror', (e) => kpiErrors.push(e.message));
+  await kpiPage.goto(`${origin}/#/research/funnel?scope=universe`);
+  await kpiPage.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().waitFor({ timeout: 30000 });
+  await kpiPage.locator('.fnl-right [data-table-search]').fill('Data Pattern');
+  await kpiPage.waitForTimeout(800);
+  await kpiPage.locator('.fnl-right [data-table-scroll] tbody tr:not([aria-hidden="true"])').first().click();
+  await kpiPage.locator('.fwd-switch').waitFor({ timeout: 8000 });
+  await kpiPage.click('[data-fwd-view="idea"]');
+  await kpiPage.waitForFunction(() => document.querySelector('[data-fwd-kpis-body] table'), null, { timeout: 20000 });
+  const kpi = await kpiPage.evaluate(() => {
+    const s = document.querySelector('[data-fwd-kpis]');
+    return { heading: s.querySelector('.fwd-sh')?.textContent, meta: s.querySelector('[data-fwk-meta]')?.textContent || '',
+      kinds: [...s.querySelectorAll('[data-fwk-kind]')].map((b) => b.dataset.fwkKind),
+      rows: s.querySelectorAll('tbody tr').length, links: s.querySelectorAll('td a[href^="http"]').length,
+      zeroForMissing: [...s.querySelectorAll('td.fwk-empty')].some((td) => td.textContent.trim() !== '—') };
+  });
+  assert.equal(kpi.heading, 'Sector KPIs (Screener)');
+  assert.deepEqual(kpi.kinds, ['quarterly', 'yearly'], 'both the quarterly and the yearly table');
+  assert.ok(kpi.rows >= 5 && kpi.links >= 10, `metric rows (${kpi.rows}) with source links (${kpi.links})`);
+  assert.match(kpi.meta, /read \d{1,2} \w+ \d{4}/, 'the table states when it was read');
+  assert.equal(kpi.zeroForMissing, false, 'a period with no value is a dash, never a number');
+  assert.deepEqual(kpiErrors, [], `no page errors on the KPI table: ${kpiErrors.join(' | ')}`);
+  await kpiPage.close();
+  pass(`G4 KPI table in the 5-Minute Idea (${kpi.rows} metric rows, ${kpi.links} source links)`);
 } catch (e) {
   failed = 1;
   console.error('  FAIL  ', e.message);
