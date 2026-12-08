@@ -50,7 +50,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | A4 | Sector filter: pick several | "only one sector at a time" (19:33) | ✅ | #1646: **Several sectors…** button beside the Sectors filter — tick any number, the table, count and export follow |
 | A5 | Sector → sub-sector (Tracxn-style) | "consumer… sub sector" (19:51) | ✅ | **Sectors & sub-sectors…** picker is a tree: each sector opens to the sub-sectors its deals were filed under; tick a whole sector or just some sub-sectors; a find box narrows the list. Sub-sector names cleaned (235 spellings → 166) |
 | A6 | Clean up duplicate sector names | "we'll have to clean this up" (20:40) | ✅ | #1646: one name per sector (`data/private-sectors.js`) — Logistic / Logistics / Logistics Tech → **Logistics**, Enterprise Tech eight ways → one, AI five ways → one; different sectors never merged, the source's own spelling kept on the row |
-| A7 | Tab name "Private investments" | "just say private investments" (16:35) | ❓ | tab is still called **Private Market** |
+| A7 | Tab name "Private investments" | "just say private investments" (16:35) | ✅ | **Done by the user (8 Dec):** the "Private investments" tab was created on the user's side — marked done at their request |
 | A8 | Old view until hard refresh — new release must reach the client | "old cache may be there" (18:16) | ✅ | #1646: a small **"A new version of the dashboard is ready — Refresh"** notice appears when a release is waiting; one press switches to it. Nothing changes until the reader presses it; then any other open tab moves too (once its reader stops typing), so no tab mixes two versions |
 
 ### B. Private Market — intelligence
@@ -96,7 +96,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 ### E. Valuation / DCF
 | # | Task | Status | Evidence |
 |---|---|---|---|
-| E1 | Wire DCF to the existing DCF / reverse-DCF dashboard | ❌ | funnel still uses its own `data/dcf.js` |
+| E1 | Wire DCF to the existing DCF / reverse-DCF dashboard | ❌ | funnel still uses its own `data/dcf.js`. **Found (8 Dec):** the DCF dashboard is `ceekay-munshot/dcfdash` (public) — a weekly refresh of 2,170 Indian companies (fair value + upside per company, valueinvesting.io model, `public/data/index.json`). It has no reverse DCF, so Glow's own reverse DCF stays. Plan: copy its index weekly and show its fair value/upside beside ours |
 | E2 | DCF upside as a % column | ✅ | #1646: **DCF upside** shows as a +/- % column whenever the DCF filter is used |
 | E3 | Fix valuation formatting ("separated out") | ❓ | not clear which control — need a screenshot |
 
@@ -114,7 +114,7 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | G1 | All sources per claim | ✅ | #1643 (web search source is off, see F2) |
 | G2 | Clickable source / broker numbers | ✅ | #1643 |
 | G3 | Sources at the bottom | ✅ | #1643 |
-| G4 | Sector KPIs + 5-yr / 8-qtr trend | 🟨 | financial trend ✅; operational KPIs (hotel keys, occupancy) not captured |
+| G4 | Sector KPIs + 5-yr / 8-qtr trend | 🟨 | financial trend ✅; operational KPIs not shown yet. **Found (8 Dec):** a Screener Insights collector already exists (`screener-insights-refresh.yml`, the table the user screenshotted — e.g. Devyani KFC ADS/SSSG/store count) and holds KPI rows for 550 companies (99 portfolio), but Screener has refused the stored login (403) 16 times in a row, so reads are from Sep–Dec. Plan: user adds fresh Screener Premium credentials, then show these KPI rows in the 5-Minute Idea |
 | G5 | Broker TP range | ✅ | street table |
 | G6 | EPS CAGR FY26→28/29 + number of brokers | 🟨 | #1643 (G6 commits): broker count and the column are there. **Gap (browser check 7 Dec):** 0 of 1,123 captured broker reports carry a forward EPS CAGR, so the popup shows a single-year EPS only |
 | G7 | Reconcile duplicate broker targets ("22% upside") | ✅ | #1643 |
@@ -144,10 +144,10 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 | K1 | Private portfolio layout from last month's email | ❓ | GlowVentures dashboard; need the email |
 
 ### Totals (7 Dec 2026, after A5, F2, B2, B1, B5, C1–C9, the browser cross-check and the interest-cover fill)
-- ✅ **Done: 46** — A3, A4, A5, A6, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D12, E2, F1, F3, G1–G3, G5, G7–G13, H1, H2, H3, H5, J1
+- ✅ **Done: 47** — A3, A4, A5, A6, A7, A8, B1, B2, B4, B5, C2, C3, C5, C6, C7, C8, D1–D12, E2, F1, F3, G1–G3, G5, G7–G13, H1, H2, H3, H5, J1
 - 🟨 **Partly: 8** — B3, C1, C4, C9, F2 (switched on; live check pending), F4, G4, G6 (no forward EPS CAGR in the data)
 - ❌ **Not done: 2** — E1, I1
-- ⏳❓ **Waiting / unclear: 7** — A1, A2, A7, E3, G14, H4, K1
+- ⏳❓ **Waiting / unclear: 6** — A1, A2, E3, G14, H4, K1
 - 🔁 **Ongoing: 1** — I2
 
 ### Browser cross-check (7 Dec 2026)
@@ -519,6 +519,8 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
 - **7 Dec 2026 (19:45 UTC)** — interest-cover fill finished (6 chained walk runs, all 5,558 companies
   re-read; 4,359 now carry interest cover). Checked on the live Framework screen. D10 moved to done.
   Now 46 done, 8 partly, 2 not done, 7 waiting/unclear, 1 ongoing.
+- **8 Dec 2026** — A7 marked done: the user created the "Private investments" tab themselves.
+  Now 47 done, 8 partly, 2 not done, 6 waiting/unclear, 1 ongoing.
 
 ## Full transcript (as shared by the user, unedited)
 
