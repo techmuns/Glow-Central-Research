@@ -51,5 +51,10 @@ export function forTicker(ticker) {
     const empty = [fromFocus, fromCapture].find((c) => c && c.readStatus !== 'failed' && Array.isArray(c.rows) && !c.rows.length);
     return empty ? { company: empty, origin: empty === fromFocus ? 'focus' : 'capture', noTable: true } : null;
   }
-  return { company: best, origin: best === fromFocus ? 'focus' : 'capture' };
+  // A premium focus check that failed AFTER this copy was read: the table stays (with its own read date),
+  // and the caller says the latest check failed. A failure older than the copy is already superseded.
+  const failure = (focusMeta?.failed || []).find((f) => kpiKey(f.ticker) === key);
+  const lastCheckFailed = best.readStatus === 'failed'
+    || Boolean(failure && Date.parse(failure.at) > Date.parse(best.checkedAt));
+  return { company: best, origin: best === fromFocus ? 'focus' : 'capture', lastCheckFailed };
 }

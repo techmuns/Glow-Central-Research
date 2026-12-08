@@ -589,7 +589,24 @@ try {
   assert.equal(kpi.zeroForMissing, false, 'a period with no value is a dash, never a number');
   assert.deepEqual(kpiErrors, [], `no page errors on the KPI table: ${kpiErrors.join(' | ')}`);
   await kpiPage.close();
-  pass(`G4 KPI table in the 5-Minute Idea (${kpi.rows} metric rows, ${kpi.links} source links)`);
+  // A premium check that failed AFTER the held copy was read keeps the table and says the check failed.
+  const focusDoc = JSON.parse(readFileSync(resolve(root, 'data/screener-kpi-focus.json'), 'utf8'));
+  focusDoc.failed = [{ ticker: 'DATAPATTNS', reason: 'access-denied', at: new Date().toISOString() }];
+  const failPage = await context.newPage();
+  await failPage.route('**/data/screener-kpi-focus.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(focusDoc) }));
+  await failPage.goto(`${origin}/#/research/funnel?scope=universe`);
+  await failPage.locator('[data-table-scroll] tbody tr:not([aria-hidden="true"])').first().waitFor({ timeout: 30000 });
+  await failPage.locator('.fnl-right [data-table-search]').fill('Data Pattern');
+  await failPage.waitForTimeout(800);
+  await failPage.locator('.fnl-right [data-table-scroll] tbody tr:not([aria-hidden="true"])').first().click();
+  await failPage.locator('.fwd-switch').waitFor({ timeout: 8000 });
+  await failPage.click('[data-fwd-view="idea"]');
+  await failPage.waitForFunction(() => document.querySelector('[data-fwd-kpis-body] table'), null, { timeout: 20000 });
+  const failMeta = await failPage.locator('[data-fwk-meta]').textContent();
+  assert.match(failMeta, /latest check could not be read/, 'a later failed check is said, over the retained table');
+  assert.match(failMeta, /read \d{1,2} \w+ \d{4}/, 'the retained table keeps its own read date');
+  await failPage.close();
+  pass(`G4 KPI table in the 5-Minute Idea (${kpi.rows} metric rows, ${kpi.links} source links; a later failed check is stated)`);
 } catch (e) {
   failed = 1;
   console.error('  FAIL  ', e.message);
