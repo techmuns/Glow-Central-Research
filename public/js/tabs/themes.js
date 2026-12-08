@@ -11,17 +11,25 @@
 // Above them, the sector map (C5): drivers, blockers, winners and losers, top public and private — every
 // one of them a count or a list of records, never a judgement written here.
 import { TAB_META } from './catalog.js';
-import { THEMES, themeById, READING_LABEL, ORDER_OF } from '../data/themes.js';
+import { THEMES, themeById, READING_LABEL, ORDER_OF, themeFromDefinition } from '../data/themes.js';
 import * as tracker from '../data/theme-tracker.js';
+import * as customThemes from '../data/custom-themes.js';
+import { isCustomThemeId, MAX_WORDS } from '../data/custom-themes-shared.js';
 import * as refreshRegistry from '../core/refresh.js';
-import { sectionHead, scoreTable, openDrill } from '../ui/screener.js';
+import { sectionHead, scoreTable, openDrill, openModal, closeModal } from '../ui/screener.js';
 import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
 
 export const meta = TAB_META.themes;
-const VIEWS = [['public', 'Public'], ['private', 'Private'], ['updates', 'Updates'], ['theses', 'Theses']];
+const ALL_VIEWS = [['public', 'Public'], ['private', 'Private'], ['programmes', 'Programmes'], ['updates', 'Updates'], ['theses', 'Theses']];
+// C4: the built-in themes plus the desk's own (each with `status` 'built' | 'building').
+const themesAll = () => [...THEMES, ...customThemes.list().map((d) => ({ ...themeFromDefinition(d), status: d.status, def: d }))];
+const themeOf = (id) => themesAll().find((t) => t.id === id) || null;
+// C9: Programmes only for a theme that names programmes (a custom theme has none).
+const viewsFor = (theme) => ALL_VIEWS.filter(([id]) => id !== 'programmes' || theme.programmes?.length);
+let notice = null; // one line after a create / delete, in the desk's words
 const STATE_KEY = 'glow:themes:view:v1';
-let ctxRef = null, table = null, tableOwner = null, tableView = {}, offData = null, lifecycle = [];
+let ctxRef = null, table = null, tableOwner = null, tableView = {}, offData = null, offCustom = null, lifecycle = [];
 // The NEW baseline is fixed for the mounted visit: read once per theme before this visit marks anything
 // seen, so a repaint (a filter, a background re-read) keeps the badges; the stored watermark moves on
 // for the next visit only.
@@ -29,13 +37,16 @@ let baseline = {};
 // Updates show a page at a time; every counted row is reachable through "Show more".
 const UPDATES_PAGE = 150;
 let updatesShown = UPDATES_PAGE;
-let state = (() => { try { const v = JSON.parse(localStorage.getItem(STATE_KEY) || 'null'); if (v && typeof v === 'object') return { theme: themeById(v.theme) ? v.theme : THEMES[0].id, view: VIEWS.some(([id]) => id === v.view) ? v.view : 'public', india: v.india !== false, kind: ['all', 'filing', 'news', 'funding'].includes(v.kind) ? v.kind : 'all', mine: v.mine === true }; } catch {} return { theme: THEMES[0].id, view: 'public', india: true, kind: 'all', mine: false }; })();
+let state = (() => { try { const v = JSON.parse(localStorage.getItem(STATE_KEY) || 'null'); if (v && typeof v === 'object') return { theme: themeById(v.theme) || isCustomThemeId(v.theme) ? v.theme : THEMES[0].id, view: ALL_VIEWS.some(([id]) => id === v.view) ? v.view : 'public', india: v.india !== false, kind: ['all', 'filing', 'news', 'funding'].includes(v.kind) ? v.kind : 'all', mine: v.mine === true }; } catch {} return { theme: THEMES[0].id, view: 'public', india: true, kind: 'all', mine: false }; })();
 const save = () => { try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {} };
 
 const day = (v) => { const t = Date.parse(v || ''); return Number.isFinite(t) ? new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '—'; };
 const safeUrl = (v) => { try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null; } catch { return null; } };
 const link = (url, text) => { const u = safeUrl(url); return u ? `<a data-norow href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">${esc(text)} ↗</a>` : esc(text); };
 const pct = (v) => (Number.isFinite(v) ? `${v > 0 ? '+' : ''}${v.toFixed(1)}%` : '—');
+const crore = (v) => (Number.isFinite(v) ? `₹${v.toLocaleString('en-IN', { maximumFractionDigits: v < 100 ? 2 : 0 })} Cr` : '—');
+// C9: the stated value of a company's orders — a sum over the orders that state one, with the rest counted.
+const valueCell = (r) => (r.ordersWithValue ? `${crore(r.orderValueCr)}<span class="block text-[11px] text-slate-500">${r.ordersWithValue} of ${r.orders} order${r.orders === 1 ? '' : 's'} state a value${r.foreignOrders ? ` · ${r.foreignOrders} in another currency` : ''}</span>` : r.orders ? `<span class="text-slate-500" title="None of its order filings states a rupee value">not stated</span>` : '—');
 const READING_TONE = { b2b2g: 'bg-emerald-50 text-emerald-700 ring-emerald-200', direct: 'bg-amber-50 text-amber-700 ring-amber-200', prime: 'bg-slate-100 text-slate-700 ring-slate-200', both: 'bg-indigo-50 text-indigo-700 ring-indigo-200', unknown: 'bg-white text-slate-500 ring-slate-200' };
 const readingChip = (r) => `<span class="inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${READING_TONE[r] || READING_TONE.unknown}" title="${esc(ORDER_OF[r] || '')}">${esc(READING_LABEL[r] || r)}</span>`;
 const seg = (attr, value, label, on) => `<button type="button" ${attr}="${esc(value)}" aria-pressed="${on}" class="rounded-md px-2.5 py-1 text-xs font-semibold ${on ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">${label}</button>`;
@@ -45,10 +56,11 @@ function sectorMap(d) {
   const india = d.signals.filter((s) => s.india !== false);
   const news = india.filter((s) => s.kind === 'news');
   const drivers = news.filter((s) => s.bucket === 'driver'), blockers = news.filter((s) => s.bucket === 'blocker');
-  const priced = d.public.filter((r) => Number.isFinite(r.return6m) && r.reading !== 'unknown');
+  const priced = d.public.filter((r) => Number.isFinite(r.return6m) && (d.custom ? r.themeFilings > 0 : r.reading !== 'unknown'));
   const winners = [...priced].sort((a, b) => b.return6m - a.return6m).slice(0, 5);
   const losers = [...priced].sort((a, b) => a.return6m - b.return6m).filter((r) => r.return6m < 0).slice(0, 5);
-  const topPublic = d.public.filter((r) => r.reading === 'b2b2g' || r.reading === 'both').slice(0, 5);
+  const custom = !!d.custom;
+  const topPublic = custom ? [...d.public].sort((a, b) => b.themeFilings - a.themeFilings || b.orders - a.orders).filter((r) => r.themeFilings).slice(0, 5) : d.public.filter((r) => r.reading === 'b2b2g' || r.reading === 'both').slice(0, 5);
   const topPrivate = [...d.private].filter((p) => p.latest.date).slice(0, 5);
   const mine = [...d.public.filter((r) => r.inBook).map((r) => r.name), ...d.private.filter((p) => p.family).map((p) => p.name)];
   const list = (items, fmt, empty) => (items.length ? `<ul class="mt-1.5 space-y-1">${items.map((x) => `<li class="text-xs leading-snug text-slate-700">${fmt(x)}</li>`).join('')}</ul>` : `<p class="mt-1.5 text-xs text-slate-500">${empty}</p>`);
@@ -61,15 +73,18 @@ function sectorMap(d) {
     <div class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
       ${box('Drivers', drivers.length, list(drivers.slice(0, 4), headline, 'No headline with a driver word yet.'), 'Headlines with words like order, approval, DAC, export, indigenisation.')}
       ${box('Blockers', blockers.length, list(blockers.slice(0, 4), headline, 'No headline with a blocker word in this window.'), 'Headlines with words like delay, cancel, ban, probe, shortage.')}
-      ${box('Top public · B2B2G', topPublic.length, list(topPublic, (r) => `<strong>${esc(r.name)}</strong> — ${r.primeOrders} order${r.primeOrders === 1 ? '' : 's'} from ${esc(r.customers.filter((c) => c.kind === 'prime').map((c) => c.name).join(', ') || 'defence businesses')}`, 'No listed company yet has a filed order from a defence business.'), 'Companies whose own filings name a defence business as the customer.')}
-      ${box('Winning · 6-month price', null, list(winners, (r) => `<strong>${esc(r.name)}</strong> ${pct(r.return6m)} · ${esc(READING_LABEL[r.reading])}`, 'No prices captured for these companies.'), 'Share-price return over six months, from the daily price capture.')}
-      ${box('Losing · 6-month price', null, list(losers, (r) => `<strong>${esc(r.name)}</strong> ${pct(r.return6m)} · ${esc(READING_LABEL[r.reading])}`, 'No company in the theme is down over six months.'), 'A fall in the share price, not a verdict on the business.')}
-      ${box('Top private · latest rounds', d.private.length, list(topPrivate, (p) => `<strong>${esc(p.name)}</strong> — ${esc(p.latest.amount || 'amount not stated')} · ${esc(day(p.latest.date))}`, 'No private round captured yet.'), 'Funding rounds filed under defence, drone or aerospace sub-sectors.')}
+      ${custom
+    ? box('Top public · most filings with the theme’s words', topPublic.length, list(topPublic, (r) => `<strong>${esc(r.name)}</strong> — ${r.themeFilings} filing${r.themeFilings === 1 ? '' : 's'}`, 'No listed company’s filings carry the theme’s words yet.'), 'Companies whose own exchange filings carry the theme’s words.')
+    : box('Top public · B2B2G', topPublic.length, list(topPublic, (r) => `<strong>${esc(r.name)}</strong> — ${r.primeOrders} order${r.primeOrders === 1 ? '' : 's'} from ${esc(r.customers.filter((c) => c.kind === 'prime').map((c) => c.name).join(', ') || 'defence businesses')}`, 'No listed company yet has a filed order from a defence business.'), 'Companies whose own filings name a defence business as the customer.')}
+      ${box('Winning · 6-month price', null, list(winners, (r) => `<strong>${esc(r.name)}</strong> ${pct(r.return6m)}${custom ? '' : ` · ${esc(READING_LABEL[r.reading])}`}`, 'No prices captured for these companies.'), 'Share-price return over six months, from the daily price capture.')}
+      ${box('Losing · 6-month price', null, list(losers, (r) => `<strong>${esc(r.name)}</strong> ${pct(r.return6m)}${custom ? '' : ` · ${esc(READING_LABEL[r.reading])}`}`, 'No company in the theme is down over six months.'), 'A fall in the share price, not a verdict on the business.')}
+      ${box('Top private · latest rounds', d.private.length, list(topPrivate, (p) => `<strong>${esc(p.name)}</strong> — ${esc(p.latest.amount || 'amount not stated')} · ${esc(day(p.latest.date))}`, 'No private round captured yet.'), custom ? 'Funding rounds whose reports carry the theme’s words.' : 'Funding rounds filed under defence, drone or aerospace sub-sectors.')}
     </div></section>`;
 }
 
 // ---- Public / Private tables ---------------------------------------------------------------------------
-function publicDrill(r) {
+function publicDrill(r, custom = false) {
+  if (custom) return customDrill(r);
   const ev = r.evidence.map((f) => `<li class="rounded-lg p-2 ring-1 ring-slate-100"><p class="text-xs text-slate-500">${esc(day(f.date))} · ${esc(f.source)}${f.customer ? ` · customer: <strong class="${f.customerKind === 'prime' ? 'text-emerald-700' : 'text-amber-700'}">${esc(f.customer)}</strong> (${f.customerKind === 'prime' ? 'a defence business' : 'the government'})` : ''}</p><p class="mt-0.5 text-sm text-slate-800">${link(f.url, f.text)}</p></li>`).join('');
   openDrill({ name: r.name, sub: [r.ticker, r.industry, r.marketCap].filter(Boolean).join(' · ') || 'Listed company',
     beforeGroupsHtml: `<section data-theme-company class="mt-1"><div class="flex flex-wrap items-center gap-2">${readingChip(r.reading)}<span class="text-xs text-slate-500">${esc(ORDER_OF[r.reading])}</span>${r.inBook ? '<span class="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-100">Your holding</span>' : ''}</div>
@@ -78,6 +93,16 @@ function publicDrill(r) {
       <h3 class="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Evidence · its own filings, newest first</h3>
       ${ev ? `<ol class="mt-2 space-y-2">${ev}</ol>` : '<p class="mt-2 text-sm text-slate-600">No filing in the window names a customer or mentions defence; it is in the theme by its classification or name.</p>'}
       <p class="mt-3 text-xs text-slate-500">The reading comes only from the buyer each filing names. A filing that names no buyer is listed but decides nothing. Open the filing to confirm.</p></section>` });
+}
+function customDrill(r) {
+  const ev = r.evidence.map((f) => `<li class="rounded-lg p-2 ring-1 ring-slate-100"><p class="text-xs text-slate-500">${esc(day(f.date))} · ${esc(f.source)}${f.order ? ' · order filing' : ''}</p><p class="mt-0.5 text-sm text-slate-800">${link(f.url, f.text)}</p></li>`).join('');
+  openDrill({ name: r.name, sub: [r.ticker, r.industry, r.marketCap].filter(Boolean).join(' · ') || 'Listed company',
+    beforeGroupsHtml: `<section data-theme-company class="mt-1">${r.inBook ? '<span class="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-100">Your holding</span>' : ''}
+      <p class="mt-2 text-sm text-slate-700">Filings with the theme’s words: <strong>${r.themeFilings}</strong> · order filings: ${r.orders}${r.ordersWithValue ? ` · stated order value ${esc(crore(r.orderValueCr))} over ${r.ordersWithValue}` : ''}.</p>
+      <p class="mt-1 text-xs text-slate-500">Why it is in the theme: ${esc(r.why.join('; '))}.</p>
+      <h3 class="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Evidence · its own filings, newest first</h3>
+      ${ev ? `<ol class="mt-2 space-y-2">${ev}</ol>` : '<p class="mt-2 text-sm text-slate-600">It is in the theme by its name; no filing in the window carries the theme’s words.</p>'}
+      <p class="mt-3 text-xs text-slate-500">A word in a filing, not a verified event. Open the filing to confirm.</p></section>` });
 }
 function privateDrill(p) {
   openDrill({ name: p.name, sub: [p.sector, p.subsector].filter(Boolean).join(' · ') || 'Private company',
@@ -92,26 +117,38 @@ function privateDrill(p) {
 const ORDER_FILTER = { label: 'Order', options: [{ value: 'all', label: 'All companies' }, { value: 'b2b2g', label: '2nd order · supplies defence businesses (B2B2G)' }, { value: 'direct', label: '1st order · sells directly to government' }, { value: 'prime', label: '1st order · defence businesses others supply' }, { value: 'both', label: 'Both' }, { value: 'unknown', label: 'Customer not named yet' }], match: (r, v) => !v || v === 'all' || r.reading === v };
 
 function publicTable(d) {
+  const custom = !!d.custom;
+  const valueCol = { label: 'Stated order value', get: valueCell, html: true, align: 'right', sortable: true, sortValue: (r) => r.orderValueCr ?? -1 };
+  const columns = custom ? [
+    { label: 'Filings with the theme’s words', get: (r) => String(r.themeFilings), align: 'right', sortable: true, sortValue: (r) => r.themeFilings },
+    { label: 'Order filings', get: (r) => String(r.orders), align: 'right', sortable: true, sortValue: (r) => r.orders },
+    valueCol,
+    { label: 'Latest filing', get: (r) => day(r.lastFilingAt), sortable: true, sortValue: (r) => r.lastFilingAt || '' },
+    { label: '6M price', get: (r) => pct(r.return6m), align: 'right', sortable: true, sortValue: (r) => (Number.isFinite(r.return6m) ? r.return6m : -1e9) },
+    { label: 'Market cap', get: (r) => r.marketCap || '—', align: 'right' },
+  ] : null;
   return scoreTable({ rows: d.public, key: (r) => r.key, name: (r) => r.name, watchKey: (r) => r.ticker || null, showRank: false, showAvatar: false, dense: true, wrapHeads: true, nameMaxPx: 240,
     sub: (r) => [r.ticker, r.inBook ? 'Your holding' : ''].filter(Boolean).join(' · '),
     searchPlaceholder: 'Search company, customer or ticker...', searchable: (r) => [r.name, r.ticker, ...r.customers.map((c) => c.name)].join(' '),
-    columns: [
+    columns: columns || [
       { label: 'Reading', get: (r) => readingChip(r.reading), html: true, sortable: true, sortValue: (r) => ['b2b2g', 'both', 'unknown', 'prime', 'direct'].indexOf(r.reading) },
       { label: 'Orders from defence businesses', get: (r) => String(r.primeOrders), align: 'right', sortable: true, sortValue: (r) => r.primeOrders },
       { label: 'Orders from government', get: (r) => String(r.govOrders), align: 'right', sortable: true, sortValue: (r) => r.govOrders },
       { label: 'Named customers', get: (r) => `<div style="max-width:220px;white-space:normal">${esc(r.customers.map((c) => c.name).join(', ') || '—')}</div>`, html: true },
+      valueCol,
       { label: 'Defence filings', get: (r) => String(r.themeFilings), align: 'right', sortable: true, sortValue: (r) => r.themeFilings },
       { label: 'Latest filing', get: (r) => day(r.lastFilingAt), sortable: true, sortValue: (r) => r.lastFilingAt || '' },
       { label: '6M price', get: (r) => pct(r.return6m), align: 'right', sortable: true, sortValue: (r) => (Number.isFinite(r.return6m) ? r.return6m : -1e9) },
       { label: 'Market cap', get: (r) => r.marketCap || '—', align: 'right' },
     ],
-    filters: [ORDER_FILTER], initialView: tableView.public, countNoun: 'companies', onRowClick: publicDrill, emptyMessage: 'No listed company matches these filters.',
+    filters: custom ? null : [ORDER_FILTER], initialView: tableView.public, countNoun: 'companies', onRowClick: (r) => publicDrill(r, custom), emptyMessage: 'No listed company matches these filters.',
     exportName: `glow-theme-${d.themeId}-public`,
     onExport: (rows) => exportRows({ filename: `glow-theme-${d.themeId}-public`, sheetName: 'Public', rows, columns: [
       { key: 'name', header: 'Company', get: (r) => r.name }, { key: 'ticker', header: 'Ticker', get: (r) => r.ticker || '' },
-      { key: 'reading', header: 'Reading (from the buyer its own filings name)', get: (r) => READING_LABEL[r.reading] }, { key: 'order', header: 'Order', get: (r) => ORDER_OF[r.reading] },
+      ...(custom ? [] : [{ key: 'reading', header: 'Reading (from the buyer its own filings name)', get: (r) => READING_LABEL[r.reading] }, { key: 'order', header: 'Order', get: (r) => ORDER_OF[r.reading] }]),
+      { key: 'orderValueCr', header: 'Stated order value (₹ crore, orders that state one)', get: (r) => r.orderValueCr ?? '' }, { key: 'ordersWithValue', header: 'Orders stating a value', get: (r) => r.ordersWithValue ?? 0 }, { key: 'orders', header: 'Order filings', get: (r) => r.orders },
       { key: 'primeOrders', header: 'Orders from defence businesses', get: (r) => r.primeOrders }, { key: 'govOrders', header: 'Orders from government', get: (r) => r.govOrders },
-      { key: 'customers', header: 'Named customers', get: (r) => r.customers.map((c) => `${c.name} (${c.kind})`).join('; ') }, { key: 'themeFilings', header: 'Defence filings', get: (r) => r.themeFilings },
+      { key: 'customers', header: 'Named customers', get: (r) => r.customers.map((c) => `${c.name} (${c.kind})`).join('; ') }, { key: 'themeFilings', header: custom ? 'Filings with the theme’s words' : 'Defence filings', get: (r) => r.themeFilings },
       { key: 'return6m', header: '6M price return %', get: (r) => r.return6m ?? '' }, { key: 'inBook', header: 'Family holding', get: (r) => (r.inBook ? 'Yes' : '') },
       { key: 'why', header: 'Why in the theme', get: (r) => r.why.join('; '), width: 50 }, { key: 'evidence', header: 'Evidence (filings)', get: (r) => r.evidence.map((f) => `${f.date} ${f.text} ${f.url || ''}`).join('\n'), width: 80 }] }) });
 }
@@ -159,36 +196,110 @@ function updatesHtml(d, seenBefore) {
     ${rows.length ? `<ol class="mt-3 space-y-2 overflow-y-auto pr-1 scrollbar-thin" style="max-height:min(720px, calc(100vh - 260px))">${rows.slice(0, updatesShown).map(item).join('')}</ol>${rows.length > updatesShown ? `<div class="mt-2 flex items-center gap-2 text-xs text-slate-500"><span>Showing the newest ${updatesShown} of ${rows.length}.</span><button type="button" data-theme-more class="rounded-md px-2 py-1 font-semibold text-brand-600 ring-1 ring-slate-200 hover:bg-slate-50">Show ${Math.min(UPDATES_PAGE, rows.length - updatesShown)} more</button></div>` : ''}` : '<p class="mt-3 text-sm text-slate-600">No update matches these choices.</p>'}
     <p class="mt-3 text-xs text-slate-500">Filings of companies in the theme, headlines with the theme’s words (share-price chatter left out) and funding rounds, newest first. “Driver” and “Blocker” are words in the headline, not a verdict. NEW means newer than your last visit to this tab on this device.</p></section>`;
 }
-function thesesHtml(theme) {
-  return `<section data-theme-theses class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-    <h3 class="font-display text-sm font-bold text-slate-900">What investors and analysts have published</h3>
+// C9: programmes — every filing and headline in the window that names one, grouped.
+function programmesHtml(d) {
+  const list = d.programmes || [];
+  const live = list.filter((p) => p.count), quiet = list.filter((p) => !p.count);
+  const item = (x) => `<li class="text-xs leading-snug text-slate-700"><span class="text-slate-500">${esc(day(x.date))} · ${x.kind === 'filing' ? 'Filing' : 'News'}${x.company ? ` · ${esc(x.company)}` : ''}</span><br>${link(x.url, x.title)}</li>`;
+  return `<section data-theme-programmes class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+    <h3 class="font-display text-sm font-bold text-slate-900">Programmes</h3>
+    <p class="mt-1 text-xs text-slate-500">Each defence programme with the India filings and headlines that name it, last ${d.inputs.newsDays} days of news and ${d.inputs.filingDays} of filings. A name in a headline or filing, not a verified award.</p>
+    ${live.length ? `<div class="mt-3 grid gap-3 md:grid-cols-2">${live.map((p) => `<article data-theme-programme="${esc(p.id)}" class="rounded-xl p-3 ring-1 ring-slate-100">
+      <div class="flex flex-wrap items-baseline justify-between gap-2"><h4 class="text-sm font-semibold text-slate-900">${esc(p.label)}</h4><span class="text-xs text-slate-500">${p.count} mention${p.count === 1 ? '' : 's'} · ${p.filings} filing${p.filings === 1 ? '' : 's'} · ${p.news} headline${p.news === 1 ? '' : 's'}</span></div>
+      ${p.portfolio ? '<p class="mt-1 text-[11px] font-semibold text-amber-800">Names one of your holdings</p>' : ''}
+      ${p.companies.length ? `<p class="mt-1 text-xs text-slate-600">Companies named: ${esc(p.companies.map((c) => `${c.name} (${c.n})`).join(', '))}</p>` : ''}
+      <ul class="mt-2 space-y-1.5">${p.latest.map(item).join('')}</ul></article>`).join('')}</div>` : '<p class="mt-3 text-sm text-slate-600">No programme is named in the window.</p>'}
+    ${quiet.length ? `<p class="mt-3 text-xs text-slate-500">Not named in the window: ${esc(quiet.map((p) => p.label).join(' · '))}.</p>` : ''}</section>`;
+}
+function thesesHtml(theme, d) {
+  const found = d?.thesesFound || [];
+  const published = theme.theses?.length ? `<h3 class="font-display text-sm font-bold text-slate-900">What investors and analysts have published</h3>
     <ol class="mt-3 grid gap-2 md:grid-cols-2">${theme.theses.map((t) => `<li data-theme-thesis class="rounded-xl p-3 ring-1 ring-slate-100"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${esc(t.kind)} · ${esc(t.publisher)}${t.date ? ` · ${esc(t.date)}` : ''}</p><p class="mt-1 text-sm font-semibold text-slate-900">${link(t.url, t.title)}</p><p class="mt-1 text-xs text-slate-600">${esc(t.covers)}</p></li>`).join('')}</ol>
-    <p class="mt-3 text-xs text-slate-500">Found by web search on 7 Dec 2026. The one-line note under each is our summary of what the search result says it covers — not a quote. Where a bank’s own note is not public, the entry is the press report of it, and says so. Open the source before relying on it.</p></section>`;
+    <p class="mt-3 text-xs text-slate-500">Found by web search on 7 Dec 2026. The one-line note under each is our summary of what the search result says it covers — not a quote. Where a bank’s own note is not public, the entry is the press report of it, and says so. Open the source before relying on it.</p>` : '';
+  const auto = `<h3 class="${published ? 'mt-6 ' : ''}font-display text-sm font-bold text-slate-900">Found in the news · updated automatically</h3>
+    <p class="mt-1 text-xs text-slate-500">Headlines in the news capture that name an investor or analyst house (Goldman Sachs, Jefferies, Motilal Oswal, Peak XV, Blume, …) and carry the theme’s words, last ${d?.inputs?.thesisDays || 180} days, newest first. Rebuilt after every news capture. The house is a name in the headline, not a verified report.</p>
+    ${found.length ? `<ol data-theme-theses-found class="mt-3 space-y-2">${found.map((t) => `<li class="rounded-xl p-3 ring-1 ring-slate-100"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${esc(t.house)} · ${esc(day(t.at || t.date))}${t.publisher ? ` · ${esc(t.publisher)}` : ''}</p><p class="mt-1 text-sm text-slate-800">${link(t.url, t.title)}</p></li>`).join('')}</ol>${d.thesesFoundCount > found.length ? `<p class="mt-2 text-xs text-slate-500">Showing the newest ${found.length} of ${d.thesesFoundCount}.</p>` : ''}` : '<p data-theme-theses-found class="mt-3 text-sm text-slate-600">No headline in the window names an investor or analyst house with the theme’s words.</p>'}`;
+  return `<section data-theme-theses class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">${published}${auto}</section>`;
+}
+
+// ---- C4: the desk's own themes --------------------------------------------------------------------------
+function newThemeForm() {
+  const field = (name, label, hint, tag = 'input', extra = '') => `<label class="block"><span class="text-xs font-semibold text-slate-700">${label}</span>${hint ? `<span class="block text-[11px] text-slate-500">${hint}</span>` : ''}
+    ${tag === 'textarea' ? `<textarea name="${name}" rows="2" class="mt-1 w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm" ${extra}></textarea>` : `<input name="${name}" type="text" class="mt-1 w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm" ${extra}>`}</label>`;
+  return `<form data-theme-new class="p-6 space-y-3">
+    <h2 class="font-display text-lg font-bold text-slate-900">New theme</h2>
+    <p class="text-xs text-slate-500">Your own label, not a GICS sector. The tracker reads every exchange filing, headline and funding round for the words you give, and keeps one page for the theme: listed companies, private companies, updates and analyst views. It is built in a few minutes and then after every capture. Shared with the whole desk.</p>
+    ${field('label', 'Name', 'For example: Electric vehicles (India)', 'input', 'required maxlength="60" minlength="3" data-theme-new-label')}
+    ${field('words', 'Words that put a filing or headline in the theme', `Separate with commas — e.g. electric vehicle, EV, battery cells, charging station (up to ${MAX_WORDS}). Short capital words like EV must be written in capitals in the source too.`, 'textarea', 'required data-theme-new-words')}
+    ${field('excludeWords', 'Words that keep a headline out (optional)', 'e.g. EV stocks, share price', 'textarea')}
+    ${field('include', 'What is in the theme (optional)', 'One sentence the desk will see above the tracker.', 'textarea', 'maxlength="400"')}
+    ${field('exclude', 'What is kept aside (optional)', '', 'textarea', 'maxlength="400"')}
+    ${field('createdBy', 'Your name (optional)', '', 'input', 'maxlength="60"')}
+    <p data-theme-new-error class="hidden rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-700 ring-1 ring-rose-100"></p>
+    <div class="flex justify-end gap-2 pt-2"><button type="button" data-modal-close class="rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+      <button type="submit" data-theme-new-save class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700">Create theme</button></div></form>`;
+}
+function openNewTheme() {
+  openModal(newThemeForm());
+  const form = document.querySelector('[data-theme-new]');
+  form?.querySelector('[data-theme-new-label]')?.focus();
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(form), err = form.querySelector('[data-theme-new-error]'), btn = form.querySelector('[data-theme-new-save]');
+    btn.disabled = true; btn.textContent = 'Creating…'; err.classList.add('hidden');
+    try {
+      const out = await customThemes.create({ label: f.get('label'), words: f.get('words'), excludeWords: f.get('excludeWords'), include: f.get('include'), exclude: f.get('exclude'), createdBy: f.get('createdBy') });
+      if (out.outcome === 'exists') throw Error('A theme with this name already exists — pick it from the list.');
+      if (out.outcome === 'limit') throw Error('The desk already has the most themes allowed (25). Delete one first.');
+      state = { ...state, theme: out.id, view: 'public' }; save();
+      notice = out.build?.dispatched ? 'Theme created. Its tracker is being built now — it usually takes a few minutes.' : 'Theme created. Its tracker is built at the next hourly run.';
+      closeModal(); void customThemes.load(); paint();
+    } catch (error) {
+      err.textContent = String(error?.message || error).replace(/^Invalid custom theme/, 'Check the form'); err.classList.remove('hidden');
+      btn.disabled = false; btn.textContent = 'Create theme';
+    }
+  });
 }
 
 // ---- Page ------------------------------------------------------------------------------------------------
 function paint() {
   if (!ctxRef) return;
-  const root = ctxRef.root, theme = themeById(state.theme) || THEMES[0];
+  // A remembered theme the desk has since deleted falls back to the first, once the list has been read.
+  if (!themeOf(state.theme) && !['idle'].includes(customThemes.storeStatus()) && !(customThemes.storeStatus() === 'failed' && isCustomThemeId(state.theme))) { state = { ...state, theme: THEMES[0].id }; save(); void tracker.load(state.theme); }
+  const root = ctxRef.root, theme = themeOf(state.theme) || THEMES[0];
+  const VIEWS = viewsFor(theme);
+  if (!VIEWS.some(([id]) => id === state.view)) state = { ...state, view: 'public' };
   if (table) { tableView[tableOwner] = table.view; }
   const st = tracker.status(theme.id), d = tracker.data(theme.id);
-  const picker = THEMES.length > 1 ? `<select data-theme-pick aria-label="Theme" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm">${THEMES.map((t) => `<option value="${esc(t.id)}" ${t.id === theme.id ? 'selected' : ''}>${esc(t.label)}</option>`).join('')}</select>` : `<span class="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100">${esc(theme.label)}</span>`;
+  const all = themesAll();
+  const opt = (t) => `<option value="${esc(t.id)}" ${t.id === theme.id ? 'selected' : ''}>${esc(t.label)}${t.status === 'building' ? ' (building…)' : ''}</option>`;
+  const customs = all.filter((t) => t.custom);
+  const canCreate = customThemes.storeStatus() === 'ready';
+  const picker = `<div class="flex flex-wrap items-center gap-2"><select data-theme-pick aria-label="Theme" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm"><optgroup label="Built in">${THEMES.map(opt).join('')}</optgroup>${customs.length ? `<optgroup label="The desk’s own">${customs.map(opt).join('')}</optgroup>` : ''}</select>
+    <button type="button" data-theme-new-open ${canCreate ? '' : 'disabled title="Themes are created on the shared store, which this copy of the dashboard cannot reach right now."'} class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:text-slate-400">+ New theme</button>
+    ${theme.custom && canCreate ? `<button type="button" data-theme-delete="${esc(theme.id)}" class="rounded-lg px-2 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">Delete theme</button>` : ''}</div>`;
+  const noticeHtml = notice ? `<p data-theme-notice class="mb-3 rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800 ring-1 ring-indigo-100">${esc(notice)}</p>` : '';
   const rule = `<div data-theme-rule class="mb-4 grid gap-2 md:grid-cols-2">
     <p class="rounded-xl bg-emerald-50/60 px-3 py-2 text-xs text-emerald-900 ring-1 ring-emerald-100"><strong>In the theme (the target):</strong> ${esc(theme.include)}</p>
     <p class="rounded-xl bg-amber-50/60 px-3 py-2 text-xs text-amber-900 ring-1 ring-amber-100"><strong>Kept aside:</strong> ${esc(theme.exclude)}</p></div>`;
-  const head = sectionHead({ title: 'Themes', description: `${esc(theme.askedBy)} Your own label, not a GICS sector.`, meta: picker });
+  const head = `${sectionHead({ title: 'Themes', description: `${esc(theme.askedBy)} Your own label, not a GICS sector.`, meta: picker })}${noticeHtml}`;
+  if (st === 'idle') void tracker.load(theme.id);   // a theme picked or created just now has not been read yet
   if (st === 'idle' || st === 'loading') { root.innerHTML = `${head}${rule}<p class="text-sm text-slate-500">Reading the theme tracker…</p>`; table = null; tableOwner = null; wire(root); return; }
+  if (st === 'failed' && theme.custom) { root.innerHTML = `${head}${rule}<p data-theme-building class="text-sm text-slate-600">${theme.status === 'building' ? 'This theme’s tracker is being built — it usually takes a few minutes after a theme is created. This page checks again on its own.' : `The theme tracker could not be read (${esc(tracker.readError(theme.id) || 'unreadable')}). This is a failed read, not an empty theme.`}</p>`; table = null; tableOwner = null; wire(root); return; }
   if (st === 'failed') { root.innerHTML = `${head}${rule}<p class="text-sm text-slate-600">The theme tracker could not be read (${esc(tracker.readError(theme.id) || 'unreadable')}). This is a failed read, not an empty theme.</p>`; table = null; tableOwner = null; wire(root); return; }
   if (!Object.hasOwn(baseline, theme.id)) baseline[theme.id] = tracker.lastSeen(theme.id);
   const seenBefore = baseline[theme.id];
   const fresh = d.signals.filter((s) => seenBefore && s.date > seenBefore).length;
-  const counts = { public: d.public.length, private: d.private.length, updates: fresh ? `${fresh} new` : d.signals.length, theses: theme.theses.length };
+  const counts = { public: d.public.length, private: d.private.length, programmes: (d.programmes || []).filter((p) => p.count).length, updates: fresh ? `${fresh} new` : d.signals.length, theses: (theme.theses?.length || 0) + (d.thesesFoundCount || 0) };
   const tabs = `<div data-theme-views class="mb-3 inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${VIEWS.map(([id, label]) => seg('data-theme-view', id, `${label} <span class="${state.view === id ? 'text-indigo-100' : 'text-slate-400'}">${counts[id]}</span>`, state.view === id)).join('')}</div>`;
   table = state.view === 'public' ? publicTable(d) : state.view === 'private' ? privateTable(d) : null;
   tableOwner = table ? state.view : null;
-  const body = table ? table.html : state.view === 'updates' ? updatesHtml(d, seenBefore) : thesesHtml(theme);
+  const body = table ? table.html : state.view === 'updates' ? updatesHtml(d, seenBefore) : state.view === 'programmes' ? programmesHtml(d) : thesesHtml(theme, d);
+  const howRead = d.custom
+    ? `A company is in the theme when its name or its own exchange filings carry the theme’s words (${esc(d.custom.words.join(', '))}); a headline or funding round when its title does${d.custom.excludeWords?.length ? `, unless it carries ${esc(d.custom.excludeWords.join(', '))}` : ''}. A word, not a verified event.`
+    : 'A listed company’s reading comes from the buyer its own filings name: an order from HAL, BEL, Mazagon Dock or another defence business means it supplies them (B2B2G); an order from the Ministry of Defence, DRDO or the forces means it sells to government directly.';
   root.innerHTML = `${head}${rule}${sectorMap(d)}${tabs}${body}
-    <p class="mt-3 text-xs text-slate-500">Tracker built ${esc(day(d.generatedAt))} from ${d.inputs.filings.toLocaleString('en-IN')} exchange filings (${esc(day(d.inputs.filingsFrom))} – ${esc(day(d.inputs.filingsTo))}), the news capture and ${d.inputs.fundingDeals.toLocaleString('en-IN')} private funding reports; rebuilt after each capture. A listed company’s reading comes from the buyer its own filings name: an order from HAL, BEL, Mazagon Dock or another defence business means it supplies them (B2B2G); an order from the Ministry of Defence, DRDO or the forces means it sells to government directly.</p>`;
+    <p class="mt-3 text-xs text-slate-500">Tracker built ${esc(day(d.generatedAt))} from ${d.inputs.filings.toLocaleString('en-IN')} exchange filings (${esc(day(d.inputs.filingsFrom))} – ${esc(day(d.inputs.filingsTo))}), the news capture and ${d.inputs.fundingDeals.toLocaleString('en-IN')} private funding reports; rebuilt after each capture. ${howRead} An order’s value is the first rupee amount its own filing states; the same order filed on BSE and NSE on one day counts once, and an amount in another currency is counted, never converted.</p>`;
   if (table) table.wire(root);
   wire(root);
   if (state.view === 'updates') tracker.markSeen(theme.id, d.signals[0]?.date);
@@ -199,7 +310,16 @@ function wire(root) {
     updatesShown += UPDATES_PAGE; paint();
     const next = ctxRef?.root.querySelector('[data-theme-updates] ol'); if (next && top != null) next.scrollTop = top;
   });
-  root.querySelector('[data-theme-pick]')?.addEventListener('change', (e) => { state = { ...state, theme: e.target.value }; save(); void tracker.load(state.theme); paint(); });
+  root.querySelector('[data-theme-pick]')?.addEventListener('change', (e) => { state = { ...state, theme: e.target.value }; notice = null; save(); void tracker.load(state.theme); paint(); });
+  root.querySelector('[data-theme-new-open]')?.addEventListener('click', openNewTheme);
+  root.querySelector('[data-theme-delete]')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget, id = btn.dataset.themeDelete;
+    if (btn.dataset.confirm !== 'yes') { btn.dataset.confirm = 'yes'; btn.textContent = 'Delete for the whole desk?'; return; }
+    btn.disabled = true;
+    try { await customThemes.remove(id); state = { ...state, theme: THEMES[0].id }; notice = 'Theme deleted.'; save(); void tracker.load(state.theme); }
+    catch (error) { notice = `The theme could not be deleted: ${String(error?.message || error)}`; }
+    paint();
+  });
   root.querySelectorAll('[data-theme-view]').forEach((b) => b.addEventListener('click', () => { if (table) tableView[tableOwner] = table.view; table = null; tableOwner = null; state = { ...state, view: b.dataset.themeView }; save(); paint(); }));
   root.querySelectorAll('[data-theme-kind]').forEach((b) => b.addEventListener('click', () => { state = { ...state, kind: b.dataset.themeKind }; updatesShown = UPDATES_PAGE; save(); paint(); }));
   root.querySelector('[data-theme-india]')?.addEventListener('change', (e) => { state = { ...state, india: e.target.checked }; updatesShown = UPDATES_PAGE; save(); paint(); });
@@ -208,10 +328,11 @@ function wire(root) {
 export function render(ctx) {
   ctxRef = ctx;
   offData ||= tracker.onChange(() => paint());
+  offCustom ||= customThemes.onChange(() => paint());
   if (!lifecycle.length) {
     // The tracker is rebuilt after every capture, so an open tab re-reads it on the visible-page tick,
     // on return to the page (sleep, another tab) and from the header's Refresh.
-    const recheck = () => { if (document.visibilityState !== 'hidden') void tracker.load(state.theme); };
+    const recheck = () => { if (document.visibilityState !== 'hidden') { void tracker.load(state.theme); void customThemes.load(); } };
     const timer = setInterval(recheck, 5 * 60000);
     const onVisible = () => { if (document.visibilityState === 'visible') recheck(); };
     document.addEventListener('visibilitychange', onVisible);
@@ -221,9 +342,10 @@ export function render(ctx) {
   }
   paint();
   void tracker.load(state.theme);
+  void customThemes.load();
 }
 export function destroy() {
-  offData?.(); offData = null; lifecycle.forEach((fn) => fn()); lifecycle = [];
+  offData?.(); offData = null; offCustom?.(); offCustom = null; lifecycle.forEach((fn) => fn()); lifecycle = [];
   if (table) tableView[tableOwner] = table.view; table = null; tableOwner = null; ctxRef = null;
   baseline = {}; updatesShown = UPDATES_PAGE;
 }

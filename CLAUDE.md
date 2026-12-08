@@ -5963,6 +5963,12 @@ reading comes only from the buyer its own filings name — never inferred; a pri
 word in its own description, labelled a hint. Drivers/blockers are headline words. Sector map, Public,
 Private, Updates (NEW since last visit, India only, my holdings) and Theses. Add a theme by adding one
 entry to `THEMES`. `verify-themes.mjs` and `verify-themes-ui.mjs` are the tests.
+**8 Dec 2026:** the desk creates its own themes on the screen (**+ New theme**: name + words; C4) — stored on
+`custom-themes:v1` (`/api/custom-themes`, server-made id, same-origin), copied before each build by
+`sync-custom-themes.mjs`, built by the same tracker with no buyer rule. **Programmes** view (C9: defence
+programmes named in India filings/headlines) and **Stated order value** (first rupee amount, BSE+NSE copy
+counted once, other currencies never converted). **Theses → Found in the news** (C1): headlines naming an
+investor/analyst house with the theme's words, rebuilt after each capture.
 
 **Private Market: many publishers, one row per deal (GLOW-OWNED, 12 November 2026).** Universe tracks
 funding and M&A of Indian private companies from Inc42's table plus Entrackr, ET, Mint, Business

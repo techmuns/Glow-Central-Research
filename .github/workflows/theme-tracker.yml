@@ -13,6 +13,11 @@ on:
   schedule:
     - cron: "53 * * * *"
   workflow_dispatch:
+    inputs:
+      source:
+        description: 'Who asked (button = a theme was created on the dashboard)'
+        required: false
+        default: 'manual'
 
 concurrency:
   group: theme-tracker
@@ -32,6 +37,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      # C4: the desk's own themes live on the shared store; copy them in first (a failed read keeps the
+      # committed list).
+      - name: Copy the desk's own themes
+        env:
+          CUSTOM_THEMES_BASE: https://glow-central-research.tech-441.workers.dev
+        run: node scripts/sync-custom-themes.mjs
 
       - name: Build the theme trackers
         run: node scripts/build-theme-tracker.mjs

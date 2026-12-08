@@ -83,6 +83,31 @@ export const THEMES = [{
   // C5: the sector map's drivers and blockers, as WORDS in a headline (a topic reading, never a verdict).
   driverWords: rx('\\b(?:approv(?:es|ed|al|als)|clears?|cleared|DAC|AoN|acceptance of necessity|orders?|contracts?|exports?|indigeni[sz]ation|Make in India|self-reliance|Atmanirbhar|budget|capex|procurement|tenders?|positive indigenisation list|emergency procurement|L1)\\b'),
   blockerWords: rx('\\b(?:delays?|delayed|cancel(?:s|led|lation)?|scrap(?:s|ped)?|probe|penalty|blacklist(?:ed)?|shortages?|import dependence|bottlenecks?|cuts?|halt(?:s|ed)?|bans?|banned|default(?:s|ed)?|slowdown|setback|grounded)\\b'),
+  // C9: the defence PROGRAMMES ("procurements, raises, program, portfolio impact" — the US hedge-fund format
+  // the client showed). A headline or filing joins a programme when it names it; every pattern is narrow
+  // enough not to catch a person or another company (Akash, Dhruv and Astra need a missile/helicopter word).
+  programmes: [
+    { id: 'tejas', label: 'Tejas / LCA fighter', re: rx('\\b(?:Tejas (?:Mk|Mark|LCA|fighters?|jets?|aircraft)|LCA(?: Tejas| Mk)|Light Combat Aircraft)(?![A-Za-z])') },
+    { id: 'amca', label: 'AMCA stealth fighter', re: rx('\\b(?:AMCA|Advanced Medium Combat Aircraft)(?![A-Za-z])') },
+    { id: 'fighters', label: 'Rafale / Su-30 / MRFA fighters', re: rx('\\b(?:Rafale|Su-?30(?:\\s?MKI)?|MRFA|multi[- ]role fighters?)(?![A-Za-z])') },
+    { id: 'helicopters', label: 'Helicopters (LCH Prachand, ALH Dhruv, LUH)', re: rx('\\b(?:Prachand|Light Combat Helicopters?|LCH|ALH(?: Dhruv)?|Dhruv (?:helicopters?|Mk)|LUH|Light Utility Helicopters?)(?![A-Za-z])') },
+    { id: 'transport', label: 'C-295 / transport aircraft', re: rx('\\b(?:C-?295|transport aircraft)(?![A-Za-z])') },
+    { id: 'brahmos', label: 'BrahMos missile', re: rx('\\bBrahMos(?![A-Za-z])') },
+    { id: 'air-defence', label: 'Air defence (Akash, QRSAM, MRSAM, S-400)', re: rx('\\b(?:Akash(?:teer|[- ]NG| Prime| missiles?)|QRSAM|MRSAM|S-?400|air defen[cs]e systems?)(?![A-Za-z])') },
+    { id: 'strategic-missiles', label: 'Agni / Prithvi / Astra missiles', re: rx('\\b(?:Agni-?\\s?(?:[IVX]+|\\d|Prime)|Agni missiles?|Prithvi|Astra (?:Mk|missiles?|BVRAAM))(?![A-Za-z])') },
+    { id: 'artillery', label: 'Artillery & rockets (ATAGS, Pinaka, K9 Vajra)', re: rx('\\b(?:ATAGS|Pinaka|Dhanush|K9 Vajra|howitzers?|artillery guns?)(?![A-Za-z])') },
+    { id: 'armour', label: 'Tanks & armoured vehicles (Arjun, Zorawar, FRCV)', re: rx('\\b(?:Arjun (?:Mk|tanks?|MBT)|Zorawar|FRCV|main battle tanks?|light tanks?|armou?red vehicles?)(?![A-Za-z])') },
+    { id: 'submarines', label: 'Submarines (Project 75I, Scorpene)', re: rx('\\b(?:P-?75I?|Project[- ]75I?|Scorpene|Kalvari|submarines?)(?![A-Za-z])') },
+    { id: 'warships', label: 'Warships & carriers (Project 17A, INS Vikrant)', re: rx('\\b(?:P-?17A|Project[- ]17A|Nilgiri[- ]class|frigates?|destroyers?|corvettes?|INS Vikrant|aircraft carriers?|warships?)(?![A-Za-z])') },
+    { id: 'drones', label: 'Drones & UAVs (MQ-9B, Heron, CATS)', re: rx('\\b(?:MQ-?9B|Predator drones?|Heron|CATS Warrior|Ghatak|UAVs?|UAS|drones?|counter[- ]drone)(?![A-Za-z])') },
+    { id: 'aewc', label: 'Netra AEW&C / AWACS', re: rx('\\b(?:Netra|AEW&C|AWACS)(?![A-Za-z])') },
+    { id: 'trainers', label: 'Trainer aircraft (HTT-40, Hawk)', re: rx('\\b(?:HTT-?40|Hawk trainers?|basic trainers?)(?![A-Za-z])') },
+    { id: 'idex', label: 'iDEX / ADITI (innovation grants)', re: rx('\\b(?:iDEX|Innovations for Defen[cs]e Excellence|ADITI)(?![A-Za-z])') },
+  ],
+  // C1, found AUTOMATICALLY: a headline in the news capture that names an investor or analyst house and
+  // carries the theme's words is listed under Theses as "found in the news", newest first, linked. A
+  // name in a headline, not a verified view: the row says which house matched.
+  thesisHouses: rx('\\b(?:Goldman Sachs|Morgan Stanley|J\\.?\\s?P\\.?\\s?Morgan|JPMorgan|Jefferies|Nomura|CLSA|Citi(?:group)?|UBS|Bernstein|HSBC|Macquarie|BofA|Bank of America|Kotak (?:Institutional|Securities)|Motilal Oswal|ICICI Securities|Nuvama|Antique Stock|Axis (?:Capital|Securities)|Emkay|Elara|Ambit|InCred Equities|Prabhudas Lilladher|PL Capital|Choice Broking|Anand Rathi|Sequoia|Peak XV|Accel|Blume|Lightspeed|Elevation Capital|Chiratae|Kalaari|3one4|Speciale Invest|Bessemer|Tiger Global|SoftBank|Nexus Venture|Stellaris|Bharat Innovation Fund|Inflexor|Venture Catalysts|Lets Venture|LetsVenture|Mumbai Angels|Indian Angel Network|A91|Kedaara|ChrysCapital|Temasek|GIC|KKR|Blackstone|Bain Capital)\\b'),
   // C1: what VCs, sell-side analysts and others have published on the theme. Each entry is a real,
   // published source found by web search on 7 Dec 2026; `covers` is our one-line summary of what the
   // search result says it covers — NOT a quote — so open the source before relying on it.
@@ -162,3 +187,53 @@ export const READING_LABEL = {
 export const ORDER_OF = { prime: '1st order', b2b2g: '2nd order', direct: '1st order', both: '1st & 2nd order', unknown: 'Not known' };
 /** True when the named buyer's orders are defence work by nature (see DEFENCE_ONLY_BUYERS). */
 export const isDefenceOnlyBuyer = (theme, name) => !!name && theme.defenceOnlyBuyers.test(name);
+
+// ---- C9: the stated value of an order ------------------------------------------------------------------
+// The FIRST rupee amount a filing states, in ₹ crore, or a foreign-currency amount kept apart (never
+// converted, never summed with rupees). A bare rupee figure ("Rs. 6741660.26") is rupees; one under ₹1 lakh
+// is a price or a face value, not an order, and is not read. Nothing is guessed: no amount, no value.
+const INR_AMOUNT = /(?:Rs\.?|INR|₹)\s*([0-9][0-9,]*(?:\.\s?[0-9]+)?)\s*(crores?|cr\b\.?|lakhs?|lacs?|million|mn\b|billion|bn\b)?/i;
+const FX_AMOUNT = /(?:USD|US\$|EUR|€)\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(million|mn\b|billion|bn\b)?/i;
+export function orderValueOf(text) {
+  const s = String(text || '');
+  const m = INR_AMOUNT.exec(s);
+  if (m) {
+    const v = Number(m[1].replace(/[,\s]/g, ''));
+    const unit = (m[2] || '').toLowerCase();
+    if (Number.isFinite(v) && v > 0) {
+      const cr = /^cr/.test(unit) ? v : /^(?:lakh|lac)/.test(unit) ? v / 100 : /^(?:million|mn)/.test(unit) ? v / 10 : /^(?:billion|bn)/.test(unit) ? v * 100 : v >= 100000 ? v / 1e7 : null;
+      if (cr != null && cr < 1e6) return { kind: 'inr', crore: Math.round(cr * 100) / 100, stated: m[0].trim() };
+    }
+  }
+  const f = FX_AMOUNT.exec(s);
+  if (f && Number(f[1].replace(/,/g, '')) > 0) return { kind: 'foreign', stated: f[0].trim() };
+  return null;
+}
+
+// ---- C9: which programmes a text names -----------------------------------------------------------------
+export const programmesOf = (theme, text) => (theme.programmes || []).filter((p) => p.re.test(String(text || ''))).map((p) => p.id);
+
+// ---- C4: a theme the desk creates on the screen --------------------------------------------------------
+// The desk's own label with its own words, stored on the shared server (data/custom-themes-shared.js) and
+// built by the same tracker. A custom theme has no buyer rule (that is the defence theme's B2B2G screen),
+// so its companies are read from the words in their own filings and in headlines — said on the screen.
+const escRe = (v) => String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const wordsRe = (list) => (list.length ? new RegExp(`(?<![\\w-])(?:${list.map(escRe).join('|')})(?![\\w-])`, 'i') : /(?!)/);
+const GENERIC_DRIVERS = 'approv(?:es|ed|al|als)|clears?|cleared|orders?|contracts?|exports?|budget|capex|procurement|tenders?|launch(?:es|ed)?|expan(?:ds|sion)|partnerships?|funding|raises?d?|investments?';
+const GENERIC_BLOCKERS = 'delays?|delayed|cancel(?:s|led|lation)?|scrap(?:s|ped)?|probe|penalty|blacklist(?:ed)?|shortages?|bottlenecks?|cuts?|halt(?:s|ed)?|bans?|banned|default(?:s|ed)?|slowdown|setback|layoffs?|shut(?:s|down)?';
+const NEVER = /(?!)/;
+export function themeFromDefinition(def) {
+  return {
+    id: def.id, label: def.label, short: def.label, custom: true, createdBy: def.createdBy || null, createdAt: def.createdAt || null,
+    askedBy: `Created on the dashboard${def.createdBy ? ` by ${def.createdBy}` : ''}${def.createdAt ? ` on ${String(def.createdAt).slice(0, 10)}` : ''}.`,
+    include: def.include || `Companies and news that carry the words: ${def.words.join(', ')}.`,
+    exclude: def.exclude || (def.excludeWords?.length ? `Headlines that carry: ${def.excludeWords.join(', ')}.` : 'Nothing is kept aside.'),
+    words: wordsRe(def.words), wordList: [...def.words], excludeWordList: [...(def.excludeWords || [])],
+    noise: def.excludeWords?.length ? wordsRe(def.excludeWords) : NEVER,
+    india: rx('\\b(?:India|Indian|Bharat|crore|Rs\\.?|₹|SEBI|RBI|NSE|BSE|Mumbai|Delhi|Bengaluru|Bangalore|Hyderabad|Chennai|Pune|Gujarat|Maharashtra)\\b'),
+    nameWords: wordsRe(def.words), kpiGroups: [], privateSubsectors: NEVER,
+    governmentBuyers: NEVER, defencePrimes: NEVER, defenceOnlyBuyers: NEVER,
+    driverWords: rx(`\\b(?:${GENERIC_DRIVERS})\\b`), blockerWords: rx(`\\b(?:${GENERIC_BLOCKERS})\\b`),
+    programmes: [], thesisHouses: THEMES[0].thesisHouses, theses: [],
+  };
+}

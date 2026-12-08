@@ -16,7 +16,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rename
 import { resolve, join } from 'node:path';
 import { readNewsJson } from './lib/news-json-storage.mjs';
 import { loadEverything } from './lib/news-store.mjs';
-import { THEMES, isThemeText, isDefenceOnlyBuyer, customerOf, isOrderText, bucketOf, readingOf } from '../public/js/data/themes.js';
+import { THEMES, isThemeText, isDefenceOnlyBuyer, customerOf, isOrderText, bucketOf, readingOf, orderValueOf, programmesOf, themeFromDefinition } from '../public/js/data/themes.js';
+import { validCustomThemes, CUSTOM_THEMES_FILE } from '../public/js/data/custom-themes-shared.js';
 import { MARKET_CHATTER } from '../public/js/data/private-sector-terms.js';
 import { consolidateDeals, fromInc42Row } from '../public/js/data/private-deals-shared.js';
 import { readPrivateCompanies, privateCompanyMatcher, nameKey } from '../public/js/data/private-companies.js';
@@ -28,6 +29,7 @@ const OUT_DIR = process.env.THEME_OUT_DIR || P('themes');
 const FILING_DAYS = Number(process.env.THEME_FILING_DAYS || 180);
 const NEWS_DAYS = Number(process.env.THEME_NEWS_DAYS || 60);
 const SIGNALS_KEEP = Number(process.env.THEME_SIGNALS_KEEP || 250);
+const THESIS_DAYS = Number(process.env.THEME_THESIS_DAYS || 180);
 const now = Date.now();
 const dayOf = (v) => { const s = String(v || ''); const m = /^(\d{4}-\d{2}-\d{2})/.exec(s); if (m) return m[1]; const t = Date.parse(s); return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : ''; };
 const cutoff = (days) => new Date(now - days * 86400000).toISOString().slice(0, 10);
@@ -83,13 +85,15 @@ function build(theme) {
   const member = (rawTicker, company) => {
     const ticker = rawTicker && !/^BSE:/.test(rawTicker) ? rawTicker : tickerOfName.get(nameKey(company)) || null;
     const key = ticker || `name:${nameKey(company)}`;
-    if (!members.has(key)) members.set(key, { key, ticker: ticker || null, name: company || ticker, why: new Set(), filings: [], themeFilings: 0, orders: 0, primeOrders: 0, govOrders: 0, customers: new Map() });
+    if (!members.has(key)) members.set(key, { key, ticker: ticker || null, name: company || ticker, why: new Set(), filings: [], themeFilings: 0, orders: 0, primeOrders: 0, govOrders: 0, customers: new Map(), values: new Map(), foreignOrders: 0 });
     const m = members.get(key); if (company && (!m.name || m.name === m.ticker)) m.name = company; return m;
   };
   // The exchange's own spelling of a name beats the price capture's shortened one ("Hind.Aeronautics").
   const named = (m, company) => { if (company && (!m.filingName || company.length > String(m.name).length)) { m.name = company; m.filingName = true; }
   };
   for (const [ticker, v] of Object.entries(kpis.companies || {})) if (theme.kpiGroups.includes(v.group)) member(ticker, tech.get(ticker)?.name).why.add('classified aerospace & defence');
+  const nameWhy = theme.custom ? 'its name carries the theme’s words' : 'its name says aerospace or defence';
+  const textWhy = theme.custom ? 'its filings carry the theme’s words' : 'its filings mention defence';
   for (const r of recent) {
     if (FUND.test(r.company || '')) continue;
     const byName = theme.nameWords.test(r.company || '');
@@ -111,12 +115,18 @@ function build(theme) {
     const customer = notSelf && (themed || isDefenceOnlyBuyer(theme, notSelf.name)) ? notSelf : null;
     if (!byName && !themed && !known && !customer) continue;
     const m = member(r.ticker, r.company); named(m, r.company);
-    if (byName) m.why.add('its name says aerospace or defence');
-    if (themed) { m.why.add('its filings mention defence'); m.themeFilings += 1; }
+    if (byName) m.why.add(nameWhy);
+    if (themed) { m.why.add(textWhy); m.themeFilings += 1; }
     if (customer) m.why.add(customer.kind === 'prime' ? 'a filed order from a defence business' : 'a filed order from a government defence buyer');
     // An order counts only when it is a defence order: the filing mentions defence or names a defence or
     // government buyer. BEML's Coal India order is not defence work.
-    if (order && (themed || customer)) m.orders += 1;
+    if (order && (themed || customer)) {
+      m.orders += 1;
+      // C9: the order's stated value. The same order filed on BSE and NSE on one day is one order.
+      const value = orderValueOf(r.text);
+      if (value?.kind === 'inr') { const k = `${r.date}|${value.crore}`; if (!m.values.has(k)) m.values.set(k, { crore: value.crore, stated: value.stated, date: r.date, text: clip(r.text, 200), url: r.url }); }
+      else if (value?.kind === 'foreign') m.foreignOrders += 1;
+    }
     if (customer) {
       m[customer.kind === 'prime' ? 'primeOrders' : 'govOrders'] += 1;
       const c = m.customers.get(customer.name.toLowerCase()) || { name: customer.name, kind: customer.kind, count: 0 };
@@ -136,7 +146,11 @@ function build(theme) {
     return { key: m.key, ticker: m.ticker, name: m.name, reading, why: [...m.why], themeFilings: m.themeFilings, orders: m.orders, primeOrders: m.primeOrders, govOrders: m.govOrders,
       customers: [...m.customers.values()].sort((a, b) => b.count - a.count), lastFilingAt: m.filings[0]?.date || null, evidence,
       marketCap: t?.marketCap || null, industry: t?.industry || null, return6m: Number.isFinite(t?.return_6m) ? Math.round(t.return_6m * 1000) / 10 : null,
-      cmp: Number.isFinite(t?.cmp) ? Math.round(t.cmp * 100) / 100 : null, inBook: !!(m.ticker && bookTickers.has(m.ticker)) };
+      cmp: Number.isFinite(t?.cmp) ? Math.round(t.cmp * 100) / 100 : null, inBook: !!(m.ticker && bookTickers.has(m.ticker)),
+      // C9: stated order values, summed in ₹ crore over the orders that state one; the rest are counted.
+      orderValueCr: m.values.size ? Math.round([...m.values.values()].reduce((a, v) => a + v.crore, 0) * 100) / 100 : null,
+      ordersWithValue: m.values.size, foreignOrders: m.foreignOrders,
+      largestOrder: [...m.values.values()].sort((a, b) => b.crore - a.crore)[0] || null };
   }).sort((a, b) => (b.primeOrders - a.primeOrders) || (b.orders - a.orders) || (b.themeFilings - a.themeFilings) || String(a.name).localeCompare(String(b.name)));
 
   // Private companies: funding rounds filed under the theme's sub-sectors, or carrying its words.
@@ -146,7 +160,7 @@ function build(theme) {
     // A weekly round-up's title names many companies, so only a per-deal headline counts as the deal's text.
     if (!d.company || /[:?!]/.test(d.company) || /^\d/.test(d.company) || d.company.split(/\s+/).length > 6) continue;
     const text = [d.company, ...(d.sources || []).filter((src) => !/Funding Galore/i.test(src.publisher || '')).map((src) => src.title)].filter(Boolean).join(' ');
-    const why = theme.privateSubsectors.test(sub) ? `filed under ${sub}` : isThemeText(theme, text) || theme.nameWords.test(d.company || '') ? 'its funding report mentions defence or aerospace' : '';
+    const why = theme.privateSubsectors.test(sub) ? `filed under ${sub}` : isThemeText(theme, text) || theme.nameWords.test(d.company || '') ? (theme.custom ? 'its funding report carries the theme’s words' : 'its funding report mentions defence or aerospace') : '';
     if (!why) continue;
     const key = nameKey(d.company); if (!key) continue;
     const p = priv.get(key) || { name: d.company, key, deals: [], why: new Set() };
@@ -204,18 +218,51 @@ function build(theme) {
       source: d.sources?.[0]?.publisher || 'Inc42 Funding Galore', company: p.name, ticker: null, private: true, portfolio: !!p.family, bucket: null, india: true });
   }
   signals.sort((a, b) => b.date.localeCompare(a.date) || (b.at || '').localeCompare(a.at || '') || a.title.localeCompare(b.title));
+
+  // C9: programmes — every India signal (filing or headline) that names one, grouped, newest first.
+  const programmes = (theme.programmes || []).map((pr) => {
+    const items = signals.filter((x) => x.kind !== 'funding' && x.india !== false && pr.re.test(x.title));
+    const companies = new Map();
+    for (const x of items) for (const name of String(x.company || '').split(', ').filter(Boolean)) companies.set(name, (companies.get(name) || 0) + 1);
+    return { id: pr.id, label: pr.label, count: items.length, filings: items.filter((x) => x.kind === 'filing').length, news: items.filter((x) => x.kind === 'news').length,
+      companies: [...companies].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8).map(([name, n]) => ({ name, n })),
+      portfolio: items.some((x) => x.portfolio), latest: items.slice(0, 6).map((x) => ({ kind: x.kind, date: x.date, title: x.title, url: x.url, source: x.source, company: x.company })) };
+  }).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+
+  // C1: theses FOUND in the news — a headline that names an investor or analyst house and carries the
+  // theme's words, about India. The theme's noise list stays, except "defence stocks", which is how an
+  // analyst's view is usually headlined.
+  const thesisSince = now - THESIS_DAYS * 86400000;
+  const thesesFound = [], seenThesis = new Set();
+  for (const a of theme.thesisHouses ? news.values() : []) {
+    const t = Date.parse(a.publishedAt || a.firstSeenAt || '');
+    if (!Number.isFinite(t) || t < thesisSince || t > now + 600000) continue;
+    const title = String(a.title || '').trim();
+    const house = theme.thesisHouses.exec(title);
+    if (!house || /\bstocks to watch\b/i.test(title) || !isThemeText(theme, title) || !theme.india.test(title) || theme.noise.test(title.replace(/\bdefen[cs]e stocks?\b/gi, ' '))) continue;
+    const k = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); if (seenThesis.has(k)) continue; seenThesis.add(k);
+    thesesFound.push({ date: dayOf(a.publishedAt || a.firstSeenAt), at: a.publishedAt || null, title: clip(title, 260), url: a.url || null, publisher: a.publisher || a.source || null, house: house[0] });
+  }
+  thesesFound.sort((a, b) => b.date.localeCompare(a.date) || (b.at || '').localeCompare(a.at || ''));
   return {
     _provenance: 'Built by scripts/build-theme-tracker.mjs from the committed captures (exchange filings, market news, private funding rounds) under the rules in public/js/data/themes.js. Every reading travels with the record it came from; nothing is fetched or generated.',
-    version: 1, themeId: theme.id,
+    version: 1, themeId: theme.id, custom: theme.custom ? { label: theme.label, words: theme.wordList, excludeWords: theme.excludeWordList, include: theme.include, exclude: theme.exclude, createdBy: theme.createdBy, createdAt: theme.createdAt } : undefined,
     inputs: { filingsFrom: filingSpan.from, filingsTo: filingSpan.to, filingDays: FILING_DAYS, filings: filings.length, newsCapturedAt: newsHead.capturedAt || null, newsDays: NEWS_DAYS,
-      fundingDeals: deals.length, pricesAsOf: techMeta.price_date || null, bookAsOf: book.asOf || null },
+      fundingDeals: deals.length, pricesAsOf: techMeta.price_date || null, bookAsOf: book.asOf || null, thesisDays: THESIS_DAYS },
+    programmes, thesesFound: thesesFound.slice(0, 60), thesesFoundCount: thesesFound.length,
     public: publicRows, private: privateRows, signals: signals.slice(0, SIGNALS_KEEP), signalCount: signals.length,
   };
 }
 
 mkdirSync(OUT_DIR, { recursive: true });
 const content = (v) => JSON.stringify({ ...v, generatedAt: undefined });
-for (const theme of THEMES) {
+// C4: the desk's own themes, created on the dashboard. The workflow copies them from the shared store into
+// public/data/themes/custom-themes.json before this runs; a missing or invalid file builds none of them.
+const customFile = join(OUT_DIR, CUSTOM_THEMES_FILE);
+const customDefs = existsSync(customFile) ? validCustomThemes(readJson(customFile)) : [];
+const builtIn = new Set(THEMES.map((t) => t.id));
+const allThemes = [...THEMES, ...customDefs.filter((d) => !builtIn.has(d.id)).map(themeFromDefinition)];
+for (const theme of allThemes) {
   const out = build(theme), file = join(OUT_DIR, `${theme.id}.json`);
   const prev = existsSync(file) ? readJson(file) : null;
   const summary = `${out.public.length} listed (${out.public.filter((r) => r.reading === 'b2b2g').length} B2B2G, ${out.public.filter((r) => r.reading === 'direct').length} direct to government), ${out.private.length} private, ${out.signalCount} signals`;
