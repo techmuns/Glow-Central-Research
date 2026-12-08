@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-08T06:05:38.194Z",
+ "newsCapturedAt": "2026-12-08T07:20:14.750Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 48,
+   "count": 47,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/india-it-stocks-ai-bubble-cybersecurity-quantum-computing-cryptography-11796633137436.html",
@@ -1309,8 +1309,26 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 439,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/education/national-intelligence-test-2026-test-your-childs-iq-aptitude-and-ai-awareness/articleshow/136550160.cms",
+     "title": "National Intelligence Test 2026: Test your child’s IQ, aptitude and AI awareness",
+     "url": "https://economictimes.indiatimes.com/industry/services/education/national-intelligence-test-2026-test-your-childs-iq-aptitude-and-ai-awareness/articleshow/136550160.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T06:14:36.000Z",
+     "firstSeenAt": "2026-12-08T06:52:46.668Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/from-financial-planning-to-stock-picking-how-ai-is-reshaping-wealth-management/articleshow/136548368.cms",
+     "title": "How AI is reshaping wealth management for Indians",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/from-financial-planning-to-stock-picking-how-ai-is-reshaping-wealth-management/articleshow/136548368.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T05:05:34.000Z",
+     "firstSeenAt": "2026-12-08T06:52:46.668Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/investment-outlook-for-2027-how-should-investors-position-their-portfolios-amid-ai-risks-and-higher-interest-rates-11796698531708.html",
      "title": "Investment outlook for 2027: How should investors position their portfolios amid AI risks and higher interest rates?",
@@ -1318,6 +1336,15 @@
      "publisher": "Mint",
      "at": "2026-12-08T04:53:49.000Z",
      "firstSeenAt": "2026-12-08T05:10:49.541Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/slow-down-says-anthropic-ceo-ai-sold-this-chip-giant-after-a-227-gain-5745009",
+     "title": "\"Slow down,\" says Anthropic CEO. AI sold this chip giant after a 227% gain",
+     "url": "https://in.investing.com/news/stock-market-news/slow-down-says-anthropic-ceo-ai-sold-this-chip-giant-after-a-227-gain-5745009",
+     "publisher": "Investing.com",
+     "at": "2026-12-07T21:36:09.000Z",
+     "firstSeenAt": "2026-12-08T06:52:46.668Z",
      "term": "AI"
     },
     {
@@ -1552,33 +1579,6 @@
      "publisher": "Mint",
      "at": "2026-12-04T05:25:08.000Z",
      "firstSeenAt": "2026-12-04T07:18:27.375Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/anthropic-to-join-nasdaq-100-artificial-intelligence-company-goes-elite-along-with-tech-giants-like-apple-nvidia-11796357821545.html",
-     "title": "Anthropic to join Nasdaq 100: Artificial intelligence company goes elite along with tech giants like Apple, Nvidia",
-     "url": "https://www.livemint.com/companies/news/anthropic-to-join-nasdaq-100-artificial-intelligence-company-goes-elite-along-with-tech-giants-like-apple-nvidia-11796357821545.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T04:23:37.000Z",
-     "firstSeenAt": "2026-12-04T07:18:27.375Z",
-     "term": "Artificial intelligence"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/tesla-spacex-merger-how-elon-musk-plans-to-combine-electric-cars-rockets-robotics-and-ai-11796350572138.html",
-     "title": "Tesla-SpaceX merger: How Elon Musk plans to combine electric cars, rockets, robotics and AI",
-     "url": "https://www.livemint.com/companies/tesla-spacex-merger-how-elon-musk-plans-to-combine-electric-cars-rockets-robotics-and-ai-11796350572138.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T02:58:02.000Z",
-     "firstSeenAt": "2026-12-04T07:18:27.375Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/jumbo-rate-hike-bank-winners-ais-psu-lenders-up-to-33-since-picked-5739513",
-     "title": "Jumbo rate hike, bank winners: AI’s PSU lenders up to 33% since picked",
-     "url": "https://in.investing.com/news/stock-market-news/jumbo-rate-hike-bank-winners-ais-psu-lenders-up-to-33-since-picked-5739513",
-     "publisher": "Investing.com",
-     "at": "2026-12-04T00:53:58.000Z",
-     "firstSeenAt": "2026-12-04T09:09:28.540Z",
      "term": "AI"
     }
    ]
@@ -1927,8 +1927,17 @@
    ]
   },
   "Deeptech": {
-   "count": 31,
+   "count": 32,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/telecom/telecom-news/starlinks-india-delay-prompts-us-fed-communications-commission-to-consider-reciprocal-satellite-access-rules/articleshow/",
+     "title": "Starlink's India delay prompts US Fed Communications Commission to consider reciprocal satellite access rules",
+     "url": "https://economictimes.indiatimes.com/industry/telecom/telecom-news/starlinks-india-delay-prompts-us-fed-communications-commission-to-consider-reciprocal-satellite-access-rules/articleshow/136548343.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T04:59:13.000Z",
+     "firstSeenAt": "2026-12-08T06:52:46.668Z",
+     "term": "satellite"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/bitcoin-vs-gold-should-investors-sell-cryptocurrency-and-buy-gold-amid-quantum-computing-security-concerns-11796654043046.html",
      "title": "Bitcoin vs gold: Should investors sell cryptocurrency and buy gold amid quantum computing security concerns?",
@@ -2188,15 +2197,6 @@
      "publisher": "Mint",
      "at": "2026-11-12T04:39:59.000Z",
      "firstSeenAt": "2026-11-12T05:17:48.862Z",
-     "term": "satellite"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/blueprint-defence-magazine/reports/weapon-profile-satellite-smart-anti-airfield-weapon-126110700519_1.html",
-     "title": "Weapon profile: satellite smart anti-airfield weapon",
-     "url": "https://www.business-standard.com/blueprint-defence-magazine/reports/weapon-profile-satellite-smart-anti-airfield-weapon-126110700519_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-10T01:00:06.000Z",
-     "firstSeenAt": "2026-11-10T03:08:33.617Z",
      "term": "satellite"
     }
    ]
@@ -2721,8 +2721,17 @@
    ]
   },
   "Agritech": {
-   "count": 39,
+   "count": 40,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/food/dairy-crisis-india-faces-severe-shortages-of-butter-ghee-and-paneer-amid-rising-demand-and-supply-chain-issues/articleshow/",
+     "title": "Butter luck next time! Dairy shelves are running dry",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/food/dairy-crisis-india-faces-severe-shortages-of-butter-ghee-and-paneer-amid-rising-demand-and-supply-chain-issues/articleshow/136541060.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T00:00:00.000Z",
+     "firstSeenAt": "2026-12-08T06:52:46.668Z",
+     "term": "Dairy"
+    },
     {
      "id": "mint:www.livemint.com/money/wholesale-onion-price-drop-41-pc-rs-2745-quintal-kharif-crop-supply-retail-price-52-kg-check-city-delhi-mumbai-bangalore-11796626242872.html",
      "title": "Wholesale onion prices drop 41% to  ₹2,745 per quintal amid fresh kharif crop supply; check retail prices across cities",
@@ -2983,15 +2992,6 @@
      "at": "2026-11-11T10:32:17.000Z",
      "firstSeenAt": "2026-11-11T11:10:51.279Z",
      "term": "fertiliser"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/after-nandini-mother-dairy-hikes-milk-rates-why-are-dairy-prices-rising-126111100682_1.html",
-     "title": "After Nandini, Mother Dairy hikes milk rates: Why are dairy prices rising?",
-     "url": "https://www.business-standard.com/industry/news/after-nandini-mother-dairy-hikes-milk-rates-why-are-dairy-prices-rising-126111100682_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-11T08:48:45.000Z",
-     "firstSeenAt": "2026-11-11T10:05:27.849Z",
-     "term": "Dairy"
     }
    ]
   },
@@ -3615,5 +3615,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-08T06:06:41.769Z"
+ "generatedAt": "2026-12-08T07:21:33.234Z"
 }
