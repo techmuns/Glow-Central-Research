@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-08T10:12:49.466Z",
+ "newsCapturedAt": "2026-12-08T11:01:14.166Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:mint:www.livemint.com/market/ipo/incred-holdings-ipo-strong-loan-growth-risk-11796716214274.html:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-08T08:54:35.000Z",
+   "firstSeenAt": "2026-12-08T10:14:58.181Z",
+   "title": "InCred Holdings IPO: Strong loan growth, but at what risk?",
+   "summary": "Mint analyzes the company's business model, financial performance, growth prospects, risks and valuation.",
+   "url": "https://www.livemint.com/market/ipo/incred-holdings-ipo-strong-loan-growth-risk-11796716214274.html",
+   "publisher": "Mint"
+  },
   {
    "id": "pcn:economic-times:economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms:private:assetgrofintech",
    "entityId": "private:assetgrofintech",
@@ -315,5 +329,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-08T10:14:00.602Z"
+ "generatedAt": "2026-12-08T11:02:21.960Z"
 }

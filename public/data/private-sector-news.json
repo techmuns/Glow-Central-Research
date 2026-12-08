@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-08T10:12:49.466Z",
+ "newsCapturedAt": "2026-12-08T11:01:14.166Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 100,
+   "count": 101,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/ev-owners-can-get-their-toll-tax-back-maharashtra-govt-says-if-you-have-travelled-on-these-3-highways-then-you-are-eligible-for-a-refu",
+     "title": "Maharashtra announces toll refunds for EV owners",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/ev-owners-can-get-their-toll-tax-back-maharashtra-govt-says-if-you-have-travelled-on-these-3-highways-then-you-are-eligible-for-a-refund-check-the-process-to-apply-and-deadline/articleshow/136553432.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T08:46:25.000Z",
+     "firstSeenAt": "2026-12-08T10:14:58.181Z",
+     "term": "EV"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/adani-green-achieves-global-first-with-over-10-gwh-battery-storage-at-gujarats-khavda/articleshow/136548131.cms",
      "title": "Adani Green achieves global first with over 10 GWh battery storage at Gujarat's Khavda",
@@ -1093,15 +1102,6 @@
      "at": "2026-11-25T06:13:04.000Z",
      "firstSeenAt": "2026-11-25T08:01:46.327Z",
      "term": "battery storage"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/south-korea-to-unveil-ev-industry-support-measures-as-chinese-competition-grows/articleshow/136148764.cms",
-     "title": "South Korea to unveil EV industry support measures as Chinese competition grows",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/south-korea-to-unveil-ev-industry-support-measures-as-chinese-competition-grows/articleshow/136148764.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-25T05:09:21.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "EV"
     }
    ]
   },
@@ -1661,7 +1661,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 32,
+   "count": 31,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/defence/india-kal-long-range-strike-drone-flight-testing-pokhran/articleshow/136503579.cms",
@@ -3484,8 +3484,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 16,
+   "count": 17,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/cbic-eases-release-of-bulk-scotch-whisky-imports-amid-india-uk-trade-pact-dispute/articleshow/136547651.cms",
+     "title": "Whisky caught in India-UK crossfire gets customs relief",
+     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/cbic-eases-release-of-bulk-scotch-whisky-imports-amid-india-uk-trade-pact-dispute/articleshow/136547651.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T04:23:16.000Z",
+     "firstSeenAt": "2026-12-08T10:14:58.181Z",
+     "term": "Whisky"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/india/odisha-hooch-tragedy-41-dead-500-arrested-illicit-liquor-worth-rs-5-35-cr-seized/articleshow/136497490.cms",
      "title": "Odisha arrests 500, seizes Rs 5.35 crore liquor",
@@ -3633,5 +3642,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-08T10:14:01.633Z"
+ "generatedAt": "2026-12-08T11:02:22.986Z"
 }
