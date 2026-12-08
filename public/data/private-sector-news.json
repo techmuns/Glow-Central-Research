@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-08T13:54:48.677Z",
+ "newsCapturedAt": "2026-12-08T16:53:22.587Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/instamart-to-scale-back-in-10-markets-amid-rising-competition-cost-pressures-11796740031399.html",
+     "title": "Instamart to scale back in 10 markets amid rising competition, cost pressures",
+     "url": "https://www.livemint.com/companies/news/instamart-to-scale-back-in-10-markets-amid-rising-competition-cost-pressures-11796740031399.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T15:24:40.000Z",
+     "firstSeenAt": "2026-12-08T16:53:22.587Z",
+     "term": "Instamart"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/iit-delhi-graduate-co-founded-flipkart-with-rs-4-lakh-company-grew-from-rs-46-crore-to-rs-460-crore-but-its-sixth-year-in-particular-b",
      "title": "Flipkart co-founder opens what went wrong in 6th yr",
@@ -541,15 +550,6 @@
      "url": "https://www.business-standard.com/companies/news/kalyan-krishnamurthy-exit-flipkart-ceo-ipo-esop-walmart-126112500495_1.html",
      "publisher": "Business Standard",
      "at": "2026-11-25T08:22:35.000Z",
-     "firstSeenAt": "2026-11-25T08:51:39.826Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/flipkart-ceo-kalyan-krishnamurthy-to-step-down-next-month-walmart-begins-search-for-successor-11795593915821.html",
-     "title": "Flipkart CEO Kalyan Krishnamurthy to step down next month; Walmart begins search for successor",
-     "url": "https://www.livemint.com/companies/people/flipkart-ceo-kalyan-krishnamurthy-to-step-down-next-month-walmart-begins-search-for-successor-11795593915821.html",
-     "publisher": "Mint",
-     "at": "2026-11-25T08:09:18.000Z",
      "firstSeenAt": "2026-11-25T08:51:39.826Z",
      "term": "Flipkart"
     }
@@ -1321,6 +1321,15 @@
    "count": 437,
    "items": [
     {
+     "id": "mint:www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
+     "title": "Adani Group's big AI infrastructure bet:  ₹1 lakh cr investment planned in Telangana over 5 years: What Jeet Adani said",
+     "url": "https://www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T15:20:10.000Z",
+     "firstSeenAt": "2026-12-08T16:53:22.587Z",
+     "term": "AI"
+    },
+    {
      "id": "mint:www.livemint.com/market/mark-to-market/tech-mahindra-techm-ai-strategy-growth-margin-targets-share-price-outlook-11796712977336.html",
      "title": "TechM's AI pivot is exciting, but the road isn’t smooth",
      "url": "https://www.livemint.com/market/mark-to-market/tech-mahindra-techm-ai-strategy-growth-margin-targets-share-price-outlook-11796712977336.html",
@@ -1579,15 +1588,6 @@
      "publisher": "Mint",
      "at": "2026-12-04T17:34:57.000Z",
      "firstSeenAt": "2026-12-04T18:20:48.916Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/education/the-new-cxo-challenge-is-turning-ai-adoption-and-technology-into-a-lasting-business-advantage/articleshow/136453227.cms",
-     "title": "The new CXO challenge is turning AI adoption and technology into a lasting business advantage",
-     "url": "https://economictimes.indiatimes.com/industry/services/education/the-new-cxo-challenge-is-turning-ai-adoption-and-technology-into-a-lasting-business-advantage/articleshow/136453227.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T12:58:30.000Z",
-     "firstSeenAt": "2026-12-04T14:24:41.876Z",
      "term": "AI"
     }
    ]
@@ -3005,8 +3005,17 @@
    ]
   },
   "Proptech": {
-   "count": 18,
+   "count": 19,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/nuvama-cushman-wakefield-real-estate-platform-eyes-larger-deals-with-new-5-000-crore-fund-11796732826388.html",
+     "title": "Nuvama, Cushman & Wakefield real estate platform eyes larger deals with new  ₹5,000 crore fund",
+     "url": "https://www.livemint.com/companies/news/nuvama-cushman-wakefield-real-estate-platform-eyes-larger-deals-with-new-5-000-crore-fund-11796732826388.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T15:15:14.000Z",
+     "firstSeenAt": "2026-12-08T16:53:22.587Z",
+     "term": "real estate"
+    },
     {
      "id": "mint:www.livemint.com/companies/people/who-is-vineet-jain-meet-shapoorji-pallonji-real-estate-s-new-senior-vice-president-of-development-management-11796663408895.html",
      "title": "Who is Vineet Jain? Meet Shapoorji Pallonji Real Estate’s new senior vice president of development management",
@@ -4598,8 +4607,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 35,
+   "count": 36,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
+     "title": "Adani Group's big AI infrastructure bet:  ₹1 lakh cr investment planned in Telangana over 5 years: What Jeet Adani said",
+     "url": "https://www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T15:20:10.000Z",
+     "firstSeenAt": "2026-12-08T16:53:22.587Z",
+     "term": "infrastructure"
+    },
     {
      "id": "investing:in.investing.com/analysis/oil-prices-slide-despite-escalating-attacks-on-gulf-energy-infrastructure-200641605",
      "title": "Oil Prices Slide Despite Escalating Attacks on Gulf Energy Infrastructure",
@@ -4860,15 +4878,6 @@
      "at": "2026-11-13T10:56:38.000Z",
      "firstSeenAt": "2026-11-13T16:29:36.506Z",
      "term": "Infrastructure"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/meta-long-time-head-infrastructure-engineering-santosh-janardhan-departure-2027-whats-ahead-tech-ai-data-mark-zuckerberg-11794548893409.html",
-     "title": "Who is Santosh Janardhan? What's ahead for Meta after departure of long-time infrastructure head in 2027?",
-     "url": "https://www.livemint.com/companies/people/meta-long-time-head-infrastructure-engineering-santosh-janardhan-departure-2027-whats-ahead-tech-ai-data-mark-zuckerberg-11794548893409.html",
-     "publisher": "Mint",
-     "at": "2026-11-13T07:13:01.000Z",
-     "firstSeenAt": "2026-11-13T07:19:23.495Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -4932,5 +4941,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-08T13:56:01.023Z"
+ "generatedAt": "2026-12-08T16:54:35.196Z"
 }
