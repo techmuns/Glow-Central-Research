@@ -101,7 +101,7 @@ async function assembleCompanyEvidence(env, ticker, name = null, now = Date.now(
   const evidence = assembleEvidence({ ticker: up, fundamentals, announcements, concalls, brokers, news, extra: web.items });
   // F2: what the governance web search answered — 'ok', 'empty', 'disabled', or why it failed — saved with
   // the answer, so "did the web search run on this answer" is read off the answer itself.
-  evidence.webSearch = { reason: web.reason || 'error', items: web.items.length };
+  evidence.webSearch = { reason: web.reason || 'error', items: web.items.length, ...(web.status ? { status: web.status } : {}), ...(web.detail ? { detail: web.detail } : {}) };
   return evidence;
 }
 

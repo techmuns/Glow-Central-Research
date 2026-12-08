@@ -207,6 +207,8 @@ await test('F2: the web-search record survives a save → read round trip', () =
   const s = makeStore();
   s.set('WEBCO', { payload: { ...PAYLOAD(2), webSearch: { reason: 'timeout', items: 0 } }, model: 'm' });
   assert.deepEqual(s.get('WEBCO').webSearch, { reason: 'timeout', items: 0 });
+  s.set('WEBUP', { payload: { ...PAYLOAD(2), webSearch: { reason: 'upstream', items: 0, status: 502, detail: 'Bad gateway' } }, model: 'm' });
+  assert.deepEqual(s.get('WEBUP').webSearch, { reason: 'upstream', items: 0, status: 502, detail: 'Bad gateway' }, 'the status and the provider\'s message are kept');
   s.set('OLDCO', { payload: PAYLOAD(2), model: 'm' });
   assert.equal(s.get('OLDCO').webSearch, null, 'an answer saved before the record existed reads null, not a made-up reason');
 });

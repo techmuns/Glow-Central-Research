@@ -73,7 +73,7 @@ export class FrameworkAnswerStore {
       answerVersion: parsed.answerVersion ?? null,
       evidenceKinds: Array.isArray(parsed.evidenceKinds) ? parsed.evidenceKinds : [],
       sourceCount: Number.isFinite(parsed.sourceCount) ? parsed.sourceCount : null,
-      webSearch: parsed.webSearch && typeof parsed.webSearch === 'object' ? { reason: String(parsed.webSearch.reason || ''), items: Number(parsed.webSearch.items) || 0 } : null,
+      webSearch: parsed.webSearch && typeof parsed.webSearch === 'object' ? { reason: String(parsed.webSearch.reason || ''), items: Number(parsed.webSearch.items) || 0, ...(Number(parsed.webSearch.status) ? { status: Number(parsed.webSearch.status) } : {}), ...(parsed.webSearch.detail ? { detail: String(parsed.webSearch.detail).slice(0, 200) } : {}) } : null,
       name: parsed.name || null,
       model: row.model || null,
       answeredAt: row.created_at,
