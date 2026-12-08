@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-08T04:06:01.998Z",
+ "newsCapturedAt": "2026-12-08T05:10:49.541Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 99,
+   "count": 100,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/credit-card-interest-rates-in-2026-which-banks-offer-the-lowest-rates-compare-canara-bank-pnb-sbi-hdfc-and-axis-11796696531126.html",
+     "title": "Credit card interest rates in 2026: Which banks offer the lowest rates? Compare Canara Bank, PNB, SBI, HDFC and Axis",
+     "url": "https://www.livemint.com/money/personal-finance/credit-card-interest-rates-in-2026-which-banks-offer-the-lowest-rates-compare-canara-bank-pnb-sbi-hdfc-and-axis-11796696531126.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T02:42:12.000Z",
+     "firstSeenAt": "2026-12-08T05:10:49.541Z",
+     "term": "Credit card"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/banks-sfbs-reduce-microfinance-exposure-but-nbfcs-stay-put/articleshow/136544977.cms",
      "title": "Banks, SFBs reduce microfinance exposure, but NBFCs stay put",
@@ -268,15 +277,6 @@
      "at": "2026-11-25T15:23:00.000Z",
      "firstSeenAt": "2026-11-25T17:09:31.776Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/from-loan-calls-to-checkout-fintechs-put-ai-at-the-core-of-operations-126112501184_1.html",
-     "title": "From loan calls to checkout, fintechs put AI at the core of operations",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/from-loan-calls-to-checkout-fintechs-put-ai-at-the-core-of-operations-126112501184_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T14:52:27.000Z",
-     "firstSeenAt": "2026-11-25T15:36:41.040Z",
-     "term": "fintechs"
     }
    ]
   },
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 99,
+   "count": 100,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/adani-green-achieves-global-first-with-over-10-gwh-battery-storage-at-gujarats-khavda/articleshow/136548131.cms",
+     "title": "Adani Green achieves global first with over 10 GWh battery storage at Gujarat's Khavda",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/adani-green-achieves-global-first-with-over-10-gwh-battery-storage-at-gujarats-khavda/articleshow/136548131.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T04:49:28.000Z",
+     "firstSeenAt": "2026-12-08T05:10:49.541Z",
+     "term": "battery storage"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/aiib-signs-usd-1-25-billion-financing-agreements-with-7-indian-institutions-for-renewable-energy/articleshow/136522059",
      "title": "AIIB signs USD 1.25 billion financing agreements with 7 Indian institutions for renewable energy",
@@ -1093,15 +1102,6 @@
      "at": "2026-11-25T05:09:21.000Z",
      "firstSeenAt": "2026-11-25T08:01:46.327Z",
      "term": "EV"
-    },
-    {
-     "id": "mint:www.livemint.com/market/ipo/nlc-india-renewables-ipo-big-growth-pipeline-but-key-risks-remain-11795516359857.html",
-     "title": "NLC India Renewables IPO: Big growth pipeline, but key risks remain",
-     "url": "https://www.livemint.com/market/ipo/nlc-india-renewables-ipo-big-growth-pipeline-but-key-risks-remain-11795516359857.html",
-     "publisher": "Mint",
-     "at": "2026-11-25T02:30:32.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "Renewables"
     }
    ]
   },
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 437,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/investment-outlook-for-2027-how-should-investors-position-their-portfolios-amid-ai-risks-and-higher-interest-rates-11796698531708.html",
+     "title": "Investment outlook for 2027: How should investors position their portfolios amid AI risks and higher interest rates?",
+     "url": "https://www.livemint.com/money/personal-finance/investment-outlook-for-2027-how-should-investors-position-their-portfolios-amid-ai-risks-and-higher-interest-rates-11796698531708.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T04:53:49.000Z",
+     "firstSeenAt": "2026-12-08T05:10:49.541Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/softbanks-credit-risk-hits-16-year-high-as-openai-growth-slows-and-concerns-mount-over-massive-ai-investments-11796660880379.html",
      "title": "SoftBank's credit risk hits 16-year high as OpenAI growth slows and concerns mount over massive AI investments",
@@ -1570,15 +1579,6 @@
      "publisher": "Investing.com",
      "at": "2026-12-04T00:53:58.000Z",
      "firstSeenAt": "2026-12-04T09:09:28.540Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/google-cloud-closes-gap-with-ai-rivals-as-enterprise-adoption-gathers-pace/articleshow/136426352.cms",
-     "title": "Google Cloud closes gap with AI rivals",
-     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/google-cloud-closes-gap-with-ai-rivals-as-enterprise-adoption-gathers-pace/articleshow/136426352.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T00:30:00.000Z",
-     "firstSeenAt": "2026-12-04T07:18:27.375Z",
      "term": "AI"
     }
    ]
@@ -3615,5 +3615,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-08T04:07:07.085Z"
+ "generatedAt": "2026-12-08T05:11:56.077Z"
 }
