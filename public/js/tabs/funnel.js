@@ -78,6 +78,8 @@ let lastCheckAt = 0;
 let checking = null;
 let freshTimer = null;
 let onFreshVisible = null;
+let pendingPaint = false;      // fresh data arrived while the reader was typing; paint once they stop
+let onFreshFocusOut = null;
 let visibleCols = null;          // Set<colId> — which financial columns show (D9), device-remembered
 let colMenuOpen = false;         // the Columns picker popover open/closed (not persisted)
 // H5: show only the companies the desk marked 👍 "idea found via the system" (device-remembered).
@@ -212,13 +214,16 @@ export function render(ctx) {
     ]).then(([rows, fw, answers]) => {
       applyData(rows, fw, answers);
       loaded = true;
+      // No validator baseline here: on a returning visit these bodies may be the service worker's held
+      // copy, so a HEAD now would pair today's validator with yesterday's body. The first check therefore
+      // re-reads all four fresh and takes its baseline from that read.
       lastCheckAt = Date.now();
-      recordTags();
       if (ctxRef === ctx) paint();
     });
     watchFreshness();
     return;
   }
+  pendingPaint = false;   // this paint already draws whatever fresh data a check swapped in
   paint();
   watchFreshness();
   revalidate();
@@ -239,11 +244,6 @@ function tagOf(path) {
     .then((res) => (res.ok ? (res.headers.get('etag') || `${res.headers.get('last-modified') || ''}|${res.headers.get('content-length') || ''}`) : null))
     .catch(() => undefined);   // undefined = the check itself failed; never read as "changed"
 }
-function recordTags() {
-  Promise.all(FRESHNESS_FILES.map((p) => tagOf(p))).then((tags) => {
-    FRESHNESS_FILES.forEach((p, i) => { if (tags[i] !== undefined) fileTags.set(p, tags[i]); });
-  });
-}
 
 // Re-check the four files and re-read only when one changed or became readable. The table keeps the
 // reader's search, sort and scroll (paint() reuses tableView), and a repaint waits while the saved-name
@@ -260,28 +260,71 @@ function revalidate(minGap = RETURN_MIN_MS) {
       if (!fileTags.has(p) || fileTags.get(p) !== now) changed.add(p);
     });
     if (!changed.size) return false;
-    const needScreen = changed.has('data/funnel-fundamentals.json') || changed.has('data/dcf-dash.json');
-    const [screenOk, fw, answers] = await Promise.all([
-      needScreen ? fundamentals.refresh() : Promise.resolve(false),
+    const wantScreen = changed.has('data/funnel-fundamentals.json');
+    const wantDash = changed.has('data/dcf-dash.json');
+    const [screen, fw, answers] = await Promise.all([
+      wantScreen || wantDash ? fundamentals.refresh({ screen: wantScreen, dash: wantDash }) : Promise.resolve({ screenOk: false, dashOk: false }),
       changed.has('data/framework.json') ? revalidatedJson('data/framework.json', { fresh: true }).catch(() => null) : Promise.resolve(null),
       changed.has('data/framework-answers.json') ? revalidatedJson('data/framework-answers.json', { fresh: true }).catch(() => null) : Promise.resolve(null),
     ]);
-    const nextFw = fw && fw.criteria ? fw : fwData;
-    const nextAnswers = answers ? answers : { companies: aiAnswers };
-    if (!screenOk && !fw && !answers) return false;                   // every re-read failed: nothing moves
-    applyData(screenOk ? fundamentals.all() : companies, nextFw, nextAnswers);
-    FRESHNESS_FILES.forEach((p, i) => {
-      const ok = p === 'data/framework.json' ? !!fw : p === 'data/framework-answers.json' ? !!answers : screenOk;
-      if (changed.has(p) && ok) fileTags.set(p, tags[i]);
-    });
-    // The data is already swapped in; the repaint waits while the reader is typing in the tab (it would
-    // take their caret) — their next action repaints with the new figures.
-    const active = ctxRef?.root?.ownerDocument?.activeElement;
-    const typing = !!(active && ctxRef?.root?.contains(active) && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
-    if (ctxRef && !savedForm && !typing) paint();
+    const readOk = {
+      'data/funnel-fundamentals.json': screen.screenOk,
+      'data/dcf-dash.json': screen.dashOk,
+      'data/framework.json': !!(fw && fw.criteria),
+      'data/framework-answers.json': !!answers,
+    };
+    if (!Object.values(readOk).some(Boolean)) return false;          // every re-read failed: nothing moves
+    const rowsMoved = screen.screenOk || screen.dashOk;
+    applyData(rowsMoved ? fundamentals.all() : companies, readOk['data/framework.json'] ? fw : fwData, answers || { companies: aiAnswers });
+    // A file's validator is acknowledged only once ITS body was read now, so a failed read is retried.
+    FRESHNESS_FILES.forEach((p, i) => { if (changed.has(p) && readOk[p]) fileTags.set(p, tags[i]); });
+    pendingPaint = true;
+    paintWhenFree();
     return true;
   }).catch(() => false).finally(() => { checking = null; });
   return checking;
+}
+
+// The reader is typing in the tab (a repaint would take their caret) or naming a saved framework.
+function readerBusy() {
+  const root = ctxRef?.root;
+  const active = root?.ownerDocument?.activeElement;
+  return !!savedForm || !!(active && root?.contains(active) && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
+}
+// Paint fresh data now, or — while the reader is busy — as soon as focus leaves the field (and, as a
+// backstop, at the next freshness tick). Keeps the table's scroll position across the repaint.
+function paintWhenFree() {
+  if (!pendingPaint || !ctxRef) return;
+  if (readerBusy()) {
+    if (!onFreshFocusOut && ctxRef.root) {
+      const root = ctxRef.root;
+      onFreshFocusOut = () => setTimeout(paintWhenFree, 0);
+      root.addEventListener('focusout', onFreshFocusOut);
+      onFreshFocusOut.root = root;
+    }
+    return;
+  }
+  if (onFreshFocusOut) { onFreshFocusOut.root?.removeEventListener('focusout', onFreshFocusOut); onFreshFocusOut = null; }
+  pendingPaint = false;
+  freshPaint();
+}
+function freshPaint() {
+  const sel = '.fnl-right [data-table-scroll]';
+  const sc = ctxRef?.root?.querySelector(sel);
+  const top = sc ? sc.scrollTop : 0, left = sc ? sc.scrollLeft : 0, pageY = window.scrollY;
+  paint();
+  if (!top && !left) return;
+  // Rows after the first screenful stream in, so the offset is put back as they arrive (a few frames).
+  let frames = 0;
+  const restore = () => {
+    const next = ctxRef?.root?.querySelector(sel);
+    if (!next) return;
+    next.scrollLeft = left;
+    next.scrollTop = top;
+    window.scrollTo(window.scrollX, pageY);
+    if (Math.abs(next.scrollTop - top) > 1 && ++frames < 60) requestAnimationFrame(restore);
+  };
+  restore();
 }
 
 function watchFreshness() {
@@ -289,7 +332,7 @@ function watchFreshness() {
     onFreshVisible = () => { if (document.visibilityState === 'visible') revalidate(); };
     document.addEventListener('visibilitychange', onFreshVisible);
   }
-  if (!freshTimer) freshTimer = setInterval(() => { if (document.visibilityState === 'visible') revalidate(REVALIDATE_MS); }, REVALIDATE_MS);
+  if (!freshTimer) freshTimer = setInterval(() => { if (document.visibilityState !== 'visible') return; paintWhenFree(); revalidate(REVALIDATE_MS); }, REVALIDATE_MS);
 }
 
 export function destroy() {
@@ -303,6 +346,7 @@ export function destroy() {
   if (onFunnelResize) { window.removeEventListener('resize', onFunnelResize); onFunnelResize = null; }
   if (onFreshVisible) { document.removeEventListener('visibilitychange', onFreshVisible); onFreshVisible = null; }
   if (freshTimer) { clearInterval(freshTimer); freshTimer = null; }
+  if (onFreshFocusOut) { onFreshFocusOut.root?.removeEventListener('focusout', onFreshFocusOut); onFreshFocusOut = null; }
   ctxRef = null;
 }
 

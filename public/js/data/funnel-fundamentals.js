@@ -59,7 +59,14 @@ let rows = null;
 let byKey = null;
 let metaInfo = { count: 0, capturedAt: null, source: null, origin: 'empty' };
 
+// The last bodies indexed, so a page-open refresh can re-read ONE file and re-index against the other's
+// last good copy (a failed DCF dashboard read must never wipe the dashboard figures already on screen).
+let lastDoc = null;
+let lastDashDoc = null;
+
 function index(doc, dashDoc = null) {
+  lastDoc = doc;
+  if (dashDoc) lastDashDoc = dashDoc;
   const list = Array.isArray(doc) ? doc : (doc && doc.companies) || [];
   const dash = dashDoc && dashDoc.companies && typeof dashDoc.companies === 'object' ? dashDoc.companies : null;
   rows = list;
@@ -93,20 +100,23 @@ export function load() {
   return loading;
 }
 
-// Re-read the screen and the DCF dashboard copy for a page that stays open (the Framework tab's return and
-// while-visible checks). The new rows replace the old in one synchronous step only once BOTH reads are in
-// hand; a failed read changes nothing, so a refresh can never empty the table. Resolves to true when the
-// rows were replaced.
-export function refresh() {
-  // fresh: the service worker would otherwise answer from the copy it holds, one capture late.
-  const dashRead = revalidatedJson(DCF_DASH_PATH, { optional: true, fresh: true }).catch(() => null);
-  return Promise.all([revalidatedJson(PATH, { optional: true, fresh: true }), dashRead])
+// Re-read the screen and/or the DCF dashboard copy for a page that stays open (the Framework tab's return
+// and while-visible checks). Only the files asked for are read, straight from the server (fresh: the service
+// worker would otherwise answer from the copy it holds, one capture late). A file that fails to read keeps
+// its last good copy, so a refresh can never empty the table or drop the dashboard figures. Resolves to
+// { screenOk, dashOk } — each true only when that file was asked for AND read now.
+export function refresh({ screen = true, dash = true } = {}) {
+  const read = (want, path) => (want ? revalidatedJson(path, { optional: true, fresh: true }).catch(() => null) : Promise.resolve(null));
+  return Promise.all([read(screen, PATH), read(dash, DCF_DASH_PATH)])
     .then(([doc, dashDoc]) => {
-      if (!doc) return false;
-      index(doc, dashDoc);
-      return true;
+      const screenOk = !!doc, dashOk = !!dashDoc;
+      if (!screenOk && !dashOk) return { screenOk, dashOk };
+      const base = doc || lastDoc;
+      if (!base) return { screenOk: false, dashOk: false };
+      index(base, dashDoc || lastDashDoc);
+      return { screenOk, dashOk };
     })
-    .catch(() => false);
+    .catch(() => ({ screenOk: false, dashOk: false }));
 }
 
 export function all() { return rows || []; }
