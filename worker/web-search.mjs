@@ -13,6 +13,7 @@
 import { buildGovernanceQuery, webEvidenceFromAns, WEB_SEARCH_MAX_ROWS } from '../public/js/data/web-search-shared.js';
 
 const CHAT_MUNS_URL = 'https://devde.muns.io/chat/chat-muns';
+export const MUNS_SERVICE_USER_INDEX = 124;
 // 40s (was 20s): a Muns web search often runs past 20s; the answer POST waits 70s and then polls up to 120s.
 export const WEB_SEARCH_DEADLINE_MS = 40_000;
 
@@ -39,6 +40,9 @@ export async function fetchChatMuns(env, prompt, { deadlineMs = WEB_SEARCH_DEADL
         query_context: { WEB_SEARCH_ENABLED: true, mode: 'fast', chatHistory: [] },
         autoAddUpcoming: false,
         urls: [],
+        // A service token must name the user it acts for (chat-muns answers 400 without it, live 8 Dec
+        // 2026). The same fixed index the stock-search route already sends with this token (worker/muns.mjs).
+        user_index: MUNS_SERVICE_USER_INDEX,
       }),
       signal: ctrl.signal,
     }).catch((err) => {

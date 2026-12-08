@@ -117,6 +117,7 @@ ok('webEvidenceFor enabled: calls chat-muns correctly and parses the result', as
   assert.equal(seenUrl, 'https://devde.muns.io/chat/chat-muns', 'the chat endpoint');
   assert.equal(seenAuth, 'Bearer tok123', 'the server-side token is the bearer');
   assert.equal(seenBody.query_context.WEB_SEARCH_ENABLED, true, 'web search is enabled in the request');
+  assert.equal(seenBody.user_index, 124, 'a service token names its user (chat-muns 400s without user_index)');
   assert.ok(Array.isArray(seenBody.tasks) && /Acme/.test(seenBody.tasks[0]), 'the prompt is the governance query');
   assert.equal(r.reason, 'ok');
   assert.equal(r.items.length, 3);
