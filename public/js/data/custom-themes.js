@@ -9,6 +9,9 @@ import { revalidatedJson } from '../core/store.js';
 import { validCustomThemes } from './custom-themes-shared.js';
 
 let stored = null, built = null, storeState = 'idle', storeError = null, pending = null;
+// A create or delete that lands while a read is in flight makes that read's list older than the one on
+// hand: the read is dropped, never allowed to undo the change.
+let mutations = 0;
 const listeners = new Set();
 export const onChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 const emit = () => listeners.forEach((fn) => { try { fn(); } catch {} });
@@ -27,10 +30,10 @@ async function readStore() {
 }
 
 export function load() {
-  const before = observable();
+  const before = observable(), seq = mutations;
   pending ||= Promise.all([
     revalidatedJson('data/themes/custom-themes.json', { optional: true }).then((doc) => { built = doc ? validCustomThemes(doc) : built || []; }).catch(() => { built ||= []; }),
-    readStore().then((r) => { if (r.none) { storeState = 'none'; } else { stored = r.themes; storeState = 'ready'; } storeError = null; })
+    readStore().then((r) => { if (seq !== mutations) return; if (r.none) { storeState = 'none'; } else { stored = r.themes; storeState = 'ready'; } storeError = null; })
       .catch((e) => { storeError = e?.message || 'unreadable'; storeState = stored ? 'ready' : 'failed'; }),
   ]).then(() => { if (observable() !== before) emit(); }).finally(() => { pending = null; });
   return pending;
@@ -52,7 +55,7 @@ async function post(intents) {
     const reason = body?.message || body?.reason || `HTTP ${res.status}`;
     throw Error(res.status === 404 || res.status === 405 || res.status === 501 ? 'This copy of the dashboard has no shared theme store.' : res.status === 429 ? 'Too many changes in a minute — try again shortly.' : reason);
   }
-  stored = validCustomThemes(body); storeState = 'ready'; storeError = null; emit();
+  mutations += 1; stored = validCustomThemes(body); storeState = 'ready'; storeError = null; emit();
   return body;
 }
 /** Create a theme. Resolves to { id, outcome, build } — 'exists' and 'limit' are answers, not errors. */

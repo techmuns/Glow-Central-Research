@@ -192,7 +192,7 @@ export const isDefenceOnlyBuyer = (theme, name) => !!name && theme.defenceOnlyBu
 // The FIRST rupee amount a filing states, in ₹ crore, or a foreign-currency amount kept apart (never
 // converted, never summed with rupees). A bare rupee figure ("Rs. 6741660.26") is rupees; one under ₹1 lakh
 // is a price or a face value, not an order, and is not read. Nothing is guessed: no amount, no value.
-const INR_AMOUNT = /(?:Rs\.?|INR|₹)\s*([0-9][0-9,]*(?:\.\s?[0-9]+)?)\s*(crores?|cr\b\.?|lakhs?|lacs?|million|mn\b|billion|bn\b)?/i;
+const INR_AMOUNT = /(?:Rs\.?|INR|₹)\s*([0-9][0-9,]*(?:\.\s?[0-9]+)?)\s*((?:lakh|lac)s?\s+crores?|crores?|cr\b\.?|lakhs?|lacs?|million|mn\b|billion|bn\b)?/i;
 const FX_AMOUNT = /(?:USD|US\$|EUR|€)\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(million|mn\b|billion|bn\b)?/i;
 export function orderValueOf(text) {
   const s = String(text || '');
@@ -201,7 +201,8 @@ export function orderValueOf(text) {
     const v = Number(m[1].replace(/[,\s]/g, ''));
     const unit = (m[2] || '').toLowerCase();
     if (Number.isFinite(v) && v > 0) {
-      const cr = /^cr/.test(unit) ? v : /^(?:lakh|lac)/.test(unit) ? v / 100 : /^(?:million|mn)/.test(unit) ? v / 10 : /^(?:billion|bn)/.test(unit) ? v * 100 : v >= 100000 ? v / 1e7 : null;
+      // "₹1.2 lakh crore" is 1,20,000 crore — read before the shorter "lakh" (100 lakh = 1 crore).
+      const cr = /^(?:lakh|lac)s?\s+crore/.test(unit) ? v * 100000 : /^cr/.test(unit) ? v : /^(?:lakh|lac)/.test(unit) ? v / 100 : /^(?:million|mn)/.test(unit) ? v / 10 : /^(?:billion|bn)/.test(unit) ? v * 100 : v >= 100000 ? v / 1e7 : null;
       if (cr != null && cr < 1e6) return { kind: 'inr', crore: Math.round(cr * 100) / 100, exact: cr, stated: m[0].trim() };
     }
   }

@@ -212,11 +212,21 @@ function build(theme) {
     }).filter((x) => x.re);
   const newsSince = now - NEWS_DAYS * 86400000;
   const seenTitles = new Set();
+  // A headline that names a programme ("Tejas Mk-1A…", "the K9 Vajra…") but carries no other theme word is
+  // still news OF that programme: kept for the Programmes view only, not added to the theme's Updates.
+  const programmeOnly = [];
   for (const a of news.values()) {
     const t = Date.parse(a.publishedAt || a.firstSeenAt || '');
     if (!Number.isFinite(t) || t < newsSince || t > now + 600000) continue;
     const title = String(a.title || '').trim();
-    if (!isThemeText(theme, title) || MARKET_CHATTER.test(title) || theme.noise.test(title)) continue;
+    if (MARKET_CHATTER.test(title) || theme.noise.test(title)) continue;
+    if (!isThemeText(theme, title)) {
+      if (programmesOf(theme, title).length && theme.india.test(title)) {
+        const pk = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        if (!seenTitles.has(pk)) { seenTitles.add(pk); programmeOnly.push({ kind: 'news', date: dayOf(a.publishedAt || a.firstSeenAt), at: a.publishedAt || null, title: clip(title, 260), url: a.url || null, source: a.publisher || a.source || null, company: null, ticker: null, portfolio: false, india: true }); }
+      }
+      continue;
+    }
     const k = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); if (seenTitles.has(k)) continue; seenTitles.add(k);
     const named = tagNames.filter((x) => x.re.test(title)).slice(0, 3);
     signals.push({ kind: 'news', date: dayOf(a.publishedAt || a.firstSeenAt), at: a.publishedAt || null, title: clip(title, 260), url: a.url || null, source: a.publisher || a.source || null,
@@ -232,7 +242,8 @@ function build(theme) {
 
   // C9: programmes — every India signal (filing or headline) that names one, grouped, newest first.
   const programmes = (theme.programmes || []).map((pr) => {
-    const items = signals.filter((x) => x.kind !== 'funding' && x.india !== false && pr.re.test(x.title));
+    const items = [...signals, ...programmeOnly].filter((x) => x.kind !== 'funding' && x.india !== false && pr.re.test(x.title))
+      .sort((a, b) => b.date.localeCompare(a.date) || (b.at || '').localeCompare(a.at || ''));
     const companies = new Map();
     for (const x of items) for (const name of String(x.company || '').split(', ').filter(Boolean)) companies.set(name, (companies.get(name) || 0) + 1);
     return { id: pr.id, label: pr.label, count: items.length, filings: items.filter((x) => x.kind === 'filing').length, news: items.filter((x) => x.kind === 'news').length,

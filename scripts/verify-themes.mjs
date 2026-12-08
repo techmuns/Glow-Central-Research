@@ -161,4 +161,8 @@ const it = themeFromDefinition({ id: 'my-it', label: 'IT services', words: ['IT'
 assert(isThemeText(it, 'IT exports rise 8%') && isThemeText(it, 'Software Services demand holds'));
 assert(!isThemeText(it, 'The company says it has received an order'), '"it" is not IT');
 assert.notEqual(orderValueOf('order worth Rs 1,01,000').exact, orderValueOf('order worth Rs 1,04,000').exact, 'unrounded amounts compare apart');
+assert.equal(orderValueOf('an order worth Rs 1.2 lakh crore').crore, 120000, '"lakh crore" is read before "lakh"');
+assert.equal(orderValueOf('order of Rs 5 lakh').crore, 0.05);
+// A headline naming a programme but no other theme word still counts under Programmes (and only there).
+for (const p of d.programmes) for (const x of p.latest) assert(t.programmes.find((q) => q.id === p.id).re.test(x.title), x.title);
 console.log(`PASS themes C9/C1/C4: order values (rupees in crore, another currency kept apart), programmes (no person or namesake), theses found in the news, custom-theme contract/store/route (server-made id, one name one theme, same-origin, build on create, failure never empty); ${d.programmes.filter((p) => p.count).length} programmes named, ${d.thesesFoundCount} theses found, ${d.public.filter((r) => r.orderValueCr != null).length} companies with stated order values`);
