@@ -163,13 +163,26 @@ try {
   assert.equal(dispatched, 1, 'creating a theme starts one build');
   assert.equal(await page.locator('[data-theme-pick]').inputValue(), 'my-electric-vehicles');
   assert.match(await page.locator('[data-theme-rule]').innerText(), /EV, electric vehicle/, 'the rule says which words put a record in the theme');
+  // Review fix (#1659): a tracker built for an EARLIER theme of the same name (deleted and made again) is
+  // held back, not shown under the new words.
   customBuilt = true;
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.locator('[data-theme-building]', { hasText: 'earlier theme of the same name' }).waitFor({ timeout: 15000 });
+  assert.equal(await page.locator('tbody tr[data-row-key="EVCO"]').count(), 0, 'the old theme\'s companies are not shown');
+  customFixture.custom.createdAt = themeStore.snapshot().themes[0].createdAt;   // now rebuilt for this theme
+  customFixture.generatedAt = new Date(Date.now() + 1000).toISOString();
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await page.locator('tbody tr[data-row-key="EVCO"]').waitFor({ timeout: 15000 });
   const heads = await page.locator('thead').innerText();
   assert.match(heads, /Filings with the theme’s words/i); assert.doesNotMatch(heads, /Reading|Orders from defence/i, 'a custom theme has no buyer reading');
   assert.equal(await page.locator('[data-theme-view="programmes"]').count(), 0, 'no programmes for a custom theme');
   assert.match(await page.locator('main').innerText(), /A company is in the theme when its name or its own exchange filings carry the theme’s words \(EV, electric vehicle\)/);
+  // Review fix (#1659): an unchanged background read does not repaint (the table keeps its place).
+  await page.evaluate(() => { document.querySelector('[data-table-scroll]').dataset.sameNode = '1'; });
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.waitForTimeout(1500);
+  assert.equal(await page.locator('[data-table-scroll][data-same-node="1"]').count(), 1, 'the table was not rebuilt');
   // Deleting is two steps and returns to the first theme.
   await page.locator('[data-theme-delete]').click();
   await page.locator('[data-theme-delete]', { hasText: 'Delete for the whole desk?' }).click();

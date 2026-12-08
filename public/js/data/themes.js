@@ -202,7 +202,7 @@ export function orderValueOf(text) {
     const unit = (m[2] || '').toLowerCase();
     if (Number.isFinite(v) && v > 0) {
       const cr = /^cr/.test(unit) ? v : /^(?:lakh|lac)/.test(unit) ? v / 100 : /^(?:million|mn)/.test(unit) ? v / 10 : /^(?:billion|bn)/.test(unit) ? v * 100 : v >= 100000 ? v / 1e7 : null;
-      if (cr != null && cr < 1e6) return { kind: 'inr', crore: Math.round(cr * 100) / 100, stated: m[0].trim() };
+      if (cr != null && cr < 1e6) return { kind: 'inr', crore: Math.round(cr * 100) / 100, exact: cr, stated: m[0].trim() };
     }
   }
   const f = FX_AMOUNT.exec(s);
@@ -218,7 +218,17 @@ export const programmesOf = (theme, text) => (theme.programmes || []).filter((p)
 // built by the same tracker. A custom theme has no buyer rule (that is the defence theme's B2B2G screen),
 // so its companies are read from the words in their own filings and in headlines — said on the screen.
 const escRe = (v) => String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const wordsRe = (list) => (list.length ? new RegExp(`(?<![\\w-])(?:${list.map(escRe).join('|')})(?![\\w-])`, 'i') : /(?!)/);
+const anyOf = (list, flags) => new RegExp(`(?<![\\w-])(?:${list.map(escRe).join('|')})(?![\\w-])`, flags);
+// A short word typed in capitals ("IT", "EV", "GCC") is an acronym and counts only in capitals — "it" is not
+// IT, exactly as the form says; every other word or phrase matches in any case. Both halves answer .test().
+const SHORT_CAPS = /^[A-Z0-9&]{2,5}$/;
+const wordsRe = (list) => {
+  const caps = list.filter((w) => SHORT_CAPS.test(w)), rest = list.filter((w) => !SHORT_CAPS.test(w));
+  if (!list.length) return /(?!)/;
+  if (!caps.length) return anyOf(rest, 'i');
+  const cs = anyOf(caps, ''), ci = rest.length ? anyOf(rest, 'i') : null;
+  return { test: (text) => cs.test(String(text)) || !!ci?.test(String(text)) };
+};
 const GENERIC_DRIVERS = 'approv(?:es|ed|al|als)|clears?|cleared|orders?|contracts?|exports?|budget|capex|procurement|tenders?|launch(?:es|ed)?|expan(?:ds|sion)|partnerships?|funding|raises?d?|investments?';
 const GENERIC_BLOCKERS = 'delays?|delayed|cancel(?:s|led|lation)?|scrap(?:s|ped)?|probe|penalty|blacklist(?:ed)?|shortages?|bottlenecks?|cuts?|halt(?:s|ed)?|bans?|banned|default(?:s|ed)?|slowdown|setback|layoffs?|shut(?:s|down)?';
 const NEVER = /(?!)/;

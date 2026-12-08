@@ -124,7 +124,18 @@ function build(theme) {
       m.orders += 1;
       // C9: the order's stated value. The same order filed on BSE and NSE on one day is one order.
       const value = orderValueOf(r.text);
-      if (value?.kind === 'inr') { const k = `${r.date}|${value.crore}`; if (!m.values.has(k)) m.values.set(k, { crore: value.crore, stated: value.stated, date: r.date, text: clip(r.text, 200), url: r.url }); }
+      if (value?.kind === 'inr') {
+        // One order is filed more than once — on both exchanges, and as an order notice plus a press release
+        // (GRSE's NGC order, 2 Nov 2026). So the same day and the same UNROUNDED amount is one order, unless
+        // the two filings name buyers of DIFFERENT kinds (a defence business vs a government buyer): then they
+        // are two orders that happen to match. Names are not compared — one buyer is spelt "DRDO" on BSE and
+        // "Defence Research and Development Organisation" on NSE for the same Paras order.
+        const k = `${r.date}|${value.exact}`, who = customer?.kind || '';
+        let n = 0; for (let e = m.values.get(`${k}|${n}`); e && who && e.who && e.who !== who; e = m.values.get(`${k}|${++n}`));
+        const slot = m.values.get(`${k}|${n}`);
+        if (slot) slot.who ||= who;
+        else m.values.set(`${k}|${n}`, { crore: value.crore, stated: value.stated, date: r.date, text: clip(r.text, 200), url: r.url, who });
+      }
       else if (value?.kind === 'foreign') m.foreignOrders += 1;
     }
     if (customer) {
@@ -150,7 +161,7 @@ function build(theme) {
       // C9: stated order values, summed in ₹ crore over the orders that state one; the rest are counted.
       orderValueCr: m.values.size ? Math.round([...m.values.values()].reduce((a, v) => a + v.crore, 0) * 100) / 100 : null,
       ordersWithValue: m.values.size, foreignOrders: m.foreignOrders,
-      largestOrder: [...m.values.values()].sort((a, b) => b.crore - a.crore)[0] || null };
+      largestOrder: (([top]) => (top ? { crore: top.crore, stated: top.stated, date: top.date, text: top.text, url: top.url } : null))([...m.values.values()].sort((a, b) => b.crore - a.crore)) };
   }).sort((a, b) => (b.primeOrders - a.primeOrders) || (b.orders - a.orders) || (b.themeFilings - a.themeFilings) || String(a.name).localeCompare(String(b.name)));
 
   // Private companies: funding rounds filed under the theme's sub-sectors, or carrying its words.

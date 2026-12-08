@@ -12,7 +12,7 @@ const entry = (id) => cache.get(id) || cache.set(id, { state: 'idle', data: null
 // Every call revalidates (a conditional GET, 304 when unmoved): the tab calls it on mount, on the
 // visible-page tick, on return to the page and from Refresh. Listeners hear only a change — a new
 // file, or a read starting, failing or recovering — so an unchanged tick never repaints the tab.
-const stamp = (v) => (v ? `${v.generatedAt || ''}|${v.signalCount ?? ''}` : '');
+const stamp = (v) => (v ? `${v.generatedAt || ''}|${v.signalCount ?? ''}|${v.custom?.createdAt || ''}` : '');
 export function load(id) {
   const e = entry(id);
   if (e.pending) return e.pending;

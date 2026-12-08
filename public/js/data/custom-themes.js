@@ -12,6 +12,11 @@ let stored = null, built = null, storeState = 'idle', storeError = null, pending
 const listeners = new Set();
 export const onChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 const emit = () => listeners.forEach((fn) => { try { fn(); } catch {} });
+// A theme's definition, as one comparable string: a theme deleted and created again under the same name
+// gets the same id with new words, and must not be shown the old theme's tracker as its own.
+export const definitionKey = (t) => (t ? JSON.stringify([t.label, t.words || [], t.excludeWords || [], t.createdAt || null]) : '');
+// What a reader can observe: an unchanged background read must not repaint the page (and lose its scroll).
+const observable = () => JSON.stringify([storeState, storeError, (stored || []).map(definitionKey), (built || []).map(definitionKey)]);
 
 async function readStore() {
   const res = await fetch('/api/custom-themes', { headers: { accept: 'application/json' }, cache: 'no-cache' });
@@ -22,19 +27,20 @@ async function readStore() {
 }
 
 export function load() {
+  const before = observable();
   pending ||= Promise.all([
     revalidatedJson('data/themes/custom-themes.json', { optional: true }).then((doc) => { built = doc ? validCustomThemes(doc) : built || []; }).catch(() => { built ||= []; }),
     readStore().then((r) => { if (r.none) { storeState = 'none'; } else { stored = r.themes; storeState = 'ready'; } storeError = null; })
       .catch((e) => { storeError = e?.message || 'unreadable'; storeState = stored ? 'ready' : 'failed'; }),
-  ]).then(emit).finally(() => { pending = null; });
+  ]).then(() => { if (observable() !== before) emit(); }).finally(() => { pending = null; });
   return pending;
 }
 
 /** Every theme the desk has made, each with `status`: 'built' (its tracker is being kept) or 'building'. */
 export function list() {
-  const builtIds = new Set((built || []).map((t) => t.id));
+  const builtKeys = new Map((built || []).map((t) => [t.id, definitionKey(t)]));
   const source = storeState === 'ready' ? stored : built || [];
-  return source.map((t) => ({ ...t, status: builtIds.has(t.id) ? 'built' : 'building' }));
+  return source.map((t) => ({ ...t, status: builtKeys.get(t.id) === definitionKey(t) ? 'built' : 'building' }));
 }
 export const storeStatus = () => storeState;
 export const readError = () => storeError;

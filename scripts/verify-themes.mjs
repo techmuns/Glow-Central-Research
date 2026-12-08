@@ -81,7 +81,7 @@ assert(!d.public.some((r) => /^(?:Seamec|Artson|Chiraharit|Midwest|Mstc)/i.test(
 console.log(`PASS themes: B2B2G read from the buyer a filing names (HAL Offshore, unnamed and non-defence buyers decide nothing), theme words and noise, drivers/blockers, 1st/2nd order, sourced theses; shipped tracker ${d.public.length} listed / ${d.private.length} private / ${d.signals.length} signals all re-read the same way`);
 
 // C9: an order's stated value — the first rupee amount, in ₹ crore; another currency is kept apart.
-assert.deepEqual(orderValueOf('secured an order of amounting to Rs. 26.44 Crore'), { kind: 'inr', crore: 26.44, stated: 'Rs. 26.44 Crore' });
+assert.deepEqual(orderValueOf('secured an order of amounting to Rs. 26.44 Crore'), { kind: 'inr', crore: 26.44, exact: 26.44, stated: 'Rs. 26.44 Crore' });
 assert.equal(orderValueOf('valued at an approximately Rs. 26. 59 Crores (including taxes)').crore, 26.59, 'a stray space inside the number');
 assert.equal(orderValueOf('Sigma Advanced Systems Secures INR 973 crores Order').crore, 973);
 assert.equal(orderValueOf('contract of worth Rs. 6741660.26').crore, 0.67, 'a bare rupee figure is rupees');
@@ -155,4 +155,10 @@ assert(Array.isArray(d.programmes) && d.programmes.length === t.programmes.lengt
 for (const pr of d.programmes) for (const x of pr.latest) assert(t.programmes.find((q) => q.id === pr.id).re.test(x.title), `${pr.label}: ${x.title}`);
 for (const th of d.thesesFound || []) assert(t.thesisHouses.test(th.title) && isThemeText(t, th.title) && t.india.test(th.title), th.title);
 for (const r of d.public) if (r.orderValueCr != null) { assert(r.ordersWithValue > 0 && r.ordersWithValue <= r.orders, r.name); assert(r.largestOrder && orderValueOf(r.largestOrder.stated).crore === r.largestOrder.crore, r.name); }
+// Review fixes (#1659): a short word typed in capitals counts only in capitals ("it" is not IT), every
+// other word in any case; two amounts that round to the same crore stay two amounts.
+const it = themeFromDefinition({ id: 'my-it', label: 'IT services', words: ['IT', 'software services'], excludeWords: [] });
+assert(isThemeText(it, 'IT exports rise 8%') && isThemeText(it, 'Software Services demand holds'));
+assert(!isThemeText(it, 'The company says it has received an order'), '"it" is not IT');
+assert.notEqual(orderValueOf('order worth Rs 1,01,000').exact, orderValueOf('order worth Rs 1,04,000').exact, 'unrounded amounts compare apart');
 console.log(`PASS themes C9/C1/C4: order values (rupees in crore, another currency kept apart), programmes (no person or namesake), theses found in the news, custom-theme contract/store/route (server-made id, one name one theme, same-origin, build on create, failure never empty); ${d.programmes.filter((p) => p.count).length} programmes named, ${d.thesesFoundCount} theses found, ${d.public.filter((r) => r.orderValueCr != null).length} companies with stated order values`);

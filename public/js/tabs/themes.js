@@ -286,6 +286,11 @@ function paint() {
   if (st === 'idle') void tracker.load(theme.id);   // a theme picked or created just now has not been read yet
   if (st === 'idle' || st === 'loading') { root.innerHTML = `${head}${rule}<p class="text-sm text-slate-500">Reading the theme tracker…</p>`; table = null; tableOwner = null; wire(root); return; }
   if (st === 'failed' && theme.custom) { root.innerHTML = `${head}${rule}<p data-theme-building class="text-sm text-slate-600">${theme.status === 'building' ? 'This theme’s tracker is being built — it usually takes a few minutes after a theme is created. This page checks again on its own.' : `The theme tracker could not be read (${esc(tracker.readError(theme.id) || 'unreadable')}). This is a failed read, not an empty theme.`}</p>`; table = null; tableOwner = null; wire(root); return; }
+  // A theme deleted and made again under the same name keeps its id: until the tracker is rebuilt for the
+  // NEW words, the file on hand is the old theme's, so it is held back rather than shown under the new rule.
+  if (st === 'ready' && theme.custom && d?.custom && customThemes.definitionKey(d.custom) !== customThemes.definitionKey(theme.def)) {
+    root.innerHTML = `${head}${rule}<p data-theme-building class="text-sm text-slate-600">This theme’s tracker is being built for its current words — it usually takes a few minutes. The results on hand are for an earlier theme of the same name, so they are not shown.</p>`; table = null; tableOwner = null; wire(root); return;
+  }
   if (st === 'failed') { root.innerHTML = `${head}${rule}<p class="text-sm text-slate-600">The theme tracker could not be read (${esc(tracker.readError(theme.id) || 'unreadable')}). This is a failed read, not an empty theme.</p>`; table = null; tableOwner = null; wire(root); return; }
   if (!Object.hasOwn(baseline, theme.id)) baseline[theme.id] = tracker.lastSeen(theme.id);
   const seenBefore = baseline[theme.id];
