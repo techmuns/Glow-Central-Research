@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-08T11:55:59.769Z",
+ "newsCapturedAt": "2026-12-08T13:54:48.677Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1661,8 +1661,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 32,
+   "count": 33,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/defence/bangladesh-mistook-migratory-birds-for-indian-military-drones-near-the-border-says-mea/articleshow/136561392.cms",
+     "title": "Bangladesh sees drones, India says birds of a feather",
+     "url": "https://economictimes.indiatimes.com/news/defence/bangladesh-mistook-migratory-birds-for-indian-military-drones-near-the-border-says-mea/articleshow/136561392.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T12:42:39.000Z",
+     "firstSeenAt": "2026-12-08T13:24:45.929Z",
+     "term": "drones"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/defence/bangladesh-puts-armed-forces-on-highest-alert-over-alleged-drone-incursions-seeks-closer-china-defence-ties/articleshow/136557132.cms",
      "title": "Bangladesh on alert over alleged Indian drones",
@@ -1923,15 +1932,6 @@
      "at": "2026-11-13T18:23:50.000Z",
      "firstSeenAt": "2026-11-13T18:55:12.661Z",
      "term": "robotics"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/defence/houthi-militants-launch-drone-strikes-on-riyadh-and-saudi-military-targets-coalition-forces-intercept-attacks/articleshow/135786442.cms",
-     "title": "Houthis claim drone strikes on Riyadh",
-     "url": "https://economictimes.indiatimes.com/news/defence/houthi-militants-launch-drone-strikes-on-riyadh-and-saudi-military-targets-coalition-forces-intercept-attacks/articleshow/135786442.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-13T02:12:05.000Z",
-     "firstSeenAt": "2026-11-13T03:14:16.327Z",
-     "term": "drone"
     }
    ]
   },
@@ -4932,5 +4932,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-08T13:13:14.909Z"
+ "generatedAt": "2026-12-08T13:56:01.023Z"
 }
