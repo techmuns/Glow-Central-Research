@@ -529,6 +529,9 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   review: an open Framework tab now re-checks its four data files (screen, DCF dashboard, framework
   scores, AI answers) on return and every 10 minutes, and re-reads only a file that changed, so a tab
   left open all day no longer shows yesterday's figures. Totals unchanged.
+- **8 Dec 2026 (07:35 UTC)** — #1655 merged (Framework freshness, with four review fixes: fresh first
+  baseline, a failed DCF read keeps the last figures, no redraw while typing, scroll kept). Follow-up:
+  a company the DCF dashboard stops covering now loses its old figures on refresh.
 
 ## Full transcript (as shared by the user, unedited)
 
