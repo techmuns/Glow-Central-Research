@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-12-07T10:33:02.160Z",
-  "from": "2026-12-04",
-  "to": "2026-12-28",
+  "capturedAt": "2026-12-08T06:29:24.286Z",
+  "from": "2026-12-05",
+  "to": "2026-12-29",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2026-12-29",
+      "displayDate": "29 Dec",
+      "count": 0
+    },
     {
       "date": "2026-12-28",
       "displayDate": "28 Dec",
@@ -109,7 +114,7 @@
     {
       "date": "2026-12-08",
       "displayDate": "08 Dec",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-07",
@@ -125,11 +130,6 @@
       "date": "2026-12-05",
       "displayDate": "05 Dec",
       "count": 3
-    },
-    {
-      "date": "2026-12-04",
-      "displayDate": "04 Dec",
-      "count": 1
     }
   ],
   "byDate": {
@@ -143,16 +143,16 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 126.3,
-          "changePct": -9.98,
-          "marketCap": 134.29,
+          "ltp": 131.75,
+          "changePct": 4.32,
+          "marketCap": 140.09,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 134.29
+          "mktCapAtBuild": 140.09
         },
         {
           "scId": "MP22",
@@ -162,23 +162,23 @@
           "displayDate": "15 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 9.3,
-          "changePct": 3.91,
-          "marketCap": 16.43,
+          "ltp": 9.35,
+          "changePct": 0.54,
+          "marketCap": 16.52,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
           "ticker": "MONOPHARMA",
           "fullName": "Mono Pharmacare",
           "industry": "Trading",
           "shares": 17668564,
-          "mktCapAtBuild": 16.43
+          "mktCapAtBuild": 16.52
         }
       ],
       "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "07/12/2026"
+      "asOnDate": "08/12/2026"
     },
     "2026-12-08": {
       "rows": [
@@ -190,23 +190,42 @@
           "displayDate": "8 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 255.58,
-          "changePct": 0.14,
-          "marketCap": 4170.49,
+          "ltp": 257.51,
+          "changePct": 0.76,
+          "marketCap": 4201.99,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pesticides-agrochemicals/crystalcropprotection/CCP02",
           "ticker": "CRYSTALCP",
           "fullName": "Crystal Crop",
           "industry": "Pesticides & Agrochemicals",
           "shares": 163177583,
-          "mktCapAtBuild": 4170.49
+          "mktCapAtBuild": 4201.99
+        },
+        {
+          "scId": "SFI06",
+          "name": "Sabar Flex India",
+          "shortName": null,
+          "resultDate": "2026-12-08",
+          "displayDate": "8 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 8,
+          "changePct": -4.76,
+          "marketCap": 15.38,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/sabarflexindia/SFI06",
+          "ticker": "SABAR",
+          "fullName": "Sabar Flex",
+          "industry": "Packaging - Packaging Materials",
+          "shares": 19219364,
+          "mktCapAtBuild": 15.38
         }
       ],
-      "scheduledCount": 1,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "07/12/2026"
+      "asOnDate": "08/12/2026"
     },
     "2026-12-07": {
       "rows": [
@@ -218,23 +237,23 @@
           "displayDate": "7 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 7.21,
-          "changePct": 3.44,
-          "marketCap": 197.7,
+          "ltp": 7.13,
+          "changePct": -1.11,
+          "marketCap": 195.51,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/real-estate-operations/hamptonskyrealty/RPI04",
           "ticker": "HAMPTON",
           "fullName": "HAMPTON SKY",
           "industry": "Real Estate Operations",
           "shares": 274207700,
-          "mktCapAtBuild": 197.7
+          "mktCapAtBuild": 195.51
         }
       ],
       "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "07/12/2026"
+      "asOnDate": "08/12/2026"
     },
     "2026-12-05": {
       "rows": [
@@ -244,11 +263,11 @@
           "shortName": null,
           "resultDate": "2026-12-05",
           "displayDate": "5 Dec",
-          "quarter": "NA",
+          "quarter": "Q4-2026",
           "time": null,
-          "ltp": 8.04,
-          "changePct": -4.96,
-          "marketCap": 1030.48,
+          "ltp": 7.64,
+          "changePct": -4.98,
+          "marketCap": 979.21,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/transport-logistics/spicejet/SJ01",
           "ticker": "SPICEJET",
@@ -265,9 +284,9 @@
           "displayDate": "5 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 7.93,
-          "changePct": -1.86,
-          "marketCap": 214.05,
+          "ltp": 7.79,
+          "changePct": -1.77,
+          "marketCap": 210.27,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/textiles-denim/rbdenims/RD03",
           "ticker": "RNBDENIMS",
@@ -284,9 +303,9 @@
           "displayDate": "5 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 11.99,
-          "changePct": 7.05,
-          "marketCap": 10.55,
+          "ltp": 12.99,
+          "changePct": 9.07,
+          "marketCap": 11.43,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/paints-varnishes/mitshiindia/DPC"
         }
@@ -295,35 +314,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "07/12/2026"
-    },
-    "2026-12-04": {
-      "rows": [
-        {
-          "scId": "VEV",
-          "name": "Victory Electric Vehicles International",
-          "shortName": null,
-          "resultDate": "2026-12-04",
-          "displayDate": "4 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 11.95,
-          "changePct": 4.82,
-          "marketCap": 28.79,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/automobile-2-3-wheelers/victoryelectricvehiclesinternational/VEV",
-          "ticker": "VICTORYEV",
-          "fullName": "Victory Electri",
-          "industry": "Automobile - 2 & 3 Wheelers",
-          "shares": 24090000,
-          "mktCapAtBuild": 28.79
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "07/12/2026"
+      "asOnDate": "08/12/2026"
     }
   }
 }
