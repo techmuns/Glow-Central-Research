@@ -19,16 +19,27 @@ import * as refreshRegistry from '../core/refresh.js';
 import { sectionHead, scoreTable, openDrill, openModal, closeModal } from '../ui/screener.js';
 import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
+import { themeReport } from '../data/theme-report.js';
+import { themeReportHtml } from '../ui/theme-report.js';
+import { DEFENCE_INDIA_CONTEXT } from '../data/defence-india-context.js';
+import * as companyAi from '../data/private-company-ai.js';
 
 export const meta = TAB_META.themes;
-const ALL_VIEWS = [['public', 'Public'], ['private', 'Private'], ['programmes', 'Programmes'], ['updates', 'Updates'], ['theses', 'Theses']];
+// The Report opens first (founder, 9 Dec 2026): a sector report read like Dealroom's, private companies first.
+// "Updates" was read as "is the data updating?", so it is "What's new"; Programmes says what it is.
+const ALL_VIEWS = [['report', 'Report'], ['private', 'Private'], ['public', 'Public'], ['programmes', 'Defence programmes'], ['updates', 'What’s new'], ['theses', 'Theses']];
+// The market context exists for the built-in Defence theme only; a custom theme's report has none.
+const CONTEXT = { 'defence-components': DEFENCE_INDIA_CONTEXT };
+// The report's own controls and the desk's saved AI readings of the theme's private companies.
+let report = { measure: 'count', stage: 'all' };
+let aiEntries = {}, aiRead = { theme: null, ok: false, configured: false, reason: null }, aiFill = { running: false, progress: '', message: '' };
 // C4: the built-in themes plus the desk's own (each with `status` 'built' | 'building').
 const themesAll = () => [...THEMES, ...customThemes.list().map((d) => ({ ...themeFromDefinition(d), status: d.status, def: d }))];
 const themeOf = (id) => themesAll().find((t) => t.id === id) || null;
 // C9: Programmes only for a theme that names programmes (a custom theme has none).
 const viewsFor = (theme) => ALL_VIEWS.filter(([id]) => id !== 'programmes' || theme.programmes?.length);
 let notice = null; // one line after a create / delete, in the desk's words
-const STATE_KEY = 'glow:themes:view:v1';
+const STATE_KEY = 'glow:themes:view:v2'; // v2: everyone opens on the new Report once
 let ctxRef = null, table = null, tableOwner = null, tableView = {}, offData = null, offCustom = null, lifecycle = [];
 // The NEW baseline is fixed for the mounted visit: read once per theme before this visit marks anything
 // seen, so a repaint (a filter, a background re-read) keeps the badges; the stored watermark moves on
@@ -37,7 +48,7 @@ let baseline = {};
 // Updates show a page at a time; every counted row is reachable through "Show more".
 const UPDATES_PAGE = 150;
 let updatesShown = UPDATES_PAGE;
-let state = (() => { try { const v = JSON.parse(localStorage.getItem(STATE_KEY) || 'null'); if (v && typeof v === 'object') return { theme: themeById(v.theme) || isCustomThemeId(v.theme) ? v.theme : THEMES[0].id, view: ALL_VIEWS.some(([id]) => id === v.view) ? v.view : 'public', india: v.india !== false, kind: ['all', 'filing', 'news', 'funding'].includes(v.kind) ? v.kind : 'all', mine: v.mine === true }; } catch {} return { theme: THEMES[0].id, view: 'public', india: true, kind: 'all', mine: false }; })();
+let state = (() => { try { const v = JSON.parse(localStorage.getItem(STATE_KEY) || 'null'); if (v && typeof v === 'object') return { theme: themeById(v.theme) || isCustomThemeId(v.theme) ? v.theme : THEMES[0].id, view: ALL_VIEWS.some(([id]) => id === v.view) ? v.view : 'report', india: v.india !== false, kind: ['all', 'filing', 'news', 'funding'].includes(v.kind) ? v.kind : 'all', mine: v.mine === true }; } catch {} return { theme: THEMES[0].id, view: 'report', india: true, kind: 'all', mine: false }; })();
 const save = () => { try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {} };
 
 const day = (v) => { const t = Date.parse(v || ''); return Number.isFinite(t) ? new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '—'; };
@@ -279,7 +290,7 @@ function paint() {
   if (!themeOf(state.theme) && !['idle'].includes(customThemes.storeStatus()) && !(customThemes.storeStatus() === 'failed' && isCustomThemeId(state.theme))) { state = { ...state, theme: THEMES[0].id }; save(); void tracker.load(state.theme); }
   const root = ctxRef.root, theme = themeOf(state.theme) || THEMES[0];
   const VIEWS = viewsFor(theme);
-  if (!VIEWS.some(([id]) => id === state.view)) state = { ...state, view: 'public' };
+  if (!VIEWS.some(([id]) => id === state.view)) state = { ...state, view: 'report' };
   if (table) { tableView[tableOwner] = table.view; }
   const st = tracker.status(theme.id), d = tracker.data(theme.id);
   const all = themesAll();
@@ -312,19 +323,61 @@ function paint() {
   if (!Object.hasOwn(baseline, theme.id)) baseline[theme.id] = tracker.lastSeen(theme.id);
   const seenBefore = baseline[theme.id];
   const fresh = d.signals.filter((s) => seenBefore && s.date > seenBefore).length;
-  const counts = { public: d.public.length, private: d.private.length, programmes: (d.programmes || []).filter((p) => p.count).length, updates: fresh ? `${fresh} new` : d.signals.length, theses: (theme.theses?.length || 0) + (d.thesesFoundCount || 0) };
+  const counts = { report: '', public: d.public.length, private: d.private.length, programmes: (d.programmes || []).filter((p) => p.count).length, updates: fresh ? `${fresh} new` : d.signals.length, theses: (theme.theses?.length || 0) + (d.thesesFoundCount || 0) };
   const tabs = `<div data-theme-views class="mb-3 inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${VIEWS.map(([id, label]) => seg('data-theme-view', id, `${label} <span class="${state.view === id ? 'text-indigo-100' : 'text-slate-400'}">${counts[id]}</span>`, state.view === id)).join('')}</div>`;
   table = state.view === 'public' ? publicTable(d) : state.view === 'private' ? privateTable(d) : null;
   tableOwner = table ? state.view : null;
-  const body = table ? table.html : state.view === 'updates' ? updatesHtml(d, seenBefore) : state.view === 'programmes' ? programmesHtml(d) : thesesHtml(theme, d);
+  if (state.view === 'report' && aiRead.theme !== theme.id) void readAi(theme, d);
+  const body = table ? table.html : state.view === 'report' ? reportHtml(theme, d) : state.view === 'updates' ? `<p class="theme-view-note">Every new filing, headline and funding round in this theme, newest first — NEW marks what arrived since you last opened this view. The tracker itself is rebuilt after each capture (last ${esc(day(d.generatedAt))}).</p>${updatesHtml(d, seenBefore)}` : state.view === 'programmes' ? `<p class="theme-view-note">Named Indian defence programmes (drones, fighter jets, submarines, missiles…) and the filings and headlines that mention each — which companies are tied to which programme.</p>${programmesHtml(d)}` : thesesHtml(theme, d);
   const howRead = d.custom
     ? `A company is in the theme when its name or its own exchange filings carry the theme’s words (${esc(d.custom.words.join(', '))}); a headline or funding round when its title does${d.custom.excludeWords?.length ? `, unless it carries ${esc(d.custom.excludeWords.join(', '))}` : ''}. A word, not a verified event.`
     : 'A listed company’s reading comes from the buyer its own filings name: an order from HAL, BEL, Mazagon Dock or another defence business means it supplies them (B2B2G); an order from the Ministry of Defence, DRDO or the forces means it sells to government directly.';
-  root.innerHTML = `${head}${rule}${sectorMap(d)}${tabs}${body}
+  root.innerHTML = `${head}${rule}${state.view === 'report' ? '' : sectorMap(d)}${tabs}${body}
     <p class="mt-3 text-xs text-slate-500">Tracker built ${esc(day(d.generatedAt))} from ${d.inputs.filings.toLocaleString('en-IN')} exchange filings (${esc(day(d.inputs.filingsFrom))} – ${esc(day(d.inputs.filingsTo))}), the news capture and ${d.inputs.fundingDeals.toLocaleString('en-IN')} private funding reports; rebuilt after each capture. ${howRead} An order’s value is the first rupee amount its own filing states; the same order filed on BSE and NSE on one day counts once, and an amount in another currency is counted, never converted.</p>`;
   if (table) table.wire(root);
   wire(root);
   if (state.view === 'updates') tracker.markSeen(theme.id, d.signals[0]?.date);
+}
+// ---- The Report (founder, 9 Dec 2026) ---------------------------------------------------------------------
+function reportHtml(theme, d) {
+  const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null });
+  return themeReportHtml(theme, d, r, { ctx: CONTEXT[theme.id] || null, measure: report.measure, stage: report.stage,
+    ai: { available: aiRead.ok && aiRead.configured, running: aiFill.running, progress: aiFill.progress, message: aiFill.message || (aiRead.ok ? '' : aiRead.reason === 'no-worker' ? '' : aiRead.reason ? 'The saved AI readings could not be read right now; cities from them will show once they can.' : '') } });
+}
+// The desk's saved AI readings of the theme's private companies — one free read, never a model call.
+async function readAi(theme, d) {
+  aiRead = { theme: theme.id, ok: false, configured: false, reason: null };
+  const res = await companyAi.loadMany(d.private.map((p) => p.name));
+  if (aiRead.theme !== theme.id) return;
+  aiRead = { theme: theme.id, ok: !!res.ok, configured: res.configured !== false, reason: res.ok ? null : res.reason };
+  if (res.ok) aiEntries = { ...aiEntries, ...res.entries };
+  if (state.view === 'report') paint();
+}
+// "Find the missing cities with AI": a lookup per company with no known city, three at a time. Each answer
+// is the same saved, cited reading the company popup shows, so it is bought once for the whole desk.
+async function fillCities() {
+  if (aiFill.running) return;
+  const theme = themeOf(state.theme), d = theme && tracker.data(theme.id); if (!d) return;
+  const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null });
+  const todo = r.unplaced.filter((c) => !aiEntries[companyAi.keyOf(c.name)]).map((c) => d.private.find((p) => p.key === c.key)).filter(Boolean);
+  if (!todo.length) { aiFill = { running: false, progress: '', message: 'Every company has been read; the rest name no Indian city.' }; paint(); return; }
+  let done = 0, failed = 0, budget = false;
+  aiFill = { running: true, progress: `0 of ${todo.length}`, message: '' }; paint();
+  const queue = [...todo];
+  const worker = async () => {
+    while (queue.length && !budget) {
+      const p = queue.shift();
+      const deals = (p.rounds || []).slice(0, 12).map((x) => ({ date: x.date, round: x.round, amount: x.amount, investors: x.investors, title: x.title, publisher: x.publisher, kind: x.kind }));
+      const out = await companyAi.generate(p.name, { sector: p.sector || 'Defence & aerospace', subsector: p.subsector || '', description: p.about?.text || '', website: p.about?.kind === 'website' ? p.about.url : '', deals });
+      if (out?.entry) aiEntries = { ...aiEntries, [companyAi.keyOf(p.name)]: out.entry }; else failed += 1;
+      if (out?.reason === 'daily-limit' || out?.reason === 'no-key') budget = true;
+      done += 1; aiFill = { ...aiFill, progress: `${done} of ${todo.length}` };
+      if (ctxRef && state.view === 'report') paint();
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  aiFill = { running: false, progress: '', message: budget ? 'The day’s AI lookup allowance is used up; the rest will be read tomorrow.' : failed ? `${failed} lookup${failed === 1 ? '' : 's'} could not be read — press again to retry them.` : '' };
+  if (ctxRef) paint();
 }
 function wire(root) {
   root.querySelector('[data-theme-more]')?.addEventListener('click', () => {
@@ -343,6 +396,10 @@ function wire(root) {
     paint();
   });
   root.querySelectorAll('[data-theme-view]').forEach((b) => b.addEventListener('click', () => { if (table) tableView[tableOwner] = table.view; table = null; tableOwner = null; state = { ...state, view: b.dataset.themeView }; save(); paint(); }));
+  root.querySelectorAll('[data-tr-measure]').forEach((b) => b.addEventListener('click', () => { report = { ...report, measure: b.dataset.trMeasure }; paint(); }));
+  root.querySelectorAll('[data-tr-stage]').forEach((b) => b.addEventListener('click', () => { report = { ...report, stage: b.dataset.trStage }; paint(); }));
+  root.querySelectorAll('[data-tr-company]').forEach((b) => b.addEventListener('click', () => { void import('./private-market-news.js').then((m) => m.openPrivateCompany(b.dataset.trCompany)); }));
+  root.querySelector('[data-tr-ai-fill]')?.addEventListener('click', () => { void fillCities(); });
   root.querySelectorAll('[data-theme-kind]').forEach((b) => b.addEventListener('click', () => { state = { ...state, kind: b.dataset.themeKind }; updatesShown = UPDATES_PAGE; save(); paint(); }));
   root.querySelector('[data-theme-india]')?.addEventListener('change', (e) => { state = { ...state, india: e.target.checked }; updatesShown = UPDATES_PAGE; save(); paint(); });
   root.querySelector('[data-theme-mine-only]')?.addEventListener('change', (e) => { state = { ...state, mine: e.target.checked }; updatesShown = UPDATES_PAGE; save(); paint(); });
@@ -369,5 +426,5 @@ export function render(ctx) {
 export function destroy() {
   offData?.(); offData = null; offCustom?.(); offCustom = null; lifecycle.forEach((fn) => fn()); lifecycle = [];
   if (table) tableView[tableOwner] = table.view; table = null; tableOwner = null; ctxRef = null;
-  baseline = {}; updatesShown = UPDATES_PAGE;
+  baseline = {}; updatesShown = UPDATES_PAGE; aiRead = { theme: null, ok: false, configured: false, reason: null };
 }

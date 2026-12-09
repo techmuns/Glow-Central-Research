@@ -6000,6 +6000,18 @@ scope and filters are shared; there are no Show/Hide toggles. Private Market's t
 More picker, no Add tab, no drag order); the shell remembers the last tab in each market. A long
 counting note sits behind "How this is counted", never on the chart. News keeps News and Public Chatter.
 
+**The theme Report (GLOW-OWNED, 9 December 2026; the founder's Dealroom reference).** Themes opens on a
+Report (`ui/theme-report.js` draws, `data/theme-report.js` computes, pure): snapshot cards, then PRIVATE
+companies first — funding by year by stage (rounds, or US$ over dollar rounds only), biggest rounds per
+currency, median valuation by stage (only valuations a headline states; none → dash), a city plot by
+latitude/longitude with NO border drawn (a rough border would be a wrong map), top cities, segments (word
+lists), investors, exits, the companies (click → the AI popup) — then India's market as published
+(`data/defence-india-context.js`, each chart with its source) and the listed industry (totals and medians
+over the companies the theme can place; a company that only mentions the theme is listed apart).
+Never convert currencies, never guess a city, stage or valuation. "Updates" reads "What's new" and
+Programmes "Defence programmes", each with one line saying what it is. `verify-theme-report.mjs` and
+`verify-themes-ui.mjs` are the tests; the fields are in `docs/DATA-CONTRACTS.md` → *The theme Report's fields*.
+
 **Private company popup (GLOW-OWNED, 9 December 2026; the founder: "no description found" must never
 show).** Clicking a Private Market company opens a centred popup (`ui/private-company-popup.js`, `.pcp-*`
 in `theme.css`), not the side panel: captured rounds, peers in its sector and sector news at once, then

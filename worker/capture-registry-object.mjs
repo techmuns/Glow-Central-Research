@@ -95,6 +95,7 @@ export class CaptureRegistry extends DurableObject {
   // The AI company lookup (private-company-ai:v1, GLOW-OWNED 9 Dec 2026): one saved answer per company.
   get privateCompanyAi() { return (this._privateCompanyAi ||= new PrivateCompanyAiStore(this.ctx.storage)); }
   privateCompanyAiGet(key) { return this.privateCompanyAi.get(key); }
+  privateCompanyAiGetMany(keys) { return this.privateCompanyAi.getMany(Array.isArray(keys) ? keys : []); }
   privateCompanyAiReserve(key, name, options) { return this.privateCompanyAi.reserve(key, name, options || {}); }
   privateCompanyAiComplete(key, token, result) { return this.privateCompanyAi.complete(key, token, result || {}); }
   privateCompanyAiStatus() { return this.privateCompanyAi.status(); }

@@ -34,6 +34,13 @@ export class PrivateCompanyAiStore {
     const claim = this.rows('SELECT until_ms FROM pcai_claims WHERE key = ? AND until_ms > ?', key, now)[0];
     return { entry, generating: !!claim, lastError: row?.last_error || null, lastAttemptAt: row?.last_attempt_ms ? new Date(row.last_attempt_ms).toISOString() : null };
   }
+  /** The saved answers for many companies at once (the theme report's map) — a read, never a model call. */
+  getMany(keys) {
+    this.init();
+    const out = {};
+    for (const key of [...new Set(keys)].slice(0, 200)) { const { entry } = this.read(key); if (entry) out[key] = entry; }
+    return out;
+  }
   /** Decide, in one transaction, whether this click may start a model call. */
   reserve(key, name, { force = false } = {}) {
     this.init();

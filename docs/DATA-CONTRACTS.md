@@ -6104,6 +6104,28 @@ a quiet sector. `verify-private-sector-news.mjs` is the test. The company card's
 (B1) need no file: `public/js/data/private-peers.js` reads the deal rows the table holds
 (`verify-private-peers.mjs`).
 
+### The theme Report's fields (GLOW-OWNED, 9 December 2026)
+
+The Themes tab opens on a **Report** read like a sector report (Dealroom's *State of Defence Tech* was the
+model). It adds these fields to each tracker file; a file built before them simply draws fewer figures.
+
+- `private[].rounds[]` — every captured round of the company (newest first, at most 30):
+  `{ date, kind, status, round, stage (funding-round-types.js), amount, currency, amountValue (USD Mn | INR Cr),
+  investors, lead, acquirer, valuation (only a value a headline states, else null), title, url, publisher }`.
+- `private[].city` — `{ name, title, url, publisher }` only when a funding headline says the company is
+  based there (`india-cities.js`: "Hyderabad defence startup …", "Bengaluru-based …"); else null. The Report
+  also places a company from the desk's saved AI reading (`headquarters`), labelled AI.
+- `public[].marketCapCr | pe | pb` (Screener, through `funnel-fundamentals.json`), `change1d | change1m |
+  priceDate` (the daily price capture); `inputs.fundamentalsAt`.
+- `GET /api/private-company-ai?names=A|B|…` (≤200, free, never a model call) returns `{ ok, configured,
+  entries: { key: savedEntry } }` for the Report's map; "Find the missing cities with AI" runs the ordinary
+  POST lookup per company, three at a time, under the same daily limit.
+
+The market context (`public/js/data/defence-india-context.js`) is reproduced as published — SIPRI, the
+Ministry of Defence via PIB and Parliament, MP-IDSA, Tracxn via PTI/IANS — each series with its own link and
+date; revisions and rounding are noted per point and what could not be found is listed in `notFound`.
+No exchange rate is applied anywhere: dollar and rupee rounds are summed apart.
+
 ## The AI company reading — `/api/private-company-ai` (GLOW-OWNED, 9 December 2026)
 
 What Private Market's company popup shows under *What it does* and *Competitors*. Contract:

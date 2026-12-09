@@ -78,6 +78,16 @@ try {
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   await page.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
   await page.goto(`${origin}/#/research/themes`);
+  // The Report opens first (founder, 9 Dec 2026): a sector report, private companies first, sources named.
+  await page.locator('[data-theme-report]').waitFor({ timeout: 30000 });
+  assert.equal(await page.locator('[data-theme-view]').first().getAttribute('data-theme-view'), 'report');
+  assert.match(await page.locator('[data-theme-views]').innerText(), /Report[\s\S]*Private[\s\S]*Public[\s\S]*Defence programmes[\s\S]*What’s new/, 'Programmes and Updates say what they are');
+  assert.match(await page.locator('[data-tr="snapshot"]').innerText(), /Private companies/i);
+  for (const id of ['by-year', 'biggest', 'map', 'industry', 'spend', 'production']) assert.equal(await page.locator(`[data-tr="${id}"]`).count(), 1, `the report draws ${id}`);
+  assert.ok(await page.locator('[data-tr="by-year"]').evaluate((a) => a.compareDocumentPosition(document.querySelector('[data-tr="spend"]')) & Node.DOCUMENT_POSITION_FOLLOWING), 'private companies come before the market context');
+  assert.doesNotMatch(await page.locator('[data-theme-report]').innerText(), /undefined|NaN/);
+  assert.equal(await page.locator('[data-theme-map]').count(), 0, 'the report carries its own snapshot, not the sector map');
+  await page.locator('[data-theme-view="public"]').click();
   await page.locator('[data-theme-map]').waitFor({ timeout: 30000 });
   // The rule (C7), in the client's words, and the portfolio line (C9).
   assert.doesNotMatch(await page.locator('[data-section-head]').innerText(), /Client call|GICS/, 'no description line under the heading');

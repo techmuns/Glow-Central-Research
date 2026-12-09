@@ -22,6 +22,8 @@ import { MARKET_CHATTER } from '../public/js/data/private-sector-terms.js';
 import { consolidateDeals, fromInc42Row } from '../public/js/data/private-deals-shared.js';
 import { readPrivateCompanies, privateCompanyMatcher, nameKey } from '../public/js/data/private-companies.js';
 import { withCanonicalSectors } from '../public/js/data/private-sectors.js';
+import { fundingRoundType } from '../public/js/data/funding-round-types.js';
+import { cityFromHeadline } from '../public/js/data/india-cities.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const P = (...p) => resolve(ROOT, 'public/data', ...p);
@@ -61,6 +63,21 @@ const filingSpan = filings.reduce((a, r) => ({ from: !a.from || r.date < a.from 
 const kpis = readJson(P('sector-kpis.json'), { companies: {} });
 const tech = new Map((readJson(P('technicals.json'))?.companies || []).map((r) => [r.ticker, r]));
 const techMeta = readJson(P('technicals.json')) || {};
+// The theme report's listed-industry view (founder, 9 Dec 2026): market cap, P/E and P/B as Screener
+// publishes them (the funnel's capture), the day's move and the month's from the daily price capture.
+const fundaFile = readJson(P('funnel-fundamentals.json')) || {};
+const funda = new Map();
+for (const c of fundaFile.companies || []) for (const k of [c.ticker, c.nseCode, c.bseCode]) if (k && !funda.has(k)) funda.set(k, c);
+const num = (v) => (Number.isFinite(v) ? v : null);
+const capCrore = (text) => { const n = Number(String(text || '').replace(/[^0-9.]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
+function monthChange(t) {
+  const rows = t?.closeHistory?.rows; if (!Array.isArray(rows) || rows.length < 2) return null;
+  const [lastDay, last] = rows.at(-1); const target = new Date(Date.parse(`${lastDay}T00:00:00Z`) - 30 * 86400000).toISOString().slice(0, 10);
+  const base = [...rows].reverse().find(([d]) => d <= target);
+  return base && base[1] > 0 ? Math.round((last / base[1] - 1) * 1000) / 10 : null;
+}
+// A valuation only where a funding headline states one ("at a valuation of $120 Mn").
+const VALUATION = /valu(?:ation|ed)\s+(?:of\s+|at\s+)?(?:around\s+|about\s+|nearly\s+|over\s+)?((?:us\$|\$|₹|rs\.?\s?|inr\s?)\s?[\d,.]+\s*(?:million|mn|billion|bn|crores?|cr|lakh)?)/i;
 const book = readJson(P('portfolio-companies.json'), {});
 const bookTickers = new Set((book.holdings || []).filter((h) => h.ticker).map((h) => h.ticker));
 const privateFamily = readPrivateCompanies(book);
@@ -157,7 +174,9 @@ function build(theme) {
     return { key: m.key, ticker: m.ticker, name: m.name, reading, why: [...m.why], themeFilings: m.themeFilings, orders: m.orders, primeOrders: m.primeOrders, govOrders: m.govOrders,
       customers: [...m.customers.values()].sort((a, b) => b.count - a.count), lastFilingAt: m.filings[0]?.date || null, evidence,
       marketCap: t?.marketCap || null, industry: t?.industry || null, return6m: Number.isFinite(t?.return_6m) ? Math.round(t.return_6m * 1000) / 10 : null,
-      cmp: Number.isFinite(t?.cmp) ? Math.round(t.cmp * 100) / 100 : null, inBook: !!(m.ticker && bookTickers.has(m.ticker)),
+      cmp: Number.isFinite(t?.cmp) ? Math.round(t.cmp * 100) / 100 : num(funda.get(m.ticker)?.cmp), inBook: !!(m.ticker && bookTickers.has(m.ticker)),
+      marketCapCr: num(funda.get(m.ticker)?.marketCapCr) ?? capCrore(t?.marketCap), pe: num(funda.get(m.ticker)?.pe), pb: num(funda.get(m.ticker)?.pb),
+      change1d: num(t?.pct_change_today), change1m: monthChange(t), priceDate: t?.bar_date || null,
       // C9: stated order values, summed in ₹ crore over the orders that state one; the rest are counted.
       orderValueCr: m.values.size ? Math.round([...m.values.values()].reduce((a, v) => a + v.crore, 0) * 100) / 100 : null,
       ordersWithValue: m.values.size, foreignOrders: m.foreignOrders,
@@ -193,7 +212,14 @@ function build(theme) {
     const family = familyMatch(p.name);
     return { key: p.key, name: p.name, why: [...p.why], sector: d.sector || null, subsector: d.subsector || null, deals: p.deals.length,
       latest: { round: d.round || null, amount: d.amount || null, date: d.dateISO || d.date || null, url: src.url || d.sourceUrl || null, publisher: src.publisher || 'Inc42 Funding Galore' },
-      about: about ? { text: clip(about.text, 280), url: about.url || null, kind: about.kind || null } : null, customerHint: hint, family: family ? family.name : null };
+      about: about ? { text: clip(about.text, 280), url: about.url || null, kind: about.kind || null } : null, customerHint: hint, family: family ? family.name : null,
+      // The report (founder, 9 Dec 2026): every captured round, the city a headline says it is based in,
+      // and a valuation only where a headline states one — each with the headline it was read from.
+      city: (() => { for (const x of p.deals) for (const src of x.sources || []) { const c = cityFromHeadline(src.title); if (c) return { name: c.name, title: clip(src.title, 200), url: src.url || null, publisher: src.publisher || null }; } return null; })(),
+      rounds: p.deals.slice(0, 30).map((x) => { const src = x.sources?.[0] || {}; const v = (x.sources || []).map((s) => VALUATION.exec(s.title || '')).find(Boolean);
+        return { date: x.dateISO || x.date || null, kind: x.kind || 'funding', status: x.status || 'announced', round: x.round || null, stage: fundingRoundType(x.round),
+          amount: x.amount || null, currency: x.currency || null, amountValue: Number.isFinite(x.amountValue) ? x.amountValue : null, investors: x.investors || '', lead: x.leadInvestor || '',
+          acquirer: x.acquirer || '', valuation: v ? v[1].trim() : null, title: clip(src.title || x.title || '', 200), url: src.url || x.sourceUrl || x.url || null, publisher: src.publisher || x.publisher || 'Inc42 Funding Galore' }; }) };
   }).sort((a, b) => String(b.latest.date || '').localeCompare(String(a.latest.date || '')) || a.name.localeCompare(b.name));
 
   // Signals: filings of member companies, theme headlines, and theme funding rounds — newest first.
@@ -270,7 +296,7 @@ function build(theme) {
     _provenance: 'Built by scripts/build-theme-tracker.mjs from the committed captures (exchange filings, market news, private funding rounds) under the rules in public/js/data/themes.js. Every reading travels with the record it came from; nothing is fetched or generated.',
     version: 1, themeId: theme.id, custom: theme.custom ? { label: theme.label, words: theme.wordList, excludeWords: theme.excludeWordList, include: theme.include, exclude: theme.exclude, createdBy: theme.createdBy, createdAt: theme.createdAt } : undefined,
     inputs: { filingsFrom: filingSpan.from, filingsTo: filingSpan.to, filingDays: FILING_DAYS, filings: filings.length, newsCapturedAt: newsHead.capturedAt || null, newsDays: NEWS_DAYS,
-      fundingDeals: deals.length, pricesAsOf: techMeta.price_date || null, bookAsOf: book.asOf || null, thesisDays: THESIS_DAYS },
+      fundingDeals: deals.length, pricesAsOf: techMeta.price_date || null, bookAsOf: book.asOf || null, thesisDays: THESIS_DAYS, fundamentalsAt: fundaFile.capturedAt || null },
     programmes, thesesFound: thesesFound.slice(0, 60), thesesFoundCount: thesesFound.length,
     public: publicRows, private: privateRows, signals: signals.slice(0, SIGNALS_KEEP), signalCount: signals.length,
   };

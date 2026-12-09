@@ -1,0 +1,154 @@
+// GLOW-OWNED (founder, 9 Dec 2026): THE THEME REPORT — one page read like a sector report ("The State of
+// Defence Tech", Dealroom), built only from the theme tracker's own records. Pure: the tab draws it.
+//
+// Honesty rules, each one this dashboard already runs on:
+//   • No exchange rate. A dollar round and a rupee round are never added together: amounts are summed per
+//     currency and the chart's money view counts only rounds reported in US dollars, and says so.
+//   • A stage is the round type the report printed (funding-round-types.js); an unstated one is
+//     "Unspecified", never guessed.
+//   • A valuation is only the one a funding headline states. None stated is a dash, never zero.
+//   • A city is read from a funding headline that says where the company is based, or from the desk's saved
+//     AI reading of the company (labelled as such). Unknown stays unknown.
+import { cityByName, INDIA_CITIES } from './india-cities.js';
+
+// Display stages, earliest first. Several round types fold into one stage; the round type stays on the row.
+export const STAGES = Object.freeze([
+  { id: 'seed', label: 'Pre-seed & seed', of: ['Angel', 'Pre-Seed', 'Seed'] },
+  { id: 'early', label: 'Series A', of: ['Pre-Series A', 'Series A'] },
+  { id: 'growth', label: 'Series B–C', of: ['Pre-Series B', 'Series B', 'Pre-Series C', 'Series C'] },
+  { id: 'late', label: 'Series D+ & pre-IPO', of: ['Pre-Series D', 'Series D', 'Pre-Series E', 'Series E', 'Series F', 'Series G', 'Pre-IPO'] },
+  { id: 'other', label: 'Debt, bridge & other', of: ['Debt', 'Bridge', 'Equity', 'Equity & Debt', 'Secondary', 'Growth', 'Strategic'] },
+  { id: 'unspecified', label: 'Stage not stated', of: ['Unspecified'] },
+]);
+const STAGE_OF = new Map(STAGES.flatMap((s) => s.of.map((t) => [t, s.id])));
+export const stageOf = (roundType) => STAGE_OF.get(roundType) || (/^(?:Pre-)?Series [D-Z]$/.test(roundType || '') ? 'late' : 'unspecified');
+export const stageLabel = (id) => STAGES.find((s) => s.id === id)?.label || id;
+
+// A rough read of what a company makes, from its own name, description and funding headlines. The first
+// segment whose words appear wins; nothing found is "Not stated". A word, not a verified business line.
+export const SEGMENTS = Object.freeze([
+  { id: 'drones', label: 'Drones & counter-drone', re: /\b(?:drones?|uavs?|uas|unmanned|counter[- ]?(?:drone|uav)|loitering|quadcopters?|vtol)\b/i },
+  { id: 'space', label: 'Space & satellites', re: /\b(?:space|satellites?|launch vehicles?|rockets?|orbital|spacetech|earth observation)\b/i },
+  { id: 'electronics', label: 'Electronics, radar & comms', re: /\b(?:radars?|electronics?|avionics|rf|antennas?|sensors?|semiconductors?|chips?|electro[- ]optic\w*|optronics|thermal imaging|night vision|communications?|comms|sonar|lidar)\b/i },
+  { id: 'ai', label: 'AI, software & cyber', re: /\b(?:ai|artificial intelligence|software|cyber\w*|analytics|autonomy|autonomous|computer vision|simulation|simulators?|saas|platform)\b/i },
+  { id: 'materials', label: 'Materials, armour & munitions', re: /\b(?:armou?r|ballistic|munitions?|ammunition|explosives?|composites?|materials?|propellants?|bullet[- ]?proof)\b/i },
+  { id: 'propulsion', label: 'Engines & propulsion', re: /\b(?:engines?|propulsion|turbines?|jet engines?|thrusters?)\b/i },
+  { id: 'robotics', label: 'Robotics & ground systems', re: /\b(?:robots?|robotics?|ugvs?|ground vehicles?|exoskeletons?|armou?red vehicles?)\b/i },
+  { id: 'marine', label: 'Marine & underwater', re: /\b(?:underwater|marine|naval|auvs?|submarines?|vessels?|maritime|ships?)\b/i },
+]);
+export function segmentOf(texts) {
+  const text = texts.filter(Boolean).join(' ');
+  return SEGMENTS.find((s) => s.re.test(text)) || null;
+}
+
+const yearOf = (d) => (/^\d{4}/.test(d || '') ? d.slice(0, 4) : null);
+const median = (xs) => { const v = xs.filter(Number.isFinite).sort((a, b) => a - b); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+// Investors as printed, split on commas and "and"; "Others"/"undisclosed" are not a name.
+export function investorsOf(text) {
+  return String(text || '').split(/\s*(?:,|;|\band\b|&|\|)\s*/i).map((s) => s.replace(/\s+/g, ' ').replace(/^(?:led by|from|with)\s+/i, '').trim())
+    .filter((s) => s.length > 1 && !/^(?:others?|undisclosed|angel investors?|existing investors?|various|n\/?a|na|-|–)$/i.test(s));
+}
+// A valuation phrase as a headline prints it ("$120 Mn", "₹500 crore") → { currency, value } in Mn/Cr.
+export function valuationValue(text) {
+  const m = /((?:us\$|\$|₹|rs\.?|inr))\s?([\d,.]+)\s*(million|mn|billion|bn|crores?|cr|lakh)?/i.exec(String(text || ''));
+  if (!m) return null;
+  const n = Number(m[2].replace(/,/g, '')); if (!Number.isFinite(n) || n <= 0) return null;
+  const usd = /\$/.test(m[1]), unit = (m[3] || '').toLowerCase();
+  if (usd) return { currency: 'USD', value: /b/.test(unit) ? n * 1000 : n };
+  return { currency: 'INR', value: /lakh/.test(unit) ? n / 100 : /b/.test(unit) ? n * 100 : /m/.test(unit) ? n / 10 : n };
+}
+
+/** The city a company is based in: a funding headline first, else the desk's saved AI reading. */
+export function companyCity(p, ai) {
+  if (p.city?.name) { const c = cityByName(p.city.name); if (c) return { city: c, from: 'headline', title: p.city.title, url: p.city.url }; }
+  const hq = ai?.profile?.headquarters;
+  if (hq) {
+    const first = String(hq).split(/[,(/]/)[0].trim();
+    const c = cityByName(first) || INDIA_CITIES.find((x) => new RegExp(`\\b${x.name}\\b`, 'i').test(hq) || x.aliases.some((a) => new RegExp(`\\b${a}\\b`, 'i').test(hq)));
+    if (c) return { city: c, from: 'ai', text: hq };
+    return { city: null, from: 'ai', text: hq };
+  }
+  return null;
+}
+
+/** Everything the report draws, from one tracker file and the desk's saved AI readings (by key). */
+export function themeReport(d, { aiByName = () => null } = {}) {
+  const priv = d.private || [], pub = d.public || [];
+  const rounds = priv.flatMap((p) => (p.rounds || []).map((r) => ({ ...r, company: p.name, companyKey: p.key, stage: stageOf(r.stage) })));
+  const funding = rounds.filter((r) => (r.kind || 'funding') === 'funding' && r.status !== 'talks');
+  const years = [...new Set(funding.map((r) => yearOf(r.date)).filter(Boolean))].sort();
+
+  // Funding by year, by stage: number of rounds (complete) and US dollars (rounds reported in dollars).
+  const byYear = years.map((y) => {
+    const inYear = funding.filter((r) => yearOf(r.date) === y);
+    const count = {}, usd = {};
+    for (const s of STAGES) { const rs = inYear.filter((r) => r.stage === s.id); count[s.id] = rs.length; usd[s.id] = rs.reduce((a, r) => a + (r.currency === 'USD' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0); }
+    const inr = inYear.filter((r) => r.currency === 'INR' && Number.isFinite(r.amountValue));
+    return { year: y, rounds: inYear.length, count, usd, usdRounds: inYear.filter((r) => r.currency === 'USD' && Number.isFinite(r.amountValue)).length,
+      inrRounds: inr.length, inrCr: inr.reduce((a, r) => a + r.amountValue, 0), noAmount: inYear.filter((r) => !Number.isFinite(r.amountValue)).length };
+  });
+  const totals = {
+    rounds: funding.length, undated: funding.filter((r) => !yearOf(r.date)).length,
+    usdMn: funding.reduce((a, r) => a + (r.currency === 'USD' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0),
+    usdRounds: funding.filter((r) => r.currency === 'USD' && Number.isFinite(r.amountValue)).length,
+    inrCr: funding.reduce((a, r) => a + (r.currency === 'INR' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0),
+    inrRounds: funding.filter((r) => r.currency === 'INR' && Number.isFinite(r.amountValue)).length,
+    noAmount: funding.filter((r) => !Number.isFinite(r.amountValue)).length,
+  };
+  // Biggest rounds, in each currency apart — no conversion, so no single ranking across the two.
+  const biggest = (cur) => funding.filter((r) => r.currency === cur && Number.isFinite(r.amountValue)).sort((a, b) => b.amountValue - a.amountValue || String(b.date).localeCompare(String(a.date))).slice(0, 6);
+  // Valuation by stage — only valuations a headline states.
+  const valuations = STAGES.map((s) => {
+    const vs = funding.filter((r) => r.stage === s.id && r.valuation).map((r) => ({ ...valuationValue(r.valuation), r })).filter((v) => v.currency);
+    const usd = vs.filter((v) => v.currency === 'USD'), inr = vs.filter((v) => v.currency === 'INR');
+    return { stage: s.id, label: s.label, rounds: funding.filter((r) => r.stage === s.id).length, stated: vs.length, medianUsdMn: median(usd.map((v) => v.value)), medianInrCr: median(inr.map((v) => v.value)), examples: vs.slice(0, 3).map((v) => v.r) };
+  });
+  // Each company: its latest stage, its city, its segment.
+  const companies = priv.map((p) => {
+    const ai = aiByName(p.name);
+    const latest = (p.rounds || []).find((r) => (r.kind || 'funding') === 'funding') || null;
+    const seg = segmentOf([p.name, p.about?.text, ai?.profile?.description, ai?.profile?.businessModel, ...(p.rounds || []).map((r) => r.title)]);
+    return { key: p.key, name: p.name, family: p.family, stage: latest ? stageOf(latest.stage) : 'unspecified', latest, rounds: (p.rounds || []).length,
+      city: companyCity(p, ai), segment: seg ? seg.id : null, ai: !!ai, about: ai?.profile?.description || p.about?.text || null };
+  });
+  const cities = new Map();
+  for (const c of companies) if (c.city?.city) { const k = c.city.city.name; const e = cities.get(k) || { city: c.city.city, companies: [] }; e.companies.push(c); cities.set(k, e); }
+  const topCities = [...cities.values()].sort((a, b) => b.companies.length - a.companies.length || a.city.name.localeCompare(b.city.name));
+  const segments = [...SEGMENTS, { id: null, label: 'Not stated' }].map((s) => {
+    const cs = companies.filter((c) => c.segment === s.id);
+    const rs = funding.filter((r) => cs.some((c) => c.key === r.companyKey));
+    return { id: s.id, label: s.label, companies: cs.length, rounds: rs.length, usdMn: rs.reduce((a, r) => a + (r.currency === 'USD' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0), inrCr: rs.reduce((a, r) => a + (r.currency === 'INR' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0), names: cs.map((c) => c.name) };
+  }).filter((s) => s.companies);
+  // Investors: unique per year, and the most active over the whole capture.
+  const invRounds = new Map();
+  for (const r of funding) for (const name of investorsOf(r.investors)) { const k = name.toLowerCase(); const e = invRounds.get(k) || { name, rounds: [], companies: new Set() }; e.rounds.push(r); e.companies.add(r.company); invRounds.set(k, e); }
+  const investorsByYear = years.map((y) => ({ year: y, unique: [...invRounds.values()].filter((e) => e.rounds.some((r) => yearOf(r.date) === y)).length }));
+  const topInvestors = [...invRounds.values()].sort((a, b) => b.rounds.length - a.rounds.length || b.companies.size - a.companies.size || a.name.localeCompare(b.name)).slice(0, 12)
+    .map((e) => ({ name: e.name, rounds: e.rounds.length, companies: [...e.companies], latest: e.rounds.map((r) => r.date).filter(Boolean).sort().at(-1) || null }));
+  // Exits: an acquisition or merger of a theme company the captures report.
+  const exits = rounds.filter((r) => r.kind === 'acquisition' || r.kind === 'merger');
+  // The listed industry, read like a sector page: totals and medians over the companies that carry each figure.
+  // The industry is the companies the theme can place: a reading from their own filings (they sell to the
+  // forces, are a defence business, or supply one), or an exchange industry of Aerospace & Defence. A company
+  // whose filings only mention the theme (TCS, a bank) is listed under them, never in the industry's totals.
+  const allListed = pub.filter((r) => r.ticker);
+  const isCore = (r) => r.reading !== 'unknown' || /aerospace|defen[cs]e/i.test(r.industry || '');
+  const listed = allListed.filter(isCore), mentions = allListed.filter((r) => !isCore(r));
+  const caps = listed.filter((r) => Number.isFinite(r.marketCapCr));
+  const industry = {
+    companies: listed.length, b2b2g: listed.filter((r) => r.reading === 'b2b2g' || r.reading === 'both').length, direct: listed.filter((r) => r.reading === 'direct').length, prime: listed.filter((r) => r.reading === 'prime').length,
+    marketCapCr: caps.reduce((a, r) => a + r.marketCapCr, 0), withCap: caps.length,
+    medianPe: median(listed.map((r) => r.pe).filter((v) => Number.isFinite(v) && v > 0)), withPe: listed.filter((r) => Number.isFinite(r.pe) && r.pe > 0).length,
+    medianPb: median(listed.map((r) => r.pb).filter((v) => Number.isFinite(v) && v > 0)), withPb: listed.filter((r) => Number.isFinite(r.pb) && r.pb > 0).length,
+    // A market-cap-weighted move of the companies that carry both figures — how the sector moved, by size.
+    change1d: weighted(listed, 'change1d'), change1m: weighted(listed, 'change1m'), change6m: weighted(listed, 'return6m'),
+  };
+  return { years, byYear, totals, biggestUsd: biggest('USD'), biggestInr: biggest('INR'), valuations, companies, topCities, unplaced: companies.filter((c) => !c.city?.city), segments,
+    investorsByYear, topInvestors, investorCount: invRounds.size, exits, industry, listed: [...listed].sort((a, b) => (b.marketCapCr ?? -1) - (a.marketCapCr ?? -1)),
+    mentions: [...mentions].sort((a, b) => (b.marketCapCr ?? -1) - (a.marketCapCr ?? -1)) };
+}
+function weighted(rows, field) {
+  const xs = rows.filter((r) => Number.isFinite(r[field]) && Number.isFinite(r.marketCapCr) && r.marketCapCr > 0);
+  const w = xs.reduce((a, r) => a + r.marketCapCr, 0);
+  return w ? { value: Math.round(xs.reduce((a, r) => a + r[field] * r.marketCapCr, 0) / w * 10) / 10, n: xs.length } : { value: null, n: 0 };
+}
