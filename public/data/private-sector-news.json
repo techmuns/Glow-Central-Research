@@ -2996,7 +2996,7 @@
    ]
   },
   "Proptech": {
-   "count": 19,
+   "count": 18,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/nuvama-cushman-wakefield-real-estate-platform-eyes-larger-deals-with-new-5-000-crore-fund-11796732826388.html",
@@ -3158,15 +3158,6 @@
      "publisher": "Business Standard",
      "at": "2026-11-10T14:11:58.000Z",
      "firstSeenAt": "2026-11-10T14:50:07.548Z",
-     "term": "real estate"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/kotak-eyes-4500-crore-fundraise-to-deepen-bets-on-indias-real-estate-market/articleshow/135667292.cms",
-     "title": "Kotak eyes ₹4,500 cr fundraise for real estate market",
-     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/kotak-eyes-4500-crore-fundraise-to-deepen-bets-on-indias-real-estate-market/articleshow/135667292.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-09T00:54:48.000Z",
-     "firstSeenAt": "2026-11-09T10:05:46.196Z",
      "term": "real estate"
     }
    ]
@@ -4941,5 +4932,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-09T00:34:14.298Z"
+ "generatedAt": "2026-12-09T01:16:01.404Z"
 }
