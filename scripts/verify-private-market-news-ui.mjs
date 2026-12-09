@@ -104,7 +104,7 @@ try{
   await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
   dealDispatches=0; // earlier pages each start their own; this page must start exactly one
   await page.clock.install({time:new Date(capture.generatedAt)});
-  await page.goto(origin);await page.getByRole('heading',{name:'Private Market',exact:true}).waitFor();
+  await page.goto(origin);await page.getByRole('heading',{name:'Funding rounds',exact:true}).waitFor();
   await page.waitForFunction(()=>document.querySelector('[data-table-count]')?.textContent.includes('499')||document.querySelector('main')?.textContent.includes('499 of 500'));
   assert.equal(await page.locator('[data-watch-toggle]').count(),0);
   assert(await page.locator('tbody tr[data-row-key]').count()<100,'Shared table bounds mounted rows');
@@ -172,8 +172,13 @@ try{
   assert.equal(aiPosts.filter(p=>p.name==='Fixture Company 0').length,2,'a saved, fresh answer is not regenerated on open');
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>!document.querySelector('#modal-overlay.is-open'));
-  // The tab's sector-news panel follows the scope and lists the chosen sector's headlines.
-  await page.locator('[data-sector-news-toggle]').click();
+  // Sector news is its own Private Market tab (founder, 9 Dec 2026): no Show/Hide toggle; it follows the
+  // scope and lists the chosen sector's headlines.
+  assert.equal(await page.locator('[data-sector-news-toggle], [data-fund-toggle]').count(),0,'no Show/Hide toggles remain');
+  assert.equal(await page.locator('[data-sector-news]').count(),0,'Funding rounds does not carry the sector news panel');
+  await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.renderSection('news',{root:document.querySelector('#root'),scope:'universe'});});
+  await page.getByRole('heading',{name:'Sector news',exact:true}).waitFor();
+  assert.equal(await page.locator('[data-table-scroll]').count(),0,'the Sector news tab is the news alone, not the deals table');
   const pickSector=async(x)=>{const d=page.locator('[data-sector-news-select]');if(!(await d.evaluate(e=>e.open)))await d.locator('summary').click();await d.locator(`[data-sector-news-box][value="${x}"]`).check();};const allSectors=async()=>{const d=page.locator('[data-sector-news-select]');if(!(await d.evaluate(e=>e.open)))await d.locator('summary').click();await d.locator('[data-sector-news-all]').check();};
   await allSectors();
   await pickSector('Healthtech');
@@ -188,8 +193,8 @@ try{
   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
   await page.waitForFunction(()=>document.querySelectorAll('[data-sector-news] [data-sector-news-item]').length===3,null,{timeout:10000});
   assert.match(await page.locator('[data-sector-news]').innerText(),/Diagnostics chain opens new labs/,'the newer capture is shown without a reload');
-  await page.locator('[data-sector-news-toggle]').click();
-  assert.equal(await page.locator('[data-sector-news]').count(),0,'Hide closes the panel');
+  await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'universe'});});
+  assert.equal(await page.locator('[data-sector-news]').count(),0,'Funding rounds shows the deals, not the news');
   // A company the daily collection found no description for still gets one: the AI lookup (never
   // "No description found"), and one with no scraped profile at all the same.
   for(const name of ['Fixture Company 2','Fixture Company 1']){
@@ -267,11 +272,15 @@ try{
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');
   // B2: funding by sector, quarter by quarter. Opens on request, stacks each quarter by sector, and a
   // click on a piece narrows the table to that sector and quarter.
-  assert.equal(await page.locator('[data-fund-chart]').count(),0,'the chart is closed until asked for');
-  await page.locator('[data-fund-toggle]').click();
+  assert.equal(await page.locator('[data-fund-chart]').count(),0,'the chart lives on its own tab, not on Funding rounds');
+  await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.renderSection('sectors',{root:document.querySelector('#root'),scope:'universe'});});
+  await page.getByRole('heading',{name:'Funding by sector',exact:true}).waitFor();
   await page.locator('[data-fund-chart] svg').waitFor();
   assert(await page.locator('[data-fund-piece][data-sector="AI"]').count()>=1,'AI has a bar piece');
-  assert.match(await page.locator('[data-fund-chart]').innerText(),/US dollars/,'the chart says only dollars are added');
+  assert.doesNotMatch(await page.locator('[data-fund-chart]').innerText(),/funding rounds filed under a sector/,'the long counting note is not printed on the chart');
+  await page.locator('[data-fund-how]').click();
+  assert.match(await page.locator('#modal-content').innerText(),/US dollars/,'"How this is counted" says only dollars are added');
+  await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#modal-overlay.is-open'));
   await page.locator('[data-fund-measure="count"]').click();
   assert.equal(await page.locator('[data-fund-measure="count"]').getAttribute('aria-pressed'),'true','the measure switch holds');
   await page.locator('[data-fund-piece][data-sector="AI"]').last().click();
@@ -285,8 +294,8 @@ try{
   await page.locator('[data-fund-piece][data-sector="Other sectors"]').dispatchEvent('click');
   assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),ht,'an Other piece narrows to its grouped sectors');
   assert.match(await page.locator('main').innerText(),/\b250 of 500/,'the table shows the grouped sectors only');
-  await page.locator('[data-fund-toggle]').click();
-  assert.equal(await page.locator('[data-fund-chart]').count(),0,'Hide closes it');
+  await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'universe'});});
+  assert.equal(await page.locator('[data-fund-chart]').count(),0,'Funding rounds carries no chart');
   await page.getByRole('combobox',{name:'Deal types'}).selectOption('all');
   await page.getByRole('combobox',{name:'Funding period'}).selectOption('latest');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');
@@ -311,7 +320,7 @@ try{
   unavailable=false;await page.evaluate(()=>window.fixture.feed.refresh());
   await page.getByPlaceholder('Search company, investor, sector or round...').fill('Fixture Investor');
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'portfolio'});});
-  await page.getByRole('heading',{name:'Private Market',exact:true}).waitFor();assert.equal(await search.inputValue(),'Fixture Investor');
+  await page.getByRole('heading',{name:'Funding rounds',exact:true}).waitFor();assert.equal(await search.inputValue(),'Fixture Investor');
   // Portfolio is the family's own private companies, matched by exact name, labelled on the row.
   await page.getByText('Family holding',{exact:true}).waitFor();
   await page.getByText('Family holding · Fixture Brand').waitFor();
@@ -324,7 +333,7 @@ try{
   assert(!(await page.locator('main').innerText()).includes('Fixture Company 30'),'Exact names only: no prefix match');
   // B3: under Portfolio the sector-news panel places every family company — its deal's sector, else
   // the reviewed list — names the companies under the chosen sector, and names the ones with none.
-  await page.locator('[data-sector-news-toggle]').click();
+  await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.renderSection('news',{root:document.querySelector('#root'),scope:'portfolio'});});
   await page.locator('[data-sector-news-select]').waitFor();
   assert.deepEqual(await page.locator('[data-sector-news-box]').evaluateAll(b=>b.map(x=>x.value)),['AI','Healthtech'],'Portfolio offers the family companies\' sectors, most companies first');
   await allSectors();
@@ -337,7 +346,6 @@ try{
   assert.match(await page.locator('[data-sector-news-select] summary').innerText(),/AI, Healthtech|Healthtech, AI/,'several sectors at once');
   assert.match(await page.locator('[data-sector-news-unknown]').innerText(),/Not known\s+Unfunded Holding/);
   assert.match(await page.locator('[data-sector-news]').innerText(),/3 of 4 family companies have a known sector/);
-  await page.locator('[data-sector-news-toggle]').click();
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'watchlist'});});
   await page.getByText('None of your watchlist companies appears in the captured funding records.').waitFor();
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'universe'});});

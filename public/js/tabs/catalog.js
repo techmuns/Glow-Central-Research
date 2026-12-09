@@ -125,16 +125,28 @@ export const TAB_META = Object.freeze({
     // full width. The schedule is an overlay, not a second page.
     subviews: [],
   },
+  // GLOW-OWNED (founder, 9 Dec 2026): PRIVATE MARKET IS ITS OWN TOP-LEVEL SECTION, not a News sub-tab.
+  // The header's Public Market | Private Market switch shows only the tabs whose `market` matches; every
+  // tab without one is Public Market. Funding rounds, Funding by sector and Sector news are three views
+  // of one module (private-market-news.js), each its own tab, so no Show/Hide toggle is needed.
   'private-market-news': {
-    id: 'private-market-news', title: 'Private Market', navigationGroup: 'news-section',
+    id: 'private-market-news', title: 'Private Market', navigationTitle: 'Funding rounds', market: 'private',
     subtitle: 'Indian startup funding and M&A.', subviews: [],
     // GLOW-OWNED: the scope applies here. Portfolio is the family's private companies. It is a
     // saveable view like its News siblings (Public Market, Public Chatter) — so it appears in the
     // "Build a Tab" picker. Dropping savedViewAvailable:false was the whole fix for the missing option.
     allowEmptyScope: true,
   },
+  'private-funding-sectors': {
+    id: 'private-funding-sectors', title: 'Funding by sector', market: 'private',
+    subtitle: 'Indian private funding by sector, quarter by quarter.', subviews: [], allowEmptyScope: true, savedViewAvailable: false,
+  },
+  'private-sector-news': {
+    id: 'private-sector-news', title: 'Sector news', market: 'private',
+    subtitle: 'What is happening in the sectors the private companies sit in.', subviews: [], allowEmptyScope: true, savedViewAvailable: false,
+  },
   'themes': {
-    id: 'themes', title: 'Themes', navigationGroup: 'news-section',
+    id: 'themes', title: 'Themes', market: 'private',
     subtitle: 'Your own sector themes — who benefits, public and private, and what changed.',
     // GLOW-OWNED (C1–C9, client call Dec 2026). Market-wide: a theme is the desk's own label over every
     // listed and private company, so the scope selector does not narrow it; family holdings are marked.
@@ -176,7 +188,7 @@ export const TAB_META = Object.freeze({
   'news': {
     id: 'news',
     title: 'News',
-    navigationTitle: 'Public Market',
+    navigationTitle: 'News',
     navigationGroup: 'news-section',
     subtitle: 'Company news, updated automatically.',
     subviews: [],

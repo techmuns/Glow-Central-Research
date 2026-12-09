@@ -69,6 +69,12 @@ let topTabs = null;
 let subviewTabs = null;
 let lastNavItems = [];
 let lastNavArgs = null;
+// GLOW-OWNED (founder, 9 Dec 2026): TWO MAIN TABS, PUBLIC MARKET AND PRIVATE MARKET. A tab whose meta
+// says market: 'private' belongs to Private Market; every other tab is Public Market. The switch above the
+// section tabs shows one market's tabs at a time and remembers the last tab opened in each.
+const marketOf = (t) => (t?.meta?.market === 'private' ? 'private' : 'public');
+const MARKET_HOME = { public: null, private: 'private-market-news' };
+const lastTabByMarket = { public: null, private: null };
 let shellRenderRequest = 0;
 let releaseRouteLoading = null;
 const customModules = new Map();
@@ -372,6 +378,7 @@ function shellTemplate() {
     </header>
 
     <nav data-app-nav data-app-frame class="mx-auto max-w-[1400px] px-6" aria-label="Research navigation">
+      <div class="market-switch" role="group" aria-label="Market"><button type="button" class="market-btn" data-market="public" aria-pressed="true">Public Market</button><button type="button" class="market-btn" data-market="private" aria-pressed="false">Private Market</button></div>
       <div class="workspace-navigation"><div id="tabbar-mount" class="min-w-0"></div><button type="button" class="saved-tab-add" data-nav-more aria-haspopup="dialog" aria-label="Show or hide sections" title="Show or hide sections" hidden>More <span data-nav-more-count></span></button><button type="button" class="saved-tab-add" data-add-saved-tab aria-label="+ Add tab" title="Add tab">+ <span>Add tab</span></button></div>
       <div class="workspace-status" data-workspace-status role="status"></div>
     </nav>
@@ -409,6 +416,7 @@ function wireStaticHeader(root) {
   const addTab = root.querySelector('[data-add-saved-tab]');
   addTab?.addEventListener('click', () => void addSavedTab());
   root.querySelector('[data-nav-more]')?.addEventListener('click', openNavMore);
+  root.querySelectorAll('[data-market]').forEach((btn) => btn.addEventListener('click', () => goMarket(btn.dataset.market)));
   headerDisposer?.();
   // THE HOLDING FILTER IS CHROME, LIKE THE SCOPE (GLOW-OWNED). One choice in the header narrows every
   // scoped tab and every shared tab built with Add tab; data/scope.js applies it. A change repaints
@@ -640,8 +648,19 @@ function renderRouteChrome(root, ws, tabModule, resolved) {
 
 function renderTopNavigation(root, ws, navigationId) {
   const shared = workspace.snapshot();
-  const sharedOrder = (shared.navigationRevision ?? shared.revision) > 0 ? shared.order : null;
-  const allItems = [...new Map(workspaceTabs(ws).filter((t) => t !== bookmarks && !t.meta.hideFromNavigation)
+  // Which market the reader is in follows the tab on screen, so a deep link lands in the right one.
+  const activeTab = workspaceTabs(ws).find((t) => t.meta.id === state.tab) || workspaceTabs(ws).find((t) => t.meta.id === navigationId || t.meta.navigationGroup === navigationId);
+  const market = marketOf(activeTab);
+  if (activeTab && activeTab !== bookmarks) lastTabByMarket[market] = activeTab.meta.id;
+  root.querySelectorAll('[data-market]').forEach((btn) => {
+    const on = btn.dataset.market === market;
+    btn.setAttribute('aria-pressed', String(on));
+    btn.classList.toggle('is-active', on);
+  });
+  root.dataset.activeMarket = market;
+  const privateMarket = market === 'private';
+  const sharedOrder = !privateMarket && (shared.navigationRevision ?? shared.revision) > 0 ? shared.order : null;
+  const allItems = [...new Map(workspaceTabs(ws).filter((t) => t !== bookmarks && !t.meta.hideFromNavigation && marketOf(t) === market)
     .map(t => {
       const parent = TAB_GROUPS[t.meta.navigationGroup], id = parent?.id || t.meta.id;
       return [id, { id, label: parent?.title || t.meta.navigationTitle || t.meta.title, saved: !!t.meta.savedView }];
@@ -654,11 +673,14 @@ function renderTopNavigation(root, ws, navigationId) {
   // they live in the "More" picker, not the default nav (founder, 24 Nov: only the four core by default).
   // A view the reader is on still shows (deep links, the one they just made), and creating one pins it
   // on that device (addSavedTab → setNavShown), so it never vanishes from under the person who made it.
-  const optionalIds = allItems.filter((i) => !CORE_NAV.includes(i.id)).map((i) => i.id);
+  // Private Market's few tabs always show; the More picker and Add tab belong to Public Market.
+  const optionalIds = privateMarket ? [] : allItems.filter((i) => !CORE_NAV.includes(i.id)).map((i) => i.id);
   updateNavMore(root, optionalIds);
-  const tabItems = allItems.filter((i) => isNavShown(i.id) || i.id === navigationId);
-  const draft = viewDraft ? { id: viewDraft.view.id, label: viewDraft.view.title } : null;
-  const signature = JSON.stringify([tabItems, draft]);
+  const addTab = root.querySelector('[data-add-saved-tab]');
+  if (addTab) addTab.hidden = privateMarket;
+  const tabItems = privateMarket ? allItems : allItems.filter((i) => isNavShown(i.id) || i.id === navigationId);
+  const draft = viewDraft && !privateMarket ? { id: viewDraft.view.id, label: viewDraft.view.title } : null;
+  const signature = JSON.stringify([market, tabItems, draft]);
   if (topTabs?.workspace === ws.id && topTabs.signature === signature) {
     topTabs.bar.update(navigationId, sharedOrder);
   } else {
@@ -666,8 +688,8 @@ function renderTopNavigation(root, ws, navigationId) {
     const scroll = root.querySelector('#tabbar-mount [data-tab-list]')?.scrollLeft || 0;
     topTabs?.dispose();
     // Saved events are reached from the header beside the appearance control.
-    const bar = tabBar({ tabs: tabItems, activeId: navigationId, onSelect: goTab, label: 'Research sections', orderKey: ws.id,
-      sharedOrder, onOrderChange: intent => workspace.edit(intent), draft });
+    const bar = tabBar({ tabs: tabItems, activeId: navigationId, onSelect: goTab, label: privateMarket ? 'Private Market sections' : 'Research sections', orderKey: privateMarket ? null : ws.id,
+      sharedOrder, onOrderChange: privateMarket ? null : intent => workspace.edit(intent), draft });
     const tabBarMount = $('#tabbar-mount', root);
     tabBarMount.innerHTML = bar.html;
     topTabs = { workspace: ws.id, signature, bar, dispose: bar.wire(tabBarMount) };
@@ -878,6 +900,17 @@ function goTab(tabId) {
   if (TAB_GROUPS[tabId] && activeModule?.meta.navigationGroup === tabId) return;
   const tabModule = workspaceTabs(ws).find((t) => t.meta.id === tabId || t.meta.navigationGroup === tabId) || ws.tabs[0];
   router.navigate({ workspace: ws.id, tab: tabModule.meta.id, subview: tabModule.meta.savedView?.subview || tabModule.meta.subviews?.[0]?.id || null, scope: state.scope });
+}
+
+// Public Market | Private Market: open the tab last used in that market, else its first tab.
+function goMarket(market) {
+  const ws = WORKSPACES.find((w) => w.id === state.workspace) || WORKSPACES[0];
+  const tabs = workspaceTabs(ws).filter((t) => t !== bookmarks && !t.meta.hideFromNavigation && marketOf(t) === market);
+  const current = workspaceTabs(ws).find((t) => t.meta.id === state.tab);
+  if (current && marketOf(current) === market && current !== bookmarks) return;
+  const remembered = tabs.find((t) => t.meta.id === lastTabByMarket[market]);
+  const home = remembered || tabs.find((t) => t.meta.id === MARKET_HOME[market]) || (market === 'public' ? workspaceTabs(ws).find((t) => t.meta.id === router.DEFAULT_ROUTE?.tab && marketOf(t) === 'public') : null) || tabs[0];
+  if (home) goTab(home.meta.id);
 }
 
 // Filter params belong to a specific sub-view, so switching sub-view (or tab, or workspace)

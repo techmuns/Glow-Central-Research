@@ -5991,6 +5991,15 @@ not be read are three stated answers. `verify-private-company-profiles.mjs` and
 `verify-private-market-news-ui.mjs` are the tests; see *Private company descriptions* in
 `docs/DATA-CONTRACTS.md`.
 
+**Public Market | Private Market (GLOW-OWNED, 9 December 2026; the founder: two main tabs, Private
+Market not under News).** A switch above the section tabs shows one market at a time. A tab is Private
+Market when its catalog meta says `market: 'private'` — Funding rounds (`private-market-news`), Funding by
+sector (`private-funding-sectors`), Sector news (`private-sector-news`) and Themes; every other tab is
+Public Market. The first three are one module (`private-market-news.js`, `renderSection`), so feeds,
+scope and filters are shared; there are no Show/Hide toggles. Private Market's tabs always show (no
+More picker, no Add tab, no drag order); the shell remembers the last tab in each market. A long
+counting note sits behind "How this is counted", never on the chart. News keeps News and Public Chatter.
+
 **Private company popup (GLOW-OWNED, 9 December 2026; the founder: "no description found" must never
 show).** Clicking a Private Market company opens a centred popup (`ui/private-company-popup.js`, `.pcp-*`
 in `theme.css`), not the side panel: captured rounds, peers in its sector and sector news at once, then

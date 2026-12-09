@@ -308,8 +308,8 @@ time: finish, merge, check live, then the next.
 | # | Item | Status |
 | --- | --- | --- |
 | A1–A10 | **Private company popup**: centred, colourful popup (not the side panel); never "No description found" — on open, Claude (server-side, Bedrock key) reads the company's homepage, Wikipedia, Google News, a web search and our captured rounds, and writes what it does, business model, customers, HQ, founded and 4–8 peers (Indian first) with source numbers; captured data shows at once; big Refresh button; one saved answer for the whole desk (3 days, then refreshed on open); sector news kept | **IN PROGRESS** — PR below |
-| B11–B15 | Two top tabs Public Market / Private Market; Private holds Funding rounds, Funding by sector, Sector news, Themes; sub-tabs instead of Show/Hide; clutter notes removed | NOT DONE |
-| C16 | Funding-by-sector chart as its own tab | NOT DONE |
+| B11–B15 | Two top tabs Public Market / Private Market; Private holds Funding rounds, Funding by sector, Sector news, Themes; sub-tabs instead of Show/Hide; clutter notes removed | **IN PROGRESS** — PR below |
+| C16 | Funding-by-sector chart as its own tab | **IN PROGRESS** — same PR |
 | D17–D34 | Defence (India) as a Dealroom-style report: private first, bigger text, Programmes/Updates explained, snapshot cards, sourced overview charts, funding by year by stage, biggest rounds, median valuation by stage, India map, top cities, segments, investors, exits, companies + peers + news, a listed industry view (P/E, P/B, mcap, day/month change), first/second-order suppliers; missing figures a dash, AI-read figures with source links | NOT DONE |
 | E35 | Framework D1–D5 columns re-checked live (real figures, dashes, no mock) | TO CHECK |
 | F37 | Fresh screenshots for the call | NOT DONE |
