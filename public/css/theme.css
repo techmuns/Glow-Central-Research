@@ -589,6 +589,7 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
 .market-btn:focus-visible { outline: 2px solid var(--accent-600); outline-offset: 2px; }
 @media (max-width: 900px) { .market-btn { padding: 7px 10px; font-size: 12.5px; } }
 .market-brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+@media (min-width: 900px) { .market-brand-row { flex: 0 0 auto; flex-wrap: nowrap; } .market-brand-row > .sattva-product-brand { flex: 0 0 auto; } }
 #app:has(.research-workspace) .market-switch { display: none; }
 .nav-more { display: flex; flex-direction: column; gap: 16px; }
 .nav-more-head h3 { font-size: 18px; font-weight: 800; color: var(--ink-900, #0f172a); letter-spacing: -0.01em; }
