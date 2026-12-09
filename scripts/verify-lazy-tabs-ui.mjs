@@ -225,25 +225,30 @@ try {
     await page.locator('[data-active-tab="news"]').waitFor();
     assert.deepEqual(await page.locator('#subview-mount [data-tab-id]').evaluateAll(tabs =>
       tabs.map(tab => [tab.dataset.tabId, tab.textContent.trim()])),
-      [['news', 'Public Market'], ['private-market-news', 'Private Market'], ['themes', 'Themes'], ['public-chatter', 'Public Chatter']]);
+      [['news', 'News'], ['public-chatter', 'Public Chatter']]);
     await page.evaluate(() => { window.newsSubtabs = document.querySelector('#subview-mount [data-tab-list]'); });
     await page.locator('#subview-mount [data-tab-id="news"]').focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#subview-mount [aria-selected="true"]').getAttribute('data-tab-id'), 'news');
     await page.keyboard.press('Enter');
-    await page.locator('[data-active-tab="private-market-news"]').waitFor();
-    assert(await page.evaluate(() => window.newsSubtabs === document.querySelector('#subview-mount [data-tab-list]')));
-    assert(await page.locator('#subview-mount [data-tab-id="private-market-news"]').evaluate(tab => document.activeElement === tab));
-    await page.keyboard.press('ArrowRight');
-    assert.equal(await page.locator('#subview-mount [aria-selected="true"]').getAttribute('data-tab-id'), 'private-market-news');
-    await page.keyboard.press('Enter');
-    await page.locator('[data-active-tab="themes"]').waitFor();
-    await page.keyboard.press('ArrowRight');
-    assert.equal(await page.locator('#subview-mount [aria-selected="true"]').getAttribute('data-tab-id'), 'themes');
-    await page.keyboard.press('Enter');
     await page.locator('[data-active-tab="public-chatter"]').waitFor();
     assert(await page.evaluate(() => window.newsSubtabs === document.querySelector('#subview-mount [data-tab-list]')));
     assert(await page.locator('#subview-mount [data-tab-id="public-chatter"]').evaluate(tab => document.activeElement === tab));
+    // Private Market is its own main tab (founder, 9 Dec 2026): its four tabs replace the section tabs.
+    await page.locator('[data-market="private"]').click();
+    await page.locator('[data-active-tab="private-market-news"]').waitFor();
+    assert.deepEqual(await page.locator('#tabbar-mount [data-tab-id]').evaluateAll(tabs => tabs.map(tab => [tab.dataset.tabId, tab.textContent.trim()])),
+      [['private-market-news', 'Funding rounds'], ['private-funding-sectors', 'Funding by sector'], ['private-sector-news', 'Sector news'], ['themes', 'Themes']]);
+    assert.equal(await page.locator('[data-market="private"]').getAttribute('aria-pressed'), 'true');
+    await page.locator('#tabbar-mount [data-tab-id="themes"]').click();
+    await page.locator('[data-active-tab="themes"]').waitFor();
+    await page.locator('[data-market="public"]').click();
+    await page.locator('[data-active-tab="public-chatter"]').waitFor();
+    assert.equal(await page.locator('#tabbar-mount [data-tab-id="private-market-news"]').count(), 0, 'Public Market hides the private tabs');
+    await page.locator('[data-market="private"]').click();
+    await page.locator('[data-active-tab="themes"]').waitFor();
+    await page.locator('[data-market="public"]').click();
+    await page.locator('[data-active-tab="public-chatter"]').waitFor();
     await page.evaluate(() => { location.hash = '#/research/public-chatter?scope=watchlist&topic=SYNTHETIC'; });
     await page.waitForFunction(() => document.querySelector('#scope-toggle-mount [aria-pressed="true"]')?.dataset.value === 'watchlist');
     await page.locator('#tabbar-mount [data-tab-id="news-section"]').click();

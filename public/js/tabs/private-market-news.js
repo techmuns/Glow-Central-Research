@@ -24,6 +24,10 @@ import { companyPopupHtml, repaintAi } from '../ui/private-company-popup.js';
 
 export const meta = TAB_META['private-market-news'];
 let ctxRef = null, table = null, view = null, offTable = null, disposers = [], viewScope = null;
+// Which Private Market tab is showing (founder, 9 Dec 2026): Funding rounds, Funding by sector or Sector
+// news — each its own tab, so the old Show/Hide toggles are gone. One module, so feeds and filters are shared.
+let section = 'rounds';
+const SECTION_TITLE = { rounds: 'Funding rounds', sectors: 'Funding by sector', news: 'Sector news' };
 // B2: the funding-by-sector chart above the table — open or closed, dollars or deal count, one or two years.
 // A display preference, remembered on this device; nothing about the data.
 const CHART_KEY = 'glow:private-market:sector-chart:v1';
@@ -433,25 +437,24 @@ const bothControls = (a, b) => ({ html:`${a.html}${b.html}`, wire(host) {
 } });
 
 function chartCard(all) {
-  const btn = `<button type="button" data-fund-toggle aria-expanded="${chart.open}" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">${chart.open ? 'Hide' : 'Show'} funding by sector</button>`;
-  if (!chart.open) return { btn, html: '' };
+  if (section !== 'sectors') return { btn: '', html: '' };
   const data = sectorFunding(all, { today: istToday(), quarters: chart.quarters, measure: chart.measure });
   const seg = (attr, value, label, on) => `<button type="button" ${attr}="${value}" aria-pressed="${on}" class="rounded-md px-2 py-1 text-xs font-semibold ${on ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">${label}</button>`;
   const n = data.notes;
   const left = [n.noAmount ? `${n.noAmount} with no amount disclosed` : '', n.otherCurrency ? `${n.otherCurrency} reported in another currency` : ''].filter(Boolean);
   const html = `<section data-fund-chart class="mb-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <div><h3 class="font-display text-sm font-bold text-slate-900">Funding by sector, quarter by quarter</h3>
-        <p class="text-xs text-slate-500">All Indian private funding rounds captured — not narrowed by scope or the table's filters. Click a bar or a sector to show those deals below.</p></div>
+      <div><h3 class="font-display text-base font-bold text-slate-900">Funding by sector, quarter by quarter</h3>
+        <p class="text-xs text-slate-500">Click a bar or a sector to see those deals below. <button type="button" data-fund-how class="font-semibold text-indigo-600 hover:underline">How this is counted</button></p></div>
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-measure', 'usd', 'Amount ($)', chart.measure === 'usd')}${seg('data-fund-measure', 'count', 'Number of deals', chart.measure === 'count')}</div>
         <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-quarters', '4', '1 year', chart.quarters === 4)}${seg('data-fund-quarters', '8', '2 years', chart.quarters === 8)}</div>
       </div>
     </div>
     <div class="mt-3">${sectorFundingChartHtml(data)}</div>
-    <p class="mt-2 text-xs text-slate-500">${n.deals} funding rounds filed under a sector in this window, by each deal's own date${n.latestDay ? ` (latest ${esc(formatDay(n.latestDay))})` : ''}. Dollar totals add only rounds reported in US dollars${left.length ? ` — ${left.join(' and ')} count as deals but add nothing to the dollar bars` : ''}. Left out: acquisitions, mergers and talks${n.noSector ? `; ${n.noSector} deals read from news headlines with no sector` : ''}${n.undated ? `; ${n.undated} rounds with no date` : ''}. Calendar quarters; the latest is marked “to date”.</p>
+    <template data-fund-how-text>${n.deals} funding rounds filed under a sector in this window, by each deal's own date${n.latestDay ? ` (latest ${esc(formatDay(n.latestDay))})` : ''}. Dollar totals add only rounds reported in US dollars${left.length ? ` — ${left.join(' and ')} count as deals but add nothing to the dollar bars` : ''}. Left out: acquisitions, mergers and talks${n.noSector ? `; ${n.noSector} deals read from news headlines with no sector` : ''}${n.undated ? `; ${n.undated} rounds with no date` : ''}. Calendar quarters; the latest is marked “to date”. Every Indian private funding round captured is counted — the chart is not narrowed by the scope or the table's filters.</template>
   </section>`;
-  return { btn, html };
+  return { btn: '', html };
 }
 // B5: SECTOR NEWS on the tab — "anything that's happening in the sector". The sectors offered are the
 // ones the current scope's deals are filed under (Portfolio: the family's private companies; Watchlist:
@@ -461,11 +464,11 @@ let newsPanel = (() => { try { const v = JSON.parse(localStorage.getItem(NEWS_KE
 const saveNews = () => { try { localStorage.setItem(NEWS_KEY, JSON.stringify({ open: newsPanel.open, sectors: newsPanel.sectors })); } catch {} };
 let offNewsPanel = null;
 function sectorNewsPanel(scope, rows, holdingOf = () => null) {
-  const btn = `<button type="button" data-sector-news-toggle aria-expanded="${newsPanel.open}" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">${newsPanel.open ? 'Hide' : 'Show'} sector news</button>`;
-  if (!newsPanel.open) return { btn, html: '' };
+  const btn = '';
+  if (section !== 'news') return { btn, html: '' };
   const state = sectorNews.status();
   const card = body => `<section data-sector-news class="mb-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-    <h3 class="font-display text-sm font-bold text-slate-900">What is happening in the sector</h3>${body}</section>`;
+    <h3 class="font-display text-base font-bold text-slate-900">What is happening in the sector</h3>${body}</section>`;
   if (state === 'idle' || state === 'loading') return { btn, html: card('<p class="mt-2 text-sm text-slate-500">Reading sector news…</p>') };
   if (state === 'failed') return { btn, html: card(`<p class="mt-2 text-sm text-slate-600">Sector news could not be read right now (${esc(sectorNews.readError() || 'unreadable')}). This is a failed read, not a quiet sector.</p>`) };
   const counts = new Map();
@@ -534,11 +537,6 @@ function sectorNewsPanel(scope, rows, holdingOf = () => null) {
 }
 function wireNewsPanel(root) {
   offNewsPanel?.(); offNewsPanel = null;
-  root.querySelector('[data-sector-news-toggle]')?.addEventListener('click', () => {
-    newsPanel = { ...newsPanel, open: !newsPanel.open }; saveNews();
-    if (newsPanel.open) void sectorNews.load();
-    paint();
-  });
   const box = root.querySelector('[data-sector-news-select]');
   if (box) {
     // Keep the dropdown open across the repaint a tick causes, so several sectors can be ticked in a row.
@@ -578,8 +576,11 @@ function narrowTo({ sector, quarter, sectors }) {
 }
 function wireChart(root) {
   offChart?.(); offChart = null;
-  root.querySelector('[data-fund-toggle]')?.addEventListener('click', () => { chart = { ...chart, open: !chart.open }; saveChart(); paint(); });
   const card = root.querySelector('[data-fund-chart]'); if (!card) return;
+  card.querySelector('[data-fund-how]')?.addEventListener('click', () => {
+    const text = card.querySelector('[data-fund-how-text]')?.innerHTML || '';
+    openModal(`<h2 class="font-display text-lg font-bold text-slate-900">How the funding chart is counted</h2><p class="mt-3 text-sm leading-6 text-slate-700">${text}</p>`);
+  });
   card.querySelectorAll('[data-fund-measure]').forEach(b => b.addEventListener('click', () => { chart = { ...chart, measure: b.dataset.fundMeasure }; saveChart(); paint(); }));
   card.querySelectorAll('[data-fund-quarters]').forEach(b => b.addEventListener('click', () => { chart = { ...chart, quarters: Number(b.dataset.fundQuarters) }; saveChart(); paint(); }));
   offChart = wireSectorFundingChart(card, narrowTo);
@@ -623,7 +624,7 @@ function paint() {
     normalizeValue:normalizePeriod, accepts:isRangeValue, optionFor:value => ({ value, label:rangeLabel(value) }),
     match:periodMatcher({ today, weekEnd }) };
   const periodRange = rangeControl({ today, weekEnd, min:days[0] || '', max:[days.at(-1) || '', today].sort().at(-1) });
-  table = scoreTable({ rows, key:r => r.id, name:r => r.company, watchKey:() => null, showWatchFilter:false,
+  table = section === 'news' ? null : scoreTable({ rows, key:r => r.id, name:r => r.company, watchKey:() => null, showWatchFilter:false,
     showRank:false, showAvatar:false, nameWrap:true, nameMaxPx:210, dense:true, wrapHeads:true, nameAfter:1,
     sub:r => [holdingOf(r) ? (nameKey(holdingOf(r).name) === nameKey(r.company) ? 'Family holding' : `Family holding · ${holdingOf(r).name}`) : '', r.conflicts?.length ? 'Sources differ' : '', r.sourceMissing ? 'Retained · removed from source' : ''].filter(Boolean).join(' · '),
     searchPlaceholder:'Search company, investor, sector or round...', searchable:r => [...fields.map(([key]) => valueOf(r, key)), holdingOf(r)?.name || '', ...sourceList(r).map(src => src.publisher)].join(' '),
@@ -645,14 +646,18 @@ function paint() {
         { key:'notes',header:'Source footnotes',get:r => (m.articles || []).find(a => a.url === r.sourceUrl)?.notes?.join('\n') || '' }, { key:'sourceFields',header:'All original source fields',get:r => JSON.stringify(r.sourceFields) }, { key:'revisions',header:'Prior source versions',get:r => JSON.stringify(r.revisions || []) }] }),
   });
   const fund = chartCard(all), news = sectorNewsPanel(scope, rows, holdingOf);
-  root.innerHTML = `${sectionHead({ title:'Private Market', description:scopeText(scope, matched), meta:`<span class="inline-flex flex-wrap items-center gap-2">${news.btn}${fund.btn}<span class="text-xs text-slate-500">${esc(h.label)}</span></span>` })}
-    ${news.html}${fund.html}${table.html}<p class="mt-3 text-xs text-slate-500">Latest Inc42 roundup published ${esc(time(latestArticle?.publishedAt))} · Inc42 listing checked ${esc(time(m.sourceCheckedAt))} · ${newsLine()} · <button type="button" data-private-market-coverage class="text-brand-600 hover:underline">Coverage & source notes</button></p>`;
-  offTable = table.wire(root); wireChart(root); wireNewsPanel(root); root.querySelector('[data-private-market-coverage]').onclick = coverage;
+  root.innerHTML = `${sectionHead({ title:SECTION_TITLE[section], description:scopeText(scope, matched), meta:`<span class="text-xs text-slate-500">${esc(h.label)}</span>` })}
+    ${news.html}${fund.html}${table ? `${table.html}<p class="mt-3 text-xs text-slate-500">Latest Inc42 roundup published ${esc(time(latestArticle?.publishedAt))} · Inc42 listing checked ${esc(time(m.sourceCheckedAt))} · ${newsLine()} · <button type="button" data-private-market-coverage class="text-brand-600 hover:underline">Coverage & source notes</button></p>` : ''}`;
+  offTable = table ? table.wire(root) : null; wireChart(root); wireNewsPanel(root); const cov = root.querySelector('[data-private-market-coverage]'); if (cov) cov.onclick = coverage;
   const next = root.querySelector('[data-table-scroll]'); if (position && next) { next.scrollTop = position.top; next.scrollLeft = position.left; }
   const search = root.querySelector('[data-table-search]'); if (search && searchText != null) search.value = searchText;
   if (edge) root.querySelector(`[data-period-edge="${edge}"]`)?.focus({ preventScroll:true });
   else if (input) { const field = root.querySelector('[data-table-search]'); if (field && field.value === input.value) { field.focus({ preventScroll:true }); field.setSelectionRange(input.start, input.end); } }
   if (selected) [...root.querySelectorAll('select')].find(s => s.getAttribute('aria-label') === selected)?.focus({ preventScroll:true });
+}
+export function renderSection(which, ctx) {
+  section = SECTION_TITLE[which] ? which : 'rounds';
+  render(ctx);
 }
 export function render(ctx) {
   ctxRef = ctx;
@@ -664,11 +669,11 @@ export function render(ctx) {
     const onVisible = () => { if (document.visibilityState === 'visible') recheckNews(); };
     document.addEventListener('visibilitychange', onVisible);
     disposers = [feed.onChange(paint), dealFeed.onChange(paint), feed.bindLifecycle(), () => clearInterval(timer), () => document.removeEventListener('visibilitychange', onVisible),
-      sectorNews.onChange(() => { if (newsPanel.open) paint(); }),
+      sectorNews.onChange(() => { if (section === 'news') paint(); }),
       refreshRegistry.register('private-market-news', { label:'Private Market', refresh:() => Promise.all([feed.refresh(), dealFeed.refresh(), sectorNews.status() !== 'idle' ? sectorNews.load() : null]).then(([r]) => r) })];
   }
   paint(); void feed.load(); void dealFeed.load();
-  if (newsPanel.open || sectorNews.status() !== 'idle') void sectorNews.load();
+  if (section === 'news' || sectorNews.status() !== 'idle') void sectorNews.load();
   if ((ctx.scope === 'portfolio' || heldCategory()) && !privateCompanies) void loadPrivateCompanies();
 }
-export function destroy() { offChart?.(); offChart = null; offNewsPanel?.(); offPeerClick?.(); offSectorNews?.(); offSectorNews = null; offProfiles?.(); offProfiles = null; ctxRef = null; view = table?.view || view; offTable?.(); offTable = null; table = null; disposers.forEach(fn => fn()); disposers = []; }
+export function destroy() { section = 'rounds'; offChart?.(); offChart = null; offNewsPanel?.(); offPeerClick?.(); offSectorNews?.(); offSectorNews = null; offProfiles?.(); offProfiles = null; ctxRef = null; view = table?.view || view; offTable?.(); offTable = null; table = null; disposers.forEach(fn => fn()); disposers = []; }
