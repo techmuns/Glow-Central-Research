@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-08T16:53:22.587Z",
+ "newsCapturedAt": "2026-12-09T00:25:21.496Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/eternal-dmart-to-meesho-india-s-top-10-self-made-companies-and-their-valuations-in-2026-11796750034369.html",
+     "title": "Eternal, DMart to Meesho: India’s top 10 self-made companies and their valuations in 2026",
+     "url": "https://www.livemint.com/companies/news/eternal-dmart-to-meesho-india-s-top-10-self-made-companies-and-their-valuations-in-2026-11796750034369.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T17:35:30.000Z",
+     "firstSeenAt": "2026-12-08T19:00:27.191Z",
+     "term": "Meesho"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/instamart-to-scale-back-in-10-markets-amid-rising-competition-cost-pressures-11796740031399.html",
      "title": "Instamart to scale back in 10 markets amid rising competition, cost pressures",
@@ -542,15 +551,6 @@
      "publisher": "Mint",
      "at": "2026-11-25T09:10:35.000Z",
      "firstSeenAt": "2026-11-25T09:55:03.623Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/kalyan-krishnamurthy-exit-flipkart-ceo-ipo-esop-walmart-126112500495_1.html",
-     "title": "Flipkart CEO Kalyan Krishnamurthy set to leave after nearly 10-year run",
-     "url": "https://www.business-standard.com/companies/news/kalyan-krishnamurthy-exit-flipkart-ceo-ipo-esop-walmart-126112500495_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T08:22:35.000Z",
-     "firstSeenAt": "2026-11-25T08:51:39.826Z",
      "term": "Flipkart"
     }
    ]
@@ -834,6 +834,15 @@
    "count": 101,
    "items": [
     {
+     "id": "mint:www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
+     "title": "Adani Green doubles down on battery storage at Khavda, takes capacity to 10.14 GWh: What it means for India",
+     "url": "https://www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T17:22:41.000Z",
+     "firstSeenAt": "2026-12-08T19:00:27.191Z",
+     "term": "battery storage"
+    },
+    {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/ev-owners-can-get-their-toll-tax-back-maharashtra-govt-says-if-you-have-travelled-on-these-3-highways-then-you-are-eligible-for-a-refu",
      "title": "Maharashtra announces toll refunds for EV owners",
      "url": "https://economictimes.indiatimes.com/news/new-updates/ev-owners-can-get-their-toll-tax-back-maharashtra-govt-says-if-you-have-travelled-on-these-3-highways-then-you-are-eligible-for-a-refund-check-the-process-to-apply-and-deadline/articleshow/136553432.cms",
@@ -1093,20 +1102,11 @@
      "at": "2026-11-25T10:27:30.000Z",
      "firstSeenAt": "2026-11-25T11:04:37.482Z",
      "term": "EV"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/lt-secures-major-300-mw-battery-energy-storage-project-in-gujarat-to-enhance-renewable-energy-integration/articleshow/136150348.cms",
-     "title": "L&T powers up Gujarat's battery storage ambitions",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/lt-secures-major-300-mw-battery-energy-storage-project-in-gujarat-to-enhance-renewable-energy-integration/articleshow/136150348.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-25T06:13:04.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "battery storage"
     }
    ]
   },
   "Healthtech": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "investing:in.investing.com/news/stock-market-news/these-aipicked-healthcare-plays-are-now-up-64-and-26-5745274",
@@ -1305,21 +1305,30 @@
      "at": "2026-11-10T14:57:29.000Z",
      "firstSeenAt": "2026-11-10T18:17:44.736Z",
      "term": "medical devices"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/canvas-layoff-package-wins-praise-on-linkedin-6-months-salary-12-months-healthcare-free-macbook-and-career-support-11794144404558.html",
-     "title": "Canva’s layoff package wins praise on LinkedIn: 6 months’ salary, 12 months’ healthcare, free MacBook and career support",
-     "url": "https://www.livemint.com/companies/news/canvas-layoff-package-wins-praise-on-linkedin-6-months-salary-12-months-healthcare-free-macbook-and-career-support-11794144404558.html",
-     "publisher": "Mint",
-     "at": "2026-11-08T17:50:12.000Z",
-     "firstSeenAt": "2026-11-08T18:54:06.734Z",
-     "term": "healthcare"
     }
    ]
   },
   "AI": {
    "count": 437,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/et-ceo-roundtable-how-world-stays-a-step-ahead-of-tech-evolution/articleshow/136572503.cms",
+     "title": "ET CEO Roundtable: AI's impact on Indian IT cos",
+     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/et-ceo-roundtable-how-world-stays-a-step-ahead-of-tech-evolution/articleshow/136572503.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T00:00:00.000Z",
+     "firstSeenAt": "2026-12-09T00:25:21.496Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/76-crore-salary-and-visa-sponsorship-anthropic-opens-two-ai-research-jobs-in-us-check-eligibility-11796747975410.html",
+     "title": "₹7.6 crore salary and visa sponsorship! Anthropic opens two AI research jobs in US; Check eligibility",
+     "url": "https://www.livemint.com/companies/news/76-crore-salary-and-visa-sponsorship-anthropic-opens-two-ai-research-jobs-in-us-check-eligibility-11796747975410.html",
+     "publisher": "Mint",
+     "at": "2026-12-08T18:16:09.000Z",
+     "firstSeenAt": "2026-12-08T19:00:27.191Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
      "title": "Adani Group's big AI infrastructure bet:  ₹1 lakh cr investment planned in Telangana over 5 years: What Jeet Adani said",
@@ -1570,24 +1579,6 @@
      "publisher": "Mint",
      "at": "2026-12-05T03:21:35.000Z",
      "firstSeenAt": "2026-12-05T04:08:01.783Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/anthropic-openai-face-formal-eu-probes-over-ai-agent-escapes-11796409049280.html",
-     "title": "Anthropic, OpenAI Face Formal EU Probes Over AI Agent Escapes",
-     "url": "https://www.livemint.com/companies/anthropic-openai-face-formal-eu-probes-over-ai-agent-escapes-11796409049280.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T18:30:48.000Z",
-     "firstSeenAt": "2026-12-04T19:26:03.910Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/ai-breakthrough-rattles-bitcoin-why-are-fears-over-post-quantum-cryptography-triggering-a-selloff-11796398396627.html",
-     "title": "AI breakthrough rattles Bitcoin: Why are fears over post-quantum cryptography triggering a sell-off?",
-     "url": "https://www.livemint.com/market/stock-market-news/ai-breakthrough-rattles-bitcoin-why-are-fears-over-post-quantum-cryptography-triggering-a-selloff-11796398396627.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T17:34:57.000Z",
-     "firstSeenAt": "2026-12-04T18:20:48.916Z",
      "term": "AI"
     }
    ]
@@ -2455,8 +2446,17 @@
    ]
   },
   "Traveltech": {
-   "count": 50,
+   "count": 51,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/delhi-excise-policy-hotels-clubs-restaurants-likely-to-operate-till-3-am-on-12-days-every-month/articleshow/1365",
+     "title": "Delhi excise policy: Hotels, clubs, restaurants likely to operate till 3 am on 12 days every month",
+     "url": "https://economictimes.indiatimes.com/industry/services/hotels-/-restaurants/delhi-excise-policy-hotels-clubs-restaurants-likely-to-operate-till-3-am-on-12-days-every-month/articleshow/136569113.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T17:10:40.000Z",
+     "firstSeenAt": "2026-12-08T19:00:27.191Z",
+     "term": "Hotels"
+    },
     {
      "id": "14097447",
      "title": "Can Lemon Tree Hotels turn strong demand, expansion into sustained growth?",
@@ -2717,15 +2717,6 @@
      "at": "2026-11-22T06:32:52.000Z",
      "firstSeenAt": "2026-11-22T07:52:06.872Z",
      "term": "Hotels"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/up-amends-tourism-policy-to-promote-budget-hotels-homestays-and-rest-stops-126112000510_1.html",
-     "title": "UP amends tourism policy to promote budget hotels, homestays and rest stops",
-     "url": "https://www.business-standard.com/india-news/up-amends-tourism-policy-to-promote-budget-hotels-homestays-and-rest-stops-126112000510_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-20T08:02:38.000Z",
-     "firstSeenAt": "2026-11-20T09:00:03.535Z",
-     "term": "tourism"
     }
    ]
   },
@@ -3416,8 +3407,17 @@
    ]
   },
   "Foodtech": {
-   "count": 8,
+   "count": 9,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/delhi-excise-policy-hotels-clubs-restaurants-likely-to-operate-till-3-am-on-12-days-every-month/articleshow/1365",
+     "title": "Delhi excise policy: Hotels, clubs, restaurants likely to operate till 3 am on 12 days every month",
+     "url": "https://economictimes.indiatimes.com/industry/services/hotels-/-restaurants/delhi-excise-policy-hotels-clubs-restaurants-likely-to-operate-till-3-am-on-12-days-every-month/articleshow/136569113.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T17:10:40.000Z",
+     "firstSeenAt": "2026-12-08T19:00:27.191Z",
+     "term": "restaurants"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/food/indias-devyani-in-talks-to-buy-stake-in-malaysian-kfc-pizza-hut-operator-qsr-brands/articleshow/136365441.cms",
      "title": "Devyani in talks to buy stake in Malaysian KFC, Pizza Hut operator QSR Brands",
@@ -3926,7 +3926,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 46,
+   "count": 44,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/who-is-sunil-kumar-meet-ongc-s-new-chairman-the-first-executive-director-to-rise-directly-to-the-top-post-11796719169591.html",
@@ -4941,5 +4941,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-08T16:54:35.196Z"
+ "generatedAt": "2026-12-09T00:34:14.298Z"
 }
