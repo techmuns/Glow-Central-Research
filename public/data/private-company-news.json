@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-09T07:16:26.360Z",
+ "newsCapturedAt": "2026-12-09T13:41:27.308Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:mint:www.livemint.com/market/ipo/incred-holdings-ipo-review-should-apply-or-avoid-kkr-backed-public-issue-price-band-size-bid-open-dates-and-more-11796798214560.html:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-09T06:47:19.000Z",
+   "firstSeenAt": "2026-12-09T07:19:24.565Z",
+   "title": "InCred Holdings IPO review: Should apply or avoid KKR-backed public issue? Price band, size, bid open dates and more",
+   "summary": "InCred Holdings IPO review: KKR-backed  ₹1,494.05 crore public issue is now open for subscription. Most of the brokerages have recommended subscribe rating to the IPO.",
+   "url": "https://www.livemint.com/market/ipo/incred-holdings-ipo-review-should-apply-or-avoid-kkr-backed-public-issue-price-band-size-bid-open-dates-and-more-11796798214560.html",
+   "publisher": "Mint"
+  },
   {
    "id": "pcn:economic-times:economictimes.indiatimes.com/markets/ipos/fpos/can-incred-holdings-ipo-deliver-long-term-growth-for-high-risk-investors/articleshow/136576662.cms:private:incredholdings",
    "entityId": "private:incredholdings",
@@ -343,5 +357,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-09T07:17:31.008Z"
+ "generatedAt": "2026-12-09T13:42:48.452Z"
 }

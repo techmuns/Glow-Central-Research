@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-09T07:16:26.360Z",
+ "newsCapturedAt": "2026-12-09T13:41:27.308Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 99,
+   "count": 97,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/wealth/save/bill-payments-through-upi-linked-rupay-credit-card-government-wants-ministry-and-department-portals-to-offer-this-payment-facility/articles",
+     "title": "Govt wants to promote credit card on UPI facility",
+     "url": "https://economictimes.indiatimes.com/wealth/save/bill-payments-through-upi-linked-rupay-credit-card-government-wants-ministry-and-department-portals-to-offer-this-payment-facility/articleshow/136587449.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T09:31:11.000Z",
+     "firstSeenAt": "2026-12-09T12:51:18.316Z",
+     "term": "credit card"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/credit-card-interest-rates-in-2026-which-banks-offer-the-lowest-rates-compare-canara-bank-pnb-sbi-hdfc-and-axis-11796696531126.html",
      "title": "Credit card interest rates in 2026: Which banks offer the lowest rates? Compare Canara Bank, PNB, SBI, HDFC and Axis",
@@ -268,21 +277,21 @@
      "at": "2026-11-25T16:52:03.000Z",
      "firstSeenAt": "2026-11-25T17:09:31.776Z",
      "term": "Digital payments"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/nbfcs-rising-reliance-on-bank-borrowings-needs-monitoring-rbi-bulletin-126112501212_1.html",
-     "title": "NBFCs' rising reliance on bank borrowings needs monitoring: RBI bulletin",
-     "url": "https://www.business-standard.com/finance/news/nbfcs-rising-reliance-on-bank-borrowings-needs-monitoring-rbi-bulletin-126112501212_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T15:23:00.000Z",
-     "firstSeenAt": "2026-11-25T17:09:31.776Z",
-     "term": "NBFCs"
     }
    ]
   },
   "Ecommerce": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/ipo-bound-phonepe-to-acquire-flipkarts-lending-arm-for-rs-57-crore/articleshow/136580143.cms",
+     "title": "PhonePe to acquire Flipkart’s lending arm",
+     "url": "https://economictimes.indiatimes.com/tech/technology/ipo-bound-phonepe-to-acquire-flipkarts-lending-arm-for-rs-57-crore/articleshow/136580143.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T04:47:04.000Z",
+     "firstSeenAt": "2026-12-09T07:19:24.565Z",
+     "term": "Flipkart"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/eternal-dmart-to-meesho-india-s-top-10-self-made-companies-and-their-valuations-in-2026-11796750034369.html",
      "title": "Eternal, DMart to Meesho: India’s top 10 self-made companies and their valuations in 2026",
@@ -541,15 +550,6 @@
      "url": "https://www.livemint.com/companies/news/kalyan-krishnamurthy-flipkart-ipo-walmart-11795596685318.html",
      "publisher": "Mint",
      "at": "2026-11-25T09:12:37.000Z",
-     "firstSeenAt": "2026-11-25T09:55:03.623Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/who-is-kalyan-krishnamurthy-meet-flipkart-ceo-stepping-down-after-nearly-a-decade-at-the-helm-what-s-next-for-him-11795596463140.html",
-     "title": "Who is Kalyan Krishnamurthy? Meet Flipkart CEO stepping down after nearly a decade at the helm; what’s next for him?",
-     "url": "https://www.livemint.com/companies/people/who-is-kalyan-krishnamurthy-meet-flipkart-ceo-stepping-down-after-nearly-a-decade-at-the-helm-what-s-next-for-him-11795596463140.html",
-     "publisher": "Mint",
-     "at": "2026-11-25T09:10:35.000Z",
      "firstSeenAt": "2026-11-25T09:55:03.623Z",
      "term": "Flipkart"
     }
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 100,
+   "count": 97,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/mark-to-market/fortis-healthcare-gleneagles-deal-fortis-healthcare-share-price-health-industry-11796790933236.html",
+     "title": "Fortis Healthcare bets on Gleneagles’ profitability improvement to unlock value",
+     "url": "https://www.livemint.com/market/mark-to-market/fortis-healthcare-gleneagles-deal-fortis-healthcare-share-price-health-industry-11796790933236.html",
+     "publisher": "Mint",
+     "at": "2026-12-09T05:39:28.000Z",
+     "firstSeenAt": "2026-12-09T07:19:24.565Z",
+     "term": "Healthcare"
+    },
     {
      "id": "investing:in.investing.com/news/stock-market-news/these-aipicked-healthcare-plays-are-now-up-64-and-26-5745274",
      "title": "These AI-picked healthcare plays are now up +64% and +26%",
@@ -1309,8 +1318,35 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 429,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/gitex-2026-nyus-gary-marcus-warns-ai-may-have-pushed-cybersecurity-into-its-most-dangerous-moment/articleshow/136591118.cms",
+     "title": "NYU’s Gary Marcus flags AI’s cyber threat",
+     "url": "https://economictimes.indiatimes.com/ai/ai-insights/gitex-2026-nyus-gary-marcus-warns-ai-may-have-pushed-cybersecurity-into-its-most-dangerous-moment/articleshow/136591118.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T11:35:11.000Z",
+     "firstSeenAt": "2026-12-09T12:51:18.316Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/knowledge-work-can-get-automated-the-advisory-part-will-remain-axis-banks-ai-chief/articleshow/136587955.cms",
+     "title": "Knowledge work can get automated: Axis's AI chief",
+     "url": "https://economictimes.indiatimes.com/ai/ai-insights/knowledge-work-can-get-automated-the-advisory-part-will-remain-axis-banks-ai-chief/articleshow/136587955.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T09:51:01.000Z",
+     "firstSeenAt": "2026-12-09T12:51:18.316Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/1-for-the-traders-mcp-and-the-next-frontier-of-ai-trading-200641695",
+     "title": "1 for the Traders: MCP and the Next Frontier of AI Trading",
+     "url": "https://in.investing.com/analysis/1-for-the-traders-mcp-and-the-next-frontier-of-ai-trading-200641695",
+     "publisher": "Investing.com",
+     "at": "2026-12-09T07:24:00.000Z",
+     "firstSeenAt": "2026-12-09T12:51:18.316Z",
+     "term": "AI"
+    },
     {
      "id": "14099379",
      "title": "LTM: Can it lead in the AI era?",
@@ -1552,33 +1588,6 @@
      "publisher": "Mint",
      "at": "2026-12-06T00:57:09.000Z",
      "firstSeenAt": "2026-12-06T02:50:31.864Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/chinas-leading-fund-managers-diversify-beyond-ai-after-sharp-tech-selloff-5742351",
-     "title": "China’s leading fund managers diversify beyond AI after sharp tech selloff",
-     "url": "https://in.investing.com/news/stock-market-news/chinas-leading-fund-managers-diversify-beyond-ai-after-sharp-tech-selloff-5742351",
-     "publisher": "Investing.com",
-     "at": "2026-12-05T20:18:12.000Z",
-     "firstSeenAt": "2026-12-06T02:50:31.864Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/company-news/coreweave-prices-43-billion-gpubacked-loan-to-fund-ai-expansion-5742326",
-     "title": "CoreWeave prices $4.3 billion GPU-backed loan to fund AI expansion",
-     "url": "https://in.investing.com/news/company-news/coreweave-prices-43-billion-gpubacked-loan-to-fund-ai-expansion-5742326",
-     "publisher": "Investing.com",
-     "at": "2026-12-05T19:02:14.000Z",
-     "firstSeenAt": "2026-12-06T02:50:31.864Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/anthropic-and-openai-say-ai-models-found-encryption-flaws-5742108",
-     "title": "Anthropic and OpenAI say AI models found encryption flaws",
-     "url": "https://in.investing.com/news/stock-market-news/anthropic-and-openai-say-ai-models-found-encryption-flaws-5742108",
-     "publisher": "Investing.com",
-     "at": "2026-12-05T12:50:11.000Z",
-     "firstSeenAt": "2026-12-05T21:25:42.558Z",
      "term": "AI"
     }
    ]
@@ -2428,7 +2437,7 @@
    ]
   },
   "Traveltech": {
-   "count": 50,
+   "count": 49,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/delhi-excise-policy-hotels-clubs-restaurants-likely-to-operate-till-3-am-on-12-days-every-month/articleshow/1365",
@@ -3478,6 +3487,15 @@
    "count": 16,
    "items": [
     {
+     "id": "economic-times:economictimes.indiatimes.com/news/politics-and-nation/bjd-stages-rail-roko-amid-statewide-bandh-in-odisha-demands-excise-ministers-resignation-liquor-trade/articleshow/136579978.cm",
+     "title": "Odisha bandh: BJD stages 'Rail Roko' over liquor case",
+     "url": "https://economictimes.indiatimes.com/news/politics-and-nation/bjd-stages-rail-roko-amid-statewide-bandh-in-odisha-demands-excise-ministers-resignation-liquor-trade/articleshow/136579978.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T04:57:24.000Z",
+     "firstSeenAt": "2026-12-09T07:19:24.565Z",
+     "term": "liquor"
+    },
+    {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/cbic-eases-release-of-bulk-scotch-whisky-imports-amid-india-uk-trade-pact-dispute/articleshow/136547651.cms",
      "title": "Whisky caught in India-UK crossfire gets customs relief",
      "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/cbic-eases-release-of-bulk-scotch-whisky-imports-amid-india-uk-trade-pact-dispute/articleshow/136547651.cms",
@@ -3611,21 +3629,21 @@
      "at": "2026-11-14T19:50:26.000Z",
      "firstSeenAt": "2026-11-14T21:04:58.660Z",
      "term": "Beer"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/a-secret-affair-whiskey-dates-and-a-china-spy-probe-inside-nvidia-chief-jensen-huangs-association-with-alice-huang/articl",
-     "title": "A secret affair, whiskey dates and China spy probe",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/a-secret-affair-whiskey-dates-and-a-china-spy-probe-inside-nvidia-chief-jensen-huangs-association-with-alice-huang/articleshow/135676210.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-09T08:46:47.000Z",
-     "firstSeenAt": "2026-11-09T10:05:46.196Z",
-     "term": "whiskey"
     }
    ]
   },
   "Manufacturing": {
    "count": 58,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/novo-nordisk-plea-vs-torrent-oral-semaglutide-weight-loss-drug-11796800484838.html",
+     "title": "Delhi HC rejects Novo Nordisk's plea to stop Torrent from manufacturing oral semaglutide",
+     "url": "https://www.livemint.com/companies/news/novo-nordisk-plea-vs-torrent-oral-semaglutide-weight-loss-drug-11796800484838.html",
+     "publisher": "Mint",
+     "at": "2026-12-09T07:58:58.000Z",
+     "firstSeenAt": "2026-12-09T12:51:18.316Z",
+     "term": "manufacturing"
+    },
     {
      "id": "14098486",
      "title": "Waaree Energies: Can retail expansion, US manufacturing reignite growth?",
@@ -3886,15 +3904,6 @@
      "at": "2026-11-21T04:52:21.000Z",
      "firstSeenAt": "2026-11-21T06:10:35.682Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/indias-capital-goods-market-could-reach-1-2-trillion-by-2047-driven-by-data-centres-chips-report/articleshow/136021509.cms",
-     "title": "India's capital goods market to hit $1.2 tn by 2047",
-     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/indias-capital-goods-market-could-reach-1-2-trillion-by-2047-driven-by-data-centres-chips-report/articleshow/136021509.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-20T09:43:53.000Z",
-     "firstSeenAt": "2026-11-20T11:21:11.725Z",
-     "term": "capital goods"
     }
    ]
   },
@@ -4174,8 +4183,26 @@
    ]
   },
   "Financial Services": {
-   "count": 101,
+   "count": 103,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/how-us-fed-rate-changes-impact-indian-debt-mutual-funds-what-rising-global-interest-rates-mean-for-your-portfolio-11796804483517.html",
+     "title": "How US Fed rate changes impact Indian debt mutual funds: What rising global interest rates mean for your portfolio",
+     "url": "https://www.livemint.com/money/personal-finance/how-us-fed-rate-changes-impact-indian-debt-mutual-funds-what-rising-global-interest-rates-mean-for-your-portfolio-11796804483517.html",
+     "publisher": "Mint",
+     "at": "2026-12-09T09:31:13.000Z",
+     "firstSeenAt": "2026-12-09T12:51:18.316Z",
+     "term": "mutual funds"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/income-tax-cuts-gst-2-0-8th-pay-commission-kotak-mutual-fund-lists-6-sectors-set-for-10-lakh-crore-consumption-boost-11796791894010.html",
+     "title": "Income tax cuts, GST 2.0, 8th Pay Commission: Kotak Mutual Fund lists 6 sectors set for  ₹10 lakh crore consumption boost",
+     "url": "https://www.livemint.com/money/personal-finance/income-tax-cuts-gst-2-0-8th-pay-commission-kotak-mutual-fund-lists-6-sectors-set-for-10-lakh-crore-consumption-boost-11796791894010.html",
+     "publisher": "Mint",
+     "at": "2026-12-09T07:18:06.000Z",
+     "firstSeenAt": "2026-12-09T12:51:18.316Z",
+     "term": "Mutual Fund"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/how-much-of-your-mutual-fund-returns-does-inflation-eat-up-see-the-calculation-as-rbi-raises-fy27-cpi-forecast-to-53-11796721264536.html",
      "title": "How much of your mutual fund returns does inflation eat up? See the calculation as RBI raises FY27 CPI forecast to 5.3%",
@@ -4427,24 +4454,6 @@
      "at": "2026-12-03T14:02:13.000Z",
      "firstSeenAt": "2026-12-04T02:01:21.689Z",
      "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/debt-mutual-funds-align-your-fund-choice-with-your-time-horizon-as-rbi-rate-hike-looms-says-praveen-jain-of-hdfc-amc-11796297262143.html",
-     "title": "Debt mutual funds: Align your fund choice with your time horizon as RBI rate hike looms, says Praveen Jain of HDFC AMC",
-     "url": "https://www.livemint.com/money/personal-finance/debt-mutual-funds-align-your-fund-choice-with-your-time-horizon-as-rbi-rate-hike-looms-says-praveen-jain-of-hdfc-amc-11796297262143.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T11:55:01.000Z",
-     "firstSeenAt": "2026-12-03T13:13:47.248Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/new-nfo-offer-trust-mutual-fund-launches-balanced-advantage-fund-offer-period-minimum-investment-amount-other-details-11796288829751.html",
-     "title": "New NFO offer! TRUST Mutual Fund launches Balanced Advantage Fund—Offer period, minimum investment amount, other details",
-     "url": "https://www.livemint.com/money/new-nfo-offer-trust-mutual-fund-launches-balanced-advantage-fund-offer-period-minimum-investment-amount-other-details-11796288829751.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T09:34:41.000Z",
-     "firstSeenAt": "2026-12-03T10:00:13.855Z",
-     "term": "Mutual Fund"
     }
    ]
   },
@@ -4914,5 +4923,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-09T07:17:31.739Z"
+ "generatedAt": "2026-12-09T13:42:49.226Z"
 }
