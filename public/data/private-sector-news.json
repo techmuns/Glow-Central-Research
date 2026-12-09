@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-09T17:01:02.284Z",
+ "newsCapturedAt": "2026-12-09T18:45:28.024Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 44,
+   "count": 43,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/india-it-stocks-ai-bubble-cybersecurity-quantum-computing-cryptography-11796633137436.html",
@@ -834,6 +834,15 @@
    "count": 96,
    "items": [
     {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/coal-india-bags-rs-8000-cr-order-for-975-mw-solar-project-with-battery-storage-in-rajasthan/articleshow/136600490.cms",
+     "title": "Coal India bags Rs 8,000-cr order for 975-MW solar project with battery storage in Rajasthan",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/coal-india-bags-rs-8000-cr-order-for-975-mw-solar-project-with-battery-storage-in-rajasthan/articleshow/136600490.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T17:06:17.000Z",
+     "firstSeenAt": "2026-12-09T18:45:28.024Z",
+     "term": "solar"
+    },
+    {
      "id": "mint:www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
      "title": "Adani Green doubles down on battery storage at Khavda, takes capacity to 10.14 GWh: What it means for India",
      "url": "https://www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
@@ -1093,15 +1102,6 @@
      "at": "2026-11-25T11:07:54.000Z",
      "firstSeenAt": "2026-11-25T12:15:02.322Z",
      "term": "battery storage"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/royal-enfield-signs-rs-1000-crore-mou-with-tamil-nadu-government-for-ev-expansion/articleshow/136157570.cms",
-     "title": "Royal Enfield signs Rs 1,000 crore MoU with Tamil Nadu government for EV expansion",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/royal-enfield-signs-rs-1000-crore-mou-with-tamil-nadu-government-for-ev-expansion/articleshow/136157570.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-25T10:27:30.000Z",
-     "firstSeenAt": "2026-11-25T11:04:37.482Z",
-     "term": "EV"
     }
    ]
   },
@@ -1318,8 +1318,26 @@
    ]
   },
   "AI": {
-   "count": 426,
+   "count": 427,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/apollo-ceo-warns-of-some-risks-to-ai-ecosystem-if-nvidia-steps-back-11796841387644.html",
+     "title": "Apollo CEO warns of some risks to AI ecosystem if Nvidia steps back",
+     "url": "https://www.livemint.com/companies/apollo-ceo-warns-of-some-risks-to-ai-ecosystem-if-nvidia-steps-back-11796841387644.html",
+     "publisher": "Mint",
+     "at": "2026-12-09T18:36:27.000Z",
+     "firstSeenAt": "2026-12-09T18:45:28.024Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/layoffs-bite-again-why-is-spotify-cutting-5-workforce-inside-streaming-giant-s-push-to-reshape-operations-for-ai-era-11796838655885.html",
+     "title": "Layoffs bite again! Why is Spotify cutting 5% workforce? Inside streaming giant’s push to reshape operations for AI era",
+     "url": "https://www.livemint.com/companies/news/layoffs-bite-again-why-is-spotify-cutting-5-workforce-inside-streaming-giant-s-push-to-reshape-operations-for-ai-era-11796838655885.html",
+     "publisher": "Mint",
+     "at": "2026-12-09T18:22:09.000Z",
+     "firstSeenAt": "2026-12-09T18:45:28.024Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/gitex-2026-nyus-gary-marcus-warns-ai-may-have-pushed-cybersecurity-into-its-most-dangerous-moment/articleshow/136591118.cms",
      "title": "NYU’s Gary Marcus flags AI’s cyber threat",
@@ -1570,24 +1588,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-06T03:45:39.000Z",
      "firstSeenAt": "2026-12-06T10:56:04.699Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/battle-for-ai-workspace-future-of-work-microsoft-anthropic-openai/articleshow/136491920.cms",
-     "title": "Big Tech's battle to own the AI workspace",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/battle-for-ai-workspace-future-of-work-microsoft-anthropic-openai/articleshow/136491920.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-06T02:20:29.000Z",
-     "firstSeenAt": "2026-12-06T02:50:31.864Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/chinas-top-fund-managers-pivot-beyond-ai-after-painful-reversal-11796518629664.html",
-     "title": "China’s Top Fund Managers Pivot Beyond AI After Painful Reversal",
-     "url": "https://www.livemint.com/market/chinas-top-fund-managers-pivot-beyond-ai-after-painful-reversal-11796518629664.html",
-     "publisher": "Mint",
-     "at": "2026-12-06T00:57:09.000Z",
-     "firstSeenAt": "2026-12-06T02:50:31.864Z",
      "term": "AI"
     }
    ]
@@ -2211,8 +2211,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/layoffs-bite-again-why-is-spotify-cutting-5-workforce-inside-streaming-giant-s-push-to-reshape-operations-for-ai-era-11796838655885.html",
+     "title": "Layoffs bite again! Why is Spotify cutting 5% workforce? Inside streaming giant’s push to reshape operations for AI era",
+     "url": "https://www.livemint.com/companies/news/layoffs-bite-again-why-is-spotify-cutting-5-workforce-inside-streaming-giant-s-push-to-reshape-operations-for-ai-era-11796838655885.html",
+     "publisher": "Mint",
+     "at": "2026-12-09T18:22:09.000Z",
+     "firstSeenAt": "2026-12-09T18:45:28.024Z",
+     "term": "streaming"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/jiostar-enters-us-streaming-market-with-7-indian-channels-on-fubo-here-s-how-much-it-costs-for-hindi-entertainment-11795712140816.html",
      "title": "JioStar enters US streaming market with 7 Indian channels on Fubo; here’s how much it costs for Hindi entertainment",
@@ -2428,7 +2437,7 @@
    ]
   },
   "Traveltech": {
-   "count": 49,
+   "count": 48,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/delhi-excise-policy-hotels-clubs-restaurants-likely-to-operate-till-3-am-on-12-days-every-month/articleshow/1365",
@@ -4855,7 +4864,7 @@
    ]
   },
   "Retail": {
-   "count": 6,
+   "count": 5,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/book/how-india-s-grocery-retail-is-changing-with-apps-ai-and-omnichannel-sales-126113001504_1.html",
@@ -4901,18 +4910,9 @@
      "at": "2026-11-11T01:44:22.000Z",
      "firstSeenAt": "2026-11-11T02:23:17.768Z",
      "term": "Retailers"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/france-blames-iran-for-massive-cyberattack-on-supermarket-fridges-126110901597_1.html",
-     "title": "France blames Iran for massive cyberattack on supermarket fridges",
-     "url": "https://www.business-standard.com/world-news/france-blames-iran-for-massive-cyberattack-on-supermarket-fridges-126110901597_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-09T18:03:53.000Z",
-     "firstSeenAt": "2026-11-09T20:50:04.590Z",
-     "term": "supermarket"
     }
    ]
   }
  },
- "generatedAt": "2026-12-09T17:02:25.083Z"
+ "generatedAt": "2026-12-09T19:34:14.487Z"
 }
