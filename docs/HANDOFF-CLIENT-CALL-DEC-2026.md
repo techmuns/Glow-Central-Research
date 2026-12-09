@@ -618,6 +618,11 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   defence work, 2 names that matched the wrong company's description). Listed: 37 → 0 companies with an
   unexplained gap — 40 read from Screener's own page and chart, and what cannot exist says why (Loss for
   no P/E, New listing for under six months of prices, Not traded).
+  **Live check after the merge** found two more things, fixed in a follow-up: three listed companies
+  with no NSE symbol (SME / BSE-only — Innomet Advanced Materials, a B2B2G supplier, Jyoti Global Plast
+  and Optivalue Tek) were priced but left out of the listed table; they are now in it, named by their
+  Screener code. And Jyoti's empty P/B had no reason; any field Screener's page prints nothing for now
+  says so (No book value / Not printed).
 
 ## Full transcript (as shared by the user, unedited)
 

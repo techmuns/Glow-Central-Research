@@ -6,6 +6,14 @@ export const MARKET_FIELDS = ['cmp', 'marketCapCr', 'pe', 'pb', 'change1d', 'cha
 const MOVES = new Set(['change1d', 'change1m', 'return6m']);
 const STALE_DAYS = 10;
 
+// Screener's page was read and still printed nothing for this field: say so, so the cell is never a bare dash.
+// (An entry read before a field's own note existed carries no note, which is how this one case was found.)
+function readNote(f, e) {
+  if (f === 'pb') return 'Screener prints no book value for this company yet';
+  if (f === 'pe') return 'Screener prints no P/E (a loss, or no earnings to divide by)';
+  return `Screener's page printed no figure for this${e.readAt ? ` (read ${e.readAt.slice(0, 10)})` : ''}`;
+}
+
 /** @returns the row, with the missing fields filled, `filled` naming them, and `notes` for what stays empty. */
 export function fillFromMarketExtra(row, extra, asOf = Date.now()) {
   const e = extra?.companies?.[row.ticker || row.key];
@@ -20,7 +28,7 @@ export function fillFromMarketExtra(row, extra, asOf = Date.now()) {
     // A move from a close weeks old is not today's move: a company not traded since says so instead.
     if (MOVES.has(f) && stale) { notes[f] = e.priceDate ? `not traded since ${e.priceDate} on Screener's chart` : 'no daily closes on Screener'; continue; }
     if (Number.isFinite(e[f])) { out[f] = e[f]; fields.push(f); }
-    else if (e.notes?.[f]) notes[f] = e.notes[f];
+    else notes[f] = e.notes?.[f] || readNote(f, e);
   }
   if (fields.length) {
     out.filled = { source: 'Screener.in', url: e.url || null, basis: e.basis || null, readAt: e.readAt || null, priceDate: e.priceDate || null, fields,

@@ -22,7 +22,9 @@ const tone = (v) => (Number.isFinite(v) ? (v > 0 ? 'text-emerald-700' : v < 0 ? 
 const num = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '—');
 // A figure that does not exist says why in a word (the full reason on hover), never a bare dash: Screener
 // prints no P/E on a loss; a company listed months ago has no 6-month move; a stock not traded has no move.
-const WHY_WORD = [[/no P\/E/i, 'Loss'], [/six months|a month before/i, 'New listing'], [/not traded|no close between|fewer than two|no daily closes/i, 'Not traded'], [/book value/i, 'No book value'], [/could not be read/i, 'Not read']];
+const WHY_WORD = [[/no P\/E/i, 'Loss'], [/six months|a month before/i, 'New listing'], [/not traded|no close between|fewer than two|no daily closes/i, 'Not traded'], [/book value/i, 'No book value'], [/could not be read/i, 'Not read'], [/printed no figure/i, 'Not printed']];
+// A listing with no NSE symbol (SME, BSE-only) is named by the code on its Screener page.
+const screenerCode = (x) => (x.filled?.url || '').match(/\/company\/([^/]+)\//)?.[1] || null;
 function figure(x, field, text) {
   const filled = x.filled?.fields?.includes(field) ? ` title="${esc(`From Screener's company page${x.filled.basis ? ` (${x.filled.basis})` : ''}, read ${day(x.filled.readAt)}${field === 'pb' && x.filled.pbDerived ? ` — P/B = ${x.filled.pbDerived}` : ''}`)}"` : '';
   if (!/^—$/.test(text)) return filled ? `<span${filled}>${text}</span>` : text;
@@ -230,7 +232,7 @@ function industryCard(r, d) {
   const stat = (label, value, sub) => `<div class="tr-stat"><p>${esc(label)}</p><p class="tr-stat-v">${value}</p>${sub ? `<p class="tr-stat-s">${esc(sub)}</p>` : ''}</div>`;
   const stats = `<div class="tr-stats">${stat('Companies', String(I.companies), `${I.prime} defence businesses · ${I.b2b2g} supply them · ${I.direct} sell to government`)}${stat('Market cap', esc(I.withCap ? inr(I.marketCapCr) : '—'), `${I.withCap} with a figure`)}${stat('Median P/E', esc(num(I.medianPe)), `${I.withPe} companies`)}${stat('Median P/B', esc(num(I.medianPb, 2)), `${I.withPb} companies`)}
     ${stat('1 day', `<span class="${tone(I.change1d.value)}">${esc(pct(I.change1d.value))}</span>`, `${I.change1d.n} priced · by market cap`)}${stat('1 month', `<span class="${tone(I.change1m.value)}">${esc(pct(I.change1m.value))}</span>`, `${I.change1m.n} priced · by market cap`)}${stat('6 months', `<span class="${tone(I.change6m.value)}">${esc(pct(I.change6m.value))}</span>`, `${I.change6m.n} priced · by market cap`)}</div>`;
-  const row = (x) => `<tr><td><span class="tr-strong">${esc(x.name)}</span> <span class="tr-muted">${esc(x.ticker || '')}</span>${x.inBook ? ' <span class="tr-pill">Your holding</span>' : ''}</td><td class="tr-muted">${esc(READING_SHORT[x.reading] || x.reading)}</td>
+  const row = (x) => `<tr><td><span class="tr-strong">${esc(x.name)}</span> <span class="tr-muted">${esc(x.ticker || screenerCode(x) || '')}</span>${x.inBook ? ' <span class="tr-pill">Your holding</span>' : ''}</td><td class="tr-muted">${esc(READING_SHORT[x.reading] || x.reading)}</td>
     <td class="r">${figure(x, 'cmp', Number.isFinite(x.cmp) ? `₹${x.cmp.toLocaleString('en-IN')}` : '—')}</td><td class="r ${tone(x.change1d)}">${figure(x, 'change1d', pct(x.change1d))}</td><td class="r ${tone(x.change1m)}">${figure(x, 'change1m', pct(x.change1m))}</td><td class="r ${tone(x.return6m)}">${figure(x, 'return6m', pct(x.return6m))}</td>
     <td class="r">${figure(x, 'marketCapCr', inr(x.marketCapCr))}</td><td class="r">${figure(x, 'pe', num(x.pe))}</td><td class="r">${figure(x, 'pb', num(x.pb, 2))}</td><td class="r">${(x.primeOrders || 0) + (x.govOrders || 0)}</td></tr>`;
   const rows = r.listed.map(row).join('') + (r.mentions.length ? `<tr class="tr-group"><td colspan="10">Also mention defence in their filings, customer not named yet — not in the totals above (${r.mentions.length})</td></tr>${r.mentions.map(row).join('')}` : '');
