@@ -563,6 +563,20 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   every governance search (HAL, TCS). Answers still arrive from the company's documents (TCS: 5 answers).
   Blocked on Muns: the correct `user_index` for chat-muns with our service token, or their fix.
 
+- **9 Dec 2026 (screenshot PDF)** — Made a PDF of all 64 tasks for the user: done first, then in progress,
+  then blockers, each with the client's words, what we did, where to find it and a live screenshot.
+  Two fixes found while doing it, both merged and live: #1665 (sector spellings still split on the
+  Private Market picker — "Advance Hardware & Technology", plus Alcohol Beverage, Listing & Discovery
+  Services, Robotics Process Automation, Social Ecommerce) and #1666 (the Themes "What's in it" popup
+  and the sector-news drop-down used `w-80`/`w-64`, which the compiled stylesheet lacks, so both were
+  one or two words wide). **Still to show:** no saved 5-Minute Idea on the live site has the new IC
+  layout (summary, "What would make us buy", "does the announcement change the thesis") — all 11
+  saved reports predate it. A run for Va Tech Wabag streamed all three boxes live but was not saved
+  (the session's safety check stopped the browser before the save); one press of "Generate report"
+  by the user saves it for everyone. **To check:** the weekly private-markets email of 7 Dec is
+  marked "delivery-uncertain"; the DCF dashboard's upsides are large negatives for many companies
+  (Data Pattern −95.7%) — reproduced as published.
+
 ## Full transcript (as shared by the user, unedited)
 
 ```
