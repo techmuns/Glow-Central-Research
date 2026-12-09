@@ -6,7 +6,7 @@
 // chart names its source on its own face.
 import { escapeHtml as esc } from '../core/dom.js';
 import { CHART_COLORS } from './series-chart.js';
-import { STAGES, stageLabel, SEGMENTS } from '../data/theme-report.js';
+import { STAGES, stageLabel, SEGMENTS, investorsOf } from '../data/theme-report.js';
 
 const STAGE_COLOR = { seed: CHART_COLORS[0], early: CHART_COLORS[1], growth: CHART_COLORS[2], late: CHART_COLORS[3], other: '#0ea5e9', unspecified: '#94a3b8' };
 const ink = (tone, fallback) => `style="fill:rgb(var(--text-slate-${tone}, ${fallback}))"`;
@@ -23,6 +23,15 @@ const num = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '—');
 // A figure that does not exist says why in a word (the full reason on hover), never a bare dash: Screener
 // prints no P/E on a loss; a company listed months ago has no 6-month move; a stock not traded has no move.
 const WHY_WORD = [[/no P\/E/i, 'Loss'], [/six months|a month before/i, 'New listing'], [/not traded|no close between|fewer than two|no daily closes/i, 'Not traded'], [/book value/i, 'No book value'], [/could not be read/i, 'Not read'], [/printed no figure/i, 'Not printed']];
+// Investors as whole names (never a name or a comma cut in half); a long list ends "+N more", all on hover.
+function investorCell(raw, max) {
+  const names = investorsOf(raw);
+  if (!names.length) return raw ? esc(String(raw).replace(/[\s,;]+$/, '')) : 'Not named';
+  const shown = [];
+  for (const n of names) { if (shown.length && [...shown, n].join(', ').length > max) break; shown.push(n); }
+  const more = names.length - shown.length;
+  return `<span title="${esc(names.join(', '))}">${esc(shown.join(', '))}${more ? ` <span class="tr-muted">+${more} more</span>` : ''}</span>`;
+}
 // A listing with no NSE symbol (SME, BSE-only) is named by the code on its Screener page.
 const screenerCode = (x) => (x.filled?.url || '').match(/\/company\/([^/]+)\//)?.[1] || null;
 function figure(x, field, text) {
@@ -133,7 +142,7 @@ function fundingByYear(r, measure) {
     ${bars({ points, format: fmt, width: 1100, height: 300, unitNote: 'Funding rounds by year and stage' })}${legend(STAGE_ITEMS)}<p class="tr-note">${esc(note)}</p>`, { id: 'by-year', wide: true });
 }
 function biggest(r, open) {
-  const tile = (x) => `<button type="button" class="tr-deal" data-tr-company="${esc(x.company)}"><span class="tr-deal-amount">${esc(x.amount || '—')}</span><span class="tr-deal-name">${esc(x.company)}</span><span class="tr-deal-meta">${esc(x.round && x.round !== '–' ? x.round : stageLabel(x.stage))} · ${esc(day(x.date))}</span>${x.investors ? `<span class="tr-deal-inv">${esc(String(x.investors).slice(0, 80))}</span>` : ''}</button>`;
+  const tile = (x) => `<button type="button" class="tr-deal" data-tr-company="${esc(x.company)}"><span class="tr-deal-amount">${esc(x.amount || '—')}</span><span class="tr-deal-name">${esc(x.company)}</span><span class="tr-deal-meta">${esc(x.round && x.round !== '–' ? x.round : stageLabel(x.stage))} · ${esc(day(x.date))}</span>${x.investors ? `<span class="tr-deal-inv">${investorCell(x.investors, 80)}</span>` : ''}</button>`;
   return card('Biggest rounds', `<p class="tr-mini-h">In US dollars</p><div class="tr-deals">${r.biggestUsd.map(tile).join('') || '<p class="tr-note">None captured.</p>'}</div>
     ${r.biggestInr.length ? `<p class="tr-mini-h">In rupees (not converted)</p><div class="tr-deals">${r.biggestInr.map(tile).join('')}</div>` : ''}<p class="tr-note">Click a company for what it does, its peers and its news.</p>`, { id: 'biggest', wide: true });
 }
@@ -221,7 +230,7 @@ function companiesCard(r) {
     ${rows.map((c) => `<tr><td><button type="button" class="tr-link tr-strong" data-tr-company="${esc(c.name)}">${esc(c.name)}</button>${c.family ? ' <span class="tr-pill">Family holding</span>' : ''}${c.about ? `<span class="tr-about">${esc(String(c.about).slice(0, 140))}${String(c.about).length > 140 ? '…' : ''}</span>` : ''}</td>
       <td>${cityCell(c)}</td>
       <td><i class="tr-dot" style="background:${STAGE_COLOR[c.stage]}"></i>${esc(stageLabel(c.stage))}</td><td class="r">${esc(c.latest?.amount || 'Not disclosed')}</td><td>${esc(day(c.latest?.date))}</td>
-      <td>${c.segment ? esc(SEGMENTS.find((s) => s.id === c.segment)?.label || c.segment) : '<span class="tr-muted" title="Its name, description and funding headlines match none of the segment word lists">Not stated</span>'}${c.fit ? ` <span class="tr-pill is-muted" title="${esc(c.fit.reason)}">${c.fit.kind === 'not-defence' ? 'Not defence' : 'Name checked'}</span>` : ''}</td><td class="tr-muted">${esc(String(c.latest?.investors || 'Not named').slice(0, 70))}</td></tr>`).join('')}
+      <td>${c.segment ? esc(SEGMENTS.find((s) => s.id === c.segment)?.label || c.segment) : '<span class="tr-muted" title="Its name, description and funding headlines match none of the segment word lists">Not stated</span>'}${c.fit ? ` <span class="tr-pill is-muted" title="${esc(c.fit.reason)}">${c.fit.kind === 'not-defence' ? 'Not defence' : 'Name checked'}</span>` : ''}</td><td class="tr-muted">${investorCell(c.latest?.investors, 70)}</td></tr>`).join('')}
     </tbody></table></div><p class="tr-note">Click a company for what it does, its business model, its competitors and its news — Claude reads it on open, with sources.</p>`, { id: 'companies', wide: true });
 }
 

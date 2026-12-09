@@ -622,7 +622,9 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   with no NSE symbol (SME / BSE-only — Innomet Advanced Materials, a B2B2G supplier, Jyoti Global Plast
   and Optivalue Tek) were priced but left out of the listed table; they are now in it, named by their
   Screener code. And Jyoti's empty P/B had no reason; any field Screener's page prints nothing for now
-  says so (No book value / Not printed).
+  says so (No book value / Not printed). Investor lists in the Report now show whole names only — a list
+  that was cut at a fixed width (Bharat Semi) or whose source ends in a comma (Kepler Aerospace) printed a
+  stray comma; a long list now ends "+N more" with every name on hover.
 
 ## Full transcript (as shared by the user, unedited)
 
