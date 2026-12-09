@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 45,
+   "count": 44,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/india-it-stocks-ai-bubble-cybersecurity-quantum-computing-cryptography-11796633137436.html",
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 101,
+   "count": 100,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
@@ -2446,7 +2446,7 @@
    ]
   },
   "Traveltech": {
-   "count": 51,
+   "count": 50,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/delhi-excise-policy-hotels-clubs-restaurants-likely-to-operate-till-3-am-on-12-days-every-month/articleshow/1365",
@@ -4932,5 +4932,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-09T01:16:01.404Z"
+ "generatedAt": "2026-12-09T02:09:28.088Z"
 }
