@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-09T00:25:21.496Z",
+ "newsCapturedAt": "2026-12-09T02:46:05.877Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,8 +1309,26 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 440,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/500-warnings-1800-refusals-29000-chats-how-chatgpt-allegedly-helped-teen-evade-safeguards-before-canada-school-shooting/a",
+     "title": "29K chats, 500 warnings: AI's role in Canada shooting",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/500-warnings-1800-refusals-29000-chats-how-chatgpt-allegedly-helped-teen-evade-safeguards-before-canada-school-shooting/articleshow/136577404.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T02:06:41.000Z",
+     "firstSeenAt": "2026-12-09T02:46:05.877Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/gccs-boost-ai-hiring-by-47-even-as-overall-job-openings-decline/articleshow/136572116.cms",
+     "title": "GCCs boost AI hiring by 47%",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/gccs-boost-ai-hiring-by-47-even-as-overall-job-openings-decline/articleshow/136572116.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T00:30:00.000Z",
+     "firstSeenAt": "2026-12-09T02:46:05.877Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/et-ceo-roundtable-how-world-stays-a-step-ahead-of-tech-evolution/articleshow/136572503.cms",
      "title": "ET CEO Roundtable: AI's impact on Indian IT cos",
@@ -1327,6 +1345,15 @@
      "publisher": "Mint",
      "at": "2026-12-08T18:16:09.000Z",
      "firstSeenAt": "2026-12-08T19:00:27.191Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/global-debt-hits-record-372-trillion-as-ai-sovereigns-compete-for-cash/articleshow/136567145.cms",
+     "title": "Global debt hits record $372 trn as AI joins cash rush",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/global-debt-hits-record-372-trillion-as-ai-sovereigns-compete-for-cash/articleshow/136567145.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-08T16:16:13.000Z",
+     "firstSeenAt": "2026-12-09T02:46:05.877Z",
      "term": "AI"
     },
     {
@@ -1552,33 +1579,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-05T10:52:35.000Z",
      "firstSeenAt": "2026-12-05T13:21:01.319Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/musk-says-large-ai-chip-rental-prices-are-rising-as-smallcluster-rates-fall-5742009",
-     "title": "Musk says large AI chip rental prices are rising as small-cluster rates fall",
-     "url": "https://in.investing.com/news/stock-market-news/musk-says-large-ai-chip-rental-prices-are-rising-as-smallcluster-rates-fall-5742009",
-     "publisher": "Investing.com",
-     "at": "2026-12-05T10:30:11.000Z",
-     "firstSeenAt": "2026-12-05T17:18:54.376Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/scale-ai-layoffs-meta-backed-startup-cuts-dozens-of-jobs-in-frontier-data-team-amid-restructuring-11796444709847.html",
-     "title": "Scale AI layoffs: Meta-backed startup cuts dozens of jobs in frontier data team amid restructuring",
-     "url": "https://www.livemint.com/companies/news/scale-ai-layoffs-meta-backed-startup-cuts-dozens-of-jobs-in-frontier-data-team-amid-restructuring-11796444709847.html",
-     "publisher": "Mint",
-     "at": "2026-12-05T04:47:33.000Z",
-     "firstSeenAt": "2026-12-05T08:02:29.911Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/no-more-wafers-tsmc-ceos-joking-remark-flags-ai-chip-supply-crunch-as-company-adds-100-billion-to-us-investments-11796439158126.html",
-     "title": "‘No more wafers’: TSMC CEO's joking remark flags AI chip supply crunch as company adds $100 billion to US investments",
-     "url": "https://www.livemint.com/companies/news/no-more-wafers-tsmc-ceos-joking-remark-flags-ai-chip-supply-crunch-as-company-adds-100-billion-to-us-investments-11796439158126.html",
-     "publisher": "Mint",
-     "at": "2026-12-05T03:21:35.000Z",
-     "firstSeenAt": "2026-12-05T04:08:01.783Z",
      "term": "AI"
     }
    ]
@@ -3330,8 +3330,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 7,
+   "count": 8,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/gccs-boost-ai-hiring-by-47-even-as-overall-job-openings-decline/articleshow/136572116.cms",
+     "title": "GCCs boost AI hiring by 47%",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/gccs-boost-ai-hiring-by-47-even-as-overall-job-openings-decline/articleshow/136572116.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T00:30:00.000Z",
+     "firstSeenAt": "2026-12-09T02:46:05.877Z",
+     "term": "GCCs"
+    },
     {
      "id": "14094883",
      "title": "Indian CROs discover China-plus-one isn't enough to win outsourcing deals",
@@ -4932,5 +4941,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-09T02:09:28.088Z"
+ "generatedAt": "2026-12-09T02:47:38.607Z"
 }
