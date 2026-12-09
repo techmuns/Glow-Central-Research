@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-09T18:45:28.024Z",
+ "newsCapturedAt": "2026-12-09T20:58:09.227Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 426,
+   "count": 427,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/ais-deflationary-impact-could-strengthen-the-us-economic-growth-outlook-200641718",
+     "title": "AI’s Deflationary Impact Could Strengthen the US Economic Growth Outlook",
+     "url": "https://in.investing.com/analysis/ais-deflationary-impact-could-strengthen-the-us-economic-growth-outlook-200641718",
+     "publisher": "Investing.com",
+     "at": "2026-12-09T20:20:00.000Z",
+     "firstSeenAt": "2026-12-09T20:58:09.227Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/apollo-ceo-warns-of-some-risks-to-ai-ecosystem-if-nvidia-steps-back-11796841387644.html",
      "title": "Apollo CEO warns of some risks to AI ecosystem if Nvidia steps back",
@@ -1578,15 +1587,6 @@
      "url": "https://economictimes.indiatimes.com/news/new-updates/ai-replacing-coding-and-testing-jobs-narayana-murthy-explains-what-indias-it-firms-should-do/articleshow/136492979.cms",
      "publisher": "Economic Times",
      "at": "2026-12-06T04:24:22.000Z",
-     "firstSeenAt": "2026-12-06T10:56:04.699Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/et-ai-explainer-what-openai-and-anthropic-found-and-why-it-matters-for-internet-security/articleshow/136492719.cms",
-     "title": "A crack in the internet armour rattles AI giants",
-     "url": "https://economictimes.indiatimes.com/ai/ai-insights/et-ai-explainer-what-openai-and-anthropic-found-and-why-it-matters-for-internet-security/articleshow/136492719.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-06T03:45:39.000Z",
      "firstSeenAt": "2026-12-06T10:56:04.699Z",
      "term": "AI"
     }
@@ -4183,8 +4183,17 @@
    ]
   },
   "Financial Services": {
-   "count": 104,
+   "count": 105,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/nfo-alert-abakkus-mutual-fund-launches-open-ended-dynamic-asset-allocation-fund-check-closing-date-min-investment-11796840587689.html",
+     "title": "NFO alert: Abakkus Mutual Fund launches open-ended dynamic asset allocation fund – Check closing date, min investment",
+     "url": "https://www.livemint.com/money/personal-finance/nfo-alert-abakkus-mutual-fund-launches-open-ended-dynamic-asset-allocation-fund-check-closing-date-min-investment-11796840587689.html",
+     "publisher": "Mint",
+     "at": "2026-12-09T19:17:15.000Z",
+     "firstSeenAt": "2026-12-09T20:58:09.227Z",
+     "term": "Mutual Fund"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/eyeing-overseas-invtestment-these-international-mutual-funds-topped-the-1-year-performance-charts/slideshow/136594180.cms",
      "title": "Eyeing overseas invtestment? These international mutual funds topped the 1-year performance charts",
@@ -4445,15 +4454,6 @@
      "at": "2026-12-03T18:12:58.000Z",
      "firstSeenAt": "2026-12-04T02:01:21.689Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/rbi-policy-meeting-tomorrow-what-lies-ahead-for-interest-rates-bond-yields-and-debt-mutual-fund-investors-11796308982543.html",
-     "title": "RBI policy meeting tomorrow: What lies ahead for interest rates, bond yields and debt mutual fund investors?",
-     "url": "https://www.livemint.com/money/personal-finance/rbi-policy-meeting-tomorrow-what-lies-ahead-for-interest-rates-bond-yields-and-debt-mutual-fund-investors-11796308982543.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T15:04:04.000Z",
-     "firstSeenAt": "2026-12-04T02:01:21.689Z",
-     "term": "mutual fund"
     }
    ]
   },
@@ -4914,5 +4914,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-09T20:57:14.206Z"
+ "generatedAt": "2026-12-09T21:52:27.653Z"
 }
