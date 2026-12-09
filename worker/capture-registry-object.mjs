@@ -34,6 +34,7 @@ import { CAPTURE_REGISTRY_LIMIT, CAPTURE_REGISTRATION_BATCH, registeredCompany }
 import { AnnouncementIndexStore } from './announcement-index-store.mjs';
 import { RelevanceFeedbackStore } from './relevance-feedback-store.mjs';
 import { AnnouncementReadStore } from './announcement-read-store.mjs';
+import { PrivateCompanyAiStore } from './private-company-ai-store.mjs';
 
 // An RPC error crosses the boundary with its message only, so the three announcement objects answer
 // a failure as a plain `{ ok: false, reason, message }` the route can act on.
@@ -91,6 +92,12 @@ export class CaptureRegistry extends DurableObject {
   announcementRead(input) { return settled(() => this.announcementReads.read(input)); }
   announcementReadStream(input) { return this.announcementReads.stream(input, (work) => this.ctx.waitUntil(work)); }
   announcementReadStatus() { return settled(() => this.announcementReads.status()); }
+  // The AI company lookup (private-company-ai:v1, GLOW-OWNED 9 Dec 2026): one saved answer per company.
+  get privateCompanyAi() { return (this._privateCompanyAi ||= new PrivateCompanyAiStore(this.ctx.storage)); }
+  privateCompanyAiGet(key) { return this.privateCompanyAi.get(key); }
+  privateCompanyAiReserve(key, name, options) { return this.privateCompanyAi.reserve(key, name, options || {}); }
+  privateCompanyAiComplete(key, token, result) { return this.privateCompanyAi.complete(key, token, result || {}); }
+  privateCompanyAiStatus() { return this.privateCompanyAi.status(); }
   priceLevelsExport(input) { return exportPriceLevels(this.ctx.storage,input); }
   async priceLevelsSnapshot(cursor) { const value=await this.priceLevelSchedule.snapshot(cursor);return {...value,check:{...value.check,runtime:'github-actions',current:!value.pending,nextAt:null,state:value.pending?'waiting':'idle'}}; }
   async priceLevelsApply(intents) { const result=this.priceLevels.apply(intents);return {...await this.priceLevelsSnapshot(),outcomes:result.outcomes}; }

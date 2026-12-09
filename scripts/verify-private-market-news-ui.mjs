@@ -45,6 +45,16 @@ enterView({root,key:'funding-fixture',preset:saved?{reading:saved}:null});
 window.fixture={tab,feed};tab.render({root,scope:'universe'});
 if(location.search.includes('worker-upgrade')){window.addEventListener('pagehide',()=>sessionStorage.setItem('funding-reading',JSON.stringify(captureTableReading(root))));await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;}
 window.fixtureReady=true;</script>`;
+// The AI company lookup (/api/private-company-ai) answered by a stub: a saved copy per company, and a
+// generated answer after a short delay — the popup must show the captured data first, then the AI reading.
+const aiSaved=new Map(),aiPosts=[];let aiDelayMs=400;
+const aiEntry=name=>({name,generatedAt:new Date().toISOString(),model:'global.anthropic.claude-sonnet-5',
+  profile:{description:`${name} runs an <b>online</b> clinic network for small Indian towns.`,businessModel:'B2C: patients pay per consultation.',customers:'Families in tier-2 towns',sector:'Healthtech',subsector:null,founded:'2021',headquarters:'Pune',founders:[],
+    highlights:[{text:'Raised a seed round to add 40 clinics.',sources:[2]}],
+    peers:[{name:'Practo',kind:'private',country:'India',whatTheyDo:'Doctor booking app',whySimilar:'Online consultations'},{name:'Apollo Hospitals',kind:'listed',country:'India',whatTheyDo:'Hospital chain with tele-health',whySimilar:'Same patients'},{name:'Teladoc',kind:'global',country:'US',whatTheyDo:'Virtual care',whySimilar:'Same model abroad'}],
+    basis:{description:[1],businessModel:[],peers:[]},confidence:'medium'},
+  sources:[{n:1,kind:'website',title:`${name} — clinics`,url:'https://fixture0.in/',publisher:'fixture0.in',date:''},{n:2,kind:'news',title:`${name} raises seed`,url:'https://news.example/1',publisher:'Inc42',date:'2026-12-01'}],
+  grounding:{news:1,website:1,round:1}});
 const server=createServer((req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   res.setHeader('cache-control','no-cache');
@@ -52,6 +62,9 @@ const server=createServer((req,res)=>{
   if(pathname==='/data/portfolio-companies.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify({holdings:[],privateCompanies}));return;}
   if(pathname==='/sdk-fixture.js'){res.setHeader('content-type','text/javascript');res.end('/* fixture */');return;}
   if(pathname==='/data/private-company-profiles.json'){res.setHeader('content-type','application/json');if(profilesUnavailable){res.writeHead(503);res.end('{}');}else res.end(JSON.stringify(profileFile));return;}
+  if(pathname==='/api/private-company-ai'){res.setHeader('content-type','application/json');
+    if(req.method==='GET'){const name=new URL(req.url,'http://localhost').searchParams.get('name');const entry=aiSaved.get(name.toLowerCase())||null;res.end(JSON.stringify({ok:true,configured:true,entry,generating:false}));return;}
+    let body='';req.on('data',c=>body+=c);req.on('end',()=>{const input=JSON.parse(body||'{}');aiPosts.push(input);const entry=aiEntry(input.name);setTimeout(()=>{aiSaved.set(input.name.toLowerCase(),entry);res.end(JSON.stringify({ok:true,generated:true,entry}));},aiDelayMs);});return;}
   if(pathname==='/api/private-deals/refresh'&&req.method==='POST'){dealDispatches++;res.setHeader('content-type','application/json');res.end(JSON.stringify({ok:true,dispatched:true,reason:'dispatched'}));return;}
   if(pathname==='/data/private-sector-news.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(sectorNewsFile));return;}
   if(pathname==='/data/private-deals.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(newsDeals));return;}
@@ -113,37 +126,52 @@ try{
   await rounds.selectOption('Unspecified');assert.equal(await page.locator('tbody tr[data-row-key]').count(),2,'Misplaced amount and investor text remain reachable without invalid options');
   await rounds.selectOption('Series A');assert.match(await page.locator('main').innerText(),/491 of 500/,'Series sub-rounds and footnotes match one canonical group');
   await rounds.selectOption('all');assert.match(await page.locator('main').innerText(),/499 of 500/,'All keeps every observation in the selected period');
-  await page.getByText('Fixture Company 0',{exact:true}).click();assert((await page.locator('#drill-content').textContent()).includes('Mix of equity and debt'));
-  // The company card: its own description (reproduced, escaped, sourced), sector and theme, every round.
-  const card=page.locator('#drill-content');
+  await page.getByText('Fixture Company 0',{exact:true}).click();
+  // THE COMPANY POPUP (9 Dec 2026): centred, the captured data at once, then the AI reading (stubbed).
+  const card=page.locator('#modal-content [data-pcp]');
+  await card.waitFor();
+  assert.equal(await page.locator('#drill-overlay.is-open').count(),0,'the company opens in a centred popup, not the side panel');
+  assert.match(await card.textContent(),/Mix of equity and debt/,'the captured record is in the popup');
+  // While the AI runs, the scraped description shows (escaped) and the AI box says what it is doing.
   await card.getByText('Fixture Company 0 builds <b>software</b> for clinics across India.',{exact:true}).waitFor();
-  assert.equal(await card.locator('b').count(),0,'A description is text, never markup');
-  assert.match(await card.innerText(),/From fixture0\.in, the company’s own website description/);
-  assert.equal(await card.locator('a[href="https://www.wikidata.org/wiki/Q42"]').count(),1,'Other sources are linked');
-  assert.match(await card.textContent(),/Funding rounds · 1 captured/);assert.equal(await card.locator('[data-company-round]').count(),1);
-  assert.match(await card.innerText(),/Healthtech/);assert.match(await card.innerText(),/the record you opened/);
-  // B1: more like this — same-sector companies, closest first, each opening its own card.
+  assert.match(await card.locator('[data-pcp-about]').innerText(),/Claude is reading/,'the lookup is visible while it runs');
+  assert.doesNotMatch(await card.innerText(),/No description found/,'never "No description found"');
+  // The AI reading lands: description, business model, competitors table, sources — all escaped text.
+  await card.locator('[data-pcp-about]',{hasText:'online'}).waitFor();
+  assert.equal(await card.locator('b').count(),0,'AI text is text, never markup');
+  assert.match(await card.locator('[data-pcp-about]').innerText(),/AI READING[\s\S]*clinic network[\s\S]*Business model[\s\S]*patients pay/i);
+  assert.equal(await card.locator('[data-pcp-peers] tbody tr').count(),3,'competitors are a table');
+  assert.match(await card.locator('[data-pcp-peers]').innerText(),/Practo[\s\S]*Private[\s\S]*Apollo Hospitals[\s\S]*Listed[\s\S]*Teladoc[\s\S]*Global/);
+  assert.equal(aiPosts.length,1,'opening the popup runs one lookup');
+  assert.equal(aiPosts[0].context.deals.length>=1,true,'the captured rounds go with the request');
+  assert.equal(aiPosts[0].force,false);
+  // The big Refresh runs it again, forced.
+  await card.locator('[data-pcp-refresh]').click();
+  await page.waitForFunction(()=>!document.querySelector('[data-pcp-refresh]')?.disabled);
+  assert.equal(aiPosts.length,2);assert.equal(aiPosts[1].force,true,'Refresh forces a fresh lookup');
+  // Captured data: rounds as a table, captured peers, sector news.
+  assert.equal(await card.locator('[data-company-round]').count(),1);
+  assert.match(await card.innerText(),/Healthtech/);
   const peers=card.locator('[data-company-peers]');
-  assert.match(await peers.innerText(),/MORE LIKE THIS · PEERS · 249 IN HEALTHTECH/i,'every other same-sector company is counted');
-  assert.equal(await peers.locator('[data-peer]').count(),8,'the closest eight are listed');
-  assert.match(await peers.innerText(),/Why listed: same sector \(Healthtech\) · same business model/);
+  assert.match(await peers.innerText(),/Also raising in Healthtech/i);
+  assert.equal(await peers.locator('[data-peer]').count(),8,'the closest eight captured peers are listed');
   assert.doesNotMatch(await peers.innerText(),/Fixture Company 0\b/,'the company is not its own peer');
-  // B5: what is happening in the sector, from the sector-news file, escaped.
   const sn=card.locator('[data-company-sector-news]');
   await sn.locator('[data-sector-news-item]').first().waitFor();
   assert.match(await sn.innerText(),/Healthtech · 2 headlines in 30 days/);
-  assert.match(await sn.innerText(),/matched “diagnostics”/);assert.equal(await sn.locator('b').count(),0,'a headline is text, never markup');
+  assert.equal(await sn.locator('b').count(),0,'a headline is text, never markup');
+  await page.screenshot({path:resolve(output,'company-popup.png')});
   const firstPeer=await peers.locator('[data-peer]').first().innerText();
   await peers.locator('[data-peer]').first().click();
-  await page.locator('#drill-content .text-xl',{hasText:firstPeer}).waitFor();
-  assert.match(await card.innerText(),new RegExp(`${firstPeer}[\\s\\S]*More like this`,'i'),'a peer opens its own card');
-  await page.screenshot({path:resolve(output,'company-card.png')});
+  await page.locator('#modal-content .pcp-title',{hasText:firstPeer}).waitFor();
   await page.keyboard.press('Escape');
-  // Sub-sector peers come first.
-  await page.getByText('Fixture Company 1',{exact:true}).click();
-  assert.match(await card.locator('[data-company-peers] li').first().innerText(),/same sub-sector \(Application Layer\)/,'a same sub-sector peer leads');
-  assert.match(await card.locator('[data-company-sector-news]').innerText(),/AI: no headline in the last 30 days/,'a quiet sector says so');
+  await page.waitForFunction(()=>!document.querySelector('#modal-overlay.is-open'));
+  // A second open of the same company reads the saved answer and does not pay again.
+  await page.getByText('Fixture Company 0',{exact:true}).click();
+  await page.locator('#modal-content [data-pcp-about]',{hasText:'clinic network'}).waitFor();
+  assert.equal(aiPosts.filter(p=>p.name==='Fixture Company 0').length,2,'a saved, fresh answer is not regenerated on open');
   await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>!document.querySelector('#modal-overlay.is-open'));
   // The tab's sector-news panel follows the scope and lists the chosen sector's headlines.
   await page.locator('[data-sector-news-toggle]').click();
   const pickSector=async(x)=>{const d=page.locator('[data-sector-news-select]');if(!(await d.evaluate(e=>e.open)))await d.locator('summary').click();await d.locator(`[data-sector-news-box][value="${x}"]`).check();};const allSectors=async()=>{const d=page.locator('[data-sector-news-select]');if(!(await d.evaluate(e=>e.open)))await d.locator('summary').click();await d.locator('[data-sector-news-all]').check();};
@@ -162,12 +190,14 @@ try{
   assert.match(await page.locator('[data-sector-news]').innerText(),/Diagnostics chain opens new labs/,'the newer capture is shown without a reload');
   await page.locator('[data-sector-news-toggle]').click();
   assert.equal(await page.locator('[data-sector-news]').count(),0,'Hide closes the panel');
-  await page.getByText('Fixture Company 2',{exact:true}).click();
-  await card.getByText(/^No description found\. Checked Wikidata and Wikipedia/).waitFor();
-  await page.keyboard.press('Escape');
-  await page.getByText('Fixture Company 1',{exact:true}).click();
-  await card.getByText(/^Not looked up yet\./).waitFor();
-  await page.keyboard.press('Escape');
+  // A company the daily collection found no description for still gets one: the AI lookup (never
+  // "No description found"), and one with no scraped profile at all the same.
+  for(const name of ['Fixture Company 2','Fixture Company 1']){
+    await page.getByText(name,{exact:true}).click();
+    await page.locator('#modal-content [data-pcp-about]',{hasText:'clinic network'}).waitFor();
+    assert.doesNotMatch(await page.locator('#modal-content [data-pcp]').innerText(),/No description found|Not looked up yet/,`${name}: never an empty description`);
+    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#modal-overlay.is-open'));
+  }
   const period=page.getByRole('combobox',{name:'Funding period',exact:true});await period.selectOption('all');
   const search=page.getByPlaceholder('Search company, investor, sector or round...');await search.fill('Older History Investor');
   await page.getByText('Fixture Company 499',{exact:true}).waitFor();

@@ -3,7 +3,7 @@ import * as feed from '../data/private-market-news.js';
 import * as dealFeed from '../data/private-deals.js';
 import { fundingRoundFilter } from '../data/funding-round-types.js';
 import { PERIOD_PICKS, isRangeValue, rangeLabel, rangeValue, normalizePeriod, periodBounds, periodMatcher, fundingDay, istToday, latestWeekEnd, formatDay } from '../data/funding-period.js';
-import { sectionHead, scoreTable, openDrill, openModal } from '../ui/screener.js';
+import { sectionHead, scoreTable, openModal } from '../ui/screener.js';
 import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
 import * as refreshRegistry from '../core/refresh.js';
@@ -15,10 +15,12 @@ import { sectorFundingChartHtml, wireSectorFundingChart } from '../ui/sector-fun
 import { nameKey, privateCompanyMatcher, readPrivateCompanies } from '../data/private-companies.js';
 import { holdingMembership, watchScopeCompanies, isPreviousScope } from '../data/scope.js';
 import * as profiles from '../data/private-company-profiles.js';
-import { profileKey, roundsFor, hostOf, safeHttpUrl } from '../data/private-company-profiles-shared.js';
+import { profileKey, roundsFor, safeHttpUrl } from '../data/private-company-profiles-shared.js';
 import { peersFor } from '../data/private-peers.js';
 import * as sectorNews from '../data/private-sector-news.js';
 import { familySectors, unplacedWhy } from '../data/family-private-sectors.js';
+import * as companyAi from '../data/private-company-ai.js';
+import { companyPopupHtml, repaintAi } from '../ui/private-company-popup.js';
 
 export const meta = TAB_META['private-market-news'];
 let ctxRef = null, table = null, view = null, offTable = null, disposers = [], viewScope = null;
@@ -112,61 +114,7 @@ const cell = value => `<div style="max-width:260px;white-space:normal;overflow-w
 // somebody else's words — its own homepage, Wikipedia or Wikidata, reproduced and linked), its sector
 // and theme as the deals report them, every deal captured for that EXACT name, and the record clicked.
 const day = value => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleDateString('en-IN', { timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric' }) : '';
-const SOURCE_LABEL = { website:'company website', wikipedia:'Wikipedia', wikidata:'Wikidata' };
-const sourceLink = (source, text) => { const url = safeHttpUrl(source.url); return url ? `<a data-norow href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">${esc(text)} ↗</a>` : esc(text); };
-function aboutHtml(name) {
-  const state = profiles.status(), profile = profiles.profileFor(name);
-  const box = body => `<section data-company-about="${esc(profileKey(name))}" class="mt-1"><h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">About</h3>${body}</section>`;
-  if (!profile) {
-    if (state === 'loading' || state === 'idle') return box('<p class="mt-2 text-sm text-slate-500">Reading the company description…</p>');
-    if (state === 'failed') return box('<p class="mt-2 text-sm text-slate-600">Company descriptions could not be read right now. This is a failed read, not a missing description; reopen the card to try again.</p>');
-    return box('<p class="mt-2 text-sm text-slate-600">Not looked up yet. Descriptions are collected daily on GitHub — the family’s private companies first, then the newest rounds — from the company’s own website, Wikipedia and Wikidata.</p>');
-  }
-  const [lead, ...others] = profile.sources || [];
-  const checked = day(profile.checkedAt);
-  if (profile.status !== 'found' || !lead) {
-    const why = profile.status === 'failed'
-      ? `No description yet: the sources could not be reached when last tried${checked ? ` (${esc(checked)})` : ''}. It is tried again daily.`
-      : `No description found. Checked Wikidata and Wikipedia for this exact name and the likely company websites${checked ? ` on ${esc(checked)}` : ''}; a guessed website counts only when its own title names the company.`;
-    const site = safeHttpUrl(profile.website);
-    return box(`<p class="mt-2 text-sm text-slate-600">${why}</p>${site ? `<p class="mt-2 text-xs">${sourceLink({ url:site }, hostOf(site))}</p>` : ''}`);
-  }
-  const label = lead.kind === 'website' ? `From ${hostOf(lead.url)}, the company’s own website description` : `From ${SOURCE_LABEL[lead.kind]}`;
-  const founders = profile.founders?.names?.length && safeHttpUrl(profile.founders.url)
-    ? `<p class="mt-2 text-xs text-slate-700"><span class="font-semibold text-slate-600">Founder${profile.founders.names.length > 1 ? 's' : ''}:</span> ${profile.founders.names.map(esc).join(', ')} · ${sourceLink({ url:profile.founders.url }, 'named in Wikipedia')}</p>`
-    : '';
-  return box(`<p class="mt-2 text-sm leading-relaxed text-slate-800" title="${esc(lead.full || lead.text)}">${esc(lead.text)}</p>
-    <p class="mt-1 text-xs text-slate-500">${sourceLink(lead, label)} · reproduced, not reworded${day(profile.foundAt || profile.checkedAt) ? ` · read ${esc(day(profile.foundAt || profile.checkedAt))}` : ''}</p>
-    ${founders}
-    ${others.length ? `<p class="mt-1 text-xs text-slate-500">Also: ${others.map(o => `<span title="${esc(o.text)}">${sourceLink(o, SOURCE_LABEL[o.kind])}</span>`).join(' · ')}</p>` : ''}
-    ${lead.kind !== 'website' && safeHttpUrl(profile.website) ? `<p class="mt-1 text-xs">${sourceLink({ url:profile.website }, hostOf(profile.website))}</p>` : ''}`);
-}
 const distinct = values => [...new Set(values.map(v => String(v || '').trim()).filter(v => v && !/^[-–—_]$/.test(v)))];
-function themeHtml(rounds) {
-  const parts = [['Sector', distinct(rounds.map(r => r.sector))], ['Subsector / theme', distinct(rounds.map(r => r.subsector))], ['Business model', distinct(rounds.map(r => r.businessModel))]].filter(([, v]) => v.length);
-  if (!parts.length) return '';
-  return `<section class="mt-5"><h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sector &amp; theme</h3><dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">${parts.map(([label, values]) => `<div><dt class="text-xs text-slate-500">${esc(label)}</dt><dd class="text-slate-800">${esc(values.join(' · '))}</dd></div>`).join('')}</dl><p class="mt-1 text-xs text-slate-500">As reported on the deals below.</p></section>`;
-}
-function roundsHtml(rounds, row) {
-  const notesFor = url => feed.meta().articles?.find(a => a.url === url)?.notes || [];
-  const item = r => {
-    const current = r.observations.some(o => o.id === row.id);
-    const srcs = [...new Map(r.observations.flatMap(o => sourceList(o.row)).map(src => [safeUrl(src.url), src])).values()];
-    const links = srcs.map(src => `<a data-norow href="${esc(safeUrl(src.url))}" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">${esc(src.publisher || 'Source')} ↗</a>${src.title ? ` <span class="text-slate-500">· ${esc(src.title)}</span>` : ''}`).join('<br>');
-    const notes = [...new Set(r.observations.flatMap(o => notesFor(o.sourceUrl)))];
-    const title = r.kind && r.kind !== 'funding' ? dealText(r) : (r.round || 'Round type not stated');
-    return `<li data-company-round class="rounded-xl p-3 ring-1 ${current ? 'ring-indigo-200 bg-indigo-50/60' : 'ring-slate-100'}">
-      <div class="flex flex-wrap items-baseline justify-between gap-2"><strong class="text-sm text-slate-900">${esc(title)}</strong><span class="text-sm tabular-nums text-slate-800">${esc(r.amount || 'Amount not stated')}</span></div>
-      <p class="text-xs text-slate-500">${esc(isoDay(r.date) || 'Date not stated')}${r.status === 'talks' ? ' · in talks (reported)' : ''}${current ? ' · the record you opened' : ''}</p>
-      <p class="mt-2 text-xs text-slate-700"><span class="text-slate-500">${r.kind && r.kind !== 'funding' ? 'Parties' : 'Investors'}:</span> ${esc(investorsText(r) || 'Not disclosed')}</p>
-      ${r.leadInvestor && !/^[-–—_]$/.test(r.leadInvestor.trim()) ? `<p class="mt-1 text-xs text-slate-700"><span class="text-slate-500">Lead:</span> ${esc(r.leadInvestor)}</p>` : ''}
-      ${notes.length ? `<p class="mt-1 whitespace-pre-line text-xs text-slate-500">${esc(notes.join('\n'))}</p>` : ''}
-      <p class="mt-2 text-xs">${links}</p></li>`;
-  };
-  return `<section class="mt-5"><h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Funding rounds · ${rounds.length} captured</h3>
-    <ol class="mt-2 space-y-2">${rounds.map(item).join('')}</ol>
-    <p class="mt-2 text-xs text-slate-500">Every deal captured for this exact company name, newest first. A deal shows once when every reported field matches, with each source kept; this is not a verified funding total.</p></section>`;
-}
 function recordHtml(row) {
   const article = feed.meta().articles?.find(a => a.url === row.sourceUrl);
   const inc42Lead = row.origin === 'inc42-table' || !row.origin;
@@ -184,22 +132,6 @@ function recordHtml(row) {
 // B1: MORE LIKE THIS — other companies whose deals are filed under the same sector, closest first.
 // Each name opens that company's own card. The reason a peer is listed is printed beside it.
 let peerRows = new Map(), offPeerClick = null, offSectorNews = null;
-function peersHtml(name) {
-  const { peers, total, sectors } = peersFor(name, dealRows());
-  peerRows = new Map(peers.map(p => [p.latest.id, p.latest]));
-  const box = body => `<section data-company-peers class="mt-5"><h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">More like this · peers${total ? ` · ${total} in ${esc(sectors.join(' · '))}` : ''}</h3>${body}</section>`;
-  if (!sectors.length) return box('<p class="mt-2 text-sm text-slate-600">No sector is reported on this company’s captured deals, so peers cannot be listed.</p>');
-  if (!peers.length) return box(`<p class="mt-2 text-sm text-slate-600">No other company in ${esc(sectors.join(' · '))} has a captured deal yet.</p>`);
-  const item = p => {
-    const r = p.latest, round = r.kind && r.kind !== 'funding' ? dealText(r) : (r.round && !/^[-–—_]$/.test(r.round) ? r.round : 'Round type not stated');
-    return `<li class="rounded-xl p-2.5 ring-1 ring-slate-100">
-      <div class="flex flex-wrap items-baseline justify-between gap-2"><button type="button" data-peer="${esc(r.id)}" class="text-left text-sm font-semibold text-brand-600 hover:underline">${esc(p.name)}</button><span class="text-xs tabular-nums text-slate-600">${esc(round)} · ${esc(r.amount && !/^[-–—_]$/.test(r.amount) ? r.amount : 'amount not stated')} · ${esc(isoDay(r.dateISO) || 'date not stated')}</span></div>
-      <p class="mt-0.5 text-xs text-slate-500">${esc([p.subsector, p.businessModel].filter(Boolean).join(' · ') || p.sector)}${p.deals > 1 ? ` · ${p.deals} deals captured` : ''}</p>
-      <p class="mt-0.5 text-xs text-slate-600">Why listed: ${esc(p.why)}</p></li>`;
-  };
-  return box(`<ol class="mt-2 space-y-2">${peers.map(item).join('')}</ol>
-    <p class="mt-2 text-xs text-slate-500">Companies whose captured deals are filed under the same sector, closest first: same sub-sector, then same business model, then the most recent deal. Showing ${peers.length} of ${total}. A shared sector label, not a judgement that the businesses compete.</p>`);
-}
 // B5: what is happening in this company's sector — the newest headlines carrying the sector's words.
 const SECTOR_NEWS_ON_CARD = 5;
 function newsItemHtml(item) {
@@ -222,39 +154,90 @@ function sectorNewsCardHtml(name) {
   }).join('');
   return box(`${blocks}<p class="mt-2 text-xs text-slate-500">Headlines that carry the sector’s words, newest first; market chatter about share prices is left out. A topic match, not a story about this company.</p>`);
 }
-let offProfiles = null;
+let offProfiles = null, offAi = null;
+// THE COMPANY POPUP (GLOW-OWNED, 9 Dec 2026, founder's call). A row click opens a centred popup — not
+// the side panel — that shows what we hold at once and runs the AI lookup (data/private-company-ai.js)
+// for what the company does, its business model and its competitors, with a big Refresh button.
+const amountOk = v => v && !/^[-–—_]$/.test(String(v).trim());
+function roundsTableHtml(rounds, row) {
+  const tr = r => {
+    const current = r.observations.some(o => o.id === row.id);
+    const srcs = [...new Map(r.observations.flatMap(o => sourceList(o.row)).map(src => [safeUrl(src.url), src])).values()];
+    const title = r.kind && r.kind !== 'funding' ? dealText(r) : (amountOk(r.round) ? r.round : '—');
+    return `<tr class="${current ? 'is-current' : ''}" data-company-round><td class="pcp-nowrap">${esc(isoDay(r.date) || '—')}</td><td><strong>${esc(title)}</strong>${r.status === 'talks' ? '<span class="pcp-sub">in talks (reported)</span>' : ''}</td>
+      <td class="pcp-amt">${esc(amountOk(r.amount) ? r.amount : '—')}</td><td>${esc(investorsText(r) || 'Not disclosed')}${amountOk(r.leadInvestor) ? `<span class="pcp-sub">Lead: ${esc(r.leadInvestor)}</span>` : ''}</td>
+      <td>${srcs.slice(0, 3).map(src => `<a data-norow href="${esc(safeUrl(src.url))}" target="_blank" rel="noopener noreferrer">${esc(src.publisher || 'Source')} ↗</a>`).join('<br>')}</td></tr>`;
+  };
+  return `<section class="pcp-card"><h3 class="pcp-h">Funding rounds <span class="pcp-count">${rounds.length}</span></h3>
+    <div class="pcp-table-wrap"><table class="pcp-table"><thead><tr><th scope="col">Date</th><th scope="col">Round</th><th scope="col">Amount</th><th scope="col">Investors</th><th scope="col">Source</th></tr></thead><tbody>${rounds.map(tr).join('')}</tbody></table></div></section>`;
+}
+function capturedPeersHtml(name) {
+  const { peers, sectors } = peersFor(name, dealRows());
+  peerRows = new Map(peers.map(p => [p.latest.id, p.latest]));
+  if (!sectors.length || !peers.length) return '';
+  const tr = p => { const r = p.latest, round = r.kind && r.kind !== 'funding' ? dealText(r) : (amountOk(r.round) ? r.round : '—');
+    return `<tr><td><button type="button" data-peer="${esc(r.id)}" class="pcp-linkbtn">${esc(p.name)}</button><span class="pcp-sub">${esc([p.subsector, p.businessModel].filter(Boolean).join(' · ') || p.sector)}</span></td><td>${esc(round)}</td><td class="pcp-amt">${esc(amountOk(r.amount) ? r.amount : '—')}</td><td class="pcp-nowrap">${esc(isoDay(r.dateISO) || '—')}</td></tr>`; };
+  return `<section class="pcp-card" data-company-peers><h3 class="pcp-h">Also raising in ${esc(sectors.join(' · '))}</h3>
+    <div class="pcp-table-wrap"><table class="pcp-table"><thead><tr><th scope="col">Company</th><th scope="col">Latest round</th><th scope="col">Amount</th><th scope="col">Date</th></tr></thead><tbody>${peers.map(tr).join('')}</tbody></table></div></section>`;
+}
+function popupNewsHtml(name) { return `<div class="pcp-card" data-pcp-news>${sectorNewsCardHtml(name)}</div>`; }
+function popupRecordHtml(row) { return `<div class="pcp-card pcp-record">${recordHtml(row)}</div>`; }
+function aiContext(name, rounds) {
+  const profile = profiles.profileFor(name);
+  const lead = profile?.status === 'found' ? profile.sources?.[0]?.text : '';
+  return {
+    sector: distinct(rounds.map(r => r.sector))[0] || '', subsector: distinct(rounds.map(r => r.subsector))[0] || '',
+    businessModel: distinct(rounds.map(r => r.businessModel))[0] || '', website: safeHttpUrl(profile?.website) || '', description: lead || '',
+    deals: rounds.slice(0, 12).map(r => ({ date: r.date || '', kind: r.kind || 'funding', round: amountOk(r.round) ? r.round : '', amount: amountOk(r.amount) ? r.amount : '',
+      investors: investorsText(r) || '', title: r.observations?.[0]?.row?.sourceTitle || r.observations?.[0]?.row?.title || '', publisher: r.observations?.[0]?.row?.publisher || '' })),
+  };
+}
 function details(row) {
   const rounds = roundsFor(row.company, dealRows());
   if (!rounds.length) rounds.push({ ...row, observations:[{ id:row.id, row, sourceUrl:row.sourceUrl }] });
-  const key = profileKey(row.company), site = safeHttpUrl(profiles.profileFor(row.company)?.website);
-  openDrill({ name: row.company, sub: `Private company · ${rounds.length} deal${rounds.length === 1 ? '' : 's'} captured`,
-    link: site, linkLabel: site ? `${hostOf(site)} ↗` : undefined,
-    beforeGroupsHtml: `${aboutHtml(row.company)}${themeHtml(rounds)}${roundsHtml(rounds, row)}${peersHtml(row.company)}${sectorNewsCardHtml(row.company)}${recordHtml(row)}` });
-  // A peer's name opens that company's own card (the drill is one panel; its content is replaced).
-  offPeerClick?.();
-  const content = document.getElementById('drill-content');
+  const name = row.company;
+  const profile = profiles.profileFor(name);
+  let fallback = profile?.status === 'found' ? profile.sources?.[0]?.text || '' : '';
+  const latest = rounds[0];
+  const investors = new Set(rounds.flatMap(r => String(investorsText(r) || '').split(/,|;|\band\b/).map(v => v.trim()).filter(v => v.length > 1 && !/^not disclosed$/i.test(v))));
+  const tiles = [
+    { label: 'Deals captured', value: String(rounds.length) },
+    { label: 'Latest round', value: latest.kind && latest.kind !== 'funding' ? dealText(latest) : (amountOk(latest.round) ? latest.round : '—'), sub: isoDay(latest.date) || '' },
+    { label: 'Latest amount', value: amountOk(latest.amount) ? latest.amount : '—' },
+    { label: 'Investors named', value: investors.size ? String(investors.size) : '—' },
+  ];
+  const chips = [...distinct(rounds.map(r => r.sector)), ...distinct(rounds.map(r => r.subsector)).slice(0, 2), ...distinct(rounds.map(r => r.businessModel))];
+  const context = aiContext(name, rounds);
+  const render = () => companyPopupHtml({ name, chips, tiles, site: safeHttpUrl(profile?.website), ai: companyAi.stateFor(name), fallbackDescription: fallback,
+    parts: { rounds: roundsTableHtml(rounds, row), capturedPeers: capturedPeersHtml(name), news: popupNewsHtml(name), record: popupRecordHtml(row) } });
+  offAi?.(); offPeerClick?.(); offSectorNews?.();
+  openModal(render(), { size: 'magazine', onClose: () => { offAi?.(); offAi = null; offPeerClick?.(); offSectorNews?.(); offSectorNews = null; } });
+  const root = () => document.querySelector(`#modal-content [data-pcp="${CSS.escape(name)}"]`);
+  const content = document.getElementById('modal-content');
   if (content) {
-    const onPeer = e => { const b = e.target.closest('[data-peer]'); if (!b) return; const next = peerRows.get(b.dataset.peer); if (next) { e.preventDefault(); details(next); } };
-    content.addEventListener('click', onPeer);
-    offPeerClick = () => { content.removeEventListener('click', onPeer); offPeerClick = null; };
+    const onClick = e => {
+      const peer = e.target.closest('[data-peer]');
+      if (peer) { const next = peerRows.get(peer.dataset.peer); if (next) { e.preventDefault(); details(next); } return; }
+      if (e.target.closest('[data-pcp-refresh]')) { e.preventDefault(); void companyAi.generate(name, context, { force: true }); }
+    };
+    content.addEventListener('click', onClick);
+    offPeerClick = () => { content.removeEventListener('click', onClick); offPeerClick = null; };
   }
-  // Every card opening revalidates the sector news (a conditional GET), so a newer capture reaches an
-  // open page; the card's box is redrawn once that read settles.
-  offSectorNews?.();
+  offAi = companyAi.onChange(changed => { if (changed === companyAi.keyOf(name)) repaintAi(root(), companyAi.stateFor(name), fallback); });
+  void companyAi.ensure(name, context);
   offSectorNews = sectorNews.onChange(() => {
-    const box = document.querySelector(`#drill-content [data-company-sector-news="${CSS.escape(key)}"]`);
-    if (box) box.outerHTML = sectorNewsCardHtml(row.company);
+    const box = root()?.querySelector('[data-pcp-news]');
+    if (box) box.innerHTML = sectorNewsCardHtml(name);
     if (sectorNews.status() === 'ready' || sectorNews.status() === 'failed') { offSectorNews?.(); offSectorNews = null; }
   });
   void sectorNews.load();
-  // The description file is read once, on the first card; when it lands, only the About block of
-  // the card still showing this company is redrawn — a reader scrolled into the rounds stays put.
   if (profiles.status() !== 'ready') {
     offProfiles?.();
     offProfiles = profiles.onChange(() => {
       offProfiles?.(); offProfiles = null;
-      const about = document.querySelector(`#drill-content [data-company-about="${CSS.escape(key)}"]`);
-      if (about) about.outerHTML = aboutHtml(row.company);
+      const desc = profiles.profileFor(name)?.status === 'found' ? profiles.profileFor(name).sources?.[0]?.text || '' : '';
+      if (desc) { fallback = desc; context.description = desc; }
+      repaintAi(root(), companyAi.stateFor(name), fallback);
     });
     void profiles.load();
   }

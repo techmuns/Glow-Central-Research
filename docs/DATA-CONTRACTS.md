@@ -6104,6 +6104,29 @@ a quiet sector. `verify-private-sector-news.mjs` is the test. The company card's
 (B1) need no file: `public/js/data/private-peers.js` reads the deal rows the table holds
 (`verify-private-peers.mjs`).
 
+## The AI company reading — `/api/private-company-ai` (GLOW-OWNED, 9 December 2026)
+
+What Private Market's company popup shows under *What it does* and *Competitors*. Contract:
+`public/js/data/private-company-ai-shared.js` (imported by the Worker and the browser); store:
+`worker/private-company-ai-store.mjs` on the fixed object `private-company-ai:v1` of `CAPTURE_REGISTRY`.
+
+- `GET /api/private-company-ai?name=<company>` — free, never calls a model:
+  `{ ok, key, configured, entry | null, generating, lastError }`. `?status=1` → `{ saved, usedToday, limit }`.
+- `POST /api/private-company-ai` — same-origin, `application/json`, rate-limited (`pcai:<ip>`), body
+  `{ name, force, context: { sector, subsector, businessModel, website, description, deals[≤12] } }`.
+  It reserves first (a running claim answers `generating`; a fresh answer is returned unless `force`;
+  `force` within 10 minutes of the last answer returns it with `cooldownMs`; past 400 a day returns
+  `budget`), then reads the homepage (or a guessed domain whose title IS the company), Wikipedia,
+  Google News headlines naming the company, a web search and the captured rounds — at most 30
+  sources, numbered — and asks Claude on Bedrock for JSON. No Bedrock key → 503 `no-key`.
+- A saved entry: `{ name, profile: { description, businessModel, customers, sector, subsector, founded,
+  headquarters, founders[], highlights[{ text, sources[] }], peers[{ name, kind: private|listed|global,
+  country, whatTheyDo, whySimilar }], basis: { description, businessModel, peers }, confidence }, model,
+  generatedAt, sources[{ n, kind, title, url, publisher, date }], grounding }`.
+- Stale after 3 days: the next open refreshes it in the background while the old answer shows. A
+  failed lookup keeps the old answer and records `lastError`. A description under 20 characters is
+  refused, never saved.
+
 ## Private company descriptions — `private-company-profiles.json` (GLOW-OWNED, 12 November 2026)
 
 The short description on Private Market's company card. Written on a GitHub runner by

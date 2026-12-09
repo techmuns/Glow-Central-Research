@@ -299,6 +299,28 @@ a link to the CGChecklist dashboard from each company.
 
 ---
 
+## Founder feedback (9 Dec 2026) — the 37-item checklist
+
+From the founder's call (transcript 30:50–52:06) and the reference report *The State of Defence Tech
+2026* (Dealroom). Item 36 ("gaps") is about a different dashboard and is dropped. Worked one part at a
+time: finish, merge, check live, then the next.
+
+| # | Item | Status |
+| --- | --- | --- |
+| A1–A10 | **Private company popup**: centred, colourful popup (not the side panel); never "No description found" — on open, Claude (server-side, Bedrock key) reads the company's homepage, Wikipedia, Google News, a web search and our captured rounds, and writes what it does, business model, customers, HQ, founded and 4–8 peers (Indian first) with source numbers; captured data shows at once; big Refresh button; one saved answer for the whole desk (3 days, then refreshed on open); sector news kept | **IN PROGRESS** — PR below |
+| B11–B15 | Two top tabs Public Market / Private Market; Private holds Funding rounds, Funding by sector, Sector news, Themes; sub-tabs instead of Show/Hide; clutter notes removed | NOT DONE |
+| C16 | Funding-by-sector chart as its own tab | NOT DONE |
+| D17–D34 | Defence (India) as a Dealroom-style report: private first, bigger text, Programmes/Updates explained, snapshot cards, sourced overview charts, funding by year by stage, biggest rounds, median valuation by stage, India map, top cities, segments, investors, exits, companies + peers + news, a listed industry view (P/E, P/B, mcap, day/month change), first/second-order suppliers; missing figures a dash, AI-read figures with source links | NOT DONE |
+| E35 | Framework D1–D5 columns re-checked live (real figures, dashes, no mock) | TO CHECK |
+| F37 | Fresh screenshots for the call | NOT DONE |
+
+**How the popup's AI answer works (A).** `POST /api/private-company-ai` (same-origin, rate-limited,
+400 a day, 10-minute cooldown on Refresh, one claim so two clicks make one call) gathers the sources on
+the Worker — Bedrock has no web search — and asks Claude for JSON; the answer is saved on the
+`private-company-ai:v1` object and read free by everyone with `GET`. A failed lookup keeps the last
+good answer. The AI text is labelled *AI reading*, cites its sources by number, and says "Claude's own
+knowledge" where no source backed it.
+
 ## The original 64-task list (as the user shared it, word for word)
 
 This is the tasklist the other session produced from the transcript and the user shared on
@@ -576,6 +598,8 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   by the user saves it for everyone. **To check:** the weekly private-markets email of 7 Dec is
   marked "delivery-uncertain"; the DCF dashboard's upsides are large negatives for many companies
   (Data Pattern −95.7%) — reproduced as published.
+- **9 Dec 2026 (founder feedback)** — The founder's call added a 37-item checklist (see *Founder feedback*).
+  Part A started: the private company popup with an on-click Claude reading of the company and its peers.
 
 ## Full transcript (as shared by the user, unedited)
 
