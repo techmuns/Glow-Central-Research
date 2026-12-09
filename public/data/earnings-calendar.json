@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-09T07:43:34.946Z",
+  "capturedAt": "2026-12-09T13:44:50.368Z",
   "from": "2026-12-06",
   "to": "2026-12-30",
   "pageSize": 20,
@@ -109,12 +109,12 @@
     {
       "date": "2026-12-10",
       "displayDate": "10 Dec",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2026-12-09",
       "displayDate": "09 Dec",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-08",
@@ -143,16 +143,16 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 14,
-          "changePct": 1.82,
-          "marketCap": 168,
+          "ltp": 13.65,
+          "changePct": -0.73,
+          "marketCap": 163.8,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
           "ticker": "ANYA",
           "fullName": "Anya Polytech",
           "industry": "Packaging - Packaging Materials",
           "shares": 120000000,
-          "mktCapAtBuild": 168
+          "mktCapAtBuild": 163.8
         },
         {
           "scId": "RI45",
@@ -162,16 +162,16 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 133,
-          "changePct": -0.89,
-          "marketCap": 141.42,
+          "ltp": 132.35,
+          "changePct": -1.38,
+          "marketCap": 140.73,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 141.42
+          "mktCapAtBuild": 140.73
         },
         {
           "scId": "MP22",
@@ -233,9 +233,23 @@
           "marketCap": 11.83,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
+        },
+        {
+          "scId": "GLSCL",
+          "name": "Gconnect Logitech and Supply Chain",
+          "shortName": null,
+          "resultDate": "2026-12-10",
+          "displayDate": "10 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 9.09,
+          "changePct": -6.77,
+          "marketCap": 3.38,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/ground-freight-logistics-services/gconnectlogitechsupplychain/GLSCL"
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 3,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
@@ -244,6 +258,20 @@
     "2026-12-09": {
       "rows": [
         {
+          "scId": "MIP02",
+          "name": "Maruti Interior Products",
+          "shortName": null,
+          "resultDate": "2026-12-09",
+          "displayDate": "9 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 32.5,
+          "changePct": -6.98,
+          "marketCap": 196.3,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/household-personal-products/marutiinteriorproducts/MIP02"
+        },
+        {
           "scId": "SEL12",
           "name": "Shayona Engineering",
           "shortName": null,
@@ -251,14 +279,14 @@
           "displayDate": "9 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 221,
-          "changePct": 10.5,
-          "marketCap": 86.02,
+          "ltp": 222.55,
+          "changePct": 11.28,
+          "marketCap": 86.62,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/shayonaengineering/SEL10"
         }
       ],
-      "scheduledCount": 1,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
@@ -274,16 +302,16 @@
           "displayDate": "8 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 253.69,
-          "changePct": -1.3,
-          "marketCap": 4139.65,
+          "ltp": 251.94,
+          "changePct": -1.98,
+          "marketCap": 4111.1,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pesticides-agrochemicals/crystalcropprotection/CCP02",
           "ticker": "CRYSTALCP",
           "fullName": "Crystal Crop",
           "industry": "Pesticides & Agrochemicals",
           "shares": 163177583,
-          "mktCapAtBuild": 4139.65
+          "mktCapAtBuild": 4111.1
         },
         {
           "scId": "SFI06",
@@ -321,16 +349,16 @@
           "displayDate": "7 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 7,
-          "changePct": -1.55,
-          "marketCap": 191.95,
+          "ltp": 7.05,
+          "changePct": -0.84,
+          "marketCap": 193.32,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/real-estate-operations/hamptonskyrealty/RPI04",
           "ticker": "HAMPTON",
           "fullName": "HAMPTON SKY",
           "industry": "Real Estate Operations",
           "shares": 274207700,
-          "mktCapAtBuild": 191.95
+          "mktCapAtBuild": 193.32
         }
       ],
       "scheduledCount": 1,
