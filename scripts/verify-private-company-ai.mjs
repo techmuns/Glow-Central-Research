@@ -147,4 +147,10 @@ const modelOk = () => Response.json({ stop_reason: 'end_turn', content: [{ type:
   const offline = await gatherSources('Nobody Co', { deals }, { fetcher: async () => { throw new Error('offline'); } });
   assert.equal(offline.length, 1); assert.equal(offline[0].kind, 'round');
 }
+{
+  // A deal's sector and its business model can both read "D2C": the hero shows one chip per label.
+  const { companyPopupHtml } = await import('../public/js/ui/private-company-popup.js');
+  const html = companyPopupHtml({ name: 'Basil', chips: ['Ecommerce', 'D2C', 'd2c ', 'B2C', ''], ai: null });
+  assert.equal((html.match(/class="pcp-chip"/g) || []).length, 3, 'duplicate or empty chips are dropped');
+}
 console.log('verify-private-company-ai: all checks passed');
