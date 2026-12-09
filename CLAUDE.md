@@ -6011,6 +6011,14 @@ over the companies the theme can place; a company that only mentions the theme i
 Never convert currencies, never guess a city, stage or valuation. "Updates" reads "What's new" and
 Programmes "Defence programmes", each with one line saying what it is. `verify-theme-report.mjs` and
 `verify-themes-ui.mjs` are the tests; the fields are in `docs/DATA-CONTRACTS.md` → *The theme Report's fields*.
+**No bare dash (same day, the founder: "fill every dash").** A private company's city, what it makes, an
+unlabelled round's stage and a valuation come from `scripts/fixtures/theme-private-facts.json` — the desk's
+cited web research, every fact with its page and quoted words, used only where no headline says it (a
+company-database valuation is marked an estimate; sources that disagree on a city read "Sources differ").
+Listed companies the daily captures do not price are read from Screener's own page and chart
+(`scrape-theme-market.mjs` → `themes/market-extra.json`, every 6 hours in `theme-tracker.yml`); only a
+missing field is filled, labelled on hover. A figure that does not exist says why: Loss, New listing, Not
+traded. `verify-theme-market.mjs` is the test.
 
 **Private company popup (GLOW-OWNED, 9 December 2026; the founder: "no description found" must never
 show).** Clicking a Private Market company opens a centred popup (`ui/private-company-popup.js`, `.pcp-*`

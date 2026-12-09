@@ -7,9 +7,10 @@
 //   • A stage is the round type the report printed (funding-round-types.js); an unstated one is
 //     "Unspecified", never guessed.
 //   • A valuation is only the one a funding headline states. None stated is a dash, never zero.
-//   • A city is read from a funding headline that says where the company is based, or from the desk's saved
-//     AI reading of the company (labelled as such). Unknown stays unknown.
-import { cityByName, INDIA_CITIES } from './india-cities.js';
+//   • A city is read from a funding headline that says where the company is based, from the desk's cited web
+//     research (a reviewed fixture with the page and the words it was read from), or from the desk's saved
+//     AI reading of the company — each labelled with where it came from. Unknown stays unknown.
+import { cityByName, cityInText } from './india-cities.js';
 
 // Display stages, earliest first. Several round types fold into one stage; the round type stays on the row.
 export const STAGES = Object.freeze([
@@ -29,12 +30,13 @@ export const stageLabel = (id) => STAGES.find((s) => s.id === id)?.label || id;
 export const SEGMENTS = Object.freeze([
   { id: 'drones', label: 'Drones & counter-drone', re: /\b(?:drones?|uavs?|uas|unmanned|counter[- ]?(?:drone|uav)|loitering|quadcopters?|vtol)\b/i },
   { id: 'space', label: 'Space & satellites', re: /\b(?:space|satellites?|launch vehicles?|rockets?|orbital|spacetech|earth observation)\b/i },
-  { id: 'electronics', label: 'Electronics, radar & comms', re: /\b(?:radars?|electronics?|avionics|rf|antennas?|sensors?|semiconductors?|chips?|electro[- ]optic\w*|optronics|thermal imaging|night vision|communications?|comms|sonar|lidar)\b/i },
+  { id: 'electronics', label: 'Electronics, radar & comms', re: /\b(?:radars?|electronics?|avionics|rf|antennas?|sensors?|sensing|imaging|semiconductors?|chips?|electro[- ]optic\w*|optronics|thermal imaging|night vision|communications?|comms|sonar|lidar)\b/i },
   { id: 'ai', label: 'AI, software & cyber', re: /\b(?:ai|artificial intelligence|software|cyber\w*|analytics|autonomy|autonomous|computer vision|simulation|simulators?|saas|platform)\b/i },
   { id: 'materials', label: 'Materials, armour & munitions', re: /\b(?:armou?r|ballistic|munitions?|ammunition|explosives?|composites?|materials?|propellants?|bullet[- ]?proof)\b/i },
   { id: 'propulsion', label: 'Engines & propulsion', re: /\b(?:engines?|propulsion|turbines?|jet engines?|thrusters?)\b/i },
   { id: 'robotics', label: 'Robotics & ground systems', re: /\b(?:robots?|robotics?|ugvs?|ground vehicles?|exoskeletons?|armou?red vehicles?)\b/i },
   { id: 'marine', label: 'Marine & underwater', re: /\b(?:underwater|marine|naval|auvs?|submarines?|vessels?|maritime|ships?)\b/i },
+  { id: 'aircraft', label: 'Aircraft, aerostructures & components', re: /\b(?:aircraft|evtols?|aerostructures?|precision (?:machining|manufactur\w*|engineering|components?)|machining|castings?|forgings?|sub-?assembl\w*|actuators?|probes?|components?)\b/i },
 ]);
 export function segmentOf(texts) {
   const text = texts.filter(Boolean).join(' ');
@@ -58,16 +60,17 @@ export function valuationValue(text) {
   return { currency: 'INR', value: /lakh/.test(unit) ? n / 100 : /b/.test(unit) ? n * 100 : /m/.test(unit) ? n / 10 : n };
 }
 
-/** The city a company is based in: a funding headline first, else the desk's saved AI reading. */
+/** The city a company is based in: a funding headline first, then the desk's cited web research (a
+ *  reviewed fixture, applied by the theme build), else the desk's saved AI reading. */
 export function companyCity(p, ai) {
-  if (p.city?.name) { const c = cityByName(p.city.name); if (c) return { city: c, from: 'headline', title: p.city.title, url: p.city.url }; }
-  const hq = ai?.profile?.headquarters;
-  if (hq) {
-    const first = String(hq).split(/[,(/]/)[0].trim();
-    const c = cityByName(first) || INDIA_CITIES.find((x) => new RegExp(`\\b${x.name}\\b`, 'i').test(hq) || x.aliases.some((a) => new RegExp(`\\b${a}\\b`, 'i').test(hq)));
-    if (c) return { city: c, from: 'ai', text: hq };
-    return { city: null, from: 'ai', text: hq };
+  if (p.city?.name) {
+    const c = cityByName(p.city.name) || cityInText(p.city.name);
+    if (c) return { city: c, from: p.city.from || 'headline', title: p.city.title || null, url: p.city.url || null, publisher: p.city.publisher || null };
   }
+  const hq = ai?.profile?.headquarters;
+  if (hq && cityInText(hq)) return { city: cityInText(hq), from: 'ai', text: hq };
+  if (p.facts?.cityNote) return { city: null, from: 'research', note: p.facts.cityNote };
+  if (hq) return { city: null, from: 'ai', text: hq };
   return null;
 }
 
@@ -101,15 +104,20 @@ export function themeReport(d, { aiByName = () => null } = {}) {
   const valuations = STAGES.map((s) => {
     const vs = funding.filter((r) => r.stage === s.id && r.valuation).map((r) => ({ ...valuationValue(r.valuation), r })).filter((v) => v.currency);
     const usd = vs.filter((v) => v.currency === 'USD'), inr = vs.filter((v) => v.currency === 'INR');
-    return { stage: s.id, label: s.label, rounds: funding.filter((r) => r.stage === s.id).length, stated: vs.length, medianUsdMn: median(usd.map((v) => v.value)), medianInrCr: median(inr.map((v) => v.value)), examples: vs.slice(0, 3).map((v) => v.r) };
+    return { stage: s.id, label: s.label, rounds: funding.filter((r) => r.stage === s.id).length, stated: vs.length, medianUsdMn: median(usd.map((v) => v.value)), medianInrCr: median(inr.map((v) => v.value)), examples: vs.slice(0, 3).map((v) => v.r),
+      // Where each valuation was read: the round's own headline, a press report found by research, or a
+      // company database (Inc42's company pages) — the last is an estimate and is said to be one.
+      items: vs.map((v) => ({ company: v.r.company, text: v.r.valuation, date: v.r.date, round: v.r.round, from: v.r.valuationFrom ? (v.r.valuationFrom.source === 'database' ? 'database' : 'press') : 'headline',
+        url: v.r.valuationFrom?.url || v.r.url || null, publisher: v.r.valuationFrom?.publisher || v.r.publisher || null, quote: v.r.valuationFrom?.quote || v.r.title || null })) };
   });
   // Each company: its latest stage, its city, its segment.
   const companies = priv.map((p) => {
     const ai = aiByName(p.name);
     const latest = (p.rounds || []).find((r) => (r.kind || 'funding') === 'funding') || null;
-    const seg = segmentOf([p.name, p.about?.text, ai?.profile?.description, ai?.profile?.businessModel, ...(p.rounds || []).map((r) => r.title)]);
+    const seg = segmentOf([p.name, p.about?.text, p.facts?.what?.text, ai?.profile?.description, ai?.profile?.businessModel, ...(p.rounds || []).map((r) => r.title)]);
     return { key: p.key, name: p.name, family: p.family, stage: latest ? stageOf(latest.stage) : 'unspecified', latest, rounds: (p.rounds || []).length,
-      city: companyCity(p, ai), segment: seg ? seg.id : null, ai: !!ai, about: ai?.profile?.description || p.about?.text || null };
+      city: companyCity(p, ai), segment: seg ? seg.id : null, ai: !!ai,
+      about: (p.facts?.fit?.replacesAbout ? p.facts.what?.text : null) || ai?.profile?.description || p.about?.text || p.facts?.what?.text || null, fit: p.facts?.fit || null };
   });
   const cities = new Map();
   for (const c of companies) if (c.city?.city) { const k = c.city.city.name; const e = cities.get(k) || { city: c.city.city, companies: [] }; e.companies.push(c); cities.set(k, e); }

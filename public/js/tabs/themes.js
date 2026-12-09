@@ -342,7 +342,7 @@ function paint() {
 function reportHtml(theme, d) {
   const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null });
   return themeReportHtml(theme, d, r, { ctx: CONTEXT[theme.id] || null, measure: report.measure, stage: report.stage,
-    ai: { available: aiRead.ok && aiRead.configured, running: aiFill.running, progress: aiFill.progress, message: aiFill.message || (aiRead.ok ? '' : aiRead.reason === 'no-worker' ? '' : aiRead.reason ? 'The saved AI readings could not be read right now; cities from them will show once they can.' : '') } });
+    ai: { available: aiRead.ok && aiRead.configured, unread: aiRead.ok ? r.unplaced.filter((c) => !c.city?.note && !aiEntries[companyAi.keyOf(c.name)]).length : 0, running: aiFill.running, progress: aiFill.progress, message: aiFill.message || (aiRead.ok ? '' : aiRead.reason === 'no-worker' ? '' : aiRead.reason ? 'The saved AI readings could not be read right now; cities from them will show once they can.' : '') } });
 }
 // The desk's saved AI readings of the theme's private companies — one free read, never a model call.
 async function readAi(theme, d) {
@@ -359,8 +359,8 @@ async function fillCities() {
   if (aiFill.running) return;
   const theme = themeOf(state.theme), d = theme && tracker.data(theme.id); if (!d) return;
   const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null });
-  const todo = r.unplaced.filter((c) => !aiEntries[companyAi.keyOf(c.name)]).map((c) => d.private.find((p) => p.key === c.key)).filter(Boolean);
-  if (!todo.length) { aiFill = { running: false, progress: '', message: 'Every company has been read; the rest name no Indian city.' }; paint(); return; }
+  const todo = r.unplaced.filter((c) => !c.city?.note && !aiEntries[companyAi.keyOf(c.name)]).map((c) => d.private.find((p) => p.key === c.key)).filter(Boolean);
+  if (!todo.length) { aiFill = { running: false, progress: '', message: '' }; paint(); return; }
   let done = 0, failed = 0, budget = false;
   aiFill = { running: true, progress: `0 of ${todo.length}`, message: '' }; paint();
   const queue = [...todo];
