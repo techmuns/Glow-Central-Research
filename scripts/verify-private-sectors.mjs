@@ -8,6 +8,7 @@ for (const s of ['Logistic', 'logistics', 'Logistics Tech', 'LogisticsTech']) as
 for (const s of ['Enterprise Tech', 'Enteprise Tech', 'enterprisetech', 'Enterprise  Tech']) assert.equal(canonicalSector(s), 'Enterprise Tech', s);
 for (const s of ['AI', 'Artificial Intelligence', 'Artficial Intelligence (AI)']) assert.equal(canonicalSector(s), 'AI', s);
 assert.equal(canonicalSector('Web3'), 'Web3');
+assert.equal(canonicalSector('Advance Hardware & Technology'), 'Advanced Hardware & Technology', 'the "Advance" typo folds into its sector');
 assert.equal(canonicalSector('Lendingtech'), 'Lendingtech', 'different sectors are never folded');
 assert.notEqual(canonicalSector('Enterprise Services'), canonicalSector('Enterprise Tech'));
 assert.equal(canonicalSector('Some New Sector*'), 'Some New Sector', 'unknown spelling is kept as published');
@@ -89,3 +90,14 @@ try {
   }
 } catch (e) { if (e.code !== 'ENOENT') throw e; }
 console.log('PASS private sectors: one name per sector, unknown kept, different sectors apart, multi-sector values round-trip, sector → sub-sector tree');
+
+// 9 Dec 2026: spellings still split on the live picker.
+{
+  const { subsectorNamer: namer } = await import('../public/js/data/private-sectors.js');
+  const n = namer([]);
+  assert.equal(n('Alcohol Beverage'), 'Alcoholic Beverages');
+  assert.equal(n('Listing & Discovery Services'), 'Listing & Discovery');
+  assert.equal(n('Robotics Process Automation'), n('Robotics Process Automation (RPA)'));
+  assert.equal(n('Social Ecommerce'), 'Social Commerce');
+  assert.notEqual(n('Robotics'), n('Robotics Process Automation'), 'robotics is not folded into RPA');
+}

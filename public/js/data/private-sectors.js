@@ -16,6 +16,8 @@ const CANONICAL = {
   // key: the spelling lower-cased with every non-letter removed
   advancedhardwareiot: 'Advanced Hardware & Technology',
   advancedhardwaretechnology: 'Advanced Hardware & Technology',
+  advancehardwaretechnology: 'Advanced Hardware & Technology', // "Advance" typo, 9 Dec 2026
+  advancehardwareandtechnology: 'Advanced Hardware & Technology',
   advancedhardwareandtechnology: 'Advanced Hardware & Technology',
   advancediothardware: 'Advanced Hardware & Technology',
   advancedtechnologyhardware: 'Advanced Hardware & Technology',
@@ -153,7 +155,10 @@ const SUB_FIX = {
   'Defence Tech': ['Defencetech', 'Defense Tech', 'Defensetech'],
   'K-12': ['K12'],
   'Lifesciences': ['Lifescience'],
-  'Listing & Discovery': ['Listing & Discoveries'],
+  'Listing & Discovery': ['Listing & Discoveries', 'Listing & Discovery Services'],
+  'Alcoholic Beverages': ['Alcohol Beverage', 'Alcohol Beverages'],
+  'Robotic Process Automation (RPA)': ['Robotics Process Automation (RPA)', 'Robotics Process Automation', 'Robotic Process Automation'],
+  'Social Commerce': ['Social Ecommerce', 'Social E-commerce'],
   'Last Mile Delivery': ['Last mile deliveries'],
   'Logistics SaaS': ['Logistic SaaS'],
   'Internet of Things (IoT) & Hardware': ['Internet Of Things(IoT) & Hardware'],
