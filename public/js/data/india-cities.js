@@ -19,6 +19,11 @@ export const INDIA_CITIES = Object.freeze([
   ['Tiruchirappalli', 10.79, 78.70, ['Trichy']], ['Hubballi', 15.36, 75.12, ['Hubli']], ['Belagavi', 15.85, 74.50, ['Belgaum']], ['Gandhinagar', 23.22, 72.65, []],
   ['Rajkot', 22.30, 70.80, []], ['Ludhiana', 30.90, 75.86, []], ['Amritsar', 31.63, 74.87, []], ['Kozhikode', 11.26, 75.78, ['Calicut']],
   ['Vijayawada', 16.51, 80.65, []], ['Jodhpur', 26.24, 73.02, []], ['Varanasi', 25.32, 82.97, []], ['Ghaziabad', 28.67, 77.45, []], ['Faridabad', 28.41, 77.32, []],
+  ['Thanjavur', 10.79, 79.14, ['Tanjore']], ['Hosur', 12.74, 77.83, []], ['Salem', 11.66, 78.15, []], ['Tirupati', 13.63, 79.42, []],
+  ['Puducherry', 11.94, 79.81, ['Pondicherry']], ['Agra', 27.18, 78.01, []], ['Meerut', 28.98, 77.71, []], ['Prayagraj', 25.44, 81.85, ['Allahabad']],
+  ['Gwalior', 26.22, 78.18, []], ['Jabalpur', 23.18, 79.95, []], ['Jamshedpur', 22.80, 86.20, []], ['Udaipur', 24.58, 73.71, []],
+  ['Jammu', 32.73, 74.86, []], ['Srinagar', 34.08, 74.80, []], ['Shimla', 31.10, 77.17, []], ['Kolhapur', 16.70, 74.24, []],
+  ['Chhatrapati Sambhajinagar', 19.88, 75.34, ['Aurangabad']], ['Bhilai', 21.21, 81.38, []], ['Manesar', 28.36, 76.94, []],
 ].map(([name, lat, lon, aliases]) => Object.freeze({ name, lat, lon, aliases: Object.freeze(aliases) })));
 
 const BY_WORD = new Map(INDIA_CITIES.flatMap((c) => [c.name, ...c.aliases].map((w) => [w.toLowerCase(), c])));
@@ -28,6 +33,15 @@ const WORDS = [...BY_WORD.keys()].sort((a, b) => b.length - a.length).map((w) =>
 const BASED = new RegExp(`\\b(${WORDS})[-\\s]+(?:based|headquartered|HQ'd)\\b|\\b(?:based|headquartered)\\s+(?:out\\s+of|in)\\s+(${WORDS})\\b|^\\s*(${WORDS})(?:['’]s)?\\s+(?:[a-z-]+\\s+){0,2}(?:start-?ups?|firms?|company|companies|maker|manufacturer|venture)\\b`, 'i');
 
 export const cityByName = (name) => BY_WORD.get(String(name || '').toLowerCase()) || null;
+
+/** The Indian city a free-text place names ("Bangalore, India", "Noida, Uttar Pradesh"), or null. A state
+ *  or a country alone ("Telangana", "India") names no city and returns null — it cannot go on a map. */
+export function cityInText(text) {
+  const t = String(text || '').trim();
+  if (!t) return null;
+  return cityByName(t.split(/[,(/]/)[0].trim())
+    || INDIA_CITIES.find((c) => [c.name, ...c.aliases].some((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(t))) || null;
+}
 
 /** The city a headline says a company is based in, or null. Returns the canonical city. */
 export function cityFromHeadline(title) {

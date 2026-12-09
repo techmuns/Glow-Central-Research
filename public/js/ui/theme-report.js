@@ -20,6 +20,17 @@ export const inr = (cr) => (Number.isFinite(cr) ? (cr >= 100000 ? `₹${(cr / 10
 const pct = (v) => (Number.isFinite(v) ? `${v > 0 ? '+' : ''}${v.toFixed(1)}%` : '—');
 const tone = (v) => (Number.isFinite(v) ? (v > 0 ? 'text-emerald-700' : v < 0 ? 'text-rose-700' : 'text-slate-700') : 'text-slate-400');
 const num = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '—');
+// A figure that does not exist says why in a word (the full reason on hover), never a bare dash: Screener
+// prints no P/E on a loss; a company listed months ago has no 6-month move; a stock not traded has no move.
+const WHY_WORD = [[/no P\/E/i, 'Loss'], [/six months|a month before/i, 'New listing'], [/not traded|no close between|fewer than two|no daily closes/i, 'Not traded'], [/book value/i, 'No book value'], [/could not be read/i, 'Not read']];
+function figure(x, field, text) {
+  const filled = x.filled?.fields?.includes(field) ? ` title="${esc(`From Screener's company page${x.filled.basis ? ` (${x.filled.basis})` : ''}, read ${day(x.filled.readAt)}${field === 'pb' && x.filled.pbDerived ? ` — P/B = ${x.filled.pbDerived}` : ''}`)}"` : '';
+  if (!/^—$/.test(text)) return filled ? `<span${filled}>${text}</span>` : text;
+  const note = x.notes?.[field];
+  if (!note) return '<span class="tr-muted" title="Neither the daily captures nor Screener carry this figure">—</span>';
+  const word = WHY_WORD.find(([re]) => re.test(note))?.[1] || 'n/a';
+  return `<span class="tr-muted tr-why" title="${esc(note)}">${esc(word)}</span>`;
+}
 
 function niceTop(max) {
   if (!(max > 0)) return 1;
@@ -126,10 +137,13 @@ function biggest(r, open) {
 }
 function valuations(r) {
   const rows = r.valuations.filter((v) => v.rounds);
-  const any = rows.some((v) => v.stated);
+  const items = r.valuations.flatMap((v) => v.items.map((x) => ({ ...x, stage: v.label }))).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const none = (cur) => `<span class="tr-muted" title="No valuation in ${cur} stated for this stage">none</span>`;
+  const FROM = { headline: 'the funding headline', press: 'a press report', database: 'a company database (an estimate)' };
   return card('Median valuation by stage', `<table class="tr-table"><thead><tr><th>Stage</th><th class="r">Rounds</th><th class="r">Valuation stated</th><th class="r">Median (US$)</th><th class="r">Median (₹)</th></tr></thead><tbody>
-    ${rows.map((v) => `<tr><td><i class="tr-dot" style="background:${STAGE_COLOR[v.stage]}"></i>${esc(v.label)}</td><td class="r">${v.rounds}</td><td class="r">${v.stated || '—'}</td><td class="r">${usd(v.medianUsdMn)}</td><td class="r">${inr(v.medianInrCr)}</td></tr>`).join('')}
-    </tbody></table><p class="tr-note">${any ? 'Only valuations a funding headline states are counted.' : 'None of the captured funding reports states a valuation, so no median is shown. Private Indian defence companies rarely publish one; a dash is an unknown, not a zero.'}</p>`, { id: 'valuation' });
+    ${rows.map((v) => `<tr><td><i class="tr-dot" style="background:${STAGE_COLOR[v.stage]}"></i>${esc(v.label)}</td><td class="r">${v.rounds}</td><td class="r">${v.stated}</td><td class="r">${v.medianUsdMn != null ? usd(v.medianUsdMn) : none('US dollars')}</td><td class="r">${v.medianInrCr != null ? inr(v.medianInrCr) : none('rupees')}</td></tr>`).join('')}
+    </tbody></table>${items.length ? `<p class="tr-mini-h">The valuations counted (${items.length})</p><ol class="tr-news">${items.map((x) => `<li><span class="tr-muted">${esc(day(x.date))}</span> <button type="button" class="tr-link tr-strong" data-tr-company="${esc(x.company)}">${esc(x.company)}</button> ${esc(x.text)} <span class="tr-muted">· ${esc(x.stage)} · from ${esc(FROM[x.from])}</span> ${link(x.url, x.publisher || 'source')}</li>`).join('')}</ol>` : ''}
+    <p class="tr-note">${items.length ? 'Only a valuation a source states is counted: the round’s own headline, a press report found by the desk’s web research, or Inc42’s company database (an estimate, and said to be one). Dollars and rupees are never converted, so each currency has its own median.' : 'None of the captured funding reports states a valuation, so no median is shown. Private Indian defence companies rarely publish one; a dash is an unknown, not a zero.'}</p>`, { id: 'valuation' });
 }
 // Cities on a plot placed by each city's latitude and longitude. No country outline is drawn: a rough border
 // would be a wrong map, and the dots alone show where the companies are.
@@ -138,24 +152,46 @@ function mapCard(r, stageFilter, ai) {
   const px = (lon) => 20 + ((lon - lon0) / (lon1 - lon0)) * (W - 40), py = (lat) => 14 + ((lat1 - lat) / (lat1 - lat0)) * (H - 28);
   const shown = r.topCities.map((c) => ({ ...c, companies: c.companies.filter((x) => stageFilter === 'all' || x.stage === stageFilter) })).filter((c) => c.companies.length);
   const max = Math.max(...shown.map((c) => c.companies.length), 1);
-  const dots = shown.map((c) => { const rr = 6 + 14 * Math.sqrt(c.companies.length / max); return `<g data-tr-city="${esc(c.city.name)}"><circle cx="${px(c.city.lon)}" cy="${py(c.city.lat)}" r="${rr}" fill="${CHART_COLORS[0]}" fill-opacity=".75" stroke="#fff" stroke-width="1.5"><title>${esc(`${c.city.name}: ${c.companies.map((x) => x.name).join(', ')}`)}</title></circle><text x="${px(c.city.lon) + rr + 3}" y="${py(c.city.lat) + 4}" font-size="11" font-weight="600" ${ink(700, '51 65 85')}>${esc(c.city.name)} ${c.companies.length}</text></g>`; }).join('');
+  // Labels never overlap: biggest cities first, each tries right, left, above and below its dot and is
+  // left off (the dot keeps its tooltip, the bar list names it) when every spot is taken.
+  const placedBoxes = [];
+  const fits = (b) => b.x >= 2 && b.x + b.w <= W - 2 && b.y >= 2 && b.y + b.h <= H - 2 && !placedBoxes.some((o) => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h);
+  const circles = shown.map((c) => ({ c, x: px(c.city.lon), y: py(c.city.lat), rr: 6 + 14 * Math.sqrt(c.companies.length / max) }));
+  for (const d of circles) placedBoxes.push({ x: d.x - d.rr, y: d.y - d.rr, w: 2 * d.rr, h: 2 * d.rr });
+  const labels = new Map();
+  for (const d of [...circles].sort((a, b) => b.c.companies.length - a.c.companies.length)) {
+    const text = `${d.c.city.name} ${d.c.companies.length}`, w = text.length * 6.2, h = 13;
+    const spots = [{ x: d.x + d.rr + 3, y: d.y - h / 2 }, { x: d.x - d.rr - 3 - w, y: d.y - h / 2 }, { x: d.x - w / 2, y: d.y - d.rr - h - 1 }, { x: d.x - w / 2, y: d.y + d.rr + 1 }];
+    const own = placedBoxes.findIndex((o) => o.x === d.x - d.rr && o.y === d.y - d.rr);
+    const mine = placedBoxes.splice(own, 1)[0];
+    const spot = spots.find((b) => fits({ ...b, w, h }));
+    placedBoxes.push(mine);
+    if (spot) { placedBoxes.push({ ...spot, w, h }); labels.set(d.c.city.name, { x: spot.x, y: spot.y + h - 3, text }); }
+  }
+  const dots = circles.map(({ c, x, y, rr }) => { const l = labels.get(c.city.name); return `<g data-tr-city="${esc(c.city.name)}"><circle cx="${x}" cy="${y}" r="${rr}" fill="${CHART_COLORS[0]}" fill-opacity=".75" stroke="#fff" stroke-width="1.5"><title>${esc(`${c.city.name}: ${c.companies.map((z) => z.name).join(', ')}`)}</title></circle>${l ? `<text x="${l.x}" y="${l.y}" font-size="11" font-weight="600" ${ink(700, '51 65 85')}>${esc(l.text)}</text>` : ''}</g>`; }).join('');
   const chip = (id, label) => `<button type="button" data-tr-stage="${id}" aria-pressed="${stageFilter === id}" class="tr-seg${stageFilter === id ? ' is-on' : ''}">${esc(label)}</button>`;
   const placed = r.companies.length - r.unplaced.length;
-  const fromAi = r.companies.filter((c) => c.city?.from === 'ai' && c.city.city).length, fromHead = r.companies.filter((c) => c.city?.from === 'headline').length;
+  const by = (from) => r.companies.filter((c) => c.city?.city && c.city.from === from).length;
+  const fromHead = by('headline'), fromWeb = by('research'), fromAi = by('ai');
   const missing = r.unplaced.length;
+  // Only a company nobody has asked the AI about yet can be looked up; one already read and naming no
+  // Indian city is not asked again (the button used to count those and then do nothing).
+  const disputed = r.unplaced.filter((c) => c.city?.note).length;
+  const unread = Number.isFinite(ai.unread) ? ai.unread : missing - disputed;
   const busy = ai.running;
+  const sources = [fromHead && `${fromHead} from a funding headline`, fromWeb && `${fromWeb} from cited web research`, fromAi && `${fromAi} from the AI reading of the company (saved, with its sources)`].filter(Boolean).join(', ');
   return card('Where the companies are', `<div class="tr-toolbar">${chip('all', 'All stages')}${STAGES.filter((s) => r.companies.some((c) => c.stage === s.id)).map((s) => chip(s.id, s.label)).join('')}</div>
     <div class="tr-map-wrap"><svg viewBox="0 0 ${W} ${H}" class="tr-map" role="img" aria-label="Private companies by city"><rect x="0" y="0" width="${W}" height="${H}" rx="14" class="tr-map-bg"/>${dots || `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="12" ${ink(500, '100 116 139')}>No city known yet</text>`}</svg>
     <div class="tr-map-side"><p class="tr-mini-h">Top cities</p>${hbars(shown.slice(0, 10).map((c) => ({ label: c.city.name, value: c.companies.length, title: c.companies.map((x) => x.name).join(', ') })), { format: (v) => `${v} compan${v === 1 ? 'y' : 'ies'}` }) || ''}
-      <p class="tr-note">${placed} of ${r.companies.length} companies placed — ${fromHead} from a funding headline, ${fromAi} from the AI reading of the company (saved, with its sources). ${missing ? `${missing} not known yet.` : ''}</p>
-      ${missing && ai.available ? `<button type="button" data-tr-ai-fill class="tr-ai-btn" ${busy ? 'disabled' : ''}>${busy ? `Reading… ${esc(ai.progress || '')}` : `Find the missing cities with AI (${missing})`}</button><p class="tr-note">About 20 seconds a company, a few at a time. Each answer is saved for the whole desk and cited.</p>` : ''}
+      <p class="tr-note">${placed} of ${r.companies.length} companies placed${sources ? ` — ${sources}` : ''}.${missing ? ` ${missing} not placed: ${[disputed && `${disputed} where the sources disagree on the city (hover “Sources differ” below)`, unread && `${unread} not looked up yet`, missing - disputed - unread > 0 && `${missing - disputed - unread} whose funding reports, the pages checked and the AI reading name no Indian city`].filter(Boolean).join('; ')}.` : ''}</p>
+      ${unread && ai.available ? `<button type="button" data-tr-ai-fill class="tr-ai-btn" ${busy ? 'disabled' : ''}>${busy ? `Reading… ${esc(ai.progress || '')}` : `Look up the ${unread} not read yet with AI`}</button><p class="tr-note">About 20 seconds a company, a few at a time. Each answer is saved for the whole desk and cited.</p>` : ''}
       ${ai.message ? `<p class="tr-note">${esc(ai.message)}</p>` : ''}</div></div>
     <p class="tr-note">Dots are placed by each city’s own latitude and longitude; no border is drawn.</p>`, { id: 'map', wide: true });
 }
 function segmentsCard(r) {
   return card('Segments', `<table class="tr-table"><thead><tr><th>Segment</th><th class="r">Companies</th><th class="r">Rounds</th><th class="r">Raised (US$)</th><th>Examples</th></tr></thead><tbody>
     ${r.segments.map((s) => `<tr><td>${esc(s.label)}</td><td class="r">${s.companies}</td><td class="r">${s.rounds}</td><td class="r">${s.usdRounds ? usd(s.usdMn) : '—'}${s.inrCr ? ` <span class="tr-muted">+ ${inr(s.inrCr)}</span>` : ''}</td><td class="tr-muted">${s.names.slice(0, 4).map((n) => `<button type="button" class="tr-link" data-tr-company="${esc(n)}">${esc(n)}</button>`).join(', ')}${s.names.length > 4 ? ` +${s.names.length - 4}` : ''}</td></tr>`).join('')}
-    </tbody></table><p class="tr-note">A company’s segment is the first of ${SEGMENTS.length} word lists its own name, description or funding headlines match — a word, not a verified business line. “Not stated” fills in as the AI readings arrive.</p>`, { id: 'segments', wide: true });
+    </tbody></table><p class="tr-note">A company’s segment is the first of ${SEGMENTS.length} word lists its own name, its description (its own site, or the cited web research) or its funding headlines match — a word, not a verified business line.</p>`, { id: 'segments', wide: true });
 }
 function investorsCard(r) {
   return card('Investors', `<div class="tr-two"><div><p class="tr-mini-h">Unique investors a year</p>${bars({ points: r.investorsByYear.map((y) => ({ label: y.year, value: y.unique })), width: 300, height: 160, format: (v) => String(Math.round(v)), unitNote: 'Unique investors per year' })}</div>
@@ -167,13 +203,23 @@ function exitsCard(r) {
     ? `<table class="tr-table"><thead><tr><th>Date</th><th>Company</th><th>Deal</th><th>Source</th></tr></thead><tbody>${r.exits.map((x) => `<tr><td>${esc(day(x.date))}</td><td>${esc(x.company)}</td><td>${esc(x.kind === 'merger' ? 'Merger' : `Acquired${x.acquirer ? ` by ${x.acquirer}` : ''}`)}</td><td>${link(x.url, x.publisher || 'source')}</td></tr>`).join('')}</tbody></table>`
     : `<p class="tr-big-note">No acquisition, merger or listing of a private company in this theme is in the captures.</p><p class="tr-note">The captures report announced deals from Inc42 and the funding news; an exit nobody reported is not here. Recent defence IPOs of listed suppliers sit in the listed table below.</p>`, { id: 'exits' });
 }
+// The city with where it came from: a funding headline or a cited web page links to its source; the AI
+// reading is tagged AI. A company placed by none says so in words rather than a bare dash.
+function cityCell(c) {
+  const k = c.city;
+  if (!k?.city) return k?.note ? `<span class="tr-muted tr-why" title="${esc(k.note)}">Sources differ</span>` : `<span class="tr-muted" title="${esc(k?.text ? `The AI reading names "${k.text}", not an Indian city` : 'No funding report, cited page or AI reading names its city')}">Not stated</span>`;
+  const name = esc(k.city.name);
+  if (k.from === 'ai') return `${name} <span class="tr-ai-tag" title="From the saved AI reading of the company: ${esc(k.text || '')}">AI</span>`;
+  const why = k.from === 'research' ? `From ${k.publisher || 'a cited web page'}: ${k.title || ''}` : `From the funding headline: ${k.title || ''}`;
+  return k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer" class="tr-link" title="${esc(why)}">${name}</a>${k.from === 'research' ? ' <span class="tr-ai-tag tr-web-tag" title="' + esc(why) + '">web</span>' : ''}` : `<span title="${esc(why)}">${name}</span>`;
+}
 function companiesCard(r) {
   const rows = [...r.companies].sort((a, b) => String(b.latest?.date || '').localeCompare(String(a.latest?.date || '')) || a.name.localeCompare(b.name));
   return card('Private companies', `<div class="tr-scroll"><table class="tr-table"><thead><tr><th>Company</th><th>City</th><th>Stage</th><th class="r">Latest round</th><th>Date</th><th>Segment</th><th>Investors</th></tr></thead><tbody>
     ${rows.map((c) => `<tr><td><button type="button" class="tr-link tr-strong" data-tr-company="${esc(c.name)}">${esc(c.name)}</button>${c.family ? ' <span class="tr-pill">Family holding</span>' : ''}${c.about ? `<span class="tr-about">${esc(String(c.about).slice(0, 140))}${String(c.about).length > 140 ? '…' : ''}</span>` : ''}</td>
-      <td>${c.city?.city ? `${esc(c.city.city.name)}${c.city.from === 'ai' ? ' <span class="tr-ai-tag" title="From the saved AI reading of the company">AI</span>' : ''}` : '<span class="tr-muted">—</span>'}</td>
-      <td><i class="tr-dot" style="background:${STAGE_COLOR[c.stage]}"></i>${esc(stageLabel(c.stage))}</td><td class="r">${esc(c.latest?.amount || '—')}</td><td>${esc(day(c.latest?.date))}</td>
-      <td>${esc(SEGMENTS.find((s) => s.id === c.segment)?.label || '—')}</td><td class="tr-muted">${esc(String(c.latest?.investors || '—').slice(0, 70))}</td></tr>`).join('')}
+      <td>${cityCell(c)}</td>
+      <td><i class="tr-dot" style="background:${STAGE_COLOR[c.stage]}"></i>${esc(stageLabel(c.stage))}</td><td class="r">${esc(c.latest?.amount || 'Not disclosed')}</td><td>${esc(day(c.latest?.date))}</td>
+      <td>${c.segment ? esc(SEGMENTS.find((s) => s.id === c.segment)?.label || c.segment) : '<span class="tr-muted" title="Its name, description and funding headlines match none of the segment word lists">Not stated</span>'}${c.fit ? ` <span class="tr-pill is-muted" title="${esc(c.fit.reason)}">${c.fit.kind === 'not-defence' ? 'Not defence' : 'Name checked'}</span>` : ''}</td><td class="tr-muted">${esc(String(c.latest?.investors || 'Not named').slice(0, 70))}</td></tr>`).join('')}
     </tbody></table></div><p class="tr-note">Click a company for what it does, its business model, its competitors and its news — Claude reads it on open, with sources.</p>`, { id: 'companies', wide: true });
 }
 
@@ -185,11 +231,11 @@ function industryCard(r, d) {
   const stats = `<div class="tr-stats">${stat('Companies', String(I.companies), `${I.prime} defence businesses · ${I.b2b2g} supply them · ${I.direct} sell to government`)}${stat('Market cap', esc(I.withCap ? inr(I.marketCapCr) : '—'), `${I.withCap} with a figure`)}${stat('Median P/E', esc(num(I.medianPe)), `${I.withPe} companies`)}${stat('Median P/B', esc(num(I.medianPb, 2)), `${I.withPb} companies`)}
     ${stat('1 day', `<span class="${tone(I.change1d.value)}">${esc(pct(I.change1d.value))}</span>`, `${I.change1d.n} priced · by market cap`)}${stat('1 month', `<span class="${tone(I.change1m.value)}">${esc(pct(I.change1m.value))}</span>`, `${I.change1m.n} priced · by market cap`)}${stat('6 months', `<span class="${tone(I.change6m.value)}">${esc(pct(I.change6m.value))}</span>`, `${I.change6m.n} priced · by market cap`)}</div>`;
   const row = (x) => `<tr><td><span class="tr-strong">${esc(x.name)}</span> <span class="tr-muted">${esc(x.ticker || '')}</span>${x.inBook ? ' <span class="tr-pill">Your holding</span>' : ''}</td><td class="tr-muted">${esc(READING_SHORT[x.reading] || x.reading)}</td>
-    <td class="r">${Number.isFinite(x.cmp) ? `₹${x.cmp.toLocaleString('en-IN')}` : '—'}</td><td class="r ${tone(x.change1d)}">${pct(x.change1d)}</td><td class="r ${tone(x.change1m)}">${pct(x.change1m)}</td><td class="r ${tone(x.return6m)}">${pct(x.return6m)}</td>
-    <td class="r">${inr(x.marketCapCr)}</td><td class="r">${num(x.pe)}</td><td class="r">${num(x.pb, 2)}</td><td class="r">${x.primeOrders || x.govOrders ? `${x.primeOrders + x.govOrders}` : '—'}</td></tr>`;
+    <td class="r">${figure(x, 'cmp', Number.isFinite(x.cmp) ? `₹${x.cmp.toLocaleString('en-IN')}` : '—')}</td><td class="r ${tone(x.change1d)}">${figure(x, 'change1d', pct(x.change1d))}</td><td class="r ${tone(x.change1m)}">${figure(x, 'change1m', pct(x.change1m))}</td><td class="r ${tone(x.return6m)}">${figure(x, 'return6m', pct(x.return6m))}</td>
+    <td class="r">${figure(x, 'marketCapCr', inr(x.marketCapCr))}</td><td class="r">${figure(x, 'pe', num(x.pe))}</td><td class="r">${figure(x, 'pb', num(x.pb, 2))}</td><td class="r">${(x.primeOrders || 0) + (x.govOrders || 0)}</td></tr>`;
   const rows = r.listed.map(row).join('') + (r.mentions.length ? `<tr class="tr-group"><td colspan="10">Also mention defence in their filings, customer not named yet — not in the totals above (${r.mentions.length})</td></tr>${r.mentions.map(row).join('')}` : '');
   return card('Listed companies — the industry', `${stats}<div class="tr-scroll"><table class="tr-table"><thead><tr><th>Company</th><th>Role</th><th class="r">Price</th><th class="r">1D</th><th class="r">1M</th><th class="r">6M</th><th class="r">Market cap</th><th class="r">P/E</th><th class="r">P/B</th><th class="r">Defence orders</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="tr-note">The totals and medians cover the ${I.companies} companies the theme can place: a defence business, a supplier its own filings name, or an exchange industry of Aerospace & Defence. Market cap, P/E and P/B as Screener publishes them (read ${esc(day(d.inputs?.fundamentalsAt))}); price and moves from the daily price capture (${esc(day(d.inputs?.pricesAsOf))} close). A dash is a company those captures do not carry (many SME listings). Industry moves are weighted by market cap over the companies priced. Role is read from the buyer its own filings name.</p>`, { id: 'industry', wide: true });
+    <p class="tr-note">The totals and medians cover the ${I.companies} companies the theme can place: a defence business, a supplier its own filings name, or an exchange industry of Aerospace & Defence. Market cap, P/E and P/B as Screener publishes them (read ${esc(day(d.inputs?.fundamentalsAt))}); price and moves from the daily price capture (${esc(day(d.inputs?.pricesAsOf))} close). A company those captures do not carry (SME listings, recent IPOs) is read from Screener’s own company page and chart${d.inputs?.marketExtraAt ? ` (${esc(day(d.inputs.marketExtraAt))})` : ''} — hover a figure to see. A figure that does not exist says why: Loss (no P/E), New listing (not six months of prices yet), Not traded. Industry moves are weighted by market cap over the companies priced. Role is read from the buyer its own filings name.</p>`, { id: 'industry', wide: true });
 }
 function newsCard(d) {
   const items = (d.signals || []).filter((s) => s.kind === 'news' && s.india !== false).slice(0, 8);

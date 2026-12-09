@@ -24,6 +24,7 @@ import { readPrivateCompanies, privateCompanyMatcher, nameKey } from '../public/
 import { withCanonicalSectors } from '../public/js/data/private-sectors.js';
 import { fundingRoundType } from '../public/js/data/funding-round-types.js';
 import { cityFromHeadline } from '../public/js/data/india-cities.js';
+import { fillFromMarketExtra } from './lib/theme-market-fill.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const P = (...p) => resolve(ROOT, 'public/data', ...p);
@@ -77,7 +78,33 @@ function monthChange(t) {
   return base && base[1] > 0 ? Math.round((last / base[1] - 1) * 1000) / 10 : null;
 }
 // A valuation only where a funding headline states one ("at a valuation of $120 Mn").
+// The listed companies the daily captures do not price (SME boards, recent listings): Screener's own page,
+// read by scripts/scrape-theme-market.mjs. Only a missing field is filled, and the row says so.
+const marketExtra = readJson(P('themes', 'market-extra.json'), null);
+// The desk's cited web research on the theme's private companies (scripts/fixtures/theme-private-facts.json):
+// where each is based, what it makes, a round's stage and a stated valuation — every fact with the page and
+// the words it was read from. A headline's own reading always wins; research fills only what no headline says.
+const privateFacts = readJson(resolve(ROOT, 'scripts/fixtures/theme-private-facts.json'), { companies: {} }).companies || {};
+const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return null; } };
+const daysApart = (a, b) => Math.abs(Date.parse(String(a).slice(0, 10)) - Date.parse(String(b).slice(0, 10))) / 86400000;
+/** A captured round, with the stage and valuation the research found for it — only where no headline said. */
+function withResearch(round, facts) {
+  if (!facts || !round.date) return round;
+  const out = { ...round };
+  if (out.stage === 'Unspecified') {
+    const f = (facts.rounds || []).find((x) => x.date && daysApart(x.date, round.date) <= 7 && fundingRoundType(x.stage) !== 'Unspecified');
+    if (f) { out.roundAsPrinted = round.round; out.round = f.stage; out.stage = fundingRoundType(f.stage); out.stageFrom = { url: f.url, quote: f.quote, publisher: hostOf(f.url) }; }
+  }
+  if (!out.valuation) {
+    const v = (facts.valuations || []).filter((x) => x.date && x.text && daysApart(x.date, round.date) <= 60).sort((a, b) => daysApart(a.date, round.date) - daysApart(b.date, round.date))[0];
+    if (v) { out.valuation = v.text; out.valuationFrom = { url: v.url, quote: v.quote, date: v.date, publisher: hostOf(v.url), source: v.source || 'press' }; }
+  }
+  return out;
+}
 const VALUATION = /valu(?:ation|ed)\s+(?:of\s+|at\s+)?(?:around\s+|about\s+|nearly\s+|over\s+)?((?:us\$|\$|₹|rs\.?\s?|inr\s?)\s?[\d,.]+\s*(?:million|mn|billion|bn|crores?|cr|lakh)?)/i;
+// …and the other word order a headline uses: "raises Rs 170 Cr at Rs 2,025 Cr valuation".
+const VALUATION_AFTER = /\bat\s+(?:a\s+)?((?:us\$|\$|₹|rs\.?\s?|inr\s?)\s?[\d,.]+\s*(?:million|mn|billion|bn|crores?|cr|lakh)?)\s+(?:post[- ]money\s+|pre[- ]money\s+)?valuation/i;
+const valuationIn = (title) => VALUATION.exec(title || '') || VALUATION_AFTER.exec(title || '');
 const book = readJson(P('portfolio-companies.json'), {});
 const bookTickers = new Set((book.holdings || []).filter((h) => h.ticker).map((h) => h.ticker));
 const privateFamily = readPrivateCompanies(book);
@@ -181,7 +208,7 @@ function build(theme) {
       orderValueCr: m.values.size ? Math.round([...m.values.values()].reduce((a, v) => a + v.crore, 0) * 100) / 100 : null,
       ordersWithValue: m.values.size, foreignOrders: m.foreignOrders,
       largestOrder: (([top]) => (top ? { crore: top.crore, stated: top.stated, date: top.date, text: top.text, url: top.url } : null))([...m.values.values()].sort((a, b) => b.crore - a.crore)) };
-  }).sort((a, b) => (b.primeOrders - a.primeOrders) || (b.orders - a.orders) || (b.themeFilings - a.themeFilings) || String(a.name).localeCompare(String(b.name)));
+  }).map((row) => fillFromMarketExtra(row, marketExtra, now)).sort((a, b) => (b.primeOrders - a.primeOrders) || (b.orders - a.orders) || (b.themeFilings - a.themeFilings) || String(a.name).localeCompare(String(b.name)));
 
   // Private companies: funding rounds filed under the theme's sub-sectors, or carrying its words.
   const priv = new Map();
@@ -193,14 +220,17 @@ function build(theme) {
     const why = theme.privateSubsectors.test(sub) ? `filed under ${sub}` : isThemeText(theme, text) || theme.nameWords.test(d.company || '') ? (theme.custom ? 'its funding report carries the theme’s words' : 'its funding report mentions defence or aerospace') : '';
     if (!why) continue;
     const key = nameKey(d.company); if (!key) continue;
-    const p = priv.get(key) || { name: d.company, key, deals: [], why: new Set() };
+    // Inc42 marks some names with a footnote asterisk ("Enercomp**"); the name is the name without it.
+    const p = priv.get(key) || { name: String(d.company).replace(/\s*[*†‡]+\s*$/, ''), key, deals: [], why: new Set() };
     p.deals.push(d); p.why.add(why); priv.set(key, p);
   }
   const privateRows = [...priv.values()].map((p) => {
     p.deals.sort((a, b) => String(b.dateISO || b.date || '').localeCompare(String(a.dateISO || a.date || '')));
     const d = p.deals[0], src = d.sources?.[0] || {};
     const profile = profiles[p.key] || Object.values(profiles).find((x) => nameKey(x.name) === p.key) || null;
-    const about = profile?.status === 'found' ? profile.sources?.[0] : null;
+    const facts = privateFacts[p.key] || null;
+    // A captured description of a different company with the same name (research says so) is not shown.
+    const about = profile?.status === 'found' && !facts?.fit?.replacesAbout ? profile.sources?.[0] : null;
     // What the company's own description says about its customers — read, never guessed.
     let hint = null;
     if (about?.text) {
@@ -215,11 +245,13 @@ function build(theme) {
       about: about ? { text: clip(about.text, 280), url: about.url || null, kind: about.kind || null } : null, customerHint: hint, family: family ? family.name : null,
       // The report (founder, 9 Dec 2026): every captured round, the city a headline says it is based in,
       // and a valuation only where a headline states one — each with the headline it was read from.
-      city: (() => { for (const x of p.deals) for (const src of x.sources || []) { const c = cityFromHeadline(src.title); if (c) return { name: c.name, title: clip(src.title, 200), url: src.url || null, publisher: src.publisher || null }; } return null; })(),
-      rounds: p.deals.slice(0, 30).map((x) => { const src = x.sources?.[0] || {}; const v = (x.sources || []).map((s) => VALUATION.exec(s.title || '')).find(Boolean);
+      city: (() => { for (const x of p.deals) for (const src of x.sources || []) { const c = cityFromHeadline(src.title); if (c) return { name: c.name, from: 'headline', title: clip(src.title, 200), url: src.url || null, publisher: src.publisher || null }; }
+        const f = facts?.city; return f?.name && f.url ? { name: f.name, from: 'research', title: clip(f.quote || '', 200), url: f.url, publisher: hostOf(f.url) } : null; })(),
+      facts: facts ? { what: facts.what || null, founded: facts.founded || null, website: facts.website || null, fit: facts.fit || null, cityNote: facts.cityNote || null } : null,
+      rounds: p.deals.slice(0, 30).map((x) => { const src = x.sources?.[0] || {}; const v = (x.sources || []).map((s) => valuationIn(s.title)).find(Boolean);
         return { date: x.dateISO || x.date || null, kind: x.kind || 'funding', status: x.status || 'announced', round: x.round || null, stage: fundingRoundType(x.round),
           amount: x.amount || null, currency: x.currency || null, amountValue: Number.isFinite(x.amountValue) ? x.amountValue : null, investors: x.investors || '', lead: x.leadInvestor || '',
-          acquirer: x.acquirer || '', valuation: v ? v[1].trim() : null, title: clip(src.title || x.title || '', 200), url: src.url || x.sourceUrl || x.url || null, publisher: src.publisher || x.publisher || 'Inc42 Funding Galore' }; }) };
+          acquirer: x.acquirer || '', valuation: v ? v[1].trim() : null, title: clip(src.title || x.title || '', 200), url: src.url || x.sourceUrl || x.url || null, publisher: src.publisher || x.publisher || 'Inc42 Funding Galore' }; }).map((r) => withResearch(r, facts)) };
   }).sort((a, b) => String(b.latest.date || '').localeCompare(String(a.latest.date || '')) || a.name.localeCompare(b.name));
 
   // Signals: filings of member companies, theme headlines, and theme funding rounds — newest first.
@@ -296,7 +328,7 @@ function build(theme) {
     _provenance: 'Built by scripts/build-theme-tracker.mjs from the committed captures (exchange filings, market news, private funding rounds) under the rules in public/js/data/themes.js. Every reading travels with the record it came from; nothing is fetched or generated.',
     version: 1, themeId: theme.id, custom: theme.custom ? { label: theme.label, words: theme.wordList, excludeWords: theme.excludeWordList, include: theme.include, exclude: theme.exclude, createdBy: theme.createdBy, createdAt: theme.createdAt } : undefined,
     inputs: { filingsFrom: filingSpan.from, filingsTo: filingSpan.to, filingDays: FILING_DAYS, filings: filings.length, newsCapturedAt: newsHead.capturedAt || null, newsDays: NEWS_DAYS,
-      fundingDeals: deals.length, pricesAsOf: techMeta.price_date || null, bookAsOf: book.asOf || null, thesisDays: THESIS_DAYS, fundamentalsAt: fundaFile.capturedAt || null },
+      fundingDeals: deals.length, pricesAsOf: techMeta.price_date || null, bookAsOf: book.asOf || null, thesisDays: THESIS_DAYS, fundamentalsAt: fundaFile.capturedAt || null, marketExtraAt: marketExtra?.generatedAt || null },
     programmes, thesesFound: thesesFound.slice(0, 60), thesesFoundCount: thesesFound.length,
     public: publicRows, private: privateRows, signals: signals.slice(0, SIGNALS_KEEP), signalCount: signals.length,
   };

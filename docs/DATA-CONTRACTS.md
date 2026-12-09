@@ -6118,8 +6118,24 @@ model). It adds these fields to each tracker file; a file built before them simp
 - `public[].marketCapCr | pe | pb` (Screener, through `funnel-fundamentals.json`), `change1d | change1m |
   priceDate` (the daily price capture); `inputs.fundamentalsAt`.
 - `GET /api/private-company-ai?names=A|B|…` (≤200, free, never a model call) returns `{ ok, configured,
-  entries: { key: savedEntry } }` for the Report's map; "Find the missing cities with AI" runs the ordinary
-  POST lookup per company, three at a time, under the same daily limit.
+  entries: { key: savedEntry } }` for the Report's map; "Look up the N not read yet with AI" runs the ordinary
+  POST lookup only for companies with no saved reading, three at a time, under the same daily limit (it is
+  not offered once every unplaced company has been read).
+- **Cited research** — `scripts/fixtures/theme-private-facts.json` `{ note, reviewedAt, companies: { nameKey:
+  { name, city?: { name, url, quote }, cityNote?, what?: { text, url }, founded?: { year, url }, website?,
+  rounds?: [{ date, stage, url, quote }], valuations?: [{ date, text, round, url, quote, source: press |
+  database }], fit?: { kind: not-defence | identity, reason, replacesAbout? } } } }`. The build uses a fact
+  only where no headline says it: `private[].city` gains `from: headline | research`; `private[].facts`
+  carries `what, founded, website, fit, cityNote`; a round matched within 7 days gains `round`/`stage` with
+  `roundAsPrinted` and `stageFrom`, and within 60 days a `valuation` with `valuationFrom { url, quote, date,
+  publisher, source }`. A headline's own valuation is also read in the order "at Rs 2,025 Cr valuation".
+- **Listed gaps** — `public/data/themes/market-extra.json` (`scripts/scrape-theme-market.mjs`): `{ generatedAt,
+  source, note, wanted, read, skipped, stopped, failed[], companies: { tickerOrKey: { url, basis
+  (consolidated where Screener has it), cmp, marketCapCr, pe, peNote, bookValue, pb (= cmp ÷ bookValue),
+  pbNote, change1d, change1m, return6m, priceDate, firstCloseDate, notes, readAt } } }`. The build fills only
+  a missing `public[]` field and adds `filled { source, url, basis, readAt, priceDate, fields[] }` and
+  `notes { field: why it is empty }`; a move from a close more than 10 days old is not filled.
+  `inputs.marketExtraAt` is the file's time.
 
 The market context (`public/js/data/defence-india-context.js`) is reproduced as published — SIPRI, the
 Ministry of Defence via PIB and Parliament, MP-IDSA, Tracxn via PTI/IANS — each series with its own link and

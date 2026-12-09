@@ -2,8 +2,8 @@ name: Theme tracker
 
 # GLOW-OWNED (C1–C9). Rebuilds public/data/themes/<theme>.json — each theme's listed companies (read from
 # the buyer their own filings name), private companies, sector map and updates — from the committed
-# captures whenever filings, news, funding or prices land. Nothing is fetched: the builder reads committed
-# files only. The hourly schedule is a fallback; GitHub's scheduler is best effort and the workflow_run
+# captures whenever filings, news, funding or prices land. The builder reads committed files only; one step
+# reads Screener for the listed companies those captures do not price (scrape-theme-market.mjs). The hourly schedule is a fallback; GitHub's scheduler is best effort and the workflow_run
 # triggers carry the cadence.
 
 on:
@@ -46,6 +46,14 @@ jobs:
         run: node scripts/sync-custom-themes.mjs
 
       - name: Build the theme trackers
+        run: node scripts/build-theme-tracker.mjs
+
+      # The listed companies the daily captures do not price (SME boards, recent listings): Screener's own
+      # company page and price chart, read at most every 6 hours; then the trackers are rebuilt with them.
+      - name: Read the listed gaps from Screener
+        run: node scripts/scrape-theme-market.mjs
+
+      - name: Rebuild the theme trackers with the listed gaps filled
         run: node scripts/build-theme-tracker.mjs
 
       - name: Commit the theme trackers to main

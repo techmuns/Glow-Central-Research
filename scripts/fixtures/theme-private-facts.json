@@ -1,0 +1,1548 @@
+{
+ "note": "The desk's cited web research on the Defence (India) theme's private companies, reviewed 9 Dec 2026. Every fact carries the page it was read from and the words on that page. The theme build uses a fact only where no funding headline already says it. A valuation marked \"database\" is a company-database figure (Inc42's company pages), not a press report.",
+ "reviewedAt": "2026-12-09",
+ "companies": {
+  "apollyondynamics": {
+   "name": "Apollyon Dynamics",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://www.uniindia.com/business-economy/business-telangana-apollyon-fund-raise/270938",
+    "quote": "Hyderabad-based defence technology startup Apollyon Dynamics"
+   },
+   "what": {
+    "text": "Develops autonomous unmanned systems for the Indian armed forces, including a jet-powered strike drone, an interceptor drone and a maritime system.",
+    "url": "https://www.equitybulls.com/news/380358/tonbo-imaging-hbl-engineering-invest-unmanned-systems"
+   },
+   "founded": {
+    "year": "2025",
+    "url": "https://yourstory.com/2025/12/hyderabad-student-startup-apollyon-dynamics-defence-tech-kamikaze-drones"
+   },
+   "website": "https://apollyondynamics.com"
+  },
+  "cellegantenergy": {
+   "name": "Cellegant Energy",
+   "city": {
+    "name": "Gandhinagar",
+    "url": "https://inc42.com/company/cellegant-energy/",
+    "quote": "Cellegant Energy is headquartered in Gandhinagar, India."
+   },
+   "what": {
+    "text": "IIT Gandhinagar professor-founded startup developing hybrid hydrogen fuel-cell electric drivetrains that extend the flight time of drones and UAVs.",
+    "url": "https://dealroom.co/news/169599-cellegant-raises-275k-to-build-hydrogen-powered-drones-in-india/"
+   },
+   "founded": {
+    "year": "2022",
+    "url": "https://inc42.com/company/cellegant-energy/"
+   },
+   "website": "https://cellegantenergy.com"
+  },
+  "dheyatech": {
+   "name": "DheyaTech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2026/09/dheyatech-raises-rs-43-crore-micro-gas-turbine-engine",
+    "quote": "Bengaluru-based deep-tech company DheyaTech"
+   },
+   "what": {
+    "text": "Builds small gas turbine engines (20-400 kgf thrust) for drones, aerial platforms and energy systems, plus hydrogen energy components.",
+    "url": "https://yourstory.com/2026/09/dheyatech-raises-rs-43-crore-micro-gas-turbine-engine"
+   },
+   "founded": {
+    "year": "2018",
+    "url": "https://yourstory.com/2026/09/dheyatech-raises-rs-43-crore-micro-gas-turbine-engine"
+   },
+   "website": "https://www.dheyatech.com",
+   "rounds": [
+    {
+     "date": "2026-09-17",
+     "stage": "Pre-Series A",
+     "url": "https://indianstartuptimes.com/investment/dheyatech-raises-%e2%82%b943-crore-in-pre-series-a-round-led-by-avaana-capital",
+     "quote": "has raised ₹43 crore in a pre-Series A funding round led by Avaana Capital"
+    }
+   ]
+  },
+  "kshatralabs": {
+   "name": "KshatraLabs",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2026/08/kshatralabs-drone-interceptor",
+    "quote": "The Bengaluru-based company develops autonomous aerial interceptors"
+   },
+   "what": {
+    "text": "Develops autonomous aerial interceptors (HAWK) designed to detect, track and bring down hostile drones, including swarms.",
+    "url": "https://yourstory.com/2026/08/kshatralabs-drone-interceptor"
+   },
+   "founded": {
+    "year": "2025",
+    "url": "https://yourstory.com/2026/08/kshatralabs-drone-interceptor"
+   },
+   "website": "https://www.kshatralabs.in/",
+   "rounds": [
+    {
+     "date": "2026-08-13",
+     "stage": "Pre-Seed",
+     "url": "https://startuptalky.com/news/finvolve-backs-kshatralabs-in-pre-seed-round/",
+     "quote": "Finvolve Backs KshatraLabs in Pre-Seed Round"
+    }
+   ]
+  },
+  "khageshvaraaviationtechnology": {
+   "name": "Khageshvara Aviation Technology",
+   "city": {
+    "name": "Jaipur",
+    "url": "https://news.ventureintelligence.com/private-equity/evtol-startup-khageshvara-raises-pre-seed-funding-from-rukam-capital%2C-others",
+    "quote": "Jaipur-based Khageshvara Aviation Technology"
+   },
+   "what": {
+    "text": "Develops indigenous electric vertical take-off and landing (eVTOL) cargo aircraft.",
+    "url": "https://news.ventureintelligence.com/private-equity/evtol-startup-khageshvara-raises-pre-seed-funding-from-rukam-capital%2C-others"
+   },
+   "founded": {
+    "year": "2023",
+    "url": "https://startuptalky.com/news/khageshvara-aviation-technologys-secures-pre-seed-funding-round/"
+   },
+   "website": "https://khageshvara.com",
+   "rounds": [
+    {
+     "date": "2026-07-21",
+     "stage": "Pre-Seed",
+     "url": "https://startuptalky.com/news/khageshvara-aviation-technologys-secures-pre-seed-funding-round/",
+     "quote": "Finvolve Invests in Khageshvara Aviation Technology’s Pre-Seed Round"
+    }
+   ]
+  },
+  "endureair": {
+   "name": "EndureAir",
+   "city": {
+    "name": "Noida",
+    "url": "https://entrackr.com/snippets/endureair-raises-285-mn-led-by-ian-alpha-fund-10068245",
+    "quote": "The Noida-based startup competes with players like IdeaForge, Garuda Aerospace, and NewSpace Research."
+   },
+   "what": {
+    "text": "Designs and manufactures unmanned aerial systems for logistics, surveillance, and defence, incubated at IIT Kanpur.",
+    "url": "https://www.endureair.com"
+   },
+   "founded": {
+    "year": "2018",
+    "url": "https://inc42.com/buzz/endureair-nets-%E2%82%B930-cr-under-rdi-scheme-to-build-heavy-payload-drone-platform/"
+   },
+   "website": "https://www.endureair.com"
+  },
+  "skyeair": {
+   "name": "Skye Air",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://newsable.asianetnews.com/amp/india/gurugrams-skye-air-launches-drone-and-ai-robot-doorstep-deliveries-articleshow-4dxyqii",
+    "quote": "Skye Air, a Gurugram-based drone delivery company,"
+   },
+   "what": {
+    "text": "Drone delivery platform for short-distance hyperlocal deliveries, combining drones with ground logistics and its own airspace-management software.",
+    "url": "https://yourstory.com/2026/03/drone-skye-air-9-million-funding-ian-alpha-fund"
+   },
+   "founded": {
+    "year": "2019",
+    "url": "https://inc42.com/buzz/exclusive-skye-air-raises-9-mn-to-expand-last-mile-drone-delivery/"
+   },
+   "website": "https://www.skyeair.tech",
+   "fit": {
+    "kind": "not-defence",
+    "reason": "Drone delivery and logistics, not defence work"
+   }
+  },
+  "lohiaaerospacesystems": {
+   "name": "Lohia Aerospace Systems",
+   "city": {
+    "name": "Kanpur",
+    "url": "https://www.lohiaaerospace.com/",
+    "quote": "Kanpur Factory and Headquarters: Plot 357, 379 & 388, Lohia Industrial Complex, NH 91"
+   },
+   "what": {
+    "text": "Makes composite assemblies and components for aerospace and defence customers, mainly global OEMs, across commercial, military and space applications.",
+    "url": "https://yourstory.com/2026/07/lohia-aerospace-aircraft-defence-composites"
+   },
+   "founded": {
+    "year": "2019",
+    "url": "https://yourstory.com/2026/07/lohia-aerospace-aircraft-defence-composites"
+   },
+   "website": "https://www.lohiaaerospace.com/",
+   "rounds": [
+    {
+     "date": "2026-01-06",
+     "stage": "Series A",
+     "url": "https://www.barandbench.com/law-firms/dealstreet/tta-trilegal-act-on-lohia-aerospace-systems-securing-funds-from-singularity-amc",
+     "quote": "Lohia Aerospace Systems Private Limited has fundraised from Singularity AMC, by way of subscription of Series A CCPS."
+    }
+   ]
+  },
+  "axiriumaerospace": {
+   "name": "Axirium Aerospace",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://indianstartupnews.com/funding/axirium-aerospace-raises-35-million-in-funding-led-by-shastra-vc-and-beenext-10787673",
+    "quote": "Hyderabad-based aerospace component manufacturer"
+   },
+   "what": {
+    "text": "Makes high-precision aerospace components through precision machining, sheet-metal fabrication, tubing and structural sub-assemblies for global aerospace customers.",
+    "url": "https://indianstartupnews.com/funding/axirium-aerospace-raises-35-million-in-funding-led-by-shastra-vc-and-beenext-10787673"
+   },
+   "founded": {
+    "year": "2025",
+    "url": "https://indianstartupnews.com/funding/axirium-aerospace-raises-35-million-in-funding-led-by-shastra-vc-and-beenext-10787673"
+   }
+  },
+  "indrajaal": {
+   "name": "Indrajaal",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://inc42.com/?p=530813",
+    "quote": "the Hyderabad-based startup offers AI-powered autonomous wide-area anti-drone systems"
+   },
+   "what": {
+    "text": "Offers AI-powered autonomous wide-area anti-drone (counter-UAS) systems for military and civilian critical infrastructure.",
+    "url": "https://inc42.com/?p=530813"
+   },
+   "founded": {
+    "year": "2023",
+    "url": "https://inc42.com/?p=530813"
+   },
+   "website": "https://indrajaal.in"
+  },
+  "enercomp": {
+   "name": "Enercomp**",
+   "city": {
+    "name": "Ahmedabad",
+    "url": "https://indianstartupnews.com/funding/ahmedabad-based-dronetech-startup-enercomp-raises-rs-2-crore-from-angel-investors-9478609",
+    "quote": "Enercomp Solutions, an Ahmedabad-based drone technology startup"
+   },
+   "what": {
+    "text": "Offers indigenous drone manufacturing, Drone-as-a-Service (inspection, survey) and a proprietary GIS analytics platform.",
+    "url": "https://entrackr.com/snippets/drone-tech-startup-enercomp-raises-rs-2-cr-in-bridge-round-9477028"
+   },
+   "founded": {
+    "year": "2013",
+    "url": "https://www.preqin.com/data/profile/asset/enercomp-solutions-private-limited/444761"
+   },
+   "website": "https://www.enercomp.in",
+   "rounds": [
+    {
+     "date": "2025-07-09",
+     "stage": "Bridge",
+     "url": "https://entrackr.com/snippets/drone-tech-startup-enercomp-raises-rs-2-cr-in-bridge-round-9477028",
+     "quote": "raised Rs 2 crore in a bridge round led by angel investors"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2025-07",
+     "text": "₹60 Cr",
+     "round": null,
+     "url": "https://indianstartupnews.com/funding/ahmedabad-based-dronetech-startup-enercomp-raises-rs-2-crore-from-angel-investors-9478609",
+     "quote": "its valuation has surged nearly fivefold, from Rs 12.5 crore to Rs 60 crore.",
+     "source": "press"
+    }
+   ]
+  },
+  "armory": {
+   "name": "Armory",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://yourstory.com/2026/07/armory-rs-100-crore-defence-order",
+    "quote": "Gurugram-based startup"
+   },
+   "what": {
+    "text": "Builds indigenous counter-drone systems (SURGE) capable of detecting, tracking and neutralising rogue drones.",
+    "url": "https://entrackr.com/snippets/defence-tech-startup-armory-raises-rs-13-cr-led-by-growx-ventures-9404571"
+   },
+   "founded": {
+    "year": "2024",
+    "url": "https://entrackr.com/snippets/defence-tech-startup-armory-raises-rs-13-cr-led-by-growx-ventures-9404571"
+   },
+   "website": "https://www.armory.in/"
+  },
+  "zebu": {
+   "name": "Zebu",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://cxotoday.com/press-release/deftech-startup-zebu-raises-1m-in-pre-series-a-round-led-by-bluehill-vcto-accelerate-deployment-of-indigenous-military-drone-systems/",
+    "quote": "Zebu Intelligent Systems is a Hyderabad-based defense technology company"
+   },
+   "what": {
+    "text": "Develops counter-drone and unmanned systems for armed forces, including net-capture, sea-rescue, swarm-capable combat and tethered surveillance drones.",
+    "url": "https://cxotoday.com/press-release/deftech-startup-zebu-raises-1m-in-pre-series-a-round-led-by-bluehill-vcto-accelerate-deployment-of-indigenous-military-drone-systems/"
+   },
+   "founded": {
+    "year": "2021",
+    "url": "https://cxotoday.com/press-release/deftech-startup-zebu-raises-1m-in-pre-series-a-round-led-by-bluehill-vcto-accelerate-deployment-of-indigenous-military-drone-systems/"
+   }
+  },
+  "nabhdrishtiaerospace": {
+   "name": "Nabhdrishti Aerospace",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2026/07/nabhdrishti-gas-turbines-india",
+    "quote": "The Bengaluru-based company"
+   },
+   "what": {
+    "text": "Builds small fuel-flexible gas turbines and turbojets for drones, small aircraft and power generation.",
+    "url": "https://yourstory.com/2026/07/nabhdrishti-gas-turbines-india"
+   },
+   "founded": {
+    "year": "2023",
+    "url": "https://yourstory.com/2026/07/nabhdrishti-gas-turbines-india"
+   },
+   "website": "https://nabhdrishti.in/",
+   "rounds": [
+    {
+     "date": "2025-03-26",
+     "stage": "Seed",
+     "url": "https://yourstory.com/2026/07/nabhdrishti-gas-turbines-india",
+     "quote": "in a seed round led by Accel"
+    }
+   ]
+  },
+  "marutdrones": {
+   "name": "Marut Drones",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://telanganatoday.com/hyderabad-based-marut-drones-secures-6-2-million-in-series-a-funding",
+    "quote": "Hyderabad-based Marut Drones secures $6.2 million in Series A funding"
+   },
+   "what": {
+    "text": "Drone technology company with DGCA certification for manufacturing and training, building agricultural and other high-payload drones.",
+    "url": "https://telanganatoday.com/hyderabad-based-marut-drones-secures-6-2-million-in-series-a-funding"
+   },
+   "founded": {
+    "year": "2019",
+    "url": "https://telanganatoday.com/hyderabad-based-marut-drones-secures-6-2-million-in-series-a-funding"
+   },
+   "website": "https://marutdrones.com",
+   "valuations": [
+    {
+     "date": "2019-11-22",
+     "text": "$1.06 Mn",
+     "round": "Seed",
+     "url": "https://inc42.com/company/marut-drones/funding/",
+     "quote": "Marut Drones's last known valuation was $1.06 million as of 22 November 2019.",
+     "source": "database"
+    }
+   ],
+   "fit": {
+    "kind": "not-defence",
+    "reason": "Mainly agricultural drones, not defence work"
+   }
+  },
+  "bigbangboom": {
+   "name": "Big Bang Boom",
+   "city": {
+    "name": "Chennai",
+    "url": "https://inc42.com/buzz/big-bang-boom-pockets-30-mn-to-boost-its-anti-drone-tech-playbook",
+    "quote": "The Chennai-based company"
+   },
+   "what": {
+    "text": "Deep-tech defence startup building indigenous anti-drone systems and other IP for the Indian armed forces to counter asymmetric threats.",
+    "url": "https://inc42.com/buzz/big-bang-boom-pockets-30-mn-to-boost-its-anti-drone-tech-playbook"
+   },
+   "founded": {
+    "year": "2018",
+    "url": "https://inc42.com/buzz/big-bang-boom-pockets-30-mn-to-boost-its-anti-drone-tech-playbook"
+   },
+   "website": "https://www.bigbangboom.com"
+  },
+  "techeagle": {
+   "name": "TechEagle",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://yourstory.com/2021/09/funding-drone-delivery-startup-techeagle-seed-india-accelerator",
+    "quote": "The Gurugram-based drone AI startup"
+   },
+   "what": {
+    "text": "Full-stack autonomous drone infrastructure for logistics, public safety, and defence.",
+    "url": "https://www.techeagle.in"
+   },
+   "founded": {
+    "year": "2015",
+    "url": "https://yourstory.com/2021/09/funding-drone-delivery-startup-techeagle-seed-india-accelerator"
+   },
+   "website": "https://www.techeagle.in",
+   "rounds": [
+    {
+     "date": "2024-05-30",
+     "stage": "Bridge",
+     "url": "https://inc42.com/buzz/techeagle-bags-funding-to-offer-drone-deliveries-to-ecommerce-platforms",
+     "quote": "bridge funding round co-led by Navam Capital and Inflection Point Ventures"
+    }
+   ]
+  },
+  "zuludefencesystems": {
+   "name": "Zulu Defence Systems",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://indianstartupnews.com/funding/deftech-indian-startup-zulu-defence-system-raises-usd-750k-in-seed-round-through-finvolve-4476905",
+    "quote": "Bengaluru-based Zulu Defence System, an innovative deftech startup, has closed a $750,000 seed funding round led by Finvolve."
+   },
+   "what": {
+    "text": "Builds tactical unmanned systems for military use, including the HOVERBEE micro-drone and DRAP hovering loitering munition.",
+    "url": "https://yourstory.com/2026/07/zulu-defence-dutch-special-forces-drone-order"
+   },
+   "founded": {
+    "year": "2023",
+    "url": "https://yourstory.com/2026/07/zulu-defence-dutch-special-forces-drone-order"
+   },
+   "website": "https://zuludefence.tech/"
+  },
+  "rangsonsaerospace": {
+   "name": "Rangsons Aerospace",
+   "city": {
+    "name": "Mysuru",
+    "url": "https://india.entrepreneur.com/news-and-trends/rangsons-aerospace-secures-inr-300-cr-to-drive-expansion/488570",
+    "quote": "Mysuru-based product technology firm specialising in aerospace, defense, and homeland security"
+   },
+   "what": {
+    "text": "Product technology company for defence, aerospace and homeland security, making satellite communication systems, airborne thermal management and fluid distribution products.",
+    "url": "https://india.entrepreneur.com/news-and-trends/rangsons-aerospace-secures-inr-300-cr-to-drive-expansion/488570"
+   },
+   "founded": {
+    "year": "2011",
+    "url": "https://qorpiq.com/company/rangsons-aerospace-private-limited/U36912KA2011PTC058960"
+   },
+   "website": "https://www.rangsonsaerospace.com/",
+   "valuations": [
+    {
+     "date": "2026-12-02",
+     "text": "₹2,025 Cr",
+     "round": "Rs 170 Cr from ValueQuest Tristar Fund (Dec 2026)",
+     "url": "https://entrackr.com/exclusive/exclusive-rangsons-aerospace-raises-rs-170-cr-from-valuequest-at-rs-2025-cr-valuation-12858566",
+     "quote": "As per Entrackr's estimates, the company's valuation stands at Rs 2,025 crore",
+     "source": "press"
+    }
+   ]
+  },
+  "logixair": {
+   "name": "LogiXair",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://www.outlookbusiness.com/spotlight/pr-wire/growthcap-ventures-backs-logixair-to-build-indias-autonomous-aerial-cargo-network",
+    "quote": "a Hyderabad-based deep-tech aerospace and logistics company"
+   },
+   "what": {
+    "text": "Develops autonomous hybrid-electric VTOL cargo aircraft for logistics.",
+    "url": "https://www.outlookbusiness.com/spotlight/pr-wire/growthcap-ventures-backs-logixair-to-build-indias-autonomous-aerial-cargo-network"
+   },
+   "website": "https://www.logixair.com/"
+  },
+  "alteon": {
+   "name": "Alteon",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/buzz/alteon-raises-2-5-mn-to-develop-long-endurance-autonomous-aircraft",
+    "quote": "Bengaluru-based startup Alteon"
+   },
+   "what": {
+    "text": "Builds small autonomous fixed-wing aircraft that use wind-powered dynamic soaring to stay airborne for months without landing.",
+    "url": "https://techcrunch.com/2026/08/31/lachy-groom-backs-indian-startup-aiming-to-keep-aircraft-aloft-for-a-year/"
+   },
+   "founded": {
+    "year": "2025",
+    "url": "https://techcrunch.com/2026/08/31/lachy-groom-backs-indian-startup-aiming-to-keep-aircraft-aloft-for-a-year/"
+   },
+   "website": "https://www.alteonenergy.co/",
+   "fit": {
+    "kind": "identity",
+    "replacesAbout": true,
+    "reason": "The captured description (a creator-workflow platform) is a different company; the funded Alteon is a Bengaluru aircraft startup."
+   }
+  },
+  "zopplersystems": {
+   "name": "Zoppler Systems",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://www.indianstartuptimes.com/investment/zoppler-systems-raises-rs-6-5-crore-to-scale-indigenous-defence-and-dual-use-technologies/",
+    "quote": "Bengaluru-based defence and dual-use technology startup"
+   },
+   "what": {
+    "text": "Develops indigenous RF sensing products and a vendor-agnostic AI decision and autonomy platform for defence and dual-use applications.",
+    "url": "https://www.indianstartuptimes.com/investment/zoppler-systems-raises-rs-6-5-crore-to-scale-indigenous-defence-and-dual-use-technologies/"
+   },
+   "founded": {
+    "year": "2024",
+    "url": "https://dealroom.co/news/142930-zoppler-systems-raises-682k-seed-to-build-indigenous-defence-sensing-tec/"
+   },
+   "website": "https://zopplersystems.com/",
+   "rounds": [
+    {
+     "date": "2026-08-04",
+     "stage": "Seed",
+     "url": "https://dealroom.co/news/142930-zoppler-systems-raises-682k-seed-to-build-indigenous-defence-sensing-tec/",
+     "quote": "Bengaluru-based Zoppler Systems has raised Rs 6.5 crore (roughly $682,000) in a seed round"
+    }
+   ]
+  },
+  "raghuvamsiaerospace": {
+   "name": "Raghu Vamsi Aerospace",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://yourstory.com/2026/07/raghu-vamsi-aerospace-bags-usd-40m-to-expand-manufacturing-defence-tech",
+    "quote": "Hyderabad-based Raghu Vamsi Aerospace Group, a precision manufacturing and deeptech company"
+   },
+   "what": {
+    "text": "Designs, manufactures, tests and assembles high-precision aerospace, defence and energy components and systems for global OEMs.",
+    "url": "https://yourstory.com/2026/07/raghu-vamsi-aerospace-bags-usd-40m-to-expand-manufacturing-defence-tech"
+   },
+   "rounds": [
+    {
+     "date": "2026-07-20",
+     "stage": "Series B",
+     "url": "https://yourstory.com/2026/07/raghu-vamsi-aerospace-bags-usd-40m-to-expand-manufacturing-defence-tech",
+     "quote": "in a Series B funding round led by growth equity investor Norwest and Skegen Asset Management"
+    }
+   ]
+  },
+  "optimizedelectrotech": {
+   "name": "Optimized Electrotech",
+   "city": {
+    "name": "Ahmedabad",
+    "url": "https://india.entrepreneur.com/news-and-trends/optimized-electrotech-raises-usd-6-mn-series-a-to-power/490021",
+    "quote": "Ahmedabad-based deep-tech firm Optimized Electrotech has announced the raising of USD 6 million"
+   },
+   "what": {
+    "text": "Designs and manufactures indigenous electro-optic surveillance systems for strategic (defence) and commercial buyers, and is expanding into space-based imaging.",
+    "url": "https://www.optimizedelectrotech.com/"
+   },
+   "founded": {
+    "year": "2017",
+    "url": "https://india.entrepreneur.com/news-and-trends/optimized-electrotech-raises-usd-6-mn-series-a-to-power/490021"
+   },
+   "website": "https://www.optimizedelectrotech.com/"
+  },
+  "coreshieldtechnologies": {
+   "name": "CoreShield Technologies",
+   "what": {
+    "text": "Builds an indigenous AI-driven threat-detection and security platform (Pulse) to protect critical infrastructure and high-value assets for defence and enterprises.",
+    "url": "https://www.indianstartuptimes.com/investment/iit-delhi-based-coreshield-closes-seed-round-gears-up-for-multi-service-defence-deployments/"
+   },
+   "founded": {
+    "year": "2023",
+    "url": "https://yourstory.com/2025/11/ex-iaf-officer-startup-coreshieldmodernise-india-defence-industrial-security"
+   },
+   "website": "https://coreshield.io/",
+   "cityNote": "Sources differ: YourStory says it is headquartered at IIT Delhi; Inc42 and Venture Intelligence say Bengaluru."
+  },
+  "coreeltechnologies": {
+   "name": "CoreEL Technologies",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://entrackr.com/news/aerospace-and-defence-tech-firm-coreel-technologies-raises-30-mn-in-series-b-round-10940257",
+    "quote": "Bengaluru-based company"
+   },
+   "what": {
+    "text": "Designs, develops and manufactures electronic system and sub-system products for defence and aerospace, including radar, electronic warfare, avionics and military communications.",
+    "url": "https://entrackr.com/news/aerospace-and-defence-tech-firm-coreel-technologies-raises-30-mn-in-series-b-round-10940257"
+   },
+   "founded": {
+    "year": "1999",
+    "url": "https://yourstory.com/2025/12/coreel-technologies-raises-30-million-series-b-funding"
+   },
+   "website": "https://www.coreel.com/"
+  },
+  "tsallaaerospace": {
+   "name": "Tsalla Aerospace",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2026/08/tsalla-aerospace-gps-free-drone-software",
+    "quote": "The company was incorporated in Bengaluru in February 2019"
+   },
+   "what": {
+    "text": "IISc-incubated company building a hardware-agnostic AI autonomy stack (AI Pilot) that flies drones and unmanned systems without GPS or communications.",
+    "url": "https://entrackr.com/snippets/tsalla-aerospace-raises-1-mn-in-maiden-funding-round-10621088"
+   },
+   "founded": {
+    "year": "2019",
+    "url": "https://entrackr.com/snippets/tsalla-aerospace-raises-1-mn-in-maiden-funding-round-10621088"
+   },
+   "website": "https://www.tsallaaerospace.com/"
+  },
+  "ammunicsystems": {
+   "name": "Ammunic Systems",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://india.entrepreneur.com/news-and-trends/defence-tech-startup-ammunic-systems-bags-usd-11-mn-funding/495093",
+    "quote": "Founded in 2024, Ammunic Systems is headquartered in Bengaluru."
+   },
+   "what": {
+    "text": "Develops advanced weapon-system technologies: electronic fuzes, warheads and munition integration.",
+    "url": "https://india.entrepreneur.com/news-and-trends/defence-tech-startup-ammunic-systems-bags-usd-11-mn-funding/495093"
+   },
+   "founded": {
+    "year": "2024",
+    "url": "https://india.entrepreneur.com/news-and-trends/defence-tech-startup-ammunic-systems-bags-usd-11-mn-funding/495093"
+   }
+  },
+  "jehaerospace": {
+   "name": "Jeh Aerospace",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://inc42.com/buzz/jeh-aerospace-bags-11-mn-from-elevation-general-catalyst",
+    "quote": "Hyderabad-based"
+   },
+   "what": {
+    "text": "Builds software-driven precision factories making metallic aero-engine and aerostructure components for US Tier-1 aerospace suppliers.",
+    "url": "https://techcrunch.com/2025/08/04/jeh-aerospace-nets-11m-to-scale-the-commercial-aircraft-supply-chain-in-india"
+   },
+   "founded": {
+    "year": "2022",
+    "url": "https://inc42.com/buzz/jeh-aerospace-bags-11-mn-from-elevation-general-catalyst"
+   },
+   "website": "https://www.jeh.aero/"
+  },
+  "fabheads": {
+   "name": "Fabheads",
+   "city": {
+    "name": "Chennai",
+    "url": "https://india.entrepreneur.com/news-and-trends/fabheads-raises-usd-10-mn-series-a-led-by-accel-to/493700",
+    "quote": "Fabheads, a Chennai-based deeptech startup, has raised USD 10 million in a Series A funding round led by Accel"
+   },
+   "what": {
+    "text": "Automates continuous-fibre (carbon) composite manufacturing with proprietary robotic systems, making composite parts for aerospace, defence, drones and mobility.",
+    "url": "https://india.entrepreneur.com/news-and-trends/fabheads-raises-usd-10-mn-series-a-led-by-accel-to/493700"
+   },
+   "founded": {
+    "year": "2015",
+    "url": "https://india.entrepreneur.com/news-and-trends/fabheads-raises-usd-10-mn-series-a-led-by-accel-to/493700"
+   },
+   "website": "https://www.fabheads.com/"
+  },
+  "vayudh": {
+   "name": "Vayudh",
+   "city": {
+    "name": "Delhi",
+    "url": "https://yourstory.com/2026/08/vayudh-nano-surveillance-drones",
+    "quote": "New Delhi; incubated at IIT Delhi"
+   },
+   "what": {
+    "text": "Defence arm of IIT Delhi's BotLab Dynamics, developing small reconnaissance drones (incl. the sub-250g Atri nano drone) and swarm systems for the armed forces.",
+    "url": "https://yourstory.com/2026/08/vayudh-nano-surveillance-drones"
+   },
+   "founded": {
+    "year": "2016",
+    "url": "https://inc42.com/buzz/dronetech-startup-vayudh-bags-10-mn-from-dharana-capital-others"
+   },
+   "website": "https://www.vayudh.com/",
+   "rounds": [
+    {
+     "date": "2025-04-22",
+     "stage": "Series A",
+     "url": "https://www.legal500.com/firms/34074-phoenix-legal/c-india/news-and-developments/vayudh-botlab-deal-announcement",
+     "quote": "Advised Vayudh (Defence vertical of BotLab Dynamics Private Limited) and its promoters on a Series A funding round"
+    }
+   ]
+  },
+  "zuppaneonavigationtechnologies": {
+   "name": "Zuppa Neo Navigation Technologies",
+   "city": {
+    "name": "Chennai",
+    "url": "https://yourstory.com/2025/09/chennai-startup-zuppa-homegrown-drones-operation-sindoor",
+    "quote": "Chennai-based Zuppa develops hardware and software for surveillance, mapping, logistics, and mission-critical operations"
+   },
+   "what": {
+    "text": "Makes indigenous cyber-secure drones (Ajeet series) and autopilot systems for defence and commercial use.",
+    "url": "https://inc42.com/buzz/garuda-aerospace-invests-in-mapmyindia-backed-zuppa/"
+   },
+   "rounds": [
+    {
+     "date": "2025-03-06",
+     "stage": "Bridge",
+     "url": "https://inc42.com/buzz/garuda-aerospace-invests-in-mapmyindia-backed-zuppa/",
+     "quote": "Pattabiram said that the investment is part of its ongoing bridge funding round of $1 Mn."
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2025-03-06",
+     "text": "₹160 Cr",
+     "round": "Bridge (Garuda Aerospace investment, Mar 2025)",
+     "url": "https://inc42.com/buzz/garuda-aerospace-invests-in-mapmyindia-backed-zuppa/",
+     "quote": "Zuppa cofounder Sai Pattabiram told Inc42 that the company's post-money valuation stands at INR 160 Cr",
+     "source": "press"
+    }
+   ]
+  },
+  "mithron": {
+   "name": "Mithron",
+   "city": {
+    "name": "Chennai",
+    "url": "https://yourstory.com/companies/mithron",
+    "quote": "Chennai, Tamil Nadu"
+   },
+   "what": {
+    "text": "Runs a platform for drone owners, FPOs, pilots and drone lessors to manage and deliver (mainly agricultural) drone services remotely.",
+    "url": "https://yourstory.com/companies/mithron"
+   }
+  },
+  "nxtqube": {
+   "name": "NxtQube",
+   "city": {
+    "name": "Nashik",
+    "url": "https://digitalterminal.in/startup/nxtqube-secures-seed-funding-to-expand-drone-operations",
+    "quote": "The Nashik-based firm will use the acquired funds to enhance its operations in the defence and enterprise sectors"
+   },
+   "what": {
+    "text": "Builds autonomous drone infrastructure, chiefly a universal drone docking station handling landing, take-off, charging, flight monitoring and data extraction.",
+    "url": "https://indianstartupnews.com/funding/drone-infrastructure-startup-nxtqube-raises-funding-led-by-venture-catalysts-6907175"
+   },
+   "founded": {
+    "year": "2022",
+    "url": "https://indianstartupnews.com/funding/drone-infrastructure-startup-nxtqube-raises-funding-led-by-venture-catalysts-6907175"
+   },
+   "website": "https://www.nxtqube.com/"
+  },
+  "yaliaerospace": {
+   "name": "Yali Aerospace",
+   "city": {
+    "name": "Thanjavur",
+    "url": "https://india.entrepreneur.com/news-and-trends/zoho-corp-invests-in-a-drone-tech-startup-yali-aerospace/474763",
+    "quote": "Thanjavur-based Yali Aerospace"
+   },
+   "what": {
+    "text": "Designs fixed-wing VTOL drones for medical delivery, surveillance/defence ISR and logistics.",
+    "url": "https://www.indiandefensenews.in/2025/10/thanjavur-based-yali-aerospace.html"
+   },
+   "founded": {
+    "year": "2022",
+    "url": "https://india.entrepreneur.com/news-and-trends/zoho-corp-invests-in-a-drone-tech-startup-yali-aerospace/474763"
+   }
+  },
+  "skyrootaerospace": {
+   "name": "Skyroot Aerospace",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://www.siasat.com/hyderabad-based-skyroot-aerospace-raises-rs-225-cr-2777167/",
+    "quote": "the Hyderabad-headquartered company said in a statement"
+   },
+   "what": {
+    "text": "Builds Vikram-series space launch vehicles offering on-demand launches for small satellites.",
+    "url": "https://www.skyroot.in/"
+   },
+   "founded": {
+    "year": "2018",
+    "url": "https://www.siasat.com/hyderabad-based-skyroot-aerospace-raises-rs-225-cr-2777167/"
+   },
+   "website": "https://www.skyroot.in/",
+   "valuations": [
+    {
+     "date": "2026-05-07",
+     "text": "$1.1 Bn",
+     "round": "~$60 Mn round co-led by Sherpalo Ventures and GIC (May 2026)",
+     "url": "https://india.entrepreneur.com/business-news/skyroot-set-to-become-first-space-tech-unicorn-with-usd-60-mn-funding",
+     "quote": "The latest funding round values the company at around USD 1.1 billion",
+     "source": "press"
+    }
+   ]
+  },
+  "greenaero": {
+   "name": "Green Aero",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://entrackr.com/snippets/green-aero-raises-14-mn-led-by-crane-ventures-12842280",
+    "quote": "Bengaluru-based aerospace startup Green Aero has raised $14 million in a Series A funding round led by Crane Ventures."
+   },
+   "what": {
+    "text": "Builds transonic and supersonic jet drones end to end, including its own Blue Dragon turbojet engines, airframes and avionics.",
+    "url": "https://www.greenaero.in"
+   },
+   "founded": {
+    "year": "2023",
+    "url": "https://yourstory.com/2026/11/green-aero-raises-usd-14m-as-india-pushes-for-indigenous-jet-propulsion"
+   },
+   "website": "https://www.greenaero.in"
+  },
+  "paarautonomy": {
+   "name": "Paar Autonomy",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://viestories.com/funding-alert/paar-autonomy-raises-rs-10-crore-in-funding-led-by-advantedge-founders-12752015",
+    "quote": "Bengaluru-based defence technology startup"
+   },
+   "what": {
+    "text": "Develops AI-powered gimbal camera systems and software, including GPS-free navigation, for drones and other unmanned vehicles.",
+    "url": "https://viestories.com/funding-alert/paar-autonomy-raises-rs-10-crore-in-funding-led-by-advantedge-founders-12752015"
+   },
+   "founded": {
+    "year": "2024",
+    "url": "https://viestories.com/funding-alert/paar-autonomy-raises-rs-10-crore-in-funding-led-by-advantedge-founders-12752015"
+   },
+   "website": "https://www.paar-autonomy.com/",
+   "valuations": [
+    {
+     "date": "2025-09-23",
+     "text": "$1.35 Mn",
+     "round": "Pre-Seed",
+     "url": "https://inc42.com/company/paar-autonomy/funding/",
+     "quote": "Paar Autonomy's last known valuation was $1.35 million as of 23 September 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "airbound": {
+   "name": "Airbound",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/buzz/airbound-bags-37-mn-from-greenoaks-doordash-to-scale-drone-manufacturing/",
+    "quote": "Bengaluru-based dronetech startup Airbound"
+   },
+   "what": {
+    "text": "Designs and manufactures autonomous delivery drones for transporting goods.",
+    "url": "https://inc42.com/buzz/airbound-bags-37-mn-from-greenoaks-doordash-to-scale-drone-manufacturing/"
+   },
+   "website": "https://www.airbound.com"
+  },
+  "kepleraerospace": {
+   "name": "Kepler Aerospace",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://indianstartupnews.com/funding/bengaluru-based-spacetech-startup-kepler-aerospace-raises-8-million-led-by-blue-ashva-capital-others-12479724",
+    "quote": "a Bengaluru-based space infrastructure and mission operations startup"
+   },
+   "what": {
+    "text": "Builds satellite avionics and subsystems, runs a ground-station network as a service, and delivers satellite intelligence for defence and commercial missions.",
+    "url": "https://kepleraero.com"
+   },
+   "founded": {
+    "year": "2018",
+    "url": "https://indianstartupnews.com/funding/bengaluru-based-spacetech-startup-kepler-aerospace-raises-8-million-led-by-blue-ashva-capital-others-12479724"
+   },
+   "website": "https://kepleraero.com"
+  },
+  "dreamaerospace": {
+   "name": "Dream Aerospace",
+   "city": {
+    "name": "Chennai",
+    "url": "https://entrackr.com/snippets/dream-aerospace-raises-rs-3-cr-in-pre-seed-round-8646648",
+    "quote": "The Chennai-based startup"
+   },
+   "what": {
+    "text": "IIT Kanpur-incubated company building green chemical propulsion systems (thrusters) for satellites and spacecraft.",
+    "url": "https://indianstartuptimes.com/investment/dream-aerospace-raises-inr-10-crore-pre-series-a-round-led-by-247vc-and-campus-angels-network-to-bring-india-its-first-homegrown-green-chemical-propulsion-system"
+   },
+   "founded": {
+    "year": "2022",
+    "url": "https://entrackr.com/snippets/dream-aerospace-raises-rs-3-cr-in-pre-seed-round-8646648"
+   },
+   "website": "https://dreamaerospace.in",
+   "valuations": [
+    {
+     "date": "2025-01-23",
+     "text": "$3.47 Mn",
+     "round": "Pre-Seed",
+     "url": "https://inc42.com/company/dream-aerospace/funding/",
+     "quote": "Dream Aerospace's last known valuation was $3.47 million as of 23 January 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "xovianaerospace": {
+   "name": "Xovian Aerospace",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://news.ventureintelligence.com/private-equity/xovian-aerospace-raises-%242-m-led-by-investor-ashish-kacholia",
+    "quote": "Bengaluru-based Xovian Aerospace"
+   },
+   "what": {
+    "text": "Builds AI-native radio-frequency (RF) sensing satellites and software that turn radio signals collected from space into real-time intelligence.",
+    "url": "https://indianstartupnews.com/funding/stock-market-investor-ashish-kacholia-ipv-invest-2-million-in-spacetech-startup-xovian-aerospace-11445806"
+   },
+   "founded": {
+    "year": "2019",
+    "url": "https://indianstartupnews.com/funding/stock-market-investor-ashish-kacholia-ipv-invest-2-million-in-spacetech-startup-xovian-aerospace-11445806"
+   },
+   "website": "https://xovian.co.in"
+  },
+  "dpropulse": {
+   "name": "D-Propulse",
+   "city": {
+    "name": "Delhi",
+    "url": "https://news.ventureintelligence.com/private-equity/space-tech-startup-d-propulse-attracts-rs.25-cr-from-ian-alpha-fund",
+    "quote": "Delhi-based D-Propulse Aerospace has raised INR 25 crore (about USD 2.7 million) from IAN Alpha Fund."
+   },
+   "what": {
+    "text": "Develops rotating detonation engine (RDE) propulsion systems for defence and aerospace platforms such as missiles and drones.",
+    "url": "https://inc42.com/?p=546611"
+   },
+   "founded": {
+    "year": "2025",
+    "url": "https://india.entrepreneur.com/news-and-trends/ian-alpha-fund-invests-inr-25-cr-in-d-propulse-aerospace/502237"
+   },
+   "website": "https://www.d-propulse.com",
+   "rounds": [
+    {
+     "date": "2026-01-28",
+     "stage": "Seed",
+     "url": "https://india.entrepreneur.com/news-and-trends/ian-alpha-fund-invests-inr-25-cr-in-d-propulse-aerospace/502237",
+     "quote": "seed funding from IAN Alpha Fund"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2026-01-28",
+     "text": "$16.25 Mn",
+     "round": "Seed",
+     "url": "https://inc42.com/company/d-propulse-aerospace/funding/",
+     "quote": "last known valuation was $16.25 million as of 28 January 2026",
+     "source": "database"
+    }
+   ]
+  },
+  "sisirradar": {
+   "name": "Sisir Radar",
+   "city": {
+    "name": "Kolkata",
+    "url": "https://news.ventureintelligence.com/private-equity/spacetech-startup-sisir-radar-raises-%247-m-led-by-360one",
+    "quote": "Kolkata-based spacetech startup Sisir Radar"
+   },
+   "what": {
+    "text": "Develops synthetic aperture radar (SAR) systems and radar payloads for drone, airborne and spaceborne platforms.",
+    "url": "https://india.entrepreneur.com/news-and-trends/deeptech-startup-sisir-radar-raises-usd-7-mn-series-a/500844"
+   },
+   "founded": {
+    "year": "2022",
+    "url": "https://news.ventureintelligence.com/private-equity/spacetech-startup-sisir-radar-raises-%247-m-led-by-360one"
+   },
+   "website": "https://sisirradar.com",
+   "valuations": [
+    {
+     "date": "2025-12-15",
+     "text": "$24.57 Mn",
+     "round": "Series A",
+     "url": "https://inc42.com/company/sisir-radar/funding/",
+     "quote": "Sisir Radar's last known valuation was $24.57 million as of 15 December 2025 (Inc42 company FAQ)",
+     "source": "database"
+    }
+   ]
+  },
+  "unmannd": {
+   "name": "Unmannd",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://cxodigitalpulse.com/bengaluru-based-defence-startup-unmannd-raises-2-million-in-pre-seed-round",
+    "quote": "Bengaluru-based defence technology startup UNMANND has raised $2 million in a pre-seed funding round led by Speciale Invest and Accel."
+   },
+   "what": {
+    "text": "Builds autonomous logistics drones and counter-drone (cUAS) interceptors for defence.",
+    "url": "https://unmannd.com"
+   },
+   "founded": {
+    "year": "2025",
+    "url": "https://entrackr.com/snippets/unmannd-raises-2-mn-in-pre-seed-round-led-by-speciale-invest-and-accel-10515234"
+   },
+   "website": "https://unmannd.com"
+  },
+  "inboundaerospace": {
+   "name": "Inbound Aerospace",
+   "city": {
+    "name": "Chennai",
+    "url": "https://analyticsindiamag.com/ai-news-updates/chennais-inbound-aerospace-raises-1-mn-to-build-autonomous-re-entry-spacecraft/",
+    "quote": "Chennai's Inbound Aerospace Raises $1 Mn to Build Autonomous Re-Entry Spacecraft"
+   },
+   "what": {
+    "text": "Develops autonomous, reusable re-entry spacecraft that bring payloads back from orbit for in-orbit experiments and microgravity research.",
+    "url": "https://entrackr.com/snippets/space-tech-startup-inbound-aerospace-raises-1-mn-in-seed-funding-round-9526624"
+   },
+   "founded": {
+    "year": "2025",
+    "url": "https://entrackr.com/snippets/space-tech-startup-inbound-aerospace-raises-1-mn-in-seed-funding-round-9526624"
+   },
+   "website": "https://inboundaerospace.com",
+   "valuations": [
+    {
+     "date": "2025-07-23",
+     "text": "$4.08 Mn",
+     "round": "Pre-Seed",
+     "url": "https://inc42.com/company/inbound-aerospace/funding/",
+     "quote": "Inbound Aerospace's last known valuation was $4.08 million as of 23 July 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "astrophelaerospace": {
+   "name": "Astrophel Aerospace",
+   "city": {
+    "name": "Pune",
+    "url": "https://entrackr.com/snippets/astrophel-aerospace-raises-rs-684-cr-in-pre-seed-round-9452911",
+    "quote": "The Pune-based startup will use the funds to build a prototype of its reusable semi-cryogenic launch vehicle."
+   },
+   "what": {
+    "text": "Builds affordable, reusable small-satellite launch vehicles powered by in-house semi-cryogenic engines.",
+    "url": "https://astrophelaerospace.in"
+   },
+   "founded": {
+    "year": "2022",
+    "url": "https://entrackr.com/snippets/astrophel-aerospace-raises-rs-684-cr-in-pre-seed-round-9452911"
+   },
+   "website": "https://astrophelaerospace.in"
+  },
+  "sanlayan": {
+   "name": "Sanlayan",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2025/06/sanlayan-secures-186-crore-series-a-funding-jungle-ventures",
+    "quote": "The Bengaluru-headquartered firm focuses on designing and developing advanced electronic systems."
+   },
+   "what": {
+    "text": "Strategic electronics company developing defence systems such as radar, electronic warfare and avionics.",
+    "url": "https://entrackr.com/decoding/defence-electronics-startup-sanlayans-valuation-jumps-45x-in-series-a-round-10067830"
+   },
+   "founded": {
+    "year": "2023",
+    "url": "https://yourstory.com/2025/06/sanlayan-secures-186-crore-series-a-funding-jungle-ventures"
+   },
+   "website": "https://www.sanlayan.com",
+   "valuations": [
+    {
+     "date": "2025-06",
+     "text": "₹567 Cr",
+     "round": "Series A",
+     "url": "https://entrackr.com/decoding/defence-electronics-startup-sanlayans-valuation-jumps-45x-in-series-a-round-10067830",
+     "quote": "Sanlayan Technologies' valuation has surged over 4.5X to Rs 567 crore ($66 million) in the Series A round from Rs 125 crore during its Rs 36 crore seed round.",
+     "source": "press"
+    },
+    {
+     "date": "2024-03",
+     "text": "₹125 Cr",
+     "round": "Seed",
+     "url": "https://entrackr.com/decoding/defence-electronics-startup-sanlayans-valuation-jumps-45x-in-series-a-round-10067830",
+     "quote": "...from Rs 125 crore during its Rs 36 crore seed round.",
+     "source": "press"
+    }
+   ]
+  },
+  "garudaaerospace": {
+   "name": "Garuda Aerospace",
+   "city": {
+    "name": "Chennai",
+    "url": "https://inc42.com/buzz/garuda-aerospace-bags-inr-100-cr-from-venture-catalysts-others",
+    "quote": "Chennai-based dronetech startup Garuda Aerospace"
+   },
+   "what": {
+    "text": "Drone maker offering multipurpose drones for defence, agriculture, surveillance and logistics, plus drones-as-a-service.",
+    "url": "https://inc42.com/buzz/garuda-aerospace-bags-inr-100-cr-from-venture-catalysts-others"
+   },
+   "founded": {
+    "year": "2015",
+    "url": "https://inc42.com/buzz/garuda-aerospace-bags-inr-100-cr-from-venture-catalysts-others"
+   },
+   "website": "https://garudaaerospace.com",
+   "valuations": [
+    {
+     "date": "2025-04",
+     "text": "$250 Mn",
+     "round": "Series B",
+     "url": "https://inc42.com/buzz/garuda-aerospace-bags-inr-100-cr-from-venture-catalysts-others",
+     "quote": "The latest funding is part of Garuda Aerospace's Series B round with a post-money valuation of $250 Mn.",
+     "source": "press"
+    },
+    {
+     "date": "2023",
+     "text": "$100 Mn",
+     "round": "Series A",
+     "url": "https://businesstoday.in/latest/corporate/story/backed-by-ms-dhoni-drone-startup-garuda-aerospace-secures-rs100-crore-in-series-b-funding-from-vcat-472707-2025-04-19",
+     "quote": "its previous $100 million valuation during the Series A round in 2022-23",
+     "source": "press"
+    }
+   ]
+  },
+  "bonv": {
+   "name": "BonV",
+   "city": {
+    "name": "Bhubaneswar",
+    "url": "https://yourstory.com/2026/07/bonv-aero-heavy-lift-cargo-drones",
+    "quote": "Headquarters: Bhubaneswar, Odisha"
+   },
+   "what": {
+    "text": "BonV Aero designs high-payload eVTOL cargo drones carrying up to 35 kg at altitudes of nearly 14,000 feet.",
+    "url": "https://indianstartupnews.com/funding/drone-manufacturing-startup-bonv-aero-raises-rs-10-crore-in-funding-8677988"
+   },
+   "founded": {
+    "year": "2021",
+    "url": "https://indianstartupnews.com/funding/drone-manufacturing-startup-bonv-aero-raises-rs-10-crore-in-funding-8677988"
+   },
+   "website": "https://bonvaero.com",
+   "valuations": [
+    {
+     "date": "2025-01-30",
+     "text": "$19.51 Mn",
+     "round": "Pre-Series A",
+     "url": "https://inc42.com/company/bon-v-aero/funding/",
+     "quote": "BON V Aero's last known valuation was $19.51 million as of 30 January 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "igdrones": {
+   "name": "IG Drones",
+   "what": {
+    "text": "Builds drones and related technology primarily for defence, plus civil drone surveying, mapping and inspection; renamed IG Defence.",
+    "url": "https://inc42.com/buzz/exclusive-ig-defence-raises-5-mn-to-scale-up-indigenous-drone-tech/"
+   },
+   "founded": {
+    "year": "2018",
+    "url": "https://entrackr.com/2024/10/drone-tech-startup-ig-drones-raises-1-mn-in-seed-round"
+   },
+   "website": "https://www.igdefence.com",
+   "rounds": [
+    {
+     "date": "2024-10-01",
+     "stage": "Seed",
+     "url": "https://entrackr.com/2024/10/drone-tech-startup-ig-drones-raises-1-mn-in-seed-round",
+     "quote": "IG Drones has secured $1 million in a seed funding round led by India Accelerator"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2026-03",
+     "text": "₹422 Cr",
+     "round": "Pre-Series A",
+     "url": "https://inc42.com/buzz/exclusive-ig-defence-raises-5-mn-to-scale-up-indigenous-drone-tech/",
+     "quote": "the fresh capital was raised at a post money valuation of ₹422 Cr ($45 Mn)",
+     "source": "press"
+    }
+   ],
+   "cityNote": "Sources differ: Entrackr says Delhi; Outlook Business says it is Odisha-based with its R&D hub in Bhubaneswar and an office in Noida."
+  },
+  "aero": {
+   "name": "Aero",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/?p=468517",
+    "quote": "Bengaluru-based drone startup Aereo"
+   },
+   "what": {
+    "text": "Aereo (formerly Aarav Unmanned Systems) provides drone-based business intelligence: commercial drones and aerial mapping/analytics for mining, infrastructure and land records.",
+    "url": "https://prnewswire.com/apac/news-releases/aereo-indias-leading-commercial-drone-solutions-startup-secures-15-million-in-series-b-funding-round-302201014.html"
+   },
+   "founded": {
+    "year": "2013",
+    "url": "https://prnewswire.com/apac/news-releases/aereo-indias-leading-commercial-drone-solutions-startup-secures-15-million-in-series-b-funding-round-302201014.html"
+   },
+   "website": "https://www.aereo.io",
+   "fit": {
+    "kind": "identity",
+    "replacesAbout": true,
+    "reason": "Inc42's weekly table prints \"Aero\"; the round (360 ONE, StartupXseed, Navam, Jul 2024) is Aereo, formerly Aarav Unmanned Systems. The captured description of a US private-jet company called Aero is not this company."
+   }
+  },
+  "dhakshaunmannedsystems": {
+   "name": "Dhaksha Unmanned Systems",
+   "city": {
+    "name": "Chennai",
+    "url": "https://inc42.com/buzz/coromandel-to-acquire-stake-in-drone-startup-dhaksha-for-inr-204-cr",
+    "quote": "the Chennai-based startup"
+   },
+   "what": {
+    "text": "Makes drones and drone-based solutions for agriculture, defence and enterprise, and runs remote pilot training.",
+    "url": "https://yourstory.com/2024/05/coromandel-acquires-7-percent-stake-drone-dhaksha-150-crore"
+   },
+   "founded": {
+    "year": "2019",
+    "url": "https://inc42.com/buzz/coromandel-to-acquire-stake-in-drone-startup-dhaksha-for-inr-204-cr"
+   },
+   "website": "https://www.dhakshadrones.com"
+  },
+  "urbanmatrix": {
+   "name": "Urban Matrix",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2021/08/drone-startup-urbanmatrix-technologies-raises-12cr",
+    "quote": "Bengaluru-based drone technology startup UrbanMatrix Technologies Pvt Ltd"
+   },
+   "what": {
+    "text": "UrbanMatrix Technologies develops industrial drones and drone software for surveying, surveillance, agriculture, inspection and defence.",
+    "url": "https://indianstartupnews.com/funding/dronetech-startup-urban-matrix-raises-pre-series-a-funding-from-inflection-point-ventures-1571003"
+   },
+   "founded": {
+    "year": "2019",
+    "url": "https://yourstory.com/2021/08/drone-startup-urbanmatrix-technologies-raises-12cr"
+   },
+   "website": "https://www.urbanmatrix.co.in"
+  },
+  "bharatsemi": {
+   "name": "Bharat Semi",
+   "city": {
+    "name": "Delhi",
+    "url": "https://techcrunch.com/2026/11/15/indian-chip-startup-bharat-semi-lands-24m-seed-round-as-it-eyes-global-ai-sensor-market/",
+    "quote": "The New Delhi-based startup is developing programmable image sensors"
+   },
+   "what": {
+    "text": "Develops programmable smart image sensors that combine image capture, processing and AI on a single chip for physical-AI devices.",
+    "url": "https://techcrunch.com/2026/11/15/indian-chip-startup-bharat-semi-lands-24m-seed-round-as-it-eyes-global-ai-sensor-market/"
+   },
+   "founded": {
+    "year": "2021",
+    "url": "https://yourstory.com/2026/11/bharat-semi-raises-24m-to-develop-ai-enabled-sensors"
+   },
+   "website": "https://bharatsemi.ai/"
+  },
+  "beijan": {
+   "name": "Beijan",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://beijan.com",
+    "quote": "Hyderabad, India (IST)"
+   },
+   "what": {
+    "text": "Builds modular autonomy for defence equipment: GPS-denied drone navigation, autonomous artillery positioning and ground-station software for the Indian Armed Forces.",
+    "url": "https://telanganatoday.com/bits-hyderabad-startup-develops-autonomous-defence-tchnologies-for-indian-army"
+   },
+   "founded": {
+    "year": "2025",
+    "url": "https://fundediq.co/beijan-beijan-com-funding/"
+   },
+   "website": "https://beijan.com"
+  },
+  "algofet": {
+   "name": "AlgoFET",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://www.outlookbusiness.com/corporate/algofet-raises-15-cr-to-scale-autonomous-drone-infrastructure",
+    "quote": "The Bengaluru-based company said it is planning to expand its autonomous ground infrastructure for drones with the fundraise."
+   },
+   "what": {
+    "text": "Builds autonomous drone docking, high-power charging and battery-management systems so drones can land, recharge and redeploy without human handling.",
+    "url": "https://www.outlookbusiness.com/corporate/algofet-raises-15-cr-to-scale-autonomous-drone-infrastructure"
+   },
+   "founded": {
+    "year": "2023",
+    "url": "https://www.outlookbusiness.com/corporate/algofet-raises-15-cr-to-scale-autonomous-drone-infrastructure"
+   },
+   "website": "https://www.algofet.com"
+  },
+  "suind": {
+   "name": "Suind",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://startupfeed.in/suind-bags-rs-20-5-cr-seed-funding/",
+    "quote": "Headquartered in Bengaluru and Zurich, it builds vision-first autonomous drones that fly reliably below 10 metres where GPS fails."
+   },
+   "what": {
+    "text": "Builds vision-based autonomous drones: the DGCA-certified Bumblebee agricultural spraying drone and the WASP inspection/surveillance platform.",
+    "url": "https://inc42.com/buzz/suind-bags-₹20-5-cr-to-build-autonomous-surveillance-drones/"
+   },
+   "founded": {
+    "year": "2020",
+    "url": "https://indianstartupnews.com/funding/dronetech-startup-suind-raises-rs-5-crore-in-a-seed-round-1714402"
+   },
+   "website": "https://www.suind.com",
+   "valuations": [
+    {
+     "date": "2026-07",
+     "text": "₹80 Cr",
+     "round": "Seed",
+     "url": "https://startupfeed.in/suind-bags-rs-20-5-cr-seed-funding/",
+     "quote": "According to Entrackr, the round values SUIND at around Rs 80 Cr on a post-money basis.",
+     "source": "press"
+    }
+   ]
+  },
+  "integrarobotics": {
+   "name": "Integra Robotics",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2026/10/tech30-integra-robotics-modular-robots-hazardous-work",
+    "quote": "Bengaluru-based startup Integra Robotics combines reconfigurable robotic arms and mobile platforms with software"
+   },
+   "what": {
+    "text": "Builds India-made cobots, robotic arms, unmanned ground vehicles and vision systems for industrial, defence and other high-risk work.",
+    "url": "https://indianstartupnews.com/funding/integra-robotics-raises-112-million-to-scale-ai-powered-robotics-for-defence-and-industry-12017974"
+   },
+   "founded": {
+    "year": "2017",
+    "url": "https://indianstartupnews.com/funding/integra-robotics-raises-112-million-to-scale-ai-powered-robotics-for-defence-and-industry-12017974"
+   },
+   "website": "https://www.integrarobotics.in"
+  },
+  "igdefence": {
+   "name": "IG Defence",
+   "city": {
+    "name": "Noida",
+    "url": "https://inc42.com/?p=514380",
+    "quote": "Besides the Noida-based startup, Indian army deployed homegrown Swarm drones"
+   },
+   "what": {
+    "text": "Builds drones and related technology primarily for defence (FPV strike drones, counter-UAS, ISR platforms, simulators) as well as civil use.",
+    "url": "https://inc42.com/buzz/exclusive-ig-defence-raises-5-mn-to-scale-up-indigenous-drone-tech/"
+   },
+   "founded": {
+    "year": "2018",
+    "url": "https://inc42.com/buzz/exclusive-ig-defence-raises-5-mn-to-scale-up-indigenous-drone-tech/"
+   },
+   "website": "https://www.igdefence.com",
+   "valuations": [
+    {
+     "date": "2026-03",
+     "text": "₹422 Cr",
+     "round": "Pre-Series A",
+     "url": "https://inc42.com/buzz/exclusive-ig-defence-raises-5-mn-to-scale-up-indigenous-drone-tech/",
+     "quote": "As per sources, the fresh capital was raised at a post money valuation of ₹422 Cr ($45 Mn).",
+     "source": "press"
+    }
+   ]
+  },
+  "misochaintechnologies": {
+   "name": "Misochain Technologies",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://india.entrepreneur.com/news-and-trends/aerospace-deep-tech-startup-misochain-technologies-raises/501836",
+    "quote": "Bengaluru-based aerospace deep-tech startup Misochain Technologies Pvt Ltd"
+   },
+   "what": {
+    "text": "Develops flight-critical aircraft components such as air data (pitot) probes, vibration isolation systems, actuators and solenoid valves.",
+    "url": "https://india.entrepreneur.com/news-and-trends/aerospace-deep-tech-startup-misochain-technologies-raises/501836"
+   },
+   "founded": {
+    "year": "2019",
+    "url": "https://india.entrepreneur.com/news-and-trends/aerospace-deep-tech-startup-misochain-technologies-raises/501836"
+   }
+  },
+  "arctusaerospace": {
+   "name": "Arctus Aerospace",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2026/10/tech30-bengaluru-startup-unmanned-aircraft-high-altitude-imaging",
+    "quote": "Bengaluru-based Arctus Aerospace is building unmanned aircraft to fill this gap."
+   },
+   "what": {
+    "text": "Builds large unmanned aircraft designed to fly at 45,000 feet for up to 24 hours to provide aerial imaging and geospatial intelligence.",
+    "url": "https://entrackr.com/snippets/arctus-aerospace-raises-26-mn-in-pre-seed-round-10813830"
+   },
+   "founded": {
+    "year": "2024",
+    "url": "https://yourstory.com/2026/10/tech30-bengaluru-startup-unmanned-aircraft-high-altitude-imaging"
+   },
+   "website": "https://www.arctusaerospace.com"
+  },
+  "endureairsystems": {
+   "name": "EndureAir Systems",
+   "city": {
+    "name": "Noida",
+    "url": "https://entrackr.com/snippets/endureair-raises-285-mn-led-by-ian-alpha-fund-10068245",
+    "quote": "The Noida-based startup competes with players like IdeaForge, Garuda Aerospace, and NewSpace Research."
+   },
+   "what": {
+    "text": "Designs and manufactures rugged indigenous UAVs for logistics, defence, surveillance and disaster response.",
+    "url": "https://entrackr.com/snippets/endureair-raises-285-mn-led-by-ian-alpha-fund-10068245"
+   },
+   "founded": {
+    "year": "2018",
+    "url": "https://entrackr.com/snippets/endureair-raises-285-mn-led-by-ian-alpha-fund-10068245"
+   },
+   "website": "https://www.endureair.com"
+  },
+  "zuppa": {
+   "name": "Zuppa",
+   "city": {
+    "name": "Chennai",
+    "url": "https://indianstartupnews.com/funding/chennai-based-drone-intelligence-startup-zuppa-raises-15-million-9502660",
+    "quote": "Chennai-based drone intelligence startup Zuppa"
+   },
+   "what": {
+    "text": "Builds fully indigenous drone navigation and control systems (autopilots) designed to operate in GPS-denied and low-connectivity environments.",
+    "url": "https://indianstartupnews.com/funding/chennai-based-drone-intelligence-startup-zuppa-raises-15-million-9502660"
+   },
+   "founded": {
+    "year": "2008",
+    "url": "https://en.wikipedia.org/wiki/Zuppa_Geo_Navigation"
+   },
+   "website": "https://zuppa.io",
+   "rounds": [
+    {
+     "date": "2025-07-16",
+     "stage": "Bridge",
+     "url": "https://indianstartupnews.com/funding/chennai-based-drone-intelligence-startup-zuppa-raises-15-million-9502660",
+     "quote": "a bridge funding round"
+    }
+   ]
+  },
+  "raphemphibr": {
+   "name": "Raphe mPhibr",
+   "city": {
+    "name": "Noida",
+    "url": "https://techcrunch.com/2025/06/25/indian-drone-startup-raphe-mphibr-raises-100m-as-military-uav-demand-soars/",
+    "quote": "the Noida-based startup"
+   },
+   "what": {
+    "text": "Designs and manufactures UAVs and their components in-house, offering nine drones with payloads from 4.4 to 441 pounds.",
+    "url": "https://techcrunch.com/2025/06/25/indian-drone-startup-raphe-mphibr-raises-100m-as-military-uav-demand-soars/"
+   },
+   "founded": {
+    "year": "2017",
+    "url": "https://techcrunch.com/2025/06/25/indian-drone-startup-raphe-mphibr-raises-100m-as-military-uav-demand-soars/"
+   },
+   "website": "https://www.raphe.com",
+   "rounds": [
+    {
+     "date": "2025-06-26",
+     "stage": "Series B",
+     "url": "https://techcrunch.com/2025/06/25/indian-drone-startup-raphe-mphibr-raises-100m-as-military-uav-demand-soars/",
+     "quote": "an all-equity Series B round led by General Catalyst"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2025-06",
+     "text": "$900 Mn",
+     "round": "Series B",
+     "url": "https://inc42.com/?p=520163",
+     "quote": "The round valued the startup at $900 Mn, as per a report by ET.",
+     "source": "press"
+    }
+   ]
+  },
+  "airbotsaerospace": {
+   "name": "Airbots Aerospace",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://www.airbots.co.in",
+    "quote": "504, Prathmesh Tower, B- Block, Raghuvanshi Mill Compound, Lower Parel West, Mumbai - 400013."
+   },
+   "what": {
+    "text": "Develops DGCA-certified agricultural drones (Surya Shakti 15L spraying drone) and drone services for precision/smart agriculture.",
+    "url": "https://krishijagran.com/industry-news/airbots-aerospace-achieves-dgca-type-certification-for-surya-shakti-15l-drone-a-milestone-towards-agricultural-empowerment-in-india"
+   },
+   "founded": {
+    "year": "2022",
+    "url": "https://krishijagran.com/industry-news/airbots-aerospace-achieves-dgca-type-certification-for-surya-shakti-15l-drone-a-milestone-towards-agricultural-empowerment-in-india"
+   },
+   "website": "https://www.airbots.co.in",
+   "fit": {
+    "kind": "not-defence",
+    "reason": "Agricultural drones, not primarily defence"
+   }
+  },
+  "tonboimaging": {
+   "name": "Tonbo Imaging",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://entrackr.com/snippets/tonbo-imaging-raises-21-mn-in-pre-ipo-round-8921571",
+    "quote": "Bengaluru-based defense technology firm Tonbo Imaging"
+   },
+   "what": {
+    "text": "Designs and manufactures imaging, sensing and targeting systems for military reconnaissance, infrastructure security and transportation safety.",
+    "url": "https://inc42.com/buzz/defence-tech-startup-tonbo-imaging-bags-inr-175-cr"
+   },
+   "founded": {
+    "year": "2012",
+    "url": "https://inc42.com/buzz/defence-tech-startup-tonbo-imaging-bags-inr-175-cr"
+   },
+   "website": "https://www.tonboimaging.com",
+   "valuations": [
+    {
+     "date": "2025-04",
+     "text": "₹1,500 Cr",
+     "round": "Series D",
+     "url": "https://inc42.com/buzz/defence-tech-startup-tonbo-imaging-bags-inr-175-cr",
+     "quote": "at a valuation of INR 1,500 Cr",
+     "source": "press"
+    },
+    {
+     "date": "2017",
+     "text": "₹400 Cr",
+     "round": "Series B",
+     "url": "https://inc42.com/buzz/defence-tech-startup-tonbo-imaging-bags-inr-175-cr",
+     "quote": "In 2017, Tonbo Imaging raised $17 Mn in a Series B funding round at a valuation of INR 400 Cr.",
+     "source": "press"
+    }
+   ]
+  },
+  "constelli": {
+   "name": "Constelli",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://entrackr.com/snippets/pravega-ventures-leads-3-mn-pre-series-a-round-in-constelli-8629310",
+    "quote": "According to the Hyderabad-based company, it leverages modern technologies and advancements in hardware and software,"
+   },
+   "what": {
+    "text": "Develops signal processing solutions and tools used to design and test aerospace and defence systems such as radar, EW and telemetry.",
+    "url": "https://entrackr.com/snippets/pravega-ventures-leads-3-mn-pre-series-a-round-in-constelli-8629310"
+   },
+   "founded": {
+    "year": "2017",
+    "url": "https://entrackr.com/snippets/pravega-ventures-leads-3-mn-pre-series-a-round-in-constelli-8629310"
+   },
+   "website": "https://www.constelli.com"
+  },
+  "sharangshakti": {
+   "name": "Sharang Shakti",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://sharangshakti.com",
+    "quote": "Sector 84, Gurugram, HR 122004, Bharat (India)"
+   },
+   "what": {
+    "text": "Defence robotics company building anti-drone systems that detect, track and neutralise hostile drones (airspace surveillance and threat mitigation).",
+    "url": "https://entrackr.com/2024/09/defense-tech-startup-sharang-shakti-raises-pre-seed-round"
+   },
+   "founded": {
+    "year": "2023",
+    "url": "https://entrackr.com/2024/09/defense-tech-startup-sharang-shakti-raises-pre-seed-round"
+   },
+   "website": "https://sharangshakti.com"
+  },
+  "quidichinnovationlabs": {
+   "name": "Quidich Innovation Labs",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://www.quidich.com",
+    "quote": "QUIDICH INNOVATION LABS Pvt. Ltd., No 6, Keytuo, Kondivita Rd, M.I.D.C, Andheri East, Mumbai, 400047"
+   },
+   "what": {
+    "text": "Sports broadcast technology company providing robotic and drone camera systems with augmented reality and real-time player tracking.",
+    "url": "https://inc42.com/buzz/quidich-nets-maiden-funding-to-boost-its-tech-stack-in-sports-broadcasting/"
+   },
+   "founded": {
+    "year": "2013",
+    "url": "https://inc42.com/buzz/quidich-nets-maiden-funding-to-boost-its-tech-stack-in-sports-broadcasting/"
+   },
+   "website": "https://www.quidich.com",
+   "fit": {
+    "kind": "not-defence",
+    "reason": "Sports-broadcast drone and camera systems, not defence"
+   }
+  },
+  "bharatrohan": {
+   "name": "BharatRohan",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/?p=455876",
+    "quote": "Gurugram-based agritech startup BharatRohan"
+   },
+   "what": {
+    "text": "Agritech firm using drone-based hyperspectral remote sensing for crop monitoring and precision pesticide application.",
+    "url": "https://entrackr.com/2024/05/agritech-startup-bharatrohan-raises-2-3-mn-in-pre-ipo-round"
+   },
+   "founded": {
+    "year": "2016",
+    "url": "https://entrackr.com/2024/05/agritech-startup-bharatrohan-raises-2-3-mn-in-pre-ipo-round"
+   },
+   "website": "https://bharatrohan.in/",
+   "fit": {
+    "kind": "not-defence",
+    "reason": "Agritech: drone-based crop monitoring, not defence"
+   }
+  },
+  "insidefpv": {
+   "name": "insideFPV",
+   "city": {
+    "name": "Surat",
+    "url": "https://yourstory.com/2026/07/insidefpv-combat-drones-indian-army",
+    "quote": "Surat's InsideFPV builds India's own combat drones and delivered 100 to the Army in 60 days"
+   },
+   "what": {
+    "text": "Makes FPV drones, including military kamikaze/strike drones and interceptors, plus drone kits for STEM education.",
+    "url": "https://yourstory.com/2026/07/insidefpv-combat-drones-indian-army"
+   },
+   "founded": {
+    "year": "2021",
+    "url": "https://entrackr.com/2023/09/mumbai-angels-leads-seed-round-in-dronetech-startup-insidefpv"
+   },
+   "website": "https://www.insidefpv.com"
+  }
+ }
+}

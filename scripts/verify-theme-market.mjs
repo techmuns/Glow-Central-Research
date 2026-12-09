@@ -1,0 +1,98 @@
+#!/usr/bin/env node
+// The theme report's gap fillers (founder, 9 Dec 2026: "fill every dash"), offline:
+//  • scrape-theme-market.mjs — Screener's company page and price chart for the listed companies the daily
+//    captures do not price; no P/E on a loss is recorded as that, a recent listing has no 6-month move;
+//  • theme-market-fill.mjs — fills ONLY a missing field, says from where, and never prints a weeks-old move;
+//  • the cited research fixture — every fact carries its page and words, and the shipped tracker uses it.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseTopRatios, movesFromChart, pickSearchResult, wantedRows } from './scrape-theme-market.mjs';
+import { fillFromMarketExtra } from './lib/theme-market-fill.mjs';
+import { cityInText, cityByName } from '../public/js/data/india-cities.js';
+import { fundingRoundType } from '../public/js/data/funding-round-types.js';
+import { themeReport, valuationValue } from '../public/js/data/theme-report.js';
+import { themeReportHtml } from '../public/js/ui/theme-report.js';
+
+// ---- Screener's top ratios ------------------------------------------------------------------------------
+const li = (label, value) => `<li class="flex"><span class="name">${label}</span><span class="nowrap value">${value}</span></li>`;
+const page = (items, id = '42') => `<div data-company-id="${id}"></div><ul id="top-ratios">${items.join('')}</ul>`;
+let t = parseTopRatios(page([li('Market Cap', '₹ <span class="number">1,315</span> Cr.'), li('Current Price', '₹ <span class="number">746</span>'), li('Stock P/E', '<span class="number">57.7</span>'), li('Book Value', '₹ <span class="number">132</span>')]));
+assert.deepEqual([t.marketCapCr, t.cmp, t.pe, t.bookValue, t.pb, t.companyId], [1315, 746, 57.7, 132, 5.65, '42'], 'Screener\'s figures, P/B = price ÷ book value');
+assert.equal(t.peNote, null);
+t = parseTopRatios(page([li('Market Cap', '₹ <span class="number">15,628</span> Cr.'), li('Current Price', '₹ <span class="number">233</span>'), li('Stock P/E', '<span class="number"></span>'), li('Book Value', '₹ <span class="number"></span>')]));
+assert.equal(t.pe, null, 'no P/E printed is null, never 0'); assert.match(t.peNote, /no P\/E/);
+assert.equal(t.pb, null); assert.match(t.pbNote, /book value/);
+assert.equal(parseTopRatios('<html>no ratios</html>'), null, 'a page with no ratios block is not a company page');
+
+// ---- Moves from the daily price chart -------------------------------------------------------------------
+const chart = (rows) => ({ datasets: [{ metric: 'Price', values: rows.map(([d, v]) => [d, String(v)]) }] });
+let m = movesFromChart(chart([['2026-05-01', 100], ['2026-06-08', 110], ['2026-11-06', 120], ['2026-12-08', 125], ['2026-12-09', 130]]));
+assert.equal(m.priceDate, '2026-12-09'); assert.equal(m.change1d, 4); assert.equal(m.change1m, Math.round((130 / 120 - 1) * 1000) / 10); assert.equal(m.return6m, Math.round((130 / 110 - 1) * 1000) / 10, 'the base is the last close on or before six months ago');
+m = movesFromChart(chart([['2026-07-21', 660], ['2026-12-08', 759.35], ['2026-12-09', 746.3]]));
+assert.equal(m.return6m, null, 'a listing under six months old has no 6-month move'); assert.match(m.notes.return6m, /2026-07-21/);
+m = movesFromChart(chart([['2026-11-01', 100], ['2026-11-30', 90], ['2026-12-09', 95]]));
+assert.equal(m.change1d, null, 'two closes nine days apart are not one day\'s move'); assert.match(m.notes.change1d, /no close between/);
+assert.equal(movesFromChart({ datasets: [] }).change1d, null);
+
+// ---- Matching a company on Screener's search ------------------------------------------------------------
+assert.equal(pickSearchResult([{ name: 'Maestros Electronics & Telecommun. Systems Ltd', url: '/company/538401/' }], 'Maestros Electronics & Telecommunications Systems Ltd').url, '/company/538401/', 'an abbreviated name still matches on its first words');
+assert.equal(pickSearchResult([{ name: 'Shree Refrigerations Ltd', url: '/company/544458/' }, { name: 'Shree Cement Ltd', url: '/company/SHREECEM/' }], 'Shree Refrigerations Ltd').url, '/company/544458/');
+assert.equal(pickSearchResult([{ name: 'Alpha Beta One', url: '/company/A1/' }, { name: 'Alpha Beta Two', url: '/company/A2/' }], 'Alpha Beta Ltd'), null, 'two matches are no match');
+assert.equal(pickSearchResult([{ name: 'Gamma Ltd', url: '/company/G/' }], 'Delta Ltd'), null);
+
+// ---- Which rows are wanted ------------------------------------------------------------------------------
+const wanted = wantedRows([{ public: [{ ticker: 'A', name: 'A', cmp: 1, marketCapCr: 1, pe: 1, pb: 1, change1d: 1, change1m: 1, return6m: 1 }, { ticker: 'B', name: 'B', cmp: 2 }, { key: 'name:c', name: 'C' }] }]);
+assert.deepEqual(wanted.map((w) => w.key), ['B', 'name:c'], 'a row with every figure is not read again');
+assert.deepEqual(wantedRows([{ public: [{ ticker: 'F', cmp: 1, marketCapCr: 1, pe: 1, pb: 1, change1d: 1, change1m: 1, return6m: 1, filled: { fields: ['change1d'] } }] }]).map((w) => w.missing), [['change1d']], 'a field filled from the file last time is read again');
+
+// ---- Filling a row --------------------------------------------------------------------------------------
+const extra = { companies: {
+  X: { url: 'https://www.screener.in/company/X/', basis: 'consolidated', readAt: '2026-12-09T20:00:00Z', priceDate: '2026-12-09', cmp: 50, marketCapCr: 500, pe: null, pb: 2, change1d: 1.5, change1m: -3, return6m: null, notes: { pe: 'Screener prints no P/E (a loss, or no earnings to divide by)', return6m: 'first close is 2026-10-23, under six months before 2026-12-09' } },
+  OLD: { url: 'u', readAt: '2026-12-09T20:00:00Z', priceDate: '2026-04-06', cmp: 12, marketCapCr: 2, change1d: 0, change1m: 5, return6m: null, notes: {} },
+} };
+const asOf = Date.parse('2026-12-09T21:00:00Z');
+let row = fillFromMarketExtra({ ticker: 'X', name: 'X', cmp: 49, marketCapCr: null, pe: null, pb: null, change1d: null, change1m: null, return6m: null }, extra, asOf);
+assert.equal(row.cmp, 49, 'a figure the daily capture carries is never replaced');
+assert.deepEqual([row.marketCapCr, row.pb, row.change1d, row.change1m], [500, 2, 1.5, -3]);
+assert.deepEqual(row.filled.fields, ['marketCapCr', 'pb', 'change1d', 'change1m']); assert.equal(row.filled.source, 'Screener.in');
+assert.match(row.notes.pe, /no P\/E/); assert.match(row.notes.return6m, /six months/);
+row = fillFromMarketExtra({ ticker: 'OLD', name: 'Old' }, extra, asOf);
+assert.equal(row.cmp, 12); assert.equal(row.change1m, undefined, 'a move from a close months old is not filled');
+assert.match(row.notes.change1m, /not traded since 2026-04-06/);
+assert.equal(fillFromMarketExtra({ ticker: 'NONE' }, extra, asOf).filled, undefined);
+
+// ---- The report says why, never a bare dash -------------------------------------------------------------
+const d = { private: [], public: [{ ticker: 'X', name: 'X Ltd', reading: 'prime', industry: 'Aerospace & Defence', ...row, ...fillFromMarketExtra({ ticker: 'X', name: 'X Ltd', reading: 'prime', industry: 'Aerospace & Defence', cmp: null, marketCapCr: null, pe: null, pb: null, change1d: null, change1m: null, return6m: null }, extra, asOf) }], signals: [] };
+const html = themeReportHtml({ label: 'T', include: '' }, d, themeReport(d), {});
+assert.ok(html.includes('>Loss<') && html.includes('>New listing<'), 'a missing P/E reads Loss, a missing 6-month move New listing');
+assert.ok(html.includes('From Screener&#39;s company page') || html.includes("From Screener's company page"), 'a filled figure says where it came from');
+
+// ---- Cities in text -------------------------------------------------------------------------------------
+assert.equal(cityInText('Bangalore, India').name, 'Bengaluru');
+assert.equal(cityInText('Aurangabad, Maharashtra').name, 'Chhatrapati Sambhajinagar');
+assert.equal(cityInText('Telangana, India'), null, 'a state is not a city');
+assert.equal(cityInText('India'), null);
+assert.ok(cityByName('Thanjavur') && cityByName('Mysuru'), 'the research cities are on the map');
+
+// ---- The cited research fixture -------------------------------------------------------------------------
+const facts = JSON.parse(readFileSync(new URL('./fixtures/theme-private-facts.json', import.meta.url), 'utf8')).companies;
+const url = (u) => /^https?:\/\/\S+$/.test(u || '');
+for (const [key, f] of Object.entries(facts)) {
+  if (f.city) { assert.ok(url(f.city.url) && f.city.quote, `${key}: a city carries its page and words`); assert.ok(cityByName(f.city.name), `${key}: ${f.city.name} is a known city`); }
+  if (f.what) assert.ok(url(f.what.url) && f.what.text, `${key}: what it makes carries its page`);
+  for (const r of f.rounds || []) { assert.ok(url(r.url) && r.quote, `${key}: a stage carries its page and words`); assert.notEqual(fundingRoundType(r.stage), 'Unspecified', `${key}: ${r.stage} is a stage`); }
+  for (const v of f.valuations || []) { assert.ok(url(v.url) && v.quote, `${key}: a valuation carries its page and words`); assert.ok(valuationValue(v.text), `${key}: ${v.text} parses`); assert.ok(['press', 'database'].includes(v.source)); }
+  if (!f.city) assert.ok(f.cityNote, `${key}: a company with no cited city says why`);
+}
+
+// ---- The shipped tracker uses it -----------------------------------------------------------------------
+const shipped = JSON.parse(readFileSync(new URL('../public/data/themes/defence-components.json', import.meta.url), 'utf8'));
+const r = themeReport(shipped);
+const unplaced = r.unplaced.filter((c) => !c.city?.note);
+assert.equal(unplaced.length, 0, `every private company is placed or says the sources differ (${unplaced.map((c) => c.name).join(', ')})`);
+assert.ok(r.companies.every((c) => c.segment), 'every private company has a segment');
+assert.ok(r.valuations.some((v) => v.items.some((x) => x.from === 'press')), 'stated valuations reach the median table with their source');
+assert.ok(shipped.private.every((p) => !/[*†‡]$/.test(p.name)), 'no footnote asterisk in a name');
+const listedNoReason = [...r.listed, ...r.mentions].flatMap((x) => ['cmp', 'marketCapCr', 'pe', 'pb', 'change1d', 'change1m', 'return6m'].filter((k) => !Number.isFinite(x[k]) && !x.notes?.[k]).map((k) => `${x.ticker}:${k}`));
+assert.deepEqual(listedNoReason, [], 'every missing listed figure says why');
+console.log(`PASS theme market and research fill: Screener ratios and moves (no P/E on a loss, no 6-month move on a new listing, no stale move), only missing fields filled and labelled, ${Object.keys(facts).length} cited company facts, ${r.companies.length - r.unplaced.length} of ${r.companies.length} private companies placed, every listed gap explained`);

@@ -608,6 +608,16 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   `/api/capture-status` answers 503 on every call on the live site — the file it reads is written only by
   `deploy.yml`, which does not deploy here (Cloudflare's Git integration does), so the stale-capture
   watchdog check does not run. One console error per page that calls it; nothing on screen depends on it.
+- **10 Dec 2026 (the user: "fill the gaps wherever there is a dash")** — The user pressed the AI city button
+  (71 of 72 companies read, 25 placed); the button then showed "(47)" and did nothing, because it counted
+  companies already read. Fixed: it now counts only companies not looked up yet and disappears at zero.
+  The dashes were then filled from sourced web research and a daily Screener read:
+  private cities 25 → 70 of 72 placed (the other 2 read "Sources differ", with both sources on hover);
+  0 → 14 stated valuations (each linked; company-database figures marked as estimates); 15 unlabelled
+  round stages named with their source; every company now has a segment; 7 companies flagged (5 not
+  defence work, 2 names that matched the wrong company's description). Listed: 37 → 0 companies with an
+  unexplained gap — 40 read from Screener's own page and chart, and what cannot exist says why (Loss for
+  no P/E, New listing for under six months of prices, Not traded).
 
 ## Full transcript (as shared by the user, unedited)
 
