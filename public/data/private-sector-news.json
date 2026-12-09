@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-09T13:41:27.308Z",
+ "newsCapturedAt": "2026-12-09T14:29:33.359Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 97,
+   "count": 96,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/wealth/save/bill-payments-through-upi-linked-rupay-credit-card-government-wants-ministry-and-department-portals-to-offer-this-payment-facility/articles",
@@ -4183,8 +4183,17 @@
    ]
   },
   "Financial Services": {
-   "count": 103,
+   "count": 104,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/eyeing-overseas-invtestment-these-international-mutual-funds-topped-the-1-year-performance-charts/slideshow/136594180.cms",
+     "title": "Eyeing overseas invtestment? These international mutual funds topped the 1-year performance charts",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/eyeing-overseas-invtestment-these-international-mutual-funds-topped-the-1-year-performance-charts/slideshow/136594180.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T12:46:10.000Z",
+     "firstSeenAt": "2026-12-09T14:24:06.433Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/how-us-fed-rate-changes-impact-indian-debt-mutual-funds-what-rising-global-interest-rates-mean-for-your-portfolio-11796804483517.html",
      "title": "How US Fed rate changes impact Indian debt mutual funds: What rising global interest rates mean for your portfolio",
@@ -4443,15 +4452,6 @@
      "url": "https://www.livemint.com/money/personal-finance/rbi-policy-meeting-tomorrow-what-lies-ahead-for-interest-rates-bond-yields-and-debt-mutual-fund-investors-11796308982543.html",
      "publisher": "Mint",
      "at": "2026-12-03T15:04:04.000Z",
-     "firstSeenAt": "2026-12-04T02:01:21.689Z",
-     "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/where-did-mutual-fund-investors-put-money-in-2026-flexi-cap-funds-led-inflows-while-small-caps-posted-higher-returns-11796305461125.html",
-     "title": "Where did mutual fund investors put money in 2026? Flexi-cap funds led inflows, while small-caps posted higher returns",
-     "url": "https://www.livemint.com/money/personal-finance/where-did-mutual-fund-investors-put-money-in-2026-flexi-cap-funds-led-inflows-while-small-caps-posted-higher-returns-11796305461125.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T14:02:13.000Z",
      "firstSeenAt": "2026-12-04T02:01:21.689Z",
      "term": "mutual fund"
     }
@@ -4923,5 +4923,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-09T13:42:49.226Z"
+ "generatedAt": "2026-12-09T14:30:43.475Z"
 }
