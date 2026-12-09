@@ -5991,6 +5991,16 @@ not be read are three stated answers. `verify-private-company-profiles.mjs` and
 `verify-private-market-news-ui.mjs` are the tests; see *Private company descriptions* in
 `docs/DATA-CONTRACTS.md`.
 
+**Private company popup (GLOW-OWNED, 9 December 2026; the founder: "no description found" must never
+show).** Clicking a Private Market company opens a centred popup (`ui/private-company-popup.js`, `.pcp-*`
+in `theme.css`), not the side panel: captured rounds, peers in its sector and sector news at once, then
+Claude's reading (`/api/private-company-ai`, Bedrock key, server-side) — what it does, business model,
+customers and 4–8 competitors, each claim numbered to the sources the Worker read (homepage, Wikipedia,
+Google News, web search, our rounds). One saved answer for the desk, refreshed after 3 days or by the
+big Refresh button (10-minute cooldown, 400 a day). AI text is labelled AI reading; a failure keeps the
+last good answer. `verify-private-company-ai.mjs` and `verify-private-market-news-ui.mjs` are the tests;
+`docs/DATA-CONTRACTS.md` → *The AI company reading* has the shapes.
+
 **The family's private companies in AI Alerts (GLOW-OWNED, 28 October 2026).** The
 `private-companies` alert source (`js/data/private-company-alerts.js`, in `ADDITIONAL_SOURCES`)
 turns headlines and Inc42 rounds that name a family private company into ordinary alert events:

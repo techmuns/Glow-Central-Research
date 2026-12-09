@@ -26,6 +26,7 @@ import { handleMutualFunds } from './mutual-funds.mjs';
 //   POST /api/announcement-index/query         ->  one ranked, filtered page of Corporate Announcements
 //   GET  /api/announcement-index/event?id=     ->  every filing stitched into one event
 //   POST /api/announcement-read                ->  AI Read of one filing, on request, cached
+//   GET|POST /api/private-company-ai           ->  AI lookup of one private company (saved, shared)
 //   GET  /api/relevance/model                  ->  the desk's one shared relevance preference
 //   POST /api/relevance/feedback               ->  Important / Not important, with an optional why
 //   GET  /filing?src=                          ->  the same filing as a PAGE — where a team-brief link lands
@@ -92,6 +93,7 @@ import { handleAlertNotes } from './alert-notes.mjs';
 import { handleAlertStories } from './alert-stories.mjs';
 import { handleAnnouncementIndex } from './announcement-index.mjs';
 import { handleAnnouncementRead } from './announcement-read.mjs';
+import { handlePrivateCompanyAi } from './private-company-ai.mjs';
 import { handleRelevanceFeedback } from './relevance-feedback.mjs';
 import { handleWatchlist } from './watchlist.mjs';
 import { handlePeerList } from './peer-list.mjs';
@@ -183,6 +185,7 @@ export default {
     if (url.pathname === '/api/alert-stories') return handleAlertStories(request, env);
     if (url.pathname.startsWith('/api/announcement-index/')) return handleAnnouncementIndex(request, env);
     if (url.pathname === '/api/announcement-read' || url.pathname === '/api/announcement-read/status') return handleAnnouncementRead(request, env);
+    if (url.pathname === '/api/private-company-ai') return handlePrivateCompanyAi(request, env);
     if (url.pathname.startsWith('/api/relevance/')) return handleRelevanceFeedback(request, env);
     if (url.pathname === '/api/watchlist') return handleWatchlist(request, env);
     if (url.pathname === '/api/peer-lists') return handlePeerList(request, env);
