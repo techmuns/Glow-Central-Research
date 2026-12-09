@@ -307,12 +307,12 @@ time: finish, merge, check live, then the next.
 
 | # | Item | Status |
 | --- | --- | --- |
-| A1–A10 | **Private company popup**: centred, colourful popup (not the side panel); never "No description found" — on open, Claude (server-side, Bedrock key) reads the company's homepage, Wikipedia, Google News, a web search and our captured rounds, and writes what it does, business model, customers, HQ, founded and 4–8 peers (Indian first) with source numbers; captured data shows at once; big Refresh button; one saved answer for the whole desk (3 days, then refreshed on open); sector news kept | **IN PROGRESS** — PR below |
-| B11–B15 | Two top tabs Public Market / Private Market; Private holds Funding rounds, Funding by sector, Sector news, Themes; sub-tabs instead of Show/Hide; clutter notes removed | **IN PROGRESS** — PR below |
-| C16 | Funding-by-sector chart as its own tab | **IN PROGRESS** — same PR |
-| D17–D34 | Defence (India) as a Dealroom-style report: private first, bigger text, Programmes/Updates explained, snapshot cards, sourced overview charts, funding by year by stage, biggest rounds, median valuation by stage, India map, top cities, segments, investors, exits, companies + peers + news, a listed industry view (P/E, P/B, mcap, day/month change), first/second-order suppliers; missing figures a dash, AI-read figures with source links | **IN PROGRESS** — Report built (PR below). Data was updating (rebuilt hourly); the confusing "Updates" tab is now "What's new" with a line saying what it is. Valuations: none published in our captures → dashes. Cities: only 1 of 72 from headlines; the rest come from the AI button "Find the missing cities with AI" (one press on the live site). No India border drawn on purpose (a rough border would be a wrong map) — dots by city coordinates. |
-| E35 | Framework D1–D5 columns re-checked live (real figures, dashes, no mock) | TO CHECK |
-| F37 | Fresh screenshots for the call | NOT DONE |
+| A1–A10 | **Private company popup**: centred, colourful popup (not the side panel); never "No description found" — on open, Claude (server-side, Bedrock key) reads the company's homepage, Wikipedia, Google News, a web search and our captured rounds, and writes what it does, business model, customers, HQ, founded and 4–8 peers (Indian first) with source numbers; captured data shows at once; big Refresh button; one saved answer for the whole desk (3 days, then refreshed on open); sector news kept | **DONE** — #1668, live 9 Dec. Checked on the live site: Basil opens centred, Claude's reading (what it does, model, customers, 4 peers) with numbered sources, Refresh at the top. #1670 dropped a repeated chip ("D2C" twice). |
+| B11–B15 | Two top tabs Public Market / Private Market; Private holds Funding rounds, Funding by sector, Sector news, Themes; sub-tabs instead of Show/Hide; clutter notes removed | **DONE** — #1669, live 9 Dec. Public Market / Private Market switch beside the brand; Private shows Funding rounds, Funding by sector, Sector news, Themes (plus any tab the desk saved from them); no Show/Hide toggles; the counting note sits behind "How this is counted". Checked live, no errors. |
+| C16 | Funding-by-sector chart as its own tab | **DONE** — #1669 (own tab, "Funding by sector"). |
+| D17–D34 | Defence (India) as a Dealroom-style report: private first, bigger text, Programmes/Updates explained, snapshot cards, sourced overview charts, funding by year by stage, biggest rounds, median valuation by stage, India map, top cities, segments, investors, exits, companies + peers + news, a listed industry view (P/E, P/B, mcap, day/month change), first/second-order suppliers; missing figures a dash, AI-read figures with source links | **DONE** — #1670, live 9 Dec; data rebuilt the same evening. Live Report: 72 private companies, 85 rounds (2023–2026), $558 Mn in 72 dollar rounds + ₹173 Cr in 2 rupee rounds (never converted), 155 investors; 25 listed companies, ₹16.67 lakh Cr, median P/E 83.1, P/B 10.71. "Updates" is "What's new", "Programmes" is "Defence programmes", each explained. Valuations: none stated in our captures → dashes. Cities: 1 of 72 from headlines; **the user presses "Find the missing cities with AI" once** to place the rest (Claude calls, within the 400-a-day limit). No India border on purpose. A figure the data file does not carry yet is a dash ("Arrives with the next theme build"), never ₹0. |
+| E35 | Framework D1–D5 columns re-checked live (real figures, dashes, no mock) | **DONE** — checked live 9 Dec on the 40 companies the Framework screens: ROCE, ROCE 3Y, ROE, ROE 3Y, Sales 3Y, Profit 3Y and D/E filled for all 40 and equal to Screener's figures (Data Pattern ROCE 21.92%); no zeros standing in for missing data. Sales FY19 blank for 13, Profit FY19 blank/n/a for 17 (listed after FY19, or a loss year), D/E ex-lease blank for 24 — shown as dashes. |
+| F37 | Fresh screenshots for the call | **DONE** — ten screenshots from the live site, 9 Dec evening (Private Market tabs, popup, Report sections, Framework columns); shared with the user in chat. |
 
 **How the popup's AI answer works (A).** `POST /api/private-company-ai` (same-origin, rate-limited,
 400 a day, 10-minute cooldown on Refresh, one claim so two clicks make one call) gathers the sources on
@@ -600,6 +600,14 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   (Data Pattern −95.7%) — reproduced as published.
 - **9 Dec 2026 (founder feedback)** — The founder's call added a 37-item checklist (see *Founder feedback*).
   Part A started: the private company popup with an on-click Claude reading of the company and its peers.
+- **9 Dec 2026 (founder feedback, evening)** — All parts merged and checked live: #1668 (popup), #1669
+  (Public / Private Market tabs, Funding by sector as its own tab), #1670 (Defence report). The theme data
+  was rebuilt by hand right after #1670 so the Report shows real figures at once. Framework columns
+  (E35) checked live. Screenshots taken from the live site. **For the user:** press "Find the missing
+  cities with AI" once on Themes → Report. **Seen, not changed (deploy setup left as is):**
+  `/api/capture-status` answers 503 on every call on the live site — the file it reads is written only by
+  `deploy.yml`, which does not deploy here (Cloudflare's Git integration does), so the stale-capture
+  watchdog check does not run. One console error per page that calls it; nothing on screen depends on it.
 
 ## Full transcript (as shared by the user, unedited)
 
