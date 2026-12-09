@@ -522,7 +522,7 @@ function sectorNewsPanel(scope, rows, holdingOf = () => null) {
   const label = chosen.length === 0 ? `All sectors (${offered.length})` : chosen.length <= 2 ? chosen.join(', ') : `${chosen.length} sectors`;
   const picker = `<details data-sector-news-select class="relative">
       <summary class="cursor-pointer list-none rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">Sector: ${esc(label)} ▾</summary>
-      <div class="absolute left-0 z-20 mt-1 max-h-72 w-64 overflow-y-auto rounded-xl bg-white p-2 shadow-xl ring-1 ring-slate-200 scrollbar-thin">
+      <div class="absolute left-0 z-20 mt-1 max-h-72 w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl bg-white p-2 shadow-xl ring-1 ring-slate-200 scrollbar-thin">
         <label class="flex items-center gap-2 rounded px-1.5 py-1 text-xs text-slate-600 hover:bg-slate-50"><input type="checkbox" class="accent-indigo-600" data-sector-news-all ${chosen.length ? '' : 'checked'}> All sectors</label>
         ${offered.map(x => `<label class="flex items-center gap-2 rounded px-1.5 py-1 text-xs text-slate-700 hover:bg-slate-50"><input type="checkbox" class="accent-indigo-600" data-sector-news-box value="${esc(x)}" ${chosen.includes(x) ? 'checked' : ''}><span class="truncate">${esc(x)}</span><span class="ml-auto tabular-nums text-slate-400">${sectorNews.forSector(x).count}</span></label>`).join('')}
       </div></details>`;
