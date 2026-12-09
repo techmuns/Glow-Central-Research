@@ -51,6 +51,26 @@ export async function load(name) {
   return stateFor(name);
 }
 
+/** Read the saved answers for many companies at once (the theme report). Never calls a model.
+ *  Resolves to { ok, entries: { key: entry } } or { ok: false, reason }. */
+export async function loadMany(names) {
+  const list = [...new Set((names || []).map((n) => String(n || '').trim()).filter(Boolean))].slice(0, 200);
+  if (!list.length) return { ok: true, entries: {} };
+  try {
+    const res = await fetch(`${ROUTE}?names=${encodeURIComponent(list.join('|'))}`, { cache: 'no-store', headers: { accept: 'application/json' } });
+    const body = await readJson(res);
+    if (body.noWorker) return { ok: false, reason: 'no-worker' };
+    if (!body.ok) return { ok: false, reason: body.reason || `HTTP ${res.status}` };
+    const entries = {};
+    for (const [key, entry] of Object.entries(body.entries || {})) if (validSavedEntry(entry)) {
+      entries[key] = entry;
+      const held = state.get(key);
+      if (!held?.entry && !running.has(key)) state.set(key, { ...(held || {}), entry, state: 'ready', configured: body.configured !== false });
+    }
+    return { ok: true, entries, configured: body.configured !== false };
+  } catch { return { ok: false, reason: 'network' }; }
+}
+
 /** Run a lookup now. `force` is the Refresh button. Resolves when the answer (or failure) is known. */
 export function generate(name, context = {}, { force = false } = {}) {
   const key = companyAiKey(name);

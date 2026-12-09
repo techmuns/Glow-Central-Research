@@ -90,7 +90,7 @@ const modelOk = () => Response.json({ stop_reason: 'end_turn', content: [{ type:
   const storage = sqlStorage();
   const store = new PrivateCompanyAiStore(storage);
   const registry = { getByName: () => ({
-    privateCompanyAiGet: async (k) => store.get(k), privateCompanyAiReserve: async (k, n, o) => store.reserve(k, n, o),
+    privateCompanyAiGet: async (k) => store.get(k), privateCompanyAiGetMany: async (k) => store.getMany(k), privateCompanyAiReserve: async (k, n, o) => store.reserve(k, n, o),
     privateCompanyAiComplete: async (k, t, r) => store.complete(k, t, r), privateCompanyAiStatus: async () => store.status() }) };
   const env = { CAPTURE_REGISTRY: registry, CLAUDE_KEY: 'ABSK-test-key-for-stub-only', BEDROCK_REGION: 'ap-south-1', BEDROCK_MODEL_ID: 'global.anthropic.claude-sonnet-5' };
   const origin = 'https://dash.example';
@@ -125,6 +125,12 @@ const modelOk = () => Response.json({ stop_reason: 'end_turn', content: [{ type:
   assert.equal(log.filter((x) => typeof x === 'object').length, before, 'and no model call');
   const shared = await (await handlePrivateCompanyAi(new Request(`${origin}/api/private-company-ai?name=QR%20FOODS`), env, { fetcher })).json();
   assert.match(shared.entry.profile.description, /frozen/, 'the saved answer is shared by every reader');
+  // The theme report reads many saved answers at once, free: no model call, unknown names simply absent.
+  const callsBefore = log.length;
+  const many = await (await handlePrivateCompanyAi(new Request(`${origin}/api/private-company-ai?names=QR%20Foods|Nobody%20Co`), env, { fetcher })).json();
+  assert.equal(many.ok, true); assert.deepEqual(Object.keys(many.entries), ['qr-foods']);
+  assert.equal(many.entries['qr-foods'].profile.headquarters, 'Mumbai', 'the saved city travels with the bulk read');
+  assert.equal(log.length, callsBefore, 'a bulk read calls nothing outside');
 
   // A model failure never empties a saved answer and never invents one.
   const failLog = [];
@@ -140,5 +146,11 @@ const modelOk = () => Response.json({ stop_reason: 'end_turn', content: [{ type:
   // Sources: captured rounds are kept even when every outside site fails.
   const offline = await gatherSources('Nobody Co', { deals }, { fetcher: async () => { throw new Error('offline'); } });
   assert.equal(offline.length, 1); assert.equal(offline[0].kind, 'round');
+}
+{
+  // A deal's sector and its business model can both read "D2C": the hero shows one chip per label.
+  const { companyPopupHtml } = await import('../public/js/ui/private-company-popup.js');
+  const html = companyPopupHtml({ name: 'Basil', chips: ['Ecommerce', 'D2C', 'd2c ', 'B2C', ''], ai: null });
+  assert.equal((html.match(/class="pcp-chip"/g) || []).length, 3, 'duplicate or empty chips are dropped');
 }
 console.log('verify-private-company-ai: all checks passed');

@@ -196,6 +196,14 @@ function aiContext(name, rounds) {
       investors: investorsText(r) || '', title: r.observations?.[0]?.row?.sourceTitle || r.observations?.[0]?.row?.title || '', publisher: r.observations?.[0]?.row?.publisher || '' })),
   };
 }
+/** Open the company popup from elsewhere (the theme report): reads the funding captures first, then opens
+ *  on the company's newest captured deal, or on its name alone when none is held. */
+export async function openPrivateCompany(name, fallbackRow = null) {
+  await Promise.allSettled([feed.load(), dealFeed.load(), profiles.load?.()]);
+  const key = profileKey(name);
+  const own = dealRows().filter((r) => profileKey(r.company) === key).sort((a, b) => String(b.dateISO || b.date || '').localeCompare(String(a.dateISO || a.date || '')));
+  details(own[0] || fallbackRow || { id: `name:${key}`, company: name, sector: '', subsector: '', businessModel: '', round: '', amount: '', investors: '', date: '' });
+}
 function details(row) {
   const rounds = roundsFor(row.company, dealRows());
   if (!rounds.length) rounds.push({ ...row, observations:[{ id:row.id, row, sourceUrl:row.sourceUrl }] });

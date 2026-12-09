@@ -159,6 +159,12 @@ export async function handlePrivateCompanyAi(request, env, { fetcher = fetch } =
     if (url.searchParams.get('status') === '1') {
       try { return json({ ok: true, ...(await store.privateCompanyAiStatus()), configured: bedrockConfigured(env) }); } catch { return fail('unavailable', 503); }
     }
+    // ?names=A|B|C — the saved readings for up to 200 companies (the theme report's map and cities).
+    // Free: it reads what the desk has already looked up and never starts a model call.
+    if (url.searchParams.has('names')) {
+      const keys = [...new Set(String(url.searchParams.get('names') || '').split('|').map((n) => companyAiKey(n.trim().slice(0, 120))).filter(Boolean))].slice(0, 200);
+      try { return json({ ok: true, configured: bedrockConfigured(env), entries: keys.length ? await store.privateCompanyAiGetMany(keys) : {} }); } catch { return fail('unavailable', 503); }
+    }
     const name = String(url.searchParams.get('name') || '').trim().slice(0, 120);
     const key = companyAiKey(name);
     if (!key) return fail('name', 400);

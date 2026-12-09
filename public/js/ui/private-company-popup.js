@@ -104,6 +104,9 @@ export function aiChipsHtml(ai) {
 export function companyPopupHtml({ name, chips = [], tiles = [], site = null, ai, fallbackDescription = '', parts = {} }) {
   const av = avatarFor(name);
   const siteLink = safeLink(site);
+  // One chip per label: a deal's sector and its business model can both read "D2C".
+  const seen = new Set();
+  chips = chips.filter((c) => { const k = String(c ?? '').trim().toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; });
   return `<div class="pcp" data-pcp="${esc(name)}">
     <header class="pcp-hero">
       <button type="button" class="pcp-x" data-modal-close aria-label="Close">×</button>
