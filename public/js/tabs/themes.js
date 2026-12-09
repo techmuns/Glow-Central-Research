@@ -298,7 +298,7 @@ function paint() {
   const noticeHtml = storeNote + (notice ? `<p data-theme-notice class="mb-3 rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800 ring-1 ring-indigo-100">${esc(notice)}</p>` : '');
   const rule = '';
   const ruleBox = `<details data-theme-rule class="relative"><summary class="cursor-pointer list-none rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-50" title="What puts a company in this theme">What’s in it ⓘ</summary>
-    <div class="absolute right-0 z-20 mt-1 w-80 space-y-1.5 rounded-xl bg-white p-3 text-xs shadow-xl ring-1 ring-slate-200"><p class="text-emerald-900"><strong>In the theme:</strong> ${esc(theme.include)}</p><p class="text-amber-900"><strong>Kept aside:</strong> ${esc(theme.exclude)}</p></div></details>`;
+    <div class="absolute right-0 z-20 mt-1 w-[min(22rem,calc(100vw-2rem))] space-y-1.5 rounded-xl bg-white p-3 text-xs shadow-xl ring-1 ring-slate-200"><p class="text-emerald-900"><strong>In the theme:</strong> ${esc(theme.include)}</p><p class="text-amber-900"><strong>Kept aside:</strong> ${esc(theme.exclude)}</p></div></details>`;
   const head = `${sectionHead({ title: 'Themes', meta: picker.replace(/<\/div>$/, `${ruleBox}</div>`) })}${noticeHtml}`;
   if (st === 'idle') void tracker.load(theme.id);   // a theme picked or created just now has not been read yet
   if (st === 'idle' || st === 'loading') { root.innerHTML = `${head}${rule}<p class="text-sm text-slate-500">Reading the theme tracker…</p>`; table = null; tableOwner = null; wire(root); return; }
