@@ -60,12 +60,21 @@ row = fillFromMarketExtra({ ticker: 'OLD', name: 'Old' }, extra, asOf);
 assert.equal(row.cmp, 12); assert.equal(row.change1m, undefined, 'a move from a close months old is not filled');
 assert.match(row.notes.change1m, /not traded since 2026-04-06/);
 assert.equal(fillFromMarketExtra({ ticker: 'NONE' }, extra, asOf).filled, undefined);
+// An entry read before its P/B note existed (Jyoti Global Plast, 9 Dec): the empty P/B still says why.
+row = fillFromMarketExtra({ ticker: 'NOTE', name: 'N', cmp: null, pb: null }, { companies: { NOTE: { cmp: 38.6, bookValue: null, pb: null, priceDate: '2026-12-09', readAt: '2026-12-09T21:00:59Z', notes: {} } } }, asOf);
+assert.equal(row.cmp, 38.6); assert.match(row.notes.pb, /no book value/, 'an empty P/B after a read names the reason');
+assert.match(row.notes.marketCapCr, /printed no figure/, 'any other empty field after a read says Screener printed none');
 
 // ---- The report says why, never a bare dash -------------------------------------------------------------
 const d = { private: [], public: [{ ticker: 'X', name: 'X Ltd', reading: 'prime', industry: 'Aerospace & Defence', ...row, ...fillFromMarketExtra({ ticker: 'X', name: 'X Ltd', reading: 'prime', industry: 'Aerospace & Defence', cmp: null, marketCapCr: null, pe: null, pb: null, change1d: null, change1m: null, return6m: null }, extra, asOf) }], signals: [] };
 const html = themeReportHtml({ label: 'T', include: '' }, d, themeReport(d), {});
 assert.ok(html.includes('>Loss<') && html.includes('>New listing<'), 'a missing P/E reads Loss, a missing 6-month move New listing');
 assert.ok(html.includes('From Screener&#39;s company page') || html.includes("From Screener's company page"), 'a filled figure says where it came from');
+// A listing with no NSE symbol (SME / BSE-only) is still a listed company: it is in the table, named by its Screener code.
+const sme = { key: 'name:innomet', name: 'Innomet Advanced Materials Limited', reading: 'b2b2g', industry: null, ...fillFromMarketExtra({ key: 'name:innomet', name: 'Innomet', cmp: null }, { companies: { 'name:innomet': { cmp: 410, url: 'https://www.screener.in/company/INNOMET/', priceDate: '2026-12-09', readAt: '2026-12-09T21:00:00Z', notes: {} } } }, asOf) };
+const d2 = { private: [], public: [sme], signals: [] }, r2 = themeReport(d2);
+assert.equal(r2.listed.length, 1, 'a B2B2G listing with no NSE symbol counts in the industry');
+assert.ok(themeReportHtml({ label: 'T', include: '' }, d2, r2, {}).includes('INNOMET'), 'it is named by its Screener code');
 
 // ---- Cities in text -------------------------------------------------------------------------------------
 assert.equal(cityInText('Bangalore, India').name, 'Bengaluru');

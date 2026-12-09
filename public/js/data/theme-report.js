@@ -139,7 +139,9 @@ export function themeReport(d, { aiByName = () => null } = {}) {
   // The industry is the companies the theme can place: a reading from their own filings (they sell to the
   // forces, are a defence business, or supply one), or an exchange industry of Aerospace & Defence. A company
   // whose filings only mention the theme (TCS, a bank) is listed under them, never in the industry's totals.
-  const allListed = pub.filter((r) => r.ticker);
+  // Every public row is a listed company — an SME or BSE-only listing carries no NSE symbol but is still
+  // listed (Innomet, a B2B2G supplier, was left out of the table for want of one).
+  const allListed = pub.filter((r) => r.ticker || r.key || r.name);
   const isCore = (r) => r.reading !== 'unknown' || /aerospace|defen[cs]e/i.test(r.industry || '');
   const listed = allListed.filter(isCore), mentions = allListed.filter((r) => !isCore(r));
   const caps = listed.filter((r) => Number.isFinite(r.marketCapCr));
