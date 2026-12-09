@@ -582,12 +582,14 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
 [data-add-saved-tab][hidden] { display: none !important; }
 /* GLOW-OWNED (founder, 9 Dec 2026): the two main tabs, Public Market and Private Market, above the
    section tabs. The active one carries the brand gradient so the reader always knows which side they are on. */
-.market-switch { display: inline-flex; gap: 4px; margin: 6px 0 8px; padding: 4px; border-radius: 14px; background: rgb(var(--surface-slate-100, 241 245 249)); box-shadow: inset 0 0 0 1px rgb(var(--edge-slate-200, 226 232 240)); }
+.market-switch { display: inline-flex; flex: none; align-self: center; gap: 4px; margin: 0; padding: 4px; border-radius: 14px; background: rgb(var(--surface-slate-100, 241 245 249)); box-shadow: inset 0 0 0 1px rgb(var(--edge-slate-200, 226 232 240)); }
 .market-btn { padding: 8px 20px; border-radius: 10px; font-size: 14px; font-weight: 800; letter-spacing: -0.005em; color: rgb(var(--text-slate-600, 71 85 105)); background: transparent; cursor: pointer; transition: color .15s ease, background .15s ease, box-shadow .15s ease; }
 .market-btn:hover:not(.is-active) { color: rgb(var(--text-slate-900, 15 23 42)); background: rgb(var(--surface-white, 255 255 255)); }
 .market-btn.is-active { color: #fff; background: linear-gradient(135deg, #8a6a1c, #a8842c 55%, #c3a962); box-shadow: 0 6px 16px -8px rgb(138 106 28 / .7); }
 .market-btn:focus-visible { outline: 2px solid var(--accent-600); outline-offset: 2px; }
-@media (max-width: 640px) { .market-btn { padding: 7px 14px; font-size: 13px; } }
+@media (max-width: 900px) { .market-btn { padding: 7px 10px; font-size: 12.5px; } }
+.market-brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+#app:has(.research-workspace) .market-switch { display: none; }
 .nav-more { display: flex; flex-direction: column; gap: 16px; }
 .nav-more-head h3 { font-size: 18px; font-weight: 800; color: var(--ink-900, #0f172a); letter-spacing: -0.01em; }
 .nav-more-head p { color: var(--ink-600, #475569); font-size: 13px; margin-top: 4px; line-height: 1.5; }

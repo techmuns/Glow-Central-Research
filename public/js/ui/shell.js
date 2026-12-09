@@ -344,9 +344,12 @@ function shellTemplate() {
   return `
     <header data-app-header data-app-frame class="mx-auto max-w-[1400px] px-6 pb-4 pt-8">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="market-brand-row">
         <div data-brand-mark class="sattva-product-brand">
           <img class="sattva-wordmark" src="/assets/brand/glow-ventures-wordmark.svg" width="2704" height="302" alt="Glow Ventures" fetchpriority="high" />
           <h1 class="sattva-product-caption" aria-label="Glow Central Research"><span id="brand-subtitle">Research Central · Indian equities</span></h1>
+        </div>
+        <div class="market-switch" role="group" aria-label="Market"><button type="button" class="market-btn" data-market="public" aria-pressed="true">Public Market</button><button type="button" class="market-btn" data-market="private" aria-pressed="false">Private Market</button></div>
         </div>
 
         <div class="flex flex-shrink-0 flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -378,7 +381,6 @@ function shellTemplate() {
     </header>
 
     <nav data-app-nav data-app-frame class="mx-auto max-w-[1400px] px-6" aria-label="Research navigation">
-      <div class="market-switch" role="group" aria-label="Market"><button type="button" class="market-btn" data-market="public" aria-pressed="true">Public Market</button><button type="button" class="market-btn" data-market="private" aria-pressed="false">Private Market</button></div>
       <div class="workspace-navigation"><div id="tabbar-mount" class="min-w-0"></div><button type="button" class="saved-tab-add" data-nav-more aria-haspopup="dialog" aria-label="Show or hide sections" title="Show or hide sections" hidden>More <span data-nav-more-count></span></button><button type="button" class="saved-tab-add" data-add-saved-tab aria-label="+ Add tab" title="Add tab">+ <span>Add tab</span></button></div>
       <div class="workspace-status" data-workspace-status role="status"></div>
     </nav>
