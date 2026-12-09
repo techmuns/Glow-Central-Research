@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 97,
+   "count": 96,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 429,
+   "count": 428,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/gitex-2026-nyus-gary-marcus-warns-ai-may-have-pushed-cybersecurity-into-its-most-dangerous-moment/articleshow/136591118.cms",
@@ -4923,5 +4923,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-09T14:30:43.475Z"
+ "generatedAt": "2026-12-09T15:32:13.076Z"
 }
