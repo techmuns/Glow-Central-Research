@@ -117,7 +117,7 @@ export function themeReport(d, { aiByName = () => null } = {}) {
   const segments = [...SEGMENTS, { id: null, label: 'Not stated' }].map((s) => {
     const cs = companies.filter((c) => c.segment === s.id);
     const rs = funding.filter((r) => cs.some((c) => c.key === r.companyKey));
-    return { id: s.id, label: s.label, companies: cs.length, rounds: rs.length, usdMn: rs.reduce((a, r) => a + (r.currency === 'USD' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0), inrCr: rs.reduce((a, r) => a + (r.currency === 'INR' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0), names: cs.map((c) => c.name) };
+    return { id: s.id, label: s.label, companies: cs.length, rounds: rs.length, usdRounds: rs.filter((r) => r.currency === 'USD' && Number.isFinite(r.amountValue)).length, usdMn: rs.reduce((a, r) => a + (r.currency === 'USD' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0), inrCr: rs.reduce((a, r) => a + (r.currency === 'INR' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0), names: cs.map((c) => c.name) };
   }).filter((s) => s.companies);
   // Investors: unique per year, and the most active over the whole capture.
   const invRounds = new Map();
@@ -143,7 +143,10 @@ export function themeReport(d, { aiByName = () => null } = {}) {
     // A market-cap-weighted move of the companies that carry both figures — how the sector moved, by size.
     change1d: weighted(listed, 'change1d'), change1m: weighted(listed, 'change1m'), change6m: weighted(listed, 'return6m'),
   };
-  return { years, byYear, totals, biggestUsd: biggest('USD'), biggestInr: biggest('INR'), valuations, companies, topCities, unplaced: companies.filter((c) => !c.city?.city), segments,
+  // A file built before the Report's fields existed carries no round list and no market figures: those
+  // are "not built yet", never zero rounds or a ₹0 industry.
+  const built = { rounds: (d.private || []).some((p) => Array.isArray(p.rounds)), listed: (d.public || []).some((p) => 'marketCapCr' in p || 'pe' in p) };
+  return { built, years, byYear, totals, biggestUsd: biggest('USD'), biggestInr: biggest('INR'), valuations, companies, topCities, unplaced: companies.filter((c) => !c.city?.city), segments,
     investorsByYear, topInvestors, investorCount: invRounds.size, exits, industry, listed: [...listed].sort((a, b) => (b.marketCapCr ?? -1) - (a.marketCapCr ?? -1)),
     mentions: [...mentions].sort((a, b) => (b.marketCapCr ?? -1) - (a.marketCapCr ?? -1)) };
 }

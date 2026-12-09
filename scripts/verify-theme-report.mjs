@@ -85,6 +85,18 @@ assert.ok(html.indexOf('data-tr="by-year"') < html.indexOf('data-tr="spend"'), '
 assert.ok(html.includes('sipri.org') && html.includes('pib.gov.in'), 'the market charts link their sources');
 assert.ok(!/<script/i.test(themeReportHtml({ label: '<script>x</script>', include: '' }, d, r, {})), 'names are escaped');
 
+// A tracker built before the Report's fields existed: "not built yet" and dashes, never $0 or ₹0 Cr.
+{
+  const old = { private: [{ key: 'a', name: 'Alpha Drones', description: 'x' }], public: [{ ticker: 'BEL', name: 'Bharat Electronics', reading: 'prime' }], updates: [] };
+  const ro = themeReport(old);
+  assert.deepEqual(ro.built, { rounds: false, listed: false });
+  const out = themeReportHtml({ label: 'T', include: '' }, old, ro, {});
+  assert.ok(!/\$0\.0 Mn|₹0 Cr/.test(out), 'no zero stands in for a figure the file does not carry');
+  assert.ok(out.includes('data-tr-pending') && out.includes('Arrives with the next theme build'), 'the report says the detail is being rebuilt');
+  assert.ok(!/news, —–—/.test(out) && !/undefined|NaN/.test(out), 'no empty year range');
+}
+assert.deepEqual(r.built, { rounds: true, listed: true });
+
 // The shipped tracker: the report builds and prints no undefined.
 const shipped = 'public/data/themes/defence-components.json';
 if (existsSync(shipped)) {

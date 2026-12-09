@@ -93,12 +93,15 @@ function marketSection(ctx) {
 
 // ---- Snapshot cards -------------------------------------------------------------------------------------
 function snapshot(theme, d, r) {
+  // A figure with nothing behind it is a dash, never a zero: no dollar round is not "$0 raised".
+  const pending = 'Arrives with the next theme build';
+  const roundsBuilt = r.built?.rounds !== false, listedBuilt = r.built?.listed !== false;
   const tiles = [
-    { label: 'Private companies', value: String(d.private.length), sub: `${r.totals.rounds} funding rounds captured` },
-    { label: 'Raised (US$ rounds)', value: usd(r.totals.usdMn), sub: `${r.totals.usdRounds} rounds in dollars${r.totals.inrRounds ? ` · plus ${inr(r.totals.inrCr)} in ${r.totals.inrRounds} rupee rounds` : ''}` },
-    { label: 'Investors named', value: String(r.investorCount), sub: r.topInvestors[0] ? `Most active: ${r.topInvestors[0].name}` : '' },
+    { label: 'Private companies', value: String(d.private.length), sub: roundsBuilt ? `${r.totals.rounds} funding rounds captured` : pending },
+    { label: 'Raised (US$ rounds)', value: r.totals.usdRounds ? usd(r.totals.usdMn) : '—', sub: !roundsBuilt ? pending : r.totals.usdRounds ? `${r.totals.usdRounds} rounds in dollars${r.totals.inrRounds ? ` · plus ${inr(r.totals.inrCr)} in ${r.totals.inrRounds} rupee rounds` : ''}` : r.totals.inrRounds ? `No dollar rounds · ${inr(r.totals.inrCr)} in ${r.totals.inrRounds} rupee rounds` : 'No round with a stated amount' },
+    { label: 'Investors named', value: r.investorCount ? String(r.investorCount) : '—', sub: !roundsBuilt ? pending : r.topInvestors[0] ? `Most active: ${r.topInvestors[0].name}` : 'No round names an investor' },
     { label: 'Listed companies', value: String(r.industry.companies), sub: `${r.industry.prime} defence businesses · ${r.industry.b2b2g} supply them · ${r.industry.direct} sell to government` },
-    { label: 'Listed market cap', value: inr(r.industry.marketCapCr), sub: `${r.industry.withCap} of ${r.industry.companies} with a figure` },
+    { label: 'Listed market cap', value: r.industry.withCap ? inr(r.industry.marketCapCr) : '—', sub: listedBuilt ? `${r.industry.withCap} of ${r.industry.companies} with a figure` : pending },
     { label: 'Updated', value: ago(d.generatedAt), sub: `Rebuilt after each capture · news to ${day(d.inputs?.newsCapturedAt)}` },
   ];
   return `<div class="tr-tiles" data-tr="snapshot">${tiles.map((t) => `<div class="tr-tile"><p class="tr-tile-label">${esc(t.label)}</p><p class="tr-tile-value">${esc(t.value)}</p>${t.sub ? `<p class="tr-tile-sub">${esc(t.sub)}</p>` : ''}</div>`).join('')}</div>`;
@@ -151,7 +154,7 @@ function mapCard(r, stageFilter, ai) {
 }
 function segmentsCard(r) {
   return card('Segments', `<table class="tr-table"><thead><tr><th>Segment</th><th class="r">Companies</th><th class="r">Rounds</th><th class="r">Raised (US$)</th><th>Examples</th></tr></thead><tbody>
-    ${r.segments.map((s) => `<tr><td>${esc(s.label)}</td><td class="r">${s.companies}</td><td class="r">${s.rounds}</td><td class="r">${usd(s.usdMn)}${s.inrCr ? ` <span class="tr-muted">+ ${inr(s.inrCr)}</span>` : ''}</td><td class="tr-muted">${s.names.slice(0, 4).map((n) => `<button type="button" class="tr-link" data-tr-company="${esc(n)}">${esc(n)}</button>`).join(', ')}${s.names.length > 4 ? ` +${s.names.length - 4}` : ''}</td></tr>`).join('')}
+    ${r.segments.map((s) => `<tr><td>${esc(s.label)}</td><td class="r">${s.companies}</td><td class="r">${s.rounds}</td><td class="r">${s.usdRounds ? usd(s.usdMn) : '—'}${s.inrCr ? ` <span class="tr-muted">+ ${inr(s.inrCr)}</span>` : ''}</td><td class="tr-muted">${s.names.slice(0, 4).map((n) => `<button type="button" class="tr-link" data-tr-company="${esc(n)}">${esc(n)}</button>`).join(', ')}${s.names.length > 4 ? ` +${s.names.length - 4}` : ''}</td></tr>`).join('')}
     </tbody></table><p class="tr-note">A company’s segment is the first of ${SEGMENTS.length} word lists its own name, description or funding headlines match — a word, not a verified business line. “Not stated” fills in as the AI readings arrive.</p>`, { id: 'segments', wide: true });
 }
 function investorsCard(r) {
@@ -179,7 +182,7 @@ const READING_SHORT = { b2b2g: '2nd order · supplies defence businesses', direc
 function industryCard(r, d) {
   const I = r.industry;
   const stat = (label, value, sub) => `<div class="tr-stat"><p>${esc(label)}</p><p class="tr-stat-v">${value}</p>${sub ? `<p class="tr-stat-s">${esc(sub)}</p>` : ''}</div>`;
-  const stats = `<div class="tr-stats">${stat('Companies', String(I.companies), `${I.prime} defence businesses · ${I.b2b2g} supply them · ${I.direct} sell to government`)}${stat('Market cap', esc(inr(I.marketCapCr)), `${I.withCap} with a figure`)}${stat('Median P/E', esc(num(I.medianPe)), `${I.withPe} companies`)}${stat('Median P/B', esc(num(I.medianPb, 2)), `${I.withPb} companies`)}
+  const stats = `<div class="tr-stats">${stat('Companies', String(I.companies), `${I.prime} defence businesses · ${I.b2b2g} supply them · ${I.direct} sell to government`)}${stat('Market cap', esc(I.withCap ? inr(I.marketCapCr) : '—'), `${I.withCap} with a figure`)}${stat('Median P/E', esc(num(I.medianPe)), `${I.withPe} companies`)}${stat('Median P/B', esc(num(I.medianPb, 2)), `${I.withPb} companies`)}
     ${stat('1 day', `<span class="${tone(I.change1d.value)}">${esc(pct(I.change1d.value))}</span>`, `${I.change1d.n} priced · by market cap`)}${stat('1 month', `<span class="${tone(I.change1m.value)}">${esc(pct(I.change1m.value))}</span>`, `${I.change1m.n} priced · by market cap`)}${stat('6 months', `<span class="${tone(I.change6m.value)}">${esc(pct(I.change6m.value))}</span>`, `${I.change6m.n} priced · by market cap`)}</div>`;
   const row = (x) => `<tr><td><span class="tr-strong">${esc(x.name)}</span> <span class="tr-muted">${esc(x.ticker || '')}</span>${x.inBook ? ' <span class="tr-pill">Your holding</span>' : ''}</td><td class="tr-muted">${esc(READING_SHORT[x.reading] || x.reading)}</td>
     <td class="r">${Number.isFinite(x.cmp) ? `₹${x.cmp.toLocaleString('en-IN')}` : '—'}</td><td class="r ${tone(x.change1d)}">${pct(x.change1d)}</td><td class="r ${tone(x.change1m)}">${pct(x.change1m)}</td><td class="r ${tone(x.return6m)}">${pct(x.return6m)}</td>
@@ -189,7 +192,7 @@ function industryCard(r, d) {
     <p class="tr-note">The totals and medians cover the ${I.companies} companies the theme can place: a defence business, a supplier its own filings name, or an exchange industry of Aerospace & Defence. Market cap, P/E and P/B as Screener publishes them (read ${esc(day(d.inputs?.fundamentalsAt))}); price and moves from the daily price capture (${esc(day(d.inputs?.pricesAsOf))} close). A dash is a company those captures do not carry (many SME listings). Industry moves are weighted by market cap over the companies priced. Role is read from the buyer its own filings name.</p>`, { id: 'industry', wide: true });
 }
 function newsCard(d) {
-  const items = d.signals.filter((s) => s.kind === 'news' && s.india !== false).slice(0, 8);
+  const items = (d.signals || []).filter((s) => s.kind === 'news' && s.india !== false).slice(0, 8);
   return card('Latest news', items.length ? `<ol class="tr-news">${items.map((s) => `<li><span class="tr-muted">${esc(day(s.at || s.date))}</span> ${link(s.url, s.title, 'tr-news-a')}${s.bucket ? ` <span class="tr-pill ${s.bucket === 'driver' ? 'is-good' : 'is-bad'}">${s.bucket === 'driver' ? 'Driver' : 'Blocker'}</span>` : ''}<span class="tr-muted"> · ${esc(s.source || '')}${s.company ? ` · ${esc(s.company)}` : ''}</span></li>`).join('')}</ol>` : '<p class="tr-note">No India headline in the window.</p>', { id: 'news', wide: true });
 }
 
@@ -198,7 +201,7 @@ export function themeReportHtml(theme, d, r, { ctx = null, measure = 'count', st
   return `<div class="tr" data-theme-report>
     <div class="tr-hero"><div><p class="tr-kicker">Sector report</p><h3 class="tr-title">${esc(theme.label)}</h3><p class="tr-lede">${esc(theme.include || '')}</p></div></div>
     ${snapshot(theme, d, r)}
-    <div class="tr-section-head"><h3 class="tr-h2">Private companies</h3><p class="tr-sub">Funding rounds captured from Inc42 and the funding news, ${r.years[0] || '—'}–${r.years.at(-1) || '—'}. Private first, as the desk reads it.</p></div>
+    <div class="tr-section-head"><h3 class="tr-h2">Private companies</h3><p class="tr-sub">Funding rounds captured from Inc42 and the funding news${r.years.length ? `, ${r.years[0]}–${r.years.at(-1)}` : ''}. Private first, as the desk reads it.</p>${r.built?.rounds === false ? '<p class="tr-note tr-pending" data-tr-pending>Round-by-round detail is being rebuilt; the charts below fill after the next theme build (it runs after each capture).</p>' : ''}</div>
     <div class="tr-grid">${fundingByYear(r, measure)}${biggest(r)}${valuations(r)}${exitsCard(r)}${mapCard(r, stage, ai)}${segmentsCard(r)}${investorsCard(r)}${companiesCard(r)}</div>
     ${marketSection(ctx)}
     <div class="tr-section-head"><h3 class="tr-h2">Listed companies</h3><p class="tr-sub">First order sells to the forces or is a defence business; second order supplies those businesses (B2B2G). The Public tab has every filing behind each reading.</p></div>
