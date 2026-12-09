@@ -76,6 +76,16 @@ const d2 = { private: [], public: [sme], signals: [] }, r2 = themeReport(d2);
 assert.equal(r2.listed.length, 1, 'a B2B2G listing with no NSE symbol counts in the industry');
 assert.ok(themeReportHtml({ label: 'T', include: '' }, d2, r2, {}).includes('INNOMET'), 'it is named by its Screener code');
 
+// ---- Investors are whole names: a list cut at a width, or a source ending in a comma, never shows a stray comma.
+{
+  const inv = (investors) => themeReportHtml({ label: 'T', include: '' }, { private: [{ key: 'k', name: 'Kepler', rounds: [{ company: 'Kepler', date: '2026-11-01', stage: 'seed', amount: '$1 Mn', investors }] }], public: [], signals: [] }, themeReport({ private: [{ key: 'k', name: 'Kepler', rounds: [{ company: 'Kepler', date: '2026-11-01', stage: 'seed', amount: '$1 Mn', investors }] }], public: [], signals: [] }), {});
+  const h1 = inv('Blue Ashva Capital, Finvolve, India Accelerator,');
+  assert.ok(h1.includes('Blue Ashva Capital, Finvolve, India Accelerator<') || h1.includes('India Accelerator</span>'), 'a trailing comma in the source is not printed');
+  assert.ok(!/Accelerator,\s*</.test(h1), 'no stray comma after the last name');
+  const h2 = inv('Info Edge Group, South Park Commons, Indus Bridge Ventures, Micromax, Zerodha Rainmatter, Kunal Shah');
+  assert.ok(/\+\d more/.test(h2), 'a long list ends "+N more"'); assert.ok(!/Micromax,\s*</.test(h2), 'never cut after a comma');
+}
+
 // ---- Cities in text -------------------------------------------------------------------------------------
 assert.equal(cityInText('Bangalore, India').name, 'Bengaluru');
 assert.equal(cityInText('Aurangabad, Maharashtra').name, 'Chhatrapati Sambhajinagar');
