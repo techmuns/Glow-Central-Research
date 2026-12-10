@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-09T22:08:19.033Z",
+ "newsCapturedAt": "2026-12-10T03:07:40.721Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 96,
+   "count": 95,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/wealth/save/bill-payments-through-upi-linked-rupay-credit-card-government-wants-ministry-and-department-portals-to-offer-this-payment-facility/articles",
@@ -281,8 +281,26 @@
    ]
   },
   "Ecommerce": {
-   "count": 54,
+   "count": 56,
    "items": [
+    {
+     "id": "14100255",
+     "title": "Quick commerce starts to feel the strain",
+     "url": "https://www.moneycontrol.com/news/opinion/quick-commerce-starts-to-feel-the-strain-14100255.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-10T02:33:13.000Z",
+     "firstSeenAt": "2026-12-10T03:07:40.721Z",
+     "term": "Quick commerce"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/creator-affiliate-programmes-ecommerce-myntra-meesho-amazon-snapdeal-11796798730180.html",
+     "title": "Beyond likes and views, e-commerce firms want creators to deliver sales",
+     "url": "https://www.livemint.com/companies/creator-affiliate-programmes-ecommerce-myntra-meesho-amazon-snapdeal-11796798730180.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T00:10:49.000Z",
+     "firstSeenAt": "2026-12-10T01:55:59.884Z",
+     "term": "e-commerce"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/ipo-bound-phonepe-to-acquire-flipkarts-lending-arm-for-rs-57-crore/articleshow/136580143.cms",
      "title": "PhonePe to acquire Flipkart’s lending arm",
@@ -534,24 +552,6 @@
      "at": "2026-11-25T12:12:50.000Z",
      "firstSeenAt": "2026-11-25T13:21:56.068Z",
      "term": "quick commerce"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/who-is-balaji-thiagarajan-meet-flipkart-s-new-interim-ceo-as-kalyan-krishnamurthy-exits-e-commerce-giant-11795547837555.html",
-     "title": "Who is Balaji Thiagarajan? Meet Flipkart’s new interim CEO as Kalyan Krishnamurthy exits e-commerce giant",
-     "url": "https://www.livemint.com/companies/people/who-is-balaji-thiagarajan-meet-flipkart-s-new-interim-ceo-as-kalyan-krishnamurthy-exits-e-commerce-giant-11795547837555.html",
-     "publisher": "Mint",
-     "at": "2026-11-25T09:13:17.000Z",
-     "firstSeenAt": "2026-11-25T09:55:03.623Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/kalyan-krishnamurthy-flipkart-ipo-walmart-11795596685318.html",
-     "title": "Flipkart CEO Kalyan Krishnamurthy set to exit after 11 years, amid IPO delay",
-     "url": "https://www.livemint.com/companies/news/kalyan-krishnamurthy-flipkart-ipo-walmart-11795596685318.html",
-     "publisher": "Mint",
-     "at": "2026-11-25T09:12:37.000Z",
-     "firstSeenAt": "2026-11-25T09:55:03.623Z",
-     "term": "Flipkart"
     }
    ]
   },
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 427,
+   "count": 426,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/ais-deflationary-impact-could-strengthen-the-us-economic-growth-outlook-200641718",
@@ -1345,6 +1345,15 @@
      "publisher": "Mint",
      "at": "2026-12-09T18:22:09.000Z",
      "firstSeenAt": "2026-12-09T18:45:28.024Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/indicators/ai-may-create-jobs-but-transition-could-be-painful-says-cea-nageswaran/articleshow/136594451.cms",
+     "title": "AI may create jobs, but transition could hurt: CEA",
+     "url": "https://economictimes.indiatimes.com/news/economy/indicators/ai-may-create-jobs-but-transition-could-be-painful-says-cea-nageswaran/articleshow/136594451.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-09T13:32:00.000Z",
+     "firstSeenAt": "2026-12-10T01:55:59.884Z",
      "term": "AI"
     },
     {
@@ -1579,15 +1588,6 @@
      "publisher": "Mint",
      "at": "2026-12-06T11:58:38.000Z",
      "firstSeenAt": "2026-12-06T12:44:08.523Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/ai-replacing-coding-and-testing-jobs-narayana-murthy-explains-what-indias-it-firms-should-do/articleshow/136492979.cms",
-     "title": "AI replacing IT jobs? Narayana Murthy's advice",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/ai-replacing-coding-and-testing-jobs-narayana-murthy-explains-what-indias-it-firms-should-do/articleshow/136492979.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-06T04:24:22.000Z",
-     "firstSeenAt": "2026-12-06T10:56:04.699Z",
      "term": "AI"
     }
    ]
@@ -1936,7 +1936,7 @@
    ]
   },
   "Deeptech": {
-   "count": 31,
+   "count": 30,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/telecom/telecom-news/starlinks-india-delay-prompts-us-fed-communications-commission-to-consider-reciprocal-satellite-access-rules/articleshow/",
@@ -3908,7 +3908,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 44,
+   "count": 43,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/who-is-sunil-kumar-meet-ongc-s-new-chairman-the-first-executive-director-to-rise-directly-to-the-top-post-11796719169591.html",
@@ -4914,5 +4914,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-09T22:43:09.780Z"
+ "generatedAt": "2026-12-10T03:09:09.991Z"
 }
