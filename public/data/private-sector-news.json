@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 433,
+   "count": 432,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-seeks-board-approved-ai-policies-kill-switches-for-autonomous-agents-126121001227_1.html",
@@ -2419,7 +2419,7 @@
    ]
   },
   "Traveltech": {
-   "count": 50,
+   "count": 49,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/panchshil-realty-and-ventive-hospitality-limited-achieve-usgbc-leed-eb-om-certification-across-11-office-parks/",
@@ -3145,7 +3145,7 @@
    ]
   },
   "Logistics": {
-   "count": 18,
+   "count": 17,
    "items": [
     {
      "id": "mint:www.livemint.com/money/haryana-man-s-10kg-desi-ghee-laddus-reach-canada-late-why-courier-firm-must-pay-rs-58-400-with-9-interest-after-delay-11796912469309.html",
@@ -3298,15 +3298,6 @@
      "publisher": "Business Standard",
      "at": "2026-11-12T15:23:30.000Z",
      "firstSeenAt": "2026-11-12T16:58:53.369Z",
-     "term": "supply chain"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/news/chipmakers-warn-ai-demand-is-creating-bottlenecks-in-automotive-supply-chain/articleshow/135718403.cms",
-     "title": "Chipmakers warn AI demand is creating bottlenecks in automotive supply chain",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/chipmakers-warn-ai-demand-is-creating-bottlenecks-in-automotive-supply-chain/articleshow/135718403.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-10T18:25:20.000Z",
-     "firstSeenAt": "2026-11-10T20:54:41.318Z",
      "term": "supply chain"
     }
    ]
@@ -4625,7 +4616,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 37,
+   "count": 36,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/economy/news/govt-unveils-new-highway-ppp-model-for-projects-with-low-traffic-density-126121001362_1.html",
@@ -4950,5 +4941,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-10T17:41:35.414Z"
+ "generatedAt": "2026-12-10T23:35:32.393Z"
 }
