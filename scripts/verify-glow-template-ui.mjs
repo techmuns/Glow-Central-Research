@@ -92,12 +92,28 @@ try {
   // The sheet paints a screenful and streams the rest in (screener.js, data-rows-pending), so the
   // membership is read only once every row has arrived. The synced book outgrew one screenful in
   // December 2026 (78 public-direct rows), and a read before the fill compared 40 rows with 78.
-  const portfolioKeys = async () => {
-    await page.waitForFunction(() => {
+  // A scope switch rebuilds the sheet's table (measured: the outgoing 78 rows, then a new table of
+  // 40 with 38 pending, then 78), so "no rows pending" alone can be read off the outgoing table.
+  // The outgoing table is marked before the switch and the read waits for its replacement (or, if a
+  // later build keeps the table across the switch, for the list to hold still).
+  const portfolioKeys = async ({ replaced = false } = {}) => {
+    if (replaced) await page.waitForFunction(() => {
       const host = document.querySelector('[data-sheet-table="portfolio"] [data-score-table]');
-      return host && !host.hasAttribute('data-rows-pending');
+      return host && !host.dataset.beforeScope && !host.hasAttribute('data-rows-pending');
+    }, null, { timeout: 10000 }).catch(() => {});
+    const read = () => page.evaluate(() => {
+      const host = document.querySelector('[data-sheet-table="portfolio"] [data-score-table]');
+      return { pending: !host || host.hasAttribute('data-rows-pending'),
+        keys: [...document.querySelectorAll('[data-sheet-table="portfolio"] tbody tr[data-row-key]')].map(row => row.dataset.rowKey) };
     });
-    return page.locator('[data-sheet-table="portfolio"] tbody tr[data-row-key]').evaluateAll(rows => rows.map(row => row.dataset.rowKey));
+    let last = null;
+    for (let i = 0; i < 120; i++) {
+      const now = await read();
+      if (!now.pending && last && JSON.stringify(now.keys) === JSON.stringify(last.keys)) return now.keys;
+      last = now.pending ? null : now;
+      await page.waitForTimeout(250);
+    }
+    return (await read()).keys;
   };
   const before = await portfolioKeys();
   const dateCell = page.locator('[data-sheet-table="portfolio"] [data-sheet-edit][data-sheet-field="dateBought"]').first();
@@ -170,10 +186,11 @@ try {
   assert.deepEqual(labels, ['Framework', 'Alerts', 'Portfolio', 'Watchlist', 'Announcements', 'Earnings', 'Screens', 'Mutual Funds', 'News', 'Super Investors']);
   const scope = page.locator('[data-scope-controls]');
   for (const name of ['Current portfolio', 'Watchlist', 'Universe']) assert(await scope.getByRole('button', { name, exact: true }).isVisible());
+  await page.evaluate(() => { document.querySelector('[data-sheet-table="portfolio"] [data-score-table]').dataset.beforeScope = '1'; });
   await scope.getByRole('button', { name: 'Universe', exact: true }).click();
   await page.waitForURL(/scope=universe/);
   await page.waitForFunction(() => !document.querySelector('#content-host').inert);
-  const after = await portfolioKeys();
+  const after = await portfolioKeys({ replaced: true });
   assert.deepEqual(after, before, 'global research scope cannot change the Portfolio sheet membership');
   await page.locator('#tabbar-mount [data-tab-id="watchlist"]').click();
   await page.locator('[data-sheet-table="watchlist"] tbody tr[data-row-key="SBIN"]').waitFor();
