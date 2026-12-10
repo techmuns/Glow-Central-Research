@@ -1530,6 +1530,19 @@
    "confidence": "medium",
    "note": "Sector from the deal headline itself; sub-sector and business model not found."
   },
+  "invariantai": {
+   "name": "Invariant AI",
+   "sector": "AI",
+   "subsector": "Application Layer",
+   "businessModel": "B2B",
+   "what": "Builds AI for compliance in physical industries such as space and nuclear energy",
+   "url": "https://www.moneycontrol.com/news/business/funding/invariant-ai-in-talks-to-raise-2-million-from-boundless-ventures-others-to-build-physical-ai-compliance-platform-14100276.html",
+   "publisher": "moneycontrol.com",
+   "quote": "Startup builds AI for compliance in physical industries. Focuses on space and nuclear energy sectors initially.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-10T05:13:56.668Z"
+  },
   "investtrackk": {
    "name": "Invest Tech Trackk",
    "sector": "Fintech",
@@ -3210,5 +3223,15 @@
    "name": "Medront",
    "why": "Only an auto-generated Inc42 profile was reachable (remote vital-sign monitoring for hospitals and clinics), which conflicts with the table row (Consumer Services, B2C); medront.com belongs to an unrelated company and other domains did not resolve. Web search budget ran out before a funding article "
   }
+ },
+ "auto": {
+  "attempts": {
+   "invariantai": {
+    "name": "Invariant AI",
+    "at": "2026-12-10T05:13:56.668Z",
+    "result": "found"
+   }
+  },
+  "lastRunAt": "2026-12-10T05:13:56.668Z"
  }
 }
