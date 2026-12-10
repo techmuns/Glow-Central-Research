@@ -684,6 +684,15 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   so its strict check can never pass; data still updates), **fundamentals / funnel** (weekly, on time).
   Needs the owner: **Cloudflare preview builds** fail on every branch (open the build log in Cloudflare, or
   turn off non-production branch builds); close the stale PR #1555 after this merges.
+- **10 Dec 2026, follow-up (PR #1678)** — After the jobs fix, two more things surfaced. **NSE moved its
+  site to nseindia.in** (a redirect from nseindia.com), so the shareholding capture refused the answer —
+  it now follows that one redirect and nothing else (5,039 main-board and 860 SME companies read). The
+  restored **Family Book sync** brought 7 new holdings (Paramount, Universal Cables, Vindhya Telelinks,
+  Bhagyanagar, Reliance Power, Surana Telecom, Vadilal); Screener now prints only two sector levels on a
+  company page, so the classifier reads the full four-level path from the industry page instead — all 7
+  have sectors and KPIs. Three of them carried "- New Eq Rs. 2/" in their names, which hid their investor
+  rows from Ask Research; the names are now clean. Two flaky Portfolio-sheet tests now wait for the table
+  to finish filling.
 
 ## Full transcript (as shared by the user, unedited)
 

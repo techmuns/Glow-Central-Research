@@ -735,7 +735,7 @@
     },
     {
       "isin": "INE235A01022",
-      "name": "Finolex Cables Limited - New Eq Rs. 2/",
+      "name": "Finolex Cables Limited",
       "bookName": "FINOLEX CABLES LIMITED - NEW EQ RS. 2/",
       "ticker": "FINCABLES",
       "sector": "Unclassified",
@@ -1304,7 +1304,7 @@
     },
     {
       "isin": "INE878B01027",
-      "name": "Kei Industries Limited - New Eq Rs. 2/",
+      "name": "Kei Industries Limited",
       "bookName": "KEI INDUSTRIES LIMITED - NEW EQ RS. 2/",
       "ticker": "KEI",
       "sector": "Unclassified",
@@ -1632,7 +1632,7 @@
     },
     {
       "isin": "INE074B01023",
-      "name": "Paramount Communications Limited - New Eq Rs. 2/",
+      "name": "Paramount Communications Limited",
       "bookName": "PARAMOUNT COMMUNICATIONS LIMITED - NEW EQ RS. 2/",
       "ticker": "PARACABLES",
       "sector": "Unclassified",
@@ -2523,7 +2523,7 @@
       "ticker": "BHAGYANGR",
       "listed": true,
       "matchedName": null,
-      "matchedBy": "company-index:moneycontrol",
+      "matchedBy": "company-index:technicals",
       "holdingCategories": [
         "direct-equity"
       ]
@@ -2688,7 +2688,7 @@
       "ticker": "SURANAT&P",
       "listed": true,
       "matchedName": null,
-      "matchedBy": "company-index:moneycontrol",
+      "matchedBy": "company-index:technicals",
       "holdingCategories": [
         "direct-equity"
       ]
@@ -2713,7 +2713,7 @@
       "ticker": "VADILALIND",
       "listed": true,
       "matchedName": null,
-      "matchedBy": "company-index:moneycontrol",
+      "matchedBy": "company-index:technicals",
       "holdingCategories": [
         "direct-equity"
       ]

@@ -424,7 +424,11 @@ await test('the capture covers exactly the public-direct holdings: Equity, outsi
   const companies = JSON.parse(readFileSync(new URL('../public/data/portfolio-companies.json', import.meta.url)));
   const tickers = publicDirectTickers(book, companies);
   const pms = new Set(book.positions.filter((p) => p.engagement === 'PMS' && p.symbol).map((p) => p.symbol));
-  const direct = new Set(book.positions.filter((p) => p.assetClass === 'Equity' && p.engagement !== 'PMS' && p.symbol).map((p) => p.symbol));
+  // A statement line may carry no symbol (Bhagyanagar India's demat line, December 2026); the
+  // resolved book names its NSE ticker by ISIN, and that is the identity the capture must price.
+  const resolved = new Map((companies.holdings || []).map((h) => [h.isin, h]));
+  const direct = new Set(book.positions.filter((p) => p.assetClass === 'Equity' && p.engagement !== 'PMS' && resolved.get(p.isin)?.listed !== false)
+    .map((p) => p.symbol || resolved.get(p.isin)?.ticker).filter(Boolean).map((t) => String(t).toUpperCase()));
   for (const t of direct) assert.ok(tickers.has(t), `${t} is held directly`);
   for (const t of tickers) assert.ok(direct.has(t), `${t} is not a direct holding`);
   assert.ok([...pms].some((t) => !tickers.has(t)), 'PMS-only holdings are not covered');

@@ -907,9 +907,20 @@ try {
   const touch = await c.context.newCDPSession(c.page);
   await touch.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
   await table(c.page, 'portfolio').locator('[data-table-scroll]').evaluate(el => { el.scrollTop = 0; el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); });
+  // The synced book outgrew one screenful (78 rows, December 2026): wait for the streamed fill, and
+  // read the target's position from a row that is still attached — a repaint landing between
+  // resolving the cell and measuring it measured a detached row, whose rectangle is all zeros.
+  await c.page.waitForFunction(() => !document.querySelector('[data-sheet-table="portfolio"] [data-score-table]')?.hasAttribute('data-rows-pending'));
   await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').hover();
   const th = await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').boundingBox();
-  const ty = await cell(c.page, 'portfolio', offlineKeys[1], 'reference').evaluate(el => { const r = el.closest('td').getBoundingClientRect(); return r.y + r.height / 2; });
+  let ty = 0;
+  for (let i = 0; i < 50 && !ty; i++) {
+    ty = await cell(c.page, 'portfolio', offlineKeys[1], 'reference').evaluate(el => {
+      if (!el.isConnected) return 0;
+      const r = el.closest('td').getBoundingClientRect(); return r.height ? r.y + r.height / 2 : 0;
+    }).catch(() => 0);
+    if (!ty) await c.page.waitForTimeout(100);
+  }
   await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: th.x + 8, y: th.y + 8 }] });
   await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: th.x + 8, y: ty }] });
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });

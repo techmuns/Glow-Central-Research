@@ -25,6 +25,18 @@ try {
   globalThis.fetch = async () => { calls++; return new Response(null, { status: 302, headers: { location: 'https://example.test/private' } }); };
   await assert.rejects(fetchPublic('https://www.bseindia.com/filing.xml'), /Unexpected/);
   assert.equal(calls, 1, 'redirect destination is refused before any request');
+  // NSE's own redirect from .com to its .in twin is followed; the .in host is never a starting point,
+  // and a redirect from BSE (or any other host) to an NSE .in address is still refused.
+  assert.throws(() => publicRequestUrl('https://www.nseindia.in/api/x'), /Unexpected/);
+  assert.equal(publicRequestUrl('https://www.nseindia.in/api/x', 'https://www.nseindia.com/api/x'), 'https://www.nseindia.in/api/x');
+  assert.throws(() => publicRequestUrl('https://www.nseindia.in/api/x', 'https://www.bseindia.com/x'), /Unexpected/);
+  assert.throws(() => publicRequestUrl('https://nsearchives.nseindia.in/x', 'https://www.nseindia.com/x'), /Unexpected/, 'each NSE host has exactly one twin');
+  const seen = [];
+  globalThis.fetch = async (url) => { seen.push(url); return seen.length === 1
+    ? new Response(null, { status: 301, headers: { location: 'https://www.nseindia.in/api/corporate-share-holdings-master?index=sme' } })
+    : new Response('[]', { status: 200 }); };
+  assert.equal(await fetchPublic('https://www.nseindia.com/api/corporate-share-holdings-master?index=sme'), '[]');
+  assert.deepEqual(seen, ['https://www.nseindia.com/api/corporate-share-holdings-master?index=sme', 'https://www.nseindia.in/api/corporate-share-holdings-master?index=sme']);
 } finally { globalThis.fetch = realFetch; }
 const pr = { state: 'OPEN', isCrossRepository: false, headRepository: { nameWithOwner: REPOSITORY }, headRefName: CAPTURE_BRANCH, baseRefName: 'main', headRefOid: 'c'.repeat(40), files: CAPTURE_FILES.map((path) => ({ path })) };
 assert.equal(validateCapturePr(pr), pr);
