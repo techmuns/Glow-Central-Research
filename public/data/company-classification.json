@@ -2,14 +2,14 @@
  "_provenance": "NSE four-level industry classification as printed by Screener: the NSE-500 export for index members, each company's public page for the rest. Read by scripts/build-sector-kpis.mjs; see docs/DATA-CONTRACTS.md → Sector KPIs.",
  "source": "Screener (NSE industry classification)",
  "generator": "scripts/classify-companies.mjs",
- "capturedAt": "2026-12-10T05:00:56.441Z",
+ "capturedAt": "2026-12-10T05:11:12.554Z",
  "scope": "book",
  "counts": {
-  "companies": 641,
+  "companies": 648,
   "fromExport": 534,
-  "fromPages": 107,
-  "failed": 7,
-  "pagesReadThisRun": 7
+  "fromPages": 114,
+  "failed": 0,
+  "pagesReadThisRun": 1
  },
  "companies": {
   "504375": {
@@ -676,6 +676,15 @@
    "broadIndustry": "Consumer Durables",
    "industry": "Paints",
    "source": "export"
+  },
+  "BHAGYANGR": {
+   "broadSector": "Commodities",
+   "sector": "Metals & Mining",
+   "broadIndustry": "Non - Ferrous Metals",
+   "industry": "Copper",
+   "code": "IN010302002",
+   "source": "page",
+   "checkedAt": "2026-12-10T05:10:38.360Z"
   },
   "BHARATCOAL": {
    "broadSector": "Energy",
@@ -3307,6 +3316,15 @@
    "source": "page",
    "checkedAt": "2026-09-23T06:25:53.347Z"
   },
+  "PARACABLES": {
+   "broadSector": "Industrials",
+   "sector": "Capital Goods",
+   "broadIndustry": "Industrial Products",
+   "industry": "Cables - Electricals",
+   "code": "IN070205003",
+   "source": "page",
+   "checkedAt": "2026-12-10T05:10:26.064Z"
+  },
   "PARADEEP": {
    "broadSector": "Commodities",
    "sector": "Chemicals",
@@ -3681,6 +3699,15 @@
    "broadIndustry": "Auto Components",
    "industry": "Auto Components & Equipments",
    "source": "export"
+  },
+  "RPOWER": {
+   "broadSector": "Utilities",
+   "sector": "Power",
+   "broadIndustry": "Power",
+   "industry": "Power Generation",
+   "code": "IN110101004",
+   "source": "page",
+   "checkedAt": "2026-12-10T05:11:10.197Z"
   },
   "RRKABEL": {
    "broadSector": "Industrials",
@@ -4088,6 +4115,15 @@
    "industry": "Plastic Products - Industrial",
    "source": "export"
   },
+  "SURANAT&P": {
+   "broadSector": "Utilities",
+   "sector": "Power",
+   "broadIndustry": "Power",
+   "industry": "Power Generation",
+   "code": "IN110101004",
+   "source": "page",
+   "checkedAt": "2026-12-10T05:10:45.680Z"
+  },
   "SURYAROSNI": {
    "broadSector": "Industrials",
    "sector": "Capital Goods",
@@ -4427,6 +4463,15 @@
    "industry": "Breweries & Distilleries",
    "source": "export"
   },
+  "UNIVCABLES": {
+   "broadSector": "Industrials",
+   "sector": "Capital Goods",
+   "broadIndustry": "Industrial Products",
+   "industry": "Cables - Electricals",
+   "code": "IN070205003",
+   "source": "page",
+   "checkedAt": "2026-12-10T05:10:30.944Z"
+  },
   "UNOMINDA": {
    "broadSector": "Consumer Discretionary",
    "sector": "Automobile and Auto Components",
@@ -4463,6 +4508,15 @@
    "code": "IN020603001",
    "source": "page",
    "checkedAt": "2026-09-23T06:27:00.229Z"
+  },
+  "VADILALIND": {
+   "broadSector": "Fast Moving Consumer Goods",
+   "sector": "Fast Moving Consumer Goods",
+   "broadIndustry": "Food Products",
+   "industry": "Dairy Products",
+   "code": "IN040104002",
+   "source": "page",
+   "checkedAt": "2026-12-10T05:10:50.571Z"
   },
   "VAIBHAVGBL": {
    "broadSector": "Consumer Discretionary",
@@ -4544,6 +4598,15 @@
    "broadIndustry": "Chemicals & Petrochemicals",
    "industry": "Specialty Chemicals",
    "source": "export"
+  },
+  "VINDHYATEL": {
+   "broadSector": "Industrials",
+   "sector": "Construction",
+   "broadIndustry": "Construction",
+   "industry": "Civil Construction",
+   "code": "IN070101001",
+   "source": "page",
+   "checkedAt": "2026-12-10T05:10:33.574Z"
   },
   "VIPIND": {
    "broadSector": "Consumer Discretionary",
@@ -4714,34 +4777,5 @@
    "source": "export"
   }
  },
- "failed": {
-  "BHAGYANGR": {
-   "reason": "page carried no four-level classification",
-   "at": "2026-12-10T05:00:48.843Z"
-  },
-  "PARACABLES": {
-   "reason": "page carried no four-level classification",
-   "at": "2026-12-10T05:00:41.231Z"
-  },
-  "RPOWER": {
-   "reason": "page carried no four-level classification",
-   "at": "2026-12-10T05:00:51.375Z"
-  },
-  "SURANAT&P": {
-   "reason": "page carried no four-level classification",
-   "at": "2026-12-10T05:00:53.880Z"
-  },
-  "UNIVCABLES": {
-   "reason": "page carried no four-level classification",
-   "at": "2026-12-10T05:00:43.764Z"
-  },
-  "VADILALIND": {
-   "reason": "page carried no four-level classification",
-   "at": "2026-12-10T05:00:56.420Z"
-  },
-  "VINDHYATEL": {
-   "reason": "page carried no four-level classification",
-   "at": "2026-12-10T05:00:46.322Z"
-  }
- }
+ "failed": {}
 }

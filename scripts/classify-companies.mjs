@@ -37,7 +37,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { parseScreenerClassification, tickerFromScreenerUrl } from './lib/screener-classification.mjs';
+import { parseScreenerClassification, parseScreenerMarketBreadcrumb, screenerIndustryPath, screenerTitledLevels, tickerFromScreenerUrl } from './lib/screener-classification.mjs';
 
 const execFileP = promisify(execFile);
 const OUT = 'public/data/company-classification.json';
@@ -147,6 +147,24 @@ function targets(exported) {
   return [...wanted].filter((ticker) => !exported.has(ticker));
 }
 
+// The sector levels a company page no longer prints, read once per Industry from its market page.
+const industryPages = new Map();
+async function fromIndustryPage(companyHtml) {
+  const path = screenerIndustryPath(companyHtml);
+  if (!path) return null;
+  if (!industryPages.has(path)) {
+    if (PACE_MS) await sleep(PACE_MS);
+    const page = await getPage(`https://www.screener.in${path}`);
+    industryPages.set(path, page.status === 200 ? parseScreenerMarketBreadcrumb(page.body, path) : null);
+  }
+  const levels = industryPages.get(path);
+  if (!levels) return null;
+  // The company's own page must agree with the market page on the two levels it still prints.
+  const titled = screenerTitledLevels(companyHtml);
+  if (titled.broadIndustry !== levels.broadIndustry || titled.industry !== levels.industry) return null;
+  return levels;
+}
+
 async function main() {
   const started = Date.now();
   const previous = readJson(OUT, { companies: {}, failed: {} });
@@ -204,7 +222,8 @@ async function main() {
       continue;
     }
     refusedInARow = 0;
-    const parsed = parseScreenerClassification(page.body);
+    let parsed = parseScreenerClassification(page.body);
+    if (!parsed) parsed = await fromIndustryPage(page.body);
     if (!parsed) {
       failed.set(ticker, { reason: 'page carried no four-level classification', at });
       process.stdout.write(`${ticker}:? `);
