@@ -658,6 +658,14 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   no sector, sub-sector or business model — 259 filled with the page and its words (all 267 quotes re-checked
   word for word), 40 found not to be startup deals (listed companies, property, government deals, misread
   headlines), 4 not found. Deals with no sector 215 → 0; no sub-sector 408 → 5; no model 330 → 2.
+- **10 Dec 2026, evening (the user: "why am I still seeing –", "merge the duplicate names", "automate",
+  "make sure everything is live and self-updating")** — The dashes in the user's screenshot were the old
+  release still cached in their browser (the new one showed none). New companies are now looked up every
+  hour automatically (Claude must quote the page it read, or nothing is written). "Sachin Bansal-backed
+  Navi" and similar headline names fold into the company itself. The Inc42 funding table had stopped on
+  26 Nov because the sister dashboard's capture stalled; Glow now reads Inc42 itself when that copy is
+  over 36 hours old (33 deals from 28 Nov and 5 Dec came in at once). Every scheduled job was audited for
+  freshness; findings and fixes are in the PR.
 
 ## Full transcript (as shared by the user, unedited)
 

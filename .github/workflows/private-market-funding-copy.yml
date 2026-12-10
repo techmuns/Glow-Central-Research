@@ -3,7 +3,8 @@ name: Private market funding copy (Inc42 table from Sattva)
 # GLOW-OWNED. Copies the Inc42 "Funding Galore" table that Sattva's own job captures and publishes as a
 # public GitHub release (techmuns/Sattva-Central-Research, tag private-market-news-data) into
 # public/data/private-market-news.json, the table behind News -> Private Market, its funding chart,
-# peers, the private-company alerts and the Themes tracker. Glow never scrapes Inc42 itself.
+# peers, the private-company alerts and the Themes tracker. Glow reads Inc42 itself only when that copy
+# has stalled (the fallback step below).
 #
 # Before this job existed nothing in Glow refreshed that file, so the table stood at 21 Oct 2026.
 # Sattva walks the source at most every six hours; copying hourly picks each walk up within the hour.
@@ -37,6 +38,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/copy-private-market-funding.mjs
+
+      # Fallback (10 Dec 2026): Sattva's capture stopped on 26 Nov and nothing here noticed, so the table
+      # stood still for two weeks while every run reported "unchanged". When the file's own last source
+      # check is older than 36 hours (Sattva walks every six), Glow reads Inc42 itself with the same
+      # polite collector: at most 32 requests a walk, one walk per six hours, a 24-hour cooldown on any
+      # refusal. A newer Sattva capture still replaces the file on a later run.
+      - name: Read Inc42 directly when the copy has stalled
+        run: |
+          if node -e "const d=require('./public/data/private-market-news.json');process.exit(Date.now()-Date.parse(d.sourceCheckedAt||0)>36*3600e3?0:1)"; then
+            echo "The copied capture is over 36 hours old; walking Inc42 directly."
+            node scripts/collect-private-market-news.mjs
+          else
+            echo "The copied capture is current; no direct walk."
+          fi
 
       - name: Commit the copy to main
         id: commit
