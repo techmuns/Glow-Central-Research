@@ -6019,6 +6019,32 @@ Listed companies the daily captures do not price are read from Screener's own pa
 (`scrape-theme-market.mjs` → `themes/market-extra.json`, every 6 hours in `theme-tracker.yml`); only a
 missing field is filled, labelled on hover. A figure that does not exist says why: Loss, New listing, Not
 traded. `verify-theme-market.mjs` is the test.
+**Report only, charts with hovers, cited exits (10 December 2026; the founder: "ig report is only useful … just
+hide from the live dashboard").** Themes shows the Report alone: Private, Public, Defence programmes, What's new
+and Theses are HIDDEN, not deleted — their code, data and builds stay, and a device with
+`localStorage['glow:themes:all-views'] = '1'` shows the old toggles again. Every chart mark carries a
+`data-tip` payload drawn by `ui/chart-tip.js` (one floating card on `<body>`, built with textContent, colour
+keys limited to `var(--tr-…)` or a hex; hover and keyboard focus); stage colours are one validated gold ramp
+(`--tr-s-*` on `.tr, .tr-tip`, light and dark); axes step in round numbers; each chart has a "Show the
+numbers" table. Long lists (valuations counted, exits, mentions) show their first rows and a Show all.
+**Exits** read `data/defence-india-exits.js`: listings of privately held defence & aerospace companies (NSE/BSE,
+main board or SME) and acquisitions where control changed hands, from the desk's web research — every row
+with its page and the page's words, the funds that sold named from the offer document or deal report (never
+the founders), draft prospectuses listed apart; minority stakes, rounds, joint ventures and government
+disinvestment listings are not exits. Add a row only with its url and quote.
+
+**No explanation text on the page; blank sectors filled from cited research (GLOW-OWNED, 10 December 2026; the
+founder: "i dont want explanations like this writen anywhere", "fill the sector / subsector gaps").** A method
+note is never printed: the Theme Report's `card()` moves each `<p class="tr-method">` behind an (i) beside the
+heading (a chart-tip hover, keyboard too), and Private Market's counts, source times and scope notes sit in
+`title`s, the "Sources & coverage" button and the chart's "How this is counted" (i). Data facts, empty states,
+failures and a refresh in progress stay visible. Funding rounds' blank Sector / Subsector / Business model are
+filled by `data/private-company-research.js` — only a blank, never a printed value: first from the same company's
+other deals, then from `public/data/private-company-sectors.json` (the desk's web research: one of the
+dashboard's sector names, the page and its own words, checked verbatim, a confidence). A research fill shows a
+small gold dot with its source on hover; a row the research found is not a startup deal reads "Not a startup
+deal", a company no page describes "Not found" — never a guessed sector. The export names each field's basis.
+New deals arriving later can be blank until researched. `verify-private-company-research.mjs` is the test.
 
 **Private company popup (GLOW-OWNED, 9 December 2026; the founder: "no description found" must never
 show).** Clicking a Private Market company opens a centred popup (`ui/private-company-popup.js`, `.pcp-*`

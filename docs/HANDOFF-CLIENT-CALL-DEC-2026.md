@@ -77,6 +77,11 @@ Status: ✅ done · 🟨 partly · ❌ not done · ⏳ waiting on client · ❓ 
 
 (`theme-exposures.js` is a small reviewed GLP-1 map, not this engine.)
 
+**10 Dec 2026 — the founder asked to show only the Report on Themes.** The Private, Public, Defence programmes,
+What's new and Theses views (C1, C3, C8, C9) are **hidden, not deleted**: their code, data and daily builds
+stay, and they come back on a device that sets `localStorage['glow:themes:all-views'] = '1'`. The Report itself
+carries the private companies, the listed companies and their roles (C2, C5, C7).
+
 ### D. Framework / funnel — columns and filters
 | # | Task | Status | Evidence |
 |---|---|---|---|
@@ -625,6 +630,34 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   says so (No book value / Not printed). Investor lists in the Report now show whole names only — a list
   that was cut at a fixed width (Bharat Semi) or whose source ends in a comma (Kepler Aerospace) printed a
   stray comma; a long list now ends "+N more" with every name on hover.
+- **10 Dec 2026 (the user: "switch Rangsons to ₹", "is the data real", "charts super good", "exits — are you
+  100% sure", "remove the toggles")** — Themes shows the Report only (the other five views hidden, kept).
+  Rangsons and every other rupee valuation print as ₹. The "valuations counted" list is a table (date,
+  company, valuation, stage, basis, source) showing 5 rows and a Show all; long lists elsewhere do the same.
+  Charts rebuilt: round axis steps, a validated gold colour ramp for stages (light and dark), a hover card
+  on every bar, dot and row (value, share, rounds, companies; keyboard too), and a "Show the numbers" table
+  under each chart. **Exits** was empty because the captures had none; web research now fills it with 50
+  cited exits since 2018 — 23 listings (NSE/BSE main board and SME; funds named as sellers for ideaForge,
+  Aequs, Tonbo, Azad, MTAR) and 27 acquisitions (e.g. Maini Precision to Raymond, Micropack to a Carlyle
+  consortium, Zen Technologies' seven, Adani's Air Works / Indamer / PLR), each with its page and the page's
+  words, plus 6 companies that filed to list. Left out with reasons: 50% stakes, a 26% primary investment,
+  term sheets, a new shell company, a division sale and government disinvestment listings. **Data check:**
+  no mock data anywhere in the theme pipeline; the theme file, news, funding and Screener reads all rebuilt
+  this morning; fundamentals are weekly. The India market figures were re-checked against their sources (23
+  of 28 exact, 3 partly, 2 with newer data — corrected: BE 2022-23, exports to Jan 2026, FY26 contracts).
+- **10 Dec 2026, later (the user: "make the peers table the best", "remove this clutter, no explanations
+  written anywhere", "fill the sector / subsector gaps with web research", "fix the filter bar", "make the
+  Funding by sector chart super colourful with great hovers")** — Company popup: "Also raising in <sector>"
+  is a full-width table (logo, name, sub-sector, model pill, latest round as a coloured stage tag, amount, lead,
+  date; the whole row opens the company). Explanation sentences removed everywhere on Private Market and the
+  Theme Report: each card's method note now sits behind a small (i) on hover; counts and source times are on
+  hover or behind "Sources & coverage". Filter bar: one even grid, two rows, the date range on one line.
+  Funding by sector: 8 fixed sector colours (validated for colour-blind readers, light and dark), rounded bars
+  that rise in, a hover card per bar piece and per quarter, hovering a legend chip lights that sector, a
+  "Show the numbers" table. **Sector gaps:** five research passes looked up all 302 companies whose deals had
+  no sector, sub-sector or business model — 259 filled with the page and its words (all 267 quotes re-checked
+  word for word), 40 found not to be startup deals (listed companies, property, government deals, misread
+  headlines), 4 not found. Deals with no sector 215 → 0; no sub-sector 408 → 5; no model 330 → 2.
 
 ## Full transcript (as shared by the user, unedited)
 

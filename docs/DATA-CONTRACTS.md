@@ -6142,6 +6142,14 @@ Ministry of Defence via PIB and Parliament, MP-IDSA, Tracxn via PTI/IANS — eac
 date; revisions and rounding are noted per point and what could not be found is listed in `notFound`.
 No exchange rate is applied anywhere: dollar and rupee rounds are summed apart.
 
+**Exits (10 December 2026)** — `public/js/data/defence-india-exits.js` exports `DEFENCE_INDIA_EXITS = { asOf,
+exits: [{ date, company, kind: ipo | acquisition | majority | merger, counterparty (exchange and board, or the
+buyer), size (as published), what, url, publisher, quote (the page's own words), sold?: { names[], url, quote,
+note? } (funds and investment firms the offer document or deal report names as sellers), soldNote? ("New shares
+only — nobody sold", "No fund named as a seller"), fit?: "partly" (a diversified supplier) }], filed: [{
+company, date, label (filed | SEBI approved | withdrawn | approval lapsed), url, quote }] }`. The Report's
+Exits card merges these with the captured acquisitions (`themeReport(d).exits`), newest first.
+
 ## The AI company reading — `/api/private-company-ai` (GLOW-OWNED, 9 December 2026)
 
 What Private Market's company popup shows under *What it does* and *Competitors*. Contract:
@@ -6164,6 +6172,31 @@ What Private Market's company popup shows under *What it does* and *Competitors*
 - Stale after 3 days: the next open refreshes it in the background while the old answer shows. A
   failed lookup keeps the old answer and records `lastError`. A description under 20 characters is
   refused, never saved.
+
+## Private company sectors — `private-company-sectors.json` (GLOW-OWNED, 10 December 2026)
+
+Sector, sub-sector and business model for private companies whose captured deals print none (a headline
+names a company and a round, rarely a sector). The desk's web research, committed by hand; read by
+`public/js/data/private-company-research.js` when Funding rounds opens.
+
+```json
+{ "asOf": "2026-12-10", "about": "…",
+  "companies": { "<companyKey>": { "name": "Cleora", "sector": "Ecommerce", "subsector": "D2C",
+    "businessModel": "B2C", "what": "one line", "url": "https://…", "publisher": "The Hindu BusinessLine",
+    "quote": "the page's own words, 20–400 chars", "confidence": "high | medium", "note": "optional" } },
+  "notStartup": { "<companyKey>": { "name": "Cabinet", "why": "a listed company, property or government deal, or a headline that names no round" } },
+  "notFound": { "<companyKey>": { "name": "Medront", "why": "what was searched and why nothing fit" } } }
+```
+
+- The key is `companyKey(company)` from `private-deals-shared.js`, the same key the consolidation uses.
+- `sector` is always one of the dashboard's canonical sector names (`canonicalSector(x) === x`), so the
+  Sectors filter, the chart and the peers read it unchanged; a business model is the table's own spelling.
+- Every quote was checked word for word against the saved page before commit.
+- Fill order, per blank field only: the same company's other captured deals, then this file. A printed value
+  is never replaced. Rows carry `filledFields` (`{ sector: 'deal' | 'web' }`), `research` (url, publisher,
+  quote, what, confidence), `notStartup` and `notFound`; the export adds *Sector / sub-sector / model from*
+  and *Web research source*. Measured on 10 Dec 2026: deals with no sector 215 → 0 (41 "Not a startup
+  deal"), no sub-sector 408 → 5, no business model 330 → 2 ("Not found").
 
 ## Private company descriptions — `private-company-profiles.json` (GLOW-OWNED, 12 November 2026)
 

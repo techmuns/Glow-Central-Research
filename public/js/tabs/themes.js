@@ -22,7 +22,9 @@ import { exportRows } from '../ui/export.js';
 import { themeReport } from '../data/theme-report.js';
 import { themeReportHtml } from '../ui/theme-report.js';
 import { DEFENCE_INDIA_CONTEXT } from '../data/defence-india-context.js';
+import { DEFENCE_INDIA_EXITS } from '../data/defence-india-exits.js';
 import * as companyAi from '../data/private-company-ai.js';
+import { installChartTips } from '../ui/chart-tip.js';
 
 export const meta = TAB_META.themes;
 // The Report opens first (founder, 9 Dec 2026): a sector report read like Dealroom's, private companies first.
@@ -30,15 +32,22 @@ export const meta = TAB_META.themes;
 const ALL_VIEWS = [['report', 'Report'], ['private', 'Private'], ['public', 'Public'], ['programmes', 'Defence programmes'], ['updates', 'What’s new'], ['theses', 'Theses']];
 // The market context exists for the built-in Defence theme only; a custom theme's report has none.
 const CONTEXT = { 'defence-components': DEFENCE_INDIA_CONTEXT };
+const EXITS = { 'defence-components': DEFENCE_INDIA_EXITS }; // cited exits research, built-in theme only
 // The report's own controls and the desk's saved AI readings of the theme's private companies.
-let report = { measure: 'count', stage: 'all' };
+let report = { measure: 'count', stage: 'all', open: [] }; // open: the long lists shown in full
 let aiEntries = {}, aiRead = { theme: null, ok: false, configured: false, reason: null }, aiFill = { running: false, progress: '', message: '' };
 // C4: the built-in themes plus the desk's own (each with `status` 'built' | 'building').
 const themesAll = () => [...THEMES, ...customThemes.list().map((d) => ({ ...themeFromDefinition(d), status: d.status, def: d }))];
 const themeOf = (id) => themesAll().find((t) => t.id === id) || null;
 // C9: Programmes only for a theme that names programmes (a custom theme has none).
-const viewsFor = (theme) => ALL_VIEWS.filter(([id]) => id !== 'programmes' || theme.programmes?.length);
+// Only the Report is shown (founder, 10 Dec 2026: "remove all this toggle … just hide from the live
+// dashboard"). The other views keep their data, code and tests; they are hidden, not removed. Setting
+// localStorage 'glow:themes:all-views' to '1' shows them again on this device (the browser suite does).
+const ALL_VIEWS_KEY = 'glow:themes:all-views';
+const allViewsOn = () => { try { return localStorage.getItem(ALL_VIEWS_KEY) === '1'; } catch { return false; } };
+const viewsFor = (theme) => (allViewsOn() ? ALL_VIEWS.filter(([id]) => id !== 'programmes' || theme.programmes?.length) : ALL_VIEWS.filter(([id]) => id === 'report'));
 let notice = null; // one line after a create / delete, in the desk's words
+let offTips = null; // the Report's chart tooltips (ui/chart-tip.js)
 const STATE_KEY = 'glow:themes:view:v2'; // v2: everyone opens on the new Report once
 let ctxRef = null, table = null, tableOwner = null, tableView = {}, offData = null, offCustom = null, lifecycle = [];
 // The NEW baseline is fixed for the mounted visit: read once per theme before this visit marks anything
@@ -324,7 +333,7 @@ function paint() {
   const seenBefore = baseline[theme.id];
   const fresh = d.signals.filter((s) => seenBefore && s.date > seenBefore).length;
   const counts = { report: '', public: d.public.length, private: d.private.length, programmes: (d.programmes || []).filter((p) => p.count).length, updates: fresh ? `${fresh} new` : d.signals.length, theses: (theme.theses?.length || 0) + (d.thesesFoundCount || 0) };
-  const tabs = `<div data-theme-views class="mb-3 inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${VIEWS.map(([id, label]) => seg('data-theme-view', id, `${label} <span class="${state.view === id ? 'text-indigo-100' : 'text-slate-400'}">${counts[id]}</span>`, state.view === id)).join('')}</div>`;
+  const tabs = VIEWS.length > 1 ? `<div data-theme-views class="mb-3 inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${VIEWS.map(([id, label]) => seg('data-theme-view', id, `${label} <span class="${state.view === id ? 'text-indigo-100' : 'text-slate-400'}">${counts[id]}</span>`, state.view === id)).join('')}</div>` : '';
   table = state.view === 'public' ? publicTable(d) : state.view === 'private' ? privateTable(d) : null;
   tableOwner = table ? state.view : null;
   if (state.view === 'report' && aiRead.theme !== theme.id) void readAi(theme, d);
@@ -341,7 +350,7 @@ function paint() {
 // ---- The Report (founder, 9 Dec 2026) ---------------------------------------------------------------------
 function reportHtml(theme, d) {
   const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null });
-  return themeReportHtml(theme, d, r, { ctx: CONTEXT[theme.id] || null, measure: report.measure, stage: report.stage,
+  return themeReportHtml(theme, d, r, { ctx: CONTEXT[theme.id] || null, exits: EXITS[theme.id] || null, measure: report.measure, stage: report.stage, open: new Set(report.open),
     ai: { available: aiRead.ok && aiRead.configured, unread: aiRead.ok ? r.unplaced.filter((c) => !c.city?.note && !aiEntries[companyAi.keyOf(c.name)]).length : 0, running: aiFill.running, progress: aiFill.progress, message: aiFill.message || (aiRead.ok ? '' : aiRead.reason === 'no-worker' ? '' : aiRead.reason ? 'The saved AI readings could not be read right now; cities from them will show once they can.' : '') } });
 }
 // The desk's saved AI readings of the theme's private companies — one free read, never a model call.
@@ -400,6 +409,14 @@ function wire(root) {
   root.querySelectorAll('[data-tr-stage]').forEach((b) => b.addEventListener('click', () => { report = { ...report, stage: b.dataset.trStage }; paint(); }));
   root.querySelectorAll('[data-tr-company]').forEach((b) => b.addEventListener('click', () => { void import('./private-market-news.js').then((m) => m.openPrivateCompany(b.dataset.trCompany)); }));
   root.querySelector('[data-tr-ai-fill]')?.addEventListener('click', () => { void fillCities(); });
+  offTips?.(); offTips = installChartTips(root.querySelector('[data-theme-report]'));
+  root.querySelectorAll('[data-tr-more]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.trMore, on = report.open.includes(id);
+    report = { ...report, open: on ? report.open.filter((x) => x !== id) : [...report.open, id] };
+    const y = b.getBoundingClientRect().top; paint();
+    // "Show fewer" pulls the button up the page; keep it where the reader's pointer was.
+    const again = on ? ctxRef?.root.querySelector(`[data-tr-more="${CSS.escape(id)}"]`) : null; if (again) window.scrollBy(0, again.getBoundingClientRect().top - y);
+  }));
   root.querySelectorAll('[data-theme-kind]').forEach((b) => b.addEventListener('click', () => { state = { ...state, kind: b.dataset.themeKind }; updatesShown = UPDATES_PAGE; save(); paint(); }));
   root.querySelector('[data-theme-india]')?.addEventListener('change', (e) => { state = { ...state, india: e.target.checked }; updatesShown = UPDATES_PAGE; save(); paint(); });
   root.querySelector('[data-theme-mine-only]')?.addEventListener('change', (e) => { state = { ...state, mine: e.target.checked }; updatesShown = UPDATES_PAGE; save(); paint(); });
@@ -424,6 +441,7 @@ export function render(ctx) {
   void customThemes.load();
 }
 export function destroy() {
+  offTips?.(); offTips = null;
   offData?.(); offData = null; offCustom?.(); offCustom = null; lifecycle.forEach((fn) => fn()); lifecycle = [];
   if (table) tableView[tableOwner] = table.view; table = null; tableOwner = null; ctxRef = null;
   baseline = {}; updatesShown = UPDATES_PAGE; aiRead = { theme: null, ok: false, configured: false, reason: null };
