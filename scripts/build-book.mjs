@@ -373,9 +373,12 @@ const titleCase = (name) =>
 // Some custodians print the share-class suffix with no hyphen — "… LIMITED EQ NEW RS. 5/",
 // "… LTD EQ" — which used to survive into the display name (and kept Deepak Fertilisers'
 // line from resolving its name the way the other statements' wording does).
+// December 2026 adds a third wording, "… LIMITED - NEW EQ RS. 2/" (Finolex Cables, KEI,
+// Paramount Communications), whose share-class note reached the display name and left Ask
+// Research unable to match the company's own investor rows.
 const bareName = (security) =>
   String(security || '')
-    .replace(/\s*-\s*EQ\b.*$/i, '')
+    .replace(/\s*-\s*(?:NEW\s+)?EQ\b.*$/i, '')
     .replace(/\s*-\s*EQ1\/?$/i, '')
     .replace(/\s+EQ\s+NEW\b.*$/i, '')
     .replace(/\s+EQ\d*\/?$/i, '')
