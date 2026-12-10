@@ -76,7 +76,8 @@ function fetchAndCache(...args) {
 }`;
       res.end(previousRelease ? source.replace(/const CACHE_NAME = ([^;\n]+);/, 'const CACHE_NAME = $1 + "-previous-fixture";') : source);
     } else if (pathname === '/index.html') {
-      res.end(readFileSync(path, 'utf8').replaceAll(sdkUrl, '/sdk-fixture.js'));
+      res.end(readFileSync(path, 'utf8').replaceAll(sdkUrl, '/sdk-fixture.js')
+        .replace('</head>', `<style>:root { --alerts-shell-release: ${previousRelease ? 'previous' : 'current'}; }</style></head>`));
     } else if (pathname === '/js/core/watchlist.js') {
       res.end(`${readFileSync(path, 'utf8')}\nglobalThis.__watchlistRelease = ${JSON.stringify(previousRelease ? 'previous' : 'current')};`);
     } else if (pathname === '/js/core/alert-arrivals.js') {
@@ -87,7 +88,11 @@ function fetchAndCache(...args) {
       const source = readFileSync(path, 'utf8');
       res.end(previousRelease ? source.replace("navigationTitle: 'Results',", '').replace("navigationTitle: 'Concall',", '')
         .replace("navigationTitle: 'Corporate Announcements',", '')
+<<<<<<< ours
         .replace("navigationTitle: 'News',", '')
+=======
+        .replace("navigationTitle: 'Public Market',", '')
+>>>>>>> theirs
         .replaceAll(/navigationGroup: '(?:alerts|announcements|earnings|news-section)',/g, '')
         .replace(/(title: 'NSE Filings',\s*\/\/[^\n]*\s*)hideFromNavigation: true,/, '$1') : source);
     } else if (pathname === '/js/tabs/registry.js') {
@@ -102,6 +107,12 @@ researchTabs.sort((a, b) => previousTabOrder.indexOf(a.meta.id) - previousTabOrd
       res.end('export const snapshot=()=>({version:1,revision:0,tabs:[],order:[]});export const status=()=>({confirmed:false,pending:0,error:null,rejected:[]});export const onChange=()=>()=>{};export const start=()=>{};export const sync=async()=>({confirmed:false});export const edit=async()=>({confirmed:false});');
     } else if (pathname === '/js/ui/windowed-list.js') {
       res.end(`${readFileSync(path, 'utf8')}\nglobalThis.__tableScrollRelease = ${JSON.stringify(previousRelease ? 'previous' : 'current')};`);
+    } else if (pathname === '/js/data/announcement-query.js') {
+      res.end(`${readFileSync(path, 'utf8')}\nglobalThis.__announcementQueryRelease = ${JSON.stringify(previousRelease ? 'previous' : 'current')};`);
+    } else if (pathname === '/js/ui/table-viewport.js') {
+      res.end(`${readFileSync(path, 'utf8')}\nglobalThis.__tableViewportRelease = ${JSON.stringify(previousRelease ? 'previous' : 'current')};`);
+    } else if (pathname === '/js/tabs/daily-alerts.js') {
+      res.end(`${readFileSync(path, 'utf8')}\nglobalThis.__alertsScrollRelease = ${JSON.stringify(previousRelease ? 'previous' : 'current')};`);
     } else if (pathname === '/js/data/alert-pool-format.js') {
       res.end(`${readFileSync(path, 'utf8')}\nglobalThis.__alertPoolRelease = ${JSON.stringify(previousRelease ? 'previous' : 'current')};`);
     } else if (pathname === '/js/data/news-working-set.js') {
@@ -272,6 +283,13 @@ try {
   assert.equal(await page.evaluate(() => globalThis.__arrivalsRelease), 'previous', 'returning session has the older arrivals module cached');
   await page.evaluate(() => import('/js/ui/windowed-list.js'));
   assert.equal(await page.evaluate(() => globalThis.__tableScrollRelease), 'previous', 'returning session has the older table renderer cached');
+  await page.evaluate(() => import('/js/data/announcement-query.js'));
+  assert.equal(await page.evaluate(() => globalThis.__announcementQueryRelease), 'previous', 'the returning session uses the previous announcement pagination module');
+  await page.evaluate(() => import('/js/ui/table-viewport.js'));
+  assert.equal(await page.evaluate(() => globalThis.__tableViewportRelease), 'previous', 'the returning session uses the previous shared table sizing module');
+  await page.evaluate(() => import('/js/tabs/daily-alerts.js'));
+  assert.equal(await page.evaluate(() => globalThis.__alertsScrollRelease), 'previous', 'returning session has the older All Alerts sizing module cached');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--alerts-shell-release').trim()), 'previous', 'returning session starts with the older HTML layout');
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--table-scroll-release').trim()), 'previous', 'returning session has the older scrollbar stylesheet cached');
   await page.evaluate(() => import('/js/data/alert-pool-format.js'));
   assert.equal(await page.evaluate(() => globalThis.__alertPoolRelease), 'previous', 'the retained session has the older alert-pool module');
@@ -319,6 +337,13 @@ try {
   assert.equal(await page.evaluate(() => globalThis.__arrivalsRelease), 'current', 'existing session receives the arrivals update');
   await page.evaluate(() => import('/js/ui/windowed-list.js'));
   assert.equal(await page.evaluate(() => globalThis.__tableScrollRelease), 'current', 'existing session receives the scrolling fix');
+  await page.evaluate(() => import('/js/data/announcement-query.js'));
+  assert.equal(await page.evaluate(() => globalThis.__announcementQueryRelease), 'current', 'the returning session uses the current announcement pagination module');
+  await page.evaluate(() => import('/js/ui/table-viewport.js'));
+  assert.equal(await page.evaluate(() => globalThis.__tableViewportRelease), 'current', 'the returning session uses the current shared table sizing module');
+  await page.evaluate(() => import('/js/tabs/daily-alerts.js'));
+  assert.equal(await page.evaluate(() => globalThis.__alertsScrollRelease), 'current', 'the existing session receives the All Alerts page-scroll fix');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--alerts-shell-release').trim()), 'current', 'the existing session receives the corrected HTML layout');
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--table-scroll-release').trim()), 'current', 'existing session receives the scrollbar stylesheet fix');
   await page.evaluate(() => import('/js/data/alert-pool-format.js'));
   assert.equal(await page.evaluate(() => globalThis.__alertPoolRelease), 'current', 'the same returning session receives the context retention fix');
@@ -340,7 +365,11 @@ try {
   await page.locator('#tabbar-mount [data-tab-id="alerts"]').click();
   await page.locator('[data-active-tab="ai-alerts"]').waitFor();
   assert.deepEqual(await page.locator('#subview-mount [data-tab-id]').evaluateAll(tabs => tabs.map(tab => tab.dataset.tabId)),
+<<<<<<< ours
     ['ai-alerts', 'daily-alerts'], 'the returning session receives the alert subtabs (AI Insights folded into Framework, Recommendations deprioritised)');
+=======
+    ['ai-alerts', 'ai-recommendations', 'daily-alerts'], 'the returning session receives all three alert subtabs');
+>>>>>>> theirs
   assert.equal(await page.locator('#tabbar-mount [data-tab-id="alerts"]').getAttribute('aria-selected'), 'true');
   await page.locator('#subview-mount [data-tab-id="daily-alerts"]').click();
   await page.locator('[data-active-tab="daily-alerts"]').waitFor();
@@ -369,7 +398,11 @@ try {
   await page.locator('#subview-mount [data-tab-id="news"][aria-selected="true"]').waitFor();
   assert.deepEqual(await page.locator('#subview-mount [data-tab-id]').evaluateAll(tabs =>
     tabs.map(tab => [tab.dataset.tabId, tab.textContent.trim()])),
+<<<<<<< ours
     [['news', 'News'], ['public-chatter', 'Public Chatter']], 'the returning session receives News by default and Public Chatter beside it');
+=======
+    [['news', 'Public Market'], ['private-market-news', 'Private Market'], ['public-chatter', 'Public Chatter']], 'the returning session receives Public Market by default and Public Chatter beside it');
+>>>>>>> theirs
   await page.locator('#subview-mount [data-tab-id="public-chatter"]').click();
   await page.locator('#subview-mount [data-tab-id="public-chatter"][aria-selected="true"]').waitFor();
   assert.equal(await page.locator('#tabbar-mount [data-tab-id="news-section"]').getAttribute('aria-selected'), 'true');

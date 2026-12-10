@@ -25,9 +25,15 @@ function validate(value) {
   if (value?.version !== 1 || !Array.isArray(value.rows) || !Array.isArray(value.targets) || !Array.isArray(value.failures)) throw Error('Invalid saved prices');
   value.rows.forEach(row => validateQuote(row));
 }
+<<<<<<< ours
 async function readSnapshot(stop) {
   let selected;
   await conditionalJson('/api/breakouts/snapshot',{key:SNAPSHOT_KEY,signal:AbortSignal.any([stop,AbortSignal.timeout(15000)]),
+=======
+async function readSnapshot() {
+  let selected;
+  await conditionalJson('/api/breakouts/snapshot',{key:SNAPSHOT_KEY,signal:AbortSignal.timeout(15000),
+>>>>>>> theirs
     validate:async value=>{selected=await snapshotCapture(value);}});
   return selected;
 }
@@ -37,6 +43,7 @@ async function restoreCapture() {
 }
 export function refresh() { return refreshPrices(false); }
 function refreshPrices(automatic) {
+<<<<<<< ours
   if (pending && !pendingStop?.signal.aborted) { if (!automatic) retainPending = true; return pending; }
   retainPending = !automatic;
   const stop = new AbortController();
@@ -50,14 +57,30 @@ function refreshPrices(automatic) {
       // next starts its own check. Once cancelled, this one adopts nothing, so an older response
       // can never land over the newer one.
       try {const value=await readSnapshot(stop.signal);if(stop.signal.aborted)return { skipped: true };adopt(value);}
+=======
+  if (pending) { if (!automatic) retainPending = true; return pending; }
+  retainPending = !automatic;
+  if (!capture && !restorePending) {
+    restorePending = restoreCapture().then(value => { if (!capture) { adopt(value); subscribers.forEach(fn => fn()); } }).catch(() => {}).finally(() => { restorePending = null; });
+  }
+  pending = (async () => {
+    try {
+      try {adopt(await readSnapshot());}
+>>>>>>> theirs
       catch {
         // An unmounted automatic reader may finish its current request, but must
         // not start a second transport. Other mounted readers or an explicit
         // refresh can still own this shared check.
+<<<<<<< ours
         if (stop.signal.aborted || (!retainPending && !watchers)) return { skipped: true };
         // Older deployments and paged generations keep their existing reader.
         const result=await conditionalJson('/api/breakouts',{key:KEY,signal:AbortSignal.timeout(15000),validate});
         if (stop.signal.aborted) return { skipped: true };
+=======
+        if (!retainPending && !watchers) return { skipped: true };
+        // Older deployments and paged generations keep their existing reader.
+        const result=await conditionalJson('/api/breakouts',{key:KEY,signal:AbortSignal.timeout(15000),validate});
+>>>>>>> theirs
         adopt(result.value);
       }
       failed = false;
@@ -67,8 +90,12 @@ function refreshPrices(automatic) {
     }
     subscribers.forEach(fn => fn());
     return { ...liveCoverage(capture, capture?.targets || []), partial: failed || liveCoverage(capture, capture?.targets || []).partial };
+<<<<<<< ours
   })().finally(() => { if (pending === operation) { pending = null; pendingStop = null; retainPending = false; } });
   pending = operation;
+=======
+  })().finally(() => { pending = null; retainPending = false; });
+>>>>>>> theirs
   return pending;
 }
 export function quote(ticker) { return byTicker.get(ticker) || null; }
@@ -86,7 +113,7 @@ export function priceInfo(company, now = Date.now()) {
     ? `Last trade ${stamp(use.quoteAt)} · Feed ${stamp(use.feedAt)}` : stamp(use?.quoteAt);
   return { price: use?.price ?? company.cmp ?? null, change: use ? (use.prevClose ? (use.price / use.prevClose - 1) * 100 : null) : company.pct_change_today,
     at: use?.quoteAt || null, source: use?.provider || 'Daily close', stale: !!bad,
-    label: status + (use ? `${bad ? 'Saved · ' : ''}${tradeLabel} · Muns API live price${use.exchange ? ` · ${use.exchange}` : ''}` : `Daily close · ${company.price_date || 'date unavailable'}`) };
+    label: status + (use ? `${bad ? 'Saved · ' : ''}${tradeLabel} · Muns API live price${use.exchange ? ` · ${use.exchange}` : ''}` : `Daily close · ${company.price_date || company.bar_date || 'date unavailable'}`) };
 }
 export function priceCaption(info) {
   return [info.change == null ? '' : `${info.change > 0 ? '+' : ''}${Number(info.change).toFixed(2)}% vs previous close`, info.label].filter(Boolean).join(' · ');
@@ -141,6 +168,9 @@ export function watch(fn) {
   window.addEventListener('focus', check); window.addEventListener('online', check);
   check();
   return () => { if (stopped) return; stopped = true; watchers--; off(); clearInterval(timer); document.removeEventListener('visibilitychange', check);
+<<<<<<< ours
     if (!watchers && !retainPending) pendingStop?.abort();
+=======
+>>>>>>> theirs
     window.removeEventListener('focus', check); window.removeEventListener('online', check); };
 }

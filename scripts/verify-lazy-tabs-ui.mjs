@@ -29,6 +29,7 @@ assert.equal(destroyed, 1);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../public');
 const reads = [];
 async function alertFrame(page) {
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   return page.evaluate(() => {
     const box = selector => {
       const el = document.querySelector(selector), rect = el.getBoundingClientRect();
@@ -41,10 +42,10 @@ async function alertFrame(page) {
     delete content.bottom; delete content.height;
     const subtabs = box('#subview-mount');
     return { header, nav, content, subtabs, mainTop: document.querySelector('#dashboard-main').offsetTop, subtabTop: document.querySelector('#subview-mount').getBoundingClientRect().top,
-      overflow: document.documentElement.scrollWidth > innerWidth + 1 };
+      overflow: document.documentElement.scrollWidth > innerWidth + 1, compactNews: !!document.querySelector('.news-toolbar') };
   });
 }
-function alignedAlerts(frame) {
+function alignedAlerts(frame, { compact = false } = {}) {
   for (const part of [frame.header, frame.content]) {
     assert.equal(part.left, frame.nav.left, 'alert reader starts at the main navigation edge');
     assert.equal(part.right, frame.nav.right, 'alert reader ends at the main navigation edge');
@@ -52,8 +53,8 @@ function alignedAlerts(frame) {
   assert.equal(frame.subtabs.x, frame.content.left, 'subtabs stay inside the common frame');
   assert.equal(frame.overflow, false, 'wide table columns do not widen the page');
   assert(frame.header.y >= 0, 'the brand has space above it');
-  assert(frame.subtabTop - frame.nav.bottom >= 20, 'main tabs and subtabs have dedicated space');
-  assert(frame.mainTop - frame.subtabs.bottom >= 19, 'subtabs and reader content have dedicated space');
+  assert(frame.subtabTop - frame.nav.bottom >= (compact ? 0 : 20), 'main tabs and subtabs have dedicated space');
+  assert(frame.mainTop - frame.subtabs.bottom >= (compact ? 0 : 19), 'subtabs and reader content have dedicated space');
 }
 const server = createServer(async (req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
@@ -125,16 +126,26 @@ try {
     // AI Insights is folded into the Framework tab, so the Alerts group is now AI Alerts + All Alerts.
     assert.deepEqual(await page.locator('#subview-mount [data-tab-id]').evaluateAll(tabs =>
       tabs.map(tab => [tab.dataset.tabId, tab.textContent.trim()])),
-      [['ai-alerts', 'AI Alerts'], ['daily-alerts', 'All Alerts']]);
+      [['ai-alerts', 'AI Alerts'], ['ai-recommendations', 'AI Recommendations'], ['daily-alerts', 'All Alerts']]);
     assert.equal(await page.locator('#tabbar-mount [data-tab-id="alerts"]').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#subview-mount').getAttribute('data-navigation'), 'group');
+<<<<<<< ours
     assert(await page.locator('#subview-mount [data-tab-scroll-controls]').isHidden(), 'the alert subtabs fit without overflow controls');
+=======
+    assert(await page.locator('#subview-mount [data-tab-scroll-controls]').isHidden(), 'all three alert subtabs fit on the wide desktop without overflow controls');
+>>>>>>> theirs
     await page.evaluate(() => { window.alertSubtabs = document.querySelector('#subview-mount [data-tab-list]'); });
     await page.locator('#subview-mount [data-tab-id="ai-alerts"]').focus();
     // With AI Insights folded into Framework, All Alerts is one arrow from AI Alerts.
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#content-host').getAttribute('data-active-tab'), 'ai-alerts', 'arrows only move focus');
+<<<<<<< ours
     assert.equal(await page.evaluate(() => document.activeElement?.dataset.tabId), 'daily-alerts', 'arrows reach All Alerts');
+=======
+    assert(await page.locator('#subview-mount [data-tab-id="ai-recommendations"]').evaluate(tab => document.activeElement === tab), 'the first arrow reaches AI Recommendations');
+    await page.keyboard.press('ArrowRight');
+    assert(await page.locator('#subview-mount [data-tab-id="daily-alerts"]').evaluate(tab => document.activeElement === tab), 'the second arrow reaches All Alerts');
+>>>>>>> theirs
     const aiFrame = await alertFrame(page);
     alignedAlerts(aiFrame);
     // Hold the first All Alerts renderer download: framing must already be correct
@@ -225,11 +236,21 @@ try {
     await page.locator('[data-active-tab="news"]').waitFor();
     assert.deepEqual(await page.locator('#subview-mount [data-tab-id]').evaluateAll(tabs =>
       tabs.map(tab => [tab.dataset.tabId, tab.textContent.trim()])),
+<<<<<<< ours
       [['news', 'News'], ['public-chatter', 'Public Chatter']]);
+=======
+      [['news', 'Public Market'], ['private-market-news', 'Private Market'], ['public-chatter', 'Public Chatter']]);
+>>>>>>> theirs
     await page.evaluate(() => { window.newsSubtabs = document.querySelector('#subview-mount [data-tab-list]'); });
     await page.locator('#subview-mount [data-tab-id="news"]').focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#subview-mount [aria-selected="true"]').getAttribute('data-tab-id'), 'news');
+    await page.keyboard.press('Enter');
+    await page.locator('[data-active-tab="private-market-news"]').waitFor();
+    assert(await page.evaluate(() => window.newsSubtabs === document.querySelector('#subview-mount [data-tab-list]')));
+    assert(await page.locator('#subview-mount [data-tab-id="private-market-news"]').evaluate(tab => document.activeElement === tab));
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('#subview-mount [aria-selected="true"]').getAttribute('data-tab-id'), 'private-market-news');
     await page.keyboard.press('Enter');
     await page.locator('[data-active-tab="public-chatter"]').waitFor();
     assert(await page.evaluate(() => window.newsSubtabs === document.querySelector('#subview-mount [data-tab-list]')));
@@ -312,12 +333,21 @@ try {
       assert.deepEqual(await alertFrame(page), before, `${width}px: returning to AI Alerts keeps its frame`);
       for (const tab of ['announcements', 'mutual-funds', 'earnings', 'news-section', 'breakouts']) {
         await page.locator(`#tabbar-mount [data-tab-id="${tab}"]`).click();
+        const reader = { announcements: 'corp-announcements', earnings: 'earnings-hub', 'news-section': 'news' }[tab] || tab;
+        await page.locator(`[data-active-tab="${reader}"]`).waitFor();
         const frame = await alertFrame(page);
-        alignedAlerts(frame);
-        assert.deepEqual(frame.header, before.header, `${width}px: ${tab} keeps the shared header`);
-        assert.deepEqual(frame.nav, before.nav, `${width}px: ${tab} keeps the shared main tabs`);
-        assert.equal(frame.subtabTop, before.subtabTop, `${width}px: ${tab} starts subtabs at the same position`);
-        assert.equal(frame.mainTop, before.mainTop, `${width}px: ${tab} starts the reader at the same position`);
+        // News deliberately reclaims the large shared gaps for its compact headline list.
+        const compactNews = tab === 'news-section' && frame.compactNews;
+        alignedAlerts(frame, { compact: compactNews });
+        if (compactNews) {
+          assert(frame.header.height <= before.header.height, `${width}px: News keeps its header compact`);
+          assert(frame.mainTop < before.mainTop, `${width}px: News gives the reclaimed space to its reader`);
+        } else {
+          assert.deepEqual(frame.header, before.header, `${width}px: ${tab} keeps the shared header`);
+          assert.deepEqual(frame.nav, before.nav, `${width}px: ${tab} keeps the shared main tabs`);
+          assert.equal(frame.subtabTop, before.subtabTop, `${width}px: ${tab} starts subtabs at the same position`);
+          assert.equal(frame.mainTop, before.mainTop, `${width}px: ${tab} starts the reader at the same position`);
+        }
       }
     }
     await page.setViewportSize({ width: 1024, height: 700 });

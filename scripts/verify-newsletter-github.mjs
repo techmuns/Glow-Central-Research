@@ -13,7 +13,11 @@ import {newsletterWakePlan} from './lib/newsletter-wake-plan.mjs';
 import {SOURCE_LOOKUP_BATCH_SIZE,SOURCE_INDEX_FORMAT} from '../worker/newsletter-source-shortcuts.mjs';
 fs.mkdirSync('.cache',{recursive:true});const root=fs.mkdtempSync(path.resolve('.cache/newsletter-github-'));
 let at=Date.parse('2026-09-15T06:30:00Z');
+<<<<<<< ours
 const repo='techmuns/Glow-Central-Research',secret='fixture-reader-secret-only-123456789',now=()=>at;
+=======
+const repo='techmuns/Sattva-Central-Research',secret='fixture-reader-secret-only-123456789',now=()=>at;
+>>>>>>> theirs
 for(const hours of [0,1,2,23,24])assert(newsletterRequestIsFresh({at:at-hours*3600000,to:'me',sourceOnly:true},at));
 for(const input of [{at:at-86400001,to:'me',sourceOnly:true},{at:at+3600001,to:'me',sourceOnly:true},{at:'invalid',to:'me',sourceOnly:true},
  {at:at-3600001,to:'all',sourceOnly:true},{at:at-3600001,to:'me',sourceOnly:false},{at:at-3600001,to:'me',sourceOnly:'true'}])assert.equal(newsletterRequestIsFresh(input,at),false,'Only an actual source-only single-recipient request receives the bounded queue allowance');

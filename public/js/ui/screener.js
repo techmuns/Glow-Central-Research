@@ -582,7 +582,11 @@ export function scoreTable(config) {
       initialView.filters.forEach((v, i) => {
         if (i >= view.filters.length) return;
         const filter = filterDefs[i], value = filter.normalizeValue ? filter.normalizeValue(v) : v;
+<<<<<<< ours
         if (filter.options.some((o) => o.value === value) || filter.accepts?.(value)) view.filters[i] = value;
+=======
+        if (filter.options.some((o) => o.value === value)) view.filters[i] = value;
+>>>>>>> theirs
       });
     }
   }
@@ -1582,7 +1586,10 @@ export function scoreTable(config) {
     if (typeof options.loading === 'boolean') loading = options.loading;
     activeLoading?.();
   }
+<<<<<<< ours
   // Full filtered/sorted model, including rows outside the mounted window (sheet fill uses it).
+=======
+>>>>>>> theirs
   return { html, wire, view, visibleRows, updateRows: (keys) => updateRows(keys), updateData, updateStatus, refreshPresentation: () => activePresentation?.() };
 }
 

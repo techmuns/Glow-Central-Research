@@ -9,6 +9,11 @@ on:
       - 'scripts/collect-breakouts.mjs'
       - 'scripts/lib/breakout-*.mjs'
       - 'scripts/lib/breakouts-github.mjs'
+<<<<<<< ours
+=======
+      - 'scripts/lib/upstox-budget.mjs'
+      - 'scripts/check-breakout-runner.mjs'
+>>>>>>> theirs
       - 'worker/upstox*.mjs'
       - 'worker/price-levels*.mjs'
       - 'scripts/lib/price-levels*.mjs'
@@ -40,15 +45,24 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+<<<<<<< ours
     # One owner runs for at most 50 minutes (runBreakoutRunner refuses a longer window), then
     # publishes and hands over; measured 26 Nov 2026 the longest job was 50.5 minutes.
     timeout-minutes: 75
     env:
       BREAKOUT_LIVE_RUNTIME: github
+=======
+    timeout-minutes: 120
+    env:
+>>>>>>> theirs
       GITHUB_TOKEN: ${{ github.token }}
       BACKGROUND_STATE_KEY: ${{ secrets.MF_STATE_KEY || secrets.FAMILY_HOLDINGS_TOKEN || secrets.GLOWVENTURES_READ_TOKEN }}
       UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
       UPSTOX_BACKUP_ENABLED: ${{ vars.UPSTOX_BACKUP_ENABLED }}
+<<<<<<< ours
+=======
+      BREAKOUT_LIVE_DELIVERY: github-release
+>>>>>>> theirs
     steps:
       - uses: actions/checkout@v5
         with:

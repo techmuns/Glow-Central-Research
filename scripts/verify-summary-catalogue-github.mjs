@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import {ensureSummaryCatalogue} from './lib/summary-catalogue-github.mjs';
 let at=Date.parse('2026-10-15T08:00:00Z'),requested=null,latest=null,dispatches=0,publications=0,polls=0,uncertain=false;
+<<<<<<< ours
 const env={GITHUB_REPOSITORY:'techmuns/Glow-Central-Research',GITHUB_TOKEN:'fixture-only'};
+=======
+const env={GITHUB_REPOSITORY:'techmuns/Sattva-Central-Research',GITHUB_TOKEN:'fixture-only'};
+>>>>>>> theirs
 const local={storage:{get:async()=>requested,put:async(key,value)=>{assert.equal(key,'summary-timer');requested=value;}},publish:async()=>{publications++;assert.equal(requested.catalogueRequestedAt,at);}};
 const fetcher=async(raw,options={})=>{
  const url=new URL(raw);assert.equal(url.origin,'https://api.github.com');assert.equal(options.headers.authorization,'Bearer fixture-only');assert(url.pathname.includes('/screener-concalls-refresh.yml/'));

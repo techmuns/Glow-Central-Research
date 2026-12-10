@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import {readerKeys,encode64,decode64} from '../worker/mutual-funds-seal.mjs';
 import {sealBackgroundView} from './lib/github-background-views.mjs';
 import {readBackgroundView} from '../worker/github-background-views.mjs';
+<<<<<<< ours
 const repo='techmuns/Glow-Central-Research',secret='fixture-reader-key-secret-1234567890',keys=await readerKeys(secret),recipient={kid:keys.kid,publicKey:encode64(keys.publicKey)};
+=======
+const repo='techmuns/Sattva-Central-Research',secret='fixture-reader-key-secret-1234567890',keys=await readerKeys(secret),recipient={kid:keys.kid,publicKey:encode64(keys.publicKey)};
+>>>>>>> theirs
 for(const length of [0,1,2,3,255,256,8193,1024*1024]){
  const bytes=Uint8Array.from({length},(_,i)=>i%256),base64=Buffer.from(bytes).toString('base64');
  assert.equal(encode64(bytes),base64);assert.deepEqual(decode64(base64),bytes,'Native and fallback codecs retain every binary byte, padding and large payload');

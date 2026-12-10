@@ -129,7 +129,10 @@ const downloadOrSkip = async (label, file) => {
 }
 
 const browser = await chromium.launch({ executablePath: CHROME, args: ['--test-type'] });
+<<<<<<< ours
 // These checks read the Detailed cards; Compact (the default) has its own suite.
+=======
+>>>>>>> theirs
 useAiAlertsLayout(browser, 'detailed');
 // This suite stubs APIs with context routes. Playwright cannot intercept network
 // requests initiated inside a service worker, so keep that worker out of this

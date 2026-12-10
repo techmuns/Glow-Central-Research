@@ -886,7 +886,11 @@ async function exportScans(rows, m) {
       `result/view/headline fields are copied only onto an exact, unambiguous call and are separately labelled; no score is inferred.`,
   };
   await exportRows({ companyMarket: true,
+<<<<<<< ours
     filename: 'glow-concall-scans',
+=======
+    filename: 'sattva-concall-scans',
+>>>>>>> theirs
     sheetName: 'Concall Scans',
     columns: [
       { header: 'Call / Published Date', key: 'd', width: 24, get: (r) => (r.__banner ? r.__banner : r.analysisTracked === false ? r.publishedDate : r.when) },

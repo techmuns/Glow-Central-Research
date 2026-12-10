@@ -8,7 +8,11 @@ import {readBackgroundView} from '../worker/github-background-views.mjs';
 import {privateRecordViews} from './lib/github-private-records.mjs';
 import {packBackgroundViews,installBackgroundViews} from './lib/github-background-package.mjs';
 fs.mkdirSync('.cache',{recursive:true});const root=fs.mkdtempSync(path.resolve('.cache/private-records-'));
+<<<<<<< ours
 const repo='techmuns/Glow-Central-Research',feature='summaries',secret='fixture-reader-secret-123456789',env={BACKGROUND_STATE_KEY:'fixture-opaque-name-secret-1234567890'},sourceSignature='a'.repeat(64);
+=======
+const repo='techmuns/Sattva-Central-Research',feature='summaries',secret='fixture-reader-secret-123456789',env={BACKGROUND_STATE_KEY:'fixture-opaque-name-secret-1234567890'},sourceSignature='a'.repeat(64);
+>>>>>>> theirs
 try {
   const keys=await readerKeys(secret),recipient={kid:keys.kid,publicKey:encode64(keys.publicKey)},ids=[];
   for(let n=0;n<1000&&ids.length<3;n++){const id=String(12345678901234560000n+BigInt(n));if(privateRecordBucket(id)===0)ids.push(id);}

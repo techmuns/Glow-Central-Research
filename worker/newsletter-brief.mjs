@@ -100,7 +100,10 @@ import { attachPriceReasons, priceEvidenceItems, priceReasonWindow, priceReasonT
 import { boundedJson } from '../public/js/data/family-book-contract.js';
 import { assessTradingViewCoverage } from '../public/js/data/tradingview-news-health.js';
 import { newsletterJson, newsletterRows, newsletterMonths, newsletterHoldings } from './newsletter-sources.mjs';
+<<<<<<< ours
 import { brokerImportance, brokerHeadline, brokerCall, brokerDirection } from '../public/js/data/broker-reports-shared.js';
+=======
+>>>>>>> theirs
 import { EDITIONS, addDays, dayOnlyInstant, editionWindow, istDay, istDateLong, istInstant, istLabel, istTime } from '../public/js/data/newsletter-shared.js';
 
 export const PRODUCTION_ORIGIN = 'https://glow-central-research.tech-441.workers.dev';
@@ -381,7 +384,11 @@ export async function readAnnouncements({ env, fetcher = fetch, now = Date.now()
   const heldFiling = (a, fallback = a.ticker) => {
     if (a.isin) return byIsin.get(upper(a.isin));
     const code = String(a.scripCode || a.bseCode || '').trim();
+<<<<<<< ours
     const held = byBseCode.get(code) || byTicker.get(currentSymbol(fallback));
+=======
+    const held = byBseCode.get(code) || byTicker.get(upper(fallback));
+>>>>>>> theirs
     return code && held?.bseCode && code !== String(held.bseCode).trim() ? null : held;
   };
   const publishedFilingInstant = a => /T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:\d{2})$/i.test(a.publishedAt || '') ? Date.parse(a.publishedAt) : NaN;
@@ -406,7 +413,11 @@ export async function readAnnouncements({ env, fetcher = fetch, now = Date.now()
     : { ok: false, reason: 'capture-unavailable', capturedAt: null, from: null, to: null, matched: 0 };
   const appendFiling = (a, holding, fallback) => {
     const at = filingInstant(a); if (!holding || !inSpan(at)) return;
+<<<<<<< ours
     const ticker = currentSymbol(holding.ticker), exchange = filingVenue(a, fallback), legacyKey = bseKey(a);
+=======
+    const ticker = upper(holding.ticker), exchange = filingVenue(a, fallback), legacyKey = bseKey(a);
+>>>>>>> theirs
     if (exchange === 'BSE') bse.matched++;
     const key = exchange === 'NSE' ? nseKey({ ...a, company: a.company || holding.name, publishedAt: a.publishedAt || new Date(at).toISOString(), subject: a.subject || a.title || a.headline })
       : exchange === 'BSE' ? bseKey({ ...a, scripCode: a.scripCode || holding.bseCode || ticker }) : `capture:${ticker}:${exchange}:${legacyKey}`;
@@ -496,7 +507,11 @@ export async function readNews({ env, window, lateFrom = window.from, reported =
   const inSpan = article => { const at = Date.parse(article?.publishedAt || ''); return at >= from && at < window.to; };
   inSpan.range = { from, to: window.to };
   function admit(article, ticker, { via = null, attribution = null } = {}) {
+<<<<<<< ours
     ticker = currentSymbol(ticker); if (!article?.title || !byTicker.has(ticker) || !inSpan(article)) return false;
+=======
+    ticker = upper(ticker); if (!article?.title || !byTicker.has(ticker) || !inSpan(article)) return false;
+>>>>>>> theirs
     const at = Date.parse(article.publishedAt), url = article.url || article.tradingViewUrl;
     const key = article.tradingViewId ? `tv:${ticker}|${article.tradingViewId || url}` : `news:${ticker}|${url || article.id}`;
     const alias = `${ticker}|url:${articleUrlKey({ url })}`, keys = [key, alias];
@@ -663,6 +678,7 @@ export async function readTrades({ env, window, lateFrom = window.from, reported
     }
   }
   return { source: { ok: failedMonths.length === 0, capturedAt: index.updatedAt || null, months, failedMonths, identities: !!identities }, ...group(rows.sort((a, b) => b.at - a.at), uncapped ? Infinity : TRADE_LIMIT, uncapped ? Infinity : PER_COMPANY_LIMIT) };
+<<<<<<< ours
 }
 
 // ---- 4b. broker calls on direct holdings ----------------------------------------------------------
@@ -709,6 +725,8 @@ export async function readBrokerCalls({ env, window, lateFrom = window.from, rep
   }
   return { source: { ok: true, capturedAt: file.captureCheckedAt || file.generatedAt || null },
     ...group(rows.sort((a, b) => b.at - a.at), uncapped ? Infinity : BROKER_LIMIT, uncapped ? Infinity : PER_COMPANY_LIMIT) };
+=======
+>>>>>>> theirs
 }
 
 // ---- 5. the session's quotes: price moves and the portfolio table ----------------------------------
@@ -742,11 +760,16 @@ export async function readSessionQuotes({ env, now = Date.now(), edition, day = 
       }
     } catch { return { reason: 'capture-unavailable', rows: [] }; }
     const rows = [];
+<<<<<<< ours
     const list = Array.isArray(capture?.rows) ? capture.rows : [], shadowed = shadowedRows(list);
     for (const row of list) {
       // One quote per holding: the same series captured under both symbols is listed once.
       if (shadowed(row)) continue;
       const ticker = currentSymbol(row?.ticker);
+=======
+    for (const row of Array.isArray(capture?.rows) ? capture.rows : []) {
+      const ticker = upper(row?.ticker);
+>>>>>>> theirs
       if (!byTicker.has(ticker) || row.sessionDate !== session || !quoteFresh(row, sessionClock)) continue;
       const pct = pctOf(row.price, row.prevClose);
       if (pct == null) continue;
@@ -988,7 +1011,10 @@ export async function buildBrief({ edition, day, settings, env, fetcher = fetch,
   const announcements = await readAnnouncements({ ...common, fetcher, now });
   const news = await readNews(common);
   const trades = await readTrades(common);
+<<<<<<< ours
   const broker = await readBrokerCalls(common);
+=======
+>>>>>>> theirs
   const quotes = await readSessionQuotes({ env, now, edition, day, holdings });
   const moves = readMoves({ ...common, quotes, sessionContext: edition === 'morning' && !!reported && !reported.empty });
   const performance = await readPerformance({ env, quotes, holdings });
@@ -1034,7 +1060,11 @@ export async function buildBrief({ edition, day, settings, env, fetcher = fetch,
   // Notes see the final groups, including every publisher's qualifications and source text.
   brief.ai = includeAi ? await readAiNotes({ env, fetcher, now, companies: briefStats(brief).companies, sectors: new Map(holdings.map((h) => [currentSymbol(h.ticker), h.sector && !/^unclassified$/i.test(h.sector) ? h.sector : null])) })
     : { ok: false, reason: 'preview', requested: 0, answered: 0, items: {} };
+<<<<<<< ours
   if (contentService?.newsBudget && newsAiEnabled(env)) brief.newsAiBudget = contentService.newsBudget.status(now);
+=======
+  if (contentService && newsAiEnabled(env)) brief.newsAiBudget = contentService.newsBudget.status(now);
+>>>>>>> theirs
   brief.reported = briefStories(brief).flatMap(s => (s.keys || []).map(key => ({ key, publishedAt: s.at })));
   return brief;
 }
@@ -1506,7 +1536,11 @@ export function briefSummary(brief) {
     publishers: brief.news.source.ok, tradingview: brief.news.tradingview?.ok ?? false,
     companyNews: brief.news.company || null,
     sourceCoverage: { publisherChecks: brief.news.source.checks || [], nseHistory: brief.announcements.nseHistory, bse: brief.announcements.bse, filingArchive: brief.announcements.filingArchive || null, trades: brief.trades?.source || null, publisherArchiveComplete: brief.news.source.archiveComplete ?? null, tradingview: brief.news.tradingview || null },
+<<<<<<< ours
     eligibility: { includedSourceItems: briefStories(brief).length, omittedByCaps: brief.announcements.more + brief.news.more + (brief.trades?.more || 0) + (brief.broker?.more || 0) + (brief.moves?.more || 0) + (brief.calendar?.more || 0) + (brief.actions?.more || 0) },
+=======
+    eligibility: { includedSourceItems: briefStories(brief).length, omittedByCaps: brief.announcements.more + brief.news.more + (brief.trades?.more || 0) + (brief.moves?.more || 0) + (brief.calendar?.more || 0) + (brief.actions?.more || 0) },
+>>>>>>> theirs
     tradesSource: brief.trades?.source?.ok ?? false, prices: brief.moves?.state || 'unavailable',
     calendar: brief.calendar?.count ?? 0, actions: brief.actions?.count ?? 0,
     screenerCalendar: brief.calendar?.screener?.ok ?? false, mcCalendar: brief.calendar?.moneycontrol?.ok ?? false,
@@ -1965,7 +1999,11 @@ export function renderBriefHtml(brief, { dashboardUrl = PRODUCTION_ORIGIN, recip
     parts.push(`<tr><td style="padding:0 24px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${companies.map((c) => companyBlock(c, dashboardUrl, brief.ai)).join('')}</table>
     </td></tr>`);
+<<<<<<< ours
     const more = brief.announcements.more + brief.news.more + (brief.trades?.more || 0) + (brief.broker?.more || 0) + (brief.moves?.more || 0);
+=======
+    const more = brief.announcements.more + brief.news.more + (brief.trades?.more || 0) + (brief.moves?.more || 0);
+>>>>>>> theirs
     if (more > 0 && (!part || part.index === part.total)) parts.push(`<tr><td style="padding:14px 24px 0;font-family:${SANS};font-size:11px;line-height:1.6;color:${META};">${more} more in this window on the <a href="${esc(`${dashboardUrl}/#/research/daily-alerts?scope=portfolio`)}" ${NEW_TAB} style="color:${GOLD};font-weight:bold;text-decoration:none;">dashboard →</a>; older updates are not replayed in later emails.</td></tr>`);
   }
   if (brief.announcements.routineHidden) {

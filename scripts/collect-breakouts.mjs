@@ -177,7 +177,11 @@ export async function discoverBreakoutTargets(previous,{inputRoot=resolve('publi
   return {targets:[...targets.values()].sort((a,b)=>(ages.get(a.ticker)||0)-(ages.get(b.ticker)||0)),discoveryFailed};
 }
 async function main() {
+<<<<<<< ours
   if(process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REF!=='refs/heads/main'||process.env.GITHUB_REPOSITORY!=='techmuns/Glow-Central-Research')throw Error('Quote capture requires its fixed main-branch runner');
+=======
+  if(process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REF!=='refs/heads/main'||process.env.GITHUB_REPOSITORY!=='techmuns/Sattva-Central-Research')throw Error('Quote capture requires its fixed main-branch runner');
+>>>>>>> theirs
   const [{githubBreakouts},{runBreakoutRunner},{dispatchWorkflow}]=await Promise.all([import('./lib/breakouts-github.mjs'),import('./lib/breakout-runner.mjs'),import('../worker/github-actions.mjs')]);
   const recipient=await boundedJson(await fetch(BREAKOUT_ORIGIN+'/api/mutual-funds/publishing-key',{redirect:'manual',signal:AbortSignal.timeout(20000)}),4096);
   const exportClient=breakoutClient();let ready=false;
@@ -185,19 +189,34 @@ async function main() {
     if(ready||input.table)return exportClient(input);
     const result=await bootstrapBreakouts({client:()=>exportClient(input)});ready=true;return result;
   };
+<<<<<<< ours
   const local=await githubBreakouts({legacyClient,recipient});
   const {githubPriceLevels}=await import('./lib/price-levels-github.mjs');
   let levelsReady=false;const levelExport=async input=>{const read=()=>exportClient({...input,action:'price-levels-export'});if(levelsReady||input.table)return read();const value=await bootstrapBreakouts({client:read});levelsReady=true;return value;};
   let levels=null;const levelsTask=githubPriceLevels({legacyClient:levelExport,inputs:()=>exportClient({action:'price-levels-inputs'}),recipient}).then(value=>{levels=value;}).catch(()=>console.warn('Private price-level initialization is unavailable; independent stock-price sampling continues.'));
+=======
+  const {upstoxBudget}=await import('./lib/upstox-budget.mjs');let local;
+  const providerFetch=upstoxBudget({storage:()=>local?.storage,token:process.env.UPSTOX_ACCESS_TOKEN});
+  local=await githubBreakouts({legacyClient,recipient,localOptions:{fetcher:providerFetch}});
+  const {githubPriceLevels}=await import('./lib/price-levels-github.mjs');
+  let levelsReady=false;const levelExport=async input=>{const read=()=>exportClient({...input,action:'price-levels-export'});if(levelsReady||input.table)return read();const value=await bootstrapBreakouts({client:read});levelsReady=true;return value;};
+  let levels=null;const levelsTask=githubPriceLevels({legacyClient:levelExport,inputs:()=>exportClient({action:'price-levels-inputs'}),recipient,fetcher:providerFetch}).then(value=>{levels=value;}).catch(()=>console.warn('Private price-level initialization is unavailable; independent stock-price sampling continues.'));
+>>>>>>> theirs
   const publish=local.publish;local.publish=async()=>{const saved=await publish();if(levels)try{await levels.publish();}catch{console.warn('Private price-level publication is delayed; live stock quotes remain saved.');}return saved;};
   const {refreshBreakoutInputs}=await import('./lib/breakout-inputs.mjs');let inputRoot=resolve('public/data');
   const discover=async previous=>{let inputFailed=false;try{const next=await refreshBreakoutInputs();inputRoot=next.root;await local.storage.put('github-breakout-inputs',{revision:next.revision,checkedAt:Date.now()});}catch{inputFailed=true;}return discoverBreakoutTargets(previous,{inputRoot,inputFailed});};
   try {
     const {ensureBreakoutRunner}=await import('./lib/breakout-handover.mjs');
+<<<<<<< ours
     await runBreakoutRunner(local,{discover,handover:()=>ensureBreakoutRunner({ignoreCurrent:true}),checkLevels:()=>levels?.tick(),token:process.env.UPSTOX_BACKUP_ENABLED==='true'?process.env.UPSTOX_ACCESS_TOKEN||'':'',notify:()=>dispatchWorkflow(fetch,{token:process.env.GITHUB_TOKEN,owner:'techmuns',repo:'Glow-Central-Research',ref:'main'},'deploy.yml','main')});
     console.log('Retained minute and fallback quotes saved on GitHub; static publication requested.');
   }finally{
     await levelsTask;await levels?.close();await local.close();
   }
+=======
+    await runBreakoutRunner(local,{discover,checkLevels:()=>levels?.tick(),handover:()=>ensureBreakoutRunner({ignoreCurrent:true}),collect:options=>collectBreakouts({...options,backup:(targets,bases,settings)=>upstoxQuotes(targets,bases,{...settings,fetcher:providerFetch})}),token:process.env.UPSTOX_BACKUP_ENABLED==='true'?process.env.UPSTOX_ACCESS_TOKEN||'':'',notify:()=>dispatchWorkflow(fetch,{token:process.env.GITHUB_TOKEN,owner:'techmuns',repo:'Sattva-Central-Research',ref:'main'},'deploy.yml','main')});
+    console.log('Retained minute and fallback quotes saved on GitHub; static publication requested.');
+  }finally{await levelsTask;await levels?.close();await local.close();}
+>>>>>>> theirs
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main().catch(() => { console.error('Breakout capture did not complete. Saved checkpoints are retained; inspect the capture health endpoint.'); process.exitCode = 1; });

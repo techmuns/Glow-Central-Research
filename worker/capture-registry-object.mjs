@@ -1,7 +1,10 @@
 import {exportNewsletter} from './newsletter-export.mjs';
 import {exportPriceLevels} from './price-levels-export.mjs';
+<<<<<<< ours
 import {exportBreakouts} from './breakout-export.mjs';
 import {exportSummaries} from './summaries-export.mjs';
+=======
+>>>>>>> theirs
 import {PriceLevelStore} from './price-levels-store.mjs';
 import {PriceLevelSchedule,PRICE_LEVEL_TIMER} from './price-levels-schedule.mjs';
 import { AlertNotesStore } from './alert-notes-store.mjs';
@@ -25,6 +28,8 @@ import { SavedFrameworksStore } from './saved-frameworks-store.mjs';
 import { CustomThemesStore } from './custom-themes-store.mjs';
 import { AiRunsStore } from './ai-runs-store.mjs';
 import { WorkspaceStore } from './workspace-store.mjs';
+import {exportBreakouts} from './breakout-export.mjs';
+import {exportSummaries} from './summaries-export.mjs';
 import { BreakoutStore } from './breakout-store.mjs';
 import { BreakoutSchedule } from './breakout-schedule.mjs';
 import { BreakoutPrimary, PRIMARY_OBJECT, PRIMARY_TIMER } from './breakout-primary.mjs';
@@ -92,6 +97,7 @@ export class CaptureRegistry extends DurableObject {
   announcementRead(input) { return settled(() => this.announcementReads.read(input)); }
   announcementReadStream(input) { return this.announcementReads.stream(input, (work) => this.ctx.waitUntil(work)); }
   announcementReadStatus() { return settled(() => this.announcementReads.status()); }
+<<<<<<< ours
   // The AI company lookup (private-company-ai:v1, GLOW-OWNED 9 Dec 2026): one saved answer per company.
   get privateCompanyAi() { return (this._privateCompanyAi ||= new PrivateCompanyAiStore(this.ctx.storage)); }
   privateCompanyAiGet(key) { return this.privateCompanyAi.get(key); }
@@ -99,6 +105,8 @@ export class CaptureRegistry extends DurableObject {
   privateCompanyAiReserve(key, name, options) { return this.privateCompanyAi.reserve(key, name, options || {}); }
   privateCompanyAiComplete(key, token, result) { return this.privateCompanyAi.complete(key, token, result || {}); }
   privateCompanyAiStatus() { return this.privateCompanyAi.status(); }
+=======
+>>>>>>> theirs
   priceLevelsExport(input) { return exportPriceLevels(this.ctx.storage,input); }
   async priceLevelsSnapshot(cursor) { const value=await this.priceLevelSchedule.snapshot(cursor);return {...value,check:{...value.check,runtime:'github-actions',current:!value.pending,nextAt:null,state:value.pending?'waiting':'idle'}}; }
   async priceLevelsApply(intents) { const result=this.priceLevels.apply(intents);return {...await this.priceLevelsSnapshot(),outcomes:result.outcomes}; }

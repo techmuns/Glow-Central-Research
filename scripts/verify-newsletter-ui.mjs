@@ -222,7 +222,11 @@ try {
   console.log('\n— preview —');
   const [preview] = await Promise.all([context.waitForEvent('page'), page.locator('[data-brief-action="preview"][data-edition="evening"]').click()]);
   await preview.waitForLoadState();
+<<<<<<< ours
   ok('Preview Evening opens the investor reading layer in a new tab', /^Glow Ventures · \d+ developments?/.test(await preview.title()) && /Evening Portfolio Brief/i.test(await preview.locator('body').innerText()) && new URL(preview.url()).searchParams.get('edition') === 'evening');
+=======
+  ok('Preview Evening opens the investor reading layer in a new tab', /^Sattva Ventures · \d+ developments?/.test(await preview.title()) && /Evening Portfolio Brief/i.test(await preview.locator('body').innerText()) && new URL(preview.url()).searchParams.get('edition') === 'evening');
+>>>>>>> theirs
   await preview.close();
   ok('...and nothing was emailed from the panel', emails.length === 0);
 
@@ -266,7 +270,11 @@ try {
   const dark = await panel().evaluate((n) => getComputedStyle(n).backgroundColor);
   ok('the dark panel paints an opaque dark surface', /^rgb\(/.test(dark) && dark !== 'rgb(255, 255, 255)', dark);
   await settled(panel());
+<<<<<<< ours
   await page.screenshot({ path: `${shotsRoot}/glow-newsletter-dark.png` });
+=======
+  await page.screenshot({ path: `${shotsRoot}/sattva-newsletter-dark.png` });
+>>>>>>> theirs
   await page.keyboard.press('Escape');
   await page.evaluate(() => window.sattvaTheme.toggle());
   await page.setViewportSize({ width: 390, height: 844 });
@@ -278,7 +286,11 @@ try {
   ok('...and the button is a 44px touch target', (await button().boundingBox()).height >= 44);
 
   await settled(panel());
+<<<<<<< ours
   await page.screenshot({ path: `${shotsRoot}/glow-newsletter-mobile.png` });
+=======
+  await page.screenshot({ path: `${shotsRoot}/sattva-newsletter-mobile.png` });
+>>>>>>> theirs
   await page.keyboard.press('Escape');
   // Ask Research is the landing tab and reserves its viewport for the answer, so at 560px and under
   // the control cluster is flattened into the header row and this button is ordered up beside the
@@ -301,7 +313,11 @@ try {
   await button().click();
   await page.locator('[data-brief-form="me"]').waitFor();
   await settled(panel());
+<<<<<<< ours
   await page.screenshot({ path: `${shotsRoot}/glow-newsletter-desktop.png` });
+=======
+  await page.screenshot({ path: `${shotsRoot}/sattva-newsletter-desktop.png` });
+>>>>>>> theirs
 
   ok('zero page errors throughout', errors.length === 0, errors.join(' | '));
 } finally {

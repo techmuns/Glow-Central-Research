@@ -1,4 +1,5 @@
 import { TAB_META } from './catalog.js';
+import { isThemeExposureContext } from '../data/theme-exposures.js';
 import { reconcileMarkup } from '../ui/reconcile-markup.js';
 import { readableFilingUrl } from '../data/nse-xbrl-shared.js';
 import { storyGrouping } from '../data/alert-stories.js';
@@ -605,7 +606,7 @@ function paint(ctx) {
   tableViews[horizon] = table.view;
 
   ctx.root.innerHTML = `
-    <div class="alerts-workspace" data-alerts-workspace data-alerts-collecting="${collecting > 0}" data-fullscreen-workspace aria-busy="${lastVisible.grouping}">
+    <div class="alerts-workspace" data-alerts-workspace data-alerts-collecting="${collecting > 0}" aria-busy="${lastVisible.grouping}">
     ${sectionHead({ title: 'All Alerts' })}
     <div class="alerts-controls" data-alerts-controls>
       <div class="alerts-view-controls">
@@ -649,6 +650,9 @@ function paint(ctx) {
 export function captureTablePosition(root) {
   const scroller = root.querySelector('[data-table-scroll]');
   if (!scroller) return null;
+  // Another feed can paint before the previous virtual-row measurement finishes.
+  // Keep that correction's original reading position, not its transient geometry.
+  if (positionHold?.root === root && positionHold.scroller === scroller) return positionHold.position;
   const top = scroller.scrollTop;
   const left = scroller.scrollLeft;
   const rendered = scroller.querySelectorAll('tbody tr[data-row-key]').length;
@@ -931,10 +935,11 @@ function fitStreamToViewport(root) {
   };
   const apply = () => {
     if (!el.isConnected) return;
-    // Viewport-relative, and only meaningful at the top of the page — which is where the reader is
-    // when this matters, because a table that fills the viewport leaves the page nothing to scroll.
-    const top = el.getBoundingClientRect().top;
-    let h = Math.max(MIN_STREAM_PX, Math.round(window.innerHeight - top - STREAM_BOTTOM_GAP_PX));
+    // The header and filters can exceed a short iframe. Retain a usable table and let the page
+    // scroll to it. Measure from the document top so resizing or a late control update while the
+    // page is scrolled cannot inflate the table by the current page offset.
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const h = Math.max(MIN_STREAM_PX, Math.round(window.innerHeight - top - STREAM_BOTTOM_GAP_PX));
     set(h);
     // NO "CORRECT FOR THE RESIDUAL PAGE SCROLL" PASS HERE, and that is deliberate. There is a 16px
     // overflow in a sandbox with no Tailwind — `body` keeps the browser's default 8px margin
@@ -1361,7 +1366,11 @@ async function exportStream(visible, day, scope, mode = HORIZON.THROUGH) {
 
   const cell = (get) => (r) => (r.__banner ? '' : get(r));
   return exportRows({ companyMarket: true,
+<<<<<<< ours
     filename: `glow-all-alerts-${mode === HORIZON.UPCOMING ? 'upcoming-from' : 'through'}-${day}`,
+=======
+    filename: `sattva-all-alerts-${mode === HORIZON.UPCOMING ? 'upcoming-from' : 'through'}-${day}`,
+>>>>>>> theirs
     sheetName: 'All Alerts',
     columns: [
       { header: 'Date (IST)', key: 'date', width: 14, get: (r) => (r.__banner ? r.line : r.day || '') },

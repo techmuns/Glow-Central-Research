@@ -56,6 +56,7 @@ navigation/returning-session UI checks. Production activation is through normal
 PR merges and automatic deployment; a prepared preview/status does not prove a
 scheduled provider acceptance or inbox receipt.
 
+<<<<<<< ours
 Glow verifies its own committed manager/book revision and statement period,
 then reads its alternative-fund names. Statement dates remain explicit. Glow
 reads the single public Sattva funding release in its existing automatic static
@@ -70,6 +71,11 @@ hash-checked transport and commits it to main only when it is newer, complete (n
 reservation) and holds no fewer deals than the file on disk. `verify-private-market-funding-copy.mjs`
 is the test. It can only be as fresh as Sattva's own collection: on 7 Dec the newest published capture
 was 26 Nov, and Sattva's scheduled collection had not run since.
+=======
+Sattva reads names-only funds from the authenticated Family holdings export
+(`?include=funds`), using the same complete private-workbook parser and source
+precedence as My Managers. No capital figures or raw sheets cross this interface.
+>>>>>>> theirs
 
 Private Market’s Round types filter groups spelling, hyphenation and footnote
 variants, series sub-rounds/extensions, Credit/Debt and mixed equity/debt labels.
@@ -92,6 +98,7 @@ introduction, orange coverage banner and closing Coverage & sources section are
 removed, including its timestamps, coverage copy and global source footnotes.
 Source notes and coverage metadata remain in the retained model and capture;
 per-company evidence links and correction labels remain in each funding entry.
+<<<<<<< ours
 
 ## Many publishers, one row per deal (12 November 2026, GLOW-OWNED)
 
@@ -138,3 +145,5 @@ more credible source winning where reports disagree.
 - **Tests.** `node scripts/verify-private-deals.mjs` (offline) and
   `scripts/verify-private-market-news-ui.mjs` (a second publisher folds into the Inc42 row, and the
   disagreement shows).
+=======
+>>>>>>> theirs

@@ -5,7 +5,11 @@ import { withTag, tagged, revalidate } from './http.mjs';
 import {PRICE_LEVELS_OBJECT} from '../public/js/data/price-levels-shared.js';
 import { PRIMARY_OBJECT } from './breakout-primary.mjs';
 import {preparedBreakouts} from './breakouts-github.mjs';
+<<<<<<< ours
 import {preparedMinuteBreakouts} from './breakout-minute-reader.mjs';
+=======
+import {readLiveBreakouts} from './breakout-live-delivery.mjs';
+>>>>>>> theirs
 
 const reply = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 async function conditional(request, payload, age = 0) {
@@ -40,16 +44,29 @@ export async function handleBreakouts(request, env, { fetcher = fetch, now = Dat
   }
   if (request.method !== 'GET') return reply({ ok: false, reason: 'method' }, 405);
   try {
+<<<<<<< ours
     const packed=url.pathname==='/api/breakouts/snapshot';
     let prepared=null;
     if(url.pathname!=='/api/breakouts/history')try{prepared=await preparedMinuteBreakouts(request,env,{now:now(),fetcher,edgeCache,packed});}catch{/* Keep the original prepared snapshot and its honest freshness on a delivery failure. */}
     if(packed)return prepared instanceof Response?prepared:reply({ok:false,reason:'snapshot-unavailable'},503);
     prepared||=await preparedBreakouts(request,env,{now:now()});
+=======
+    const history=url.pathname==='/api/breakouts/history',packed=url.pathname==='/api/breakouts/snapshot';
+    let deliveryFailed=false,live=null;
+    if(!history)try{live=await readLiveBreakouts(env,request.url,{fetcher,edgeCache,now:now(),fallbackOnly:url.pathname==='/api/breakouts/fallback',packedRequest:packed?request:null});}catch{deliveryFailed=true;}
+    if(packed)return live instanceof Response?live:reply({ok:false,reason:'snapshot-unavailable'},503);
+    let prepared=live||await preparedBreakouts(request,env,{now:now()});
+    if(prepared&&deliveryFailed)prepared={...prepared,deliveryFailed:true,primarySchedule:{...prepared.primarySchedule,overdue:true,deliveryFailed:true}};
+>>>>>>> theirs
     if(prepared){
       if(url.pathname==='/api/breakouts/history'||url.pathname==='/api/breakouts/fallback')return reply(prepared);
       const health=liveCoverage(prepared,prepared.targets||[],now());
       if(url.pathname==='/api/breakouts/health')return reply({...health,runId:prepared.runId,captureStartedAt:prepared.captureStartedAt,schedule:prepared.schedule,primarySchedule:prepared.primarySchedule},health.partial||prepared.schedule.overdue||prepared.primarySchedule.overdue?503:200);
+<<<<<<< ours
       return await conditional(request,{...prepared,health});
+=======
+      return conditional(request,{...prepared,health});
+>>>>>>> theirs
     }
     if(!env.CAPTURE_REGISTRY)return reply({ok:false,reason:'storage-unavailable'},503);
     const store=env.CAPTURE_REGISTRY.getByName(BREAKOUT_OBJECT);
@@ -106,7 +123,11 @@ async function dailyRevision(origin,fetcher,edgeCache,file='technicals.json') {
   if (file !== 'technicals.json') keyUrl.searchParams.set('file', file);
   const key=new Request(keyUrl);
   try { const cached=await edgeCache?.match(key);if(cached){const value=await boundedJson(cached,2000);if(REVISION.test(value.sha))return value.sha;} } catch { /* Recheck the fixed repository. */ }
+<<<<<<< ours
   const commits=await boundedJson(await fetcher(`https://api.github.com/repos/techmuns/Glow-Central-Research/commits?path=public%2Fdata%2F${file}&per_page=1&sha=main`,{
+=======
+  const commits=await boundedJson(await fetcher(`https://api.github.com/repos/techmuns/Sattva-Central-Research/commits?path=public%2Fdata%2F${file}&per_page=1&sha=main`,{
+>>>>>>> theirs
     headers:{accept:'application/vnd.github+json','user-agent':'SattvaResearch'},redirect:'manual',signal:AbortSignal.timeout(10000)}),64000);
   const sha=commits?.[0]?.sha;if(!REVISION.test(sha || ''))throw Error('Daily revision unavailable');
   if(edgeCache)await edgeCache.put(key,Response.json({sha},{headers:{'cache-control':'public, max-age=900'}})).catch(()=>{});
@@ -123,7 +144,11 @@ export async function handleTechnicals(request, env, { fetcher = fetch, edgeCach
     const cached = await edgeCache?.match(key).catch(()=>null);
     if (cached) return revalidate(request,cached,'edge');
     const revision=companion ? url.searchParams.get('revision') : await dailyRevision(url.origin,fetcher,edgeCache,file);
+<<<<<<< ours
     const source = await fetcher(`https://raw.githubusercontent.com/techmuns/Glow-Central-Research/${revision}/public/data/${file}`, {
+=======
+    const source = await fetcher(`https://raw.githubusercontent.com/techmuns/Sattva-Central-Research/${revision}/public/data/${file}`, {
+>>>>>>> theirs
       // Workerd supports manual redirects, not redirect:'error'. Non-2xx responses
       // are rejected by dailyResponse; never follow a different source location.
       redirect: 'manual', cache: 'no-cache', signal: AbortSignal.timeout(12000) });

@@ -9,7 +9,11 @@ import {readerKeys,encode64} from '../worker/mutual-funds-seal.mjs';
 import {preparedBreakouts} from '../worker/breakouts-github.mjs';
 fs.mkdirSync('.cache',{recursive:true});const root=fs.mkdtempSync(path.resolve('.cache/breakout-history-'));
 let at=Date.parse('2026-09-15T06:30:00Z'),local,prepared;
+<<<<<<< ours
 const repo='techmuns/Glow-Central-Research',feature='breakouts',secret='fixture-reader-key-123456789',env={BACKGROUND_STATE_KEY:'fixture-master-only-123456789'};
+=======
+const repo='techmuns/Sattva-Central-Research',feature='breakouts',secret='fixture-reader-key-123456789',env={BACKGROUND_STATE_KEY:'fixture-master-only-123456789'};
+>>>>>>> theirs
 const base={high:100,low:95,average:97,averageVolume:1000,count:30,to:'2026-09-11'};
 const row=(ticker='TEST',price=108)=>({ticker,name:'Fixture',price,volume:2300,prevClose:100,quoteAt:new Date(at).toISOString(),checkedAt:new Date(at).toISOString(),sessionDate:'2026-09-15',provider:'Upstox',exchange:'NSE',kind:'quote',base});
 try {

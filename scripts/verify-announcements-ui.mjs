@@ -314,7 +314,19 @@ try {
   // The latest filing can belong to a newer IST day than the saved news.
   // Exercise feedback on retained stories even when Today is correctly empty.
   await page.getByRole('combobox', { name: 'News period', exact: true }).selectOption('30');
+<<<<<<< ours
   await page.waitForSelector('[data-news-key] [data-news-feedback]', { timeout: 60000 });
+=======
+  // This section checks publisher article tags and links. The combined feed can paint only X
+  // posts in its first virtual window; those post bodies intentionally have no publisher tags.
+  const hasPosts = await page.evaluate(async () => {
+    const posts = await import('/js/data/twitter-news.js');
+    await posts.load();
+    return posts.rows().length > 0;
+  });
+  if (hasPosts) await page.locator('[data-news-source]').selectOption('publishers');
+  await page.waitForSelector('[data-news-key] .news-story-details summary', { timeout: 60000 });
+>>>>>>> theirs
   await page.evaluate(async () => {
     const { relevanceSettled } = await import('/js/data/surface-relevance.js');
     await relevanceSettled();
@@ -323,6 +335,8 @@ try {
   const firstCard = page.locator('[data-news-key]').filter({ has: page.locator('a[href^="http"]') }).first();
   const articleHref = await firstCard.locator('a[href^="http"]').first().getAttribute('href');
   assert(/^https?:/.test(articleHref), 'the card is still a link to the article');
+  await firstCard.locator('.news-story-details summary').click();
+  await firstCard.locator('.category-chip').waitFor({ state: 'visible', timeout: 60000 });
   const feedbackKey = await firstCard.locator('[data-news-feedback]').getAttribute('data-news-feedback');
   const control = page.locator(`[data-news-feedback=${JSON.stringify(feedbackKey)}]`);
   assert.equal(await page.locator('[data-feedback-menu]').count(), 0, 'no hidden News importance menu');
@@ -444,6 +458,7 @@ try {
     await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
     await page.setViewportSize({ width: 390, height: 844 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${theme}: no sideways page scroll at 390px`);
+<<<<<<< ours
     // Wait for the row to remount after resizing, and measure it in the same browser task:
     // arriving rows can replace the table or leave it briefly empty during its repaint.
     const mountedControls = await page.waitForFunction(() => {
@@ -451,6 +466,13 @@ try {
       const bookmark = row?.querySelector('.record-identity-actions [data-bookmark-key]');
       const name = row?.querySelector('[data-record-name]');
       if (!row || !bookmark || !name) return false;
+=======
+    // Resolve the mounted row inside the same browser task as its measurements: arriving
+    // rows can replace a locator's earlier element handle while the viewport is resized.
+    const controls = await page.waitForFunction(() => {
+      const row = document.querySelector('table[data-shared-column-layout="corp-announcements"] tbody tr[data-row-key]');
+      if(!row)return null;
+>>>>>>> theirs
       return {
         subjectWatch: row.querySelector('.record-subject-column [data-watch]') !== null,
         bookmark: bookmark.getBoundingClientRect().width,
@@ -458,9 +480,14 @@ try {
         wrap: getComputedStyle(name).whiteSpace,
       };
     });
+<<<<<<< ours
     const controls = await mountedControls.jsonValue();
     await mountedControls.dispose();
     assert(!controls.subjectWatch && controls.bookmark >= 28 && controls.wrap === 'normal', `${theme}: mobile keeps separate reachable actions and complete title wrapping ${JSON.stringify(controls)}`);
+=======
+    const measured=await controls.jsonValue();await controls.dispose();
+    assert(!measured.subjectWatch && measured.bookmark >= 28 && measured.wrap === 'normal', `${theme}: mobile keeps separate reachable actions and complete title wrapping ${JSON.stringify(measured)}`);
+>>>>>>> theirs
     await page.locator('tbody tr[data-row-key]').first().locator('.ca-company-cell').click();
     await popup.waitFor();
     const box = await popup.boundingBox();

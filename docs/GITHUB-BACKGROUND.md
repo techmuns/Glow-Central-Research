@@ -16,9 +16,32 @@ The edge caches short request acknowledgements. It does not hold the scheduler's
 ## Private Screener summaries
 
 The existing thirty-minute GitHub workflow owns portfolio discovery, catalogue
+<<<<<<< ours
 readiness and summary capture. It uses the existing account and opt-in settings;
 the sixty-attempt rolling-day ceiling, fifteen-second source spacing, source
 refusals and cooldowns are unchanged. The dependency check preserves the original
+=======
+readiness and summary capture. Completion events from the trusted main-branch
+Screener catalogue, TradingView news and RSS collectors also wake it when cron is
+delayed. The shared workflow mutex and persisted discovery timestamps coalesce
+wakeups to the ordinary thirty-minute cadence. Crossing a known source eligibility
+boundary permits an earlier check; no browser visit is required. Neither these
+events nor a manual workflow can bypass the account ledger.
+
+One source attempt per run and at least thirty minutes between reservations spread
+requests across the day (at most 48 in a rolling day). The original sixty-attempt
+ceiling still counts every imported, interrupted or failed request. Current source
+cooldowns are retained unchanged. Subsequent consecutive rate-limit refusals wait
+one, two, four, then seven days, never shortening a longer source Retry-After. A
+successful saved report resets this refusal streak. Manual use of the same account
+is not observable, so the provider may still refuse requests below our ceiling.
+
+The prepare phase reconciles current holdings and catalogue metadata even during
+cooldown and publishes the next actual source eligibility separately. Browser setup
+and sign-in occur only if pending records are eligible. The collection phase restores
+the acknowledged ledger and rechecks every limit before reserving a request.
+The dependency check preserves the original
+>>>>>>> theirs
 half-freshness dispatch window and records a dispatch intent on GitHub before
 requesting the public catalogue workflow. An ambiguous dispatch is not retried
 as a new source job on each status poll. Invalid, overdue or unverified catalogue
@@ -36,6 +59,13 @@ remain. A changed, incomplete or inaccessible inventory blocks publication.
 Cloudflare summary collector writes are rejected and its old alarm deletes itself.
 No manual production source request is used for migration validation.
 
+<<<<<<< ours
+=======
+GitHub cron and completion events are both best-effort, and a GitHub-wide outage
+can delay all wakeups. An overdue publication remains visibly overdue; publishing
+or dispatching alone cannot establish fresh or complete source coverage.
+
+>>>>>>> theirs
 Each reservation is recorded locally and acknowledged in an encrypted GitHub
 restart bundle BEFORE the collector may sign in or open a metered summary page.
 An interrupted runner therefore consumes its original attempt instead of resetting
@@ -66,6 +96,46 @@ GitHub scheduling and runner handovers remain best effort. Source quote times,
 missing intervals, partial inventories and overdue checks remain visible; deployment
 or archive publication never advances a source's successful check time.
 
+<<<<<<< ours
+=======
+The 16 October repair queues one successor when an owner starts. Deployment
+completion also checks for an absent market-hours owner; this step runs inside
+the existing deployment job, outside the collection mutex, and cannot start a
+duplicate owner. Closed markets do not chain source jobs. No extra workflow-run
+trigger is added, avoiding a deployment/recovery feedback loop. Existing cron starts remain a
+fallback to these automatic handovers. No manual production retry is required.
+
+Current quotes now use the separate encrypted `breakout-live-data` release. Each
+acknowledged generation includes the **complete** restart database and one small
+current-price reader file. The Worker caches release metadata for 15 seconds and
+uses verified byte ranges to fetch only the encrypted reader file, skipping the
+restart database entirely. Readers never call Upstox or start work. A missing
+initial live release can use static prepared data; failed/corrupt delivery keeps
+saved data visible with an explicit unhealthy primary state. Original quote and
+check times still determine freshness. A cached file never becomes a fresh check.
+
+Historical page construction runs in a separate Node thread, at most once per
+15-minute interval, and retains the existing static-history publication path.
+SQLite's online backup copies each quote checkpoint in small asynchronous steps,
+preserving rowids and allowing the owner to keep sampling while history is copied.
+It cannot block minute network timeouts, quote sampling or current-price delivery.
+Every minute's complete encrypted restart checkpoint retains those observations
+even if the less frequent historical-reader publication is delayed. Restart
+prefers the latest verified live checkpoint, with the original archive as the
+one-time transition source. Two recent complete generations remain available.
+
+One persisted Upstox budget is shared by minute quotes, backup history and private
+price-level checks: 200 ms spacing, at most 60 requests/minute and 900/30 minutes.
+Historical backfill uses lower ceilings, reserving capacity for live quote batches.
+The roughly 600-company quote inventory still needs two requests per minute, not
+one per company or reader. HTTP 429 honors Retry-After and increasing cooldowns;
+authentication refusal pauses that token for an hour and a deliberately replaced
+token can recover. The ledger stores a fingerprint, never the raw token, and is
+retained in restart checkpoints. The source's per-user limits may also be consumed
+by other applications. Source outages, missing/suspended identities and incomplete
+history remain partial coverage, never invented prices or successful live filters.
+
+>>>>>>> theirs
 Before source work, the first runner copies and verifies every capture table,
 original rowid, instrument configuration and timer metadata through the fixed
 main-workflow read-only export. It publishes an acknowledged encrypted restart
@@ -86,6 +156,7 @@ recovered rows and archived gap totals preserve the original retention rules.
 Prepared history preserves exact `(at, run)` ordering and older pagination cursors,
 including after new captures. Current quote selection uses the original freshness
 rules at read time, so a delayed minute publication can use a fresher fallback.
+<<<<<<< ours
 History readers use the encrypted static files without Cloudflare SQL. Current
 prices use the small encrypted minute reader described below; failed or corrupt
 prepared data never invents a successful source check.
@@ -131,6 +202,20 @@ lag current quotes; every sampled minute is already retained on GitHub.
 ## Private price-level checks
 
 Interactive edits and deletion tombstones retain their immediate input
+=======
+Reader requests perform no Cloudflare SQL or GitHub metadata requests after the
+first prepared publication. Failed or corrupt prepared data fails visibly.
+
+The runner requests the existing static deployment after each historical generation;
+the existing deployment schedule also catches up. A queued deployment may coalesce
+several generations, while the full acknowledged quote history remains on GitHub.
+Source timestamps and the original two-minute freshness assessment expose delivery
+lags. Publication failures retain the last acknowledged archive and fail the job.
+
+## Private price-level checks
+
+Interactive edits and deletion tombstones retain their immediate service-only input
+>>>>>>> theirs
 store. The GitHub quote runner reads a bounded authenticated input snapshot and
 owns quote checks, calculations and new hit history. It imports all existing hit
 rows once, encrypts the complete restart database on GitHub, and prepares lossless
@@ -145,12 +230,19 @@ revision shows Waiting until GitHub checks that revision. Minute sampling, sourc
 outages and GitHub scheduling/delivery gaps remain visible; saved hits are observed
 history and cannot reconstruct every trade between checks.
 
+<<<<<<< ours
 Glow retains its existing shared-dashboard access rules: reads use private ETag
 revalidation, and writes require its own or an explicitly allowed Glow Ventures
 origin plus the existing rate limit. Its route overlays prepared GitHub checks
 and hit pages after reading current interactive inputs. No new long-lived service
 credential is copied into GitHub: the fixed quote workflow uses its short-lived
 OIDC identity for read-only input/history transfer.
+=======
+Every private API response still requires the separate service token before either
+input or encrypted static access and remains private, no-store. No new long-lived
+service credential is copied into GitHub: the fixed quote workflow uses its
+short-lived OIDC identity for read-only input/history transfer.
+>>>>>>> theirs
 
 ## Newsletter migration (prepared; cutover requires setup)
 
