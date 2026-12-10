@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-10T02:10:35.872Z",
+  "capturedAt": "2026-12-10T16:01:15.816Z",
   "from": "2026-12-07",
   "to": "2026-12-31",
   "pageSize": 20,
@@ -54,7 +54,7 @@
     {
       "date": "2026-12-22",
       "displayDate": "22 Dec",
-      "count": 1
+      "count": 0
     },
     {
       "date": "2026-12-21",
@@ -89,7 +89,7 @@
     {
       "date": "2026-12-15",
       "displayDate": "15 Dec",
-      "count": 3
+      "count": 2
     },
     {
       "date": "2026-12-14",
@@ -114,7 +114,7 @@
     {
       "date": "2026-12-10",
       "displayDate": "10 Dec",
-      "count": 3
+      "count": 2
     },
     {
       "date": "2026-12-09",
@@ -124,7 +124,7 @@
     {
       "date": "2026-12-08",
       "displayDate": "08 Dec",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-07",
@@ -133,34 +133,6 @@
     }
   ],
   "byDate": {
-    "2026-12-22": {
-      "rows": [
-        {
-          "scId": "SFI06",
-          "name": "Sabar Flex India",
-          "shortName": null,
-          "resultDate": "2026-12-22",
-          "displayDate": "22 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 7.8,
-          "changePct": -2.5,
-          "marketCap": 14.99,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/sabarflexindia/SFI06",
-          "ticker": "SABAR",
-          "fullName": "Sabar Flex",
-          "industry": "Packaging - Packaging Materials",
-          "shares": 19219364,
-          "mktCapAtBuild": 14.99
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "10/12/2026"
-    },
     "2026-12-15": {
       "rows": [
         {
@@ -171,16 +143,16 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 13.65,
-          "changePct": -0.73,
-          "marketCap": 163.8,
+          "ltp": 13.9,
+          "changePct": 1.83,
+          "marketCap": 166.8,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
           "ticker": "ANYA",
-          "fullName": "Anya Polytech &",
+          "fullName": "Anya Polytech",
           "industry": "Packaging - Packaging Materials",
           "shares": 120000000,
-          "mktCapAtBuild": 163.8
+          "mktCapAtBuild": 166.8
         },
         {
           "scId": "RI45",
@@ -190,38 +162,19 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 132.35,
-          "changePct": -1.38,
-          "marketCap": 140.73,
+          "ltp": 133.15,
+          "changePct": 0.6,
+          "marketCap": 141.58,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 140.73
-        },
-        {
-          "scId": "MP22",
-          "name": "Mono Pharmacare",
-          "shortName": null,
-          "resultDate": "2026-12-15",
-          "displayDate": "15 Dec",
-          "quarter": "Q2-2026",
-          "time": null,
-          "ltp": 8.9,
-          "changePct": null,
-          "marketCap": 15.73,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
-          "ticker": "MONOPHARMA",
-          "fullName": "Mono Pharmacare",
-          "industry": "Trading",
-          "shares": 17668564,
-          "mktCapAtBuild": 15.73
+          "mktCapAtBuild": 141.58
         }
       ],
-      "scheduledCount": 3,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
@@ -237,9 +190,9 @@
           "displayDate": "11 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 6.9,
-          "changePct": 6.15,
-          "marketCap": 5.98,
+          "ltp": 6.4,
+          "changePct": -7.25,
+          "marketCap": 5.55,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/hospitals-medical-services/drlalchandanilabs/DLL01"
         }
@@ -260,16 +213,16 @@
           "displayDate": "10 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 1.12,
-          "changePct": null,
-          "marketCap": 208.06,
+          "ltp": 1.16,
+          "changePct": 3.57,
+          "marketCap": 215.49,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/vikaslifecare/VIKAS54265",
           "ticker": "VIKASLIFE",
           "fullName": "Vikas Life",
           "industry": "Chemicals",
           "shares": 1857668560,
-          "mktCapAtBuild": 208.06
+          "mktCapAtBuild": 215.49
         },
         {
           "scId": "DP14",
@@ -279,28 +232,14 @@
           "displayDate": "10 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 4.5,
-          "changePct": 9.22,
-          "marketCap": 11.83,
+          "ltp": 4.42,
+          "changePct": -1.78,
+          "marketCap": 11.62,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
-        },
-        {
-          "scId": "GLSCL",
-          "name": "Gconnect Logitech and Supply Chain",
-          "shortName": null,
-          "resultDate": "2026-12-10",
-          "displayDate": "10 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 9.09,
-          "changePct": -6.77,
-          "marketCap": 3.38,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/ground-freight-logistics-services/gconnectlogitechsupplychain/GLSCL"
         }
       ],
-      "scheduledCount": 3,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
@@ -316,9 +255,9 @@
           "displayDate": "9 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 32.62,
-          "changePct": -6.98,
-          "marketCap": 197.02,
+          "ltp": 32.75,
+          "changePct": 0.4,
+          "marketCap": 197.81,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/household-personal-products/marutiinteriorproducts/MIP02"
         },
@@ -330,9 +269,9 @@
           "displayDate": "9 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 222.55,
-          "changePct": 11.28,
-          "marketCap": 86.62,
+          "ltp": 216.95,
+          "changePct": -2.19,
+          "marketCap": 84.44,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/shayonaengineering/SEL10"
         }
@@ -353,19 +292,38 @@
           "displayDate": "8 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 251.94,
-          "changePct": -1.98,
-          "marketCap": 4111.1,
+          "ltp": 242.69,
+          "changePct": -3.67,
+          "marketCap": 3960.16,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pesticides-agrochemicals/crystalcropprotection/CCP02",
           "ticker": "CRYSTALCP",
           "fullName": "Crystal Crop",
           "industry": "Pesticides & Agrochemicals",
           "shares": 163177583,
-          "mktCapAtBuild": 4111.1
+          "mktCapAtBuild": 3960.16
+        },
+        {
+          "scId": "WRL",
+          "name": "Watrana Rentals",
+          "shortName": null,
+          "resultDate": "2026-12-08",
+          "displayDate": "8 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 249.8,
+          "changePct": 0.18,
+          "marketCap": 408.19,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/watranarentals/WRL",
+          "ticker": "WATRANA",
+          "fullName": "Watrana Rentals",
+          "industry": "Engineering - Industrial Equipments",
+          "shares": 16340500,
+          "mktCapAtBuild": 408.19
         }
       ],
-      "scheduledCount": 1,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
@@ -381,16 +339,16 @@
           "displayDate": "7 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 7.05,
-          "changePct": -0.84,
-          "marketCap": 193.32,
+          "ltp": 6.85,
+          "changePct": -2.84,
+          "marketCap": 187.83,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/real-estate-operations/hamptonskyrealty/RPI04",
           "ticker": "HAMPTON",
           "fullName": "HAMPTON SKY",
           "industry": "Real Estate Operations",
           "shares": 274207700,
-          "mktCapAtBuild": 193.32
+          "mktCapAtBuild": 187.83
         }
       ],
       "scheduledCount": 1,
