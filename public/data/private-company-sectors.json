@@ -109,6 +109,19 @@
    "confidence": "medium",
    "note": "Inc42's profile lists a New York head office with founders from Bengaluru's Agara Labs; the profile text is truncated, and the company's own site would not load."
   },
+  "agentphone": {
+   "name": "AgentPhone",
+   "sector": "AI",
+   "subsector": "Application Layer",
+   "businessModel": "B2B",
+   "what": "Provides AI agents with their own phone numbers to make calls and send messages/texts across channels",
+   "url": "https://agentphone.ai/",
+   "publisher": "agentphone.ai",
+   "quote": "AgentPhone gives your AI its own phone number. Handle voice and messages through one unified webhook.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
+  },
   "ahmedabadrecyclernepra": {
    "name": "Ahmedabad recycler NEPRA",
    "sector": "Cleantech",
@@ -398,6 +411,19 @@
    "publisher": "Entrackr",
    "quote": "AstroSure offers real-time, personalized astrology-based insights and tools to help users make better decisions in their daily lives.",
    "confidence": "high"
+  },
+  "atomcrest": {
+   "name": "AtomCrest",
+   "sector": "Deeptech",
+   "subsector": "Hardware & IoT",
+   "businessModel": "B2B",
+   "what": "Deeptech startup using cold plasma, sensing and AI to inspect materials for defects on manufacturing production lines",
+   "url": "https://indianstartupnews.com/funding/deeptech-startup-atomcrest-raises-rs-10-crore-to-catch-material-defects-before-they-cost-manufacturers-12895860",
+   "publisher": "indianstartupnews.com",
+   "quote": "build a cold plasma and AI-based material inspection platform",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
   },
   "autobrix": {
    "name": "AutoBrix",
@@ -1154,6 +1180,19 @@
    "confidence": "high",
    "note": "Name is wrong: the startup is Hofi (same deal as key 'hofi', whose known sector is 'Wealthtech')."
   },
+  "freshleaftea": {
+   "name": "Freshleaf Tea",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "D2C tea brand selling masala chai, green tea and herbal infusions online",
+   "url": "https://siliconvalleyofindia.com/story/d2c-brand-freshleaf-tea-raises-seed-round-led-by-mount-judi-85b53ea4-3700-42b9-9270-82be9fced0e7",
+   "publisher": "siliconvalleyofindia.com",
+   "quote": "Direct-to-consumer tea brand Freshleaf Tea has raised an undisclosed amount in a seed funding round",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
+  },
   "freshworksveteransdreamteam": {
    "name": "Freshworks veterans’ Dreamteam",
    "sector": "AI",
@@ -1177,6 +1216,19 @@
    "quote": "Founded in 2014, Hyderabad-based Freyr Energy has expanded access to clean electricity across India, delivering 24,000+ residential and 1,300+ commercial solar projects to date, the company said in a statement.",
    "confidence": "high",
    "note": "The $10 Mn from Mirova is a secured term loan (debt) for inventory."
+  },
+  "frido": {
+   "name": "Frido",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "Sells ergonomic and orthopedic comfort products (wheelchairs, cushions, shoe inserts) online and in retail",
+   "url": "https://myfrido.com/",
+   "publisher": "myfrido.com",
+   "quote": "Shop high quality ergonomic and orthopedic comfort products online in India at Frido",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
   },
   "furrmate": {
    "name": "FURRMATE",
@@ -1307,6 +1359,19 @@
    "quote": "Founded in 2020, GoTo Mobility operates in Travel Tech industry. Initially focused on providing efficient ride-hailing services,",
    "confidence": "medium",
    "note": "Inc42 records a $150K seed round on 5-6 February 2021, matching this row; the profile text is truncated."
+  },
+  "grokalph2cnt": {
+   "name": "GroKalp H2CNT",
+   "sector": "Cleantech",
+   "subsector": "Battery Tech",
+   "businessModel": "B2B",
+   "what": "Manufactures battery-grade carbon nanotubes (MWCNT/SWCNT) from methane for lithium-ion battery and energy storage applications",
+   "url": "https://entrackr.com/snippets/yournest-invests-rs-6-cr-in-battery-materials-startup-grokalp-h2cnt-12893603",
+   "publisher": "entrackr.com",
+   "quote": "GroKalp H2CNT uses a proprietary process and in-house catalyst to convert methane into high-purity MWCNTs, with hydrogen as a co-product.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
   },
   "happilo": {
    "name": "Happilo",
@@ -2728,6 +2793,19 @@
    "confidence": "high",
    "note": "Owned by Hero Electronix."
   },
+  "thehealthybinge": {
+   "name": "The Healthy Binge",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "A D2C healthy snacking brand making millet-based chips, namkeens, and cookies",
+   "url": "https://siliconvalleyofindia.com/story/snacking-startup-the-healthy-binge-raises-rs-7-5-cr-seed-round-7d57a4f7-1326-4bbb-bb10-cc64d9b032f2",
+   "publisher": "siliconvalleyofindia.com",
+   "quote": "the company manufactures baked snacks using indigenous grains and millets, such as chips, namkeens, and cookies",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
+  },
   "umber": {
    "name": "Umber",
    "sector": "Enterprise Tech",
@@ -3204,6 +3282,36 @@
   "zscalerinmegadeal": {
    "name": "Zscaler in mega deal",
    "why": "NASDAQ-listed US cloud-security company."
+  },
+  "reds": {
+   "name": "REDS",
+   "why": "This is a listed company (TVS Motor) acquiring a stake in a foreign racing team, not an Indian startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
+  },
+  "vecv": {
+   "name": "VECV",
+   "why": "This is a capex investment announcement by an established JV company, not a startup funding deal",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
+  },
+  "hal": {
+   "name": "HAL",
+   "why": "HAL is a state-owned public sector enterprise receiving a government defence contract, not a startup funding deal",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
+  },
+  "niifinfrafinance": {
+   "name": "NIIF Infra Finance",
+   "why": "NIIF Infra Finance is a government-backed infrastructure finance institution, not a startup",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
+  },
+  "scagrotech": {
+   "name": "SC Agrotech",
+   "why": "This is a BSE-listed public company raising via QIP, not a startup funding deal",
+   "method": "auto",
+   "checkedAt": "2026-12-10T21:19:00.239Z"
   }
  },
  "notFound": {
@@ -3230,8 +3338,63 @@
     "name": "Invariant AI",
     "at": "2026-12-10T05:13:56.668Z",
     "result": "found"
+   },
+   "thehealthybinge": {
+    "name": "The Healthy Binge",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "found"
+   },
+   "freshleaftea": {
+    "name": "Freshleaf Tea",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "found"
+   },
+   "agentphone": {
+    "name": "AgentPhone",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "found"
+   },
+   "reds": {
+    "name": "REDS",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "not-a-startup-deal"
+   },
+   "frido": {
+    "name": "Frido",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "found"
+   },
+   "atomcrest": {
+    "name": "AtomCrest",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "found"
+   },
+   "grokalph2cnt": {
+    "name": "GroKalp H2CNT",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "found"
+   },
+   "vecv": {
+    "name": "VECV",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "not-a-startup-deal"
+   },
+   "hal": {
+    "name": "HAL",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "not-a-startup-deal"
+   },
+   "niifinfrafinance": {
+    "name": "NIIF Infra Finance",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "not-a-startup-deal"
+   },
+   "scagrotech": {
+    "name": "SC Agrotech",
+    "at": "2026-12-10T21:19:00.239Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-10T05:13:56.668Z"
+  "lastRunAt": "2026-12-10T21:19:00.239Z"
  }
 }
