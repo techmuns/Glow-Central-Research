@@ -5,12 +5,16 @@
 // data/theme-report.js (our captures) or data/defence-india-context.js (sources as printed), and every
 // chart names its source on its own face.
 import { escapeHtml as esc } from '../core/dom.js';
-import { CHART_COLORS } from './series-chart.js';
+import { tipAttr } from './chart-tip.js';
 import { STAGES, stageLabel, SEGMENTS, investorsOf } from '../data/theme-report.js';
 
-const STAGE_COLOR = { seed: CHART_COLORS[0], early: CHART_COLORS[1], growth: CHART_COLORS[2], late: CHART_COLORS[3], other: '#0ea5e9', unspecified: '#94a3b8' };
-const ink = (tone, fallback) => `style="fill:rgb(var(--text-slate-${tone}, ${fallback}))"`;
-const GRID = 'style="stroke:rgb(var(--edge-slate-200, 226 232 240))"';
+// Funding stages are ORDERED, so seed → Series A → B–C → D+ is one gold ramp, light to dark (dark to light
+// in dark mode); debt/other is a separate blue and "stage not stated" a neutral grey. Validated with the
+// dataviz palette checker (ordinal ramp in both modes; the two extras clear the colour-blind floors next
+// to the ramp). The values live in CSS (--tr-s-*) so dark mode swaps them in one place.
+const STAGE_COLOR = { seed: 'var(--tr-s-seed)', early: 'var(--tr-s-early)', growth: 'var(--tr-s-growth)', late: 'var(--tr-s-late)', other: 'var(--tr-s-other)', unspecified: 'var(--tr-s-unspecified)' };
+// One series is gold; a highlighted one stands out against muted neighbours; a second series is blue.
+const C = { main: 'var(--tr-c-main)', muted: 'var(--tr-c-muted)', second: 'var(--tr-c-second)' };
 const safeUrl = (v) => { try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null; } catch { return null; } };
 const link = (url, text, cls = 'text-brand-600 hover:underline') => { const u = safeUrl(url); return u ? `<a data-norow href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="${cls}">${esc(text)}</a>` : esc(text); };
 const day = (v) => { const t = Date.parse(v || ''); return Number.isFinite(t) ? new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '—'; };
@@ -32,6 +36,16 @@ function investorCell(raw, max) {
   const more = names.length - shown.length;
   return `<span title="${esc(names.join(', '))}">${esc(shown.join(', '))}${more ? ` <span class="tr-muted">+${more} more</span>` : ''}</span>`;
 }
+// "Rs 2,025 Cr" and "INR 50 crore" print as ₹, like every other rupee figure on the page.
+const rupee = (t) => String(t || '').replace(/\b(?:Rs\.?|INR)\s?(?=\d)/gi, '₹');
+// A long list shows its first rows and a "Show all N" button, so the page does not turn into a long
+// scroll; the rest are in the page (search, print) and one click away. `open` is the set of ids expanded.
+function moreRows(id, rows, { show = 5, open = new Set(), cols = 1 } = {}) {
+  const expanded = open.has(id), extra = rows.length - show;
+  const body = rows.map((r, i) => (i < show || expanded ? r : r.replace(/^<tr/, '<tr hidden'))).join('');
+  const btn = extra > 0 ? `<tr class="tr-more-tr"><td colspan="${cols}"><button type="button" class="tr-more" data-tr-more="${esc(id)}" aria-expanded="${expanded}">${expanded ? 'Show fewer' : `Show all ${rows.length} <span class="tr-muted">(+${extra} more)</span>`}</button></td></tr>` : '';
+  return body + btn;
+}
 // A listing with no NSE symbol (SME, BSE-only) is named by the code on its Screener page.
 const screenerCode = (x) => (x.filled?.url || '').match(/\/company\/([^/]+)\//)?.[1] || null;
 function figure(x, field, text) {
@@ -43,38 +57,65 @@ function figure(x, field, text) {
   return `<span class="tr-muted tr-why" title="${esc(note)}">${esc(word)}</span>`;
 }
 
-function niceTop(max) {
-  if (!(max > 0)) return 1;
-  const p = 10 ** Math.floor(Math.log10(max));
-  return [1, 2, 2.5, 5, 10].map((m) => m * p).find((t) => t >= max);
+// Round axis steps: 0, 10, 20, 30, 40 — never 13 / 25 / 38. Four or five steps to a top just above the max.
+function niceTicks(max) {
+  if (!(max > 0)) return { top: 1, ticks: [0, 1] };
+  const raw = max / 4, p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= raw && (max < 10 || Number.isInteger(s)));
+  const top = Math.ceil(max / step - 1e-9) * step;
+  const ticks = []; for (let t = 0; t <= top + step / 2; t += step) ticks.push(Math.round(t * 1e6) / 1e6);
+  return { top, ticks };
 }
 // A source line under a chart: the publisher's name, linked, and its date.
 const sourceLine = (src, extra = '') => (src ? `<p class="tr-src">Source: ${link(src.url, src.name)}${src.published ? ` · ${esc(src.published)}` : ''}${extra ? ` · ${extra}` : ''}</p>` : '');
 
-/** Vertical bars, one per point; `stack` splits each bar into parts [{ value, color, label }]. */
-function bars({ points, format = (v) => String(v), height = 190, width = 520, labelEvery = 1, highlight = null, unitNote = '' }) {
-  const max = niceTop(Math.max(...points.map((p) => (p.parts ? p.parts.reduce((a, x) => a + x.value, 0) : p.value) || 0), 0));
-  const left = 64, bottom = 26, top = 18, plotH = height - bottom - top, plotW = width - left - 8;
-  const slot = plotW / Math.max(points.length, 1), bw = Math.min(46, slot * 0.62);
+/** Columns, one per point; a point with `parts` is a stack of [{ value, color, label }].
+ *  Thin columns with a 4px rounded top, square at the baseline; a 2px surface gap between stacked parts;
+ *  hairline grid; the total on each cap; every column is a hover / focus target carrying its breakdown. */
+function bars({ points, format = (v) => String(v), height = 220, width = 520, labelEvery = 1, unitNote = '', tipTitle = (p) => p.label, tipFoot = () => '', capLabels = true }) {
+  const totals = points.map((p) => (p.parts ? p.parts.reduce((a, x) => a + (x.value || 0), 0) : p.value || 0));
+  const { top: max, ticks } = niceTicks(Math.max(...totals, 0));
+  const left = 58, right = 10, bottom = 30, top = 22, plotH = height - bottom - top, plotW = width - left - right;
+  const slot = plotW / Math.max(points.length, 1), bw = Math.max(6, Math.min(30, slot * 0.56));
   const y = (v) => top + plotH - (v / max) * plotH;
-  const ticks = [0, max / 2, max];
-  const grid = ticks.map((t) => `<line x1="${left}" x2="${width - 8}" y1="${y(t)}" y2="${y(t)}" ${GRID}/><text x="${left - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10.5" ${ink(500, '100 116 139')}>${esc(format(t))}</text>`).join('');
+  const grid = ticks.map((t) => `<line x1="${left}" x2="${width - right}" y1="${y(t)}" y2="${y(t)}" class="tr-gl${t === 0 ? ' is-base' : ''}"/><text x="${left - 8}" y="${y(t) + 4}" text-anchor="end" class="tr-ax">${esc(format(t))}</text>`).join('');
   const body = points.map((p, i) => {
     const x = left + slot * i + (slot - bw) / 2;
-    const parts = p.parts || [{ value: p.value || 0, color: highlight && highlight(p) ? CHART_COLORS[1] : CHART_COLORS[0] }];
+    const parts = (p.parts || [{ value: p.value || 0, color: p.color || C.main, label: '' }]).filter((q) => q.value > 0);
     let acc = 0;
-    const rects = parts.filter((q) => q.value > 0).map((q) => { const y0 = y(acc + q.value), h = y(acc) - y0; acc += q.value; return `<rect x="${x}" y="${y0}" width="${bw}" height="${Math.max(h, 0.5)}" rx="2" fill="${q.color}"><title>${esc(`${p.label}${q.label ? ` · ${q.label}` : ''}: ${format(q.value)}`)}</title></rect>`; }).join('');
-    const total = parts.reduce((a, q) => a + q.value, 0);
-    const label = i % labelEvery === 0 || i === points.length - 1 ? `<text x="${x + bw / 2}" y="${height - 8}" text-anchor="middle" font-size="10.5" ${ink(600, '71 85 105')}>${esc(p.short || p.label)}</text>` : '';
-    const val = total > 0 && points.length <= 12 ? `<text x="${x + bw / 2}" y="${y(total) - 5}" text-anchor="middle" font-size="10.5" font-weight="700" ${ink(800, '30 41 59')}>${esc(format(total))}</text>` : '';
-    return rects + label + val;
+    const segs = parts.map((q, k) => {
+      const y0 = y(acc + q.value), y1 = y(acc); acc += q.value;
+      const topSeg = k === parts.length - 1, gapB = k > 0 ? 1 : 0, gapT = topSeg ? 0 : 1;
+      const yt = y0 + gapT, h = Math.max(0.8, y1 - gapB - yt);
+      if (!topSeg) return `<rect x="${x}" y="${yt}" width="${bw}" height="${h}" style="fill:${q.color}"/>`;
+      const r = Math.min(4, bw / 2, h);
+      return `<path d="M${x},${yt + h} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + bw - r} Q${x + bw},${yt} ${x + bw},${yt + r} V${yt + h} Z" style="fill:${q.color}"/>`;
+    }).join('');
+    const total = totals[i];
+    const rows = p.parts ? [...p.parts.filter((q) => q.value > 0).map((q) => [q.color, q.label, format(q.value)]).reverse(), ...(p.parts.filter((q) => q.value > 0).length > 1 ? [[null, 'Total', format(total), true]] : [])] : [[p.color || C.main, p.tipLabel || unitNote, format(total)]];
+    const tipJson = tipAttr({ t: tipTitle(p), rows: total > 0 ? rows : [[null, 'Nothing reported', '0']], f: tipFoot(p) });
+    const lbl = i % labelEvery === 0 || i === points.length - 1 ? `<text x="${x + bw / 2}" y="${height - 10}" text-anchor="middle" class="tr-xl">${esc(p.short || p.label)}</text>` : '';
+    // Every cap is labelled only when the labels fit side by side; otherwise the latest and the peak are,
+    // and the rest live in the tooltip and the table view (never a row of overlapping numbers).
+    const fitsAll = Math.max(...totals.map((t) => format(t).length)) * 6.6 < slot * 0.94;
+    const peak = totals.indexOf(Math.max(...totals));
+    const cap = capLabels && total > 0 && (fitsAll || i === points.length - 1 || i === peak) ? `<text x="${x + bw / 2}" y="${y(total) - 6}" text-anchor="middle" class="tr-vl">${esc(format(total))}</text>` : '';
+    const aria = `${p.label}: ${p.parts ? rows.map((r) => `${r[1]} ${r[2]}`).join(', ') : format(total)}`;
+    return `<g class="tr-mark" ${tipJson} tabindex="0" role="img" aria-label="${esc(aria)}"><rect class="tr-hit" x="${left + slot * i}" y="${top - 8}" width="${slot}" height="${plotH + 8}"/>${segs}${cap}${lbl}</g>`;
   }).join('');
-  return `<svg viewBox="0 0 ${width} ${height}" class="tr-svg" role="img" aria-label="${esc(unitNote || 'Bar chart')}">${grid}${body}</svg>`;
+  return `<div class="tr-chart"><svg viewBox="0 0 ${width} ${height}" class="tr-svg" role="group" aria-label="${esc(unitNote || 'Bar chart')}">${grid}${body}</svg></div>`;
 }
-/** Horizontal bars for a ranked list. */
-function hbars(rows, { format = (v) => String(v), color = CHART_COLORS[0], highlight = null } = {}) {
+/** Horizontal bars for a ranked list; one may be highlighted (the rest go muted). Every row is a target. */
+function hbars(rows, { format = (v) => String(v), color = C.main, highlight = null, tipFoot = (r) => r.title || '' } = {}) {
   const max = Math.max(...rows.map((r) => r.value), 0) || 1;
-  return `<div class="tr-hbars">${rows.map((r) => `<div class="tr-hbar"><span class="tr-hbar-label" title="${esc(r.title || r.label)}">${esc(r.label)}</span><span class="tr-hbar-track"><span style="width:${Math.max(2, (r.value / max) * 100)}%;background:${highlight && highlight(r) ? CHART_COLORS[1] : color}"></span></span><span class="tr-hbar-value">${esc(format(r.value))}</span></div>`).join('')}</div>`;
+  return `<div class="tr-hbars tr-chart">${rows.map((r) => {
+    const c = highlight ? (highlight(r) ? C.main : C.muted) : color;
+    return `<div class="tr-hbar tr-mark" ${tipAttr({ t: r.label, rows: [[c, r.tipLabel || '', format(r.value)]], f: tipFoot(r) })} tabindex="0" aria-label="${esc(`${r.label}: ${format(r.value)}`)}"><span class="tr-hbar-label">${esc(r.label)}</span><span class="tr-hbar-track"><span style="width:${Math.max(1.5, (r.value / max) * 100)}%;background:${c}"></span></span><span class="tr-hbar-value">${esc(format(r.value))}</span></div>`;
+  }).join('')}</div>`;
+}
+// The numbers behind a chart, one click away (and the screen-reader / no-hover route to every value).
+function tableView(head, rows) {
+  return `<details class="tr-tv"><summary>Show the numbers</summary><div class="tr-scroll tr-tv-body"><table class="tr-table tr-compact"><thead><tr>${head.map((h, i) => `<th${i ? ' class="r"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ' class="r"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
 }
 const card = (title, body, { id = '', wide = false, sub = '' } = {}) => `<section class="tr-card${wide ? ' tr-wide' : ''}"${id ? ` data-tr="${id}"` : ''}><h4 class="tr-h">${esc(title)}</h4>${sub ? `<p class="tr-sub">${sub}</p>` : ''}${body}</section>`;
 const legend = (items) => `<div class="tr-legend">${items.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join('')}</div>`;
@@ -91,24 +132,31 @@ function marketSection(ctx) {
   const imp = S['sipri-india-arms-import-share'];
   const vc = S['defencetech-vc-funding-tracxn'];
   const cap = S['mod-capital-outlay-be'];
-  const short = (l) => String(l).replace(/^FY20(\d\d)-(\d\d)$/, 'FY$2').replace(/^BE 20(\d\d)-(\d\d)$/, "'$2");
-  const lakh = (v) => (v >= 100000 ? `₹${(v / 100000).toFixed(2)}L Cr` : `₹${Math.round(v / 1000)}k Cr`);
+  const short = (l) => String(l).replace(/^FY20(\d\d)-(\d\d)$/, 'FY$2').replace(/^BE 20(\d\d)-(\d\d)$/, "BE '$2");
+  const lakh = (v) => (v >= 100000 ? `₹${(v / 100000).toFixed(2)}L Cr` : v >= 1000 ? `₹${Math.round(v / 1000)}k Cr` : `₹${Math.round(v)} Cr`);
+  const exportFmt = (v) => (v >= 1000 ? `₹${(v / 1000).toFixed(1)}k Cr` : `₹${Math.round(v)} Cr`);
+  const full = (v) => `₹${Math.round(v).toLocaleString('en-IN')} crore`;
+  const src = (series) => `Source: ${series.source?.name || ''}`.slice(0, 160);
+  const noteOf = (series, label) => series.points.find((q) => q.label === label)?.note || '';
   const splitYears = priv.points.map((p) => p.label).filter((l) => dpsu.points.some((q) => q.label === l));
-  return `<div class="tr-section-head"><h3 class="tr-h2">India’s defence market</h3><p class="tr-sub">As published by SIPRI, the Ministry of Defence (PIB, Parliament) and Tracxn — each chart names its source. Figures are as printed, not recomputed.</p></div>
+  const shareOf = (l) => share.points.find((q) => q.label === l)?.value;
+  return `<div class="tr-section-head"><h3 class="tr-h2">India’s defence market</h3><p class="tr-sub">As published by SIPRI, the Ministry of Defence (PIB, Parliament) and Tracxn — each chart names its source. Figures are as printed, not recomputed. Hover any bar for the exact figure.</p></div>
   <div class="tr-grid">
-    ${card('India is the 5th-largest military spender (2025)', `${hbars(spend.points.map((p) => ({ label: p.label, value: p.value, title: p.note || p.label })), { format: (v) => `$${v} Bn`, highlight: (r) => r.label === 'India' })}
+    ${card('India is the 5th-largest military spender (2025)', `${hbars(spend.points.map((p) => ({ label: p.label, value: p.value, title: p.note || '', tipLabel: 'Military spending, 2025' })), { format: (v) => `$${v} Bn`, highlight: (r) => r.label === 'India', tipFoot: (r) => [r.title, 'SIPRI, US$ billion'].filter(Boolean).join(' · ') })}
       <p class="tr-note">${esc(F['india-milex-share-2025']?.text || '')} ${esc(F['world-milex-2025']?.text || '')}</p>${sourceLine(spend.source)}`, { id: 'spend' })}
-    ${card('Defence production in India', `${bars({ points: prod.points.map((p) => ({ label: p.label, short: short(p.label), value: p.value })), format: lakh, labelEvery: 1, unitNote: 'Defence production, ₹ crore' })}
+    ${card('Defence production in India', `${bars({ points: prod.points.map((p) => ({ label: p.label, short: short(p.label), value: p.value, tipLabel: 'Value of defence production' })), format: lakh, unitNote: 'Defence production, ₹ crore', tipTitle: (p) => p.label, tipFoot: (p) => [full(p.value), noteOf(prod, p.label), shareOf(p.label) != null ? `Private share ${shareOf(p.label)}%` : ''].filter(Boolean).join(' · ') })}
       <p class="tr-note">Private companies’ share: ${share.points.map((p) => `${esc(short(p.label))} ${p.value}%`).join(' · ')}. ${esc(F['target-2029']?.text || '')}</p>${sourceLine(prod.source, 'FY26 is the ministry’s rounded “₹1.78 lakh crore”')}`, { id: 'production' })}
-    ${card('Who makes it: public sector vs private', `${bars({ points: splitYears.map((l) => ({ label: l, short: short(l), parts: [{ value: dpsu.points.find((q) => q.label === l).value, color: CHART_COLORS[2], label: 'DPSUs & other PSUs' }, { value: priv.points.find((q) => q.label === l).value, color: CHART_COLORS[0], label: 'Private' }] })), format: lakh, unitNote: 'Production split, ₹ crore' })}
-      ${legend([{ label: 'DPSUs & other PSUs', color: CHART_COLORS[2] }, { label: 'Private companies', color: CHART_COLORS[0] }])}<p class="tr-note">The ministry publishes the split only from FY20; FY25 and FY26 only as percentages (${share.points.filter((p) => /2024-25|2025-26/.test(p.label)).map((p) => `${esc(short(p.label))} ${p.value}% private`).join(', ')}).</p>${sourceLine(priv.source)}`, { id: 'split' })}
-    ${card('Defence exports', `${bars({ points: exp.points.map((p) => ({ label: p.label, short: short(p.label), value: p.value })), format: (v) => (v >= 1000 ? `₹${(v / 1000).toFixed(1)}k Cr` : `₹${Math.round(v)} Cr`), unitNote: 'Defence exports, ₹ crore' })}
+    ${card('Who makes it: public sector vs private', `${bars({ points: splitYears.map((l) => ({ label: l, short: short(l), parts: [{ value: dpsu.points.find((q) => q.label === l).value, color: C.second, label: 'DPSUs & other PSUs' }, { value: priv.points.find((q) => q.label === l).value, color: C.main, label: 'Private companies' }] })), format: lakh, unitNote: 'Production split, ₹ crore', tipFoot: (p) => (shareOf(p.label) != null ? `Private share ${shareOf(p.label)}% (as published)` : '') })}
+      ${legend([{ label: 'DPSUs & other PSUs', color: C.second }, { label: 'Private companies', color: C.main }])}
+      ${tableView(['Year', 'DPSUs & PSUs', 'Private', 'Private share'], splitYears.map((l) => [l, full(dpsu.points.find((q) => q.label === l).value), full(priv.points.find((q) => q.label === l).value), shareOf(l) != null ? `${shareOf(l)}%` : '—']))}
+      <p class="tr-note">The ministry publishes the split only from FY20; FY25 and FY26 only as percentages (${share.points.filter((p) => /2024-25|2025-26/.test(p.label)).map((p) => `${esc(short(p.label))} ${p.value}% private`).join(', ')}).</p>${sourceLine(priv.source)}`, { id: 'split' })}
+    ${card('Defence exports', `${bars({ points: exp.points.map((p) => ({ label: p.label, short: short(p.label), value: p.value, tipLabel: 'Defence exports' })), format: exportFmt, unitNote: 'Defence exports, ₹ crore', tipFoot: (p) => [full(p.value), noteOf(exp, p.label)].filter(Boolean).join(' · ') })}
       <p class="tr-note">FY26: DPSUs ${esc(String(S['in-defence-exports-dpsu'].points.at(-1).note || ''))}; private ${esc(String(S['in-defence-exports-private'].points.at(-1).note || ''))}.</p>${sourceLine(exp.source)}`, { id: 'exports' })}
-    ${card('Still the world’s 2nd-largest arms importer', `${hbars(imp.points.map((p) => ({ label: p.label, value: p.value, title: p.note || '' })), { format: (v) => `${v}% of world imports` })}
+    ${card('Still the world’s 2nd-largest arms importer', `${hbars(imp.points.map((p) => ({ label: p.label, value: p.value, title: p.note || '', tipLabel: 'Share of world arms imports' })), { format: (v) => `${v}% of world imports`, highlight: (r) => /india/i.test(r.label) })}
       <p class="tr-note">${esc(F['russia-share-imports']?.text || '')} ${esc(F['domestic-manufacture-65pct']?.text || '')}</p>${sourceLine(imp.source)}`, { id: 'imports' })}
-    ${card('Capital budget for the forces (BE)', `${bars({ points: cap.points.map((p) => ({ label: p.label, short: short(p.label), value: p.value })), format: lakh, unitNote: 'Capital outlay, ₹ crore' })}
+    ${card('Capital budget for the forces (BE)', `${bars({ points: cap.points.map((p) => ({ label: p.label, short: short(p.label), value: p.value, tipLabel: 'Capital outlay, budget estimate' })), format: lakh, unitNote: 'Capital outlay, ₹ crore', tipFoot: (p) => [full(p.value), noteOf(cap, p.label)].filter(Boolean).join(' · ') })}
       <p class="tr-note">${esc(F['contracts-fy25']?.text || '')}</p>${sourceLine(cap.source)}`, { id: 'budget' })}
-    ${card('Venture funding into Indian defence-tech (Tracxn)', `${bars({ points: vc.points.map((p) => ({ label: p.label, value: p.value })), format: (v) => `$${Math.round(v)}M`, unitNote: 'Defence-tech VC, US$ million' })}
+    ${card('Venture funding into Indian defence-tech (Tracxn)', `${bars({ points: vc.points.map((p) => ({ label: p.label, value: p.value, tipLabel: 'Venture funding' })), format: (v) => `$${Math.round(v)}M`, unitNote: 'Defence-tech VC, US$ million', tipFoot: (p) => [noteOf(vc, p.label), 'Tracxn’s own count'].filter(Boolean).join(' · ') })}
       <p class="tr-note">${esc(F['defencetech-cumulative']?.text || '')} Trackers disagree on these totals; this is Tracxn’s own count, not this dashboard’s.</p>${sourceLine(vc.source)}`, { id: 'vc' })}
   </div>`;
 }
@@ -134,27 +182,32 @@ const STAGE_ITEMS = STAGES.map((s) => ({ id: s.id, label: s.label, color: STAGE_
 function fundingByYear(r, measure) {
   const points = r.byYear.map((y) => ({ label: y.year, parts: STAGES.map((s) => ({ value: measure === 'usd' ? y.usd[s.id] : y.count[s.id], color: STAGE_COLOR[s.id], label: s.label })) }));
   const fmt = measure === 'usd' ? (v) => usd(v) : (v) => `${Math.round(v)}`;
+  const yearOfLabel = (label) => r.byYear.find((y) => y.year === label) || {};
+  const footOf = (label) => { const y = yearOfLabel(label); return measure === 'usd' ? `${y.usdRounds || 0} dollar rounds${y.inrRounds ? ` · ${y.inrRounds} rupee round${y.inrRounds === 1 ? '' : 's'} (${inr(y.inrCr)}) not converted` : ''}${y.noAmount ? ` · ${y.noAmount} with no amount` : ''}` : `${y.companies || 0} companies raised in ${label}${y.noAmount ? ` · ${y.noAmount} round${y.noAmount === 1 ? '' : 's'} with no amount stated` : ''}`; };
   const note = measure === 'usd'
     ? `Dollar view adds only rounds reported in US dollars (${r.totals.usdRounds} of ${r.totals.rounds}); ${r.totals.inrRounds} rupee round${r.totals.inrRounds === 1 ? '' : 's'} (${inr(r.totals.inrCr)}) and ${r.totals.noAmount} with no amount are counted in the number view, never converted.`
     : `Every captured round, by the year of its own date and the stage its report printed. “Stage not stated” is a round whose report gave no stage.`;
   const seg = (m, label) => `<button type="button" data-tr-measure="${m}" aria-pressed="${measure === m}" class="tr-seg${measure === m ? ' is-on' : ''}">${label}</button>`;
   return card('Funding by year, by stage', `<div class="tr-toolbar">${seg('count', 'Number of rounds')}${seg('usd', 'Amount (US$)')}</div>
-    ${bars({ points, format: fmt, width: 1100, height: 300, unitNote: 'Funding rounds by year and stage' })}${legend(STAGE_ITEMS)}<p class="tr-note">${esc(note)}</p>`, { id: 'by-year', wide: true });
+    ${bars({ points, format: fmt, width: 1100, height: 300, unitNote: 'Funding rounds by year and stage', tipTitle: (p) => `${p.label} · ${measure === 'usd' ? 'US$ raised' : 'rounds'} by stage`, tipFoot: (p) => footOf(p.label) })}${legend(STAGE_ITEMS)}
+    ${tableView(['Year', ...STAGES.map((s) => s.label), 'Total'], r.byYear.map((y) => { const vals = STAGES.map((s) => (measure === 'usd' ? y.usd[s.id] : y.count[s.id]) || 0); return [y.year, ...vals.map((v) => (v ? fmt(v) : '–')), fmt(vals.reduce((a, b) => a + b, 0))]; }))}
+    <p class="tr-note">${esc(note)}</p>`, { id: 'by-year', wide: true });
 }
 function biggest(r, open) {
   const tile = (x) => `<button type="button" class="tr-deal" data-tr-company="${esc(x.company)}"><span class="tr-deal-amount">${esc(x.amount || '—')}</span><span class="tr-deal-name">${esc(x.company)}</span><span class="tr-deal-meta">${esc(x.round && x.round !== '–' ? x.round : stageLabel(x.stage))} · ${esc(day(x.date))}</span>${x.investors ? `<span class="tr-deal-inv">${investorCell(x.investors, 80)}</span>` : ''}</button>`;
   return card('Biggest rounds', `<p class="tr-mini-h">In US dollars</p><div class="tr-deals">${r.biggestUsd.map(tile).join('') || '<p class="tr-note">None captured.</p>'}</div>
     ${r.biggestInr.length ? `<p class="tr-mini-h">In rupees (not converted)</p><div class="tr-deals">${r.biggestInr.map(tile).join('')}</div>` : ''}<p class="tr-note">Click a company for what it does, its peers and its news.</p>`, { id: 'biggest', wide: true });
 }
-function valuations(r) {
+function valuations(r, open) {
   const rows = r.valuations.filter((v) => v.rounds);
-  const items = r.valuations.flatMap((v) => v.items.map((x) => ({ ...x, stage: v.label }))).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const items = r.valuations.flatMap((v) => v.items.map((x) => ({ ...x, stage: v.label, stageId: v.stage }))).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   const none = (cur) => `<span class="tr-muted" title="No valuation in ${cur} stated for this stage">none</span>`;
-  const FROM = { headline: 'the funding headline', press: 'a press report', database: 'a company database (an estimate)' };
+  const BASIS = { headline: ['Funding headline', 'The round’s own headline states it'], press: ['Press report', 'A press report found by the desk’s web research states it'], database: ['Database estimate', 'Inc42’s company database — an estimate, and said to be one'] };
+  const listRows = items.map((x) => `<tr><td class="tr-nowrap">${esc(day(x.date))}</td><td><button type="button" class="tr-link tr-strong" data-tr-company="${esc(x.company)}">${esc(x.company)}</button></td><td class="r tr-strong tr-nowrap">${esc(rupee(x.text))}</td><td class="tr-nowrap"><i class="tr-dot" style="background:${STAGE_COLOR[x.stageId] || STAGE_COLOR.unknown}"></i>${esc(x.stage)}</td><td><span class="tr-basis tr-basis-${esc(x.from)}" title="${esc(BASIS[x.from]?.[1] || '')}">${esc(BASIS[x.from]?.[0] || x.from)}</span></td><td>${link(x.url, x.publisher || 'source')}</td></tr>`);
   return card('Median valuation by stage', `<table class="tr-table"><thead><tr><th>Stage</th><th class="r">Rounds</th><th class="r">Valuation stated</th><th class="r">Median (US$)</th><th class="r">Median (₹)</th></tr></thead><tbody>
     ${rows.map((v) => `<tr><td><i class="tr-dot" style="background:${STAGE_COLOR[v.stage]}"></i>${esc(v.label)}</td><td class="r">${v.rounds}</td><td class="r">${v.stated}</td><td class="r">${v.medianUsdMn != null ? usd(v.medianUsdMn) : none('US dollars')}</td><td class="r">${v.medianInrCr != null ? inr(v.medianInrCr) : none('rupees')}</td></tr>`).join('')}
-    </tbody></table>${items.length ? `<p class="tr-mini-h">The valuations counted (${items.length})</p><ol class="tr-news">${items.map((x) => `<li><span class="tr-muted">${esc(day(x.date))}</span> <button type="button" class="tr-link tr-strong" data-tr-company="${esc(x.company)}">${esc(x.company)}</button> ${esc(x.text)} <span class="tr-muted">· ${esc(x.stage)} · from ${esc(FROM[x.from])}</span> ${link(x.url, x.publisher || 'source')}</li>`).join('')}</ol>` : ''}
-    <p class="tr-note">${items.length ? 'Only a valuation a source states is counted: the round’s own headline, a press report found by the desk’s web research, or Inc42’s company database (an estimate, and said to be one). Dollars and rupees are never converted, so each currency has its own median.' : 'None of the captured funding reports states a valuation, so no median is shown. Private Indian defence companies rarely publish one; a dash is an unknown, not a zero.'}</p>`, { id: 'valuation' });
+    </tbody></table>${items.length ? `<p class="tr-mini-h">The valuations counted (${items.length})</p><table class="tr-table tr-compact" data-tr-list="valuations"><thead><tr><th>Date</th><th>Company</th><th class="r">Valuation</th><th>Stage</th><th>Basis</th><th>Source</th></tr></thead><tbody>${moreRows('valuations', listRows, { show: 5, open, cols: 6 })}</tbody></table>` : ''}
+    <p class="tr-note">${items.length ? 'Only a valuation a source states is counted: the round’s own headline, a press report found by the desk’s web research, or Inc42’s company database (an estimate, and said to be one). Dollars and rupees are never converted, so each currency has its own median.' : 'None of the captured funding reports states a valuation, so no median is shown. Private Indian defence companies rarely publish one; a dash is an unknown, not a zero.'}</p>`, { id: 'valuation', wide: true });
 }
 // Cities on a plot placed by each city's latitude and longitude. No country outline is drawn: a rough border
 // would be a wrong map, and the dots alone show where the companies are.
@@ -179,7 +232,12 @@ function mapCard(r, stageFilter, ai) {
     placedBoxes.push(mine);
     if (spot) { placedBoxes.push({ ...spot, w, h }); labels.set(d.c.city.name, { x: spot.x, y: spot.y + h - 3, text }); }
   }
-  const dots = circles.map(({ c, x, y, rr }) => { const l = labels.get(c.city.name); return `<g data-tr-city="${esc(c.city.name)}"><circle cx="${x}" cy="${y}" r="${rr}" fill="${CHART_COLORS[0]}" fill-opacity=".75" stroke="#fff" stroke-width="1.5"><title>${esc(`${c.city.name}: ${c.companies.map((z) => z.name).join(', ')}`)}</title></circle>${l ? `<text x="${l.x}" y="${l.y}" font-size="11" font-weight="600" ${ink(700, '51 65 85')}>${esc(l.text)}</text>` : ''}</g>`; }).join('');
+  const dots = circles.map(({ c, x, y, rr }) => {
+    const l = labels.get(c.city.name), names = c.companies.map((z) => z.name);
+    const rows = names.slice(0, 8).map((n) => [null, n, '']);
+    const tip = tipAttr({ t: `${c.city.name} · ${names.length} compan${names.length === 1 ? 'y' : 'ies'}`, rows, f: names.length > 8 ? `+${names.length - 8} more — every company is in the table below` : 'Click a name in the table below for its profile' });
+    return `<g class="tr-mark tr-city" data-tr-city="${esc(c.city.name)}" ${tip} tabindex="0" role="img" aria-label="${esc(`${c.city.name}: ${names.join(', ')}`)}"><circle class="tr-hit" cx="${x}" cy="${y}" r="${Math.max(rr + 4, 13)}"/><circle class="tr-dot-c" cx="${x}" cy="${y}" r="${rr}"/>${l ? `<text x="${l.x}" y="${l.y}" class="tr-map-l">${esc(l.text)}</text>` : ''}</g>`;
+  }).join('');
   const chip = (id, label) => `<button type="button" data-tr-stage="${id}" aria-pressed="${stageFilter === id}" class="tr-seg${stageFilter === id ? ' is-on' : ''}">${esc(label)}</button>`;
   const placed = r.companies.length - r.unplaced.length;
   const by = (from) => r.companies.filter((c) => c.city?.city && c.city.from === from).length;
@@ -192,8 +250,8 @@ function mapCard(r, stageFilter, ai) {
   const busy = ai.running;
   const sources = [fromHead && `${fromHead} from a funding headline`, fromWeb && `${fromWeb} from cited web research`, fromAi && `${fromAi} from the AI reading of the company (saved, with its sources)`].filter(Boolean).join(', ');
   return card('Where the companies are', `<div class="tr-toolbar">${chip('all', 'All stages')}${STAGES.filter((s) => r.companies.some((c) => c.stage === s.id)).map((s) => chip(s.id, s.label)).join('')}</div>
-    <div class="tr-map-wrap"><svg viewBox="0 0 ${W} ${H}" class="tr-map" role="img" aria-label="Private companies by city"><rect x="0" y="0" width="${W}" height="${H}" rx="14" class="tr-map-bg"/>${dots || `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="12" ${ink(500, '100 116 139')}>No city known yet</text>`}</svg>
-    <div class="tr-map-side"><p class="tr-mini-h">Top cities</p>${hbars(shown.slice(0, 10).map((c) => ({ label: c.city.name, value: c.companies.length, title: c.companies.map((x) => x.name).join(', ') })), { format: (v) => `${v} compan${v === 1 ? 'y' : 'ies'}` }) || ''}
+    <div class="tr-map-wrap"><div class="tr-chart"><svg viewBox="0 0 ${W} ${H}" class="tr-map" role="group" aria-label="Private companies by city"><rect x="0" y="0" width="${W}" height="${H}" rx="14" class="tr-map-bg"/>${dots || `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="tr-ax">No city known yet</text>`}</svg></div>
+    <div class="tr-map-side"><p class="tr-mini-h">Top cities</p>${hbars(shown.slice(0, 10).map((c) => ({ label: c.city.name, value: c.companies.length, tipLabel: 'Private companies', title: `${c.companies.slice(0, 8).map((x) => x.name).join(', ')}${c.companies.length > 8 ? ` +${c.companies.length - 8} more` : ''}` })), { format: (v) => `${v} compan${v === 1 ? 'y' : 'ies'}` }) || ''}
       <p class="tr-note">${placed} of ${r.companies.length} companies placed${sources ? ` — ${sources}` : ''}.${missing ? ` ${missing} not placed: ${[disputed && `${disputed} where the sources disagree on the city (hover “Sources differ” below)`, unread && `${unread} not looked up yet`, missing - disputed - unread > 0 && `${missing - disputed - unread} whose funding reports, the pages checked and the AI reading name no Indian city`].filter(Boolean).join('; ')}.` : ''}</p>
       ${unread && ai.available ? `<button type="button" data-tr-ai-fill class="tr-ai-btn" ${busy ? 'disabled' : ''}>${busy ? `Reading… ${esc(ai.progress || '')}` : `Look up the ${unread} not read yet with AI`}</button><p class="tr-note">About 20 seconds a company, a few at a time. Each answer is saved for the whole desk and cited.</p>` : ''}
       ${ai.message ? `<p class="tr-note">${esc(ai.message)}</p>` : ''}</div></div>
@@ -205,14 +263,54 @@ function segmentsCard(r) {
     </tbody></table><p class="tr-note">A company’s segment is the first of ${SEGMENTS.length} word lists its own name, its description (its own site, or the cited web research) or its funding headlines match — a word, not a verified business line.</p>`, { id: 'segments', wide: true });
 }
 function investorsCard(r) {
-  return card('Investors', `<div class="tr-two"><div><p class="tr-mini-h">Unique investors a year</p>${bars({ points: r.investorsByYear.map((y) => ({ label: y.year, value: y.unique })), width: 300, height: 160, format: (v) => String(Math.round(v)), unitNote: 'Unique investors per year' })}</div>
-    <div><p class="tr-mini-h">Most active (rounds)</p>${hbars(r.topInvestors.slice(0, 10).map((i) => ({ label: i.name, value: i.rounds, title: `${i.companies.join(', ')}${i.latest ? ` · latest ${day(i.latest)}` : ''}` })), { format: (v) => `${v} round${v === 1 ? '' : 's'}` })}</div></div>
+  return card('Investors', `<div class="tr-two"><div><p class="tr-mini-h">Unique investors a year</p>${bars({ points: r.investorsByYear.map((y) => ({ label: y.year, value: y.unique, tipLabel: 'Unique investors' })), width: 360, height: 190, format: (v) => String(Math.round(v)), unitNote: 'Unique investors per year', tipFoot: () => 'Each investor counted once a year, as the reports name them' })}</div>
+    <div><p class="tr-mini-h">Most active (rounds)</p>${hbars(r.topInvestors.slice(0, 10).map((i) => ({ label: i.name, value: i.rounds, tipLabel: 'Rounds', title: `Backed ${i.companies.slice(0, 6).join(', ')}${i.companies.length > 6 ? ` +${i.companies.length - 6} more` : ''}${i.latest ? ` · latest ${day(i.latest)}` : ''}` })), { format: (v) => `${v} round${v === 1 ? '' : 's'}` })}</div></div>
     <p class="tr-note">${r.investorCount} investors named across the captured rounds, as each report printed them.</p>`, { id: 'investors', wide: true });
 }
-function exitsCard(r) {
-  return card('Exits', r.exits.length
-    ? `<table class="tr-table"><thead><tr><th>Date</th><th>Company</th><th>Deal</th><th>Source</th></tr></thead><tbody>${r.exits.map((x) => `<tr><td>${esc(day(x.date))}</td><td>${esc(x.company)}</td><td>${esc(x.kind === 'merger' ? 'Merger' : `Acquired${x.acquirer ? ` by ${x.acquirer}` : ''}`)}</td><td>${link(x.url, x.publisher || 'source')}</td></tr>`).join('')}</tbody></table>`
-    : `<p class="tr-big-note">No acquisition, merger or listing of a private company in this theme is in the captures.</p><p class="tr-note">The captures report announced deals from Inc42 and the funding news; an exit nobody reported is not here. Recent defence IPOs of listed suppliers sit in the listed table below.</p>`, { id: 'exits' });
+// Exits: listings and acquisitions of Indian defence & aerospace companies that were privately held, from the
+// desk's cited web research (data/defence-india-exits.js — every row links to the page that states it),
+// plus any acquisition or merger the funding captures report. A minority stake, a funding round or a joint
+// venture is not an exit. A company in this theme carries a pill.
+const EXIT_KIND = { ipo: 'IPO', acquisition: 'Acquired', majority: 'Majority stake', merger: 'Merger' };
+function exitsCard(r, open = new Set(), research = null, d = null) {
+  const key = (n) => String(n || '').toLowerCase().replace(/\b(?:private|pvt|limited|ltd|india)\b|[^a-z0-9]/g, '');
+  const inTheme = new Set([...(d?.private || []), ...(d?.public || [])].map((p) => key(p.name)));
+  const rows = [
+    ...(research?.exits || []),
+    ...r.exits.filter((x) => !(research?.exits || []).some((y) => key(y.company) === key(x.company))).map((x) => ({ date: x.date, company: x.company, kind: x.kind === 'merger' ? 'merger' : 'acquisition', counterparty: x.acquirer || null, size: x.amount || null, what: null, url: x.url, publisher: x.publisher || 'Funding capture', quote: x.title || '' })),
+  ].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const ipos = rows.filter((x) => x.kind === 'ipo'), deals = rows.length - ipos.length;
+  const fundsOut = rows.filter((x) => x.sold?.names?.length).length;
+  const agreed = rows.filter((x) => x.kind !== 'ipo' && x.status === 'announced').length;
+  const since = rows.map((x) => String(x.date || '').slice(0, 4)).filter(Boolean).sort()[0];
+  const cr = (v) => rupee(String(v || '—')).replace(/ crore\b/g, ' Cr');
+  // Who sold: the funds an offer document or a deal report names; otherwise what the source says instead.
+  const soldCell = (x) => {
+    if (x.sold?.names?.length) {
+      const names = x.sold.names, shown = names.slice(0, 2).map(esc).join('<br>');
+      const more = names.length > 2 ? `<br><span class="tr-muted" title="${esc(names.slice(2).join(' · '))}">+${names.length - 2} more</span>` : '';
+      const src = x.sold.url ? ` <a href="${esc(safeUrl(x.sold.url) || '#')}" target="_blank" rel="noopener noreferrer" class="tr-link-quiet" title="${esc(x.sold.quote || '')}">source</a>` : '';
+      return `${shown}${more}${src}${x.sold.note ? `<span class="tr-about">${esc(x.sold.note)}</span>` : ''}`;
+    }
+    return `<span class="tr-muted">${esc(x.soldNote || 'Not stated')}</span>`;
+  };
+  // Under the kind: the stake bought, and whether a page says the deal is done (a listing is done by definition).
+  const statusLine = (x) => {
+    const bits = [];
+    if (x.stake) bits.push(esc(x.stake));
+    if (x.kind === 'ipo') bits.push('listed');
+    else if (x.status === 'completed') bits.push(x.completed ? `completed ${esc(day(x.completed))}` : 'completed');
+    else if (x.status === 'announced') bits.push('<span title="Signed or approved; no page read says it has closed">agreed</span>');
+    return bits.length ? `<span class="tr-about">${bits.join(' · ')}</span>` : '';
+  };
+  const tr = rows.map((x) => `<tr><td class="tr-nowrap">${esc(day(x.date))}</td><td><span class="tr-strong">${esc(x.company)}</span>${inTheme.has(key(x.company)) ? ' <span class="tr-pill">In this theme</span>' : ''}${x.fit === 'partly' ? ' <span class="tr-pill is-muted" title="A diversified supplier: defence and aerospace are some of its markets, not all">Partly defence</span>' : ''}${x.what ? `<span class="tr-about">${esc(x.what)}</span>` : ''}</td><td class="tr-nowrap"><span class="tr-exit tr-exit-${esc(x.kind)}">${esc(EXIT_KIND[x.kind] || x.kind)}</span>${statusLine(x)}</td><td>${esc(x.counterparty || '—')}</td><td class="tr-sold">${soldCell(x)}</td><td class="r tr-size">${x.size && x.size !== 'Not disclosed' ? esc(cr(x.size)) : '<span class="tr-muted">Not disclosed</span>'}</td><td>${x.url ? `<a href="${esc(safeUrl(x.url) || '#')}" target="_blank" rel="noopener noreferrer" class="tr-link" title="${esc(x.quote || '')}">${esc(x.publisher || 'source')}</a>` : ''}${x.done?.url ? `<span class="tr-about"><a href="${esc(safeUrl(x.done.url) || '#')}" target="_blank" rel="noopener noreferrer" class="tr-link-quiet" title="${esc(x.done.quote || '')}">completion · ${esc(x.done.publisher || 'source')}</a></span>` : ''}</td></tr>`);
+  const filed = (research?.filed || []).filter((x) => x.url);
+  return card('Exits', rows.length
+    ? `<p class="tr-big-note"><b>${ipos.length}</b> listing${ipos.length === 1 ? '' : 's'} and <b>${deals}</b> acquisition${deals === 1 ? '' : 's'} of privately held Indian defence & aerospace companies${since ? ` since ${since}` : ''}${fundsOut ? `; in <b>${fundsOut}</b> of them a fund or investment firm is named as selling` : ''}.${agreed ? ` ${agreed} acquisition${agreed === 1 ? ' is' : 's are'} agreed but not yet confirmed complete.` : ''}</p>
+      <table class="tr-table tr-compact" data-tr-list="exits"><thead><tr><th>Date</th><th>Company</th><th>Exit</th><th>Market / buyer</th><th>Investors who sold</th><th class="r">Size</th><th>Source</th></tr></thead><tbody>${moreRows('exits', tr, { show: 8, open, cols: 7 })}</tbody></table>
+      ${filed.length ? `<p class="tr-mini-h">Filed to list, not listed yet (${filed.length})</p><p class="tr-note">${filed.map((x) => `<a href="${esc(safeUrl(x.url) || '#')}" target="_blank" rel="noopener noreferrer" class="tr-link" title="${esc(x.quote || '')}">${esc(x.company)}</a> <span class="tr-muted">(filed ${esc(day(x.date))}${x.label && x.label !== 'filed' ? ` · ${esc(x.label)}` : ''})</span>`).join(' · ')}</p>` : ''}
+      <p class="tr-note">From the desk’s web research (${esc(day(research?.asOf))}); every row links to the page that states it — hover the source for its words. A listing counts when a privately held company lists on NSE or BSE (main board or SME); an acquisition counts when control changes hands. Minority stakes, funding rounds and joint ventures are not exits, and government companies listed by sale of the government’s shares are left out. Size is the whole offer for a listing (new shares and shares sold) and the stated price for an acquisition. “Investors who sold” names only funds and investment firms an offer document or deal report names — never the founders.</p>`
+    : `<p class="tr-big-note">No acquisition, merger or listing of a private company in this theme is in the captures.</p><p class="tr-note">The captures report announced deals from Inc42 and the funding news; an exit nobody reported is not here.</p>`, { id: 'exits', wide: true });
 }
 // The city with where it came from: a funding headline or a cited web page links to its source; the AI
 // reading is tagged AI. A company placed by none says so in words rather than a bare dash.
@@ -236,15 +334,21 @@ function companiesCard(r) {
 
 // ---- The listed industry, read like a sector page --------------------------------------------------------
 const READING_SHORT = { b2b2g: '2nd order · supplies defence businesses', direct: '1st order · sells to government', prime: '1st order · defence business', both: 'Both', unknown: 'Customer not named yet' };
-function industryCard(r, d) {
+// The role, linked to the newest filing it is read from (the filing's own words on hover).
+function roleCell(x) {
+  const label = READING_SHORT[x.reading] || x.reading;
+  const ev = (x.evidence || []).find((e) => e.url) || null;
+  return ev ? `<a href="${esc(safeUrl(ev.url) || '#')}" target="_blank" rel="noopener noreferrer" class="tr-link-quiet" title="${esc(`${day(ev.date)} · ${ev.source || 'Filing'}: ${String(ev.text || '').slice(0, 240)}`)}">${esc(label)}</a>` : esc(label);
+}
+function industryCard(r, d, open = new Set()) {
   const I = r.industry;
   const stat = (label, value, sub) => `<div class="tr-stat"><p>${esc(label)}</p><p class="tr-stat-v">${value}</p>${sub ? `<p class="tr-stat-s">${esc(sub)}</p>` : ''}</div>`;
   const stats = `<div class="tr-stats">${stat('Companies', String(I.companies), `${I.prime} defence businesses · ${I.b2b2g} supply them · ${I.direct} sell to government`)}${stat('Market cap', esc(I.withCap ? inr(I.marketCapCr) : '—'), `${I.withCap} with a figure`)}${stat('Median P/E', esc(num(I.medianPe)), `${I.withPe} companies`)}${stat('Median P/B', esc(num(I.medianPb, 2)), `${I.withPb} companies`)}
     ${stat('1 day', `<span class="${tone(I.change1d.value)}">${esc(pct(I.change1d.value))}</span>`, `${I.change1d.n} priced · by market cap`)}${stat('1 month', `<span class="${tone(I.change1m.value)}">${esc(pct(I.change1m.value))}</span>`, `${I.change1m.n} priced · by market cap`)}${stat('6 months', `<span class="${tone(I.change6m.value)}">${esc(pct(I.change6m.value))}</span>`, `${I.change6m.n} priced · by market cap`)}</div>`;
-  const row = (x) => `<tr><td><span class="tr-strong">${esc(x.name)}</span> <span class="tr-muted">${esc(x.ticker || screenerCode(x) || '')}</span>${x.inBook ? ' <span class="tr-pill">Your holding</span>' : ''}</td><td class="tr-muted">${esc(READING_SHORT[x.reading] || x.reading)}</td>
+  const row = (x) => `<tr><td><span class="tr-strong">${esc(x.name)}</span> <span class="tr-muted">${esc(x.ticker || screenerCode(x) || '')}</span>${x.inBook ? ' <span class="tr-pill">Your holding</span>' : ''}</td><td class="tr-muted">${roleCell(x)}</td>
     <td class="r">${figure(x, 'cmp', Number.isFinite(x.cmp) ? `₹${x.cmp.toLocaleString('en-IN')}` : '—')}</td><td class="r ${tone(x.change1d)}">${figure(x, 'change1d', pct(x.change1d))}</td><td class="r ${tone(x.change1m)}">${figure(x, 'change1m', pct(x.change1m))}</td><td class="r ${tone(x.return6m)}">${figure(x, 'return6m', pct(x.return6m))}</td>
     <td class="r">${figure(x, 'marketCapCr', inr(x.marketCapCr))}</td><td class="r">${figure(x, 'pe', num(x.pe))}</td><td class="r">${figure(x, 'pb', num(x.pb, 2))}</td><td class="r">${(x.primeOrders || 0) + (x.govOrders || 0)}</td></tr>`;
-  const rows = r.listed.map(row).join('') + (r.mentions.length ? `<tr class="tr-group"><td colspan="10">Also mention defence in their filings, customer not named yet — not in the totals above (${r.mentions.length})</td></tr>${r.mentions.map(row).join('')}` : '');
+  const rows = r.listed.map(row).join('') + (r.mentions.length ? `<tr class="tr-group"><td colspan="10">Also mention defence in their filings, customer not named yet — not in the totals above (${r.mentions.length})</td></tr>${moreRows('mentions', r.mentions.map(row), { show: 0, open, cols: 10 })}` : '');
   return card('Listed companies — the industry', `${stats}<div class="tr-scroll"><table class="tr-table"><thead><tr><th>Company</th><th>Role</th><th class="r">Price</th><th class="r">1D</th><th class="r">1M</th><th class="r">6M</th><th class="r">Market cap</th><th class="r">P/E</th><th class="r">P/B</th><th class="r">Defence orders</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="tr-note">The totals and medians cover the ${I.companies} companies the theme can place: a defence business, a supplier its own filings name, or an exchange industry of Aerospace & Defence. Market cap, P/E and P/B as Screener publishes them (read ${esc(day(d.inputs?.fundamentalsAt))}); price and moves from the daily price capture (${esc(day(d.inputs?.pricesAsOf))} close). A company those captures do not carry (SME listings, recent IPOs) is read from Screener’s own company page and chart${d.inputs?.marketExtraAt ? ` (${esc(day(d.inputs.marketExtraAt))})` : ''} — hover a figure to see. A figure that does not exist says why: Loss (no P/E), New listing (not six months of prices yet), Not traded. Industry moves are weighted by market cap over the companies priced. Role is read from the buyer its own filings name.</p>`, { id: 'industry', wide: true });
 }
@@ -254,14 +358,14 @@ function newsCard(d) {
 }
 
 /** The whole report. `ctx` is the market context (null for a theme without one). */
-export function themeReportHtml(theme, d, r, { ctx = null, measure = 'count', stage = 'all', ai = {} } = {}) {
+export function themeReportHtml(theme, d, r, { ctx = null, exits = null, measure = 'count', stage = 'all', ai = {}, open = new Set() } = {}) {
   return `<div class="tr" data-theme-report>
     <div class="tr-hero"><div><p class="tr-kicker">Sector report</p><h3 class="tr-title">${esc(theme.label)}</h3><p class="tr-lede">${esc(theme.include || '')}</p></div></div>
     ${snapshot(theme, d, r)}
     <div class="tr-section-head"><h3 class="tr-h2">Private companies</h3><p class="tr-sub">Funding rounds captured from Inc42 and the funding news${r.years.length ? `, ${r.years[0]}–${r.years.at(-1)}` : ''}. Private first, as the desk reads it.</p>${r.built?.rounds === false ? '<p class="tr-note tr-pending" data-tr-pending>Round-by-round detail is being rebuilt; the charts below fill after the next theme build (it runs after each capture).</p>' : ''}</div>
-    <div class="tr-grid">${fundingByYear(r, measure)}${biggest(r)}${valuations(r)}${exitsCard(r)}${mapCard(r, stage, ai)}${segmentsCard(r)}${investorsCard(r)}${companiesCard(r)}</div>
+    <div class="tr-grid">${fundingByYear(r, measure)}${biggest(r)}${valuations(r, open)}${exitsCard(r, open, exits, d)}${mapCard(r, stage, ai)}${segmentsCard(r)}${investorsCard(r)}${companiesCard(r)}</div>
     ${marketSection(ctx)}
-    <div class="tr-section-head"><h3 class="tr-h2">Listed companies</h3><p class="tr-sub">First order sells to the forces or is a defence business; second order supplies those businesses (B2B2G). The Public tab has every filing behind each reading.</p></div>
-    <div class="tr-grid">${industryCard(r, d)}${newsCard(d)}</div>
+    <div class="tr-section-head"><h3 class="tr-h2">Listed companies</h3><p class="tr-sub">First order sells to the forces or is a defence business; second order supplies those businesses (B2B2G). A role links to the filing it is read from.</p></div>
+    <div class="tr-grid">${industryCard(r, d, open)}${newsCard(d)}</div>
   </div>`;
 }

@@ -6019,6 +6019,19 @@ Listed companies the daily captures do not price are read from Screener's own pa
 (`scrape-theme-market.mjs` → `themes/market-extra.json`, every 6 hours in `theme-tracker.yml`); only a
 missing field is filled, labelled on hover. A figure that does not exist says why: Loss, New listing, Not
 traded. `verify-theme-market.mjs` is the test.
+**Report only, charts with hovers, cited exits (10 December 2026; the founder: "ig report is only useful … just
+hide from the live dashboard").** Themes shows the Report alone: Private, Public, Defence programmes, What's new
+and Theses are HIDDEN, not deleted — their code, data and builds stay, and a device with
+`localStorage['glow:themes:all-views'] = '1'` shows the old toggles again. Every chart mark carries a
+`data-tip` payload drawn by `ui/chart-tip.js` (one floating card on `<body>`, built with textContent, colour
+keys limited to `var(--tr-…)` or a hex; hover and keyboard focus); stage colours are one validated gold ramp
+(`--tr-s-*` on `.tr, .tr-tip`, light and dark); axes step in round numbers; each chart has a "Show the
+numbers" table. Long lists (valuations counted, exits, mentions) show their first rows and a Show all.
+**Exits** read `data/defence-india-exits.js`: listings of privately held defence & aerospace companies (NSE/BSE,
+main board or SME) and acquisitions where control changed hands, from the desk's web research — every row
+with its page and the page's words, the funds that sold named from the offer document or deal report (never
+the founders), draft prospectuses listed apart; minority stakes, rounds, joint ventures and government
+disinvestment listings are not exits. Add a row only with its url and quote.
 
 **Private company popup (GLOW-OWNED, 9 December 2026; the founder: "no description found" must never
 show).** Clicking a Private Market company opens a centred popup (`ui/private-company-popup.js`, `.pcp-*`

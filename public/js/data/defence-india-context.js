@@ -5,9 +5,10 @@
 // computed, converted or forecast by this dashboard: a share is the share the source printed; a revised
 // year carries the revision in its note; a figure the source rounds ("₹1.78 lakh crore") is marked rounded.
 // What could not be found is listed in `notFound` and shown as a gap, never filled.
-// Read from the sources on 2026-12-09. To update: replace a series' points and its source together.
+// Read from the sources on 2026-12-09 and re-checked figure by figure on 2026-12-10 (28 items: no mock or
+// invented figure; one exact BE figure, one source link, one derived share and two newer figures corrected). To update: replace a series' points and its source together.
 export const DEFENCE_INDIA_CONTEXT = Object.freeze({
- "asOf": "2026-12-09",
+ "asOf": "2026-12-10",
  "series": {
   "sipri-milex-top5-2025": {
    "id": "sipri-milex-top5-2025",
@@ -564,8 +565,8 @@ export const DEFENCE_INDIA_CONTEXT = Object.freeze({
    "points": [
     {
      "label": "BE 2022-23",
-     "value": 152000,
-     "note": "PIB prints 'Rs 1.52 lakh crore' (rounded)"
+     "value": 152369.61,
+     "note": "₹1,52,369.61 crore — Standing Committee on Defence, 21st Report (Mar 2026), table of BE by year; PIB prints it rounded as 'Rs 1.52 lakh crore'"
     },
     {
      "label": "BE 2023-24",
@@ -642,7 +643,7 @@ export const DEFENCE_INDIA_CONTEXT = Object.freeze({
     {
      "label": "2025",
      "value": 247,
-     "note": "'2025 YTD' at report time; record, led by Raphe mPhibr $100M Series B"
+     "note": "'2025 YTD' at report time (Jan 2026); record, led by Raphe mPhibr $100M Series B. A later article (Outlook Business, 1 Nov 2026) quotes Tracxn at $282.5M for 2025 and $135.2M for 2024 without saying what it counts; this chart keeps the Jan 2026 report's own figures"
     }
    ],
    "source": {
@@ -701,7 +702,7 @@ export const DEFENCE_INDIA_CONTEXT = Object.freeze({
     {
      "label": "2026 YTD (to Jul)",
      "value": 113,
-     "note": "'Nearly', 24 rounds"
+     "note": "'Nearly', 24 rounds — printed by Entrepreneur India from the same Tracxn report: 'Nearly USD 113 million across 24 rounds have already come in 2026 YTD.'"
     }
    ],
    "source": {
@@ -781,8 +782,8 @@ export const DEFENCE_INDIA_CONTEXT = Object.freeze({
   },
   "exports-fy26-9m": {
    "id": "exports-fy26-9m",
-   "text": "Defence exports in FY2025-26 up to 31 Dec 2025 were ₹25,929 crore, per the Standing Committee on Defence.",
-   "value": "₹25,929 crore",
+   "text": "Defence exports in FY2025-26 reached ₹27,085 crore by 31 Jan 2026, per the Standing Committee on Defence ('Exports till 31.01.2026 is Rs. 27,085 Cr.').",
+   "value": "₹27,085 crore (to 31 Jan 2026)",
    "source": {
     "name": "Standing Committee on Defence, 22nd Report",
     "url": "https://sansad.in/getFile/app/lsscommittee/Defence/18_Defence_22.pdf?source=app",
@@ -791,13 +792,20 @@ export const DEFENCE_INDIA_CONTEXT = Object.freeze({
   },
   "contracts-fy25": {
    "id": "contracts-fy25",
-   "text": "In 2024-25 the MoD signed a record 193 contracts worth ₹2,09,050 crore, of which 177 worth ₹1,68,922 crore went to domestic industry (81%).",
+   "text": "In 2024-25 the MoD signed 193 contracts worth ₹2,09,050 crore, of which 177 worth ₹1,68,922 crore went to domestic industry (about 81% by value — this dashboard's division of the two printed figures). In 2025-26 it signed contracts for 503 proposals worth ₹2.28 lakh crore, the highest in any year (PIB, 27 Mar 2026).",
    "value": "₹1,68,922 crore domestic of ₹2,09,050 crore",
    "source": {
     "name": "PIB backgrounder 'Defence Atmanirbharta: Record Production and Exports'",
     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251120699601.pdf",
     "published": "2025-11-20"
-   }
+   },
+   "additionalSources": [
+    {
+     "name": "PIB release 2246125 (FY2025-26 contracts: 503 proposals, Rs 2.28 lakh crore)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2246125",
+     "published": "2026-03-27"
+    }
+   ]
   },
   "aon-2024-indigenous": {
    "id": "aon-2024-indigenous",
@@ -853,9 +861,9 @@ export const DEFENCE_INDIA_CONTEXT = Object.freeze({
  "notFound": [
   "Public vs private split of defence production for FY2016-17 to FY2018-19: no published year-wise split found. The PIB chart starts at FY2019-20, and a Dec 2021 reply covers only FY20 and FY21 (DPSUs, OFB, other PSUs, private).",
   "Revised DPSU/private split for FY2024-25 in crore: only percentages are published (23%, restated 22%). The Standing Committee's 'DPSUs ₹1,11,905 crore' counts the 16 DPSUs only, excluding other PSUs, so private value should not be derived from it.",
-  "An exact (unrounded) FY2025-26 production figure from a primary MoD/PIB source: PIB prints only 'Rs 1.78 lakh crore'. IBEF's 1,77,995 is secondary.",
+  "An exact (unrounded) FY2025-26 production figure from a primary MoD/PIB source: PIB prints only 'Rs 1.78 lakh crore' (its 17 Jun 2026 backgrounder gives FY2024-25 exactly, Rs 1,54,071 crore). IBEF's 1,77,995 is secondary.",
   "Private/DPSU percentage split of exports for FY2016-17 to FY2022-23, and a published private-share % for FY24 and FY25 (only crore values are published).",
-  "Actual year-wise foreign vs domestic share of capital acquisition after FY2021-22: only budget earmarks (75%) and contract/AoN shares were found. There is also no MoD series for total import spend across all heads.",
+  "Actual year-wise foreign vs domestic share of capital acquisition after FY2021-22: the Standing Committee's 21st Report (Mar 2026) now prints FY2024-25 domestic spend of ₹1,17,185.91 crore (88.22%) and FY2025-26 to Jan 2026 of ₹88,577.84 crore (69.80%), but a second table in the same report gives ₹1,28,339.05 crore for FY2024-25, so no single series is charted. There is also no MoD series for total import spend across all heads.",
   "The primary Lok Sabha reply (9 Aug 2024) for the FY2024-25 domestic earmark: it is hosted on eparlib.nic.in, which is blocked in this session's network and would need to be allowed. The figure comes from a Tribune report.",
   "Defence-tech VC for 2017–2020 and spacetech VC for 2022–2024: not given in the Tracxn coverage found. No Venture Intelligence data was accessible. Trackers disagree sharply: Inc42 reportedly puts defence-tech at about $68M in 2025 of about $78M over a decade (not verified first-hand). Treat all VC figures as tracker estimates with differing definitions.",
   "India's military spending as a share of GDP for 2025: not printed for India in the SIPRI fact sheet text I extracted."

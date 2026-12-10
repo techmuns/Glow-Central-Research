@@ -87,7 +87,7 @@ export function themeReport(d, { aiByName = () => null } = {}) {
     const count = {}, usd = {};
     for (const s of STAGES) { const rs = inYear.filter((r) => r.stage === s.id); count[s.id] = rs.length; usd[s.id] = rs.reduce((a, r) => a + (r.currency === 'USD' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0); }
     const inr = inYear.filter((r) => r.currency === 'INR' && Number.isFinite(r.amountValue));
-    return { year: y, rounds: inYear.length, count, usd, usdRounds: inYear.filter((r) => r.currency === 'USD' && Number.isFinite(r.amountValue)).length,
+    return { year: y, rounds: inYear.length, companies: new Set(inYear.map((r) => r.company)).size, count, usd, usdRounds: inYear.filter((r) => r.currency === 'USD' && Number.isFinite(r.amountValue)).length,
       inrRounds: inr.length, inrCr: inr.reduce((a, r) => a + r.amountValue, 0), noAmount: inYear.filter((r) => !Number.isFinite(r.amountValue)).length };
   });
   const totals = {

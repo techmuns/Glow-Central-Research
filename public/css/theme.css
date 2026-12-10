@@ -2109,3 +2109,97 @@ html[data-theme="dark"] .tr-deal-amount, html[data-theme="dark"] .tr-link, html[
 [data-active-tab="themes"] [data-theme-map] .text-\[11px\] { font-size: 12px; }
 .theme-view-note { margin: -4px 0 10px; font-size: 14px; color: rgb(var(--text-slate-600, 71 85 105)); }
 .tr-group td { padding: 10px; font-size: 12.5px; font-weight: 700; color: rgb(var(--text-slate-600, 71 85 105)); background: rgb(var(--surface-slate-50, 248 250 252)); }
+
+/* GLOW-OWNED (founder, 10 Dec 2026: "chart formatting should be super duper good and chart hovers super
+   attractive"). The Report's chart palette (validated with the dataviz palette checker), its marks, and the
+   one floating tooltip (ui/chart-tip.js). Light and dark are each their own steps, not a flip. */
+.tr, .tr-tip {
+  --tr-s-seed: #c8a24a; --tr-s-early: #a5812a; --tr-s-growth: #80621a; --tr-s-late: #5a440f;
+  --tr-s-other: #2f7ca8; --tr-s-unspecified: #9aa4b2;
+  --tr-c-main: #8a6a1c; --tr-c-muted: #c9cfd8; --tr-c-second: #2f7ca8;
+  --tr-grid: rgb(var(--edge-slate-100, 241 245 249)); --tr-base: rgb(var(--edge-slate-300, 203 213 225));
+}
+html[data-theme="dark"] .tr, html[data-theme="dark"] .tr-tip {
+  --tr-s-seed: #7a5e1f; --tr-s-early: #a5812a; --tr-s-growth: #c8a24a; --tr-s-late: #e3c77c;
+  --tr-s-other: #58a6dc; --tr-s-unspecified: #525d70;
+  --tr-c-main: #d9b866; --tr-c-muted: #4b596e; --tr-c-second: #58a6dc;
+  --tr-grid: rgb(255 255 255 / .07); --tr-base: rgb(255 255 255 / .22);
+}
+.tr-gl { stroke: var(--tr-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.tr-gl.is-base { stroke: var(--tr-base); }
+.tr-ax { font-size: 11px; fill: rgb(var(--text-slate-500, 100 116 139)); font-variant-numeric: tabular-nums; }
+.tr-xl { font-size: 11.5px; font-weight: 600; fill: rgb(var(--text-slate-600, 71 85 105)); }
+.tr-vl { font-size: 11.5px; font-weight: 800; fill: rgb(var(--text-slate-800, 30 41 59)); font-variant-numeric: tabular-nums; }
+.tr-hit { fill: transparent; }
+.tr-mark { cursor: default; outline: none; }
+.tr-mark path, .tr-mark rect:not(.tr-hit), .tr-dot-c { transition: opacity .18s ease, filter .18s ease; }
+.tr-chart.has-hot .tr-mark:not(.tr-hot) path, .tr-chart.has-hot .tr-mark:not(.tr-hot) rect:not(.tr-hit), .tr-chart.has-hot .tr-mark:not(.tr-hot) .tr-dot-c { opacity: .38; }
+.tr-chart.has-hot .tr-mark:not(.tr-hot) .tr-vl { opacity: .45; }
+.tr-mark.tr-hot .tr-hit { fill: rgb(var(--surface-slate-100, 241 245 249) / .55); }
+html[data-theme="dark"] .tr-mark.tr-hot .tr-hit { fill: rgb(255 255 255 / .05); }
+.tr-mark.tr-hot path, .tr-mark.tr-hot rect:not(.tr-hit) { filter: brightness(1.08) saturate(1.1); }
+.tr-mark:focus-visible .tr-hit { fill: transparent; stroke: rgb(var(--surface-indigo-500, 195 169 98)); stroke-width: 1.5; }
+/* Horizontal ranked bars: no track, a rounded data-end, the whole row is the target. */
+.tr-hbars .tr-hbar { padding: 3px 6px; margin: 0 -6px; border-radius: 8px; transition: background .15s ease, opacity .18s ease; }
+.tr-hbars .tr-hbar-track { background: none; height: 14px; border-radius: 0 4px 4px 0; }
+.tr-hbars .tr-hbar-track span { border-radius: 0 4px 4px 0; transition: filter .18s ease; }
+.tr-hbars.has-hot .tr-hbar:not(.tr-hot) { opacity: .5; }
+.tr-hbars .tr-hbar.tr-hot { background: rgb(var(--surface-slate-50, 248 250 252)); }
+html[data-theme="dark"] .tr-hbars .tr-hbar.tr-hot { background: rgb(255 255 255 / .04); }
+.tr-hbars .tr-hbar:focus-visible { box-shadow: inset 0 0 0 1.5px rgb(var(--surface-indigo-500, 195 169 98)); }
+/* The map: soft gold discs with a surface ring; the hovered city lifts. */
+.tr-dot-c { fill: var(--tr-c-main); fill-opacity: .78; stroke: rgb(var(--surface-white, 255 255 255)); stroke-width: 2; }
+.tr-city.tr-hot .tr-dot-c { fill-opacity: 1; filter: drop-shadow(0 4px 8px rgb(138 106 28 / .35)); }
+.tr-map-l { font-size: 11px; font-weight: 700; fill: rgb(var(--text-slate-700, 51 65 85)); paint-order: stroke; stroke: rgb(var(--surface-slate-50, 248 250 252)); stroke-width: 3px; stroke-linejoin: round; }
+html[data-theme="dark"] .tr-map-l { stroke: rgb(22 33 52); }
+/* The tooltip: value first, label second, a short line key in the series colour. */
+.tr-tip { position: fixed; left: 0; top: 0; z-index: 80; max-width: 320px; padding: 10px 12px; border-radius: 12px; pointer-events: none;
+  background: rgb(255 255 255 / .97); color: #0f172a; font-size: 13px; line-height: 1.35;
+  box-shadow: 0 12px 32px -10px rgb(15 23 42 / .35), 0 0 0 1px rgb(15 23 42 / .07); backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .12s ease; will-change: transform; }
+.tr-tip.is-on { opacity: 1; }
+html[data-theme="dark"] .tr-tip { background: rgb(15 23 42 / .97); color: #f1f5f9; box-shadow: 0 12px 32px -10px rgb(0 0 0 / .6), 0 0 0 1px rgb(255 255 255 / .1); }
+.tr-tip-t { margin-bottom: 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8a6a1c; }
+html[data-theme="dark"] .tr-tip-t { color: #d9c48f; }
+.tr-tip-rows { display: flex; flex-direction: column; gap: 3px; }
+.tr-tip-row { display: grid; grid-template-columns: 14px auto 1fr; align-items: center; gap: 8px; }
+.tr-tip-row b { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tr-tip-row span { color: #64748b; font-size: 12.5px; }
+html[data-theme="dark"] .tr-tip-row span { color: #94a3b8; }
+.tr-tip-row.is-total { margin-top: 3px; padding-top: 4px; border-top: 1px solid rgb(148 163 184 / .3); }
+.tr-tip-key { width: 12px; height: 3px; border-radius: 2px; }
+.tr-tip-key.is-blank { background: none; }
+.tr-tip-row:has(.is-blank) { grid-template-columns: 0 auto 1fr; gap: 0 6px; }
+.tr-tip-row:has(.is-blank) b:empty { display: none; }
+.tr-tip-f { margin-top: 7px; font-size: 11.5px; color: #64748b; }
+html[data-theme="dark"] .tr-tip-f { color: #94a3b8; }
+@media (prefers-reduced-motion: reduce) { .tr-tip, .tr-mark path, .tr-mark rect, .tr-dot-c, .tr-hbars .tr-hbar { transition: none; } }
+@media print { .tr-tip { display: none; } }
+/* Show the numbers; Show all; compact list tables; basis pills. */
+.tr-tv { margin-top: 8px; }
+.tr-tv summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 700; color: rgb(var(--surface-indigo-600, 138 106 28)); }
+.tr-tv summary::-webkit-details-marker { display: none; }
+.tr-tv summary::before { content: "▸"; font-size: 10px; transition: transform .15s; }
+.tr-tv[open] summary::before { transform: rotate(90deg); }
+.tr-tv-body { margin-top: 6px; max-height: 320px; }
+.tr-compact td { padding: 7px 10px; font-size: 13.5px; }
+.tr-nowrap { white-space: nowrap; }
+.tr-more-tr td { padding: 8px 10px; border-top: 1px dashed rgb(var(--edge-slate-200, 226 232 240)); }
+.tr-more { padding: 5px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; color: rgb(var(--surface-indigo-600, 138 106 28)); background: rgb(var(--surface-indigo-50, 250 245 230)); box-shadow: inset 0 0 0 1px rgb(var(--surface-indigo-500, 195 169 98) / .45); cursor: pointer; }
+.tr-more:hover { background: rgb(var(--surface-indigo-500, 195 169 98) / .18); }
+html[data-theme="dark"] .tr-more { color: #e3c77c; background: rgb(255 255 255 / .05); }
+.tr-basis { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: rgb(var(--surface-slate-50, 248 250 252)); color: rgb(var(--text-slate-600, 71 85 105)); box-shadow: inset 0 0 0 1px rgb(var(--edge-slate-200, 226 232 240)); cursor: help; }
+.tr-basis-headline { background: rgb(var(--surface-emerald-50, 236 253 245)); color: #047857; box-shadow: none; }
+.tr-basis-press { background: rgb(var(--surface-indigo-50, 250 245 230)); color: #7a5c14; box-shadow: none; }
+.tr-basis-database { background: rgb(var(--surface-amber-50, 255 251 235)); color: #92400e; box-shadow: none; }
+html[data-theme="dark"] .tr-basis { background: rgb(255 255 255 / .06); color: #cbd5e1; }
+.tr-link-quiet { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.tr-link-quiet:hover { color: rgb(var(--surface-indigo-600, 138 106 28)); }
+.tr-exit { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.tr-exit-ipo { background: rgb(var(--surface-indigo-50, 250 245 230)); color: #7a5c14; }
+.tr-exit-acquisition, .tr-exit-majority, .tr-exit-merger { background: rgb(47 124 168 / .12); color: #1f5f86; }
+html[data-theme="dark"] .tr-exit-ipo { background: rgb(217 184 102 / .15); color: #e3c77c; }
+html[data-theme="dark"] .tr-exit-acquisition, html[data-theme="dark"] .tr-exit-majority, html[data-theme="dark"] .tr-exit-merger { background: rgb(88 166 220 / .15); color: #8cc4ea; }
+.tr-big-note b { font-weight: 800; color: rgb(var(--text-slate-900, 15 23 42)); }
+.tr .tr-sold { font-size: 12px; line-height: 1.45; min-width: 12rem; max-width: 18rem; }
+.tr .tr-size { min-width: 6.5rem; max-width: 10rem; white-space: normal; }

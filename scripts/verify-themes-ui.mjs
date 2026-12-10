@@ -72,8 +72,21 @@ const server = createServer(async (req, res) => {
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 try {
+  // Only the Report shows on the live dashboard (founder, 10 Dec 2026): no view toggles, the data kept.
+  {
+    const plain = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
+    const p0 = await plain.newPage();
+    await p0.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+    await p0.addInitScript(() => localStorage.setItem('glow:themes:view:v2', JSON.stringify({ theme: 'defence-components', view: 'public' })));
+    await p0.goto(`${origin}/#/research/themes`);
+    await p0.locator('[data-theme-report]').waitFor({ timeout: 30000 });
+    assert.equal(await p0.locator('[data-theme-views]').count(), 0, 'no view toggles on the live dashboard');
+    assert.equal(await p0.locator('[data-theme-view]').count(), 0);
+    await plain.close();
+  }
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
   await ctx.addInitScript(() => localStorage.setItem('glow:themes:seen:v1', JSON.stringify({ 'defence-components': '2026-06-01' })));
+  await ctx.addInitScript(() => localStorage.setItem('glow:themes:all-views', '1')); // the hidden views, for their own checks
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   await page.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));

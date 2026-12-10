@@ -6142,6 +6142,14 @@ Ministry of Defence via PIB and Parliament, MP-IDSA, Tracxn via PTI/IANS — eac
 date; revisions and rounding are noted per point and what could not be found is listed in `notFound`.
 No exchange rate is applied anywhere: dollar and rupee rounds are summed apart.
 
+**Exits (10 December 2026)** — `public/js/data/defence-india-exits.js` exports `DEFENCE_INDIA_EXITS = { asOf,
+exits: [{ date, company, kind: ipo | acquisition | majority | merger, counterparty (exchange and board, or the
+buyer), size (as published), what, url, publisher, quote (the page's own words), sold?: { names[], url, quote,
+note? } (funds and investment firms the offer document or deal report names as sellers), soldNote? ("New shares
+only — nobody sold", "No fund named as a seller"), fit?: "partly" (a diversified supplier) }], filed: [{
+company, date, label (filed | SEBI approved | withdrawn | approval lapsed), url, quote }] }`. The Report's
+Exits card merges these with the captured acquisitions (`themeReport(d).exits`), newest first.
+
 ## The AI company reading — `/api/private-company-ai` (GLOW-OWNED, 9 December 2026)
 
 What Private Market's company popup shows under *What it does* and *Competitors*. Contract:

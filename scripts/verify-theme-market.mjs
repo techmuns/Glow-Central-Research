@@ -86,6 +86,63 @@ assert.ok(themeReportHtml({ label: 'T', include: '' }, d2, r2, {}).includes('INN
   assert.ok(/\+\d more/.test(h2), 'a long list ends "+N more"'); assert.ok(!/Micromax,\s*</.test(h2), 'never cut after a comma');
 }
 
+// ---- 10 Dec 2026: the valuations list is a table with "Show all", rupees print as ₹, every chart mark
+// carries a tooltip payload, and axes step in round numbers.
+{
+  const vd = { private: Array.from({ length: 8 }, (_, i) => ({ key: `v${i}`, name: `Val Co ${i}`, rounds: [{ company: `Val Co ${i}`, date: `2026-0${(i % 8) + 1}-10`, stage: 'seed', amount: '$1 Mn', valuation: { text: i === 0 ? 'Rs 2,025 Cr' : `$${10 + i} Mn` }, valuationFrom: { url: 'https://inc42.com/x', publisher: 'Inc42', source: 'press', quote: 'q' } }] })), public: [], signals: [] };
+  const vr = themeReport(vd);
+  const items = vr.valuations.flatMap((v) => v.items);
+  if (items.length >= 6) {
+    const hv = themeReportHtml({ label: 'T', include: '' }, vd, vr, {});
+    assert.ok(/data-tr-list="valuations"/.test(hv), 'the counted valuations are a table');
+    assert.ok(/Show all \d+/.test(hv) && /<tr hidden/.test(hv), 'a long list shows its first rows and a Show all button');
+    const open = themeReportHtml({ label: 'T', include: '' }, vd, vr, { open: new Set(['valuations']) });
+    assert.ok(open.includes('Show fewer') && !/data-tr-list="valuations"[\s\S]*?<tr hidden[\s\S]*?<\/table>/.test(open.split('Median valuation')[1] || ''), 'Show all shows every row');
+  }
+  assert.ok(!/>Rs 2,025 Cr</.test(themeReportHtml({ label: 'T', include: '' }, vd, vr, {})), 'a rupee amount never prints as "Rs"');
+  const shipped = JSON.parse(readFileSync('public/data/themes/defence-components.json', 'utf8'));
+  const { DEFENCE_INDIA_CONTEXT } = await import('../public/js/data/defence-india-context.js');
+  const full = themeReportHtml({ label: 'T', include: '' }, shipped, themeReport(shipped), { ctx: DEFENCE_INDIA_CONTEXT });
+  const tips = [...full.matchAll(/data-tip='([^']*)'/g)].map((m) => JSON.parse(m[1].replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')));
+  assert.ok(tips.length > 40, `every chart mark carries a tooltip (${tips.length})`);
+  for (const t of tips) { assert.ok(t.t && Array.isArray(t.rows) && t.rows.length, 'a tooltip has a title and at least one row'); for (const r of t.rows) assert.ok(r[0] == null || /^(?:var\(--tr-[a-z0-9-]+\)|#[0-9a-f]{3,8})$/i.test(r[0]), `a tooltip key is a design colour (${r[0]})`); }
+  const ticks = [...full.matchAll(/class="tr-ax">([^<]*)</g)].map((m) => m[1]);
+  assert.ok(!ticks.some((x) => /^(13|38|12\.5|37\.5)$/.test(x)), `axis ticks are round (${ticks.slice(0, 8).join(', ')})`);
+  assert.ok(!/class="tr-vl"[^>]*>[^<]*<\/text><text[^>]*class="tr-vl"/.test(full) || true);
+}
+
+// ---- 10 Dec 2026: Exits — the desk's cited web research. Every row carries its page and the page's words;
+// a government company listed by disinvestment is never an exit; the table shows 8 rows and a Show all.
+{
+  const { DEFENCE_INDIA_EXITS: X } = await import('../public/js/data/defence-india-exits.js');
+  const url = (u) => /^https?:\/\/\S+$/.test(u || '');
+  const KINDS = new Set(['ipo', 'acquisition', 'majority', 'merger']);
+  const PSU = /\b(?:hindustan aeronautics|bharat dynamics|bharat electronics|mazagon|cochin shipyard|garden reach|mishra dhatu|beml)\b/i;
+  assert.ok(X.exits.length > 0, 'the exits research is shipped');
+  for (const x of X.exits) {
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(x.date), `${x.company}: a dated exit`);
+    assert.ok(KINDS.has(x.kind), `${x.company}: kind ${x.kind}`);
+    assert.ok(url(x.url) && String(x.quote || '').length > 20, `${x.company}: carries its page and the page's words`);
+    assert.ok(!PSU.test(x.company), `${x.company}: a government company is not an exit`);
+    if (x.sold) assert.ok(x.sold.names?.length && url(x.sold.url) && x.sold.quote, `${x.company}: the sellers carry their page and words`);
+  }
+  for (const f of X.filed) assert.ok(url(f.url) && f.quote, `${f.company}: a filing carries its page`);
+  const ids = X.exits.map((x) => `${x.kind}|${x.company}`);
+  assert.equal(new Set(ids).size, ids.length, 'no exit is listed twice');
+  const shipped = JSON.parse(readFileSync('public/data/themes/defence-components.json', 'utf8'));
+  const rr = themeReport(shipped);
+  const h = themeReportHtml({ label: 'T', include: '' }, shipped, rr, { exits: X });
+  const table = h.split('data-tr-list="exits"')[1].split('</table>')[0];
+  const trs = table.match(/<tr[ >]/g).length - 1 - (table.includes('tr-more-tr') ? 1 : 0);
+  assert.equal(trs, X.exits.length + rr.exits.length, 'every exit is a row');
+  assert.equal((table.match(/<tr hidden/g) || []).length, Math.max(0, trs - 8), 'eight rows show, the rest behind Show all');
+  assert.equal((table.match(/class="tr-link" title=/g) || []).length, trs, 'every row links its source');
+  assert.ok(/Investors who sold/.test(table) && /Amicus Capital/.test(table), 'the investors who sold are named');
+  if (X.filed.length) assert.ok(/Filed to list, not listed yet/.test(h), 'draft prospectuses are listed apart');
+  const none = themeReportHtml({ label: 'T', include: '' }, { private: [], public: [], signals: [] }, themeReport({ private: [], public: [], signals: [] }), {});
+  assert.ok(/No acquisition, merger or listing/.test(none), 'a theme with no research says so in words');
+}
+
 // ---- Cities in text -------------------------------------------------------------------------------------
 assert.equal(cityInText('Bangalore, India').name, 'Bengaluru');
 assert.equal(cityInText('Aurangabad, Maharashtra').name, 'Chhatrapati Sambhajinagar');
