@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-10T03:07:40.721Z",
+ "newsCapturedAt": "2026-12-10T04:05:41.520Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 43,
+   "count": 42,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/india-it-stocks-ai-bubble-cybersecurity-quantum-computing-cryptography-11796633137436.html",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 426,
+   "count": 425,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/ais-deflationary-impact-could-strengthen-the-us-economic-growth-outlook-200641718",
@@ -3633,8 +3633,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 58,
+   "count": 59,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/foxconn-eyes-server-manufacturing-in-india-amid-ai-infrastructure-boom/articleshow/136601353.cms",
+     "title": "Foxconn eyes server manufacturing in India",
+     "url": "https://economictimes.indiatimes.com/tech/technology/foxconn-eyes-server-manufacturing-in-india-amid-ai-infrastructure-boom/articleshow/136601353.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T00:30:00.000Z",
+     "firstSeenAt": "2026-12-10T03:09:28.597Z",
+     "term": "manufacturing"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/novo-nordisk-plea-vs-torrent-oral-semaglutide-weight-loss-drug-11796800484838.html",
      "title": "Delhi HC rejects Novo Nordisk's plea to stop Torrent from manufacturing oral semaglutide",
@@ -3894,15 +3903,6 @@
      "publisher": "Economic Times",
      "at": "2026-11-21T10:00:02.000Z",
      "firstSeenAt": "2026-11-21T10:35:46.361Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/ofbusiness-to-invest-rs-200-crore-in-andhra-pradesh-to-scale-up-apparel-manufacturing/articleshow/136045129.cms",
-     "title": "OfBusiness to invest Rs 200 crore in Andhra Pradesh to scale up apparel manufacturing",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/ofbusiness-to-invest-rs-200-crore-in-andhra-pradesh-to-scale-up-apparel-manufacturing/articleshow/136045129.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-21T04:52:21.000Z",
-     "firstSeenAt": "2026-11-21T06:10:35.682Z",
      "term": "manufacturing"
     }
    ]
@@ -4914,5 +4914,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-10T03:09:09.991Z"
+ "generatedAt": "2026-12-10T04:06:51.348Z"
 }
