@@ -89,7 +89,17 @@ try {
   await buyPriceCell.click();
   assert.equal(await page.locator('.sheet-editor-note').count(), 1, 'warm the preceding verbose editor');
   await page.locator('[data-sheet-input]').press('Escape');
-  const before = await page.locator('[data-sheet-table="portfolio"] tbody tr[data-row-key]').evaluateAll(rows => rows.map(row => row.dataset.rowKey));
+  // The sheet paints a screenful and streams the rest in (screener.js, data-rows-pending), so the
+  // membership is read only once every row has arrived. The synced book outgrew one screenful in
+  // December 2026 (78 public-direct rows), and a read before the fill compared 40 rows with 78.
+  const portfolioKeys = async () => {
+    await page.waitForFunction(() => {
+      const host = document.querySelector('[data-sheet-table="portfolio"] [data-score-table]');
+      return host && !host.hasAttribute('data-rows-pending');
+    });
+    return page.locator('[data-sheet-table="portfolio"] tbody tr[data-row-key]').evaluateAll(rows => rows.map(row => row.dataset.rowKey));
+  };
+  const before = await portfolioKeys();
   const dateCell = page.locator('[data-sheet-table="portfolio"] [data-sheet-edit][data-sheet-field="dateBought"]').first();
   await dateCell.click();
   assert.equal(await page.locator('[data-sheet-input]').getAttribute('type'), 'date', 'warm the preceding calendar editor');
@@ -163,7 +173,7 @@ try {
   await scope.getByRole('button', { name: 'Universe', exact: true }).click();
   await page.waitForURL(/scope=universe/);
   await page.waitForFunction(() => !document.querySelector('#content-host').inert);
-  const after = await page.locator('[data-sheet-table="portfolio"] tbody tr[data-row-key]').evaluateAll(rows => rows.map(row => row.dataset.rowKey));
+  const after = await portfolioKeys();
   assert.deepEqual(after, before, 'global research scope cannot change the Portfolio sheet membership');
   await page.locator('#tabbar-mount [data-tab-id="watchlist"]').click();
   await page.locator('[data-sheet-table="watchlist"] tbody tr[data-row-key="SBIN"]').waitFor();
