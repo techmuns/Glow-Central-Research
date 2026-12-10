@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-10T05:40:50.367Z",
+ "newsCapturedAt": "2026-12-10T06:58:41.783Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 95,
+   "count": 94,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/hdfc-bank-times-internet-launch-credit-card-with-entertainment-benefits-126120901279_1.html",
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 43,
+   "count": 42,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/india/maharashtra-to-approve-data-centres-only-after-addressing-public-environmental-concerns-minister/articleshow/136609804.cms",
@@ -1327,8 +1327,35 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 435,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/gadgets/nothing-ear-note-bring-ai-note-taking-to-wireless-earbuds-at-199-126121000379_1.html",
+     "title": "Nothing Ear (note) bring AI note-taking to wireless earbuds at $199",
+     "url": "https://www.business-standard.com/technology/gadgets/nothing-ear-note-bring-ai-note-taking-to-wireless-earbuds-at-199-126121000379_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T06:45:11.000Z",
+     "firstSeenAt": "2026-12-10T06:58:41.783Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/google-expands-gemini-ai-agent-globally-unveils-minis-for-workplace-tasks-126121000348_1.html",
+     "title": "Google expands Gemini AI agent globally, unveils Minis for workplace tasks",
+     "url": "https://www.business-standard.com/technology/tech-news/google-expands-gemini-ai-agent-globally-unveils-minis-for-workplace-tasks-126121000348_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T06:24:37.000Z",
+     "firstSeenAt": "2026-12-10T06:58:41.783Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/markets/interviews/nifty-50-in-2027-what-are-the-key-triggers-and-risks-indian-stock-market-mythili-balakrishnan-126121000145_1.html",
+     "title": "AI trade revival unlikely to alter India growth story: Mythili Balakrishnan",
+     "url": "https://www.business-standard.com/markets/interviews/nifty-50-in-2027-what-are-the-key-triggers-and-risks-indian-stock-market-mythili-balakrishnan-126121000145_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T06:13:22.000Z",
+     "firstSeenAt": "2026-12-10T06:58:41.783Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/ai-attacks-hit-unemployment-systems-in-17-us-states-7-take-portals-offline-126121000106_1.html",
      "title": "AI attacks hit unemployment systems in 17 US states, 7 take portals offline",
@@ -1569,33 +1596,6 @@
      "url": "https://www.livemint.com/market/mark-to-market/tech-mahindra-techm-ai-strategy-growth-margin-targets-share-price-outlook-11796712977336.html",
      "publisher": "Mint",
      "at": "2026-12-08T07:44:35.000Z",
-     "firstSeenAt": "2026-12-08T08:39:12.792Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/asia-first-look-another-morning-another-ai-hangover-200641667",
-     "title": "Asia First Look: Another Morning, Another AI Hangover",
-     "url": "https://in.investing.com/analysis/asia-first-look-another-morning-another-ai-hangover-200641667",
-     "publisher": "Investing.com",
-     "at": "2026-12-08T07:38:00.000Z",
-     "firstSeenAt": "2026-12-08T08:39:12.792Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/education/national-intelligence-test-2026-test-your-childs-iq-aptitude-and-ai-awareness/articleshow/136550160.cms",
-     "title": "National Intelligence Test 2026: Test your child’s IQ, aptitude and AI awareness",
-     "url": "https://economictimes.indiatimes.com/industry/services/education/national-intelligence-test-2026-test-your-childs-iq-aptitude-and-ai-awareness/articleshow/136550160.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-08T06:14:36.000Z",
-     "firstSeenAt": "2026-12-08T06:52:46.668Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/can-nvidia-overcome-mounting-challenges-to-its-ai-growth-story/slideshow/136551433.cms",
-     "title": "Can Nvidia overcome mounting challenges to its AI growth story?",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/can-nvidia-overcome-mounting-challenges-to-its-ai-growth-story/slideshow/136551433.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-08T06:01:14.000Z",
      "firstSeenAt": "2026-12-08T08:39:12.792Z",
      "term": "AI"
     }
@@ -2220,7 +2220,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 22,
+   "count": 21,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/layoffs-bite-again-why-is-spotify-cutting-5-workforce-inside-streaming-giant-s-push-to-reshape-operations-for-ai-era-11796838655885.html",
@@ -2409,15 +2409,6 @@
      "publisher": "Business Standard",
      "at": "2026-11-10T11:19:29.000Z",
      "firstSeenAt": "2026-11-10T11:40:01.555Z",
-     "term": "box office"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/entertainment/ranbir-s-ramayana-box-office-collection-day-5-crosses-500-cr-milestone-nc-126111000196_1.html",
-     "title": "Ranbir's Ramayana box office collection day 5 crosses 660 crore globally",
-     "url": "https://www.business-standard.com/entertainment/ranbir-s-ramayana-box-office-collection-day-5-crosses-500-cr-milestone-nc-126111000196_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-10T06:23:03.000Z",
-     "firstSeenAt": "2026-11-10T10:34:56.439Z",
      "term": "box office"
     }
    ]
@@ -3163,7 +3154,7 @@
    ]
   },
   "Logistics": {
-   "count": 18,
+   "count": 16,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/et-awards/product-of-the-year/from-faster-fulfilment-to-smarter-warehouses-is-your-product-solving-indias-logistics-challenge/articleshow/136551102.cms",
@@ -3307,24 +3298,6 @@
      "publisher": "Economic Times",
      "at": "2026-11-10T18:25:20.000Z",
      "firstSeenAt": "2026-11-10T20:54:41.318Z",
-     "term": "supply chain"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/fires-protests-and-pollution-apple-s-supply-chain-challenges-in-india-126111000237_1.html",
-     "title": "Fires, protests and pollution: Apple's supply chain challenges in India",
-     "url": "https://www.business-standard.com/india-news/fires-protests-and-pollution-apple-s-supply-chain-challenges-in-india-126111000237_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-10T06:25:52.000Z",
-     "firstSeenAt": "2026-11-10T10:34:56.439Z",
-     "term": "supply chain"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/fires-protests-pollution-how-apples-supply-chain-woes-in-india-have-evolved-over-the-years-tata-foxconn/articleshow/",
-     "title": "Fires, protests, pollution: How Apple's supply chain woes in India have caused troubles over the years",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/fires-protests-pollution-how-apples-supply-chain-woes-in-india-have-evolved-over-the-years-tata-foxconn/articleshow/135701067.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-10T06:06:04.000Z",
-     "firstSeenAt": "2026-11-10T10:34:56.439Z",
      "term": "supply chain"
     }
    ]
@@ -4201,8 +4174,17 @@
    ]
   },
   "Financial Services": {
-   "count": 105,
+   "count": 106,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/reits-or-mutual-funds-compare-income-taxes-costs-and-exit-options-126121000371_1.html",
+     "title": "Direct Reits or mutual funds: Compare income, taxes, costs and exit options",
+     "url": "https://www.business-standard.com/markets/news/reits-or-mutual-funds-compare-income-taxes-costs-and-exit-options-126121000371_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T06:40:30.000Z",
+     "firstSeenAt": "2026-12-10T06:58:41.783Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/nfo-alert-abakkus-mutual-fund-launches-open-ended-dynamic-asset-allocation-fund-check-closing-date-min-investment-11796840587689.html",
      "title": "NFO alert: Abakkus Mutual Fund launches open-ended dynamic asset allocation fund – Check closing date, min investment",
@@ -4463,15 +4445,6 @@
      "at": "2026-12-04T03:14:56.000Z",
      "firstSeenAt": "2026-12-04T07:18:27.375Z",
      "term": "Mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/largecap-mutual-funds-top-equity-categories-in-nov-2026-mirae-asset-dsp-lead-the-top-10-funds-ranking-see-full-list-11796316259286.html",
-     "title": "Large-cap mutual funds top equity categories in Nov 2026: Mirae Asset, DSP lead the top 10 funds ranking, see full list",
-     "url": "https://www.livemint.com/money/personal-finance/largecap-mutual-funds-top-equity-categories-in-nov-2026-mirae-asset-dsp-lead-the-top-10-funds-ranking-see-full-list-11796316259286.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T18:12:58.000Z",
-     "firstSeenAt": "2026-12-04T02:01:21.689Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -4932,5 +4905,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-10T05:57:34.741Z"
+ "generatedAt": "2026-12-10T06:59:45.972Z"
 }
