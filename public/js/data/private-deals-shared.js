@@ -97,8 +97,23 @@ const TITLE_PREFIX = /^(?:\[[^\]]{1,24}\]|\{[^}]{1,24}\}|(?:exclusive|breaking|u
 // "Story TV parent Eloelo", "YC-backed healthtech startup BioStack"). The name is what follows the last one.
 const DESCRIPTOR = /\b(?:startup|start-up|firm|platform|company|brand|maker|parent|player|provider|unicorn|marketplace|app|lender|label|chain|operator|developer|manufacturer|venture|business|outfit|major|aggregator|retailer|service|services|solutions? provider|network|label|house|studio|school|nbfc|fintech|edtech|healthtech|agritech|insurtech|proptech|spacetech|deeptech|cleantech|foodtech|traveltech|legaltech|wealthtech|ed-tech|e-commerce|d2c|saas|co|founder['’]s|'s|’s)\s+/gi;
 
+// "Sachin Bansal-backed Navi", "Actis-owned BluPine", "Bain-backed RSB Group": a headline names a company
+// by who stands behind it. The company is the name after the attribution, so the same company is one row
+// whichever backer a headline mentions (10 Dec 2026: "Navi" was three companies on the peers table).
+// Only a hyphenated attribution followed by a name is removed — at most five words before it, and a
+// name must remain — so a company whose own name is hyphenated ("Bi-Led") is never cut.
+const ATTRIBUTION = /^(?:[A-Z0-9][\w&.'’]*(?:\s+[\w&.'’]+){0,4}?)-(?:backed|led|owned|funded|founded|promoted|run|supported|incubated|controlled|anchored)\s+(?=\S)/;
+export function stripAttribution(name) {
+  let text = clean(name), m;
+  for (let i = 0; i < 2 && (m = ATTRIBUTION.exec(text)); i++) {
+    const rest = text.slice(m[0].length).trim();
+    if (!/^[A-Z0-9]/.test(rest) && !/^[a-z]+[A-Z]/.test(rest)) break;
+    text = rest;
+  }
+  return text;
+}
 export function companyName(raw) {
-  let text = clean(raw).replace(TITLE_PREFIX, '').replace(TITLE_PREFIX, '');
+  let text = stripAttribution(clean(raw).replace(TITLE_PREFIX, '').replace(TITLE_PREFIX, ''));
   let last = -1, m;
   DESCRIPTOR.lastIndex = 0;
   while ((m = DESCRIPTOR.exec(text))) last = m.index + m[0].length;
@@ -355,9 +370,16 @@ function sameDeal(a, b) {
  * publisher, credibility, url, title, publishedAt, firstSeenAt. Returns one deal per cluster with every
  * report kept under `sources` and every disagreement under `conflicts`.
  */
+// A name stored before stripAttribution existed is cleaned on read; the published name is kept beside it.
+const withSubject = (o) => {
+  if (!o?.company) return o;
+  const name = stripAttribution(o.company);
+  return name && name !== o.company ? { ...o, company: name, companyAsPublished: o.company } : o;
+};
 export function consolidateDeals(observations) {
   const groups = new Map();
-  for (const o of observations) {
+  for (const raw of observations) {
+    const o = withSubject(raw);
     const key = bucketOf(o.company);
     if (!key) continue;
     if (!groups.has(key)) groups.set(key, []);

@@ -5,7 +5,8 @@
 // a round, rarely a sector. A blank is filled in this order, and only a blank — a value a deal source
 // printed is never replaced:
 //   1. the SAME company's other captured deals (the sources' own words, one company);
-//   2. the desk's web research, public/data/private-company-sectors.json — every company with the page that
+//   2. the web research in public/data/private-company-sectors.json (the desk's, and since 10 Dec the hourly
+//      automatic lookup, scripts/fill-private-company-sectors.mjs, `method: 'auto'`) — every company with the page that
 //      states it and the page's own words (checked verbatim), one of the dashboard's sector names, and a
 //      confidence. A filled cell is marked on the table and its source is on hover.
 // A row the research found is NOT a startup deal (a listed company, a property sale, a government deal, a
@@ -56,19 +57,22 @@ export function withResearchedFields(rows, research = file) {
   const companies = research?.companies || {}, notStartup = research?.notStartup || {}, notFound = research?.notFound || {};
   const out = rows.map((r) => {
     if (!r || !FILLABLE.some((f) => blank(r[f]))) return r;
-    const k = companyKey(r.company);
-    const mine = own.get(k) || {}, web = companies[k] || null;
+    const k = companyKey(r.company), was = r.companyAsPublished ? companyKey(r.companyAsPublished) : null;
+    // A name cleaned of its backer ("Sachin Bansal-backed Navi" → "Navi") still finds research filed under
+    // the name as published.
+    const pick = (map) => map[k] || (was && map[was]) || null;
+    const mine = own.get(k) || {}, web = pick(companies);
     const values = {}, filled = {};
     for (const f of FILLABLE) {
       if (!blank(r[f])) continue;
       if (mine[f]) { values[f] = mine[f]; filled[f] = 'deal'; }
       else if (web?.[f]) { values[f] = web[f]; filled[f] = 'web'; }
     }
-    const nas = !web && notStartup[k] ? notStartup[k] : null;
-    const nf = notFound[k] || null;
+    const nas = !web ? pick(notStartup) : null;
+    const nf = pick(notFound);
     if (!Object.keys(filled).length && !nas && !nf) return r;
     return { ...r, ...values, filledFields: filled,
-      research: Object.values(filled).includes('web') ? { url: web.url, publisher: web.publisher, quote: web.quote, what: web.what, confidence: web.confidence } : null,
+      research: Object.values(filled).includes('web') ? { url: web.url, publisher: web.publisher, quote: web.quote, what: web.what, confidence: web.confidence, method: web.method === 'auto' ? 'auto' : 'desk' } : null,
       notStartup: nas, notFound: nf };
   });
   memo.set(rows, { research, out });

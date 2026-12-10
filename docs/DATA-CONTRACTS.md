@@ -6192,6 +6192,11 @@ names a company and a round, rarely a sector). The desk's web research, committe
 - `sector` is always one of the dashboard's canonical sector names (`canonicalSector(x) === x`), so the
   Sectors filter, the chart and the peers read it unchanged; a business model is the table's own spelling.
 - Every quote was checked word for word against the saved page before commit.
+- Since 10 Dec 2026 the hourly `private-company-sectors.yml` adds entries for new companies with
+  `"method": "auto"` and `"checkedAt"` (ISO): its quote must be found verbatim in the cited page's own text
+  before anything is written. `auto.attempts[<key>] = { name, at, result: found | not-a-startup-deal |
+  not-found | refused | failed, why? }` keeps a company from being asked again for 7 days; `auto.lastRunAt`
+  is the last run. The browser ignores `auto`.
 - Fill order, per blank field only: the same company's other captured deals, then this file. A printed value
   is never replaced. Rows carry `filledFields` (`{ sector: 'deal' | 'web' }`), `research` (url, publisher,
   quote, what, confidence), `notStartup` and `notFound`; the export adds *Sector / sub-sector / model from*

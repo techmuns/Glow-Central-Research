@@ -6044,7 +6044,13 @@ other deals, then from `public/data/private-company-sectors.json` (the desk's we
 dashboard's sector names, the page and its own words, checked verbatim, a confidence). A research fill shows a
 small gold dot with its source on hover; a row the research found is not a startup deal reads "Not a startup
 deal", a company no page describes "Not found" — never a guessed sector. The export names each field's basis.
-New deals arriving later can be blank until researched. `verify-private-company-research.mjs` is the test.
+New deals are looked up by the hourly `private-company-sectors.yml` (`scripts/fill-private-company-sectors.mjs`):
+the popup's own page reader, then Claude on Bedrock files the company under an existing sector and must
+quote words found verbatim in a linked page, or nothing is written (`method: 'auto'`, at most 12 a run, 60 a
+day, a company re-asked only after 7 days). A headline's backer prefix is not part of a company's name
+(`stripAttribution`: "Sachin Bansal-backed Navi" is Navi). `verify-private-company-research.mjs` is the test.
+**Inc42 fallback:** when the copied Inc42 capture's last source check is over 36 hours old (Sattva's job
+stalled on 26 Nov 2026), `private-market-funding-copy.yml` walks Inc42 itself with the same polite collector.
 
 **Private company popup (GLOW-OWNED, 9 December 2026; the founder: "no description found" must never
 show).** Clicking a Private Market company opens a centred popup (`ui/private-company-popup.js`, `.pcp-*`
