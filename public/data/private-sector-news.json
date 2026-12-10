@@ -1,13 +1,40 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-10T06:58:41.783Z",
+ "newsCapturedAt": "2026-12-10T17:40:12.934Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 94,
+   "count": 97,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
+     "title": "RBI proposes prior approval for trustee changes in trusts controlling NBFCs",
+     "url": "https://www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T15:56:20.000Z",
+     "firstSeenAt": "2026-12-10T16:40:47.302Z",
+     "term": "NBFCs"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/wealth/spend/upi-payments-making-you-overspend-5-ways-to-track-expenses-and-control-impulsive-purchases/articleshow/136616367.cms",
+     "title": "UPI payments: 5 ways to avoid impulse buys",
+     "url": "https://economictimes.indiatimes.com/wealth/spend/upi-payments-making-you-overspend-5-ways-to-track-expenses-and-control-impulsive-purchases/articleshow/136616367.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T08:42:28.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "UPI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/india-microfinance-overdue-loans-decline-september-2026-sidbi-equifax-report-126121000473_1.html",
+     "title": "Microfinance loans overdue by 30-179 days fall to 1.8% in Sept: Report",
+     "url": "https://www.business-standard.com/finance/news/india-microfinance-overdue-loans-decline-september-2026-sidbi-equifax-report-126121000473_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T07:39:41.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "Microfinance"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/hdfc-bank-times-internet-launch-credit-card-with-entertainment-benefits-126120901279_1.html",
      "title": "HDFC Bank, Times Internet launch credit card with entertainment benefits",
@@ -250,39 +277,57 @@
      "at": "2026-11-26T10:39:11.000Z",
      "firstSeenAt": "2026-11-26T11:15:37.717Z",
      "term": "credit cards"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/epfo-update-you-can-withdraw-1-000-from-your-pf-account-through-upi-launch-likely-by-december-end-2026-key-details-11795665296203.html",
-     "title": "EPFO update: You can withdraw  ₹1,000 from your PF account through UPI; launch likely by December-end 2026 — key details",
-     "url": "https://www.livemint.com/money/personal-finance/epfo-update-you-can-withdraw-1-000-from-your-pf-account-through-upi-launch-likely-by-december-end-2026-key-details-11795665296203.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T06:04:56.000Z",
-     "firstSeenAt": "2026-11-26T06:28:53.610Z",
-     "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/credit-card-spending-rises-20-to-2-45-lakh-crore-in-october-as-festive-shopping-boosts-consumer-demand-across-india-11795656778132.html",
-     "title": "Credit card spending rises 20% to  ₹2.45 lakh crore in October as festive shopping boosts consumer demand across India",
-     "url": "https://www.livemint.com/money/personal-finance/credit-card-spending-rises-20-to-2-45-lakh-crore-in-october-as-festive-shopping-boosts-consumer-demand-across-india-11795656778132.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T02:11:51.000Z",
-     "firstSeenAt": "2026-11-26T02:55:26.435Z",
-     "term": "Credit card"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/epfo-mulls-minimum-upi-withdrawals-of-1-000-eyes-december-end-rollout-126112501157_1.html",
-     "title": "EPFO mulls minimum UPI withdrawals of ₹1,000, eyes December-end rollout",
-     "url": "https://www.business-standard.com/finance/news/epfo-mulls-minimum-upi-withdrawals-of-1-000-eyes-december-end-rollout-126112501157_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T17:37:43.000Z",
-     "firstSeenAt": "2026-11-25T18:18:33.283Z",
-     "term": "UPI"
     }
    ]
   },
   "Ecommerce": {
-   "count": 57,
+   "count": 62,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/easing-competition-in-quick-commerce-may-boost-blinkit-s-profit-margins-126121001305_1.html",
+     "title": "Easing competition in quick commerce may boost Blinkit's profit margins",
+     "url": "https://www.business-standard.com/markets/news/easing-competition-in-quick-commerce-may-boost-blinkit-s-profit-margins-126121001305_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T14:49:23.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "quick commerce"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/new-fdi-rules-on-inventory-ownership-to-ease-e-commerce-exports-amazon-126121001234_1.html",
+     "title": "New FDI rules on inventory ownership to ease e-commerce exports: Amazon",
+     "url": "https://www.business-standard.com/companies/news/new-fdi-rules-on-inventory-ownership-to-ease-e-commerce-exports-amazon-126121001234_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T14:12:01.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "e-commerce"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/csr/policy/flipkart-sustainability-action-summit-making-sustainable-choices-easier/articleshow/136614365.cms",
+     "title": "Flipkart Sustainability Action Summit: Making sustainable choices easier",
+     "url": "https://economictimes.indiatimes.com/industry/csr/policy/flipkart-sustainability-action-summit-making-sustainable-choices-easier/articleshow/136614365.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T09:57:23.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "Flipkart"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/swiggys-instamart-to-exit-10-smaller-cities-what-we-know-about-its-plans-to-scale-back-operations-11796894147919.html",
+     "title": "Swiggy’s Instamart to exit 10 smaller cities: What we know about its plans to scale back operations",
+     "url": "https://www.livemint.com/companies/news/swiggys-instamart-to-exit-10-smaller-cities-what-we-know-about-its-plans-to-scale-back-operations-11796894147919.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T09:24:07.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "Instamart"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/dairy-shortage-hits-restaurants-cafes-and-bakeries-blinkit-instamart-cap-butter-and-ghee-purchases-11796887814833.html",
+     "title": "Dairy shortage hits restaurants, cafes and bakeries: Blinkit, Instamart cap butter and ghee purchases",
+     "url": "https://www.livemint.com/companies/dairy-shortage-hits-restaurants-cafes-and-bakeries-blinkit-instamart-cap-butter-and-ghee-purchases-11796887814833.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T07:39:22.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "Blinkit"
+    },
     {
      "id": "14100255",
      "title": "Quick commerce starts to feel the strain",
@@ -507,57 +552,21 @@
      "at": "2026-11-30T15:42:42.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Flipkart"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/d2c-firms-eye-double-digit-sales-growth-on-november-27-black-friday-126112600812_1.html",
-     "title": "D2C firms eye double-digit sales growth on November 27 Black Friday",
-     "url": "https://www.business-standard.com/industry/news/d2c-firms-eye-double-digit-sales-growth-on-november-27-black-friday-126112600812_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T18:00:11.000Z",
-     "firstSeenAt": "2026-11-26T18:17:59.573Z",
-     "term": "D2C"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/flipkarts-incoming-ceo-faces-a-multi-front-battle-11795691496329.html",
-     "title": "Flipkart’s incoming CEO faces a multi-front battle",
-     "url": "https://www.livemint.com/companies/news/flipkarts-incoming-ceo-faces-a-multi-front-battle-11795691496329.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T13:37:28.000Z",
-     "firstSeenAt": "2026-11-26T14:22:15.445Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/money/india-post-gets-1-141-crore-boost-how-centre-plans-to-modernise-postal-network-expand-e-commerce-logistics-11795696169578.html",
-     "title": "India Post gets  ₹1,141 crore boost: How Centre plans to modernise postal network, expand e-commerce logistics",
-     "url": "https://www.livemint.com/money/india-post-gets-1-141-crore-boost-how-centre-plans-to-modernise-postal-network-expand-e-commerce-logistics-11795696169578.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T13:02:53.000Z",
-     "firstSeenAt": "2026-11-26T14:22:15.445Z",
-     "term": "e-commerce"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/ordered-silver-coins-received-rakhis-5-online-shopping-lessons-from-delhi-consumer-commission-s-20-000-order-11795679154999.html",
-     "title": "Ordered silver coins, received rakhis: 5 online shopping lessons from Delhi Consumer Commission’s  ₹20,000 order",
-     "url": "https://www.livemint.com/money/personal-finance/ordered-silver-coins-received-rakhis-5-online-shopping-lessons-from-delhi-consumer-commission-s-20-000-order-11795679154999.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T08:22:35.000Z",
-     "firstSeenAt": "2026-11-26T09:55:02.407Z",
-     "term": "online shopping"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/from-amazon-battle-to-an-unfinished-ipo-kalyan-krishnamurthys-decade-long-journey-at-flipkart/articleshow/136177861.cms",
-     "title": "Kalyan's decade-long journey at Flipkart",
-     "url": "https://economictimes.indiatimes.com/tech/technology/from-amazon-battle-to-an-unfinished-ipo-kalyan-krishnamurthys-decade-long-journey-at-flipkart/articleshow/136177861.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T03:53:46.000Z",
-     "firstSeenAt": "2026-11-26T06:28:53.610Z",
-     "term": "Flipkart"
     }
    ]
   },
   "Enterprise Tech": {
    "count": 42,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/cybersecurity-must-be-foundational-to-digital-operations-meity-secretary-126121001286_1.html",
+     "title": "Cybersecurity must be foundational to digital operations: MeitY secretary",
+     "url": "https://www.business-standard.com/technology/tech-news/cybersecurity-must-be-foundational-to-digital-operations-meity-secretary-126121001286_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T14:41:03.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "Cybersecurity"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/india/maharashtra-to-approve-data-centres-only-after-addressing-public-environmental-concerns-minister/articleshow/136609804.cms",
      "title": "Maharashtra sets conditions for data centre push",
@@ -818,21 +827,21 @@
      "at": "2026-11-17T04:03:59.000Z",
      "firstSeenAt": "2026-11-17T04:39:51.713Z",
      "term": "data centres"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/news/blackstone-reit-to-buy-majority-stake-in-5-billion-amazon-data-center-portfolio/articleshow/135890381.cms",
-     "title": "Blackstone REIT to buy majority stake in $5 billion Amazon data center portfolio",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/blackstone-reit-to-buy-majority-stake-in-5-billion-amazon-data-center-portfolio/articleshow/135890381.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-16T13:04:02.000Z",
-     "firstSeenAt": "2026-11-16T14:27:50.078Z",
-     "term": "data center"
     }
    ]
   },
   "Cleantech": {
    "count": 99,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/european-auto-suppliers-feel-left-behind-in-ev-shift-heres-why/articleshow/136624928.cms",
+     "title": "EV shift: Europe's auto suppliers feel left behind",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/european-auto-suppliers-feel-left-behind-in-ev-shift-heres-why/articleshow/136624928.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T13:13:06.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "EV"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/honda-replaces-ceo-after-2-6-bn-loss-on-evs-mahito-shikama-to-take-over-126121000121_1.html",
      "title": "Honda replaces CEO after $2.6 bn loss on EVs, Mahito Shikama to take over",
@@ -1093,21 +1102,21 @@
      "at": "2026-11-26T15:23:15.000Z",
      "firstSeenAt": "2026-11-26T16:48:04.239Z",
      "term": "EVs"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/ultraviolette-breaks-ground-on-779-crore-electric-vehicle-plant-in-hosur-126112601000_1.html",
-     "title": "Ultraviolette breaks ground on ₹779 crore electric vehicle plant in Hosur",
-     "url": "https://www.business-standard.com/companies/news/ultraviolette-breaks-ground-on-779-crore-electric-vehicle-plant-in-hosur-126112601000_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T11:52:01.000Z",
-     "firstSeenAt": "2026-11-26T12:50:44.899Z",
-     "term": "electric vehicle"
     }
    ]
   },
   "Healthtech": {
-   "count": 24,
+   "count": 23,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/improving-margins-capacity-expansion-to-drive-gains-for-max-healthcare-126121001104_1.html",
+     "title": "Improving margins, capacity expansion to drive gains for Max Healthcare",
+     "url": "https://www.business-standard.com/markets/news/improving-margins-capacity-expansion-to-drive-gains-for-max-healthcare-126121001104_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T13:05:59.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "Healthcare"
+    },
     {
      "id": "mint:www.livemint.com/market/mark-to-market/fortis-healthcare-gleneagles-deal-fortis-healthcare-share-price-health-industry-11796790933236.html",
      "title": "Fortis Healthcare bets on Gleneagles’ profitability improvement to unlock value",
@@ -1305,30 +1314,93 @@
      "at": "2026-11-11T08:38:22.000Z",
      "firstSeenAt": "2026-11-11T10:05:27.849Z",
      "term": "healthcare"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/centre-extends-medical-devices-pli-scheme-by-8-yrs-eases-eligibility-norms-126111000905_1.html",
-     "title": "Medical device PLI scheme extended by 8 years; focus shifts to components",
-     "url": "https://www.business-standard.com/industry/news/centre-extends-medical-devices-pli-scheme-by-8-yrs-eases-eligibility-norms-126111000905_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-10T15:23:51.000Z",
-     "firstSeenAt": "2026-11-10T18:27:22.947Z",
-     "term": "Medical device"
-    },
-    {
-     "id": "14076436",
-     "title": "Govt extends medical devices PLI till FY36, shifts focus to components to cut import dependence",
-     "url": "https://www.moneycontrol.com/news/business/stocks/govt-invites-fresh-applications-under-pli-scheme-for-medical-devices-extends-tenure-till-2035-36-14076436.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-11-10T14:57:29.000Z",
-     "firstSeenAt": "2026-11-10T18:17:44.736Z",
-     "term": "medical devices"
     }
    ]
   },
   "AI": {
-   "count": 435,
+   "count": 433,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rbi-seeks-board-approved-ai-policies-kill-switches-for-autonomous-agents-126121001227_1.html",
+     "title": "RBI seeks board-approved AI policies, kill switches for autonomous agents",
+     "url": "https://www.business-standard.com/finance/news/rbi-seeks-board-approved-ai-policies-kill-switches-for-autonomous-agents-126121001227_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T14:08:56.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/money/army-colonel-s-ai-roti-maker-fails-in-a-month-telangana-consumer-court-orders-firm-to-pay-1-89-lakh-11796900606551.html",
+     "title": "Army Colonel’s AI roti-maker fails in a month — Telangana consumer court orders firm to pay  ₹1.89 lakh",
+     "url": "https://www.livemint.com/money/army-colonel-s-ai-roti-maker-fails-in-a-month-telangana-consumer-court-orders-firm-to-pay-1-89-lakh-11796900606551.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T11:29:15.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/enterprise-security-in-2026-ai-reshapes-threats-puts-businesses-to-test-126121000826_1.html",
+     "title": "Enterprise security in 2026: AI reshapes threats, puts businesses to test",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/enterprise-security-in-2026-ai-reshapes-threats-puts-businesses-to-test-126121000826_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T10:54:25.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-medical-ai-innovation-patents-intellectual-property-ownership-gap-epo-study-126121000715_1.html",
+     "title": "India powers global medical AI innovation, but foreign firms reap IP gains",
+     "url": "https://www.business-standard.com/industry/news/india-medical-ai-innovation-patents-intellectual-property-ownership-gap-epo-study-126121000715_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T09:51:17.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/amazon-to-skill-300-000-in-ai-double-rail-parcel-volumes-over-three-years-126121000687_1.html",
+     "title": "Amazon to skill 300,000 in AI, double rail parcel volumes over three years",
+     "url": "https://www.business-standard.com/companies/news/amazon-to-skill-300-000-in-ai-double-rail-parcel-volumes-over-three-years-126121000687_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T09:36:32.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/amazon-india-investment-ai-exports-logistics-11796880477730.html",
+     "title": "Amazon sharpens India growth strategy with AI and export push",
+     "url": "https://www.livemint.com/companies/news/amazon-india-investment-ai-exports-logistics-11796880477730.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T07:43:49.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/advertising/can-ad-agencies-survive-sandeep-goyal-on-ai-brands-broken-economics-the-brand-equity-show/videoshow/136614558.cms",
+     "title": "Can Ad Agencies Survive? Sandeep Goyal on AI, Brands & Broken Economics | The Brand Equity Show",
+     "url": "https://economictimes.indiatimes.com/industry/services/advertising/can-ad-agencies-survive-sandeep-goyal-on-ai-brands-broken-economics-the-brand-equity-show/videoshow/136614558.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T07:20:01.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/ai-assisted-shopping-journey-new-brand-discovery-india-cii-bcg-report-126121000395_1.html",
+     "title": "AI introduces new brands in 7 of 10 shopping journeys in India: Report",
+     "url": "https://www.business-standard.com/industry/news/ai-assisted-shopping-journey-new-brand-discovery-india-cii-bcg-report-126121000395_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T06:58:26.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/techie-predicts-50-of-jobs-could-be-wiped-out-shares-scary-prediction-about-the-future-of-jobs-and-which-careers-may-survive/articlesh",
+     "title": "Techie warns AI could wipe out 50% of jobs",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/techie-predicts-50-of-jobs-could-be-wiped-out-shares-scary-prediction-about-the-future-of-jobs-and-which-careers-may-survive/articleshow/136613328.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T06:45:29.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/gadgets/nothing-ear-note-bring-ai-note-taking-to-wireless-earbuds-at-199-126121000379_1.html",
      "title": "Nothing Ear (note) bring AI note-taking to wireless earbuds at $199",
@@ -1517,92 +1589,11 @@
      "at": "2026-12-09T04:01:57.000Z",
      "firstSeenAt": "2026-12-09T04:53:44.448Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/500-warnings-1800-refusals-29000-chats-how-chatgpt-allegedly-helped-teen-evade-safeguards-before-canada-school-shooting/a",
-     "title": "29K chats, 500 warnings: AI's role in Canada shooting",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/500-warnings-1800-refusals-29000-chats-how-chatgpt-allegedly-helped-teen-evade-safeguards-before-canada-school-shooting/articleshow/136577404.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-09T02:06:41.000Z",
-     "firstSeenAt": "2026-12-09T02:46:05.877Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/gccs-boost-ai-hiring-by-47-even-as-overall-job-openings-decline/articleshow/136572116.cms",
-     "title": "GCCs boost AI hiring by 47%",
-     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/gccs-boost-ai-hiring-by-47-even-as-overall-job-openings-decline/articleshow/136572116.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-09T00:30:00.000Z",
-     "firstSeenAt": "2026-12-09T02:46:05.877Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/et-ceo-roundtable-how-world-stays-a-step-ahead-of-tech-evolution/articleshow/136572503.cms",
-     "title": "ET CEO Roundtable: AI's impact on Indian IT cos",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/et-ceo-roundtable-how-world-stays-a-step-ahead-of-tech-evolution/articleshow/136572503.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-09T00:00:00.000Z",
-     "firstSeenAt": "2026-12-09T00:25:21.496Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/76-crore-salary-and-visa-sponsorship-anthropic-opens-two-ai-research-jobs-in-us-check-eligibility-11796747975410.html",
-     "title": "₹7.6 crore salary and visa sponsorship! Anthropic opens two AI research jobs in US; Check eligibility",
-     "url": "https://www.livemint.com/companies/news/76-crore-salary-and-visa-sponsorship-anthropic-opens-two-ai-research-jobs-in-us-check-eligibility-11796747975410.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T18:16:09.000Z",
-     "firstSeenAt": "2026-12-08T19:00:27.191Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/global-debt-hits-record-372-trillion-as-ai-sovereigns-compete-for-cash/articleshow/136567145.cms",
-     "title": "Global debt hits record $372 trn as AI joins cash rush",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/global-debt-hits-record-372-trillion-as-ai-sovereigns-compete-for-cash/articleshow/136567145.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-08T16:16:13.000Z",
-     "firstSeenAt": "2026-12-09T02:46:05.877Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
-     "title": "Adani Group's big AI infrastructure bet:  ₹1 lakh cr investment planned in Telangana over 5 years: What Jeet Adani said",
-     "url": "https://www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T15:20:10.000Z",
-     "firstSeenAt": "2026-12-08T16:53:22.587Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/tcs-becomes-first-systems-integrator-to-partner-with-mistral-on-crash-ai-126120801273_1.html",
-     "title": "TCS becomes first systems integrator to partner with Mistral on crash AI",
-     "url": "https://www.business-standard.com/companies/news/tcs-becomes-first-systems-integrator-to-partner-with-mistral-on-crash-ai-126120801273_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-08T14:12:03.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/sahi-launches-free-ai-assistant-kyro-to-promote-discipline-among-traders-126120801080_1.html",
-     "title": "SAHI launches free AI assistant Kyro to promote discipline among traders",
-     "url": "https://www.business-standard.com/companies/start-ups/sahi-launches-free-ai-assistant-kyro-to-promote-discipline-among-traders-126120801080_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-08T12:43:18.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/mark-to-market/tech-mahindra-techm-ai-strategy-growth-margin-targets-share-price-outlook-11796712977336.html",
-     "title": "TechM's AI pivot is exciting, but the road isn’t smooth",
-     "url": "https://www.livemint.com/market/mark-to-market/tech-mahindra-techm-ai-strategy-growth-margin-targets-share-price-outlook-11796712977336.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T07:44:35.000Z",
-     "firstSeenAt": "2026-12-08T08:39:12.792Z",
-     "term": "AI"
     }
    ]
   },
   "Consumer Services": {
-   "count": 7,
+   "count": 6,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/people/who-is-rakesh-ranjan-uber-appoints-ex-zomato-food-delivery-ceo-to-lead-india-and-south-asia-11795663512666.html",
@@ -1657,15 +1648,6 @@
      "at": "2026-11-14T03:30:06.000Z",
      "firstSeenAt": "2026-11-14T03:38:02.320Z",
      "term": "gig worker"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/gig-workers-social-security-benefits-multiple-apps-national-board-labour-code-126111000722_1.html",
-     "title": "Multiple apps, fragmented records complicate gig workers' social security",
-     "url": "https://www.business-standard.com/economy/news/gig-workers-social-security-benefits-multiple-apps-national-board-labour-code-126111000722_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-10T13:09:36.000Z",
-     "firstSeenAt": "2026-11-10T13:36:56.290Z",
-     "term": "gig workers"
     }
    ]
   },
@@ -2223,6 +2205,15 @@
    "count": 21,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/entertainment/maatrubhumi-box-office-day-6-salman-khan-film-earns-only-rs-1-75-crore-nc-126121000707_1.html",
+     "title": "Maatrubhumi Box Office Day 6: Salman Khan film earns only Rs 1.75 crore",
+     "url": "https://www.business-standard.com/entertainment/maatrubhumi-box-office-day-6-salman-khan-film-earns-only-rs-1-75-crore-nc-126121000707_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T09:48:13.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "Box Office"
+    },
+    {
      "id": "mint:www.livemint.com/companies/news/layoffs-bite-again-why-is-spotify-cutting-5-workforce-inside-streaming-giant-s-push-to-reshape-operations-for-ai-era-11796838655885.html",
      "title": "Layoffs bite again! Why is Spotify cutting 5% workforce? Inside streaming giant’s push to reshape operations for AI era",
      "url": "https://www.livemint.com/companies/news/layoffs-bite-again-why-is-spotify-cutting-5-workforce-inside-streaming-giant-s-push-to-reshape-operations-for-ai-era-11796838655885.html",
@@ -2401,15 +2392,6 @@
      "at": "2026-11-12T04:20:50.000Z",
      "firstSeenAt": "2026-11-12T05:17:48.862Z",
      "term": "streaming"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/entertainment/mookuthi-amman-2-box-office-day-4-nayanthara-s-film-continues-upward-trend-nc-126111000536_1.html",
-     "title": "Mookuthi Amman 2 box office day 4: Nayanthara's film continues upward trend",
-     "url": "https://www.business-standard.com/entertainment/mookuthi-amman-2-box-office-day-4-nayanthara-s-film-continues-upward-trend-nc-126111000536_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-10T11:19:29.000Z",
-     "firstSeenAt": "2026-11-10T11:40:01.555Z",
-     "term": "box office"
     }
    ]
   },
@@ -2437,8 +2419,26 @@
    ]
   },
   "Traveltech": {
-   "count": 48,
+   "count": 50,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/panchshil-realty-and-ventive-hospitality-limited-achieve-usgbc-leed-eb-om-certification-across-11-office-parks/",
+     "title": "Panchshil Realty and Ventive Hospitality Limited achieve USGBC LEED EB: O&M Certification across 11 office parks",
+     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/panchshil-realty-and-ventive-hospitality-limited-achieve-usgbc-leed-eb-om-certification-across-11-office-parks/articleshow/136616026.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T08:37:18.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "Hospitality"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/india-hotel-room-rates-christmas-new-year-holidays-11796826436556.html",
+     "title": "Hotels cash in on year-end travel with higher room rates",
+     "url": "https://www.livemint.com/companies/news/india-hotel-room-rates-christmas-new-year-holidays-11796826436556.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T08:07:05.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "Hotels"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/centre-bets-on-pvt-investment-to-boost-heritage-tourism-under-new-policy-126120901241_1.html",
      "title": "Centre bets on pvt investment to boost heritage tourism under new policy",
@@ -2690,30 +2690,39 @@
      "at": "2026-11-22T14:30:08.000Z",
      "firstSeenAt": "2026-11-22T16:16:10.364Z",
      "term": "hotels"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/who-is-rajnish-k-kaushik-courtyard-by-marriott-ranchi-appoints-hospitality-veteran-as-executive-chef-11795352936128.html",
-     "title": "Who is Rajnish K Kaushik? Courtyard by Marriott Ranchi appoints hospitality veteran as executive chef",
-     "url": "https://www.livemint.com/companies/people/who-is-rajnish-k-kaushik-courtyard-by-marriott-ranchi-appoints-hospitality-veteran-as-executive-chef-11795352936128.html",
-     "publisher": "Mint",
-     "at": "2026-11-22T14:05:18.000Z",
-     "firstSeenAt": "2026-11-22T16:16:10.364Z",
-     "term": "hospitality"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/chalet-hotels-plans-rs-3500-crore-capex-in-3-years-delhi-airport-hotel-to-open-200-rooms-ceo/articleshow/1360687",
-     "title": "Chalet Hotels plans Rs 3,500 crore capex in 3 years; Delhi airport hotel to open 200 rooms: CEO",
-     "url": "https://economictimes.indiatimes.com/industry/services/hotels-/-restaurants/chalet-hotels-plans-rs-3500-crore-capex-in-3-years-delhi-airport-hotel-to-open-200-rooms-ceo/articleshow/136068753.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-22T06:35:27.000Z",
-     "firstSeenAt": "2026-11-22T07:52:06.872Z",
-     "term": "Hotels"
     }
    ]
   },
   "Agritech": {
-   "count": 37,
+   "count": 38,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-farmers-gives-thumbs-up-to-high-quality-certified-seeds-126121001316_1.html",
+     "title": "Rajasthan farmers gives thumbs up to high-quality, certified seeds",
+     "url": "https://www.business-standard.com/industry/agriculture/rajasthan-farmers-gives-thumbs-up-to-high-quality-certified-seeds-126121001316_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T14:56:00.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "farmers"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/agriculture/gadkari-opposes-blanket-ban-on-gm-crops-backs-use-of-genetic-technology-126121001144_1.html",
+     "title": "Gadkari opposes blanket ban on GM crops, backs use of genetic technology",
+     "url": "https://www.business-standard.com/industry/agriculture/gadkari-opposes-blanket-ban-on-gm-crops-backs-use-of-genetic-technology-126121001144_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T13:26:22.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "crops"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/dairy-shortage-hits-restaurants-cafes-and-bakeries-blinkit-instamart-cap-butter-and-ghee-purchases-11796887814833.html",
+     "title": "Dairy shortage hits restaurants, cafes and bakeries: Blinkit, Instamart cap butter and ghee purchases",
+     "url": "https://www.livemint.com/companies/dairy-shortage-hits-restaurants-cafes-and-bakeries-blinkit-instamart-cap-butter-and-ghee-purchases-11796887814833.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T07:39:22.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "Dairy"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/food/dairy-crisis-india-faces-severe-shortages-of-butter-ghee-and-paneer-amid-rising-demand-and-supply-chain-issues/articleshow/",
      "title": "Butter luck next time! Dairy shelves are running dry",
@@ -2956,39 +2965,30 @@
      "at": "2026-11-13T13:34:40.000Z",
      "firstSeenAt": "2026-11-13T16:29:36.506Z",
      "term": "fertiliser"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-steps-up-checks-to-curb-diversion-of-subsidised-fertilisers-126111201418_1.html",
-     "title": "Rajasthan steps up checks to curb diversion of subsidised fertilisers",
-     "url": "https://www.business-standard.com/industry/agriculture/rajasthan-steps-up-checks-to-curb-diversion-of-subsidised-fertilisers-126111201418_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-12T12:48:04.000Z",
-     "firstSeenAt": "2026-11-12T12:56:53.807Z",
-     "term": "fertilisers"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/amul-mother-dairy-hike-milk-prices-by-2-4-per-litre-from-november-12-126111101499_1.html",
-     "title": "Amul, Mother Dairy hike milk prices by ₹2-4 per litre from November 12",
-     "url": "https://www.business-standard.com/industry/news/amul-mother-dairy-hike-milk-prices-by-2-4-per-litre-from-november-12-126111101499_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-11T15:34:48.000Z",
-     "firstSeenAt": "2026-11-11T16:20:09.769Z",
-     "term": "Dairy"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/cabinet-approves-62-370-crore-fertiliser-subsidy-for-rabi-2026-27-season-126111100867_1.html",
-     "title": "Cabinet approves ₹62,370 crore fertiliser subsidy for Rabi 2026-27 season",
-     "url": "https://www.business-standard.com/economy/news/cabinet-approves-62-370-crore-fertiliser-subsidy-for-rabi-2026-27-season-126111100867_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-11T10:32:17.000Z",
-     "firstSeenAt": "2026-11-11T11:10:51.279Z",
-     "term": "fertiliser"
     }
    ]
   },
   "Proptech": {
-   "count": 18,
+   "count": 19,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/real-estate-remains-resilient-as-other-asset-classes-see-volatility-in-2026-126121001078_1.html",
+     "title": "Real estate remains resilient as other asset classes see volatility in 2026",
+     "url": "https://www.business-standard.com/industry/news/real-estate-remains-resilient-as-other-asset-classes-see-volatility-in-2026-126121001078_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T12:52:34.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "Real estate"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/real-estate-crash-started-in-bangalore-social-media-claims-top-developers-from-prestige-to-nambiar-offer-huge-discounts-and-flexible-p",
+     "title": "Bengaluru real estate crash? Builders slash prices",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/real-estate-crash-started-in-bangalore-social-media-claims-top-developers-from-prestige-to-nambiar-offer-huge-discounts-and-flexible-payment-plans-as-resale-opportunities-increase/articleshow/136617179.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T09:26:56.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "real estate"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/nuvama-cushman-wakefield-real-estate-platform-eyes-larger-deals-with-new-5-000-crore-fund-11796732826388.html",
      "title": "Nuvama, Cushman & Wakefield real estate platform eyes larger deals with new  ₹5,000 crore fund",
@@ -3141,21 +3141,30 @@
      "at": "2026-11-15T17:10:20.000Z",
      "firstSeenAt": "2026-11-15T17:51:18.707Z",
      "term": "real estate"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/delhi-48-rural-villages-urban-status-real-estate-boom-gurugram-126111000816_1.html",
-     "title": "Delhi's last 48 villages go urban, opening new real estate frontier",
-     "url": "https://www.business-standard.com/economy/news/delhi-48-rural-villages-urban-status-real-estate-boom-gurugram-126111000816_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-10T14:11:58.000Z",
-     "firstSeenAt": "2026-11-10T14:50:07.548Z",
-     "term": "real estate"
     }
    ]
   },
   "Logistics": {
-   "count": 16,
+   "count": 18,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/haryana-man-s-10kg-desi-ghee-laddus-reach-canada-late-why-courier-firm-must-pay-rs-58-400-with-9-interest-after-delay-11796912469309.html",
+     "title": "Haryana man’s 10kg desi ghee laddus reach Canada late: Why courier firm must pay  ₹58,400 with 9% interest after delay",
+     "url": "https://www.livemint.com/money/haryana-man-s-10kg-desi-ghee-laddus-reach-canada-late-why-courier-firm-must-pay-rs-58-400-with-9-interest-after-delay-11796912469309.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T14:51:28.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "courier"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-inc-must-boost-r-d-product-quality-to-tap-supply-chain-gains-cea-126121000701_1.html",
+     "title": "India Inc must boost R&D, product quality to tap supply chain gains: CEA",
+     "url": "https://www.business-standard.com/industry/news/india-inc-must-boost-r-d-product-quality-to-tap-supply-chain-gains-cea-126121000701_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T09:45:49.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "supply chain"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/et-awards/product-of-the-year/from-faster-fulfilment-to-smarter-warehouses-is-your-product-solving-indias-logistics-challenge/articleshow/136551102.cms",
      "title": "Is your product solving India's logistics challenge?",
@@ -3303,8 +3312,26 @@
    ]
   },
   "Enterprise Services": {
-   "count": 8,
+   "count": 9,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/early-career-professionals-form-just-15-of-india-s-gcc-workforce-report-126121001087_1.html",
+     "title": "Early-career professionals form just 15% of India's GCC workforce: Report",
+     "url": "https://www.business-standard.com/industry/news/early-career-professionals-form-just-15-of-india-s-gcc-workforce-report-126121001087_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T12:56:46.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "GCC"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-s-gcc-workforce-crosses-3-mn-across-2-500-centres-quess-report-126121000801_1.html",
+     "title": "India's GCC workforce crosses 3 mn across 2,500 centres: Quess report",
+     "url": "https://www.business-standard.com/industry/news/india-s-gcc-workforce-crosses-3-mn-across-2-500-centres-quess-report-126121000801_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T10:41:03.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "GCC"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/gccs-boost-ai-hiring-by-47-even-as-overall-job-openings-decline/articleshow/136572116.cms",
      "title": "GCCs boost AI hiring by 47%",
@@ -3367,21 +3394,21 @@
      "at": "2026-11-17T15:22:35.000Z",
      "firstSeenAt": "2026-11-17T21:37:27.869Z",
      "term": "GCC"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/qantas-to-bring-850-jobs-to-india-via-outsourcing-deal-with-accenture-aussie-unions-raise-concerns-report-11794304046434.html",
-     "title": "Qantas to bring 850 jobs to India via outsourcing deal with Accenture; Aussie unions raise concerns: Report",
-     "url": "https://www.livemint.com/companies/news/qantas-to-bring-850-jobs-to-india-via-outsourcing-deal-with-accenture-aussie-unions-raise-concerns-report-11794304046434.html",
-     "publisher": "Mint",
-     "at": "2026-11-10T10:14:43.000Z",
-     "firstSeenAt": "2026-11-10T10:34:56.439Z",
-     "term": "outsourcing"
     }
    ]
   },
   "Foodtech": {
-   "count": 9,
+   "count": 10,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/dairy-shortage-hits-restaurants-cafes-and-bakeries-blinkit-instamart-cap-butter-and-ghee-purchases-11796887814833.html",
+     "title": "Dairy shortage hits restaurants, cafes and bakeries: Blinkit, Instamart cap butter and ghee purchases",
+     "url": "https://www.livemint.com/companies/dairy-shortage-hits-restaurants-cafes-and-bakeries-blinkit-instamart-cap-butter-and-ghee-purchases-11796887814833.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T07:39:22.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "restaurants"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/delhi-excise-policy-hotels-clubs-restaurants-likely-to-operate-till-3-am-on-12-days-every-month/articleshow/1365",
      "title": "Delhi excise policy: Hotels, clubs, restaurants likely to operate till 3 am on 12 days every month",
@@ -3466,8 +3493,26 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 17,
+   "count": 19,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/editorial/delhi-s-new-liquor-policy-risks-higher-prices-and-cross-border-leakage-126121001463_1.html",
+     "title": "Delhi's new liquor policy risks higher prices and cross-border leakage",
+     "url": "https://www.business-standard.com/opinion/editorial/delhi-s-new-liquor-policy-risks-higher-prices-and-cross-border-leakage-126121001463_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T16:24:36.000Z",
+     "firstSeenAt": "2026-12-10T16:40:47.302Z",
+     "term": "liquor"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/uk-announces-550-mn-euros-in-indian-investment-amid-scotch-whisky-dispute-126121000390_1.html",
+     "title": "UK announces £550 mn in Indian investment amid Scotch whisky dispute",
+     "url": "https://www.business-standard.com/economy/news/uk-announces-550-mn-euros-in-indian-investment-amid-scotch-whisky-dispute-126121000390_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T06:53:52.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "whisky"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/india/odisha-govt-mulls-death-penalty-for-spurious-liquor-trade-proposes-tougher-excise-law/articleshow/136610550.cms",
      "title": "Odisha mulls death penalty for spurious liquor trade",
@@ -3624,8 +3669,26 @@
    ]
   },
   "Manufacturing": {
-   "count": 59,
+   "count": 58,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/toshiba-to-invest-737-crore-in-new-manufacturing-facilities-in-telangana-126121001118_1.html",
+     "title": "Toshiba to invest ₹737 crore in new manufacturing facilities in Telangana",
+     "url": "https://www.business-standard.com/companies/news/toshiba-to-invest-737-crore-in-new-manufacturing-facilities-in-telangana-126121001118_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T13:16:22.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "manufacturing"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/people/meet-pamela-anna-mathew-how-she-transformed-her-fathers-kerala-company-into-a-350-crore-manufacturing-business-11796885846750.html",
+     "title": "Meet Pamela Anna Mathew: How she transformed her father's Kerala company into a  ₹350-crore manufacturing business",
+     "url": "https://www.livemint.com/companies/people/meet-pamela-anna-mathew-how-she-transformed-her-fathers-kerala-company-into-a-350-crore-manufacturing-business-11796885846750.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T07:14:57.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "manufacturing"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/foxconn-eyes-server-manufacturing-in-india-amid-ai-infrastructure-boom/articleshow/136601353.cms",
      "title": "Foxconn eyes server manufacturing in India",
@@ -3877,30 +3940,21 @@
      "at": "2026-11-24T13:04:20.000Z",
      "firstSeenAt": "2026-11-24T13:58:12.691Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/india-flash-pmi-november-2026-manufacturing-services-private-sector-growth-126112300257_1.html",
-     "title": "India flash composite PMI rises to 56.3 in November; manufacturing gains",
-     "url": "https://www.business-standard.com/economy/news/india-flash-pmi-november-2026-manufacturing-services-private-sector-growth-126112300257_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T05:10:23.000Z",
-     "firstSeenAt": "2026-11-23T05:45:29.065Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/indl-goods/svs/engineering/indias-position-in-global-manufacturing-heirarchy-evolving-rapidly-rockwell-automation-md/articleshow/136050708.cms",
-     "title": "India's position in global manufacturing heirarchy evolving rapidly: Rockwell Automation MD",
-     "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/engineering/indias-position-in-global-manufacturing-heirarchy-evolving-rapidly-rockwell-automation-md/articleshow/136050708.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-21T10:00:02.000Z",
-     "firstSeenAt": "2026-11-21T10:35:46.361Z",
-     "term": "manufacturing"
     }
    ]
   },
   "Oil & Gas": {
-   "count": 42,
+   "count": 39,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/european-gas-prices-hover-near-2month-lows-as-lng-floods-in-200641746",
+     "title": "European Gas Prices Hover Near 2-Month Lows as LNG Floods In",
+     "url": "https://in.investing.com/analysis/european-gas-prices-hover-near-2month-lows-as-lng-floods-in-200641746",
+     "publisher": "Investing.com",
+     "at": "2026-12-10T13:36:00.000Z",
+     "firstSeenAt": "2026-12-10T15:26:20.193Z",
+     "term": "LNG"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/who-is-sunil-kumar-meet-ongc-s-new-chairman-the-first-executive-director-to-rise-directly-to-the-top-post-11796719169591.html",
      "title": "Who is Sunil Kumar? Meet ONGC’s new chairman, the first executive director to rise directly to the top post",
@@ -4161,21 +4215,66 @@
      "at": "2026-11-16T13:54:00.000Z",
      "firstSeenAt": "2026-11-16T14:27:50.078Z",
      "term": "LNG"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/business/europes-winter-gamble-could-leave-asia-paying-more-for-gas/articleshow/135874562.cms",
-     "title": "Europe's LNG gamble could make Asia pay more",
-     "url": "https://economictimes.indiatimes.com/news/international/business/europes-winter-gamble-could-leave-asia-paying-more-for-gas/articleshow/135874562.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-16T06:56:10.000Z",
-     "firstSeenAt": "2026-11-16T08:13:10.537Z",
-     "term": "LNG"
     }
    ]
   },
   "Financial Services": {
-   "count": 106,
+   "count": 110,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
+     "title": "RBI proposes prior approval for trustee changes in trusts controlling NBFCs",
+     "url": "https://www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T15:56:20.000Z",
+     "firstSeenAt": "2026-12-10T16:40:47.302Z",
+     "term": "NBFCs"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/amfi-equity-mutual-fund-inflows-hit-a-3-5-year-low-in-nov-falling-79-what-drove-the-sharp-decline-experts-explain-11796898239012.html",
+     "title": "AMFI: Equity mutual fund inflows hit a 3.5-year low in Nov, falling 79%: What drove the sharp decline? Experts explain",
+     "url": "https://www.livemint.com/money/personal-finance/amfi-equity-mutual-fund-inflows-hit-a-3-5-year-low-in-nov-falling-79-what-drove-the-sharp-decline-experts-explain-11796898239012.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T10:37:00.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "mutual fund"
+    },
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/mutual-fund-investors-redemptions-fiis-amfi-gold-etfs-11796888123893.html",
+     "title": "Mutual fund investors cash out, redemptions hit record high",
+     "url": "https://www.livemint.com/market/stock-market-news/mutual-fund-investors-redemptions-fiis-amfi-gold-etfs-11796888123893.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T08:38:50.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "Mutual fund"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/smallcap-mutual-funds-lead-with-15-returns-in-2026-but-valuations-favour-large-and-mid-caps-expert-outlook-for-2027-11796886725291.html",
+     "title": "Small-cap mutual funds lead with 15% returns in 2026, but valuations favour large- and mid-caps: Expert outlook for 2027",
+     "url": "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-lead-with-15-returns-in-2026-but-valuations-favour-large-and-mid-caps-expert-outlook-for-2027-11796886725291.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T08:30:35.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "mutual funds"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/markets/mutual-fund/spicejet-trading-suspension-indian-mutual-funds-exposure-sat-appeal-bse-126121000475_1.html",
+     "title": "SpiceJet trading halt unlikely to hurt Indian mutual funds, data shows",
+     "url": "https://www.business-standard.com/markets/mutual-fund/spicejet-trading-suspension-indian-mutual-funds-exposure-sat-appeal-bse-126121000475_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T07:39:42.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "mutual funds"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/parag-parikh-flexi-cap-fund-where-india-s-largest-equity-mutual-fund-put-its-money-and-what-it-sold-in-november-2026-11796881990932.html",
+     "title": "Parag Parikh Flexi Cap Fund: Where India's largest equity mutual fund put its money and what it sold in November 2026",
+     "url": "https://www.livemint.com/money/personal-finance/parag-parikh-flexi-cap-fund-where-india-s-largest-equity-mutual-fund-put-its-money-and-what-it-sold-in-november-2026-11796881990932.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T07:05:00.000Z",
+     "firstSeenAt": "2026-12-10T10:43:36.370Z",
+     "term": "mutual fund"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/reits-or-mutual-funds-compare-income-taxes-costs-and-exit-options-126121000371_1.html",
      "title": "Direct Reits or mutual funds: Compare income, taxes, costs and exit options",
@@ -4391,60 +4490,6 @@
      "at": "2026-12-06T04:07:10.000Z",
      "firstSeenAt": "2026-12-06T12:44:08.523Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/flipkart-moves-to-hand-nbfc-licence-to-phonepe-duo-seek-rbi-nod-11796387071640.html",
-     "title": "Flipkart moves to transfer NBFC licence to PhonePe; duo seek RBI nod",
-     "url": "https://www.livemint.com/companies/news/flipkart-moves-to-hand-nbfc-licence-to-phonepe-duo-seek-rbi-nod-11796387071640.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T14:14:30.000Z",
-     "firstSeenAt": "2026-12-04T14:24:41.876Z",
-     "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/50-bps-rate-hike-not-enough-more-pain-ahead-how-should-investors-position-money-across-fds-bonds-and-mutual-funds-11796391531004.html",
-     "title": "50 bps rate hike not enough? More pain ahead? How should investors position money across FDs, bonds and mutual funds?",
-     "url": "https://www.livemint.com/money/personal-finance/50-bps-rate-hike-not-enough-more-pain-ahead-how-should-investors-position-money-across-fds-bonds-and-mutual-funds-11796391531004.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T14:00:50.000Z",
-     "firstSeenAt": "2026-12-04T14:24:41.876Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/rbi-raises-repo-rate-by-50-bps-to-6-will-your-mutual-fund-portfolio-gain-or-lose-experts-decode-the-likely-impact-11796371919412.html",
-     "title": "RBI raises repo rate by 50 bps to 6%: Will your mutual fund portfolio gain or lose? Experts decode the likely impact",
-     "url": "https://www.livemint.com/money/personal-finance/rbi-raises-repo-rate-by-50-bps-to-6-will-your-mutual-fund-portfolio-gain-or-lose-experts-decode-the-likely-impact-11796371919412.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T09:20:51.000Z",
-     "firstSeenAt": "2026-12-04T12:18:05.091Z",
-     "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/market/chart-beat-gold-nbfcs-pain-has-a-contagion-risk-11796364063741.html",
-     "title": "Chart beat: Gold NBFCs' pain has a contagion risk",
-     "url": "https://www.livemint.com/market/chart-beat-gold-nbfcs-pain-has-a-contagion-risk-11796364063741.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T07:24:46.000Z",
-     "firstSeenAt": "2026-12-04T08:03:10.207Z",
-     "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/equity-mutual-funds-this-popular-risk-adjusted-return-ratio-may-mislead-investors-here-are-key-factors-to-check-11796355422725.html",
-     "title": "Equity mutual funds: This popular risk-adjusted return ratio may mislead investors; here are key factors to check",
-     "url": "https://www.livemint.com/money/personal-finance/equity-mutual-funds-this-popular-risk-adjusted-return-ratio-may-mislead-investors-here-are-key-factors-to-check-11796355422725.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T04:55:00.000Z",
-     "firstSeenAt": "2026-12-04T07:18:27.375Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-returns-tracker-10-equity-funds-that-topped-in-november-2026-how-they-grew-your-money-over-1-3-5-years-11796349709213.html",
-     "title": "Mutual fund returns tracker: 10 equity funds that topped in November 2026; how they grew your money over 1, 3, 5 years",
-     "url": "https://www.livemint.com/money/personal-finance/mutual-fund-returns-tracker-10-equity-funds-that-topped-in-november-2026-how-they-grew-your-money-over-1-3-5-years-11796349709213.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T03:14:56.000Z",
-     "firstSeenAt": "2026-12-04T07:18:27.375Z",
-     "term": "Mutual fund"
     }
    ]
   },
@@ -4582,6 +4627,15 @@
   "Infrastructure": {
    "count": 37,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/govt-unveils-new-highway-ppp-model-for-projects-with-low-traffic-density-126121001362_1.html",
+     "title": "Govt unveils new highway PPP model for projects with low traffic density",
+     "url": "https://www.business-standard.com/economy/news/govt-unveils-new-highway-ppp-model-for-projects-with-low-traffic-density-126121001362_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T15:24:49.000Z",
+     "firstSeenAt": "2026-12-10T16:40:47.302Z",
+     "term": "highway"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/innovatiview-rs-1000-crore-investment-examination-infrastructure-cbt-centres-expansion-126120901234_1.html",
      "title": "Beyond exam security: Innovatiview plans Rs 1,000 crore infrastructure push",
@@ -4842,15 +4896,6 @@
      "at": "2026-11-17T03:37:03.000Z",
      "firstSeenAt": "2026-11-17T04:39:51.713Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/hindustan-zinc-s-rs-80-000-crore-expansion-the-big-bet-to-double-its-metal-output-and-ride-india-s-infrastructure-boom-11794833054778.html",
-     "title": "Hindustan Zinc’s  ₹80,000-crore expansion: The big bet to double its metal output and ride India’s infrastructure boom",
-     "url": "https://www.livemint.com/companies/news/hindustan-zinc-s-rs-80-000-crore-expansion-the-big-bet-to-double-its-metal-output-and-ride-india-s-infrastructure-boom-11794833054778.html",
-     "publisher": "Mint",
-     "at": "2026-11-16T14:03:52.000Z",
-     "firstSeenAt": "2026-11-16T14:27:50.078Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -4905,5 +4950,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-10T06:59:45.972Z"
+ "generatedAt": "2026-12-10T17:41:35.414Z"
 }
