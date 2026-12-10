@@ -31,6 +31,11 @@ assert.throws(() => parseFiling('only for testing purposes' + inline, entry), /t
 assert.throws(() => parseFiling('<html>Access denied</html>', entry), /No XBRL/);
 assert.throws(() => sourceUrl('https://evil.example/filing.xml'), /Unexpected/);
 assert.throws(() => sourceUrl('javascript:alert(1)'), /Unexpected/);
+// NSE's .in attachment links keep the .com name, so a filing's id does not change with NSE's move.
+assert.equal(sourceUrl('https://nsearchives.nseindia.in/corporate/xbrl/SHP_1_WEB.xml'), 'https://nsearchives.nseindia.com/corporate/xbrl/SHP_1_WEB.xml');
+assert.equal(sourceUrl('https://archives.nseindia.in/a.xml'), 'https://archives.nseindia.com/a.xml');
+assert.throws(() => sourceUrl('http://nsearchives.nseindia.in/a.xml'), /Unexpected/);
+assert.throws(() => sourceUrl('https://www.nseindia.in/a.xml'), /Unexpected/);
 const wrongCount = inline.replace('18585747', '18X');
 assert.equal(parseFiling(wrongCount, entry).status, 'partial', 'unreadable counts must be an explicit parse exception');
 assert.equal(parseFiling(wrongCount, entry).holders.length, 0);
