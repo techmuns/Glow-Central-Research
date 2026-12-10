@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-12-09T13:44:50.368Z",
-  "from": "2026-12-06",
-  "to": "2026-12-30",
+  "capturedAt": "2026-12-10T02:10:35.872Z",
+  "from": "2026-12-07",
+  "to": "2026-12-31",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2026-12-31",
+      "displayDate": "31 Dec",
+      "count": 0
+    },
     {
       "date": "2026-12-30",
       "displayDate": "30 Dec",
@@ -49,7 +54,7 @@
     {
       "date": "2026-12-22",
       "displayDate": "22 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-21",
@@ -104,7 +109,7 @@
     {
       "date": "2026-12-11",
       "displayDate": "11 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-10",
@@ -119,20 +124,43 @@
     {
       "date": "2026-12-08",
       "displayDate": "08 Dec",
-      "count": 2
+      "count": 1
     },
     {
       "date": "2026-12-07",
       "displayDate": "07 Dec",
       "count": 1
-    },
-    {
-      "date": "2026-12-06",
-      "displayDate": "06 Dec",
-      "count": 0
     }
   ],
   "byDate": {
+    "2026-12-22": {
+      "rows": [
+        {
+          "scId": "SFI06",
+          "name": "Sabar Flex India",
+          "shortName": null,
+          "resultDate": "2026-12-22",
+          "displayDate": "22 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 7.8,
+          "changePct": -2.5,
+          "marketCap": 14.99,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/sabarflexindia/SFI06",
+          "ticker": "SABAR",
+          "fullName": "Sabar Flex",
+          "industry": "Packaging - Packaging Materials",
+          "shares": 19219364,
+          "mktCapAtBuild": 14.99
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "10/12/2026"
+    },
     "2026-12-15": {
       "rows": [
         {
@@ -149,7 +177,7 @@
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
           "ticker": "ANYA",
-          "fullName": "Anya Polytech",
+          "fullName": "Anya Polytech &",
           "industry": "Packaging - Packaging Materials",
           "shares": 120000000,
           "mktCapAtBuild": 163.8
@@ -197,7 +225,30 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "09/12/2026"
+      "asOnDate": "10/12/2026"
+    },
+    "2026-12-11": {
+      "rows": [
+        {
+          "scId": "DLL01",
+          "name": "Dr Lalchandani Labs",
+          "shortName": null,
+          "resultDate": "2026-12-11",
+          "displayDate": "11 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 6.9,
+          "changePct": 6.15,
+          "marketCap": 5.98,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/hospitals-medical-services/drlalchandanilabs/DLL01"
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "10/12/2026"
     },
     "2026-12-10": {
       "rows": [
@@ -253,7 +304,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "09/12/2026"
+      "asOnDate": "10/12/2026"
     },
     "2026-12-09": {
       "rows": [
@@ -265,9 +316,9 @@
           "displayDate": "9 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 32.5,
+          "ltp": 32.62,
           "changePct": -6.98,
-          "marketCap": 196.3,
+          "marketCap": 197.02,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/household-personal-products/marutiinteriorproducts/MIP02"
         },
@@ -290,7 +341,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "09/12/2026"
+      "asOnDate": "10/12/2026"
     },
     "2026-12-08": {
       "rows": [
@@ -312,32 +363,13 @@
           "industry": "Pesticides & Agrochemicals",
           "shares": 163177583,
           "mktCapAtBuild": 4111.1
-        },
-        {
-          "scId": "SFI06",
-          "name": "Sabar Flex India",
-          "shortName": null,
-          "resultDate": "2026-12-08",
-          "displayDate": "8 Dec",
-          "quarter": "Q2-2026",
-          "time": null,
-          "ltp": 7.8,
-          "changePct": -2.5,
-          "marketCap": 14.99,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/sabarflexindia/SFI06",
-          "ticker": "SABAR",
-          "fullName": "Sabar Flex",
-          "industry": "Packaging - Packaging Materials",
-          "shares": 19219364,
-          "mktCapAtBuild": 14.99
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "09/12/2026"
+      "asOnDate": "10/12/2026"
     },
     "2026-12-07": {
       "rows": [
@@ -365,7 +397,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "09/12/2026"
+      "asOnDate": "10/12/2026"
     }
   }
 }
