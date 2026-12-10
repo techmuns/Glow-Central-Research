@@ -6,10 +6,17 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import { parseIndex, parseFiling, mergeFilings } from './lib/shareholding-filings.mjs';
 import { csvRows, SECURITY_URLS, exchangeRequestHeaders } from './lib/exchange-deals.mjs';
 
-export function publicRequestUrl(value) {
+const PUBLIC_HOSTS = ['www.bseindia.com', 'api.bseindia.com', 'www.nseindia.com', 'nsearchives.nseindia.com', 'archives.nseindia.com'];
+// NSE's own move to its .in domain (December 2026): www.nseindia.com now answers 301 to the same path
+// on www.nseindia.in, which serves the same JSON. A request may only START at a host above; the .in
+// twin of an NSE host is accepted only as the target of a redirect from that same NSE host, so
+// nothing is ever fetched from .in that NSE did not send us to itself.
+const NSE_IN_TWIN = new Map([['www.nseindia.com', 'www.nseindia.in'], ['nsearchives.nseindia.com', 'nsearchives.nseindia.in'], ['archives.nseindia.com', 'archives.nseindia.in']]);
+export function publicRequestUrl(value, redirectedFrom = null) {
   const url = new URL(value);
+  const twin = redirectedFrom ? NSE_IN_TWIN.get(new URL(redirectedFrom).hostname) : null;
   if (url.protocol !== 'https:' || url.username || url.password || url.port ||
-      !['www.bseindia.com', 'api.bseindia.com', 'www.nseindia.com', 'nsearchives.nseindia.com', 'archives.nseindia.com'].includes(url.hostname))
+      !(PUBLIC_HOSTS.includes(url.hostname) || (twin && url.hostname === twin)))
     throw new Error('Unexpected public source host');
   return url.href;
 }
@@ -20,7 +27,7 @@ async function fetchOnce(input, maxBytes) {
     if (![301, 302, 303, 307, 308].includes(response.status)) break;
     const location = response.headers.get('location'); await response.body?.cancel();
     if (!location || redirects === 3) throw new Error('Invalid public source redirect');
-    url = publicRequestUrl(new URL(location, url).href);
+    url = publicRequestUrl(new URL(location, url).href, url);
   }
 
   if (!response.ok) { await response.body?.cancel(); throw new Error(`HTTP ${response.status}`); }
