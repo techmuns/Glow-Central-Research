@@ -6173,6 +6173,31 @@ What Private Market's company popup shows under *What it does* and *Competitors*
   failed lookup keeps the old answer and records `lastError`. A description under 20 characters is
   refused, never saved.
 
+## Private company sectors — `private-company-sectors.json` (GLOW-OWNED, 10 December 2026)
+
+Sector, sub-sector and business model for private companies whose captured deals print none (a headline
+names a company and a round, rarely a sector). The desk's web research, committed by hand; read by
+`public/js/data/private-company-research.js` when Funding rounds opens.
+
+```json
+{ "asOf": "2026-12-10", "about": "…",
+  "companies": { "<companyKey>": { "name": "Cleora", "sector": "Ecommerce", "subsector": "D2C",
+    "businessModel": "B2C", "what": "one line", "url": "https://…", "publisher": "The Hindu BusinessLine",
+    "quote": "the page's own words, 20–400 chars", "confidence": "high | medium", "note": "optional" } },
+  "notStartup": { "<companyKey>": { "name": "Cabinet", "why": "a listed company, property or government deal, or a headline that names no round" } },
+  "notFound": { "<companyKey>": { "name": "Medront", "why": "what was searched and why nothing fit" } } }
+```
+
+- The key is `companyKey(company)` from `private-deals-shared.js`, the same key the consolidation uses.
+- `sector` is always one of the dashboard's canonical sector names (`canonicalSector(x) === x`), so the
+  Sectors filter, the chart and the peers read it unchanged; a business model is the table's own spelling.
+- Every quote was checked word for word against the saved page before commit.
+- Fill order, per blank field only: the same company's other captured deals, then this file. A printed value
+  is never replaced. Rows carry `filledFields` (`{ sector: 'deal' | 'web' }`), `research` (url, publisher,
+  quote, what, confidence), `notStartup` and `notFound`; the export adds *Sector / sub-sector / model from*
+  and *Web research source*. Measured on 10 Dec 2026: deals with no sector 215 → 0 (41 "Not a startup
+  deal"), no sub-sector 408 → 5, no business model 330 → 2 ("Not found").
+
 ## Private company descriptions — `private-company-profiles.json` (GLOW-OWNED, 12 November 2026)
 
 The short description on Private Market's company card. Written on a GitHub runner by

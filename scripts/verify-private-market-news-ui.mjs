@@ -313,7 +313,7 @@ try{
   await page.clock.fastForward(13*3600000);await page.getByText('Source check overdue',{exact:true}).waitFor();
   assert.equal(await search.inputValue(),'Fixture Investor','An unchanged publication still ages its source freshness');
   await settleFundingRead();unavailable=true;await page.clock.fastForward(5*60000);await page.waitForFunction(()=>!!window.fixture.feed.meta().readError);assert.equal(await search.inputValue(),'Fixture Investor');assert(await page.locator('tbody tr[data-row-key]').count()>0);
-  await page.getByRole('button',{name:'Coverage & source notes'}).click();assert((await page.locator('#modal-content').textContent()).includes('Saved rows remain readable'));
+  await page.getByRole('button',{name:'Sources & coverage'}).click();assert((await page.locator('#modal-content').textContent()).includes('Saved rows remain readable'));
   await page.keyboard.press('Escape');
   await page.reload();await page.waitForFunction(()=>window.fixture?.feed.rows().length===501 && !!window.fixture.feed.meta().readError);
   assert(await page.locator('tbody tr[data-row-key]').count()>0,'IndexedDB preserves captured history across an offline reload');
@@ -327,7 +327,7 @@ try{
   assert.equal(await page.getByText('Family holding · Fixture Company 3').count(),0,'A row named as the holding is not named twice');
   assert.deepEqual((await page.locator('tbody tr[data-row-key]').evaluateAll(rows=>rows.map(r=>r.dataset.rowKey))).sort(),[capture.deals[3].id,capture.deals[7].id],'Portfolio keeps only the family companies, a legal-name match joining its brand');
   assert.equal(await page.getByRole('combobox',{name:'Funding period',exact:true}).inputValue(),'all','Portfolio opens on all captured history');
-  assert.match(await page.locator('main').innerText(),/2 of 4 have a captured round/,'The denominator names every private company');
+  assert.match(await page.locator('main').innerText(),/2 of 4 family private companies have a captured round/,'The denominator names every private company');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');await rounds.selectOption('all');await search.fill('');
   assert.equal(await page.locator('tbody tr[data-row-key]').count(),2,'Clearing every filter still shows only the family companies');
   assert(!(await page.locator('main').innerText()).includes('Fixture Company 30'),'Exact names only: no prefix match');
@@ -345,7 +345,9 @@ try{
   await pickSector('AI');
   assert.match(await page.locator('[data-sector-news-select] summary').innerText(),/AI, Healthtech|Healthtech, AI/,'several sectors at once');
   assert.match(await page.locator('[data-sector-news-unknown]').innerText(),/Not known\s+Unfunded Holding/);
-  assert.match(await page.locator('[data-sector-news]').innerText(),/3 of 4 family companies have a known sector/);
+  // The denominator is reachable (the count line's own title), not written out on the page.
+  assert.match(await page.locator('[data-sector-news] [title*="known sector"]').first().getAttribute('title'),/3 of 4 family companies have a known sector/);
+  assert.doesNotMatch(await page.locator('[data-sector-news]').innerText(),/known sector|Headlines that carry/,'no method sentence is printed in the panel');
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'watchlist'});});
   await page.getByText('None of your watchlist companies appears in the captured funding records.').waitFor();
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'universe'});});

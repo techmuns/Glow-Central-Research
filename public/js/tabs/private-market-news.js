@@ -1,7 +1,9 @@
 import { TAB_META } from './catalog.js';
 import * as feed from '../data/private-market-news.js';
 import * as dealFeed from '../data/private-deals.js';
-import { fundingRoundFilter } from '../data/funding-round-types.js';
+import { fundingRoundFilter, fundingRoundType } from '../data/funding-round-types.js';
+import { stageOf } from '../data/theme-report.js';
+import { avatarFor } from '../ui/visual.js';
 import { PERIOD_PICKS, isRangeValue, rangeLabel, rangeValue, normalizePeriod, periodBounds, periodMatcher, fundingDay, istToday, latestWeekEnd, formatDay } from '../data/funding-period.js';
 import { sectionHead, scoreTable, openModal } from '../ui/screener.js';
 import { escapeHtml as esc } from '../core/dom.js';
@@ -10,7 +12,8 @@ import * as refreshRegistry from '../core/refresh.js';
 import { revalidatedJson } from '../core/store.js';
 import { withCanonicalSectors, isSectorSet, isSubValue, sectorSetValue, sectorSetOf, sectorValueLabel, sectorValueMatches, sectorTree, subValue, sameSubItem, canonicalSectorValue } from '../data/private-sectors.js';
 import * as watchlist from '../core/watchlist.js';
-import { sectorFunding, quarterRange, isFundingRound, OTHER as OTHER_SECTORS } from '../data/sector-funding.js';
+import { sectorFunding, quarterRange, isFundingRound, formatUsdMn, OTHER as OTHER_SECTORS } from '../data/sector-funding.js';
+import { installChartTips } from '../ui/chart-tip.js';
 import { sectorFundingChartHtml, wireSectorFundingChart } from '../ui/sector-funding-chart.js';
 import { nameKey, privateCompanyMatcher, readPrivateCompanies } from '../data/private-companies.js';
 import { holdingMembership, watchScopeCompanies, isPreviousScope } from '../data/scope.js';
@@ -20,6 +23,7 @@ import { peersFor } from '../data/private-peers.js';
 import * as sectorNews from '../data/private-sector-news.js';
 import { familySectors, unplacedWhy } from '../data/family-private-sectors.js';
 import * as companyAi from '../data/private-company-ai.js';
+import * as research from '../data/private-company-research.js';
 import { companyPopupHtml, repaintAi } from '../ui/private-company-popup.js';
 
 export const meta = TAB_META['private-market-news'];
@@ -75,10 +79,9 @@ function scopeText(scope, matched) {
     if (privateError) return 'The family’s private-company list could not be read, so no funding is matched to it. Universe still lists every record.';
     if (!privateCompanies) return 'Reading the family’s private companies from the Glow Ventures book…';
     const held = heldCategory();
-    return `Funding reported by Inc42 for the family’s own private companies${held ? ` held as ${held.label}` : ''} · ${matched} of ${companiesInView().length} have a captured round · matched by exact company name.`;
+    return `${matched} of ${companiesInView().length} family private companies${held ? ` held as ${held.label}` : ''} have a captured round`;
   }
-  if (isPreviousScope(scope)) return 'Funding reported by Inc42 for the companies the family previously owned · matched by exact company name.';
-  if (scope === 'watchlist') return 'Funding reported by Inc42 for your watchlist companies · matched by exact company name.';
+  if (isPreviousScope(scope) || scope === 'watchlist') return '';
   // Universe: no description paragraph — the scope selector and the sources footer already say what this is.
   return '';
 }
@@ -114,6 +117,21 @@ const time = value => value && Number.isFinite(Date.parse(value)) ? new Date(val
 const safeUrl = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : 'https://inc42.com/tag/funding-galore/'; } catch { return 'https://inc42.com/tag/funding-galore/'; } };
 const link = row => `<a data-norow href="${esc(safeUrl(row.sourceUrl || row.url))}" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">${esc(row.publisher && row.publisher !== 'Inc42 Funding Galore' ? row.publisher : 'Inc42')} ↗</a>`;
 const cell = value => `<div style="max-width:260px;white-space:normal;overflow-wrap:anywhere">${esc(value || '—')}</div>`;
+// A sector, sub-sector or business model the deal's source did not print: filled from the company's other
+// deals or from cited web research (data/private-company-research.js), marked, its source on hover.
+const FILL_KEYS = new Set(research.FILLABLE);
+function fieldCell(r, key) {
+  const v = r[key], how = r.filledFields?.[key];
+  const box = (inner, title = '') => `<div style="max-width:260px;white-space:normal;overflow-wrap:anywhere"${title ? ` title="${esc(title)}"` : ''}>${inner}</div>`;
+  // The dot stays on the value's last word, so a wrapped value never leaves it alone on a line.
+  if (how === 'web') { const words = String(v).split(' '), last = words.pop(); return box(`<span class="pm-filled">${words.length ? `${esc(words.join(' '))} ` : ''}<span class="whitespace-nowrap">${esc(last)}<i class="pm-web" aria-hidden="true"></i></span></span><span class="sr-only"> (web research)</span>`, `Web research — ${r.research?.publisher || 'source'}: “${r.research?.quote || ''}”`); }
+  if (how === 'deal') return box(esc(v), 'From this company’s other captured deals');
+  if (v && !/^[-–—_\s]*$/.test(String(v))) return cell(v);
+  if (r.notStartup) return box(`<span class="pm-nil">${key === 'sector' ? 'Not a startup deal' : 'n/a'}</span>`, `Web research: ${r.notStartup.why}`);
+  if (r.notFound) return box('<span class="pm-nil">Not found</span>', `Looked up on the web: ${r.notFound.why}`);
+  return cell(v);
+}
+const BASIS = { source:'As published', deal:'From the company’s other deals', web:'Web research', '':'' };
 // THE COMPANY CARD (GLOW-OWNED). A row click opens the company, not just the row: what it does (in
 // somebody else's words — its own homepage, Wikipedia or Wikidata, reproduced and linked), its sector
 // and theme as the deals report them, every deal captured for that EXACT name, and the record clicked.
@@ -141,22 +159,22 @@ const SECTOR_NEWS_ON_CARD = 5;
 function newsItemHtml(item) {
   const url = safeHttpUrl(item.url), when = day(item.at || item.firstSeenAt);
   const title = url ? `<a data-norow href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">${esc(item.title)} ↗</a>` : esc(item.title);
-  return `<li data-sector-news-item class="text-sm text-slate-800">${title}<span class="block text-xs text-slate-500">${esc([item.publisher, when || 'time not published'].filter(Boolean).join(' · '))} · matched “${esc(item.term)}”</span></li>`;
+  return `<li data-sector-news-item class="text-sm text-slate-800" title="${esc(`Matched “${item.term}”`)}">${title}<span class="block text-xs text-slate-500">${esc([item.publisher, when].filter(Boolean).join(' · '))}</span></li>`;
 }
 function sectorNewsCardHtml(name) {
   const sectors = distinct(roundsFor(name, dealRows()).map(r => r.sector));
   const box = body => `<section data-company-sector-news="${esc(profileKey(name))}" class="mt-5"><h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">In the sector · latest news</h3>${body}</section>`;
-  if (!sectors.length) return box('<p class="mt-2 text-sm text-slate-600">No sector is reported on this company’s deals, so there is no sector news to show.</p>');
+  if (!sectors.length) return box('<p class="mt-2 text-sm text-slate-500">No sector on this company’s deals yet.</p>');
   const state = sectorNews.status();
   if (state === 'idle' || state === 'loading') return box('<p class="mt-2 text-sm text-slate-500">Reading sector news…</p>');
-  if (state === 'failed') return box('<p class="mt-2 text-sm text-slate-600">Sector news could not be read right now. This is a failed read, not a quiet sector.</p>');
+  if (state === 'failed') return box('<p class="mt-2 text-sm text-slate-500">Sector news could not be read right now.</p>');
   const blocks = sectors.slice(0, 2).map(sector => {
     const bucket = sectorNews.forSector(sector);
-    if (!bucket) return `<p class="mt-2 text-sm text-slate-600"><strong>${esc(sector)}</strong>: no word list is kept for this sector yet, so its news is not read.</p>`;
-    if (!bucket.items.length) return `<p class="mt-2 text-sm text-slate-600"><strong>${esc(sector)}</strong>: no headline in the last ${sectorNews.meta().windowDays} days carries this sector’s words.</p>`;
+    if (!bucket) return `<p class="mt-2 text-sm text-slate-500"><strong>${esc(sector)}</strong>: no sector news yet.</p>`;
+    if (!bucket.items.length) return `<p class="mt-2 text-sm text-slate-500"><strong>${esc(sector)}</strong>: no news in the last ${sectorNews.meta().windowDays} days.</p>`;
     return `<p class="mt-2 text-xs font-semibold text-slate-700">${esc(sector)} · ${bucket.count} headline${bucket.count === 1 ? '' : 's'} in ${sectorNews.meta().windowDays} days</p><ul class="mt-1 space-y-2">${bucket.items.slice(0, SECTOR_NEWS_ON_CARD).map(newsItemHtml).join('')}</ul>`;
   }).join('');
-  return box(`${blocks}<p class="mt-2 text-xs text-slate-500">Headlines that carry the sector’s words, newest first; market chatter about share prices is left out. A topic match, not a story about this company.</p>`);
+  return box(blocks);
 }
 let offProfiles = null, offAi = null;
 // THE COMPANY POPUP (GLOW-OWNED, 9 Dec 2026, founder's call). A row click opens a centred popup — not
@@ -175,14 +193,33 @@ function roundsTableHtml(rounds, row) {
   return `<section class="pcp-card"><h3 class="pcp-h">Funding rounds <span class="pcp-count">${rounds.length}</span></h3>
     <div class="pcp-table-wrap"><table class="pcp-table"><thead><tr><th scope="col">Date</th><th scope="col">Round</th><th scope="col">Amount</th><th scope="col">Investors</th><th scope="col">Source</th></tr></thead><tbody>${rounds.map(tr).join('')}</tbody></table></div></section>`;
 }
+// "Also raising in <sector>" — the sector's other companies, newest round first, full width under the popup's
+// two columns: badge, name, sub-sector, model, the round as a coloured stage tag, amount, lead and date.
+const STAGE_TAG = { seed: 'Seed', early: 'Early', growth: 'Growth', late: 'Late', other: 'Other', unspecified: '' };
+function amountHtml(v) {
+  if (!amountOk(v)) return '<span class="pcp-nil">Not disclosed</span>';
+  const m = /^(.*?)\s*(\*+)$/.exec(String(v).trim());
+  return m ? `${esc(m[1])}<sup class="pcp-mark" title="Marked ${esc(m[2])} by the source">${esc(m[2])}</sup>` : esc(v);
+}
 function capturedPeersHtml(name) {
   const { peers, sectors } = peersFor(name, dealRows());
   peerRows = new Map(peers.map(p => [p.latest.id, p.latest]));
   if (!sectors.length || !peers.length) return '';
-  const tr = p => { const r = p.latest, round = r.kind && r.kind !== 'funding' ? dealText(r) : (amountOk(r.round) ? r.round : '—');
-    return `<tr><td><button type="button" data-peer="${esc(r.id)}" class="pcp-linkbtn">${esc(p.name)}</button><span class="pcp-sub">${esc([p.subsector, p.businessModel].filter(Boolean).join(' · ') || p.sector)}</span></td><td>${esc(round)}</td><td class="pcp-amt">${esc(amountOk(r.amount) ? r.amount : '—')}</td><td class="pcp-nowrap">${esc(isoDay(r.dateISO) || '—')}</td></tr>`; };
-  return `<section class="pcp-card" data-company-peers><h3 class="pcp-h">Also raising in ${esc(sectors.join(' · '))}</h3>
-    <div class="pcp-table-wrap"><table class="pcp-table"><thead><tr><th scope="col">Company</th><th scope="col">Latest round</th><th scope="col">Amount</th><th scope="col">Date</th></tr></thead><tbody>${peers.map(tr).join('')}</tbody></table></div></section>`;
+  const tr = p => {
+    const r = p.latest, funding = !r.kind || r.kind === 'funding';
+    const round = funding ? (amountOk(r.round) ? r.round : '') : dealText(r);
+    const stage = funding ? stageOf(fundingRoundType(round)) : 'deal';
+    const av = avatarFor(p.name);
+    const lead = amountOk(r.leadInvestor) ? r.leadInvestor : (investorsText(r) || '').split(/,\s*/)[0];
+    const more = (investorsText(r) || '').split(/,\s*/).filter(Boolean).length - 1;
+    return `<tr data-peer-row="${esc(r.id)}"><td><div class="pcp-peer"><span class="pcp-mini-av bg-gradient-to-br ${av.color}">${esc(av.initials)}</span><button type="button" data-peer="${esc(r.id)}" class="pcp-linkbtn">${esc(p.name)}</button></div></td>
+      <td class="pcp-muted">${esc(p.subsector || p.sector || '')}</td><td>${p.businessModel ? `<span class="pcp-model">${esc(p.businessModel)}</span>` : ''}</td>
+      <td>${round ? `<span class="pcp-stage pcp-stage-${stage}" title="${esc(STAGE_TAG[stage] ? `${STAGE_TAG[stage]} stage` : '')}">${esc(round)}</span>` : '<span class="pcp-nil">Round not stated</span>'}</td>
+      <td class="pcp-amt r">${amountHtml(r.amount)}</td><td class="pcp-muted">${lead ? `${esc(lead)}${more > 0 && !amountOk(r.leadInvestor) ? ` <span class="pcp-more">+${more}</span>` : ''}` : '<span class="pcp-nil">Not disclosed</span>'}</td>
+      <td class="pcp-nowrap pcp-muted r">${esc(isoDay(r.dateISO) || '')}</td></tr>`;
+  };
+  return `<section class="pcp-card pcp-wide" data-company-peers><h3 class="pcp-h">Also raising in ${esc(sectors.join(' · '))} <span class="pcp-count">${peers.length}</span></h3>
+    <div class="pcp-table-wrap"><table class="pcp-table pcp-peers"><thead><tr><th scope="col">Company</th><th scope="col">Sub-sector</th><th scope="col">Model</th><th scope="col">Latest round</th><th scope="col" class="r">Amount</th><th scope="col">Lead investor</th><th scope="col" class="r">Date</th></tr></thead><tbody>${peers.map(tr).join('')}</tbody></table></div></section>`;
 }
 function popupNewsHtml(name) { return `<div class="pcp-card" data-pcp-news>${sectorNewsCardHtml(name)}</div>`; }
 function popupRecordHtml(row) { return `<div class="pcp-card pcp-record">${recordHtml(row)}</div>`; }
@@ -199,7 +236,7 @@ function aiContext(name, rounds) {
 /** Open the company popup from elsewhere (the theme report): reads the funding captures first, then opens
  *  on the company's newest captured deal, or on its name alone when none is held. */
 export async function openPrivateCompany(name, fallbackRow = null) {
-  await Promise.allSettled([feed.load(), dealFeed.load(), profiles.load?.()]);
+  await Promise.allSettled([feed.load(), dealFeed.load(), profiles.load?.(), research.load()]);
   const key = profileKey(name);
   const own = dealRows().filter((r) => profileKey(r.company) === key).sort((a, b) => String(b.dateISO || b.date || '').localeCompare(String(a.dateISO || a.date || '')));
   details(own[0] || fallbackRow || { id: `name:${key}`, company: name, sector: '', subsector: '', businessModel: '', round: '', amount: '', investors: '', date: '' });
@@ -228,7 +265,7 @@ function details(row) {
   const content = document.getElementById('modal-content');
   if (content) {
     const onClick = e => {
-      const peer = e.target.closest('[data-peer]');
+      const peer = e.target.closest('[data-peer]') || (e.target.closest('a,button') ? null : e.target.closest('[data-peer-row]')?.querySelector('[data-peer]'));
       if (peer) { const next = peerRows.get(peer.dataset.peer); if (next) { e.preventDefault(); details(next); } return; }
       if (e.target.closest('[data-pcp-refresh]')) { e.preventDefault(); void companyAi.generate(name, context, { force: true }); }
     };
@@ -318,7 +355,7 @@ function newsCoverage() {
 // A6 + A5: every deal row shows its sector and sub-sector under one clean name each
 // (data/private-sectors.js); the source's own spellings stay on the row (`sectorAsPublished`,
 // `subsectorAsPublished`) and in the export's original source fields.
-const dealRows = () => withCanonicalSectors(dealFeed.consolidated(feed.rows()));
+const dealRows = () => withCanonicalSectors(research.withResearchedFields(dealFeed.consolidated(feed.rows())));
 
 // A4: the Sectors filter takes one sector from its dropdown OR several from this picker. Several are
 // written into the same filter value (`sectors:A|B`), so the count, the saved view and the export all
@@ -444,6 +481,12 @@ const bothControls = (a, b) => ({ html:`${a.html}${b.html}`, wire(host) {
   return () => { offA?.(); offB?.(); };
 } });
 
+// The window in one line: dollars raised in US$ rounds and rounds counted, across the quarters shown.
+function headline(data) {
+  const usd = data.quarters.reduce((a, q) => a + (data.totals[q.key]?.usd || 0), 0), deals = data.quarters.reduce((a, q) => a + (data.totals[q.key]?.count || 0), 0);
+  return `<p class="sfc-head"><b>${esc(formatUsdMn(usd))}</b> raised in <b>${deals.toLocaleString('en-IN')}</b> rounds · ${esc(data.quarters[0]?.label || '')} – ${esc(data.quarters.at(-1)?.label || '')}</p>`;
+}
+const webSectors = rows => rows.filter(r => r.filledFields?.sector === 'web').length;
 function chartCard(all) {
   if (section !== 'sectors') return { btn: '', html: '' };
   const data = sectorFunding(all, { today: istToday(), quarters: chart.quarters, measure: chart.measure });
@@ -452,15 +495,15 @@ function chartCard(all) {
   const left = [n.noAmount ? `${n.noAmount} with no amount disclosed` : '', n.otherCurrency ? `${n.otherCurrency} reported in another currency` : ''].filter(Boolean);
   const html = `<section data-fund-chart class="mb-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <div><h3 class="font-display text-base font-bold text-slate-900">Funding by sector, quarter by quarter</h3>
-        <p class="text-xs text-slate-500">Click a bar or a sector to see those deals below. <button type="button" data-fund-how class="font-semibold text-indigo-600 hover:underline">How this is counted</button></p></div>
+      <div><h3 class="font-display text-base font-bold text-slate-900">Funding by sector <button type="button" data-fund-how class="sfc-how" aria-label="How this is counted" title="How this is counted">i</button></h3>
+        ${headline(data)}</div>
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-measure', 'usd', 'Amount ($)', chart.measure === 'usd')}${seg('data-fund-measure', 'count', 'Number of deals', chart.measure === 'count')}</div>
         <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-quarters', '4', '1 year', chart.quarters === 4)}${seg('data-fund-quarters', '8', '2 years', chart.quarters === 8)}</div>
       </div>
     </div>
     <div class="mt-3">${sectorFundingChartHtml(data)}</div>
-    <template data-fund-how-text>${n.deals} funding rounds filed under a sector in this window, by each deal's own date${n.latestDay ? ` (latest ${esc(formatDay(n.latestDay))})` : ''}. Dollar totals add only rounds reported in US dollars${left.length ? ` — ${left.join(' and ')} count as deals but add nothing to the dollar bars` : ''}. Left out: acquisitions, mergers and talks${n.noSector ? `; ${n.noSector} deals read from news headlines with no sector` : ''}${n.undated ? `; ${n.undated} rounds with no date` : ''}. Calendar quarters; the latest is marked “to date”. Every Indian private funding round captured is counted — the chart is not narrowed by the scope or the table's filters.</template>
+    <template data-fund-how-text>${n.deals} funding rounds filed under a sector in this window, by each deal's own date${n.latestDay ? ` (latest ${esc(formatDay(n.latestDay))})` : ''}. Dollar totals add only rounds reported in US dollars${left.length ? ` — ${left.join(' and ')} count as deals but add nothing to the dollar bars` : ''}. Left out: acquisitions, mergers and talks${n.noSector ? `; ${n.noSector} deals read from news headlines with no sector` : ''}${n.undated ? `; ${n.undated} rounds with no date` : ''}. Calendar quarters; the latest is marked “to date”. Every Indian private funding round captured is counted — the chart is not narrowed by the scope or the table's filters.${webSectors(all) ? ` ${webSectors(all)} deals carry a sector from the desk's cited web research (the deal's source printed none); hover a marked sector in the table for its page.` : ''}</template>
   </section>`;
   return { btn: '', html };
 }
@@ -537,10 +580,10 @@ function sectorNewsPanel(scope, rows, holdingOf = () => null) {
       ${shown.map(x => `<tr class="border-t border-slate-100"><td class="${td} whitespace-nowrap text-xs font-semibold text-slate-700">${esc(x)}</td><td class="${td} text-xs text-slate-700">${(family.bySector.get(x) || []).map(c => { const why = c.from === 'deal' ? 'Sector from its own captured funding round' : `Sector from the reviewed list: ${c.basis || ''}`; const url = c.source && safeUrl(c.source); return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="underline decoration-dotted underline-offset-2 hover:text-indigo-700" title="${esc(`${why} — source`)}">${esc(c.name)}</a>` : `<span title="${esc(why)}">${esc(c.name)}</span>`; }).join(', ')}</td></tr>`).join('')}
       ${family.unknown.length ? `<tr class="border-t border-slate-100" data-sector-news-unknown><td class="${td} whitespace-nowrap text-xs font-semibold text-slate-500">Not known</td><td class="${td} text-xs text-slate-500">${family.unknown.map(n => { const why = unplacedWhy(n); return why ? `<span title="${esc(why)}" class="underline decoration-dotted underline-offset-2">${esc(n)}</span>` : esc(n); }).join(', ')}</td></tr>` : ''}
     </tbody></table></div>` : '';
-  const html = card(`<div class="mt-2 flex flex-wrap items-center gap-3">${picker}<span class="text-xs text-slate-500">${items.length < total ? `Newest ${items.length} of ${total} headlines` : `${items.length} headlines`} · last ${m.windowDays} days · news read ${esc(time(m.newsCapturedAt))}${scopeNote ? ` · ${scopeNote}` : ''}</span></div>
+  const html = card(`<div class="mt-2 flex flex-wrap items-center gap-3">${picker}<span class="text-xs text-slate-500" title="${esc(`News read ${time(m.newsCapturedAt)}${scopeNote ? ` · ${scopeNote}` : ''}${unread.length ? ` · No word list yet for: ${unread.join(', ')}` : ''}`)}">${items.length < total ? `Newest ${items.length} of ${total} headlines` : `${items.length} headlines`} · last ${m.windowDays} days</span></div>
     ${table}
     ${companyTable}
-    ${unread.length ? `<p class="mt-2 text-xs text-slate-500">No word list yet for: ${esc(unread.join(', '))}.</p>` : ''}`);
+    `);
   return { btn, html };
 }
 function wireNewsPanel(root) {
@@ -591,7 +634,8 @@ function wireChart(root) {
   });
   card.querySelectorAll('[data-fund-measure]').forEach(b => b.addEventListener('click', () => { chart = { ...chart, measure: b.dataset.fundMeasure }; saveChart(); paint(); }));
   card.querySelectorAll('[data-fund-quarters]').forEach(b => b.addEventListener('click', () => { chart = { ...chart, quarters: Number(b.dataset.fundQuarters) }; saveChart(); paint(); }));
-  offChart = wireSectorFundingChart(card, narrowTo);
+  const offPick = wireSectorFundingChart(card, narrowTo), offTip = installChartTips(card);
+  offChart = () => { offPick(); offTip(); };
 }
 
 function paint() {
@@ -636,7 +680,7 @@ function paint() {
     showRank:false, showAvatar:false, nameWrap:true, nameMaxPx:210, dense:true, wrapHeads:true, nameAfter:1,
     sub:r => [holdingOf(r) ? (nameKey(holdingOf(r).name) === nameKey(r.company) ? 'Family holding' : `Family holding · ${holdingOf(r).name}`) : '', r.conflicts?.length ? 'Sources differ' : '', r.sourceMissing ? 'Retained · removed from source' : ''].filter(Boolean).join(' · '),
     searchPlaceholder:'Search company, investor, sector or round...', searchable:r => [...fields.map(([key]) => valueOf(r, key)), holdingOf(r)?.name || '', ...sourceList(r).map(src => src.publisher)].join(' '),
-    columns: [...fields.filter(([key]) => key !== 'company').map(([key,label]) => ({ label, get:r => cell(valueOf(r, key)), html:true, sortable:key !== 'amount', sortValue:r => key === 'date' ? r.dateISO || '' : valueOf(r, key) })),
+    columns: [...fields.filter(([key]) => key !== 'company').map(([key,label]) => ({ label, get:r => FILL_KEYS.has(key) ? fieldCell(r, key) : cell(valueOf(r, key)), html:true, sortable:key !== 'amount', sortValue:r => key === 'date' ? r.dateISO || '' : valueOf(r, key) })),
       { label:'Sources', get:sourcesCell, html:true, sortable:true, sortValue:r => sourceList(r).length }],
     initialSort:{ key:'Deal date', dir:'desc' }, initialView:view,
     filters:[periodFilter,
@@ -650,13 +694,15 @@ function paint() {
     bookmarkDate:r => r.dateISO, bookmarkSource:r => sourceList(r)[0]?.publisher || 'Inc42 Funding Galore', link:r => safeUrl(r.sourceUrl || r.url), exportName:`glow-private-market-news-${scope}`,
     onExport:visible => exportRows({ filename:`glow-private-market-news-${scope}`, sheetName:'Private market funding', rows:visible,
       columns:[...(scope === 'portfolio' ? [{ key:'familyHolding', header:'Family holding (matched by exact name)', get:r => holdingOf(r)?.name || '', width:28 }] : []), ...fields.map(([key,header]) => ({ key,header,get:r => valueOf(r, key),width:key === 'investors' ? 70 : 24 })), { key:'acquirer', header:'Acquirer', get:r => r.acquirer || '' }, { key:'status', header:'Status', get:r => r.status === 'talks' ? 'In talks (reported)' : 'Announced' },
+        { key:'sectorBasis', header:'Sector / sub-sector / model from', get:r => research.FILLABLE.map(f => BASIS[research.fieldBasis(r, f)] || (r.notStartup ? 'Not a startup deal' : r.notFound ? 'Not found' : '')).join(' / '), width:40 },
+        { key:'sectorResearch', header:'Web research source', get:r => r.research ? `${r.research.publisher}: ${r.research.url} — “${r.research.quote}”` : '', width:60 },
         { key:'sources', header:'Reported by (most credible first)', get:r => sourceList(r).map(src => `${src.publisher}: ${src.url}`).join('\n'), width:60 }, { key:'conflicts', header:'Where sources differ', get:r => (r.conflicts || []).map(c => `${c.field}: shown ${c.chosen.value} (${c.chosen.publisher}); also ${c.others.map(o => `${o.value} (${o.publisher})`).join(', ')}`).join('\n'), width:50 }, ...['sourceUrl','sourceTitle','publishedAt','firstSeenAt','updatedAt','sourceMissing'].map(key => ({ key,header:key,get:r => String(r[key] ?? '') })),
         { key:'notes',header:'Source footnotes',get:r => (m.articles || []).find(a => a.url === r.sourceUrl)?.notes?.join('\n') || '' }, { key:'sourceFields',header:'All original source fields',get:r => JSON.stringify(r.sourceFields) }, { key:'revisions',header:'Prior source versions',get:r => JSON.stringify(r.revisions || []) }] }),
   });
   const fund = chartCard(all), news = sectorNewsPanel(scope, rows, holdingOf);
   root.innerHTML = `${sectionHead({ title:SECTION_TITLE[section], description:scopeText(scope, matched), meta:`<span class="text-xs text-slate-500">${esc(h.label)}</span>` })}
-    ${news.html}${fund.html}${table ? `${table.html}<p class="mt-3 text-xs text-slate-500">Latest Inc42 roundup published ${esc(time(latestArticle?.publishedAt))} · Inc42 listing checked ${esc(time(m.sourceCheckedAt))} · ${newsLine()} · <button type="button" data-private-market-coverage class="text-brand-600 hover:underline">Coverage & source notes</button></p>` : ''}`;
-  offTable = table ? table.wire(root) : null; wireChart(root); wireNewsPanel(root); const cov = root.querySelector('[data-private-market-coverage]'); if (cov) cov.onclick = coverage;
+    ${news.html}${fund.html}${table ? `${table.html}<p class="mt-3 text-right">${dealFeed.meta().refreshing ? '<span class="mr-3 text-xs font-semibold text-amber-600" role="status">Updating — fetching the latest now…</span>' : ''}<button type="button" data-private-market-coverage class="text-xs font-semibold text-slate-500 hover:text-brand-600" title="${esc(`Latest Inc42 roundup published ${time(latestArticle?.publishedAt)} · Inc42 listing checked ${time(m.sourceCheckedAt)} · ${newsLine().replace(/<[^>]*>/g, '')}`)}">Sources & coverage</button></p>` : ''}`;
+  offTable = table ? table.wire(root) : null; root.querySelector('[data-table-toolbar]')?.classList.add('pm-bar'); wireChart(root); wireNewsPanel(root); const cov = root.querySelector('[data-private-market-coverage]'); if (cov) cov.onclick = coverage;
   const next = root.querySelector('[data-table-scroll]'); if (position && next) { next.scrollTop = position.top; next.scrollLeft = position.left; }
   const search = root.querySelector('[data-table-search]'); if (search && searchText != null) search.value = searchText;
   if (edge) root.querySelector(`[data-period-edge="${edge}"]`)?.focus({ preventScroll:true });
@@ -676,11 +722,11 @@ export function render(ctx) {
     const timer = setInterval(() => { if (document.visibilityState !== 'hidden') { void dealFeed.load(); recheckNews(); } }, 5 * 60000);
     const onVisible = () => { if (document.visibilityState === 'visible') recheckNews(); };
     document.addEventListener('visibilitychange', onVisible);
-    disposers = [feed.onChange(paint), dealFeed.onChange(paint), feed.bindLifecycle(), () => clearInterval(timer), () => document.removeEventListener('visibilitychange', onVisible),
+    disposers = [feed.onChange(paint), dealFeed.onChange(paint), research.onChange(paint), feed.bindLifecycle(), () => clearInterval(timer), () => document.removeEventListener('visibilitychange', onVisible),
       sectorNews.onChange(() => { if (section === 'news') paint(); }),
       refreshRegistry.register('private-market-news', { label:'Private Market', refresh:() => Promise.all([feed.refresh(), dealFeed.refresh(), sectorNews.status() !== 'idle' ? sectorNews.load() : null]).then(([r]) => r) })];
   }
-  paint(); void feed.load(); void dealFeed.load();
+  paint(); void feed.load(); void dealFeed.load(); void research.load();
   if (section === 'news' || sectorNews.status() !== 'idle') void sectorNews.load();
   if ((ctx.scope === 'portfolio' || heldCategory()) && !privateCompanies) void loadPrivateCompanies();
 }

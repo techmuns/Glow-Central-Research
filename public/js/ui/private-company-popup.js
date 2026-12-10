@@ -44,7 +44,7 @@ export function aboutCardHtml(ai, fallbackDescription) {
   const st = ai?.state || 'idle';
   if (!p) {
     const head = '<h3 class="pcp-h">What it does</h3>';
-    const fallback = fallbackDescription ? `<p class="pcp-lead">${esc(fallbackDescription)}</p><p class="pcp-muted">From the company’s own website / Wikipedia, captured earlier.</p>` : '';
+    const fallback = fallbackDescription ? `<p class="pcp-lead" title="From the company’s own website or Wikipedia, captured earlier">${esc(fallbackDescription)}</p>` : '';
     if (st === 'failed') return `<section class="pcp-card" data-pcp-about>${head}${fallback}<p class="pcp-warn">The AI lookup could not finish (${esc(ai.reason || 'error')}). Press Refresh to try again.</p></section>`;
     if (st === 'no-worker') return `<section class="pcp-card" data-pcp-about>${head}${fallback || '<p class="pcp-muted">The AI lookup runs on the live dashboard.</p>'}</section>`;
     return `<section class="pcp-card" data-pcp-about>${head}${fallback}
@@ -79,7 +79,7 @@ export function aiPeersHtml(ai) {
     <div class="pcp-card-top"><h3 class="pcp-h">Competitors &amp; peers</h3><span class="pcp-ai-tag">AI reading</span></div>
     <div class="pcp-table-wrap"><table class="pcp-table"><thead><tr><th scope="col">#</th><th scope="col">Company</th><th scope="col">Type</th><th scope="col">What they do</th><th scope="col">Why similar</th></tr></thead>
     <tbody>${p.peers.map(row).join('')}</tbody></table></div>
-    <p class="pcp-muted">${basisNote(p.basis?.peers) || `From the sources ${cites(p.basis?.peers, entry.sources)}`} · closest first.</p></section>`;
+    ${p.basis?.peers?.length ? `<p class="pcp-muted">Sources ${cites(p.basis.peers, entry.sources)}</p>` : ''}</section>`;
 }
 
 /** The numbered list of what the AI read, so every claim can be checked. */
@@ -90,7 +90,7 @@ export function sourcesHtml(ai) {
   const counts = [g.news && `${g.news} news`, g.web && `${g.web} web`, g.wikipedia && 'Wikipedia', g.website && 'company website', g.round && `${g.round} captured round${g.round > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
   return `<details class="pcp-card pcp-sources" data-pcp-sources><summary><h3 class="pcp-h">What the AI read</h3><span class="pcp-muted">${esc(counts)}</span></summary>
     <ol>${entry.sources.map((s) => { const u = safeLink(s.url); return `<li><span class="pcp-src-n">${s.n}</span>${u ? `<a data-norow href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.publisher)}</a>` : esc(s.title || s.publisher)}<span class="pcp-sub">${esc([s.publisher, s.date].filter(Boolean).join(' · '))}</span></li>`; }).join('')}</ol>
-    <p class="pcp-muted">Written by Claude (${esc(entry.model || 'AI')}) on ${esc(new Date(entry.generatedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }))} IST. Saved for everyone; Refresh runs it again.</p></details>`;
+    <p class="pcp-muted" title="Saved for everyone; Refresh runs it again">Claude · ${esc(new Date(entry.generatedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }))} IST</p></details>`;
 }
 
 /** City and founding year from the AI reading, as chips beside the captured ones. */
@@ -124,7 +124,6 @@ export function companyPopupHtml({ name, chips = [], tiles = [], site = null, ai
           <div data-pcp-about-slot>${aboutCardHtml(ai, fallbackDescription)}</div>
           <div data-pcp-peers-slot>${aiPeersHtml(ai)}</div>
           ${parts.rounds || ''}
-          ${parts.capturedPeers || ''}
         </div>
         <aside class="pcp-side">
           ${parts.news || ''}
@@ -132,6 +131,7 @@ export function companyPopupHtml({ name, chips = [], tiles = [], site = null, ai
           ${parts.record || ''}
         </aside>
       </div>
+      ${parts.capturedPeers ? `<div class="pcp-full">${parts.capturedPeers}</div>` : ''}
     </div></div>`;
 }
 

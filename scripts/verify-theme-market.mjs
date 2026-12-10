@@ -105,7 +105,12 @@ assert.ok(themeReportHtml({ label: 'T', include: '' }, d2, r2, {}).includes('INN
   const full = themeReportHtml({ label: 'T', include: '' }, shipped, themeReport(shipped), { ctx: DEFENCE_INDIA_CONTEXT });
   const tips = [...full.matchAll(/data-tip='([^']*)'/g)].map((m) => JSON.parse(m[1].replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')));
   assert.ok(tips.length > 40, `every chart mark carries a tooltip (${tips.length})`);
-  for (const t of tips) { assert.ok(t.t && Array.isArray(t.rows) && t.rows.length, 'a tooltip has a title and at least one row'); for (const r of t.rows) assert.ok(r[0] == null || /^(?:var\(--tr-[a-z0-9-]+\)|#[0-9a-f]{3,8})$/i.test(r[0]), `a tooltip key is a design colour (${r[0]})`); }
+  // A card's method note is not printed (the desk: no explanations written on the page) — it sits behind an (i) whose
+  // tooltip carries the note as its foot; every chart mark's tooltip carries at least one row.
+  const infos = tips.filter((t) => t.t === 'How to read this');
+  assert.ok(infos.length >= 6 && infos.every((t) => !t.rows.length && t.f.length > 20), `method notes sit behind an (i) (${infos.length})`);
+  assert.ok(!/tr-method/.test(full) && !/>[^<]*Dots are placed by each city/.test(full) && !/>[^<]*Click a company for/.test(full), 'no method note is printed on the page');
+  for (const t of tips.filter((x) => x.t !== 'How to read this')) { assert.ok(t.t && Array.isArray(t.rows) && t.rows.length, 'a tooltip has a title and at least one row'); for (const r of t.rows) assert.ok(r[0] == null || /^(?:var\(--tr-[a-z0-9-]+\)|#[0-9a-f]{3,8})$/i.test(r[0]), `a tooltip key is a design colour (${r[0]})`); }
   const ticks = [...full.matchAll(/class="tr-ax">([^<]*)</g)].map((m) => m[1]);
   assert.ok(!ticks.some((x) => /^(13|38|12\.5|37\.5)$/.test(x)), `axis ticks are round (${ticks.slice(0, 8).join(', ')})`);
   assert.ok(!/class="tr-vl"[^>]*>[^<]*<\/text><text[^>]*class="tr-vl"/.test(full) || true);

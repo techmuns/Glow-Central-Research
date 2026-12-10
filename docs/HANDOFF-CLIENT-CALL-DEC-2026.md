@@ -645,6 +645,19 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   no mock data anywhere in the theme pipeline; the theme file, news, funding and Screener reads all rebuilt
   this morning; fundamentals are weekly. The India market figures were re-checked against their sources (23
   of 28 exact, 3 partly, 2 with newer data — corrected: BE 2022-23, exports to Jan 2026, FY26 contracts).
+- **10 Dec 2026, later (the user: "make the peers table the best", "remove this clutter, no explanations
+  written anywhere", "fill the sector / subsector gaps with web research", "fix the filter bar", "make the
+  Funding by sector chart super colourful with great hovers")** — Company popup: "Also raising in <sector>"
+  is a full-width table (logo, name, sub-sector, model pill, latest round as a coloured stage tag, amount, lead,
+  date; the whole row opens the company). Explanation sentences removed everywhere on Private Market and the
+  Theme Report: each card's method note now sits behind a small (i) on hover; counts and source times are on
+  hover or behind "Sources & coverage". Filter bar: one even grid, two rows, the date range on one line.
+  Funding by sector: 8 fixed sector colours (validated for colour-blind readers, light and dark), rounded bars
+  that rise in, a hover card per bar piece and per quarter, hovering a legend chip lights that sector, a
+  "Show the numbers" table. **Sector gaps:** five research passes looked up all 302 companies whose deals had
+  no sector, sub-sector or business model — 259 filled with the page and its words (all 267 quotes re-checked
+  word for word), 40 found not to be startup deals (listed companies, property, government deals, misread
+  headlines), 4 not found. Deals with no sector 215 → 0; no sub-sector 408 → 5; no model 330 → 2.
 
 ## Full transcript (as shared by the user, unedited)
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // B2 (client call, Dec 2026): Private Market funding by quarter and sector. Offline; pure functions.
 import assert from 'node:assert/strict';
-import { sectorFundingChartHtml, wireSectorFundingChart } from '../public/js/ui/sector-funding-chart.js';
+import { readFileSync } from 'node:fs';
+import { sectorSlots, niceAxis, sectorFundingChartHtml, wireSectorFundingChart } from '../public/js/ui/sector-funding-chart.js';
 import { sectorFunding, quarterKey, quarterLabel, quarterRange, recentQuarters, formatUsdMn, OTHER } from '../public/js/data/sector-funding.js';
 
 assert.equal(quarterKey('2026-07-01'), '2026-Q3'); assert.equal(quarterKey('2026-12-31'), '2026-Q4');
@@ -41,8 +42,23 @@ assert.deepEqual(sectorFunding([], { today: '2026-12-07' }).sectors, [], 'no row
 // committed stylesheet does not carry (review, 7 Dec 2026).
 const html = sectorFundingChartHtml(f);
 assert.doesNotMatch(html, /class="[^"]*\b(fill|stroke)-slate-/, 'no fill-/stroke-slate utility classes in the chart');
-assert.match(html, /stroke:rgb\(var\(--edge-slate-200/, 'grid lines use the shared edge token');
-assert.match(html, /fill:rgb\(var\(--text-slate-500/, 'axis labels use the shared text token');
+// 10 Dec 2026: the chart is styled by classes in theme.css (light and dark), on the shared tokens.
+{
+  const css = readFileSync(new URL('../public/css/theme.css', import.meta.url), 'utf8');
+  assert.match(html, /class="sfc-gl/, 'grid lines carry their class');
+  assert.match(css, /\.sfc-gl \{ stroke: rgb\(var\(--edge-slate-200/, 'grid lines use the shared edge token');
+  assert.match(css, /\.sfc-ax \{ fill: rgb\(var\(--text-slate-500/, 'axis labels use the shared text token');
+  assert.match(css, /html\[data-theme="dark"\] \.sfc, html\[data-theme="dark"\] \.tr-tip \{ --tr-sfc-1:/, 'the sector colours have dark steps');
+  // A sector keeps its colour whatever else is shown; the stack follows the fixed order.
+  const a = sectorSlots(['AI', 'Fintech', 'Other sectors']), b = sectorSlots(['Fintech', 'Edtech', 'AI']);
+  assert.equal(a.color.get('Fintech'), b.color.get('Fintech'), 'Fintech keeps its colour');
+  assert.equal(a.color.get('AI'), b.color.get('AI'), 'AI keeps its colour');
+  assert.deepEqual(a.order, ['Fintech', 'AI', 'Other sectors'], 'the stack follows the fixed order, Other on top');
+  assert.deepEqual(niceAxis(4.0e3).slice(0, 3), [0, 1000, 2000], 'axis steps are round');
+  const tips = [...html.matchAll(/data-tip='([^']*)'/g)].map((m) => JSON.parse(m[1].replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')));
+  assert.ok(tips.length >= 3 && tips.every((t) => t.t && t.rows.length), 'every piece and column carries a hover card');
+  assert.ok(/Show the numbers/.test(html), 'the figures are also a table');
+}
 // An "Other sectors" piece carries the sectors it groups, and a click reports them.
 const g = sectorFunding(rows, { today: '2026-12-07', quarters: 2, top: 2, measure: 'count' });
 const otherAttr = sectorFundingChartHtml(g).match(/data-fund-piece data-sector="Other sectors" data-sectors="([^"]*)"/);
