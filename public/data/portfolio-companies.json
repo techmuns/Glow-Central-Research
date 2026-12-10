@@ -3,21 +3,21 @@
   "asOf": "2026-11-19",
   "source": "techmuns/GlowVentures · src/data/glowData.ts",
   "sourceCommit": {
-    "sha": "7a03909",
-    "date": "2026-11-25T10:58:24Z"
+    "sha": "7e7e566",
+    "date": "2026-11-26T22:34:49Z"
   },
-  "count": 170,
-  "resolved": 167,
+  "count": 186,
+  "resolved": 180,
   "unlisted": 0,
   "bseOnly": 0,
-  "unresolved": 3,
+  "unresolved": 6,
   "excluded": {
-    "AIF": 44,
+    "AIF": 46,
     "Mutual Fund": 73,
     "Cash": 21,
     "Unlisted": 66,
     "Bond": 1,
-    "Ring-fenced": 3
+    "Ring-fenced": 4
   },
   "holdings": [
     {
@@ -30,7 +30,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -59,7 +59,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -76,7 +76,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -93,7 +93,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -110,7 +110,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -127,7 +127,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -178,12 +178,8 @@
       "sector": "Consumer Discretionary",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -221,7 +217,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -249,6 +245,7 @@
       "listed": true,
       "matchedBy": "glowventures:symbol",
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -260,12 +257,8 @@
       "sector": "Health Care",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -292,7 +285,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -319,12 +312,8 @@
       "sector": "Financials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -337,6 +326,7 @@
       "listed": true,
       "matchedBy": "glowventures:symbol",
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -374,7 +364,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -403,7 +393,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -420,7 +410,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -437,7 +427,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -479,7 +469,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -496,7 +486,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -513,7 +503,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -530,7 +520,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -545,12 +535,8 @@
       "sector": "Unclassified",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -563,6 +549,7 @@
       "listed": true,
       "matchedBy": "glowventures:symbol",
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -576,7 +563,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -591,12 +578,8 @@
       "sector": "Consumer Discretionary",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -610,7 +593,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -627,7 +610,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -668,7 +651,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -697,7 +680,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -714,7 +697,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -731,7 +714,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -743,6 +726,18 @@
       "name": "The Federal Bank Limited",
       "bookName": "THE FEDERAL BANK LIMITED - EQ NEW FV RS.2/",
       "ticker": "FEDERALBNK",
+      "sector": "Unclassified",
+      "listed": true,
+      "matchedBy": "glowventures:symbol",
+      "holdingCategories": [
+        "direct-equity"
+      ]
+    },
+    {
+      "isin": "INE235A01022",
+      "name": "Finolex Cables Limited - New Eq Rs. 2/",
+      "bookName": "FINOLEX CABLES LIMITED - NEW EQ RS. 2/",
+      "ticker": "FINCABLES",
       "sector": "Unclassified",
       "listed": true,
       "matchedBy": "glowventures:symbol",
@@ -772,7 +767,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -801,7 +796,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -830,7 +825,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -847,7 +842,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -864,7 +859,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -905,7 +900,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -922,7 +917,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -939,7 +934,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -956,11 +951,23 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
         "pms"
+      ]
+    },
+    {
+      "isin": "INE176B01034",
+      "name": "Havells India Limited",
+      "bookName": "HAVELLS INDIA LIMITED",
+      "ticker": "HAVELLS",
+      "sector": "Unclassified",
+      "listed": true,
+      "matchedBy": "glowventures:symbol",
+      "holdingCategories": [
+        "direct-equity"
       ]
     },
     {
@@ -971,12 +978,8 @@
       "sector": "Financials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -989,6 +992,7 @@
       "listed": true,
       "matchedBy": "glowventures:symbol",
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1002,7 +1006,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1018,6 +1022,7 @@
       "listed": true,
       "matchedBy": "glowventures:symbol",
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1043,11 +1048,23 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
         "pms"
+      ]
+    },
+    {
+      "isin": "INE0LGX01024",
+      "name": "Insolation Energy Limited",
+      "bookName": "INSOLATION ENERGY LIMITED",
+      "ticker": "INA",
+      "sector": "Unclassified",
+      "listed": true,
+      "matchedBy": "glowventures:symbol",
+      "holdingCategories": [
+        "direct-equity"
       ]
     },
     {
@@ -1070,12 +1087,8 @@
       "sector": "Health Care",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1101,7 +1114,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1118,7 +1131,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1135,7 +1148,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1152,7 +1165,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1193,7 +1206,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1210,7 +1223,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1225,12 +1238,8 @@
       "sector": "Materials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1256,7 +1265,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1273,7 +1282,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1294,6 +1303,18 @@
       ]
     },
     {
+      "isin": "INE878B01027",
+      "name": "Kei Industries Limited - New Eq Rs. 2/",
+      "bookName": "KEI INDUSTRIES LIMITED - NEW EQ RS. 2/",
+      "ticker": "KEI",
+      "sector": "Unclassified",
+      "listed": true,
+      "matchedBy": "glowventures:symbol",
+      "holdingCategories": [
+        "direct-equity"
+      ]
+    },
+    {
       "isin": "INE473D01015",
       "name": "Kingfa Science&Technology (India) Limited",
       "bookName": "KINGFA SCIENCE&TECHNOLOGY (INDIA) LIMITED EQ",
@@ -1303,7 +1324,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1330,12 +1351,8 @@
       "sector": "Health Care",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1361,7 +1378,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1388,12 +1405,8 @@
       "sector": "Financials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1405,12 +1418,8 @@
       "sector": "Health Care",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1424,7 +1433,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1439,12 +1448,8 @@
       "sector": "Consumer Discretionary",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1470,7 +1475,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1499,7 +1504,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1514,12 +1519,8 @@
       "sector": "Financials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1532,6 +1533,7 @@
       "listed": true,
       "matchedBy": "glowventures:symbol",
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1545,7 +1547,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1574,7 +1576,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1591,7 +1593,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1606,12 +1608,8 @@
       "sector": "Real Estate",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1625,11 +1623,23 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
         "pms"
+      ]
+    },
+    {
+      "isin": "INE074B01023",
+      "name": "Paramount Communications Limited - New Eq Rs. 2/",
+      "bookName": "PARAMOUNT COMMUNICATIONS LIMITED - NEW EQ RS. 2/",
+      "ticker": "PARACABLES",
+      "sector": "Unclassified",
+      "listed": true,
+      "matchedBy": "glowventures:symbol",
+      "holdingCategories": [
+        "direct-equity"
       ]
     },
     {
@@ -1642,7 +1652,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1683,7 +1693,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1700,7 +1710,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1717,11 +1727,23 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
         "pms"
+      ]
+    },
+    {
+      "isin": "INE752E01010",
+      "name": "Power Grid Corporation Of India Limited",
+      "bookName": "POWER GRID CORPORATION OF INDIA LIMITED",
+      "ticker": "POWERGRID",
+      "sector": "Unclassified",
+      "listed": true,
+      "matchedBy": "glowventures:symbol",
+      "holdingCategories": [
+        "direct-equity"
       ]
     },
     {
@@ -1734,7 +1756,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1763,7 +1785,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1792,7 +1814,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1821,7 +1843,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1836,12 +1858,8 @@
       "sector": "Information Technology",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1855,7 +1873,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1872,7 +1890,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1888,6 +1906,7 @@
       "listed": true,
       "matchedBy": "glowventures:symbol",
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1913,7 +1932,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1930,7 +1949,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1945,12 +1964,8 @@
       "sector": "Consumer Discretionary",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -1964,7 +1979,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -1981,11 +1996,23 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
         "pms"
+      ]
+    },
+    {
+      "isin": "INE0NAZ01010",
+      "name": "Smartworks Coworking Spaces Limited",
+      "bookName": "SMARTWORKS COWORKING SPACES LIMITED",
+      "ticker": "SMARTWORKS",
+      "sector": "Unclassified",
+      "listed": true,
+      "matchedBy": "glowventures:symbol",
+      "holdingCategories": [
+        "direct-equity"
       ]
     },
     {
@@ -1996,12 +2023,8 @@
       "sector": "Information Technology",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -2015,7 +2038,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2025,7 +2048,7 @@
     {
       "isin": "INE1VXE01018",
       "name": "Stl Networks Limited",
-      "bookName": "STL NETWORKS LIMITED EQ",
+      "bookName": "STL NETWORKS LIMITED",
       "ticker": "STLNETWORK",
       "sector": "Unclassified",
       "listed": true,
@@ -2037,7 +2060,7 @@
     {
       "isin": "INE089C01029",
       "name": "Sterlite Technologies Limited",
-      "bookName": "STERLITE TECHNOLOGIES LIMITED EQ NEW FV RS.2/",
+      "bookName": "STERLITE TECHNOLOGIES LIMITED",
       "ticker": "STLTECH",
       "sector": "Unclassified",
       "listed": true,
@@ -2056,7 +2079,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2071,12 +2094,8 @@
       "sector": "Consumer Discretionary",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -2090,7 +2109,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2107,7 +2126,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2122,12 +2141,8 @@
       "sector": "Industrials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -2163,12 +2178,8 @@
       "sector": "Consumer Discretionary",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -2182,7 +2193,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2199,7 +2210,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2228,11 +2239,23 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
         "pms"
+      ]
+    },
+    {
+      "isin": "INE279A01012",
+      "name": "Universal Cables Limited",
+      "bookName": "UNIVERSAL CABLES LIMITED",
+      "ticker": "UNIVCABLES",
+      "sector": "Unclassified",
+      "listed": true,
+      "matchedBy": "glowventures:symbol",
+      "holdingCategories": [
+        "direct-equity"
       ]
     },
     {
@@ -2245,7 +2268,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2262,7 +2285,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2279,7 +2302,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2297,7 +2320,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2330,6 +2353,18 @@
       ]
     },
     {
+      "isin": "INE707A01012",
+      "name": "Vindhya Telelinks Limited",
+      "bookName": "VINDHYA TELELINKS LIMITED",
+      "ticker": "VINDHYATEL",
+      "sector": "Unclassified",
+      "listed": true,
+      "matchedBy": "glowventures:symbol",
+      "holdingCategories": [
+        "direct-equity"
+      ]
+    },
+    {
       "isin": "INE054A01027",
       "name": "VIP Industries Ltd",
       "bookName": "VIP Industries Ltd",
@@ -2339,7 +2374,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2356,7 +2391,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2373,7 +2408,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2400,12 +2435,8 @@
       "sector": "Industrials",
       "listed": true,
       "matchedBy": "glowventures:symbol",
-      "isinSource": {
-        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
-        "matchedBy": "exact NSE symbol"
-      },
       "holdingCategories": [
+        "direct-equity",
         "pms"
       ]
     },
@@ -2443,7 +2474,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2460,7 +2491,7 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2477,11 +2508,24 @@
       "matchedBy": "glowventures:symbol",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
         "pms"
+      ]
+    },
+    {
+      "isin": "INE458B01036",
+      "name": "Bhagyanagar India Limited",
+      "bookName": "BHAGYANAGAR INDIA LIMITED",
+      "sector": "Unclassified",
+      "ticker": "BHAGYANGR",
+      "listed": true,
+      "matchedName": null,
+      "matchedBy": "company-index:moneycontrol",
+      "holdingCategories": [
+        "direct-equity"
       ]
     },
     {
@@ -2495,7 +2539,7 @@
       "matchedBy": "company-index:checked by hand",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2513,7 +2557,7 @@
       "matchedBy": "company-index:technicals",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.271Z",
+        "checkedAt": "2026-12-10T01:52:44.424Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2531,7 +2575,7 @@
       "matchedBy": "company-index:technicals",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2551,6 +2595,31 @@
       ]
     },
     {
+      "isin": "INE241C01026",
+      "name": "Nicco Corporation Limited",
+      "bookName": "NICCO CORPORATION LIMITED",
+      "sector": "Unclassified",
+      "ticker": null,
+      "listed": true,
+      "reason": "unresolved — no NSE symbol for this name in the feeds this dashboard carries",
+      "holdingCategories": [
+        "direct-equity"
+      ]
+    },
+    {
+      "isin": "INE288301026",
+      "name": "Poojaa Precision Engineering Limited",
+      "bookName": "Poojaa Precision Engineering Limited",
+      "sector": "Consumer Discretionary",
+      "ticker": null,
+      "listed": true,
+      "reason": "unresolved — no NSE symbol for this name in the feeds this dashboard carries",
+      "holdingCategories": [
+        "direct-equity",
+        "pms"
+      ]
+    },
+    {
       "isin": "INE277B01014",
       "name": "Punjab Chem & Crop Prot L",
       "bookName": "PUNJAB CHEM & CROP PROT L",
@@ -2561,11 +2630,24 @@
       "matchedBy": "company-index:checked by hand",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
         "pms"
+      ]
+    },
+    {
+      "isin": "INE614G01033",
+      "name": "Reliance Power Limited",
+      "bookName": "RELIANCE POWER LIMITED",
+      "sector": "Unclassified",
+      "ticker": "RPOWER",
+      "listed": true,
+      "matchedName": null,
+      "matchedBy": "company-index:moneycontrol",
+      "holdingCategories": [
+        "direct-equity"
       ]
     },
     {
@@ -2579,7 +2661,7 @@
       "matchedBy": "company-index:checked by hand",
       "isinSource": {
         "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "checkedAt": "2026-11-25T10:59:29.238Z",
+        "checkedAt": "2026-12-10T01:52:42.477Z",
         "matchedBy": "exact NSE symbol"
       },
       "holdingCategories": [
@@ -2594,6 +2676,44 @@
       "ticker": null,
       "listed": true,
       "reason": "unresolved — no NSE symbol for this name in the feeds this dashboard carries",
+      "holdingCategories": [
+        "direct-equity"
+      ]
+    },
+    {
+      "isin": "INE130B01031",
+      "name": "Surana Telecom And Power Limited",
+      "bookName": "SURANA TELECOM AND POWER LIMITED",
+      "sector": "Unclassified",
+      "ticker": "SURANAT&P",
+      "listed": true,
+      "matchedName": null,
+      "matchedBy": "company-index:moneycontrol",
+      "holdingCategories": [
+        "direct-equity"
+      ]
+    },
+    {
+      "isin": "INE668A01016",
+      "name": "Tamilnad Mercantile Bank Limited",
+      "bookName": "TAMILNAD MERCANTILE BANK LIMITED",
+      "sector": "Unclassified",
+      "ticker": null,
+      "listed": true,
+      "reason": "unresolved — no NSE symbol for this name in the feeds this dashboard carries",
+      "holdingCategories": [
+        "direct-equity"
+      ]
+    },
+    {
+      "isin": "INE694D01016",
+      "name": "Vadilal Industries Limited",
+      "bookName": "VADILAL INDUSTRIES LIMITED",
+      "sector": "Unclassified",
+      "ticker": "VADILALIND",
+      "listed": true,
+      "matchedName": null,
+      "matchedBy": "company-index:moneycontrol",
       "holdingCategories": [
         "direct-equity"
       ]
@@ -2616,15 +2736,6 @@
       "name": "HEG Graphite Limited",
       "bookName": "HEG Graphite Limited",
       "sector": "Unclassified",
-      "holdingCategories": [
-        "pms"
-      ],
-      "reason": "no ISIN on the statement or in the NSE directory yet — joins the research list once one is published"
-    },
-    {
-      "name": "Poojaa Precision Engineering Limited",
-      "bookName": "Poojaa Precision Engineering Limited",
-      "sector": "Consumer Discretionary",
       "holdingCategories": [
         "pms"
       ],
@@ -3526,12 +3637,12 @@
       "from": "2019-07-26",
       "to": "2026-11-04"
     },
-    "count": 113,
-    "companies": 110,
-    "resolved": 104,
+    "count": 111,
+    "companies": 108,
+    "resolved": 102,
     "unresolved": 6,
     "funds": 3,
-    "stillHeld": 149,
+    "stillHeld": 157,
     "excluded": {
       "Mutual Fund lines": 437,
       "not a company’s equity (fund, cash, debt, warrant, preference or partly-paid line)": 321,
@@ -3817,12 +3928,6 @@
         "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
       },
       {
-        "name": "Finolex Cables Limited",
-        "ticker": "FINCABLES",
-        "isin": "INE235A01022",
-        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
-      },
-      {
         "name": "Foods & Inns Limited",
         "ticker": "FOODSIN",
         "isin": "INE976E01023",
@@ -3856,12 +3961,6 @@
         "name": "Gulf Oil Lubricants India Limited",
         "ticker": "GULFOILLUB",
         "isin": "INE635Q01029",
-        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
-      },
-      {
-        "name": "Havells India Limited",
-        "ticker": "HAVELLS",
-        "isin": "INE176B01034",
         "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
       },
       {
@@ -3971,12 +4070,6 @@
         "ticker": "INOXGREEN",
         "isin": "INE510W01014",
         "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838316, and its tape does not take the holding to zero"
-      },
-      {
-        "name": "Insolation Energy Limited",
-        "ticker": "INA",
-        "isin": "INE0LGX01016",
-        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
       },
       {
         "name": "InterGlobe Aviation Limited",
@@ -4198,12 +4291,6 @@
         "name": "Page Industries Limited",
         "ticker": "PAGEIND",
         "isin": "INE761H01022",
-        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
-      },
-      {
-        "name": "Paramount Communications Limited",
-        "ticker": "PARACABLES",
-        "isin": "INE074B01023",
         "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
       },
       {
@@ -4477,12 +4564,6 @@
         "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
       },
       {
-        "name": "Universal Cables Limited",
-        "ticker": "UNIVCABLES",
-        "isin": "INE279A01012",
-        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
-      },
-      {
         "name": "Updater Services Limited",
         "ticker": "UDS",
         "isin": "INE851I01011",
@@ -4511,12 +4592,6 @@
         "ticker": "VEDPOWER",
         "isin": "INE694L01019",
         "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012539150, and its tape does not take the holding to zero"
-      },
-      {
-        "name": "Vindhya Telelinks Limited",
-        "ticker": "VINDHYATEL",
-        "isin": "INE707A01012",
-        "reason": "Motilal Oswal Financial Services (demat) has issued no holdings statement for account 1201090012838320, and its tape does not take the holding to zero"
       },
       {
         "name": "Vodafone Idea Limited",
@@ -4562,31 +4637,6 @@
       }
     ],
     "entries": [
-      {
-        "id": "isin:INE0NAZ01010",
-        "kind": "company",
-        "name": "Smartworks Coworking Spaces Limited",
-        "ticker": "SMARTWORKS",
-        "isin": "INE0NAZ01010",
-        "sector": "Unclassified",
-        "holdingCategories": [
-          "direct-equity"
-        ],
-        "lastHeld": "2026-10-27",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement"
-        ],
-        "zeroAsOf": "2026-11-17",
-        "accounts": 1,
-        "bookNames": [
-          "SMARTWORKS COWORKING SPACES LIMITED - EQ"
-        ],
-        "securityKeys": [
-          "smartworks-coworking-spaces"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
-      },
       {
         "id": "isin:INE335A01020",
         "kind": "company",
@@ -6185,35 +6235,6 @@
           "salzer-electronics"
         ],
         "matchedBy": "exchange directory (name)"
-      },
-      {
-        "id": "isin:INE878B01027",
-        "kind": "company",
-        "name": "KEI Industries Limited",
-        "ticker": "KEI",
-        "isin": "INE878B01027",
-        "sector": "Capital Goods",
-        "holdingCategories": [
-          "direct-equity",
-          "pms"
-        ],
-        "lastHeld": "2025-05-07",
-        "lastHeldBasis": "sale",
-        "zeroConfirmedBy": [
-          "statement",
-          "tape"
-        ],
-        "zeroAsOf": "2026-11-02",
-        "accounts": 5,
-        "bookNames": [
-          "KEI INDUSTRIES LIMITED",
-          "KEI INDUSTRIES LTD",
-          "KEI INDUSTRIES LTD."
-        ],
-        "securityKeys": [
-          "kei-industries"
-        ],
-        "matchedBy": "exchange directory (ISIN)"
       },
       {
         "id": "isin:INE989A01032",

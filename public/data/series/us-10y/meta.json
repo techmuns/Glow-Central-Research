@@ -17,8 +17,8 @@
  "note": "CBOE's 10-year Treasury yield index — the yield itself, in percent, not a price.",
  "accumulating": false,
  "first": "1970-01-02",
- "last": "2026-11-24",
- "count": 14245,
- "retrievedAt": "2026-11-25T10:54:36.781Z",
+ "last": "2026-11-25",
+ "count": 14246,
+ "retrievedAt": "2026-11-26T10:33:15.109Z",
  "staleSince": null
 }
