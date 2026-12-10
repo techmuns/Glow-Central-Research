@@ -17,8 +17,14 @@ export function day(value) {
   const out = `${m[3]}-${String(month).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
   return month && Number.isFinite(Date.parse(out)) && new Date(out).toISOString().slice(0, 10) === out ? out : null;
 }
+// NSE moved its sites to .in in December 2026, and its shareholding index now prints .in attachment
+// links. Each is kept under the .com name it always had: a filing's id is a hash of this URL, so a
+// new spelling would read every NSE filing again as a new one. The .com address still answers, and
+// the reader follows NSE's own redirect if it ever stops.
+const NSE_IN_HOSTS = { 'nsearchives.nseindia.in': 'nsearchives.nseindia.com', 'archives.nseindia.in': 'archives.nseindia.com' };
 export function sourceUrl(value, base = 'https://www.bseindia.com') {
   const url = new URL(value, base);
+  if (url.protocol === 'https:' && Object.hasOwn(NSE_IN_HOSTS, url.hostname)) url.hostname = NSE_IN_HOSTS[url.hostname];
   if (url.protocol !== 'https:' || !['www.bseindia.com', 'nsearchives.nseindia.com', 'archives.nseindia.com'].includes(url.hostname) || url.username || url.password || url.port) throw new Error('Unexpected filing host');
   return url.href;
 }

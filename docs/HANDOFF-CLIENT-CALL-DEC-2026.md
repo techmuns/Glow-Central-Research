@@ -693,6 +693,9 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   have sectors and KPIs. Three of them carried "- New Eq Rs. 2/" in their names, which hid their investor
   rows from Ask Research; the names are now clean. Two flaky Portfolio-sheet tests now wait for the table
   to finish filling.
+  Follow-up: NSE's list itself now prints its filing links on .in, which the reader refused ("Unexpected
+  filing host", no NSE shareholding read since 13 Nov). Those links are kept under their old .com name
+  (which still answers), so each filing keeps its id and nothing is read twice.
 
 ## Full transcript (as shared by the user, unedited)
 
