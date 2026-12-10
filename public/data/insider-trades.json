@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-10T03:34:09.677Z",
-  "oldestDataAt": "2026-12-10T03:34:09.677Z",
+  "capturedAt": "2026-12-10T05:18:27.546Z",
+  "oldestDataAt": "2026-12-10T05:18:27.546Z",
   "from": "2025-12-10",
   "to": "2026-12-10",
   "windowDays": 365,
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-10T03:34:09.677Z",
+      "capturedAt": "2026-12-10T05:18:27.546Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-10T03:34:09.677Z",
+      "capturedAt": "2026-12-10T05:18:27.546Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -49,12 +49,12 @@
       "label": "SAST",
       "url": "https://www.screener.in/trades/sast/?o=-2",
       "pagesRead": 2,
-      "latestDate": "2026-12-08",
+      "latestDate": "2026-12-09",
       "oldestDate": "2026-11-27",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-10T03:34:09.677Z",
+      "capturedAt": "2026-12-10T05:18:27.546Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,15 +67,15 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-10T03:34:09.677Z",
+      "capturedAt": "2026-12-10T05:18:27.546Z",
       "coverageFrom": "2026-08-18"
     }
   ],
   "asked": 4,
   "covered": 4,
-  "withRows": 2473,
+  "withRows": 2475,
   "emptyCount": 0,
-  "rowCount": 30036,
+  "rowCount": 30039,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -555680,6 +555680,21 @@
       },
       {
         "ticker": "ITALIANE",
+        "date": "2026-12-09",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Italian Edibles",
+          "Insider": "Akshay Ajay Makhija",
+          "Transaction": "Sell",
+          "Trade Shares": "100000",
+          "Broadcast Date": "2026-12-09",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ITALIANE",
         "date": "2026-12-08",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
         "sourceId": "bulk",
@@ -568179,6 +568194,40 @@
           "Transaction": "Bought",
           "Trade Shares": "10801",
           "Trade Value": "8.16 lacs",
+          "Broadcast Date": "2026-12-09",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "TIMESCAN": [
+      {
+        "ticker": "TIMESCAN",
+        "date": "2026-12-09",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Timescan Logist.",
+          "Insider": "Mr. Moulana Taufeek Islam",
+          "Transaction": "Sell",
+          "Trade Shares": "2033880",
+          "Broadcast Date": "2026-12-09",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "CONSOFINVT": [
+      {
+        "ticker": "CONSOFINVT",
+        "date": "2026-12-09",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Cons. Finvest",
+          "Insider": "Digvijay Finlease Ltd",
+          "Transaction": "Acquisition",
+          "Trade Shares": "2159",
           "Broadcast Date": "2026-12-09",
           "Source": "Screener.in"
         }
