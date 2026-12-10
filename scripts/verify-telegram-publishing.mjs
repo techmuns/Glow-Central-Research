@@ -20,18 +20,20 @@ else if (args[0] === 'run') {
   const calls = fs.readFileSync(statePath, 'utf8').split('\\n').filter(Boolean).map(JSON.parse).filter(a=>a[0]==='run').length;
   out(calls === 1 ? [] : [{databaseId:7,headSha:'abc123',status:'completed',conclusion:scenario === 'failed-ci' ? 'failure' : 'success'}]);
 } else if (args[0] === 'api') {
-  if (args[1].endsWith('/check-runs')) out([{check_runs:[{status:scenario === 'pending-check' ? 'in_progress' : 'completed',conclusion:'success'}]}]);
+  if (args[1].endsWith('/check-runs')) out([{check_runs:[{status:scenario === 'pending-check' ? 'in_progress' : 'completed',conclusion:'success'},
+    {status:'completed',conclusion:'failure',app:{slug:scenario === 'other-check-failed' ? 'github-actions' : 'cloudflare-workers-and-pages'}}]}]);
   else if (args[1].endsWith('/reviews')) out([scenario === 'review' ? [{state:'CHANGES_REQUESTED'}] : []]);
   else if (args[1].includes('/pulls/')) out([scenario === 'inline' ? [{body:'Please fix'}] : []]);
   else out([scenario === 'comment' ? [{user:{login:'human'},body:'Please check this'}] : [
     {user:{login:'cloudflare-workers-and-pages[bot]'},body:'## Deploying with Cloudflare'},
+    {user:{login:'cloudflare-workers-and-pages[bot]'},body:'[cloudflare-bot-data]: #eyJ2ZXJzaW9uIjoyfQ\\n\\nCloudflare builds and deploys previews for this pull request.'},
     {user:{login:'chatgpt-codex-connector[bot]'},body:'You have reached your Codex usage limits for code reviews.'}
   ]]);
 } else if (args[0] === 'pr' && args[1] === 'merge') fs.writeFileSync(process.env.TEST_DIR + '/merged', JSON.stringify(args));
 `;
 try {
   await writeFile(join(root, 'gh'), fake, { mode: 0o755 });
-  for (const scenario of ['ok', 'wrong-file', 'failed-ci', 'pending-check', 'review', 'inline', 'comment']) {
+  for (const scenario of ['ok', 'wrong-file', 'failed-ci', 'pending-check', 'other-check-failed', 'review', 'inline', 'comment']) {
     const dir = await mkdtemp(join(root, 'case-'));
     const result = spawnSync(process.execPath, [resolve('scripts/merge-telegram-capture.mjs')], {
       encoding: 'utf8', env: { ...process.env, PATH: `${root}:${process.env.PATH}`, GITHUB_REPOSITORY: 'test/repository', TELEGRAM_PR_NUMBER: '1', TELEGRAM_VERIFY_TIMEOUT_MS: '1000', TEST_CASE: scenario, TEST_DIR: dir },
@@ -40,7 +42,7 @@ try {
     try { merged = JSON.parse(await readFile(join(dir, 'merged'), 'utf8')); } catch {}
     assert.equal(Boolean(merged), scenario === 'ok', scenario);
     if (merged) assert.deepEqual(merged.slice(-2), ['--match-head-commit', 'abc123']);
-    if (['wrong-file', 'failed-ci', 'pending-check'].includes(scenario)) assert.notEqual(result.status, 0, scenario);
+    if (['wrong-file', 'failed-ci', 'pending-check', 'other-check-failed'].includes(scenario)) assert.notEqual(result.status, 0, scenario);
     else assert.equal(result.status, 0, `${scenario}: ${result.stderr}`);
   }
   const now = Date.parse('2026-09-07T14:00:00Z'), sha = 'a'.repeat(40);

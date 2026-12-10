@@ -211,7 +211,9 @@ function marketCapSeries(record) {
     let s = null;
     if (lastEnd && t > lastEnd) s = today;
     else { const y = years.find((r) => t >= r.start && t <= r.end); s = y ? y.shares : null; }
-    return { t, v: s != null ? Math.round(v * s) : null };
+    // To the hundredth of a crore, as Screener prints it: whole crore moved a ₹35 Cr company's
+    // latest point by 1.4% (December 2026, Margo Finance) — the display still rounds to whole crore.
+    return { t, v: s != null ? round(v * s, 2) : null };
   });
   if (!points.some((p) => p.v != null)) return { points: [], reason: 'Screener prints no share count for this company (Profit for EPS and EPS), so its price history cannot be turned into a market cap.' };
   return { points };

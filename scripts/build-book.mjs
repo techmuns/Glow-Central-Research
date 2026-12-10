@@ -444,6 +444,23 @@ for (const p of equityRows) {
   if (p.sector && p.sector !== 'Unclassified') e.sectors.add(p.sector);
   if (!e.isin && /^INE[A-Z0-9]{9}$/.test(p.isin || '')) e.isin = p.isin;
 }
+// ONE ISIN, ONE LINE. The lines above are keyed by WORDING, and two statements can word one
+// security differently: in December 2026 a demat statement's "POOJAA PRECISION ENGG. LIMITED" sat
+// beside a PMS statement's "Poojaa Precision Engineering Limited", both under one ISIN. Two research
+// identities with one ISIN are refused by validateResolvedPortfolio, which stopped the whole sync.
+// Lines sharing an ISIN are one company: fold their wordings and sectors into the first, and drop a
+// no-symbol line whose ISIN a symbol line already carries (its rows reach that line by ISIN).
+const symbolIsins = new Set([...bySymbol.values()].map((e) => e.isin).filter(Boolean));
+const noSymbolByIsin = new Map();
+for (const [key, e] of noSymbol) {
+  if (!e.isin) continue;
+  if (symbolIsins.has(e.isin)) { noSymbol.delete(key); continue; }
+  const first = noSymbolByIsin.get(e.isin);
+  if (!first) { noSymbolByIsin.set(e.isin, e); continue; }
+  for (const n of e.names) first.names.add(n);
+  for (const s of e.sectors) first.sectors.add(s);
+  noSymbol.delete(key);
+}
 
 const holdings = [];
 for (const [sym, e] of [...bySymbol.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
