@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-10T05:19:36.358Z",
+ "generatedAt": "2026-12-10T05:59:43.690Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
- "wanted": 40,
+ "wanted": 38,
  "read": 0,
- "skipped": 40,
+ "skipped": 38,
  "stopped": null,
  "failed": [],
  "companies": {
@@ -49,27 +49,6 @@
    "firstCloseDate": "2026-03-05",
    "notes": {},
    "readAt": "2026-12-10T03:09:05.888Z"
-  },
-  "name:innometadvancedmaterials": {
-   "key": "name:innometadvancedmaterials",
-   "ticker": null,
-   "name": "Innomet Advanced Materials Limited",
-   "url": "https://www.screener.in/company/INNOMET/consolidated/",
-   "basis": "consolidated",
-   "marketCapCr": 549,
-   "cmp": 410,
-   "pe": 128,
-   "peNote": null,
-   "pbNote": null,
-   "bookValue": 41,
-   "pb": 10,
-   "change1d": -0.07,
-   "change1m": 14.5,
-   "return6m": 324.7,
-   "priceDate": "2026-12-09",
-   "firstCloseDate": "2025-12-10",
-   "notes": {},
-   "readAt": "2026-12-10T03:09:11.970Z"
   },
   "MILLWORKS": {
    "key": "MILLWORKS",
@@ -564,27 +543,6 @@
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
    "readAt": "2026-12-10T03:11:30.883Z"
-  },
-  "name:optivaluetekconsulting": {
-   "key": "name:optivaluetekconsulting",
-   "ticker": null,
-   "name": "Optivalue Tek Consulting Limited",
-   "url": "https://www.screener.in/company/OPTIVALUE/",
-   "basis": "standalone",
-   "marketCapCr": 473,
-   "cmp": 202,
-   "pe": 28,
-   "peNote": null,
-   "pbNote": null,
-   "bookValue": 43.7,
-   "pb": 4.62,
-   "change1d": 1.51,
-   "change1m": 0.5,
-   "return6m": 155.9,
-   "priceDate": "2026-12-09",
-   "firstCloseDate": "2025-12-10",
-   "notes": {},
-   "readAt": "2026-12-10T03:11:39.113Z"
   },
   "PRADPME": {
    "key": "PRADPME",
