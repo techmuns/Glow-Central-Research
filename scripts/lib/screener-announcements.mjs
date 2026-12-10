@@ -1,5 +1,7 @@
 // Public exchange notices discovered through Screener's authenticated ALL-announcements index.
 // Provider text is data: keep the filing title/link/time, never its generated summary or instructions.
+import { canonicalNseUrl } from '../../public/js/data/nse-xbrl-shared.js';
+
 export const SCREENER_ANNOUNCEMENTS_URL = 'https://www.screener.in/announcements/all/';
 const IST = 19800000, HOUR = 3600000, DAY = 24 * HOUR;
 const decode = value => String(value || '').replace(/&#(x[\da-f]+|\d+);/gi, (_, raw) => {
@@ -108,7 +110,9 @@ export function parseScreenerAnnouncements(html, { cursor = null, now = Date.now
     const companyMatch = /^\/company\/([A-Z0-9&._-]{1,80})\/(?:consolidated\/)?$/i.exec(decodeURIComponent(companyUrl.pathname));
     if (companyUrl.origin !== 'https://www.screener.in' || !companyMatch) throw invalidSource('company-shape');
     const companyKey = companyMatch[1].toUpperCase(), company = text(links[0][2]);
-    const url = new URL(attr(links[1]?.[1], 'href'), SCREENER_ANNOUNCEMENTS_URL);
+    // NSE began linking attachments under nseindia.in (Nov 2026); the same path on the .com host
+    // serves the same file. Map it there, as every NSE reader here does, rather than refusing the page.
+    const url = new URL(canonicalNseUrl(new URL(attr(links[1]?.[1], 'href'), SCREENER_ANNOUNCEMENTS_URL).href));
     // Some notices (e.g. an exchange seeking clarification) have no attachment. Screener
     // points to its issuer page or the exchange's announcement index instead. Retain the notice, but never call that page a PDF.
     const issuerReference = url.origin === 'https://www.screener.in' && /^\/company\/id\/\d+\/$/.test(url.pathname) && !url.search && !url.hash;
@@ -139,13 +143,21 @@ export function parseScreenerAnnouncements(html, { cursor = null, now = Date.now
   });
   for (let i = 1; i < rows.length; i++) if (rows[i].date > rows[i - 1].date ||
     rows[i].publishedAt && rows[i - 1].publishedAt && rows[i].publishedAt > rows[i - 1].publishedAt) throw invalidSource('record-order');
-  const linked = rows.filter(r => r.url);
-  if (new Set(linked.map(r => `${r.ticker}|${r.url}`)).size !== linked.length) throw invalidSource('repeated-record');
+  // An identical repeat of one notice on a page (including an .in and a .com link to one document)
+  // is one record. The same document under a different title or time is still refused.
+  const firstByDocument = new Map();
+  const unique = rows.filter(r => {
+    if (!r.url) return true;
+    const key = `${r.ticker}|${r.url}`, first = firstByDocument.get(key);
+    if (!first) { firstByDocument.set(key, r); return true; }
+    if (first.title !== r.title || first.date !== r.date || first.publishedAt !== r.publishedAt) throw invalidSource('repeated-record');
+    return false;
+  });
   const last = rows.at(-1);
   if (last.date !== indiaDay(next.time) || last.publishedAt && next.time !== Date.parse(last.publishedAt)) throw invalidSource('cursor-record-mismatch');
   if (prior && (rows[0].date > indiaDay(prior.time) || Date.parse(rows[0].publishedAt || '') > prior.time || next.stamp > prior.stamp
     || next.stamp === prior.stamp && next.offset <= prior.offset)) throw invalidSource('pagination-stalled');
-  return { rows, next: next.query };
+  return { rows: unique, next: next.query };
 }
 
 function mergeIntervals(ranges, incoming) {

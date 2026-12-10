@@ -54,15 +54,19 @@ export function parsePlatformDashboard(html, at) {
   if (!companies.length || new Set(companies.map((c) => c.id)).size !== companies.length) throw Error('Empty or duplicate IPOPlatform dashboard');
   return companies;
 }
+// IPOPlatform redesigned its DRHP listing in December 2026: each card moved from `div.itemdiv`
+// (`data-date_of_drhp`, a `btn-primary` status link) to `div.dfl-item` (`data-date`, an
+// `ssd-status` link). Both markups are read; any other page still fails closed.
+const DRAFT_CARD = /<div\b[^>]*\bclass=["'](?:[^"']*\s)?(?:itemdiv|dfl-item)(?:\s[^"']*)?["'][^>]*>/gi;
 export function parsePlatformDrafts(html, board, at) {
-  const starts = [...html.matchAll(/<div\b[^>]*\bclass=["'][^"']*\bitemdiv\b[^"']*["'][^>]*>/gi)];
+  const starts = [...html.matchAll(DRAFT_CARD)];
   if (!starts.length) throw Error('IPOPlatform DRHP listing unavailable');
   const companies = [], rows = [];
   for (let i = 0; i < starts.length; i++) {
     const part = html.slice(starts[i].index, starts[i + 1]?.index || html.length), links = anchors(part);
     const a = links.find((a) => platformCompanyId(a.url)), draft = links.find((a) => /^Read DRHP\b/i.test(a.text));
-    const c = { ...company(a, board, at), draftDate: day(attr(starts[i][0], 'data-date_of_drhp')),
-      status: 'DRHP filed', drhpStatus: links.find((a) => /\bbtn-primary\b/.test(a.className))?.text || null,
+    const c = { ...company(a, board, at), draftDate: day(attr(starts[i][0], 'data-date_of_drhp') || attr(starts[i][0], 'data-date')),
+      status: 'DRHP filed', drhpStatus: links.find((a) => /\b(?:btn-primary|ssd-status)\b/.test(a.className))?.text || null,
       exchange: attr(starts[i][0], 'data-exchange').toUpperCase(), sector: attr(starts[i][0], 'data-sector') || null };
     c.status = c.drhpStatus || c.status;
     if (!c.id || !c.company) throw Error('Unmapped IPOPlatform DRHP issuer');

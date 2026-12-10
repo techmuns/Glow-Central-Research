@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { HEADERS, bseRequestHeaders, chromeBrands, chromeMajor } from '../worker/bse-ann.mjs';
-import { exchangeRequestHeaders } from './lib/exchange-deals.mjs';
+import { exchangeRequestHeaders, nseRequestHeaders } from './lib/exchange-deals.mjs';
 import { fetchPublic } from './capture-shareholdings.mjs';
 import { PREVIOUS_PROFILE, diagnoseBseProfile, profileVariants } from './check-bse-request-profile.mjs';
 
@@ -51,7 +51,10 @@ assert.equal(profile['sec-ch-ua-platform'], '"Windows"', 'and with its platform'
 assert.deepEqual(Object.keys(HEADERS).sort(), Object.keys(profile).sort(), 'one profile, at import and on demand');
 
 // 4. Every BSE reader shares it — deals, shareholdings and documents included. NSE keeps its own.
-const nse = { 'user-agent': 'Mozilla/5.0', accept: '*/*', referer: 'https://www.nseindia.com/' };
+const nse = nseRequestHeaders(at);
+assert.match(nse['user-agent'], /^Mozilla\/5\.0 \(Windows NT 10\.0; Win64; x64\) .* Chrome\/153\.0\.0\.0 Safari\/537\.36$/, 'NSE gets a full desktop user agent, never the bare one its edge refuses');
+assert.equal(nse.referer, 'https://www.nseindia.com/');
+assert.equal(nse.origin, undefined, 'never BSE\'s origin');
 assert.deepEqual(exchangeRequestHeaders('https://api.bseindia.com/BseIndiaAPI/api/BulkDealData_ng/w?DealType=1', at), profile);
 assert.deepEqual(exchangeRequestHeaders('https://api.bseindia.com/BseIndiaAPI/api/Corp_Shareholding_ng/w?flag=6', at), profile);
 assert.deepEqual(exchangeRequestHeaders('https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/1_SP.html', at), profile);
@@ -66,7 +69,7 @@ try {
   await fetchPublic('https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv');
   assert.equal(sent[0][1].referer, 'https://www.bseindia.com/');
   assert.ok(sent[0][1]['sec-ch-ua'], 'the shareholding reader sends the browser profile to BSE');
-  assert.deepEqual(sent[1][1], nse, 'and the plain set to NSE');
+  assert.deepEqual(sent[1][1], nseRequestHeaders(), 'and the desktop NSE set to NSE');
 } finally {
   globalThis.fetch = realFetch;
 }

@@ -658,6 +658,24 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   no sector, sub-sector or business model — 259 filled with the page and its words (all 267 quotes re-checked
   word for word), 40 found not to be startup deals (listed companies, property, government deals, misread
   headlines), 4 not found. Deals with no sector 215 → 0; no sub-sector 408 → 5; no model 330 → 2.
+- **10 Dec 2026, background jobs (the user: "make sure everything on the dashboard is live and self
+  updating")** — 56 scheduled jobs audited; ten were failing and nine are fixed in code:
+  **Family Book / Portfolio / macro series** (stuck since 26 Nov: one company, Poojaa Precision, was
+  spelt two ways under one ISIN, so the book build refused it — lines sharing an ISIN are now one line);
+  **Framework metric history** (stuck since 6 Dec: market cap was rounded to whole crore, which broke the
+  1% check for ₹35 Cr companies — now to 0.01 Cr); **Sattva template sync** (cancelled since 11 Oct: it
+  downloaded the whole 72 GB history — now one commit); **IPO Filings** (stuck since 3 Dec: IPOPlatform
+  changed its page layout — both layouts read); **NSE shareholding filings** (refused since 13 Nov: a bare
+  browser name — now a full desktop one); **Broker reports** (failed half the runs by using the collector's
+  safety read — now the read-only one, and each Telegram run asks for a rebuild); **Telegram saved copy**
+  (merge waited on Cloudflare's preview build, which fails on every branch — preview build ignored there);
+  **Screener announcement recovery** (stuck since 14 Nov: NSE links moved to nseindia.in — mapped back);
+  a duplicate **investor disclosures** PR job retired (investor-refresh already publishes the same files).
+  Left as they are, with reasons: **company news** (Google rate-limits part of each walk; news still
+  updates every run), **MF Scanner supplement** (the source is a month behind and 16 holdings have no page,
+  so its strict check can never pass; data still updates), **fundamentals / funnel** (weekly, on time).
+  Needs the owner: **Cloudflare preview builds** fail on every branch (open the build log in Cloudflare, or
+  turn off non-production branch builds); close the stale PR #1555 after this merges.
 
 ## Full transcript (as shared by the user, unedited)
 

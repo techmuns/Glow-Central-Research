@@ -29,7 +29,13 @@ const incoming = {
 const token = 'test-only-token-not-a-real-credential';
 const assetEnv = {
   FAMILY_HOLDINGS_TOKEN: token,
-  ASSETS: { fetch: async req => Response.json(read(new URL(req.url).pathname.split('/').at(-1).replace('.json', ''))) },
+  // The route's "previous book" is the template's own saved list, not Glow's live statement
+  // book: Glow's portfolio-companies.json grows with the family's statements (170 -> 186 lines in
+  // December 2026), and the 20% drop guard then read this 142-line fixture as a collapse.
+  ASSETS: { fetch: async req => {
+    const name = new URL(req.url).pathname.split('/').at(-1).replace('.json', '');
+    return Response.json(name === 'portfolio-companies' ? saved : read(name));
+  } },
 };
 
 test('existing ISIN/ticker resolution is unchanged by extracting the shared resolver', async () => {

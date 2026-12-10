@@ -186,7 +186,11 @@ try {
   assert(followUpDecision({ env, ifCommitted: true, committed: true }).request);
   const calls = [], fetcher = async (url, options) => { calls.push({ url, options }); return new Response(null, { status: url.includes('alert-pool') ? 403 : 204 }); };
   let report = await requestFollowUps(['deploy.yml', 'alert-pool-refresh.yml'], { env, fetcher });
-  assert.deepEqual(calls.map(c => c.url), FOLLOW_UPS.map(f => `https://api.github.com/repos/techmuns/Glow-Central-Research/actions/workflows/${f}/dispatches`));
+  assert.deepEqual(calls.map(c => c.url), ['deploy.yml', 'alert-pool-refresh.yml'].map(f => `https://api.github.com/repos/techmuns/Glow-Central-Research/actions/workflows/${f}/dispatches`));
+  assert(FOLLOW_UPS.includes('broker-reports-refresh.yml'), 'a token-dispatched Telegram collection can ask for the broker reports built from it');
+  const telegram = readFileSync(new URL('../.github/workflows/telegram-refresh.yml', import.meta.url), 'utf8');
+  assert.match(telegram, /\n  follow-ups:\n    needs: collect\n[\s\S]*actions: write[\s\S]*run: node scripts\/request-follow-ups\.mjs broker-reports-refresh\.yml\n/);
+  assert.match(telegram.slice(0, telegram.indexOf('\n  follow-ups:')), /^permissions:\n  contents: read\n  actions: read\n/m, 'the collection job keeps a read-only token');
   assert(calls.every(c => c.options.method === 'POST' && c.options.redirect === 'error' && JSON.parse(c.options.body).ref === 'main'));
   assert.deepEqual(report.results.map(r => r.requested), [true, false], 'Each follow-up is attempted once and a refusal is reported, not retried');
   calls.length = 0; report = await requestFollowUps(['deploy.yml'], { env: { ...env, GITHUB_ACTOR: 'a-person' }, fetcher });
