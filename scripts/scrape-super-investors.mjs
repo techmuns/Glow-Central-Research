@@ -49,6 +49,7 @@ const STALE_RETRY_AFTER_MS = Number(process.env.SI_STALE_RETRY_AFTER_MS || 35_00
 const OUTAGE_STREAK = 5;
 // What `validateBook` throws for a response that answered but is not a book.
 const SHAPE_ERROR = /portfolio shape|Invalid holding|Unexpected empty|older than|regressed/;
+const OLDER_THAN_RETAINED = /older than the retained book/;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -111,6 +112,7 @@ console.log(`${investors.length} investors from ${listError ? 'the retained snap
 const books = {};
 const failed = {};
 const staleAt = {};
+const keptNewer = [];
 let done = 0;
 
 const queue = investors.map((i) => i.slug).filter(Boolean);
@@ -132,6 +134,12 @@ await Promise.all(
           books[slug] = validateBook(body, slug, previous.books?.[slug]);
         }
       } catch (err) {
+        // AN EDGE COPY OLDER THAN THE BOOK WE HOLD IS NOT A FAILED READ. The Worker caches each book
+        // for six hours in each Cloudflare location, so a run soon after another can be answered from
+        // a location whose copy predates the book the earlier run captured (10 December 2026: a run at
+        // 06:32 read 90 live; runs at 06:53 and 07:08 were answered by older copies and all 90 were
+        // filed as failures). Our copy is the newer read, so it is kept and the run is not red for it.
+        if (OLDER_THAN_RETAINED.test(String(err?.message))) { keptNewer.push(slug); done++; continue; }
         // `validateBook` refuses a response that answered but is not a book — a wrong slug, no
         // quarters, regressed periods. That is a SHAPE failure and used to be filed as
         // `unreachable`, which sent the reader after a network that had answered perfectly well.
@@ -187,10 +195,10 @@ if (retryable.length) {
 
 const covered = Object.keys(books).length;
 const positions = Object.values(books).reduce((a, b) => a + (Array.isArray(b.holdings) ? b.holdings.length : 0), 0);
-process.stdout.write(`\r  ${done}/${investors.length} — ${covered} books, ${positions} positions, ${Object.keys(failed).length} failed\n`);
+process.stdout.write(`\r  ${done}/${investors.length} — ${covered} books, ${positions} positions, ${Object.keys(failed).length} failed${keptNewer.length ? `, ${keptNewer.length} kept (our copy is newer than the Worker's cached answer)` : ''}\n`);
 
 const snapshot = assembleSnapshot({ list: { ...list, investors }, books, failed, previous, capturedAt: new Date().toISOString(),
-  attempt: { at: attemptedAt, listError, refreshed: covered, failed: Object.keys(failed).length, base: BASE } });
+  attempt: { at: attemptedAt, listError, refreshed: covered, failed: Object.keys(failed).length, keptNewer: keptNewer.length, base: BASE } });
 await writeFile(`${OUT}.tmp`, `${JSON.stringify(snapshot)}\n`);
 await rename(`${OUT}.tmp`, OUT);
 console.log(`wrote ${OUT}: ${covered} refreshed, ${snapshot.retained.length} retained, ${snapshot.failedCount} failed`);
@@ -199,7 +207,7 @@ console.log(`wrote ${OUT}: ${covered} refreshed, ${snapshot.retained.length} ret
 if (process.env.GITHUB_STEP_SUMMARY) {
   const lines = [`## Finology capture (${attemptedAt})`,
     listError ? `- **The live investor list could not be read** from \`${BASE}/api/super-investors\`: ${listError}. The walk used the ${investors.length} retained names.` : `- Investor list read: ${investors.length} investors.`,
-    `- ${covered} books refreshed · ${snapshot.retained.length} retained from the previous capture · ${snapshot.failedCount} failed.`,
+    `- ${covered} books refreshed · ${snapshot.retained.length} retained from the previous capture${keptNewer.length ? ` (${keptNewer.length} because our copy is newer than the Worker's cached answer)` : ''} · ${snapshot.failedCount} failed.`,
     ...Object.entries(failed).slice(0, 12).map(([slug, f]) => `- ${slug}: ${f.reason} — ${f.message}`),
     Object.keys(failed).length > 12 ? `- …and ${Object.keys(failed).length - 12} more; see the log.` : null].filter(Boolean);
   await appendFile(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n\n`);

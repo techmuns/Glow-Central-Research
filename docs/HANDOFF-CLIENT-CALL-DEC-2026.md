@@ -696,6 +696,9 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   Follow-up: NSE's list itself now prints its filing links on .in, which the reader refused ("Unexpected
   filing host", no NSE shareholding read since 13 Nov). Those links are kept under their old .com name
   (which still answers), so each filing keeps its id and nothing is read twice.
+  Then the super-investor read was red twice when run soon after another run: Cloudflare can answer
+  from a saved copy older than the book the last run captured, and that was filed as a failure for
+  all 90. The newer book we already hold is now kept and the run is not red for it.
 
 ## Full transcript (as shared by the user, unedited)
 

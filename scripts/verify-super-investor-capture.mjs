@@ -37,6 +37,7 @@ const BEHAVIOURS = {
   'always-stale': (slug) => ({ ...book(slug), stale: true, staleReason: 'timeout' }),
   'bad-shape': (slug) => ({ ...book(slug), quarters: ['not a period'], holdings: [{ company: 'X', quarterlyHoldings: {} }] }),
   empty: (slug) => ({ ...book(slug), quarters: [], holdings: [], totalStocks: null }),
+  'older-copy': (slug) => ({ ...book(slug), fetchedAt: '2026-12-10T04:00:00.000Z' }),
 };
 
 async function run(plan, previous = null) {
@@ -150,4 +151,21 @@ async function run(plan, previous = null) {
   assert.equal(lost.snapshot.books.lost.holdings.length, 1, 'and its retained holdings survive');
 }
 
-console.log('PASS super-investor capture: stale books retried after the stale entry expires, still-stale books stay failures, outages stop the retry pass, malformed books never count as an outage, decorated period labels captured, a book the source publishes nothing for is captured as that answer');
+// 6. An edge copy older than the book already held (a run soon after another, answered from a
+//    location whose six-hour copy predates the earlier capture) keeps the newer book and is not a
+//    failure; a book with no retained copy is still captured from that same answer.
+{
+  const held = { ...book('held'), fetchedAt: '2026-12-10T06:33:00.000Z' };
+  const previous = { investors: [{ name: 'held', slug: 'held' }, { name: 'newbie', slug: 'newbie' }], books: { held } };
+  const { code, output, requests, snapshot } = await run({ held: 'older-copy', newbie: 'older-copy' }, previous);
+  assert.equal(code, 0, `an older edge copy does not turn the run red\n${output}`);
+  assert.equal(snapshot.failedCount, 0);
+  assert.equal(snapshot.books.held.fetchedAt, held.fetchedAt, 'the newer retained book is kept, not replaced by the older copy');
+  assert.ok(snapshot.retained.includes('held'));
+  assert.equal(snapshot.books.newbie.fetchedAt, '2026-12-10T04:00:00.000Z', 'a book never captured is taken from the same answer');
+  assert.equal(snapshot.lastAttempt.keptNewer, 1);
+  assert.equal(requests.held.length, 1, 'a kept book is not retried');
+  assert.match(output, /1 kept \(our copy is newer/);
+}
+
+console.log('PASS super-investor capture: an older edge copy keeps the newer retained book, stale books retried after the stale entry expires, still-stale books stay failures, outages stop the retry pass, malformed books never count as an outage, decorated period labels captured, a book the source publishes nothing for is captured as that answer');
