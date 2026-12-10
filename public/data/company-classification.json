@@ -2,14 +2,14 @@
  "_provenance": "NSE four-level industry classification as printed by Screener: the NSE-500 export for index members, each company's public page for the rest. Read by scripts/build-sector-kpis.mjs; see docs/DATA-CONTRACTS.md → Sector KPIs.",
  "source": "Screener (NSE industry classification)",
  "generator": "scripts/classify-companies.mjs",
- "capturedAt": "2026-12-04T02:31:11.409Z",
+ "capturedAt": "2026-12-10T05:00:56.441Z",
  "scope": "book",
  "counts": {
   "companies": 641,
   "fromExport": 534,
   "fromPages": 107,
-  "failed": 0,
-  "pagesReadThisRun": 0
+  "failed": 7,
+  "pagesReadThisRun": 7
  },
  "companies": {
   "504375": {
@@ -4714,5 +4714,34 @@
    "source": "export"
   }
  },
- "failed": {}
+ "failed": {
+  "BHAGYANGR": {
+   "reason": "page carried no four-level classification",
+   "at": "2026-12-10T05:00:48.843Z"
+  },
+  "PARACABLES": {
+   "reason": "page carried no four-level classification",
+   "at": "2026-12-10T05:00:41.231Z"
+  },
+  "RPOWER": {
+   "reason": "page carried no four-level classification",
+   "at": "2026-12-10T05:00:51.375Z"
+  },
+  "SURANAT&P": {
+   "reason": "page carried no four-level classification",
+   "at": "2026-12-10T05:00:53.880Z"
+  },
+  "UNIVCABLES": {
+   "reason": "page carried no four-level classification",
+   "at": "2026-12-10T05:00:43.764Z"
+  },
+  "VADILALIND": {
+   "reason": "page carried no four-level classification",
+   "at": "2026-12-10T05:00:56.420Z"
+  },
+  "VINDHYATEL": {
+   "reason": "page carried no four-level classification",
+   "at": "2026-12-10T05:00:46.322Z"
+  }
+ }
 }
