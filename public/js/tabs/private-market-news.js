@@ -124,7 +124,7 @@ function fieldCell(r, key) {
   const v = r[key], how = r.filledFields?.[key];
   const box = (inner, title = '') => `<div style="max-width:260px;white-space:normal;overflow-wrap:anywhere"${title ? ` title="${esc(title)}"` : ''}>${inner}</div>`;
   // The dot stays on the value's last word, so a wrapped value never leaves it alone on a line.
-  if (how === 'web') { const words = String(v).split(' '), last = words.pop(); return box(`<span class="pm-filled">${words.length ? `${esc(words.join(' '))} ` : ''}<span class="whitespace-nowrap">${esc(last)}<i class="pm-web" aria-hidden="true"></i></span></span><span class="sr-only"> (web research)</span>`, `Web research — ${r.research?.publisher || 'source'}: “${r.research?.quote || ''}”`); }
+  if (how === 'web') { const words = String(v).split(' '), last = words.pop(); return box(`<span class="pm-filled">${words.length ? `${esc(words.join(' '))} ` : ''}<span class="whitespace-nowrap">${esc(last)}<i class="pm-web" aria-hidden="true"></i></span></span><span class="sr-only"> (web research)</span>`, `${r.research?.method === 'auto' ? 'Automatic web lookup' : 'Web research'} — ${r.research?.publisher || 'source'}: “${r.research?.quote || ''}”`); }
   if (how === 'deal') return box(esc(v), 'From this company’s other captured deals');
   if (v && !/^[-–—_\s]*$/.test(String(v))) return cell(v);
   if (r.notStartup) return box(`<span class="pm-nil">${key === 'sector' ? 'Not a startup deal' : 'n/a'}</span>`, `Web research: ${r.notStartup.why}`);
