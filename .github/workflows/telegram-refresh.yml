@@ -174,3 +174,25 @@ jobs:
         run: |
           echo '::error::Telegram source check failed. Retained posts and safety state were packaged before this health failure.'
           exit 1
+  # A run that News capture recovery dispatched with the workflow token fires no workflow_run when it
+  # completes, so the broker reports built from this archive (broker-reports-refresh.yml) waited for
+  # GitHub's best-effort hourly schedule. Ask for them here, in a job of its own, so the collection
+  # (which runs third-party clients) keeps a read-only token.
+  follow-ups:
+    needs: collect
+    if: ${{ needs.collect.result == 'success' && github.event_name == 'workflow_dispatch' && github.actor == 'github-actions[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Request the follow-ups this run's completion cannot start
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/request-follow-ups.mjs broker-reports-refresh.yml

@@ -27,8 +27,13 @@ while (Date.now() < deadline) {
   await pause();
 }
 if (run?.status !== 'completed' || run.conclusion !== 'success') throw new Error('Verification did not pass; archive PR remains open');
+// Cloudflare's Git integration also builds a preview of every branch and reports it as a check run
+// and a PR comment. That is a deployment of the branch, not a test of it (merge-when-green reads only
+// Verify for the same reason); since 2 December 2026 it has failed on every non-main branch, human
+// PRs included, and counting it held this archive PR open on every run. Every other check still counts.
+const preview = (check) => check.app?.slug === 'cloudflare-workers-and-pages';
 while (true) {
-  const checks = json('api', `repos/${repo}/commits/${pr.headRefOid}/check-runs`, '--paginate', '--slurp').flatMap((p) => p.check_runs);
+  const checks = json('api', `repos/${repo}/commits/${pr.headRefOid}/check-runs`, '--paginate', '--slurp').flatMap((p) => p.check_runs).filter((c) => !preview(c));
   if (checks.some((c) => c.status === 'completed' && !['success', 'neutral', 'skipped'].includes(c.conclusion))) throw new Error('Another check failed; archive PR remains open');
   if (checks.every((c) => c.status === 'completed')) break;
   if (Date.now() >= deadline) throw new Error('Another check is still pending; next scheduled run will retry the archive PR');
@@ -39,7 +44,8 @@ const reviews = pages(`repos/${repo}/pulls/${number}/reviews`);
 const inline = pages(`repos/${repo}/pulls/${number}/comments`);
 const comments = pages(`repos/${repo}/issues/${number}/comments`);
 const informational = (comment) =>
-  (comment.user?.login === 'cloudflare-workers-and-pages[bot]' && comment.body.startsWith('## Deploying with')) ||
+  // Cloudflare's preview comment; its current form opens with a `[cloudflare-bot-data]:` reference.
+  (comment.user?.login === 'cloudflare-workers-and-pages[bot]' && /^(?:## Deploying with|\[cloudflare-bot-data\]: )/.test(comment.body)) ||
   (comment.user?.login === 'chatgpt-codex-connector[bot]' && comment.body.startsWith('You have reached your Codex usage limits for code reviews.'));
 if (reviews.some((r) => ['CHANGES_REQUESTED', 'COMMENTED'].includes(r.state)) || inline.length || comments.some((c) => !informational(c))) {
   console.log('Review feedback is present; leaving the archive PR open for review.');

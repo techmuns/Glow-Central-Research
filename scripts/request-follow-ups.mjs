@@ -20,7 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export const FOLLOW_UPS = ['deploy.yml', 'alert-pool-refresh.yml'];
+export const FOLLOW_UPS = ['deploy.yml', 'alert-pool-refresh.yml', 'broker-reports-refresh.yml'];
 export const TOKEN_ACTOR = 'github-actions[bot]';
 
 export function followUpDecision({ env = process.env, ifCommitted = false, committed = false } = {}) {

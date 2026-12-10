@@ -49,6 +49,12 @@ await test('publisher draft dates never become exchange dates or RHP dates', () 
   assert(rows.every((r) => r.filingDate === null && r.documentDate === null));
   assert.equal(parsePlatformDrafts(drafts(4), 'SME', at).rows[0].documentDate, '2026-09-02');
   assert.equal(parsePlatformDrafts(drafts(4).replace('DRHP Under Process', 'DRHP Withdrawn / Returned'), 'SME', at).companies[0].status, 'DRHP Withdrawn / Returned');
+  // The December 2026 redesign: `div.dfl-item` cards dated by `data-date`, status on an `ssd-status` link.
+  const redesigned = (id) => `<div class="dfl-item" data-company="example" data-sector="power" data-exchange="nse" data-status="approved" data-date="2026-11-16"><div class="ssd-drhp-card"><a class="ssd-drhp-card-link" href="${link(id)}" title="Example ${id} Limited"><div>Example ${id} Limited</div></a><div><a href="https://www.ipoplatform.com/merchant-banker/example-banker/45" title="Example Banker">Example Banker</a><a class="ssd-drhp-read-link" href="https://www.bsesme.com/${id}.zip">Read DRHP </a><a class="ssd-status ssd-status-approved" href="${link(id)}">DRHP Approved</a></div></div></div>`;
+  const next = parsePlatformDrafts(redesigned(7) + redesigned(8), 'Mainboard', at);
+  assert.deepEqual(next.companies.map((c) => [c.id, c.company, c.draftDate, c.status, c.exchange]), [['7', 'Example 7 Limited', '2026-11-16', 'DRHP Approved', 'NSE'], ['8', 'Example 8 Limited', '2026-11-16', 'DRHP Approved', 'NSE']]);
+  assert.deepEqual(next.rows.map((r) => [r.url, r.documentDate]), [['https://www.bsesme.com/7.zip', '2026-11-16'], ['https://www.bsesme.com/8.zip', '2026-11-16']]);
+  assert.throws(() => parsePlatformDrafts('<div class="dfl-items-wrap"><div class="dfl-grid"></div></div>', 'SME', at), /DRHP listing unavailable/, 'a class merely starting dfl-item is not a card');
 });
 await test('unsafe historical document links retain the issuer with no actionable unsafe URL', () => {
   const p = page(1); p.data[0].drhp_link = 'javascript:alert(1)';

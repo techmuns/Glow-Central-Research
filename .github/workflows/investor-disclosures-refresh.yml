@@ -1,17 +1,11 @@
 name: Investor exchange disclosures
+# RETIRED FROM THE SCHEDULE (December 2026). investor-refresh.yml runs the same capture and
+# reconciliation on the same cron and commits shareholding-filings.json.gz and public-holdings.json
+# straight to main, as every Glow capture does. This PR copy of the same two files could never merge:
+# main's direct commit made codex/investor-disclosures-capture conflict within minutes, and its merge
+# step also waited on Cloudflare's preview build, which fails on every non-main branch. Kept for a
+# manual run only; the PR gate is the one CLAUDE.md retired.
 on:
-  schedule:
-    - cron: "20 */6 * * *"
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/investor-disclosures-refresh.yml'
-      - 'scripts/capture-shareholdings.mjs'
-      - 'scripts/reconcile-shareholdings.mjs'
-      - 'scripts/lib/shareholding-filings.mjs'
-      - 'public/js/data/public-holdings-shared.js'
-      - 'public/data/holding-evidence.json'
-      - 'public/data/super-investors.json'
   workflow_dispatch:
 concurrency:
   group: investor-exchange-disclosures

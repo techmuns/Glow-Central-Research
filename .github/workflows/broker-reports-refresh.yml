@@ -4,7 +4,7 @@ name: Broker reports refresh
 # channel by scripts/build-broker-reports.mjs into public/data/broker-reports.json.
 #
 # The Telegram collection publishes its archive as an Actions artifact and commits nothing, so this
-# job restores that artifact (the same restore the collector uses) and rebuilds the small derived
+# job reads that artifact (the same delivery read the Worker serves) and rebuilds the small derived
 # file after every completed collection, with an hourly schedule as the fallback for a missed
 # trigger. It commits only when the reports changed. A capture that cannot be read fails the run
 # and leaves the committed file as it was.
@@ -40,12 +40,16 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Restore the retained Telegram archive
+      # A reader of the archive, not its collector: read what the dashboard reads (the delivered
+      # checkpoint, `backup`). `restore` is the collector's fail-shut safety read that authorizes the
+      # next collection; it refuses whenever any collection is running or one run's artifact is
+      # unreadable, which failed this job on most runs and left the reports hours old.
+      - name: Read the latest delivered Telegram archive
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           for attempt in 1 2 3; do
-            if node scripts/telegram-artifact.mjs restore public/data/telegram-posts.json "$RUNNER_TEMP/telegram-posts.json"; then exit 0; fi
+            if node scripts/telegram-artifact.mjs backup public/data/telegram-posts.json "$RUNNER_TEMP/telegram-posts.json"; then exit 0; fi
             if [ "$attempt" = 3 ]; then exit 1; fi
             sleep 5
           done

@@ -14,10 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # ONE COMMIT OF GLOW, NOT ITS WHOLE HISTORY. `fetch-depth: 0` fetched every branch and every
+      # capture commit (about 1,600 branches, a ~72 GB repository): the checkout took 15 minutes in
+      # October and has outlasted the 20-minute job since, so every run was cancelled before it
+      # began. Nothing below reads Glow's history — it diffs two Sattva revisions and commits on top
+      # of main — and a push from a one-commit clone is accepted because main already holds the parent.
       - uses: actions/checkout@v5
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 1
           token: ${{ secrets.SYNC_PUSH_TOKEN || github.token }}
       - uses: actions/setup-node@v5
         with:
@@ -30,9 +35,10 @@ jobs:
           git remote add sattva https://github.com/techmuns/Sattva-Central-Research.git
           git config remote.sattva.promisor true
           git config remote.sattva.partialclonefilter blob:none
-          git fetch --filter=blob:none sattva main:refs/remotes/sattva/main
+          # Two Sattva trees are all the diff needs; their blobs arrive on demand from the promisor.
+          git fetch --depth=1 --filter=blob:none sattva main:refs/remotes/sattva/main
           common=$(node -p "JSON.parse(require('fs').readFileSync('docs/GLOW-TEMPLATE-BASELINE.json')).revision")
-          git fetch --filter=blob:none sattva "$common"
+          git fetch --depth=1 --filter=blob:none sattva "$common"
           if git diff --quiet "$common" sattva/main -- . ':!public/data'; then
             echo "Only Sattva capture data changed; Glow keeps its own collectors and needs no template PR." >> "$GITHUB_STEP_SUMMARY"
             exit 0

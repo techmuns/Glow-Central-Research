@@ -1,15 +1,28 @@
 import { EXCHANGE_SOURCES, exchangeDealKey, validDay, validateExchangeSnapshot } from '../../public/js/data/exchange-deals-shared.js';
-import { bseRequestHeaders } from '../../worker/bse-ann.mjs';
+import { bseRequestHeaders, chromeMajor } from '../../worker/bse-ann.mjs';
+
+/**
+ * NSE stopped answering the bare `Mozilla/5.0` user agent from GitHub's runners after 13 November
+ * 2026: every shareholding index read has been HTTP 403 since (archive attachments and the security
+ * master intermittently), while the corporate-actions and announcements readers, which send a full
+ * desktop browser string, kept reading NSE from the same runners.
+ */
+export function nseRequestHeaders(now = Date.now()) {
+  return {
+    accept: 'application/json, text/plain, */*',
+    'accept-language': 'en-US,en;q=0.9',
+    referer: 'https://www.nseindia.com/',
+    'user-agent': `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeMajor(now)}.0.0.0 Safari/537.36`,
+  };
+}
 
 /**
  * Headers for one public exchange read. BSE's API refuses anything short of a current browser's
- * profile (see worker/bse-ann.mjs), so every BSE read shares that one profile; NSE's archives accept
- * the plain set and keep it.
+ * profile (see worker/bse-ann.mjs), so every BSE read shares that one profile; every NSE read
+ * shares a desktop browser's user agent (above).
  */
 export function exchangeRequestHeaders(url, now = Date.now()) {
-  return /(^|\.)bseindia\.com$/i.test(new URL(url).hostname)
-    ? bseRequestHeaders(now)
-    : { 'user-agent': 'Mozilla/5.0', accept: '*/*', referer: 'https://www.nseindia.com/' };
+  return /(^|\.)bseindia\.com$/i.test(new URL(url).hostname) ? bseRequestHeaders(now) : nseRequestHeaders(now);
 }
 
 export function csvRows(text) {

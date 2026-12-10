@@ -28,6 +28,25 @@ const zipped = parseScreenerAnnouncements(actual.replace(parsed.rows[0].url,
   'https://nsearchives.nseindia.com/corporate/PARAMPARA_ROID_99469_KMP_Doc.zip'), { now: originalNow }).rows[0];
 assert.equal(zipped.source, 'NSE');
 assert(zipped.url.endsWith('.zip'), 'an actual NSE bundled filing must not stop every company on the page');
+// NSE's .in mirror (seen on Screener from Nov 2026) is the same document on the .com host.
+const mirrored = parseScreenerAnnouncements(actual.replace(parsed.rows[0].url,
+  'https://nsearchives.nseindia.in/corporate/PHANTOM_09122026231002_priorintimation09122026signed.pdf'), { now: originalNow }).rows[0];
+assert.equal(mirrored.source, 'NSE');
+assert.equal(mirrored.url, 'https://nsearchives.nseindia.com/corporate/PHANTOM_09122026231002_priorintimation09122026signed.pdf');
+assert.throws(() => parseScreenerAnnouncements(actual.replace(parsed.rows[0].url, 'https://evil.nseindia.in/corporate/a.pdf'), { now: originalNow }),
+  /record-shape/, 'only the two NSE archive mirrors are mapped; any other .in host is still refused');
+{
+  // An identical repeat of a notice on one page is one record; a repeat with a different title is refused.
+  const starts = [...actual.matchAll(/<div class="[^"]*\bannouncement-item\b[^"]*">/g)].map(m => m.index);
+  const first = actual.slice(starts[0], starts[1]);
+  assert(starts.length > 2 && first.includes(parsed.rows[0].title), 'fixture exposes a whole first record block');
+  const doubled = actual.replace(first, first + first);
+  const once = parseScreenerAnnouncements(doubled, { now: originalNow });
+  assert.equal(once.rows.length, parsed.rows.length);
+  assert.deepEqual(once.rows[0], parsed.rows[0]);
+  assert.throws(() => parseScreenerAnnouncements(actual.replace(first, first + first.replace(parsed.rows[0].title.split(' ')[0], 'Different')),
+    { now: originalNow }), /repeated-record/);
+}
 const noDocument = parseScreenerAnnouncements(actual.replace(parsed.rows[0].url, '/company/id/56/'), { now: originalNow }).rows[0];
 assert.equal(noDocument.url, null);
 assert.equal(noDocument.referenceUrl, 'https://www.screener.in/company/id/56/');
