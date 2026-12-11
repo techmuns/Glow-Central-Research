@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-11T00:22:11.518Z",
+ "newsCapturedAt": "2026-12-11T03:16:35.024Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 97,
+   "count": 95,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 62,
+   "count": 61,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/easing-competition-in-quick-commerce-may-boost-blinkit-s-profit-margins-126121001305_1.html",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 439,
+   "count": 436,
    "items": [
     {
      "id": "mint:www.livemint.com/market/mans-atherton-steps-up-japan-ai-bets-as-fear-drives-others-out-11796946820595.html",
@@ -2703,7 +2703,7 @@
    ]
   },
   "Agritech": {
-   "count": 38,
+   "count": 37,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-farmers-gives-thumbs-up-to-high-quality-certified-seeds-126121001316_1.html",
@@ -3962,7 +3962,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 39,
+   "count": 38,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/european-gas-prices-hover-near-2month-lows-as-lng-floods-in-200641746",
@@ -4918,7 +4918,7 @@
    ]
   },
   "Retail": {
-   "count": 5,
+   "count": 4,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/book/how-india-s-grocery-retail-is-changing-with-apps-ai-and-omnichannel-sales-126113001504_1.html",
@@ -4955,18 +4955,9 @@
      "at": "2026-11-18T18:42:31.000Z",
      "firstSeenAt": "2026-11-18T19:19:13.848Z",
      "term": "Retailer"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/pb-fintech-retailers-buy-fpis-turn-wary-in-q2-who-got-right-end-of-deal-126111100075_1.html",
-     "title": "PB Fintech: Retailers buy, FPIs turn wary in Q2; who got right end of deal?",
-     "url": "https://www.business-standard.com/markets/news/pb-fintech-retailers-buy-fpis-turn-wary-in-q2-who-got-right-end-of-deal-126111100075_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-11T01:44:22.000Z",
-     "firstSeenAt": "2026-11-11T02:23:17.768Z",
-     "term": "Retailers"
     }
    ]
   }
  },
- "generatedAt": "2026-12-11T00:23:23.046Z"
+ "generatedAt": "2026-12-11T03:17:47.010Z"
 }
