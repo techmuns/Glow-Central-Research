@@ -1,13 +1,49 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-11T07:31:36.246Z",
+ "newsCapturedAt": "2026-12-11T16:33:47.863Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 94,
+   "count": 98,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html",
+     "title": "RBI cancels registration of 36 NBFCs on December 11 — check full list of affected firms",
+     "url": "https://www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T15:05:39.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "NBFCs"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/high-fd-interest-rate-top-nbfc-offers-8-40-returns-to-senior-citizens-check-calculator-11796985120389.html",
+     "title": "High FD interest rate: Top NBFC offers 8.40% returns to senior citizens | Check calculator",
+     "url": "https://www.livemint.com/money/personal-finance/high-fd-interest-rate-top-nbfc-offers-8-40-returns-to-senior-citizens-check-calculator-11796985120389.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T10:41:36.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "NBFC"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/amid-tata-row-rbi-proposes-tweaks-to-rules-for-trust-run-nbfcs-new-trustees-to-need-prior-nod-noel-tata/articleshow/13664",
+     "title": "RBI to tweak trust-run NBFC rules amid Tata row",
+     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/amid-tata-row-rbi-proposes-tweaks-to-rules-for-trust-run-nbfcs-new-trustees-to-need-prior-nod-noel-tata/articleshow/136646312.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T07:20:02.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "NBFC"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/sachin-bansals-fintech-navi-limited-files-drhp-with-sebi-for-rs-3000-crore-ipo/articleshow/136644917.cms",
+     "title": "Sachin Bansal's fintech Navi Limited files DRHP with Sebi for Rs 3,000 crore IPO",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/sachin-bansals-fintech-navi-limited-files-drhp-with-sebi-for-rs-3000-crore-ipo/articleshow/136644917.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T06:13:37.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "fintech"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
      "title": "RBI proposes prior approval for trustee changes in trusts controlling NBFCs",
@@ -241,42 +277,6 @@
      "at": "2026-11-30T15:21:13.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Credit card"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/banking/mdr-delay-clouds-decision-on-dec-31-deadline-for-upi-market-share-cap-126113001181_1.html",
-     "title": "NPCI likely to push back deadline for UPI mkt cap compliance for third time",
-     "url": "https://www.business-standard.com/industry/banking/mdr-delay-clouds-decision-on-dec-31-deadline-for-upi-market-share-cap-126113001181_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-30T14:30:25.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/paid-the-full-credit-card-outstanding-but-still-charged-interest-5-reasons-behind-the-extra-cost-on-your-wallet-11796031824808.html",
-     "title": "Paid the full credit card outstanding but still charged interest? 5 reasons behind the extra cost on your wallet",
-     "url": "https://www.livemint.com/money/personal-finance/paid-the-full-credit-card-outstanding-but-still-charged-interest-5-reasons-behind-the-extra-cost-on-your-wallet-11796031824808.html",
-     "publisher": "Mint",
-     "at": "2026-11-30T09:55:25.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "credit card"
-    },
-    {
-     "id": "14091510",
-     "title": "Nomura bullish on Tata Capital, Piramal Finance, Aadhar Housing as NBFC growth holds up despite rising competition",
-     "url": "https://www.moneycontrol.com/news/business/stocks/nomura-bullish-on-tata-capital-piramal-finance-aadhar-housing-as-nbfc-growth-holds-up-despite-rising-competition-14091510.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-11-30T04:45:07.000Z",
-     "firstSeenAt": "2026-12-01T05:48:03.199Z",
-     "term": "NBFC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/indians-swipe-big-on-credit-cards-in-october-then-head-to-atms-for-cash/articleshow/136187205.cms",
-     "title": "Indians swipe big on credit cards in October, then head to ATMs for cash",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/indians-swipe-big-on-credit-cards-in-october-then-head-to-atms-for-cash/articleshow/136187205.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T10:39:11.000Z",
-     "firstSeenAt": "2026-11-26T11:15:37.717Z",
-     "term": "credit cards"
     }
    ]
   },
@@ -831,8 +831,35 @@
    ]
   },
   "Cleantech": {
-   "count": 93,
+   "count": 92,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/auto/gujarat-startup-eneg-mobility-bets-on-6-5-lakh-ev-to-take-on-cng-taxis-126121100908_1.html",
+     "title": "Gujarat startup eNeg Mobility bets on ₹6.5 lakh EV to take on CNG taxis",
+     "url": "https://www.business-standard.com/industry/auto/gujarat-startup-eneg-mobility-bets-on-6-5-lakh-ev-to-take-on-cng-taxis-126121100908_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T12:13:20.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "EV"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/indias-kinetic-engineering-eyes-nepal-entry-for-its-electric-two-wheelers/articleshow/136652409.cms",
+     "title": "India's Kinetic Engineering eyes Nepal entry for its electric two-wheelers",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/indias-kinetic-engineering-eyes-nepal-entry-for-its-electric-two-wheelers/articleshow/136652409.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T11:03:52.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "electric two-wheelers"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/indias-battery-storage-ambitions-face-execution-hurdles-despite-13-fold-pipeline-expansion-report/articleshow/136647867.cms",
+     "title": "India's battery storage ambitions face execution hurdles despite 13-fold pipeline expansion: Report",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/indias-battery-storage-ambitions-face-execution-hurdles-despite-13-fold-pipeline-expansion-report/articleshow/136647867.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T08:06:02.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "battery storage"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/opinion/et-commentary/the-next-clean-energy-challenge-isnt-generation-its-transmission/articleshow/136633075.cms",
      "title": "The next clean energy challenge isn't generation!",
@@ -1075,38 +1102,11 @@
      "at": "2026-12-01T10:26:46.000Z",
      "firstSeenAt": "2026-12-01T15:14:06.216Z",
      "term": "Solar"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/india-to-decide-this-week-on-extending-deadline-for-use-of-imported-chinese-solar-cells-in-panels/articleshow/136317870.cms",
-     "title": "India may give Chinese solar cells more time",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/india-to-decide-this-week-on-extending-deadline-for-use-of-imported-chinese-solar-cells-in-panels/articleshow/136317870.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T07:15:48.000Z",
-     "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "solar"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/mumbai-pune-green-hydrogen-bus-from-next-year-800-km-range-one-tank-for-round-trip-commuters-may-get-new-alternative-t",
-     "title": "Mumbai-Pune green hydrogen bus from next year",
-     "url": "https://economictimes.indiatimes.com/industry/transportation/roadways/mumbai-pune-green-hydrogen-bus-from-next-year-800-km-range-one-tank-for-round-trip-commuters-may-get-new-alternative-to-diesel-electric-buses/articleshow/136314934.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T05:50:07.000Z",
-     "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "green hydrogen"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/sbis-renewable-energy-loan-book-at-rs-1-24-lakh-crore-financed-60-gw-capacity-md/articleshow/136198588.cms",
-     "title": "SBI's renewable energy loan book at Rs 1.24 lakh crore; financed 60 GW capacity: MD",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/sbis-renewable-energy-loan-book-at-rs-1-24-lakh-crore-financed-60-gw-capacity-md/articleshow/136198588.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T16:46:38.000Z",
-     "firstSeenAt": "2026-11-26T18:17:59.573Z",
-     "term": "renewable"
     }
    ]
   },
   "Healthtech": {
-   "count": 22,
+   "count": 21,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/improving-margins-capacity-expansion-to-drive-gains-for-max-healthcare-126121001104_1.html",
@@ -1296,21 +1296,147 @@
      "at": "2026-11-12T07:42:16.000Z",
      "firstSeenAt": "2026-11-12T09:53:37.985Z",
      "term": "Healthcare"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/revamped-medical-device-pli-to-boost-localisation-widen-manufacturing-base-126111101338_1.html",
-     "title": "Revamped medical device PLI to boost localisation, widen manufacturing base",
-     "url": "https://www.business-standard.com/industry/news/revamped-medical-device-pli-to-boost-localisation-widen-manufacturing-base-126111101338_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-11T13:36:49.000Z",
-     "firstSeenAt": "2026-11-11T15:29:43.495Z",
-     "term": "medical device"
     }
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 447,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/with-ai-to-centralise-or-decentralise-that-is-the-question-for-2027-126121101301_1.html",
+     "title": "'With AI, to centralise or decentralise?': That is the question for 2027!",
+     "url": "https://www.business-standard.com/technology/tech-news/with-ai-to-centralise-or-decentralise-that-is-the-question-for-2027-126121101301_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T15:58:28.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/indian-investors-feel-the-heat-of-wall-street-s-ai-reversal-amid-selloff-126121101115_1.html",
+     "title": "Indian investors feel the heat of Wall Street's AI reversal amid selloff",
+     "url": "https://www.business-standard.com/markets/news/indian-investors-feel-the-heat-of-wall-street-s-ai-reversal-amid-selloff-126121101115_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T15:19:55.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/anthropic-raises-ai-catastrophe-risk-ceo-criticises-tech-industry-leaders-126121100981_1.html",
+     "title": "Anthropic raises AI catastrophe risk, CEO criticises tech industry leaders",
+     "url": "https://www.business-standard.com/world-news/anthropic-raises-ai-catastrophe-risk-ceo-criticises-tech-industry-leaders-126121100981_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T13:13:05.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/meta-blocks-ai-assistant-instinct-from-whatsapp-ahead-of-muse-s-launch-126121101028_1.html",
+     "title": "Meta blocks AI assistant Instinct from WhatsApp ahead of Muse's launch",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/meta-blocks-ai-assistant-instinct-from-whatsapp-ahead-of-muse-s-launch-126121101028_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T13:08:42.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-in-2026-how-open-weight-challenged-dominance-of-proprietary-models-126121100830_1.html",
+     "title": "AI in 2026: How open-weight challenged dominance of proprietary models",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-in-2026-how-open-weight-challenged-dominance-of-proprietary-models-126121100830_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T11:24:30.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/education/the-new-management-blind-spot-knowing-how-to-use-ai-without-knowing-how-it-works/articleshow/136652998.cms",
+     "title": "The new management blind spot: Knowing how to use AI without knowing how it works",
+     "url": "https://economictimes.indiatimes.com/industry/services/education/the-new-management-blind-spot-knowing-how-to-use-ai-without-knowing-how-it-works/articleshow/136652998.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T11:20:24.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/deepseek-ipo-ai-pioneer-eyes-250-billion-valuation-likely-to-file-papers-by-feb-2027/slideshow/136652338.cms",
+     "title": "DeepSeek IPO: AI pioneer eyes $250 billion valuation, likely to file papers by Feb 2027",
+     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/deepseek-ipo-ai-pioneer-eyes-250-billion-valuation-likely-to-file-papers-by-feb-2027/slideshow/136652338.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T10:48:20.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/the-2027-risk-im-watching-most-has-little-to-do-with-ai-200641778",
+     "title": "The 2027 Risk I’m Watching Most Has Little to Do With AI",
+     "url": "https://in.investing.com/analysis/the-2027-risk-im-watching-most-has-little-to-do-with-ai-200641778",
+     "publisher": "Investing.com",
+     "at": "2026-12-11T10:44:00.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/why-trai-s-proposed-telecom-ai-rules-face-resistance-from-airtel-jio-vi-126121100763_1.html",
+     "title": "Why Trai's proposed telecom AI rules face resistance from Airtel, Jio, Vi",
+     "url": "https://www.business-standard.com/technology/tech-news/why-trai-s-proposed-telecom-ai-rules-face-resistance-from-airtel-jio-vi-126121100763_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T10:43:58.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/forex/rupee-gains-on-week-as-oil-prices-drop-ai-worries-draw-foreign-flows/articleshow/136651307.cms",
+     "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
+     "url": "https://economictimes.indiatimes.com/markets/forex/rupee-gains-on-week-as-oil-prices-drop-ai-worries-draw-foreign-flows/articleshow/136651307.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T10:20:48.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/us-ai-models-pull-ahead-china-cheaper-ai-edge-fades-126121100490_1.html",
+     "title": "Chinese AI models lose ground as US rivals improve performance, cut costs",
+     "url": "https://www.business-standard.com/world-news/us-ai-models-pull-ahead-china-cheaper-ai-edge-fades-126121100490_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T07:42:50.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/ai-can-discover-new-drugs-faster-but-india-has-a-bigger-pharma-problem-to-solve/articleshow/136646384.cms",
+     "title": "AI can discover new drugs faster, but India has a bigger pharma problem to solve",
+     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/ai-can-discover-new-drugs-faster-but-india-has-a-bigger-pharma-problem-to-solve/articleshow/136646384.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T07:11:14.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/gold-silver-outlook-us-dollar-breaks-ranks-as-ai-trade-unravels-200641762",
+     "title": "Gold, Silver Outlook: US Dollar Breaks Ranks as AI Trade Unravels",
+     "url": "https://in.investing.com/analysis/gold-silver-outlook-us-dollar-breaks-ranks-as-ai-trade-unravels-200641762",
+     "publisher": "Investing.com",
+     "at": "2026-12-11T07:04:00.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/market/mark-to-market/coforge-wants-ai-to-rewrite-its-growth-story-can-it-deliver-11796966171951.html",
+     "title": "Coforge wants AI to rewrite its growth story. Can it deliver?",
+     "url": "https://www.livemint.com/market/mark-to-market/coforge-wants-ai-to-rewrite-its-growth-story-can-it-deliver-11796966171951.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T06:37:18.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/meta-brings-cloud-storage-paid-ai-features-to-edits-video-editing-app-126121100365_1.html",
+     "title": "Meta brings cloud storage, paid AI features to Edits video editing app",
+     "url": "https://www.business-standard.com/technology/tech-news/meta-brings-cloud-storage-paid-ai-features-to-edits-video-editing-app-126121100365_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T06:22:56.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/cryptocurrency/bitcoin-price-today-fails-to-hold-rebound-slips-to-46-000-levels-amid-fears-over-ai-heres-what-experts-say-on-outlook-11796960320506.html",
      "title": "Bitcoin price today fails to hold rebound, slips to $46,000 levels amid AI fears — Here's what experts say on outlook",
@@ -1327,6 +1453,15 @@
      "publisher": "Mint",
      "at": "2026-12-11T04:15:43.000Z",
      "firstSeenAt": "2026-12-11T06:28:53.815Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/economy-news/tech-selloff-deepens-amid-ai-anxiety-treasuries-gain--whats-moving-markets-5753090",
+     "title": "Tech selloff deepens amid AI anxiety; Treasuries gain - what’s moving markets",
+     "url": "https://in.investing.com/news/economy-news/tech-selloff-deepens-amid-ai-anxiety-treasuries-gain--whats-moving-markets-5753090",
+     "publisher": "Investing.com",
+     "at": "2026-12-11T03:50:09.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "AI"
     },
     {
@@ -1363,6 +1498,15 @@
      "publisher": "Economic Times",
      "at": "2026-12-11T01:35:19.000Z",
      "firstSeenAt": "2026-12-11T03:19:32.476Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/27-since-picked-ais-indian-lng-pick-hits-a-oneyear-high-as-oil-slides-5752858",
+     "title": "+27% since picked: AI’s Indian LNG pick hits a one-year high as oil slides",
+     "url": "https://in.investing.com/news/stock-market-news/27-since-picked-ais-indian-lng-pick-hits-a-oneyear-high-as-oil-slides-5752858",
+     "publisher": "Investing.com",
+     "at": "2026-12-11T01:09:56.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "AI"
     },
     {
@@ -1426,159 +1570,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-10T17:38:58.000Z",
      "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/rbi-seeks-board-approved-ai-policies-kill-switches-for-autonomous-agents-126121001227_1.html",
-     "title": "RBI seeks board-approved AI policies, kill switches for autonomous agents",
-     "url": "https://www.business-standard.com/finance/news/rbi-seeks-board-approved-ai-policies-kill-switches-for-autonomous-agents-126121001227_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T14:08:56.000Z",
-     "firstSeenAt": "2026-12-10T15:26:20.193Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/army-colonel-s-ai-roti-maker-fails-in-a-month-telangana-consumer-court-orders-firm-to-pay-1-89-lakh-11796900606551.html",
-     "title": "Army Colonel’s AI roti-maker fails in a month — Telangana consumer court orders firm to pay  ₹1.89 lakh",
-     "url": "https://www.livemint.com/money/army-colonel-s-ai-roti-maker-fails-in-a-month-telangana-consumer-court-orders-firm-to-pay-1-89-lakh-11796900606551.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T11:29:15.000Z",
-     "firstSeenAt": "2026-12-10T15:26:20.193Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/enterprise-security-in-2026-ai-reshapes-threats-puts-businesses-to-test-126121000826_1.html",
-     "title": "Enterprise security in 2026: AI reshapes threats, puts businesses to test",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/enterprise-security-in-2026-ai-reshapes-threats-puts-businesses-to-test-126121000826_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T10:54:25.000Z",
-     "firstSeenAt": "2026-12-10T15:26:20.193Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/india-medical-ai-innovation-patents-intellectual-property-ownership-gap-epo-study-126121000715_1.html",
-     "title": "India powers global medical AI innovation, but foreign firms reap IP gains",
-     "url": "https://www.business-standard.com/industry/news/india-medical-ai-innovation-patents-intellectual-property-ownership-gap-epo-study-126121000715_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T09:51:17.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/amazon-to-skill-300-000-in-ai-double-rail-parcel-volumes-over-three-years-126121000687_1.html",
-     "title": "Amazon to skill 300,000 in AI, double rail parcel volumes over three years",
-     "url": "https://www.business-standard.com/companies/news/amazon-to-skill-300-000-in-ai-double-rail-parcel-volumes-over-three-years-126121000687_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T09:36:32.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/amazon-india-investment-ai-exports-logistics-11796880477730.html",
-     "title": "Amazon sharpens India growth strategy with AI and export push",
-     "url": "https://www.livemint.com/companies/news/amazon-india-investment-ai-exports-logistics-11796880477730.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T07:43:49.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/advertising/can-ad-agencies-survive-sandeep-goyal-on-ai-brands-broken-economics-the-brand-equity-show/videoshow/136614558.cms",
-     "title": "Can Ad Agencies Survive? Sandeep Goyal on AI, Brands & Broken Economics | The Brand Equity Show",
-     "url": "https://economictimes.indiatimes.com/industry/services/advertising/can-ad-agencies-survive-sandeep-goyal-on-ai-brands-broken-economics-the-brand-equity-show/videoshow/136614558.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T07:20:01.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/ai-assisted-shopping-journey-new-brand-discovery-india-cii-bcg-report-126121000395_1.html",
-     "title": "AI introduces new brands in 7 of 10 shopping journeys in India: Report",
-     "url": "https://www.business-standard.com/industry/news/ai-assisted-shopping-journey-new-brand-discovery-india-cii-bcg-report-126121000395_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T06:58:26.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/techie-predicts-50-of-jobs-could-be-wiped-out-shares-scary-prediction-about-the-future-of-jobs-and-which-careers-may-survive/articlesh",
-     "title": "Techie warns AI could wipe out 50% of jobs",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/techie-predicts-50-of-jobs-could-be-wiped-out-shares-scary-prediction-about-the-future-of-jobs-and-which-careers-may-survive/articleshow/136613328.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T06:45:29.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/gadgets/nothing-ear-note-bring-ai-note-taking-to-wireless-earbuds-at-199-126121000379_1.html",
-     "title": "Nothing Ear (note) bring AI note-taking to wireless earbuds at $199",
-     "url": "https://www.business-standard.com/technology/gadgets/nothing-ear-note-bring-ai-note-taking-to-wireless-earbuds-at-199-126121000379_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T06:45:11.000Z",
-     "firstSeenAt": "2026-12-10T06:58:41.783Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/google-expands-gemini-ai-agent-globally-unveils-minis-for-workplace-tasks-126121000348_1.html",
-     "title": "Google expands Gemini AI agent globally, unveils Minis for workplace tasks",
-     "url": "https://www.business-standard.com/technology/tech-news/google-expands-gemini-ai-agent-globally-unveils-minis-for-workplace-tasks-126121000348_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T06:24:37.000Z",
-     "firstSeenAt": "2026-12-10T06:58:41.783Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/interviews/nifty-50-in-2027-what-are-the-key-triggers-and-risks-indian-stock-market-mythili-balakrishnan-126121000145_1.html",
-     "title": "AI trade revival unlikely to alter India growth story: Mythili Balakrishnan",
-     "url": "https://www.business-standard.com/markets/interviews/nifty-50-in-2027-what-are-the-key-triggers-and-risks-indian-stock-market-mythili-balakrishnan-126121000145_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T06:13:22.000Z",
-     "firstSeenAt": "2026-12-10T06:58:41.783Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/ai-attacks-hit-unemployment-systems-in-17-us-states-7-take-portals-offline-126121000106_1.html",
-     "title": "AI attacks hit unemployment systems in 17 US states, 7 take portals offline",
-     "url": "https://www.business-standard.com/technology/tech-news/ai-attacks-hit-unemployment-systems-in-17-us-states-7-take-portals-offline-126121000106_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T03:57:15.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/china-chip-smuggling-accused-sold-underwear-before-entering-ai-business-126121000129_1.html",
-     "title": "China chip-smuggling accused sold underwear before entering AI business",
-     "url": "https://www.business-standard.com/world-news/china-chip-smuggling-accused-sold-underwear-before-entering-ai-business-126121000129_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T03:25:32.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/rbis-new-ai-rules-inside-indias-counter-to-rogue-agents-in-banks-reserve-bank-kill-artificial-intelligence-kill-switch",
-     "title": "RBI's AI rulebook targets rogue agents in banks",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/rbis-new-ai-rules-inside-indias-counter-to-rogue-agents-in-banks-reserve-bank-kill-artificial-intelligence-kill-switch/articleshow/136609425.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T03:09:52.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/oolka-raises-45-million-in-series-b-funding-to-scale-personal-finance-ai-126120901162_1.html",
-     "title": "Oolka raises $45 million in Series B funding to scale personal finance AI",
-     "url": "https://www.business-standard.com/companies/start-ups/oolka-raises-45-million-in-series-b-funding-to-scale-personal-finance-ai-126120901162_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T00:35:28.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/cisco-eyes-9-billion-windfall-as-ai-agents-strain-networks/articleshow/136602274.cms",
-     "title": "Cisco eyes $9 bn windfall as AI strains networks",
-     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/cisco-eyes-9-billion-windfall-as-ai-agents-strain-networks/articleshow/136602274.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T00:30:00.000Z",
-     "firstSeenAt": "2026-12-10T04:36:44.461Z",
      "term": "AI"
     }
    ]
@@ -1927,8 +1918,26 @@
    ]
   },
   "Deeptech": {
-   "count": 32,
+   "count": 34,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/bertelsmann-india-investments-looks-to-deepen-bets-on-deep-tech-startups-126121100991_1.html",
+     "title": "Bertelsmann India Investments looks to deepen bets on deep-tech startups",
+     "url": "https://www.business-standard.com/companies/news/bertelsmann-india-investments-looks-to-deepen-bets-on-deep-tech-startups-126121100991_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T12:53:43.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "deep-tech"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/shubhanshu-shukla-indian-space-private-sector-startups-assocham-industry-126121100838_1.html",
+     "title": "India's 450 space startups offer major opportunities: Shubhanshu Shukla",
+     "url": "https://www.business-standard.com/industry/news/shubhanshu-shukla-indian-space-private-sector-startups-assocham-industry-126121100838_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T11:32:57.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "space startups"
+    },
     {
      "id": "mint:www.livemint.com/companies/people/who-is-raj-hazra-indian-origin-tech-leader-betting-on-quantum-computing-to-transform-drug-discovery-11796876979601.html",
      "title": "Who is Raj Hazra? Indian-origin tech leader betting on quantum computing to transform drug discovery",
@@ -2180,30 +2189,21 @@
      "at": "2026-11-15T06:03:36.000Z",
      "firstSeenAt": "2026-11-15T07:48:58.018Z",
      "term": "satellites"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/youth-launching-rockets-satellites-after-we-opened-space-sector-pm-modi-126111301335_1.html",
-     "title": "Youth launching rockets, satellites after we opened space sector: PM Modi",
-     "url": "https://www.business-standard.com/india-news/youth-launching-rockets-satellites-after-we-opened-space-sector-pm-modi-126111301335_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-13T12:30:08.000Z",
-     "firstSeenAt": "2026-11-13T16:29:36.506Z",
-     "term": "satellites"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/telecom/telecom-news/sunil-mittal-says-india-must-hold-satellite-kill-switch-warns-against-dependence-on-single-provider/articleshow/135802690",
-     "title": "Sunil Mittal says India must hold satellite 'Kill Switch', warns against dependence on single provider",
-     "url": "https://economictimes.indiatimes.com/industry/telecom/telecom-news/sunil-mittal-says-india-must-hold-satellite-kill-switch-warns-against-dependence-on-single-provider/articleshow/135802690.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-13T12:17:36.000Z",
-     "firstSeenAt": "2026-11-13T16:29:36.506Z",
-     "term": "satellite"
     }
    ]
   },
   "Media & Entertainment": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/media/entertainment/gen-z-less-likely-to-consider-major-ott-platforms-survey-finds/articleshow/136653901.cms",
+     "title": "Gen Z less likely to consider major OTT platforms, survey finds",
+     "url": "https://economictimes.indiatimes.com/industry/media/entertainment/gen-z-less-likely-to-consider-major-ott-platforms-survey-finds/articleshow/136653901.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T11:58:56.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "OTT"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/dot-drops-mandatory-jan-1-deadline-for-sim-binding-norms-for-ott-platforms-126121001488_1.html",
      "title": "DoT drops mandatory Jan 1 deadline for SIM-binding norms for OTT platforms",
@@ -2706,6 +2706,15 @@
    "count": 32,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/industry/agriculture/odisha-signs-ficci-pact-to-attract-investment-in-agriculture-sector-126121100593_1.html",
+     "title": "Odisha signs FICCI pact to attract investment in agriculture sector",
+     "url": "https://www.business-standard.com/industry/agriculture/odisha-signs-ficci-pact-to-attract-investment-in-agriculture-sector-126121100593_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T09:38:40.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "agriculture"
+    },
+    {
      "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-farmers-gives-thumbs-up-to-high-quality-certified-seeds-126121001316_1.html",
      "title": "Rajasthan farmers gives thumbs up to high-quality, certified seeds",
      "url": "https://www.business-standard.com/industry/agriculture/rajasthan-farmers-gives-thumbs-up-to-high-quality-certified-seeds-126121001316_1.html",
@@ -2965,21 +2974,30 @@
      "at": "2026-11-16T18:11:40.000Z",
      "firstSeenAt": "2026-11-16T19:05:45.148Z",
      "term": "fertiliser"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/cag-initiates-first-performance-audit-on-fertiliser-subsidy-since-2011-126111301509_1.html",
-     "title": "CAG initiates first in-depth audit of fertiliser subsidy since 2011",
-     "url": "https://www.business-standard.com/industry/agriculture/cag-initiates-first-performance-audit-on-fertiliser-subsidy-since-2011-126111301509_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-13T13:34:40.000Z",
-     "firstSeenAt": "2026-11-13T16:29:36.506Z",
-     "term": "fertiliser"
     }
    ]
   },
   "Proptech": {
-   "count": 19,
+   "count": 21,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/home-sales-fall-victim-to-high-mortgage-rates-200641776",
+     "title": "Home Sales Fall Victim to High Mortgage Rates",
+     "url": "https://in.investing.com/analysis/home-sales-fall-victim-to-high-mortgage-rates-200641776",
+     "publisher": "Investing.com",
+     "at": "2026-12-11T09:46:00.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "Home Sales"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/real-estate-emerges-as-a-relatively-stable-investment-in-volatile-2026-premium-housing-offices-and-warehousing-",
+     "title": "Real estate emerges as a relatively stable investment in volatile 2026; premium housing, offices and warehousing drive growth: ANAROCK",
+     "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/real-estate-emerges-as-a-relatively-stable-investment-in-volatile-2026-premium-housing-offices-and-warehousing-drive-growth-anarock/articleshow/136646532.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T07:23:43.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "Real estate"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/real-estate-remains-resilient-as-other-asset-classes-see-volatility-in-2026-126121001078_1.html",
      "title": "Real estate remains resilient as other asset classes see volatility in 2026",
@@ -3154,8 +3172,17 @@
    ]
   },
   "Logistics": {
-   "count": 17,
+   "count": 18,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/real-estate-emerges-as-a-relatively-stable-investment-in-volatile-2026-premium-housing-offices-and-warehousing-",
+     "title": "Real estate emerges as a relatively stable investment in volatile 2026; premium housing, offices and warehousing drive growth: ANAROCK",
+     "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/real-estate-emerges-as-a-relatively-stable-investment-in-volatile-2026-premium-housing-offices-and-warehousing-drive-growth-anarock/articleshow/136646532.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T07:23:43.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "warehousing"
+    },
     {
      "id": "mint:www.livemint.com/money/haryana-man-s-10kg-desi-ghee-laddus-reach-canada-late-why-courier-firm-must-pay-rs-58-400-with-9-interest-after-delay-11796912469309.html",
      "title": "Haryana man’s 10kg desi ghee laddus reach Canada late: Why courier firm must pay  ₹58,400 with 9% interest after delay",
@@ -3312,8 +3339,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 10,
+   "count": 11,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/it-sector-gccs-too-small-to-meet-india-s-growing-employment-needs-cea-126121101079_1.html",
+     "title": "IT sector, GCCs too small to meet India's growing employment needs: CEA",
+     "url": "https://www.business-standard.com/economy/news/it-sector-gccs-too-small-to-meet-india-s-growing-employment-needs-cea-126121101079_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T13:33:15.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "GCCs"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/banking-gccs-cut-6000-jobs-while-hiring-over-1-lakh/articleshow/136631945.cms",
      "title": "Banking GCCs cut 6,000 jobs while hiring over 1 lakh",
@@ -3502,8 +3538,26 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 21,
+   "count": 23,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/world-s-top-selling-whisky-is-indian-but-now-it-s-caught-in-uk-tariff-row-126121100716_1.html",
+     "title": "World's top-selling whisky is Indian, but now it's caught in UK tariff row",
+     "url": "https://www.business-standard.com/companies/news/world-s-top-selling-whisky-is-indian-but-now-it-s-caught-in-uk-tariff-row-126121100716_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T10:16:41.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "whisky"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/6-royal-stag-whisky-outsells-every-scotch-its-now-caught-in-india-uk-tariff-dispute/articleshow/136650376.cms",
+     "title": "$6 Royal Stag whisky outsells every Scotch. It's now caught in India-UK tariff dispute",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/liquor/6-royal-stag-whisky-outsells-every-scotch-its-now-caught-in-india-uk-tariff-dispute/articleshow/136650376.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T09:49:55.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "whisky"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/fta-s-intent-must-guide-resolution-of-scotch-whisky-tariff-row-ukibc-126121001065_1.html",
      "title": "FTA's intent must guide resolution of Scotch whisky tariff row: UKIBC",
@@ -3696,7 +3750,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 58,
+   "count": 56,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-shows-what-india-has-mastered-making-intricate-smartphone-parts-even-foxconns-chairman-called-most-",
@@ -3971,8 +4025,26 @@
    ]
   },
   "Oil & Gas": {
-   "count": 39,
+   "count": 42,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/ril-settles-ongc-gas-migration-dispute-to-pay-16-371-cr-by-april-2027-126121100527_1.html",
+     "title": "RIL settles ONGC gas migration dispute, to pay ₹16,371 cr by April 2027",
+     "url": "https://www.business-standard.com/companies/news/ril-settles-ongc-gas-migration-dispute-to-pay-16-371-cr-by-april-2027-126121100527_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T08:09:56.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "ONGC"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/reliance-industries-ongc-repsol-close-to-signing-venezuelan-crude-oil-deal/articleshow/136646791.cms",
+     "title": "Reliance and ONGC set to partner with a Spanish firm for Venezuelan crude oil deal",
+     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/reliance-industries-ongc-repsol-close-to-signing-venezuelan-crude-oil-deal/articleshow/136646791.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T07:30:41.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "crude oil"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/reliance-ongc-close-to-signing-venezuela-oil-deal-with-spain-s-repsol-126121100236_1.html",
      "title": "Reliance, ONGC close to signing Venezuela oil deal with Spain's Repsol",
@@ -3981,6 +4053,15 @@
      "at": "2026-12-11T04:52:07.000Z",
      "firstSeenAt": "2026-12-11T06:28:53.815Z",
      "term": "ONGC"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/27-since-picked-ais-indian-lng-pick-hits-a-oneyear-high-as-oil-slides-5752858",
+     "title": "+27% since picked: AI’s Indian LNG pick hits a one-year high as oil slides",
+     "url": "https://in.investing.com/news/stock-market-news/27-since-picked-ais-indian-lng-pick-hits-a-oneyear-high-as-oil-slides-5752858",
+     "publisher": "Investing.com",
+     "at": "2026-12-11T01:09:56.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "LNG"
     },
     {
      "id": "investing:in.investing.com/analysis/european-gas-prices-hover-near-2month-lows-as-lng-floods-in-200641746",
@@ -4215,39 +4296,75 @@
      "at": "2026-11-17T08:32:26.000Z",
      "firstSeenAt": "2026-11-17T09:10:16.253Z",
      "term": "oilfield"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/anil-agarwal-warns-vedanta-block-transfer-to-ongc-could-deter-investors-126111700494_1.html",
-     "title": "Anil Agarwal warns Vedanta block transfer to ONGC could deter investors",
-     "url": "https://www.business-standard.com/companies/news/anil-agarwal-warns-vedanta-block-transfer-to-ongc-could-deter-investors-126111700494_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T08:32:07.000Z",
-     "firstSeenAt": "2026-11-17T09:10:16.253Z",
-     "term": "ONGC"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/gas-leak-at-ongc-s-konaseema-plant-in-andhra-pradesh-800-people-evacuated-126111700420_1.html",
-     "title": "Gas leak at ONGC's Konaseema plant in Andhra Pradesh; 800 people evacuated",
-     "url": "https://www.business-standard.com/india-news/gas-leak-at-ongc-s-konaseema-plant-in-andhra-pradesh-800-people-evacuated-126111700420_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T07:05:00.000Z",
-     "firstSeenAt": "2026-11-17T09:10:16.253Z",
-     "term": "ONGC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/ongc-gas-leak-in-andhras-konaseema-forces-evacuation-of-around-800-people/articleshow/135912581.cms",
-     "title": "ONGC gas leak in Andhra's Konaseema forces evacuation of around 800 people",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/ongc-gas-leak-in-andhras-konaseema-forces-evacuation-of-around-800-people/articleshow/135912581.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-17T06:41:55.000Z",
-     "firstSeenAt": "2026-11-17T09:10:16.253Z",
-     "term": "ONGC"
     }
    ]
   },
   "Financial Services": {
-   "count": 111,
+   "count": 118,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/debt-mutual-funds-in-2027-what-higher-interest-rates-and-bond-yields-mean-for-investors-and-where-they-can-invest-now-11797002270234.html",
+     "title": "Debt mutual funds in 2027: What higher interest rates and bond yields mean for investors and where they can invest now",
+     "url": "https://www.livemint.com/money/personal-finance/debt-mutual-funds-in-2027-what-higher-interest-rates-and-bond-yields-mean-for-investors-and-where-they-can-invest-now-11797002270234.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T15:54:17.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "mutual funds"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html",
+     "title": "RBI cancels registration of 36 NBFCs on December 11 — check full list of affected firms",
+     "url": "https://www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T15:05:39.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "NBFCs"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/high-fd-interest-rate-top-nbfc-offers-8-40-returns-to-senior-citizens-check-calculator-11796985120389.html",
+     "title": "High FD interest rate: Top NBFC offers 8.40% returns to senior citizens | Check calculator",
+     "url": "https://www.livemint.com/money/personal-finance/high-fd-interest-rate-top-nbfc-offers-8-40-returns-to-senior-citizens-check-calculator-11796985120389.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T10:41:36.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "NBFC"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/largecap-mutual-funds-see-3-521-crore-outflows-in-november-2026-what-drove-the-reversal-and-how-top-schemes-performed-11796981028690.html",
+     "title": "Large-cap mutual funds see  ₹3,521 crore outflows in November 2026: What drove the reversal and how top schemes performed",
+     "url": "https://www.livemint.com/money/personal-finance/largecap-mutual-funds-see-3-521-crore-outflows-in-november-2026-what-drove-the-reversal-and-how-top-schemes-performed-11796981028690.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T10:24:27.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "mutual funds"
+    },
+    {
+     "id": "mint:www.livemint.com/money/new-nfo-alert-dsp-mutual-fund-launches-dsp-contra-fund-check-offer-period-minimum-investment-benchmark-other-details-11796976309840.html",
+     "title": "New NFO alert! DSP Mutual Fund launches DSP Contra Fund—Check offer period, minimum investment, benchmark, other details",
+     "url": "https://www.livemint.com/money/new-nfo-alert-dsp-mutual-fund-launches-dsp-contra-fund-check-offer-period-minimum-investment-benchmark-other-details-11796976309840.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T09:18:45.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "Mutual Fund"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/flexicap-vs-multi-cap-mutual-funds-where-are-investors-finding-diversification-check-2026-inflow-trends-and-returns-11796971396585.html",
+     "title": "Flexi-cap vs multi-cap mutual funds: Where are investors finding diversification? Check 2026 inflow trends and returns",
+     "url": "https://www.livemint.com/money/personal-finance/flexicap-vs-multi-cap-mutual-funds-where-are-investors-finding-diversification-check-2026-inflow-trends-and-returns-11796971396585.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T08:13:25.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "mutual funds"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/amid-tata-row-rbi-proposes-tweaks-to-rules-for-trust-run-nbfcs-new-trustees-to-need-prior-nod-noel-tata/articleshow/13664",
+     "title": "RBI to tweak trust-run NBFC rules amid Tata row",
+     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/amid-tata-row-rbi-proposes-tweaks-to-rules-for-trust-run-nbfcs-new-trustees-to-need-prior-nod-noel-tata/articleshow/136646312.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T07:20:02.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "NBFC"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/nfo-alert-tata-mutual-fund-launches-2-new-sectoral-index-funds-check-minimum-investment-closing-date-fund-category-11796920585830.html",
      "title": "NFO alert: Tata Mutual Fund launches 2 new sectoral index funds – Check minimum Investment, closing date, fund category",
@@ -4454,69 +4571,6 @@
      "at": "2026-12-07T06:31:11.000Z",
      "firstSeenAt": "2026-12-07T09:55:38.837Z",
      "term": "mutual fund"
-    },
-    {
-     "id": "14097401",
-     "title": "Will tighter monetary policy threaten NBFC margins, deepen sector divergence?",
-     "url": "https://www.moneycontrol.com/news/business/stocks/will-tighter-monetary-policy-threaten-nbfc-margins-deepen-sector-divergence-14097401.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-07T04:09:11.000Z",
-     "firstSeenAt": "2026-12-07T09:50:52.924Z",
-     "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/trackk-to-enter-mutual-funds-after-raising-8-million-series-a-11796550789530.html",
-     "title": "Trackk to enter mutual funds after raising $8 million Series A",
-     "url": "https://www.livemint.com/companies/news/trackk-to-enter-mutual-funds-after-raising-8-million-series-a-11796550789530.html",
-     "publisher": "Mint",
-     "at": "2026-12-07T01:00:31.000Z",
-     "firstSeenAt": "2026-12-07T01:08:27.250Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/wealth/invest/overseas-mutual-funds-which-schemes-are-open-for-fresh-investment-in-india/articleshow/136459155.cms",
-     "title": "Overseas mutual funds: Where can you invest now?",
-     "url": "https://economictimes.indiatimes.com/wealth/invest/overseas-mutual-funds-which-schemes-are-open-for-fresh-investment-in-india/articleshow/136459155.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-07T01:00:00.000Z",
-     "firstSeenAt": "2026-12-07T09:55:38.837Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/bonds/banks-bond-market-entry-threatens-to-raise-borrowing-costs-for-nbfcs/articleshow/136511604.cms",
-     "title": "Banks' bond market entry threatens to raise borrowing costs for NBFCs",
-     "url": "https://economictimes.indiatimes.com/markets/bonds/banks-bond-market-entry-threatens-to-raise-borrowing-costs-for-nbfcs/articleshow/136511604.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-07T00:31:01.000Z",
-     "firstSeenAt": "2026-12-07T01:08:27.250Z",
-     "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/nfo-hdfc-mutual-fund-launch-h-sif-equity-ex-top-100-long-short-fund-offer-period-4-18-dec-minimum-invest-amount-10-lakh-11796533800218.html",
-     "title": "New NFO: HDFC Mutual Fund launches H-SIF Equity Ex-Top 100 Long-Short Fund; know offer period, minimum investment amount",
-     "url": "https://www.livemint.com/money/nfo-hdfc-mutual-fund-launch-h-sif-equity-ex-top-100-long-short-fund-offer-period-4-18-dec-minimum-invest-amount-10-lakh-11796533800218.html",
-     "publisher": "Mint",
-     "at": "2026-12-06T09:40:34.000Z",
-     "firstSeenAt": "2026-12-06T10:56:04.699Z",
-     "term": "Mutual Fund"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/mf/analysis/8-smallcap-mutual-funds-struggle-with-5-year-performance-consistency-in-q2-review-did-you-invest-in-any/slideshow/136493515.cms",
-     "title": "8 smallcap mutual funds struggle with 5-year performance consistency in Q2 review. Did you invest in any?",
-     "url": "https://economictimes.indiatimes.com/mf/analysis/8-smallcap-mutual-funds-struggle-with-5-year-performance-consistency-in-q2-review-did-you-invest-in-any/slideshow/136493515.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-06T04:49:42.000Z",
-     "firstSeenAt": "2026-12-06T10:56:04.699Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/mf/analysis/equity-mutual-funds-lose-up-to-5-in-a-week-check-top-movers/slideshow/136493409.cms",
-     "title": "Equity mutual funds lose up to 5% in a week. Check top movers",
-     "url": "https://economictimes.indiatimes.com/mf/analysis/equity-mutual-funds-lose-up-to-5-in-a-week-check-top-movers/slideshow/136493409.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-06T04:44:28.000Z",
-     "firstSeenAt": "2026-12-06T10:56:04.699Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -4652,8 +4706,26 @@
    ]
   },
   "Infrastructure": {
-   "count": 38,
+   "count": 40,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/canara-robeco-infrastructure-fund-turns-10-000-monthly-sip-into-1-31-crore-in-21-years-returns-risks-explained-11797000906900.html",
+     "title": "Canara Robeco Infrastructure Fund turns  ₹10,000 monthly SIP into  ₹1.31 crore in 21 years: Returns, risks explained",
+     "url": "https://www.livemint.com/money/personal-finance/canara-robeco-infrastructure-fund-turns-10-000-monthly-sip-into-1-31-crore-in-21-years-returns-risks-explained-11797000906900.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T15:03:12.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "Infrastructure"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/new-highway-deal-is-on-the-table-govt-has-a-new-bot-model-for-national-highway-projects-with-low-traffic-and-toll-reve",
+     "title": "Centre's new plan to boost highway construction",
+     "url": "https://economictimes.indiatimes.com/industry/transportation/roadways/new-highway-deal-is-on-the-table-govt-has-a-new-bot-model-for-national-highway-projects-with-low-traffic-and-toll-revenue/articleshow/136657804.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T14:11:55.000Z",
+     "firstSeenAt": "2026-12-11T16:04:47.956Z",
+     "term": "highway"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/funding/banking-infrastructure-startup-tbx-raises-30-million-led-by-shravin-mittals-unbound/articleshow/136631548.cms",
      "title": "Banking infrastructure startup TBX raises $30m",
@@ -4905,24 +4977,6 @@
      "at": "2026-11-21T09:29:53.000Z",
      "firstSeenAt": "2026-11-21T10:35:46.361Z",
      "term": "metro rail"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/rail-link-trading-post-infra-projects-on-anvil-during-nepal-pm-visit-126112001015_1.html",
-     "title": "Rail link, trading post, infra projects on anvil during Nepal PM visit",
-     "url": "https://www.business-standard.com/external-affairs-defence-security/news/rail-link-trading-post-infra-projects-on-anvil-during-nepal-pm-visit-126112001015_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-20T13:13:23.000Z",
-     "firstSeenAt": "2026-11-20T15:03:54.072Z",
-     "term": "infra projects"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/indias-top-infrastructure-financier-nabfid-plans-foray-in-abs-market/articleshow/135978488.cms",
-     "title": "India’s top infrastructure financier plans foray in ABS market",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/indias-top-infrastructure-financier-nabfid-plans-foray-in-abs-market/articleshow/135978488.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-19T05:21:43.000Z",
-     "firstSeenAt": "2026-11-19T06:40:56.845Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -4968,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-11T12:21:18.104Z"
+ "generatedAt": "2026-12-11T16:35:03.321Z"
 }

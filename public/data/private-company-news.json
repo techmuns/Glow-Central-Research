@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-11T07:31:36.246Z",
+ "newsCapturedAt": "2026-12-11T16:33:47.863Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:mint:www.livemint.com/market/stock-market-news/tmc-transformers-d-tmc-transformers-vs-integris-medtech-vs-travelstack-tech-check-gains-discount-vs-share-price-band-11796964671196.html:private:integrismedtech",
+   "entityId": "private:integrismedtech",
+   "company": "Integris Medtech",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-11T06:40:49.000Z",
+   "firstSeenAt": "2026-12-11T16:04:47.956Z",
+   "title": "IPO Listings Today: TMC Transformers vs Integris Medtech vs Travelstack Tech - Check gains, discount vs share price band",
+   "summary": "TMC Transformers, Travelstack Tech and Integris Medtech debuted on Friday with mixed outcomes. TMC rose strongly, while Integris posted modest gains and Travelstack opened near its issue price before declining. TMC’s IPO was subscribed 3.32 times, Integris’ 1.95 times, and Travelstack’s 96%.",
+   "url": "https://www.livemint.com/market/stock-market-news/tmc-transformers-d-tmc-transformers-vs-integris-medtech-vs-travelstack-tech-check-gains-discount-vs-share-price-band-11796964671196.html",
+   "publisher": "Mint"
+  },
   {
    "id": "pcn:business-standard:www.business-standard.com/markets/news/quiet-debut-integris-medtech-shares-list-at-1-premium-over-ipo-price-126121100222_1.html:private:integrismedtech",
    "entityId": "private:integrismedtech",
@@ -385,5 +399,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-11T07:33:03.054Z"
+ "generatedAt": "2026-12-11T16:35:02.285Z"
 }
