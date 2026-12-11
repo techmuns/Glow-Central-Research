@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-11T03:16:34.797Z",
-  "oldestDataAt": "2026-12-11T03:16:34.797Z",
+  "capturedAt": "2026-12-11T04:47:53.907Z",
+  "oldestDataAt": "2026-12-11T04:47:53.907Z",
   "from": "2025-12-11",
   "to": "2026-12-11",
   "windowDays": 365,
@@ -22,26 +22,26 @@
       "id": "bulk",
       "label": "Bulk deal",
       "url": "https://www.screener.in/trades/bulk/?o=-2",
-      "pagesRead": 10,
+      "pagesRead": 2,
       "latestDate": "2026-12-10",
-      "oldestDate": "2026-12-09",
+      "oldestDate": "2026-12-10",
       "bootstrapDays": null,
       "ok": true,
-      "rowCount": 250,
-      "capturedAt": "2026-12-11T03:16:34.797Z",
+      "rowCount": 50,
+      "capturedAt": "2026-12-11T04:47:53.907Z",
       "coverageFrom": "2026-09-08"
     },
     {
       "id": "block",
       "label": "Block deal",
       "url": "https://www.screener.in/trades/block/?o=-2",
-      "pagesRead": 5,
+      "pagesRead": 2,
       "latestDate": "2026-12-10",
-      "oldestDate": "2026-12-09",
+      "oldestDate": "2026-12-10",
       "bootstrapDays": null,
       "ok": true,
-      "rowCount": 125,
-      "capturedAt": "2026-12-11T03:16:34.797Z",
+      "rowCount": 50,
+      "capturedAt": "2026-12-11T04:47:53.907Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -49,12 +49,12 @@
       "label": "SAST",
       "url": "https://www.screener.in/trades/sast/?o=-2",
       "pagesRead": 2,
-      "latestDate": "2026-12-09",
+      "latestDate": "2026-12-10",
       "oldestDate": "2026-11-27",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-11T03:16:34.797Z",
+      "capturedAt": "2026-12-11T04:47:53.907Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,7 +67,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-11T03:16:34.797Z",
+      "capturedAt": "2026-12-11T04:47:53.907Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2490,
   "emptyCount": 0,
-  "rowCount": 30394,
+  "rowCount": 30397,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -476035,6 +476035,21 @@
     "HINDCON": [
       {
         "ticker": "HINDCON",
+        "date": "2026-12-10",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Hindcon Chemical",
+          "Insider": "SANJAY GOENKA",
+          "Transaction": "Acquisition",
+          "Trade Shares": "4000",
+          "Broadcast Date": "2026-12-10",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "HINDCON",
         "date": "2026-12-08",
         "url": "https://www.screener.in/trades/sast/?o=-2",
         "sourceId": "sast",
@@ -478048,6 +478063,21 @@
       }
     ],
     "ARVINDPORT": [
+      {
+        "ticker": "ARVINDPORT",
+        "date": "2026-12-10",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Arvind Port &",
+          "Insider": "Vinit Arvind Shah",
+          "Transaction": "Acquisition",
+          "Trade Shares": "4500",
+          "Broadcast Date": "2026-12-10",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "ARVINDPORT",
         "date": "2026-12-06",
@@ -524972,6 +525002,21 @@
       }
     ],
     "GREENASIA": [
+      {
+        "ticker": "GREENASIA",
+        "date": "2026-12-10",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Green Asia",
+          "Insider": "Genz Investment Advisors Private Limited",
+          "Transaction": "Acquisition",
+          "Trade Shares": "1164800",
+          "Broadcast Date": "2026-12-10",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "GREENASIA",
         "date": "2026-11-25",
