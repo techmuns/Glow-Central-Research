@@ -2159,6 +2159,19 @@
    "confidence": "high",
    "note": "Same deal as key 'ogo'."
   },
+  "onecap": {
+   "name": "OneCap",
+   "sector": "Enterprise Tech",
+   "subsector": "Vertical SaaS",
+   "businessModel": "B2B",
+   "what": "AI-native financial operations platform for ledger, bank and payment reconciliation across ERPs, marketplaces and banks",
+   "url": "https://onecap.in/",
+   "publisher": "onecap.in",
+   "quote": "OneCap is an AI native financial layer that sits across your systems of record such as ERPs, marketplaces, payment channels, and banks",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-11T11:08:17.566Z"
+  },
   "origocommodities": {
    "name": "Origo Commodities",
    "sector": "Fintech",
@@ -2757,6 +2770,19 @@
    "confidence": "medium",
    "note": "symbo.ai is an unrelated US dialer company; Inc42 profile used."
   },
+  "tbx": {
+   "name": "TBX",
+   "sector": "Fintech",
+   "subsector": "Banking",
+   "businessModel": "B2B",
+   "what": "Provides corporate banking infrastructure for banks, NBFCs and enterprises covering treasury, payments, collections and reconciliation",
+   "url": "https://www.tbx.co.in/",
+   "publisher": "tbx.co.in",
+   "quote": "TBX enables banks and enterprises to manage financial operations across treasury, payments, collections, reconciliation, APIs and banking workflows.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-11T11:08:17.566Z"
+  },
   "teamleaseedtech": {
    "name": "TeamLease Edtech",
    "sector": "Edtech",
@@ -3312,6 +3338,18 @@
    "why": "This is a BSE-listed public company raising via QIP, not a startup funding deal",
    "method": "auto",
    "checkedAt": "2026-12-10T21:19:00.239Z"
+  },
+  "peddapalli": {
+   "name": "Peddapalli",
+   "why": "The sources describe a government land allotment/investment pact for a manufacturing facility, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-11T11:08:17.566Z"
+  },
+  "fedfina": {
+   "name": "Fedfina",
+   "why": "Fedfina is a listed NBFC (NSE: FEDFINA), not a startup; this is a debt facility to a publicly traded financial institution",
+   "method": "auto",
+   "checkedAt": "2026-12-11T11:08:17.566Z"
   }
  },
  "notFound": {
@@ -3393,8 +3431,28 @@
     "name": "SC Agrotech",
     "at": "2026-12-10T21:19:00.239Z",
     "result": "not-a-startup-deal"
+   },
+   "tbx": {
+    "name": "TBX",
+    "at": "2026-12-11T11:08:17.566Z",
+    "result": "found"
+   },
+   "peddapalli": {
+    "name": "Peddapalli",
+    "at": "2026-12-11T11:08:17.566Z",
+    "result": "not-a-startup-deal"
+   },
+   "onecap": {
+    "name": "OneCap",
+    "at": "2026-12-11T11:08:17.566Z",
+    "result": "found"
+   },
+   "fedfina": {
+    "name": "Fedfina",
+    "at": "2026-12-11T11:08:17.566Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-10T21:19:00.239Z"
+  "lastRunAt": "2026-12-11T11:08:17.566Z"
  }
 }
