@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-11T21:58:24.597Z",
-  "oldestDataAt": "2026-12-11T21:58:24.597Z",
+  "capturedAt": "2026-12-11T23:52:01.835Z",
+  "oldestDataAt": "2026-12-11T23:52:01.835Z",
   "from": "2025-12-12",
   "to": "2026-12-12",
   "windowDays": 365,
@@ -22,13 +22,13 @@
       "id": "bulk",
       "label": "Bulk deal",
       "url": "https://www.screener.in/trades/bulk/?o=-2",
-      "pagesRead": 9,
+      "pagesRead": 2,
       "latestDate": "2026-12-11",
-      "oldestDate": "2026-12-10",
+      "oldestDate": "2026-12-11",
       "bootstrapDays": null,
       "ok": true,
-      "rowCount": 225,
-      "capturedAt": "2026-12-11T21:58:24.597Z",
+      "rowCount": 50,
+      "capturedAt": "2026-12-11T23:52:01.835Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-11T21:58:24.597Z",
+      "capturedAt": "2026-12-11T23:52:01.835Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,20 +54,20 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-11T21:58:24.597Z",
+      "capturedAt": "2026-12-11T23:52:01.835Z",
       "coverageFrom": "2026-08-18"
     },
     {
       "id": "insiders",
       "label": "Insider trade",
       "url": "https://www.screener.in/trades/insiders/?o=-2",
-      "pagesRead": 3,
+      "pagesRead": 2,
       "latestDate": "2026-12-11",
-      "oldestDate": "2026-12-10",
+      "oldestDate": "2026-12-11",
       "bootstrapDays": null,
       "ok": true,
-      "rowCount": 75,
-      "capturedAt": "2026-12-11T21:58:24.597Z",
+      "rowCount": 50,
+      "capturedAt": "2026-12-11T23:52:01.835Z",
       "coverageFrom": "2026-08-18"
     }
   ],
