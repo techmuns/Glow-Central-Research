@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-10T17:40:12.934Z",
+ "newsCapturedAt": "2026-12-11T00:22:11.518Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 42,
+   "count": 43,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/nvidia-backed-nscale-halts-anthropic-data-centre-work-over-funding-crunch-126121001551_1.html",
+     "title": "Nvidia-backed Nscale halts Anthropic data centre work over funding crunch",
+     "url": "https://www.business-standard.com/world-news/nvidia-backed-nscale-halts-anthropic-data-centre-work-over-funding-crunch-126121001551_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T17:22:53.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "data centre"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/cybersecurity-must-be-foundational-to-digital-operations-meity-secretary-126121001286_1.html",
      "title": "Cybersecurity must be foundational to digital operations: MeitY secretary",
@@ -817,15 +826,6 @@
      "publisher": "Mint",
      "at": "2026-11-17T11:21:37.000Z",
      "firstSeenAt": "2026-11-17T11:29:32.920Z",
-     "term": "data centres"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/microsoft-bug-undetected-in-data-centres-since-july-triggered-global-outage-126111700158_1.html",
-     "title": "Microsoft bug undetected in data centres since July triggered global outage",
-     "url": "https://www.business-standard.com/technology/tech-news/microsoft-bug-undetected-in-data-centres-since-july-triggered-global-outage-126111700158_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T04:03:59.000Z",
-     "firstSeenAt": "2026-11-17T04:39:51.713Z",
      "term": "data centres"
     }
    ]
@@ -1318,8 +1318,62 @@
    ]
   },
   "AI": {
-   "count": 432,
+   "count": 439,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/mans-atherton-steps-up-japan-ai-bets-as-fear-drives-others-out-11796946820595.html",
+     "title": "Man’s Atherton Steps Up Japan AI Bets as Fear Drives Others Out",
+     "url": "https://www.livemint.com/market/mans-atherton-steps-up-japan-ai-bets-as-fear-drives-others-out-11796946820595.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T23:53:40.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/market/bitcoins-rebound-stalls-as-ai-funding-fears-hit-risk-appetite-11796937997743.html",
+     "title": "Bitcoin’s Rebound Stalls as AI Funding Fears Hit Risk Appetite",
+     "url": "https://www.livemint.com/market/bitcoins-rebound-stalls-as-ai-funding-fears-hit-risk-appetite-11796937997743.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T21:26:37.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/broadcom-squashes-fears-that-spending-on-ai-hardware-is-decelerating-200641757",
+     "title": "Broadcom Squashes Fears that Spending on AI Hardware Is Decelerating",
+     "url": "https://in.investing.com/analysis/broadcom-squashes-fears-that-spending-on-ai-hardware-is-decelerating-200641757",
+     "publisher": "Investing.com",
+     "at": "2026-12-10T21:20:00.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/senator-blumenthal-questions-hertzs-use-of-ai-11796929406470.html",
+     "title": "Senator Blumenthal questions Hertzs use of AI",
+     "url": "https://www.livemint.com/companies/senator-blumenthal-questions-hertzs-use-of-ai-11796929406470.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T19:03:26.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/deepseek-eyes-250-billion-ipo-valuation-how-china-s-ai-challenger-is-turning-investor-interest-into-valuation-gains-11796924630288.html",
+     "title": "DeepSeek eyes $250 billion IPO valuation: How China’s AI challenger is turning investor interest into valuation gains",
+     "url": "https://www.livemint.com/companies/news/deepseek-eyes-250-billion-ipo-valuation-how-china-s-ai-challenger-is-turning-investor-interest-into-valuation-gains-11796924630288.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T18:11:18.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/world/business/his-father-died-of-hepatitis-c-four-years-later-its-cure-rate-had-reached-95-how-that-loss-shaped-times-person-of-the-year-dario-amodeis",
+     "title": "His father's death shaped Dario Amodei's AI vision",
+     "url": "https://economictimes.indiatimes.com/world/business/his-father-died-of-hepatitis-c-four-years-later-its-cure-rate-had-reached-95-how-that-loss-shaped-times-person-of-the-year-dario-amodeis-thinking-about-ai/articleshow/136631059.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T17:38:58.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-seeks-board-approved-ai-policies-kill-switches-for-autonomous-agents-126121001227_1.html",
      "title": "RBI seeks board-approved AI policies, kill switches for autonomous agents",
@@ -1447,6 +1501,15 @@
      "term": "AI"
     },
     {
+     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/rbis-new-ai-rules-inside-indias-counter-to-rogue-agents-in-banks-reserve-bank-kill-artificial-intelligence-kill-switch",
+     "title": "RBI's AI rulebook targets rogue agents in banks",
+     "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/rbis-new-ai-rules-inside-indias-counter-to-rogue-agents-in-banks-reserve-bank-kill-artificial-intelligence-kill-switch/articleshow/136609425.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T03:09:52.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "AI"
+    },
+    {
      "id": "business-standard:www.business-standard.com/companies/start-ups/oolka-raises-45-million-in-series-b-funding-to-scale-personal-finance-ai-126120901162_1.html",
      "title": "Oolka raises $45 million in Series B funding to scale personal finance AI",
      "url": "https://www.business-standard.com/companies/start-ups/oolka-raises-45-million-in-series-b-funding-to-scale-personal-finance-ai-126120901162_1.html",
@@ -1525,69 +1588,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-09T16:46:40.000Z",
      "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/editorial/india-s-ai-ambitions-require-human-skills-and-stronger-research-capacity-126120901340_1.html",
-     "title": "India's AI ambitions require human skills and stronger research capacity",
-     "url": "https://www.business-standard.com/opinion/editorial/india-s-ai-ambitions-require-human-skills-and-stronger-research-capacity-126120901340_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-09T16:21:51.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/ai-led-job-disruption-may-outpace-creation-of-new-roles-cautions-cea-126120901318_1.html",
-     "title": "AI may create jobs but transition could be painful, says CEA Nageswaran",
-     "url": "https://www.business-standard.com/economy/news/ai-led-job-disruption-may-outpace-creation-of-new-roles-cautions-cea-126120901318_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-09T16:02:20.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/economy/indicators/ai-may-create-jobs-but-transition-could-be-painful-says-cea-nageswaran/articleshow/136594451.cms",
-     "title": "AI may create jobs, but transition could hurt: CEA",
-     "url": "https://economictimes.indiatimes.com/news/economy/indicators/ai-may-create-jobs-but-transition-could-be-painful-says-cea-nageswaran/articleshow/136594451.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-09T13:32:00.000Z",
-     "firstSeenAt": "2026-12-10T01:55:59.884Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/gitex-2026-nyus-gary-marcus-warns-ai-may-have-pushed-cybersecurity-into-its-most-dangerous-moment/articleshow/136591118.cms",
-     "title": "NYU’s Gary Marcus flags AI’s cyber threat",
-     "url": "https://economictimes.indiatimes.com/ai/ai-insights/gitex-2026-nyus-gary-marcus-warns-ai-may-have-pushed-cybersecurity-into-its-most-dangerous-moment/articleshow/136591118.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-09T11:35:11.000Z",
-     "firstSeenAt": "2026-12-09T12:51:18.316Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/knowledge-work-can-get-automated-the-advisory-part-will-remain-axis-banks-ai-chief/articleshow/136587955.cms",
-     "title": "Knowledge work can get automated: Axis's AI chief",
-     "url": "https://economictimes.indiatimes.com/ai/ai-insights/knowledge-work-can-get-automated-the-advisory-part-will-remain-axis-banks-ai-chief/articleshow/136587955.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-09T09:51:01.000Z",
-     "firstSeenAt": "2026-12-09T12:51:18.316Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/1-for-the-traders-mcp-and-the-next-frontier-of-ai-trading-200641695",
-     "title": "1 for the Traders: MCP and the Next Frontier of AI Trading",
-     "url": "https://in.investing.com/analysis/1-for-the-traders-mcp-and-the-next-frontier-of-ai-trading-200641695",
-     "publisher": "Investing.com",
-     "at": "2026-12-09T07:24:00.000Z",
-     "firstSeenAt": "2026-12-09T12:51:18.316Z",
-     "term": "AI"
-    },
-    {
-     "id": "14099379",
-     "title": "LTM: Can it lead in the AI era?",
-     "url": "https://www.moneycontrol.com/news/business/moneycontrol-research/ltm-can-it-lead-in-the-ai-era-14099379.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-09T04:01:57.000Z",
-     "firstSeenAt": "2026-12-09T04:53:44.448Z",
      "term": "AI"
     }
    ]
@@ -2202,8 +2202,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/dot-drops-mandatory-jan-1-deadline-for-sim-binding-norms-for-ott-platforms-126121001488_1.html",
+     "title": "DoT drops mandatory Jan 1 deadline for SIM-binding norms for OTT platforms",
+     "url": "https://www.business-standard.com/technology/tech-news/dot-drops-mandatory-jan-1-deadline-for-sim-binding-norms-for-ott-platforms-126121001488_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T16:38:21.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "OTT"
+    },
     {
      "id": "business-standard:www.business-standard.com/entertainment/maatrubhumi-box-office-day-6-salman-khan-film-earns-only-rs-1-75-crore-nc-126121000707_1.html",
      "title": "Maatrubhumi Box Office Day 6: Salman Khan film earns only Rs 1.75 crore",
@@ -3484,8 +3493,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 19,
+   "count": 21,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/fta-s-intent-must-guide-resolution-of-scotch-whisky-tariff-row-ukibc-126121001065_1.html",
+     "title": "FTA's intent must guide resolution of Scotch whisky tariff row: UKIBC",
+     "url": "https://www.business-standard.com/economy/news/fta-s-intent-must-guide-resolution-of-scotch-whisky-tariff-row-ukibc-126121001065_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T17:43:06.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "whisky"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/editorial/delhi-s-new-liquor-policy-risks-higher-prices-and-cross-border-leakage-126121001463_1.html",
      "title": "Delhi's new liquor policy risks higher prices and cross-border leakage",
@@ -3494,6 +3512,15 @@
      "at": "2026-12-10T16:24:36.000Z",
      "firstSeenAt": "2026-12-10T16:40:47.302Z",
      "term": "liquor"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/nirmala-sitharaman-announces-return-of-all-confiscated-uk-scotch-whisky-shipments-after-high-level-india-uk-talks-on-trad",
+     "title": "India frees 50,000 litres of impounded UK whisky",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/liquor/nirmala-sitharaman-announces-return-of-all-confiscated-uk-scotch-whisky-shipments-after-high-level-india-uk-talks-on-trade-financial-cooperation/articleshow/136621450.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T11:32:39.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "whisky"
     },
     {
      "id": "business-standard:www.business-standard.com/economy/news/uk-announces-550-mn-euros-in-indian-investment-amid-scotch-whisky-dispute-126121000390_1.html",
@@ -3660,8 +3687,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 58,
+   "count": 59,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-shows-what-india-has-mastered-making-intricate-smartphone-parts-even-foxconns-chairman-called-most-",
+     "title": "Vaishnaw showcases India's manufacturing muscle",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-shows-what-india-has-mastered-making-intricate-smartphone-parts-even-foxconns-chairman-called-most-difficult-to-manufacture/articleshow/136632289.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T17:25:13.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/toshiba-to-invest-737-crore-in-new-manufacturing-facilities-in-telangana-126121001118_1.html",
      "title": "Toshiba to invest ₹737 crore in new manufacturing facilities in Telangana",
@@ -3921,15 +3957,6 @@
      "publisher": "Economic Times",
      "at": "2026-11-24T16:06:21.000Z",
      "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/ashok-leyland-turns-to-bengal-for-manufacturing-expansion-what-is-the-company-planning-to-make-in-singur-details-here-11795521455454.html",
-     "title": "Ashok Leyland turns to Bengal for manufacturing expansion: What is the company planning to make in Singur? Details here",
-     "url": "https://www.livemint.com/companies/news/ashok-leyland-turns-to-bengal-for-manufacturing-expansion-what-is-the-company-planning-to-make-in-singur-details-here-11795521455454.html",
-     "publisher": "Mint",
-     "at": "2026-11-24T13:04:20.000Z",
-     "firstSeenAt": "2026-11-24T13:58:12.691Z",
      "term": "manufacturing"
     }
    ]
@@ -4210,8 +4237,17 @@
    ]
   },
   "Financial Services": {
-   "count": 110,
+   "count": 111,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/nfo-alert-tata-mutual-fund-launches-2-new-sectoral-index-funds-check-minimum-investment-closing-date-fund-category-11796920585830.html",
+     "title": "NFO alert: Tata Mutual Fund launches 2 new sectoral index funds – Check minimum Investment, closing date, fund category",
+     "url": "https://www.livemint.com/money/personal-finance/nfo-alert-tata-mutual-fund-launches-2-new-sectoral-index-funds-check-minimum-investment-closing-date-fund-category-11796920585830.html",
+     "publisher": "Mint",
+     "at": "2026-12-10T18:12:36.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "Mutual Fund"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
      "title": "RBI proposes prior approval for trustee changes in trusts controlling NBFCs",
@@ -4472,15 +4508,6 @@
      "at": "2026-12-06T04:44:28.000Z",
      "firstSeenAt": "2026-12-06T10:56:04.699Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/mf/analysis/11-mutual-funds-and-1-sif-set-to-open-for-subscription-this-week-check-dates-and-key-details/slideshow/136493088.cms",
-     "title": "11 mutual funds, 1 SIF set to open for subscription this week",
-     "url": "https://economictimes.indiatimes.com/mf/analysis/11-mutual-funds-and-1-sif-set-to-open-for-subscription-this-week-check-dates-and-key-details/slideshow/136493088.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-06T04:07:10.000Z",
-     "firstSeenAt": "2026-12-06T12:44:08.523Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -4616,8 +4643,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 36,
+   "count": 37,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/india-must-harden-critical-infrastructure-against-ai-driven-cyberattacks-126121001248_1.html",
+     "title": "India must harden critical infrastructure against AI-driven cyberattacks",
+     "url": "https://www.business-standard.com/opinion/columns/india-must-harden-critical-infrastructure-against-ai-driven-cyberattacks-126121001248_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-10T16:36:47.000Z",
+     "firstSeenAt": "2026-12-11T00:22:11.518Z",
+     "term": "infrastructure"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/govt-unveils-new-highway-ppp-model-for-projects-with-low-traffic-density-126121001362_1.html",
      "title": "Govt unveils new highway PPP model for projects with low traffic density",
@@ -4878,15 +4914,6 @@
      "at": "2026-11-18T11:54:00.000Z",
      "firstSeenAt": "2026-11-18T14:17:56.011Z",
      "term": "highways"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/johnaic-pre-seed-funding-ai-servers-on-premise-infrastructure-126111700132_1.html",
-     "title": "JohnAIC raises $1.9 million to scale on-premise AI server infrastructure",
-     "url": "https://www.business-standard.com/companies/start-ups/johnaic-pre-seed-funding-ai-servers-on-premise-infrastructure-126111700132_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T03:37:03.000Z",
-     "firstSeenAt": "2026-11-17T04:39:51.713Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -4941,5 +4968,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-10T23:35:32.393Z"
+ "generatedAt": "2026-12-11T00:23:23.046Z"
 }
