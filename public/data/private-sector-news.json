@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-11T03:16:35.024Z",
+ "newsCapturedAt": "2026-12-11T07:31:36.246Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,26 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 43,
+   "count": 44,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/nvidiabacked-nscale-weighs-data-centre-sale-as-45bn-anthropic-deal-faces-funding-risks-11796955447669.html",
+     "title": "Nvidia-backed Nscale weighs data centre sale as $45bn Anthropic deal faces funding risks",
+     "url": "https://www.livemint.com/companies/news/nvidiabacked-nscale-weighs-data-centre-sale-as-45bn-anthropic-deal-faces-funding-risks-11796955447669.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T02:49:33.000Z",
+     "firstSeenAt": "2026-12-11T03:19:32.476Z",
+     "term": "data centre"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/data-centre-boom-fuels-demand-for-specialised-talent/articleshow/136633006.cms",
+     "title": "Data centre boom fuels demand for specialised talent",
+     "url": "https://economictimes.indiatimes.com/tech/technology/data-centre-boom-fuels-demand-for-specialised-talent/articleshow/136633006.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T00:30:00.000Z",
+     "firstSeenAt": "2026-12-11T03:19:32.476Z",
+     "term": "Data centre"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/nvidia-backed-nscale-halts-anthropic-data-centre-work-over-funding-crunch-126121001551_1.html",
      "title": "Nvidia-backed Nscale halts Anthropic data centre work over funding crunch",
@@ -809,30 +827,21 @@
      "at": "2026-11-20T13:39:07.000Z",
      "firstSeenAt": "2026-11-20T15:03:54.072Z",
      "term": "cyber security"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/microsoft-perception-joins-ai-cybersecurity-push-by-openai-anthropic-more-126111800847_1.html",
-     "title": "Microsoft Perception joins AI cybersecurity push by OpenAI, Anthropic, more",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/microsoft-perception-joins-ai-cybersecurity-push-by-openai-anthropic-more-126111800847_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T11:05:06.000Z",
-     "firstSeenAt": "2026-11-18T14:17:56.011Z",
-     "term": "cybersecurity"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/nvidia-warns-customers-over-us-bill-targeting-chinas-access-to-ai-chips-via-overseas-data-centres-report-11794913175903.html",
-     "title": "Nvidia warns customers over US bill targeting China's access to AI chips via overseas data centres: Report",
-     "url": "https://www.livemint.com/companies/news/nvidia-warns-customers-over-us-bill-targeting-chinas-access-to-ai-chips-via-overseas-data-centres-report-11794913175903.html",
-     "publisher": "Mint",
-     "at": "2026-11-17T11:21:37.000Z",
-     "firstSeenAt": "2026-11-17T11:29:32.920Z",
-     "term": "data centres"
     }
    ]
   },
   "Cleantech": {
    "count": 99,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/opinion/et-commentary/the-next-clean-energy-challenge-isnt-generation-its-transmission/articleshow/136633075.cms",
+     "title": "The next clean energy challenge isn't generation!",
+     "url": "https://economictimes.indiatimes.com/opinion/et-commentary/the-next-clean-energy-challenge-isnt-generation-its-transmission/articleshow/136633075.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-10T17:42:37.000Z",
+     "firstSeenAt": "2026-12-11T03:19:32.476Z",
+     "term": "clean energy"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/european-auto-suppliers-feel-left-behind-in-ev-shift-heres-why/articleshow/136624928.cms",
      "title": "EV shift: Europe's auto suppliers feel left behind",
@@ -1093,15 +1102,6 @@
      "at": "2026-11-26T16:46:38.000Z",
      "firstSeenAt": "2026-11-26T18:17:59.573Z",
      "term": "renewable"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/commercial-evs-could-power-exponent-energy-s-500-mn-revenue-prospect-126112601414_1.html",
-     "title": "Commercial EVs could power Exponent Energy's $500 mn revenue prospect",
-     "url": "https://www.business-standard.com/companies/news/commercial-evs-could-power-exponent-energy-s-500-mn-revenue-prospect-126112601414_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T15:23:15.000Z",
-     "firstSeenAt": "2026-11-26T16:48:04.239Z",
-     "term": "EVs"
     }
    ]
   },
@@ -1318,8 +1318,71 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 439,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/cryptocurrency/bitcoin-price-today-fails-to-hold-rebound-slips-to-46-000-levels-amid-fears-over-ai-heres-what-experts-say-on-outlook-11796960320506.html",
+     "title": "Bitcoin price today fails to hold rebound, slips to $46,000 levels amid AI fears — Here's what experts say on outlook",
+     "url": "https://www.livemint.com/market/cryptocurrency/bitcoin-price-today-fails-to-hold-rebound-slips-to-46-000-levels-amid-fears-over-ai-heres-what-experts-say-on-outlook-11796960320506.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T05:33:02.000Z",
+     "firstSeenAt": "2026-12-11T06:28:53.815Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/market/what-happens-to-the-us-dollar-if-the-ai-bubble-bursts-3-reasons-deutsche-bank-is-worried-11796961321933.html",
+     "title": "What happens to US dollar if AI bubble bursts? 3 reasons Deutsche Bank is worried",
+     "url": "https://www.livemint.com/market/what-happens-to-the-us-dollar-if-the-ai-bubble-bursts-3-reasons-deutsche-bank-is-worried-11796961321933.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T04:15:43.000Z",
+     "firstSeenAt": "2026-12-11T06:28:53.815Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/nvidia-s-anti-smuggling-push-could-make-it-world-s-ai-computing-gatekeeper-126121100150_1.html",
+     "title": "Nvidia's anti-smuggling push could make it world's AI computing gatekeeper",
+     "url": "https://www.business-standard.com/world-news/nvidia-s-anti-smuggling-push-could-make-it-world-s-ai-computing-gatekeeper-126121100150_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T03:42:54.000Z",
+     "firstSeenAt": "2026-12-11T06:28:53.815Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/anthropic-raises-ai-self-training-risk-assessment-from-low-to-uncertain-126121100136_1.html",
+     "title": "Anthropic raises AI self-training risk assessment from 'low' to 'uncertain'",
+     "url": "https://www.business-standard.com/technology/tech-news/anthropic-raises-ai-self-training-risk-assessment-from-low-to-uncertain-126121100136_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T03:32:07.000Z",
+     "firstSeenAt": "2026-12-11T06:28:53.815Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/jensen-huang-plans-to-tighten-nvidias-grip-on-ai-chips-what-changes-and-why-indias-yotta-neysa-could-face-hurdles-11796952882533.html",
+     "title": "Jensen Huang plans to tighten Nvidia's grip on AI chips: What changes and why India's Yotta, Neysa could face hurdles",
+     "url": "https://www.livemint.com/companies/news/jensen-huang-plans-to-tighten-nvidias-grip-on-ai-chips-what-changes-and-why-indias-yotta-neysa-could-face-hurdles-11796952882533.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T02:04:36.000Z",
+     "firstSeenAt": "2026-12-11T03:19:32.476Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/forex/forex-news/king-dollar-reigns-as-ai-trade-turns-sour/articleshow/136640124.cms",
+     "title": "King dollar reigns as AI trade turns sour",
+     "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/king-dollar-reigns-as-ai-trade-turns-sour/articleshow/136640124.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T01:35:19.000Z",
+     "firstSeenAt": "2026-12-11T03:19:32.476Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/market/deutsche-asset-management-fund-hunts-overlooked-ai-trade-names-11796948835431.html",
+     "title": "Deutsche Asset Management Fund Hunts Overlooked AI Trade Names",
+     "url": "https://www.livemint.com/market/deutsche-asset-management-fund-hunts-overlooked-ai-trade-names-11796948835431.html",
+     "publisher": "Mint",
+     "at": "2026-12-11T00:27:15.000Z",
+     "firstSeenAt": "2026-12-11T03:19:32.476Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/mans-atherton-steps-up-japan-ai-bets-as-fear-drives-others-out-11796946820595.html",
      "title": "Man’s Atherton Steps Up Japan AI Bets as Fear Drives Others Out",
@@ -1526,75 +1589,21 @@
      "at": "2026-12-10T00:30:00.000Z",
      "firstSeenAt": "2026-12-10T04:36:44.461Z",
      "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/ais-deflationary-impact-could-strengthen-the-us-economic-growth-outlook-200641718",
-     "title": "AI’s Deflationary Impact Could Strengthen the US Economic Growth Outlook",
-     "url": "https://in.investing.com/analysis/ais-deflationary-impact-could-strengthen-the-us-economic-growth-outlook-200641718",
-     "publisher": "Investing.com",
-     "at": "2026-12-09T20:20:00.000Z",
-     "firstSeenAt": "2026-12-09T20:58:09.227Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/blueprint-defence-magazine/insights/china-s-military-ai-india-s-challenge-126120700477_1.html",
-     "title": "China's military AI, India's challenge",
-     "url": "https://www.business-standard.com/blueprint-defence-magazine/insights/china-s-military-ai-india-s-challenge-126120700477_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-09T18:38:42.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/apollo-ceo-warns-of-some-risks-to-ai-ecosystem-if-nvidia-steps-back-11796841387644.html",
-     "title": "Apollo CEO warns of some risks to AI ecosystem if Nvidia steps back",
-     "url": "https://www.livemint.com/companies/apollo-ceo-warns-of-some-risks-to-ai-ecosystem-if-nvidia-steps-back-11796841387644.html",
-     "publisher": "Mint",
-     "at": "2026-12-09T18:36:27.000Z",
-     "firstSeenAt": "2026-12-09T18:45:28.024Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/layoffs-bite-again-why-is-spotify-cutting-5-workforce-inside-streaming-giant-s-push-to-reshape-operations-for-ai-era-11796838655885.html",
-     "title": "Layoffs bite again! Why is Spotify cutting 5% workforce? Inside streaming giant’s push to reshape operations for AI era",
-     "url": "https://www.livemint.com/companies/news/layoffs-bite-again-why-is-spotify-cutting-5-workforce-inside-streaming-giant-s-push-to-reshape-operations-for-ai-era-11796838655885.html",
-     "publisher": "Mint",
-     "at": "2026-12-09T18:22:09.000Z",
-     "firstSeenAt": "2026-12-09T18:45:28.024Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/google-teases-new-ai-minis-to-handle-recurring-business-tasks-126120901455_1.html",
-     "title": "Google teases new AI 'minis' to handle recurring business tasks",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/google-teases-new-ai-minis-to-handle-recurring-business-tasks-126120901455_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-09T17:52:26.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/people/without-the-network-you-don-t-have-ai-cisco-president-jeetu-patel-126120901253_1.html",
-     "title": "Without the network, you don't have AI: Cisco President Jeetu Patel",
-     "url": "https://www.business-standard.com/companies/people/without-the-network-you-don-t-have-ai-cisco-president-jeetu-patel-126120901253_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-09T17:11:24.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/book/an-exploration-of-ai-s-future-morality-that-overlooks-urgent-human-risks-126120901368_1.html",
-     "title": "An exploration of AI's future morality that overlooks urgent human risks",
-     "url": "https://www.business-standard.com/book/an-exploration-of-ai-s-future-morality-that-overlooks-urgent-human-risks-126120901368_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-09T16:46:40.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "AI"
     }
    ]
   },
   "Consumer Services": {
-   "count": 6,
+   "count": 7,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/news/ride-hailing-company-indrive-eyes-ipo-in-early-2027/articleshow/136642930.cms",
+     "title": "Ride-hailing company InDrive eyes IPO in early 2027",
+     "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/ride-hailing-company-indrive-eyes-ipo-in-early-2027/articleshow/136642930.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T04:52:39.000Z",
+     "firstSeenAt": "2026-12-11T06:28:53.815Z",
+     "term": "Ride-hailing"
+    },
     {
      "id": "mint:www.livemint.com/companies/people/who-is-rakesh-ranjan-uber-appoints-ex-zomato-food-delivery-ceo-to-lead-india-and-south-asia-11795663512666.html",
      "title": "Who is Rakesh Ranjan? Uber appoints ex-Zomato food delivery CEO to lead India and South Asia",
@@ -2431,6 +2440,15 @@
    "count": 49,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/india-news/kerala-s-jatayu-tourism-project-investors-seek-cancellation-of-concession-126121100218_1.html",
+     "title": "Kerala's Jatayu tourism project investors seek cancellation of concession",
+     "url": "https://www.business-standard.com/india-news/kerala-s-jatayu-tourism-project-investors-seek-cancellation-of-concession-126121100218_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T04:37:55.000Z",
+     "firstSeenAt": "2026-12-11T06:28:53.815Z",
+     "term": "tourism"
+    },
+    {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/panchshil-realty-and-ventive-hospitality-limited-achieve-usgbc-leed-eb-om-certification-across-11-office-parks/",
      "title": "Panchshil Realty and Ventive Hospitality Limited achieve USGBC LEED EB: O&M Certification across 11 office parks",
      "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/panchshil-realty-and-ventive-hospitality-limited-achieve-usgbc-leed-eb-om-certification-across-11-office-parks/articleshow/136616026.cms",
@@ -2690,20 +2708,11 @@
      "at": "2026-11-22T14:57:09.000Z",
      "firstSeenAt": "2026-11-22T16:16:10.364Z",
      "term": "hotels"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/jk-urbanscapes-plans-six-hotels-beyond-metros-to-tap-rising-demand-hospitality-real-estate-11795328598109.html",
-     "title": "JK Urbanscapes plans six hotels beyond metros to tap rising demand",
-     "url": "https://www.livemint.com/companies/news/jk-urbanscapes-plans-six-hotels-beyond-metros-to-tap-rising-demand-hospitality-real-estate-11795328598109.html",
-     "publisher": "Mint",
-     "at": "2026-11-22T14:30:08.000Z",
-     "firstSeenAt": "2026-11-22T16:16:10.364Z",
-     "term": "hotels"
     }
    ]
   },
   "Agritech": {
-   "count": 37,
+   "count": 34,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-farmers-gives-thumbs-up-to-high-quality-certified-seeds-126121001316_1.html",
@@ -3312,8 +3321,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 9,
+   "count": 10,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/banking-gccs-cut-6000-jobs-while-hiring-over-1-lakh/articleshow/136631945.cms",
+     "title": "Banking GCCs cut 6,000 jobs while hiring over 1 lakh",
+     "url": "https://economictimes.indiatimes.com/tech/technology/banking-gccs-cut-6000-jobs-while-hiring-over-1-lakh/articleshow/136631945.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T00:30:00.000Z",
+     "firstSeenAt": "2026-12-11T03:19:32.476Z",
+     "term": "GCCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/early-career-professionals-form-just-15-of-india-s-gcc-workforce-report-126121001087_1.html",
      "title": "Early-career professionals form just 15% of India's GCC workforce: Report",
@@ -3962,8 +3980,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 38,
+   "count": 39,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/reliance-ongc-close-to-signing-venezuela-oil-deal-with-spain-s-repsol-126121100236_1.html",
+     "title": "Reliance, ONGC close to signing Venezuela oil deal with Spain's Repsol",
+     "url": "https://www.business-standard.com/companies/news/reliance-ongc-close-to-signing-venezuela-oil-deal-with-spain-s-repsol-126121100236_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T04:52:07.000Z",
+     "firstSeenAt": "2026-12-11T06:28:53.815Z",
+     "term": "ONGC"
+    },
     {
      "id": "investing:in.investing.com/analysis/european-gas-prices-hover-near-2month-lows-as-lng-floods-in-200641746",
      "title": "European Gas Prices Hover Near 2-Month Lows as LNG Floods In",
@@ -4224,15 +4251,6 @@
      "at": "2026-11-17T06:41:55.000Z",
      "firstSeenAt": "2026-11-17T09:10:16.253Z",
      "term": "ONGC"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/record-us-lng-exports-may-not-be-enough-to-ease-europes-winter-gas-shortage-200641181",
-     "title": "Record US LNG Exports May Not Be Enough to Ease Europe’s Winter Gas Shortage",
-     "url": "https://in.investing.com/analysis/record-us-lng-exports-may-not-be-enough-to-ease-europes-winter-gas-shortage-200641181",
-     "publisher": "Investing.com",
-     "at": "2026-11-16T13:54:00.000Z",
-     "firstSeenAt": "2026-11-16T14:27:50.078Z",
-     "term": "LNG"
     }
    ]
   },
@@ -4643,8 +4661,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 37,
+   "count": 38,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/funding/banking-infrastructure-startup-tbx-raises-30-million-led-by-shravin-mittals-unbound/articleshow/136631548.cms",
+     "title": "Banking infrastructure startup TBX raises $30m",
+     "url": "https://economictimes.indiatimes.com/tech/funding/banking-infrastructure-startup-tbx-raises-30-million-led-by-shravin-mittals-unbound/articleshow/136631548.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T00:30:00.000Z",
+     "firstSeenAt": "2026-12-11T03:19:32.476Z",
+     "term": "infrastructure"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/columns/india-must-harden-critical-infrastructure-against-ai-driven-cyberattacks-126121001248_1.html",
      "title": "India must harden critical infrastructure against AI-driven cyberattacks",
@@ -4905,15 +4932,6 @@
      "at": "2026-11-19T05:21:43.000Z",
      "firstSeenAt": "2026-11-19T06:40:56.845Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/nhai-vs-states-who-must-remove-stray-animals-from-national-highways-126111800951_1.html",
-     "title": "NHAI vs states: Who must remove stray animals from national highways?",
-     "url": "https://www.business-standard.com/india-news/nhai-vs-states-who-must-remove-stray-animals-from-national-highways-126111800951_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T11:54:00.000Z",
-     "firstSeenAt": "2026-11-18T14:17:56.011Z",
-     "term": "highways"
     }
    ]
   },
@@ -4959,5 +4977,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-11T03:17:47.010Z"
+ "generatedAt": "2026-12-11T07:33:04.088Z"
 }
