@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 95,
+   "count": 94,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 61,
+   "count": 60,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/easing-competition-in-quick-commerce-may-boost-blinkit-s-profit-margins-126121001305_1.html",
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 99,
+   "count": 93,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/opinion/et-commentary/the-next-clean-energy-challenge-isnt-generation-its-transmission/articleshow/136633075.cms",
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/improving-margins-capacity-expansion-to-drive-gains-for-max-healthcare-126121001104_1.html",
@@ -1305,20 +1305,11 @@
      "at": "2026-11-11T13:36:49.000Z",
      "firstSeenAt": "2026-11-11T15:29:43.495Z",
      "term": "medical device"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/provisional-registration-framework-proposed-for-allied-healthcare-professionals/articleshow/135730967.cms",
-     "title": "Provisional registration framework proposed for allied healthcare professionals",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/provisional-registration-framework-proposed-for-allied-healthcare-professionals/articleshow/135730967.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-11T08:38:22.000Z",
-     "firstSeenAt": "2026-11-11T10:05:27.849Z",
-     "term": "healthcare"
     }
    ]
   },
   "AI": {
-   "count": 439,
+   "count": 437,
    "items": [
     {
      "id": "mint:www.livemint.com/market/cryptocurrency/bitcoin-price-today-fails-to-hold-rebound-slips-to-46-000-levels-amid-fears-over-ai-heres-what-experts-say-on-outlook-11796960320506.html",
@@ -2712,7 +2703,7 @@
    ]
   },
   "Agritech": {
-   "count": 34,
+   "count": 32,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-farmers-gives-thumbs-up-to-high-quality-certified-seeds-126121001316_1.html",
@@ -3705,7 +3696,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 59,
+   "count": 58,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-shows-what-india-has-mastered-making-intricate-smartphone-parts-even-foxconns-chairman-called-most-",
@@ -4977,5 +4968,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-11T07:33:04.088Z"
+ "generatedAt": "2026-12-11T12:21:18.104Z"
 }
