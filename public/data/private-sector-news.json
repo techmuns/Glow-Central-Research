@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-11T16:33:47.863Z",
+ "newsCapturedAt": "2026-12-11T18:08:18.297Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 44,
+   "count": 43,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/nvidiabacked-nscale-weighs-data-centre-sale-as-45bn-anthropic-deal-faces-funding-risks-11796955447669.html",
@@ -1300,7 +1300,7 @@
    ]
   },
   "AI": {
-   "count": 447,
+   "count": 444,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/with-ai-to-centralise-or-decentralise-that-is-the-question-for-2027-126121101301_1.html",
@@ -3750,7 +3750,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 56,
+   "count": 55,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-shows-what-india-has-mastered-making-intricate-smartphone-parts-even-foxconns-chairman-called-most-",
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-11T16:35:03.321Z"
+ "generatedAt": "2026-12-11T19:01:18.293Z"
 }
