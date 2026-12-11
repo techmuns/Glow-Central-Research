@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-12-10T16:01:15.816Z",
-  "from": "2026-12-07",
-  "to": "2026-12-31",
+  "capturedAt": "2026-12-11T17:11:24.111Z",
+  "from": "2026-12-08",
+  "to": "2027-01-01",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2027-01-01",
+      "displayDate": "01 Jan",
+      "count": 0
+    },
     {
       "date": "2026-12-31",
       "displayDate": "31 Dec",
@@ -79,7 +84,7 @@
     {
       "date": "2026-12-17",
       "displayDate": "17 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-16",
@@ -109,12 +114,12 @@
     {
       "date": "2026-12-11",
       "displayDate": "11 Dec",
-      "count": 1
+      "count": 0
     },
     {
       "date": "2026-12-10",
       "displayDate": "10 Dec",
-      "count": 2
+      "count": 1
     },
     {
       "date": "2026-12-09",
@@ -125,14 +130,32 @@
       "date": "2026-12-08",
       "displayDate": "08 Dec",
       "count": 2
-    },
-    {
-      "date": "2026-12-07",
-      "displayDate": "07 Dec",
-      "count": 1
     }
   ],
   "byDate": {
+    "2026-12-17": {
+      "rows": [
+        {
+          "scId": "DP14",
+          "name": "Dipna Pharmachem",
+          "shortName": null,
+          "resultDate": "2026-12-17",
+          "displayDate": "17 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 4.2,
+          "changePct": -4.98,
+          "marketCap": 11.04,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "11/12/2026"
+    },
     "2026-12-15": {
       "rows": [
         {
@@ -143,16 +166,16 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 13.9,
-          "changePct": 1.83,
-          "marketCap": 166.8,
+          "ltp": 13.5,
+          "changePct": -2.88,
+          "marketCap": 162,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
           "ticker": "ANYA",
           "fullName": "Anya Polytech",
           "industry": "Packaging - Packaging Materials",
           "shares": 120000000,
-          "mktCapAtBuild": 166.8
+          "mktCapAtBuild": 162
         },
         {
           "scId": "RI45",
@@ -162,46 +185,23 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 133.15,
-          "changePct": 0.6,
-          "marketCap": 141.58,
+          "ltp": 142.7,
+          "changePct": 7.17,
+          "marketCap": 151.73,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 141.58
+          "mktCapAtBuild": 151.73
         }
       ],
       "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "10/12/2026"
-    },
-    "2026-12-11": {
-      "rows": [
-        {
-          "scId": "DLL01",
-          "name": "Dr Lalchandani Labs",
-          "shortName": null,
-          "resultDate": "2026-12-11",
-          "displayDate": "11 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 6.4,
-          "changePct": -7.25,
-          "marketCap": 5.55,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/hospitals-medical-services/drlalchandanilabs/DLL01"
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "10/12/2026"
+      "asOnDate": "11/12/2026"
     },
     "2026-12-10": {
       "rows": [
@@ -211,39 +211,25 @@
           "shortName": null,
           "resultDate": "2026-12-10",
           "displayDate": "10 Dec",
-          "quarter": "NA",
+          "quarter": "Q1-2026",
           "time": null,
-          "ltp": 1.16,
-          "changePct": 3.57,
-          "marketCap": 215.49,
+          "ltp": 1.12,
+          "changePct": -3.45,
+          "marketCap": 208.06,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/vikaslifecare/VIKAS54265",
           "ticker": "VIKASLIFE",
           "fullName": "Vikas Life",
           "industry": "Chemicals",
           "shares": 1857668560,
-          "mktCapAtBuild": 215.49
-        },
-        {
-          "scId": "DP14",
-          "name": "Dipna Pharmachem",
-          "shortName": null,
-          "resultDate": "2026-12-10",
-          "displayDate": "10 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 4.42,
-          "changePct": -1.78,
-          "marketCap": 11.62,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
+          "mktCapAtBuild": 208.06
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "10/12/2026"
+      "asOnDate": "11/12/2026"
     },
     "2026-12-09": {
       "rows": [
@@ -255,9 +241,9 @@
           "displayDate": "9 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 32.75,
-          "changePct": 0.4,
-          "marketCap": 197.81,
+          "ltp": 34.97,
+          "changePct": 5.81,
+          "marketCap": 211.22,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/household-personal-products/marutiinteriorproducts/MIP02"
         },
@@ -269,9 +255,9 @@
           "displayDate": "9 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 216.95,
-          "changePct": -2.19,
-          "marketCap": 84.44,
+          "ltp": 222,
+          "changePct": 2.33,
+          "marketCap": 86.41,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/shayonaengineering/SEL10"
         }
@@ -280,7 +266,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "10/12/2026"
+      "asOnDate": "11/12/2026"
     },
     "2026-12-08": {
       "rows": [
@@ -292,16 +278,16 @@
           "displayDate": "8 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 242.69,
-          "changePct": -3.67,
-          "marketCap": 3960.16,
+          "ltp": 241.9,
+          "changePct": -0.33,
+          "marketCap": 3947.27,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pesticides-agrochemicals/crystalcropprotection/CCP02",
           "ticker": "CRYSTALCP",
           "fullName": "Crystal Crop",
           "industry": "Pesticides & Agrochemicals",
           "shares": 163177583,
-          "mktCapAtBuild": 3960.16
+          "mktCapAtBuild": 3947.27
         },
         {
           "scId": "WRL",
@@ -311,51 +297,23 @@
           "displayDate": "8 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 249.8,
-          "changePct": 0.18,
-          "marketCap": 408.19,
+          "ltp": 241.25,
+          "changePct": -3.42,
+          "marketCap": 394.21,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/watranarentals/WRL",
           "ticker": "WATRANA",
           "fullName": "Watrana Rentals",
           "industry": "Engineering - Industrial Equipments",
           "shares": 16340500,
-          "mktCapAtBuild": 408.19
+          "mktCapAtBuild": 394.21
         }
       ],
       "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "10/12/2026"
-    },
-    "2026-12-07": {
-      "rows": [
-        {
-          "scId": "RI12",
-          "name": "HAMPTON SKY REALTY",
-          "shortName": null,
-          "resultDate": "2026-12-07",
-          "displayDate": "7 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 6.85,
-          "changePct": -2.84,
-          "marketCap": 187.83,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/real-estate-operations/hamptonskyrealty/RPI04",
-          "ticker": "HAMPTON",
-          "fullName": "HAMPTON SKY",
-          "industry": "Real Estate Operations",
-          "shares": 274207700,
-          "mktCapAtBuild": 187.83
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "10/12/2026"
+      "asOnDate": "11/12/2026"
     }
   }
 }
