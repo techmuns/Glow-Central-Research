@@ -1,13 +1,31 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-12T08:51:30.108Z",
+ "newsCapturedAt": "2026-12-12T17:41:22.914Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 102,
+   "count": 103,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
+     "title": "Consumer commission orders Keralam Gramin Bank to pay  ₹75,000 compensation for failed UPI transaction — Details",
+     "url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
+     "publisher": "Mint",
+     "at": "2026-12-12T09:34:55.000Z",
+     "firstSeenAt": "2026-12-12T15:19:51.816Z",
+     "term": "UPI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/rbi-s-draft-nbfc-ownership-rules-what-they-mean-for-investors-and-trusts-126121200454_1.html",
+     "title": "RBI's draft NBFC ownership rules: What they mean for investors and trusts",
+     "url": "https://www.business-standard.com/industry/news/rbi-s-draft-nbfc-ownership-rules-what-they-mean-for-investors-and-trusts-126121200454_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T08:56:52.000Z",
+     "firstSeenAt": "2026-12-12T15:19:51.816Z",
+     "term": "NBFC"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
      "title": "Foreign holiday expenses: Avoid this credit card payment mistake that could make your overseas shopping costlier",
@@ -259,29 +277,11 @@
      "at": "2026-12-01T13:21:05.000Z",
      "firstSeenAt": "2026-12-01T15:14:06.216Z",
      "term": "Digital Payments"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/retail/amazon-to-shut-down-india-kindle-store-indian-buyers-to-use-amazon-com-without-upi-support/articleshow/136327498.cms",
-     "title": "Amazon to shut down India Kindle Store; Indian buyers to use Amazon.com without UPI support",
-     "url": "https://economictimes.indiatimes.com/industry/services/retail/amazon-to-shut-down-india-kindle-store-indian-buyers-to-use-amazon-com-without-upi-support/articleshow/136327498.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T11:19:27.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/upi-transactions-rise-21-to-24-72-billion-in-november-total-transaction-value-climbs-to-31-13-lakh-crore-11796120221309.html",
-     "title": "UPI transactions rise 21% to 24.72 billion in November, total transaction value climbs to  ₹31.13 lakh crore",
-     "url": "https://www.livemint.com/money/personal-finance/upi-transactions-rise-21-to-24-72-billion-in-november-total-transaction-value-climbs-to-31-13-lakh-crore-11796120221309.html",
-     "publisher": "Mint",
-     "at": "2026-12-01T10:37:08.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "UPI"
     }
    ]
   },
   "Ecommerce": {
-   "count": 59,
+   "count": 56,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/easing-competition-in-quick-commerce-may-boost-blinkit-s-profit-margins-126121001305_1.html",
@@ -559,6 +559,24 @@
    "count": 45,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/india-news/up-cabinet-approves-cm-kamal-scheme-6-88-mw-data-centre-in-lucknow-126121200839_1.html",
+     "title": "UP Cabinet approves CM Kamal scheme; 6.88 MW data centre in Lucknow",
+     "url": "https://www.business-standard.com/india-news/up-cabinet-approves-cm-kamal-scheme-6-88-mw-data-centre-in-lucknow-126121200839_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T14:44:58.000Z",
+     "firstSeenAt": "2026-12-12T15:19:51.816Z",
+     "term": "data centre"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/openai-to-finalise-investment-roadmap-for-ai-data-centres-in-telangana-126121200676_1.html",
+     "title": "OpenAI to finalise investment roadmap for AI, data centres in Telangana",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/openai-to-finalise-investment-roadmap-for-ai-data-centres-in-telangana-126121200676_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T12:26:20.000Z",
+     "firstSeenAt": "2026-12-12T15:19:51.816Z",
+     "term": "data centres"
+    },
+    {
      "id": "business-standard:www.business-standard.com/world-news/deloitte-reports-cybersecurity-breach-involving-us-employee-payroll-data-126121200241_1.html",
      "title": "Deloitte reports cybersecurity breach involving US employee payroll data",
      "url": "https://www.business-standard.com/world-news/deloitte-reports-cybersecurity-breach-involving-us-employee-payroll-data-126121200241_1.html",
@@ -809,29 +827,11 @@
      "at": "2026-11-23T18:24:23.000Z",
      "firstSeenAt": "2026-11-23T19:32:32.254Z",
      "term": "cybersecurity"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/lt-secures-rs-2500-5000-crore-deal-to-deploy-nvidia-b300-gpus-at-its-chennai-data-centre/articleshow/136089129.cms",
-     "title": "L&T bags deal to deploy NVIDIA GPUs at its data centre",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/lt-secures-rs-2500-5000-crore-deal-to-deploy-nvidia-b300-gpus-at-its-chennai-data-centre/articleshow/136089129.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-23T04:25:32.000Z",
-     "firstSeenAt": "2026-11-23T05:45:29.065Z",
-     "term": "data centre"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/algo-rhythm-as-ai-risks-mount-2027-set-to-reshape-cybersecurity-budgets-126112200765_1.html",
-     "title": "Algo Rhythm: As AI risks mount, 2027 set to reshape cybersecurity budgets",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/algo-rhythm-as-ai-risks-mount-2027-set-to-reshape-cybersecurity-budgets-126112200765_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-22T16:27:13.000Z",
-     "firstSeenAt": "2026-11-22T17:42:37.384Z",
-     "term": "cybersecurity"
     }
    ]
   },
   "Cleantech": {
-   "count": 87,
+   "count": 85,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/gujarat-startup-eneg-mobility-bets-on-6-5-lakh-ev-to-take-on-cng-taxis-126121100908_1.html",
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 20,
+   "count": 19,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/improving-margins-capacity-expansion-to-drive-gains-for-max-healthcare-126121001104_1.html",
@@ -1278,21 +1278,21 @@
      "at": "2026-11-18T08:38:34.000Z",
      "firstSeenAt": "2026-11-18T11:01:50.860Z",
      "term": "Healthcare"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/norwest-doubles-down-on-india-with-largest-ever-fund-sees-opportunity-in-manufacturing-and-deeptech-11794475433282.html",
-     "title": "Norwest's $4 billion fund to back India's manufacturing, healthcare, AI",
-     "url": "https://www.livemint.com/companies/norwest-doubles-down-on-india-with-largest-ever-fund-sees-opportunity-in-manufacturing-and-deeptech-11794475433282.html",
-     "publisher": "Mint",
-     "at": "2026-11-12T11:15:41.000Z",
-     "firstSeenAt": "2026-11-12T12:21:05.235Z",
-     "term": "healthcare"
     }
    ]
   },
   "AI": {
-   "count": 444,
+   "count": 435,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/openai-to-finalise-investment-roadmap-for-ai-data-centres-in-telangana-126121200676_1.html",
+     "title": "OpenAI to finalise investment roadmap for AI, data centres in Telangana",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/openai-to-finalise-investment-roadmap-for-ai-data-centres-in-telangana-126121200676_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T12:26:20.000Z",
+     "firstSeenAt": "2026-12-12T15:19:51.816Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/jaishankar-highlights-potential-of-responsible-ai-at-india-canada-hackathon-126121200300_1.html",
      "title": "Jaishankar highlights potential of responsible AI at India-Canada hackathon",
@@ -1309,6 +1309,15 @@
      "publisher": "Mint",
      "at": "2026-12-12T07:05:07.000Z",
      "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/anthropics-first-major-investor-calls-for-pause-on-training-new-ai-models--ft-5754972",
+     "title": "Anthropic’s first major investor calls for pause on training new AI models - FT",
+     "url": "https://in.investing.com/news/stock-market-news/anthropics-first-major-investor-calls-for-pause-on-training-new-ai-models--ft-5754972",
+     "publisher": "Investing.com",
+     "at": "2026-12-12T06:24:11.000Z",
+     "firstSeenAt": "2026-12-12T15:19:51.816Z",
      "term": "AI"
     },
     {
@@ -1544,24 +1553,6 @@
      "at": "2026-12-11T02:04:36.000Z",
      "firstSeenAt": "2026-12-11T03:19:32.476Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/forex/forex-news/king-dollar-reigns-as-ai-trade-turns-sour/articleshow/136640124.cms",
-     "title": "King dollar reigns as AI trade turns sour",
-     "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/king-dollar-reigns-as-ai-trade-turns-sour/articleshow/136640124.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T01:35:19.000Z",
-     "firstSeenAt": "2026-12-11T03:19:32.476Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/27-since-picked-ais-indian-lng-pick-hits-a-oneyear-high-as-oil-slides-5752858",
-     "title": "+27% since picked: AI’s Indian LNG pick hits a one-year high as oil slides",
-     "url": "https://in.investing.com/news/stock-market-news/27-since-picked-ais-indian-lng-pick-hits-a-oneyear-high-as-oil-slides-5752858",
-     "publisher": "Investing.com",
-     "at": "2026-12-11T01:09:56.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
     }
    ]
   },
@@ -1634,7 +1625,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 33,
+   "count": 32,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/blueprint-defence-magazine/reports/combat-robotics-at-play-126120700335_1.html",
@@ -2685,7 +2676,7 @@
    ]
   },
   "Agritech": {
-   "count": 33,
+   "count": 32,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/agriculture/patchy-rainfall-low-reservoirs-threaten-rabi-output/articleshow/136665749.cms",
@@ -3163,7 +3154,7 @@
    ]
   },
   "Logistics": {
-   "count": 18,
+   "count": 17,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/real-estate-emerges-as-a-relatively-stable-investment-in-volatile-2026-premium-housing-offices-and-warehousing-",
@@ -3317,15 +3308,6 @@
      "at": "2026-11-18T13:32:10.000Z",
      "firstSeenAt": "2026-11-18T14:17:56.011Z",
      "term": "logistics"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/indian-military-pushes-for-fully-indigenous-drones-amid-supply-chain-risks-126111201725_1.html",
-     "title": "Indian military pushes for fully indigenous drones amid supply chain risks",
-     "url": "https://www.business-standard.com/external-affairs-defence-security/news/indian-military-pushes-for-fully-indigenous-drones-amid-supply-chain-risks-126111201725_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-12T15:23:30.000Z",
-     "firstSeenAt": "2026-11-12T16:58:53.369Z",
-     "term": "supply chain"
     }
    ]
   },
@@ -3750,7 +3732,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 57,
+   "count": 52,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/massive-blaze-at-auto-parts-plant-in-imt-manesar-firefighting-ops-underway-126121200236_1.html",
@@ -4025,8 +4007,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 40,
+   "count": 41,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/nagaland-assembly-seeks-resumption-of-oil-exploration-after-32-year-halt-126121200643_1.html",
+     "title": "Nagaland Assembly seeks resumption of oil exploration after 32-year halt",
+     "url": "https://www.business-standard.com/india-news/nagaland-assembly-seeks-resumption-of-oil-exploration-after-32-year-halt-126121200643_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T11:43:54.000Z",
+     "firstSeenAt": "2026-12-12T15:19:51.816Z",
+     "term": "oil exploration"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/ril-settles-ongc-gas-migration-dispute-to-pay-16-371-cr-by-april-2027-126121100527_1.html",
      "title": "RIL settles ONGC gas migration dispute, to pay ₹16,371 cr by April 2027",
@@ -4287,21 +4278,30 @@
      "at": "2026-11-17T12:24:25.000Z",
      "firstSeenAt": "2026-11-17T14:05:34.671Z",
      "term": "ONGC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/anil-agarwal-warns-ongcs-takeover-of-vedantas-oilfield-risks-denting-investor-confidence/articleshow/135917096.cms",
-     "title": "Anil Agarwal warns ONGC's takeover of Vedanta's oilfield risks denting investor confidence",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/anil-agarwal-warns-ongcs-takeover-of-vedantas-oilfield-risks-denting-investor-confidence/articleshow/135917096.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-17T08:32:26.000Z",
-     "firstSeenAt": "2026-11-17T09:10:16.253Z",
-     "term": "oilfield"
     }
    ]
   },
   "Financial Services": {
-   "count": 117,
+   "count": 118,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/smallcap-mutual-funds-what-nippon-india-sbi-hdfc-and-bandhan-bought-and-sold-in-november-11797081067883.html",
+     "title": "Small-cap mutual funds: What Nippon India, SBI, HDFC and Bandhan bought and sold in November",
+     "url": "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-what-nippon-india-sbi-hdfc-and-bandhan-bought-and-sold-in-november-11797081067883.html",
+     "publisher": "Mint",
+     "at": "2026-12-12T14:18:28.000Z",
+     "firstSeenAt": "2026-12-12T15:19:51.816Z",
+     "term": "mutual funds"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/rbi-s-draft-nbfc-ownership-rules-what-they-mean-for-investors-and-trusts-126121200454_1.html",
+     "title": "RBI's draft NBFC ownership rules: What they mean for investors and trusts",
+     "url": "https://www.business-standard.com/industry/news/rbi-s-draft-nbfc-ownership-rules-what-they-mean-for-investors-and-trusts-126121200454_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T08:56:52.000Z",
+     "firstSeenAt": "2026-12-12T15:19:51.816Z",
+     "term": "NBFC"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/tata-trusts-tata-sons-assess-impact-of-rbi-s-proposed-nbfc-rules-report-126121200284_1.html",
      "title": "Tata Trusts, Tata Sons assess impact of RBI's proposed NBFC rules: Report",
@@ -4553,29 +4553,11 @@
      "at": "2026-12-07T15:50:09.000Z",
      "firstSeenAt": "2026-12-07T23:55:06.514Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/nfo-alert-icici-prudential-mutual-fund-launches-sector-rotation-long-short-sif-check-minimum-investment-closing-date-11796653827133.html",
-     "title": "NFO alert: ICICI Prudential Mutual Fund launches sector rotation long-short SIF – check minimum investment, closing date",
-     "url": "https://www.livemint.com/money/personal-finance/nfo-alert-icici-prudential-mutual-fund-launches-sector-rotation-long-short-sif-check-minimum-investment-closing-date-11796653827133.html",
-     "publisher": "Mint",
-     "at": "2026-12-07T15:04:34.000Z",
-     "firstSeenAt": "2026-12-07T15:43:40.949Z",
-     "term": "Mutual Fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/gold-etfs-vs-gold-mutual-funds-which-investment-option-should-investors-choose-11796644942401.html",
-     "title": "Gold ETFs vs Gold Mutual Funds: Which investment option should investors choose?",
-     "url": "https://www.livemint.com/money/personal-finance/gold-etfs-vs-gold-mutual-funds-which-investment-option-should-investors-choose-11796644942401.html",
-     "publisher": "Mint",
-     "at": "2026-12-07T13:04:59.000Z",
-     "firstSeenAt": "2026-12-07T14:52:05.404Z",
-     "term": "Mutual Funds"
     }
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 14,
+   "count": 13,
    "items": [
     {
      "id": "14097495",
@@ -4693,20 +4675,11 @@
      "at": "2026-11-13T03:17:41.000Z",
      "firstSeenAt": "2026-11-13T07:19:23.495Z",
      "term": "Power transmission"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/cag-begins-first-national-power-sector-audit-discom-losses-at-3-4-trn-126111201729_1.html",
-     "title": "CAG begins first national power sector audit; discom losses at ₹3.4 trn",
-     "url": "https://www.business-standard.com/industry/news/cag-begins-first-national-power-sector-audit-discom-losses-at-3-4-trn-126111201729_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-12T15:23:35.000Z",
-     "firstSeenAt": "2026-11-12T16:58:53.369Z",
-     "term": "discom"
     }
    ]
   },
   "Infrastructure": {
-   "count": 41,
+   "count": 39,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/pros-and-cons-of-investing-in-afcons-infrastructure-11796986985739.html",
@@ -5022,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-12T08:52:32.414Z"
+ "generatedAt": "2026-12-12T17:42:33.602Z"
 }
