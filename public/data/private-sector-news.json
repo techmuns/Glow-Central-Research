@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-11T18:08:18.297Z",
+ "newsCapturedAt": "2026-12-12T01:51:36.841Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 60,
+   "count": 59,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/easing-competition-in-quick-commerce-may-boost-blinkit-s-profit-margins-126121001305_1.html",
@@ -559,6 +559,15 @@
    "count": 43,
    "items": [
     {
+     "id": "investing:in.investing.com/analysis/musks-64foot-wall-exposes-a-growing-risk-to-the-ai-data-center-boom-200641786",
+     "title": "Musk’s 64-Foot Wall Exposes a Growing Risk to the AI Data Center Boom",
+     "url": "https://in.investing.com/analysis/musks-64foot-wall-exposes-a-growing-risk-to-the-ai-data-center-boom-200641786",
+     "publisher": "Investing.com",
+     "at": "2026-12-11T18:48:00.000Z",
+     "firstSeenAt": "2026-12-11T20:14:11.868Z",
+     "term": "Data Center"
+    },
+    {
      "id": "mint:www.livemint.com/companies/news/nvidiabacked-nscale-weighs-data-centre-sale-as-45bn-anthropic-deal-faces-funding-risks-11796955447669.html",
      "title": "Nvidia-backed Nscale weighs data centre sale as $45bn Anthropic deal faces funding risks",
      "url": "https://www.livemint.com/companies/news/nvidiabacked-nscale-weighs-data-centre-sale-as-45bn-anthropic-deal-faces-funding-risks-11796955447669.html",
@@ -818,20 +827,11 @@
      "at": "2026-11-21T14:01:38.000Z",
      "firstSeenAt": "2026-11-21T17:53:22.840Z",
      "term": "SaaS"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/dfs-secy-urges-banks-nbfcs-to-collaborate-on-cyber-security-amid-ai-risks-126112001070_1.html",
-     "title": "DFS Secy urges banks, NBFCs to collaborate on cyber security amid AI risks",
-     "url": "https://www.business-standard.com/finance/news/dfs-secy-urges-banks-nbfcs-to-collaborate-on-cyber-security-amid-ai-risks-126112001070_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-20T13:39:07.000Z",
-     "firstSeenAt": "2026-11-20T15:03:54.072Z",
-     "term": "cyber security"
     }
    ]
   },
   "Cleantech": {
-   "count": 92,
+   "count": 90,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/gujarat-startup-eneg-mobility-bets-on-6-5-lakh-ev-to-take-on-cng-taxis-126121100908_1.html",
@@ -1300,8 +1300,44 @@
    ]
   },
   "AI": {
-   "count": 444,
+   "count": 442,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/musks-64foot-wall-exposes-a-growing-risk-to-the-ai-data-center-boom-200641786",
+     "title": "Musk’s 64-Foot Wall Exposes a Growing Risk to the AI Data Center Boom",
+     "url": "https://in.investing.com/analysis/musks-64foot-wall-exposes-a-growing-risk-to-the-ai-data-center-boom-200641786",
+     "publisher": "Investing.com",
+     "at": "2026-12-11T18:48:00.000Z",
+     "firstSeenAt": "2026-12-11T20:14:11.868Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/as-indian-gccs-lag-in-ai-play-parent-companies-take-a-hard-look-126121101418_1.html",
+     "title": "As Indian GCCs lag in AI play, parent companies take a hard look",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/as-indian-gccs-lag-in-ai-play-parent-companies-take-a-hard-look-126121101418_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T17:48:24.000Z",
+     "firstSeenAt": "2026-12-11T20:14:11.868Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/uk-aims-to-win-trump-s-support-for-safety-regulators-inside-ai-labs-126121101402_1.html",
+     "title": "UK aims to win Trump's support for safety regulators inside AI labs",
+     "url": "https://www.business-standard.com/world-news/uk-aims-to-win-trump-s-support-for-safety-regulators-inside-ai-labs-126121101402_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T17:31:43.000Z",
+     "firstSeenAt": "2026-12-11T20:14:11.868Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/india-can-shape-trade-regional-diplomacy-and-global-ai-governance-in-2027-126121101325_1.html",
+     "title": "India can shape trade, regional diplomacy and global AI governance in 2027",
+     "url": "https://www.business-standard.com/opinion/columns/india-can-shape-trade-regional-diplomacy-and-global-ai-governance-in-2027-126121101325_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T16:46:53.000Z",
+     "firstSeenAt": "2026-12-11T20:14:11.868Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/with-ai-to-centralise-or-decentralise-that-is-the-question-for-2027-126121101301_1.html",
      "title": "'With AI, to centralise or decentralise?': That is the question for 2027!",
@@ -1533,42 +1569,6 @@
      "url": "https://www.livemint.com/market/bitcoins-rebound-stalls-as-ai-funding-fears-hit-risk-appetite-11796937997743.html",
      "publisher": "Mint",
      "at": "2026-12-10T21:26:37.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/broadcom-squashes-fears-that-spending-on-ai-hardware-is-decelerating-200641757",
-     "title": "Broadcom Squashes Fears that Spending on AI Hardware Is Decelerating",
-     "url": "https://in.investing.com/analysis/broadcom-squashes-fears-that-spending-on-ai-hardware-is-decelerating-200641757",
-     "publisher": "Investing.com",
-     "at": "2026-12-10T21:20:00.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/senator-blumenthal-questions-hertzs-use-of-ai-11796929406470.html",
-     "title": "Senator Blumenthal questions Hertzs use of AI",
-     "url": "https://www.livemint.com/companies/senator-blumenthal-questions-hertzs-use-of-ai-11796929406470.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T19:03:26.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/deepseek-eyes-250-billion-ipo-valuation-how-china-s-ai-challenger-is-turning-investor-interest-into-valuation-gains-11796924630288.html",
-     "title": "DeepSeek eyes $250 billion IPO valuation: How China’s AI challenger is turning investor interest into valuation gains",
-     "url": "https://www.livemint.com/companies/news/deepseek-eyes-250-billion-ipo-valuation-how-china-s-ai-challenger-is-turning-investor-interest-into-valuation-gains-11796924630288.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T18:11:18.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/world/business/his-father-died-of-hepatitis-c-four-years-later-its-cure-rate-had-reached-95-how-that-loss-shaped-times-person-of-the-year-dario-amodeis",
-     "title": "His father's death shaped Dario Amodei's AI vision",
-     "url": "https://economictimes.indiatimes.com/world/business/his-father-died-of-hepatitis-c-four-years-later-its-cure-rate-had-reached-95-how-that-loss-shaped-times-person-of-the-year-dario-amodeis-thinking-about-ai/articleshow/136631059.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T17:38:58.000Z",
      "firstSeenAt": "2026-12-11T00:22:11.518Z",
      "term": "AI"
     }
@@ -1918,7 +1918,7 @@
    ]
   },
   "Deeptech": {
-   "count": 34,
+   "count": 33,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/bertelsmann-india-investments-looks-to-deepen-bets-on-deep-tech-startups-126121100991_1.html",
@@ -2193,7 +2193,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/media/entertainment/gen-z-less-likely-to-consider-major-ott-platforms-survey-finds/articleshow/136653901.cms",
@@ -2391,15 +2391,6 @@
      "publisher": "Business Standard",
      "at": "2026-11-13T01:30:08.000Z",
      "firstSeenAt": "2026-11-13T01:57:24.373Z",
-     "term": "streaming"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/cricket/news/new-zealand-vs-india-4th-odi-playing-11-live-toss-time-ist-streaming-126111200210_1.html",
-     "title": "New Zealand vs India 4th ODI: Playing 11, live toss time (IST), streaming",
-     "url": "https://www.business-standard.com/cricket/news/new-zealand-vs-india-4th-odi-playing-11-live-toss-time-ist-streaming-126111200210_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-12T04:20:50.000Z",
-     "firstSeenAt": "2026-11-12T05:17:48.862Z",
      "term": "streaming"
     }
    ]
@@ -2703,8 +2694,17 @@
    ]
   },
   "Agritech": {
-   "count": 32,
+   "count": 33,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/agriculture/patchy-rainfall-low-reservoirs-threaten-rabi-output/articleshow/136665749.cms",
+     "title": "Patchy rainfall, low reservoirs threaten rabi output",
+     "url": "https://economictimes.indiatimes.com/news/economy/agriculture/patchy-rainfall-low-reservoirs-threaten-rabi-output/articleshow/136665749.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-11T18:49:59.000Z",
+     "firstSeenAt": "2026-12-11T20:14:11.868Z",
+     "term": "rabi"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/odisha-signs-ficci-pact-to-attract-investment-in-agriculture-sector-126121100593_1.html",
      "title": "Odisha signs FICCI pact to attract investment in agriculture sector",
@@ -2965,15 +2965,6 @@
      "at": "2026-11-17T11:29:21.000Z",
      "firstSeenAt": "2026-11-17T14:05:34.671Z",
      "term": "rabi"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/centre-exhausts-nearly-80-of-fy27-fertiliser-subsidy-allocation-by-nov-16-126111601800_1.html",
-     "title": "Centre exhausts nearly 80% of FY27 fertiliser subsidy allocation by Nov 16",
-     "url": "https://www.business-standard.com/industry/agriculture/centre-exhausts-nearly-80-of-fy27-fertiliser-subsidy-allocation-by-nov-16-126111601800_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-16T18:11:40.000Z",
-     "firstSeenAt": "2026-11-16T19:05:45.148Z",
-     "term": "fertiliser"
     }
    ]
   },
@@ -3339,8 +3330,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 11,
+   "count": 12,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/as-indian-gccs-lag-in-ai-play-parent-companies-take-a-hard-look-126121101418_1.html",
+     "title": "As Indian GCCs lag in AI play, parent companies take a hard look",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/as-indian-gccs-lag-in-ai-play-parent-companies-take-a-hard-look-126121101418_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-11T17:48:24.000Z",
+     "firstSeenAt": "2026-12-11T20:14:11.868Z",
+     "term": "GCCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/it-sector-gccs-too-small-to-meet-india-s-growing-employment-needs-cea-126121101079_1.html",
      "title": "IT sector, GCCs too small to meet India's growing employment needs: CEA",
@@ -4025,7 +4025,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 42,
+   "count": 41,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/ril-settles-ongc-gas-migration-dispute-to-pay-16-371-cr-by-april-2027-126121100527_1.html",
@@ -4300,7 +4300,7 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 116,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/debt-mutual-funds-in-2027-what-higher-interest-rates-and-bond-yields-mean-for-investors-and-where-they-can-invest-now-11797002270234.html",
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-11T19:01:18.293Z"
+ "generatedAt": "2026-12-12T06:11:22.190Z"
 }
