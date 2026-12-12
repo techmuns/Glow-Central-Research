@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-12T01:51:36.841Z",
+ "newsCapturedAt": "2026-12-12T07:29:09.590Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 90,
+   "count": 88,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/gujarat-startup-eneg-mobility-bets-on-6-5-lakh-ev-to-take-on-cng-taxis-126121100908_1.html",
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-12T06:11:22.190Z"
+ "generatedAt": "2026-12-12T07:30:11.058Z"
 }
