@@ -1,13 +1,49 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-12T07:29:09.590Z",
+ "newsCapturedAt": "2026-12-12T08:51:30.108Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 98,
+   "count": 102,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
+     "title": "Foreign holiday expenses: Avoid this credit card payment mistake that could make your overseas shopping costlier",
+     "url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
+     "publisher": "Mint",
+     "at": "2026-12-12T08:16:47.000Z",
+     "firstSeenAt": "2026-12-12T08:51:30.108Z",
+     "term": "credit card"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/tata-trusts-tata-sons-assess-impact-of-rbi-s-proposed-nbfc-rules-report-126121200284_1.html",
+     "title": "Tata Trusts, Tata Sons assess impact of RBI's proposed NBFC rules: Report",
+     "url": "https://www.business-standard.com/companies/news/tata-trusts-tata-sons-assess-impact-of-rbi-s-proposed-nbfc-rules-report-126121200284_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T06:06:12.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "NBFC"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/credit-score-explained-10-common-myths-about-loans-and-credit-cards-that-borrowers-should-stop-believing-11797049945331.html",
+     "title": "Credit score explained: 10 common myths about loans and credit cards that borrowers should stop believing",
+     "url": "https://www.livemint.com/money/personal-finance/credit-score-explained-10-common-myths-about-loans-and-credit-cards-that-borrowers-should-stop-believing-11797049945331.html",
+     "publisher": "Mint",
+     "at": "2026-12-12T05:27:12.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "credit cards"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/india/pm-modi-cites-upi-smartphone-growth-as-examples-of-indias-we-dream-we-deliver-vision-during-toronto-address/articleshow/136670859.cms",
+     "title": "PM cites UPI, smartphone growth in Toronto address",
+     "url": "https://economictimes.indiatimes.com/news/india/pm-modi-cites-upi-smartphone-growth-as-examples-of-indias-we-dream-we-deliver-vision-during-toronto-address/articleshow/136670859.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-12T02:14:58.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html",
      "title": "RBI cancels registration of 36 NBFCs on December 11 — check full list of affected firms",
@@ -241,42 +277,6 @@
      "at": "2026-12-01T10:37:08.000Z",
      "firstSeenAt": "2026-12-01T15:14:06.216Z",
      "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/upi-volume-grows-21-in-november-value-rises-18-to-rs-31-13-trillion-126120100279_1.html",
-     "title": "UPI volume grows 21% in November, value rises 18% to Rs 31.13 trillion",
-     "url": "https://www.business-standard.com/finance/news/upi-volume-grows-21-in-november-value-rises-18-to-rs-31-13-trillion-126120100279_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T05:54:52.000Z",
-     "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "UPI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/startups/upi-challengers-spend-big-to-turn-cashbacks-into-revenues/articleshow/136302424.cms",
-     "title": "UPI challengers spend big to drive revenue",
-     "url": "https://economictimes.indiatimes.com/tech/startups/upi-challengers-spend-big-to-turn-cashbacks-into-revenues/articleshow/136302424.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T00:30:00.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/digital-payments-reached-99-8-of-total-volumes-by-h1cy26-report-126113001525_1.html",
-     "title": "Digital payments reached 99.8% of total volumes by H1CY26: Report",
-     "url": "https://www.business-standard.com/economy/news/digital-payments-reached-99-8-of-total-volumes-by-h1cy26-report-126113001525_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-30T18:24:04.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Digital payments"
-    },
-    {
-     "id": "mint:www.livemint.com/money/credit-card-rule-changes-in-december-sbi-icici-axis-hdfc-and-rbl-revise-fees-rewards-and-complimentary-benefits-11796048943200.html",
-     "title": "Credit card rule changes in December: SBI, ICICI, Axis, HDFC and RBL revise fees, rewards and complimentary benefits",
-     "url": "https://www.livemint.com/money/credit-card-rule-changes-in-december-sbi-icici-axis-hdfc-and-rbl-revise-fees-rewards-and-complimentary-benefits-11796048943200.html",
-     "publisher": "Mint",
-     "at": "2026-11-30T15:21:13.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Credit card"
     }
    ]
   },
@@ -556,8 +556,26 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 43,
+   "count": 45,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/deloitte-reports-cybersecurity-breach-involving-us-employee-payroll-data-126121200241_1.html",
+     "title": "Deloitte reports cybersecurity breach involving US employee payroll data",
+     "url": "https://www.business-standard.com/world-news/deloitte-reports-cybersecurity-breach-involving-us-employee-payroll-data-126121200241_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T05:33:07.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "cybersecurity"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/elon-musk-s-spacex-planning-to-construct-a-64-foot-tall-wall-around-data-center-in-mississippi-here-s-why-11797046760180.html",
+     "title": "Elon Musk’s SpaceX planning to construct a 64-foot-tall wall around data center in Mississippi: Here’s why",
+     "url": "https://www.livemint.com/companies/news/elon-musk-s-spacex-planning-to-construct-a-64-foot-tall-wall-around-data-center-in-mississippi-here-s-why-11797046760180.html",
+     "publisher": "Mint",
+     "at": "2026-12-12T03:56:41.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "data center"
+    },
     {
      "id": "investing:in.investing.com/analysis/musks-64foot-wall-exposes-a-growing-risk-to-the-ai-data-center-boom-200641786",
      "title": "Musk’s 64-Foot Wall Exposes a Growing Risk to the AI Data Center Boom",
@@ -809,29 +827,11 @@
      "at": "2026-11-22T16:27:13.000Z",
      "firstSeenAt": "2026-11-22T17:42:37.384Z",
      "term": "cybersecurity"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/trump-says-us-govt-to-penalise-firms-building-data-centres-abroad-126112200097_1.html",
-     "title": "Trump says US govt to penalise firms building data centres abroad",
-     "url": "https://www.business-standard.com/world-news/trump-says-us-govt-to-penalise-firms-building-data-centres-abroad-126112200097_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-22T03:00:07.000Z",
-     "firstSeenAt": "2026-11-22T03:09:06.910Z",
-     "term": "data centres"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/moengage-cyberattack-saas-startup-confirms-breach-via-third-party-vendor-what-it-said-and-how-many-customers-affected-11795265588243.html",
-     "title": "MoEngage cyberattack: SaaS startup confirms breach via third-party vendor – what it said and how many customers affected",
-     "url": "https://www.livemint.com/companies/news/moengage-cyberattack-saas-startup-confirms-breach-via-third-party-vendor-what-it-said-and-how-many-customers-affected-11795265588243.html",
-     "publisher": "Mint",
-     "at": "2026-11-21T14:01:38.000Z",
-     "firstSeenAt": "2026-11-21T17:53:22.840Z",
-     "term": "SaaS"
     }
    ]
   },
   "Cleantech": {
-   "count": 88,
+   "count": 87,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/gujarat-startup-eneg-mobility-bets-on-6-5-lakh-ev-to-take-on-cng-taxis-126121100908_1.html",
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 21,
+   "count": 20,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/improving-margins-capacity-expansion-to-drive-gains-for-max-healthcare-126121001104_1.html",
@@ -1287,21 +1287,39 @@
      "at": "2026-11-12T11:15:41.000Z",
      "firstSeenAt": "2026-11-12T12:21:05.235Z",
      "term": "healthcare"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/zydus-lifesciences-completes-5050-jv-transaction-with-sunshine-healthcare-lanka/articleshow/135760462.cms",
-     "title": "Zydus Lifesciences completes 50:50 JV transaction with Sunshine Healthcare Lanka",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/zydus-lifesciences-completes-5050-jv-transaction-with-sunshine-healthcare-lanka/articleshow/135760462.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-12T07:42:16.000Z",
-     "firstSeenAt": "2026-11-12T09:53:37.985Z",
-     "term": "Healthcare"
     }
    ]
   },
   "AI": {
-   "count": 442,
+   "count": 444,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/jaishankar-highlights-potential-of-responsible-ai-at-india-canada-hackathon-126121200300_1.html",
+     "title": "Jaishankar highlights potential of responsible AI at India-Canada hackathon",
+     "url": "https://www.business-standard.com/external-affairs-defence-security/news/jaishankar-highlights-potential-of-responsible-ai-at-india-canada-hackathon-126121200300_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T07:20:41.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/market/cryptocurrency/bitcoin-down-for-second-straight-day-at-47-511-key-things-to-watch-for-amid-ai-and-security-concerns-11797052486575.html",
+     "title": "Bitcoin down for second straight day, at $47,511 — Key things to watch for amid AI and security concerns",
+     "url": "https://www.livemint.com/market/cryptocurrency/bitcoin-down-for-second-straight-day-at-47-511-key-things-to-watch-for-amid-ai-and-security-concerns-11797052486575.html",
+     "publisher": "Mint",
+     "at": "2026-12-12T07:05:07.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/openai-unveils-new-astra-ai-model-after-backlash-to-prior-update-126121200119_1.html",
+     "title": "OpenAI unveils new Astra AI model after backlash to prior update",
+     "url": "https://www.business-standard.com/technology/tech-news/openai-unveils-new-astra-ai-model-after-backlash-to-prior-update-126121200119_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T03:48:36.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "AI"
+    },
     {
      "id": "investing:in.investing.com/analysis/musks-64foot-wall-exposes-a-growing-risk-to-the-ai-data-center-boom-200641786",
      "title": "Musk’s 64-Foot Wall Exposes a Growing Risk to the AI Data Center Boom",
@@ -1543,33 +1561,6 @@
      "publisher": "Investing.com",
      "at": "2026-12-11T01:09:56.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/deutsche-asset-management-fund-hunts-overlooked-ai-trade-names-11796948835431.html",
-     "title": "Deutsche Asset Management Fund Hunts Overlooked AI Trade Names",
-     "url": "https://www.livemint.com/market/deutsche-asset-management-fund-hunts-overlooked-ai-trade-names-11796948835431.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T00:27:15.000Z",
-     "firstSeenAt": "2026-12-11T03:19:32.476Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/mans-atherton-steps-up-japan-ai-bets-as-fear-drives-others-out-11796946820595.html",
-     "title": "Man’s Atherton Steps Up Japan AI Bets as Fear Drives Others Out",
-     "url": "https://www.livemint.com/market/mans-atherton-steps-up-japan-ai-bets-as-fear-drives-others-out-11796946820595.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T23:53:40.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/bitcoins-rebound-stalls-as-ai-funding-fears-hit-risk-appetite-11796937997743.html",
-     "title": "Bitcoin’s Rebound Stalls as AI Funding Fears Hit Risk Appetite",
-     "url": "https://www.livemint.com/market/bitcoins-rebound-stalls-as-ai-funding-fears-hit-risk-appetite-11796937997743.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T21:26:37.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
      "term": "AI"
     }
    ]
@@ -2969,8 +2960,17 @@
    ]
   },
   "Proptech": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/large-mid-and-small-cap-funds-gold-silver-real-estate-fds-g-secs-where-did-your-money-gain-the-most-in-2026-11797045391823.html",
+     "title": "Large-, mid- and small-cap funds, gold, silver, real estate, FDs, G-Secs: Where did your money gain the most in 2026?",
+     "url": "https://www.livemint.com/money/personal-finance/large-mid-and-small-cap-funds-gold-silver-real-estate-fds-g-secs-where-did-your-money-gain-the-most-in-2026-11797045391823.html",
+     "publisher": "Mint",
+     "at": "2026-12-12T04:21:33.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "real estate"
+    },
     {
      "id": "investing:in.investing.com/analysis/home-sales-fall-victim-to-high-mortgage-rates-200641776",
      "title": "Home Sales Fall Victim to High Mortgage Rates",
@@ -3750,8 +3750,26 @@
    ]
   },
   "Manufacturing": {
-   "count": 55,
+   "count": 57,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/massive-blaze-at-auto-parts-plant-in-imt-manesar-firefighting-ops-underway-126121200236_1.html",
+     "title": "Massive blaze at auto parts plant in IMT Manesar, firefighting ops underway",
+     "url": "https://www.business-standard.com/india-news/massive-blaze-at-auto-parts-plant-in-imt-manesar-firefighting-ops-underway-126121200236_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T06:02:58.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "auto parts"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/india-news/5-workers-dead-after-gas-leak-at-maharashtra-chemical-manufacturing-unit-126121200234_1.html",
+     "title": "5 workers dead after gas leak at Maharashtra chemical manufacturing unit",
+     "url": "https://www.business-standard.com/india-news/5-workers-dead-after-gas-leak-at-maharashtra-chemical-manufacturing-unit-126121200234_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T05:57:27.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "manufacturing"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-shows-what-india-has-mastered-making-intricate-smartphone-parts-even-foxconns-chairman-called-most-",
      "title": "Vaishnaw showcases India's manufacturing muscle",
@@ -4003,29 +4021,11 @@
      "at": "2026-11-25T10:06:47.000Z",
      "firstSeenAt": "2026-11-25T11:04:37.482Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/content/specials/lmil-unlocks-commercial-launch-of-radiation-free-breast-cancer-screening-device-with-official-manufacturing-licence-126112401004_1.html",
-     "title": "LMIL Unlocks Commercial Launch of Radiation-Free Breast Cancer Screening Device with Official Manufacturing Licence",
-     "url": "https://www.business-standard.com/content/specials/lmil-unlocks-commercial-launch-of-radiation-free-breast-cancer-screening-device-with-official-manufacturing-licence-126112401004_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T07:42:11.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "Manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/maharashtra-fda-cancels-pune-firms-drug-manufacturing-licences-over-substandard-spurious-medicines/articleshow/1",
-     "title": "Maharashtra FDA cancels Pune firm's drug manufacturing licences over substandard, spurious medicines",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/maharashtra-fda-cancels-pune-firms-drug-manufacturing-licences-over-substandard-spurious-medicines/articleshow/136136193.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-24T16:06:21.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "manufacturing"
     }
    ]
   },
   "Oil & Gas": {
-   "count": 41,
+   "count": 40,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/ril-settles-ongc-gas-migration-dispute-to-pay-16-371-cr-by-april-2027-126121100527_1.html",
@@ -4300,8 +4300,17 @@
    ]
   },
   "Financial Services": {
-   "count": 116,
+   "count": 117,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/tata-trusts-tata-sons-assess-impact-of-rbi-s-proposed-nbfc-rules-report-126121200284_1.html",
+     "title": "Tata Trusts, Tata Sons assess impact of RBI's proposed NBFC rules: Report",
+     "url": "https://www.business-standard.com/companies/news/tata-trusts-tata-sons-assess-impact-of-rbi-s-proposed-nbfc-rules-report-126121200284_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-12T06:06:12.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "NBFC"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/debt-mutual-funds-in-2027-what-higher-interest-rates-and-bond-yields-mean-for-investors-and-where-they-can-invest-now-11797002270234.html",
      "title": "Debt mutual funds in 2027: What higher interest rates and bond yields mean for investors and where they can invest now",
@@ -4562,15 +4571,6 @@
      "at": "2026-12-07T13:04:59.000Z",
      "firstSeenAt": "2026-12-07T14:52:05.404Z",
      "term": "Mutual Funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/5year-mutual-fund-returns-10-schemes-compared-across-five-categories-from-large-cap-to-mid-cap-and-global-equity-fund-11796623577368.html",
-     "title": "5-year mutual fund returns: 10 schemes compared across five categories, from large-cap to mid-cap and global equity fund",
-     "url": "https://www.livemint.com/money/personal-finance/5year-mutual-fund-returns-10-schemes-compared-across-five-categories-from-large-cap-to-mid-cap-and-global-equity-fund-11796623577368.html",
-     "publisher": "Mint",
-     "at": "2026-12-07T06:31:11.000Z",
-     "firstSeenAt": "2026-12-07T09:55:38.837Z",
-     "term": "mutual fund"
     }
    ]
   },
@@ -4706,8 +4706,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 40,
+   "count": 41,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/pros-and-cons-of-investing-in-afcons-infrastructure-11796986985739.html",
+     "title": "Pros and cons of investing in Afcons Infrastructure",
+     "url": "https://www.livemint.com/market/stock-market-news/pros-and-cons-of-investing-in-afcons-infrastructure-11796986985739.html",
+     "publisher": "Mint",
+     "at": "2026-12-12T01:31:00.000Z",
+     "firstSeenAt": "2026-12-12T08:00:11.516Z",
+     "term": "Infrastructure"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/canara-robeco-infrastructure-fund-turns-10-000-monthly-sip-into-1-31-crore-in-21-years-returns-risks-explained-11797000906900.html",
      "title": "Canara Robeco Infrastructure Fund turns  ₹10,000 monthly SIP into  ₹1.31 crore in 21 years: Returns, risks explained",
@@ -4968,15 +4977,6 @@
      "at": "2026-11-23T05:12:03.000Z",
      "firstSeenAt": "2026-11-23T07:06:41.202Z",
      "term": "highways"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/gstn-expands-e-way-bill-system-to-include-metro-rail-for-goods-movement-126112100416_1.html",
-     "title": "GST Network adds metro rail as fifth mode of transport in e-way bill system",
-     "url": "https://www.business-standard.com/finance/news/gstn-expands-e-way-bill-system-to-include-metro-rail-for-goods-movement-126112100416_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-21T09:29:53.000Z",
-     "firstSeenAt": "2026-11-21T10:35:46.361Z",
-     "term": "metro rail"
     }
    ]
   },
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-12T07:30:11.058Z"
+ "generatedAt": "2026-12-12T08:52:32.414Z"
 }
