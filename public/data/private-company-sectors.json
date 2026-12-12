@@ -122,6 +122,19 @@
    "method": "auto",
    "checkedAt": "2026-12-10T21:19:00.239Z"
   },
+  "agrininjacart": {
+   "name": "Agri-tech co. Ninjacart",
+   "sector": "Agritech",
+   "subsector": "Market Linkage",
+   "businessModel": "B2B",
+   "what": "Agri-tech company providing supply chain and market linkage between farmers and retailers",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQaEpWYmIzNGxiaU1NTGRPVE1sYk1wdzVOWUJPQTlMN0FMQlk3UThEekhMb1BNRkNKbElOcEo0V3pVN0VTUmRWYzd0RG5YMVZJUkFvMHVNVG81UHdyaVR5ajMxTGFvaHJGM3dSd2RjWUUtZ1hWODBKSEJKWXJxM3FzSkhSbndGRzVLSTVHTDE3al9Bd0gzSVdCTEdsTDlWWTJjZV82LWwzMDdjOFJXSHl5VXBFRkd2TjVLcmp0NUtreFVWVDE4WFMw?oc=5",
+   "publisher": "Venture Intelligence News",
+   "quote": "Agri-tech co. Ninjacart raises Rs.57.28 Cr from Flipkart at $700-M valuation",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-12T04:30:10.498Z"
+  },
   "ahmedabadrecyclernepra": {
    "name": "Ahmedabad recycler NEPRA",
    "sector": "Cleantech",
@@ -227,6 +240,19 @@
    "publisher": "Inc42",
    "quote": "Founded in 2017 by IIT Bombay alumni Ayush Misra, Rahul Shelke, Harshal Thakur, and Neehar Jathar, AmpereHour Energy develops modular, scalable, and software-led battery energy storage systems (BESS).",
    "confidence": "high"
+  },
+  "ampinenergy": {
+   "name": "AMPIN Energy",
+   "sector": "Cleantech",
+   "subsector": "Solar Tech",
+   "businessModel": "B2B",
+   "what": "Renewable energy company developing solar, wind, and storage power projects for C&I and utility customers in India",
+   "url": "https://in.linkedin.com/company/ampin-energy-transition",
+   "publisher": "in.linkedin.com",
+   "quote": "AMPIN Energy Transition is India's leading renewable energy transition company with a total portfolio of 6.3 GWp+ 5.5 GWh",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-12T04:30:10.498Z"
   },
   "ampm": {
    "name": "AMPM",
@@ -1145,6 +1171,19 @@
    "confidence": "high",
    "note": "Known sector 'Fintech' is wrong (copied from Inc42's table): Filo is an edtech company."
   },
+  "flockenergy": {
+   "name": "Flock Energy",
+   "sector": "Cleantech",
+   "subsector": "Energy Tech",
+   "businessModel": "B2B-B2C",
+   "what": "Energy flexibility and virtual power plant platform operating in India",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYXUzT21ON2dMaFNveWZqR1pmU2ZuTlZlNy1QX2V2NXIwa1J3Y2FGb05qSTI4V0MxSGJ1RmtMa2lvaTVkdDZSRnBsTjBWc3A0QnZRVW92ZEZKaGlmNkpZMm56Q25NOVdITnZRczZTOEhaWnAzSjVicTBpTS04NEVWMUFjVGY1dXd0d2ZkeGNRNXZ2X1JwZ0xSYmJJeUVjcWVEWjRKWUhoT2pzMWFLaF9XdWljZw?oc=5",
+   "publisher": "Energetica India Magazine",
+   "quote": "Flock Energy, Octopus Energy Join Hands to Advance Virtual Power Plants in India",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-12T04:30:10.498Z"
+  },
   "fluidinference": {
    "name": "Fluid Inference",
    "sector": "AI",
@@ -1864,6 +1903,19 @@
    "quote": "Redbrick Offices Limited, an enterprise managed workspace provider, has raised about USD 72 million (INR 630 crore) across its Series A and Series A1 equity rounds.",
    "confidence": "high",
    "note": "Name wrong: company is Redbrick Offices."
+  },
+  "lossmakingbutgrowingfastatomberg": {
+   "name": "Loss-making but growing fast: Atomberg",
+   "sector": "Ecommerce",
+   "subsector": "D2C (Consumer Electronics)",
+   "businessModel": "D2C",
+   "what": "Atomberg makes energy-efficient consumer electronics like smart fans and appliances",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPS3RUNUdLa01vM3NoZEhPdnZNNHkwbEQweDJ2X2ZXbnFxaV8tMmhEWFRlOFg0Smt0RzJiUU5jZVNlTXRoSFp5N0dmMVlzSHNKRUt3c2N6X0ZWMUVzWlZFSDVUMHlSbjQtZEZLVlVXYWFvNVdZazhqSE80d1VQRW5XLXhCRHVJVXQwOFpZRUM2dEpDOW5FS05CWWc2QUR0VzRxS0J6LXlRUi1QaEh0MjVubkdlZTlXLWU0TGExTUhZdHEzRjRjbnfSAcYBQVVfeXFMT0t0VDVHS2tNbzNzaGRIT3Z2TTR5MGxEMHgydl9mV25xcWlfLTJoRFhUZThYNEprdEcyYlFOY2VTZU10aEhaeTdHZjFZc0hzSkVLd3Njel9GVjFFc1pWRUg1VDB5Um40LWRGS1ZVV2FhbzVXWWs4akhPNHdVUEVuVy14QkR1SVV0MDhaWUVDNnRKQzluRUtOQllnNkFEdFc0cUtCei15UVItUGhIdDI1bm5HZWU5Vy1lNExhMU1IWXRxM0Y0Y253?oc=5",
+   "publisher": "Indian Startup News",
+   "quote": "Loss-making but growing fast: Atomberg mops up Rs 596 crore from 53 anchor investors",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-12T04:30:10.498Z"
   },
   "lumov": {
    "name": "Lumov",
@@ -3350,6 +3402,18 @@
    "why": "Fedfina is a listed NBFC (NSE: FEDFINA), not a startup; this is a debt facility to a publicly traded financial institution",
    "method": "auto",
    "checkedAt": "2026-12-11T11:08:17.566Z"
+  },
+  "tatapoweroverayear": {
+   "name": "Tata Power over a year",
+   "why": "This is a stake purchase by LIC in a listed company, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-12T04:30:10.498Z"
+  },
+  "intellionsquareitparkinmumbai": {
+   "name": "Intellion Square IT park in Mumbai",
+   "why": "This is a real estate asset acquisition by an AMC, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-12T04:30:10.498Z"
   }
  },
  "notFound": {
@@ -3451,8 +3515,44 @@
     "name": "Fedfina",
     "at": "2026-12-11T11:08:17.566Z",
     "result": "not-a-startup-deal"
+   },
+   "flockenergy": {
+    "name": "Flock Energy",
+    "at": "2026-12-12T04:30:10.498Z",
+    "result": "found"
+   },
+   "tatapoweroverayear": {
+    "name": "Tata Power over a year",
+    "at": "2026-12-12T04:30:10.498Z",
+    "result": "not-a-startup-deal"
+   },
+   "ampinenergy": {
+    "name": "AMPIN Energy",
+    "at": "2026-12-12T04:30:10.498Z",
+    "result": "found"
+   },
+   "lossmakingbutgrowingfastatomberg": {
+    "name": "Loss-making but growing fast: Atomberg",
+    "at": "2026-12-12T04:30:10.498Z",
+    "result": "found"
+   },
+   "sharktankfeaturedthehealthybinge": {
+    "name": "Shark Tank India-featured The Healthy Binge",
+    "at": "2026-12-12T04:30:10.498Z",
+    "result": "not-found",
+    "why": "Sources only mention the funding headline; no description of what the company actually makes or sells is given."
+   },
+   "agrininjacart": {
+    "name": "Agri-tech co. Ninjacart",
+    "at": "2026-12-12T04:30:10.498Z",
+    "result": "found"
+   },
+   "intellionsquareitparkinmumbai": {
+    "name": "Intellion Square IT park in Mumbai",
+    "at": "2026-12-12T04:30:10.498Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-11T11:08:17.566Z"
+  "lastRunAt": "2026-12-12T04:30:10.498Z"
  }
 }
