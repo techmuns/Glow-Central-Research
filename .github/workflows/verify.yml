@@ -48,30 +48,51 @@ jobs:
           # v1.7.12 predates GitHub's queue:max syntax (May 2026). The MF
           # capture test validates that exact queue/cancellation configuration.
           # Suppress only this known parser error; retain all other diagnostics.
+<<<<<<< ours
           "$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes= -ignore '^unexpected key "queue" for "concurrency" section' .github/workflows/deploy.yml .github/workflows/newsletter-refresh.yml .github/workflows/breakouts-refresh.yml .github/workflows/screener-summaries-refresh.yml .github/workflows/mutual-funds-scanner.yml .github/workflows/mutual-funds-refresh.yml .github/workflows/mutual-funds-recovery.yml .github/workflows/investor-disclosures-refresh.yml .github/workflows/verify.yml .github/workflows/announcements-refresh.yml .github/workflows/corporate-actions-refresh.yml .github/workflows/bse-access-check.yml .github/workflows/announcement-index-refresh.yml .github/workflows/framework-ideas-archive.yml
+=======
+          "$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes= -ignore '^unexpected key "queue" for "concurrency" section' .github/workflows/deploy.yml .github/workflows/newsletter-refresh.yml .github/workflows/newsletter-monitor.yml .github/workflows/breakouts-refresh.yml .github/workflows/screener-summaries-refresh.yml .github/workflows/mutual-funds-scanner.yml .github/workflows/mutual-funds-refresh.yml .github/workflows/investor-disclosures-refresh.yml .github/workflows/verify.yml .github/workflows/private-market-news.yml .github/workflows/announcements-refresh.yml .github/workflows/corporate-actions-refresh.yml .github/workflows/bse-access-check.yml .github/workflows/announcement-index-refresh.yml .github/workflows/technical-history-recovery.yml .github/workflows/technicals-refresh.yml .github/workflows/price-move-verify.yml .github/workflows/recommendation-foundation.yml
+>>>>>>> theirs
   contracts:
     needs: workflow-syntax
     if: ${{ !cancelled() && needs.workflow-syntax.outputs.mode != 'narrow' }}
     runs-on: ubuntu-latest
+<<<<<<< ours
     env:
       # On a pull request, the expensive checks nothing it changes can reach ("[ id … ]"); empty otherwise.
       SKIP: ${{ needs.workflow-syntax.outputs.skip }}
     # Keep the full retained Glow history and the upstream checks. Their growing
     # alert pools plus Glow sheet checks need room beyond the upstream job budget.
+=======
+    # Full-history alert checks now cover over 400,000 source records. Keep every
+    # check; the complete contracts job needs more than twenty minutes on a runner.
+>>>>>>> theirs
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
+<<<<<<< ours
       - name: Verify Glow statement isolation and unchanged research sheet contracts
         run: node scripts/verify-glow-parity.mjs && node scripts/verify-glow-template.mjs && node scripts/verify-glow-book-identity.mjs && node scripts/verify-holding-categories.mjs && node scripts/verify-holding-filter.mjs && node scripts/verify-previously-owned.mjs && node scripts/verify-private-companies.mjs && node scripts/verify-private-company-profiles.mjs && node scripts/verify-fpi-recovery.mjs && node scripts/verify-research-sheet.mjs && node scripts/verify-framework.mjs && node scripts/verify-framework-autoscore.mjs && node scripts/verify-framework-drill.mjs && node scripts/verify-metric-history.mjs && node scripts/verify-funnel.mjs && node scripts/verify-screener-universe.mjs && node scripts/verify-screener-fundamentals.mjs && node scripts/verify-insights-decision.mjs && node scripts/verify-broker-table.mjs && python3 scripts/verify-broker-pdf.py && node scripts/verify-broker-channels.mjs && node scripts/verify-framework-answer.mjs && node scripts/verify-framework-evidence.mjs && node scripts/verify-web-search.mjs && node scripts/verify-framework-cites.mjs && node scripts/verify-framework-llm.mjs && node scripts/verify-answer-framework.mjs && node scripts/verify-client-statements.mjs && node scripts/check-book.mjs && node scripts/verify-framework-idea-view.mjs && node scripts/verify-coverage-revalidate.mjs && node scripts/verify-framework-answer-store.mjs && node scripts/verify-dcf-dash.mjs && node scripts/verify-screener-kpis.mjs
+=======
+      - name: Verify free financial history and event-date evidence offline
+        run: python3 scripts/verify-recommendation-foundation.py
+      - name: Verify catalyst scoring, point-in-time outcomes and prepared public delivery
+        run: python3 scripts/verify-recommendation-models.py && python3 scripts/verify-recommendation-financial-gaps.py && python3 scripts/verify-recommendation-bse.py && node scripts/verify-recommendation-reader.mjs && node scripts/verify-catalyst-engine.mjs
+>>>>>>> theirs
       - name: Verify Telegram parsing, retention and resumable collection
         run: node scripts/verify-telegram.mjs && node scripts/verify-telegram-publishing.mjs && node scripts/verify-telegram-artifact.mjs && node scripts/verify-telegram-scheduler.mjs && node scripts/verify-telegram-health.mjs && python3 scripts/verify-telegram-api.py
       - name: Verify investor quarterly evidence and aggregation
         run: node scripts/verify-super-investors.mjs && node scripts/verify-holdings-integrity.mjs && node scripts/verify-investor-changes.mjs && node scripts/verify-managers.mjs && node scripts/verify-manager-reader.mjs && node scripts/verify-public-holdings.mjs && node scripts/verify-investor-publishing.mjs && node scripts/verify-super-investor-capture.mjs
+<<<<<<< ours
       - name: Verify shared public funding capture fidelity and budgets
         run: node scripts/verify-private-market-news.mjs && node scripts/verify-private-company-ai.mjs && node scripts/verify-private-market-funding-copy.mjs && node scripts/verify-private-deals.mjs && node scripts/verify-funding-period.mjs && node scripts/verify-private-sectors.mjs && node scripts/verify-sector-funding.mjs && node scripts/verify-private-peers.mjs && node scripts/verify-private-company-research.mjs && node scripts/verify-private-sector-news.mjs && node scripts/verify-themes.mjs && node scripts/verify-theme-report.mjs && node scripts/verify-theme-market.mjs && node scripts/verify-custom-themes-race.mjs && node scripts/verify-saved-frameworks.mjs
+=======
+      - name: Verify private funding tables, budgets, history and publication
+        run: node scripts/verify-private-market-news.mjs && node scripts/verify-private-companies.mjs
+>>>>>>> theirs
       - name: Verify refresh ownership and source targeting
         run: node scripts/verify-refresh.mjs && node scripts/verify-live-gap-fixes.mjs
       - name: Verify evidence-based public chatter summaries
@@ -99,7 +120,11 @@ jobs:
         # 6 GB on 1 October 2026, past Node's default 4 GB heap on the 16 GB runner.
         run: node scripts/verify-json-preparation.mjs && node scripts/verify-alert-pool-projection.mjs && node scripts/verify-memory-primitives.mjs && node scripts/verify-news-query-boundaries.mjs && node --max-old-space-size=8192 scripts/verify-news-working-set.mjs
       - name: Verify Mutual Fund calculations and resumable capture
+<<<<<<< ours
         run: node scripts/verify-mutual-funds-reading.mjs && node scripts/verify-mutual-funds.mjs && node scripts/verify-mutual-funds-recovery.mjs && node scripts/verify-mutual-funds-denominators.mjs && node scripts/verify-mutual-funds-sources.mjs && node scripts/verify-mutual-funds-schedule.mjs && node scripts/verify-mutual-funds-scanner.mjs && node scripts/verify-mutual-funds-github.mjs && node scripts/verify-mutual-funds-export.mjs && node scripts/verify-github-deploy-state.mjs && node scripts/verify-mutual-funds-static.mjs && node scripts/verify-github-background-views.mjs && node scripts/verify-github-background-seal.mjs && node scripts/verify-github-background-package.mjs && node scripts/verify-github-background-bundle.mjs && node scripts/verify-github-background-release.mjs
+=======
+        run: node scripts/verify-mutual-funds-reading.mjs && node scripts/verify-mutual-funds.mjs && node scripts/verify-mutual-funds-directional.mjs && node scripts/verify-mutual-funds-denominators.mjs && node scripts/verify-mutual-funds-sources.mjs && node scripts/verify-mutual-funds-schedule.mjs && node scripts/verify-mutual-funds-scanner.mjs && node scripts/verify-mutual-funds-github.mjs && node scripts/verify-mutual-funds-export.mjs && node scripts/verify-github-deploy-state.mjs && node scripts/verify-mutual-funds-static.mjs && node scripts/verify-github-background-views.mjs && node scripts/verify-github-background-seal.mjs && node scripts/verify-github-background-package.mjs && node scripts/verify-github-background-bundle.mjs && node scripts/verify-github-background-release.mjs
+>>>>>>> theirs
       - name: Verify hot-path caches are invisible (same answers, live edits, exact byte counts)
         run: node scripts/verify-hot-path-memo.mjs
       - name: Verify lossless news parts and deployable asset sizes
@@ -133,7 +158,7 @@ jobs:
       - name: Verify Momentum Scanner indicators by independent recompute
         run: node scripts/verify-momentum-indicators.mjs
       - name: Verify Momentum Scanner live engine and filter evaluation
-        run: node scripts/verify-momentum-scanner.mjs && node scripts/verify-momentum-reliability.mjs
+        run: node scripts/verify-momentum-scanner.mjs && node scripts/verify-momentum-reliability.mjs && node scripts/verify-technical-recovery.mjs
       - name: Verify exchange reports, supplementary insiders and artifact delivery
         run: node scripts/verify-exchange-deals.mjs && node scripts/verify-muns-insider-capture.mjs
       - name: Verify exchange gzip delivery in the local Worker runtime
@@ -149,7 +174,11 @@ jobs:
       - name: Verify continuous corporate announcement sources and retention
         run: node scripts/verify-corporate-stream.mjs && node scripts/verify-bse-collection.mjs && node scripts/verify-bse-request-profile.mjs && node scripts/verify-announcement-recovery.mjs
       - name: Verify investor relevance, categories, event stitching, shared feedback, the announcement index and AI Read
+<<<<<<< ours
         run: node scripts/verify-market-caps.mjs && node scripts/verify-company-market.mjs && node scripts/verify-relevance.mjs && node scripts/verify-announcement-read-stream.mjs && node scripts/verify-esop-template.mjs
+=======
+        run: node scripts/verify-market-caps.mjs && node scripts/verify-company-market.mjs && node scripts/verify-relevance.mjs && node scripts/verify-announcement-read-stream.mjs && node scripts/verify-announcement-query.mjs
+>>>>>>> theirs
       - name: Verify the announcement index, shared feedback and AI Read across real Durable Object RPC in the local Worker runtime
         run: npx --yes --package=wrangler@4.119.0 -c 'node scripts/verify-announcements-runtime.mjs'
       - name: Verify domestic filings and earnings provenance
@@ -169,10 +198,15 @@ jobs:
       - name: Verify the shared AI Insights runs contract, durable store and route
         run: node scripts/verify-ai-runs.mjs
       - name: Verify the team brief — contract, store, fixture-built editions and the sending alarm
+<<<<<<< ours
         if: ${{ !contains(env.SKIP, ' newsletter ') }}
         run: node scripts/verify-private-markets-intelligence.mjs && node scripts/verify-newsletter-markets.mjs && node scripts/verify-newsletter.mjs && node scripts/verify-newsletter-request.mjs && node scripts/verify-newsletter-quotes.mjs && node scripts/verify-newsletter-coverage.mjs && node scripts/verify-newsletter-policy.mjs && node scripts/verify-newsletter-retained.mjs && node scripts/verify-newsletter-github.mjs && node scripts/verify-newsletter-multipart.mjs && node scripts/verify-newsletter-scheduling.mjs && npx --yes --package=wrangler@4.119.0 -c 'node scripts/verify-newsletter-github-runtime.mjs' && node scripts/verify-newsletter-reading.mjs && node scripts/verify-newsletter-email.mjs && node scripts/verify-newsletter-events.mjs && node scripts/verify-newsletter-content.mjs && node scripts/verify-newsletter-openai.mjs && node scripts/verify-newsletter-price-reasons.mjs && node scripts/verify-newsletter-upgrade.mjs && node scripts/verify-announcement-types.mjs
       - name: Verify investor newsletter relevance, bounded inbox and retained evidence
         run: node scripts/verify-newsletter-parity.mjs && node scripts/verify-newsletter-investor.mjs && node scripts/verify-newsletter-output.mjs
+=======
+        # Scheduling regressions include a skipped cron and completion storms.
+        run: node scripts/verify-private-markets-intelligence.mjs && node scripts/verify-newsletter-markets.mjs && node scripts/verify-newsletter.mjs && node scripts/verify-newsletter-parity.mjs && node scripts/verify-newsletter-investor.mjs && node scripts/verify-newsletter-output.mjs && node scripts/verify-newsletter-request.mjs && node scripts/verify-newsletter-quotes.mjs && node scripts/verify-newsletter-coverage.mjs && node scripts/verify-newsletter-policy.mjs && node scripts/verify-newsletter-retained.mjs && node scripts/verify-newsletter-github.mjs && node scripts/verify-newsletter-multipart.mjs && node scripts/verify-newsletter-monitor.mjs && node scripts/verify-newsletter-scheduling.mjs && npx --yes --package=wrangler@4.119.0 -c 'node scripts/verify-newsletter-github-runtime.mjs' && node scripts/verify-newsletter-reading.mjs && node scripts/verify-newsletter-email.mjs && node scripts/verify-newsletter-events.mjs && node scripts/verify-newsletter-content.mjs && node scripts/verify-newsletter-openai.mjs && node scripts/verify-newsletter-price-reasons.mjs && node scripts/verify-newsletter-upgrade.mjs && node scripts/verify-announcement-types.mjs
+>>>>>>> theirs
       - name: Verify story grouping, material updates, history and durable review budget
         run: node scripts/verify-alert-stories.mjs && node scripts/verify-alert-development-view.mjs && node scripts/verify-alert-notes.mjs
       - name: Verify story grouping and alert notes across real Durable Object RPC in the local Worker runtime
@@ -208,7 +242,11 @@ jobs:
       - name: Verify Screener concall pagination, deduplication and artifact integrity
         run: node scripts/verify-screener-concalls.mjs && node scripts/verify-concall-delivery.mjs && node scripts/verify-stockscans-contract.mjs
       - name: Verify private summaries, dynamic portfolio queue, durable quota and authorisation
+<<<<<<< ours
         run: node scripts/verify-concall-summaries.mjs && node scripts/verify-github-background-sqlite.mjs && node scripts/verify-background-rowids.mjs && node scripts/verify-summaries-local.mjs && node scripts/verify-summaries-export.mjs && node scripts/verify-summaries-github.mjs && node scripts/verify-background-export-ready.mjs && node scripts/verify-summary-catalogue-github.mjs && node scripts/verify-github-private-records.mjs
+=======
+        run: node scripts/verify-concall-summaries.mjs && node scripts/verify-summary-scheduling.mjs && node scripts/verify-github-background-sqlite.mjs && node scripts/verify-background-rowids.mjs && node scripts/verify-summaries-local.mjs && node scripts/verify-summaries-export.mjs && node scripts/verify-summaries-github.mjs && node scripts/verify-background-export-ready.mjs && node scripts/verify-summary-catalogue-github.mjs && node scripts/verify-github-private-records.mjs
+>>>>>>> theirs
       - name: Verify Screener Insights capture and context-only correlation
         run: node scripts/verify-screener-insights.mjs
       - name: Verify complete General Alerts pool and scope isolation
@@ -218,7 +256,11 @@ jobs:
         if: ${{ !contains(env.SKIP, ' alert-pool ') }}
         run: node scripts/verify-announcement-delivery.mjs && node scripts/verify-alert-pool-cache.mjs && node scripts/verify-alert-pool-delivery.mjs && node --max-old-space-size=4096 scripts/verify-alert-pool.mjs
       - name: Verify AI alert search, calendar dates and the KPIs in play
+<<<<<<< ours
         run: node scripts/verify-ai-alerts.mjs && node scripts/verify-ai-alert-search.mjs && node scripts/verify-ai-alerts-compact.mjs && node scripts/verify-ai-alert-types.mjs && node scripts/verify-alert-timeline.mjs && node scripts/verify-alert-capacity.mjs && node scripts/verify-kpi-impact.mjs && node scripts/verify-screener-classification.mjs
+=======
+        run: node scripts/verify-ai-alerts.mjs && node scripts/verify-ai-alert-search.mjs && node scripts/verify-ai-alerts-compact.mjs && node scripts/verify-ai-alert-types.mjs && node scripts/verify-alert-timeline.mjs && node scripts/verify-alert-capacity.mjs && node scripts/verify-kpi-impact.mjs
+>>>>>>> theirs
       - name: Verify indirect theme exposure on AI Alerts
         run: node scripts/verify-theme-exposures.mjs
       - name: Verify material alert lifecycle and optional social coverage
@@ -230,18 +272,51 @@ jobs:
       - name: Verify durable company registry in the local Worker runtime
         run: node scripts/verify-capture-registry-runtime.mjs && node scripts/verify-telegram-scheduler-runtime.mjs
       - name: Verify saved breakout capture and recovery
+<<<<<<< ours
         run: node scripts/verify-breakouts.mjs && node scripts/verify-breakout-snapshot.mjs && node scripts/verify-cmp-watchers.mjs && node scripts/verify-breakout-primary.mjs && node scripts/verify-breakout-local.mjs && node scripts/verify-breakout-export.mjs && node scripts/verify-breakout-inputs.mjs && node scripts/verify-breakout-runner.mjs && node scripts/verify-breakout-continuation.mjs && node scripts/verify-breakout-handover.mjs && node scripts/verify-breakout-publication.mjs && node scripts/verify-breakout-minute-journal.mjs && node scripts/verify-breakout-prepared-history.mjs && node scripts/verify-breakouts-github.mjs && node scripts/verify-breakouts-runtime.mjs && node scripts/verify-mutual-funds-budget-runtime.mjs
+=======
+        run: node scripts/verify-breakouts.mjs && node scripts/verify-breakout-snapshot.mjs && node scripts/verify-cmp-watchers.mjs && node scripts/verify-breakout-primary.mjs && node scripts/verify-breakout-local.mjs && node scripts/verify-breakout-export.mjs && node scripts/verify-breakout-inputs.mjs && node scripts/verify-breakout-handover.mjs && node scripts/verify-breakout-runner.mjs && node scripts/verify-upstox-budget.mjs && node scripts/verify-breakout-live-delivery.mjs && node scripts/verify-breakout-prepared-history.mjs && node scripts/verify-breakouts-github.mjs && node scripts/verify-breakouts-runtime.mjs && node scripts/verify-mutual-funds-budget-runtime.mjs
+>>>>>>> theirs
       - name: Verify private summary persistence in the local Worker runtime
         run: node scripts/verify-concall-summaries-runtime.mjs
+  table-scrolling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Install pinned browser test runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/scroll-browser" --no-save --package-lock=false playwright@1.62.1
+          node "$RUNNER_TEMP/scroll-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Reach the bottom of every dashboard table in every scope and window size
+        env:
+          PLAYWRIGHT_ROOT: ${{ runner.temp }}/scroll-browser/node_modules/playwright
+        run: node scripts/verify-table-scroll-ui.mjs
+      - name: Preserve scroll audit results and failure screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: table-scroll-evidence
+          path: .cache/table-scroll/
+          include-hidden-files: true
   browser-tests:
     name: browser (${{ matrix.part }}/3)
     needs: workflow-syntax
     if: ${{ !cancelled() && needs.workflow-syntax.outputs.mode != 'narrow' }}
     runs-on: ubuntu-latest
+<<<<<<< ours
     env:
       SKIP: ${{ needs.workflow-syntax.outputs.skip }}
     # Keep every upstream browser check plus Glow isolation/returning-reader checks.
     # Split independent fixtures and allow the full retained history to finish.
+=======
+    # The complete suite now exceeds one runner's 30-minute budget. Keep every
+    # check, split the independent fixtures, and require all three parts below.
+    # Retain every full-history fixture; the growing browser suite needs this budget.
+>>>>>>> theirs
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -256,6 +331,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/family-browser" --no-save --package-lock=false playwright@1.62.1 exceljs@4.4.0
           node "$RUNNER_TEMP/family-browser/node_modules/playwright/cli.js" install --with-deps chromium
+<<<<<<< ours
       - name: Verify Telegram and public chatter portfolio evidence
         if: ${{ matrix.part == 2 && !contains(env.SKIP, ' research-social ') }}
         env:
@@ -264,6 +340,19 @@ jobs:
       # Check the native cache handoff before the rest of the independent shard,
       # so a release-boundary failure supplies diagnostics without a long wait.
       - name: Verify clean corporate stream, automatic history and live scope updates
+=======
+      - name: Verify recommendation reader and warm-session upgrade
+        if: ${{ matrix.part == 3 }}
+        env:
+          PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
+        run: node scripts/verify-recommendations-ui.mjs
+      - name: Verify publisher filters, delayed news delivery and exact OnEMI regression
+        if: ${{ matrix.part == 3 }}
+        env:
+          PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
+        run: node scripts/verify-news-publisher-ui.mjs && node scripts/verify-news-toolbar-ui.mjs && node scripts/verify-news-cards-upgrade-ui.mjs && node scripts/verify-onemi-news-delivery-ui.mjs && node scripts/verify-news-customer-delivery.mjs
+      - name: Verify full-data dashboard tabs and bounded iframe interactions
+>>>>>>> theirs
         if: ${{ matrix.part == 1 }}
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
@@ -409,6 +498,18 @@ jobs:
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
         run: node scripts/verify-fund-returns-ui.mjs && node scripts/verify-mutual-funds-ui.mjs && node scripts/verify-mutual-funds-layout-ui.mjs && node scripts/verify-mutual-funds-cache-ui.mjs && node scripts/verify-mutual-funds-upgrade-ui.mjs
+      - name: Verify private funding reader and retained history
+        if: ${{ matrix.part == 3 }}
+        env:
+          PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
+        run: node scripts/verify-private-market-news-ui.mjs
+      - name: Retain private funding reader evidence
+        if: ${{ always() && matrix.part == 3 }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-funding-reader
+          path: .cache/private-market/*.png
+          include-hidden-files: true
       - name: Verify instant repeat visits and interaction cache boundaries
         if: ${{ matrix.part == 3 }}
         env:
@@ -458,11 +559,24 @@ jobs:
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
         run: node scripts/verify-earnings-calendar-ui.mjs && node scripts/verify-earnings-reports-ui.mjs
+<<<<<<< ours
       - name: Verify publisher filters, delayed news delivery and exact OnEMI regression
         if: ${{ matrix.part == 3 }}
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
         run: node scripts/verify-news-publisher-ui.mjs && node scripts/verify-news-toolbar-ui.mjs && node scripts/verify-news-cards-upgrade-ui.mjs && node scripts/verify-onemi-news-delivery-ui.mjs && node scripts/verify-news-customer-delivery.mjs
+=======
+      - name: Verify clean corporate stream, automatic history and live scope updates
+        if: ${{ matrix.part == 1 }}
+        env:
+          PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
+        run: node scripts/verify-corporate-stream-ui.mjs
+      - name: Verify company market columns, saved layouts, dated prices and returning-session upgrades
+        if: ${{ matrix.part == 1 }}
+        env:
+          PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
+        run: node scripts/verify-company-market-ui.mjs
+>>>>>>> theirs
       - name: Verify ranked announcement pages, categories, market cap, related filings, AI Read and shared feedback
         if: ${{ matrix.part == 2 }}
         env:

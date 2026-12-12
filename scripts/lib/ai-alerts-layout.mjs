@@ -1,8 +1,16 @@
+<<<<<<< ours
 // The AI Alerts layout a browser suite runs against. Compact is the product default (28 October
 // 2026); the suites written for the Detailed cards opt into Detailed here, explicitly, instead of
 // the default being bent for tests. An init script runs before every document's own scripts, so the
 // choice holds across reloads and navigations inside each context.
 export const AI_ALERTS_LAYOUT_KEY = 'glow:ai-alerts:layout:v1';
+=======
+// The AI Alerts layout a browser suite runs against. Compact is the product default (ported from
+// Glow, 29 October 2026); the suites written for the Detailed cards opt into Detailed here,
+// explicitly, instead of the default being bent for tests. An init script runs before every
+// document's own scripts, so the choice holds across reloads and navigations inside each context.
+export const AI_ALERTS_LAYOUT_KEY = 'sattva:ai-alerts:layout:v1';
+>>>>>>> theirs
 
 const script = (layout) => `try { localStorage.setItem(${JSON.stringify(AI_ALERTS_LAYOUT_KEY)}, ${JSON.stringify(layout)}); } catch {}`;
 

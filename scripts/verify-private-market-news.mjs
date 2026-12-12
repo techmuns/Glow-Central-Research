@@ -117,9 +117,12 @@ const fetcher=async(target,options={})=>{
   return Response.json({id:7,tag_name:'private-market-news-data',body:'Capture initialized'});
 };
 const transport=privateMarketRelease({env,fetcher,head:()=>env.GITHUB_SHA});const latest=await transport.latest();assert.deepEqual(await transport.download(latest),captured);
+<<<<<<< ours
 const glowReader=privateMarketRelease({env:{...env,GITHUB_REPOSITORY:'techmuns/Glow-Central-Research'},fetcher,head:()=>env.GITHUB_SHA});
 assert.deepEqual(await glowReader.download(await glowReader.latest()),captured);
 await assert.rejects(glowReader.publish(captured),/main-branch/);assert.equal(mutations,0,'Glow reads the shared public capture without publication authority');
+=======
+>>>>>>> theirs
 corrupt=true;await assert.rejects(transport.download(latest),/integrity/);corrupt=false;
 missing=true;await assert.rejects(transport.latest(),/refusing reset/);missing=false;
 await assert.rejects(privateMarketRelease({env:{...env,GITHUB_REF:'refs/heads/codex/test'},fetcher,head:()=>env.GITHUB_SHA}).publish(captured),/main-branch/);assert.equal(mutations,0);
@@ -156,5 +159,9 @@ assert.equal((await paged.latest()).asset.name,name);assert.equal(pages,2,'A bou
 // A late callback after leaving the view cannot fetch, and lifecycle hooks are removed.
 const doc=new EventTarget(),win=new EventTarget();doc.visibilityState='hidden';let callback,cancelled=0;
 const stop=bindLifecycle({doc,win,schedule:fn=>{callback=fn;return 1;},cancel:()=>cancelled++});stop();await callback();assert.equal(cancelled,1);
+<<<<<<< ours
 const publication=readFileSync('scripts/lib/github-background-deployment.mjs','utf8');assert.match(publication,/privateMarketRelease/);assert.match(publication,/installPrivateMarket/);
+=======
+const workflow=readFileSync('.github/workflows/private-market-news.yml','utf8');assert.match(workflow,/runs-on: ubuntu-latest/);assert.match(workflow,/cancel-in-progress: false/);assert.doesNotMatch(workflow,/wrangler|git push|force/);
+>>>>>>> theirs
 console.log('PASS private funding: source table fidelity, dates, repeat rounds, corrections, removals, archive resume, pacing, durable gates, refusals, retained failures, public release integrity, provenance and lifecycle cleanup.');

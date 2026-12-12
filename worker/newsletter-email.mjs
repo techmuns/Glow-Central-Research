@@ -202,7 +202,11 @@ export function renderInvestorEmails(brief, options = {}, {maxBytes=EMAIL_HTML_B
       const continuedCompany=reading.byId.get(eventIds[0])?.ticker===previousTicker?previousTicker:null;
       const part={investor:true,reportLink:true,eventIds,compact,summaryChars,supplements,...layout,index:i+1,total:pages.length,continuedCompany};
       const html=renderBriefHtml(brief,{...options,stats,reading,part});
+<<<<<<< ours
       return {html,bytes:emailBytes(html),part,subject:investorSubject(brief,options.brand||'Glow Ventures',stats,reading),
+=======
+      return {html,bytes:emailBytes(html),part,subject:investorSubject(brief,options.brand||'Sattva Ventures',stats,reading),
+>>>>>>> theirs
         // The first accepted email delivers the verified full report. Later emails continue
         // its reading layer; they cannot acknowledge a source the report did not contain.
         keys:i===0?keysFor(stats.companies):[]};

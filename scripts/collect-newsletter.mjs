@@ -30,7 +30,11 @@ export function newsletterCollectorClient({env=process.env,fetcher=fetch}={}){
  };
 }
 async function main(){
+<<<<<<< ours
  if(process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REF!=='refs/heads/main'||process.env.GITHUB_REPOSITORY!=='techmuns/Glow-Central-Research')throw Error('Newsletter requires its fixed main workflow');
+=======
+ if(process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REF!=='refs/heads/main'||process.env.GITHUB_REPOSITORY!=='techmuns/Sattva-Central-Research')throw Error('Newsletter requires its fixed main workflow');
+>>>>>>> theirs
  const legacy=newsletterCollectorClient();await backgroundExportReady(()=>legacy({action:'configuration'}),{valid:value=>value?.ok===true&&value.rowidCursor===2&&value.runtime==='github'});
  const recipient=await boundedJson(await fetch(PRODUCTION_ORIGIN+'/api/mutual-funds/publishing-key',{redirect:'manual',signal:AbortSignal.timeout(20000)}),4096),verifiedPdfs=new Map();
  const verifyPdf=document=>{
@@ -42,7 +46,11 @@ async function main(){
    }while(Date.now()<deadline);throw Error('PDF was not published; email was not sent');
   })());return verifiedPdfs.get(document.id);
  };
+<<<<<<< ours
  const runtime=await githubNewsletter({env:{...process.env,NEWSLETTER_GITHUB_ARCHIVES:true,ASSETS:newsletterAssets(),NEWSLETTER_QUOTES:newsletterQuotes()},legacyClient:input=>legacy({...input,action:'export'}),inputs:()=>legacy({action:'inputs'}),recipient,verifyPdf,verifySourceLinks:sourcePublicationVerifier(PRODUCTION_ORIGIN),privateMarketsSources:()=>privateMarketsSources(),notify:()=>dispatchWorkflow(fetch,{token:process.env.GITHUB_TOKEN,owner:'techmuns',repo:'Glow-Central-Research',ref:'main'},'deploy.yml','main')});
+=======
+ const runtime=await githubNewsletter({env:{...process.env,NEWSLETTER_GITHUB_ARCHIVES:true,ASSETS:newsletterAssets(),NEWSLETTER_QUOTES:newsletterQuotes()},legacyClient:input=>legacy({...input,action:'export'}),inputs:()=>legacy({action:'inputs'}),recipient,verifyPdf,verifySourceLinks:sourcePublicationVerifier(PRODUCTION_ORIGIN),privateMarketsSources:()=>privateMarketsSources(),notify:()=>dispatchWorkflow(fetch,{token:process.env.GITHUB_TOKEN,owner:'techmuns',repo:'Sattva-Central-Research',ref:'main'},'deploy.yml','main')});
+>>>>>>> theirs
  try{
   const completionWake=process.env.GITHUB_EVENT_NAME==='workflow_run';
   if(!completionWake)await runtime.publish();let request=null,bootstrap=false;

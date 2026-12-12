@@ -27,9 +27,15 @@ export class BudgetFixture extends CaptureRegistry {
 }
 export default {async fetch(request,env){
   const url=new URL(request.url);
+<<<<<<< ours
   if(url.pathname==='/static-reader')return Response.json(await readBackgroundView({...env,GH_REPO:'techmuns/Glow-Central-Research',GH_DISPATCH_TOKEN:${JSON.stringify(secret)}},request.url,'mutual-funds','fixture.json'));
   if(url.pathname==='/metadata')return Response.json({assets:[]});
   if(url.pathname==='/release-runtime')return Response.json(await mfRelease({GH_REPO:'techmuns/Glow-Central-Research'},{fetcher:(_url,options)=>fetch(new URL('/metadata',request.url),options),edgeCache:null}));
+=======
+  if(url.pathname==='/static-reader')return Response.json(await readBackgroundView({...env,GH_REPO:'techmuns/Sattva-Central-Research',GH_DISPATCH_TOKEN:${JSON.stringify(secret)}},request.url,'mutual-funds','fixture.json'));
+  if(url.pathname==='/metadata')return Response.json({assets:[]});
+  if(url.pathname==='/release-runtime')return Response.json(await mfRelease({GH_REPO:'techmuns/Sattva-Central-Research'},{fetcher:(_url,options)=>fetch(new URL('/metadata',request.url),options),edgeCache:null}));
+>>>>>>> theirs
   if(url.pathname==='/timer')return Response.json(await env.FIXTURE.getByName('budget-fixture').retiredTimer());
   if(url.pathname==='/export')return Response.json(await env.FIXTURE.getByName('export-fixture').cursorExport());
   if(request.method==='POST'){const value=await request.json();return Response.json({text:new TextDecoder().decode(await openForReader(value,${JSON.stringify(secret)},'runtime-fixture'))});}
@@ -37,7 +43,11 @@ export default {async fetch(request,env){
 }};`);
 const assets=join(dir,'public');mkdirSync(join(assets,'generated-views/mutual-funds'),{recursive:true});
 const fixtureKeys=await readerKeys(secret);
+<<<<<<< ours
 writeFileSync(join(assets,'generated-views/mutual-funds/fixture.json'),(await sealBackgroundView({value:26.5,label:'Retained fixture'}, {kid:fixtureKeys.kid,publicKey:encode64(fixtureKeys.publicKey)},{repo:'techmuns/Glow-Central-Research',feature:'mutual-funds',name:'fixture.json'})).bytes);
+=======
+writeFileSync(join(assets,'generated-views/mutual-funds/fixture.json'),(await sealBackgroundView({value:26.5,label:'Retained fixture'}, {kid:fixtureKeys.kid,publicKey:encode64(fixtureKeys.publicKey)},{repo:'techmuns/Sattva-Central-Research',feature:'mutual-funds',name:'fixture.json'})).bytes);
+>>>>>>> theirs
 writeFileSync(config,JSON.stringify({assets:{directory:assets,binding:'ASSETS',run_worker_first:true},name:'mf-budget-fixture',main:entry,compatibility_date:'2026-05-23',durable_objects:{bindings:[{name:'FIXTURE',class_name:'BudgetFixture'}]},migrations:[{tag:'fixture-v1',new_sqlite_classes:['BudgetFixture']}]}));
 const command=process.env.WRANGLER_BIN||'npx',prefix=process.env.WRANGLER_BIN?[]:['--yes','--offline','wrangler@4'];
 let child,logs='';

@@ -111,7 +111,11 @@ try {
   await page.locator(`${newsChildren} [data-tab-id="news"][aria-selected="true"]`).waitFor();
   assert.deepEqual(await page.locator(`${newsChildren} [data-tab-id]`).evaluateAll(tabs =>
     tabs.map(tab => [tab.dataset.tabId, tab.textContent.trim()])),
+<<<<<<< ours
     [['news', 'News'], ['public-chatter', 'Public Chatter']]);
+=======
+    [['news', 'Public Market'], ['private-market-news', 'Private Market'], ['public-chatter', 'Public Chatter']]);
+>>>>>>> theirs
   assert.equal(await page.locator('#tabbar-mount [data-tab-id="public-chatter"]').count(), 0);
   await page.evaluate(selector => { window.newsList = document.querySelector(selector); }, newsChildren);
   await page.locator(`${newsChildren} [data-tab-id="news"]`).focus();
@@ -131,7 +135,11 @@ try {
   assert.match(page.url(), /news\?scope=watchlist/);
   await page.goBack();
   await page.locator(`${newsChildren} [data-tab-id="public-chatter"][aria-selected="true"]`).waitFor();
+<<<<<<< ours
   pass('News defaults to News; keyboard subtabs, empty Watchlist and saved Chatter history retain focus and scope');
+=======
+  pass('News defaults to Public Market; keyboard subtabs, empty Watchlist and saved Chatter history retain focus and scope');
+>>>>>>> theirs
 
   await page.evaluate(() => { location.hash = '#/research/corporate-actions?scope=watchlist'; });
   await page.locator(`${strip} [data-tab-id="announcements"][aria-selected="true"]`).waitFor();

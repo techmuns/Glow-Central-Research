@@ -47,7 +47,10 @@ const server = createServer(async (req, res) => {
 await new Promise(done => server.listen(0, '127.0.0.1', done));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+<<<<<<< ours
 // These checks read the Detailed cards; Compact (the default) has its own suite.
+=======
+>>>>>>> theirs
 useAiAlertsLayout(browser, 'detailed');
 try {
   const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });

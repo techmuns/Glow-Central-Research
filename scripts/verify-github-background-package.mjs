@@ -6,7 +6,11 @@ import {readerKeys,encode64} from '../worker/mutual-funds-seal.mjs';
 import {packBackgroundViews,installBackgroundViews} from './lib/github-background-package.mjs';
 import {readBackgroundView} from '../worker/github-background-views.mjs';
 fs.mkdirSync('.cache',{recursive:true});const root=fs.mkdtempSync(path.resolve('.cache/background-package-'));
+<<<<<<< ours
 const options={repo:'techmuns/Glow-Central-Research',feature:'breakouts',sourceSignature:'a'.repeat(64)},secret='fixture-reader-secret-123456789',keys=await readerKeys(secret),recipient={kid:keys.kid,publicKey:encode64(keys.publicKey)};
+=======
+const options={repo:'techmuns/Sattva-Central-Research',feature:'breakouts',sourceSignature:'a'.repeat(64)},secret='fixture-reader-secret-123456789',keys=await readerKeys(secret),recipient={kid:keys.kid,publicKey:encode64(keys.publicKey)};
+>>>>>>> theirs
 try {
   const file=path.join(root,'views.gz'),site=path.join(root,'public'),value={privateObservation:'PRIVATE SOURCE EVIDENCE',price:123.45};
   await packBackgroundViews([{name:'head.json',value},{name:'index.json',value:{pages:['head.json']}}],recipient,file,options);

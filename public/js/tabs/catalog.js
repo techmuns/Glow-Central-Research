@@ -53,6 +53,7 @@ export const TAB_META = Object.freeze({
     subtitle: `Important portfolio events from the last ${AI_ALERT_WINDOW_DAYS} days.`,
     subviews: [],
   },
+<<<<<<< ours
   'ai-insights': {
     id: 'ai-insights',
     title: 'AI Insights',
@@ -68,6 +69,11 @@ export const TAB_META = Object.freeze({
     keepScopeControls: true,
     allowEmptyScope: true,
     savedViewAvailable: false,
+=======
+  'ai-recommendations': {
+    id: 'ai-recommendations', title: 'AI Recommendations', navigationGroup: 'alerts', layout: 'table',
+    subtitle: 'Sector-aware catalyst ideas from filings, results and money flows, every claim linked to its source.', subviews: [], savedViewAvailable: false,
+>>>>>>> theirs
   },
   'ask-research': {
     id: 'ask-research',
@@ -125,6 +131,7 @@ export const TAB_META = Object.freeze({
     // full width. The schedule is an overlay, not a second page.
     subviews: [],
   },
+<<<<<<< ours
   // GLOW-OWNED (founder, 9 Dec 2026): PRIVATE MARKET IS ITS OWN TOP-LEVEL SECTION, not a News sub-tab.
   // The header's Public Market | Private Market switch shows only the tabs whose `market` matches; every
   // tab without one is Public Market. Funding rounds, Funding by sector and Sector news are three views
@@ -151,6 +158,13 @@ export const TAB_META = Object.freeze({
     // GLOW-OWNED (C1–C9, client call Dec 2026). Market-wide: a theme is the desk's own label over every
     // listed and private company, so the scope selector does not narrow it; family holdings are marked.
     subviews: [], scopeIndependent: true, allowEmptyScope: true, savedViewAvailable: false,
+=======
+  'private-market-news': {
+    id: 'private-market-news', title: 'Private Market', navigationGroup: 'news-section',
+    subtitle: 'Indian startup funding from Inc42 Funding Galore.', subviews: [],
+    // The scope applies here (ported from Glow): Portfolio is the family's private companies.
+    allowEmptyScope: true, savedViewAvailable: false,
+>>>>>>> theirs
   },
   'public-chatter': {
     id: 'public-chatter',
@@ -188,7 +202,11 @@ export const TAB_META = Object.freeze({
   'news': {
     id: 'news',
     title: 'News',
+<<<<<<< ours
     navigationTitle: 'News',
+=======
+    navigationTitle: 'Public Market',
+>>>>>>> theirs
     navigationGroup: 'news-section',
     subtitle: 'Company news, updated automatically.',
     subviews: [],

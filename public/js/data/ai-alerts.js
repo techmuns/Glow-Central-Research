@@ -62,8 +62,11 @@ const rankingEvidence = new WeakMap();
 const FEED_WEIGHT = {
   'price-levels': 18,
   earnings: 12,
+<<<<<<< ours
   // GLOW-OWNED: a headline or a reported round naming a family private company weighs as news does.
   'private-companies': 6,
+=======
+>>>>>>> theirs
   // A broker's published view of the company: weighed with the fund books, below a filing. A
   // material one (an initiation, a downside call, a rating change, two brokers in the window) on a
   // book company today scores 30 + 8 + 16 + 12 = 66 and surfaces; a lone routine view does not.
@@ -470,7 +473,10 @@ export function confluenceOf(events, { feedById = new Map() } = {}) {
  */
 export const FEED_TAG = {
   'price-levels': 'LEVEL',
+<<<<<<< ours
   'private-companies': 'PRIVATE',
+=======
+>>>>>>> theirs
   'broker-reports': 'BROKER',
   earnings: 'RESULT',
   concalls: 'CALL',
@@ -838,8 +844,11 @@ function* rankSteps(report, { holdings = coverage.holdings(), positionSizes = nu
   const weights = positionSizes?.sizes.complete
     ? positionSnapshotIndex({ ...positionSizes, holdings: positionSizes.holdings || holdings }) : new Map();
   const feedById = new Map(rankFeeds.map((feed) => [feed.id, feed]));
+<<<<<<< ours
   // Keyed by the current symbol, as the events are (daily-alerts.js reads a renamed company's
   // evidence under it), so a card finds its holding even while the book lags an exchange rename.
+=======
+>>>>>>> theirs
   const holdingByTicker = new Map(
     (holdings || [])
       .filter((holding) => holding.ticker)
@@ -857,23 +866,34 @@ function* rankSteps(report, { holdings = coverage.holdings(), positionSizes = nu
   // confluence pattern or keep a card for the review window. Only a DECISIVE copy joins: the
   // card's timeline shows every record it holds, and theme commentary on it outnumbered the
   // company's own filings (measured on OneSource's card, 6 rows of 14). All Alerts keeps them all.
+<<<<<<< ours
   const supportedEvents = [], windowEvidence = [], grouped = new Map(), pilotEvents = [];
   const pilotFirstDay = shiftDay(day, -6);
+=======
+  const supportedEvents = [], windowEvidence = [], grouped = new Map();
+>>>>>>> theirs
   const allEvents = report?.events || [];
   for (let i = 0; i < allEvents.length; i++) {
     if ((i & 1023) === 1023) yield;
     const event = allEvents[i];
+<<<<<<< ours
     // The Universe pilot also reads unassigned sector news. Keep it outside the company
     // ranking and private caches; context never acquires the anchor company's identity.
     if (report?.scope === 'universe' && !event.familyPrivate && validDay(event.day) &&
         event.day >= pilotFirstDay && event.day <= day) pilotEvents.push(event);
+=======
+>>>>>>> theirs
     const supported = newsCanSupportAI(event);
     if (supported) supportedEvents.push(event);
     if (!((event.ticker || event.entityId) && validDay(event.day) && event.day >= firstDay && event.day <= day)) continue;
     windowEvidence.push(event);
     if (!(supported && event.aiEligible !== false || isRelatedNewsContext(event) ||
       isThemeExposureContext(event) && event.importance === 'high')) continue;
+<<<<<<< ours
     const ticker = event.ticker ? currentSymbol(event.ticker) : event.entityId;
+=======
+    const ticker = event.ticker ? String(event.ticker).toUpperCase() : event.entityId;
+>>>>>>> theirs
     const list = grouped.get(ticker);
     if (list) list.push(event);
     else grouped.set(ticker, [event]);
@@ -1162,7 +1182,11 @@ export function narrowReport(source, scope, { holdings = coverage.holdings() } =
   const allCards = source.allCards.filter(inScope);
   const kept = new Set(allCards);
   const cards = source.cards.filter(card => kept.has(card));
+<<<<<<< ours
   const result = { ...source, scope, cards, allCards, pilotEvents: [], provisional: true, meta: { ...source.meta,
+=======
+  const result = { ...source, scope, cards, allCards, provisional: true, meta: { ...source.meta,
+>>>>>>> theirs
     sortedByHolding: false, activeCompanies: allCards.length, surfacedCompanies: cards.length,
     suppressedCompanies: allCards.length - cards.length,
     mustSee: cards.filter(card => card.priority === 'must-see').length,

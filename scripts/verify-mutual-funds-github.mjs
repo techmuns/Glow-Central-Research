@@ -13,7 +13,11 @@ import { mfManifest,mfRelease,mfSnapshotFile,mfDetailKey } from '../worker/mutua
 
 fs.mkdirSync('.cache',{recursive:true});
 const root=fs.mkdtempSync(path.resolve('.cache/mf-github-'));
+<<<<<<< ours
 const file=path.join(root,'source.sqlite'),secret='fixture-worker-secret-only-123456789',repo='techmuns/Glow-Central-Research';
+=======
+const file=path.join(root,'source.sqlite'),secret='fixture-worker-secret-only-123456789',repo='techmuns/Sattva-Central-Research';
+>>>>>>> theirs
 const env={GITHUB_REPOSITORY:repo,GITHUB_RUN_ID:'12345',GITHUB_RUN_ATTEMPT:'1',MF_STATE_KEY:'fixture-github-secret-only-987654321'};
 const isin='INE090A01021',other='INE040A01034',privateOnly='INE999Z01011',month=targetMonth(),prior=previousMonth(month),stamp=new Date().toISOString();
 try {

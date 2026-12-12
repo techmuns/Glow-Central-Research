@@ -11,14 +11,22 @@ let upgraded = false;
 const html = `<!doctype html><main id="coverage"></main><output id="identity"></output><script type="module">
 import { companyCaptureStatusFromIndex } from '/js/data/company-captures.js';
 import { attributeNewsRow, ATTRIBUTION_VERSION } from '/js/data/company-news-attribution.js';
+<<<<<<< ours
 
+=======
+import { watchWorkerChanges } from '/js/core/app-updates.js';
+>>>>>>> theirs
 const now = Date.now(), at = new Date(now).toISOString();
 const index = { companies: [{ ticker: 'FSC' }], nonExchange: [{ isin: 'INE0LTR01029', exchangeFilings: 'unavailable' }],
   sources: { announcements: { FSC: { error: { reason: 'limited-coverage' }, recovery: { checkedAt: at, rowCount: 0 }, ranges: [] } } } };
 const status = companyCaptureStatusFromIndex(index, 'announcements', null, now);
 coverage.textContent = JSON.stringify({ failed: status.failed, partial: status.partial || 0, private: status.nonExchange?.length || 0 });
 identity.textContent = JSON.stringify({ version: ATTRIBUTION_VERSION, status: attributeNewsRow({ title: 'Eternal Lord of Music' }, { ticker: 'ETERNAL', name: 'Eternal', entityId: 'isin:INE758T01015' }).attribution.status });
+<<<<<<< ours
 
+=======
+watchWorkerChanges(navigator.serviceWorker, () => location.reload());
+>>>>>>> theirs
 await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; window.ready = true;
 </script>`;
 const previousModule = 'export function companyCaptureStatusFromIndex() { return { failed: 1, partial: 0, nonExchange: [] }; }';
@@ -60,7 +68,11 @@ try {
   assert.equal(await page.evaluate(async () => (await fetch('/js/data/daily-alerts.js')).text()), previousAlerts);
   await page.evaluate(() => localStorage.setItem('collector-upgrade-reader-state', 'retained'));
   upgraded = true;
+<<<<<<< ours
   await returnAfterWorkerUpdate(page);
+=======
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+>>>>>>> theirs
   await page.waitForFunction(() => { const text = document.querySelector('#coverage')?.textContent; return text?.trim() && JSON.parse(text).partial === 1; });
   assert.deepEqual(JSON.parse(await page.locator('#coverage').innerText()), { failed: 0, partial: 1, private: 1 });
   assert.deepEqual(JSON.parse(await page.locator('#identity').innerText()), { version: currentAttributionVersion, status: 'uncertain' }, 'the warm reader replaces the old company attribution module');

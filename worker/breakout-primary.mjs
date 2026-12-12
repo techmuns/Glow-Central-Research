@@ -7,7 +7,11 @@ export const PRIMARY_TIMER = 'upstox-minute-timer';
 export const PRIMARY_INTERVAL = 60000;
 export {PRIMARY_MAX_AGE} from '../public/js/data/breakout-live-shared.js';
 const INVENTORY = 'upstox-inventory';
+<<<<<<< ours
 const UPSTOX_CLIENT = 'GlowCentralResearch/1.0';
+=======
+const UPSTOX_CLIENT = 'SattvaCentralResearch/1.0';
+>>>>>>> theirs
 const MAPPING_VERSION = 3;
 
 export function primaryInventory(targets) {

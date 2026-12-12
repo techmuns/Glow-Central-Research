@@ -1,8 +1,17 @@
 # AI Alerts: Universe → Portfolio in under a second (29 October 2026)
 
+<<<<<<< ours
 The desk reported that switching the scope from Universe to Portfolio on AI Alerts took a long time
 — the "Reading and ranking the alert feeds…" panel, then a frozen page. Measured against the live
 deployment (production captures and APIs, Chromium, this Mac's CPU unless stated):
+=======
+The Glow desk reported that switching the scope from Universe to Portfolio on AI Alerts took a long
+time — the "Reading and ranking the alert feeds…" panel, then a frozen page. The collector, ranking,
+window cache and tab code involved are shared with this dashboard, and the same defects are present
+here (including the `warm` leak below). The figures were measured on the Glow deployment
+(production captures and APIs, Chromium, a Mac's CPU unless stated); this port applies the identical
+change to the shared files:
+>>>>>>> theirs
 
 | | Before | After |
 | --- | ---: | ---: |
@@ -56,7 +65,12 @@ deployed modules versus this branch). These are lab measurements, not field data
   `verify-ai-alerts.mjs` asserts the narrowed view holds the same companies, evidence and readings
   as a Portfolio ranking of the same records.
 
+<<<<<<< ours
 Nothing about collection, retention, scope rules or what is shown changed. A reader holding an
+=======
+Glow additionally put an archive ✕ on its Compact rows; that layout is Glow-owned and is not part of
+this port. Nothing about collection, retention, scope rules or what is shown changed. A reader holding an
+>>>>>>> theirs
 older cached collector module (mid-upgrade) gets the previous behaviour: nothing is held or narrowed.
 
 ## Remaining

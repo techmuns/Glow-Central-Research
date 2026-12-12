@@ -11,6 +11,7 @@ on:
       - ".github/workflows/deploy.yml"
       - "scripts/github-deploy-state.mjs"
       - "scripts/prepare-capture-status.mjs"
+<<<<<<< ours
       - "scripts/check-breakout-runner.mjs"
       - "scripts/lib/breakout-handover.mjs"
       - "scripts/lib/github-background-*.mjs"
@@ -26,10 +27,15 @@ on:
   # uploaded only what a listed capture had already queued, and every Deploy completion then
   # started a Mutual Fund recovery run (26 Nov 2026: 750 Deploy and 520 recovery runs a day).
   # Concurrency keeps one pending run, which always deploys the newest main commit.
+=======
+      - "scripts/lib/github-background-*.mjs"
+  workflow_dispatch:
+>>>>>>> theirs
   workflow_run:
     branches: [main]
     types: [completed]
     workflows:
+<<<<<<< ours
       - "Corporate announcements refresh"
       - "Breakout price and volume capture"
       - "Broker channels refresh"
@@ -63,6 +69,41 @@ on:
       - "Sync from Sattva"
       - "Data refresh"
       - "Telegram archive"
+=======
+      - "Alert pool refresh"
+      - "Announcement index refresh"
+      - "Corporate announcements refresh"
+      - "Breakout price and volume capture"
+      - "BSE read-only access check"
+      - "NSE and BSE bulk/block refresh"
+      - "Company feed access check"
+      - "Company news refresh"
+      - "Corporate actions refresh"
+      - "Family book sync"
+      - "Filings operational health"
+      - "Filings and four-category trades refresh"
+      - "Investor exchange disclosures"
+      - "IPOPlatform collection"
+      - "Market news refresh"
+      - "Private market news"
+      - "Mutual Fund disclosure capture"
+      - "Private MF Scanner capture"
+      - "News publication health"
+      - "News capture recovery"
+      - "NSE announcements refresh"
+      - "Price-move verification"
+      - "Recommendation evidence foundation"
+      - "RSS news refresh"
+      - "Screener access check"
+      - "Screener concall collection"
+      - "Screener Insights collection"
+      - "Private Screener summaries"
+      - "Newsletter processing"
+      - "Sector KPIs refresh"
+      - "Data refresh"
+      - "Telegram archive"
+      - "Telegram collection"
+>>>>>>> theirs
       - "TradingView portfolio news"
       - "Twitter refresh"
   # GITHUB_TOKEN data commits do not trigger another push workflow.
@@ -93,7 +134,10 @@ jobs:
         id: credential
         run: echo "available=${{ secrets.CLOUDFLARE_API_TOKEN != '' }}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
+<<<<<<< ours
         id: checkout
+=======
+>>>>>>> theirs
         if: steps.credential.outputs.available == 'true'
         with:
           filter: blob:none

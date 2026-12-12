@@ -1,10 +1,19 @@
 # CMP and market cap in company tables
 
+<<<<<<< ours
+=======
+Ported from Glow Central Research on 29 October 2026. Glow's Portfolio and Watchlist sheets and
+Family Book rows below have no Sattva counterpart; every other surface applies here.
+
+>>>>>>> theirs
 The October 2026 table audit covers every registered tab and its company tables:
 
 | Surface | Company tables |
 | --- | --- |
+<<<<<<< ours
 | Portfolio / Watchlist | Existing paired market columns, editing and exports retained |
+=======
+>>>>>>> theirs
 | All Alerts | Timeline and upcoming events |
 | Announcements | Corporate Announcements, Corporate Actions, Bulk/Block Deal, IPO filings and issuer directory |
 | Earnings | Results, Calendar, Concall and summary coverage |
@@ -17,7 +26,11 @@ The October 2026 table audit covers every registered tab and its company tables:
 
 AI Alerts, News, Bookmarks and Ask Research use cards or retained source documents rather than company tables. Investor/fund directories, source-health tables and financial metric/quarter series are not company lists. Source-document tables are preserved as published.
 
+<<<<<<< ours
 `scoreTable({companyMarket: true})` adds missing CMP and market-cap fields as a pair. A source-specific CMP/cap renderer is retained. `cmpLabel` explicitly identifies an existing current-price column; an unrelated deal price is never adopted. New fields join their counterpart in older saved column orders; subsequent user ordering wins. Portfolio and Watchlist already supply both columns through `sheet-market.js`.
+=======
+`scoreTable({companyMarket: true})` adds missing CMP and market-cap fields as a pair. A source-specific CMP/cap renderer is retained. `cmpLabel` explicitly identifies an existing current-price column; an unrelated deal price is never adopted. New fields join their counterpart in older saved column orders; subsequent user ordering wins.
+>>>>>>> theirs
 
 Screens already owns a visible quote poller. Its `companyMarket.watchPrices: false` subscribes to that poller without starting another price check when thresholds or views repaint.
 

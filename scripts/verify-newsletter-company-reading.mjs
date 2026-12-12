@@ -85,7 +85,11 @@ const protectedReading=companyReadings(conflicting,{[canonical]:{summary:'Unsupp
 assert.notEqual(protectedReading.summary,'Unsupported consolidated version selection','Consolidated notes cannot override an existing source-version conflict guard');
 assert(protectedReading.variants.some(v=>v.cluster.versionConflict),'Every conflicted source version remains retained');
 const brief=fromRows(rows),before=JSON.stringify(brief),stats=briefStats(brief);
+<<<<<<< ours
 const options={brand:'Glow Ventures',productName:'Research Central',dashboardUrl:'https://example.test',pdfUrl:'https://example.test/api/newsletter/pdf/00000000-0000-0000-0000-000000000001'};
+=======
+const options={brand:'Sattva Ventures',productName:'Research Central',dashboardUrl:'https://example.test',pdfUrl:'https://example.test/api/newsletter/pdf/00000000-0000-0000-0000-000000000001'};
+>>>>>>> theirs
 const messages=renderInvestorEmails(brief,options);assert(messages.length<=3);
 assert.deepEqual(new Set(messages.flatMap(m=>m.keys)),new Set(briefStoryKeys(brief)));
 const snapshot=editorialEvents(brief,stats.companies);

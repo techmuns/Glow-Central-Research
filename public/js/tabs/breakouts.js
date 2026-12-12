@@ -86,8 +86,8 @@ function loadingHtml(subview) {
     <div class="skeleton-shimmer h-96 rounded-2xl bg-slate-100"></div>`;
 }
 
-function extraScopeTickers(ctx) {
-  return scopeTickers(ctx?.scope, coverage.holdings()) ||
+function extraScopeTickers(scope, ctx) {
+  return scopeTickers(scope, coverage.holdings()) ||
     new Set(scopeLists.apply('universe', ctx?.data?.universe || []).map(row => row.ticker));
 }
 
@@ -101,13 +101,17 @@ function paint(ctx) {
   const selector = active?.matches('input[type="search"]') ? 'input[type="search"]'
     : active?.matches('[data-row-open]') ? `[data-row-open="${CSS.escape(active.dataset.rowOpen)}"]`
     : active?.getAttribute('placeholder') ? `input[placeholder="${CSS.escape(active.getAttribute('placeholder'))}"]` : null;
-  const rows = filterByScope(live.decorate(technicals.all(), extraScopeTickers(ctx)), ctx.scope, coverage.holdings(), s => s.company.ticker);
   const view = {
     'strong-breakouts': renderStrongBreakouts,
     'technical-scanner': renderScanner,
     'momentum-scanner': renderMomentumScanner,
     'fii-accumulation': renderFiiAccumulation,
   }[ctx.subview] || renderMomentumScanner;
+  // The Momentum Scanner is a universe-wide discovery tool: it ALWAYS scans the full
+  // Nifty 500 + book universe, regardless of the global Portfolio / Watchlist scope, so the
+  // reader never has to switch scope to screen the whole market. The other sub-views stay scoped.
+  const scope = view === renderMomentumScanner ? 'universe' : ctx.scope;
+  const rows = filterByScope(live.decorate(technicals.all(), extraScopeTickers(scope, ctx)), scope, coverage.holdings(), s => s.company.ticker);
 
   view(ctx, rows);
   if (scrollTop != null) ctx.root.closest('main').scrollTop = scrollTop;
@@ -179,7 +183,7 @@ export function freshnessOf(generatedAt, now = Date.now()) {
 }
 function livePill() {
   const expected = scopeTickers(ctxRef?.scope, coverage.holdings());
-  const tickers = expected ? [...expected] : filterByScope(live.decorate(technicals.all(), extraScopeTickers(ctxRef)), 'universe', null, s => s.company.ticker).map(s => s.company.ticker);
+  const tickers = expected ? [...expected] : filterByScope(live.decorate(technicals.all(), extraScopeTickers(ctxRef?.scope, ctxRef)), 'universe', null, s => s.company.ticker).map(s => s.company.ticker);
   const health = live.coverageFor(tickers);
   const label = !live.snapshot() ? 'Current prices unavailable' : `${health.partial ? 'Partial update' : 'Prices checked'} · ${health.checked}/${health.total}`;
   return {html:`<span data-live-info class="rounded-full px-3 py-1 text-xs ${health.partial ? 'bg-amber-50 text-amber-800' : 'bg-slate-50 text-slate-700'}" title="Last completed check: ${escapeHtml(live.stamp(health.checkedAt))}">${escapeHtml(label)}</span>`,wire() {}};
@@ -711,7 +715,7 @@ function dmaPill(v) {
 
 // URL params, namespaced so they cannot collide with the other sub-views' chip params.
 const MGATE_PARAM = 'mgate';
-const MTHRESH_PARAM = { rsiD1: 'mrd1', rsiW: 'mrw', rsiM: 'mrm', rsiD2: 'mrd2', volMult: 'mvm' };
+const MTHRESH_PARAM = { rsiD1: 'mrd1', rsiW: 'mrw', rsiM: 'mrm', rsiD2: 'mrd2', volMult: 'mvm', rsiD3: 'mrd3' };
 
 function readMomentumGate(params) {
   return momentum.GATES.includes(params[MGATE_PARAM]) ? params[MGATE_PARAM] : 'strong-momentum';
@@ -734,6 +738,7 @@ function momentumLiveFor(s, thresholds) {
     !!live.snapshot()?.failures.some(row => row.ticker === c.ticker)});
   v.f1 = momentum.evaluateFilter('strong-momentum', v, thresholds);
   v.f2 = momentum.evaluateFilter('volume-momentum', v, thresholds);
+  v.f3 = momentum.evaluateFilter('macd-crossover', v, thresholds);
   return v;
 }
 
@@ -752,17 +757,18 @@ function filterPill(result) {
   return `<span class="${mPillBase} ${cls}" title="${escapeHtml(conditionTitle(result))}">${text}</span>`;
 }
 // In-progress periods use the live price; saved completed readings retain their source basis.
-const provNote = (live) => (live ? 'Current source observation; in-progress periods remain provisional.' : 'Saved daily reading; current market data is unavailable.');
+const provNote = v => v.historyAligned ? 'Current source observation; in-progress periods remain provisional.'
+  : `Saved daily reading · ${v.indicatorDate || 'date unavailable'}.`;
 function rsiLiveCell(v, tf) {
   const val = v[tf];
   if (val == null) return '<span class="text-slate-300">—</span>';
   const tone = val >= 55 && val <= 75 ? 'pos' : val > 75 ? 'warn' : val < 40 ? 'neg' : null;
-  return `<span title="${escapeHtml(provNote(v.isLiveQuote))}">${toneSpan(num(val, 1), tone)}</span>`;
+  return `<span title="${escapeHtml(provNote(v))}">${toneSpan(num(val, 1), tone)}${v.historyAligned ? '' : ' · Saved'}</span>`;
 }
 function momentumVolCell(v, volMult) {
   if (v.volRatio10d == null) return `<span class="text-slate-300" title="No live volume yet, or no 10-day average in the daily file.">—</span>`;
   const r = v.volRatio10d;
-  const title = `Today's cumulative volume so far vs the 10-day average. Threshold ≥ ${Number(volMult).toFixed(1)}×. ${provNote(v.isLiveQuote)}`;
+  const title = `Today's cumulative volume so far vs the 10-day average. Threshold ≥ ${Number(volMult).toFixed(1)}×. ${provNote(v)}`;
   return `<span title="${escapeHtml(title)}">${toneSpan(`${num(r, 2)}×`, r >= volMult ? 'pos' : r >= 1 ? 'warn' : 'neg')}</span>`;
 }
 function momentumOiCell(v) {
@@ -775,26 +781,29 @@ function momentumOiCell(v) {
 }
 function macdPill(v) {
   if (v.macdBullish == null) return `<span class="${mPillBase} ${M_NA}">—</span>`;
-  const title = `MACD line ${num(v.macdLine, 2)} vs signal ${num(v.macdSignal, 2)} · ${v.macdAboveZero ? 'above' : 'below'} zero. ${provNote(v.isLiveQuote)}`;
-  if (v.freshCross) return `<span class="${mPillBase} ${M_PASS}" title="${v.isLiveQuote ? 'Fresh bullish crossover on the live candle.' : 'Bullish crossover in the saved daily reading.'} ${escapeHtml(title)}">⚡ Bullish</span>`;
-  if (v.macdBullish) return `<span class="${mPillBase} ${M_PASS}" title="${escapeHtml(title)}">Bullish</span>`;
-  return `<span class="${mPillBase} ${M_FAIL}" title="${escapeHtml(title)}">Bearish</span>`;
+  const title = `MACD line ${num(v.macdLine, 2)} vs signal ${num(v.macdSignal, 2)} · ${v.macdAboveZero ? 'above' : 'below'} zero. ${provNote(v)}`;
+  const saved=v.historyAligned ? '' : 'Saved · ';
+  if (v.freshCross) return `<span class="${mPillBase} ${M_PASS}" title="${v.historyAligned ? 'Fresh bullish crossover on the live candle.' : 'Bullish crossover in the saved daily reading.'} ${escapeHtml(title)}">${saved}⚡ Bullish</span>`;
+  if (v.macdBullish) return `<span class="${mPillBase} ${M_PASS}" title="${escapeHtml(title)}">${saved}Bullish</span>`;
+  return `<span class="${mPillBase} ${M_FAIL}" title="${escapeHtml(title)}">${saved}Bearish</span>`;
 }
 function dma20Pill(v) {
   if (v.above20dma == null) return `<span class="${mPillBase} ${M_NA}">—</span>`;
-  const title = `${v.isLiveQuote ? 'Live price' : 'Saved daily close'} ${v.price == null ? '—' : v.price.toFixed(2)} vs 20 DMA ${v.sma20 == null ? '—' : v.sma20.toFixed(2)}.`;
+  const title = `${v.historyAligned ? 'Live price' : 'Saved daily close'} ${v.indicatorPrice == null ? '—' : v.indicatorPrice.toFixed(2)} vs 20 DMA ${v.sma20 == null ? '—' : v.sma20.toFixed(2)}. ${provNote(v)}`;
+  const saved=v.historyAligned ? '' : 'Saved · ';
   if (v.above20dma) {
-    const crossed = v.isLiveQuote && v.priorAbove20dma === false;
-    return `<span class="${mPillBase} ${M_PASS}" title="${escapeHtml(title)}${crossed ? ' Crossed above today.' : ''}">${crossed ? 'Crossed ↑' : 'Above'}</span>`;
+    const crossed = v.historyAligned && v.priorAbove20dma === false;
+    return `<span class="${mPillBase} ${M_PASS}" title="${escapeHtml(title)}${crossed ? ' Crossed above today.' : ''}">${saved}${crossed ? 'Crossed ↑' : 'Above'}</span>`;
   }
-  return `<span class="${mPillBase} ${M_FAIL}" title="${escapeHtml(title)}">Below</span>`;
+  return `<span class="${mPillBase} ${M_FAIL}" title="${escapeHtml(title)}">${saved}Below</span>`;
 }
 
 function momentumControls(gate, thresholds) {
   const gates = [
     { id: 'strong-momentum', label: momentum.MOMENTUM_FILTERS['strong-momentum'].label },
     { id: 'volume-momentum', label: momentum.MOMENTUM_FILTERS['volume-momentum'].label },
-    { id: 'both', label: 'Both signals' },
+    { id: 'macd-crossover', label: momentum.MOMENTUM_FILTERS['macd-crossover'].label },
+    { id: 'both', label: 'Strong + Volume' },
   ];
   const gateBtns = gates
     .map((g) => `<button type="button" data-mgate="${g.id}" aria-pressed="${gate === g.id}" class="momentum-mode">
@@ -807,9 +816,12 @@ function momentumControls(gate, thresholds) {
     rsiM: { label: 'Monthly RSI', operator: '>', condition: 'rsiM' },
     rsiD2: { label: 'Daily RSI', operator: '>', condition: 'rsiD' },
     volMult: { label: 'Volume / 10D avg', operator: '≥', suffix: '×', condition: 'vol' },
+    rsiD3: { label: 'Daily RSI', operator: '>', condition: 'rsiD' },
   };
+  // 'both' means Strong Momentum ∩ Volume + Momentum (its two groups), not every filter.
+  const appliedGates = gate === 'both' ? ['strong-momentum', 'volume-momentum'] : [gate];
   const groups = gates.filter((g) => g.id !== 'both').map((g) => {
-    const applied = gate === g.id || gate === 'both';
+    const applied = appliedGates.includes(g.id);
     const adjustable = momentum.THRESHOLD_FIELDS.filter((f) => f.filter === g.id);
     const fixedRules = momentum.MOMENTUM_FILTERS[g.id].conditions
       .filter((c) => !adjustable.some((f) => fields[f.key].condition === c.key))
@@ -896,7 +908,7 @@ function wireMomentumControls(root, ctx) {
 
 // Excluded-stock reasons remain available in the coverage panel below the table.
 function momentumExceptionReason(company, values) {
-  if (company.error === 'ticker not found') return 'Stock code not found';
+  if (company.error === 'ticker not found') return values.isLiveQuote ? 'Price history unavailable' : 'Stock code not found';
   if (/^only \d+ bars$/.test(company.error || '') ||
       (Number.isFinite(company.bars_count) && company.bars_count < 200 && !Number.isFinite(company.sma200))) return 'Not enough price history';
   if (company.error) return 'Price history unavailable';
@@ -911,10 +923,22 @@ function momentumExceptionList(exceptions, vf) {
   const ordered = [...exceptions].sort((a, b) => (a.company.name || a.company.ticker).localeCompare(b.company.name || b.company.ticker));
   return `<div class="max-h-96 overflow-auto" data-momentum-exception-list tabindex="0" role="region" aria-label="Excluded stocks and market data">
     <table class="w-full text-left text-sm">
+<<<<<<< ours
       <thead class="bg-slate-50"><tr><th class="p-3" scope="col">Stock</th>${marketHeads}<th class="p-3" scope="col">Reason</th></tr></thead>
       <tbody>${ordered.map(s => `<tr class="border-b border-slate-100"><td class="p-3 font-semibold text-slate-900">${escapeHtml(s.company.name || s.company.ticker)}</td>${marketCells(s.company)}<td class="p-3">${escapeHtml(momentumExceptionReason(s.company, vf(s)))}</td></tr>`).join('')}</tbody>
+=======
+      <thead class="bg-slate-50"><tr><th class="p-3" scope="col">Stock</th><th class="p-3" scope="col">Reason</th><th class="p-3" scope="col">Price</th></tr></thead>
+      <tbody>${ordered.map(s => `<tr class="border-b border-slate-100"><td class="p-3 font-semibold text-slate-900">${escapeHtml(s.company.name || s.company.ticker)}</td><td class="p-3">${escapeHtml(momentumExceptionReason(s.company, vf(s)))}</td><td class="p-3">${momentumPriceCell(s, vf(s))}</td></tr>`).join('')}</tbody>
+>>>>>>> theirs
     </table>
   </div>`;
+}
+
+function momentumPriceCell(s, values) {
+  if (values.isLiveQuote) return cmpCell(s.company);
+  const c = s.company;
+  return `<span class="font-semibold text-slate-800">${c.cmp == null ? '—' : formatRupee(c.cmp, {decimals:2})}</span>
+    <div class="text-[10px] text-amber-700">Saved daily close · ${escapeHtml(c.price_date || c.bar_date || 'date unavailable')}</div>`;
 }
 
 function renderMomentumScanner(ctx, rows) {
@@ -923,14 +947,15 @@ function renderMomentumScanner(ctx, rows) {
   const focusSelector = momentumControlFocus(ctx.root);
   const gate = readMomentumGate(ctx.params || {});
   const thresholds = readMomentumThresholds(ctx.params || {});
-  const gateLabel = { 'strong-momentum': 'Strong Momentum', 'volume-momentum': 'Volume + Momentum', both: 'both filters' }[gate];
+  const gateLabel = { 'strong-momentum': 'Strong Momentum', 'volume-momentum': 'Volume + Momentum', 'macd-crossover': 'MACD Crossover', both: 'Strong + Volume' }[gate];
 
   // One recompute per row, shared by every cell, the gate and the sort.
   const liveMap = new Map(rows.map((s) => [s.company.ticker, momentumLiveFor(s, thresholds)]));
   const vf = (s) => liveMap.get(s.company.ticker);
 
   const evaluable = rows.filter((s) => gate === 'both' ? vf(s).f1.evaluable && vf(s).f2.evaluable
-    : gate === 'volume-momentum' ? vf(s).f2.evaluable : vf(s).f1.evaluable);
+    : gate === 'volume-momentum' ? vf(s).f2.evaluable
+    : gate === 'macd-crossover' ? vf(s).f3.evaluable : vf(s).f1.evaluable);
   const exceptions = rows.filter((s) => !evaluable.includes(s));
   const passers = rows.filter((s) => momentum.passesGate(gate, vf(s), thresholds));
   // A source gap is not an empty company universe. Keep saved, dated readings searchable in
@@ -944,12 +969,7 @@ function renderMomentumScanner(ctx, rows) {
     : allHistoryOutdated ? 'Saved readings are shown as exceptions while daily price history is outdated.'
       : allQuotesCurrent ? 'Current prices are available, but the history required for this filter is incomplete.'
         : `${rows.every(s => !vf(s).isLiveQuote) ? 'Saved' : 'Available'} readings are shown as exceptions; see scan coverage for the missing data.`;
-  const priceCell = s => {
-    if (vf(s).isLiveQuote) return cmpCell(s.company);
-    const c = s.company;
-    return `<span class="font-semibold text-slate-800">${c.cmp == null ? '—' : formatRupee(c.cmp, {decimals:2})}</span>
-      <div class="text-[10px] text-amber-700">Saved daily close · ${escapeHtml(c.price_date || c.bar_date || 'date unavailable')}</div>`;
-  };
+  const priceCell = s => momentumPriceCell(s, vf(s));
 
   const col = (label, build, sortValue, align = 'left') => ({ label, get: (s) => build(vf(s)), html: true, align, sortValue: (s) => sortValue(vf(s)) });
 
@@ -965,6 +985,7 @@ function renderMomentumScanner(ctx, rows) {
       { label: 'Price', get: priceCell, html: true, align: 'right', sortValue: (s) => vf(s).price ?? -1 },
       col('Strong Momentum', (v) => filterPill(v.f1), (v) => (v.f1.pass ? 1 : 0)),
       col('Volume + Momentum', (v) => filterPill(v.f2), (v) => (v.f2.pass ? 1 : 0)),
+      col('MACD Crossover', (v) => filterPill(v.f3), (v) => (v.f3.pass ? 1 : 0)),
       col('Volume vs 10D Avg', (v) => momentumVolCell(v, thresholds.volMult), (v) => v.volRatio10d ?? -1, 'right'),
       col('OI Δ%', (v) => momentumOiCell(v), (v) => v.openInterest?.changePercent ?? null, 'right'),
       col('RSI Daily', (v) => rsiLiveCell(v, 'rsiDaily'), (v) => v.rsiDaily ?? -1, 'right'),
@@ -973,27 +994,31 @@ function renderMomentumScanner(ctx, rows) {
       col('MACD', (v) => macdPill(v), (v) => (v.freshCross ? 2 : v.macdBullish ? 1 : 0)),
       col('20-DMA Status', (v) => dma20Pill(v), (v) => (v.above20dma ? 1 : 0)),
     ],
-    // The two filter columns carry their full names now, so let headings wrap to two lines
-    // instead of forcing those columns as wide as "Volume + Momentum".
+    // The three filter columns carry their full names now, so let headings wrap to two lines
+    // instead of forcing those columns as wide as "Volume + Momentum", and run dense padding so
+    // the extra filter column still fits without the page scrolling sideways.
     wrapHeads: true,
+    dense: true,
     initialSort: { key: 'RSI Daily', dir: 'desc' },
     exportName: `glow-momentum-${todayStamp()}`,
     onExport: (visible, filename) => runMomentumExport(visible, filename, thresholds),
   });
 
-  const scopeHint =
-    ctx.scope !== 'universe'
-      ? ` <span class="text-slate-400">This screener is built for the full universe — switch scope to Universe to screen every listed company.</span>`
-      : '';
+  // The scanner is universe-wide by design (see paint), so there is no "switch to Universe"
+  // hint; the count line states the full-market coverage and how many names are pending instead.
+  const pendingNote = exceptions.length
+    ? ` <span class="text-amber-700" title="These stocks can't be evaluated yet — the daily momentum data hasn't refreshed, or no live quote is available. See scan coverage below.">· ${formatNumber(exceptions.length)} pending</span>`
+    : '';
+  const universeNote = ` <span class="text-slate-400">Scanning all ${formatNumber(rows.length)} companies (Nifty 500 + the book), independent of the selected scope.</span>`;
 
   ctx.root.innerHTML = `
     ${sectionHead({
       title: meta.title,
       description:
-        'A live momentum screener across the top-500 universe. Adjust the thresholds and the list re-filters instantly.',
+        'A live, universe-wide momentum screener — every Nifty 500 company plus the book, recomputed on the live price. Adjust the thresholds and the list re-filters instantly.',
     })}
     ${momentumControls(gate, thresholds)}
-    <div class="mb-3 text-xs text-slate-500"><span class="font-semibold text-slate-700">${formatNumber(passers.length)} of ${formatNumber(evaluable.length)}</span> ${evaluable.length === 1 ? 'stock passes' : 'stocks pass'} ${escapeHtml(gateLabel)}.${unscannable ? ` ${escapeHtml(exceptionNote)}` : ''}${scopeHint}</div>
+    <div class="mb-3 text-xs text-slate-500"><span class="font-semibold text-slate-700">${formatNumber(passers.length)} of ${formatNumber(evaluable.length)}</span> ${evaluable.length === 1 ? 'stock passes' : 'stocks pass'} ${escapeHtml(gateLabel)}.${pendingNote}${unscannable ? ` ${escapeHtml(exceptionNote)}` : ''}${universeNote}</div>
     ${table.html}
     <div class="mt-6 border-t border-slate-100 pt-4 text-center">
       <button type="button" data-momentum-coverage
@@ -1028,8 +1053,10 @@ function runMomentumExport(visibleRows, filename, thresholds) {
     { header: 'Sector', key: 'sector', width: 22, get: (s) => s.company.sector || '' },
     { header: 'Price', key: 'price', width: 12, get: (s) => vf(s).price ?? null },
     { header: 'Quote source and time', key: 'quote_time', width: 40, get: (s) => vf(s).isLiveQuote ? live.priceInfo(s.company).label : `Saved daily close · ${s.company.price_date || s.company.bar_date || 'date unavailable'}` },
+    { header: 'Indicator basis and date', key: 'indicator_basis', width: 45, get:s=>vf(s).historyAligned ? `Current price with history through ${vf(s).indicatorDate}` : `Saved daily reading · ${vf(s).indicatorDate || 'date unavailable'}` },
     { header: 'Filter 1 (Strong Momentum)', key: 'f1', width: 24, get: (s) => vf(s).f1.evaluable ? yn(vf(s).f1.pass) : 'Exception' },
     { header: 'Filter 2 (Volume + Momentum)', key: 'f2', width: 26, get: (s) => vf(s).f2.evaluable ? yn(vf(s).f2.pass) : 'Exception' },
+    { header: 'Filter 3 (MACD Crossover)', key: 'f3', width: 24, get: (s) => vf(s).f3.evaluable ? yn(vf(s).f3.pass) : 'Exception' },
     { header: 'Volume / 10-day average', key: 'vol', width: 30, get: (s) => (vf(s).volRatio10d == null ? null : Number(vf(s).volRatio10d.toFixed(2))) },
     { header: 'OI change % (near-month futures)', key: 'oi_change', width: 26, get: (s) => vf(s).openInterest?.changePercent ?? null },
     { header: 'Open interest', key: 'oi', width: 18, get: (s) => vf(s).openInterest?.current ?? null },
@@ -1047,7 +1074,7 @@ function runMomentumExport(visibleRows, filename, thresholds) {
     { header: 'Above 50 DMA', key: 'd50', width: 16, get: (s) => yn(vf(s).above50dma) },
     { header: 'Above 100 DMA', key: 'd100', width: 17, get: (s) => yn(vf(s).above100dma) },
     { header: 'Above 200 DMA', key: 'd200', width: 17, get: (s) => yn(vf(s).above200dma) },
-    { header: 'Thresholds', key: 'thr', width: 44, get: () => `RSI D1>${thresholds.rsiD1}, W>${thresholds.rsiW}, M>${thresholds.rsiM}; F2 RSI D>${thresholds.rsiD2}, Vol≥${thresholds.volMult}×` },
+    { header: 'Thresholds', key: 'thr', width: 60, get: () => `RSI D1>${thresholds.rsiD1}, W>${thresholds.rsiW}, M>${thresholds.rsiM}; F2 RSI D>${thresholds.rsiD2}, Vol≥${thresholds.volMult}×; F3 RSI D>${thresholds.rsiD3}, fresh MACD cross + >20 DMA` },
   ];
   exportRows({ companyMarket: { cmpLabel: 'Price' }, filename, sheetName: 'Momentum Scanner', columns, rows }).then((ok) => {
     if (!ok) console.warn('[breakouts] momentum export did not complete — exceljs unavailable.');

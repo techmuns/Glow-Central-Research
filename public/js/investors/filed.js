@@ -951,7 +951,11 @@ async function exportFund(visible, fund) {
       ];
 
   await exportRows({ companyMarket: true,
+<<<<<<< ours
     filename: `glow-${fund.investorId}-holdings`,
+=======
+    filename: `sattva-${fund.investorId}-holdings`,
+>>>>>>> theirs
     sheetName: filing ? 'Filed holdings' : 'Fund portfolio',
     columns: [
       ...columns,

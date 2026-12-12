@@ -1,4 +1,13 @@
+<<<<<<< ours
 # Indirect theme exposure on AI Alerts (GLOW-OWNED, 28 October 2026)
+=======
+# Indirect theme exposure on AI Alerts (built on Glow 28 October 2026, ported to Sattva 29 October 2026)
+
+> **On Sattva:** the measurements and holdings named below (OneSource, Glenmark, "the book") are
+> Glow's, from where this was built. None of the mapped companies is in Sattva's book on
+> 29 October 2026, so the copies appear under Universe and Watchlist. Add a Sattva book company
+> only with a captured source that states its exposure.
+>>>>>>> theirs
 
 The desk's ask: Eli Lilly receiving an EU recommendation for an oral GLP-1 pill bears on OneSource,
 which makes injectable GLP-1 pens, and on the Indian generic semaglutide sellers. Nothing on the

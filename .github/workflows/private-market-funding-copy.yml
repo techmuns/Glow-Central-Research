@@ -1,7 +1,7 @@
 name: Private market funding copy (Inc42 table from Sattva)
 
 # GLOW-OWNED. Copies the Inc42 "Funding Galore" table that Sattva's own job captures and publishes as a
-# public GitHub release (techmuns/Sattva-Central-Research, tag private-market-news-data) into
+# public GitHub release (techmuns/Glow-Central-Research, tag private-market-news-data) into
 # public/data/private-market-news.json, the table behind News -> Private Market, its funding chart,
 # peers, the private-company alerts and the Themes tracker. Glow reads Inc42 itself only when that copy
 # has stalled (the fallback step below).
