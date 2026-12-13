@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-12T17:41:22.914Z",
+ "newsCapturedAt": "2026-12-13T01:19:32.360Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 45,
+   "count": 44,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/up-cabinet-approves-cm-kamal-scheme-6-88-mw-data-centre-in-lucknow-126121200839_1.html",
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 85,
+   "count": 86,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/pm-surya-ghar-yojana-how-households-can-get-up-to-rs-78-000-in-solar-subsidy-and-apply-for-the-money-11797099146146.html",
+     "title": "PM Surya Ghar Yojana: How households can get up to  ₹78,000 in solar subsidy and apply for the money",
+     "url": "https://www.livemint.com/money/pm-surya-ghar-yojana-how-households-can-get-up-to-rs-78-000-in-solar-subsidy-and-apply-for-the-money-11797099146146.html",
+     "publisher": "Mint",
+     "at": "2026-12-12T18:26:36.000Z",
+     "firstSeenAt": "2026-12-13T01:19:32.360Z",
+     "term": "solar"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/auto/gujarat-startup-eneg-mobility-bets-on-6-5-lakh-ev-to-take-on-cng-taxis-126121100908_1.html",
      "title": "Gujarat startup eNeg Mobility bets on ₹6.5 lakh EV to take on CNG taxis",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-01T12:54:25.000Z",
      "firstSeenAt": "2026-12-01T15:14:06.216Z",
      "term": "green hydrogen"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/acme-solar-holdings-raises-10-697-cr-for-project-financing-in-fy27-126120100693_1.html",
-     "title": "ACME Solar Holdings raises ₹10,697 cr for project financing in FY27",
-     "url": "https://www.business-standard.com/companies/news/acme-solar-holdings-raises-10-697-cr-for-project-financing-in-fy27-126120100693_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T10:26:46.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "Solar"
     }
    ]
   },
@@ -1282,8 +1282,35 @@
    ]
   },
   "AI": {
-   "count": 433,
+   "count": 436,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/ai-boom-s-biggest-leveraged-etf-bet-ends-in-crash-and-reckoning-11797121420512.html",
+     "title": "AI Boom’s Biggest Leveraged ETF Bet Ends in Crash and Reckoning",
+     "url": "https://www.livemint.com/market/ai-boom-s-biggest-leveraged-etf-bet-ends-in-crash-and-reckoning-11797121420512.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T00:23:40.000Z",
+     "firstSeenAt": "2026-12-13T01:19:32.360Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/what-can-the-dotcom-dollar-teach-us-about-the-ai-dollar-5755179",
+     "title": "What can the ‘Dot-com’ dollar teach us about the ‘AI Dollar’?",
+     "url": "https://in.investing.com/news/stock-market-news/what-can-the-dotcom-dollar-teach-us-about-the-ai-dollar-5755179",
+     "publisher": "Investing.com",
+     "at": "2026-12-12T18:34:09.000Z",
+     "firstSeenAt": "2026-12-13T01:19:32.360Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/forex-news/bitcoin-in-the-ai-age-how-real-is-the-attack-vector-5755087",
+     "title": "Bitcoin in the AI age: How real is the attack vector?",
+     "url": "https://in.investing.com/news/forex-news/bitcoin-in-the-ai-age-how-real-is-the-attack-vector-5755087",
+     "publisher": "Investing.com",
+     "at": "2026-12-12T12:52:11.000Z",
+     "firstSeenAt": "2026-12-13T01:19:32.360Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/openai-to-finalise-investment-roadmap-for-ai-data-centres-in-telangana-126121200676_1.html",
      "title": "OpenAI to finalise investment roadmap for AI, data centres in Telangana",
@@ -1525,33 +1552,6 @@
      "publisher": "Investing.com",
      "at": "2026-12-11T03:50:09.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/nvidia-s-anti-smuggling-push-could-make-it-world-s-ai-computing-gatekeeper-126121100150_1.html",
-     "title": "Nvidia's anti-smuggling push could make it world's AI computing gatekeeper",
-     "url": "https://www.business-standard.com/world-news/nvidia-s-anti-smuggling-push-could-make-it-world-s-ai-computing-gatekeeper-126121100150_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T03:42:54.000Z",
-     "firstSeenAt": "2026-12-11T06:28:53.815Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/anthropic-raises-ai-self-training-risk-assessment-from-low-to-uncertain-126121100136_1.html",
-     "title": "Anthropic raises AI self-training risk assessment from 'low' to 'uncertain'",
-     "url": "https://www.business-standard.com/technology/tech-news/anthropic-raises-ai-self-training-risk-assessment-from-low-to-uncertain-126121100136_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T03:32:07.000Z",
-     "firstSeenAt": "2026-12-11T06:28:53.815Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/jensen-huang-plans-to-tighten-nvidias-grip-on-ai-chips-what-changes-and-why-indias-yotta-neysa-could-face-hurdles-11796952882533.html",
-     "title": "Jensen Huang plans to tighten Nvidia's grip on AI chips: What changes and why India's Yotta, Neysa could face hurdles",
-     "url": "https://www.livemint.com/companies/news/jensen-huang-plans-to-tighten-nvidias-grip-on-ai-chips-what-changes-and-why-indias-yotta-neysa-could-face-hurdles-11796952882533.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T02:04:36.000Z",
-     "firstSeenAt": "2026-12-11T03:19:32.476Z",
      "term": "AI"
     }
    ]
@@ -4995,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-12T22:45:47.208Z"
+ "generatedAt": "2026-12-13T01:20:32.730Z"
 }
