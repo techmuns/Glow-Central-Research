@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-13T01:19:32.360Z",
+ "newsCapturedAt": "2026-12-13T04:57:14.515Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 44,
+   "count": 45,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/hiring-in-saas-sector-falls-7-focus-shifts-to-specialised-skills-report-126121200747_1.html",
+     "title": "Hiring in SaaS sector falls 7%; focus shifts to specialised skills: Report",
+     "url": "https://www.business-standard.com/industry/news/hiring-in-saas-sector-falls-7-focus-shifts-to-specialised-skills-report-126121200747_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T04:18:41.000Z",
+     "firstSeenAt": "2026-12-13T04:57:14.515Z",
+     "term": "SaaS"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/up-cabinet-approves-cm-kamal-scheme-6-88-mw-data-centre-in-lucknow-126121200839_1.html",
      "title": "UP Cabinet approves CM Kamal scheme; 6.88 MW data centre in Lucknow",
@@ -818,15 +827,6 @@
      "at": "2026-11-24T00:30:56.000Z",
      "firstSeenAt": "2026-11-24T00:34:57.612Z",
      "term": "data centre"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/banking/ai-risks-reserve-bank-of-india-nudge-spur-a-cybersecurity-talent-rush-126112301463_1.html",
-     "title": "AI risks, Reserve Bank of India nudge spur a cybersecurity talent rush",
-     "url": "https://www.business-standard.com/industry/banking/ai-risks-reserve-bank-of-india-nudge-spur-a-cybersecurity-talent-rush-126112301463_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T18:24:23.000Z",
-     "firstSeenAt": "2026-11-23T19:32:32.254Z",
-     "term": "cybersecurity"
     }
    ]
   },
@@ -1282,8 +1282,35 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 439,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/google-suspends-work-with-20-billion-ai-data-labeler-mercor-what-we-know-so-far-11797135363648.html",
+     "title": "Google suspends work with $20 billion AI data labeler Mercor: What we know so far",
+     "url": "https://www.livemint.com/companies/google-suspends-work-with-20-billion-ai-data-labeler-mercor-what-we-know-so-far-11797135363648.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T04:18:39.000Z",
+     "firstSeenAt": "2026-12-13T04:57:14.515Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/coreweaves-nasdaq-100-exit-65-billion-market-value-wipeout-whats-going-wrong-at-the-ai-cloud-firm-11797127318407.html",
+     "title": "CoreWeave's Nasdaq-100 exit, $65 billion market value wipeout: What's going wrong at the AI cloud firm?",
+     "url": "https://www.livemint.com/companies/news/coreweaves-nasdaq-100-exit-65-billion-market-value-wipeout-whats-going-wrong-at-the-ai-cloud-firm-11797127318407.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T02:30:38.000Z",
+     "firstSeenAt": "2026-12-13T04:57:14.515Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/people/too-late-to-balance-things-anthropic-s-first-investor-warns-of-ai-safety-risks-calls-it-russian-roulette-11797124818158.html",
+     "title": "‘Too late to balance things’: Anthropic’s first investor warns of AI safety risks, calls it ‘Russian roulette’",
+     "url": "https://www.livemint.com/companies/people/too-late-to-balance-things-anthropic-s-first-investor-warns-of-ai-safety-risks-calls-it-russian-roulette-11797124818158.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T01:46:35.000Z",
+     "firstSeenAt": "2026-12-13T04:57:14.515Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/ai-boom-s-biggest-leveraged-etf-bet-ends-in-crash-and-reckoning-11797121420512.html",
      "title": "AI Boom’s Biggest Leveraged ETF Bet Ends in Crash and Reckoning",
@@ -1291,6 +1318,24 @@
      "publisher": "Mint",
      "at": "2026-12-13T00:23:40.000Z",
      "firstSeenAt": "2026-12-13T01:19:32.360Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/5-urgent-governance-challenges-ai-must-answer-5755219",
+     "title": "5 urgent governance challenges AI must answer",
+     "url": "https://in.investing.com/news/stock-market-news/5-urgent-governance-challenges-ai-must-answer-5755219",
+     "publisher": "Investing.com",
+     "at": "2026-12-12T21:08:11.000Z",
+     "firstSeenAt": "2026-12-13T04:57:14.515Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/economy-news/britains-burnham-to-push-for-global-ai-safety-agreement-at-g20-summit-5755216",
+     "title": "Britain’s Burnham to push for global AI safety agreement at G20 summit",
+     "url": "https://in.investing.com/news/economy-news/britains-burnham-to-push-for-global-ai-safety-agreement-at-g20-summit-5755216",
+     "publisher": "Investing.com",
+     "at": "2026-12-12T20:42:12.000Z",
+     "firstSeenAt": "2026-12-13T04:57:14.515Z",
      "term": "AI"
     },
     {
@@ -1508,51 +1553,6 @@
      "at": "2026-12-11T07:04:00.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/mark-to-market/coforge-wants-ai-to-rewrite-its-growth-story-can-it-deliver-11796966171951.html",
-     "title": "Coforge wants AI to rewrite its growth story. Can it deliver?",
-     "url": "https://www.livemint.com/market/mark-to-market/coforge-wants-ai-to-rewrite-its-growth-story-can-it-deliver-11796966171951.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T06:37:18.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/meta-brings-cloud-storage-paid-ai-features-to-edits-video-editing-app-126121100365_1.html",
-     "title": "Meta brings cloud storage, paid AI features to Edits video editing app",
-     "url": "https://www.business-standard.com/technology/tech-news/meta-brings-cloud-storage-paid-ai-features-to-edits-video-editing-app-126121100365_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T06:22:56.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/cryptocurrency/bitcoin-price-today-fails-to-hold-rebound-slips-to-46-000-levels-amid-fears-over-ai-heres-what-experts-say-on-outlook-11796960320506.html",
-     "title": "Bitcoin price today fails to hold rebound, slips to $46,000 levels amid AI fears — Here's what experts say on outlook",
-     "url": "https://www.livemint.com/market/cryptocurrency/bitcoin-price-today-fails-to-hold-rebound-slips-to-46-000-levels-amid-fears-over-ai-heres-what-experts-say-on-outlook-11796960320506.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T05:33:02.000Z",
-     "firstSeenAt": "2026-12-11T06:28:53.815Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/what-happens-to-the-us-dollar-if-the-ai-bubble-bursts-3-reasons-deutsche-bank-is-worried-11796961321933.html",
-     "title": "What happens to US dollar if AI bubble bursts? 3 reasons Deutsche Bank is worried",
-     "url": "https://www.livemint.com/market/what-happens-to-the-us-dollar-if-the-ai-bubble-bursts-3-reasons-deutsche-bank-is-worried-11796961321933.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T04:15:43.000Z",
-     "firstSeenAt": "2026-12-11T06:28:53.815Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/economy-news/tech-selloff-deepens-amid-ai-anxiety-treasuries-gain--whats-moving-markets-5753090",
-     "title": "Tech selloff deepens amid AI anxiety; Treasuries gain - what’s moving markets",
-     "url": "https://in.investing.com/news/economy-news/tech-selloff-deepens-amid-ai-anxiety-treasuries-gain--whats-moving-markets-5753090",
-     "publisher": "Investing.com",
-     "at": "2026-12-11T03:50:09.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
     }
    ]
   },
@@ -1625,7 +1625,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 32,
+   "count": 31,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/blueprint-defence-magazine/reports/combat-robotics-at-play-126120700335_1.html",
@@ -1900,7 +1900,7 @@
    ]
   },
   "Deeptech": {
-   "count": 33,
+   "count": 32,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/bertelsmann-india-investments-looks-to-deepen-bets-on-deep-tech-startups-126121100991_1.html",
@@ -2175,7 +2175,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 22,
+   "count": 21,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/media/entertainment/gen-z-less-likely-to-consider-major-ott-platforms-survey-finds/articleshow/136653901.cms",
@@ -2365,15 +2365,6 @@
      "at": "2026-11-13T11:39:38.000Z",
      "firstSeenAt": "2026-11-13T16:29:36.506Z",
      "term": "OTT"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/cricket/news/nz-vs-ind-4th-odi-live-streaming-where-to-watch-today-s-cricket-match-126111200220_1.html",
-     "title": "NZ vs IND 4th ODI live streaming: Where to watch today's cricket match?",
-     "url": "https://www.business-standard.com/cricket/news/nz-vs-ind-4th-odi-live-streaming-where-to-watch-today-s-cricket-match-126111200220_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-13T01:30:08.000Z",
-     "firstSeenAt": "2026-11-13T01:57:24.373Z",
-     "term": "streaming"
     }
    ]
   },
@@ -2401,7 +2392,7 @@
    ]
   },
   "Traveltech": {
-   "count": 49,
+   "count": 48,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/kerala-s-jatayu-tourism-project-investors-seek-cancellation-of-concession-126121100218_1.html",
@@ -4557,7 +4548,7 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 13,
+   "count": 12,
    "items": [
     {
      "id": "14097495",
@@ -4666,15 +4657,6 @@
      "at": "2026-11-15T04:12:11.000Z",
      "firstSeenAt": "2026-11-15T10:16:25.948Z",
      "term": "power demand"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/power/power-transmission-developers-seek-relief-for-projects-hit-by-interconnection-delays/articleshow/135787705.cms",
-     "title": "Power transmission developers seek relief for projects hit by interconnection delays",
-     "url": "https://economictimes.indiatimes.com/industry/energy/power/power-transmission-developers-seek-relief-for-projects-hit-by-interconnection-delays/articleshow/135787705.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-13T03:17:41.000Z",
-     "firstSeenAt": "2026-11-13T07:19:23.495Z",
-     "term": "Power transmission"
     }
    ]
   },
@@ -4995,5 +4977,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-13T01:20:32.730Z"
+ "generatedAt": "2026-12-13T05:53:15.317Z"
 }
