@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-13T07:48:43.381Z",
+ "newsCapturedAt": "2026-12-13T14:35:04.863Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
    "count": 100,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/planning-a-holiday-from-zero-forex-markup-to-flight-discounts-credit-card-travel-benefits-that-can-save-you-money-11797163825463.html",
+     "title": "Planning a holiday? From zero forex markup to flight discounts, Credit card travel benefits that can save you money",
+     "url": "https://www.livemint.com/money/personal-finance/planning-a-holiday-from-zero-forex-markup-to-flight-discounts-credit-card-travel-benefits-that-can-save-you-money-11797163825463.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T12:25:32.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "Credit card"
+    },
     {
      "id": "mint:www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
      "title": "Consumer commission orders Keralam Gramin Bank to pay  ₹75,000 compensation for failed UPI transaction — Details",
@@ -268,21 +277,21 @@
      "at": "2026-12-01T17:55:07.000Z",
      "firstSeenAt": "2026-12-01T19:08:27.311Z",
      "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/rbi-digital-payments-index-rises-to-536-85-up-over-8-in-march-2026-126120101052_1.html",
-     "title": "RBI Digital Payments Index rises to 536.85, up over 8% in March 2026",
-     "url": "https://www.business-standard.com/finance/news/rbi-digital-payments-index-rises-to-536-85-up-over-8-in-march-2026-126120101052_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T13:21:05.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "Digital Payments"
     }
    ]
   },
   "Ecommerce": {
-   "count": 57,
+   "count": 58,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/blue-dart-eyes-indian-railways-tie-up-cross-border-e-commerce-growth-11797146375788.html",
+     "title": "Blue Dart eyes Indian Railways tie-up, cross-border e-commerce growth",
+     "url": "https://www.livemint.com/companies/news/blue-dart-eyes-indian-railways-tie-up-cross-border-e-commerce-growth-11797146375788.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T11:04:07.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "e-commerce"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/itc-takes-dark-fantasy-beyond-metros-taps-quick-commerce-for-growth-126121300222_1.html",
      "title": "ITC takes Dark Fantasy beyond metros, taps quick commerce for growth",
@@ -543,20 +552,11 @@
      "at": "2026-12-01T00:30:00.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "D2C"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/meesho-board-members-rohit-bhagat-and-mohit-bhatnagar-resign-who-are-they-and-why-did-they-step-down-11796052486972.html",
-     "title": "Meesho board members Rohit Bhagat and Mohit Bhatnagar resign: Who are they and why did they step down?",
-     "url": "https://www.livemint.com/companies/people/meesho-board-members-rohit-bhagat-and-mohit-bhatnagar-resign-who-are-they-and-why-did-they-step-down-11796052486972.html",
-     "publisher": "Mint",
-     "at": "2026-11-30T16:02:06.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Meesho"
     }
    ]
   },
   "Enterprise Tech": {
-   "count": 44,
+   "count": 42,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/hiring-in-saas-sector-falls-7-focus-shifts-to-specialised-skills-report-126121200747_1.html",
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 86,
+   "count": 81,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/morth-proposes-ev-battery-aadhaar-rollout-in-2028-despite-siam-opposition-126121300664_1.html",
+     "title": "MoRTH proposes EV battery Aadhaar rollout in 2028 despite Siam opposition",
+     "url": "https://www.business-standard.com/industry/news/morth-proposes-ev-battery-aadhaar-rollout-in-2028-despite-siam-opposition-126121300664_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T13:27:44.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "EV"
+    },
     {
      "id": "mint:www.livemint.com/money/investing-in-rooftop-solar-noida-couples-case-shows-why-you-must-check-power-generation-and-warranties-11797142874105.html",
      "title": "Investing in rooftop solar? Noida couple's case shows why you must check power generation and warranties",
@@ -841,6 +850,15 @@
      "at": "2026-12-13T06:29:46.000Z",
      "firstSeenAt": "2026-12-13T06:57:58.462Z",
      "term": "solar"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/auto/cars-uvs/volkswagen-weighs-cng-entry-in-india-before-ev-push-plans-new-compact-suv-for-2027/articleshow/136694908.cms",
+     "title": "Volkswagen's next big India bet may not be an EV",
+     "url": "https://economictimes.indiatimes.com/industry/auto/cars-uvs/volkswagen-weighs-cng-entry-in-india-before-ev-push-plans-new-compact-suv-for-2027/articleshow/136694908.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-13T05:57:20.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "EV"
     },
     {
      "id": "mint:www.livemint.com/money/pm-surya-ghar-yojana-how-households-can-get-up-to-rs-78-000-in-solar-subsidy-and-apply-for-the-money-11797099146146.html",
@@ -1084,30 +1102,21 @@
      "at": "2026-12-02T08:20:32.000Z",
      "firstSeenAt": "2026-12-02T10:04:53.210Z",
      "term": "EV"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/acme-solar-secures-rs-2554-crore-project-financing-from-iifcl/articleshow/136346375.cms",
-     "title": "Acme Solar secures Rs 2,554 crore financing from IIFCL",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/acme-solar-secures-rs-2554-crore-project-financing-from-iifcl/articleshow/136346375.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T19:13:39.000Z",
-     "firstSeenAt": "2026-12-02T05:04:09.163Z",
-     "term": "Solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/rayzon-solar-bets-2-200-cr-on-5-1-gw-solar-cell-manufacturing-facility-126113001185_1.html",
-     "title": "Rayzon Solar bets ₹2,200 cr on 5.1 Gw solar cell manufacturing facility",
-     "url": "https://www.business-standard.com/companies/news/rayzon-solar-bets-2-200-cr-on-5-1-gw-solar-cell-manufacturing-facility-126113001185_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T18:44:54.000Z",
-     "firstSeenAt": "2026-12-01T19:08:27.311Z",
-     "term": "Solar"
     }
    ]
   },
   "Healthtech": {
-   "count": 19,
+   "count": 20,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-canada-trade-deal-medtech-pharma-sectors-see-limited-gains-126121300602_1.html",
+     "title": "India-Canada trade deal: Medtech, pharma sectors see limited gains",
+     "url": "https://www.business-standard.com/industry/news/india-canada-trade-deal-medtech-pharma-sectors-see-limited-gains-126121300602_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T14:15:14.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "Medtech"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/improving-margins-capacity-expansion-to-drive-gains-for-max-healthcare-126121001104_1.html",
      "title": "Improving margins, capacity expansion to drive gains for Max Healthcare",
@@ -1282,8 +1291,44 @@
    ]
   },
   "AI": {
-   "count": 430,
+   "count": 434,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/learn-transform-every-2-3-years-aws-s-vp-agentic-ai-to-young-engineers-126121300516_1.html",
+     "title": "Learn, transform every 2-3 years: AWS's VP Agentic AI to young engineers",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/learn-transform-every-2-3-years-aws-s-vp-agentic-ai-to-young-engineers-126121300516_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T11:31:17.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "Agentic"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/goldman-sachs-weighs-10-per-cent-cut-in-junior-banker-hiring-as-ai-boosts-productivity-what-it-means-11797158129061.html",
+     "title": "Goldman Sachs weighs 10% cut in junior banker hiring as AI boosts productivity: What lies ahead for freshers?",
+     "url": "https://www.livemint.com/companies/news/goldman-sachs-weighs-10-per-cent-cut-in-junior-banker-hiring-as-ai-boosts-productivity-what-it-means-11797158129061.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T11:28:55.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/ai-bust-fears-grab-xi-s-attention-as-china-braces-for-us-spending-fallout-126121300328_1.html",
+     "title": "AI bust fears grab Xi's attention as China braces for US spending fallout",
+     "url": "https://www.business-standard.com/world-news/ai-bust-fears-grab-xi-s-attention-as-china-braces-for-us-spending-fallout-126121300328_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T07:44:56.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/bofa-says-buy-this-market-given-concerns-about-the-ai-capex-cycle-5755371",
+     "title": "BofA says buy this market given concerns about the AI capex cycle",
+     "url": "https://in.investing.com/news/stock-market-news/bofa-says-buy-this-market-given-concerns-about-the-ai-capex-cycle-5755371",
+     "publisher": "Investing.com",
+     "at": "2026-12-13T07:08:09.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/google-suspends-work-with-20-billion-ai-data-labeler-mercor-what-we-know-so-far-11797135363648.html",
      "title": "Google suspends work with $20 billion AI data labeler Mercor: What we know so far",
@@ -1517,42 +1562,6 @@
      "at": "2026-12-11T10:43:58.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/forex/rupee-gains-on-week-as-oil-prices-drop-ai-worries-draw-foreign-flows/articleshow/136651307.cms",
-     "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-     "url": "https://economictimes.indiatimes.com/markets/forex/rupee-gains-on-week-as-oil-prices-drop-ai-worries-draw-foreign-flows/articleshow/136651307.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T10:20:48.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/us-ai-models-pull-ahead-china-cheaper-ai-edge-fades-126121100490_1.html",
-     "title": "Chinese AI models lose ground as US rivals improve performance, cut costs",
-     "url": "https://www.business-standard.com/world-news/us-ai-models-pull-ahead-china-cheaper-ai-edge-fades-126121100490_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T07:42:50.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/ai-can-discover-new-drugs-faster-but-india-has-a-bigger-pharma-problem-to-solve/articleshow/136646384.cms",
-     "title": "AI can discover new drugs faster, but India has a bigger pharma problem to solve",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/ai-can-discover-new-drugs-faster-but-india-has-a-bigger-pharma-problem-to-solve/articleshow/136646384.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T07:11:14.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/gold-silver-outlook-us-dollar-breaks-ranks-as-ai-trade-unravels-200641762",
-     "title": "Gold, Silver Outlook: US Dollar Breaks Ranks as AI Trade Unravels",
-     "url": "https://in.investing.com/analysis/gold-silver-outlook-us-dollar-breaks-ranks-as-ai-trade-unravels-200641762",
-     "publisher": "Investing.com",
-     "at": "2026-12-11T07:04:00.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
     }
    ]
   },
@@ -1625,8 +1634,26 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 31,
+   "count": 33,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-up-cm-launch-military-drone-technology-hub-at-iit-kanpur-126121300568_1.html",
+     "title": "Rajnath Singh, UP CM launch military drone technology hub at IIT Kanpur",
+     "url": "https://www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-up-cm-launch-military-drone-technology-hub-at-iit-kanpur-126121300568_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T11:52:55.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "drone"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/defence/defence-minister-rajnath-singh-calls-for-indigenous-drone-and-counter-drone-ecosystem-at-iit-kanpur/articleshow/136698610.cms",
+     "title": "Rajnath Singh pushes homegrown drone tech at IIT-K",
+     "url": "https://economictimes.indiatimes.com/news/defence/defence-minister-rajnath-singh-calls-for-indigenous-drone-and-counter-drone-ecosystem-at-iit-kanpur/articleshow/136698610.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-13T10:21:26.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "drone"
+    },
     {
      "id": "business-standard:www.business-standard.com/blueprint-defence-magazine/reports/combat-robotics-at-play-126120700335_1.html",
      "title": "Combat robotics at play",
@@ -1878,30 +1905,21 @@
      "at": "2026-11-18T04:26:27.000Z",
      "firstSeenAt": "2026-11-18T08:23:44.624Z",
      "term": "drone"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/russia-says-it-shot-down-record-1-336-ukrainian-drones-in-overnight-attacks-126111700009_1.html",
-     "title": "Russia says it shot down record 1,336 Ukrainian drones in overnight attacks",
-     "url": "https://www.business-standard.com/world-news/russia-says-it-shot-down-record-1-336-ukrainian-drones-in-overnight-attacks-126111700009_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T03:01:25.000Z",
-     "firstSeenAt": "2026-11-17T03:20:25.006Z",
-     "term": "drones"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/vaishnaw-stresses-need-for-india-to-make-own-semiconductor-machinery-126111401149_1.html",
-     "title": "Vaishnaw stresses need for India to make own semiconductor machinery",
-     "url": "https://www.business-standard.com/industry/news/vaishnaw-stresses-need-for-india-to-make-own-semiconductor-machinery-126111401149_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-14T14:22:08.000Z",
-     "firstSeenAt": "2026-11-14T16:42:20.854Z",
-     "term": "semiconductor"
     }
    ]
   },
   "Deeptech": {
-   "count": 32,
+   "count": 31,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/dubais-lab-of-future-expands-to-mumbai-how-it-aims-to-strengthen-deep-tech-learning-11797146756182.html",
+     "title": "Dubai's Lab of  Future expands to Mumbai: How it aims to strengthen deep-tech learning",
+     "url": "https://www.livemint.com/companies/news/dubais-lab-of-future-expands-to-mumbai-how-it-aims-to-strengthen-deep-tech-learning-11797146756182.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T07:37:31.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "deep-tech"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/bertelsmann-india-investments-looks-to-deepen-bets-on-deep-tech-startups-126121100991_1.html",
      "title": "Bertelsmann India Investments looks to deepen bets on deep-tech startups",
@@ -2162,20 +2180,11 @@
      "at": "2026-11-15T06:55:00.000Z",
      "firstSeenAt": "2026-11-15T07:48:58.018Z",
      "term": "satellites"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/telecom/telecom-news/from-bicycle-crankshafts-to-satellites-sunil-mittals-50-year-journey-and-his-next-big-bet-on-ai/articleshow/135848637.cms",
-     "title": "Bicycle crankshafts to satellites: Mittal's journey",
-     "url": "https://economictimes.indiatimes.com/industry/telecom/telecom-news/from-bicycle-crankshafts-to-satellites-sunil-mittals-50-year-journey-and-his-next-big-bet-on-ai/articleshow/135848637.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-15T06:03:36.000Z",
-     "firstSeenAt": "2026-11-15T07:48:58.018Z",
-     "term": "satellites"
     }
    ]
   },
   "Media & Entertainment": {
-   "count": 22,
+   "count": 20,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-1st-odi-live-streaming-when-and-where-to-watch-ind-vs-sl-match-live-on-tv-and-online/articleshow/136693875.cms",
@@ -2356,24 +2365,6 @@
      "at": "2026-11-14T06:08:08.000Z",
      "firstSeenAt": "2026-11-14T06:19:25.323Z",
      "term": "creator economy"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/entertainment/ramayana-box-office-collection-crosses-rs-1-000-crore-worldwide-in-8-days-nc-126111301215_1.html",
-     "title": "Ramayana box office collection crosses Rs 1,000 crore worldwide in 8 days",
-     "url": "https://www.business-standard.com/entertainment/ramayana-box-office-collection-crosses-rs-1-000-crore-worldwide-in-8-days-nc-126111301215_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-13T11:51:27.000Z",
-     "firstSeenAt": "2026-11-13T16:29:36.506Z",
-     "term": "box office"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-jailer-2-daayra-ranabaali-and-more-to-watch-nc-126111301189_1.html",
-     "title": "OTT releases this week: Jailer 2, Daayra, Ranabaali and more to watch",
-     "url": "https://www.business-standard.com/entertainment/ott-releases-this-week-jailer-2-daayra-ranabaali-and-more-to-watch-nc-126111301189_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-13T11:39:38.000Z",
-     "firstSeenAt": "2026-11-13T16:29:36.506Z",
-     "term": "OTT"
     }
    ]
   },
@@ -2679,6 +2670,15 @@
    "count": 32,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/economy/news/india-canada-trade-deal-to-boost-exports-jobs-protect-farmers-bjp-126121300476_1.html",
+     "title": "India-Canada trade deal to boost exports, jobs, protect farmers: BJP",
+     "url": "https://www.business-standard.com/economy/news/india-canada-trade-deal-to-boost-exports-jobs-protect-farmers-bjp-126121300476_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T10:29:44.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "farmers"
+    },
+    {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/agriculture/patchy-rainfall-low-reservoirs-threaten-rabi-output/articleshow/136665749.cms",
      "title": "Patchy rainfall, low reservoirs threaten rabi output",
      "url": "https://economictimes.indiatimes.com/news/economy/agriculture/patchy-rainfall-low-reservoirs-threaten-rabi-output/articleshow/136665749.cms",
@@ -2938,21 +2938,21 @@
      "at": "2026-11-18T02:46:21.000Z",
      "firstSeenAt": "2026-11-18T03:27:34.632Z",
      "term": "Crop"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/wheat-sowing-down-15-so-far-overall-rabi-crops-coverage-falls-11-126111700853_1.html",
-     "title": "Wheat sowing down 15% so far; overall rabi crops coverage falls 11%",
-     "url": "https://www.business-standard.com/industry/agriculture/wheat-sowing-down-15-so-far-overall-rabi-crops-coverage-falls-11-126111700853_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T11:29:21.000Z",
-     "firstSeenAt": "2026-11-17T14:05:34.671Z",
-     "term": "rabi"
     }
    ]
   },
   "Proptech": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/aditya-birla-real-estate-targets-10-fold-rise-in-rental-income-to-1-500-cr-126121300427_1.html",
+     "title": "Aditya Birla Real Estate targets 10-fold rise in rental income to ₹1,500 cr",
+     "url": "https://www.business-standard.com/companies/news/aditya-birla-real-estate-targets-10-fold-rise-in-rental-income-to-1-500-cr-126121300427_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T09:55:47.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "Real Estate"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/large-mid-and-small-cap-funds-gold-silver-real-estate-fds-g-secs-where-did-your-money-gain-the-most-in-2026-11797045391823.html",
      "title": "Large-, mid- and small-cap funds, gold, silver, real estate, FDs, G-Secs: Where did your money gain the most in 2026?",
@@ -3735,6 +3735,15 @@
    "count": 52,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/industry/auto/india-canada-fta-zero-duty-auto-components-exports-cepa-126121300413_1.html",
+     "title": "India-Canada FTA opens new export opportunities for auto component makers",
+     "url": "https://www.business-standard.com/industry/auto/india-canada-fta-zero-duty-auto-components-exports-cepa-126121300413_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T09:13:34.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "auto component"
+    },
+    {
      "id": "business-standard:www.business-standard.com/india-news/massive-blaze-at-auto-parts-plant-in-imt-manesar-firefighting-ops-underway-126121200236_1.html",
      "title": "Massive blaze at auto parts plant in IMT Manesar, firefighting ops underway",
      "url": "https://www.business-standard.com/india-news/massive-blaze-at-auto-parts-plant-in-imt-manesar-firefighting-ops-underway-126121200236_1.html",
@@ -3994,21 +4003,39 @@
      "at": "2026-11-25T11:05:34.000Z",
      "firstSeenAt": "2026-11-25T12:15:02.322Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/cabinet-clears-11k-cr-scheme-to-boost-construction-equipment-manufacturing-126112500678_1.html",
-     "title": "Cabinet clears ₹11k cr scheme to boost construction equipment manufacturing",
-     "url": "https://www.business-standard.com/industry/news/cabinet-clears-11k-cr-scheme-to-boost-construction-equipment-manufacturing-126112500678_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T10:06:47.000Z",
-     "firstSeenAt": "2026-11-25T11:04:37.482Z",
-     "term": "manufacturing"
     }
    ]
   },
   "Oil & Gas": {
-   "count": 40,
+   "count": 42,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/cpi-wpi-inflation-crude-oil-prices-fii-flows-to-guide-markets-this-week-126121300399_1.html",
+     "title": "CPI, WPI inflation, crude oil prices, FII flows to guide markets this week",
+     "url": "https://www.business-standard.com/markets/news/cpi-wpi-inflation-crude-oil-prices-fii-flows-to-guide-markets-this-week-126121300399_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T09:18:40.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "crude oil"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articlesh",
+     "title": "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement",
+     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articleshow/136696056.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-13T07:13:36.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "ONGC"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/from-election-day-petition-to-settlement-ongc-s-13-yr-gas-dispute-ends-126121300287_1.html",
+     "title": "From election-day petition to settlement: ONGC's 13 yr gas dispute ends",
+     "url": "https://www.business-standard.com/companies/news/from-election-day-petition-to-settlement-ongc-s-13-yr-gas-dispute-ends-126121300287_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T07:09:34.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "ONGC"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/nagaland-assembly-seeks-resumption-of-oil-exploration-after-32-year-halt-126121200643_1.html",
      "title": "Nagaland Assembly seeks resumption of oil exploration after 32-year halt",
@@ -4251,39 +4278,21 @@
      "at": "2026-11-18T06:36:17.000Z",
      "firstSeenAt": "2026-11-18T08:23:44.624Z",
      "term": "crude oil"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/scaling-cbg-could-save-india-20-6-bn-in-annual-lng-imports-by-2030-study-126111701235_1.html",
-     "title": "Scaling CBG could save India $20.6 bn in annual LNG imports by 2030: Study",
-     "url": "https://www.business-standard.com/industry/news/scaling-cbg-could-save-india-20-6-bn-in-annual-lng-imports-by-2030-study-126111701235_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T14:20:24.000Z",
-     "firstSeenAt": "2026-11-17T14:40:27.256Z",
-     "term": "LNG"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/vedanta-block-transfer-to-ongc-sends-wrong-signal-to-investors-agarwal-126111701040_1.html",
-     "title": "Vedanta block transfer to ONGC sends wrong signal to investors: Agarwal",
-     "url": "https://www.business-standard.com/industry/news/vedanta-block-transfer-to-ongc-sends-wrong-signal-to-investors-agarwal-126111701040_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T12:33:25.000Z",
-     "firstSeenAt": "2026-11-17T14:05:34.671Z",
-     "term": "ONGC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/ongc-gas-leak-in-andhra-pradeshs-konaseema-forces-evacuation-of-around-800-people/articleshow/135925489.cms",
-     "title": "ONGC gas leak in Andhra Pradesh's Konaseema forces evacuation of around 800 people",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/ongc-gas-leak-in-andhra-pradeshs-konaseema-forces-evacuation-of-around-800-people/articleshow/135925489.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-17T12:24:25.000Z",
-     "firstSeenAt": "2026-11-17T14:05:34.671Z",
-     "term": "ONGC"
     }
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 119,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/mutual-fund-lite-tax-clarity-cbdt-scheme-migration-capital-gains-126121300343_1.html",
+     "title": "Mutual Fund Lite faces tax hurdle as industry seeks clarity from CBDT",
+     "url": "https://www.business-standard.com/industry/news/mutual-fund-lite-tax-clarity-cbdt-scheme-migration-capital-gains-126121300343_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T07:59:18.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "Mutual Fund"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/mf/analysis/new-fund-offers-5-mutual-funds-and-1-sif-will-open-for-subscription-this-week-check-dates-and-key-detailsme/slideshow/136695423.cms",
      "title": "New fund offers: 5 mutual funds and 1 SIF will open for subscription this week. Check dates and key details",
@@ -4544,21 +4553,21 @@
      "at": "2026-12-07T18:47:50.000Z",
      "firstSeenAt": "2026-12-08T02:14:06.258Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/international-mutual-funds-edelweiss-hsbc-reopen-select-schemes-sip-curbs-continue-in-35-funds-11796660981314.html",
-     "title": "International Mutual Funds: Edelweiss, HSBC reopen select schemes; SIP curbs continue in 35 funds",
-     "url": "https://www.livemint.com/money/personal-finance/international-mutual-funds-edelweiss-hsbc-reopen-select-schemes-sip-curbs-continue-in-35-funds-11796660981314.html",
-     "publisher": "Mint",
-     "at": "2026-12-07T17:44:37.000Z",
-     "firstSeenAt": "2026-12-07T23:55:06.514Z",
-     "term": "Mutual Funds"
     }
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 12,
+   "count": 13,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/ukraine-slows-russian-advances-as-strikes-put-power-grid-civilians-at-risk-126121300453_1.html",
+     "title": "Ukraine slows Russian advances as strikes put power grid, civilians at risk",
+     "url": "https://www.business-standard.com/world-news/ukraine-slows-russian-advances-as-strikes-put-power-grid-civilians-at-risk-126121300453_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T09:59:28.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "power grid"
+    },
     {
      "id": "14097495",
      "title": "Nomura sees power demand growth slowing to 4-5% in 2027, projects up to 94% EBITDA growth for renewable energy players",
@@ -4672,6 +4681,15 @@
   "Infrastructure": {
    "count": 38,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/adb-nabfid-initiative-to-boost-infrastructure-firms-access-to-long-term-bond-financing/articleshow/136698192.cms",
+     "title": "ADB-NaBFID initiative to boost infrastructure firms' access to long-term bond financing",
+     "url": "https://economictimes.indiatimes.com/industry/banking/finance/adb-nabfid-initiative-to-boost-infrastructure-firms-access-to-long-term-bond-financing/articleshow/136698192.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-13T09:45:31.000Z",
+     "firstSeenAt": "2026-12-13T14:28:48.610Z",
+     "term": "infrastructure"
+    },
     {
      "id": "mint:www.livemint.com/market/stock-market-news/pros-and-cons-of-investing-in-afcons-infrastructure-11796986985739.html",
      "title": "Pros and cons of investing in Afcons Infrastructure",
@@ -4932,15 +4950,6 @@
      "at": "2026-11-23T15:27:24.000Z",
      "firstSeenAt": "2026-11-23T16:20:11.344Z",
      "term": "highway"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/50000-km-highways-40-defects-92088-problems-detected-in-just-2-months-how-nhai-dashcams-will-keep-contractors-on-their",
-     "title": "50,000 km highways under dashcam watch",
-     "url": "https://economictimes.indiatimes.com/industry/transportation/roadways/50000-km-highways-40-defects-92088-problems-detected-in-just-2-months-how-nhai-dashcams-will-keep-contractors-on-their-toes/articleshow/136089811.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-23T05:12:03.000Z",
-     "firstSeenAt": "2026-11-23T07:06:41.202Z",
-     "term": "highways"
     }
    ]
   },
@@ -4986,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-13T09:49:30.498Z"
+ "generatedAt": "2026-12-13T14:36:08.200Z"
 }
