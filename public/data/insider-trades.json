@@ -3,10 +3,10 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-12T15:02:06.225Z",
-  "oldestDataAt": "2026-12-12T15:02:06.225Z",
-  "from": "2025-12-12",
-  "to": "2026-12-12",
+  "capturedAt": "2026-12-13T04:25:46.008Z",
+  "oldestDataAt": "2026-12-13T04:25:46.008Z",
+  "from": "2025-12-13",
+  "to": "2026-12-13",
   "windowDays": 365,
   "coverageFrom": "2026-09-08",
   "scope": "exchange",
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-12T15:02:06.225Z",
+      "capturedAt": "2026-12-13T04:25:46.008Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-12T15:02:06.225Z",
+      "capturedAt": "2026-12-13T04:25:46.008Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-12T15:02:06.225Z",
+      "capturedAt": "2026-12-13T04:25:46.008Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,15 +67,15 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-12T15:02:06.225Z",
+      "capturedAt": "2026-12-13T04:25:46.008Z",
       "coverageFrom": "2026-08-18"
     }
   ],
   "asked": 4,
   "covered": 4,
-  "withRows": 2502,
+  "withRows": 2501,
   "emptyCount": 0,
-  "rowCount": 30617,
+  "rowCount": 30566,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -114852,116 +114852,6 @@
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "ECLERX",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "ECLERX",
-          "Insider": "Eclerx Employee Welfare Trust",
-          "Category": "Trust",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "6363",
-          "Trade %": "0.01",
-          "Trade Value": "28426006",
-          "Post Holding Shares": "814645",
-          "Post Holding %": "1.7",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ECLERX",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "ECLERX",
-          "Insider": "Eclerx Employee Welfare Trust",
-          "Category": "Trust",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "221",
-          "Trade %": "0",
-          "Trade Value": "316759",
-          "Post Holding Shares": "813628",
-          "Post Holding %": "1.7",
-          "Mode": "Off Market",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ECLERX",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "ECLERX",
-          "Insider": "Eclerx Employee Welfare Trust",
-          "Category": "Trust",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "2934",
-          "Trade %": "0.01",
-          "Trade Value": "3191472",
-          "Post Holding Shares": "810694",
-          "Post Holding %": "1.7",
-          "Mode": "Off Market",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ECLERX",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "ECLERX",
-          "Insider": "Eclerx Employee Welfare Trust",
-          "Category": "Trust",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "296",
-          "Trade %": "0",
-          "Trade Value": "81504",
-          "Post Holding Shares": "813849",
-          "Post Holding %": "1.7",
-          "Mode": "Off Market",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ECLERX",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "ECLERX",
-          "Insider": "Eclerx Employee Welfare Trust",
-          "Category": "Trust",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "500",
-          "Trade %": "0",
-          "Trade Value": "408495",
-          "Post Holding Shares": "814145",
-          "Post Holding %": "1.7",
-          "Mode": "Off Market",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "ESTER": [
@@ -126480,28 +126370,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "KSCL",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Kaveri Seed Company Ltd",
-          "Insider": "KAVERI EMPLOYEES TRUST",
-          "Category": "Connected Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "14570",
-          "Trade %": "0.03",
-          "Trade Value": "14200227",
-          "Post Holding Shares": "606497",
-          "Post Holding %": "1.18",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "M&M": [
@@ -132408,94 +132276,6 @@
           "From Date": "2025-12-15",
           "To Date": "2025-12-15",
           "Broadcast Date": "2025-12-18",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHOPERSTOP",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "SHOPERSTOP",
-          "Insider": "PALM SHELTER ESTATE DEVELOPMENT LLP",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "11923",
-          "Trade %": "0.01",
-          "Trade Value": "5223943",
-          "Post Holding Shares": "9031215",
-          "Post Holding %": "8.2",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-12",
-          "To Date": "2025-12-12",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHOPERSTOP",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "SHOPERSTOP",
-          "Insider": "PALM SHELTER ESTATE DEVELOPMENT LLP",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "13371",
-          "Trade %": "0.01",
-          "Trade Value": "5674786",
-          "Post Holding Shares": "9019292",
-          "Post Holding %": "8.19",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHOPERSTOP",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "SHOPERSTOP",
-          "Insider": "PALM SHELTER ESTATE DEVELOPMENT LLP",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "1988",
-          "Trade %": "0",
-          "Trade Value": "793212",
-          "Post Holding Shares": "8984827",
-          "Post Holding %": "8.16",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-09",
-          "To Date": "2025-12-09",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHOPERSTOP",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "SHOPERSTOP",
-          "Insider": "PALM SHELTER ESTATE DEVELOPMENT LLP",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "21094",
-          "Trade %": "0.02",
-          "Trade Value": "8915168",
-          "Post Holding Shares": "9005921",
-          "Post Holding %": "8.18",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
@@ -139069,50 +138849,6 @@
           "From Date": "2025-12-15",
           "To Date": "2025-12-15",
           "Broadcast Date": "2025-12-16",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ZENSARTECH",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "ZENSARTECH",
-          "Insider": "Zensar Employees Welfare Trust",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "21000",
-          "Trade %": "0.01",
-          "Trade Value": "14968563",
-          "Post Holding Shares": "647731",
-          "Post Holding %": "0.28",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ZENSARTECH",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "ZENSARTECH",
-          "Insider": "Zensar Employees Welfare Trust",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "35442",
-          "Trade %": "0.02",
-          "Trade Value": "25551237",
-          "Post Holding Shares": "626731",
-          "Post Holding %": "0.28",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
@@ -152217,50 +151953,6 @@
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "INFY",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "INFY",
-          "Insider": "Bhairavi Madhusudhan Shibulal",
-          "Category": "Promoter",
-          "Security Type": null,
-          "Transaction": "Disposal",
-          "Trade Shares": "542375",
-          "Trade %": "0.01",
-          "Trade Value": null,
-          "Post Holding Shares": "4885500",
-          "Post Holding %": "0.12",
-          "Mode": "Market",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "INFY",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "INFY",
-          "Insider": "Shreyas Shibulal",
-          "Category": "Promoter",
-          "Security Type": null,
-          "Transaction": "Disposal",
-          "Trade Shares": "1992860",
-          "Trade %": "0.05",
-          "Trade Value": null,
-          "Post Holding Shares": "17937000",
-          "Post Holding %": "0.44",
-          "Mode": "Market",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "SUNPHARMA": [
@@ -156320,28 +156012,6 @@
           "From Date": "2025-12-12",
           "To Date": "2025-12-12",
           "Broadcast Date": "2025-12-15",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "HCLTECH",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "HCLTECH",
-          "Insider": "HCL Technologies Stock Options Trust",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "2618",
-          "Trade %": "0",
-          "Trade Value": "4416566",
-          "Post Holding Shares": "8027604",
-          "Post Holding %": "0.3",
-          "Mode": "ESOS",
-          "From Date": "2025-12-09",
-          "To Date": "2025-12-09",
-          "Broadcast Date": "2025-12-12",
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
@@ -169399,28 +169069,6 @@
           "From Date": "2026-02-20",
           "To Date": "2026-02-20",
           "Broadcast Date": "2026-02-20",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JINDALSTEL",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Jindal Steel Ltd",
-          "Insider": "JINDAL CEMENT INDUSTRIES PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "243346",
-          "Trade %": "0.02",
-          "Trade Value": "245283034",
-          "Post Holding Shares": "3326177",
-          "Post Holding %": "0.32",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -187458,28 +187106,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "ANANTRAJ",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Anant Raj Ltd-$",
-          "Insider": "Shri Ashok Sarin Anant Raj LLP",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "15000",
-          "Trade %": "0",
-          "Trade Value": "8273860",
-          "Post Holding Shares": "1584863",
-          "Post Holding %": "0.44",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-12",
-          "To Date": "2025-12-12",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "MTARTECH": [
@@ -191368,72 +190994,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "PINELABS",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Pine Labs Ltd",
-          "Insider": "Kush Mehra",
-          "Category": "KMP",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "100000",
-          "Trade %": "0.01",
-          "Trade Value": "24065000",
-          "Post Holding Shares": "4333859",
-          "Post Holding %": "0.38",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "PINELABS",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Pine Labs Ltd",
-          "Insider": "Sami Afsar",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "3000",
-          "Trade %": "0",
-          "Trade Value": "720900",
-          "Post Holding Shares": "93400",
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-09",
-          "To Date": "2025-12-09",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "PINELABS",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Pine Labs Ltd",
-          "Insider": "Saurabh Sharma",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "41904",
-          "Trade %": "0",
-          "Trade Value": "10120894",
-          "Post Holding Shares": "252002",
-          "Post Holding %": "0.02",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-08",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "FSL": [
@@ -192283,28 +191843,6 @@
           "From Date": "2025-12-24",
           "To Date": "2025-12-24",
           "Broadcast Date": "2025-12-24",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "KAJARIACER",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Kajaria Ceramics Ltd",
-          "Insider": "MR. RISHI KAJARIA",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "50000",
-          "Trade %": "0.03",
-          "Trade Value": "52059500",
-          "Post Holding Shares": "1955716",
-          "Post Holding %": "1.23",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-12",
-          "To Date": "2025-12-12",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -197720,28 +197258,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "USHAMART",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Usha Martin Ltd",
-          "Insider": "Peterhouse Investments India Ltd.",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "220000",
-          "Trade %": "0.07",
-          "Trade Value": "94406400",
-          "Post Holding Shares": "4046529",
-          "Post Holding %": "1.33",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "KIRLOSBROS": [
@@ -199843,50 +199359,6 @@
           "From Date": "2025-12-17",
           "To Date": "2025-12-17",
           "Broadcast Date": "2025-12-19",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JSWDULUX",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "JSW Dulux Ltd",
-          "Insider": "Akzo Nobel Coatings International B.V.",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "11066791",
-          "Trade %": "24.3",
-          "Trade Value": "30567722804",
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Off Market",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JSWDULUX",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "JSW Dulux Ltd",
-          "Insider": "Imperial Chemical Industries Limited",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "16603504",
-          "Trade %": "36.46",
-          "Trade Value": "45860747515",
-          "Post Holding Shares": "4097025",
-          "Post Holding %": "9",
-          "Mode": "Off Market",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -202557,28 +202029,6 @@
           "From Date": "2025-12-12",
           "To Date": "2025-12-12",
           "Broadcast Date": "2025-12-15",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "GRAVITA",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Gravita India Ltd",
-          "Insider": "Gravita Employee Welfare Trust",
-          "Category": "Trust",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "153",
-          "Trade %": "0",
-          "Trade Value": "276018",
-          "Post Holding Shares": "979945",
-          "Post Holding %": "1.33",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -213390,50 +212840,6 @@
       },
       {
         "ticker": "WESTLIFE",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Westlife Foodworld Ltd",
-          "Insider": "ADMAS Industries Private Limited",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "51500",
-          "Trade %": "0.03",
-          "Trade Value": "28082950",
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-11-11",
-          "To Date": "2025-11-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "WESTLIFE",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Westlife Foodworld Ltd",
-          "Insider": "Amit Jatia",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "51500",
-          "Trade %": "0.03",
-          "Trade Value": "28082950",
-          "Post Holding Shares": "119480",
-          "Post Holding %": "0.07",
-          "Mode": "Market Purchase",
-          "From Date": "2025-11-11",
-          "To Date": "2025-11-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "WESTLIFE",
         "date": null,
         "cells": {
           "Company": "WESTLIFE",
@@ -217638,50 +217044,6 @@
           "From Date": "2025-12-11",
           "To Date": "2025-12-11",
           "Broadcast Date": "2025-12-16",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SENORES",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Senores Pharmaceuticals Ltd",
-          "Insider": "Vinodkumar Gandalal Shah",
-          "Category": "Other",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "100",
-          "Trade %": "0",
-          "Trade Value": "78314",
-          "Post Holding Shares": "1350",
-          "Post Holding %": "0",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SENORES",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Senores Pharmaceuticals Ltd",
-          "Insider": "Vinodkumar Gandalal Shah",
-          "Category": "Other",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "300",
-          "Trade %": "0",
-          "Trade Value": "234889",
-          "Post Holding Shares": "1650",
-          "Post Holding %": "0",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -228058,28 +227420,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "THOMASCOOK",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Thomas Cook (India) Ltd",
-          "Insider": "IDBI Trusteeship Services Limited",
-          "Category": "Connected Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "12500",
-          "Trade %": "0",
-          "Trade Value": "2074000",
-          "Post Holding Shares": "4618262",
-          "Post Holding %": "0.98",
-          "Mode": "ESOP",
-          "From Date": "2025-12-09",
-          "To Date": "2025-12-09",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "RPTECH": [
@@ -230332,50 +229672,6 @@
           "From Date": "2025-12-18",
           "To Date": "2025-12-18",
           "Broadcast Date": "2025-12-19",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "DEEDEV",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Dee Development Engineers Ltd",
-          "Insider": "Krishan Lalit Bansal",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "2056",
-          "Trade %": "0",
-          "Trade Value": "441576",
-          "Post Holding Shares": "35190366",
-          "Post Holding %": "50.8",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "DEEDEV",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Dee Development Engineers Ltd",
-          "Insider": "Krishan Lalit Bansal",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "30986",
-          "Trade %": "0.05",
-          "Trade Value": "6561664",
-          "Post Holding Shares": "35188310",
-          "Post Holding %": "50.8",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -243048,28 +242344,6 @@
           "From Date": "2025-12-29",
           "To Date": "2025-12-29",
           "Broadcast Date": "2025-12-31",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SEIL",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Shanti Educational Initiatives Ltd",
-          "Insider": "BRIJMOHAN DEVKINANDAN CHIRIPAL",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "1937",
-          "Trade %": "0.01",
-          "Trade Value": "337416",
-          "Post Holding Shares": "6447944",
-          "Post Holding %": "4",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -256676,50 +255950,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "GANDHAR",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Gandhar Oil Refinery (India) Ltd",
-          "Insider": "Gandhar Coals & Mines Private Limited",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "50000",
-          "Trade %": "0.05",
-          "Trade Value": "6166791",
-          "Post Holding Shares": "324368",
-          "Post Holding %": "0.33",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "GANDHAR",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Gandhar Oil Refinery (India) Ltd",
-          "Insider": "Gandhar Coals & Mines Private Limited",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "71062",
-          "Trade %": "0.07",
-          "Trade Value": "8758836",
-          "Post Holding Shares": "395430",
-          "Post Holding %": "0.4",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "SATIN": [
@@ -258827,50 +258057,6 @@
           "From Date": "2025-12-29",
           "To Date": "2025-12-31",
           "Broadcast Date": "2026-01-03",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "GNA",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "G N A Axles Ltd",
-          "Insider": "JASLEEN KAUR",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "20024",
-          "Trade %": "0.05",
-          "Trade Value": null,
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Gift",
-          "From Date": "2025-12-09",
-          "To Date": "2025-12-09",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "GNA",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "G N A Axles Ltd",
-          "Insider": "LOVELEEN KAUR SEEHRA",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "20024",
-          "Trade %": "0.04",
-          "Trade Value": null,
-          "Post Holding Shares": "40124",
-          "Post Holding %": "0.09",
-          "Mode": "Gift",
-          "From Date": "2025-12-09",
-          "To Date": "2025-12-09",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -268972,74 +268158,6 @@
           "From Date": "2026-03-26",
           "To Date": "2026-03-26",
           "Broadcast Date": "2026-03-30",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      }
-    ],
-    "ALGOQUANT": [
-      {
-        "ticker": "ALGOQUANT",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Algoquant Fintech Ltd",
-          "Insider": "Algoquant Financials LLP",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Pledge",
-          "Trade Shares": "1400000",
-          "Trade %": "0.5",
-          "Trade Value": "84098000",
-          "Post Holding Shares": "56150000",
-          "Post Holding %": "19.97",
-          "Mode": "Creation Of Pledge",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ALGOQUANT",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Algoquant Fintech Ltd",
-          "Insider": "Devansh Gupta",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Pledge",
-          "Trade Shares": "500000",
-          "Trade %": "0.18",
-          "Trade Value": "30955000",
-          "Post Holding Shares": "500000",
-          "Post Holding %": "0.18",
-          "Mode": "Creation Of Pledge",
-          "From Date": "2025-12-09",
-          "To Date": "2025-12-09",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ALGOQUANT",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Algoquant Fintech Ltd",
-          "Insider": "Devansh Gupta",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "500000",
-          "Trade %": "0.18",
-          "Trade Value": "30035000",
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -281072,28 +280190,6 @@
           "From Date": "2026-02-06",
           "To Date": "2026-02-06",
           "Broadcast Date": "2026-02-06",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SESHAPAPER",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Seshasayee Paper and Boards Ltd",
-          "Insider": "DHANASHREE INVESTMENTS PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "9276",
-          "Trade %": "0.02",
-          "Trade Value": "2211967",
-          "Post Holding Shares": "2989213",
-          "Post Holding %": "4.74",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-12",
-          "To Date": "2025-12-12",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -296246,28 +295342,6 @@
           "From Date": "2026-03-24",
           "To Date": "2026-03-24",
           "Broadcast Date": "2026-03-24",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TGVSL",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "TGV Sraac Ltd",
-          "Insider": "SREE RAYALASEEMA HI-STRENGTH HYPO LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "31500",
-          "Trade %": "0.03",
-          "Trade Value": "3560254",
-          "Post Holding Shares": "21090081",
-          "Post Holding %": "19.69",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -315337,28 +314411,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "PRAVEG",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Praveg Ltd",
-          "Insider": "VISHNUKUMAR VITTHALDAS PATEL",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "2243",
-          "Trade %": "0.01",
-          "Trade Value": "638983",
-          "Post Holding Shares": "5548487",
-          "Post Holding %": "21.23",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "KANORICHEM": [
@@ -316347,50 +315399,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "TREL",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Transindia Real Estate Ltd",
-          "Insider": "Shashi Kiran Shetty",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "255843",
-          "Trade %": "0.1",
-          "Trade Value": "6785303",
-          "Post Holding Shares": "153522795",
-          "Post Holding %": "62.48",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TREL",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Transindia Real Estate Ltd",
-          "Insider": "Shashi Kiran Shetty",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "6103",
-          "Trade %": "0.01",
-          "Trade Value": "165835",
-          "Post Holding Shares": "153528898",
-          "Post Holding %": "62.49",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "KANPRPLA": [
@@ -317060,50 +316068,6 @@
           "From Date": "2026-02-26",
           "To Date": "2026-03-25",
           "Broadcast Date": "2026-04-07",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "COFFEEDAY",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Coffee Day Enterprises Ltd",
-          "Insider": "Malavika Hegde",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "13091",
-          "Trade %": "0.72",
-          "Trade Value": "431045",
-          "Post Holding Shares": "1537402",
-          "Post Holding %": "0.01",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "COFFEEDAY",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Coffee Day Enterprises Ltd",
-          "Insider": "Malavika Hegde",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "212463",
-          "Trade %": "0.1",
-          "Trade Value": "6998920",
-          "Post Holding Shares": "1550493",
-          "Post Holding %": "0.73",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -320415,94 +319379,6 @@
           "From Date": "2025-12-11",
           "To Date": "2025-12-11",
           "Broadcast Date": "2025-12-15",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SUKHJITS",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Sukhjit Starch & Chemicals Ltd-$",
-          "Insider": "INDER KRISHAN SARDANA HUF",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "3000",
-          "Trade %": "0.01",
-          "Trade Value": "447700",
-          "Post Holding Shares": "553832",
-          "Post Holding %": "1.77",
-          "Mode": "Inter-se Transfer",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SUKHJITS",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Sukhjit Starch & Chemicals Ltd-$",
-          "Insider": "KULDIP KRISHAN SARDANA",
-          "Category": "KMP",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "12700",
-          "Trade %": "0.04",
-          "Trade Value": "1890600",
-          "Post Holding Shares": "1823806",
-          "Post Holding %": "5.84",
-          "Mode": "Inter-se Transfer",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SUKHJITS",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Sukhjit Starch & Chemicals Ltd-$",
-          "Insider": "MANJOO SARDANA",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "9700",
-          "Trade %": "0.04",
-          "Trade Value": "1444000",
-          "Post Holding Shares": "2491744",
-          "Post Holding %": "7.98",
-          "Mode": "Inter-se Transfer",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SUKHJITS",
-        "date": "2025-12-12",
-        "cells": {
-          "Company": "Sukhjit Starch & Chemicals Ltd-$",
-          "Insider": "NARESH SARDANA",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "25400",
-          "Trade %": "0.08",
-          "Trade Value": "3782300",
-          "Post Holding Shares": "207234",
-          "Post Holding %": "0.66",
-          "Mode": "Inter-se Transfer",
-          "From Date": "2025-12-11",
-          "To Date": "2025-12-11",
-          "Broadcast Date": "2025-12-12",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
