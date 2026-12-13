@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-13T14:35:04.863Z",
+ "newsCapturedAt": "2026-12-13T16:58:46.647Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 100,
+   "count": 99,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/planning-a-holiday-from-zero-forex-markup-to-flight-discounts-credit-card-travel-benefits-that-can-save-you-money-11797163825463.html",
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 58,
+   "count": 57,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/blue-dart-eyes-indian-railways-tie-up-cross-border-e-commerce-growth-11797146375788.html",
@@ -4995,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-13T14:36:08.200Z"
+ "generatedAt": "2026-12-13T16:59:51.834Z"
 }
