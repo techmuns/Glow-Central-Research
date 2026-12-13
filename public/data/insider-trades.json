@@ -3,10 +3,10 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-13T06:35:31.768Z",
-  "oldestDataAt": "2026-12-13T06:35:31.768Z",
-  "from": "2025-12-13",
-  "to": "2026-12-13",
+  "capturedAt": "2026-12-13T19:32:58.002Z",
+  "oldestDataAt": "2026-12-13T19:32:58.002Z",
+  "from": "2025-12-14",
+  "to": "2026-12-14",
   "windowDays": 365,
   "coverageFrom": "2026-09-08",
   "scope": "exchange",
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-13T06:35:31.768Z",
+      "capturedAt": "2026-12-13T19:32:58.002Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-13T06:35:31.768Z",
+      "capturedAt": "2026-12-13T19:32:58.002Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-13T06:35:31.768Z",
+      "capturedAt": "2026-12-13T19:32:58.002Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,7 +67,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-13T06:35:31.768Z",
+      "capturedAt": "2026-12-13T19:32:58.002Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2501,
   "emptyCount": 0,
-  "rowCount": 30566,
+  "rowCount": 30562,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -124388,28 +124388,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "KOVAI",
-        "date": "2025-12-13",
-        "cells": {
-          "Company": "Kovai Medical Center & Hospital Ltd",
-          "Insider": "Sundaramoorthy Rajkumar",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "200",
-          "Trade %": "0",
-          "Trade Value": "1190722",
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-10",
-          "To Date": "2025-12-10",
-          "Broadcast Date": "2025-12-13",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "LICI": [
@@ -218560,50 +218538,6 @@
           "From Date": "2025-12-12",
           "To Date": "2025-12-12",
           "Broadcast Date": "2025-12-16",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SETL",
-        "date": "2025-12-13",
-        "cells": {
-          "Company": "Standard Engineering Technology Ltd",
-          "Insider": "KANDULA KRISHNA VENI",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "120",
-          "Trade %": "0",
-          "Trade Value": "18401",
-          "Post Holding Shares": "37179120",
-          "Post Holding %": "18.64",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-05",
-          "To Date": "2025-12-05",
-          "Broadcast Date": "2025-12-13",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SETL",
-        "date": "2025-12-13",
-        "cells": {
-          "Company": "Standard Engineering Technology Ltd",
-          "Insider": "KANDULA KRISHNA VENI",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "5000",
-          "Trade %": "0",
-          "Trade Value": "784000",
-          "Post Holding Shares": "37184120",
-          "Post Holding %": "18.64",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-05",
-          "To Date": "2025-12-05",
-          "Broadcast Date": "2025-12-13",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -314386,28 +314320,6 @@
           "From Date": "2025-12-15",
           "To Date": "2025-12-15",
           "Broadcast Date": "2025-12-15",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "PRAVEG",
-        "date": "2025-12-13",
-        "cells": {
-          "Company": "Praveg Ltd",
-          "Insider": "VISHNUKUMAR VITTHALDAS PATEL",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "45400",
-          "Trade %": "0.17",
-          "Trade Value": "14572471",
-          "Post Holding Shares": "5593887",
-          "Post Holding %": "21.4",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-12",
-          "To Date": "2025-12-12",
-          "Broadcast Date": "2025-12-13",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
