@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T14:33:07.778Z",
-  "capturedAt": "2026-12-13T14:31:24Z",
+  "generatedAt": "2026-12-13T14:34:58.023Z",
+  "capturedAt": "2026-12-13T14:33:13Z",
   "source": "Screener.in tracked-universe export (universe + clean metrics) merged with the per-company feeds (3-year growth and series). Every figure is Screener's own, reproduced; OPM is EBIDT ÷ Sales. A company with no rich per-company read yet carries null for the 3-year fields — never 0 — and the funnel drops it at the quantitative stage for missing data, not on a faked number.",
-  "note": "5630 companies (1311 in the ₹1,000–25,000 Cr band). 5027 carry 3-year growth from a per-company read; the rest await the scheduled authenticated walk.",
+  "note": "5630 companies (1311 in the ₹1,000–25,000 Cr band). 5055 carry 3-year growth from a per-company read; the rest await the scheduled authenticated walk.",
   "count": 5630,
   "companies": [
     {
@@ -31287,36 +31287,85 @@
       "screenerUrl": "https://www.screener.in/company/ENCUBE/",
       "marketCapCr": 29873.62,
       "cmp": 979.7,
-      "pe": null,
+      "pe": 69.9,
       "pb": null,
       "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "roce": 30.5,
+      "roe": 25.1,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 36,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
+      "salesGrowth3y": 24,
+      "profitVar3y": 46,
+      "epsGrowth3y": 62.2,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.13,
+      "intCoverage": 32.1,
       "currentRatio": null,
-      "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "cashConversionPct": 69.3,
+      "divYieldPct": 0,
+      "patSeries": [
+        102,
+        134,
+        250,
+        437
+      ],
+      "revenueSeries": [
+        705,
+        972,
+        1345,
+        1849
+      ],
+      "patLy": 437,
+      "revenueLy": 1849,
+      "cfOperationsLy": 303,
+      "cfOperationsPy": 300,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY23",
+          "v": 17
+        },
+        {
+          "fy": "FY26",
+          "v": 30
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY23",
+          "v": 12.3
+        },
+        {
+          "fy": "FY25",
+          "v": 16.7
+        },
+        {
+          "fy": "FY26",
+          "v": 22.8
+        }
+      ],
+      "deExLease": 0.12,
+      "deInclLease": 0.13,
+      "leaseLiabLy": 26,
+      "fcfLy": 102,
+      "fcfPctEbitda": 15.3,
+      "fcfExFinLiab": 95.4,
+      "fcfExFinLiabPct": 14.3,
+      "evEbitda": 44.8,
+      "annualYears": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "HEXT",
@@ -51703,30 +51752,101 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 99,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
-      "epsGrowth5y": null,
-      "debtToEquity": null,
+      "salesGrowth3y": 13,
+      "profitVar3y": 16.8,
+      "epsGrowth3y": 16.7,
+      "epsGrowth5y": 103.9,
+      "debtToEquity": 0,
       "intCoverage": null,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": 85.9,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        61,
+        73,
+        180,
+        9,
+        143,
+        195,
+        199,
+        214,
+        311
+      ],
+      "revenueSeries": [
+        82,
+        95,
+        211,
+        30,
+        194,
+        217,
+        223,
+        184,
+        313
+      ],
+      "patLy": 311,
+      "revenueLy": 313,
+      "cfOperationsLy": 267,
+      "cfOperationsPy": 159,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 1
+        },
+        {
+          "fy": "FY25",
+          "v": 1
+        },
+        {
+          "fy": "FY26",
+          "v": 1
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 0.7
+        },
+        {
+          "fy": "FY25",
+          "v": 0.7
+        },
+        {
+          "fy": "FY26",
+          "v": 1.1
+        }
+      ],
+      "salesCagrFy19": 18.6,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 23,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0,
+      "deInclLease": 0,
+      "fcfLy": 267,
+      "fcfPctEbitda": 86.4,
+      "fcfExFinLiab": 267,
+      "fcfExFinLiabPct": 86.4,
+      "annualYears": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "BALRAMCHIN",
@@ -71038,30 +71158,102 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 16,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
-      "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "salesGrowth3y": 23.8,
+      "profitVar3y": 7.7,
+      "epsGrowth3y": 7.8,
+      "epsGrowth5y": 32.1,
+      "debtToEquity": 0.18,
+      "intCoverage": 16.5,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": 61.4,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        10,
+        36,
+        17,
+        17,
+        53,
+        56,
+        52,
+        88,
+        70
+      ],
+      "revenueSeries": [
+        162,
+        222,
+        165,
+        148,
+        320,
+        375,
+        378,
+        557,
+        711
+      ],
+      "patLy": 70,
+      "revenueLy": 711,
+      "cfOperationsLy": 43,
+      "cfOperationsPy": 33,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 33
+        },
+        {
+          "fy": "FY25",
+          "v": 42
+        },
+        {
+          "fy": "FY26",
+          "v": 24
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 22.6
+        },
+        {
+          "fy": "FY25",
+          "v": 28.2
+        },
+        {
+          "fy": "FY26",
+          "v": 18.8
+        }
+      ],
+      "salesCagrFy19": 18.1,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 10,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0.18,
+      "deInclLease": 0.18,
+      "leaseLiabLy": 1,
+      "fcfLy": -39,
+      "fcfPctEbitda": -34.2,
+      "fcfExFinLiab": -39,
+      "fcfExFinLiabPct": -34.2,
+      "annualYears": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "SETL",
@@ -84045,36 +84237,92 @@
       "screenerUrl": "https://www.screener.in/company/TMCINDIA/",
       "marketCapCr": 6115.98,
       "cmp": 770,
-      "pe": null,
+      "pe": 63.7,
       "pb": null,
       "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "roce": 62.6,
+      "roe": 75.4,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 32,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
+      "salesGrowth3y": 54.1,
+      "profitVar3y": 167.8,
+      "epsGrowth3y": 176.4,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.89,
+      "intCoverage": 26.6,
       "currentRatio": null,
-      "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "cashConversionPct": -10.4,
+      "divYieldPct": 0,
+      "patSeries": [
+        3,
+        5,
+        15,
+        47,
+        96
+      ],
+      "revenueSeries": [
+        73,
+        114,
+        248,
+        272,
+        417
+      ],
+      "patLy": 96,
+      "revenueLy": 417,
+      "cfOperationsLy": -10,
+      "cfOperationsPy": 21,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY23",
+          "v": 31
+        },
+        {
+          "fy": "FY25",
+          "v": 80
+        },
+        {
+          "fy": "FY26",
+          "v": 63
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 51.7
+        },
+        {
+          "fy": "FY25",
+          "v": 61.8
+        },
+        {
+          "fy": "FY26",
+          "v": 53.6
+        }
+      ],
+      "deExLease": 0.65,
+      "deInclLease": 0.89,
+      "leaseLiabLy": 16,
+      "fcfLy": -36,
+      "fcfPctEbitda": -27.1,
+      "fcfExFinLiab": -38,
+      "fcfExFinLiabPct": -28.6,
+      "evEbitda": 47,
+      "annualYears": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "SHREMINVIT",
@@ -84302,36 +84550,89 @@
       "screenerUrl": "https://www.screener.in/company/INTEGRIS/",
       "marketCapCr": 6094.12,
       "cmp": 503.55,
-      "pe": null,
+      "pe": 43.2,
       "pb": null,
       "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "roce": 7.4,
+      "roe": 8.1,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 14,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
+      "salesGrowth3y": 24,
+      "profitVar3y": 21,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.39,
+      "intCoverage": 6.4,
       "currentRatio": null,
-      "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "cashConversionPct": 79.5,
+      "divYieldPct": 0,
+      "patSeries": [
+        -41,
+        -5,
+        71,
+        292
+      ],
+      "revenueSeries": [
+        1348,
+        1553,
+        1902,
+        2579
+      ],
+      "patLy": 292,
+      "revenueLy": 2579,
+      "cfOperationsLy": 232,
+      "cfOperationsPy": 156,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 5
+        },
+        {
+          "fy": "FY25",
+          "v": 8
+        },
+        {
+          "fy": "FY26",
+          "v": 7
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": -0.4
+        },
+        {
+          "fy": "FY25",
+          "v": 6.2
+        },
+        {
+          "fy": "FY26",
+          "v": 12.8
+        }
+      ],
+      "deExLease": 0.37,
+      "deInclLease": 0.39,
+      "leaseLiabLy": 78,
+      "fcfLy": 80,
+      "fcfPctEbitda": 21.8,
+      "fcfExFinLiab": 60,
+      "fcfExFinLiabPct": 16.3,
+      "evEbitda": 18.6,
+      "annualYears": [
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "GAEL",
@@ -121725,36 +122026,92 @@
       "screenerUrl": "https://www.screener.in/company/SWARA/",
       "marketCapCr": 2701.09,
       "cmp": 94.83,
-      "pe": null,
+      "pe": 28.3,
       "pb": null,
       "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "roce": 16.1,
+      "roe": 20.3,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 12,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
+      "salesGrowth3y": 29.4,
+      "profitVar3y": 45.8,
+      "epsGrowth3y": 46.2,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.79,
+      "intCoverage": 7.1,
       "currentRatio": null,
-      "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "cashConversionPct": 18.8,
+      "divYieldPct": 0,
+      "patSeries": [
+        31,
+        31,
+        94,
+        81,
+        96
+      ],
+      "revenueSeries": [
+        326,
+        537,
+        750,
+        943,
+        1164
+      ],
+      "patLy": 96,
+      "revenueLy": 1164,
+      "cfOperationsLy": 18,
+      "cfOperationsPy": 61,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY23",
+          "v": 20
+        },
+        {
+          "fy": "FY25",
+          "v": 19
+        },
+        {
+          "fy": "FY26",
+          "v": 16
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 30.6
+        },
+        {
+          "fy": "FY25",
+          "v": 20.9
+        },
+        {
+          "fy": "FY26",
+          "v": 17.4
+        }
+      ],
+      "deExLease": 0.8,
+      "deInclLease": 0.79,
+      "leaseLiabLy": 5,
+      "fcfLy": -138,
+      "fcfPctEbitda": -95.8,
+      "fcfExFinLiab": -139,
+      "fcfExFinLiabPct": -96.5,
+      "evEbitda": 21.9,
+      "annualYears": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "INDNIPPON",
@@ -122597,30 +122954,88 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 1.1,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": 33,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.51,
+      "intCoverage": 1.8,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": -83.7,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        -20,
+        -6,
+        -93,
+        -114,
+        -6,
+        43
+      ],
+      "revenueSeries": [
+        82,
+        150,
+        411,
+        548,
+        716,
+        968
+      ],
+      "patLy": 43,
+      "revenueLy": 968,
+      "cfOperationsLy": -36,
+      "cfOperationsPy": -14,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": -25
+        },
+        {
+          "fy": "FY25",
+          "v": 1
+        },
+        {
+          "fy": "FY26",
+          "v": 6
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY22",
+          "v": -51
+        },
+        {
+          "fy": "FY25",
+          "v": -4.8
+        },
+        {
+          "fy": "FY26",
+          "v": 23
+        }
+      ],
+      "deExLease": 0.43,
+      "deInclLease": 0.51,
+      "leaseLiabLy": 10,
+      "fcfLy": -36,
+      "fcfPctEbitda": -327.3,
+      "fcfExFinLiab": -38.44,
+      "fcfExFinLiabPct": -349.5,
+      "annualYears": [
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "AUTOAXLES",
@@ -167556,36 +167971,91 @@
       "screenerUrl": "https://www.screener.in/company/GUJVICTORY/",
       "marketCapCr": 1124,
       "cmp": null,
-      "pe": null,
+      "pe": 22.6,
       "pb": null,
       "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "roce": 46.7,
+      "roe": 44.5,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 7,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
+      "salesGrowth3y": 14,
+      "profitVar3y": 132,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.26,
+      "intCoverage": 34,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": -66,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        9,
+        10,
+        9,
+        20,
+        50
+      ],
+      "revenueSeries": [
+        320,
+        545,
+        511,
+        608,
+        817
+      ],
+      "patLy": 50,
+      "revenueLy": 817,
+      "cfOperationsLy": -33,
+      "cfOperationsPy": 18,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 19
+        },
+        {
+          "fy": "FY25",
+          "v": 30
+        },
+        {
+          "fy": "FY26",
+          "v": 47
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 14
+        },
+        {
+          "fy": "FY25",
+          "v": 22.9
+        },
+        {
+          "fy": "FY26",
+          "v": 36.8
+        }
+      ],
+      "deExLease": 0.3,
+      "deInclLease": 0.26,
+      "fcfLy": -38,
+      "fcfPctEbitda": -69.1,
+      "fcfExFinLiab": -38,
+      "fcfExFinLiabPct": -69.1,
+      "evEbitda": 20.7,
+      "annualYears": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "ISIN:INE2CH301028",
@@ -178015,27 +178485,31 @@
       "screenerUrl": "https://www.screener.in/company/TIERAMET/",
       "marketCapCr": 955.65,
       "cmp": 285.3,
-      "pe": null,
+      "pe": 16.4,
       "pb": null,
       "bookValue": null,
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 4.4,
       "pledgedPct": null,
       "salesGrowth3y": null,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 1.4,
+      "intCoverage": 2.8,
       "currentRatio": null,
       "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
+      "divYieldPct": 0,
+      "patSeries": [
+        48
+      ],
+      "revenueSeries": [
+        2372
+      ],
+      "patLy": 48,
+      "revenueLy": 2372,
       "cfOperationsLy": null,
       "cfOperationsPy": null,
       "chgFiiHold": null,
@@ -178044,7 +178518,14 @@
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "deExLease": 0,
+      "deInclLease": 1.4,
+      "evEbitda": 13.7,
+      "annualYears": [
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "MADRASFERT",
@@ -190074,36 +190555,92 @@
       "screenerUrl": "https://www.screener.in/company/MONOMARK/",
       "marketCapCr": 782.35,
       "cmp": 81.46,
-      "pe": null,
+      "pe": 29.6,
       "pb": null,
       "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "roce": 24.5,
+      "roe": 27.7,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 9,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
+      "salesGrowth3y": 21.3,
+      "profitVar3y": 52.9,
+      "epsGrowth3y": 54.4,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.78,
+      "intCoverage": 4.8,
       "currentRatio": null,
-      "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "cashConversionPct": 32,
+      "divYieldPct": 0,
+      "patSeries": [
+        5,
+        7,
+        15,
+        18,
+        25
+      ],
+      "revenueSeries": [
+        254,
+        315,
+        390,
+        475,
+        562
+      ],
+      "patLy": 25,
+      "revenueLy": 562,
+      "cfOperationsLy": 8,
+      "cfOperationsPy": 16,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY23",
+          "v": 14
+        },
+        {
+          "fy": "FY25",
+          "v": 24
+        },
+        {
+          "fy": "FY26",
+          "v": 25
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 25
+        },
+        {
+          "fy": "FY25",
+          "v": 24.3
+        },
+        {
+          "fy": "FY26",
+          "v": 21.6
+        }
+      ],
+      "deExLease": 0.76,
+      "deInclLease": 0.78,
+      "leaseLiabLy": 1,
+      "fcfLy": -15,
+      "fcfPctEbitda": -30,
+      "fcfExFinLiab": -15,
+      "fcfExFinLiabPct": -30,
+      "evEbitda": 17.4,
+      "annualYears": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "PDMJEPAPER",
@@ -216401,7 +216938,7 @@
       "screenerUrl": "https://www.screener.in/company/540652/",
       "marketCapCr": 540.8,
       "cmp": 232.9,
-      "pe": 53.4,
+      "pe": 51.8,
       "pb": 9.43,
       "bookValue": 24.7,
       "roce": 29.9,
@@ -216414,7 +216951,7 @@
       "epsGrowth3y": 33.4,
       "epsGrowth5y": 27.2,
       "debtToEquity": 0.32,
-      "intCoverage": null,
+      "intCoverage": 9,
       "currentRatio": null,
       "cashConversionPct": 61.5,
       "divYieldPct": 0,
@@ -216479,15 +217016,20 @@
           "v": 25
         }
       ],
+      "salesCagrFy19": 25.2,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 44.3,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
       "deExLease": 0.32,
       "deInclLease": 0.32,
       "fcfLy": -11,
       "fcfPctEbitda": -61.1,
       "fcfExFinLiab": -11,
       "fcfExFinLiabPct": -61.1,
-      "evEbitda": 35.2,
+      "evEbitda": 34.2,
       "annualYears": [
-        "Mar 2019 (S)",
+        "Mar 2019",
         "Mar 2020",
         "Mar 2021",
         "Mar 2022",
@@ -222390,36 +222932,92 @@
       "screenerUrl": "https://www.screener.in/company/MATANGI/",
       "marketCapCr": 489.78,
       "cmp": 171.15,
-      "pe": null,
+      "pe": 22.4,
       "pb": null,
       "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "roce": 17.8,
+      "roe": 20.5,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 27,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
+      "salesGrowth3y": 14.8,
+      "profitVar3y": 94.3,
+      "epsGrowth3y": 85.8,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.8,
+      "intCoverage": 6.2,
       "currentRatio": null,
-      "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "cashConversionPct": 13.6,
+      "divYieldPct": 0,
+      "patSeries": [
+        3,
+        3,
+        5,
+        20,
+        22
+      ],
+      "revenueSeries": [
+        79,
+        86,
+        90,
+        101,
+        130
+      ],
+      "patLy": 22,
+      "revenueLy": 130,
+      "cfOperationsLy": 3,
+      "cfOperationsPy": 18,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY23",
+          "v": 12
+        },
+        {
+          "fy": "FY24",
+          "v": 11
+        },
+        {
+          "fy": "FY26",
+          "v": 18
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 9.8
+        },
+        {
+          "fy": "FY25",
+          "v": 23.5
+        },
+        {
+          "fy": "FY26",
+          "v": 17.3
+        }
+      ],
+      "deExLease": 0.86,
+      "deInclLease": 0.8,
+      "leaseLiabLy": 1,
+      "fcfLy": -27,
+      "fcfPctEbitda": -77.1,
+      "fcfExFinLiab": -27,
+      "fcfExFinLiabPct": -77.1,
+      "evEbitda": 17.1,
+      "annualYears": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "BESTAGRO",
@@ -275543,36 +276141,86 @@
       "screenerUrl": "https://www.screener.in/company/AJPACK/",
       "marketCapCr": 239.47,
       "cmp": 227.95,
-      "pe": null,
+      "pe": 46.8,
       "pb": null,
       "bookValue": null,
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 11,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
+      "salesGrowth3y": 7.6,
+      "profitVar3y": 18.6,
+      "epsGrowth3y": 26.6,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 2.15,
+      "intCoverage": 1.8,
       "currentRatio": null,
-      "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "cashConversionPct": 300,
+      "divYieldPct": 0,
+      "patSeries": [
+        2,
+        3,
+        3,
+        4,
+        5
+      ],
+      "revenueSeries": [
+        100,
+        155,
+        183,
+        210,
+        193
+      ],
+      "patLy": 5,
+      "revenueLy": 193,
+      "cfOperationsLy": 9,
+      "cfOperationsPy": 3,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY22",
+          "v": 15
+        },
+        {
+          "fy": "FY23",
+          "v": 15
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY21",
+          "v": 9.5
+        },
+        {
+          "fy": "FY22",
+          "v": 13
+        },
+        {
+          "fy": "FY23",
+          "v": 11.5
+        }
+      ],
+      "deInclLease": 2.15,
+      "fcfLy": -2,
+      "fcfPctEbitda": -14.3,
+      "fcfExFinLiab": -2,
+      "fcfExFinLiabPct": -14.3,
+      "evEbitda": 14,
+      "annualYears": [
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025"
+      ],
+      "latestFy": "FY25"
     },
     {
       "ticker": "NATHBIOGEN",
@@ -302231,36 +302879,104 @@
       "screenerUrl": "https://www.screener.in/company/SINGLON/",
       "marketCapCr": 180.36,
       "cmp": 116,
-      "pe": null,
-      "pb": null,
-      "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "pe": 41,
+      "pb": 1.39,
+      "bookValue": 83.5,
+      "roce": 0.8,
+      "roe": -0.4,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": -1.7,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": -9.3,
       "profitVar3y": null,
       "epsGrowth3y": null,
-      "epsGrowth5y": null,
-      "debtToEquity": null,
+      "epsGrowth5y": -22.4,
+      "debtToEquity": 0,
       "intCoverage": null,
       "currentRatio": null,
-      "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "cashConversionPct": 615.1,
+      "divYieldPct": 0,
+      "patSeries": [
+        1.76,
+        -0.14,
+        -4.96,
+        3.89,
+        1.85,
+        -1.79,
+        0.5,
+        0.49,
+        2.05
+      ],
+      "revenueSeries": [
+        100.78,
+        92.99,
+        97.89,
+        106.58,
+        136.75,
+        123.6,
+        155.14,
+        225,
+        92.28
+      ],
+      "patLy": 2.05,
+      "revenueLy": 92.28,
+      "cfOperationsLy": 12.61,
+      "cfOperationsPy": 8.88,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY23",
+          "v": -1.4
+        },
+        {
+          "fy": "FY25",
+          "v": 1.9
+        },
+        {
+          "fy": "FY26",
+          "v": 0.8
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 0.6
+        },
+        {
+          "fy": "FY25",
+          "v": 0.4
+        },
+        {
+          "fy": "FY26",
+          "v": 1.7
+        }
+      ],
+      "salesCagrFy19": -0.1,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "from-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0,
+      "deInclLease": 0,
+      "fcfLy": 12,
+      "fcfExFinLiab": 12,
+      "annualYears": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "544724",
@@ -302697,30 +303413,81 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 23,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
+      "salesGrowth3y": 12.6,
+      "profitVar3y": 76.5,
+      "epsGrowth3y": 66.1,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 1.2,
+      "intCoverage": 3.1,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": 36.4,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "revenueSeries": [
+        68,
+        87,
+        92,
+        97
+      ],
+      "patLy": 11,
+      "revenueLy": 97,
+      "cfOperationsLy": 4,
+      "cfOperationsPy": 3,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 18
+        },
+        {
+          "fy": "FY25",
+          "v": 23
+        },
+        {
+          "fy": "FY26",
+          "v": 25
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 13.6
+        },
+        {
+          "fy": "FY25",
+          "v": 26.7
+        },
+        {
+          "fy": "FY26",
+          "v": 26.2
+        }
+      ],
+      "deExLease": 1.19,
+      "deInclLease": 1.2,
+      "fcfLy": 4,
+      "fcfPctEbitda": 18.2,
+      "fcfExFinLiab": 4,
+      "fcfExFinLiabPct": 18.2,
+      "annualYears": [
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "ISIN:INE22RC01013",
@@ -314515,30 +315282,101 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 22,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": 9.4,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 3.16,
+      "intCoverage": 1,
       "currentRatio": null,
       "cashConversionPct": null,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        -2,
+        -20,
+        -8,
+        -8,
+        9,
+        3,
+        9,
+        -6,
+        -7
+      ],
+      "revenueSeries": [
+        52,
+        70,
+        68,
+        80,
+        114,
+        123,
+        126,
+        121,
+        161
+      ],
+      "patLy": -7,
+      "revenueLy": 161,
+      "cfOperationsLy": 37,
+      "cfOperationsPy": 29,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 11
+        },
+        {
+          "fy": "FY25",
+          "v": 5
+        },
+        {
+          "fy": "FY26",
+          "v": 6
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 8.7
+        },
+        {
+          "fy": "FY25",
+          "v": -6.2
+        },
+        {
+          "fy": "FY26",
+          "v": -7.8
+        }
+      ],
+      "salesCagrFy19": 12.6,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "both-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 3.16,
+      "deInclLease": 3.16,
+      "leaseLiabLy": 0,
+      "fcfLy": 18,
+      "fcfPctEbitda": 50,
+      "fcfExFinLiab": 18,
+      "fcfExFinLiabPct": 50,
+      "annualYears": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "ONDOOR",
@@ -320538,30 +321376,96 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": -120.4,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": -72.8,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
       "debtToEquity": null,
-      "intCoverage": null,
+      "intCoverage": -7.4,
       "currentRatio": null,
       "cashConversionPct": null,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        -19.96,
+        0.87,
+        0.25,
+        1.52,
+        0.09,
+        0.75,
+        -5.45,
+        -12.38,
+        -9.17
+      ],
+      "revenueSeries": [
+        75.97,
+        79.09,
+        171.73,
+        180.6,
+        167.63,
+        210.16,
+        152.08,
+        67.63,
+        4.22
+      ],
+      "patLy": -9.17,
+      "revenueLy": 4.22,
+      "cfOperationsLy": -2.63,
+      "cfOperationsPy": 3.33,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": -11
+        },
+        {
+          "fy": "FY25",
+          "v": -39.7
+        },
+        {
+          "fy": "FY26",
+          "v": -67.9
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY22",
+          "v": 0.5
+        },
+        {
+          "fy": "FY23",
+          "v": 4.3
+        },
+        {
+          "fy": "FY24",
+          "v": -45.6
+        }
+      ],
+      "salesCagrFy19": -34.2,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "to-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "fcfLy": -3,
+      "fcfExFinLiab": -3,
+      "annualYears": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "524640",
@@ -322588,36 +323492,84 @@
       "screenerUrl": "https://www.screener.in/company/SFABTECH/",
       "marketCapCr": 144.3,
       "cmp": null,
-      "pe": null,
+      "pe": 11.1,
       "pb": null,
       "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "roce": 43.1,
+      "roe": 40.4,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 29,
       "pledgedPct": null,
       "salesGrowth3y": null,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.39,
+      "intCoverage": 19,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": 169.2,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        0,
+        5,
+        9,
+        13
+      ],
+      "revenueSeries": [
+        0,
+        35,
+        76,
+        65
+      ],
+      "patLy": 13,
+      "revenueLy": 65,
+      "cfOperationsLy": 22,
+      "cfOperationsPy": 4,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY25",
+          "v": 48
+        },
+        {
+          "fy": "FY26",
+          "v": 43
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 31.3
+        },
+        {
+          "fy": "FY25",
+          "v": 36
+        },
+        {
+          "fy": "FY26",
+          "v": 33.3
+        }
+      ],
+      "deExLease": 0.4,
+      "deInclLease": 0.39,
+      "fcfLy": 2,
+      "fcfPctEbitda": 11.1,
+      "fcfExFinLiab": 2,
+      "fcfExFinLiabPct": 11.1,
+      "evEbitda": 8.9,
+      "annualYears": [
+        "Mar 2023 (S) 6m",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "ISIN:INE0QB701013",
@@ -341220,30 +342172,81 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 26.7,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
+      "salesGrowth3y": 40.1,
+      "profitVar3y": 132,
+      "epsGrowth3y": 118.1,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.92,
+      "intCoverage": 6.6,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": -153.8,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        0.68,
+        1.09,
+        3.3,
+        8.49
+      ],
+      "revenueSeries": [
+        18.62,
+        28.27,
+        32.97,
+        51.16
+      ],
+      "patLy": 8.49,
+      "revenueLy": 51.16,
+      "cfOperationsLy": -13.06,
+      "cfOperationsPy": 5.9,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 31
+        },
+        {
+          "fy": "FY25",
+          "v": 41.6
+        },
+        {
+          "fy": "FY26",
+          "v": 46.2
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 36.6
+        },
+        {
+          "fy": "FY25",
+          "v": 52.5
+        },
+        {
+          "fy": "FY26",
+          "v": 39.3
+        }
+      ],
+      "deExLease": 0.92,
+      "deInclLease": 0.92,
+      "fcfLy": -15,
+      "fcfPctEbitda": -109.6,
+      "fcfExFinLiab": -15,
+      "fcfExFinLiabPct": -109.6,
+      "annualYears": [
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "ISIN:INE2P8501025",
@@ -357589,30 +358592,74 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 2.5,
       "pledgedPct": null,
       "salesGrowth3y": null,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.73,
+      "intCoverage": 7,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": 0,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        1,
+        3,
+        5
+      ],
+      "revenueSeries": [
+        80,
+        237,
+        310
+      ],
+      "patLy": 5,
+      "revenueLy": 310,
+      "cfOperationsLy": 0,
+      "cfOperationsPy": -1,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY25",
+          "v": 30
+        },
+        {
+          "fy": "FY26",
+          "v": 34
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 25
+        },
+        {
+          "fy": "FY25",
+          "v": 42.9
+        },
+        {
+          "fy": "FY26",
+          "v": 33.3
+        }
+      ],
+      "deExLease": 0.72,
+      "deInclLease": 0.73,
+      "fcfLy": -2,
+      "fcfPctEbitda": -25,
+      "fcfExFinLiab": -2,
+      "fcfExFinLiabPct": -25,
+      "annualYears": [
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "DELAPLEX",
@@ -360704,7 +361751,7 @@
       "screenerUrl": "https://www.screener.in/company/KHFM/",
       "marketCapCr": 98.63,
       "cmp": 42.75,
-      "pe": 51.5,
+      "pe": 44.2,
       "pb": 1.43,
       "bookValue": 29.8,
       "roce": 8.8,
@@ -360717,7 +361764,7 @@
       "epsGrowth3y": -15.1,
       "epsGrowth5y": null,
       "debtToEquity": 0.55,
-      "intCoverage": null,
+      "intCoverage": 1.7,
       "currentRatio": null,
       "cashConversionPct": -183.7,
       "divYieldPct": 0,
@@ -360782,18 +361829,23 @@
           "v": 5.2
         }
       ],
+      "salesCagrFy19": 4.6,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 4.1,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
       "deExLease": 0.55,
       "deInclLease": 0.55,
       "fcfLy": -7,
       "fcfPctEbitda": -75,
       "fcfExFinLiab": -7,
       "fcfExFinLiabPct": -75,
-      "evEbitda": 17.7,
+      "evEbitda": 15.8,
       "annualYears": [
-        "Mar 2019 (S)",
-        "Mar 2020 (S)",
-        "Mar 2021 (S)",
-        "Mar 2022 (S)",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
         "Mar 2023",
         "Mar 2024",
         "Mar 2025",
@@ -368608,30 +369660,94 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 7,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": 4,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
       "debtToEquity": null,
-      "intCoverage": null,
+      "intCoverage": 0.1,
       "currentRatio": null,
       "cashConversionPct": null,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        -14,
+        -16,
+        -13,
+        22,
+        -11,
+        -11,
+        -14,
+        -13,
+        -19
+      ],
+      "revenueSeries": [
+        7,
+        9,
+        9,
+        6,
+        8,
+        8,
+        7,
+        6,
+        9
+      ],
+      "patLy": -19,
+      "revenueLy": 9,
+      "cfOperationsLy": -4,
+      "cfOperationsPy": 26,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY16",
+          "v": 1
+        },
+        {
+          "fy": "FY17",
+          "v": 2
+        },
+        {
+          "fy": "FY18",
+          "v": 20
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY15",
+          "v": 3.4
+        },
+        {
+          "fy": "FY16",
+          "v": 3.4
+        }
+      ],
+      "salesCagrFy19": 0,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "both-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "fcfLy": -4,
+      "fcfPctEbitda": -400,
+      "fcfExFinLiab": -4,
+      "fcfExFinLiabPct": -400,
+      "annualYears": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "RCDL",
@@ -371406,35 +372522,93 @@
       "marketCapCr": 87.77,
       "cmp": 68,
       "pe": null,
-      "pb": null,
-      "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "pb": 2.42,
+      "bookValue": 28.1,
+      "roce": -9.8,
+      "roe": -44.5,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": -1448,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": -74,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 5.13,
+      "intCoverage": -2.3,
       "currentRatio": null,
       "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "divYieldPct": 0,
+      "patSeries": [
+        0,
+        6,
+        3,
+        1,
+        -43,
+        38,
+        -23
+      ],
+      "revenueSeries": [
+        0,
+        26,
+        27,
+        60,
+        40,
+        69,
+        1
+      ],
+      "patLy": -23,
+      "revenueLy": 1,
+      "cfOperationsLy": -26,
+      "cfOperationsPy": 32,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": -17
+        },
+        {
+          "fy": "FY25",
+          "v": -12
+        },
+        {
+          "fy": "FY26",
+          "v": -10
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": -238.9
+        },
+        {
+          "fy": "FY25",
+          "v": 62.3
+        },
+        {
+          "fy": "FY26",
+          "v": -59
+        }
+      ],
+      "deExLease": 5.17,
+      "deInclLease": 5.13,
+      "fcfLy": -34,
+      "fcfExFinLiab": -34,
+      "annualYears": [
+        "Mar 2020 (S) 6m",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "538564",
@@ -399514,36 +400688,64 @@
       "screenerUrl": "https://www.screener.in/company/SBTAPES/",
       "marketCapCr": 65.52,
       "cmp": 119.7,
-      "pe": null,
+      "pe": 23.4,
       "pb": null,
       "bookValue": null,
       "roce": null,
-      "roe": null,
+      "roe": 41.1,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 28.1,
       "pledgedPct": null,
       "salesGrowth3y": null,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.38,
+      "intCoverage": 18.9,
       "currentRatio": null,
-      "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "cashConversionPct": 26.1,
+      "divYieldPct": 0,
+      "patSeries": [
+        1.29,
+        2.8
+      ],
+      "revenueSeries": [
+        11.59,
+        14.01
+      ],
+      "patLy": 2.8,
+      "revenueLy": 14.01,
+      "cfOperationsLy": 0.73,
+      "cfOperationsPy": 1.43,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roe3Derived": [
+        {
+          "fy": "FY25",
+          "v": 32.1
+        },
+        {
+          "fy": "FY26",
+          "v": 41.1
+        }
+      ],
+      "deExLease": 0.38,
+      "deInclLease": 0.38,
+      "fcfLy": -1,
+      "fcfPctEbitda": -25.4,
+      "fcfExFinLiab": -1,
+      "fcfExFinLiabPct": -25.4,
+      "evEbitda": 17.3,
+      "annualYears": [
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "SEL",
@@ -420808,30 +422010,98 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 0.5,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": 28.6,
       "profitVar3y": null,
-      "epsGrowth3y": null,
+      "epsGrowth3y": 8.7,
       "epsGrowth5y": null,
-      "debtToEquity": null,
+      "debtToEquity": 0.17,
       "intCoverage": null,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": 0,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "revenueSeries": [
+        73,
+        98,
+        146,
+        242,
+        134,
+        198,
+        288,
+        285
+      ],
+      "patLy": 1,
+      "revenueLy": 285,
+      "cfOperationsLy": 0,
+      "cfOperationsPy": 0,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 5
+        },
+        {
+          "fy": "FY25",
+          "v": 4
+        },
+        {
+          "fy": "FY26",
+          "v": 5
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 4.8
+        },
+        {
+          "fy": "FY25",
+          "v": 4.5
+        },
+        {
+          "fy": "FY26",
+          "v": 4.5
+        }
+      ],
+      "salesCagrFy19": 21.5,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 0,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0.17,
+      "deInclLease": 0.17,
+      "fcfLy": 0,
+      "fcfPctEbitda": 0,
+      "fcfExFinLiab": 0,
+      "fcfExFinLiabPct": 0,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "AUSL",
@@ -448328,35 +449598,87 @@
       "marketCapCr": 35.9,
       "cmp": 129.3,
       "pe": null,
-      "pb": null,
-      "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "pb": 42.12,
+      "bookValue": 3.07,
+      "roce": 1.1,
+      "roe": -1.1,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": -42.9,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": 67,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
+      "debtToEquity": 0,
       "intCoverage": null,
       "currentRatio": null,
       "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "divYieldPct": 0,
+      "patSeries": [
+        0.03,
+        0.04,
+        0.02,
+        0.04,
+        -0.01
+      ],
+      "revenueSeries": [
+        0.01,
+        0.03,
+        0.01,
+        0.08,
+        0.14
+      ],
+      "patLy": -0.01,
+      "revenueLy": 0.14,
+      "cfOperationsLy": 0.66,
+      "cfOperationsPy": 0.01,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY11",
+          "v": 4.6
+        },
+        {
+          "fy": "FY12",
+          "v": 5.5
+        },
+        {
+          "fy": "FY13",
+          "v": 1.1
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY11",
+          "v": 2.3
+        },
+        {
+          "fy": "FY12",
+          "v": 4.5
+        },
+        {
+          "fy": "FY13",
+          "v": -1.2
+        }
+      ],
+      "deExLease": 0,
+      "deInclLease": 0,
+      "fcfLy": 1,
+      "fcfExFinLiab": 1,
+      "annualYears": [
+        "Mar 2009",
+        "Mar 2010",
+        "Mar 2011",
+        "Mar 2012",
+        "Mar 2013"
+      ],
+      "latestFy": "FY13"
     },
     {
       "ticker": "507946",
@@ -481133,30 +482455,96 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": -4.9,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
-      "epsGrowth5y": null,
+      "salesGrowth3y": -29.3,
+      "profitVar3y": -51.9,
+      "epsGrowth3y": -51,
+      "epsGrowth5y": -30.9,
       "debtToEquity": null,
-      "intCoverage": null,
+      "intCoverage": 1.1,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": 2400,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        -1.6,
+        -1.42,
+        -1.21,
+        0.2,
+        -0.14,
+        0.27,
+        0.11,
+        -0.46,
+        0.03
+      ],
+      "revenueSeries": [
+        0.5,
+        0.82,
+        0.19,
+        7.46,
+        8.3,
+        13.29,
+        1.95,
+        6.77,
+        4.69
+      ],
+      "patLy": 0.03,
+      "revenueLy": 4.69,
+      "cfOperationsLy": 0.72,
+      "cfOperationsPy": -1.25,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 4.1
+        },
+        {
+          "fy": "FY25",
+          "v": 7
+        },
+        {
+          "fy": "FY26",
+          "v": 9.6
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY17",
+          "v": 26.7
+        },
+        {
+          "fy": "FY18",
+          "v": -103.2
+        },
+        {
+          "fy": "FY19",
+          "v": -1014.3
+        }
+      ],
+      "salesCagrFy19": 28.3,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "from-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "fcfLy": 0,
+      "fcfExFinLiab": 0,
+      "annualYears": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "MOHITIND",
@@ -499993,35 +501381,103 @@
       "marketCapCr": 20.11,
       "cmp": 56,
       "pe": null,
-      "pb": null,
-      "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "pb": 3.22,
+      "bookValue": 17.4,
+      "roce": -28.6,
+      "roe": -45.3,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": -18.1,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": 0,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.84,
+      "intCoverage": -25.4,
       "currentRatio": null,
       "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "divYieldPct": 0,
+      "patSeries": [
+        0.59,
+        -1.44,
+        -0.49,
+        0.59,
+        -1.36,
+        -1.58,
+        0.28,
+        -5.02,
+        -7.02
+      ],
+      "revenueSeries": [
+        10.75,
+        12.91,
+        16.2,
+        16.86,
+        17.32,
+        15.9,
+        15.75,
+        17.53,
+        17.01
+      ],
+      "patLy": -7.02,
+      "revenueLy": 17.01,
+      "cfOperationsLy": -4.46,
+      "cfOperationsPy": 0.43,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": -10.2
+        },
+        {
+          "fy": "FY25",
+          "v": 2.3
+        },
+        {
+          "fy": "FY26",
+          "v": -28.6
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": -11.8
+        },
+        {
+          "fy": "FY25",
+          "v": 2
+        },
+        {
+          "fy": "FY26",
+          "v": -60.4
+        }
+      ],
+      "salesCagrFy19": 7.2,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "to-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0.84,
+      "deInclLease": 0.84,
+      "fcfLy": -4,
+      "fcfExFinLiab": -4,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026",
+        "TTM"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "512036",
@@ -501952,30 +503408,98 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 15.5,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
-      "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "salesGrowth3y": -22.4,
+      "profitVar3y": 7.4,
+      "epsGrowth3y": 6.9,
+      "epsGrowth5y": 13.7,
+      "debtToEquity": 0.76,
+      "intCoverage": 1.4,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": -344.2,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        0.03,
+        0.09,
+        0.2,
+        0.38,
+        0.42,
+        -2.02,
+        0.56,
+        0.52
+      ],
+      "revenueSeries": [
+        1.28,
+        10.89,
+        16.35,
+        19.47,
+        23.04,
+        10.84,
+        10.54,
+        10.75
+      ],
+      "patLy": 0.52,
+      "revenueLy": 10.75,
+      "cfOperationsLy": -1.79,
+      "cfOperationsPy": -0.17,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": -5.5
+        },
+        {
+          "fy": "FY25",
+          "v": 4.7
+        },
+        {
+          "fy": "FY26",
+          "v": 3.5
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": -13.4
+        },
+        {
+          "fy": "FY25",
+          "v": 3.6
+        },
+        {
+          "fy": "FY26",
+          "v": 3.2
+        }
+      ],
+      "salesCagrFy19": 35.5,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 50.3,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0.76,
+      "deInclLease": 0.76,
+      "fcfLy": -2,
+      "fcfPctEbitda": -119.8,
+      "fcfExFinLiab": -2,
+      "fcfExFinLiabPct": -119.8,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "521149",
@@ -502101,30 +503625,101 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": 0.8,
       "pledgedPct": null,
-      "salesGrowth3y": null,
-      "profitVar3y": null,
-      "epsGrowth3y": null,
-      "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "salesGrowth3y": -8,
+      "profitVar3y": 44.2,
+      "epsGrowth3y": 38.4,
+      "epsGrowth5y": 47,
+      "debtToEquity": 0.33,
+      "intCoverage": 6,
       "currentRatio": null,
-      "cashConversionPct": null,
+      "cashConversionPct": -133.3,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        2,
+        2,
+        3,
+        0,
+        1,
+        1,
+        0,
+        2,
+        3
+      ],
+      "revenueSeries": [
+        8,
+        9,
+        39,
+        320,
+        448,
+        1237,
+        1554,
+        962,
+        964
+      ],
+      "patLy": 3,
+      "revenueLy": 964,
+      "cfOperationsLy": -4,
+      "cfOperationsPy": 1,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 5
+        },
+        {
+          "fy": "FY25",
+          "v": 11
+        },
+        {
+          "fy": "FY26",
+          "v": 16
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 0
+        },
+        {
+          "fy": "FY25",
+          "v": 9.3
+        },
+        {
+          "fy": "FY26",
+          "v": 12.2
+        }
+      ],
+      "salesCagrFy19": 95,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19": 6,
+      "profitCagrFy19Kind": "ok",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 0.35,
+      "deInclLease": 0.33,
+      "fcfLy": -4,
+      "fcfPctEbitda": -50,
+      "fcfExFinLiab": -4,
+      "fcfExFinLiabPct": -50,
+      "annualYears": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "531395",
@@ -502617,19 +504212,24 @@
       "sector": null,
       "broadIndustry": null,
       "industry": null,
+      "salesCagrFy19": -1.2,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "to-loss",
+      "profitCagrFy19Span": "FY19→FY26",
       "fcfLy": 0,
       "fcfExFinLiab": 0,
       "annualYears": [
-        "Mar 2018 (S)",
-        "Mar 2019 (S)",
-        "Mar 2020 (S)",
-        "Mar 2021 (S)",
-        "Mar 2022 (S)",
-        "Mar 2023 (S)",
-        "Mar 2024 (S)",
-        "Mar 2025 (S)",
-        "Mar 2026 (S)"
-      ]
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "531784",
@@ -518140,7 +519740,7 @@
       "epsGrowth3y": null,
       "epsGrowth5y": null,
       "debtToEquity": 1.01,
-      "intCoverage": null,
+      "intCoverage": 2.1,
       "currentRatio": null,
       "cashConversionPct": 125.6,
       "divYieldPct": null,
@@ -518175,21 +519775,54 @@
       "sector": null,
       "broadIndustry": null,
       "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": 4.9
+        },
+        {
+          "fy": "FY25",
+          "v": 3.7
+        },
+        {
+          "fy": "FY26",
+          "v": 9
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": -10.4
+        },
+        {
+          "fy": "FY25",
+          "v": 0.5
+        },
+        {
+          "fy": "FY26",
+          "v": 8.4
+        }
+      ],
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "from-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deExLease": 1.01,
       "deInclLease": 1.01,
       "fcfLy": -5,
       "fcfPctEbitda": -67.6,
       "fcfExFinLiab": -5,
       "fcfExFinLiabPct": -67.6,
       "annualYears": [
-        "Mar 2019 (S)",
-        "Mar 2020 (S)",
-        "Mar 2021 (S)",
-        "Mar 2022 (S)",
-        "Mar 2023 (S)",
-        "Mar 2024 (S)",
-        "Mar 2025 (S)",
-        "Mar 2026 (S)"
-      ]
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "526891",
@@ -544558,34 +546191,99 @@
       "cmp": 37.13,
       "pe": null,
       "pb": null,
-      "bookValue": null,
-      "roce": null,
+      "bookValue": -17.4,
+      "roce": -132,
       "roe": null,
       "npmPct": null,
       "opmPct": null,
       "pledgedPct": null,
       "salesGrowth3y": null,
-      "profitVar3y": null,
+      "profitVar3y": 18,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
       "debtToEquity": null,
-      "intCoverage": null,
+      "intCoverage": -0.4,
       "currentRatio": null,
       "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "divYieldPct": 0,
+      "patSeries": [
+        0.01,
+        0.03,
+        -0.12,
+        -1.4,
+        -1.37,
+        -2.77,
+        -0.68,
+        0.02,
+        -1.04
+      ],
+      "revenueSeries": [
+        25.37,
+        35.3,
+        6.69,
+        8.26,
+        1.61,
+        0.45,
+        0.8,
+        0,
+        0
+      ],
+      "patLy": -1.04,
+      "revenueLy": 0,
+      "cfOperationsLy": -0.89,
+      "cfOperationsPy": 0.02,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY23",
+          "v": 19.3
+        },
+        {
+          "fy": "FY24",
+          "v": 8.7
+        },
+        {
+          "fy": "FY25",
+          "v": -131.7
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY18",
+          "v": 1.2
+        },
+        {
+          "fy": "FY19",
+          "v": -4.9
+        },
+        {
+          "fy": "FY20",
+          "v": -130.8
+        }
+      ],
+      "salesCagrFy19Span": "FY19→FY25",
+      "profitCagrFy19Kind": "both-loss",
+      "profitCagrFy19Span": "FY19→FY25",
+      "fcfLy": -1,
+      "fcfExFinLiab": -1,
+      "annualYears": [
+        "Mar 2017",
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025"
+      ],
+      "latestFy": "FY25"
     },
     {
       "ticker": "531521",
@@ -548476,15 +550174,14 @@
       "salesCagrFy19Span": "FY19→FY23",
       "profitCagrFy19Kind": "to-loss",
       "profitCagrFy19Span": "FY19→FY23",
-      "deExLease": 0.77,
       "deInclLease": 0.77,
       "fcfLy": 0,
       "fcfExFinLiab": 0,
       "annualYears": [
-        "Mar 2015 (S)",
-        "Mar 2016 (S)",
-        "Mar 2017 (S)",
-        "Mar 2018 (S)",
+        "Mar 2015",
+        "Mar 2016",
+        "Mar 2017",
+        "Mar 2018",
         "Mar 2019",
         "Mar 2020",
         "Mar 2021",
@@ -565150,30 +566847,94 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": -8.9,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": -20,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
-      "intCoverage": null,
+      "debtToEquity": 0.28,
+      "intCoverage": -19.8,
       "currentRatio": null,
       "cashConversionPct": null,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        -1.55,
+        -0.98,
+        0.17,
+        0.77,
+        -1.89,
+        -6.5,
+        -3.19,
+        -3.55
+      ],
+      "revenueSeries": [
+        145.48,
+        57.42,
+        63.14,
+        50.18,
+        100.48,
+        142.41,
+        58.35,
+        51.41
+      ],
+      "patLy": -3.55,
+      "revenueLy": 51.41,
+      "cfOperationsLy": -11.89,
+      "cfOperationsPy": -0.02,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": -48.6
+        },
+        {
+          "fy": "FY25",
+          "v": -33
+        },
+        {
+          "fy": "FY26",
+          "v": -28.8
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": -91.3
+        },
+        {
+          "fy": "FY25",
+          "v": -81.2
+        },
+        {
+          "fy": "FY26",
+          "v": -29
+        }
+      ],
+      "salesCagrFy19": -13.8,
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "both-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deInclLease": 0.28,
+      "fcfLy": -12,
+      "fcfExFinLiab": -12,
+      "annualYears": [
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "539111",
@@ -568564,35 +570325,83 @@
       "marketCapCr": 6.35,
       "cmp": 19.46,
       "pe": null,
-      "pb": null,
-      "bookValue": null,
-      "roce": null,
-      "roe": null,
+      "pb": 2.76,
+      "bookValue": 7.06,
+      "roce": 0,
+      "roe": 0,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": -42.9,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": -42,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
+      "debtToEquity": 0.14,
       "intCoverage": null,
       "currentRatio": null,
       "cashConversionPct": null,
-      "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "divYieldPct": 0,
+      "patSeries": [
+        0,
+        0.01,
+        0,
+        0
+      ],
+      "revenueSeries": [
+        1.77,
+        1.07,
+        3.28,
+        0.35
+      ],
+      "patLy": 0,
+      "revenueLy": 0.35,
+      "cfOperationsLy": -3.43,
+      "cfOperationsPy": 1.04,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY14",
+          "v": 0.2
+        },
+        {
+          "fy": "FY15",
+          "v": 0
+        },
+        {
+          "fy": "FY16",
+          "v": 0
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY14",
+          "v": 0.2
+        },
+        {
+          "fy": "FY15",
+          "v": 0
+        },
+        {
+          "fy": "FY16",
+          "v": 0
+        }
+      ],
+      "deInclLease": 0.14,
+      "fcfLy": -3,
+      "fcfExFinLiab": -3,
+      "annualYears": [
+        "Mar 2013",
+        "Mar 2014",
+        "Mar 2015",
+        "Mar 2016"
+      ],
+      "latestFy": "FY16"
     },
     {
       "ticker": "531465",
@@ -583483,30 +585292,96 @@
       "roce": null,
       "roe": null,
       "npmPct": null,
-      "opmPct": null,
+      "opmPct": -1400,
       "pledgedPct": null,
-      "salesGrowth3y": null,
+      "salesGrowth3y": -50,
       "profitVar3y": null,
       "epsGrowth3y": null,
       "epsGrowth5y": null,
-      "debtToEquity": null,
+      "debtToEquity": 0.3,
       "intCoverage": null,
       "currentRatio": null,
       "cashConversionPct": null,
       "divYieldPct": null,
-      "patSeries": [],
-      "revenueSeries": [],
-      "patLy": null,
-      "revenueLy": null,
-      "cfOperationsLy": null,
-      "cfOperationsPy": null,
+      "patSeries": [
+        -0.16,
+        -0.49,
+        -0.38,
+        -0.12,
+        -0.15,
+        0.01,
+        0.02,
+        -0.03,
+        -0.13
+      ],
+      "revenueSeries": [
+        0.04,
+        0,
+        0,
+        0,
+        0,
+        0.08,
+        0.05,
+        0.09,
+        0.01
+      ],
+      "patLy": -0.13,
+      "revenueLy": 0.01,
+      "cfOperationsLy": -0.03,
+      "cfOperationsPy": 0.36,
       "chgFiiHold": null,
       "chgDiiHold": null,
       "chgPromHold": null,
       "broadSector": null,
       "sector": null,
       "broadIndustry": null,
-      "industry": null
+      "industry": null,
+      "roce3": [
+        {
+          "fy": "FY24",
+          "v": -5.7
+        },
+        {
+          "fy": "FY25",
+          "v": -3.5
+        },
+        {
+          "fy": "FY26",
+          "v": -17.6
+        }
+      ],
+      "roe3Derived": [
+        {
+          "fy": "FY24",
+          "v": 2.8
+        },
+        {
+          "fy": "FY25",
+          "v": -4.3
+        },
+        {
+          "fy": "FY26",
+          "v": -24.5
+        }
+      ],
+      "salesCagrFy19Span": "FY19→FY26",
+      "profitCagrFy19Kind": "both-loss",
+      "profitCagrFy19Span": "FY19→FY26",
+      "deInclLease": 0.3,
+      "fcfLy": 0,
+      "fcfExFinLiab": 0,
+      "annualYears": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "latestFy": "FY26"
     },
     {
       "ticker": "501144",
