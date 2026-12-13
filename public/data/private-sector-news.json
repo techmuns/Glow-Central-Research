@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-13T04:57:14.515Z",
+ "newsCapturedAt": "2026-12-13T07:48:43.381Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 103,
+   "count": 100,
    "items": [
     {
      "id": "mint:www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 56,
+   "count": 57,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/itc-takes-dark-fantasy-beyond-metros-taps-quick-commerce-for-growth-126121300222_1.html",
+     "title": "ITC takes Dark Fantasy beyond metros, taps quick commerce for growth",
+     "url": "https://www.business-standard.com/companies/news/itc-takes-dark-fantasy-beyond-metros-taps-quick-commerce-for-growth-126121300222_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T06:45:01.000Z",
+     "firstSeenAt": "2026-12-13T06:57:58.462Z",
+     "term": "quick commerce"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/easing-competition-in-quick-commerce-may-boost-blinkit-s-profit-margins-126121001305_1.html",
      "title": "Easing competition in quick commerce may boost Blinkit's profit margins",
@@ -543,20 +552,11 @@
      "at": "2026-11-30T16:02:06.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Meesho"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/walmart-s-nicholas-visits-flipkart-to-discuss-succession-esop-payouts-126113001342_1.html",
-     "title": "Walmart's Nicholas visits Flipkart to discuss succession, Esop payouts",
-     "url": "https://www.business-standard.com/companies/news/walmart-s-nicholas-visits-flipkart-to-discuss-succession-esop-payouts-126113001342_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-30T15:42:42.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Flipkart"
     }
    ]
   },
   "Enterprise Tech": {
-   "count": 45,
+   "count": 44,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/hiring-in-saas-sector-falls-7-focus-shifts-to-specialised-skills-report-126121200747_1.html",
@@ -834,6 +834,15 @@
    "count": 86,
    "items": [
     {
+     "id": "mint:www.livemint.com/money/investing-in-rooftop-solar-noida-couples-case-shows-why-you-must-check-power-generation-and-warranties-11797142874105.html",
+     "title": "Investing in rooftop solar? Noida couple's case shows why you must check power generation and warranties",
+     "url": "https://www.livemint.com/money/investing-in-rooftop-solar-noida-couples-case-shows-why-you-must-check-power-generation-and-warranties-11797142874105.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T06:29:46.000Z",
+     "firstSeenAt": "2026-12-13T06:57:58.462Z",
+     "term": "solar"
+    },
+    {
      "id": "mint:www.livemint.com/money/pm-surya-ghar-yojana-how-households-can-get-up-to-rs-78-000-in-solar-subsidy-and-apply-for-the-money-11797099146146.html",
      "title": "PM Surya Ghar Yojana: How households can get up to  ₹78,000 in solar subsidy and apply for the money",
      "url": "https://www.livemint.com/money/pm-surya-ghar-yojana-how-households-can-get-up-to-rs-78-000-in-solar-subsidy-and-apply-for-the-money-11797099146146.html",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-01T18:44:54.000Z",
      "firstSeenAt": "2026-12-01T19:08:27.311Z",
      "term": "Solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/govt-to-push-for-10-green-hydrogen-use-by-oil-refineries-mnre-secretary-126120100988_1.html",
-     "title": "Govt to push for 10% green hydrogen use by oil refineries: MNRE secretary",
-     "url": "https://www.business-standard.com/industry/news/govt-to-push-for-10-green-hydrogen-use-by-oil-refineries-mnre-secretary-126120100988_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T12:54:25.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "green hydrogen"
     }
    ]
   },
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 439,
+   "count": 430,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/google-suspends-work-with-20-billion-ai-data-labeler-mercor-what-we-know-so-far-11797135363648.html",
@@ -2175,8 +2175,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-1st-odi-live-streaming-when-and-where-to-watch-ind-vs-sl-match-live-on-tv-and-online/articleshow/136693875.cms",
+     "title": "India vs Sri Lanka 1st ODI: Live streaming details",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-1st-odi-live-streaming-when-and-where-to-watch-ind-vs-sl-match-live-on-tv-and-online/articleshow/136693875.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-13T05:55:36.000Z",
+     "firstSeenAt": "2026-12-13T06:57:58.462Z",
+     "term": "streaming"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/media/entertainment/gen-z-less-likely-to-consider-major-ott-platforms-survey-finds/articleshow/136653901.cms",
      "title": "Gen Z less likely to consider major OTT platforms, survey finds",
@@ -2392,8 +2401,17 @@
    ]
   },
   "Traveltech": {
-   "count": 48,
+   "count": 49,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/itc-hotels-marks-50-years-targets-250-plus-hotels-22-000-keys-by-2031-126121300208_1.html",
+     "title": "ITC Hotels marks 50 years, targets 250-plus hotels, 22,000 keys by 2031",
+     "url": "https://www.business-standard.com/companies/news/itc-hotels-marks-50-years-targets-250-plus-hotels-22-000-keys-by-2031-126121300208_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T05:32:13.000Z",
+     "firstSeenAt": "2026-12-13T06:57:58.462Z",
+     "term": "Hotels"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/kerala-s-jatayu-tourism-project-investors-seek-cancellation-of-concession-126121100218_1.html",
      "title": "Kerala's Jatayu tourism project investors seek cancellation of concession",
@@ -2654,15 +2672,6 @@
      "at": "2026-11-23T01:00:00.000Z",
      "firstSeenAt": "2026-11-23T07:06:41.202Z",
      "term": "air travel"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/jk-urbanscapes-to-invest-rs-1000-cr-to-build-6-hotels-plans-rs-4500-cr-housing-projects/articleshow/136077123.c",
-     "title": "JK Urbanscapes to invest Rs 1,000 cr to build 6 hotels, plans Rs 4,500-cr housing projects",
-     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/jk-urbanscapes-to-invest-rs-1000-cr-to-build-6-hotels-plans-rs-4500-cr-housing-projects/articleshow/136077123.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-22T14:57:09.000Z",
-     "firstSeenAt": "2026-11-22T16:16:10.364Z",
-     "term": "hotels"
     }
    ]
   },
@@ -4276,6 +4285,15 @@
    "count": 118,
    "items": [
     {
+     "id": "economic-times:economictimes.indiatimes.com/mf/analysis/new-fund-offers-5-mutual-funds-and-1-sif-will-open-for-subscription-this-week-check-dates-and-key-detailsme/slideshow/136695423.cms",
+     "title": "New fund offers: 5 mutual funds and 1 SIF will open for subscription this week. Check dates and key details",
+     "url": "https://economictimes.indiatimes.com/mf/analysis/new-fund-offers-5-mutual-funds-and-1-sif-will-open-for-subscription-this-week-check-dates-and-key-detailsme/slideshow/136695423.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-13T06:06:04.000Z",
+     "firstSeenAt": "2026-12-13T06:57:58.462Z",
+     "term": "mutual funds"
+    },
+    {
      "id": "mint:www.livemint.com/money/personal-finance/smallcap-mutual-funds-what-nippon-india-sbi-hdfc-and-bandhan-bought-and-sold-in-november-11797081067883.html",
      "title": "Small-cap mutual funds: What Nippon India, SBI, HDFC and Bandhan bought and sold in November",
      "url": "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-what-nippon-india-sbi-hdfc-and-bandhan-bought-and-sold-in-november-11797081067883.html",
@@ -4535,15 +4553,6 @@
      "at": "2026-12-07T17:44:37.000Z",
      "firstSeenAt": "2026-12-07T23:55:06.514Z",
      "term": "Mutual Funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/top-mutual-funds-to-invest-in-hdfc-icici-prudential-and-nippon-india-schemes-stand-out-for-consistent-5-year-returns-11796657142425.html",
-     "title": "Top mutual funds to invest in: HDFC, ICICI Prudential and Nippon India schemes stand out for consistent 5-year returns",
-     "url": "https://www.livemint.com/money/personal-finance/top-mutual-funds-to-invest-in-hdfc-icici-prudential-and-nippon-india-schemes-stand-out-for-consistent-5-year-returns-11796657142425.html",
-     "publisher": "Mint",
-     "at": "2026-12-07T15:50:09.000Z",
-     "firstSeenAt": "2026-12-07T23:55:06.514Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -4661,7 +4670,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 39,
+   "count": 38,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/pros-and-cons-of-investing-in-afcons-infrastructure-11796986985739.html",
@@ -4977,5 +4986,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-13T05:53:15.317Z"
+ "generatedAt": "2026-12-13T09:49:30.498Z"
 }
