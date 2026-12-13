@@ -3414,6 +3414,12 @@
    "why": "This is a real estate asset acquisition by an AMC, not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-12T04:30:10.498Z"
+  },
+  "fullownershipofroyalchallengersbangalore": {
+   "name": "Full Ownership of Royal Challengers Bangalore",
+   "why": "This is a large conglomerate acquiring a sports franchise, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-13T08:54:03.116Z"
   }
  },
  "notFound": {
@@ -3551,8 +3557,13 @@
     "name": "Intellion Square IT park in Mumbai",
     "at": "2026-12-12T04:30:10.498Z",
     "result": "not-a-startup-deal"
+   },
+   "fullownershipofroyalchallengersbangalore": {
+    "name": "Full Ownership of Royal Challengers Bangalore",
+    "at": "2026-12-13T08:54:03.116Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-12T04:30:10.498Z"
+  "lastRunAt": "2026-12-13T08:54:03.116Z"
  }
 }
