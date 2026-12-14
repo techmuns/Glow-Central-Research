@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-14T00:20:23.499Z",
+ "newsCapturedAt": "2026-12-14T03:08:16.178Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 82,
+   "count": 81,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
@@ -1300,7 +1300,7 @@
    ]
   },
   "AI": {
-   "count": 432,
+   "count": 431,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/learn-transform-every-2-3-years-aws-s-vp-agentic-ai-to-young-engineers-126121300516_1.html",
@@ -3750,7 +3750,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 51,
+   "count": 50,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/india-canada-fta-zero-duty-auto-components-exports-cepa-126121300413_1.html",
@@ -4300,7 +4300,7 @@
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 118,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/can-your-safe-debt-mutual-funds-lose-money-5-risks-investors-must-know-before-investing-their-hard-earned-savings-11797184037020.html",
@@ -5013,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-14T02:13:17.180Z"
+ "generatedAt": "2026-12-14T03:09:33.013Z"
 }
