@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-14T05:30:30.662Z",
+ "newsCapturedAt": "2026-12-14T05:45:32.219Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 43,
+   "count": 44,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/essar-group-black-box-secures-500-million-us-data-centre-order-126121400126_1.html",
+     "title": "Essar's Black Box wins $500 million US hyperscaler data centre deal",
+     "url": "https://www.business-standard.com/companies/news/essar-group-black-box-secures-500-million-us-data-centre-order-126121400126_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-14T03:22:44.000Z",
+     "firstSeenAt": "2026-12-14T05:32:34.526Z",
+     "term": "data centre"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
      "title": "Lanxess, Adnoc Distribution partner to expand Voyager lubricants into aviation, EVs, data centres",
@@ -818,15 +827,6 @@
      "at": "2026-11-25T14:09:14.000Z",
      "firstSeenAt": "2026-11-25T14:25:27.430Z",
      "term": "data centres"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/us-data-centre-boom-through-2028-will-lift-power-gas-demand-goldman-sachs-126112500233_1.html",
-     "title": "US data centre boom through 2028 will lift power, gas demand: Goldman Sachs",
-     "url": "https://www.business-standard.com/world-news/us-data-centre-boom-through-2028-will-lift-power-gas-demand-goldman-sachs-126112500233_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T05:24:34.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "data centre"
     }
    ]
   },
@@ -1300,8 +1300,53 @@
    ]
   },
   "AI": {
-   "count": 431,
+   "count": 436,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/who-is-gaurav-jindal-meet-the-former-bcg-partner-joining-blackstone-s-ai-push-in-asia-11797223070462.html",
+     "title": "Who is Gaurav Jindal? Meet the former BCG partner joining Blackstone’s AI push in Asia",
+     "url": "https://www.livemint.com/companies/news/who-is-gaurav-jindal-meet-the-former-bcg-partner-joining-blackstone-s-ai-push-in-asia-11797223070462.html",
+     "publisher": "Mint",
+     "at": "2026-12-14T04:44:00.000Z",
+     "firstSeenAt": "2026-12-14T05:32:34.526Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/consultancy-/-audit/blackstone-hires-bcgs-gaurav-jindal-to-lead-ai-deployment-across-asia-portfolio-companies/articleshow/136714982.c",
+     "title": "Blackstone hires BCG’s Jindal to lead AI deployment in Asia",
+     "url": "https://economictimes.indiatimes.com/industry/services/consultancy-/-audit/blackstone-hires-bcgs-gaurav-jindal-to-lead-ai-deployment-across-asia-portfolio-companies/articleshow/136714982.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-14T04:13:28.000Z",
+     "firstSeenAt": "2026-12-14T05:32:34.526Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/china-us-ai-talks-hit-roadblock-ahead-of-trump-xi-g20-meeting-report-126121400162_1.html",
+     "title": "China-US AI talks hit roadblock ahead of Trump-Xi G20 meeting: Report",
+     "url": "https://www.business-standard.com/world-news/china-us-ai-talks-hit-roadblock-ahead-of-trump-xi-g20-meeting-report-126121400162_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-14T03:54:27.000Z",
+     "firstSeenAt": "2026-12-14T05:32:34.526Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/ai-crude-oil-debt-and-war-eight-risks-for-the-global-economy-in-2027-126121400133_1.html",
+     "title": "AI, crude oil, debt, and war: Eight risks for the global economy in 2027",
+     "url": "https://www.business-standard.com/world-news/ai-crude-oil-debt-and-war-eight-risks-for-the-global-economy-in-2027-126121400133_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-14T03:33:23.000Z",
+     "firstSeenAt": "2026-12-14T05:32:34.526Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/onemillisecond-test-us-congress-considering-law-resisted-by-jensen-huang-to-track-location-of-nvidias-ai-chips-11797217894427.html",
+     "title": "‘One-millisecond test’: US Congress considering law resisted by Jensen Huang to track location of Nvidia's AI chips",
+     "url": "https://www.livemint.com/companies/news/onemillisecond-test-us-congress-considering-law-resisted-by-jensen-huang-to-track-location-of-nvidias-ai-chips-11797217894427.html",
+     "publisher": "Mint",
+     "at": "2026-12-14T03:28:47.000Z",
+     "firstSeenAt": "2026-12-14T05:32:34.526Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/blackstone-hires-bcg-s-gaurav-jindal-to-lead-ai-deployment-in-asia-126121400108_1.html",
      "title": "Blackstone hires BCG's Gaurav Jindal to lead AI deployment in Asia",
@@ -1524,51 +1569,6 @@
      "url": "https://www.business-standard.com/markets/news/indian-investors-feel-the-heat-of-wall-street-s-ai-reversal-amid-selloff-126121101115_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-11T15:19:55.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/anthropic-raises-ai-catastrophe-risk-ceo-criticises-tech-industry-leaders-126121100981_1.html",
-     "title": "Anthropic raises AI catastrophe risk, CEO criticises tech industry leaders",
-     "url": "https://www.business-standard.com/world-news/anthropic-raises-ai-catastrophe-risk-ceo-criticises-tech-industry-leaders-126121100981_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T13:13:05.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/meta-blocks-ai-assistant-instinct-from-whatsapp-ahead-of-muse-s-launch-126121101028_1.html",
-     "title": "Meta blocks AI assistant Instinct from WhatsApp ahead of Muse's launch",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/meta-blocks-ai-assistant-instinct-from-whatsapp-ahead-of-muse-s-launch-126121101028_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T13:08:42.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-in-2026-how-open-weight-challenged-dominance-of-proprietary-models-126121100830_1.html",
-     "title": "AI in 2026: How open-weight challenged dominance of proprietary models",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-in-2026-how-open-weight-challenged-dominance-of-proprietary-models-126121100830_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T11:24:30.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/education/the-new-management-blind-spot-knowing-how-to-use-ai-without-knowing-how-it-works/articleshow/136652998.cms",
-     "title": "The new management blind spot: Knowing how to use AI without knowing how it works",
-     "url": "https://economictimes.indiatimes.com/industry/services/education/the-new-management-blind-spot-knowing-how-to-use-ai-without-knowing-how-it-works/articleshow/136652998.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T11:20:24.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/deepseek-ipo-ai-pioneer-eyes-250-billion-valuation-likely-to-file-papers-by-feb-2027/slideshow/136652338.cms",
-     "title": "DeepSeek IPO: AI pioneer eyes $250 billion valuation, likely to file papers by Feb 2027",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/deepseek-ipo-ai-pioneer-eyes-250-billion-valuation-likely-to-file-papers-by-feb-2027/slideshow/136652338.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T10:48:20.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "AI"
     }
@@ -2667,7 +2667,7 @@
    ]
   },
   "Agritech": {
-   "count": 33,
+   "count": 34,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/politics/a-renewed-push-bjp-courts-farmers-women-youth-in-uttar-pradesh-126121300601_1.html",
@@ -2686,6 +2686,15 @@
      "at": "2026-12-13T10:29:44.000Z",
      "firstSeenAt": "2026-12-13T14:28:48.610Z",
      "term": "farmers"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/virtual-water-economics-why-water-scarcity-favors-crop-imports-over-farming-200641792",
+     "title": "Virtual Water Economics: Why Water Scarcity Favors Crop Imports Over Farming",
+     "url": "https://in.investing.com/analysis/virtual-water-economics-why-water-scarcity-favors-crop-imports-over-farming-200641792",
+     "publisher": "Investing.com",
+     "at": "2026-12-13T09:43:00.000Z",
+     "firstSeenAt": "2026-12-14T05:32:34.526Z",
+     "term": "Crop"
     },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/agriculture/patchy-rainfall-low-reservoirs-threaten-rabi-output/articleshow/136665749.cms",
@@ -2927,15 +2936,6 @@
      "url": "https://www.business-standard.com/companies/news/gokul-hikes-buffalo-milk-price-by-6-cow-milk-by-4-farmers-unhappy-126112100856_1.html",
      "publisher": "Business Standard",
      "at": "2026-11-21T17:10:59.000Z",
-     "firstSeenAt": "2026-11-21T17:53:22.840Z",
-     "term": "farmers"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/food/gokul-hikes-buffalo-milk-price-by-rs-6-cow-milk-by-rs-4-per-litre-farmers-say-increase-inadequate/articleshow/136059491.cms",
-     "title": "Gokul hikes buffalo milk price by Rs 6, cow milk by Rs 4 per litre; farmers say increase inadequate",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/food/gokul-hikes-buffalo-milk-price-by-rs-6-cow-milk-by-rs-4-per-litre-farmers-say-increase-inadequate/articleshow/136059491.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-21T16:52:47.000Z",
      "firstSeenAt": "2026-11-21T17:53:22.840Z",
      "term": "farmers"
     }
@@ -4016,8 +4016,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 44,
+   "count": 45,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/ai-crude-oil-debt-and-war-eight-risks-for-the-global-economy-in-2027-126121400133_1.html",
+     "title": "AI, crude oil, debt, and war: Eight risks for the global economy in 2027",
+     "url": "https://www.business-standard.com/world-news/ai-crude-oil-debt-and-war-eight-risks-for-the-global-economy-in-2027-126121400133_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-14T03:33:23.000Z",
+     "firstSeenAt": "2026-12-14T05:32:34.526Z",
+     "term": "crude oil"
+    },
     {
      "id": "mint:www.livemint.com/market/european-gas-set-for-fourth-weekly-drop-as-lng-flows-near-record-11797197999684.html",
      "title": "European Gas Set for Fourth Weekly Drop as LNG Flows Near Record",
@@ -4278,20 +4287,11 @@
      "at": "2026-11-19T08:09:23.000Z",
      "firstSeenAt": "2026-11-19T09:45:15.416Z",
      "term": "crude oil"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/how-ongc-took-over-the-cambay-block-it-co-owned-with-vedanta-why-anil-agarwal-is-objecting-explained-11795003010589.html",
-     "title": "How ONGC took over the Cambay block it co-owned with Vedanta; why Anil Agarwal is objecting? Explained",
-     "url": "https://www.livemint.com/companies/news/how-ongc-took-over-the-cambay-block-it-co-owned-with-vedanta-why-anil-agarwal-is-objecting-explained-11795003010589.html",
-     "publisher": "Mint",
-     "at": "2026-11-18T13:05:58.000Z",
-     "firstSeenAt": "2026-11-18T14:17:56.011Z",
-     "term": "ONGC"
     }
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 117,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/can-your-safe-debt-mutual-funds-lose-money-5-risks-investors-must-know-before-investing-their-hard-earned-savings-11797184037020.html",
@@ -4688,8 +4688,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 38,
+   "count": 39,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/infrastructure/tech-tycoon-premjis-family-office-bets-on-infrastructure-assets/articleshow/136715287.cms",
+     "title": "Premji’s family office bets on infrastructure assets",
+     "url": "https://economictimes.indiatimes.com/news/economy/infrastructure/tech-tycoon-premjis-family-office-bets-on-infrastructure-assets/articleshow/136715287.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-14T04:23:19.000Z",
+     "firstSeenAt": "2026-12-14T05:32:34.526Z",
+     "term": "infrastructure"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/adb-nabfid-initiative-to-boost-infrastructure-firms-access-to-long-term-bond-financing/articleshow/136698192.cms",
      "title": "ADB-NaBFID initiative to boost infrastructure firms' access to long-term bond financing",
@@ -4950,15 +4959,6 @@
      "at": "2026-11-24T16:33:11.000Z",
      "firstSeenAt": "2026-11-25T08:01:46.327Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/nhai-reports-nearly-20-revenue-growth-at-barrierless-highway-toll-plazas-126112301289_1.html",
-     "title": "NHAI reports nearly 20% revenue growth at barrierless highway toll plazas",
-     "url": "https://www.business-standard.com/industry/news/nhai-reports-nearly-20-revenue-growth-at-barrierless-highway-toll-plazas-126112301289_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T15:27:24.000Z",
-     "firstSeenAt": "2026-11-23T16:20:11.344Z",
-     "term": "highway"
     }
    ]
   },
@@ -5004,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-14T05:31:37.750Z"
+ "generatedAt": "2026-12-14T05:46:34.005Z"
 }
