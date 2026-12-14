@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-14T05:45:32.219Z",
+ "newsCapturedAt": "2026-12-14T09:38:18.138Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1300,7 +1300,7 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 435,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/who-is-gaurav-jindal-meet-the-former-bcg-partner-joining-blackstone-s-ai-push-in-asia-11797223070462.html",
@@ -1575,7 +1575,7 @@
    ]
   },
   "Consumer Services": {
-   "count": 6,
+   "count": 5,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/news/ride-hailing-company-indrive-eyes-ipo-in-early-2027/articleshow/136642930.cms",
@@ -1621,15 +1621,6 @@
      "at": "2026-11-14T13:55:02.000Z",
      "firstSeenAt": "2026-11-14T14:18:37.279Z",
      "term": "gig worker"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/politics-and-nation/telangana-government-announces-rs-5-lakh-accident-cover-and-rs-10-lakh-health-insurance-for-gig-workers/articleshow/135826167.",
-     "title": "T'gana gig workers to get Rs 5L accident cover",
-     "url": "https://economictimes.indiatimes.com/news/politics-and-nation/telangana-government-announces-rs-5-lakh-accident-cover-and-rs-10-lakh-health-insurance-for-gig-workers/articleshow/135826167.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-14T07:25:52.000Z",
-     "firstSeenAt": "2026-11-14T13:45:08.236Z",
-     "term": "gig workers"
     }
    ]
   },
@@ -2184,7 +2175,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 20,
+   "count": 19,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-1st-odi-live-streaming-when-and-where-to-watch-ind-vs-sl-match-live-on-tv-and-online/articleshow/136693875.cms",
@@ -2356,15 +2347,6 @@
      "at": "2026-11-16T06:19:51.000Z",
      "firstSeenAt": "2026-11-16T06:26:10.907Z",
      "term": "box office"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/google-invests-rs-10-crore-in-creator-economy-and-micro-drama-startup-rigi-valuation-reaches-rs-670-crore-details-11794629036334.html",
-     "title": "Google invests  ₹10 crore in creator economy and micro-drama startup Rigi, valuation reaches  ₹670 crore — Details",
-     "url": "https://www.livemint.com/companies/news/google-invests-rs-10-crore-in-creator-economy-and-micro-drama-startup-rigi-valuation-reaches-rs-670-crore-details-11794629036334.html",
-     "publisher": "Mint",
-     "at": "2026-11-14T06:08:08.000Z",
-     "firstSeenAt": "2026-11-14T06:19:25.323Z",
-     "term": "creator economy"
     }
    ]
   },
@@ -4291,7 +4273,7 @@
    ]
   },
   "Financial Services": {
-   "count": 117,
+   "count": 112,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/can-your-safe-debt-mutual-funds-lose-money-5-risks-investors-must-know-before-investing-their-hard-earned-savings-11797184037020.html",
@@ -5004,5 +4986,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-14T05:46:34.005Z"
+ "generatedAt": "2026-12-14T09:39:33.206Z"
 }
