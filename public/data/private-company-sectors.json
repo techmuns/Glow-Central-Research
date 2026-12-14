@@ -392,6 +392,19 @@
    "quote": "Founded in 2024 by Vishrant Dave, Prateesh Awasthi and Ayush Ranjan, Armatrix develops snake-like robotic manipulators designed to operate in hazardous and confined industrial environments.",
    "confidence": "high"
   },
+  "arthrobiotechauohalumnistartup": {
+   "name": "Arthro Biotech, a UoH Alumni Start-up",
+   "sector": "Cleantech",
+   "subsector": "Climate Tech (Biotechnology)",
+   "businessModel": "B2B",
+   "what": "Insect biotechnology startup scaling up insect-based biotech solutions",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQU09YS0JUcXp1MnY4MWh0dGQtTTNqcElpcVEtVUlwZ1c3NV9Lbm9SQ1E3UVYyTDlOX2Zha1puV2pBQUNGMmxHemxMcGw2b0JlV2ZCWHJjbWlreEM5djdNRnpQYnJYWFlPZGdjcWdYMm9Ba3NPZjZOdmNTNTcwbUYzV0ZFUVRjNlpxNTF3b2NkX29uTk43MmFUUTZaRnJTVzBzUWFZb3dpZXZkNDEwcTA5MTFnNG1QZWJnR0xyUzdlelBOdXVGWl9TWDFRS05BVGU5MXd2d3A5Ump4LVRIWUVLcg?oc=5",
+   "publisher": "UoH Herald",
+   "quote": "Secures ₹24 Crore from the BIRAC-RDI Fund to Scale up Insect Biotechnology",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-14T16:20:33.242Z"
+  },
   "assiduus": {
    "name": "Assiduus",
    "sector": "Enterprise Services",
@@ -848,6 +861,19 @@
    "quote": "Confluxe operates in Enterprise Services offering a tech-led retail omnichannel solution for global fashion and lifestyle brands in India.",
    "confidence": "high"
   },
+  "constl": {
+   "name": "Constl",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Internet of Things (IoT) & Hardware",
+   "businessModel": "B2B",
+   "what": "Builds pan-India carrier-neutral fibre network infrastructure enabling AI-ready connectivity for enterprises, hyperscalers and telcos",
+   "url": "https://constl.com/",
+   "publisher": "constl.com",
+   "quote": "Constl is a pan- India , carrier-neutral connectivity provider delivering high-capacity, ultra- low-latency fibre networks",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-14T16:20:33.242Z"
+  },
   "coramai": {
    "name": "Coram AI",
    "subsector": "Application Layer",
@@ -1218,6 +1244,19 @@
    "quote": "The Gurugram-based startup is building a technology-led wealth management platform focused on investment advisory services for retail investors.",
    "confidence": "high",
    "note": "Name is wrong: the startup is Hofi (same deal as key 'hofi', whose known sector is 'Wealthtech')."
+  },
+  "freefly": {
+   "name": "FreeFly",
+   "sector": "Healthtech",
+   "subsector": "Fitness & Wellness",
+   "businessModel": "B2C",
+   "what": "Bengaluru-based fitness startup operating a chain of fitness studios offering guided cardio, strength, and mobility workouts without annual memberships",
+   "url": "https://datapile.co/startups/freefly",
+   "publisher": "datapile.co",
+   "quote": "It offers a chain of fitness studios providing guided cardio, strength, and mobility workouts without annual membership commitments.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-14T16:20:33.242Z"
   },
   "freshleaftea": {
    "name": "Freshleaf Tea",
@@ -2705,6 +2744,19 @@
    "quote": "Nykaa has agreed to acquire an 82% majority stake in Simply Nam, a premium cosmetics brand founded by celebrity makeup artist Namrata Soni, for a cash consideration of up to ₹33 crore.",
    "confidence": "high"
   },
+  "skillmatics": {
+   "name": "Skillmatics",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "Makes and sells educational toys and games for children directly to consumers",
+   "url": "https://in.linkedin.com/company/skillmaticsworld",
+   "publisher": "in.linkedin.com",
+   "quote": "We sell directly to consumers globally while leveraging India's structural advantages in manufacturing, product design, technology and content creation.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-14T16:20:33.242Z"
+  },
   "spicestory": {
    "name": "Spice Story",
    "sector": "Media & Entertainment",
@@ -2883,6 +2935,19 @@
    "confidence": "medium",
    "method": "auto",
    "checkedAt": "2026-12-10T21:19:00.239Z"
+  },
+  "trefoilpackaging": {
+   "name": "Trefoil Packaging",
+   "sector": "Enterprise Services",
+   "subsector": "Manufacturing Solutions",
+   "businessModel": "B2B",
+   "what": "Manufactures pharmaceutical packaging and aluminium foil products, including foil rolling, packaging conversion, printing and R&D",
+   "url": "https://www.biospectrumindia.com/news/16/29006/trefoil-packaging-raises-rs-300-cr-from-healthkois-and-edelweiss-alternatives.html",
+   "publisher": "biospectrumindia.com",
+   "quote": "integrated manufacturer of pharmaceutical packaging and aluminum foil, has raised Rs 300 crore",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-14T16:20:33.242Z"
   },
   "umber": {
    "name": "Umber",
@@ -3426,6 +3491,24 @@
    "why": "This is a listed company (TVS Motor) acquiring a stake in a racing team, not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-14T01:20:18.492Z"
+  },
+  "30mtpaofnewcapacity": {
+   "name": "30 mtpa of new capacity",
+   "why": "This is a capex announcement by a listed company, not a startup funding deal",
+   "method": "auto",
+   "checkedAt": "2026-12-14T16:20:33.242Z"
+  },
+  "pithampur": {
+   "name": "Pithampur",
+   "why": "This is a listed company's capex investment in a location, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-14T16:20:33.242Z"
+  },
+  "oswalcables": {
+   "name": "Oswal Cables",
+   "why": "This is a pre-IPO placement for a company filing for IPO, not a startup equity funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-14T16:20:33.242Z"
   }
  },
  "notFound": {
@@ -3573,8 +3656,48 @@
     "name": "Moto2 champion team REDS Racing",
     "at": "2026-12-14T01:20:18.492Z",
     "result": "not-a-startup-deal"
+   },
+   "30mtpaofnewcapacity": {
+    "name": "30 mtpa of new capacity",
+    "at": "2026-12-14T16:20:33.242Z",
+    "result": "not-a-startup-deal"
+   },
+   "trefoilpackaging": {
+    "name": "Trefoil Packaging",
+    "at": "2026-12-14T16:20:33.242Z",
+    "result": "found"
+   },
+   "skillmatics": {
+    "name": "Skillmatics",
+    "at": "2026-12-14T16:20:33.242Z",
+    "result": "found"
+   },
+   "freefly": {
+    "name": "FreeFly",
+    "at": "2026-12-14T16:20:33.242Z",
+    "result": "found"
+   },
+   "constl": {
+    "name": "Constl",
+    "at": "2026-12-14T16:20:33.242Z",
+    "result": "found"
+   },
+   "pithampur": {
+    "name": "Pithampur",
+    "at": "2026-12-14T16:20:33.242Z",
+    "result": "not-a-startup-deal"
+   },
+   "oswalcables": {
+    "name": "Oswal Cables",
+    "at": "2026-12-14T16:20:33.242Z",
+    "result": "not-a-startup-deal"
+   },
+   "arthrobiotechauohalumnistartup": {
+    "name": "Arthro Biotech, a UoH Alumni Start-up",
+    "at": "2026-12-14T16:20:33.242Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-14T01:20:18.492Z"
+  "lastRunAt": "2026-12-14T16:20:33.242Z"
  }
 }
