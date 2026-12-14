@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-13T16:58:46.647Z",
+ "newsCapturedAt": "2026-12-14T00:20:23.499Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 42,
+   "count": 43,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
+     "title": "Lanxess, Adnoc Distribution partner to expand Voyager lubricants into aviation, EVs, data centres",
+     "url": "https://www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T15:51:33.000Z",
+     "firstSeenAt": "2026-12-14T00:20:23.499Z",
+     "term": "data centres"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/hiring-in-saas-sector-falls-7-focus-shifts-to-specialised-skills-report-126121200747_1.html",
      "title": "Hiring in SaaS sector falls 7%; focus shifts to specialised skills: Report",
@@ -818,21 +827,21 @@
      "at": "2026-11-25T05:24:34.000Z",
      "firstSeenAt": "2026-11-25T08:01:46.327Z",
      "term": "data centre"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/new-data-centre-cable-business-helps-diamond-power-reduce-reliance-on-adani-group-11795442059444.html",
-     "title": "New data centre cable business helps Diamond Power reduce reliance on Adani Group",
-     "url": "https://www.livemint.com/companies/news/new-data-centre-cable-business-helps-diamond-power-reduce-reliance-on-adani-group-11795442059444.html",
-     "publisher": "Mint",
-     "at": "2026-11-24T00:30:56.000Z",
-     "firstSeenAt": "2026-11-24T00:34:57.612Z",
-     "term": "data centre"
     }
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 82,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
+     "title": "Lanxess, Adnoc Distribution partner to expand Voyager lubricants into aviation, EVs, data centres",
+     "url": "https://www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T15:51:33.000Z",
+     "firstSeenAt": "2026-12-14T00:20:23.499Z",
+     "term": "EVs"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/morth-proposes-ev-battery-aadhaar-rollout-in-2028-despite-siam-opposition-126121300664_1.html",
      "title": "MoRTH proposes EV battery Aadhaar rollout in 2028 despite Siam opposition",
@@ -1093,21 +1102,21 @@
      "at": "2026-12-02T08:49:54.000Z",
      "firstSeenAt": "2026-12-02T10:04:53.210Z",
      "term": "EV"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/auto/honda-india-ev-market-share-2030-alpha-hybrid-suv-strategy-126120200506_1.html",
-     "title": "EV penetration in India could cross 10% by 2030, says HCIL president",
-     "url": "https://www.business-standard.com/industry/auto/honda-india-ev-market-share-2030-alpha-hybrid-suv-strategy-126120200506_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T08:20:32.000Z",
-     "firstSeenAt": "2026-12-02T10:04:53.210Z",
-     "term": "EV"
     }
    ]
   },
   "Healthtech": {
-   "count": 20,
+   "count": 21,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/budget/news/medtech-mncs-seek-lower-import-duties-ahead-of-union-budget-2027-28-126121300761_1.html",
+     "title": "Medtech MNCs seek lower import duties ahead of Union Budget 2027-28",
+     "url": "https://www.business-standard.com/budget/news/medtech-mncs-seek-lower-import-duties-ahead-of-union-budget-2027-28-126121300761_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T18:19:09.000Z",
+     "firstSeenAt": "2026-12-14T00:20:23.499Z",
+     "term": "Medtech"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-canada-trade-deal-medtech-pharma-sectors-see-limited-gains-126121300602_1.html",
      "title": "India-Canada trade deal: Medtech, pharma sectors see limited gains",
@@ -1291,7 +1300,7 @@
    ]
   },
   "AI": {
-   "count": 434,
+   "count": 432,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/learn-transform-every-2-3-years-aws-s-vp-agentic-ai-to-young-engineers-126121300516_1.html",
@@ -1637,6 +1646,15 @@
    "count": 33,
    "items": [
     {
+     "id": "economic-times:economictimes.indiatimes.com/news/defence/rajnath-singh-launches-rs-500-crore-drone-hub-at-iit-kanpur-says-india-must-brace-for-drone-swarms/articleshow/136708142.cms",
+     "title": "India must brace for drone swarms: Rajnath",
+     "url": "https://economictimes.indiatimes.com/news/defence/rajnath-singh-launches-rs-500-crore-drone-hub-at-iit-kanpur-says-india-must-brace-for-drone-swarms/articleshow/136708142.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-13T18:30:48.000Z",
+     "firstSeenAt": "2026-12-14T00:20:23.499Z",
+     "term": "drone"
+    },
+    {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-up-cm-launch-military-drone-technology-hub-at-iit-kanpur-126121300568_1.html",
      "title": "Rajnath Singh, UP CM launch military drone technology hub at IIT Kanpur",
      "url": "https://www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-up-cm-launch-military-drone-technology-hub-at-iit-kanpur-126121300568_1.html",
@@ -1896,15 +1914,6 @@
      "at": "2026-11-18T08:22:37.000Z",
      "firstSeenAt": "2026-11-18T11:01:50.860Z",
      "term": "semiconductor"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/india-drone-industry-indigenisation-supply-chain-china-export-controls-126111800243_1.html",
-     "title": "Indian drone makers push to indigenise supply chains amid China curbs",
-     "url": "https://www.business-standard.com/industry/news/india-drone-industry-indigenisation-supply-chain-china-export-controls-126111800243_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T04:26:27.000Z",
-     "firstSeenAt": "2026-11-18T08:23:44.624Z",
-     "term": "drone"
     }
    ]
   },
@@ -2667,8 +2676,17 @@
    ]
   },
   "Agritech": {
-   "count": 32,
+   "count": 33,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/politics/a-renewed-push-bjp-courts-farmers-women-youth-in-uttar-pradesh-126121300601_1.html",
+     "title": "A renewed push: BJP courts farmers, women, youth in Uttar Pradesh",
+     "url": "https://www.business-standard.com/politics/a-renewed-push-bjp-courts-farmers-women-youth-in-uttar-pradesh-126121300601_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T17:19:47.000Z",
+     "firstSeenAt": "2026-12-14T00:20:23.499Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/india-canada-trade-deal-to-boost-exports-jobs-protect-farmers-bjp-126121300476_1.html",
      "title": "India-Canada trade deal to boost exports, jobs, protect farmers: BJP",
@@ -2929,15 +2947,6 @@
      "at": "2026-11-21T16:52:47.000Z",
      "firstSeenAt": "2026-11-21T17:53:22.840Z",
      "term": "farmers"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/crystal-crop-protection-ipo-opens-today-check-review-and-other-key-details-126111800142_1.html",
-     "title": "Crystal Crop Protection IPO opens today: Check review and other key details",
-     "url": "https://www.business-standard.com/markets/news/crystal-crop-protection-ipo-opens-today-check-review-and-other-key-details-126111800142_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T02:46:21.000Z",
-     "firstSeenAt": "2026-11-18T03:27:34.632Z",
-     "term": "Crop"
     }
    ]
   },
@@ -3154,8 +3163,17 @@
    ]
   },
   "Logistics": {
-   "count": 17,
+   "count": 18,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/exim-matters-new-customs-warehousing-norms-from-january-1-2027-126121300932_1.html",
+     "title": "Exim Matters: New Customs warehousing norms from January 1, 2027",
+     "url": "https://www.business-standard.com/opinion/columns/exim-matters-new-customs-warehousing-norms-from-january-1-2027-126121300932_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-13T17:43:33.000Z",
+     "firstSeenAt": "2026-12-14T00:20:23.499Z",
+     "term": "warehousing"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/real-estate-emerges-as-a-relatively-stable-investment-in-volatile-2026-premium-housing-offices-and-warehousing-",
      "title": "Real estate emerges as a relatively stable investment in volatile 2026; premium housing, offices and warehousing drive growth: ANAROCK",
@@ -3732,7 +3750,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 52,
+   "count": 51,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/india-canada-fta-zero-duty-auto-components-exports-cepa-126121300413_1.html",
@@ -4007,8 +4025,26 @@
    ]
   },
   "Oil & Gas": {
-   "count": 42,
+   "count": 44,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/european-gas-set-for-fourth-weekly-drop-as-lng-flows-near-record-11797197999684.html",
+     "title": "European Gas Set for Fourth Weekly Drop as LNG Flows Near Record",
+     "url": "https://www.livemint.com/market/european-gas-set-for-fourth-weekly-drop-as-lng-flows-near-record-11797197999684.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T21:39:59.000Z",
+     "firstSeenAt": "2026-12-14T00:20:23.499Z",
+     "term": "LNG"
+    },
+    {
+     "id": "investing:in.investing.com/news/company-news/exxon-mobil-set-to-reportedly-approve-45-billion-lng-projects-in-mozambique-png-5755444",
+     "title": "Exxon Mobil set to reportedly approve $45 billion LNG projects in Mozambique, PNG",
+     "url": "https://in.investing.com/news/company-news/exxon-mobil-set-to-reportedly-approve-45-billion-lng-projects-in-mozambique-png-5755444",
+     "publisher": "Investing.com",
+     "at": "2026-12-13T12:04:09.000Z",
+     "firstSeenAt": "2026-12-14T00:20:23.499Z",
+     "term": "LNG"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/cpi-wpi-inflation-crude-oil-prices-fii-flows-to-guide-markets-this-week-126121300399_1.html",
      "title": "CPI, WPI inflation, crude oil prices, FII flows to guide markets this week",
@@ -4260,30 +4296,21 @@
      "at": "2026-11-18T13:05:58.000Z",
      "firstSeenAt": "2026-11-18T14:17:56.011Z",
      "term": "ONGC"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/very-wrong-signal-to-investors-anil-agarwal-on-transfer-of-vedanta-s-oil-and-gas-block-in-gujarat-to-ongc-11794983284309.html",
-     "title": "‘Very wrong signal to investors’: Anil Agarwal on transfer of Vedanta’s oil and gas block in Gujarat to ONGC",
-     "url": "https://www.livemint.com/companies/news/very-wrong-signal-to-investors-anil-agarwal-on-transfer-of-vedanta-s-oil-and-gas-block-in-gujarat-to-ongc-11794983284309.html",
-     "publisher": "Mint",
-     "at": "2026-11-18T06:36:55.000Z",
-     "firstSeenAt": "2026-11-18T08:23:44.624Z",
-     "term": "oil and gas"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/bonds/india-bonds-rise-tracking-easing-crude-oil-us-treasury-yields/articleshow/135952296.cms",
-     "title": "India bonds rise tracking easing crude oil, US Treasury yields",
-     "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-rise-tracking-easing-crude-oil-us-treasury-yields/articleshow/135952296.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-18T06:36:17.000Z",
-     "firstSeenAt": "2026-11-18T08:23:44.624Z",
-     "term": "crude oil"
     }
    ]
   },
   "Financial Services": {
    "count": 119,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/can-your-safe-debt-mutual-funds-lose-money-5-risks-investors-must-know-before-investing-their-hard-earned-savings-11797184037020.html",
+     "title": "Can your ‘safe’ debt mutual funds lose money? 5 risks investors must know before investing their hard-earned savings",
+     "url": "https://www.livemint.com/money/personal-finance/can-your-safe-debt-mutual-funds-lose-money-5-risks-investors-must-know-before-investing-their-hard-earned-savings-11797184037020.html",
+     "publisher": "Mint",
+     "at": "2026-12-13T18:00:42.000Z",
+     "firstSeenAt": "2026-12-14T00:20:23.499Z",
+     "term": "mutual funds"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/mutual-fund-lite-tax-clarity-cbdt-scheme-migration-capital-gains-126121300343_1.html",
      "title": "Mutual Fund Lite faces tax hurdle as industry seeks clarity from CBDT",
@@ -4544,15 +4571,6 @@
      "at": "2026-12-08T01:00:56.000Z",
      "firstSeenAt": "2026-12-08T02:14:06.258Z",
      "term": "AIF"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/banks-sfbs-reduce-microfinance-exposure-but-nbfcs-stay-put/articleshow/136544977.cms",
-     "title": "Banks, SFBs reduce microfinance exposure, but NBFCs stay put",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/banks-sfbs-reduce-microfinance-exposure-but-nbfcs-stay-put/articleshow/136544977.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-07T18:47:50.000Z",
-     "firstSeenAt": "2026-12-08T02:14:06.258Z",
-     "term": "NBFCs"
     }
    ]
   },
@@ -4995,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-13T16:59:51.834Z"
+ "generatedAt": "2026-12-14T02:13:17.180Z"
 }
