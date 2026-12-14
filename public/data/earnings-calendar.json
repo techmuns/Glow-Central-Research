@@ -1,11 +1,26 @@
 {
-  "capturedAt": "2026-12-11T17:11:24.111Z",
-  "from": "2026-12-08",
-  "to": "2027-01-01",
+  "capturedAt": "2026-12-14T16:31:12.052Z",
+  "from": "2026-12-11",
+  "to": "2027-01-04",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2027-01-04",
+      "displayDate": "04 Jan",
+      "count": 0
+    },
+    {
+      "date": "2027-01-03",
+      "displayDate": "03 Jan",
+      "count": 0
+    },
+    {
+      "date": "2027-01-02",
+      "displayDate": "02 Jan",
+      "count": 0
+    },
     {
       "date": "2027-01-01",
       "displayDate": "01 Jan",
@@ -59,7 +74,7 @@
     {
       "date": "2026-12-22",
       "displayDate": "22 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-21",
@@ -89,12 +104,12 @@
     {
       "date": "2026-12-16",
       "displayDate": "16 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-15",
       "displayDate": "15 Dec",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2026-12-14",
@@ -104,35 +119,48 @@
     {
       "date": "2026-12-13",
       "displayDate": "13 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-12",
       "displayDate": "12 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-11",
       "displayDate": "11 Dec",
-      "count": 0
-    },
-    {
-      "date": "2026-12-10",
-      "displayDate": "10 Dec",
       "count": 1
-    },
-    {
-      "date": "2026-12-09",
-      "displayDate": "09 Dec",
-      "count": 2
-    },
-    {
-      "date": "2026-12-08",
-      "displayDate": "08 Dec",
-      "count": 2
     }
   ],
   "byDate": {
+    "2026-12-22": {
+      "rows": [
+        {
+          "scId": "SFI06",
+          "name": "Sabar Flex India",
+          "shortName": null,
+          "resultDate": "2026-12-22",
+          "displayDate": "22 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 7.45,
+          "changePct": -4.49,
+          "marketCap": 14.32,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/sabarflexindia/SFI06",
+          "ticker": "SABAR",
+          "fullName": "Sabar Flex",
+          "industry": "Packaging - Packaging Materials",
+          "shares": 19219364,
+          "mktCapAtBuild": 14.32
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "14/12/2026"
+    },
     "2026-12-17": {
       "rows": [
         {
@@ -143,9 +171,9 @@
           "displayDate": "17 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 4.2,
-          "changePct": -4.98,
-          "marketCap": 11.04,
+          "ltp": 4.31,
+          "changePct": 2.62,
+          "marketCap": 11.33,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
         }
@@ -154,7 +182,35 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "11/12/2026"
+      "asOnDate": "14/12/2026"
+    },
+    "2026-12-16": {
+      "rows": [
+        {
+          "scId": "PDE",
+          "name": "Phantom Digital Effects",
+          "shortName": null,
+          "resultDate": "2026-12-16",
+          "displayDate": "16 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 106,
+          "changePct": -9.98,
+          "marketCap": 173.02,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/tv-broadcasting-software-production/phantomdigitaleffects/PDE",
+          "ticker": "PHANTOMFX",
+          "fullName": "Phantom Digital",
+          "industry": "TV Broadcasting & Software Production",
+          "shares": 16322800,
+          "mktCapAtBuild": 173.02
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "14/12/2026"
     },
     "2026-12-15": {
       "rows": [
@@ -166,16 +222,16 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 13.5,
-          "changePct": -2.88,
-          "marketCap": 162,
+          "ltp": 13.95,
+          "changePct": 3.33,
+          "marketCap": 167.4,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
           "ticker": "ANYA",
           "fullName": "Anya Polytech",
           "industry": "Packaging - Packaging Materials",
           "shares": 120000000,
-          "mktCapAtBuild": 162
+          "mktCapAtBuild": 167.4
         },
         {
           "scId": "RI45",
@@ -185,135 +241,111 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 142.7,
-          "changePct": 7.17,
-          "marketCap": 151.73,
+          "ltp": 139.55,
+          "changePct": -2.21,
+          "marketCap": 148.38,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 151.73
+          "mktCapAtBuild": 148.38
+        },
+        {
+          "scId": "MP22",
+          "name": "Mono Pharmacare",
+          "shortName": null,
+          "resultDate": "2026-12-15",
+          "displayDate": "15 Dec",
+          "quarter": "Q2-2026",
+          "time": null,
+          "ltp": 8.65,
+          "changePct": -2.81,
+          "marketCap": 15.28,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
+          "ticker": "MONOPHARMA",
+          "fullName": "Mono Pharmacare",
+          "industry": "Trading",
+          "shares": 17668564,
+          "mktCapAtBuild": 15.28
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 3,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "11/12/2026"
+      "asOnDate": "14/12/2026"
     },
-    "2026-12-10": {
+    "2026-12-13": {
       "rows": [
         {
-          "scId": "VIKAS54265",
-          "name": "Vikas Lifecare",
+          "scId": "SER",
+          "name": "SER Industries",
           "shortName": null,
-          "resultDate": "2026-12-10",
-          "displayDate": "10 Dec",
-          "quarter": "Q1-2026",
+          "resultDate": "2026-12-13",
+          "displayDate": "13 Dec",
+          "quarter": "NA",
           "time": null,
-          "ltp": 1.12,
-          "changePct": -3.45,
-          "marketCap": 208.06,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/vikaslifecare/VIKAS54265",
-          "ticker": "VIKASLIFE",
-          "fullName": "Vikas Life",
-          "industry": "Chemicals",
-          "shares": 1857668560,
-          "mktCapAtBuild": 208.06
+          "ltp": 677.5,
+          "changePct": 5,
+          "marketCap": 67.04,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/transport-logistics/serindustries/SER"
         }
       ],
       "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "11/12/2026"
+      "asOnDate": "14/12/2026"
     },
-    "2026-12-09": {
+    "2026-12-12": {
       "rows": [
         {
-          "scId": "MIP02",
-          "name": "Maruti Interior Products",
+          "scId": "UQP",
+          "name": "Union Quality Plastic Industries.",
           "shortName": null,
-          "resultDate": "2026-12-09",
-          "displayDate": "9 Dec",
+          "resultDate": "2026-12-12",
+          "displayDate": "12 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 34.97,
-          "changePct": 5.81,
-          "marketCap": 211.22,
+          "ltp": 12.09,
+          "changePct": 2.46,
+          "marketCap": 5.72,
           "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/household-personal-products/marutiinteriorproducts/MIP02"
-        },
-        {
-          "scId": "SEL12",
-          "name": "Shayona Engineering",
-          "shortName": null,
-          "resultDate": "2026-12-09",
-          "displayDate": "9 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 222,
-          "changePct": 2.33,
-          "marketCap": 86.41,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/shayonaengineering/SEL10"
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging/unionqualityplasticindustries/UQP"
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "11/12/2026"
+      "asOnDate": "14/12/2026"
     },
-    "2026-12-08": {
+    "2026-12-11": {
       "rows": [
         {
-          "scId": "CCP02",
-          "name": "Crystal Crop Protection",
+          "scId": "DLL01",
+          "name": "Dr Lalchandani Labs",
           "shortName": null,
-          "resultDate": "2026-12-08",
-          "displayDate": "8 Dec",
-          "quarter": "Q2-2026",
-          "time": null,
-          "ltp": 241.9,
-          "changePct": -0.33,
-          "marketCap": 3947.27,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pesticides-agrochemicals/crystalcropprotection/CCP02",
-          "ticker": "CRYSTALCP",
-          "fullName": "Crystal Crop",
-          "industry": "Pesticides & Agrochemicals",
-          "shares": 163177583,
-          "mktCapAtBuild": 3947.27
-        },
-        {
-          "scId": "WRL",
-          "name": "Watrana Rentals",
-          "shortName": null,
-          "resultDate": "2026-12-08",
-          "displayDate": "8 Dec",
+          "resultDate": "2026-12-11",
+          "displayDate": "11 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 241.25,
-          "changePct": -3.42,
-          "marketCap": 394.21,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/watranarentals/WRL",
-          "ticker": "WATRANA",
-          "fullName": "Watrana Rentals",
-          "industry": "Engineering - Industrial Equipments",
-          "shares": 16340500,
-          "mktCapAtBuild": 394.21
+          "ltp": 7.62,
+          "changePct": 19.06,
+          "marketCap": 6.6,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/hospitals-medical-services/drlalchandanilabs/DLL01"
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "11/12/2026"
+      "asOnDate": "14/12/2026"
     }
   }
 }
