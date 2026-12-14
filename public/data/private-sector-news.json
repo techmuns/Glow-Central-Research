@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-14T03:08:16.178Z",
+ "newsCapturedAt": "2026-12-14T05:30:30.662Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 99,
+   "count": 98,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/planning-a-holiday-from-zero-forex-markup-to-flight-discounts-credit-card-travel-benefits-that-can-save-you-money-11797163825463.html",
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 57,
+   "count": 56,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/blue-dart-eyes-indian-railways-tie-up-cross-border-e-commerce-growth-11797146375788.html",
@@ -1303,6 +1303,24 @@
    "count": 431,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/companies/news/blackstone-hires-bcg-s-gaurav-jindal-to-lead-ai-deployment-in-asia-126121400108_1.html",
+     "title": "Blackstone hires BCG's Gaurav Jindal to lead AI deployment in Asia",
+     "url": "https://www.business-standard.com/companies/news/blackstone-hires-bcg-s-gaurav-jindal-to-lead-ai-deployment-in-asia-126121400108_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-14T03:02:31.000Z",
+     "firstSeenAt": "2026-12-14T03:11:29.689Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/premji-invest-kurien-ai-investments-ravi-kiran-vadapally-ceo-transition-126121300288_1.html",
+     "title": "AI's easy value has been captured: Premji Invest's TK Kurien",
+     "url": "https://www.business-standard.com/companies/news/premji-invest-kurien-ai-investments-ravi-kiran-vadapally-ceo-transition-126121300288_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-14T00:35:33.000Z",
+     "firstSeenAt": "2026-12-14T03:11:29.689Z",
+     "term": "AI"
+    },
+    {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/learn-transform-every-2-3-years-aws-s-vp-agentic-ai-to-young-engineers-126121300516_1.html",
      "title": "Learn, transform every 2-3 years: AWS's VP Agentic AI to young engineers",
      "url": "https://www.business-standard.com/technology/artificial-intelligence/learn-transform-every-2-3-years-aws-s-vp-agentic-ai-to-young-engineers-126121300516_1.html",
@@ -1553,29 +1571,11 @@
      "at": "2026-12-11T10:48:20.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/the-2027-risk-im-watching-most-has-little-to-do-with-ai-200641778",
-     "title": "The 2027 Risk I’m Watching Most Has Little to Do With AI",
-     "url": "https://in.investing.com/analysis/the-2027-risk-im-watching-most-has-little-to-do-with-ai-200641778",
-     "publisher": "Investing.com",
-     "at": "2026-12-11T10:44:00.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/why-trai-s-proposed-telecom-ai-rules-face-resistance-from-airtel-jio-vi-126121100763_1.html",
-     "title": "Why Trai's proposed telecom AI rules face resistance from Airtel, Jio, Vi",
-     "url": "https://www.business-standard.com/technology/tech-news/why-trai-s-proposed-telecom-ai-rules-face-resistance-from-airtel-jio-vi-126121100763_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T10:43:58.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "AI"
     }
    ]
   },
   "Consumer Services": {
-   "count": 7,
+   "count": 6,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/news/ride-hailing-company-indrive-eyes-ipo-in-early-2027/articleshow/136642930.cms",
@@ -1630,15 +1630,6 @@
      "at": "2026-11-14T07:25:52.000Z",
      "firstSeenAt": "2026-11-14T13:45:08.236Z",
      "term": "gig workers"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/swiggy-zepto-eternal-rivals-on-same-board-what-govts-new-gig-worker-welfare-panel-means-11794626752228.html",
-     "title": "Swiggy, Zepto, Eternal rivals on same board: What govt's new gig worker welfare panel means",
-     "url": "https://www.livemint.com/companies/news/swiggy-zepto-eternal-rivals-on-same-board-what-govts-new-gig-worker-welfare-panel-means-11794626752228.html",
-     "publisher": "Mint",
-     "at": "2026-11-14T03:30:06.000Z",
-     "firstSeenAt": "2026-11-14T03:38:02.320Z",
-     "term": "gig worker"
     }
    ]
   },
@@ -5013,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-14T03:09:33.013Z"
+ "generatedAt": "2026-12-14T05:31:37.750Z"
 }
