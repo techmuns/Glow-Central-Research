@@ -32,9 +32,18 @@ export function filingTime(value) {
   const date = day(value), time = String(value || '').match(/(?:T| )(\d{2}:\d{2}:\d{2})/)?.[1] || '00:00:00';
   return date ? `${date}T${time}+05:30` : null;
 }
+const describeAnswer = (value) => {
+  if (value === null || value === undefined) return String(value);
+  if (typeof value === 'string') return `text: ${JSON.stringify(value.replace(/\s+/g, ' ').slice(0, 120))}`;
+  if (typeof value === 'object') return `object with keys ${Object.keys(value).slice(0, 8).join(', ') || 'none'}`;
+  return typeof value;
+};
 export function parseIndex(body, sourceId) {
   const rows = sourceId === 'bse' ? body?.Table : body;
-  if (!Array.isArray(rows)) throw new Error('Shareholding index is not an array');
+  // Say WHAT came back, so a red run names the exchange's answer instead of only its shape
+  // (13 December 2026: two runs reported "not an array" and nothing more, from a host this
+  // repository's sandbox cannot reach to ask again). Public index data; at most 120 characters.
+  if (!Array.isArray(rows)) throw new Error(`Shareholding index is not an array (${describeAnswer(sourceId === 'bse' ? body?.Table ?? body : body)})`);
   return rows.map((r) => {
     const bse = sourceId === 'bse';
     const rawUrl = bse ? r.XBRLAttachment : r.xbrl;

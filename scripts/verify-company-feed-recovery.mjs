@@ -48,6 +48,12 @@ const assertDocumentFailure = (html, pattern) => {
 };
 assertDocumentFailure(fixture.replace('annual-reports', 'unknown-reports'), /section missing/);
 assertDocumentFailure(fixture.replace('documents concalls', 'documents renamed-concalls'), /concall section missing/);
+// A dormant company's page carries no concalls box at all, and no heading naming one: that is none.
+const noConcallBox = fixture.replace(/<div class="documents concalls">[\s\S]*?<\/section>/, '</section>');
+const noBox = parseScreenerCompanyFilings(noConcallBox, company, at);
+assert.equal(noBox.documents.filter(d => d.form === 'concalls').length, 0);
+assert(!noBox.documentErrors.some(e => /concall/.test(e)), 'a page with no concalls box at all is not a failed read');
+assertDocumentFailure(noConcallBox.replace('</section></html>', '<h3>Concalls</h3></section></html>'), /concall section missing/);
 const noConcalls = fixture.replace(/<div class="documents concalls">[\s\S]*?<\/section>/,
   '<div class="documents concalls"><p>No data available.</p></div></section>');
 assert.equal(parseScreenerCompanyFilings(noConcalls, company, at).documents.filter(d => d.form === 'concalls').length, 0);

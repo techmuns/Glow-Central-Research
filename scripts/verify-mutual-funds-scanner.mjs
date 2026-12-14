@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {parseScannerStock,parseScannerCatalogue,scannerStockUrl} from './lib/mutual-funds-scanner.mjs';
-import {scannerFetch,collectScanner,scannerCaptureHealthy} from './collect-mutual-funds-scanner.mjs';
+import {scannerFetch,collectScanner,scannerCaptureHealthy,scannerGapsAreSource} from './collect-mutual-funds-scanner.mjs';
 import {supplementCompany} from '../worker/mutual-funds-scanner-model.mjs';
 import {MutualFundsStore} from '../worker/mutual-funds-store.mjs';
 import {MutualFundsScannerStore} from '../worker/mutual-funds-scanner-store.mjs';
@@ -91,6 +91,13 @@ assert(scannerCaptureHealthy({failed:0},{expectedCompanies:2,currentCompanies:2}
 assert(!scannerCaptureHealthy({failed:1},{expectedCompanies:2,currentCompanies:2}));
 assert(!scannerCaptureHealthy({failed:0},{expectedCompanies:2,currentCompanies:1}));
 assert(!scannerCaptureHealthy({failed:0,reason:'source-cooldown'},{expectedCompanies:2,currentCompanies:2}));
+// A run whose only gaps are the source's own passes with a warning; a refused or interrupted read does not.
+assert(scannerGapsAreSource({completed:159,failed:21,failures:{unmatched:21}}),'an older month and companies with no page are the source being behind');
+assert(scannerGapsAreSource({completed:5,failed:0,failures:{}}));
+assert(!scannerGapsAreSource({completed:150,failed:2,failures:{unmatched:1,'http-429':1}}),'a rate limit still fails the run');
+assert(!scannerGapsAreSource({completed:150,failed:1,failures:{'invalid-page':1}}),'an unreadable page still fails the run');
+assert(!scannerGapsAreSource({completed:10,failed:0,failures:{},reason:'capture-window'}),'an interrupted run still fails');
+assert(!scannerGapsAreSource({completed:0,failed:0,failures:{}}),'a run that read nothing still fails');
 console.log('PASS research source provenance and unattended incomplete-capture health gate');
 
 const {providerMutualFunds}=await import('../public/js/research/evidence-shared.js');const packed=providerMutualFunds({id:'mutual-funds',source:'AmfiBeas; MF Scanner',asOf:'2026-09-18',rows:evidence});

@@ -88,6 +88,21 @@ try {
   const migratedCsv = renamedCsv + `\nC1001,Future SME,EQ,${isin(1001)}`;
   directories = await refreshNseIdentities(dir, { fetcher: async url => String(url).includes('SME') ? fetcher(url) : new Response(migratedCsv) });
   assert(directories.directories.equity.entries.at(-1).aliases.includes('C1001-SM'), 'a main-board migration keeps prior SME symbols');
+  // NSE is asked like a browser (it refuses a bare request from GitHub's runners), and its move to
+  // .in is followed only to the same host's .in twin.
+  const asked = [];
+  const browserOnly = async (url, init = {}) => {
+    asked.push({ url: String(url), ua: init.headers?.['user-agent'] || '' });
+    if (!/Chrome\//.test(init.headers?.['user-agent'] || '')) return new Response('denied', { status: 403 });
+    if (String(url).includes('nseindia.com')) return new Response(null, { status: 301, headers: { location: String(url).replace('nseindia.com', 'nseindia.in') } });
+    return fetcher(url);
+  };
+  directories = await refreshNseIdentities(dir, { fetcher: browserOnly, now: () => clock });
+  assert.equal(directories.directories.equity.error, null, 'a browser-like request reads the directory');
+  assert(asked.every(a => /Chrome\//.test(a.ua)), 'every NSE directory request carries a browser user agent');
+  assert(asked.some(a => a.url.includes('nsearchives.nseindia.in/')), 'the .in twin is followed');
+  directories = await refreshNseIdentities(dir, { now: () => clock, fetcher: async (url) => new Response(null, { status: 302, headers: { location: 'https://evil.example/EQUITY_L.csv' } }) });
+  assert(directories.directories.equity.error, 'a redirect to any other host is refused');
 
   const captureDir = join(dir, 'runs');
   const request = async () => ({ ok: true, announcements: [], documents: [] });

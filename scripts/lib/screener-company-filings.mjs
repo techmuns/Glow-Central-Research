@@ -92,8 +92,16 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
       throw bad('unverified empty annual reports');
   });
   readCategory(() => {
-    const concalls = block(documentsSection(), 'div', tag => attr(tag, 'class').split(/\s+/).includes('concalls'));
-    if (concalls === null) throw bad('concall section missing');
+    const section = documentsSection();
+    const concalls = block(section, 'div', tag => attr(tag, 'class').split(/\s+/).includes('concalls'));
+    // A company that has never held a call (Nicco Corporation, dormant since 2017) gets NO concalls
+    // box at all on Screener — not an empty one. That absence is read as none only where the
+    // documents section names concalls nowhere: no class carrying the word and no heading. A box
+    // that was renamed or restyled still names it, and still fails as a changed page.
+    if (concalls === null) {
+      if (/concall/i.test(section)) throw bad('concall section missing');
+      return;
+    }
     if (!items(concalls).length && !/No data available/i.test(concalls)) throw bad('unverified empty concalls');
     for (const item of items(concalls)) {
       const period = text(block(item, 'div', () => true));

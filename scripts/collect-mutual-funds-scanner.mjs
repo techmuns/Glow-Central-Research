@@ -56,6 +56,13 @@ export async function collectScanner({client=collectorClient(),fetcher=fetch,sle
   }
   return result();
 }
+// THE SOURCE BEING BEHIND IS NOT A FAILED RUN. MF Scanner publishes a month's holdings weeks after
+// the month ends, and 21 of the book's companies have no page there at all; with every page read and
+// saved, the run still counted 0/186 "current" (December 2026: every page carried October) and went
+// red every fifteen minutes with nothing anybody could fix here. A run whose only gaps are the source's
+// own (an older month, a company with no page, a source-side partial page) passes with a warning; a
+// refused, rate-limited, unreadable or interrupted read still fails.
+export const scannerGapsAreSource=(result)=>!result.reason&&result.completed>0&&Object.keys(result.failures||{}).every(k=>k==='unmatched');
 export const scannerCaptureHealthy=(result,status)=>!result.failed&&status?.expectedCompanies>0&&status.currentCompanies===status.expectedCompanies&&!['source-cooldown','in-flight','reservation-expired','capture-window'].includes(result.reason);
 async function main() {
   const book=await loadActivePortfolio('public/data/portfolio-companies.json',{live:true});
@@ -70,8 +77,9 @@ async function main() {
   console.log(`Observed source periods: ${JSON.stringify(result.periods||{})}; partial pages: ${JSON.stringify(result.partialPages||{})}; validation reasons: ${JSON.stringify(result.failureReasons||{})}.`);
   if(status?.cooldownUntil>Date.now())console.log(`Source access paused until ${new Date(status.cooldownUntil).toISOString()}; saved progress is retained.`);
   if(!scannerCaptureHealthy(result,status)) {
-    console.error(`MF Scanner coverage incomplete: ${status?.currentCompanies||0}/${status?.expectedCompanies||companies.length} current company pages. Saved observations remain available; the next automatic run resumes collection.`);
-    process.exitCode=1;
+    const line=`MF Scanner coverage incomplete: ${status?.currentCompanies||0}/${status?.expectedCompanies||companies.length} current company pages${status?.targetMonth?` for ${status.targetMonth}`:''}. Saved observations remain available; the next automatic run resumes collection.`;
+    if(scannerGapsAreSource(result))console.log(`::warning title=MF Scanner is behind its own schedule::${line} Every page this run asked for was read; the gaps are the source's (an older month or no page for the company).`);
+    else {console.error(line);process.exitCode=1;}
   }
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(()=>{console.error('Private MF Scanner collection interrupted; saved progress will resume automatically.');process.exitCode=1;});
