@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-15T02:10:56.445Z",
+ "newsCapturedAt": "2026-12-15T11:54:41.036Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 103,
+   "count": 102,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/icici-bank-to-end-free-insurance-inox-movie-benefits-on-select-credit-cards-from-15-december-check-affected-cards-11797267529972.html",
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 58,
+   "count": 59,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/flipkart-mulls-shopsy-shutdown-eyes-wider-trim-after-krishmurthys-exit/articleshow/136736300.cms",
+     "title": "Flipkart mulls Shopsy shutdown, eyes wider trim",
+     "url": "https://economictimes.indiatimes.com/tech/technology/flipkart-mulls-shopsy-shutdown-eyes-wider-trim-after-krishmurthys-exit/articleshow/136736300.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-15T00:30:00.000Z",
+     "firstSeenAt": "2026-12-15T03:27:04.257Z",
+     "term": "Flipkart"
+    },
     {
      "id": "mint:www.livemint.com/money/why-court-ordered-refund-rs-46-984-payment-after-man-buys-sofa-in-flipkart-big-billion-sale-know-what-happened-11797272127844.html",
      "title": "Why court ordered refund,  ₹46,984 payment after man buys sofa in Flipkart Big Billion Sale - Know what happened?",
@@ -543,21 +552,21 @@
      "at": "2026-12-01T19:09:39.000Z",
      "firstSeenAt": "2026-12-02T05:04:09.163Z",
      "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/lenskart-paytm-meesho-set-to-see-block-deals-worth-593-mn-as-investors-cashin-11796133273453.html",
-     "title": "Lenskart, Paytm, Meesho set for $593 million block deals as investors cash in",
-     "url": "https://www.livemint.com/market/stock-market-news/lenskart-paytm-meesho-set-to-see-block-deals-worth-593-mn-as-investors-cashin-11796133273453.html",
-     "publisher": "Mint",
-     "at": "2026-12-01T14:47:39.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "Meesho"
     }
    ]
   },
   "Enterprise Tech": {
-   "count": 46,
+   "count": 45,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/banking/kotak-mahindra-bank-to-double-cybersecurity-budget-as-ai-attacks-rise-126121500136_1.html",
+     "title": "Kotak Mahindra Bank to double cybersecurity budget as AI attacks rise",
+     "url": "https://www.business-standard.com/industry/banking/kotak-mahindra-bank-to-double-cybersecurity-budget-as-ai-attacks-rise-126121500136_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T02:48:00.000Z",
+     "firstSeenAt": "2026-12-15T03:27:04.257Z",
+     "term": "cybersecurity"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/nvidia-buys-stake-l-t-group-ai-data-centre-firm-ltn-compute-vyoma-ai-savills-11797262993072.html",
      "title": "Nvidia buys 14% stake in L&T Group’s AI and data centre firm",
@@ -818,20 +827,11 @@
      "at": "2026-11-25T18:57:13.000Z",
      "firstSeenAt": "2026-11-25T21:31:18.760Z",
      "term": "data centre"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/spacex-receives-government-approval-to-launch-space-data-centers-11795632238029.html",
-     "title": "SpaceX Receives Government Approval to Launch Space Data Centers",
-     "url": "https://www.livemint.com/companies/spacex-receives-government-approval-to-launch-space-data-centers-11795632238029.html",
-     "publisher": "Mint",
-     "at": "2026-11-25T18:43:57.000Z",
-     "firstSeenAt": "2026-11-25T19:26:36.943Z",
-     "term": "Data Centers"
     }
    ]
   },
   "Cleantech": {
-   "count": 83,
+   "count": 81,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/ev-hybrid-batteries-to-get-unique-aadhaar-number-from-april-2028/articleshow/136739602.cms",
@@ -1300,8 +1300,35 @@
    ]
   },
   "AI": {
-   "count": 449,
+   "count": 445,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/apple-delays-watch-ai-listening-features-indefinitely-amid-privacy-concerns-126121500160_1.html",
+     "title": "Apple delays watch AI listening features indefinitely amid privacy concerns",
+     "url": "https://www.business-standard.com/technology/tech-news/apple-delays-watch-ai-listening-features-indefinitely-amid-privacy-concerns-126121500160_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T03:14:44.000Z",
+     "firstSeenAt": "2026-12-15T03:27:04.257Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/nvidia-acquires-14-04-stake-in-l-t-subsidiary-ltn-compute-for-rs-218-6-crore-to-boost-ai-infra-in-india-11797303324414.html",
+     "title": "Nvidia acquires 14.04% stake in L&T subsidiary LTN Compute for  ₹218.6 crore to boost AI infrastructure in India",
+     "url": "https://www.livemint.com/companies/nvidia-acquires-14-04-stake-in-l-t-subsidiary-ltn-compute-for-rs-218-6-crore-to-boost-ai-infra-in-india-11797303324414.html",
+     "publisher": "Mint",
+     "at": "2026-12-15T03:08:12.000Z",
+     "firstSeenAt": "2026-12-15T03:27:04.257Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/banking/kotak-mahindra-bank-to-double-cybersecurity-budget-as-ai-attacks-rise-126121500136_1.html",
+     "title": "Kotak Mahindra Bank to double cybersecurity budget as AI attacks rise",
+     "url": "https://www.business-standard.com/industry/banking/kotak-mahindra-bank-to-double-cybersecurity-budget-as-ai-attacks-rise-126121500136_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T02:48:00.000Z",
+     "firstSeenAt": "2026-12-15T03:27:04.257Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/astrm-raises-8-3-mn-to-develop-ai-battlefield-system-for-indian-defence-126121401222_1.html",
      "title": "ASTRM raises $8.3 mn to develop AI battlefield system for Indian defence",
@@ -1309,6 +1336,15 @@
      "publisher": "Business Standard",
      "at": "2026-12-15T00:35:31.000Z",
      "firstSeenAt": "2026-12-15T02:10:56.445Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/metas-ai-assistant-ban-on-whatsapp-raises-concerns-for-indian-startups-building-ai-agents/articleshow/136736139.cms",
+     "title": "WhatsApp AI ban raises concerns for startups",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/metas-ai-assistant-ban-on-whatsapp-raises-concerns-for-indian-startups-building-ai-agents/articleshow/136736139.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-15T00:30:00.000Z",
+     "firstSeenAt": "2026-12-15T03:27:04.257Z",
      "term": "AI"
     },
     {
@@ -1534,42 +1570,6 @@
      "publisher": "Mint",
      "at": "2026-12-13T11:28:55.000Z",
      "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/ai-bust-fears-grab-xi-s-attention-as-china-braces-for-us-spending-fallout-126121300328_1.html",
-     "title": "AI bust fears grab Xi's attention as China braces for US spending fallout",
-     "url": "https://www.business-standard.com/world-news/ai-bust-fears-grab-xi-s-attention-as-china-braces-for-us-spending-fallout-126121300328_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-13T07:44:56.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/bofa-says-buy-this-market-given-concerns-about-the-ai-capex-cycle-5755371",
-     "title": "BofA says buy this market given concerns about the AI capex cycle",
-     "url": "https://in.investing.com/news/stock-market-news/bofa-says-buy-this-market-given-concerns-about-the-ai-capex-cycle-5755371",
-     "publisher": "Investing.com",
-     "at": "2026-12-13T07:08:09.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/google-suspends-work-with-20-billion-ai-data-labeler-mercor-what-we-know-so-far-11797135363648.html",
-     "title": "Google suspends work with $20 billion AI data labeler Mercor: What we know so far",
-     "url": "https://www.livemint.com/companies/google-suspends-work-with-20-billion-ai-data-labeler-mercor-what-we-know-so-far-11797135363648.html",
-     "publisher": "Mint",
-     "at": "2026-12-13T04:18:39.000Z",
-     "firstSeenAt": "2026-12-13T04:57:14.515Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/coreweaves-nasdaq-100-exit-65-billion-market-value-wipeout-whats-going-wrong-at-the-ai-cloud-firm-11797127318407.html",
-     "title": "CoreWeave's Nasdaq-100 exit, $65 billion market value wipeout: What's going wrong at the AI cloud firm?",
-     "url": "https://www.livemint.com/companies/news/coreweaves-nasdaq-100-exit-65-billion-market-value-wipeout-whats-going-wrong-at-the-ai-cloud-firm-11797127318407.html",
-     "publisher": "Mint",
-     "at": "2026-12-13T02:30:38.000Z",
-     "firstSeenAt": "2026-12-13T04:57:14.515Z",
      "term": "AI"
     }
    ]
@@ -1891,7 +1891,7 @@
    ]
   },
   "Deeptech": {
-   "count": 31,
+   "count": 29,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/dubais-lab-of-future-expands-to-mumbai-how-it-aims-to-strengthen-deep-tech-learning-11797146756182.html",
@@ -2153,15 +2153,6 @@
      "at": "2026-11-16T00:18:22.000Z",
      "firstSeenAt": "2026-11-16T00:46:47.772Z",
      "term": "satellite"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/people/from-bicycle-parts-to-satellites-inside-sunil-mittal-s-50-year-journey-126111500180_1.html",
-     "title": "From bicycle parts to satellites: Inside Sunil Mittal's 50-year journey",
-     "url": "https://www.business-standard.com/companies/people/from-bicycle-parts-to-satellites-inside-sunil-mittal-s-50-year-journey-126111500180_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-15T06:55:00.000Z",
-     "firstSeenAt": "2026-11-15T07:48:58.018Z",
-     "term": "satellites"
     }
    ]
   },
@@ -2365,7 +2356,7 @@
    ]
   },
   "Traveltech": {
-   "count": 51,
+   "count": 50,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/opinion/editorial/india-s-heritage-tourism-plan-needs-private-expertise-and-public-oversight-126121401423_1.html",
@@ -3520,8 +3511,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/indiaus-trade-deal-from-food-products-and-wine-to-energy-aircraft-engines-and-gpus-what-could-get-cheaper-for-you-11797298303119.html",
+     "title": "India-US trade deal: From food products and wine to energy, aircraft engines and GPUs, what could get cheaper for you?",
+     "url": "https://www.livemint.com/money/personal-finance/indiaus-trade-deal-from-food-products-and-wine-to-energy-aircraft-engines-and-gpus-what-could-get-cheaper-for-you-11797298303119.html",
+     "publisher": "Mint",
+     "at": "2026-12-15T02:25:40.000Z",
+     "firstSeenAt": "2026-12-15T03:27:04.257Z",
+     "term": "wine"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/world-s-top-selling-whisky-is-indian-but-now-it-s-caught-in-uk-tariff-row-126121100716_1.html",
      "title": "World's top-selling whisky is Indian, but now it's caught in UK tariff row",
@@ -3998,7 +3998,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 48,
+   "count": 46,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/mcx-to-launch-natural-gas-lite-futures-on-dec-21-expand-energy-offerings-126121401060_1.html",
@@ -4548,7 +4548,7 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 14,
+   "count": 13,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/power-discoms-near-operating-break-even-as-losses-narrow-crisil-126121400715_1.html",
@@ -4666,21 +4666,21 @@
      "at": "2026-11-16T04:49:21.000Z",
      "firstSeenAt": "2026-11-16T06:26:10.907Z",
      "term": "power transmission"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/irelands-ai-data-center-boom-faces-legal-challenge-over-power-demand-5705139",
-     "title": "Ireland’s AI data center boom faces legal challenge over power demand",
-     "url": "https://in.investing.com/news/stock-market-news/irelands-ai-data-center-boom-faces-legal-challenge-over-power-demand-5705139",
-     "publisher": "Investing.com",
-     "at": "2026-11-15T04:12:11.000Z",
-     "firstSeenAt": "2026-11-15T10:16:25.948Z",
-     "term": "power demand"
     }
    ]
   },
   "Infrastructure": {
-   "count": 39,
+   "count": 40,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/nvidia-acquires-14-04-stake-in-l-t-subsidiary-ltn-compute-for-rs-218-6-crore-to-boost-ai-infra-in-india-11797303324414.html",
+     "title": "Nvidia acquires 14.04% stake in L&T subsidiary LTN Compute for  ₹218.6 crore to boost AI infrastructure in India",
+     "url": "https://www.livemint.com/companies/nvidia-acquires-14-04-stake-in-l-t-subsidiary-ltn-compute-for-rs-218-6-crore-to-boost-ai-infra-in-india-11797303324414.html",
+     "publisher": "Mint",
+     "at": "2026-12-15T03:08:12.000Z",
+     "firstSeenAt": "2026-12-15T03:27:04.257Z",
+     "term": "infrastructure"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/infrastructure/tech-tycoon-premjis-family-office-bets-on-infrastructure-assets/articleshow/136715287.cms",
      "title": "Premji’s family office bets on infrastructure assets",
@@ -4941,15 +4941,6 @@
      "at": "2026-11-25T10:06:47.000Z",
      "firstSeenAt": "2026-11-25T11:04:37.482Z",
      "term": "construction"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/columns/union-budget-needs-seven-reforms-to-unlock-infrastructure-investment-126112401115_1.html",
-     "title": "Union Budget needs seven reforms to unlock infrastructure investment",
-     "url": "https://www.business-standard.com/opinion/columns/union-budget-needs-seven-reforms-to-unlock-infrastructure-investment-126112401115_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-24T16:33:11.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -5013,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-15T02:12:08.006Z"
+ "generatedAt": "2026-12-15T11:55:55.766Z"
 }
