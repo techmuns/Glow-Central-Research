@@ -416,6 +416,19 @@
    "quote": "Assiduus is the consumer insight–driven middleware unifying everything e-commerce. Powered by AI, ML, and rich cross-border data, it simplifies distribution giving brands the structure to scale at speed with lower costs.",
    "confidence": "high"
   },
+  "astrmintelligence": {
+   "name": "ASTRM Intelligence Labs",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Defence Tech",
+   "businessModel": "B2G",
+   "what": "Develops AI-native defence technology including an unmanned integrated battlefield operating system for armed forces",
+   "url": "https://startupfox.in/company/astrm-intelligence-labs",
+   "publisher": "startupfox.in",
+   "quote": "Bengaluru-based defence technology startup founded in 2025 that is developing an AI-native battlefield operating system",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
   "astrobase": {
    "name": "Astrobase",
    "subsector": "Launch Vehicles",
@@ -930,6 +943,19 @@
    "publisher": "Entrackr",
    "quote": "Craev operates as a B2B bakery manufacturer, catering to consumer food brands, café chains, cloud kitchens, private-label brands and food-service companies.",
    "confidence": "high"
+  },
+  "cremecastle": {
+   "name": "Creme Castle",
+   "sector": "Foodtech",
+   "subsector": "Bakery",
+   "businessModel": "D2C",
+   "what": "D2C dessert and cake brand operating cloud kitchens and dark stores across cities",
+   "url": "https://entrepreneur.economictimes.indiatimes.com/news/funding/creme-castle-raises-5-mn-series-a-funding-led-by-sharrp-ventures/136747117",
+   "publisher": "entrepreneur.economictimes.indiatimes.com",
+   "quote": "Creme Castle operates through a company -owned model, with a central production kitchen in Noida supplying its dark stores",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
   },
   "ctrlsdatacenters": {
    "name": "CtrlS DataCenters",
@@ -1743,6 +1769,19 @@
    "publisher": "StartupFeed",
    "quote": "Ready-to-run servers go to banks, insurers and public sector units. The machines run open-source models behind the buyer’s own firewall.",
    "confidence": "high"
+  },
+  "kara": {
+   "name": "Kara",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Semiconductors",
+   "businessModel": "B2B",
+   "what": "Builds diamond semiconductor wafers used for heat dissipation in data centers, spacecrafts, RF systems, and quantum hardware",
+   "url": "https://www.ycombinator.com/companies/kara",
+   "publisher": "ycombinator.com",
+   "quote": "Kara is building diamond semiconductors. We begin with ultra-high purity diamond wafers for advanced hardware.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
   },
   "karanjaterminal": {
    "name": "Karanja Terminal",
@@ -2757,6 +2796,19 @@
    "method": "auto",
    "checkedAt": "2026-12-14T16:20:33.242Z"
   },
+  "solara": {
+   "name": "Solara",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "D2C brand selling home and kitchen appliances like air fryer ovens, cookware and juicers",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQeXpvODQ4TG1GYTdiN1ZOMjMwc0ZnNU9fYXVLY1dXREprc0xldnFPTFFCVTJtR0xfeEpoY0V4b2s5TUQ3WmUwUC1qQkx2R3QteHdlbndOU29WVHN2SXBoUWwyVWNzTlV0dkFlcXRGc1hSaExIU09naVlRTHhzVWp0d0dETmVWM215T193OTRhZnYtSlVHU2tqcnE5eDFVN0llRVNLRlZtWGx3aFFzX240ckVUYnA5STAwdTRhOTRTYnNDMm9NMWZ3MC1ILThrajZhUm02WEpfYl_SAd4BQVVfeXFMTXh5UnJpaEwwV29uMXFJOVR1Y2pMY0t0dFZzWTBTMGVaRGRKd0cxSDlFZTdfNW1HaUg3UWtLT19SMy14S01MeXh4dmlUSE9QMHpHVnJvZ0MxZjJkOHFMdl90elFnVFhxUFRnd1dWS0JJYzBxQjVGV2FqMDVvWjZySk9mSkFxcTJtQWlZMFJRZXNUUzN1SE5mOEZDR081aXN5UFRlNVFJY1RQbGxaZldjRUttMy02VDRVSll3RDI2S2RPWjZJLUItcnNMcTA2UFlVUXdfU1JPT0hTUWdFVWtR?oc=5",
+   "publisher": "The Economic Times",
+   "quote": "D2C appliances brand Solara raises $27 million funding from Faering Capital",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
   "spicestory": {
    "name": "Spice Story",
    "sector": "Media & Entertainment",
@@ -3218,6 +3270,32 @@
    "confidence": "high",
    "note": "Sector Healthtech and model B2C already known."
   },
+  "yatraindeal": {
+   "name": "Yatra in deal",
+   "sector": "Traveltech",
+   "subsector": "Online Travel Agency",
+   "businessModel": "B2C",
+   "what": "Online travel agency offering flight, hotel and travel booking services",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNRWZYdXQ4UWY5TVk4aUMtUi1kUFp4N2RxR2ZxcjBhQVhsVE5qeC1BdGw0aDVJbVB5dUhiTXVERlI0QlIzb0JUaENNZnhfSGVxNUtoUmxIc2p2enlxMFhpVjZfY3hXYklZVW9rcjlFTVFyQ0hFUVVES2tTQnQwM19xLXZETGtfNm5wNHJqR1BxMmpqX0liV3E0SkdrUGFnbkRrT3VQZkotd0FKd0JmUVBDcnFhQi1tS0VqQzBkWDNOd09IbVM2Z1B4RVpqaW1GTWhVMkxkalRR0gHbAUFVX3lxTE5qVXdsT0FGUlpXcFo2T1dvc2s1dE1Qbl85TE12SUFKczF2WnpKVlJJWUxQWXRDRW4wRGxKVG9PRC1iQ2ZqTFlJYllMZFlyVl9oWk5BVjhQUFlQWmVtSWYzY3U0dmE5YVVTQ0FWOXE0OHdQa2ZNcU0zQmc0SXA2M2hDWHJPOFhiaFh2T3lBN0JVUFJQb1J6cXlRZWc1WU1DYWhzSTk4SU5QczNST1RoQkZwYkhvbDJuZEl4ZVR6Z3JzelFkMnB3SHdzaVd2UmdyQzNMR19CWmI2bWlQOA?oc=5",
+   "publisher": "The Times of India",
+   "quote": "Ixigo to acquire Yatra in deal worth up to Rs 1,408 cr",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
+  "ycombinatorbackedkara": {
+   "name": "Y Combinator backed Kara",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Semiconductors",
+   "businessModel": "B2B",
+   "what": "Develops diamond materials and semiconductor integration technologies for chip manufacturing",
+   "url": "https://india.entrepreneur.com/business-news/y-combinator-backed-kara-raises-usd-8-2-mn",
+   "publisher": "india.entrepreneur.com",
+   "quote": "developing diamond materials for semiconductor applications, has raised USD 8.2 million in a seed funding round",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
   "yourphysio": {
    "name": "YourPhysio",
    "sector": "Healthtech",
@@ -3509,6 +3587,36 @@
    "why": "This is a pre-IPO placement for a company filing for IPO, not a startup equity funding round",
    "method": "auto",
    "checkedAt": "2026-12-14T16:20:33.242Z"
+  },
+  "aiinfra": {
+   "name": "AI infra venture",
+   "why": "This is a stake acquisition in a subsidiary of listed company L&T, not an independent startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
+  "controlofyatrainbid": {
+   "name": "Control of Yatra in Bid",
+   "why": "This is an acquisition/M&A headline, not a startup funding deal",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
+  "royalchallengersbengaluru": {
+   "name": "Royal Challengers Bengaluru",
+   "why": "This is a corporate stake investment by a listed company (TVS Motor) into a cricket franchise, not a startup funding round.",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
+  "mintexplainerwhatixigo": {
+   "name": "Mint Explainer | What ixigo",
+   "why": "This is a listed company acquisition deal, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
+  "ltsubsidiaryltncompute": {
+   "name": "L&T subsidiary LTN Compute",
+   "why": "This is a subsidiary of a large listed conglomerate (L&T), not an independent startup",
+   "method": "auto",
+   "checkedAt": "2026-12-15T12:59:26.861Z"
   }
  },
  "notFound": {
@@ -3696,8 +3804,69 @@
     "name": "Arthro Biotech, a UoH Alumni Start-up",
     "at": "2026-12-14T16:20:33.242Z",
     "result": "found"
+   },
+   "theseveranceshortfallskillmatics": {
+    "name": "The Severance Shortfall, Skillmatics",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "not-found",
+    "why": "Sources do not describe what Skillmatics builds or does; the ₹600 Cr figure relates to Coverfox, a different company"
+   },
+   "aiinfra": {
+    "name": "AI infra venture",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "not-a-startup-deal"
+   },
+   "controlofyatrainbid": {
+    "name": "Control of Yatra in Bid",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "not-a-startup-deal"
+   },
+   "royalchallengersbengaluru": {
+    "name": "Royal Challengers Bengaluru",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "not-a-startup-deal"
+   },
+   "ycombinatorbackedkara": {
+    "name": "Y Combinator backed Kara",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "found"
+   },
+   "astrmintelligence": {
+    "name": "ASTRM Intelligence Labs",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "found"
+   },
+   "mintexplainerwhatixigo": {
+    "name": "Mint Explainer | What ixigo",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "not-a-startup-deal"
+   },
+   "kara": {
+    "name": "Kara",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "found"
+   },
+   "solara": {
+    "name": "Solara",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "found"
+   },
+   "ltsubsidiaryltncompute": {
+    "name": "L&T subsidiary LTN Compute",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "not-a-startup-deal"
+   },
+   "cremecastle": {
+    "name": "Creme Castle",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "found"
+   },
+   "yatraindeal": {
+    "name": "Yatra in deal",
+    "at": "2026-12-15T12:59:26.861Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-14T16:20:33.242Z"
+  "lastRunAt": "2026-12-15T12:59:26.861Z"
  }
 }
