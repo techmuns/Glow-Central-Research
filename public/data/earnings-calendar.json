@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-12-14T16:31:12.052Z",
-  "from": "2026-12-11",
-  "to": "2027-01-04",
+  "capturedAt": "2026-12-15T21:08:44.241Z",
+  "from": "2026-12-12",
+  "to": "2027-01-05",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2027-01-05",
+      "displayDate": "05 Jan",
+      "count": 0
+    },
     {
       "date": "2027-01-04",
       "displayDate": "04 Jan",
@@ -74,7 +79,7 @@
     {
       "date": "2026-12-22",
       "displayDate": "22 Dec",
-      "count": 1
+      "count": 0
     },
     {
       "date": "2026-12-21",
@@ -99,68 +104,35 @@
     {
       "date": "2026-12-17",
       "displayDate": "17 Dec",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-16",
       "displayDate": "16 Dec",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-15",
       "displayDate": "15 Dec",
-      "count": 3
+      "count": 1
     },
     {
       "date": "2026-12-14",
       "displayDate": "14 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-13",
       "displayDate": "13 Dec",
-      "count": 1
+      "count": 0
     },
     {
       "date": "2026-12-12",
       "displayDate": "12 Dec",
-      "count": 1
-    },
-    {
-      "date": "2026-12-11",
-      "displayDate": "11 Dec",
-      "count": 1
+      "count": 0
     }
   ],
   "byDate": {
-    "2026-12-22": {
-      "rows": [
-        {
-          "scId": "SFI06",
-          "name": "Sabar Flex India",
-          "shortName": null,
-          "resultDate": "2026-12-22",
-          "displayDate": "22 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 7.45,
-          "changePct": -4.49,
-          "marketCap": 14.32,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/sabarflexindia/SFI06",
-          "ticker": "SABAR",
-          "fullName": "Sabar Flex",
-          "industry": "Packaging - Packaging Materials",
-          "shares": 19219364,
-          "mktCapAtBuild": 14.32
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "14/12/2026"
-    },
     "2026-12-17": {
       "rows": [
         {
@@ -171,18 +143,32 @@
           "displayDate": "17 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 4.31,
-          "changePct": 2.62,
-          "marketCap": 11.33,
+          "ltp": 4.25,
+          "changePct": -1.39,
+          "marketCap": 11.17,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
+        },
+        {
+          "scId": "GLSCL",
+          "name": "Gconnect Logitech and Supply Chain",
+          "shortName": null,
+          "resultDate": "2026-12-17",
+          "displayDate": "17 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 12.07,
+          "changePct": 9.93,
+          "marketCap": 4.49,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/ground-freight-logistics-services/gconnectlogitechsupplychain/GLSCL"
         }
       ],
-      "scheduledCount": 1,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "14/12/2026"
+      "asOnDate": "16/12/2026"
     },
     "2026-12-16": {
       "rows": [
@@ -194,45 +180,40 @@
           "displayDate": "16 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 106,
-          "changePct": -9.98,
-          "marketCap": 173.02,
+          "ltp": 100.7,
+          "changePct": -5,
+          "marketCap": 164.37,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/tv-broadcasting-software-production/phantomdigitaleffects/PDE",
           "ticker": "PHANTOMFX",
           "fullName": "Phantom Digital",
           "industry": "TV Broadcasting & Software Production",
           "shares": 16322800,
-          "mktCapAtBuild": 173.02
+          "mktCapAtBuild": 164.37
+        },
+        {
+          "scId": "GLC",
+          "name": "GB Logistics Commerce",
+          "shortName": null,
+          "resultDate": "2026-12-16",
+          "displayDate": "16 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 33.61,
+          "changePct": -1.23,
+          "marketCap": 27.54,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/logistics/gblogisticscommerce/GLC"
         }
       ],
-      "scheduledCount": 1,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "14/12/2026"
+      "asOnDate": "16/12/2026"
     },
     "2026-12-15": {
       "rows": [
-        {
-          "scId": "APF02",
-          "name": "Anya Polytech Fertilizers",
-          "shortName": null,
-          "resultDate": "2026-12-15",
-          "displayDate": "15 Dec",
-          "quarter": "Q2-2026",
-          "time": null,
-          "ltp": 13.95,
-          "changePct": 3.33,
-          "marketCap": 167.4,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/anyapolytechfertilizers/APF02",
-          "ticker": "ANYA",
-          "fullName": "Anya Polytech",
-          "industry": "Packaging - Packaging Materials",
-          "shares": 120000000,
-          "mktCapAtBuild": 167.4
-        },
         {
           "scId": "RI45",
           "name": "RBM Infracon",
@@ -241,111 +222,51 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 139.55,
-          "changePct": -2.21,
-          "marketCap": 148.38,
+          "ltp": 135.05,
+          "changePct": -3.22,
+          "marketCap": 143.6,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 148.38
-        },
+          "mktCapAtBuild": 143.6
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "16/12/2026"
+    },
+    "2026-12-14": {
+      "rows": [
         {
-          "scId": "MP22",
-          "name": "Mono Pharmacare",
+          "scId": "MIL20",
+          "name": "Mason Infratech",
           "shortName": null,
-          "resultDate": "2026-12-15",
-          "displayDate": "15 Dec",
-          "quarter": "Q2-2026",
+          "resultDate": "2026-12-14",
+          "displayDate": "14 Dec",
+          "quarter": "NA",
           "time": null,
-          "ltp": 8.65,
-          "changePct": -2.81,
-          "marketCap": 15.28,
+          "ltp": 87,
+          "changePct": -1.69,
+          "marketCap": 208.28,
           "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
-          "ticker": "MONOPHARMA",
-          "fullName": "Mono Pharmacare",
-          "industry": "Trading",
-          "shares": 17668564,
-          "mktCapAtBuild": 15.28
-        }
-      ],
-      "scheduledCount": 3,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "14/12/2026"
-    },
-    "2026-12-13": {
-      "rows": [
-        {
-          "scId": "SER",
-          "name": "SER Industries",
-          "shortName": null,
-          "resultDate": "2026-12-13",
-          "displayDate": "13 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 677.5,
-          "changePct": 5,
-          "marketCap": 67.04,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/transport-logistics/serindustries/SER"
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/infrastructure/masoninfratech/MIL21",
+          "ticker": "MASON",
+          "fullName": "Mason Infratech",
+          "industry": "Infrastructure",
+          "shares": 23940000,
+          "mktCapAtBuild": 208.28
         }
       ],
       "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "14/12/2026"
-    },
-    "2026-12-12": {
-      "rows": [
-        {
-          "scId": "UQP",
-          "name": "Union Quality Plastic Industries.",
-          "shortName": null,
-          "resultDate": "2026-12-12",
-          "displayDate": "12 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 12.09,
-          "changePct": 2.46,
-          "marketCap": 5.72,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging/unionqualityplasticindustries/UQP"
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "14/12/2026"
-    },
-    "2026-12-11": {
-      "rows": [
-        {
-          "scId": "DLL01",
-          "name": "Dr Lalchandani Labs",
-          "shortName": null,
-          "resultDate": "2026-12-11",
-          "displayDate": "11 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 7.62,
-          "changePct": 19.06,
-          "marketCap": 6.6,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/hospitals-medical-services/drlalchandanilabs/DLL01"
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "14/12/2026"
+      "asOnDate": "16/12/2026"
     }
   }
 }
