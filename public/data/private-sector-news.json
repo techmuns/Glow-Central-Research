@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-15T11:54:41.036Z",
+ "newsCapturedAt": "2026-12-15T13:50:48.528Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
    "count": 102,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/fixed-deposit-rates-up-to-8-75-sbi-bob-dcb-bank-and-nbfcs-revise-rates-126121500462_1.html",
+     "title": "Fixed deposit rates up to 8.75%: SBI, BoB, DCB Bank and NBFCs revise rates",
+     "url": "https://www.business-standard.com/finance/personal-finance/fixed-deposit-rates-up-to-8-75-sbi-bob-dcb-bank-and-nbfcs-revise-rates-126121500462_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T06:42:35.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "NBFCs"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/icici-bank-to-end-free-insurance-inox-movie-benefits-on-select-credit-cards-from-15-december-check-affected-cards-11797267529972.html",
      "title": "ICICI Bank to end free insurance, INOX movie benefits on select credit cards from 15 December: Check affected cards",
@@ -268,15 +277,6 @@
      "at": "2026-12-04T07:24:46.000Z",
      "firstSeenAt": "2026-12-04T08:03:10.207Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/rbi-mpc-meeting-decision-on-bonds-fintech-companies-what-governor-sanjay-malhotra-said-in-rate-hike-announcement-speech-11796363680258.html",
-     "title": "RBI MPC meeting decision on bonds, fintech companies: What Governor Sanjay Malhotra said in rate hike speech",
-     "url": "https://www.livemint.com/money/rbi-mpc-meeting-decision-on-bonds-fintech-companies-what-governor-sanjay-malhotra-said-in-rate-hike-announcement-speech-11796363680258.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T07:21:52.000Z",
-     "firstSeenAt": "2026-12-04T08:03:10.207Z",
-     "term": "fintech"
     }
    ]
   },
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 45,
+   "count": 46,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/cbdt-mandates-disclosures-for-foreign-firms-seeking-data-centre-tax-relief-126121501133_1.html",
+     "title": "CBDT mandates disclosures for foreign firms seeking data centre tax relief",
+     "url": "https://www.business-standard.com/economy/news/cbdt-mandates-disclosures-for-foreign-firms-seeking-data-centre-tax-relief-126121501133_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T12:57:31.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "data centre"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/banking/kotak-mahindra-bank-to-double-cybersecurity-budget-as-ai-attacks-rise-126121500136_1.html",
      "title": "Kotak Mahindra Bank to double cybersecurity budget as AI attacks rise",
@@ -818,21 +827,30 @@
      "at": "2026-11-26T01:34:59.000Z",
      "firstSeenAt": "2026-11-26T02:55:26.435Z",
      "term": "data centres"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/gail-plans-data-centre-foray-with-5-mw-facility-in-faridabad-eyes-expansion-across-four-states/articleshow/136171473.cms",
-     "title": "GAIL plans data centre foray with facility in Faridabad",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/gail-plans-data-centre-foray-with-5-mw-facility-in-faridabad-eyes-expansion-across-four-states/articleshow/136171473.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-25T18:57:13.000Z",
-     "firstSeenAt": "2026-11-25T21:31:18.760Z",
-     "term": "data centre"
     }
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 83,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/blackrock-fund-to-invest-additional-162-7-million-in-indias-aditya-birla-renewables/articleshow/136759136.cms",
+     "title": "BlackRock fund to invest additional $162.7 million in India's Aditya Birla Renewables",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/blackrock-fund-to-invest-additional-162-7-million-in-indias-aditya-birla-renewables/articleshow/136759136.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-15T12:35:18.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "Renewables"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/adb-signs-200-mn-agreement-with-au-sfb-for-solar-energy-msme-financing-126121500586_1.html",
+     "title": "ADB signs $200 mn agreement with AU SFB for solar energy, MSME financing",
+     "url": "https://www.business-standard.com/industry/news/adb-signs-200-mn-agreement-with-au-sfb-for-solar-energy-msme-financing-126121500586_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T08:26:15.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "solar"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/ev-hybrid-batteries-to-get-unique-aadhaar-number-from-april-2028/articleshow/136739602.cms",
      "title": "EV, hybrid batteries to get Aadhaar IDs from '28",
@@ -1084,24 +1102,6 @@
      "at": "2026-12-03T08:17:37.000Z",
      "firstSeenAt": "2026-12-03T08:55:44.897Z",
      "term": "EVs"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/ola-electric-service-centre-ordered-to-refund-1-11-lakh-after-ev-scooter-goes-unrepaired-for-over-a-year-11796284923587.html",
-     "title": "Ola Electric service centre ordered to refund  ₹1.11 lakh after EV scooter goes unrepaired for over a year",
-     "url": "https://www.livemint.com/companies/news/ola-electric-service-centre-ordered-to-refund-1-11-lakh-after-ev-scooter-goes-unrepaired-for-over-a-year-11796284923587.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T08:06:34.000Z",
-     "firstSeenAt": "2026-12-03T08:55:44.897Z",
-     "term": "EV"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/hyundai-opens-first-south-korean-factory-in-30-years-with-2-bn-ev-plant-126120300385_1.html",
-     "title": "Hyundai opens first South Korean factory in 30 years with $2 bn EV plant",
-     "url": "https://www.business-standard.com/world-news/hyundai-opens-first-south-korean-factory-in-30-years-with-2-bn-ev-plant-126120300385_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-03T06:42:24.000Z",
-     "firstSeenAt": "2026-12-03T07:16:48.384Z",
-     "term": "EV"
     }
    ]
   },
@@ -1300,8 +1300,71 @@
    ]
   },
   "AI": {
-   "count": 445,
+   "count": 450,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/bill-ackman-s-pershing-square-avoids-nvidia-favours-microsoft-netflix-and-uber-11797332457614.html",
+     "title": "Bill Ackman’s Pershing Square backs Microsoft, Netflix and Uber, skips Nvidia: Why he stays away from the AI giant",
+     "url": "https://www.livemint.com/companies/bill-ackman-s-pershing-square-avoids-nvidia-favours-microsoft-netflix-and-uber-11797332457614.html",
+     "publisher": "Mint",
+     "at": "2026-12-15T11:31:04.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/apple-redesigns-health-app-with-ai-insights-and-health-age-what-s-new-126121500824_1.html",
+     "title": "Apple redesigns Health app with AI insights and Health Age: What's new",
+     "url": "https://www.business-standard.com/technology/tech-news/apple-redesigns-health-app-with-ai-insights-and-health-age-what-s-new-126121500824_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T10:33:47.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/nvidia-offers-amazon-extended-payment-window-of-up-to-a-year-for-ai-chips-meta-gets-90-days-heres-why-11797326320892.html",
+     "title": "Nvidia offers Amazon extended payment window of up to a year for AI chips, Meta gets 90 days; here's why",
+     "url": "https://www.livemint.com/companies/news/nvidia-offers-amazon-extended-payment-window-of-up-to-a-year-for-ai-chips-meta-gets-90-days-heres-why-11797326320892.html",
+     "publisher": "Mint",
+     "at": "2026-12-15T09:33:16.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/apple-s-siri-ai-can-now-cleanup-inbox-organise-photos-more-what-s-new-126121500635_1.html",
+     "title": "Apple's Siri AI can now cleanup inbox, organise photos, more: What's new",
+     "url": "https://www.business-standard.com/technology/tech-news/apple-s-siri-ai-can-now-cleanup-inbox-organise-photos-more-what-s-new-126121500635_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T08:51:26.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/market/ipo/phonepes-profit-turnaround-how-ai-lower-esop-costs-leaner-spending-are-reshaping-its-financials-ahead-of-ipo-launch-11797317417858.html",
+     "title": "PhonePe’s profit turnaround: How AI, lower ESOP costs, leaner spending are reshaping its financials ahead of IPO launch",
+     "url": "https://www.livemint.com/market/ipo/phonepes-profit-turnaround-how-ai-lower-esop-costs-leaner-spending-are-reshaping-its-financials-ahead-of-ipo-launch-11797317417858.html",
+     "publisher": "Mint",
+     "at": "2026-12-15T07:19:44.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/nvidia-offers-amazon-nearly-a-year-to-pay-for-its-advanced-ai-chip-orders-126121500410_1.html",
+     "title": "Nvidia offers Amazon nearly a year to pay for its advanced AI chip orders",
+     "url": "https://www.business-standard.com/technology/tech-news/nvidia-offers-amazon-nearly-a-year-to-pay-for-its-advanced-ai-chip-orders-126121500410_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T06:14:56.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/can-oracles-ai-boom-sustain-its-strong-revenue-growth/slideshow/136747841.cms",
+     "title": "Can Oracle's AI boom sustain its strong revenue growth?",
+     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/can-oracles-ai-boom-sustain-its-strong-revenue-growth/slideshow/136747841.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-15T05:45:40.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/apple-delays-watch-ai-listening-features-indefinitely-amid-privacy-concerns-126121500160_1.html",
      "title": "Apple delays watch AI listening features indefinitely amid privacy concerns",
@@ -1508,69 +1571,6 @@
      "at": "2026-12-14T04:13:28.000Z",
      "firstSeenAt": "2026-12-14T05:32:34.526Z",
      "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/china-us-ai-talks-hit-roadblock-ahead-of-trump-xi-g20-meeting-report-126121400162_1.html",
-     "title": "China-US AI talks hit roadblock ahead of Trump-Xi G20 meeting: Report",
-     "url": "https://www.business-standard.com/world-news/china-us-ai-talks-hit-roadblock-ahead-of-trump-xi-g20-meeting-report-126121400162_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T03:54:27.000Z",
-     "firstSeenAt": "2026-12-14T05:32:34.526Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/ai-crude-oil-debt-and-war-eight-risks-for-the-global-economy-in-2027-126121400133_1.html",
-     "title": "AI, crude oil, debt, and war: Eight risks for the global economy in 2027",
-     "url": "https://www.business-standard.com/world-news/ai-crude-oil-debt-and-war-eight-risks-for-the-global-economy-in-2027-126121400133_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T03:33:23.000Z",
-     "firstSeenAt": "2026-12-14T05:32:34.526Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/onemillisecond-test-us-congress-considering-law-resisted-by-jensen-huang-to-track-location-of-nvidias-ai-chips-11797217894427.html",
-     "title": "‘One-millisecond test’: US Congress considering law resisted by Jensen Huang to track location of Nvidia's AI chips",
-     "url": "https://www.livemint.com/companies/news/onemillisecond-test-us-congress-considering-law-resisted-by-jensen-huang-to-track-location-of-nvidias-ai-chips-11797217894427.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T03:28:47.000Z",
-     "firstSeenAt": "2026-12-14T05:32:34.526Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/blackstone-hires-bcg-s-gaurav-jindal-to-lead-ai-deployment-in-asia-126121400108_1.html",
-     "title": "Blackstone hires BCG's Gaurav Jindal to lead AI deployment in Asia",
-     "url": "https://www.business-standard.com/companies/news/blackstone-hires-bcg-s-gaurav-jindal-to-lead-ai-deployment-in-asia-126121400108_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T03:02:31.000Z",
-     "firstSeenAt": "2026-12-14T03:11:29.689Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/premji-invest-kurien-ai-investments-ravi-kiran-vadapally-ceo-transition-126121300288_1.html",
-     "title": "AI's easy value has been captured: Premji Invest's TK Kurien",
-     "url": "https://www.business-standard.com/companies/news/premji-invest-kurien-ai-investments-ravi-kiran-vadapally-ceo-transition-126121300288_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T00:35:33.000Z",
-     "firstSeenAt": "2026-12-14T03:11:29.689Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/learn-transform-every-2-3-years-aws-s-vp-agentic-ai-to-young-engineers-126121300516_1.html",
-     "title": "Learn, transform every 2-3 years: AWS's VP Agentic AI to young engineers",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/learn-transform-every-2-3-years-aws-s-vp-agentic-ai-to-young-engineers-126121300516_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-13T11:31:17.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "Agentic"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/goldman-sachs-weighs-10-per-cent-cut-in-junior-banker-hiring-as-ai-boosts-productivity-what-it-means-11797158129061.html",
-     "title": "Goldman Sachs weighs 10% cut in junior banker hiring as AI boosts productivity: What lies ahead for freshers?",
-     "url": "https://www.livemint.com/companies/news/goldman-sachs-weighs-10-per-cent-cut-in-junior-banker-hiring-as-ai-boosts-productivity-what-it-means-11797158129061.html",
-     "publisher": "Mint",
-     "at": "2026-12-13T11:28:55.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "AI"
     }
    ]
   },
@@ -1616,8 +1616,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 34,
+   "count": 35,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/ss-innovations-to-invest-1-000-cr-in-medical-robotics-facility-in-up-126121500326_1.html",
+     "title": "SS Innovations to invest ₹1,000 cr in medical robotics facility in UP",
+     "url": "https://www.business-standard.com/companies/news/ss-innovations-to-invest-1-000-cr-in-medical-robotics-facility-in-up-126121500326_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T06:01:09.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "robotics"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/iran-targets-us-drone-centre-in-kuwait-as-four-tankers-catch-fire-in-hormuz-126121401578_1.html",
      "title": "Iran targets US drone centre in Kuwait as four tankers catch fire in Hormuz",
@@ -1878,15 +1887,6 @@
      "at": "2026-11-19T04:41:53.000Z",
      "firstSeenAt": "2026-11-19T04:55:13.870Z",
      "term": "Semiconductors"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/iranian-army-claims-drone-attack-on-us-airbase-at-kuwait-s-ali-al-salem-126111801563_1.html",
-     "title": "Iranian army claims drone attack on US airbase at Kuwait's Ali Al Salem",
-     "url": "https://www.business-standard.com/world-news/iranian-army-claims-drone-attack-on-us-airbase-at-kuwait-s-ali-al-salem-126111801563_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T18:09:48.000Z",
-     "firstSeenAt": "2026-11-18T19:19:13.848Z",
-     "term": "drone"
     }
    ]
   },
@@ -2631,8 +2631,26 @@
    ]
   },
   "Agritech": {
-   "count": 35,
+   "count": 37,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/country-delight-raises-25-mn-from-temasek-to-expand-high-protein-dairy-126121500807_1.html",
+     "title": "Country Delight raises $25 mn from Temasek to expand high-protein dairy",
+     "url": "https://www.business-standard.com/companies/news/country-delight-raises-25-mn-from-temasek-to-expand-high-protein-dairy-126121500807_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T10:23:51.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "dairy"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/agriculture/bharatiya-kisan-sangh-welcomes-india-us-deal-says-farmers-interests-safe-126121500765_1.html",
+     "title": "Bharatiya Kisan Sangh welcomes India-US deal, says farmers' interests safe",
+     "url": "https://www.business-standard.com/industry/agriculture/bharatiya-kisan-sangh-welcomes-india-us-deal-says-farmers-interests-safe-126121500765_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T10:18:05.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/india-us-interim-trade-deal-17-percent-tariff-indian-exports-benefits-modi-trump-dairy-pharma-126121500110_1.html",
      "title": "India secures 17% US tariff, protects sensitive farm and dairy sectors",
@@ -2884,24 +2902,6 @@
      "at": "2026-11-23T10:24:56.000Z",
      "firstSeenAt": "2026-11-23T11:42:00.070Z",
      "term": "Fertiliser"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/centre-considers-fertiliser-subsidy-sharing-model-amid-rising-costs-126112200849_1.html",
-     "title": "Centre considers fertiliser subsidy sharing model amid rising costs",
-     "url": "https://www.business-standard.com/industry/agriculture/centre-considers-fertiliser-subsidy-sharing-model-amid-rising-costs-126112200849_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-22T18:07:35.000Z",
-     "firstSeenAt": "2026-11-22T21:47:31.470Z",
-     "term": "fertiliser"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/west-bengal-govt-in-talks-with-farmers-to-acquire-997-acres-in-singur-cm-126112200687_1.html",
-     "title": "West Bengal govt in talks with farmers to acquire 997 acres in Singur: CM",
-     "url": "https://www.business-standard.com/economy/news/west-bengal-govt-in-talks-with-farmers-to-acquire-997-acres-in-singur-cm-126112200687_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-22T17:21:34.000Z",
-     "firstSeenAt": "2026-11-22T17:42:37.384Z",
-     "term": "farmers"
     }
    ]
   },
@@ -3723,8 +3723,26 @@
    ]
   },
   "Manufacturing": {
-   "count": 52,
+   "count": 54,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-asks-defence-psus-to-step-up-r-d-modernise-manufacturing-126121500939_1.html",
+     "title": "Rajnath Singh asks defence PSUs to step up R&D, modernise manufacturing",
+     "url": "https://www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-asks-defence-psus-to-step-up-r-d-modernise-manufacturing-126121500939_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T11:37:40.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "manufacturing"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/lockheed-martin-plans-c-130j-manufacturing-hub-in-india-if-iaf-selects-it-126121500252_1.html",
+     "title": "Lockheed Martin plans C-130J manufacturing hub in India if IAF selects it",
+     "url": "https://www.business-standard.com/external-affairs-defence-security/news/lockheed-martin-plans-c-130j-manufacturing-hub-in-india-if-iaf-selects-it-126121500252_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T05:18:10.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "manufacturing"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/indiacanada-trade-pact-why-auto-component-makers-motherson-bharat-forge-could-emerge-as-key-beneficiaries-explained-11797271229255.html",
      "title": "India-Canada trade pact: Why auto component makers Motherson, Bharat Forge could emerge as key beneficiaries | Explained",
@@ -3976,30 +3994,21 @@
      "at": "2026-11-26T17:39:35.000Z",
      "firstSeenAt": "2026-11-26T18:17:59.573Z",
      "term": "PLI scheme"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/indl-goods/svs/steel/irefcon-2026-heavy-industrys-demand-for-performance-set-to-redefine-refractory-supply-amid-indias-manufacturing-push/arti",
-     "title": "IREFCON 2026: Heavy industry’s demand for performance set to redefine refractory supply amid India’s manufacturing push",
-     "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/irefcon-2026-heavy-industrys-demand-for-performance-set-to-redefine-refractory-supply-amid-indias-manufacturing-push/articleshow/136182637.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T07:59:31.000Z",
-     "firstSeenAt": "2026-11-26T09:55:02.407Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/uttar-pradesh/ball-corp-to-set-up-2-900-cr-beverage-can-manufacturing-unit-in-meerut-126112501028_1.html",
-     "title": "Ball Corp to set up ₹2,900 cr beverage can manufacturing unit in Meerut",
-     "url": "https://www.business-standard.com/economy/uttar-pradesh/ball-corp-to-set-up-2-900-cr-beverage-can-manufacturing-unit-in-meerut-126112501028_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T12:55:39.000Z",
-     "firstSeenAt": "2026-11-25T13:21:56.068Z",
-     "term": "manufacturing"
     }
    ]
   },
   "Oil & Gas": {
-   "count": 46,
+   "count": 47,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/psu-dividend-king-ongc-bpcl-indian-oil-or-chennai-petro-which-oil-gas-psu-pays-most-keeps-raising-dividend-11797335261081.html",
+     "title": "PSU dividend king: ONGC, BPCL, Indian Oil or Chennai Petro: Who pays more and raises dividends consistently?",
+     "url": "https://www.livemint.com/market/stock-market-news/psu-dividend-king-ongc-bpcl-indian-oil-or-chennai-petro-which-oil-gas-psu-pays-most-keeps-raising-dividend-11797335261081.html",
+     "publisher": "Mint",
+     "at": "2026-12-15T11:53:03.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "ONGC"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/mcx-to-launch-natural-gas-lite-futures-on-dec-21-expand-energy-offerings-126121401060_1.html",
      "title": "MCX to launch Natural Gas Lite futures on Dec 21, expand energy offerings",
@@ -4260,21 +4269,30 @@
      "at": "2026-11-23T01:42:27.000Z",
      "firstSeenAt": "2026-11-23T02:44:35.118Z",
      "term": "Crude oil"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/commodities/crude-oil-futures-brace-for-opec-output-decision-amid-supply-glut-concerns-analysts/articleshow/136072428.cms",
-     "title": "Crude oil futures brace for OPEC+ output decision amid supply glut concerns: Analysts",
-     "url": "https://economictimes.indiatimes.com/markets/commodities/crude-oil-futures-brace-for-opec-output-decision-amid-supply-glut-concerns-analysts/articleshow/136072428.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-22T11:00:27.000Z",
-     "firstSeenAt": "2026-11-22T16:16:10.364Z",
-     "term": "Crude oil"
     }
    ]
   },
   "Financial Services": {
-   "count": 115,
+   "count": 117,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/explained-your-1-cr-aif-investment-could-take-8-yrs-or-more-to-come-back-126121500484_1.html",
+     "title": "Explained: Your ₹1 cr AIF investment could take 8 yrs or more to come back",
+     "url": "https://www.business-standard.com/finance/personal-finance/explained-your-1-cr-aif-investment-could-take-8-yrs-or-more-to-come-back-126121500484_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T07:02:16.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "AIF"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/fixed-deposit-rates-up-to-8-75-sbi-bob-dcb-bank-and-nbfcs-revise-rates-126121500462_1.html",
+     "title": "Fixed deposit rates up to 8.75%: SBI, BoB, DCB Bank and NBFCs revise rates",
+     "url": "https://www.business-standard.com/finance/personal-finance/fixed-deposit-rates-up-to-8-75-sbi-bob-dcb-bank-and-nbfcs-revise-rates-126121500462_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T06:42:35.000Z",
+     "firstSeenAt": "2026-12-15T13:20:40.624Z",
+     "term": "NBFCs"
+    },
     {
      "id": "mint:www.livemint.com/money/can-a-15-000-monthly-sip-buy-gen-z-a-home-viral-post-says-sacrificing-20s-30s-for-mutual-funds-won-t-build-wealth-11797262875679.html",
      "title": "Can a  ₹15,000 monthly SIP buy Gen Z a home? Viral post says sacrificing 20s-30s for mutual funds won’t build wealth",
@@ -4526,24 +4544,6 @@
      "at": "2026-12-09T07:18:06.000Z",
      "firstSeenAt": "2026-12-09T12:51:18.316Z",
      "term": "Mutual Fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/how-much-of-your-mutual-fund-returns-does-inflation-eat-up-see-the-calculation-as-rbi-raises-fy27-cpi-forecast-to-53-11796721264536.html",
-     "title": "How much of your mutual fund returns does inflation eat up? See the calculation as RBI raises FY27 CPI forecast to 5.3%",
-     "url": "https://www.livemint.com/money/personal-finance/how-much-of-your-mutual-fund-returns-does-inflation-eat-up-see-the-calculation-as-rbi-raises-fy27-cpi-forecast-to-53-11796721264536.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T10:12:05.000Z",
-     "firstSeenAt": "2026-12-08T10:14:58.181Z",
-     "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/smallcap-mutual-funds-deliver-up-to-31-in-2026-expert-advises-investors-to-lower-return-expectations-for-2027-11796711931529.html",
-     "title": "Small-cap mutual funds deliver up to 31% in 2026; expert advises investors to lower return expectations for 2027",
-     "url": "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-deliver-up-to-31-in-2026-expert-advises-investors-to-lower-return-expectations-for-2027-11796711931529.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T08:14:33.000Z",
-     "firstSeenAt": "2026-12-08T08:39:12.792Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -5004,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-15T11:55:55.766Z"
+ "generatedAt": "2026-12-15T13:52:05.368Z"
 }
