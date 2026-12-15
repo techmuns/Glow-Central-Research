@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-15T13:50:48.528Z",
+ "newsCapturedAt": "2026-12-15T21:52:10.453Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 102,
+   "count": 101,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/fixed-deposit-rates-up-to-8-75-sbi-bob-dcb-bank-and-nbfcs-revise-rates-126121500462_1.html",
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 46,
+   "count": 47,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/carrier-targets-1-billion-india-revenue-by-2030-bets-on-data-centre-boom-126121501285_1.html",
+     "title": "Carrier targets $1 billion India revenue by 2030, bets on data centre boom",
+     "url": "https://www.business-standard.com/companies/news/carrier-targets-1-billion-india-revenue-by-2030-bets-on-data-centre-boom-126121501285_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T14:01:08.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "data centre"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/cbdt-mandates-disclosures-for-foreign-firms-seeking-data-centre-tax-relief-126121501133_1.html",
      "title": "CBDT mandates disclosures for foreign firms seeking data centre tax relief",
@@ -818,21 +827,30 @@
      "at": "2026-11-26T02:47:09.000Z",
      "firstSeenAt": "2026-11-26T02:55:26.435Z",
      "term": "Data centres"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/spacex-gets-fcc-nod-for-1-million-orbital-compute-modules-what-it-means-for-data-centres-in-space-11795656463966.html",
-     "title": "SpaceX gets FCC nod for 1 million orbital compute modules: What it means for data centres in space",
-     "url": "https://www.livemint.com/companies/news/spacex-gets-fcc-nod-for-1-million-orbital-compute-modules-what-it-means-for-data-centres-in-space-11795656463966.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T01:34:59.000Z",
-     "firstSeenAt": "2026-11-26T02:55:26.435Z",
-     "term": "data centres"
     }
    ]
   },
   "Cleantech": {
-   "count": 83,
+   "count": 84,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/rooftop-solar-economics-face-a-reset-as-india-proposes-new-storage-rules-126121501278_1.html",
+     "title": "Rooftop solar economics face a reset as India proposes new storage rules",
+     "url": "https://www.business-standard.com/industry/news/rooftop-solar-economics-face-a-reset-as-india-proposes-new-storage-rules-126121501278_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T13:57:25.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "solar"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/adb-au-small-finance-bank-sign-200-mn-pact-for-agri-solar-msme-lending-126121501182_1.html",
+     "title": "ADB, AU Small Finance Bank sign $200 mn pact for agri solar, MSME lending",
+     "url": "https://www.business-standard.com/finance/news/adb-au-small-finance-bank-sign-200-mn-pact-for-agri-solar-msme-lending-126121501182_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T13:19:23.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "solar"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/blackrock-fund-to-invest-additional-162-7-million-in-indias-aditya-birla-renewables/articleshow/136759136.cms",
      "title": "BlackRock fund to invest additional $162.7 million in India's Aditya Birla Renewables",
@@ -1084,24 +1102,6 @@
      "at": "2026-12-03T13:58:21.000Z",
      "firstSeenAt": "2026-12-03T17:06:39.860Z",
      "term": "Clean Energy"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/auto/cars-uvs/honda-begins-production-of-first-india-made-electric-suv-alpha-in-rajasthan/articleshow/136409843.cms",
-     "title": "Honda starts ALPHA EV production in Rajasthan",
-     "url": "https://economictimes.indiatimes.com/industry/auto/cars-uvs/honda-begins-production-of-first-india-made-electric-suv-alpha-in-rajasthan/articleshow/136409843.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-03T08:37:08.000Z",
-     "firstSeenAt": "2026-12-03T10:00:13.855Z",
-     "term": "EV"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/auto/auto-news/honda-india-car-launches-alpha-electric-suv-new-models-ev-hybrid-cng-market-share-comeback-a-japanese-giant-is-waking-up-can-it",
-     "title": "Can Honda win back its lost car buyers with new EVs?",
-     "url": "https://economictimes.indiatimes.com/industry/auto/auto-news/honda-india-car-launches-alpha-electric-suv-new-models-ev-hybrid-cng-market-share-comeback-a-japanese-giant-is-waking-up-can-it-reclaim-its-lost-ground-in-india/articleshow/136408969.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-03T08:17:37.000Z",
-     "firstSeenAt": "2026-12-03T08:55:44.897Z",
-     "term": "EVs"
     }
    ]
   },
@@ -1300,8 +1300,53 @@
    ]
   },
   "AI": {
-   "count": 449,
+   "count": 451,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/j-p-morgan-jefferies-cut-sp-500-targets-as-ai-risks-and-fed-uncertainty-cloud-outlook/articleshow/136767535.cms",
+     "title": "JP Morgan, Jefferies cut S&P 500 targets as AI risks and Fed uncertainty cloud outlook",
+     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/j-p-morgan-jefferies-cut-sp-500-targets-as-ai-risks-and-fed-uncertainty-cloud-outlook/articleshow/136767535.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-15T17:37:25.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/oracle-s-ai-contract-backlog-falls-to-638-bn-despite-42-bn-in-new-deals-126121501500_1.html",
+     "title": "Oracle's AI contract backlog falls to $638 bn despite $42 bn in new deals",
+     "url": "https://www.business-standard.com/world-news/oracle-s-ai-contract-backlog-falls-to-638-bn-despite-42-bn-in-new-deals-126121501500_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T16:06:37.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/nvidia-halts-shipments-of-china-bound-ai-chips-amid-scrutiny-report-126121501488_1.html",
+     "title": "Nvidia halts shipments of China-bound AI chips amid scrutiny: Report",
+     "url": "https://www.business-standard.com/world-news/nvidia-halts-shipments-of-china-bound-ai-chips-amid-scrutiny-report-126121501488_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T15:59:42.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/trump-urges-g20-leaders-to-boost-energy-production-advance-ai-innovation-126121500338_1.html",
+     "title": "Trump urges G20 leaders to boost energy production, advance AI innovation",
+     "url": "https://www.business-standard.com/world-news/trump-urges-g20-leaders-to-boost-energy-production-advance-ai-innovation-126121500338_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T15:52:47.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-pilots-must-deliver-real-outcomes-at-scale-google-india-s-preeti-lobana-126121501315_1.html",
+     "title": "AI pilots must deliver real outcomes at scale: Google India's Preeti Lobana",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-pilots-must-deliver-real-outcomes-at-scale-google-india-s-preeti-lobana-126121501315_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T14:10:44.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/bill-ackman-s-pershing-square-avoids-nvidia-favours-microsoft-netflix-and-uber-11797332457614.html",
      "title": "Bill Ackman’s Pershing Square backs Microsoft, Netflix and Uber, skips Nvidia: Why he stays away from the AI giant",
@@ -1526,57 +1571,21 @@
      "at": "2026-12-14T06:05:08.000Z",
      "firstSeenAt": "2026-12-14T09:41:25.470Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/news/ai-trade-inflation-and-central-bank-decisions-5-global-market-themes-to-watch-this-week/slideshow/136722143.cms",
-     "title": "AI trade, inflation and central bank decisions: 5 global market themes to watch this week",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/ai-trade-inflation-and-central-bank-decisions-5-global-market-themes-to-watch-this-week/slideshow/136722143.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-14T05:50:04.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/ai-made-engineers-more-productive-so-we-hired-more-cult-fit-cto-santhosh-kumar/articleshow/136715973.cms",
-     "title": "AI made engineers more productive: Cult.fit CTO",
-     "url": "https://economictimes.indiatimes.com/ai/ai-insights/ai-made-engineers-more-productive-so-we-hired-more-cult-fit-cto-santhosh-kumar/articleshow/136715973.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-14T05:36:26.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/forget-zomato-and-blinkit-how-eternal-is-quietly-building-an-ai-business-that-could-dwarf-both/articleshow/136716573.cms",
-     "title": "Eternal's AI bet could dwarf Zomato, Blinkit",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/forget-zomato-and-blinkit-how-eternal-is-quietly-building-an-ai-business-that-could-dwarf-both/articleshow/136716573.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-14T05:35:01.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/who-is-gaurav-jindal-meet-the-former-bcg-partner-joining-blackstone-s-ai-push-in-asia-11797223070462.html",
-     "title": "Who is Gaurav Jindal? Meet the former BCG partner joining Blackstone’s AI push in Asia",
-     "url": "https://www.livemint.com/companies/news/who-is-gaurav-jindal-meet-the-former-bcg-partner-joining-blackstone-s-ai-push-in-asia-11797223070462.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T04:44:00.000Z",
-     "firstSeenAt": "2026-12-14T05:32:34.526Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/consultancy-/-audit/blackstone-hires-bcgs-gaurav-jindal-to-lead-ai-deployment-across-asia-portfolio-companies/articleshow/136714982.c",
-     "title": "Blackstone hires BCG’s Jindal to lead AI deployment in Asia",
-     "url": "https://economictimes.indiatimes.com/industry/services/consultancy-/-audit/blackstone-hires-bcgs-gaurav-jindal-to-lead-ai-deployment-across-asia-portfolio-companies/articleshow/136714982.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-14T04:13:28.000Z",
-     "firstSeenAt": "2026-12-14T05:32:34.526Z",
-     "term": "AI"
     }
    ]
   },
   "Consumer Services": {
-   "count": 4,
+   "count": 5,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
+     "title": "Skye Air to foray into food delivery from March 2027 in Gurugram",
+     "url": "https://www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T18:27:47.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "food delivery"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/news/ride-hailing-company-indrive-eyes-ipo-in-early-2027/articleshow/136642930.cms",
      "title": "Ride-hailing company InDrive eyes IPO in early 2027",
@@ -2356,7 +2365,7 @@
    ]
   },
   "Traveltech": {
-   "count": 50,
+   "count": 48,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/opinion/editorial/india-s-heritage-tourism-plan-needs-private-expertise-and-public-oversight-126121401423_1.html",
@@ -2631,8 +2640,35 @@
    ]
   },
   "Agritech": {
-   "count": 37,
+   "count": 40,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/maharashtra-govt-announces-57-5-cr-relief-package-for-drought-hit-farmers-126121501346_1.html",
+     "title": "Maharashtra govt announces ₹57.75 cr relief package for drought-hit farmers",
+     "url": "https://www.business-standard.com/india-news/maharashtra-govt-announces-57-5-cr-relief-package-for-drought-hit-farmers-126121501346_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T15:42:53.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "farmers"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/aiks-raises-concerns-over-us-trade-deal-impact-on-apple-cotton-farmers-126121501412_1.html",
+     "title": "AIKS raises concerns over US trade deal impact on apple, cotton farmers",
+     "url": "https://www.business-standard.com/industry/news/aiks-raises-concerns-over-us-trade-deal-impact-on-apple-cotton-farmers-126121501412_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T15:35:16.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "farmers"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/india-us-trade-deal-shrimp-exporters-hopeful-farmers-remain-apprehensive-126121501431_1.html",
+     "title": "India-US trade deal: Shrimp exporters hopeful, farmers remain apprehensive",
+     "url": "https://www.business-standard.com/economy/news/india-us-trade-deal-shrimp-exporters-hopeful-farmers-remain-apprehensive-126121501431_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T15:20:51.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/country-delight-raises-25-mn-from-temasek-to-expand-high-protein-dairy-126121500807_1.html",
      "title": "Country Delight raises $25 mn from Temasek to expand high-protein dairy",
@@ -2875,38 +2911,11 @@
      "at": "2026-11-23T13:55:06.000Z",
      "firstSeenAt": "2026-11-23T14:35:32.803Z",
      "term": "fertiliser"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-s-rabi-sowing-tumbles-amid-rainfall-deficit-wheat-and-gram-lag-126112300964_1.html",
-     "title": "Rajasthan's rabi sowing tumbles amid rainfall deficit, wheat and gram lag",
-     "url": "https://www.business-standard.com/industry/agriculture/rajasthan-s-rabi-sowing-tumbles-amid-rainfall-deficit-wheat-and-gram-lag-126112300964_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T12:29:17.000Z",
-     "firstSeenAt": "2026-11-23T13:25:23.140Z",
-     "term": "rabi"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/urea-price-fall-may-limit-fertiliser-subsidy-hit-in-fy27-says-fai-chairman-126112300932_1.html",
-     "title": "Urea price fall may limit fertiliser subsidy hit in FY27, says FAI chairman",
-     "url": "https://www.business-standard.com/industry/agriculture/urea-price-fall-may-limit-fertiliser-subsidy-hit-in-fy27-says-fai-chairman-126112300932_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T12:15:32.000Z",
-     "firstSeenAt": "2026-11-23T13:25:23.140Z",
-     "term": "fertiliser"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/fertiliser-subsidy-may-rise-46-to-2-5-trillion-this-fiscal-fai-126112300650_1.html",
-     "title": "Fertiliser subsidy may rise 46% to ₹2.5 trillion this fiscal: FAI",
-     "url": "https://www.business-standard.com/industry/news/fertiliser-subsidy-may-rise-46-to-2-5-trillion-this-fiscal-fai-126112300650_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T10:24:56.000Z",
-     "firstSeenAt": "2026-11-23T11:42:00.070Z",
-     "term": "Fertiliser"
     }
    ]
   },
   "Proptech": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/aditya-birla-real-estate-targets-10-fold-rise-in-rental-income-to-1-500-cr-126121300427_1.html",
@@ -3104,15 +3113,6 @@
      "publisher": "Business Standard",
      "at": "2026-11-16T08:32:37.000Z",
      "firstSeenAt": "2026-11-16T09:39:23.977Z",
-     "term": "real estate"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/q2-real-estate-review-approval-delays-hit-bookings-launches-drive-growth-126111500469_1.html",
-     "title": "Q2 real estate review: Approval delays hit bookings, launches drive growth",
-     "url": "https://www.business-standard.com/industry/news/q2-real-estate-review-approval-delays-hit-bookings-launches-drive-growth-126111500469_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-15T17:10:20.000Z",
-     "firstSeenAt": "2026-11-15T17:51:18.707Z",
      "term": "real estate"
     }
    ]
@@ -3416,8 +3416,17 @@
    ]
   },
   "Foodtech": {
-   "count": 10,
+   "count": 11,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
+     "title": "Skye Air to foray into food delivery from March 2027 in Gurugram",
+     "url": "https://www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-15T18:27:47.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "food delivery"
+    },
     {
      "id": "mint:www.livemint.com/companies/dairy-shortage-hits-restaurants-cafes-and-bakeries-blinkit-instamart-cap-butter-and-ghee-purchases-11796887814833.html",
      "title": "Dairy shortage hits restaurants, cafes and bakeries: Blinkit, Instamart cap butter and ghee purchases",
@@ -4273,7 +4282,7 @@
    ]
   },
   "Financial Services": {
-   "count": 117,
+   "count": 115,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/explained-your-1-cr-aif-investment-could-take-8-yrs-or-more-to-come-back-126121500484_1.html",
@@ -4670,8 +4679,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 40,
+   "count": 41,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/stonebridge-targets-c-1-billion-for-infrastructure-debt-fund-11797359811971.html",
+     "title": "Stonebridge Targets C$1 Billion for Infrastructure Debt Fund",
+     "url": "https://www.livemint.com/companies/stonebridge-targets-c-1-billion-for-infrastructure-debt-fund-11797359811971.html",
+     "publisher": "Mint",
+     "at": "2026-12-15T18:36:51.000Z",
+     "firstSeenAt": "2026-12-15T20:22:38.485Z",
+     "term": "Infrastructure"
+    },
     {
      "id": "mint:www.livemint.com/companies/nvidia-acquires-14-04-stake-in-l-t-subsidiary-ltn-compute-for-rs-218-6-crore-to-boost-ai-infra-in-india-11797303324414.html",
      "title": "Nvidia acquires 14.04% stake in L&T subsidiary LTN Compute for  ₹218.6 crore to boost AI infrastructure in India",
@@ -4932,15 +4950,6 @@
      "at": "2026-11-25T11:05:34.000Z",
      "firstSeenAt": "2026-11-25T12:15:02.322Z",
      "term": "construction"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/cabinet-clears-11k-cr-scheme-to-boost-construction-equipment-manufacturing-126112500678_1.html",
-     "title": "Cabinet clears ₹11k cr scheme to boost construction equipment manufacturing",
-     "url": "https://www.business-standard.com/industry/news/cabinet-clears-11k-cr-scheme-to-boost-construction-equipment-manufacturing-126112500678_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T10:06:47.000Z",
-     "firstSeenAt": "2026-11-25T11:04:37.482Z",
-     "term": "construction"
     }
    ]
   },
@@ -5004,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-15T14:28:17.747Z"
+ "generatedAt": "2026-12-15T21:53:27.625Z"
 }
