@@ -147,8 +147,16 @@ export function assessFilingsHealth(captures, { now = Date.now(), sources = Obje
           groups.get(key).tickers.push(ticker);
         };
         let unavailableLinks = 0;
-        for (const { ticker } of body.companies) {
+        for (const { ticker, priority } of body.companies) {
           const entry = entries[ticker];
+          // THE BOOK IS HELD TO THE 48-HOUR PROMISE; THE WIDER WALK IS NOT, AND SAYS SO. The company
+          // walk also visits every exchange-listed company beyond the book (about 6,000) on a budget
+          // of a few hundred requests a run, so those cannot all be re-read inside 48 hours and the
+          // health check was red on every run that walked them while every holding was current.
+          // A company the capture marks priority: false (outside the book and the enrolled list)
+          // keeps every finding, as a warning; a holding, and any capture written before the flag
+          // existed, keeps it critical. The date-indexed exchange feeds still cover those companies.
+          const soft = (severity) => priority === false ? 'warning' : severity;
           if (kind === 'announcements' && authenticatedAnnouncementOutage) group('authentication-failed', 'critical', ticker);
           if (!object(entry)) { group('company-unregistered', 'critical', ticker); continue; }
           unavailableLinks += Number(entry.unavailableLinks) || 0;
@@ -156,15 +164,18 @@ export function assessFilingsHealth(captures, { now = Date.now(), sources = Obje
           if (entry.error?.reason === 'limited-coverage' && !entry.skipped && Number.isFinite(stamp(entry.recovery?.checkedAt))
             && stamp(entry.recovery.checkedAt) <= now + 600000 && now - stamp(entry.recovery.checkedAt) <= 4 * 3600000)
             group('partial-source-response', 'warning', ticker);
-          else if (entry.error) group(['no-token', 'unauthorised'].includes(entry.error.reason) ? 'authentication-failed' : 'source-read-failed', 'critical', ticker);
-          else if (entry.skipped) group('partial-source-response', 'critical', ticker);
+          else if (entry.error) {
+            const auth = ['no-token', 'unauthorised'].includes(entry.error.reason);
+            group(auth ? 'authentication-failed' : 'source-read-failed', auth ? 'critical' : soft('critical'), ticker);
+          }
+          else if (entry.skipped) group('partial-source-response', soft('critical'), ticker);
           else if (!entry.lastSuccessAt) {
             const registered = stamp(entry.registeredAt || body.createdAt);
-            group('company-never-checked', Number.isFinite(registered) && registered <= now + 600000 && now - registered <= FILINGS_HEALTH_LIMITS.initialHours * 3600000 ? 'warning' : 'critical', ticker);
+            group('company-never-checked', Number.isFinite(registered) && registered <= now + 600000 && now - registered <= FILINGS_HEALTH_LIMITS.initialHours * 3600000 ? 'warning' : soft('critical'), ticker);
           } else {
             const time = stamp(kind === 'announcements' ? entry.recentCheckedAt || entry.lastSuccessAt : entry.lastSuccessAt);
             if (!Number.isFinite(time) || time > now + 600000) group('invalid-check-time', 'critical', ticker);
-            else if (now - time > FILINGS_HEALTH_LIMITS.companyHours * 3600000) group('company-check-overdue', 'critical', ticker);
+            else if (now - time > FILINGS_HEALTH_LIMITS.companyHours * 3600000) group('company-check-overdue', soft('critical'), ticker);
             if (kind === 'announcements' && !(Array.isArray(entry.ranges) && entry.ranges.some((r) => r && r.from <= body.requestedFrom && r.to >= body.requestedTo))) group('historical-backfill-pending', 'warning', ticker);
           }
         }
@@ -183,6 +194,7 @@ export function assessFilingsHealth(captures, { now = Date.now(), sources = Obje
           let bseUnavailableLinks = 0;
           for (const company of body.companies) {
             const ticker = company.ticker, entry = entries[ticker];
+            const soft = (severity) => company.priority === false ? 'warning' : severity;
             const source = object(entry?.bse) ? entry.bse : null;
             const companyCode = verifiedBseCode(company.bseCode);
             const capturedCode = verifiedBseCode(source?.bseCode);
@@ -197,12 +209,12 @@ export function assessFilingsHealth(captures, { now = Date.now(), sources = Obje
               continue;
             }
             bseUnavailableLinks += Number(source.unavailableLinks) || 0;
-            if (source.error) groupBse('source-read-failed', 'critical', ticker);
-            else if (source.skipped) groupBse('partial-source-response', 'critical', ticker);
+            if (source.error) groupBse('source-read-failed', soft('critical'), ticker);
+            else if (source.skipped) groupBse('partial-source-response', soft('critical'), ticker);
             else if (!source.lastSuccessAt) {
               const registered = stamp(source.registeredAt || entry?.registeredAt || body.createdAt);
               groupBse('company-never-checked', Number.isFinite(registered) && registered <= now + 600000 &&
-                now - registered <= FILINGS_HEALTH_LIMITS.initialHours * 3600000 ? 'warning' : 'critical', ticker);
+                now - registered <= FILINGS_HEALTH_LIMITS.initialHours * 3600000 ? 'warning' : soft('critical'), ticker);
             } else {
               const success = stamp(source.lastSuccessAt);
               const time = stamp(source.recentCheckedAt || source.lastSuccessAt);
@@ -211,8 +223,8 @@ export function assessFilingsHealth(captures, { now = Date.now(), sources = Obje
                   !Number.isFinite(attempt) || attempt > now + 600000) {
                 groupBse('invalid-check-time', 'critical', ticker);
               } else {
-                if (now - time > FILINGS_HEALTH_LIMITS.companyHours * 3600000) groupBse('company-check-overdue', 'critical', ticker);
-                if (attempt > success) groupBse('company-reads-incomplete', 'critical', ticker);
+                if (now - time > FILINGS_HEALTH_LIMITS.companyHours * 3600000) groupBse('company-check-overdue', soft('critical'), ticker);
+                if (attempt > success) groupBse('company-reads-incomplete', soft('critical'), ticker);
               }
               const paginationValid = count(source.declared) && count(source.collected) && count(source.pages) && source.pages > 0 &&
                 count(source.requests) && source.requests >= source.pages;

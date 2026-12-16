@@ -1543,6 +1543,50 @@
     "url": "https://entrackr.com/2023/09/mumbai-angels-leads-seed-round-in-dronetech-startup-insidefpv"
    },
    "website": "https://www.insidefpv.com"
+  },
+  "astrmintelligencelabs": {
+   "name": "ASTRM Intelligence Labs",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://entrackr.com/snippets/astrm-intelligence-labs-raises-83-mn-led-by-elevation-capital-12910817",
+    "quote": "Bengaluru-based defence technology startup ASTRM Intelligence Labs has raised $8.3 million in a funding round led by Elevation Capital"
+   },
+   "what": {
+    "text": "Developing an AI-native battlefield operating system for the Indian armed forces — an intelligence and orchestration layer that connects sensors and systems.",
+    "url": "https://entrackr.com/snippets/astrm-intelligence-labs-raises-83-mn-led-by-elevation-capital-12910817"
+   },
+   "founded": {
+    "year": "2025",
+    "url": "https://entrackr.com/snippets/astrm-intelligence-labs-raises-83-mn-led-by-elevation-capital-12910817"
+   }
+  },
+  "arkleenergy": {
+   "name": "ARKLE Energy",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://indianstartupnews.com/funding/nikhil-kamaths-gruhas-other-investors-invest-rs-20-crore-in-flow-battery-maker-arkle-energy-12875840",
+    "quote": "Hyderabad-based deeptech startup ARKLE Energy, which makes vanadium redox flow batteries for long-duration energy storage"
+   },
+   "what": {
+    "text": "Makes vanadium redox flow batteries for long-duration energy storage.",
+    "url": "https://indianstartupnews.com/funding/nikhil-kamaths-gruhas-other-investors-invest-rs-20-crore-in-flow-battery-maker-arkle-energy-12875840"
+   },
+   "fit": {
+    "kind": "not-defence",
+    "reason": "Energy storage (vanadium flow batteries); its defence link is one battery deployment at DRDO, not defence products"
+   }
+  },
+  "peddapalli": {
+   "name": "Peddapalli",
+   "cityNote": "Not a company: the headline names a place (Telangana’s Peddapalli). The investor is AKSI Aerospace Group, which signed a pact to invest ₹100 crore there.",
+   "what": {
+    "text": "A place, not a startup: AKSI Aerospace Group’s ₹100 crore investment pact in Peddapalli, Telangana (ITGS 2026).",
+    "url": "https://www.livemint.com/companies/news/itgs-2026-pact-aksi-aerospace-group-to-invest-100-crore-in-telangana-s-peddapalli-over-750-jobs-expected-11796924196164.html"
+   },
+   "fit": {
+    "kind": "identity",
+    "reason": "The headline names a place (Peddapalli, Telangana), not a company; the investor is AKSI Aerospace Group"
+   }
   }
  }
 }

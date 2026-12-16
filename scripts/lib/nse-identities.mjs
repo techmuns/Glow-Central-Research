@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { readJson, writeJson } from './company-capture.mjs';
+import { nseRequestHeaders } from './exchange-deals.mjs';
 
 // Linked by NSE's securities-available-for-trading directory; both lists include ISINs.
 export const NSE_DIRECTORIES = {
@@ -40,7 +41,17 @@ export async function refreshNseIdentities(dataDir, { fetcher = fetch, now = Dat
   await Promise.all(Object.entries(NSE_DIRECTORIES).map(async ([kind, url]) => {
     const previous = saved.directories?.[kind];
     try {
-      const response = await fetcher(url, { signal: AbortSignal.timeout(20000), redirect: 'error' });
+      // A desktop browser's headers, as every other NSE reader here sends: NSE refuses a request with
+      // no user agent from GitHub's runners (the shareholding reader hit the same wall on 13 November),
+      // so both directories read "could not be checked" on every run while they answered from elsewhere.
+      // NSE's own move to .in is followed for this one host only, and nowhere else.
+      let response = await fetcher(url, { signal: AbortSignal.timeout(20000), redirect: 'manual', headers: nseRequestHeaders(now()) });
+      if ([301, 302, 303, 307, 308].includes(response.status)) {
+        const next = new URL(response.headers.get('location') || '', url);
+        if (next.protocol !== 'https:' || next.hostname !== new URL(url).hostname.replace(/\.com$/, '.in')) throw new Error('Unexpected NSE directory redirect');
+        await response.body?.cancel();
+        response = await fetcher(next.href, { signal: AbortSignal.timeout(20000), redirect: 'error', headers: nseRequestHeaders(now()) });
+      }
       if (!response.ok) throw new Error('NSE directory unavailable');
       const reader = response.body.getReader(), parts = []; let bytes = 0;
       try {

@@ -43,6 +43,10 @@ const pac = inline.replaceAll('DetailsSharesHeldByIndividualsOrHUFAxis', 'Detail
 assert.equal(parseFiling(pac, entry).holders.length, 0, 'concert-party counts cannot be assigned to an individual holder');
 assert.equal(parseFiling(inline.replaceAll('DetailsSharesHeldByIndividualsOrHUFAxis', 'DetailsOfSharesHeldByCustodianOrDRHolderAxis'), entry).holders.length, 0, 'depository receipts held in custody are not attributed as investment positions');
 assert.throws(() => parseIndex({ Table: 'No Record Found' }, 'bse'), /not an array/);
+// The failure names what the exchange answered, so a red run is diagnosable from its own log.
+assert.throws(() => parseIndex({ Table: 'No Record Found' }, 'bse'), /not an array \(text: "No Record Found"\)/);
+assert.throws(() => parseIndex({ Message: 'An error has occurred.' }, 'bse'), /object with keys Message/);
+assert.throws(() => parseIndex(null, 'bse'), /not an array \(null\)/);
 assert.throws(() => parseIndex([{ name: 'Example' }], 'nse-equities'), /Incomplete/);
 assert.deepEqual(captureWindow(now), { from: '2026-03-31', to: '2026-09-09' });
 const retained = mergeFilings({ filings: [bse] }, [entry], [{ ...entry, status: 'failed', error: 'outage' }], [], now);

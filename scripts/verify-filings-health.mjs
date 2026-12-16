@@ -119,6 +119,29 @@ stale.company.lastRunFinishedAt = new Date(now - 5 * 3600000).toISOString();
 stale.company.sources.domestic.A.lastSuccessAt = new Date(now - 49 * 3600000).toISOString();
 assert(assess(stale).findings.some((f) => f.code === 'capture-job-overdue'));
 assert(assess(stale).findings.some((f) => f.code === 'company-check-overdue'));
+// The book is held to 48 hours; a company the wider universe walk reaches (priority: false) is not,
+// and is reported as a warning rather than turning the whole capture red. Unflagged = the book.
+const universeWalk = structuredClone(healthy);
+universeWalk.company.companies.push({ ticker: 'U', bseCode: '500002', priority: false });
+universeWalk.company.companies[0].priority = true;
+universeWalk.company.sources.announcements.U = { lastSuccessAt: new Date(now - 60 * 3600000).toISOString(), recentCheckedAt: new Date(now - 60 * 3600000).toISOString(), ranges: [{ from, to }],
+  bse: { bseCode: '500002', lastAttemptAt: recent, lastSuccessAt: recent, recentCheckedAt: recent, declared: 0, collected: 0, pages: 1, requests: 1, ranges: [{ from, to }], error: { reason: 'http-500' } } };
+universeWalk.company.sources.domestic.U = { lastSuccessAt: recent, error: { reason: 'company-fallback' } };
+const universeReport = assess(universeWalk);
+assert.equal(universeReport.ok, true, 'a stale or unreadable universe-walk company does not fail the capture');
+assert.equal(universeReport.status, 'degraded', 'it is still reported, as a warning');
+for (const code of ['company-check-overdue', 'source-read-failed']) {
+  assert(universeReport.findings.some((f) => f.code === code && f.severity === 'warning' && f.affected.includes('U')), `${code} for a universe company is a named warning`);
+}
+const bookStale = structuredClone(universeWalk);
+bookStale.company.sources.domestic.A.lastSuccessAt = new Date(now - 49 * 3600000).toISOString();
+assert(assess(bookStale).findings.some((f) => f.code === 'company-check-overdue' && f.severity === 'critical' && f.affected.includes('A')), 'a stale holding stays critical');
+const unflagged = structuredClone(universeWalk);
+for (const c of unflagged.company.companies) delete c.priority;
+assert.equal(assess(unflagged).ok, false, 'a capture written before the priority flag keeps every company critical');
+const authFailed = structuredClone(universeWalk);
+authFailed.company.sources.domestic.U.error = { reason: 'unauthorised' };
+assert(assess(authFailed).findings.some((f) => f.code === 'authentication-failed' && f.severity === 'critical'), 'an authentication failure stays critical for every company');
 const pending = structuredClone(healthy);
 pending.company.sources.domestic.A = { registeredAt: recent };
 assert.equal(assess(pending).status, 'degraded', 'initial capture progress is a visible warning during the fixed grace period');

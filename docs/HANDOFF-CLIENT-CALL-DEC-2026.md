@@ -699,6 +699,17 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   Then the super-investor read was red twice when run soon after another run: Cloudflare can answer
   from a saved copy older than the book the last run captured, and that was filed as a failure for
   all 90. The newer book we already hold is now kept and the run is not red for it.
+- **16 Dec 2026 — red background jobs (PR #1682)** — Fixed what turned eight scheduled jobs red:
+  **NSE company list** answers runners only with browser headers and moved to nseindia.in (list read again:
+  2,661 main-board + 587 SME); **filings health** now holds the family book (187 companies) to the 48-hour
+  rule and reports the 6,000-company universe walk as a warning, since a few hundred reads a run cannot
+  re-read 6,000 companies in 48 hours (it was red on every run while every holding was current); **Nicco**
+  (dormant since 2017) has no con-call box on Screener at all, which is now read as none, not a broken page;
+  **MF Scanner** warns instead of failing when the gaps are the source's (an older month, no page);
+  **BSE shareholding index** errors now say what BSE actually sent. Verify on main was red on live data:
+  three new defence companies had no researched city (ASTRM Intelligence Labs — Bengaluru, ARKLE Energy —
+  Hyderabad, both cited; "Peddapalli" is a place, not a company) and the theme test now gives a new
+  company one week to be researched; the Portfolio sheet grew past 40 rows, so its test waits for the rest.
 - **16 Dec 2026 — client call of 10 Dec: the build** — Built from the call checklist:
   **AI for every company, in bands** — the daily AI batch (now every day, 120 a run, under a 55-minute
   budget that saves every 20 answers) works through the whole 5,630-company universe in the order the
