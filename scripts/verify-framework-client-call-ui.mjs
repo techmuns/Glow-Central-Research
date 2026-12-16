@@ -39,6 +39,7 @@ const server = createServer(async (req, res) => {
     const chunks = []; for await (const c of req) chunks.push(c);
     const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
     posts.push(body.ticker);
+    await new Promise((r) => setTimeout(r, 150));   // a real read takes time: a run spans seconds, so mid-run checks mean something
     const answer = answerFor(1);
     store.set(String(body.ticker).toUpperCase(), answer);
     return json({ ok: true, started: true, answer, generatedAt: answer.answeredAt });
@@ -122,6 +123,13 @@ try {
   // The reader scrolls the table while the run is going: progress repaints must keep that place.
   const scrolled = await page.evaluate(() => { const sc = document.querySelector('.fnl-right [data-table-scroll]'); if (!sc) return 0; sc.scrollTop = 300; return sc.scrollTop; });
   await page.locator('[data-fnl-runai]').click();
+  // A reader who clicks into the search box mid-run keeps it: progress repaints wait until focus leaves.
+  await page.focus('.fnl-right [data-table-search]');
+  for (const until = Date.now() + 60000; posts.length < n && Date.now() < until;) await page.waitForTimeout(200);
+  await page.waitForTimeout(400);
+  const stillTyping = await page.evaluate(() => document.activeElement?.matches?.('.fnl-right [data-table-search]') === true);
+  assert.ok(stillTyping, 'the search box keeps focus while Run AI works through the list');
+  await page.evaluate(() => document.activeElement?.blur());
   await page.locator('[data-fnl-runai-state="finished"]').waitFor({ timeout: 60000 });
   await page.waitForTimeout(300);
   const heldAt = await page.evaluate(() => document.querySelector('.fnl-right [data-table-scroll]')?.scrollTop ?? 0);

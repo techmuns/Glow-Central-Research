@@ -104,6 +104,10 @@ await ok('bands: ₹5,000–50,000 Cr first, then larger, then ₹1,000–5,000 
   const list = [{ key: 'S', ticker: 'S', tier: 4 }, { key: 'L', ticker: 'L', tier: 3 }, { key: 'M', ticker: 'M', tier: 2 }, { key: 'B', ticker: 'B', tier: 0, book: true }];
   assert.deepEqual(selectDue(list, {}, [], T1).map((c) => c.ticker), ['B', 'M', 'L', 'S']);
 });
+await ok('in the top tier, holdings go before the client\'s non-held companies (production gives both tier 0)', async () => {
+  const list = [{ key: 'AAA', ticker: 'AAA', tier: 0 }, { key: 'ZZZ', ticker: 'ZZZ', tier: 0, book: true }, { key: 'BBB', ticker: 'BBB', tier: 0 }, { key: 'YYY', ticker: 'YYY', tier: 0, book: true }];
+  assert.deepEqual(selectDue(list, {}, [], T1).map((c) => c.ticker), ['YYY', 'ZZZ', 'AAA', 'BBB']);
+});
 await ok('a batch keeps a third for news-driven re-scores, so the band fill cannot starve them (and vice versa)', async () => {
   const ranked = [
     ...['B1'].map((t) => ({ c: { ticker: t, tier: 0 }, r: 0 })),
@@ -114,15 +118,20 @@ await ok('a batch keeps a third for news-driven re-scores, so the band fill cann
   assert.deepEqual(pickBatch(ranked.filter((x) => x.r === 1), 6).map((c) => c.ticker), ['N1', 'N2', 'N3', 'N4', 'N5'], 'no band left: the rest of the run re-scores');
 });
 await ok('an on-demand answer joins the file only when newer, and only as a valid answer', async () => {
+  const CITE = { kind: 'announcement', label: 'Q2 results filing', url: 'https://www.bseindia.com/x.pdf', date: '2026-11-12' };
   const good = { name: 'Jindal Stainless', answeredAt: '2026-12-16T08:13:35.404Z', model: 'claude-sonnet-5', answerVersion: FA_ANSWER_VERSION,
-    answers: Object.fromEntries(keys.map((k) => [k, { score: 1, rationale: 'read', citations: [] }])), gate: { value: 'unknown' } };
+    answers: Object.fromEntries(keys.map((k) => [k, { score: 1, rationale: 'read', citations: [CITE] }])), gate: { value: 'unknown' } };
   const rec = storeAnswerRecord('JSL', good, criteria);
   assert.equal(rec.from, 'on-demand'); assert.equal(rec.ticker, 'JSL'); assert.equal(Object.keys(rec.answers).length, keys.length);
   assert.equal(storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k) => [k, { score: null }])) }, criteria), null, 'nothing scored -> not an answer');
   assert.equal(storeAnswerRecord('JSL', { ...good, answeredAt: 'soon' }, criteria), null, 'no date -> not an answer');
-  const gateOnly = storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k) => [k, { score: null }])), gate: { value: 'fail', rationale: 'pledge', citations: [1] } }, criteria);
+  const gateOnly = storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k) => [k, { score: null }])), gate: { value: 'fail', rationale: 'pledge', citations: [CITE] } }, criteria);
   assert.equal(gateOnly?.gate?.value, 'fail', 'a gate-only answer (a cited pass/fail) is kept');
   assert.equal(storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k) => [k, { score: null }])), gate: { value: 'unknown' } }, criteria), null, 'an unknown gate alone is not an answer');
+  const bare = Object.fromEntries(keys.map((k, i) => [k, i ? { score: null } : { score: 2 }]));
+  assert.equal(storeAnswerRecord('JSL', { ...good, answers: bare, gate: null }, criteria), null, 'a score with no rationale or citation is not imported as an AI score');
+  assert.equal(storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k, i) => [k, i ? { score: null } : { ...good.answers[keys[0]], score: 3 }])), gate: null }, criteria), null, 'a score outside 0–2 is not imported');
+  assert.equal(storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k) => [k, { score: null }])), gate: { value: 'pass', rationale: 'clean audit' } }, criteria), null, 'an uncited pass gate alone is not an answer');
   const prior = { companies: { OLD: { answeredAt: '2026-12-01T00:00:00Z' }, KEEP: { answeredAt: '2026-12-20T00:00:00Z' } } };
   const store = { OLD: { ...good, answeredAt: '2026-12-10T00:00:00Z' }, KEEP: { ...good, answeredAt: '2026-12-10T00:00:00Z' }, NEW: good, BAD: { answeredAt: '2026-12-10T00:00:00Z' } };
   const fetchImpl = async (u) => {

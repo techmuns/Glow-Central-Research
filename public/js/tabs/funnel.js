@@ -577,7 +577,10 @@ function runAiButton(rows, byKey) {
 function repaintRunAi() {
   if (!ctxRef || !loaded) return;
   if (savedForm || colMenuOpen) { pendingPaint = true; return; }
-  // Each progress step rebuilds the table; keep the reader's place in it (Codex review, PR #1683).
+  // Typing in the table's search (or any field) defers the rebuild until focus leaves, exactly as an AI
+  // answer's repaint does; otherwise each step rebuilds the table and keeps the reader's place in it
+  // (Codex review, PR #1683).
+  if (readerBusy()) { pendingPaint = true; paintWhenFree(); return; }
   keepTablePosition(repaintTable);
 }
 

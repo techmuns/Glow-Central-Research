@@ -53,7 +53,10 @@ export function selectDue(withTicker, prior, announcements, now, concalls, broke
     return -1;                                                                      // up to date -> not due
   };
   const sorted = withTicker.map((c) => ({ c, r: rank(c) })).filter((x) => x.r >= 0)
-    .sort((a, b) => a.r - b.r || tierOf(a.c) - tierOf(b.c) || String(a.c.ticker).localeCompare(String(b.c.ticker)));
+    // Within a tier the family's holdings still go first (tier 0 also holds the client's non-held list —
+    // Codex review, PR #1683), then ticker order.
+    .sort((a, b) => a.r - b.r || tierOf(a.c) - tierOf(b.c) || (b.c.book ? 1 : 0) - (a.c.book ? 1 : 0)
+      || String(a.c.ticker).localeCompare(String(b.c.ticker)));
   return withRank ? sorted : sorted.map((x) => x.c);
 }
 
@@ -159,21 +162,23 @@ export async function foldStoreAnswers(prior, { origin, fetchImpl, criteria }) {
   return { listed: list.answers.length, added, skipped, failed };
 }
 
-/** A stored on-demand answer, as a committed record — or null when it is not one. Pure. */
+/** A stored on-demand answer, as a committed record — or null when it is not one. Pure. The store checks
+ *  only shape and size, so each record is re-checked against the SAME contract a generated answer passes
+ *  (`validateAnswers`, lenient: a score out of 0–2, or without a rationale and citation, is kept as
+ *  unscored; an uncited pass/fail gate reads unknown) before it can replace a committed reading (Codex
+ *  review, PR #1683). Usable means at least one scored answer, or a cited pass/fail gate alone. */
 export function storeAnswerRecord(ticker, a, criteria) {
-  if (!a || typeof a.answers !== 'object' || !Number.isFinite(Date.parse(a.answeredAt || ''))) return null;
-  const keys = new Set((criteria || []).map((c) => c.key));
-  const answers = {};
-  for (const [k, v] of Object.entries(a.answers)) {
-    if (keys.size && !keys.has(k)) continue;
-    if (v && (v.score === null || Number.isInteger(v.score))) answers[k] = v;
-  }
-  // A pass/fail Governance gate is itself a usable answer (selectDue and the store accept a gate-only read),
-  // so an answer whose only finding is the gate is kept rather than dropped (Codex review, PR #1683).
-  const gated = a.gate && (a.gate.value === 'pass' || a.gate.value === 'fail');
-  if (!Object.values(answers).some((v) => Number.isInteger(v.score)) && !gated) return null;
+  if (!a || !a.answers || typeof a.answers !== 'object' || !Number.isFinite(Date.parse(a.answeredAt || ''))) return null;
+  const list = Array.isArray(criteria) && criteria.length ? criteria : Object.keys(a.answers).map((key) => ({ key }));
+  let v;
+  try {
+    v = validateAnswers({ answers: Object.entries(a.answers).map(([criterion, x]) => ({ ...(x || {}), criterion })), gate: a.gate || null },
+      list, { lenient: true });
+  } catch { return null; }
+  const gated = v.gate && (v.gate.value === 'pass' || v.gate.value === 'fail');
+  if (!Object.values(v.answers).some((x) => Number.isInteger(x.score)) && !gated) return null;
   return { ticker, name: a.name || ticker, answeredAt: a.answeredAt, model: a.model || null, answerVersion: a.answerVersion ?? FA_ANSWER_VERSION,
-    answers, gate: a.gate || null, evidenceKinds: Array.isArray(a.evidenceKinds) ? a.evidenceKinds : [], sourceCount: a.sourceCount ?? null, from: 'on-demand' };
+    answers: v.answers, gate: v.gate, evidenceKinds: Array.isArray(a.evidenceKinds) ? a.evidenceKinds : [], sourceCount: a.sourceCount ?? null, from: 'on-demand' };
 }
 
 async function main() {

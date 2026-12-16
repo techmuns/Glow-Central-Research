@@ -6,7 +6,8 @@
 //              upsidePct }.
 // This decides which of the post's reports each one belongs to, and refuses whenever that is not certain:
 //   - a section belongs to the report whose name appears, as a whole phrase, in the section's heading —
-//     the LONGEST such name when several do ("Siemens Energy India" over "Siemens"), none on a tie;
+//     the LONGEST such name when several overlap ("Siemens Energy India" over "Siemens"), none on a tie,
+//     and none when the heading also names an unrelated company of the post (a comparison page);
 //   - a row belongs to the report that resolves to the same NSE symbol (or, when either cannot be
 //     resolved, carries the same name);
 //   - a section whose heading continues the matched name with a group-business word ("Siemens Energy …"
@@ -81,6 +82,10 @@ export function perCompanyFigures(reports, figures, resolve = () => ({ ticker: n
       else if (len === bestLen && named[best] !== n) tie = true;
     });
     if (best < 0 || tie) continue;
+    // Longest-name preference is only for OVERLAPPING names ("Siemens" inside "Siemens Energy India"). A
+    // heading that also names an unrelated company of the post ("Siemens vs Bharat Electronics") is a
+    // comparison page and is filed under neither (Codex review, PR #1683).
+    if (named.some((n, i) => i !== best && n !== named[best] && holds(head, n) && !holds(named[best], n))) continue;
     if (namesGroupCompany(head, named[best], tickers[best], resolve)) continue;
     if (!bySection.has(best)) bySection.set(best, []);
     bySection.get(best).push(sec);

@@ -65,6 +65,11 @@ ok('two rows with the same target but different ratings give that company neithe
     { name: 'Zen Technologies', rating: 'BUY', cmp: 100, target: 120, upsidePct: 20 }] }, resolve);
   assert.equal(r.has(0), false);
 });
+ok('a heading that names two unrelated companies of the post is filed under neither', () => {
+  const r = perCompanyFigures([{ named: 'Siemens' }, { named: 'Bharat Electronics' }],
+    { sections: [{ head: 'Siemens vs Bharat Electronics | Sector comparison', target: 500, rating: 'BUY' }] }, resolve);
+  assert.equal(r.size, 0);
+});
 ok('no figures, no match', () => assert.equal(perCompanyFigures(reports, null).size, 0));
 
 const now = Date.parse('2026-12-16T00:00:00Z');
