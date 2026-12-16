@@ -279,6 +279,8 @@ try {
   ok('the research scope selector stays visible beside the unchanged portfolio sheet', await a.page.locator('[data-scope-controls]').isVisible());
 
   console.log('\n— the portfolio rows —');
+  // The book now holds more lines than the table's first paint (40); count only once the rest have streamed in.
+  await a.page.waitForFunction(() => !document.querySelector('[data-sheet-table="portfolio"] [data-score-table]')?.hasAttribute('data-rows-pending'), null, { timeout: 30000 });
   const keys = await table(a.page, 'portfolio').locator('tbody tr[data-row-key]').evaluateAll((els) => els.map((e) => e.dataset.rowKey));
   ok('one row per public-direct holding on the statements', keys.length === expectedKeys.size && keys.every((k) => expectedKeys.has(k)), `${keys.length} rows, ${expectedKeys.size} expected`);
   ok('no PMS-only holding appears', pmsOnly.length > 0 && !pmsOnly.some((t) => keys.includes(t)), `${pmsOnly.length} PMS-only tickers checked`);
