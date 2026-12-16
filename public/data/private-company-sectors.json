@@ -220,6 +220,19 @@
    "method": "auto",
    "checkedAt": "2026-12-16T06:47:17.920Z"
   },
+  "aktoriarobotics": {
+   "name": "Aktoria Robotics",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Robotics",
+   "businessModel": "B2B",
+   "what": "Provides robot teleoperation software, trained robot operators, and real-world training data for robotics companies",
+   "url": "https://entrepreneur.economictimes.indiatimes.com/news/funding/aktoria-robotics-raises-6mn-seed-funding-led-by-accel/136781289",
+   "publisher": "entrepreneur.economictimes.indiatimes.com",
+   "quote": "a startup collecting real-world training data for robotics companies, has raised $6 million in a seed funding round led by Accel",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
+  },
   "algorithmicbiologics": {
    "name": "Algorithmic Biologics",
    "sector": "Healthtech",
@@ -772,6 +785,19 @@
    "quote": "Omnichannel furniture and home furnishings brand Chapter Homes has raised ₹63 Cr ($6.6 Mn) in a strategic funding round through a mix of debt and equity.",
    "confidence": "high",
    "note": "Inc42 spells it Chapter Homes."
+  },
+  "chargze": {
+   "name": "Chargze",
+   "sector": "Cleantech",
+   "subsector": "Electric Vehicles",
+   "businessModel": "B2B-B2C",
+   "what": "Operates an EV charging network and e-roaming platform connecting EV drivers, charge point operators, and partners across India",
+   "url": "https://www.bwdisrupt.com/article/chargze-raises-pre-seed-funding-to-expand-ev-charging-network-across-india-638562",
+   "publisher": "bwdisrupt.com",
+   "quote": "EV charging and mobility solutions company Chargze has raised pre-seed funding to expand its charging infrastructure across India",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
   },
   "chomps": {
    "name": "Chomps",
@@ -1393,6 +1419,19 @@
    "quote": "Genesis AI has raised US$500 million in Series A funding at a US$3.5 billion post-money valuation as it prepares to scale deployment of its general-purpose robot, Eno.",
    "confidence": "medium",
    "note": "Not an Indian company (US/Paris; Premji Invest co-led). AI / Foundation Model would be the alternative classification."
+  },
+  "genworkshealth": {
+   "name": "GenWorks Health",
+   "sector": "Healthtech",
+   "subsector": "Medtech",
+   "businessModel": "B2B",
+   "what": "Provides medical devices and healthcare solutions, distributing global medical equipment to healthcare providers in tier 2/3 towns and rural India",
+   "url": "https://www.indianstartuptimes.com/startup-deep-dive/genworks-health-deep-dive/",
+   "publisher": "indianstartuptimes.com",
+   "quote": "Genworks Health is a healthtech and medical-device distribution company based in Bengaluru, India",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
   },
   "givadebtfinancingjewellerybrand": {
    "name": "GIVA Debt Financing: Jewellery Brand",
@@ -2106,6 +2145,19 @@
    "confidence": "high",
    "note": "US company (a subsidiary of listed Intuit being divested), not an Indian private company."
   },
+  "makershive": {
+   "name": "Makers Hive",
+   "sector": "Healthtech",
+   "subsector": "Healthcare Devices",
+   "businessModel": "B2C",
+   "what": "Makers Hive makes KalArm, an affordable 3D-printed bionic prosthetic hand for upper-limb amputees",
+   "url": "https://www.indianstartuptimes.com/startup-deep-dive/makers-hive-innovations-deep-dive/",
+   "publisher": "indianstartuptimes.com",
+   "quote": "makes affordable 3D-printed bionic prosthetic hands for amputees",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
+  },
   "mayakaimalfoods": {
    "name": "MAYA KAIMAL FOODS",
    "sector": "Foodtech",
@@ -2449,6 +2501,19 @@
    "confidence": "medium",
    "note": "Doctors also use the platform; B2C rests on patients ordering medicines and lab tests through it."
   },
+  "plushmiles": {
+   "name": "Plush Miles",
+   "sector": "Traveltech",
+   "subsector": "Ride Hailing",
+   "businessModel": "B2C",
+   "what": "Operates a premium electric mobility ride-hailing service with BYD EVs for airport transfers, hourly rentals and intercity travel",
+   "url": "https://enablersinvestment.com/plush-miles-raises-seed-round-led-by-climate-angels/",
+   "publisher": "enablersinvestment.com",
+   "quote": "Plush Miles operates a premium electric mobility service focused on pre-booked airport transfers, hourly rentals and intercity travel",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
+  },
   "prepbytes": {
    "name": "PrepBytes",
    "sector": "Edtech",
@@ -2483,6 +2548,19 @@
    "quote": "India- and US-based semiconductor company Bharat Semi has raised $24 million in seed funding to develop programmable smart sensors for Physical AI, where machines use artificial intelligence to perceive and act in the real world.",
    "confidence": "high",
    "note": "Name is wrong: it comes from an Inc42 newsletter headline (\"D2C Price Hike, Bharat Semi Bags $24 Mn & More\"). The $24 Mn seed round is Bharat Semi's."
+  },
+  "profitableinsurancebrokerprobus": {
+   "name": "Profitable insurance broker Probus",
+   "sector": "Fintech",
+   "subsector": "Insurtech",
+   "businessModel": "B2B-B2C",
+   "what": "An insurance broker providing insurance distribution and related financial services",
+   "url": "https://indianstartupnews.com/funding/profitable-insurance-broker-probus-raises-rs-65-crore-to-expand-beyond-insurance-12911196",
+   "publisher": "indianstartupnews.com",
+   "quote": "Insurance broker Probus has raised Rs 65 crore from Singapore-based Pentara Capital's India Insurtech Fund 1",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
   },
   "progcap": {
    "name": "Progcap",
@@ -2873,6 +2951,19 @@
    "confidence": "medium",
    "method": "auto",
    "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
+  "spacerelays": {
+   "name": "SpaceRelays",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Space Tech",
+   "businessModel": "B2B",
+   "what": "Builds optical/laser communication relay infrastructure for low-earth orbit satellites",
+   "url": "https://www.siliconindia.com/startup/startup-funding/spacerelays-raises-rs-858-crore-in-preseed-funding-round-led-by-campus-fund-nwid-56077.html",
+   "publisher": "siliconindia.com",
+   "quote": "Spacetech startup SpaceRelays has raised Rs 8.58 crore in a pre-seed funding round led by Campus Fund",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
   },
   "spicestory": {
    "name": "Spice Story",
@@ -3275,6 +3366,19 @@
    "publisher": "Entrackr",
    "quote": "WeRize is a social distribution AI fintech platform that sells and distributes a wide portfolio of customized credit, insurance, and savings products for 300 million individuals spread across more than 4,000 tier II to tier IV towns.",
    "confidence": "high"
+  },
+  "whitefox": {
+   "name": "White Fox Labs",
+   "sector": "Media & Entertainment",
+   "subsector": "Digital Content",
+   "businessModel": "B2B-B2C",
+   "what": "Event and experiential entertainment company organizing exhibitions, festivals, and social events",
+   "url": "https://www.quickcompany.in/company/white-fox-labs-private-limited",
+   "publisher": "quickcompany.in",
+   "quote": "Conducting, Managing & Hosting Entertainment Exhibitions/ Food & Wine Festivals, Social Events, Conferences",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
   },
   "wiom": {
    "name": "WIOM",
@@ -3718,6 +3822,30 @@
    "why": "This is a subsidiary of listed company Grasim Industries/Aditya Birla Group, not an independent startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-16T06:47:17.920Z"
+  },
+  "patnamall": {
+   "name": "Patna mall",
+   "why": "This is a property/asset acquisition by a listed REIT (Nexus Select Trust), not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
+  },
+  "iplcricketteamrcb": {
+   "name": "IPL cricket team RCB",
+   "why": "RCB is a franchise owned by listed company United Spirits, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
+  },
+  "iplteam": {
+   "name": "IPL team",
+   "why": "This is a listed company's investment in an IPL cricket franchise, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
+  },
+  "aianddatacentrefirm": {
+   "name": "AI and data centre firm",
+   "why": "This is a subsidiary of a large listed conglomerate (L&T Group), not an independent startup deal",
+   "method": "auto",
+   "checkedAt": "2026-12-16T18:21:42.011Z"
   }
  },
  "notFound": {
@@ -4027,8 +4155,68 @@
     "name": "IM Gears",
     "at": "2026-12-16T06:47:17.920Z",
     "result": "found"
+   },
+   "aktoriarobotics": {
+    "name": "Aktoria Robotics",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "found"
+   },
+   "spacerelays": {
+    "name": "SpaceRelays",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "found"
+   },
+   "chargze": {
+    "name": "Chargze",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "found"
+   },
+   "genworkshealth": {
+    "name": "GenWorks Health",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "found"
+   },
+   "patnamall": {
+    "name": "Patna mall",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "not-a-startup-deal"
+   },
+   "iplcricketteamrcb": {
+    "name": "IPL cricket team RCB",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "not-a-startup-deal"
+   },
+   "plushmiles": {
+    "name": "Plush Miles",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "found"
+   },
+   "iplteam": {
+    "name": "IPL team",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "not-a-startup-deal"
+   },
+   "whitefox": {
+    "name": "White Fox Labs",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "found"
+   },
+   "profitableinsurancebrokerprobus": {
+    "name": "Profitable insurance broker Probus",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "found"
+   },
+   "makershive": {
+    "name": "Makers Hive",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "found"
+   },
+   "aianddatacentrefirm": {
+    "name": "AI and data centre firm",
+    "at": "2026-12-16T18:21:42.011Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-16T06:47:17.920Z"
+  "lastRunAt": "2026-12-16T18:21:42.011Z"
  }
 }
