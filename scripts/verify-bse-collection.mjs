@@ -180,6 +180,31 @@ for (const collect of [
     assert.equal(reads, 1, 'access denial and invalid results must not trigger retry traffic');
   }
   await assert.rejects(() => collect({ ...opts, attempts: 4 }), /1–3 attempts/);
+
+  // A slow, unreachable or 5xx page restarts the walk (page one again, never joined across
+  // attempts); a 429 is a refusal and is not retried.
+  for (const fail of [
+    () => new Promise(() => {}),
+    () => { throw new TypeError('fetch failed'); },
+    () => new Response('Busy', { status: 503 }),
+  ]) {
+    const pages = [];
+    let failed = 0;
+    const out = await collect({ ...opts, timeoutMs: 30, fetchImpl: async url => {
+      const number = new URL(url).searchParams.get('pageno');
+      pages.push(number);
+      if (number === '2' && !failed++) return fail();
+      return number === '1' ? page(batch(), 51) : page([row(50)], 51);
+    } });
+    assert.deepEqual(pages, ['1', '2', '1', '2'], 'a passing upstream fault restarts the walk from page one');
+    assert.equal(out.rows.length, 51);
+  }
+  reads = 0;
+  await assert.rejects(() => collect({ ...opts, timeoutMs: 30, fetchImpl: async () => { reads++; return new Promise(() => {}); } }), /did not answer within 30ms/);
+  assert.equal(reads, 3, 'a page that never answers is tried exactly three times');
+  reads = 0;
+  await assert.rejects(() => collect({ ...opts, fetchImpl: async () => { reads++; return new Response('Slow down', { status: 429 }); } }), /HTTP 429/);
+  assert.equal(reads, 1, 'a rate-limit refusal is not retried');
 }
 
 // After an outage the backlog is read in short closed windows, oldest first. A run that spends its

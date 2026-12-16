@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T08:19:47.751Z",
+ "newsCapturedAt": "2026-12-16T09:53:53.659Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 101,
+   "count": 100,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
@@ -1309,8 +1309,53 @@
    ]
   },
   "AI": {
-   "count": 453,
+   "count": 459,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/citadel-securities-nohshad-shah-on-ai-inflation-and-the-federal-reserve-200641866",
+     "title": "Citadel Securities’ Nohshad Shah on AI, Inflation and the Federal Reserve",
+     "url": "https://in.investing.com/analysis/citadel-securities-nohshad-shah-on-ai-inflation-and-the-federal-reserve-200641866",
+     "publisher": "Investing.com",
+     "at": "2026-12-16T09:16:00.000Z",
+     "firstSeenAt": "2026-12-16T09:53:53.659Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/india-news/ai-roles-non-it-sectors-drive-white-collar-hiring-growth-in-2026-report-126121600557_1.html",
+     "title": "AI roles, non-IT sectors drive white-collar hiring growth in 2026: Report",
+     "url": "https://www.business-standard.com/india-news/ai-roles-non-it-sectors-drive-white-collar-hiring-growth-in-2026-report-126121600557_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T08:11:23.000Z",
+     "firstSeenAt": "2026-12-16T08:23:21.174Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/delhi-ncr-beats-beijing-mumbai-and-bengaluru-make-global-top-20-ai-cities/articleshow/136782186.cms",
+     "title": "Delhi NCR breaks into the world's top 10 AI cities",
+     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/delhi-ncr-beats-beijing-mumbai-and-bengaluru-make-global-top-20-ai-cities/articleshow/136782186.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T07:56:01.000Z",
+     "firstSeenAt": "2026-12-16T09:53:53.659Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/more-ai-agents-than-employees-anthropic-says-artificial-intelligence-is-outnumbering-human-employees-by-81/articleshow/13",
+     "title": "This US firm has \"more AI agents than employees\"",
+     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/more-ai-agents-than-employees-anthropic-says-artificial-intelligence-is-outnumbering-human-employees-by-81/articleshow/136780801.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T07:42:54.000Z",
+     "firstSeenAt": "2026-12-16T09:53:53.659Z",
+     "term": "AI agents"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/blackrocks-2027-outlook-the-next-winners-of-the-ai-revolution-200641859",
+     "title": "BlackRock’s 2027 Outlook: The Next Winners of the AI Revolution",
+     "url": "https://in.investing.com/analysis/blackrocks-2027-outlook-the-next-winners-of-the-ai-revolution-200641859",
+     "publisher": "Investing.com",
+     "at": "2026-12-16T07:30:00.000Z",
+     "firstSeenAt": "2026-12-16T08:23:21.174Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/meta-launches-muse-ai-agent-in-india-what-it-can-do-subscription-plans-126121600360_1.html",
      "title": "Meta launches Muse AI agent in India: What it can do, subscription plans",
@@ -1399,6 +1444,15 @@
      "publisher": "Economic Times",
      "at": "2026-12-16T00:30:00.000Z",
      "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/96-since-july-and-still-holding-the-ai-pick-most-investors-might-have-sold-5759752",
+     "title": "+96% since July and still holding: The AI pick most investors might have sold",
+     "url": "https://in.investing.com/news/stock-market-news/96-since-july-and-still-holding-the-ai-pick-most-investors-might-have-sold-5759752",
+     "publisher": "Investing.com",
+     "at": "2026-12-15T23:38:09.000Z",
+     "firstSeenAt": "2026-12-16T08:23:21.174Z",
      "term": "AI"
     },
     {
@@ -1525,60 +1579,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-15T03:14:44.000Z",
      "firstSeenAt": "2026-12-15T03:27:04.257Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/nvidia-acquires-14-04-stake-in-l-t-subsidiary-ltn-compute-for-rs-218-6-crore-to-boost-ai-infra-in-india-11797303324414.html",
-     "title": "Nvidia acquires 14.04% stake in L&T subsidiary LTN Compute for  ₹218.6 crore to boost AI infrastructure in India",
-     "url": "https://www.livemint.com/companies/nvidia-acquires-14-04-stake-in-l-t-subsidiary-ltn-compute-for-rs-218-6-crore-to-boost-ai-infra-in-india-11797303324414.html",
-     "publisher": "Mint",
-     "at": "2026-12-15T03:08:12.000Z",
-     "firstSeenAt": "2026-12-15T03:27:04.257Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/banking/kotak-mahindra-bank-to-double-cybersecurity-budget-as-ai-attacks-rise-126121500136_1.html",
-     "title": "Kotak Mahindra Bank to double cybersecurity budget as AI attacks rise",
-     "url": "https://www.business-standard.com/industry/banking/kotak-mahindra-bank-to-double-cybersecurity-budget-as-ai-attacks-rise-126121500136_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T02:48:00.000Z",
-     "firstSeenAt": "2026-12-15T03:27:04.257Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/astrm-raises-8-3-mn-to-develop-ai-battlefield-system-for-indian-defence-126121401222_1.html",
-     "title": "ASTRM raises $8.3 mn to develop AI battlefield system for Indian defence",
-     "url": "https://www.business-standard.com/companies/start-ups/astrm-raises-8-3-mn-to-develop-ai-battlefield-system-for-indian-defence-126121401222_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T00:35:31.000Z",
-     "firstSeenAt": "2026-12-15T02:10:56.445Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/metas-ai-assistant-ban-on-whatsapp-raises-concerns-for-indian-startups-building-ai-agents/articleshow/136736139.cms",
-     "title": "WhatsApp AI ban raises concerns for startups",
-     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/metas-ai-assistant-ban-on-whatsapp-raises-concerns-for-indian-startups-building-ai-agents/articleshow/136736139.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-15T00:30:00.000Z",
-     "firstSeenAt": "2026-12-15T03:27:04.257Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/opinion/et-editorial/ais-memory-hunger-is-making-smartphones-and-laptops-costlier-and-consumers-are-paying/articleshow/136736887.cms",
-     "title": "AI gets the memory. Consumers get the bill",
-     "url": "https://economictimes.indiatimes.com/opinion/et-editorial/ais-memory-hunger-is-making-smartphones-and-laptops-costlier-and-consumers-are-paying/articleshow/136736887.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-14T17:39:01.000Z",
-     "firstSeenAt": "2026-12-14T18:28:50.123Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/nvidia-buys-stake-l-t-group-ai-data-centre-firm-ltn-compute-vyoma-ai-savills-11797262993072.html",
-     "title": "Nvidia buys 14% stake in L&T Group’s AI and data centre firm",
-     "url": "https://www.livemint.com/companies/news/nvidia-buys-stake-l-t-group-ai-data-centre-firm-ltn-compute-vyoma-ai-savills-11797262993072.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T17:17:21.000Z",
-     "firstSeenAt": "2026-12-14T18:28:50.123Z",
      "term": "AI"
     }
    ]
@@ -1909,7 +1909,7 @@
    ]
   },
   "Deeptech": {
-   "count": 28,
+   "count": 27,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
@@ -2153,15 +2153,6 @@
      "at": "2026-11-16T12:34:19.000Z",
      "firstSeenAt": "2026-11-16T14:27:50.078Z",
      "term": "satellites"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/ibm-quantum-computing-india-state-partnerships-arvind-krishna-126111601164_1.html",
-     "title": "IBM in talks with two more states for quantum computing tie-ups in India",
-     "url": "https://www.business-standard.com/companies/news/ibm-quantum-computing-india-state-partnerships-arvind-krishna-126111601164_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-16T09:15:24.000Z",
-     "firstSeenAt": "2026-11-16T09:39:23.977Z",
-     "term": "quantum computing"
     }
    ]
   },
@@ -2924,8 +2915,17 @@
    ]
   },
   "Proptech": {
-   "count": 22,
+   "count": 21,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/gcc-boom-and-disciplined-supply-power-bengalurus-next-real-estate-wave-say-industry-leaders/articleshow/1367804",
+     "title": "GCC boom and disciplined supply power Bengaluru's next real estate wave, say industry leaders",
+     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/gcc-boom-and-disciplined-supply-power-bengalurus-next-real-estate-wave-say-industry-leaders/articleshow/136780435.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T07:00:09.000Z",
+     "firstSeenAt": "2026-12-16T08:23:21.174Z",
+     "term": "real estate"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/aditya-birla-real-estate-targets-10-fold-rise-in-rental-income-to-1-500-cr-126121300427_1.html",
      "title": "Aditya Birla Real Estate targets 10-fold rise in rental income to ₹1,500 cr",
@@ -3105,24 +3105,6 @@
      "at": "2026-11-18T10:54:53.000Z",
      "firstSeenAt": "2026-11-18T14:17:56.011Z",
      "term": "Real Estate"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/personal-finance/foreign-investors-are-changing-indian-real-estate-bets-here-s-what-s-hot-126111601084_1.html",
-     "title": "Foreign investors are changing Indian real estate bets. Here's what's hot",
-     "url": "https://www.business-standard.com/finance/personal-finance/foreign-investors-are-changing-indian-real-estate-bets-here-s-what-s-hot-126111601084_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-16T08:32:55.000Z",
-     "firstSeenAt": "2026-11-16T10:54:48.126Z",
-     "term": "real estate"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/personal-finance/foreign-investors-are-changing-indian-real-estate-bets-here-s-wat-s-hot-126111601084_1.html",
-     "title": "Foreign investors are changing Indian real estate bets. Here's wat's hot",
-     "url": "https://www.business-standard.com/finance/personal-finance/foreign-investors-are-changing-indian-real-estate-bets-here-s-wat-s-hot-126111601084_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-16T08:32:37.000Z",
-     "firstSeenAt": "2026-11-16T09:39:23.977Z",
-     "term": "real estate"
     }
    ]
   },
@@ -3303,8 +3285,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 13,
+   "count": 14,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/gcc-boom-and-disciplined-supply-power-bengalurus-next-real-estate-wave-say-industry-leaders/articleshow/1367804",
+     "title": "GCC boom and disciplined supply power Bengaluru's next real estate wave, say industry leaders",
+     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/gcc-boom-and-disciplined-supply-power-bengalurus-next-real-estate-wave-say-industry-leaders/articleshow/136780435.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T07:00:09.000Z",
+     "firstSeenAt": "2026-12-16T08:23:21.174Z",
+     "term": "GCC"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/tata-power-sets-up-first-power-sector-global-capability-centre-in-odisha-126121400653_1.html",
      "title": "Tata Power sets up first power sector global capability centre in Odisha",
@@ -3425,7 +3416,7 @@
    ]
   },
   "Foodtech": {
-   "count": 11,
+   "count": 10,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
@@ -3515,15 +3506,6 @@
      "publisher": "Mint",
      "at": "2026-11-18T09:29:39.000Z",
      "firstSeenAt": "2026-11-18T11:01:50.860Z",
-     "term": "restaurant"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/jaipur-restaurant-fined-10-000-for-for-rounding-off-a-bill-by-50-paise-what-customers-should-know-11794814851480.html",
-     "title": "Jaipur restaurant fined  ₹10,000 for rounding off a bill by 50 paise: What customers should know",
-     "url": "https://www.livemint.com/money/personal-finance/jaipur-restaurant-fined-10-000-for-for-rounding-off-a-bill-by-50-paise-what-customers-should-know-11794814851480.html",
-     "publisher": "Mint",
-     "at": "2026-11-16T08:31:28.000Z",
-     "firstSeenAt": "2026-11-16T09:39:23.977Z",
      "term": "restaurant"
     }
    ]
@@ -4016,8 +3998,44 @@
    ]
   },
   "Oil & Gas": {
-   "count": 45,
+   "count": 49,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/india-s-crude-oil-imports-fall-16-in-november-to-lowest-since-august-126121600595_1.html",
+     "title": "India's crude oil imports fall 16% in November to lowest since August",
+     "url": "https://www.business-standard.com/economy/news/india-s-crude-oil-imports-fall-16-in-november-to-lowest-since-august-126121600595_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T08:47:26.000Z",
+     "firstSeenAt": "2026-12-16T09:53:53.659Z",
+     "term": "crude oil"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/india-us-trade-deal-may-boost-lpg-lng-flows-but-crude-sourcing-to-hinge-on-economics/articleshow/136781669.cms",
+     "title": "India-US trade deal may boost LPG, LNG flows, but crude sourcing to hinge on economics",
+     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/india-us-trade-deal-may-boost-lpg-lng-flows-but-crude-sourcing-to-hinge-on-economics/articleshow/136781669.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T07:57:40.000Z",
+     "firstSeenAt": "2026-12-16T08:23:21.174Z",
+     "term": "LNG"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/india-us-trade-deal-may-lift-lpg-lng-imports-but-not-shift-crude-sourcing-126121600483_1.html",
+     "title": "India-US trade deal may lift LPG, LNG imports, but not shift crude sourcing",
+     "url": "https://www.business-standard.com/economy/news/india-us-trade-deal-may-lift-lpg-lng-imports-but-not-shift-crude-sourcing-126121600483_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T07:39:10.000Z",
+     "firstSeenAt": "2026-12-16T08:23:21.174Z",
+     "term": "LNG"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/us-crude-oil-inventories-drop-despite-expected-build-200641857",
+     "title": "US Crude Oil Inventories Drop Despite Expected Build",
+     "url": "https://in.investing.com/analysis/us-crude-oil-inventories-drop-despite-expected-build-200641857",
+     "publisher": "Investing.com",
+     "at": "2026-12-16T07:26:00.000Z",
+     "firstSeenAt": "2026-12-16T08:23:21.174Z",
+     "term": "Crude Oil"
+    },
     {
      "id": "mint:www.livemint.com/market/stock-market-news/psu-dividend-king-ongc-bpcl-indian-oil-or-chennai-petro-which-oil-gas-psu-pays-most-keeps-raising-dividend-11797335261081.html",
      "title": "PSU dividend king: ONGC, BPCL, Indian Oil or Chennai Petro: Who pays more and raises dividends consistently?",
@@ -4251,48 +4269,30 @@
      "at": "2026-11-26T02:08:46.000Z",
      "firstSeenAt": "2026-11-26T03:06:04.898Z",
      "term": "Crude oil"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/global-lng-supply-crunch-set-to-spill-into-2027-200641411",
-     "title": "Global LNG Supply Crunch Set to Spill Into 2027",
-     "url": "https://in.investing.com/analysis/global-lng-supply-crunch-set-to-spill-into-2027-200641411",
-     "publisher": "Investing.com",
-     "at": "2026-11-25T10:08:00.000Z",
-     "firstSeenAt": "2026-11-25T11:04:37.482Z",
-     "term": "LNG"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/us-crude-oil-inventories-inches-up-as-gasoline-holds-steady-200641400",
-     "title": "US Crude Oil Inventories Inches Up as Gasoline Holds Steady",
-     "url": "https://in.investing.com/analysis/us-crude-oil-inventories-inches-up-as-gasoline-holds-steady-200641400",
-     "publisher": "Investing.com",
-     "at": "2026-11-25T07:10:00.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "Crude Oil"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/vedanta-seeks-premium-over-imported-lng-prices-for-rajasthan-gas-sale-126112400426_1.html",
-     "title": "Vedanta seeks premium over imported LNG prices for Rajasthan gas sale",
-     "url": "https://www.business-standard.com/companies/news/vedanta-seeks-premium-over-imported-lng-prices-for-rajasthan-gas-sale-126112400426_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-24T09:14:38.000Z",
-     "firstSeenAt": "2026-11-24T10:45:57.512Z",
-     "term": "LNG"
-    },
-    {
-     "id": "14086745",
-     "title": "Commodity Corner: Crude oil slips on supply concerns; gold rebounds as Fed rate hike bets ease",
-     "url": "https://www.moneycontrol.com/news/business/commodities/commodity-corner-crude-oil-slips-on-supply-concerns-gold-rebounds-as-fed-rate-hike-bets-ease-14086745.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-11-23T01:42:27.000Z",
-     "firstSeenAt": "2026-11-23T02:44:35.118Z",
-     "term": "Crude oil"
     }
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 121,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/indiaus-trade-deal-which-equity-and-sectoral-mutual-fund-categories-could-deliver-big-money-gains-experts-weigh-in-11797409025614.html",
+     "title": "India-US trade deal: Which equity and sectoral mutual fund categories could deliver big money gains? Experts weigh in",
+     "url": "https://www.livemint.com/money/personal-finance/indiaus-trade-deal-which-equity-and-sectoral-mutual-fund-categories-could-deliver-big-money-gains-experts-weigh-in-11797409025614.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T09:21:04.000Z",
+     "firstSeenAt": "2026-12-16T09:53:53.659Z",
+     "term": "mutual fund"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/5000-sip-in-equity-mutual-fund-for-10-years-how-much-ltcg-tax-could-you-save-if-it-is-scrapped-in-union-budget-2027-11797404707948.html",
+     "title": "₹5,000 SIP in equity mutual fund for 10 years: How much LTCG tax could you save if it is scrapped in Union Budget 2027?",
+     "url": "https://www.livemint.com/money/personal-finance/5000-sip-in-equity-mutual-fund-for-10-years-how-much-ltcg-tax-could-you-save-if-it-is-scrapped-in-union-budget-2027-11797404707948.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T08:12:03.000Z",
+     "firstSeenAt": "2026-12-16T08:23:21.174Z",
+     "term": "mutual fund"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/you-can-now-seek-mutual-fund-managers-salary-details-from-amcs-what-sebis-revised-remuneration-disclosure-rules-say-11797394471034.html",
      "title": "You can now seek mutual fund managers' salary details from AMCs: What SEBI's revised remuneration disclosure rules say",
@@ -4543,24 +4543,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-10T07:39:42.000Z",
      "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/parag-parikh-flexi-cap-fund-where-india-s-largest-equity-mutual-fund-put-its-money-and-what-it-sold-in-november-2026-11796881990932.html",
-     "title": "Parag Parikh Flexi Cap Fund: Where India's largest equity mutual fund put its money and what it sold in November 2026",
-     "url": "https://www.livemint.com/money/personal-finance/parag-parikh-flexi-cap-fund-where-india-s-largest-equity-mutual-fund-put-its-money-and-what-it-sold-in-november-2026-11796881990932.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T07:05:00.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "mutual fund"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/reits-or-mutual-funds-compare-income-taxes-costs-and-exit-options-126121000371_1.html",
-     "title": "Direct Reits or mutual funds: Compare income, taxes, costs and exit options",
-     "url": "https://www.business-standard.com/markets/news/reits-or-mutual-funds-compare-income-taxes-costs-and-exit-options-126121000371_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T06:40:30.000Z",
-     "firstSeenAt": "2026-12-10T06:58:41.783Z",
      "term": "mutual funds"
     }
    ]
@@ -5013,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-16T08:20:55.272Z"
+ "generatedAt": "2026-12-16T09:55:09.413Z"
 }

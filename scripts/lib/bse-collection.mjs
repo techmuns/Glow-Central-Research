@@ -86,10 +86,15 @@ async function stableWalk(read, { fetchImpl = fetch, attempts = 3, retryDelayMs 
       const changedCount = error instanceof BseAnnError && error.reason === 'shape'
         && Number.isSafeInteger(detail?.declared) && Number.isSafeInteger(detail?.pageDeclared)
         && detail.declared !== detail.pageDeclared;
+      // A page that timed out, could not be reached or got a 5xx is a passing upstream fault (on
+      // 16 Dec 2026 one slow page of an 827-filing window failed two runs in a row, and each run
+      // re-read the same window). It restarts the walk like page drift does, after a longer pause.
+      const transient = error instanceof BseAnnError && error.reason === 'upstream' && detail?.transient === true;
       // Access denials, malformed data, repeated rows and ignored filters are not page drift.
-      if (!changedCount || attempt === attempts) throw error;
+      if (!(changedCount || transient) || attempt === attempts) throw error;
       onRetry?.({ attempt, nextAttempt: attempt + 1, error });
-      if (retryDelayMs) await new Promise(resolve => setTimeout(resolve, retryDelayMs));
+      const pause = transient ? retryDelayMs * 3 * attempt : retryDelayMs;
+      if (pause) await new Promise(resolve => setTimeout(resolve, pause));
     }
   }
 }
