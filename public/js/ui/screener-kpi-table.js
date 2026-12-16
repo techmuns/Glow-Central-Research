@@ -1,4 +1,4 @@
-// ui/screener-kpi-table.js — G4: the Screener Insights table (sector KPIs by quarter and by year) as a
+// ui/screener-kpi-table.js — G4: the Screener Insights table (the company's own KPIs by quarter and by year — headed "Company KPIs" since the 10 Dec 2026 call, so nobody reads them as sector-level numbers) as a
 // section of the 5-Minute Idea. Values are Screener's printed strings; each links to the document Screener
 // cites for it. Everything here is escaped — the metric names and sources are someone else's text.
 import { escapeHtml } from '../core/dom.js';
@@ -46,5 +46,5 @@ export function kpiBodyHtml(ticker, name) {
 /** The whole section, as drawn in the 5-Minute Idea panel. */
 export function kpiSectionHtml(ticker, name) {
   if (!ticker) return '';
-  return `<section class="fwd-kpis" data-fwd-kpis><div class="fwd-sh">Sector KPIs (Screener)</div><div data-fwd-kpis-body>${kpiBodyHtml(ticker, name)}</div></section>`;
+  return `<section class="fwd-kpis" data-fwd-kpis><div class="fwd-sh">Company KPIs</div><div data-fwd-kpis-body>${kpiBodyHtml(ticker, name)}</div></section>`;
 }

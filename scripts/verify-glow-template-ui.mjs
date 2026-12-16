@@ -126,14 +126,28 @@ try {
   const host = await context.newPage();
   host.setDefaultTimeout(30000);
   host.on('pageerror', error => errors.push(error.message));
+  // This step has timed out on CI only, now and then (16 Dec 2026), and never locally. Keep what the
+  // embedded page did so the next failure explains itself: its console, its failed requests and
+  // its own state, not only its URL.
+  const embedLog = [];
+  host.on('console', msg => { if (['error', 'warning'].includes(msg.type())) embedLog.push(`console.${msg.type()}: ${msg.text()}`.slice(0, 300)); });
+  host.on('requestfailed', req => embedLog.push(`failed: ${new URL(req.url()).pathname} ${req.failure()?.errorText || ''}`));
+  host.on('response', res => { const url = new URL(res.url());
+    if (url.origin === origin && res.status() >= 400 && res.status() !== 503) embedLog.push(`${res.status()}: ${url.pathname}`); });
+  const embedStart = Date.now();
   await host.goto(origin + '/embed-fixture');
   const reader = host.frameLocator('iframe[title="Research"]');
   const stage = reader.locator('[data-fnl-stage="universe"]').first();
   try { await stage.click(); }
   catch (error) {
-    console.error('Embedded Framework failed to open', await Promise.all(host.frames().map(f =>
-      f.evaluate(() => ({ path: location.pathname, route: location.hash, title: document.title,
-        heading: document.querySelector('main h2, main h1')?.textContent })).catch(() => null))), errors);
+    console.error('Embedded Framework failed to open after', Date.now() - embedStart, 'ms', JSON.stringify(await Promise.all(host.frames().map(f =>
+      f.evaluate(() => ({ path: location.pathname, route: location.hash, title: document.title, ready: document.readyState,
+        controlled: !!navigator.serviceWorker?.controller,
+        heading: document.querySelector('main h2, main h1')?.textContent,
+        contentHost: document.querySelector('#content-host')?.children.length ?? null,
+        stages: document.querySelectorAll('[data-fnl-stage]').length,
+        text: (document.body?.innerText || '').replace(/\s+/g, ' ').slice(0, 400) })).catch(e => ({ unreadable: e.message })))), null, 1),
+      embedLog.slice(-40), errors);
     throw error;
   }
   const search = reader.locator('[data-table-search]');

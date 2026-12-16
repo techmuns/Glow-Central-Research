@@ -25,7 +25,7 @@ const readJson = (p, d = null) => (existsSync(p) ? JSON.parse(readFileSync(p, 'u
 /** Which companies to (re)answer this run. Unanswered / stale-prompt-version first, then companies with
  *  NEW EVIDENCE since they were last answered — a new announcement OR a new earnings call — ordered by
  *  ticker — within each, the family's own holdings (`book: true`) first. Bounded by the caller. */
-export function selectDue(withTicker, prior, announcements, now, concalls, brokers, news) {
+export function selectDue(withTicker, prior, announcements, now, concalls, brokers, news, { withRank = false } = {}) {
   const latest = new Map();
   const note = (list, dateOf) => {
     for (const r of list || []) {
@@ -52,19 +52,63 @@ export function selectDue(withTicker, prior, announcements, now, concalls, broke
     if (last && p.answeredAt && last > String(p.answeredAt).slice(0, 10)) return 1; // new evidence -> re-score
     return -1;                                                                      // up to date -> not due
   };
-  return withTicker.map((c) => ({ c, r: rank(c) })).filter((x) => x.r >= 0)
-    .sort((a, b) => a.r - b.r || (a.c.book ? 0 : 1) - (b.c.book ? 0 : 1) || String(a.c.ticker).localeCompare(String(b.c.ticker))).map((x) => x.c);
+  const sorted = withTicker.map((c) => ({ c, r: rank(c) })).filter((x) => x.r >= 0)
+    // Within a tier the family's holdings still go first (tier 0 also holds the client's non-held list —
+    // Codex review, PR #1683), then ticker order.
+    .sort((a, b) => a.r - b.r || tierOf(a.c) - tierOf(b.c) || (b.c.book ? 1 : 0) - (a.c.book ? 1 : 0)
+      || String(a.c.ticker).localeCompare(String(b.c.ticker)));
+  return withRank ? sorted : sorted.map((x) => x.c);
+}
+
+/** Which companies are answered first (client call, 10 Dec 2026: "the numbers on this page should be the AI
+ *  report's, not a simple screen … run it in batches"). 0 = the family's holdings and the client's own list,
+ *  1 = the screener's best stocks, 2 = ₹5,000–50,000 Cr (the band the client screens first), 3 = above
+ *  ₹50,000 Cr, 4 = ₹1,000–5,000 Cr, 5 = everything else (smaller, or no market cap held). */
+export function tierOf(c) {
+  if (Number.isInteger(c?.tier)) return c.tier;
+  return c?.book ? 0 : 5;
+}
+export function bandTier(marketCapCr) {
+  const m = Number(marketCapCr);
+  if (!Number.isFinite(m) || m <= 0) return 5;
+  if (m >= 5000 && m <= 50000) return 2;
+  if (m > 50000) return 3;
+  if (m >= 1000) return 4;
+  return 5;
+}
+
+/** One run's batch out of the ranked due list. Never-answered companies in the first tiers go first; then a
+ *  share of the run (a third) re-scores companies with NEW evidence (an announcement, call, broker note or
+ *  story since they were last read — the client: "when a corporate announcement comes, refresh that one
+ *  company"); the rest of the run fills the bands in order; any spare room re-scores the remainder. So the
+ *  band fill cannot starve the news-driven refreshes, and a busy news day cannot stop the band fill. */
+export function pickBatch(ranked, limit) {
+  const firstNew = ranked.filter((x) => x.r === 0 && tierOf(x.c) <= 1);
+  const rescore = ranked.filter((x) => x.r === 1);
+  const fresh = ranked.filter((x) => x.r === 0 && tierOf(x.c) > 1);
+  const share = Math.ceil(limit / 3);
+  const out = [...firstNew, ...rescore.slice(0, share), ...fresh, ...rescore.slice(share)];
+  return out.slice(0, limit).map((x) => x.c);
 }
 
 /** The pure orchestration — `modelCall` is injectable so it is testable offline with no key/network. Returns
  *  { store, summary }. A model/contract failure for one company is logged and skipped, never fatal. */
-export async function runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements, concalls = [], brokers = [], news = [], prior = {}, modelCall = answerModelCall, webEvidence = async () => [], now = Date.now(), limit = 40, apiKey } = {}) {
+export async function runFrameworkAnswers({ criteria, gate, companies, fundByTicker, announcements, concalls = [], brokers = [], news = [], prior = {}, modelCall = answerModelCall, webEvidence = async () => [], now = Date.now(), limit = 40, apiKey, deadline = Infinity, clock = Date.now, checkpoint = null } = {}) {
   const schema = buildResponseSchema(criteria);
   const kept = { ...(prior.companies || {}) };
-  const due = selectDue(companies.filter((c) => c.ticker), kept, announcements, now, concalls, brokers, news).slice(0, limit);
+  const due = pickBatch(selectDue(companies.filter((c) => c.ticker), kept, announcements, now, concalls, brokers, news, { withRank: true }), limit);
   let answered = 0, skippedNoEvidence = 0, failed = 0;
   const failures = [];
+  const storeOf = () => ({
+    version: 1, generatedAt: new Date(now).toISOString(), answerVersion: FA_ANSWER_VERSION, model: FRAMEWORK_MODEL,
+    counts: { companies: Object.keys(kept).length, answeredThisRun: answered, skippedNoEvidence, failed },
+    companies: kept,
+  });
+  let stoppedEarly = 0;
   for (const c of due) {
+    // A run of ~120 model calls is bounded by the clock as well as the count: past the deadline no new
+    // company is started, so the job always reaches its commit step with every answer it paid for.
+    if (clock() > deadline) { stoppedEarly++; continue; }
     // An independent web-search governance pass as `extra`, OFF by default (webEvidence resolves to []),
     // so the batch and the on-demand button hand the model identical evidence unless an operator enabled it.
     const extra = await webEvidence(c).catch(() => []);
@@ -79,17 +123,62 @@ export async function runFrameworkAnswers({ criteria, gate, companies, fundByTic
         answers: v.answers, gate: v.gate, evidenceKinds: [...new Set(evidence.map((e) => e.kind))], sourceCount: evidence.length,
       };
       answered++;
+      if (checkpoint && answered % 20 === 0) { try { checkpoint(storeOf()); } catch {} }
     } catch (e) {
       failed++;
       failures.push({ ticker: c.ticker, reason: e.reason || e.message });
     }
   }
-  const store = {
-    version: 1, generatedAt: new Date(now).toISOString(), answerVersion: FA_ANSWER_VERSION, model: FRAMEWORK_MODEL,
-    counts: { companies: Object.keys(kept).length, answeredThisRun: answered, skippedNoEvidence, failed },
-    companies: kept,
+  const store = storeOf();
+  return { store, summary: { answered, skippedNoEvidence, failed, failures, due: due.length, stoppedEarly } };
+}
+
+/** Fold the Worker store's on-demand answers into the committed file: one list read, then each answer the
+ *  file does not already hold at that date or later. NEWER WINS by the answer's own answeredAt; an answer
+ *  that fails the contract is skipped, never written. Mutates prior.companies; returns counts. */
+export async function foldStoreAnswers(prior, { origin, fetchImpl, criteria }) {
+  prior.companies = prior.companies || {};
+  const get = async (path) => {
+    const r = await fetchImpl(`${origin.replace(/\/$/, '')}/api/framework-answer${path}`, { headers: { accept: 'application/json', 'user-agent': 'glow-framework-answers' } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
   };
-  return { store, summary: { answered, skippedNoEvidence, failed, failures, due: due.length } };
+  const list = await get('?list=1');
+  if (!list?.ok || !Array.isArray(list.answers)) throw new Error('unexpected list');
+  let added = 0, skipped = 0, failed = 0;
+  for (const row of list.answers) {
+    const t = String(row?.ticker || '').toUpperCase();
+    if (!/^[A-Z0-9][A-Z0-9&._-]{0,39}$/.test(t)) { failed++; continue; }
+    const have = Date.parse(prior.companies[t]?.answeredAt || '');
+    const at = Date.parse(row.answeredAt || '');
+    if (!Number.isFinite(at) || (Number.isFinite(have) && have >= at)) { skipped++; continue; }
+    try {
+      const b = await get(`?ticker=${encodeURIComponent(t)}`);
+      const rec = storeAnswerRecord(t, b?.answer, criteria);
+      if (!rec) { failed++; continue; }
+      prior.companies[t] = rec; added++;
+    } catch { failed++; }
+  }
+  return { listed: list.answers.length, added, skipped, failed };
+}
+
+/** A stored on-demand answer, as a committed record — or null when it is not one. Pure. The store checks
+ *  only shape and size, so each record is re-checked against the SAME contract a generated answer passes
+ *  (`validateAnswers`, lenient: a score out of 0–2, or without a rationale and citation, is kept as
+ *  unscored; an uncited pass/fail gate reads unknown) before it can replace a committed reading (Codex
+ *  review, PR #1683). Usable means at least one scored answer, or a cited pass/fail gate alone. */
+export function storeAnswerRecord(ticker, a, criteria) {
+  if (!a || !a.answers || typeof a.answers !== 'object' || !Number.isFinite(Date.parse(a.answeredAt || ''))) return null;
+  const list = Array.isArray(criteria) && criteria.length ? criteria : Object.keys(a.answers).map((key) => ({ key }));
+  let v;
+  try {
+    v = validateAnswers({ answers: Object.entries(a.answers).map(([criterion, x]) => ({ ...(x || {}), criterion })), gate: a.gate || null },
+      list, { lenient: true });
+  } catch { return null; }
+  const gated = v.gate && (v.gate.value === 'pass' || v.gate.value === 'fail');
+  if (!Object.values(v.answers).some((x) => Number.isInteger(x.score)) && !gated) return null;
+  return { ticker, name: a.name || ticker, answeredAt: a.answeredAt, model: a.model || null, answerVersion: a.answerVersion ?? FA_ANSWER_VERSION,
+    answers: v.answers, gate: v.gate, evidenceKinds: Array.isArray(a.evidenceKinds) ? a.evidenceKinds : [], sourceCount: a.sourceCount ?? null, from: 'on-demand' };
 }
 
 async function main() {
@@ -108,11 +197,20 @@ async function main() {
   // because the queue was the client's list plus the screener's survivors. Same per-run cap, so the
   // spend per run is unchanged; within each rank the book is answered first.
   const book = (readJson(data('portfolio-companies.json'), {}).holdings || []).filter((h) => h.ticker)
-    .map((h) => ({ key: String(h.ticker).toUpperCase(), name: h.name || h.ticker, ticker: String(h.ticker).toUpperCase(), sector: h.sector || null, book: true }));
+    .map((h) => ({ key: String(h.ticker).toUpperCase(), name: h.name || h.ticker, ticker: String(h.ticker).toUpperCase(), sector: h.sector || null, book: true, tier: 0 }));
   const bookKeys = new Set(book.map((b) => b.key));
-  const merged = [...(fw.companies || []).map((c) => (bookKeys.has(c.key) ? { ...c, book: true } : c))];
+  const merged = [...(fw.companies || []).map((c) => (bookKeys.has(c.key) ? { ...c, book: true, tier: 0 } : { ...c, tier: 0 }))];
   const seen = new Set(merged.map((c) => c.key));
-  for (const c of [...book, ...survivors]) if (!seen.has(c.key)) { seen.add(c.key); merged.push(c); }
+  for (const c of [...book, ...survivors.map((s) => ({ ...s, tier: 1 }))]) if (!seen.has(c.key)) { seen.add(c.key); merged.push(c); }
+  // 16 Dec 2026 (client call, 10 Dec): the WHOLE screener universe joins the queue, band by band, so the
+  // scores on the list become AI reads rather than the quick screen — ₹5,000–50,000 Cr first, then the
+  // larger companies, then ₹1,000–5,000 Cr, then the rest. The per-run cap (FA_PER_RUN) bounds the spend.
+  for (const f of fundArr) {
+    const key = String(f.ticker || '').toUpperCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    merged.push({ key, name: f.name || key, ticker: key, sector: f.sector || f.broadSector || null, tier: bandTier(f.marketCapCr) });
+  }
   const companies = merged;
   const ann = readJson(data('screener-announcements.json'), { rows: [] });
   const announcements = ann.rows || ann.announcements || (Array.isArray(ann) ? ann : []);
@@ -125,6 +223,17 @@ async function main() {
   const newsMonths = (() => { const d = new Date(); const o = []; for (let i = 0; i < 2; i++) { o.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`); d.setUTCMonth(d.getUTCMonth() - 1); } return o; })();
   const news = newsMonths.flatMap((m) => { const mm = readJson(data(`company-news/${m}.json`)); return Array.isArray(mm?.articles) ? mm.articles : []; });
   const prior = readJson(data('framework-answers.json'), {});
+  // The desk's on-demand reads (the popup's Generate button, saved in the Worker's store) join the file, so
+  // the list shows them too and the batch does not spend a second call on a company read this week.
+  const origin = process.env.FRAMEWORK_ANSWER_ORIGIN || '';
+  if (origin) {
+    try {
+      const folded = await foldStoreAnswers(prior, { origin, fetchImpl: fetch, criteria: fw.criteria });
+      console.log(`[framework-answers] on-demand answers folded in: ${folded.added} (${folded.listed} in the store, ${folded.skipped} not newer, ${folded.failed} unreadable)`);
+    } catch (e) {
+      console.log(`::warning::[framework-answers] the on-demand answer store could not be read (${e.message}); the batch runs without it`);
+    }
+  }
   const limit = Math.min(Number(process.env.FA_PER_RUN) || 40, FA_COMPANY_LIMIT);
   const apiKey = claudeCredential(process.env);
   if (!apiKey) {
@@ -142,9 +251,13 @@ async function main() {
   const { store, summary } = await runFrameworkAnswers({
     criteria: fw.criteria, gate: fw.gate, companies, fundByTicker, announcements, concalls, brokers, news, prior,
     webEvidence, now: Date.now(), limit, apiKey,
+    // Stop starting new companies after FA_BUDGET_MIN (default 55) minutes, and save every 20 answers, so a
+    // slow model day can never lose the answers already paid for to the job's time limit.
+    deadline: Date.now() + (Number(process.env.FA_BUDGET_MIN) || 55) * 60_000,
+    checkpoint: (partial) => writeFileSync(data('framework-answers.json'), JSON.stringify(partial, null, 2) + '\n'),
   });
   writeFileSync(data('framework-answers.json'), JSON.stringify(store, null, 2) + '\n');
-  console.log(`[framework-answers] answered ${summary.answered}, skipped(no-evidence) ${summary.skippedNoEvidence}, failed ${summary.failed} of ${summary.due} due; store now ${store.counts.companies} companies.`);
+  console.log(`[framework-answers] answered ${summary.answered}, skipped(no-evidence) ${summary.skippedNoEvidence}, failed ${summary.failed} of ${summary.due} due${summary.stoppedEarly ? `, ${summary.stoppedEarly} left for the next run (time budget)` : ''}; store now ${store.counts.companies} companies.`);
   if (summary.failures.length) console.log('[framework-answers] failures:', JSON.stringify(summary.failures.slice(0, 20)));
 }
 

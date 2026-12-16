@@ -11,13 +11,15 @@ name: Framework answers refresh
 # cost once confirmed (e.g. global.anthropic.claude-haiku-5).
 on:
   schedule:
-    - cron: "23 4 * * 1,3,5"   # Mon/Wed/Fri 04:23 UTC (~09:53 IST); jittered minute, off the hour
+    # Daily 04:23 UTC (~09:53 IST). 16 Dec 2026 (client call, 10 Dec): every company on the screener gets
+    # an AI read, in batches of ~120 a day — ₹5,000–50,000 Cr first, then larger, then the rest.
+    - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       per_run:
         description: "How many companies to (re)answer this run"
         required: false
-        default: "40"
+        default: "120"
       model:
         description: "Bedrock model id (blank = global.anthropic.claude-sonnet-5; cheaper = global.anthropic.claude-haiku-5)"
         required: false
@@ -32,7 +34,7 @@ concurrency:
 jobs:
   answer:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 75
     permissions:
       contents: write
     env:
@@ -42,7 +44,9 @@ jobs:
       BEDROCK_REGION: ap-south-1
       BEDROCK_MODEL_ID: global.anthropic.claude-sonnet-5
       FRAMEWORK_BEDROCK_MODEL: ${{ github.event.inputs.model || '' }}
-      FA_PER_RUN: ${{ github.event.inputs.per_run || '40' }}
+      FA_PER_RUN: ${{ github.event.inputs.per_run || '120' }}
+      # Read the desk's on-demand answers (the popup's Generate button) into the committed file.
+      FRAMEWORK_ANSWER_ORIGIN: https://glow-central-research.tech-441.workers.dev
     steps:
       - name: Checkout
         uses: actions/checkout@v5

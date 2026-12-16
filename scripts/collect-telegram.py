@@ -17,7 +17,7 @@ from io import BytesIO
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
-from broker_pdf import FIGURES_VERSION, extract_broker_figures, is_broker_document  # noqa: E402
+from broker_pdf import FIGURES_VERSION, extract_broker_figures, is_broker_document, multi_company_post  # noqa: E402
 
 # A9 multi-channel — the REVIEWED set of broker research channels this collector may read, and nothing
 # else: a mis-set env var cannot point it at an arbitrary chat. `researchreportss` is the original
@@ -82,9 +82,13 @@ def _needs_figures_backfill(post):
     version = int(figures.get('figuresVersion') or 0)
     if version >= BROKER_FIGURES_VERSION:
         return False
+    # Version 5 only adds per-company figures inside a MULTI-COMPANY PDF (a morning note, a sector review),
+    # so a report read at version 4 is downloaded again only when its post names several companies.
+    if version >= 4:
+        return multi_company_post(post) and is_broker_document(post)
     # Version 4 only reads more tables (a long single-company initiation), so a report that already
     # yielded its forward EPS at version 3 has nothing more to give and is not downloaded again.
-    if version >= 3 and figures.get('epsSeries'):
+    if version >= 3 and figures.get('epsSeries') and not multi_company_post(post):
         return False
     return is_broker_document(post)
 

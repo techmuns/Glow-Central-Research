@@ -61,6 +61,11 @@
       // page. Putting auth on `POST /api/analyze` belongs on that Worker — see docs/HANDOFF.md §9.
       window.SATTVA_DEEPDIVE_URL = 'https://concall-sattva.tech-441.workers.dev';
 
+      // The desk's DCF dashboard, as the CLIENT reaches it (a www.muns.io address — never a deployment
+      // link). Set here and every company popup's numbers gain "Open in DCF dashboard ↗", which lands on
+      // that company (the DCF dashboard opens a company from #TICKER). Empty = the link is not shown.
+      window.GLOW_DCF_DASHBOARD_URL = '';
+
       // The retail-chatter API, read by the Public Chatter tab. ALSO CALLED FROM THE BROWSER, and
       // for a harder reason than the one above: it is another Worker on this same Cloudflare
       // account, and Cloudflare REFUSES a Worker-to-Worker subrequest inside one zone (error 1042,

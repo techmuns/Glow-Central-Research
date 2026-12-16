@@ -62,6 +62,7 @@ export function generateAnswer({ ticker, name, force = false }, { fetchImpl = fe
   const notify = () => listeners.forEach((fn) => { try { fn(job); } catch { /* a closed popup's painter */ } });
   inflight.set(t, job);
 
+  const finish = () => { if (job.status === 'done' && job.answer) announceAnswer(t, job.answer); };
   job.done = (async () => {
     if (!shareable(t)) { job.status = 'no-store'; job.reason = 'symbol'; notify(); return job; }
     let posted = null;
@@ -104,7 +105,60 @@ export function generateAnswer({ ticker, name, force = false }, { fetchImpl = fe
     }
     job.status = 'failed'; job.reason = job.reason || 'timeout'; notify();
     return job;
-  })().finally(() => { inflight.delete(t); });
+  })().finally(() => { inflight.delete(t); finish(); });
 
   return job;
+}
+
+// A finished answer is announced on the page, so a list already on screen (the Framework screener) shows
+// the AI score at once rather than the quick score it painted before (client call, 10 Dec 2026: Cupid
+// read 9/10 on the list after its AI read said 7/10).
+export const ANSWER_EVENT = 'glow:framework-answer';
+export function announceAnswer(ticker, answer) {
+  try { globalThis.dispatchEvent?.(new CustomEvent(ANSWER_EVENT, { detail: { ticker: normTicker(ticker), answer } })); } catch { /* no DOM */ }
+}
+
+/** The later of two answers for one company, by its own answeredAt; a dateless one never wins. Pure. */
+export function newerAnswer(a, b) {
+  const ta = Date.parse(a?.answeredAt || ''), tb = Date.parse(b?.answeredAt || '');
+  if (!Number.isFinite(tb)) return a || null;
+  if (!Number.isFinite(ta)) return b;
+  return tb > ta ? b : a;
+}
+
+/**
+ * The desk's on-demand answers (the popup's Generate button, saved in the shared store) that are NEWER
+ * than the ones `have` holds (company key → record, i.e. framework-answers.json's companies). One list
+ * read, then EVERY newer answer, newest first, read `limit` at a time (four in flight) until none is left
+ * or `max` have been read — a whole-universe batch saves hundreds, and stopping at the newest 40 left
+ * the rest on their quick scores until the next file rebuild (Codex review, PR #1683). `onBatch(found)` is
+ * called after each batch so the list can repaint as answers land. A failed read returns {} — the list
+ * keeps what it has, never an empty set.
+ */
+export async function newerStoreAnswers(have, { limit = 40, max = 600, onBatch = null, fetchImpl = fetch } = {}) {
+  let list;
+  try {
+    const r = await fetchImpl(`${ANSWER_ROUTE}?list=1`, { headers: { accept: 'application/json' }, cache: 'no-cache' });
+    if (!r.ok) return {};
+    list = await r.json().catch(() => null);
+  } catch { return {}; }
+  if (!list?.ok || !Array.isArray(list.answers)) return {};
+  const wanted = list.answers
+    .map((row) => ({ t: normTicker(row?.ticker), at: Date.parse(row?.answeredAt || '') }))
+    .filter((x) => shareable(x.t) && Number.isFinite(x.at) && !(Date.parse(have?.[x.t]?.answeredAt || '') >= x.at))
+    .sort((a, b) => b.at - a.at)
+    .slice(0, max);
+  const out = {};
+  const size = Math.max(1, limit);
+  for (let i = 0; i < wanted.length; i += size) {
+    const found = {};
+    const batch = wanted.slice(i, i + size);
+    for (let j = 0; j < batch.length; j += 4) {
+      const reads = await Promise.all(batch.slice(j, j + 4).map(({ t }) => readAnswer(t, { fetchImpl }).then((read) => [t, read])));
+      for (const [t, read] of reads) if (read.status === 'found' && read.answer?.answers) found[t] = { ticker: t, ...read.answer };
+    }
+    Object.assign(out, found);
+    if (onBatch && Object.keys(found).length) { try { onBatch(found); } catch { /* a repaint failure never stops the read */ } }
+  }
+  return out;
 }

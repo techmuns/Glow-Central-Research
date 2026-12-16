@@ -705,7 +705,7 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   publishes the rest and warns; the portfolio calendar shows as unavailable (never as an empty week). Book
   con-calls still reach the Earnings Calendar through the market-wide invite list, and results through
   Moneycontrol's calendar. First run after the fix: 5,202 documents (10 new) and 3 invites.
-- **16 Dec 2026 — red background jobs (this PR)** — Fixed what turned eight scheduled jobs red:
+- **16 Dec 2026 — red background jobs (PR #1682)** — Fixed what turned eight scheduled jobs red:
   **NSE company list** answers runners only with browser headers and moved to nseindia.in (list read again:
   2,661 main-board + 587 SME); **filings health** now holds the family book (187 companies) to the 48-hour
   rule and reports the 6,000-company universe walk as a warning, since a few hundred reads a run cannot
@@ -716,6 +716,36 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   three new defence companies had no researched city (ASTRM Intelligence Labs — Bengaluru, ARKLE Energy —
   Hyderabad, both cited; "Peddapalli" is a place, not a company) and the theme test now gives a new
   company one week to be researched; the Portfolio sheet grew past 40 rows, so its test waits for the rest.
+- **16 Dec 2026 — client call of 10 Dec: the build** — Built from the call checklist:
+  **AI for every company, in bands** — the daily AI batch (now every day, 120 a run, under a 55-minute
+  budget that saves every 20 answers) works through the whole 5,630-company universe in the order the
+  client asked: ₹5,000–50,000 Cr first, then above ₹50,000 Cr, then ₹1,000–5,000 Cr, then the rest; the
+  book, the client list and the screen's survivors stay first, and a third of each run re-reads companies
+  with news. **The list shows the AI score** — answers generated from the popup (Cupid read 9 on the list
+  while its AI read said 7) now reach the list at once and after a reload, and the nightly batch folds
+  them into the file. **Every total says where it came from**: AI / Desk / Part AI / Quick, on the score.
+  **Run AI (N)** on the list reads up to 20 of the companies on screen that only have the quick score, one
+  at a time, after a confirm press, with Stop. **The popup**: Generate AI sits beside the company name;
+  ⤢ opens it full screen (remembered); "Sector KPIs" is now **Company KPIs**; broker links say they open
+  in Telegram (TG badge). A **DCF dashboard link** is built and hidden until the www.muns.io address is
+  set in `window.GLOW_DCF_DASHBOARD_URL` (index.html). **Broker numbers ("What the Street says")** — the
+  main research channel read each broker PDF but the step that packs the capture threw the figures away,
+  so none reached the table and the same PDFs were downloaded again every run; they are kept now (recent
+  60 days, known fields only). Multi-company PDFs (Motilal's Morning India, Antique Daily, sector reviews)
+  now give each company its own target and rating — from its own page, or its row of a sector rating
+  table whose CMP, target and upside agree — and a figure is filed only where the PDF names that company.
+  This fills in over the next runs as the collector re-reads recent PDFs (50 a run). Re-run on the call's
+  companies: Cupid 9 → 7, Aditya Infotech 8 → 8, SBI Cards 2 → 5, Jindal Stainless 2 → 5.
+  After review: a broker page names a rating only where it is printed as one (not "we hold estimates");
+  a heading naming a sister group company or a second, unrelated company is filed under neither; two
+  readings that disagree on target or rating give the company neither; a page carrying several company
+  boxes gives each its own heading and rating line and no growth/EPS sentence; a stored AI answer is
+  re-checked against the same rules as a fresh one; "Part AI" needs a real AI reading; holdings stay first
+  in the batch; Run AI keeps the table's scroll and never interrupts typing.
+- **16 Dec 2026 — BSE retry (PR #1685) and TradingView (PR #1686)** — BSE's announcement reader now retries
+  a page that times out or drops the connection (BSE was slow all morning; the scheduled run had failed
+  twice and passed on main straight after the merge). TradingView's news run gets 11 minutes instead of 8
+  (the 18-minute job limit covers it) and Surana Telecom's BSE symbol is read as `SURANAT_P`.
 
 ## Full transcript (as shared by the user, unedited)
 

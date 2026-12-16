@@ -21,6 +21,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndex, resolveTicker, tokenise, matchStrength } from './lib/company-index.mjs';
 import { parseBrokerPost, mergeReports, BROKER_WINDOW_DAYS, STANCE_OF } from '../public/js/data/broker-reports-shared.js';
+import { perCompanyFigures, GROUP_SUFFIX } from './lib/broker-sections.mjs';
 import { telegramReadHealth } from '../public/js/data/telegram-health.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -69,10 +70,7 @@ const symbols = new Set(names.keys());
 // COMPANY. The index accepts "Mahindra & Mahindra" for a longer query because Moneycontrol cuts
 // names short — and so, with no M&M Financial in the index, "Mahindra & Mahindra Financial
 // Services" resolved to M&M. A trailing word that names a distinct group business refuses it.
-const GROUP_SUFFIX = new Set(['financial', 'finance', 'fin', 'services', 'hotels', 'hotel', 'realty', 'lifespace', 'holidays',
-  'logistics', 'ventures', 'capital', 'securities', 'insurance', 'life', 'housing', 'amc', 'asset', 'ports', 'sez', 'energy',
-  'power', 'renewables', 'green', 'infra', 'infrastructure', 'consumer', 'motors', 'steel', 'cement', 'chemicals', 'textiles',
-  'telecom', 'media', 'digital', 'investments', 'credit']);
+// GROUP_SUFFIX lives in ./lib/broker-sections.mjs, so the resolver and the PDF-section filing share one list.
 function groupCompanyGuard(named, ticker) {
   const tokens = tokenise(named);
   const best = index.entries.filter((e) => e.ticker === ticker).map((e) => ({ e, s: matchStrength(e, tokens) })).sort((a, b) => b.s - a.s)[0]?.e;
@@ -97,6 +95,7 @@ function resolveName(named) {
 
 const all = [];
 let parsedPosts = 0;
+let sectionFilled = 0;
 for (const post of allPosts) {
   const reports = parseBrokerPost(post);
   if (reports.length) parsedPosts += 1;
@@ -106,7 +105,12 @@ for (const post of allPosts) {
   // them (the post title rarely does); a target or upside the post did not print is filled from the PDF;
   // the rating/stance stays the post's, since the PDF rating would need its own stance re-derivation.
   const pdf = reports.length === 1 && post.brokerFigures && typeof post.brokerFigures === 'object' ? post.brokerFigures : null;
-  for (const r of reports) {
+  // Client call (10 Dec 2026) — a MULTI-company PDF (a morning note, a sector review) gives each company
+  // its own figures: its own page, or its row of a sector rating table, filed under the report only where
+  // the PDF itself names that company (scripts/lib/broker-sections.mjs). Fills blanks only.
+  const perCompany = post.brokerFigures && typeof post.brokerFigures === 'object'
+    ? perCompanyFigures(reports, post.brokerFigures, resolveName) : new Map();
+  for (const [index, r] of reports.entries()) {
     const { ticker } = resolveName(r.named);
     let withPdf = r;
     if (pdf) {
@@ -130,6 +134,26 @@ for (const post of allPosts) {
         upsidePct: r.upsidePct ?? (typeof pdf.upsidePct === 'number' ? pdf.upsidePct : null),
         figuresFromPdf: (pdf.revGrowth != null || pdf.eps != null || pdf.epsCagr != null) ? true : undefined,
       };
+    }
+    const own = perCompany.get(index);
+    if (own) {
+      const word = own.rating && STANCE_OF[own.rating] ? own.rating : null;
+      const rating = withPdf.rating || word;
+      const filled = {
+        ...withPdf,
+        rating,
+        stance: rating ? STANCE_OF[rating] : withPdf.stance,
+        target: withPdf.target ?? own.target,
+        upsidePct: withPdf.upsidePct ?? own.upsidePct,
+        revGrowth: withPdf.revGrowth ?? own.revGrowth,
+        eps: withPdf.eps ?? own.eps,
+      };
+      const changed = ['rating', 'target', 'upsidePct', 'revGrowth', 'eps'].some((k) => filled[k] != null && withPdf[k] == null);
+      if (changed) {
+        withPdf = { ...filled, figuresFrom: own.from };
+        if ((own.revGrowth && !r.revGrowth) || (own.eps && !r.eps)) withPdf.figuresFromPdf = true;
+        sectionFilled += 1;
+      }
     }
     all.push({ ...withPdf, ticker: ticker || null, company: ticker ? names.get(ticker) || r.named : r.named });
   }
@@ -171,7 +195,7 @@ const compact = (r) => Object.fromEntries(Object.entries({
   id: `${r.postId}:${r.ticker || r.named}`.replace(/\s+/g, ' '), broker: r.broker, ticker: r.ticker, company: r.company, named: r.named,
   kind: r.kind, upsidePct: r.upsidePct, rating: r.rating, stance: r.stance, target: r.target,
   revGrowth: r.revGrowth, eps: r.eps, epsCagr: r.epsCagr || undefined, epsSeries: r.epsSeries || undefined, epsLine: r.epsLine || undefined,
-  figuresFromPdf: r.figuresFromPdf || undefined, points: r.points, reportTitle: r.reportTitle,
+  figuresFromPdf: r.figuresFromPdf || undefined, figuresFrom: r.figuresFrom || undefined, points: r.points, reportTitle: r.reportTitle,
   targetRevision: r.targetRevision || undefined, ratingChangeWords: r.ratingChangeWords || undefined,
   publishedAt: r.publishedAt, url: r.url, urls: r.urls.length > 1 ? r.urls : undefined,
   previous: r.previous?.rating ? r.previous : undefined,
@@ -209,4 +233,4 @@ const sameReports = previousFile && strip(previousFile) === strip(out);
 const checkAge = previousFile?.captureCheckedAt && out.captureCheckedAt ? Date.parse(out.captureCheckedAt) - Date.parse(previousFile.captureCheckedAt) : Infinity;
 if (sameReports && checkAge < 3600e3) console.log('Broker reports unchanged; the check time moved less than an hour.');
 else writeFileSync(output, json);
-console.log(`${out.counts.reports} broker reports in ${BROKER_WINDOW_DAYS} days (${out.counts.resolved} resolved, ${out.counts.unresolved} unresolved) from ${out.counts.brokerPosts} of ${out.counts.archivedPosts} posts · ${(json.length / 1024).toFixed(0)} KB`);
+console.log(`${out.counts.reports} broker reports in ${BROKER_WINDOW_DAYS} days (${out.counts.resolved} resolved, ${out.counts.unresolved} unresolved) from ${out.counts.brokerPosts} of ${out.counts.archivedPosts} posts · ${sectionFilled} filled from a multi-company PDF · ${(json.length / 1024).toFixed(0)} KB`);

@@ -1423,6 +1423,22 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fnl-score-fail .fnl-score-num { background: rgb(var(--surface-rose-50, 253 236 236)); }
 .fnl-score-part { font-size: 11px; color: rgb(var(--text-slate-500, 107 104 128)); }
 .fnl-score-none { color: rgb(var(--text-slate-300, 146 141 161)); }
+/* Where a total came from: AI (read from the company's documents), Desk (typed), Part AI, or Quick (the
+   screen's financial proxy, not yet read). A word on the chip, never colour alone. */
+.fnl-src { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1.5; letter-spacing: .02em; vertical-align: top; white-space: nowrap; border: 1px solid transparent; }
+.fnl-src-ai, .fnl-src-desk { color: rgb(var(--text-indigo-700, 67 56 202)); background: rgb(var(--surface-indigo-50, 238 242 255)); border-color: rgb(var(--edge-indigo-200, 199 210 254)); }
+.fnl-src-part { color: rgb(var(--text-amber-700, 146 86 10)); background: rgb(var(--surface-amber-50, 253 243 226)); }
+.fnl-src-quick { color: rgb(var(--text-slate-500, 107 104 128)); background: transparent; border-color: rgb(var(--edge-slate-200, 226 232 240)); border-style: dashed; }
+/* Run AI for the companies on screen that only have the quick score (client call, 10 Dec 2026). */
+.fnl-runai-btn { border: 1px solid rgb(var(--edge-indigo-200, 199 210 254)); color: rgb(var(--text-indigo-700, 67 56 202)); background: rgb(var(--surface-white, 255 255 255)); }
+.fnl-runai-btn:hover { background: rgb(var(--surface-indigo-50, 238 242 255)); }
+.fnl-runai-armed { background: rgb(var(--surface-amber-50, 253 243 226)); border-color: rgb(var(--edge-amber-200, 253 230 138)); color: rgb(var(--text-amber-700, 146 86 10)); }
+.fnl-runai { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; color: rgb(var(--text-indigo-700, 67 56 202)); background: rgb(var(--surface-indigo-50, 238 242 255)); max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fnl-runai-spin { width: 10px; height: 10px; border-radius: 999px; border: 2px solid currentColor; border-right-color: transparent; animation: fnl-runai-spin .9s linear infinite; flex: none; }
+@keyframes fnl-runai-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .fnl-runai-spin { animation: none; } }
+.fnl-runai-stop { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: rgb(var(--text-slate-600, 71 85 105)); background: rgb(var(--surface-white, 255 255 255)); border: 1px solid rgb(var(--edge-slate-200, 226 232 240)); }
+.fnl-runai-note { font-size: 11px; color: rgb(var(--text-slate-500, 107 104 128)); white-space: nowrap; }
 
 /* The two toggles above the table: Financial ⟷ Qualitative columns, and Screened ⟷ Client list. */
 .fnl-modes { display: inline-flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -1474,6 +1490,16 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-hero-right { display: flex; align-items: center; gap: 10px; }
 .fwd-x { position: absolute; top: 14px; right: 16px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 22px; line-height: 1; color: rgb(var(--text-slate-400, 115 111 136)); background: rgb(var(--surface-slate-100, 239 234 221)); transition: transform 160ms var(--fwd-ease); }
 .fwd-x:active { transform: scale(0.94); }
+.fwd-full-btn { position: absolute; top: 14px; right: 52px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 16px; line-height: 1; color: rgb(var(--text-slate-500, 107 104 128)); background: rgb(var(--surface-slate-100, 239 234 221)); transition: transform 160ms var(--fwd-ease, ease); }
+.fwd-full-btn:active { transform: scale(0.94); }
+.fwd-brk-tg { display: inline-block; margin-left: 5px; padding: 0 4px; border-radius: 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .03em; color: rgb(var(--text-sky-700, 3 105 161)); background: rgb(var(--surface-sky-50, 240 249 255)); vertical-align: 1px; }
+.fwd-full-btn[aria-pressed="true"] { color: var(--brand-600, #8a6a1c); }
+@media (hover: hover) and (pointer: fine) { .fwd-full-btn:hover { background: rgb(var(--surface-slate-200, 228 221 205)); color: rgb(var(--text-slate-700, 61 58 82)); } }
+.fwd-hero { padding-right: 92px !important; }
+/* Full screen: the popup takes the whole window (minus a small margin); its body still scrolls inside. */
+#modal-container.fwd-fullscreen { max-width: none; width: 100%; margin: 0 auto; border-radius: 18px; }
+#modal-container.fwd-fullscreen .fwd { max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); height: calc(100dvh - 2rem); }
+@media (min-width: 640px) { #modal-container.fwd-fullscreen .fwd { max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); height: calc(100dvh - 4rem); } }
 .fwd-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 24px 22px; }
 .fwd-hero-id h3 { font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -.01em; color: rgb(var(--text-slate-900, 26 24 48)); margin: 0; }
 .fwd-hero-id p { font-size: 13px; color: rgb(var(--text-slate-500, 107 104 128)); margin: 3px 0 0; }
@@ -1564,6 +1590,13 @@ html[data-theme] [data-chatter-panel] [data-score-table] tbody tr { border-color
 .fwd-regen-ic { font-size: 13px; }
 .fwd-regen-spin { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--fwd-ink, #3a2d07) 25%, transparent); border-top-color: var(--fwd-ink, #3a2d07); animation: fwd-spin .7s linear infinite; }
 .fwd-regen-status { font-size: 12px; line-height: 1.45; color: rgb(var(--text-slate-500, 107 104 128)); }
+/* Client call, 10 Dec 2026: Generate AI sits beside the company name, top right, next to the score it
+   changes — reachable from both the Framework and the 5-Minute Idea views. */
+.fwd-hero-ai { display: flex; flex-direction: column; align-items: flex-end; max-width: 300px; }
+.fwd-hero-ai .fwd-regen-row { flex-direction: column; align-items: flex-end; gap: 4px; }
+.fwd-hero-ai .fwd-regen-status { max-width: 300px; font-size: 11.5px; text-align: right; }
+.fwd-hero-ai .fwd-regen-status:empty { display: none; }
+@media (max-width: 640px) { .fwd-hero-right { flex-wrap: wrap; } .fwd-hero-ai { align-items: flex-start; } .fwd-hero-ai .fwd-regen-row { align-items: flex-start; } .fwd-hero-ai .fwd-regen-status { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .fwd-regen-spin { animation: none; } }
 .fwd-trajs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 .fwd-traj { border: 1px solid rgb(var(--edge-slate-100, 239 234 221)); background: rgb(var(--surface-slate-50, 250 248 241)); border-radius: 11px; padding: 10px 12px; }

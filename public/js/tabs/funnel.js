@@ -38,6 +38,7 @@ import { frameworkRows, rankRows } from '../data/framework-rows.js';
 import { autoScoreIndex } from '../data/framework-autoscore.js';
 import { scorePill, gateBadge, shortLabel } from '../ui/framework-pills.js';
 import { openFrameworkDrill } from '../ui/framework-drill.js';
+import { ANSWER_EVENT, generateAnswer, newerAnswer, newerStoreAnswers } from '../data/framework-answer.js';
 import { getInsight } from '../data/ai-insights-data.js';
 
 export const meta = TAB_META.funnel;
@@ -59,6 +60,12 @@ let companies = [];              // the funnel-fundamentals rows (the screenable
 let fundByTicker = new Map();    // ticker → fundamentals row, for joining the financial columns
 let fwData = null;               // framework.json (rubric + the client's uploaded company list)
 let aiAnswers = null;            // framework-answers.json → companies map (AI reads), or null
+// The desk's on-demand AI reads (the popup's Generate button) that are newer than the committed file —
+// kept apart so a re-read of the file never drops them, and merged in by date (newer wins).
+let storeOverlay = {};
+let offAnswerEvent = null;
+let overlayChecked = 0;
+const OVERLAY_MIN_MS = 60_000;
 let autoIndex = null;            // ticker → deterministic financial proxy scores
 let inflection = new Set();
 let lastRes = null;
@@ -196,6 +203,20 @@ export function render(ctx) {
   // closing the box repaints, which brings the colleague's change in then.
   offIdeas ||= onFrameworkChange(() => { if (ctxRef && loaded && !savedForm) paint(); });
   offFrameworkWatch ||= watchFramework();
+  // An AI read generated from the company popup reaches the list at once (no reload, no wait for the
+  // nightly file): the row's score and its AI tag change as soon as the answer is saved.
+  if (!offAnswerEvent) {
+    const onAnswer = (e) => {
+      const t = String(e?.detail?.ticker || '').toUpperCase(), a = e?.detail?.answer;
+      if (!t || !a?.answers) return;
+      storeOverlay[t] = newerAnswer(storeOverlay[t], { ticker: t, ...a });
+      mergeOverlay();
+      pendingPaint = true;
+      if (ctxRef && loaded) paintWhenFree();
+    };
+    window.addEventListener(ANSWER_EVENT, onAnswer);
+    offAnswerEvent = () => window.removeEventListener(ANSWER_EVENT, onAnswer);
+  }
   try { const s = localStorage.getItem(STAGE_KEY); if (s && STAGES.some((x) => x.id === s)) selectedStage = s; } catch {}
   try { const m = localStorage.getItem(TABLEMODE_KEY); if (m === 'financial' || m === 'qualitative') tableMode = m; } catch {}
   try { const l = localStorage.getItem(LISTMODE_KEY); if (l === 'screened' || l === 'client') listMode = l; } catch {}
@@ -214,6 +235,7 @@ export function render(ctx) {
     ]).then(([rows, fw, answers]) => {
       applyData(rows, fw, answers);
       loaded = true;
+      refreshOverlay();
       // No validator baseline here: on a returning visit these bodies may be the service worker's held
       // copy, so a HEAD now would pair today's validator with yesterday's body. The first check therefore
       // re-reads all four fresh and takes its baseline from that read.
@@ -227,14 +249,44 @@ export function render(ctx) {
   paint();
   watchFreshness();
   revalidate();
+  refreshOverlay();
 }
 
 function applyData(rows, fw, answers) {
   companies = (rows || []).filter((c) => c && c.ticker);
   fundByTicker = new Map(companies.map((c) => [String(c.ticker).toUpperCase(), c]));
   fwData = fw && fw.criteria ? fw : { criteria: [], companies: [] };
-  aiAnswers = answers?.companies || null;
+  fileAnswers = answers?.companies || null;
+  mergeOverlay();
   autoIndex = autoScoreIndex(companies);
+}
+let fileAnswers = null;
+// The file's answers with the on-demand ones laid over them, each company's newer read winning.
+function mergeOverlay() {
+  const keys = Object.keys(storeOverlay);
+  if (!keys.length) { aiAnswers = fileAnswers; return; }
+  const out = { ...(fileAnswers || {}) };
+  for (const k of keys) out[k] = newerAnswer(out[k], storeOverlay[k]);
+  aiAnswers = out;
+}
+// Pull the store's newer on-demand answers (one list read; at most a minute apart) — every one of them,
+// a batch at a time — and repaint as each batch lands.
+let overlayReading = false;
+function refreshOverlay() {
+  if (overlayReading || Date.now() - overlayChecked < OVERLAY_MIN_MS) return;
+  overlayChecked = Date.now();
+  overlayReading = true;
+  const take = (found) => {
+    const keys = Object.keys(found || {});
+    if (!keys.length) return;
+    for (const k of keys) storeOverlay[k] = newerAnswer(storeOverlay[k], found[k]);
+    mergeOverlay();
+    pendingPaint = true;
+    if (ctxRef) paintWhenFree();
+  };
+  newerStoreAnswers({ ...(fileAnswers || {}), ...storeOverlay }, { onBatch: take })
+    .catch(() => {})
+    .finally(() => { overlayReading = false; });
 }
 
 // A file's validator from a header-only request: the ETag where the server sends one, else its
@@ -275,7 +327,7 @@ function revalidate(minGap = RETURN_MIN_MS) {
     };
     if (!Object.values(readOk).some(Boolean)) return false;          // every re-read failed: nothing moves
     const rowsMoved = screen.screenOk || screen.dashOk;
-    applyData(rowsMoved ? fundamentals.all() : companies, readOk['data/framework.json'] ? fw : fwData, answers || { companies: aiAnswers });
+    applyData(rowsMoved ? fundamentals.all() : companies, readOk['data/framework.json'] ? fw : fwData, answers || { companies: fileAnswers });
     // A file's validator is acknowledged only once ITS body was read now, so a failed read is retried.
     FRESHNESS_FILES.forEach((p, i) => { if (changed.has(p) && readOk[p]) fileTags.set(p, tags[i]); });
     pendingPaint = true;
@@ -308,11 +360,13 @@ function paintWhenFree() {
   pendingPaint = false;
   freshPaint();
 }
-function freshPaint() {
+function freshPaint() { keepTablePosition(paint); }
+// Run a repaint and put the table's scroll offset (and the page's) back where the reader left them.
+function keepTablePosition(repaint) {
   const sel = '.fnl-right [data-table-scroll]';
   const sc = ctxRef?.root?.querySelector(sel);
   const top = sc ? sc.scrollTop : 0, left = sc ? sc.scrollLeft : 0, pageY = window.scrollY;
-  paint();
+  repaint();
   if (!top && !left) return;
   // Rows after the first screenful stream in, so the offset is put back as they arrive (a few frames).
   let frames = 0;
@@ -329,10 +383,12 @@ function freshPaint() {
 
 function watchFreshness() {
   if (!onFreshVisible) {
-    onFreshVisible = () => { if (document.visibilityState === 'visible') revalidate(); };
+    // Returning to the page also asks the shared store for AI reads made while it was hidden (the store
+    // read keeps its own one-minute gate), so a colleague's Generate shows here without the 10-minute wait.
+    onFreshVisible = () => { if (document.visibilityState === 'visible') { revalidate(); refreshOverlay(); } };
     document.addEventListener('visibilitychange', onFreshVisible);
   }
-  if (!freshTimer) freshTimer = setInterval(() => { if (document.visibilityState !== 'visible') return; paintWhenFree(); revalidate(REVALIDATE_MS); }, REVALIDATE_MS);
+  if (!freshTimer) freshTimer = setInterval(() => { if (document.visibilityState !== 'visible') return; paintWhenFree(); revalidate(REVALIDATE_MS); refreshOverlay(); }, REVALIDATE_MS);
 }
 
 export function destroy() {
@@ -340,6 +396,7 @@ export function destroy() {
   offSavedWatch?.(); offSavedWatch = null;
   offIdeas?.(); offIdeas = null;
   offFrameworkWatch?.(); offFrameworkWatch = null;
+  offAnswerEvent?.(); offAnswerEvent = null;
   tableOff?.();
   tableOff = null;
   closeColMenu();
@@ -403,7 +460,7 @@ function paint() {
     <div class="fnl-grid${clientMode ? ' fnl-grid-noleft' : (collapsed ? ' fnl-collapsed' : '')}">
       ${asideHtml()}
       <section class="fnl-right" style="${stageStyle()}">
-        ${rightHead(rows.length)}
+        ${rightHead(rows, fw.byKey)}
         ${table.html}
       </section>
     </div>
@@ -440,16 +497,116 @@ function stageStyle() {
   return `--stage-c1:${c1};--stage-c2:${c2}`;
 }
 
-function rightHead(count) {
+function rightHead(rows, byKey) {
   const clientMode = listMode === 'client';
   return `<div class="fnl-right-head">
     <div class="fnl-right-title"><span class="fnl-right-dot" aria-hidden="true"></span>
       <span class="fnl-right-stage">${escapeHtml(clientMode ? 'Client list' : stageLabel(selectedStage))}</span>
-      <span class="fnl-right-count">${count} companies</span></div>
+      <span class="fnl-right-count">${rows.length} companies</span></div>
     <button type="button" class="fnl-seg fnl-ideas-toggle${ideasOnly ? ' fnl-seg-on' : ''}" data-fnl-ideas aria-pressed="${ideasOnly}"
       title="Show only the companies the desk marked 👍 — ideas found via the system">👍 Ideas${ideasCount() ? ` (${ideasCount()})` : ''}</button>
+    ${runAiButton(rows, byKey)}
     ${modeToggles()}
   </div>`;
+}
+
+// ---- Run AI for the companies on screen (client call, 10 Dec 2026) ---------------------------------
+// "Can I run the AI for this whole screen?" — yes, for the companies on the list that still carry only
+// the quick screen score (or no score), at most RUN_AI_CAP per press, in the list's own order (biggest
+// companies first on the financial view, the rubric's rank on the qualitative one). One company at a
+// time, because each read is a model call over that company's own documents; each finished read
+// reaches the list at once through ANSWER_EVENT. Nothing runs without a press, and the first press
+// only ARMS it (a second press inside RUN_AI_ARM_MS confirms), because it spends. Stop ends it after
+// the company being read now.
+export const RUN_AI_CAP = 20;
+const RUN_AI_ARM_MS = 6000;
+let runAi = null;        // { list:[{ticker,name}], index, done, failed, stopped, finished }
+let runAiVisible = null; // the table's visible rows (filtered + sorted), reported through countLabel
+let runAiByKey = null;
+let runAiArmedUntil = 0;
+let runAiArmTimer = null;
+
+export function runAiCandidates(rows, byKey, cap = RUN_AI_CAP) {
+  const out = [];
+  const seen = new Set();
+  for (const r of rows || []) {
+    const t = String(r?.ticker || '').toUpperCase();
+    if (!t || seen.has(t)) continue;
+    const kind = scoreSourceKind(byKey?.get(r.key));
+    if (kind === 'ai' || kind === 'desk') continue;
+    seen.add(t);
+    out.push({ ticker: t, name: r.name || t });
+    if (out.length >= cap) break;
+  }
+  return out;
+}
+
+// Keep the button's count in step with the table while the reader types a search or flips Watchlist,
+// without repainting the head (an armed confirm or a run in progress is left as it is).
+function syncRunAiButton() {
+  const btn = ctxRef?.root?.querySelector('[data-fnl-runai]');
+  if (!btn || Date.now() < runAiArmedUntil || (runAi && !runAi.finished)) return;
+  const n = runAiCandidates(runAiVisible || [], runAiByKey).length;
+  btn.hidden = n === 0;
+  btn.dataset.fnlRunaiCount = String(n);
+  btn.textContent = `Run AI (${n})`;
+}
+
+function runAiButton(rows, byKey) {
+  rows = runAiVisible || rows;
+  byKey = runAiByKey || byKey;
+  if (runAi && !runAi.finished) {
+    const n = runAi.list.length;
+    const at = Math.min(runAi.index + 1, n);
+    const cur = runAi.list[runAi.index];
+    return `<span class="fnl-runai fnl-runai-on" data-fnl-runai-state="running" role="status" aria-live="polite">
+      <span class="fnl-runai-spin" aria-hidden="true"></span>AI reading ${at} of ${n}${cur ? ` · ${escapeHtml(cur.name)}` : ''}
+      <button type="button" class="fnl-runai-stop" data-fnl-runai-stop>${runAi.stopped ? 'Stopping…' : 'Stop'}</button></span>`;
+  }
+  const cands = runAiCandidates(rows, byKey);
+  const last = runAi && runAi.finished
+    ? `<span class="fnl-runai-note" data-fnl-runai-state="finished">AI read ${runAi.done} of ${runAi.list.length}${runAi.failed ? ` · ${runAi.failed} could not be read` : ''}${runAi.stopped ? ' · stopped' : ''}</span>` : '';
+  // Rendered even at zero (hidden), so a search that brings quick-scored rows into view can show it.
+  const armed = cands.length > 0 && Date.now() < runAiArmedUntil;
+  const label = armed ? `Confirm: run AI for ${cands.length}?` : `Run AI (${cands.length})`;
+  const tip = `Read the company's own documents with AI for up to ${RUN_AI_CAP} companies shown in this table (search and Watchlist applied, in its order) that only have the quick score, one at a time. Each takes about a minute.`;
+  return `${last}<button type="button" class="fnl-seg fnl-runai-btn${armed ? ' fnl-runai-armed' : ''}" data-fnl-runai data-fnl-runai-count="${cands.length}"${cands.length ? '' : ' hidden'}
+    title="${escapeHtml(tip)}">${label}</button>`;
+}
+
+function repaintRunAi() {
+  if (!ctxRef || !loaded) return;
+  if (savedForm || colMenuOpen) { pendingPaint = true; return; }
+  // Typing in the table's search (or any field) defers the rebuild until focus leaves, exactly as an AI
+  // answer's repaint does; otherwise each step rebuilds the table and keeps the reader's place in it
+  // (Codex review, PR #1683).
+  if (readerBusy()) { pendingPaint = true; paintWhenFree(); return; }
+  keepTablePosition(repaintTable);
+}
+
+async function startRunAi() {
+  const fw = frameworkRowsFor(frameworkListCompanies());
+  const list = runAiCandidates(runAiVisible || orderedRows(activeDisplayRows(), fw), fw.byKey);
+  if (!list.length || (runAi && !runAi.finished)) return;
+  runAi = { list, index: 0, done: 0, failed: 0, stopped: false, finished: false };
+  repaintRunAi();
+  for (; runAi.index < list.length; runAi.index += 1) {
+    if (runAi.stopped) break;
+    repaintRunAi();
+    const { ticker, name } = list[runAi.index];
+    let job = generateAnswer({ ticker, name });
+    let end = await job.done.catch(() => job);
+    if (end?.status === 'failed' && /rate-limit|HTTP 429/.test(String(end.reason || ''))) {
+      await new Promise((r) => setTimeout(r, 60_000));
+      // Stop pressed during the minute's wait: do not start another paid run (Codex review, PR #1683).
+      if (runAi.stopped) break;
+      job = generateAnswer({ ticker, name });
+      end = await job.done.catch(() => job);
+    }
+    if (end?.status === 'done') runAi.done += 1; else runAi.failed += 1;
+  }
+  runAi.finished = true;
+  repaintRunAi();
 }
 
 function ideasCount() {
@@ -996,6 +1153,9 @@ function buildTable(rows, fwByKey) {
     // a header click still re-sorts for the rest of the visit.
     initialSort: qualitative ? { key: 'Total', dir: 'desc' } : { key: 'Framework', dir: 'desc' },
     exportName: `glow-framework-${listMode}-${qualitative ? 'qualitative' : 'financial'}`,
+    // Run AI reads the rows the reader can SEE — this table's search, Watchlist toggle and sort applied —
+    // so it never spends a model call on a hidden company. The table reports them on every change.
+    countLabel: (visible) => { runAiVisible = visible; runAiByKey = fwByKey; syncRunAiButton(); return null; },
     onRowClick: (r) => openDeepDive(r, fwByKey),
     rowActionLabel: () => 'Open the full view',
   });
@@ -1029,7 +1189,32 @@ function fwTotalCell(f) {
   return `<span class="fnl-score fnl-score-${tone}" title="Framework ${f.total} of ${f.max}${partial ? ` · ${f.scoredCount} of ${n} criteria scored` : ''}">
     <span class="fnl-score-num">${f.total}<span class="fnl-score-max">/${f.max}</span></span>
     <span class="fnl-score-meter" aria-hidden="true"><span style="transform:scaleX(${fill})"></span></span>
-  </span>${partial ? `<span class="fnl-score-part" title="${f.scoredCount} of ${n} criteria scored"> (${f.scoredCount}/${n})</span>` : ''}`;
+  </span>${partial ? `<span class="fnl-score-part" title="${f.scoredCount} of ${n} criteria scored"> (${f.scoredCount}/${n})</span>` : ''}${scoreSourceTag(f)}`;
+}
+
+// Where a total came from, on its face (client call, 10 Dec 2026: "these numbers are not AI generated,
+// so we can't rely on them"). AI = every scored question was read from the company's documents (or typed
+// by the desk); Quick = at least one is the screen's financial proxy, which an AI read can move a lot
+// (SBI Cards 2/10 quick, 5/10 AI). Open the company and press Generate AI to replace a Quick score.
+export function scoreSourceKind(f) {
+  if (!f || !f.scoredCount) return null;
+  if (!f.autoCount) return f.aiCount ? 'ai' : 'desk';
+  // "Part AI" needs a real AI reading: desk scores mixed with the screen's proxies are still Quick
+  // (Codex review, PR #1683), and the Quick tooltip says how many the desk typed.
+  return f.aiCount ? 'part' : 'quick';
+}
+function scoreSourceTag(f) {
+  const kind = scoreSourceKind(f);
+  if (!kind) return '';
+  const when = f.aiAnsweredAt ? ` (read ${String(f.aiAnsweredAt).slice(0, 10)})` : '';
+  const tip = {
+    ai: `AI score — read from the company's own documents${when}`,
+    desk: 'Scored by the desk',
+    part: `Part AI${when}: ${f.autoCount} of ${f.scoredCount} questions are still the quick screen score — Generate AI to read them all`,
+    quick: `${f.typedCount ? `Desk-typed for ${f.typedCount} of ${f.scoredCount} questions; the rest are the` : 'Quick score from'} screen's numbers, not an AI read yet — it can change a lot. Open the company and press Generate AI.`,
+  }[kind];
+  const label = { ai: 'AI', desk: 'Desk', part: 'Part AI', quick: 'Quick' }[kind];
+  return ` <span class="fnl-src fnl-src-${kind}" data-score-source="${kind}" title="${escapeHtml(tip)}">${label}</span>`;
 }
 function fwSort(f) {
   if (!f) return -2;
@@ -1103,6 +1288,21 @@ function cell(v, fmt, key, label, bands) {
 
 // ---- wiring -------------------------------------------------------------------
 function wireHead(root) {
+  root.querySelector('[data-fnl-runai]')?.addEventListener('click', () => {
+    if (Date.now() < runAiArmedUntil) {
+      runAiArmedUntil = 0; clearTimeout(runAiArmTimer);
+      startRunAi();
+      return;
+    }
+    runAiArmedUntil = Date.now() + RUN_AI_ARM_MS;
+    clearTimeout(runAiArmTimer);
+    runAiArmTimer = setTimeout(() => { runAiArmedUntil = 0; repaintRunAi(); }, RUN_AI_ARM_MS + 50);
+    repaintRunAi();
+    ctxRef?.root?.querySelector('[data-fnl-runai]')?.focus();
+  });
+  root.querySelector('[data-fnl-runai-stop]')?.addEventListener('click', () => {
+    if (runAi && !runAi.finished) { runAi.stopped = true; repaintRunAi(); }
+  });
   root.querySelector('[data-fnl-ideas]')?.addEventListener('click', () => {
     ideasOnly = !ideasOnly; try { localStorage.setItem(IDEAS_KEY, ideasOnly ? '1' : '0'); } catch {}
     tableView = null; paint();
@@ -1140,7 +1340,7 @@ function repaintTable() {
   const host = ctx.root.querySelector('.fnl-right');
   if (!host) return;
   const table = buildTable(rows, fw.byKey);
-  host.innerHTML = `${rightHead(rows.length)}${table.html}`;
+  host.innerHTML = `${rightHead(rows, fw.byKey)}${table.html}`;
   tableOff?.();
   tableView = table.view;
   tableOff = table.wire(ctx.root);
@@ -1351,7 +1551,7 @@ function liveUpdate() {
   const host = ctx.root.querySelector('.fnl-right');
   if (host) {
     const table = buildTable(rows, fw.byKey);
-    host.innerHTML = `${rightHead(rows.length)}${table.html}`;
+    host.innerHTML = `${rightHead(rows, fw.byKey)}${table.html}`;
     tableOff?.();
     tableView = table.view;
     tableOff = table.wire(ctx.root);

@@ -51,7 +51,7 @@ _NUM = re.compile(r'[^\d.]')
 # same honesty rule as the rest of the file: a figure only where the broker stated it, never invented.
 _FY = r'FY\s?\d{2,4}'
 # Bumped when the figures a PDF yields change, so the collector re-reads earlier reads once (G6).
-FIGURES_VERSION = 4
+FIGURES_VERSION = 5
 # A single-company note runs to ~6–20 pages; a daily pack or sector reprint runs to 28–70.
 COMPILATION_PAGES = 24
 
@@ -352,9 +352,144 @@ def extract_broker_figures(pdf_bytes):
     A long PDF (more than COMPILATION_PAGES pages) is a multi-company compilation — a daily pack or a
     sector reprint — so its first EPS table belongs to whichever company happens to lead it, not
     necessarily the one the post is about: its table is not read (the sentence patterns still are).
+
+    Every page (up to SECTION_PAGES) is also read for per-company figures — a company's own page and the
+    rows of a sector rating table (see company_figures) — so a morning note covering ten companies gives
+    each of them its own target and rating, instead of none.
     """
-    text, pages = _pdf_pages(pdf_bytes, 6)
-    return figures_from_text(text, read_table=pages <= COMPILATION_PAGES or single_company_initiation(text))
+    text, pages = _pdf_pages(pdf_bytes, SECTION_PAGES)
+    head = '\f'.join(text.split('\f')[:6])
+    figures = figures_from_text(head, read_table=pages <= COMPILATION_PAGES or single_company_initiation(head))
+    per = company_figures(text)
+    if per['sections']:
+        figures['sections'] = per['sections']
+    if per['rows']:
+        figures['rows'] = per['rows']
+    return figures
+
+
+# --- Client call (10 Dec 2026): one figure set PER COMPANY inside a multi-company PDF -------------------
+# A morning note ("Motilal Oswal's Morning India", "Antique Daily", a sector result review) covers several
+# companies, and the post names all of them — so the PDF's single figure set cannot be filed under any one
+# of them, and every one of those rows stayed blank. Two shapes carry one company's figures, and both are
+# read only where the PDF ITSELF ties the figure to the company:
+#   1) a company's OWN PAGE: a page whose opening text carries "CMP … TP …" — its heading (the text
+#      before the CMP, which names the company) travels with the figures, and the build files them under a
+#      report only when that heading names the report's company and no other report of the post;
+#   2) a SECTOR RATING TABLE row: "<Company> <rating> <CMP> <TP> <upside %>" (or the rating last) — kept
+#      only when the three numbers agree with each other (TP / CMP − 1 is the printed upside, within 1.5
+#      points), which a misread column, a market-cap figure or a page number cannot satisfy by accident.
+# Nothing is derived: the target, CMP and upside are the printed numbers; a page or row that fails a check
+# is dropped, never repaired.
+SECTION_PAGES = 60
+_PRICE = r'(?:₹|rs\.?\s*|inr\s*)?([\d,]+(?:\.\d+)?)'
+_CMP_TP = re.compile(r'\bCMP\b[^\d₹]{0,12}' + _PRICE + r'[\s\S]{0,120}?\b(?:TP|Target(?:\s+price)?)\b[^\d₹]{0,12}' + _PRICE, re.I)
+_PAREN_PCT = re.compile(r'^\s*\(?\s*([+-]?\d+(?:\.\d+)?)\s*%\s*\)?')
+# A page's rating beside its CMP/TP box, read only where it is plainly the rating: a word printed IN
+# CAPITALS ("BUY"), after an explicit "Rating:" / "Reco:" field, straight after the printed upside
+# ("(+4%) Neutral"), or standing alone on its line or between "|" ("| Buy |") — the last two only when the
+# word starts with a capital. A lower-case verb in a sentence ("We hold EPS estimates") is not a rating,
+# and a case-insensitive search alone invented one (Codex review, PR #1683).
+_RATING_FIELD = re.compile(r'\b(?:rating|reco(?:mmendation)?)\b\s*[:\-]?\s*(' + _RATING_WORDS + r')\b', re.I)
+_RATING_AFTER_UPSIDE = re.compile(r'^[ \t]*\(?\s*[+-]?\d+(?:\.\d+)?\s*%\s*\)?[ \t]*(' + _RATING_WORDS + r')\b', re.I)
+_RATING_ALONE = re.compile(r'(?:^|\|)[ \t]*(' + _RATING_WORDS + r')[ \t]*(?=$|\|)', re.I | re.M)
+
+
+def _page_rating(after):
+    after = after or ''
+    for pattern, capital in ((_RATING_FIELD, False), (_RATING, False), (_RATING_AFTER_UPSIDE, True), (_RATING_ALONE, True)):
+        m = pattern.search(after)
+        if m and (not capital or m.group(1)[:1].isupper()):
+            return m.group(1).upper()
+    return None
+_ROW_NUM = r'([\d,]+(?:\.\d+)?)'
+_ROW_RATING_FIRST = re.compile(
+    r'^\s*([A-Z][A-Za-z0-9&.\'()\- ]{1,60}?)\s+(' + _RATING_WORDS + r')\s+' + _ROW_NUM + r'\s+' + _ROW_NUM +
+    r'\s+\(?([+-]?\d+(?:\.\d+)?)\s*%?\)?(?:\s|$)', re.I)
+_ROW_RATING_LAST = re.compile(
+    r'^\s*([A-Z][A-Za-z0-9&.\'()\- ]{1,60}?)\s+' + _ROW_NUM + r'\s+' + _ROW_NUM +
+    r'\s+\(?([+-]?\d+(?:\.\d+)?)\s*%?\)?\s+(' + _RATING_WORDS + r')(?:\s|$)', re.I)
+
+
+def _num(token):
+    try:
+        v = float(_NUM.sub('', token or ''))
+    except ValueError:
+        return None
+    return v if v > 0 else None
+
+
+def _agrees(cmp_, target, upside):
+    """The printed upside is TP / CMP − 1 (in %), within 1.5 points."""
+    if not cmp_ or not target or upside is None:
+        return False
+    return abs((target / cmp_ - 1) * 100 - upside) <= 1.5
+
+
+def _sane_pair(cmp_, target):
+    return bool(cmp_ and target) and 0.3 <= target / cmp_ <= 3.0
+
+
+def company_figures(text):
+    """{'sections': [...], 'rows': [...]} — per-company figures read from a (multi-company) PDF's text."""
+    pages = (text or '').split('\f')
+    sections, rows, seen_rows = [], [], set()
+    for page in pages:
+        boxes = [m for m in _CMP_TP.finditer(page)]
+        # A company's own page carries its CMP/TP box near the top. A page with SEVERAL boxes is several
+        # companies' summaries (a morning note): each box keeps the heading just above it, and no growth or
+        # EPS sentence is filed under any of them, because nothing on the page says which block a sentence
+        # belongs to (Codex review, PR #1683 — a page boundary is not proof of company identity).
+        if not boxes or boxes[0].start() > 1500:
+            boxes = []
+        several = len(boxes) > 1
+        prev_end = 0
+        for i, m in enumerate(boxes):
+            cmp_, target = _num(m.group(1)), _num(m.group(2))
+            after = page[m.end(): m.end() + 60]
+            if several:
+                # The next company's heading and rating can sit within the window: on a shared page a rating
+                # counts only on the box's own line, and never past the next box (Codex review, PR #1683).
+                stop = boxes[i + 1].start() - m.end() if i + 1 < len(boxes) else len(after)
+                after = after[:stop].split('\n', 1)[0]
+            pct = _PAREN_PCT.match(after)
+            upside = float(pct.group(1)) if pct else None
+            if upside is not None and not _agrees(cmp_, target, upside):
+                upside = None
+                target = None if not _sane_pair(cmp_, target) else target
+            if target is not None and not _sane_pair(cmp_, target):
+                target = None
+            word = _page_rating(after)
+            head = re.sub(r'\s+', ' ', page[prev_end:m.start()]).strip()
+            head = head[-160:] if several else head[:160]
+            prev_end = m.end()
+            # Page-local: the words read beside the figures come from this page only. A following page
+            # may be another company's (a results note with no CMP/TP box), and nothing on it proves it
+            # continues this company — so its growth or EPS words are never filed under this heading.
+            body = None if several else page
+            if head and (target is not None or word):
+                sec = {'head': head, 'target': target, 'upsidePct': upside, 'rating': word,
+                       'revGrowth': _first(body, _REV_GROWTH) if body else None,
+                       'eps': _first(body, _EPS) if body else None}
+                sections.append({k: v for k, v in sec.items() if v is not None})
+        for line in page.split('\n'):
+            r = _ROW_RATING_FIRST.match(line)
+            if r:
+                name, word, c, t, u = r.group(1), r.group(2), _num(r.group(3)), _num(r.group(4)), float(r.group(5))
+            else:
+                r = _ROW_RATING_LAST.match(line)
+                if not r:
+                    continue
+                name, c, t, u, word = r.group(1), _num(r.group(2)), _num(r.group(3)), float(r.group(4)), r.group(5)
+            name = re.sub(r'\s+', ' ', name).strip(' .-')
+            # Only an IDENTICAL repeat is folded. Two rows for one company that disagree are both kept, so
+            # the build sees the disagreement and files neither (scripts/lib/broker-sections.mjs).
+            reading = (name.lower(), c, t, u, word.upper())
+            if len(name) < 3 or not _agrees(c, t, u) or reading in seen_rows:
+                continue
+            seen_rows.add(reading)
+            rows.append({'name': name, 'rating': word.upper(), 'cmp': c, 'target': t, 'upsidePct': u})
+    return {'sections': sections[:24], 'rows': rows[:60]}
 
 
 # G6: an INITIATING-COVERAGE report is one company however long it runs (a 60-page initiation is common),
@@ -403,3 +538,13 @@ def is_broker_document(post):
     if _channel_of(post) in _DEDICATED_BROKER_CHANNELS:
         return True  # a reviewed broker-research channel — every PDF is a report, whatever its filename
     return bool(_BROKER_HINT.search(f"{post.get('text') or ''} {name}"))
+
+
+# A post that names SEVERAL broker calls (a morning note's list of ideas, a sector review's ratings
+# table) — the PDFs whose per-company figures version 5 reads. Two or more lines that each read as a call.
+_CALL_LINE = re.compile(r'\bwith\s+\d+(?:\.\d+)?\s*%\s+(?:upside|downside)\b', re.I)
+
+
+def multi_company_post(post):
+    lines = [ln for ln in str((post or {}).get('text') or '').split('\n') if ln.strip()]
+    return sum(1 for ln in lines if _BROKER_HINT.search(ln) or _CALL_LINE.search(ln)) >= 2

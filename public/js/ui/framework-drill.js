@@ -25,7 +25,7 @@ import { fundTone, isGood, isBad, scoreTone, gateTone, totalTone, levelWords, em
 import { historyChipAttrs, wireMetricHistory } from './metric-history.js';
 import { thumbHtml, wireThumbs } from './idea-thumb.js';
 import { applyAiToRow } from '../data/framework-rows.js';
-import { readAnswer as readFwAnswer, generateAnswer as generateFwAnswer, inflightFor as fwAnswerInflight, shareable as fwShareable, normTicker } from '../data/framework-answer.js';
+import { readAnswer as readFwAnswer, generateAnswer as generateFwAnswer, inflightFor as fwAnswerInflight, shareable as fwShareable, normTicker, announceAnswer, newerAnswer } from '../data/framework-answer.js';
 
 // Confidence reads as a word plus a three-step meter, so low / medium / high can be told apart at a
 // glance down the column. An unrecognised word keeps the word and draws no meter.
@@ -121,6 +121,20 @@ function criterionRow(crit, row, ticker) {
   </section>`;
 }
 
+// Client call, 10 Dec 2026: the DCF figures "redirect to that dashboard, and we can do the DCF on any
+// company we want". The link is drawn only where the site knows the DCF dashboard's client address
+// (window.GLOW_DCF_DASHBOARD_URL, an https address) and the company has a ticker; it opens that company.
+export function dcfDashHref(ticker, base = globalThis.GLOW_DCF_DASHBOARD_URL) {
+  const t = String(ticker || '').trim().toUpperCase();
+  if (!t || typeof base !== 'string' || !/^https:\/\/[^\s#]+$/i.test(base.trim())) return null;
+  if (/\.workers\.dev(?:\/|$)/i.test(base)) return null;   // never a deployment link on a client surface
+  return `${base.trim().replace(/\/?$/, '/')}#${encodeURIComponent(t)}`;
+}
+function dcfDashLink(fund) {
+  const href = dcfDashHref(fund?.ticker);
+  return href ? `<p class="fwd-foot fwd-foot-tight"><a class="fwd-dcf-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Open ${escapeHtml(String(fund.ticker).toUpperCase())} in the DCF dashboard ↗</a></p>` : '';
+}
+
 function financialsStrip(fund) {
   if (!fund) return '';
   // A chip is green or red only where the 5-Minute Idea's own quick-read rule already calls that
@@ -171,7 +185,7 @@ function financialsStrip(fund) {
   const dashNote = fund.dcfDashFair != null
     ? `<p class="fwd-foot fwd-foot-tight">DCF dashboard figures are the desk’s DCF dashboard’s own (${fund.dcfDashMethod === 'ddm' ? 'a dividend model, used for financials' : 'a full cash-flow DCF'}), rebuilt weekly; its upside is against its price of ₹${escapeHtml(Math.round(fund.dcfDashPrice || 0).toLocaleString('en-IN'))} on ${fund.dcfDashBuiltAt ? escapeHtml(new Date(fund.dcfDashBuiltAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })) : 'its build date'}.</p>`
     : '';
-  return `<div class="fwd-sh">The numbers</div><div class="fwd-fchips">${chips}</div>${dcfNote}${dashNote}`;
+  return `<div class="fwd-sh">The numbers</div><div class="fwd-fchips">${chips}</div>${dcfNote}${dashNote}${dcfDashLink(fund)}`;
 }
 
 // A compact look at revenue and net profit over the years the company has filed — the "how has it
@@ -389,8 +403,11 @@ function brokerRow(r) {
     : '<span class="fwd-brk-na">—</span>';
   const note = r.points ? `<div class="fwd-brk-note">${escapeHtml(String(r.points))}</div>` : '';
   const href = /^https:\/\//i.test(String(r.url || '')) ? r.url : null;
+  // The notes are posts in a Telegram research channel, so the link opens Telegram — which asks for a
+  // Telegram sign-in to open the PDF (client call, 10 Dec 2026). Said on the link, not left to surprise.
+  const tg = href && /^https:\/\/t\.me\//i.test(href);
   const name = href
-    ? `<a class="fwd-brk-bname" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(r.broker)}’s note ↗">${escapeHtml(r.broker)}</a>`
+    ? `<a class="fwd-brk-bname" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(r.broker)}’s note ↗${tg ? ' — opens in Telegram (a Telegram sign-in opens the PDF)' : ''}">${escapeHtml(r.broker)}</a>${tg ? '<span class="fwd-brk-tg" aria-hidden="true" title="Opens in Telegram">TG</span>' : ''}`
     : `<span class="fwd-brk-bname">${escapeHtml(r.broker)}</span>`;
   return `<tr class="fwd-brk-row ${tone}">
     <td class="fwd-brk-broker">${name}${note}</td>
@@ -571,7 +588,7 @@ function wireRegenerateAnswers(root, { company, hasAi, row }, applyAnswer) {
       if (!alive()) return;
       const read = await readFwAnswer(ticker);
       if (!alive()) return;
-      if (read.status === 'found' && read.answer) { hadAnswer = true; applyAnswer(read.answer); idle('Updated just now · saved for the desk.'); }
+      if (read.status === 'found' && read.answer) { hadAnswer = true; applyAnswer(read.answer); announceAnswer(ticker, read.answer); idle('Updated just now · saved for the desk.'); }
       else if (read.status === 'none' && read.generating) pollSaved();
       else idle();
     }, 6000);
@@ -583,7 +600,12 @@ function wireRegenerateAnswers(root, { company, hasAi, row }, applyAnswer) {
   idle();
   readFwAnswer(ticker).then((read) => {
     if (!alive()) return;
-    if (read.status === 'found' && read.answer) { hadAnswer = true; applyAnswer(read.answer); idle(`Saved AI answers · generated ${dateShort(read.answer.answeredAt)}.`); }
+    // The desk's saved answer is shown unless the row already carries a NEWER read (the daily batch
+    // re-scores a company on new evidence) — an older on-demand answer must not replace a newer one.
+    if (read.status === 'found' && read.answer && row?.aiAnsweredAt && newerAnswer({ answeredAt: row.aiAnsweredAt }, read.answer) !== read.answer) {
+      hadAnswer = true; idle(`Showing the latest AI read · ${dateShort(row.aiAnsweredAt)}.`);
+    }
+    else if (read.status === 'found' && read.answer) { hadAnswer = true; applyAnswer(read.answer); idle(`Saved AI answers · generated ${dateShort(read.answer.answeredAt)}.`); }
     else if (read.status === 'none' && read.generating) { paint('Writing the answers…', { busy: true, status: 'Someone on the desk is generating this now — it will appear when ready.', tone: 'busy' }); pollSaved(); }
     // The desk's shared store holds no on-demand answer, but the panel may already be showing the
     // scheduled read's committed answers (framework-answers.json) — say so rather than "none yet".
@@ -592,6 +614,29 @@ function wireRegenerateAnswers(root, { company, hasAi, row }, applyAnswer) {
       : 'No AI answers yet — Generate reads this company’s documents and saves them for the desk.');
     else idle(); // no-store / unreadable: leave the Generate button quietly; a click still works
   });
+}
+
+// Client call, 10 Dec 2026 (the 5-Minute Idea's "screen size"): the popup can fill the screen. The choice
+// is remembered on this device; the modal's own size classes come back when it is switched off, and the
+// next popup opened starts from the remembered choice.
+const FULL_KEY = 'glow:fwd:full:v1';
+function wireFullScreen(root) {
+  const btn = root.querySelector('[data-fwd-full-toggle]');
+  const box = document.getElementById('modal-container');
+  if (!btn || !box) return;
+  const sizeClasses = [...box.classList].filter((c) => /^max-w-/.test(c) || /^my-\d/.test(c));
+  const set = (on) => {
+    box.classList.toggle('fwd-fullscreen', on);
+    for (const c of sizeClasses) box.classList.toggle(c, !on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '⤡' : '⤢';
+    btn.title = on ? 'Exit full screen' : 'Full screen';
+    btn.setAttribute('aria-label', btn.title);
+  };
+  let on = false;
+  try { on = localStorage.getItem(FULL_KEY) === '1'; } catch {}
+  set(on);
+  btn.addEventListener('click', () => { on = !on; set(on); try { localStorage.setItem(FULL_KEY, on ? '1' : '0'); } catch {} });
 }
 
 /**
@@ -609,7 +654,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   const html = `<div class="fwd" data-fwd-ticker="${escapeHtml(company.ticker || '')}">
     <header class="fwd-hero">
       <div class="fwd-hero-id"><h3>${escapeHtml(company.name || company.ticker || '')}</h3><p>${sub}</p>${thumbHtml(row?.key || company.key || company.ticker)}</div>
-      <div class="fwd-hero-right"><span data-fwd-total>${totalBadge(row, criteriaLen)}</span><button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
+      <div class="fwd-hero-right"><div class="fwd-hero-ai" data-fwd-regen-ai></div><span data-fwd-total>${totalBadge(row, criteriaLen)}</span><button type="button" class="fwd-full-btn" data-fwd-full-toggle aria-pressed="false" aria-label="Full screen" title="Full screen">⤢</button><button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
     </header>
     <div class="fwd-switch" role="tablist" aria-label="View">
       <button type="button" class="fwd-seg fwd-seg-on" data-fwd-view="framework" role="tab" aria-selected="true">Framework</button>
@@ -618,7 +663,6 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     <div class="fwd-body">
       <div data-fwd-panel="framework">
         <div class="fwd-sh">The framework</div>
-        <div class="fwd-regen" data-fwd-regen-ai></div>
         <div data-fwd-fw-body>${frameworkBody(criteria, row, fund, company)}</div>
       </div>
       <div data-fwd-panel="idea" hidden>${ideaBody({ company, criteria, row, fund, hasFull: !!onOpenFull })}</div>
@@ -628,6 +672,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   let disposeHistory = null, disposeThumb = null;
   openModal(html, { size: 'wide', onClose: () => { disposeHistory?.(); disposeHistory = null; disposeThumb?.(); disposeThumb = null; } });
   const root = document.getElementById('modal-content') || document;
+  wireFullScreen(root);
   const panels = [...root.querySelectorAll('[data-fwd-panel]')];
   const body = root.querySelector('.fwd-body');
   root.querySelectorAll('[data-fwd-view]').forEach((btn) => btn.addEventListener('click', () => {
