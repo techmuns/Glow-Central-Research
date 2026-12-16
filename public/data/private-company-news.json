@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T09:53:53.659Z",
+ "newsCapturedAt": "2026-12-16T13:56:29.202Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:14105275:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-16T08:51:21.000Z",
+   "firstSeenAt": "2026-12-16T10:00:12.220Z",
+   "title": "KKR-backed InCred Holdings shares rise up to 6% on debut day after muted listing gains",
+   "summary": "The stock climbed to a high of Rs 138.20 per share on the NSE, up 6.3 percent from its initial public offering (IPO) price of Rs 130.",
+   "url": "https://www.moneycontrol.com/news/business/markets/kkr-backed-incred-holdings-shares-rise-up-to-6-on-debut-day-after-muted-listing-gains-14105275.html",
+   "publisher": "Moneycontrol"
+  },
   {
    "id": "pcn:mint:www.livemint.com/market/stock-market-news/ipo-listings-today-veritas-finance-vs-incred-holdings-check-gains-discount-vs-share-price-band-buy-sell-or-hold-11797406869125.html:private:incredholdings",
    "entityId": "private:incredholdings",
@@ -441,5 +455,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-16T09:55:08.300Z"
+ "generatedAt": "2026-12-16T13:57:41.075Z"
 }

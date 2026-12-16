@@ -1,13 +1,31 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T09:53:53.659Z",
+ "newsCapturedAt": "2026-12-16T13:56:29.202Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 100,
+   "count": 98,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
+     "title": "NBFC vehicle loan AUM to grow 13% annually to ₹12 trillion by FY28: Crisil",
+     "url": "https://www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T11:24:11.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "NBFC"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/looking-for-best-fd-and-rd-rates-this-fintech-platform-brings-multiple-bank-and-nbfc-deposit-options-under-one-roof-11797413186968.html",
+     "title": "Looking for best FD and RD rates? This fintech platform brings multiple bank and NBFC deposit options under one roof",
+     "url": "https://www.livemint.com/money/personal-finance/looking-for-best-fd-and-rd-rates-this-fintech-platform-brings-multiple-bank-and-nbfc-deposit-options-under-one-roof-11797413186968.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T10:07:34.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "fintech"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
      "title": "GrowthCap Ventures launches ₹1,000 crore fund for deep tech, AI, fintech",
@@ -259,30 +277,21 @@
      "at": "2026-12-07T00:31:01.000Z",
      "firstSeenAt": "2026-12-07T01:08:27.250Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/flipkart-moves-to-hand-nbfc-licence-to-phonepe-duo-seek-rbi-nod-11796387071640.html",
-     "title": "Flipkart moves to transfer NBFC licence to PhonePe; duo seek RBI nod",
-     "url": "https://www.livemint.com/companies/news/flipkart-moves-to-hand-nbfc-licence-to-phonepe-duo-seek-rbi-nod-11796387071640.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T14:14:30.000Z",
-     "firstSeenAt": "2026-12-04T14:24:41.876Z",
-     "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/rbis-50-bps-rate-hike-impact-will-fintech-lenders-face-higher-funding-costs-what-it-means-for-loan-platforms-brokers-11796373225842.html",
-     "title": "RBI's 50 bps rate hike impact: Will fintech lenders face higher funding costs? What it means for loan platforms, brokers",
-     "url": "https://www.livemint.com/market/stock-market-news/rbis-50-bps-rate-hike-impact-will-fintech-lenders-face-higher-funding-costs-what-it-means-for-loan-platforms-brokers-11796373225842.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T09:11:32.000Z",
-     "firstSeenAt": "2026-12-04T12:18:05.091Z",
-     "term": "fintech"
     }
    ]
   },
   "Ecommerce": {
-   "count": 59,
+   "count": 60,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/median-ctc-for-festive-workers-rises-12-to-22-913-e-commerce-pays-most-126121600907_1.html",
+     "title": "Median CTC for festive workers rises 12% to ₹22,913; e-commerce pays most",
+     "url": "https://www.business-standard.com/finance/personal-finance/median-ctc-for-festive-workers-rises-12-to-22-913-e-commerce-pays-most-126121600907_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T11:32:30.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "e-commerce"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/flipkart-mulls-shopsy-shutdown-eyes-wider-trim-after-krishmurthys-exit/articleshow/136736300.cms",
      "title": "Flipkart mulls Shopsy shutdown, eyes wider trim",
@@ -543,20 +552,11 @@
      "at": "2026-12-02T07:34:50.000Z",
      "firstSeenAt": "2026-12-02T10:04:53.210Z",
      "term": "E-commerce"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/walmart-s-nicholas-joins-flipkart-leaders-to-bid-farewell-to-krishnamurthy-126120200029_1.html",
-     "title": "Walmart's Nicholas joins Flipkart leaders to bid farewell to Krishnamurthy",
-     "url": "https://www.business-standard.com/companies/news/walmart-s-nicholas-joins-flipkart-leaders-to-bid-farewell-to-krishnamurthy-126120200029_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T19:09:39.000Z",
-     "firstSeenAt": "2026-12-02T05:04:09.163Z",
-     "term": "Flipkart"
     }
    ]
   },
   "Enterprise Tech": {
-   "count": 47,
+   "count": 46,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/carrier-targets-1-billion-india-revenue-by-2030-bets-on-data-centre-boom-126121501285_1.html",
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 84,
+   "count": 83,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/aditya-birla-renewables-to-get-another-1-500-crore-from-blackrock-126121600267_1.html",
@@ -1309,8 +1309,71 @@
    ]
   },
   "AI": {
-   "count": 459,
+   "count": 460,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/hope-ai-investments-will-improve-profits-going-forward-l-t-cmd-126121600869_1.html",
+     "title": "AI investments should translate into higher profits over time: L&T CMD",
+     "url": "https://www.business-standard.com/industry/news/hope-ai-investments-will-improve-profits-going-forward-l-t-cmd-126121600869_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T11:44:50.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/openai-delays-unveiling-of-its-first-ai-hardware-device-until-2027-report-126121600918_1.html",
+     "title": "OpenAI delays unveiling of its first AI hardware device until 2027: Report",
+     "url": "https://www.business-standard.com/technology/tech-news/openai-delays-unveiling-of-its-first-ai-hardware-device-until-2027-report-126121600918_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T11:31:51.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/ai-drives-indian-it-sector-s-m-a-deal-value-to-record-6-6-billion-in-2026-126121600854_1.html",
+     "title": "AI drives Indian IT sector's M&A deal value to record $6.6 billion in 2026",
+     "url": "https://www.business-standard.com/technology/tech-news/ai-drives-indian-it-sector-s-m-a-deal-value-to-record-6-6-billion-in-2026-126121600854_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T10:59:09.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/canada-issues-ai-cyberattack-advisory-urges-citizens-to-plan-for-outages-126121600851_1.html",
+     "title": "Canada issues AI cyberattack advisory, urges citizens to plan for outages",
+     "url": "https://www.business-standard.com/technology/tech-news/canada-issues-ai-cyberattack-advisory-urges-citizens-to-plan-for-outages-126121600851_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T10:57:18.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/india-has-world-s-largest-ai-talent-pool-with-729-100-professionals-cbre-126121600808_1.html",
+     "title": "India has world's largest AI talent pool with 729,100 professionals: CBRE",
+     "url": "https://www.business-standard.com/finance/personal-finance/india-has-world-s-largest-ai-talent-pool-with-729-100-professionals-cbre-126121600808_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T10:40:41.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/india-tops-ai-talent-pool-rankings-among-15-nations-beats-us-china-cbre-126121600733_1.html",
+     "title": "India tops AI talent pool rankings among 15 nations, beats US, China: CBRE",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/india-tops-ai-talent-pool-rankings-among-15-nations-beats-us-china-cbre-126121600733_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T10:19:51.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/emergent-ai-platform-report-six-in-ten-builders-aim-to-monetise-projects-126121600737_1.html",
+     "title": "Six in 10 builders on AI platform Emergent are building to make money",
+     "url": "https://www.business-standard.com/industry/news/emergent-ai-platform-report-six-in-ten-builders-aim-to-monetise-projects-126121600737_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T09:58:15.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "AI"
+    },
     {
      "id": "investing:in.investing.com/analysis/citadel-securities-nohshad-shah-on-ai-inflation-and-the-federal-reserve-200641866",
      "title": "Citadel Securities’ Nohshad Shah on AI, Inflation and the Federal Reserve",
@@ -1516,69 +1579,6 @@
      "publisher": "Mint",
      "at": "2026-12-15T11:31:04.000Z",
      "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/apple-redesigns-health-app-with-ai-insights-and-health-age-what-s-new-126121500824_1.html",
-     "title": "Apple redesigns Health app with AI insights and Health Age: What's new",
-     "url": "https://www.business-standard.com/technology/tech-news/apple-redesigns-health-app-with-ai-insights-and-health-age-what-s-new-126121500824_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T10:33:47.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/nvidia-offers-amazon-extended-payment-window-of-up-to-a-year-for-ai-chips-meta-gets-90-days-heres-why-11797326320892.html",
-     "title": "Nvidia offers Amazon extended payment window of up to a year for AI chips, Meta gets 90 days; here's why",
-     "url": "https://www.livemint.com/companies/news/nvidia-offers-amazon-extended-payment-window-of-up-to-a-year-for-ai-chips-meta-gets-90-days-heres-why-11797326320892.html",
-     "publisher": "Mint",
-     "at": "2026-12-15T09:33:16.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/apple-s-siri-ai-can-now-cleanup-inbox-organise-photos-more-what-s-new-126121500635_1.html",
-     "title": "Apple's Siri AI can now cleanup inbox, organise photos, more: What's new",
-     "url": "https://www.business-standard.com/technology/tech-news/apple-s-siri-ai-can-now-cleanup-inbox-organise-photos-more-what-s-new-126121500635_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T08:51:26.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/ipo/phonepes-profit-turnaround-how-ai-lower-esop-costs-leaner-spending-are-reshaping-its-financials-ahead-of-ipo-launch-11797317417858.html",
-     "title": "PhonePe’s profit turnaround: How AI, lower ESOP costs, leaner spending are reshaping its financials ahead of IPO launch",
-     "url": "https://www.livemint.com/market/ipo/phonepes-profit-turnaround-how-ai-lower-esop-costs-leaner-spending-are-reshaping-its-financials-ahead-of-ipo-launch-11797317417858.html",
-     "publisher": "Mint",
-     "at": "2026-12-15T07:19:44.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/nvidia-offers-amazon-nearly-a-year-to-pay-for-its-advanced-ai-chip-orders-126121500410_1.html",
-     "title": "Nvidia offers Amazon nearly a year to pay for its advanced AI chip orders",
-     "url": "https://www.business-standard.com/technology/tech-news/nvidia-offers-amazon-nearly-a-year-to-pay-for-its-advanced-ai-chip-orders-126121500410_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T06:14:56.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/can-oracles-ai-boom-sustain-its-strong-revenue-growth/slideshow/136747841.cms",
-     "title": "Can Oracle's AI boom sustain its strong revenue growth?",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/can-oracles-ai-boom-sustain-its-strong-revenue-growth/slideshow/136747841.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-15T05:45:40.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/apple-delays-watch-ai-listening-features-indefinitely-amid-privacy-concerns-126121500160_1.html",
-     "title": "Apple delays watch AI listening features indefinitely amid privacy concerns",
-     "url": "https://www.business-standard.com/technology/tech-news/apple-delays-watch-ai-listening-features-indefinitely-amid-privacy-concerns-126121500160_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T03:14:44.000Z",
-     "firstSeenAt": "2026-12-15T03:27:04.257Z",
      "term": "AI"
     }
    ]
@@ -1912,6 +1912,15 @@
    "count": 27,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/companies/start-ups/vyomic-raises-11-5-million-satellite-navigation-gps-jamming-126121600803_1.html",
+     "title": "VyomIC raises $11.5 mn to develop GPS-jamming-resistant satellite network",
+     "url": "https://www.business-standard.com/companies/start-ups/vyomic-raises-11-5-million-satellite-navigation-gps-jamming-126121600803_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T10:30:38.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "satellite"
+    },
+    {
      "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
      "title": "GrowthCap Ventures launches ₹1,000 crore fund for deep tech, AI, fintech",
      "url": "https://www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
@@ -2144,15 +2153,6 @@
      "at": "2026-11-17T08:43:44.000Z",
      "firstSeenAt": "2026-11-17T09:10:16.253Z",
      "term": "deep tech"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/amazon-loses-40-internet-satellites-after-boeing-lockheed-s-vulcan-rocket-fails-here-s-what-happened-11794830130676.html",
-     "title": "Amazon loses 40 internet satellites after Boeing-Lockheed’s Vulcan rocket fails- Here’s what happened",
-     "url": "https://www.livemint.com/companies/amazon-loses-40-internet-satellites-after-boeing-lockheed-s-vulcan-rocket-fails-here-s-what-happened-11794830130676.html",
-     "publisher": "Mint",
-     "at": "2026-11-16T12:34:19.000Z",
-     "firstSeenAt": "2026-11-16T14:27:50.078Z",
-     "term": "satellites"
     }
    ]
   },
@@ -2365,7 +2365,7 @@
    ]
   },
   "Traveltech": {
-   "count": 46,
+   "count": 45,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/opinion/editorial/india-s-heritage-tourism-plan-needs-private-expertise-and-public-oversight-126121401423_1.html",
@@ -3723,8 +3723,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/tata-motors-pv-plans-rs-4000-crore-sanand-investment-capacity-expansion-126121600731_1.html",
+     "title": "Tata Motors PV to invest ₹4,000 cr in new manufacturing unit in Sanand",
+     "url": "https://www.business-standard.com/companies/news/tata-motors-pv-plans-rs-4000-crore-sanand-investment-capacity-expansion-126121600731_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T09:52:13.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-asks-defence-psus-to-step-up-r-d-modernise-manufacturing-126121500939_1.html",
      "title": "Rajnath Singh asks defence PSUs to step up R&D, modernise manufacturing",
@@ -3985,21 +3994,30 @@
      "at": "2026-11-26T17:44:11.000Z",
      "firstSeenAt": "2026-11-26T18:17:59.573Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/pli-scheme-to-help-telecom-manufacturers-remain-competitive-scindia-126112601600_1.html",
-     "title": "PLI scheme to help telecom manufacturers remain competitive: Scindia",
-     "url": "https://www.business-standard.com/economy/news/pli-scheme-to-help-telecom-manufacturers-remain-competitive-scindia-126112601600_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T17:39:35.000Z",
-     "firstSeenAt": "2026-11-26T18:17:59.573Z",
-     "term": "PLI scheme"
     }
    ]
   },
   "Oil & Gas": {
-   "count": 49,
+   "count": 50,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/india-us-trade-deal-to-benefit-lng-lpg-imports-more-than-crude-oil-flows-126121601006_1.html",
+     "title": "India-US trade deal to benefit LNG, LPG imports more than crude oil flows",
+     "url": "https://www.business-standard.com/economy/news/india-us-trade-deal-to-benefit-lng-lpg-imports-more-than-crude-oil-flows-126121601006_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T12:10:32.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "crude oil"
+    },
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/hdfc-bank-sbi-emerge-as-top-mutual-fund-value-gainers-in-november-bajaj-auto-ongc-lag-check-full-list-11797415544442.html",
+     "title": "HDFC Bank, SBI emerge as top mutual fund value gainers in November; Bajaj Auto, ONGC lag | Check full list",
+     "url": "https://www.livemint.com/market/stock-market-news/hdfc-bank-sbi-emerge-as-top-mutual-fund-value-gainers-in-november-bajaj-auto-ongc-lag-check-full-list-11797415544442.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T10:59:46.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "ONGC"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/india-s-crude-oil-imports-fall-16-in-november-to-lowest-since-august-126121600595_1.html",
      "title": "India's crude oil imports fall 16% in November to lowest since August",
@@ -4251,30 +4269,39 @@
      "at": "2026-11-30T07:34:51.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "LNG"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/qatars-lng-recovery-falls-short-as-winter-gas-demand-rises-200641485",
-     "title": "Qatar’s LNG Recovery Falls Short as Winter Gas Demand Rises",
-     "url": "https://in.investing.com/analysis/qatars-lng-recovery-falls-short-as-winter-gas-demand-rises-200641485",
-     "publisher": "Investing.com",
-     "at": "2026-11-30T07:08:00.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "LNG"
-    },
-    {
-     "id": "14089192",
-     "title": "Commodity Corner: Crude oil holds gains for second day on Middle East tensions; gold slips on rate hike concerns",
-     "url": "https://www.moneycontrol.com/news/business/commodities/commodity-corner-crude-oil-holds-gains-for-second-day-on-middle-east-tensions-gold-slips-on-rate-hike-concerns-14089192.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-11-26T02:08:46.000Z",
-     "firstSeenAt": "2026-11-26T03:06:04.898Z",
-     "term": "Crude oil"
     }
    ]
   },
   "Financial Services": {
    "count": 121,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
+     "title": "NBFC vehicle loan AUM to grow 13% annually to ₹12 trillion by FY28: Crisil",
+     "url": "https://www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T11:24:11.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "NBFC"
+    },
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/hdfc-bank-sbi-emerge-as-top-mutual-fund-value-gainers-in-november-bajaj-auto-ongc-lag-check-full-list-11797415544442.html",
+     "title": "HDFC Bank, SBI emerge as top mutual fund value gainers in November; Bajaj Auto, ONGC lag | Check full list",
+     "url": "https://www.livemint.com/market/stock-market-news/hdfc-bank-sbi-emerge-as-top-mutual-fund-value-gainers-in-november-bajaj-auto-ongc-lag-check-full-list-11797415544442.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T10:59:46.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "mutual fund"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/looking-for-best-fd-and-rd-rates-this-fintech-platform-brings-multiple-bank-and-nbfc-deposit-options-under-one-roof-11797413186968.html",
+     "title": "Looking for best FD and RD rates? This fintech platform brings multiple bank and NBFC deposit options under one roof",
+     "url": "https://www.livemint.com/money/personal-finance/looking-for-best-fd-and-rd-rates-this-fintech-platform-brings-multiple-bank-and-nbfc-deposit-options-under-one-roof-11797413186968.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T10:07:34.000Z",
+     "firstSeenAt": "2026-12-16T12:33:25.734Z",
+     "term": "NBFC"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/indiaus-trade-deal-which-equity-and-sectoral-mutual-fund-categories-could-deliver-big-money-gains-experts-weigh-in-11797409025614.html",
      "title": "India-US trade deal: Which equity and sectoral mutual fund categories could deliver big money gains? Experts weigh in",
@@ -4517,33 +4544,6 @@
      "at": "2026-12-10T10:37:00.000Z",
      "firstSeenAt": "2026-12-10T10:43:36.370Z",
      "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/mutual-fund-investors-redemptions-fiis-amfi-gold-etfs-11796888123893.html",
-     "title": "Mutual fund investors cash out, redemptions hit record high",
-     "url": "https://www.livemint.com/market/stock-market-news/mutual-fund-investors-redemptions-fiis-amfi-gold-etfs-11796888123893.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T08:38:50.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "Mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/smallcap-mutual-funds-lead-with-15-returns-in-2026-but-valuations-favour-large-and-mid-caps-expert-outlook-for-2027-11796886725291.html",
-     "title": "Small-cap mutual funds lead with 15% returns in 2026, but valuations favour large- and mid-caps: Expert outlook for 2027",
-     "url": "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-lead-with-15-returns-in-2026-but-valuations-favour-large-and-mid-caps-expert-outlook-for-2027-11796886725291.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T08:30:35.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/mutual-fund/spicejet-trading-suspension-indian-mutual-funds-exposure-sat-appeal-bse-126121000475_1.html",
-     "title": "SpiceJet trading halt unlikely to hurt Indian mutual funds, data shows",
-     "url": "https://www.business-standard.com/markets/mutual-fund/spicejet-trading-suspension-indian-mutual-funds-exposure-sat-appeal-bse-126121000475_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T07:39:42.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -4995,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-16T09:55:09.413Z"
+ "generatedAt": "2026-12-16T13:57:42.206Z"
 }
