@@ -108,6 +108,7 @@ test('S Screen parser keeps today, times, event types and year rollover without 
   assert.equal(upcomingRegionSkeleton('<p>No panel here</p>'), null);
   const links = upcomingLinks('<a href="/dash/10850427/upcoming/?p=2"><div>Upcoming events</div><span class="tag">3 Secret</span></a><a href="/company/SECRET/">Upcoming SECRET</a>');
   assert.deepEqual(links, ['/dash/10850427/upcoming/?p=… "upcoming events 9 w"', '/company/w/ "upcoming w"']);
+  assert.deepEqual(upcomingLinks('<a href="/agenda/x1/"><b>Upcoming Earnings</b> <i>4</i> events</a>'), ['/agenda/w/ "upcoming earnings 9 events"']);
   assert.equal(upcomingTime('12 p.m.'), '12:00');
   assert.equal(upcomingTime('12:15 a.m.'), '00:15');
 });

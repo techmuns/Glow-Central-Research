@@ -106,14 +106,25 @@ export function maskedPath(href) {
   let url;
   try { url = new URL(String(href || ''), 'https://www.screener.in'); } catch { return null; }
   if (url.origin !== 'https://www.screener.in') return '@external';
-  const path = url.pathname.split('/').map(seg => !seg ? '' : SAFE_SEGMENTS.has(seg.toLowerCase()) ? seg.toLowerCase() : /^\d+$/.test(seg) ? '9' : 'w').join('/');
+  // The first segment is one of Screener's own routes (company names live under /company/), so a
+  // plain lowercase route word is printed as it is; deeper segments stay masked.
+  const path = url.pathname.split('/').map((seg, i) => !seg ? '' : SAFE_SEGMENTS.has(seg.toLowerCase()) ? seg.toLowerCase()
+    : i === 1 && /^[a-z][a-z-]{0,23}$/.test(seg) ? seg : /^\d+$/.test(seg) ? '9' : 'w').join('/');
   const query = [...url.searchParams.keys()].filter(key => /^[a-z_]{1,20}$/i.test(key)).map(key => `${key}=…`).join('&');
   return path + (query ? `?${query}` : '');
 }
 /** Every link whose own text mentions "Upcoming", as masked paths: where the calendar moved to. */
 export function upcomingLinks(html) {
   return [...String(html || '').matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/a\s*>/gi)]
-    .filter(match => /\bupcoming\b/i.test(text(match[2]))).map(match => `${maskedPath(attr(match[1], 'href'))} "${safeText(match[2])}"`).slice(0, 10);
+    .filter(match => /\bupcoming\b/i.test(text(match[2]))).map(match => {
+      const path = maskedPath(attr(match[1], 'href'));
+      // A route link names its page right after "Upcoming" (navigation text, printed as it is);
+      // every later word goes through the same mask as the rest of the readout.
+      const words = text(match[2]).split(/\s+/);
+      const at = words.findIndex(word => /^upcoming$/i.test(word));
+      const route = path && !/^\/company\//.test(path) && path !== '@external' && at >= 0 && /^[a-z][a-z-]{0,15}$/i.test(words[at + 1] || '');
+      return `${path} "${route ? ['upcoming', words[at + 1].toLowerCase(), safeText(words.slice(at + 2).join(' '))].filter(Boolean).join(' ') : safeText(match[2])}"`;
+    }).slice(0, 10);
 }
 
 /** The tag-and-class skeleton after the "Upcoming" label, with words masked by safeText. */
