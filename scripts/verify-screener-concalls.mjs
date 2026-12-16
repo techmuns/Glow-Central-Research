@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { addResolvedTickers, parseScreenerConcallPage, parseScreenerMarketUpcomingPage, screenerTime } from './lib/screener-concalls.mjs';
-import { parseScreenerUpcomingPage as parseScreenerPortfolioUpcomingPage, upcomingDay, upcomingTime, upcomingDiagnostics } from './lib/screener-upcoming.mjs';
+import { parseScreenerUpcomingPage as parseScreenerPortfolioUpcomingPage, upcomingDay, upcomingTime, upcomingDiagnostics, upcomingRegionSkeleton } from './lib/screener-upcoming.mjs';
 import {
   enrichConcallScans,
   groupScreenerConcalls,
@@ -101,6 +101,11 @@ test('S Screen parser keeps today, times, event types and year rollover without 
   const safeShape = upcomingDiagnostics('<h3>Upcoming</h3><ul><li><strong>Tomorrow</strong></li><li><a href="/company/PRIVATE/">Private label</a></li></ul><form>secret</form>', observedAt);
   assert.equal(safeShape.dateLists, 1); assert.equal(safeShape.tomorrowHeadings, 1);
   assert(!JSON.stringify(safeShape).includes('Private')); assert(!JSON.stringify(safeShape).includes('secret'));
+  // The layout readout keeps tags, classes and calendar words, and masks every other word.
+  const layout = upcomingRegionSkeleton('<h3>Upcoming</h3><ul class="list"><li><strong>Tue, 8 Sep</strong></li><li><a href="/company/PRIVATE/"><span>Private label 3M</span></a><span class="badge sub">Result</span></li></ul><form><input value="secret">secret value</form>');
+  assert(layout.includes('<ul.list>') && layout.includes('"tue 9 sep"') && layout.includes('<a@company>') && layout.includes('<span.badge.sub>"result"'), layout);
+  for (const leak of ['Private', 'PRIVATE', 'secret', 'label', '3M']) assert(!layout.includes(leak), `layout leaks ${leak}: ${layout}`);
+  assert.equal(upcomingRegionSkeleton('<p>No panel here</p>'), null);
   assert.equal(upcomingTime('12 p.m.'), '12:00');
   assert.equal(upcomingTime('12:15 a.m.'), '00:15');
 });

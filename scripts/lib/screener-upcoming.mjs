@@ -85,6 +85,37 @@ function anchors(html) {
   }));
 }
 
+// Words a layout readout may print as they are: calendar words and the few nouns an empty or
+// redesigned panel would use. Every other word (company names, account labels, form values)
+// becomes "w", every number "9", so the readout shows the panel's shape and nothing it says.
+const SAFE_WORDS = new Set([...MONTHS.keys(), 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun',
+  'today', 'tomorrow', 'yesterday', 'upcoming', 'no', 'none', 'nothing', 'empty', 'events', 'event',
+  'results', 'result', 'concall', 'concalls', 'con-call', 'call', 'calls', 'board', 'meeting', 'agm',
+  'egm', 'postal', 'ballot', 'scheduled', 'a.m.', 'p.m.', 'am', 'pm', 'more', 'view', 'all', 'show',
+  'see', 'in', 'for', 'the', 'this', 'next', 'week', 'days', 'day', 'month', 'companies', 'company']);
+const safeText = (value) => text(value).split(/\s+/).filter(Boolean).slice(0, 8)
+  .map(word => { const w = word.toLowerCase().replace(/[,:;()]/g, '');
+    return /^\d+([.:]\d+)?$/.test(w) ? '9' : SAFE_WORDS.has(w) ? w : 'w'; }).join(' ');
+const safeClass = (attrs) => attr(attrs, 'class').split(/\s+/).filter(name => /^[a-z][a-z0-9_-]{0,30}$/i.test(name)).slice(0, 4);
+
+/** The tag-and-class skeleton after the "Upcoming" label, with words masked by safeText. */
+export function upcomingRegionSkeleton(html, limit = 140) {
+  const source = String(html || '');
+  const at = source.search(/>\s*Upcoming\b/i);
+  if (at < 0) return null;
+  const tokens = [];
+  for (const match of source.slice(at + 1, at + 40000).matchAll(/<(\/?)([a-z][a-z0-9]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/gi)) {
+    if (tokens.length >= limit) break;
+    if (match[4] !== undefined) { const shape = safeText(match[4]); if (shape) tokens.push(`"${shape}"`); continue; }
+    const tag = match[2].toLowerCase();
+    if (['script', 'style', 'svg', 'path', 'input', 'form', 'option'].includes(tag)) { tokens.push(`<${match[1]}${tag}>`); continue; }
+    const href = attr(match[3], 'href');
+    const kind = !href ? '' : /^\/company\//i.test(href) ? '@company' : /^\/watchlist\//i.test(href) ? '@watchlist' : /^https?:/i.test(href) ? '@external' : '@link';
+    tokens.push(`<${match[1]}${tag}${safeClass(match[3]).map(name => '.' + name).join('')}${kind}>`);
+  }
+  return tokens.join('');
+}
+
 // Counts and fixed flags only: a failing authenticated page must not leak HTML, account labels,
 // form values or source text into public workflow logs.
 export function upcomingDiagnostics(html, observedAt) {

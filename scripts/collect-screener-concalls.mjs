@@ -19,6 +19,7 @@ import {
   SCREENER_PORTFOLIO_WATCHLIST_ID,
   SCREENER_PORTFOLIO_WATCHLIST_NAME,
   upcomingDiagnostics,
+  upcomingRegionSkeleton,
 } from './lib/screener-upcoming.mjs';
 import {
   mergeScreenerConcallCapture,
@@ -44,6 +45,7 @@ let failureCode = null;
 let failureFeed = null;
 let documents = null;
 let failureDetail = null;
+let failureLayout = null;
 let failureShape = null;
 let confirmedCalendarShape = false;
 
@@ -296,6 +298,7 @@ async function main() {
           ]);
           failureDetail = diagnostics.get(error.message) || 'validation';
           failureShape = upcomingDiagnostics(html, checkedAt);
+          failureLayout = upcomingRegionSkeleton(html);
           throw collectionError('shape');
         }
       } catch (error) {
@@ -369,6 +372,8 @@ try {
   console.error(`Screener concall collection failed during ${stage}${location}. No credentials or page content were logged.`);
   if (failureDetail) console.error(`Portfolio calendar diagnostic: ${failureDetail}.`);
   if (failureShape) console.error(`Portfolio calendar structure: ${JSON.stringify(failureShape)}`);
+  // Tags, class names and calendar words only (upcomingRegionSkeleton masks every other word).
+  if (failureLayout) console.error(`Portfolio calendar layout: ${failureLayout}`);
   process.exitCode = 1;
 } finally {
   await browser?.close().catch(() => {});
