@@ -19,6 +19,11 @@ import {
   SCREENER_PORTFOLIO_WATCHLIST_ID,
   SCREENER_PORTFOLIO_WATCHLIST_NAME,
   upcomingDiagnostics,
+  upcomingRegionSkeleton,
+  upcomingLinks,
+  upcomingRegionSkeletons,
+  upcomingSources,
+  upcomingPanelAbsent,
 } from './lib/screener-upcoming.mjs';
 import {
   mergeScreenerConcallCapture,
@@ -44,6 +49,11 @@ let failureCode = null;
 let failureFeed = null;
 let documents = null;
 let failureDetail = null;
+let failureLayout = null;
+let portfolioPanelAbsent = false;
+let failureLinks = null;
+let failureRegions = null;
+let failureSources = null;
 let failureShape = null;
 let confirmedCalendarShape = false;
 
@@ -285,6 +295,13 @@ async function main() {
         try {
           return parseScreenerPortfolioUpcomingPage(html, checkedAt);
         } catch (error) {
+          // Screener took the Upcoming panel off the dashboard. The rest of this capture (documents,
+          // market invitations) is still good, so it is published and the portfolio calendar is left
+          // out: the Worker then reports it unavailable rather than empty, and the run warns.
+          if (error.message === 'Screener Upcoming panel unavailable or ambiguous' && upcomingPanelAbsent(html, checkedAt)) {
+            portfolioPanelAbsent = true;
+            return null;
+          }
           confirmedCalendarShape = await recognisedCalendarResponse(dashboard, page, 'portfolio', checkedAt);
           const diagnostics = new Map([
             ['Screener Upcoming panel unavailable or ambiguous', 'panel'],
@@ -296,6 +313,10 @@ async function main() {
           ]);
           failureDetail = diagnostics.get(error.message) || 'validation';
           failureShape = upcomingDiagnostics(html, checkedAt);
+          failureLayout = upcomingRegionSkeleton(html);
+          failureLinks = upcomingLinks(html);
+          failureRegions = upcomingRegionSkeletons(html);
+          failureSources = upcomingSources(html);
           throw collectionError('shape');
         }
       } catch (error) {
@@ -323,7 +344,7 @@ async function main() {
     pagesFetched,
     fullHistory: full,
     duplicatesRemoved,
-    portfolioUpcoming,
+    ...(portfolioUpcoming ? { portfolioUpcoming } : {}),
     rows: resolved.map((row) => ({ ...row, observedAt: checkedAt })),
     upcomingPublishedTotal: upcomingFirst.publishedTotal,
     upcomingPagesFetched,
@@ -338,6 +359,9 @@ async function main() {
   stage = 'artifact write';
   writeFileSync(output, bytes);
   writeDocumentCheckpoint(documentOutput, documents, 'complete');
+  if (portfolioPanelAbsent) {
+    console.log('::warning title=S Screen calendar not published::The S Screen dashboard no longer shows an Upcoming panel, so the portfolio calendar was not captured. Documents and the market-wide con-call invitations were published.');
+  }
   console.log(
     JSON.stringify({
       checkedAt: capture.checkedAt,
@@ -346,7 +370,7 @@ async function main() {
       duplicatesRemoved: capture.duplicatesRemoved,
       pagesFetched,
       fullHistory: full,
-      portfolioUpcoming: capture.portfolioUpcoming.length,
+      portfolioUpcoming: Array.isArray(capture.portfolioUpcoming) ? capture.portfolioUpcoming.length : null,
       upcomingPublishedTotal: capture.upcomingPublishedTotal,
       upcomingUniqueRecords: capture.upcoming.length,
       upcomingDuplicatesRemoved: capture.upcomingDuplicatesRemoved,
@@ -369,6 +393,11 @@ try {
   console.error(`Screener concall collection failed during ${stage}${location}. No credentials or page content were logged.`);
   if (failureDetail) console.error(`Portfolio calendar diagnostic: ${failureDetail}.`);
   if (failureShape) console.error(`Portfolio calendar structure: ${JSON.stringify(failureShape)}`);
+  // Tags, class names and calendar words only (upcomingRegionSkeleton masks every other word).
+  if (failureLayout) console.error(`Portfolio calendar layout: ${failureLayout}`);
+  if (failureLinks?.length) console.error(`Portfolio calendar links: ${JSON.stringify(failureLinks)}`);
+  failureRegions?.forEach((region, i) => console.error(`Portfolio calendar region ${i + 1}: ${region}`));
+  if (failureSources?.length) console.error(`Portfolio calendar sources: ${JSON.stringify(failureSources)}`);
   process.exitCode = 1;
 } finally {
   await browser?.close().catch(() => {});
