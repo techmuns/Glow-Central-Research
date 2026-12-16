@@ -435,8 +435,16 @@ def company_figures(text):
     pages = (text or '').split('\f')
     sections, rows, seen_rows = [], [], set()
     for page in pages:
-        m = _CMP_TP.search(page[:1500])
-        if m:
+        boxes = [m for m in _CMP_TP.finditer(page)]
+        # A company's own page carries its CMP/TP box near the top. A page with SEVERAL boxes is several
+        # companies' summaries (a morning note): each box keeps the heading just above it, and no growth or
+        # EPS sentence is filed under any of them, because nothing on the page says which block a sentence
+        # belongs to (Codex review, PR #1683 — a page boundary is not proof of company identity).
+        if not boxes or boxes[0].start() > 1500:
+            boxes = []
+        several = len(boxes) > 1
+        prev_end = 0
+        for m in boxes:
             cmp_, target = _num(m.group(1)), _num(m.group(2))
             after = page[m.end(): m.end() + 60]
             pct = _PAREN_PCT.match(after)
@@ -447,15 +455,17 @@ def company_figures(text):
             if target is not None and not _sane_pair(cmp_, target):
                 target = None
             word = _page_rating(after)
-            head = re.sub(r'\s+', ' ', page[:m.start()]).strip()[:160]
+            head = re.sub(r'\s+', ' ', page[prev_end:m.start()]).strip()
+            head = head[-160:] if several else head[:160]
+            prev_end = m.end()
             # Page-local: the words read beside the figures come from this page only. A following page
             # may be another company's (a results note with no CMP/TP box), and nothing on it proves it
             # continues this company — so its growth or EPS words are never filed under this heading.
-            body = page
+            body = None if several else page
             if head and (target is not None or word):
-                sec = {'head': head, 'target': target, 'upsidePct': upside,
-                       'rating': word,
-                       'revGrowth': _first(body, _REV_GROWTH), 'eps': _first(body, _EPS)}
+                sec = {'head': head, 'target': target, 'upsidePct': upside, 'rating': word,
+                       'revGrowth': _first(body, _REV_GROWTH) if body else None,
+                       'eps': _first(body, _EPS) if body else None}
                 sections.append({k: v for k, v in sec.items() if v is not None})
         for line in page.split('\n'):
             r = _ROW_RATING_FIRST.match(line)

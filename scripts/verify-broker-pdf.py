@@ -279,6 +279,11 @@ for text, want in (('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%)\nRating: Buy\n', '
                    ('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%) we add to the position\n', None)):
     got = (company_figures(text)['sections'] or [{}])[0].get('rating')
     ok(f'a page rating reads {want!r} from {text.splitlines()[-1]!r}', got == want)
+same = company_figures('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%) BUY\nBeta Ltd\nCMP: INR200 TP: INR250 (+25%) BUY\nRevenue growth of 42%. We cut EPS estimates.\n')
+ok('two company boxes on one page give two sections, each under its own heading', len(same['sections']) == 2
+   and 'Alpha' in same['sections'][0]['head'] and same['sections'][1]['head'].endswith('Beta Ltd') and same['sections'][1]['target'] == 250.0)
+ok('on a page with several companies, no growth or EPS sentence is filed under any of them',
+   all('revGrowth' not in x and 'eps' not in x for x in same['sections']))
 ok('a morning note post names several calls', multi_company_post({'text': 'Morning India\nSiemens, with 4% UPSIDE- x\nIndegene, with 23% UPSIDE- y'}))
 ok('a one-company post is not a multi-company post', not multi_company_post({'text': 'ICICI Securities sees 16% UPSIDE in Just Dial'}))
 
