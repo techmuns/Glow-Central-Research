@@ -85,6 +85,104 @@ function anchors(html) {
   }));
 }
 
+// Words a layout readout may print as they are: calendar words and the few nouns an empty or
+// redesigned panel would use. Every other word (company names, account labels, form values)
+// becomes "w", every number "9", so the readout shows the panel's shape and nothing it says.
+const SAFE_WORDS = new Set([...MONTHS.keys(), 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun',
+  'today', 'tomorrow', 'yesterday', 'upcoming', 'no', 'none', 'nothing', 'empty', 'events', 'event',
+  'results', 'result', 'concall', 'concalls', 'con-call', 'call', 'calls', 'board', 'meeting', 'agm',
+  'egm', 'postal', 'ballot', 'scheduled', 'a.m.', 'p.m.', 'am', 'pm', 'more', 'view', 'all', 'show',
+  'see', 'in', 'for', 'the', 'this', 'next', 'week', 'days', 'day', 'month', 'companies', 'company']);
+const safeText = (value) => text(value).split(/\s+/).filter(Boolean).slice(0, 8)
+  .map(word => { const w = word.toLowerCase().replace(/[,:;()]/g, '');
+    return /^\d+([.:]\d+)?$/.test(w) ? '9' : SAFE_WORDS.has(w) ? w : 'w'; }).join(' ');
+const safeClass = (attrs) => attr(attrs, 'class').split(/\s+/).filter(name => /^[a-z][a-z0-9_-]{0,30}$/i.test(name)).slice(0, 4);
+
+const SAFE_SEGMENTS = new Set(['dash', 'watchlist', 'watchlists', 'upcoming', 'concalls', 'concall', 'events',
+  'event', 'results', 'result', 'calendar', 'company', 'consolidated', 'news', 'announcements', 'screens',
+  'screen', 'feed', 'documents', 'docs', 'notebook', 'alerts', SCREENER_PORTFOLIO_WATCHLIST_ID]);
+/** Same-site link paths with every segment masked except the known route words and our watchlist id. */
+export function maskedPath(href) {
+  let url;
+  try { url = new URL(String(href || ''), 'https://www.screener.in'); } catch { return null; }
+  if (url.origin !== 'https://www.screener.in') return '@external';
+  // The first segment is one of Screener's own routes (company names live under /company/), so a
+  // plain lowercase route word is printed as it is; deeper segments stay masked.
+  const path = url.pathname.split('/').map((seg, i) => !seg ? '' : SAFE_SEGMENTS.has(seg.toLowerCase()) ? seg.toLowerCase()
+    : i === 1 && /^[a-z][a-z-]{0,23}$/.test(seg) ? seg : /^\d+$/.test(seg) ? '9' : 'w').join('/');
+  const query = [...url.searchParams.keys()].filter(key => /^[a-z_]{1,20}$/i.test(key)).map(key => `${key}=…`).join('&');
+  return path + (query ? `?${query}` : '');
+}
+/** Every link whose own text mentions "Upcoming", as masked paths: where the calendar moved to. */
+export function upcomingLinks(html) {
+  return [...String(html || '').matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/a\s*>/gi)]
+    .filter(match => /\bupcoming\b/i.test(text(match[2]))).map(match => {
+      const path = maskedPath(attr(match[1], 'href'));
+      // A route link names its page right after "Upcoming" (navigation text, printed as it is);
+      // every later word goes through the same mask as the rest of the readout.
+      const words = text(match[2]).split(/\s+/);
+      const at = words.findIndex(word => /^upcoming$/i.test(word));
+      const route = path && !/^\/company\//.test(path) && path !== '@external' && at >= 0 && /^[a-z][a-z-]{0,15}$/i.test(words[at + 1] || '');
+      return `${path} "${route ? ['upcoming', words[at + 1].toLowerCase(), safeText(words.slice(at + 2).join(' '))].filter(Boolean).join(' ') : safeText(match[2])}"`;
+    }).slice(0, 10);
+}
+
+/** Every attribute that names an upcoming/calendar/event resource (lazy panels load from these). */
+export function upcomingSources(html) {
+  const found = new Set();
+  for (const match of String(html || '').matchAll(/\s([a-z][a-z0-9:_-]*)\s*=\s*(["'])([^"']*?(?:upcoming|calendar|event)[^"']*)\2/gi)) {
+    const name = match[1].toLowerCase(), value = decode(match[3]);
+    // Only class and id values are markup names. Every other attribute (data-*, hx-*, title,
+    // aria-label, alt) can carry page or account text, so it goes through the word mask.
+    const markup = /^(?:class|id)$/.test(name);
+    const shown = /^(?:\/|https?:)/i.test(value) ? maskedPath(value)
+      : markup ? value.split(/\s+/).filter(word => /^[a-z][a-z0-9_-]{0,30}$/.test(word)).slice(0, 6).join(' ') : safeText(value);
+    found.add(`${name}=${shown}`);
+    if (found.size >= 20) break;
+  }
+  return [...found];
+}
+
+/** The tag-and-class skeleton around each "Upcoming" label, with words masked by safeText. */
+export function upcomingRegionSkeletons(html, limit = 50) {
+  const source = String(html || '');
+  return [...source.matchAll(/>\s*Upcoming\b/gi)].slice(0, 6).map(match => {
+    const start = Math.max(0, source.lastIndexOf('<', Math.max(0, source.lastIndexOf('<', Math.max(0, source.lastIndexOf('<', match.index) - 1)) - 1)));
+    return upcomingRegionSkeleton(source.slice(start), limit, true);
+  });
+}
+
+/** The tag-and-class skeleton after the "Upcoming" label, with words masked by safeText. */
+export function upcomingRegionSkeleton(html, limit = 140, fromStart = false) {
+  const source = String(html || '');
+  const at = fromStart ? -1 : source.search(/>\s*Upcoming\b/i);
+  if (!fromStart && at < 0) return null;
+  const tokens = [];
+  for (const match of source.slice(at + 1, at + 40000).matchAll(/<(\/?)([a-z][a-z0-9]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/gi)) {
+    if (tokens.length >= limit) break;
+    if (match[4] !== undefined) { const shape = safeText(match[4]); if (shape) tokens.push(`"${shape}"`); continue; }
+    const tag = match[2].toLowerCase();
+    if (['script', 'style', 'svg', 'path', 'input', 'form', 'option'].includes(tag)) { tokens.push(`<${match[1]}${tag}>`); continue; }
+    const href = attr(match[3], 'href');
+    const kind = !href ? '' : /^\/company\//i.test(href) ? '@company' : /^\/watchlist\//i.test(href) ? '@watchlist' : /^https?:/i.test(href) ? '@external' : '@link';
+    tokens.push(`<${match[1]}${tag}${safeClass(match[3]).map(name => '.' + name).join('')}${kind}>`);
+  }
+  return tokens.join('');
+}
+
+/**
+ * True when the dashboard carries no Upcoming panel at all: no list dated like the panel, and the word
+ * "Upcoming" appears only inside navigation links (Screener's "Upcoming IPOs", added on 14 Dec 2026
+ * when the dashboard's portfolio Upcoming panel was taken away). A panel that is present but cannot
+ * be read (a redesigned row, a missing label, two candidate lists) is NOT absent and still fails.
+ */
+export function upcomingPanelAbsent(html, observedAt) {
+  const shape = upcomingDiagnostics(html, observedAt);
+  if (shape.dateLists || shape.dateHeadings || shape.tomorrowHeadings || shape.upcomingHeading) return false;
+  const outsideLinks = String(html || '').replace(/<a\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/a\s*>/gi, '');
+  return !/>\s*Upcoming\b/i.test(outsideLinks);
+}
+
 // Counts and fixed flags only: a failing authenticated page must not leak HTML, account labels,
 // form values or source text into public workflow logs.
 export function upcomingDiagnostics(html, observedAt) {

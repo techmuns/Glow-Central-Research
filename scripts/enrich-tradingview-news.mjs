@@ -13,7 +13,7 @@ import { tradingViewTargets, readTradingViewNews, tradingViewPageUrl } from './l
 const DATA = fileURLToPath(new URL('../public/data/', import.meta.url));
 
 export async function enrichTradingViewNews({ dataDir = DATA, portfolio = null, fetcher = fetch,
-  isolated = false, now = Date.now(), budgetMs = (isolated ? 8 : 6) * 60000, spacingMs = 1250, maxRequests = Infinity,
+  isolated = false, now = Date.now(), budgetMs = (isolated ? 11 : 6) * 60000, spacingMs = 1250, maxRequests = Infinity,
   sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), clock = Date.now,
   checkpointEvery = 20, onProgress = () => {} } = {}) {
   // The frequent lane owns a separate write set, including its verified portfolio checkpoint.
@@ -34,6 +34,9 @@ export async function enrichTradingViewNews({ dataDir = DATA, portfolio = null, 
   const state = readJson(statePath, { ...legacy, version: 1, entries: legacy.entries || {} });
   const targets = tradingViewTargets(entities, directory, { nseEntries: [...(nse.sme?.entries || []), ...(nse.equity?.entries || [])],
     previousEntries: state.entries });
+  // The isolated lane must read every planned symbol in one run: GitHub runs it every few hours,
+  // not every 15 minutes, so a symbol left for "the next run" is hours stale by the time it is read.
+  // 363 symbols at ~1.37 s each is ~8.3 minutes (16 Dec 2026); 11 minutes leaves room for ~470.
   const at = new Date(now).toISOString(), started = clock(), deadline = started + budgetMs;
   const captureNow = () => now + clock() - started;
   const active = new Set(entities.map(e => e.entityId));

@@ -699,6 +699,12 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   Then the super-investor read was red twice when run soon after another run: Cloudflare can answer
   from a saved copy older than the book the last run captured, and that was filed as a failure for
   all 90. The newer book we already hold is now kept and the run is not red for it.
+- **16 Dec 2026 — Screener con-call job (PR #1684)** — Screener took the portfolio **Upcoming** panel off
+  the S Screen dashboard on 14 Dec (only an "Upcoming IPOs" menu link is left), and our job stopped on it,
+  so nothing from Screener was published for two days (con-call documents, market con-call invites). It now
+  publishes the rest and warns; the portfolio calendar shows as unavailable (never as an empty week). Book
+  con-calls still reach the Earnings Calendar through the market-wide invite list, and results through
+  Moneycontrol's calendar. First run after the fix: 5,202 documents (10 new) and 3 invites.
 - **16 Dec 2026 — red background jobs (PR #1682)** — Fixed what turned eight scheduled jobs red:
   **NSE company list** answers runners only with browser headers and moved to nseindia.in (list read again:
   2,661 main-board + 587 SME); **filings health** now holds the family book (187 companies) to the 48-hour
@@ -730,6 +736,16 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   table whose CMP, target and upside agree — and a figure is filed only where the PDF names that company.
   This fills in over the next runs as the collector re-reads recent PDFs (50 a run). Re-run on the call's
   companies: Cupid 9 → 7, Aditya Infotech 8 → 8, SBI Cards 2 → 5, Jindal Stainless 2 → 5.
+  After review: a broker page names a rating only where it is printed as one (not "we hold estimates");
+  a heading naming a sister group company or a second, unrelated company is filed under neither; two
+  readings that disagree on target or rating give the company neither; a page carrying several company
+  boxes gives each its own heading and rating line and no growth/EPS sentence; a stored AI answer is
+  re-checked against the same rules as a fresh one; "Part AI" needs a real AI reading; holdings stay first
+  in the batch; Run AI keeps the table's scroll and never interrupts typing.
+- **16 Dec 2026 — BSE retry (PR #1685) and TradingView (PR #1686)** — BSE's announcement reader now retries
+  a page that times out or drops the connection (BSE was slow all morning; the scheduled run had failed
+  twice and passed on main straight after the merge). TradingView's news run gets 11 minutes instead of 8
+  (the 18-minute job limit covers it) and Surana Telecom's BSE symbol is read as `SURANAT_P`.
 
 ## Full transcript (as shared by the user, unedited)
 
