@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-15T21:52:10.453Z",
+ "newsCapturedAt": "2026-12-16T04:18:22.314Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 84,
+   "count": 83,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/rooftop-solar-economics-face-a-reset-as-india-proposes-new-storage-rules-126121501278_1.html",
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "14104730",
+     "title": "Bulk Deals: Vijay Kedia buys 2.9% stake in Bajaj Healthcare; Alpha Alternatives acquires 1.72% in Yatra Online",
+     "url": "https://www.moneycontrol.com/news/business/markets/bulk-deals-vijay-kedia-buys-2-9-stake-in-bajaj-healthcare-alpha-alternatives-acquires-1-72-in-yatra-online-14104730.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-15T16:08:48.000Z",
+     "firstSeenAt": "2026-12-16T04:18:22.314Z",
+     "term": "Healthcare"
+    },
     {
      "id": "business-standard:www.business-standard.com/budget/news/medtech-mncs-seek-lower-import-duties-ahead-of-union-budget-2027-28-126121300761_1.html",
      "title": "Medtech MNCs seek lower import duties ahead of Union Budget 2027-28",
@@ -1300,7 +1309,7 @@
    ]
   },
   "AI": {
-   "count": 451,
+   "count": 447,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/j-p-morgan-jefferies-cut-sp-500-targets-as-ai-risks-and-fed-uncertainty-cloud-outlook/articleshow/136767535.cms",
@@ -1900,7 +1909,7 @@
    ]
   },
   "Deeptech": {
-   "count": 29,
+   "count": 26,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/dubais-lab-of-future-expands-to-mumbai-how-it-aims-to-strengthen-deep-tech-learning-11797146756182.html",
@@ -2135,33 +2144,6 @@
      "at": "2026-11-16T09:15:24.000Z",
      "firstSeenAt": "2026-11-16T09:39:23.977Z",
      "term": "quantum computing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/oister-global-launches-deep-tech-fund-with-potential-600-crore-corpus-126111500489_1.html",
-     "title": "Oister Global launches deep-tech fund with potential ₹600 crore corpus",
-     "url": "https://www.business-standard.com/companies/start-ups/oister-global-launches-deep-tech-fund-with-potential-600-crore-corpus-126111500489_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-16T00:33:20.000Z",
-     "firstSeenAt": "2026-11-16T00:46:47.772Z",
-     "term": "deep-tech"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/start-ups/oister-global-deep-tech-fund-rs-600-crore-startup-ipo-plans-11794646321044.html",
-     "title": "With nine portfolio firms eyeing IPOs, Oister Global launches  ₹600 cr deep-tech fund",
-     "url": "https://www.livemint.com/companies/start-ups/oister-global-deep-tech-fund-rs-600-crore-startup-ipo-plans-11794646321044.html",
-     "publisher": "Mint",
-     "at": "2026-11-16T00:30:23.000Z",
-     "firstSeenAt": "2026-11-16T00:46:47.772Z",
-     "term": "deep-tech"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/jio-satellites-skyroot-spacex-tariffs-satcom-cosmos-11794737248227.html",
-     "title": "Jio explores Indian launch partners for satellite constellation; rocket capacity a hurdle",
-     "url": "https://www.livemint.com/companies/news/jio-satellites-skyroot-spacex-tariffs-satcom-cosmos-11794737248227.html",
-     "publisher": "Mint",
-     "at": "2026-11-16T00:18:22.000Z",
-     "firstSeenAt": "2026-11-16T00:46:47.772Z",
-     "term": "satellite"
     }
    ]
   },
@@ -3732,7 +3714,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-asks-defence-psus-to-step-up-r-d-modernise-manufacturing-126121500939_1.html",
@@ -4007,7 +3989,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 47,
+   "count": 46,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/psu-dividend-king-ongc-bpcl-indian-oil-or-chennai-petro-which-oil-gas-psu-pays-most-keeps-raising-dividend-11797335261081.html",
@@ -5013,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-15T21:53:27.625Z"
+ "generatedAt": "2026-12-16T04:19:39.118Z"
 }

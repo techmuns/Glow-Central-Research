@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-15T21:52:10.453Z",
+ "newsCapturedAt": "2026-12-16T04:18:22.314Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:14104808:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-16T01:20:55.000Z",
+   "firstSeenAt": "2026-12-16T04:18:22.314Z",
+   "title": "Stocks to Watch Today: HDFC Bank, Sansera Engg, Maruti Suzuki, HG Infra, Nykaa, Saatvik Green Energy, Craftsman Automation, InCred Holdings in focus on 16 December",
+   "summary": "Stocks to Watch, 16 Dec: Stocks like HDFC Bank, Sansera Engineering, HG Infra Engineering, Nykaa, Saatvik Green Energy, Craftsman Automation, InCred Holdings, Veritas Finance, Maruti Suzuki India, Firstsource Solutions, and Juniper Hotels will be in focus on December 16.",
+   "url": "https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-hdfc-bank-sansera-engg-maruti-suzuki-hg-infra-nykaa-saatvik-green-energy-craftsman-automation-incred-holdings-in-focus-on-16-december-14104808.html",
+   "publisher": "Moneycontrol"
+  },
   {
    "id": "pcn:mint:www.livemint.com/market/stock-market-news/tmc-transformers-d-tmc-transformers-vs-integris-medtech-vs-travelstack-tech-check-gains-discount-vs-share-price-band-11796964671196.html:private:integrismedtech",
    "entityId": "private:integrismedtech",
@@ -399,5 +413,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-15T21:53:26.476Z"
+ "generatedAt": "2026-12-16T04:19:38.114Z"
 }
