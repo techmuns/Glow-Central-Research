@@ -1,4 +1,4 @@
-// verify-client-call-ui.mjs — the client call of 10 Dec 2026, driven in a real browser against the committed
+// verify-framework-client-call-ui.mjs — the client call of 10 Dec 2026, driven in a real browser against the committed
 // site. Serves public/ itself and stands up an in-memory /api/framework-answer, so it boots offline and
 // never spends a model call. Asserts:
 //   - every scored Framework total says where it came from (AI / Desk / Part AI / Quick), in words;
@@ -157,5 +157,5 @@ try {
   await browser.close();
   server.close();
 }
-console.log(failed ? '\nverify-client-call-ui: FAILED' : '\nverify-client-call-ui: OK');
+console.log(failed ? '\nverify-framework-client-call-ui: FAILED' : '\nverify-framework-client-call-ui: OK');
 process.exit(failed ? 1 : 0);
