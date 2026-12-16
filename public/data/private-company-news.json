@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T13:56:29.202Z",
+ "newsCapturedAt": "2026-12-16T16:40:37.078Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:economic-times:economictimes.indiatimes.com/markets/stocks/news/incred-holdings-shares-bounce-back-after-tepid-debut-end-8-5-pc-higher/articleshow/136792336.cms:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-16T13:21:47.000Z",
+   "firstSeenAt": "2026-12-16T13:58:36.525Z",
+   "title": "InCred Holdings shares bounce back after tepid debut; end 8.5 pc higher",
+   "summary": "InCred Holdings shares ended higher on debut, recovering from an initial listing discount on both exchanges. The stock listed at Rs 129 on BSE and Rs 129.80 on NSE, below its Rs 130 issue price. It closed at Rs 139.70 on BSE and Rs 141.09 on NSE, rising 7.46 and 8.53 per cent respectively. The Rs 1,494-crore IPO was subscribed 4.41 times, with fresh shares and an offer for sale.",
+   "url": "https://economictimes.indiatimes.com/markets/stocks/news/incred-holdings-shares-bounce-back-after-tepid-debut-end-8-5-pc-higher/articleshow/136792336.cms",
+   "publisher": "Economic Times"
+  },
   {
    "id": "pcn:14105275:private:incredholdings",
    "entityId": "private:incredholdings",
@@ -455,5 +469,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-16T13:57:41.075Z"
+ "generatedAt": "2026-12-16T18:24:43.282Z"
 }

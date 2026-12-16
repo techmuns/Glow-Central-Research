@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T13:56:29.202Z",
+ "newsCapturedAt": "2026-12-16T16:40:37.078Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 98,
+   "count": 96,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 60,
+   "count": 61,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/instamart-in-2026-3-59-lakh-on-cat-food-83-729-rakhis-ordered-in-an-hour-126121601071_1.html",
+     "title": "Instamart in 2026: ₹3.59 lakh on cat food, 83,729 rakhis ordered in an hour",
+     "url": "https://www.business-standard.com/industry/news/instamart-in-2026-3-59-lakh-on-cat-food-83-729-rakhis-ordered-in-an-hour-126121601071_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T12:35:04.000Z",
+     "firstSeenAt": "2026-12-16T13:58:36.525Z",
+     "term": "Instamart"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/median-ctc-for-festive-workers-rises-12-to-22-913-e-commerce-pays-most-126121600907_1.html",
      "title": "Median CTC for festive workers rises 12% to ₹22,913; e-commerce pays most",
@@ -543,15 +552,6 @@
      "at": "2026-12-02T14:12:55.000Z",
      "firstSeenAt": "2026-12-03T04:09:02.487Z",
      "term": "e-commerce"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/amazon-layoffs-e-commerce-giant-cuts-jobs-across-kindle-books-amazon-business-and-hr-teams-11796195875186.html",
-     "title": "Amazon layoffs: E-commerce giant cuts jobs across Kindle, books, Amazon Business and HR teams",
-     "url": "https://www.livemint.com/companies/news/amazon-layoffs-e-commerce-giant-cuts-jobs-across-kindle-books-amazon-business-and-hr-teams-11796195875186.html",
-     "publisher": "Mint",
-     "at": "2026-12-02T07:34:50.000Z",
-     "firstSeenAt": "2026-12-02T10:04:53.210Z",
-     "term": "E-commerce"
     }
    ]
   },
@@ -834,6 +834,15 @@
    "count": 83,
    "items": [
     {
+     "id": "mint:www.livemint.com/money/saur-krushi-vahini-yojana-2-0-avaada-group-commissions-1k-mw-solar-capacity-in-maharashtra-how-farmers-will-benefit-11797418311920.html",
+     "title": "Saur Krushi Vahini Yojana 2.0: Avaada Group commissions 1K MW solar capacity in Maharashtra; how farmers will benefit",
+     "url": "https://www.livemint.com/money/saur-krushi-vahini-yojana-2-0-avaada-group-commissions-1k-mw-solar-capacity-in-maharashtra-how-farmers-will-benefit-11797418311920.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T13:23:23.000Z",
+     "firstSeenAt": "2026-12-16T13:58:36.525Z",
+     "term": "solar"
+    },
+    {
      "id": "business-standard:www.business-standard.com/companies/news/aditya-birla-renewables-to-get-another-1-500-crore-from-blackrock-126121600267_1.html",
      "title": "Aditya Birla Renewables to get another ₹1,500 crore from BlackRock",
      "url": "https://www.business-standard.com/companies/news/aditya-birla-renewables-to-get-another-1-500-crore-from-blackrock-126121600267_1.html",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-04T19:16:43.000Z",
      "firstSeenAt": "2026-12-06T02:50:31.864Z",
      "term": "solar"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/who-is-devyani-jaipuria-rj-corp-appoints-new-director-to-lead-its-1-5-billion-solar-energy-expansion-across-africa-11796398106651.html",
-     "title": "Who is Devyani Jaipuria? RJ Corp appoints new director to lead its $1.5 billion solar energy expansion across Africa",
-     "url": "https://www.livemint.com/companies/people/who-is-devyani-jaipuria-rj-corp-appoints-new-director-to-lead-its-1-5-billion-solar-energy-expansion-across-africa-11796398106651.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T16:07:29.000Z",
-     "firstSeenAt": "2026-12-04T17:08:41.165Z",
-     "term": "solar"
     }
    ]
   },
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 460,
+   "count": 458,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/l-t-finance-eyes-returns-on-ai-investments-through-cross-selling-cost-cuts-126121601315_1.html",
+     "title": "L&T Finance eyes returns on AI investments through cross-selling, cost cuts",
+     "url": "https://www.business-standard.com/companies/news/l-t-finance-eyes-returns-on-ai-investments-through-cross-selling-cost-cuts-126121601315_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T16:25:49.000Z",
+     "firstSeenAt": "2026-12-16T16:40:37.078Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/hope-ai-investments-will-improve-profits-going-forward-l-t-cmd-126121600869_1.html",
      "title": "AI investments should translate into higher profits over time: L&T CMD",
@@ -1571,20 +1580,11 @@
      "at": "2026-12-15T14:10:44.000Z",
      "firstSeenAt": "2026-12-15T20:22:38.485Z",
      "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/bill-ackman-s-pershing-square-avoids-nvidia-favours-microsoft-netflix-and-uber-11797332457614.html",
-     "title": "Bill Ackman’s Pershing Square backs Microsoft, Netflix and Uber, skips Nvidia: Why he stays away from the AI giant",
-     "url": "https://www.livemint.com/companies/bill-ackman-s-pershing-square-avoids-nvidia-favours-microsoft-netflix-and-uber-11797332457614.html",
-     "publisher": "Mint",
-     "at": "2026-12-15T11:31:04.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "AI"
     }
    ]
   },
   "Consumer Services": {
-   "count": 5,
+   "count": 4,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
@@ -1621,15 +1621,6 @@
      "at": "2026-11-26T00:30:00.000Z",
      "firstSeenAt": "2026-11-26T02:55:26.435Z",
      "term": "food delivery"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/telangana-gig-workers-law-goes-beyond-centre-s-social-security-framework-126111601680_1.html",
-     "title": "Telangana gig workers' law goes beyond Centre's social security framework",
-     "url": "https://www.business-standard.com/economy/news/telangana-gig-workers-law-goes-beyond-centre-s-social-security-framework-126111601680_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-16T14:02:27.000Z",
-     "firstSeenAt": "2026-11-16T14:27:50.078Z",
-     "term": "gig workers"
     }
    ]
   },
@@ -2640,8 +2631,26 @@
    ]
   },
   "Agritech": {
-   "count": 40,
+   "count": 41,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/agriculture/dap-sales-rise-13-in-november-2026-as-overall-fertiliser-sales-fall-10-126121601393_1.html",
+     "title": "DAP sales rise 13% in November 2026 as overall fertiliser sales fall 10%",
+     "url": "https://www.business-standard.com/industry/agriculture/dap-sales-rise-13-in-november-2026-as-overall-fertiliser-sales-fall-10-126121601393_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T15:17:28.000Z",
+     "firstSeenAt": "2026-12-16T16:40:37.078Z",
+     "term": "fertiliser"
+    },
+    {
+     "id": "mint:www.livemint.com/money/saur-krushi-vahini-yojana-2-0-avaada-group-commissions-1k-mw-solar-capacity-in-maharashtra-how-farmers-will-benefit-11797418311920.html",
+     "title": "Saur Krushi Vahini Yojana 2.0: Avaada Group commissions 1K MW solar capacity in Maharashtra; how farmers will benefit",
+     "url": "https://www.livemint.com/money/saur-krushi-vahini-yojana-2-0-avaada-group-commissions-1k-mw-solar-capacity-in-maharashtra-how-farmers-will-benefit-11797418311920.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T13:23:23.000Z",
+     "firstSeenAt": "2026-12-16T13:58:36.525Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/maharashtra-govt-announces-57-5-cr-relief-package-for-drought-hit-farmers-126121501346_1.html",
      "title": "Maharashtra govt announces ₹57.75 cr relief package for drought-hit farmers",
@@ -2893,24 +2902,6 @@
      "at": "2026-11-23T18:28:12.000Z",
      "firstSeenAt": "2026-11-23T19:32:32.254Z",
      "term": "fertilisers"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/book/how-nitrogen-fertilisers-fed-the-world-while-damaging-the-environment-126112301389_1.html",
-     "title": "How nitrogen fertilisers fed the world while damaging the environment",
-     "url": "https://www.business-standard.com/book/how-nitrogen-fertilisers-fed-the-world-while-damaging-the-environment-126112301389_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T16:52:12.000Z",
-     "firstSeenAt": "2026-11-23T17:44:47.798Z",
-     "term": "fertilisers"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/nit-rourkela-develops-urine-based-fertiliser-tech-to-cut-import-reliance-126112301124_1.html",
-     "title": "NIT Rourkela develops urine-based fertiliser tech to cut import reliance",
-     "url": "https://www.business-standard.com/industry/agriculture/nit-rourkela-develops-urine-based-fertiliser-tech-to-cut-import-reliance-126112301124_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T13:55:06.000Z",
-     "firstSeenAt": "2026-11-23T14:35:32.803Z",
-     "term": "fertiliser"
     }
    ]
   },
@@ -3723,8 +3714,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 53,
+   "count": 52,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/auto-component-exports-to-north-america-rise-nearly-12-despite-us-tariffs-126121601174_1.html",
+     "title": "Auto component exports to North America rise nearly 12% despite US tariffs",
+     "url": "https://www.business-standard.com/economy/news/auto-component-exports-to-north-america-rise-nearly-12-despite-us-tariffs-126121601174_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T13:28:40.000Z",
+     "firstSeenAt": "2026-12-16T13:58:36.525Z",
+     "term": "Auto component"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/tata-motors-pv-plans-rs-4000-crore-sanand-investment-capacity-expansion-126121600731_1.html",
      "title": "Tata Motors PV to invest ₹4,000 cr in new manufacturing unit in Sanand",
@@ -3984,15 +3984,6 @@
      "publisher": "Economic Times",
      "at": "2026-11-29T09:07:27.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/us-links-india-export-edge-to-cheap-chinese-manufacturing-inputs-126112601531_1.html",
-     "title": "US links India export edge to cheap Chinese manufacturing inputs",
-     "url": "https://www.business-standard.com/economy/news/us-links-india-export-edge-to-cheap-chinese-manufacturing-inputs-126112601531_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T17:44:11.000Z",
-     "firstSeenAt": "2026-11-26T18:17:59.573Z",
      "term": "manufacturing"
     }
    ]
@@ -4273,7 +4264,7 @@
    ]
   },
   "Financial Services": {
-   "count": 121,
+   "count": 120,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
@@ -4664,6 +4655,15 @@
    "count": 41,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/economy/news/niti-aayog-seeks-inclusion-of-dredgers-in-finmin-s-infrastructure-list-126121601242_1.html",
+     "title": "NITI Aayog seeks inclusion of dredgers in FinMin's infrastructure list",
+     "url": "https://www.business-standard.com/economy/news/niti-aayog-seeks-inclusion-of-dredgers-in-finmin-s-infrastructure-list-126121601242_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T14:05:03.000Z",
+     "firstSeenAt": "2026-12-16T16:40:37.078Z",
+     "term": "infrastructure"
+    },
+    {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/american-highways-are-getting-a-punjabi-makeover-us-chef-shows-how-old-buildings-from-new-york-to-san-francisco-are-being-turned-into-",
      "title": "American highways getting Punjabi dhaba makeover",
      "url": "https://economictimes.indiatimes.com/news/new-updates/american-highways-are-getting-a-punjabi-makeover-us-chef-shows-how-old-buildings-from-new-york-to-san-francisco-are-being-turned-into-dhabas-serving-butter-chicken-and-dal-makhani/articleshow/136778219.cms",
@@ -4923,15 +4923,6 @@
      "at": "2026-11-26T11:50:56.000Z",
      "firstSeenAt": "2026-11-26T12:50:44.899Z",
      "term": "Infra projects"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/nitin-gadkari-shows-how-army-can-use-indias-highways-as-airstrips-4-aircraft-land-take-off-from-amritsar-jamnagar-economic-corridor-in",
-     "title": "Nitin Gadkari shows Army's highway runway drill",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/nitin-gadkari-shows-how-army-can-use-indias-highways-as-airstrips-4-aircraft-land-take-off-from-amritsar-jamnagar-economic-corridor-in-gujarat/articleshow/136182189.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T07:14:21.000Z",
-     "firstSeenAt": "2026-11-26T08:10:38.143Z",
-     "term": "highway"
     }
    ]
   },
@@ -4995,5 +4986,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-16T13:57:42.206Z"
+ "generatedAt": "2026-12-16T18:24:44.186Z"
 }
