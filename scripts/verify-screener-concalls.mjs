@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { addResolvedTickers, parseScreenerConcallPage, parseScreenerMarketUpcomingPage, screenerTime } from './lib/screener-concalls.mjs';
-import { parseScreenerUpcomingPage as parseScreenerPortfolioUpcomingPage, upcomingDay, upcomingTime, upcomingDiagnostics, upcomingRegionSkeleton } from './lib/screener-upcoming.mjs';
+import { parseScreenerUpcomingPage as parseScreenerPortfolioUpcomingPage, upcomingDay, upcomingTime, upcomingDiagnostics, upcomingRegionSkeleton, upcomingLinks } from './lib/screener-upcoming.mjs';
 import {
   enrichConcallScans,
   groupScreenerConcalls,
@@ -106,6 +106,8 @@ test('S Screen parser keeps today, times, event types and year rollover without 
   assert(layout.includes('<ul.list>') && layout.includes('"tue 9 sep"') && layout.includes('<a@company>') && layout.includes('<span.badge.sub>"result"'), layout);
   for (const leak of ['Private', 'PRIVATE', 'secret', 'label', '3M']) assert(!layout.includes(leak), `layout leaks ${leak}: ${layout}`);
   assert.equal(upcomingRegionSkeleton('<p>No panel here</p>'), null);
+  const links = upcomingLinks('<a href="/dash/10850427/upcoming/?p=2"><div>Upcoming events</div><span class="tag">3 Secret</span></a><a href="/company/SECRET/">Upcoming SECRET</a>');
+  assert.deepEqual(links, ['/dash/10850427/upcoming/?p=… "upcoming events 9 w"', '/company/w/ "upcoming w"']);
   assert.equal(upcomingTime('12 p.m.'), '12:00');
   assert.equal(upcomingTime('12:15 a.m.'), '00:15');
 });

@@ -98,6 +98,24 @@ const safeText = (value) => text(value).split(/\s+/).filter(Boolean).slice(0, 8)
     return /^\d+([.:]\d+)?$/.test(w) ? '9' : SAFE_WORDS.has(w) ? w : 'w'; }).join(' ');
 const safeClass = (attrs) => attr(attrs, 'class').split(/\s+/).filter(name => /^[a-z][a-z0-9_-]{0,30}$/i.test(name)).slice(0, 4);
 
+const SAFE_SEGMENTS = new Set(['dash', 'watchlist', 'watchlists', 'upcoming', 'concalls', 'concall', 'events',
+  'event', 'results', 'result', 'calendar', 'company', 'consolidated', 'news', 'announcements', 'screens',
+  'screen', 'feed', 'documents', 'docs', 'notebook', 'alerts', SCREENER_PORTFOLIO_WATCHLIST_ID]);
+/** Same-site link paths with every segment masked except the known route words and our watchlist id. */
+export function maskedPath(href) {
+  let url;
+  try { url = new URL(String(href || ''), 'https://www.screener.in'); } catch { return null; }
+  if (url.origin !== 'https://www.screener.in') return '@external';
+  const path = url.pathname.split('/').map(seg => !seg ? '' : SAFE_SEGMENTS.has(seg.toLowerCase()) ? seg.toLowerCase() : /^\d+$/.test(seg) ? '9' : 'w').join('/');
+  const query = [...url.searchParams.keys()].filter(key => /^[a-z_]{1,20}$/i.test(key)).map(key => `${key}=…`).join('&');
+  return path + (query ? `?${query}` : '');
+}
+/** Every link whose own text mentions "Upcoming", as masked paths: where the calendar moved to. */
+export function upcomingLinks(html) {
+  return [...String(html || '').matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/a\s*>/gi)]
+    .filter(match => /\bupcoming\b/i.test(text(match[2]))).map(match => `${maskedPath(attr(match[1], 'href'))} "${safeText(match[2])}"`).slice(0, 10);
+}
+
 /** The tag-and-class skeleton after the "Upcoming" label, with words masked by safeText. */
 export function upcomingRegionSkeleton(html, limit = 140) {
   const source = String(html || '');

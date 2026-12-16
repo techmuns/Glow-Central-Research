@@ -20,6 +20,7 @@ import {
   SCREENER_PORTFOLIO_WATCHLIST_NAME,
   upcomingDiagnostics,
   upcomingRegionSkeleton,
+  upcomingLinks,
 } from './lib/screener-upcoming.mjs';
 import {
   mergeScreenerConcallCapture,
@@ -46,6 +47,7 @@ let failureFeed = null;
 let documents = null;
 let failureDetail = null;
 let failureLayout = null;
+let failureLinks = null;
 let failureShape = null;
 let confirmedCalendarShape = false;
 
@@ -299,6 +301,7 @@ async function main() {
           failureDetail = diagnostics.get(error.message) || 'validation';
           failureShape = upcomingDiagnostics(html, checkedAt);
           failureLayout = upcomingRegionSkeleton(html);
+          failureLinks = upcomingLinks(html);
           throw collectionError('shape');
         }
       } catch (error) {
@@ -374,6 +377,7 @@ try {
   if (failureShape) console.error(`Portfolio calendar structure: ${JSON.stringify(failureShape)}`);
   // Tags, class names and calendar words only (upcomingRegionSkeleton masks every other word).
   if (failureLayout) console.error(`Portfolio calendar layout: ${failureLayout}`);
+  if (failureLinks?.length) console.error(`Portfolio calendar links: ${JSON.stringify(failureLinks)}`);
   process.exitCode = 1;
 } finally {
   await browser?.close().catch(() => {});
