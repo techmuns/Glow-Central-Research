@@ -30,6 +30,7 @@ try {
     const retrieve = async (question, extra = {}) => {
       const start = performance.now();
       const evidence = await research.buildResearchEvidence({ question, prepared, scope: 'portfolio' });
+<<<<<<< ours
       return { question, ...extra, ms: Math.round(performance.now() - start), chars: researchEvidenceChars(evidence),
         companies: evidence.selection.companies, context: evidence.businessContext, sourceIds:research.DASHBOARD_RESEARCH_SOURCES.map(s=>s.id),
         evidence, sources: evidence.sources.map(s => ({ id: s.id, status: s.status, count: s.rows.length })), preview: researchPreview(evidence) };
@@ -42,6 +43,11 @@ try {
         if (peer.context?.kind === 'source-backed-business-comparison' && peer.context.references.some(r => r.ticker === anchor.ticker && r.evidence.length)) break;
       }
       cases.push(peer);
+=======
+      cases.push({ question, ms: Math.round(performance.now() - start), chars: researchEvidenceChars(evidence),
+        companies: evidence.selection.companies, context: evidence.businessContext, sourceIds:research.DASHBOARD_RESEARCH_SOURCES.map(s=>s.id),
+        evidence, sources: evidence.sources.map(s => ({ id: s.id, status: s.status, count: s.rows.length })), preview: researchPreview(evidence) });
+>>>>>>> theirs
     }
     return cases;
   }, { peerAnchors, attempts: PEER_ATTEMPTS });

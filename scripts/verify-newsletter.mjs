@@ -799,7 +799,11 @@ await test('unread exchange filings stay conservative while specific publisher a
   const html = renderBriefHtml(brief, { dashboardUrl: 'https://example.test' });
   assert.ok(html.includes('8 updates'), 'the company header says how many items the updates fold');
   assert.ok(html.includes(`<strong style="color:#0f172a;">${stats.updates} updates</strong>`), 'the summary line counts updates');
+<<<<<<< ours
   assert.match(briefSubject(brief), new RegExp(`^Glow Ventures · ${stats.updates} updates on your`));
+=======
+  assert.match(briefSubject(brief), new RegExp(`^Sattva Ventures · ${stats.updates} updates on your`));
+>>>>>>> theirs
   assert.ok(html.includes('https://example.test/bs-1') && html.includes('https://example.test/et-1'), 'Unconfirmed accounts retain their individual source links');
   assert.ok(html.includes('Economic Times') && html.includes('Puravankara Ltd eyes Rs 2,600 cr revenue'), 'a related story keeps its source, time and headline');
   assert.ok(html.includes('https://example.test/et-1'), 'and its link');
@@ -862,12 +866,16 @@ await test('the AI notes: one bounded request per brief, JSON in and out, each n
   const storyUpdates = stats.companies.flatMap((c) => c.clusters.filter((k) => k.kind === 'story'));
   const referenceNotices=storyUpdates.filter(k=>k.main.headline==='Intimation of schedule of Investor Conference');
   assert.equal(referenceNotices.length,1,'This fixture includes one archived calendar-only notice');
+<<<<<<< ours
   // With news-AI active (OpenAI, or Bedrock on a Glow deployment), published stories are summarised by
   // the grounded news pipeline, so the bounded filing-notes request carries the exchange filings only —
   // never a published story, and never the calendar-only notice.
   assert.ok(asked.length >= 1 && asked.every(i => i.kind === 'exchange filing'),
     `the filing-notes request is exchange filings only — published stories go to the news pipeline (${asked.length}: ${[...new Set(asked.map(i => i.kind))].join(', ')})`);
   assert.ok(asked.length < storyUpdates.length - referenceNotices.length, 'published stories are moved off the filing-notes request to the grounded news pipeline');
+=======
+  assert.equal(asked.length,storyUpdates.length-referenceNotices.length,'Every eligible reading is asked about; the calendar-only notice consumes no summary allowance');
+>>>>>>> theirs
   assert(!asked.some(i=>referenceNotices.some(k=>k.id===i.id)));
   assert(renderBriefHtml(brief).includes(referenceNotices[0].main.headline),'The excluded calendar notice remains in the complete source register');
   assert.ok(asked.every((i) => storyUpdates.some((k) => k.id === i.id)));

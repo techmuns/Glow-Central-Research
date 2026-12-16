@@ -15,6 +15,7 @@ publish prepared reader views. A shared concurrency group with the 100-run FIFO 
 from overwriting the other's state. Capture duration and GitHub scheduling delays
 can make checks late; source timestamps and partial/failure states remain truthful.
 The upstream AmfiBeas source keeps its own independent 15-minute GitHub schedule.
+<<<<<<< ours
 
 `recover-mutual-funds.mjs` runs as the last step of every Deploy job (`deploy.yml`),
 which completes after every capture that changed the site, both Mutual Fund
@@ -60,6 +61,8 @@ check, certifies a disclosure, or makes the health endpoint return 200. Only
 fresh successful checks and current reporting months for every AMC establish
 current coverage. Import/publication times cannot establish source freshness.
 
+=======
+>>>>>>> theirs
 No Cloudflare timer, collector write or database-side MF calculation is allowed.
 Old MF alarms retire on their next invocation and cannot be re-armed by a request
 or a missing configuration variable. Existing Cloudflare data is not deleted.
@@ -166,6 +169,7 @@ remains uncached. An incomplete upload leaves the preceding publication intact.
 The scanner limits its source walk to twenty minutes. Separate restore, capture and publication step limits leave time to upload progress even when a source is slow. Either fixed main-branch MF workflow can authenticate the one-time read-only history transfer. Monthly views use independently addressed, size-bounded pages: new history can add pages instead of enlarging one permanent hash bucket. Each prepared part has a manifest hash and authenticated document context; decrypted private views remain uncached.
 
 Release uploads and pruning wait a full second between mutative requests, following GitHub REST API guidance; unchanged logical parts reuse encrypted files from the retained runner state. A failed upload leaves the prior complete publication available.
+<<<<<<< ours
 
 ## Fast holdings reads
 
@@ -180,3 +184,5 @@ prepared public index. When it matches a complete saved snapshot, one API probe
 revalidates all its rows. A changed or missing digest requires full pagination,
 including changes outside the first page. This does not advance source check
 times, weaken private authorization or persist private supplemental rows.
+=======
+>>>>>>> theirs

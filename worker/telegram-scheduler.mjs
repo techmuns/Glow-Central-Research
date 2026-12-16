@@ -3,8 +3,13 @@ import { dispatchWorkflow, isInFlight, latestRun, TELEGRAM_WORKFLOW } from './gi
 export const TELEGRAM_INTERVAL_MS = 10 * 60 * 1000;
 export const TELEGRAM_RUN_OVERDUE_MS = 30 * 60 * 1000;
 export const TELEGRAM_SCHEDULER_NAME = 'researchreportss-main-v1';
+<<<<<<< ours
 export const TELEGRAM_PRODUCTION_HOST = 'glow-central-research.tech-441.workers.dev';
 const REPO = 'techmuns/Glow-Central-Research';
+=======
+export const TELEGRAM_PRODUCTION_HOST = 'sattva-central-research.tech-441.workers.dev';
+const REPO = 'techmuns/Sattva-Central-Research';
+>>>>>>> theirs
 const REASONS = new Set(['unauthorised','forbidden','rate-limited','refused','not-found','invalid-runs','unreachable']);
 const iso = value => Number.isFinite(value) ? new Date(value).toISOString() : null;
 
@@ -14,7 +19,11 @@ export class TelegramSchedule {
   constructor(_storage, env, { fetcher=fetch, now=Date.now }={}) {Object.assign(this,{env,fetcher,now});}
   config() {
     if(this.env.GH_REPO!==REPO||(this.env.GH_REF||'main')!=='main'||!this.env.GH_DISPATCH_TOKEN)throw Error('configuration');
+<<<<<<< ours
     return {token:this.env.GH_DISPATCH_TOKEN,owner:'techmuns',repo:'Glow-Central-Research',ref:'main',now:this.now};
+=======
+    return {token:this.env.GH_DISPATCH_TOKEN,owner:'techmuns',repo:'Sattva-Central-Research',ref:'main',now:this.now};
+>>>>>>> theirs
   }
   disabled() {return this.env.TELEGRAM_SCHEDULER_DISABLED==='true';}
   async status() {

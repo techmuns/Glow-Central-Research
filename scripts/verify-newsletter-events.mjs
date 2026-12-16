@@ -206,7 +206,11 @@ assert.ok(cubHtml.includes('8 repeat reports combined'));
 const cubReading = editorialEvents(cubBrief, cubStats.companies).events.filter(e => e.ticker === cub.ticker);
 assert.equal(cubReading.length, 1, 'the investor briefing prints the results once');
 assert.deepEqual(new Set(cubReading[0].sources), new Set([cub.filing.url, ...cub.reports.map(r => r.url)]), 'every original link stays attached to that one item');
+<<<<<<< ours
 const cubInbox = renderInvestorEmails(cubBrief, { dashboardUrl: 'https://example.test', brand: 'Glow Ventures', pdfUrl: 'https://example.test/api/newsletter/pdf/00000000-0000-0000-0000-000000000001' }).map(m => m.html).join('');
+=======
+const cubInbox = renderInvestorEmails(cubBrief, { dashboardUrl: 'https://example.test', brand: 'Sattva Ventures', pdfUrl: 'https://example.test/api/newsletter/pdf/00000000-0000-0000-0000-000000000001' }).map(m => m.html).join('');
+>>>>>>> theirs
 if (process.env.CUB_INBOX) writeFileSync(process.env.CUB_INBOX, cubInbox);
 for (const url of [cub.filing.url, ...cub.reports.map(r => r.url)]) assert.ok(cubInbox.includes(url), `the inbox links ${url}`);
 assert.equal(cub.reports.filter(r => cubInbox.includes(r.headline.replaceAll('&', '&amp;'))).length < cub.reports.length, true, 'repeat headlines are no longer printed as separate items');
@@ -323,7 +327,11 @@ for (const title of morning.notQuotePages) assert.equal(referenceReason({ kind: 
   ] }] };
   const tonedStats = briefStats(toned), reading = editorialEvents(toned, tonedStats.companies);
   assert.ok(!reading.events.some(e => /share price — eduinvesting/.test(e.lead.headline)), 'a quote page is reference material, not an update');
+<<<<<<< ours
   const render = part => renderBriefHtml(toned, { stats: tonedStats, reading, dashboardUrl: 'https://example.test', brand: 'Glow Ventures',
+=======
+  const render = part => renderBriefHtml(toned, { stats: tonedStats, reading, dashboardUrl: 'https://example.test', brand: 'Sattva Ventures',
+>>>>>>> theirs
     pdfUrl: 'https://example.test/api/newsletter/pdf/00000000-0000-0000-0000-000000000001',
     part: { investor: true, reportLink: true, eventIds: reading.events.map(e => e.id), supplements: false, index: 1, total: 1, ...part } });
   // Each tier draws the rule on the element that holds one update: a wrapper in the rich and digest

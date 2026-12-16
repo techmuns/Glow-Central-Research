@@ -52,7 +52,11 @@ assert.equal(plan(publicShape,due+1).due,false,'The public response has revision
 publicShape.schedule.reason='waiting-for-inputs';assert.equal(plan(publicShape,due+1).reason,'inputs-changed');
 const unknown=fixture();delete unknown.schedule.lastWakeAt;assert.equal(plan(unknown,due).reason,'wake-unverified');
 
+<<<<<<< ours
 const repo='techmuns/Glow-Central-Research';
+=======
+const repo='techmuns/Sattva-Central-Research';
+>>>>>>> theirs
 let reads=0;
 const gate=await newsletterWakeGate({event:'workflow_run',repo,now:due,fetcher:async(url,options)=>{
  reads++;assert.equal(url,new URL('/api/newsletter',BREAKOUT_ENDPOINT).href);
@@ -116,7 +120,11 @@ await assert.rejects(newsletterQueueAdmission({...queueOptions,...queueFetcher({
 await assert.rejects(newsletterQueueAdmission({...queueOptions,token:''}),/configuration/);
 await assert.rejects(newsletterQueueAdmission({...queueOptions,repo:'untrusted/other'}),/configuration/);
 const workflow=fs.readFileSync('.github/workflows/newsletter-refresh.yml','utf8');
+<<<<<<< ours
 assert(workflow.includes('workflows: [News capture recovery, Market news refresh, TradingView portfolio news, Family book sync, Data refresh]'));
+=======
+assert(workflow.includes('workflows: [Alert pool refresh, Announcement index refresh, Corporate announcements refresh, Market news refresh, RSS news refresh, TradingView portfolio news, Family book sync, Data refresh]'));
+>>>>>>> theirs
 assert(workflow.includes("head_repository.full_name == github.repository"));assert(workflow.includes("head_branch == 'main'"));
 assert(workflow.includes("conclusion == 'success'"));assert(workflow.includes("if: needs.gate.outputs.run == 'true'"));
 const gateJob=workflow.slice(workflow.indexOf('  gate:'),workflow.indexOf('  process:'));
@@ -150,7 +158,11 @@ assert(newsletterCycle(reciprocal),'Reproduce the reciprocal Deploy trigger foun
 const endpoint=new URL('/api/newsletter/collector',BREAKOUT_ENDPOINT).href;
 const key=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
 const jwk={...await crypto.subtle.exportKey('jwk',key.publicKey),kid:'fixture',use:'sig',alg:'RS256'};
+<<<<<<< ours
 const claims={iss:'https://token.actions.githubusercontent.com',aud:endpoint,repository:repo,repository_id:'1339395437',repository_owner_id:'278697674',ref:'refs/heads/main',workflow_ref:`${repo}/.github/workflows/newsletter-refresh.yml@refs/heads/main`,event_name:'workflow_run',exp:due/1000+300,iat:due/1000,nbf:due/1000,run_id:'123',run_attempt:'1'};
+=======
+const claims={iss:'https://token.actions.githubusercontent.com',aud:endpoint,repository:repo,repository_id:'1329567087',repository_owner_id:'278697674',ref:'refs/heads/main',workflow_ref:`${repo}/.github/workflows/newsletter-refresh.yml@refs/heads/main`,event_name:'workflow_run',exp:due/1000+300,iat:due/1000,nbf:due/1000,run_id:'123',run_attempt:'1'};
+>>>>>>> theirs
 async function identity(patch={},overrides={}){
  const encode=value=>Buffer.from(JSON.stringify(value)).toString('base64url');
  const body=encode({alg:'RS256',kid:'fixture'})+'.'+encode({...claims,...patch});

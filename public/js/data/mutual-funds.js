@@ -62,9 +62,15 @@ function adopt(payload, {fallback=false}={}) {
 const local=()=>['localhost','127.0.0.1'].includes(location.hostname);
 export function scopedRows(scope='portfolio',holdings=coverage.holdings()) {
   const rows=all();
+<<<<<<< ours
   if(scope==='portfolio') { const map=new Map(rows.map(r=>[r.isin,r]));return scopeHoldings(holdings).map(h=>({...map.get(h.isin),isin:h.isin,ticker:h.ticker,name:h.name,sector:h.sector,missing:!map.has(h.isin),checking:!map.has(h.isin)&&(pending.size>0||privatePending.size>0)})); }
   const scoped=filterByScope(rows,scope,holdings);
   if(scope==='watchlist'){const byTicker=new Map(scoped.map(r=>[r.ticker,r]));return watchScopeCompanies(holdings).filter(h=>h.ticker).map(h=>byTicker.get(h.ticker)||{ticker:h.ticker,name:h.name||h.ticker,missing:true,checking:pending.size>0||privatePending.size>0});}
+=======
+  if(scope==='portfolio') { const map=new Map(rows.map(r=>[r.isin,r]));return holdings.map(h=>({...map.get(h.isin),isin:h.isin,ticker:h.ticker,name:h.name,sector:h.sector,missing:!map.has(h.isin),checking:!map.has(h.isin)&&(pending.size>0||privatePending.size>0)})); }
+  const scoped=filterByScope(rows,scope,holdings);
+  if(scope==='watchlist'){const byTicker=new Map(scoped.map(r=>[r.ticker,r]));return watchlist.all().map(h=>byTicker.get(h.ticker)||{ticker:h.ticker,name:h.name||h.ticker,missing:true,checking:pending.size>0||privatePending.size>0});}
+>>>>>>> theirs
   return scoped;
 }
 async function restorePublic(key,ids) {

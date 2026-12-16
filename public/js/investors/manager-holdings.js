@@ -45,7 +45,11 @@ export function renderManagerHoldings(ctx, { view = {}, onView = () => {}, toolb
       emptyMessage: 'No matching security holdings in the connected workbook. Private fund capital is available in Overview.',
       onExport: selected => {
         if (!eligible()) return;
+<<<<<<< ours
         exportRows({ companyMarket: true, filename: 'glow-manager-holdings', sheetName: 'Holdings', rows: selected, canExport: eligible,
+=======
+        exportRows({ companyMarket: true, filename: 'sattva-manager-holdings', sheetName: 'Holdings', rows: selected, canExport: eligible,
+>>>>>>> theirs
           columns: [{ key: 'security', header: 'Security', get: row => row.security }, { key: 'manager', header: 'Manager', get: row => row.manager.name },
             ...['isin', 'ticker', 'quantity', 'marketValue', 'costBasis', 'weightPct', 'assetClass'].map(key => ({ key, header: key, get: row => row[key] ?? null })),
             { key: 'source', header: 'Source and scope', width: 80, get: row => `${sourcePeriod(row.manager)}; ${ctx.scope}; checked ${snapshot.checkedAt}; ${snapshot.coverage.note}` }] });

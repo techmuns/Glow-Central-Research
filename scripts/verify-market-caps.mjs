@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { parseMarketCapScreen, parseMarketCapCompany, marketCapDirectoryChecks } from './lib/market-caps.mjs';
 import { buildCompanyProfiles, inMcapRange, parseMcapRange, formatMarketCap, marketCapPriceDate } from '../public/js/data/company-profile.js';

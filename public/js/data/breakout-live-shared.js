@@ -3,8 +3,13 @@ export const BREAKOUT_INTERVAL_MS = 15 * 60000;
 export const BREAKOUT_MAX_AGE_MS = 20 * 60000;
 export const BREAKOUT_WORKFLOW = 'breakouts-refresh.yml';
 export const BREAKOUT_OBJECT = 'breakout-capture:v1';
+<<<<<<< ours
 export const BREAKOUT_ORIGIN = 'https://glow-central-research.tech-441.workers.dev';
 export const BREAKOUT_REPO = 'techmuns/Glow-Central-Research';
+=======
+export const BREAKOUT_ORIGIN = 'https://sattva-central-research.tech-441.workers.dev';
+export const BREAKOUT_REPO = 'techmuns/Sattva-Central-Research';
+>>>>>>> theirs
 export const BREAKOUT_ENDPOINT = `${BREAKOUT_ORIGIN}/api/breakouts/collector`;
 export const BREAKOUT_LIMIT = 5000;
 export const BREAKOUT_BATCH = 50;

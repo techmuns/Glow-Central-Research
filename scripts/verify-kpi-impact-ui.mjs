@@ -1,5 +1,8 @@
 #!/usr/bin/env node
+<<<<<<< ours
 import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
+=======
+>>>>>>> theirs
 // AI Alerts retains KPI search and evidence after removing the card's KPI heading and chips.
 // The real tab and ranking read locally collected fixture events; no production requests.
 //
@@ -60,7 +63,12 @@ import * as coverage from '/js/data/coverage.js';
 coverage.prime({holdings:${JSON.stringify(holdings)}});
 tab.render({root:document.querySelector('#root'),scope:'portfolio',params:{}});
 if (new URLSearchParams(location.search).has('upgrade')) {
+<<<<<<< ours
 
+=======
+  const { watchWorkerChanges } = await import('/js/core/app-updates.js');
+  watchWorkerChanges(navigator.serviceWorker, () => location.reload());
+>>>>>>> theirs
   await navigator.serviceWorker.register('/sw.js');
   await navigator.serviceWorker.ready;
   window.ready = true;
@@ -109,7 +117,10 @@ const server = createServer((req, res) => {
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH });
+<<<<<<< ours
 // These checks read the Detailed cards; Compact (the default) has its own suite.
+=======
+>>>>>>> theirs
 useAiAlertsLayout(browser, 'detailed');
 const errors = [];
 try {
@@ -195,7 +206,11 @@ try {
   assert(oldCaches.length > 0, 'returning reader has a warm immutable cache');
   await returning.evaluate(() => localStorage.setItem('kpi-reader-state', 'retained'));
   legacy = false;
+<<<<<<< ours
   await returnAfterWorkerUpdate(returning);
+=======
+  await returning.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+>>>>>>> theirs
   await returning.waitForFunction(() => window.ready && document.querySelector('[data-ai-card]') && !document.querySelector('[data-ai-kpis]'));
   assert.equal(await returning.locator('[data-ai-kpi]').count(), 0, 'automatic reload removes the cached chips');
   assert.equal(await returning.evaluate(() => localStorage.getItem('kpi-reader-state')), 'retained');

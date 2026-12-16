@@ -1,4 +1,7 @@
+<<<<<<< ours
 import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
+=======
+>>>>>>> theirs
 // Real shared tables, native service-worker upgrade and offline fixtures. No production calls.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -18,7 +21,11 @@ import { scoreTable } from '/js/ui/screener.js';
 import { exportRows } from '/js/ui/export.js';
 import * as market from '/js/data/company-market.js';
 import * as live from '/js/data/breakout-live.js';
+<<<<<<< ours
 
+=======
+import { watchWorkerChanges } from '/js/core/app-updates.js';
+>>>>>>> theirs
 window.market=market;window.live=live;window.marketClock=Date.parse('${stamp}');Date.now=()=>window.marketClock;
 const rows=[{ticker:'ALPHA',isin:'${isin}',name:'Alpha',mcapCr:900},{scripCode:'500002',name:'BSE only'}, {name:'Unlisted issuer'},
  {id:'conflict',ticker:'ALPHA',isin:'INE000000002',name:'Conflicting issuer',mcapCr:12345}];
@@ -32,7 +39,11 @@ window.mount=(mode='cap')=>{
  document.querySelector('#root').innerHTML=window.table.html;window.dispose=window.table.wire(document.querySelector('#root'));
 };
 window.mount();
+<<<<<<< ours
 if(!location.search.includes('no-worker')){
+=======
+if(!location.search.includes('no-worker')){watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+>>>>>>> theirs
 await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;}window.ready=true;
 </script>`;
 const server = createServer((req, res) => {
@@ -94,18 +105,29 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true }), page = await context.newPage(), errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.fulfill({ status: 503, body: '{}' }));
+<<<<<<< ours
   await page.addInitScript(fixtureOrigin => {
     if (location.origin !== fixtureOrigin) return;
     if (!localStorage.getItem('dashboard:column-layout:v1:company-market-fixture')) localStorage.setItem('dashboard:column-layout:v1:company-market-fixture',
       JSON.stringify({ '$': ['$/Subject:0', '$/Market%20cap:0', '$/name:0'] }));
   }, origin);
+=======
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('dashboard:column-layout:v1:company-market-fixture')) localStorage.setItem('dashboard:column-layout:v1:company-market-fixture',
+      JSON.stringify({ '$': ['$/Subject:0', '$/Market%20cap:0', '$/name:0'] }));
+  });
+>>>>>>> theirs
   await page.goto(origin); await page.waitForFunction(() => window.ready && navigator.serviceWorker.controller);
   await page.reload(); await page.waitForFunction(() => window.ready);
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
   await page.waitForLoadState('networkidle');
   assert.equal(await page.locator('thead th').filter({ hasText: /^CMP$/ }).count(), 0);
   legacy = false;
+<<<<<<< ours
   await returnAfterWorkerUpdate(page);
+=======
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+>>>>>>> theirs
   await page.waitForSelector('th[data-sort="CMP"]');
   await page.waitForFunction(() => window.market.read({ticker:'ALPHA'}).cmp === 120);
   const headings = await page.locator('thead th').allTextContents();

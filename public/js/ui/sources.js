@@ -33,7 +33,12 @@ import * as breakoutLive from '../data/breakout-live.js';
 import { announcements as annFeed } from '../data/filings.js';
 import * as marketNews from '../data/market-news.js';
 import * as privateMarketNews from '../data/private-market-news.js';
+<<<<<<< ours
 import * as privateDeals from '../data/private-deals.js';
+=======
+import * as recommendations from '../data/ai-recommendations.js';
+import * as brokerReports from '../data/broker-reports.js';
+>>>>>>> theirs
 import * as nseFeed from '../data/nse-filings.js';
 import * as twitterNews from '../data/twitter-news.js';
 import * as twitterHandles from '../core/twitter-handles.js';
@@ -361,7 +366,11 @@ export function sourceGroups() {
         {
           name: 'Saved price and volume capture — Muns API',
           url: 'https://upstox.com/developer/api-documentation/analytics-token/',
+<<<<<<< ours
           feeds: 'Muns API is the dashboard price service. Upstox is the primary price and volume feed. A shared server collector runs independently of open dashboards. The existing Yahoo Finance capture supplies the 15-minute fallback and daily breakout bases. Breakout checks use current price and cumulative session volume; the 16-rule score retains its daily close date. Momentum also shows near-month NSE stock-futures open-interest change versus the same contract’s previous session, with its own source and check times on hover. Missing or failed OI is unavailable; cash-price coverage does not certify OI coverage. OI capture begins with the 21 October 2026 release, with no earlier OI archive. Detailed minute history, including OI, stays on GitHub for four days. Detected breakout changes and existing fallback history are retained; ordinary dashboard reads load current observations only.',
+=======
+          feeds: 'Muns API is the dashboard price service. Upstox is the primary price and volume feed. A shared server collector runs independently of open dashboards. The existing Yahoo Finance capture supplies the 15-minute fallback and daily breakout bases. Breakout checks use current price and cumulative session volume; the 16-rule score retains its daily close date. Momentum also shows near-month NSE stock-futures open-interest change versus the same contract’s previous session, with its own source and check times on hover. Missing or failed OI is unavailable; cash-price coverage does not certify OI coverage. OI capture begins with the 21 October 2026 release, with no earlier OI archive. Detailed minute history, including OI, is retained for four days in the existing encrypted GitHub capture. Detected breakout changes and existing fallback history are retained; ordinary dashboard reads load current observations only.',
+>>>>>>> theirs
           cadence: `${breakoutCapture?.primarySchedule?.configured ? 'Upstox every minute in market hours' : 'Upstox minute feed awaits the server token'}; 15-minute fallback. ${breakoutHealth.total ? `${breakoutHealth.checked} of ${breakoutHealth.total} companies have current usable observations.` : 'No shared capture has been read yet.'} Last completed source check: ${breakoutCapture?.completedAt ? breakoutLive.stamp(breakoutCapture.completedAt) : 'not available'}.${breakoutHealth.archiveIncomplete ? ` History has recorded gaps: ${breakoutHealth.archive.missedMinutes} missed minute checks, ${breakoutHealth.archive.missingMinuteQuotes} missing company-minute quotes and ${breakoutHealth.archive.fallbackGapIntervals} fallback intervals. Current-price freshness is separate.` : ''}`,
           status: 'live', readState: breakoutState,
           file: 'GET /api/breakouts/snapshot · durable saved history',
@@ -796,6 +805,20 @@ export function sourceGroups() {
   groups.splice(groups.indexOf(flows), 0, { id: 'portfolio-news', title: 'News & company discovery', icon: '📰',
     tabs: 'News · All Alerts · AI Alerts', items: [companyNews, ...newsSourceItems(m)] });
   const funding = privateMarketNews.meta(), fundingHealth = privateMarketNews.health();
+<<<<<<< ours
+=======
+  const recommendationState = recommendations.meta();
+  groups.splice(groups.indexOf(flows), 0, { id:'recommendation-evidence', title:'Recommendation evidence', icon:'🔎', tabs:'Alerts · AI Recommendations', items:[{
+    id:'recommendation-catalysts', name:'Catalyst engine — filings, results, disclosures and money flows', url:'https://www.nseindia.com/all-reports', status:'live',
+    readState:sourceReadState({at:recommendationState.generatedAt,failed:!!recommendationState.error,partial:false,maxAgeMs:8*3600000}),
+    cadence:'GitHub Actions after the filing, trade, NSE, data and broker captures, with an hourly fallback; browser checks every five minutes while visible and on return.',
+    feeds:'Sector-aware catalyst ideas: orders sized against revenue, capacity, approvals, deals, promoter and investor buying, legal and governance risk.',
+    details:[`Prepared: ${recommendationState.generatedAt || 'not loaded; open AI Recommendations'}. Publication checked: ${recommendationState.browserCheckedAt || 'not checked'}.`,
+      [clause(num(() => recommendationState.counts?.screened), '<n> companies screened'), clause(num(() => recommendationState.coverage?.filingsInWindow), '<n> exchange filings read in the evidence window')].filter(Boolean).join('; ') || 'Coverage counts appear once AI Recommendations has loaded.',
+      'Deterministic evidence points, not probabilities or targets. Ratios are derived from two source figures. No paid providers or model calls; the website serves prepared public JSON.',
+      recommendationState.verifiedCount ? `${recommendationState.verifiedCount} ideas also carry the verified-filing earnings model's mark.` : 'The verified-filing earnings model (recommendation-foundation.yml) adds its mark where its publication is installed.'],
+    file:'data/ai-catalysts.json · catalyst-ideas-refresh.yml · data/ai-recommendations.json (verified-filing marks)' }] });
+>>>>>>> theirs
   groups.splice(groups.indexOf(flows), 0, { id:'private-market-news', title:'Private market funding', icon:'📰', tabs:'News · Private Market', items:[{
     id:'inc42-funding-galore', name:'Inc42 — Funding Galore', url:'https://inc42.com/tag/funding-galore/', status:'live', readState:fundingHealth.readState,
     cadence:'Source checks at least six hours apart; weekly roundups. Browser publication checks every five minutes while visible.',
@@ -803,6 +826,7 @@ export function sourceGroups() {
     details:[`Source listing checked: ${funding.sourceCheckedAt || 'not yet loaded'}. ${funding.deals ? `${funding.deals.length} retained deal rows; ${fundingHealth.pending} pending roundups; ${fundingHealth.unavailable} failed or unsupported tables.` : 'Open Private Market to load coverage.'}`,
       'Public tables only; source field wording, footnotes and corrections are retained. This source does not establish exhaustive VC/PE transaction coverage.',
       'GitHub retains capture history and archive progress. Sequential requests, a 32-request walk budget and at least 24-hour refusal cooldowns bound source traffic.'],
+<<<<<<< ours
     file:'data/private-market-news.json · private-market-news.yml' }, {
     id:'private-company-profiles', name:'Company descriptions — own websites, Wikipedia, Wikidata', url:'https://www.wikidata.org/', status:'live', readState:'unchecked',
     cadence:'Twice a day on GitHub, at most 120 companies a run: the family’s private companies first, then the newest rounds.',
@@ -822,6 +846,9 @@ export function sourceGroups() {
     details:['Built from the captured exchange filings, market news and private funding reports under the rules in public/js/data/themes.js. Nothing is fetched or generated.',
       'A listed company’s B2B2G reading comes only from the buyer its own filings name (a defence business, or the government). A filing that names no buyer decides nothing.'],
     file:'data/themes/defence-components.json · build-theme-tracker.mjs' }] });
+=======
+    file:'data/private-market-news.json · private-market-news.yml' }] });
+>>>>>>> theirs
   groups.find(g => g.title === 'Earnings & filings').items.push(screenerInsightsSource());
   const x = twitterNews.meta();
   groups.find(g => g.id === 'twitter').items.unshift({ id: 'x-portfolio-search', name: 'X — portfolio-wide company searches',
@@ -841,9 +868,11 @@ export function sourceGroups() {
   for (const [name, meta, maxAgeMs] of snapshots) {
     const item = groups.flatMap(g => g.items).find(i => i.name === name);
     if (!item) continue;
+    if(meta?.history_recovery?.calendarKnown===false)item.details=[...(item.details||[]),
+      'The exchange calendar for this session is unconfirmed. Saved prices remain dated; history recovery waits for a confirmed trading calendar.'];
     item.readState = sourceReadState({ at: meta?.fetchedAt || meta?.capturedAt || meta?.generated_at || meta?.checkedAt,
-      failed: !!meta?.reason || !!meta?.degraded || !!meta?.lastReadFailed || !!meta?.error,
-      partial: meta?.identityDirectory?.ok === false || Number(meta?.failed) > 0 || (Array.isArray(meta?.failures) ? meta.failures.length > 0 : Number(meta?.failures) > 0), maxAgeMs });
+      failed: !!meta?.reason || !!meta?.degraded || !!meta?.lastReadFailed || !!meta?.error || meta?.deliveryFailed === true,
+      partial: meta?.history_recovery?.pending > 0 || meta?.identityDirectory?.ok === false || Number(meta?.failed) > 0 || (Array.isArray(meta?.failures) ? meta.failures.length > 0 : Number(meta?.failures) > 0), maxAgeMs });
   }
   const telegramSource = groups.flatMap(g => g.items).find(i => i.name === 'Telegram — a public research channel');
   const chatterSource = groups.flatMap(g => g.items).find(i => i.name === 'SentimentDash — mention counts and sentiment');

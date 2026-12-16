@@ -36,7 +36,11 @@ function volumeCell(r) {
 function exportHoldings(rows) {
   const mine=sequence,source=feed.meta(),amcs=source.amcs||[],privateReading=source.supplementAccess==='ready'&&!source.supplementReadFailed;
   const canExport=()=>!!ctx&&mine===sequence&&!feed.meta().viewIncomplete&&!feed.meta().publicRevalidating&&(!privateReading||feed.meta().supplementAccess==='ready'&&!feed.meta().supplementReadFailed);
+<<<<<<< ours
   return exportRows({companyMarket:true,filename:`glow-mf-company-holdings-${todayStamp()}`,sheetName:'Company Holdings',rows,canExport,columns:[
+=======
+  return exportRows({companyMarket:true,filename:`sattva-mf-company-holdings-${todayStamp()}`,sheetName:'Company Holdings',rows,canExport,columns:[
+>>>>>>> theirs
     {header:'Company',key:'company',width:32,get:r=>r.name},{header:'Ticker',key:'ticker',get:r=>r.ticker||''},{header:'ISIN',key:'isin',get:r=>r.isin||''},
     {header:'Month',key:'month',get:r=>comparisonStatus(r).reported?r.month||'':''},
     {header:'MF shares held',key:'shares',get:r=>r.totalShares??''},{header:'MF ownership (%)',key:'ownership',get:r=>r.companyPct??''},
@@ -88,7 +92,11 @@ function paint(loading=busy) {
   if(!ctx)return;
   const rows=orderedRows(),view=table?.view;
   if(table){table.updateData(rows,undefined,{loading:loading||feed.meta().revalidating});paintStatus();return;}
+<<<<<<< ours
   table=scoreTable({companyMarket:true,columnLayoutKey:'glow-export:Company',rows,key:r=>r.isin||r.ticker||r.name,watchKey:r=>r.ticker,name:r=>r.name,sub:r=>r.ticker||r.isin||'',nameLabel:'Company',showAvatar:false,showRank:false,showWatchFilter:false,link:null,
+=======
+  table=scoreTable({companyMarket:true,columnLayoutKey:'sattva-export:Company',rows,key:r=>r.isin||r.ticker||r.name,watchKey:r=>r.ticker,name:r=>r.name,sub:r=>r.ticker||r.isin||'',nameLabel:'Company',showAvatar:false,showRank:false,showWatchFilter:false,link:null,
+>>>>>>> theirs
     nameMaxPx:230,dense:true,wrapHeads:true,fillMode:'windowed',stickyHead:'120px',loading:loading||feed.meta().revalidating,
     toolbarControls:{html:`${mutualFundView(ctx).html}<select data-mf-sort class="mf-table-control" aria-label="Sort mutual funds"><option value="holdings"${sort==='holdings'?' selected':''}>Largest holdings</option><option value="newest"${sort==='newest'?' selected':''}>Newest</option></select><button data-mf-coverage class="mf-coverage-control">Coverage</button><span data-mf-load-status role="status" class="text-xs text-slate-500"></span><span data-mf-sizes class="text-xs text-slate-500"></span>`,wire:host=>{
       const releaseView=mutualFundView(ctx).wire(host),sortControl=host.querySelector('[data-mf-sort]'),coverageControl=host.querySelector('[data-mf-coverage]');

@@ -673,7 +673,11 @@ function exportChatterRows(rows) {
 
   return exportRows({
     companyMarket: true,
+<<<<<<< ours
     filename: `glow-public-chatter-coverage-${todayStamp()}`,
+=======
+    filename: `sattva-public-chatter-coverage-${todayStamp()}`,
+>>>>>>> theirs
     sheetName: 'Coverage',
     columns,
     rows: [banner, ...rows],

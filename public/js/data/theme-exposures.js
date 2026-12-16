@@ -1,5 +1,9 @@
 // data/theme-exposures.js — INDIRECT EXPOSURE: A STORY ABOUT ANOTHER COMPANY IN A MARKET A COMPANY
+<<<<<<< ours
 // SELLS INTO (GLOW-OWNED). See docs/THEME-EXPOSURES.md.
+=======
+// SELLS INTO (ported from Glow, 29 October 2026). See docs/THEME-EXPOSURES.md.
+>>>>>>> theirs
 //
 // The desk's ask (28 October 2026): Eli Lilly getting an EU recommendation for an oral GLP-1 pill
 // bears on OneSource, which makes injectable GLP-1 pens, and on the Indian generic semaglutide
@@ -176,6 +180,7 @@ const GLP1 = {
   ],
 };
 
+<<<<<<< ours
 // 155MM ARTILLERY SHELLS — the defence-ammunition demand chain (Yamini's "155mm shells → who makes
 // them" example). A story about an artillery-ammunition order, an export deal or new industry
 // capacity bears on the listed companies that make the shells and their forgings/casings, even when
@@ -345,6 +350,10 @@ export function themesForCompany(ticker) {
   }
   return out;
 }
+=======
+/** The reviewed themes. A theme is added by adding an entry, every exposure with its evidence. */
+export const THEMES = Object.freeze([GLP1]);
+>>>>>>> theirs
 
 /**
  * Everything the theme match reads, as plain data. The portfolio slice of the precomputed alert pool

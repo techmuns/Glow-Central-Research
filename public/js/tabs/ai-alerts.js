@@ -10,7 +10,11 @@ import { alertReadingHtml, watchAlertReadings } from '../ui/alert-reading.js';
 import { alertPriceHtml, watchAlertPrices } from '../ui/alert-price.js';
 import { compactCards, compactRows } from '../data/ai-alerts-compact.js';
 import { compactListMarkup } from '../ui/ai-alerts-compact.js';
+<<<<<<< ours
 import { loadShareCounts } from '../data/sheet-market.js';
+=======
+import { loadShareCounts } from '../data/share-market-cap.js';
+>>>>>>> theirs
 // tabs/ai-alerts.js — THE SMALL, EXPLAINABLE READING LIST ABOVE ALL ALERTS.
 //
 // All Alerts is the complete chronological record. This tab deliberately is not: it groups
@@ -58,7 +62,11 @@ const SORT_KEY = 'sattva:ai-alerts:sort:v1';
 const SORTS = { newest: 'Newest first', holdings: 'Largest holdings', priority: 'Highest priority' };
 // COMPACT IS THE DEFAULT LAYOUT (28 October 2026): the Detailed alerts, filtered to one line per
 // company — see data/ai-alerts-compact.js for the rules. The reader's choice is remembered here.
+<<<<<<< ours
 const LAYOUT_KEY = 'glow:ai-alerts:layout:v1';
+=======
+const LAYOUT_KEY = 'sattva:ai-alerts:layout:v1';
+>>>>>>> theirs
 const LAYOUTS = { compact: 'Compact', detailed: 'Detailed' };
 let layout = 'compact';
 try { const saved = localStorage.getItem(LAYOUT_KEY); if (Object.hasOwn(LAYOUTS, saved)) layout = saved; } catch { /* Session preference still works. */ }
@@ -164,7 +172,11 @@ const signalOf = card => { const signal = latestAlertSignal(card); return signal
 // The reader's CHOSEN sort, not the effective one: sizes dropping out (a reconnect, a failed read)
 // and coming back switch "Largest holdings" to newest-first and back, and that is not the reader's
 // doing. Before the list is established the ranking still follows whichever sort is in effect.
+<<<<<<< ours
 const viewSignature = ctx => JSON.stringify([ctx.scope, watchScopeList(), layout, filter, query.trim(), sortOrder, effectiveHoldingCategory(),
+=======
+const viewSignature = ctx => JSON.stringify([ctx.scope, layout, filter, query.trim(), sortOrder,
+>>>>>>> theirs
   [...eventFilters.selected].sort(), eventFilters.hideRoutine]);
 function steadyCandidates(candidates, signature) {
   if (!collecting || !steady || steady.signature !== signature || steady.day !== report?.day) return candidates;
@@ -405,11 +417,22 @@ export function render(ctx) {
     );
   }
 
+<<<<<<< ours
   // A report collected under another Holding choice — or the same choice over a book that has
   // since moved companies in or out of it — may lack companies now included (data/scope.js narrows
   // the collection itself), so it is neither repainted nor held as this scope's last view.
   if (report && reportHolding !== holdingSignature()) {
     report = null;
+=======
+  if (report && report.scope !== ctx.scope) {
+    // Keep the outgoing view for its scope; paint this scope's last view, or — the first time this
+    // page opens a narrower scope — its cards narrowed off the Universe view already ranked here.
+    holdView(report);
+    const universe = report.scope === 'universe' && !report.provisional ? report : heldView('universe');
+    const held = heldView(ctx.scope);
+    const narrowed = held ? null : alerts.narrowReport(universe, ctx.scope, { holdings: coverage.holdings() });
+    report = held || (narrowed && alerts.withPositionSnapshot(narrowed, cachedPositionSizes())) || null;
+>>>>>>> theirs
     resetCardScroll = true;
   } else if (report && report.scope !== ctx.scope) {
     // Keep the outgoing view for its scope; paint this scope's last view, or — the first time this
@@ -591,6 +614,7 @@ function paint(ctx) {
   });
   const anchorTop = anchor?.getBoundingClientRect().top;
   const firstRow = ctx.root.querySelector('[data-ai-card], [data-ai-compact-row]');
+<<<<<<< ours
   // A reader at the very top of the list sees whatever now leads it: an arrival or, while the
   // collection is still ranking, a company that has just been outranked. Holding the first card in
   // place instead carried a reader who had never scrolled 140 cards down the list.
@@ -601,6 +625,12 @@ function paint(ctx) {
   const candidates = steadyCandidates(query.trim() || eventFilters.selected.length ? report?.allCards || [] : report?.cards || [], signature);
   const matchesCategory = holdingCategoryMatcher(coverage.holdings(), effectiveHoldingCategory());
   const viewed = candidates.map(eventView).filter(card => card && matchesCategory(card));
+=======
+  const signature = viewSignature(ctx);
+  if (resetCardScroll) steady = null;
+  const candidates = steadyCandidates(query.trim() || eventFilters.selected.length ? report?.allCards || [] : report?.cards || [], signature);
+  const viewed = candidates.map(eventView).filter(Boolean);
+>>>>>>> theirs
   // The company first: a query that names companies shows those companies, best match first, and
   // keeps the alerts that only mention it one click away (ui/ai-alert-search.js).
   const search = query.trim() ? rankSearch(viewed, query, { includeMentions }) : null;
@@ -705,8 +735,14 @@ function paint(ctx) {
   resetCardScroll = false;
   wire(ctx);
   // The row being read stays where it was. The one exception is a reader at the very top of the
+<<<<<<< ours
   // list: there, what arrives or rises to the top is meant to be seen, so it pushes the list down.
   if (!gridOwnsAnchor && anchor?.isConnected && anchorTop != null && !atTop) {
+=======
+  // list: there, what arrives on top is meant to be seen, so it pushes the list down instead.
+  const atTop = anchor && anchorTop >= 0 && anchor === firstRow;
+  if (anchor?.isConnected && anchorTop != null && !(arrivedNow > 0 && atTop)) {
+>>>>>>> theirs
     const delta = anchor.getBoundingClientRect().top - anchorTop;
     if (Math.abs(delta) > 1) window.scrollBy(0, delta);
   }
@@ -751,8 +787,12 @@ function searchMarkup() {
 // arrows move, Enter picks, Escape closes (and, closed, clears). Picking a company searches for it by
 // name, which the ranking reads as that company exactly. Typing never moves focus.
 function suggestionPool() {
+<<<<<<< ours
   const matchesCategory = holdingCategoryMatcher(coverage.holdings(), effectiveHoldingCategory());
   return filteredCards(report?.allCards || []).filter(matchesCategory);
+=======
+  return filteredCards(report?.allCards || []);
+>>>>>>> theirs
 }
 function openSuggestions() {
   const input = ctxRef?.root.querySelector('[data-ai-search]');
@@ -1155,12 +1195,20 @@ function cardMarkup(card, scope, day, archived = false) {
           <div class="min-w-0">
             <h3 class="font-display truncate text-lg font-extrabold leading-tight text-slate-900">${query.trim() ? highlightHtml(card.company, query) : escapeHtml(card.company)}</h3>
             <div class="mt-0.5 truncate text-[11px] font-bold uppercase tracking-wider text-slate-400">
+<<<<<<< ours
               ${isNew ? NEW_CHIP : ''}${escapeHtml(card.ticker || (card.familyPrivate ? 'Private company' : 'No exchange ticker'))}${card.sector ? ` · ${escapeHtml(card.sector)}` : ''}${card.holding ? ' · In portfolio' : ''}
+=======
+              ${isNew ? NEW_CHIP : ''}${escapeHtml(card.ticker || 'No exchange ticker')}${card.sector ? ` · ${escapeHtml(card.sector)}` : ''}${card.holding ? ' · In portfolio' : ''}
+>>>>>>> theirs
             </div>
           </div>
           <div class="ai-card-market">
             <span class="shrink-0 rounded-md px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider ring-1 ${tone.badge}">${escapeHtml(badge.label)}</span>
+<<<<<<< ours
             ${card.familyPrivate ? '' : alertPriceHtml(card.ticker)}
+=======
+            ${alertPriceHtml(card.ticker)}
+>>>>>>> theirs
           </div>
         </div>
 
@@ -1445,8 +1493,11 @@ function wire(ctx) {
     steady.reveal = true;
     paint(ctxRef);
   });
+<<<<<<< ours
   // The shell repaints every tab when the header's Holding choice changes.
   click('[data-ai-reset-category]', () => { resetCardScroll = true; setHoldingCategory('all'); });
+=======
+>>>>>>> theirs
   click('[data-ai-controls]', (event) => {
     const button = event.target.closest('[data-ai-filter]');
     if (!button) return;
@@ -1584,6 +1635,7 @@ function emptyPanel(ctx) {
       <button type="button" data-ai-view="detailed" class="mt-4 rounded-lg bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">Show Detailed</button>
     </div>`;
   }
+<<<<<<< ours
   const category = effectiveHoldingCategory();
   if (category !== 'all') {
     return `<div data-ai-empty class="rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-100">
@@ -1592,6 +1644,8 @@ function emptyPanel(ctx) {
       <button type="button" data-ai-reset-category class="mt-4 rounded-lg bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">Show all holdings</button>
     </div>`;
   }
+=======
+>>>>>>> theirs
   const m = report?.meta || {};
   if (eventFilters.selected.length || (eventFilters.hideRoutine && (report?.cards || []).some(card => !eventView(card)))) {
     return `<div data-ai-empty class="rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-100">
@@ -1738,9 +1792,14 @@ function changeEventFilters(ctx) {
 
 function eventTypesControl() {
   const counts = new Map(AI_EVENT_TYPES.map(type => [type.id, 0]));
+<<<<<<< ours
   const matchesCategory = holdingCategoryMatcher(coverage.holdings(), effectiveHoldingCategory());
   const inResults = card => !query.trim() || (lastSearch ? lastSearch.keys.has(listKey(card)) : matchesSearch(card, query));
   for (const card of filteredCards(report?.allCards || []).filter(card => matchesCategory(card) && inResults(card))) {
+=======
+  const inResults = card => !query.trim() || (lastSearch ? lastSearch.keys.has(listKey(card)) : matchesSearch(card, query));
+  for (const card of filteredCards(report?.allCards || []).filter(inResults)) {
+>>>>>>> theirs
     for (const id of new Set(card.events.flatMap(aiEventTypes))) counts.set(id, (counts.get(id) || 0) + 1);
   }
   return `<details data-ai-types-menu>

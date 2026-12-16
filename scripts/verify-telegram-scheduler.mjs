@@ -3,13 +3,21 @@ import {readFileSync} from 'node:fs';
 import {dispatchWorkflow,TELEGRAM_WORKFLOW} from '../worker/github-actions.mjs';
 import {TelegramSchedule,TELEGRAM_INTERVAL_MS,TELEGRAM_RUN_OVERDUE_MS,TELEGRAM_PRODUCTION_HOST} from '../worker/telegram-scheduler.mjs';
 import worker from '../worker/index.js';
+<<<<<<< ours
 const env={GH_DISPATCH_TOKEN:'local-test-secret',GH_REPO:'techmuns/Glow-Central-Research',GH_REF:'main'};
+=======
+const env={GH_DISPATCH_TOKEN:'local-test-secret',GH_REPO:'techmuns/Sattva-Central-Research',GH_REF:'main'};
+>>>>>>> theirs
 const time=Date.parse('2026-10-15T09:00:00Z');
 const noStorage=new Proxy({},{get(){throw Error('GitHub schedule must not access Cloudflare storage');}});
 let recent=null,posts=0,calls=0,fail=false;
 const fetcher=async(raw,options)=>{
   calls++;const url=new URL(raw);assert.equal(url.origin,'https://api.github.com');
+<<<<<<< ours
   assert(url.pathname.startsWith('/repos/techmuns/Glow-Central-Research/actions/workflows/telegram-refresh.yml/'));
+=======
+  assert(url.pathname.startsWith('/repos/techmuns/Sattva-Central-Research/actions/workflows/telegram-refresh.yml/'));
+>>>>>>> theirs
   assert.equal(options.headers.authorization,'Bearer local-test-secret');
   if(fail)return new Response('private upstream detail',{status:403});
   if(options.method==='POST'){posts++;assert.deepEqual(JSON.parse(options.body),{ref:'main',inputs:{source:'auto'}});return new Response(null,{status:204});}

@@ -61,8 +61,13 @@ import { runSteps, runStepsInSlices, sortSteps, yieldToInput as yieldForInputSli
 import { classifyStory } from './news-keywords.js';
 import { announcementSignal } from './filing-signals.js';
 export { announcementSignal, BSE_CRITICAL_IS_MATERIAL } from './filing-signals.js';
+<<<<<<< ours
 import { scopeMatcher, holdingMembership, holdingEntityIds } from './scope.js';
 import { renamedTo } from './announcement-identity.js';
+=======
+import { scopeMatcher } from './scope.js';
+import { mapThemeExposureEvents, isThemeExposureContext } from './theme-exposures.js';
+>>>>>>> theirs
 import * as coverage from './coverage.js';
 import { ADDITIONAL_SOURCES, additionalSourceDependencies } from './alert-sources.js';
 import * as records from './alert-records.js';
@@ -195,9 +200,13 @@ export async function readCachedAlertWindow({ scope = 'portfolio', holdings = nu
 
 /** The membership `matchesAlertScope` reads for a scope, built once for a whole pass. */
 export function alertScopeContext(scope, holdings = coverage.holdings()) {
+<<<<<<< ours
   // `heldEntities` carries the header's Holding choice (data/scope.js); null while it is All.
   return { scope, wanted: scopeMatcher(scope, holdings), entityIds: new Set(portfolioNewsEntities(holdings).map(e => e.entityId)),
     heldEntities: holdingEntityIds(scope, holdings) };
+=======
+  return { scope, wanted: scopeMatcher(scope, holdings), entityIds: new Set(portfolioNewsEntities(holdings).map(e => e.entityId)) };
+>>>>>>> theirs
 }
 
 // Capture membership as well as the scope label. A watchlist edit, Family handoff or Universe
@@ -1397,7 +1406,11 @@ function* assembleSteps({ day, scope, holdings, includeHistory, settledFeeds, re
       let todayCount = 0, unresolved = 0;
       for (let i = 0; i < all.length; i++) {
         if ((i & 2047) === 2047) yield;
+<<<<<<< ours
         const event = currentSymbolEvent(all[i]);
+=======
+        const event = all[i];
+>>>>>>> theirs
         if (!event.ticker && !event.entityId) unresolved++;
         if (!matchesAlertScope(event, scopeContext)) continue;
         events.push(event);

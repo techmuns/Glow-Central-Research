@@ -10,7 +10,11 @@ export const MF_PARTS=64;
 export const mfPart=isin=>[...isin].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0)%MF_PARTS;
 export const mfDetailKey=(isin,month=null)=>hash(new TextEncoder().encode(`${isin}:${month||'latest'}`));
 export function mfRepo(env) {
+<<<<<<< ours
   const expected='techmuns/Glow-Central-Research';
+=======
+  const expected='techmuns/Sattva-Central-Research';
+>>>>>>> theirs
   if(env.GH_REPO!==expected)throw Error('Snapshot repository unavailable');
   return env.GH_REPO;
 }

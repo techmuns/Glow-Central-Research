@@ -1,7 +1,10 @@
 // Automatic snapshot disposal must not start a new compatibility read.
 import assert from 'node:assert/strict';
+<<<<<<< ours
 import {gzipSync} from 'node:zlib';
 import {BREAKOUT_REPO} from '../public/js/data/breakout-live-shared.js';
+=======
+>>>>>>> theirs
 const previous={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch};
 globalThis.document=Object.assign(new EventTarget(),{visibilityState:'visible',hidden:false});
 globalThis.window=Object.assign(new EventTarget(),{innerWidth:1280});
@@ -28,6 +31,7 @@ try{
   if(mode==='explicit')assert.equal(live.quote('TEST').price,102);
   other();
  }
+<<<<<<< ours
  {
   // The snapshot read restores its saved tag before it goes to the network. A check still doing
   // that when the last reader leaves must not send its request afterwards.
@@ -70,4 +74,7 @@ try{
   again();
  }
  console.log('PASS CMP ownership: no compatibility read after disposal, no request after the last reader leaves, no cancelled snapshot over a newer one, idempotent cleanup, remaining readers and explicit refreshes retain shared work');
+=======
+ console.log('PASS CMP ownership: no compatibility read after disposal, idempotent cleanup, remaining readers and explicit refreshes retain shared work');
+>>>>>>> theirs
 }finally{Object.assign(globalThis,previous);}

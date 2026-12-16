@@ -18,7 +18,10 @@ on:
         default: manual
 permissions:
   contents: write
+<<<<<<< ours
   actions: write
+=======
+>>>>>>> theirs
   id-token: write
 concurrency:
   group: mutual-funds-github-state
@@ -28,9 +31,13 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+<<<<<<< ours
     # Measured 26 Nov 2026: median 7 minutes, longest 10. The ceiling still covers every step
     # budget below in sequence, so the always() save step is never cut short.
     timeout-minutes: 70
+=======
+    timeout-minutes: 90
+>>>>>>> theirs
     env:
       FAMILY_HOLDINGS_LIVE: 'true'
       GITHUB_TOKEN: ${{ github.token }}
@@ -49,8 +56,12 @@ jobs:
           node-version: '22'
       - name: Restore retained data on the GitHub runner
         id: restore
+<<<<<<< ours
         # Normally under a minute (a release download); a stalled one fails fast instead of holding a runner.
         timeout-minutes: 15
+=======
+        timeout-minutes: 45
+>>>>>>> theirs
         run: node scripts/mutual-funds-github.mjs restore
       - name: Set isolated source directory
         run: echo "AMFIBEAS_PATH=$RUNNER_TEMP/amfibeas" >> "$GITHUB_ENV"
@@ -71,6 +82,7 @@ jobs:
         timeout-minutes: 25
         run: node scripts/collect-mutual-funds.mjs --publish
       - name: Save retained data and prepared reader snapshots to GitHub
+<<<<<<< ours
         id: save
         if: always() && steps.restore.outcome == 'success'
         timeout-minutes: 15
@@ -85,6 +97,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/request-follow-ups.mjs deploy.yml
+=======
+        if: always() && steps.restore.outcome == 'success'
+        timeout-minutes: 15
+        run: node scripts/mutual-funds-github.mjs publish
+>>>>>>> theirs
       - uses: actions/upload-artifact@v5
         if: always()
         with:

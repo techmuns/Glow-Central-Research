@@ -9,7 +9,11 @@ import {readerKeys,encode64} from '../worker/mutual-funds-seal.mjs';
 import {handleMutualFunds} from '../worker/mutual-funds.mjs';
 import {MF_ORIGIN,targetMonth,previousMonth} from '../worker/mutual-funds-model.mjs';
 fs.mkdirSync('.cache',{recursive:true});const root=fs.mkdtempSync(path.resolve('.cache/mf-static-'));
+<<<<<<< ours
 const repo='techmuns/Glow-Central-Research',file=path.join(root,'state.sqlite'),secret='fixture-reader-secret-only-123456789',isin='INE090A01021',month=targetMonth(),prior=previousMonth(month),stamp=new Date().toISOString();
+=======
+const repo='techmuns/Sattva-Central-Research',file=path.join(root,'state.sqlite'),secret='fixture-reader-secret-only-123456789',isin='INE090A01021',month=targetMonth(),prior=previousMonth(month),stamp=new Date().toISOString();
+>>>>>>> theirs
 const env={GITHUB_REPOSITORY:repo,GITHUB_ACTIONS:'true',GITHUB_REF:'refs/heads/main',GITHUB_SHA:'a'.repeat(40),GITHUB_RUN_ID:'12345',GITHUB_RUN_ATTEMPT:'1',GITHUB_TOKEN:'fixture-actions-token',MF_STATE_KEY:'fixture-master-secret-only-123456789'};
 let local,exists=false,sequence=1,body='',assetReads=0;const remote=new Map(),tag='mutual-funds-runner-data';
 const fetcher=async(raw,options={})=>{

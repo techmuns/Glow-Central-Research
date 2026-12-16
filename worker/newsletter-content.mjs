@@ -82,7 +82,11 @@ export async function fetchContent(item, fetcher = fetch) {
       }catch{/* Opaque current-format links require an explicit redirect. */}
       let current=wrapper.href;
       for(let hop=0;!url&&hop<2;hop++) {
+<<<<<<< ours
         const response=await fetcher(current,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{accept:'text/html','user-agent':'Mozilla/5.0 (compatible; GlowResearch/1.0)'}});
+=======
+        const response=await fetcher(current,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{accept:'text/html','user-agent':'Mozilla/5.0 (compatible; SattvaCentralBot/1.0)'}});
+>>>>>>> theirs
         const location=response.headers.get('location');await response.body?.cancel();
         if([301,302,303,307,308].includes(response.status)&&location) {
           const next=new URL(location,current).href;

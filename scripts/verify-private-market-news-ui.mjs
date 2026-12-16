@@ -1,4 +1,7 @@
+<<<<<<< ours
 import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
+=======
+>>>>>>> theirs
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -9,6 +12,7 @@ const root = resolve('public');
 const output=resolve('.cache/private-market');mkdirSync(output,{recursive:true});
 const sourceUrl='https://inc42.com/buzz/fixture-funding-this-week/';
 let capture=emptyCapture(), unavailable=false, reads=0, legacy=true;
+<<<<<<< ours
 // The family's private companies, as build-book.mjs publishes them: one named as the deal is, one
 // matched through its legal name, one with no captured round.
 const privateCompanies=[{id:'private:fixturecompany3',name:'Fixture Company 3',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['fixture-company-3-a-person'],bookNames:['Fixture Company 3 - A Person']},
@@ -35,10 +39,26 @@ let dealDispatches=0;
 // Two hours old: an open tab must start a fresh read on its own.
 const newsDeals={version:1,generatedAt:new Date(Date.parse(capture.generatedAt)-2*3600000).toISOString(),feeds:[{id:'entrackr',publisher:'Entrackr',ok:true,items:10,deals:1,checkedAt:capture.generatedAt,lastOkAt:capture.generatedAt}],
   observations:[{id:'f'.repeat(24),kind:'funding',status:'announced',company:'Fixture Company 5',acquirer:'',round:'Series A',amount:'$12.5 Mn',currency:'USD',amountValue:12.5,investors:'Fixture Investor',leadInvestor:'',date:'2026-10-15',publisher:'Entrackr',credibility:90,sourceId:'entrackr',url:'https://entrackr.com/2026/10/fixture-company-5-raises/',title:'Fixture Company 5 raises $12.5 Mn',publishedAt:'2026-10-15T10:00:00Z',feed:'entrackr',origin:'news',firstSeenAt:capture.generatedAt}]};
+=======
+capture.generatedAt=new Date().toISOString();capture.sourceCheckedAt=capture.generatedAt;capture.archive.complete=true;
+capture.articles=[{url:sourceUrl,title:'Fixture funding this week',status:'ok',publishedAt:'2026-10-17T09:00:00+05:30',notes:['* Mix of equity and debt']}];
+const variants=['Series A1','series A','Series A**','Seed funding','Seed Round','$1 Mn','bp Ventures','Pre-Series A','pre–Series A','Credit','Debt'];
+const row=(i,round=variants[i]||'Series A')=>({id:i.toString(16).padStart(24,'0'),company:`Fixture Company ${i}`,date:i===499?'01 Jan 2020':'16 Oct 2026',dateISO:i===499?'2020-01-01':'2026-10-16',sector:i%2?'AI':'Health Tech',subsector:'Software',businessModel:'B2B',amount:'$11.4 Mn *',round,investors:i===499?'Older History Investor':'Fixture Investor',leadInvestor:'Fixture Investor',sourceFields:{Date:'16 Oct 2026',Name:`Fixture Company ${i}`,'Funding Round Type':round},sourceUrl:i===499?'https://inc42.com/buzz/older-funding-this-week/':sourceUrl,sourceTitle:'Fixture funding this week',publishedAt:i===499?'2020-01-04T09:00:00+05:30':'2026-10-17T09:00:00+05:30',firstSeenAt:capture.generatedAt,updatedAt:capture.generatedAt,revisions:[]});
+capture.deals=Array.from({length:500},(_,i)=>row(i));
+// The family book as resolve-portfolio-companies.mjs writes it: one private company named as the deal
+// is, one matched through its legal name, one with no captured round, plus a warrant line and a listed
+// line that are not private companies.
+const holdings=[{isin:'INE000F00003',name:'Fixture Company 3',bookName:'Fixture Company 3 Ltd',ticker:null,listed:false,reason:'unlisted — private company, held directly'},
+  {isin:'INE000F00007',name:'Fixture Brand',bookName:'Fixture Company 7 Private Limited',ticker:null,listed:false,reason:'unlisted — private company, held directly'},
+  {isin:'INE000F00099',name:'Unfunded Holding',bookName:'Unfunded Holding Ltd',ticker:null,listed:false,reason:'unlisted — private company, held directly'},
+  {isin:'INE000F00005',name:'Fixture Company 5 — warrants',bookName:'Fixture Company 5 Warrants',ticker:null,listed:false,reason:'warrants, not the equity line'},
+  {isin:'INE000F00009',name:'Fixture Company 9',bookName:'Fixture Company 9 Ltd',ticker:'FIX9',listed:true}];
+>>>>>>> theirs
 const index=readFileSync('public/index.html','utf8');
 const overlays=index.slice(index.indexOf('    <div id="drill-overlay"'),index.indexOf('    <!--',index.indexOf('id="workspace-content"')));
 const html=`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/css/tailwind.css"><link rel="stylesheet" href="/css/theme.css"><main id="root"></main>${overlays}<script type="module">
 import * as tab from '/js/tabs/private-market-news.js';import * as feed from '/js/data/private-market-news.js';
+<<<<<<< ours
 import {enterView,captureTableReading} from '/js/core/view-reading.js';
 const root=document.querySelector('#root'),saved=JSON.parse(sessionStorage.getItem('funding-reading')||'null');
 enterView({root,key:'funding-fixture',preset:saved?{reading:saved}:null});
@@ -55,10 +75,19 @@ const aiEntry=name=>({name,generatedAt:new Date().toISOString(),model:'global.an
     basis:{description:[1],businessModel:[],peers:[]},confidence:'medium'},
   sources:[{n:1,kind:'website',title:`${name} — clinics`,url:'https://fixture0.in/',publisher:'fixture0.in',date:''},{n:2,kind:'news',title:`${name} raises seed`,url:'https://news.example/1',publisher:'Inc42',date:'2026-12-01'}],
   grounding:{news:1,website:1,round:1}});
+=======
+import {watchWorkerChanges} from '/js/core/app-updates.js';import {enterView,captureTableReading} from '/js/core/view-reading.js';
+const root=document.querySelector('#root'),saved=JSON.parse(sessionStorage.getItem('funding-reading')||'null');
+enterView({root,key:'funding-fixture',preset:saved?{reading:saved}:null});
+window.fixture={tab,feed};tab.render({root,scope:'universe'});
+if(location.search.includes('worker-upgrade')){watchWorkerChanges(navigator.serviceWorker,()=>{sessionStorage.setItem('funding-reading',JSON.stringify(captureTableReading(root)));location.reload();});await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;}
+window.fixtureReady=true;</script>`;
+>>>>>>> theirs
 const server=createServer((req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   res.setHeader('cache-control','no-cache');
   if(pathname==='/'||pathname==='/index.html'){res.setHeader('content-type','text/html');res.end(html);return;}
+<<<<<<< ours
   if(pathname==='/data/portfolio-companies.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify({holdings:[],privateCompanies}));return;}
   if(pathname==='/sdk-fixture.js'){res.setHeader('content-type','text/javascript');res.end('/* fixture */');return;}
   if(pathname==='/data/private-company-profiles.json'){res.setHeader('content-type','application/json');if(profilesUnavailable){res.writeHead(503);res.end('{}');}else res.end(JSON.stringify(profileFile));return;}
@@ -68,6 +97,10 @@ const server=createServer((req,res)=>{
   if(pathname==='/api/private-deals/refresh'&&req.method==='POST'){dealDispatches++;res.setHeader('content-type','application/json');res.end(JSON.stringify({ok:true,dispatched:true,reason:'dispatched'}));return;}
   if(pathname==='/data/private-sector-news.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(sectorNewsFile));return;}
   if(pathname==='/data/private-deals.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(newsDeals));return;}
+=======
+  if(pathname==='/data/portfolio-companies.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify({holdings}));return;}
+  if(pathname==='/sdk-fixture.js'){res.setHeader('content-type','text/javascript');res.end('/* fixture */');return;}
+>>>>>>> theirs
   if(pathname==='/data/private-market-news.json'){reads++;res.setHeader('content-type','application/json');if(unavailable){res.writeHead(503);res.end('{}');}else res.end(JSON.stringify(capture));return;}
   const path=resolve(root,`.${pathname}`);if(!path.startsWith(root+sep)){res.writeHead(404);res.end();return;}
   try{let body=readFileSync(path);
@@ -86,7 +119,11 @@ try{
   await returning.reload();await returning.waitForFunction(()=>window.fixtureReady);
   const warmRounds=returning.getByRole('combobox',{name:'Round types',exact:true});
   await warmRounds.selectOption('Seed funding');assert((await warmRounds.locator('option').allTextContents()).includes('$1 Mn'),'Warm the actual prior dropdown with erroneous amount options');
+<<<<<<< ours
   legacy=false;await returnAfterWorkerUpdate(returning);
+=======
+  legacy=false;await returning.evaluate(async()=>{await(await navigator.serviceWorker.getRegistration()).update();});
+>>>>>>> theirs
   try { await returning.waitForFunction(()=>document.querySelector('[aria-label="Round types"]')?.value==='Seed'); }
   catch(error) {
     const state=await returning.evaluate(async()=>({ready:window.fixtureReady,reading:sessionStorage.getItem('funding-reading'),selects:[...document.querySelectorAll('select')].map(s=>({label:s.getAttribute('aria-label'),value:s.value,options:[...s.options].map(o=>o.value)})),caches:await caches.keys(),workers:(await navigator.serviceWorker.getRegistrations()).map(r=>({active:r.active?.state,waiting:r.waiting?.state,installing:r.installing?.state}))}));
@@ -102,9 +139,14 @@ try{
   await returning.screenshot({path:resolve(output,'round-types-upgrade.png'),fullPage:true});assert.deepEqual(warmErrors,[]);await warm.close();
   const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
+<<<<<<< ours
   dealDispatches=0; // earlier pages each start their own; this page must start exactly one
   await page.clock.install({time:new Date(capture.generatedAt)});
   await page.goto(origin);await page.getByRole('heading',{name:'Funding rounds',exact:true}).waitFor();
+=======
+  await page.clock.install({time:new Date(capture.generatedAt)});
+  await page.goto(origin);await page.getByRole('heading',{name:'Private Market',exact:true}).waitFor();
+>>>>>>> theirs
   await page.waitForFunction(()=>document.querySelector('[data-table-count]')?.textContent.includes('499')||document.querySelector('main')?.textContent.includes('499 of 500'));
   assert.equal(await page.locator('[data-watch-toggle]').count(),0);
   assert(await page.locator('tbody tr[data-row-key]').count()<100,'Shared table bounds mounted rows');
@@ -112,6 +154,7 @@ try{
   assert(!headers.includes('CMP')&&!headers.includes('Market cap'),'Private funding retains its funding fields without listed-equity market columns');
   assert(headers.includes('Round size')&&headers.includes('Round type'),'Funding size and round remain visible');
   assert.equal((await page.locator(`[data-row-key="${capture.deals[0].id}"] td`).nth(headers.indexOf('Round size')).innerText()).trim(),'$11.4 Mn *','Original funding amount and footnote marker remain intact');
+<<<<<<< ours
   const folded=page.locator(`[data-row-key="${capture.deals[5].id}"]`);
   assert.match(await folded.innerText(),/Entrackr/,'A second publisher reporting the same round folds into the one row');
   assert.match(await folded.innerText(),/Sources differ/,'A disagreement between sources is shown, not hidden');
@@ -121,11 +164,14 @@ try{
   newsDeals.generatedAt=capture.generatedAt;await page.clock.fastForward(61000);
   await page.waitForFunction(()=>!document.querySelector('main')?.textContent.includes('fetching the latest now'));
   assert.equal(dealDispatches,1,'A fresh capture lands and starts nothing more');
+=======
+>>>>>>> theirs
   const rounds=page.getByRole('combobox',{name:'Round types',exact:true});
   await rounds.selectOption('Seed');assert.equal(await page.locator('tbody tr[data-row-key]').count(),2);
   await rounds.selectOption('Unspecified');assert.equal(await page.locator('tbody tr[data-row-key]').count(),2,'Misplaced amount and investor text remain reachable without invalid options');
   await rounds.selectOption('Series A');assert.match(await page.locator('main').innerText(),/491 of 500/,'Series sub-rounds and footnotes match one canonical group');
   await rounds.selectOption('all');assert.match(await page.locator('main').innerText(),/499 of 500/,'All keeps every observation in the selected period');
+<<<<<<< ours
   await page.getByText('Fixture Company 0',{exact:true}).click();
   // THE COMPANY POPUP (9 Dec 2026): centred, the captured data at once, then the AI reading (stubbed).
   const card=page.locator('#modal-content [data-pcp]');
@@ -203,10 +249,15 @@ try{
     assert.doesNotMatch(await page.locator('#modal-content [data-pcp]').innerText(),/No description found|Not looked up yet/,`${name}: never an empty description`);
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#modal-overlay.is-open'));
   }
+=======
+  await page.getByText('Fixture Company 0',{exact:true}).click();assert((await page.locator('#drill-content').textContent()).includes('Mix of equity and debt'));
+  await page.keyboard.press('Escape');
+>>>>>>> theirs
   const period=page.getByRole('combobox',{name:'Funding period',exact:true});await period.selectOption('all');
   const search=page.getByPlaceholder('Search company, investor, sector or round...');await search.fill('Older History Investor');
   await page.getByText('Fixture Company 499',{exact:true}).waitFor();
   assert.equal(await page.locator('tbody tr[data-row-key]').count(),1,'Search reaches retained history beyond mounted rows');
+<<<<<<< ours
   await search.fill('');
   // From–To on the deal's own funding date: rows, the count and the export follow one value.
   assert.deepEqual(await period.locator('option').evaluateAll(o=>o.map(x=>x.value)),['latest','1m','3m','6m','12m','all'],'Quick picks replace the roundup-year list');
@@ -305,6 +356,10 @@ try{
   // fires, and the next tick is five fake minutes of real time away. Settle it before the change.
   const settleFundingRead=()=>page.evaluate(()=>window.fixture.feed.load());
   await settleFundingRead();
+=======
+  await search.fill('');await period.selectOption('latest');
+  await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('AI');await rounds.selectOption('Series A');await search.fill('Fixture Investor');
+>>>>>>> theirs
   capture={...capture,generatedAt:new Date(Date.parse(capture.generatedAt)+60000).toISOString(),deals:[...capture.deals,{...row(500,'Series A2'),sector:'AI'}]};
   await page.clock.fastForward(5*60000);await page.waitForFunction(()=>window.fixture.feed.rows().length===501);
   assert.equal(await search.inputValue(),'Fixture Investor');assert.equal(await page.getByRole('combobox',{name:'Sectors',exact:true}).inputValue(),'AI');
@@ -312,21 +367,31 @@ try{
   assert.equal(await search.evaluate(el=>document.activeElement===el),true,'Incoming captures retain active search focus');
   await page.clock.fastForward(13*3600000);await page.getByText('Source check overdue',{exact:true}).waitFor();
   assert.equal(await search.inputValue(),'Fixture Investor','An unchanged publication still ages its source freshness');
+<<<<<<< ours
   await settleFundingRead();unavailable=true;await page.clock.fastForward(5*60000);await page.waitForFunction(()=>!!window.fixture.feed.meta().readError);assert.equal(await search.inputValue(),'Fixture Investor');assert(await page.locator('tbody tr[data-row-key]').count()>0);
   await page.getByRole('button',{name:'Sources & coverage'}).click();assert((await page.locator('#modal-content').textContent()).includes('Saved rows remain readable'));
+=======
+  unavailable=true;await page.clock.fastForward(5*60000);await page.waitForFunction(()=>!!window.fixture.feed.meta().readError);assert.equal(await search.inputValue(),'Fixture Investor');assert(await page.locator('tbody tr[data-row-key]').count()>0);
+  await page.getByRole('button',{name:'Coverage & source notes'}).click();assert((await page.locator('#modal-content').textContent()).includes('Saved rows remain readable'));
+>>>>>>> theirs
   await page.keyboard.press('Escape');
   await page.reload();await page.waitForFunction(()=>window.fixture?.feed.rows().length===501 && !!window.fixture.feed.meta().readError);
   assert(await page.locator('tbody tr[data-row-key]').count()>0,'IndexedDB preserves captured history across an offline reload');
   unavailable=false;await page.evaluate(()=>window.fixture.feed.refresh());
   await page.getByPlaceholder('Search company, investor, sector or round...').fill('Fixture Investor');
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'portfolio'});});
+<<<<<<< ours
   await page.getByRole('heading',{name:'Funding rounds',exact:true}).waitFor();assert.equal(await search.inputValue(),'Fixture Investor');
+=======
+  await page.getByRole('heading',{name:'Private Market',exact:true}).waitFor();assert.equal(await search.inputValue(),'Fixture Investor');
+>>>>>>> theirs
   // Portfolio is the family's own private companies, matched by exact name, labelled on the row.
   await page.getByText('Family holding',{exact:true}).waitFor();
   await page.getByText('Family holding · Fixture Brand').waitFor();
   assert.equal(await page.getByText('Family holding · Fixture Company 3').count(),0,'A row named as the holding is not named twice');
   assert.deepEqual((await page.locator('tbody tr[data-row-key]').evaluateAll(rows=>rows.map(r=>r.dataset.rowKey))).sort(),[capture.deals[3].id,capture.deals[7].id],'Portfolio keeps only the family companies, a legal-name match joining its brand');
   assert.equal(await page.getByRole('combobox',{name:'Funding period',exact:true}).inputValue(),'all','Portfolio opens on all captured history');
+<<<<<<< ours
   assert.match(await page.locator('main').innerText(),/2 of 4 family private companies have a captured round/,'The denominator names every private company');
   await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');await rounds.selectOption('all');await search.fill('');
   assert.equal(await page.locator('tbody tr[data-row-key]').count(),2,'Clearing every filter still shows only the family companies');
@@ -348,6 +413,13 @@ try{
   // The denominator is reachable (the count line's own title), not written out on the page.
   assert.match(await page.locator('[data-sector-news] [title*="known sector"]').first().getAttribute('title'),/3 of 4 family companies have a known sector/);
   assert.doesNotMatch(await page.locator('[data-sector-news]').innerText(),/known sector|Headlines that carry/,'no method sentence is printed in the panel');
+=======
+  assert.match(await page.locator('main').innerText(),/2 of 3 have a captured round/,'The denominator names every private company, never warrants or a listed line');
+  await page.getByRole('combobox',{name:'Sectors',exact:true}).selectOption('all');await rounds.selectOption('all');await search.fill('');
+  assert.equal(await page.locator('tbody tr[data-row-key]').count(),2,'Clearing every filter still shows only the family companies');
+  assert(!(await page.locator('main').innerText()).includes('Fixture Company 30'),'Exact names only: no prefix match');
+  assert(!(await page.locator('main').innerText()).includes('Fixture Company 5'),'Warrants on a listed company are not a private company');
+>>>>>>> theirs
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'watchlist'});});
   await page.getByText('None of your watchlist companies appears in the captured funding records.').waitFor();
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'universe'});});
@@ -355,5 +427,9 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Wide funding columns stay inside their scroller');
   mkdirSync('.cache/private-market',{recursive:true});await page.screenshot({path:'.cache/private-market/reader-light.png',fullPage:true});
   await page.emulateMedia({colorScheme:'dark'});await page.evaluate(()=>document.documentElement.dataset.theme='dark');await page.screenshot({path:'.cache/private-market/reader-dark.png',fullPage:true});
+<<<<<<< ours
   assert.deepEqual(errors,[]);assert(reads>=4);console.log('PASS private funding browser: canonical round options, native warm-worker upgrade and saved-filter migration, exact grouped export, raw amount/footnotes, complete retained rows, filters/focus across arrivals and failures, source coverage and contained table.');
+=======
+  assert.deepEqual(errors,[]);assert(reads>=4);console.log('PASS private funding browser: canonical round options, native warm-worker upgrade and saved-filter migration, exact grouped export, raw amount/footnotes, complete retained rows, filters/focus across arrivals and failures, Portfolio/Watchlist/Universe scope by exact name, source coverage and contained table.');
+>>>>>>> theirs
 }finally{await browser.close();await new Promise(done=>server.close(done));}

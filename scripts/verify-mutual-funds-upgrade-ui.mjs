@@ -15,7 +15,11 @@ import { coverageRows } from '/js/data/mutual-funds-coverage.js';
 import { sourceFreshness } from '/js/data/mutual-funds-freshness.js';
 import { comparisonStatus } from '/js/data/mutual-funds-status.js';
 import { netVolumeCr, fundHouseLead } from '/js/data/mutual-funds-insight.js';
+<<<<<<< ours
 
+=======
+import { watchWorkerChanges } from '/js/core/app-updates.js';
+>>>>>>> theirs
 document.querySelector('#activity').textContent=String(readableOwnership({comparableFunds:1,netChange:999999}).netChange);
 document.querySelector('#default').textContent=DEFAULT_ROUTE.tab;
 document.querySelector('#views').textContent=fundMeta.subviews.map(v=>v.id).join(',');
@@ -27,7 +31,11 @@ const freshness=document.createElement('output');freshness.id='freshness';freshn
 const value=netVolumeCr({comparableFunds:1,netChange:250000},400), volume=document.createElement('output'), houses=document.createElement('strong');
 volume.id='net-volume';volume.textContent=value===null?'—':String(value);document.body.append(volume);
 houses.id='fund-houses';houses.textContent=fundHouseLead({comparableFunds:1,netChange:250000,fundHouses:[{id:'hdfc',name:'HDFC Mutual Fund',change:250000}]});document.body.append(houses);
+<<<<<<< ours
 
+=======
+watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+>>>>>>> theirs
 await navigator.serviceWorker.register('/sw.js');
 await navigator.serviceWorker.ready;
 window.ready=true;
@@ -91,6 +99,12 @@ try {
   assert.deepEqual(await spacing(), { top: '0px', navigationGap: 0, readerGap: 0 });
   const before = await page.evaluate(() => caches.keys());
   assert(before.some(key => key.includes('previous-mf-comparison-release')));
+<<<<<<< ours
+=======
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await page.waitForLoadState('networkidle');
+  upgraded = true;
+>>>>>>> theirs
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
   await page.waitForLoadState('networkidle');
   upgraded = true;
@@ -101,7 +115,11 @@ try {
   assert.equal(await page.locator('#net-volume').innerText(),'10','The returning session receives the new valuation');
   assert.equal(await page.locator('#activity').innerText(),'null','Returning readers cannot retain unfiltered arbitrage activity');
   assert.equal(await page.locator('#fund-houses').innerText(),'Net buying: +2,50,000 shares · Buyers: HDFC');
+<<<<<<< ours
   assert.equal(await page.locator('#default').innerText(),'funnel');
+=======
+  assert.equal(await page.locator('#default').innerText(),'ai-alerts');
+>>>>>>> theirs
   assert.deepEqual(await spacing(), { top: '32px', navigationGap: 24, readerGap: 20 }, 'the same warm session receives the new immutable CSS');
   assert.equal(await page.evaluate(async () => (await import('/js/tabs/catalog.js')).TAB_META['mutual-funds'].subviewNavigation), 'tabs');
   assert.match(await page.locator('#views').innerText(),/all-schemes,category-performance/);

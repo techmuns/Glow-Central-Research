@@ -411,6 +411,10 @@ in the coverage report even without a confirmed source identity or published not
 join after the next successful check. Saved notes survive exits, discovery failures and source
 cooldowns. The private account ledger caps attempts at 60 per rolling day and records attempts
 before source access, including interrupted runs. Source refusal overrides the local allowance.
+All wakeups share a thirty-minute source spacing and one-attempt run limit, so automation
+normally stays at or below 48 attempts per rolling day. Consecutive rate-limit refusals
+extend backoff without shortening the provider's deadline. Independent trusted collector
+completions recover missed GitHub cron checks; ordinary discovery continues during cooldown.
 Catalogue/portfolio timestamps and pending counts must stay distinct from saved-body age and timer
 health. Initial backfill is quota-limited; same-ID source corrections are not automatically checked.
 See `CONCALL-SUMMARIES.md` for retention limits, activation gates and the unverified live source
@@ -534,6 +538,7 @@ A recovery source's success cannot certify exhaustive exchange coverage.
 
 ## Mutual-fund returns and category comparisons
 
+<<<<<<< ours
 Company Holdings reads Glow's prepared public ownership and authenticated supplement. Activity
 uses verified equity/hybrid schemes by default; arbitrage, fixed income and unverified categories
 are excluded from net, additions, reductions, leaders and Net Volume. Exclusion counts and missing
@@ -541,6 +546,14 @@ comparisons remain explicit. Reported total ownership and raw source history rem
 Projection upgrades cannot advance source check dates or reuse unfiltered legacy activity.
 All Schemes and Category
 Performance use the public AmfiBeas NAV snapshot independently of company scope. They retain
+=======
+Company Holdings retains the authenticated Sattva ownership reader. Activity uses verified
+equity/hybrid schemes by default; arbitrage, fixed income and unverified categories are excluded
+from net, additions, reductions, leaders and Net Volume. Exclusion counts and missing comparisons
+remain explicit. Reported total ownership and raw source history remain intact. Projection
+upgrades cannot advance source check dates or reuse unfiltered legacy activity. All Schemes and
+Category Performance use the public AmfiBeas NAV snapshot independently of company scope. They retain
+>>>>>>> theirs
 its NAV date, source cohorts, plan and option; no index comparison or average of displayed
 rows is substituted. Conflicting published cohort statistics are withheld. Schemes without a
 source cohort identity cannot establish category statistics. Direct plans take display preference,
@@ -642,6 +655,7 @@ source clocks still determine freshness after 304; transport checks do not move
 them. Glow caches each encrypted generation separately from the short-lived head
 pointer and opens its already parsed envelope directly. Retain authentication,
 fixed-source range/hash checks and ciphertext-only edge caches.
+<<<<<<< ours
 
 ## Dashboard releases during an open visit
 
@@ -653,3 +667,5 @@ release, focus change, or reconnection. After the last controlled client leaves,
 browser activation makes the prepared release available on the next visit. The returning
 Framework/Portfolio browser test covers the document, search focus, caret, scrolling,
 a fresh data response, and adoption of the new code after leaving.
+=======
+>>>>>>> theirs

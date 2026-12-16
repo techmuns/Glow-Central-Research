@@ -5,7 +5,11 @@ import {newsletterWakePlan} from './lib/newsletter-wake-plan.mjs';
 import {newsletterQueueAdmission} from './lib/newsletter-queue-admission.mjs';
 import {BREAKOUT_ENDPOINT} from '../public/js/data/breakout-live-shared.js';
 
+<<<<<<< ours
 const repository='techmuns/Glow-Central-Research';
+=======
+const repository='techmuns/Sattva-Central-Research';
+>>>>>>> theirs
 const endpoint=new URL('/api/newsletter',BREAKOUT_ENDPOINT).href;
 export async function newsletterWakeGate({event=process.env.GITHUB_EVENT_NAME,repo=process.env.GITHUB_REPOSITORY,fetcher=fetch,now=Date.now(),inputs={},coalesce=process.env.NEWSLETTER_QUEUE_COALESCE==='true',runId=process.env.GITHUB_RUN_ID,token=process.env.GITHUB_TOKEN}={}){
  if((coalesce||event==='workflow_run')&&repo!==repository)throw Error('Newsletter repository unavailable');

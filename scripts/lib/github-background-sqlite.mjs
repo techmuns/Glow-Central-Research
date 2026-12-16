@@ -1,4 +1,8 @@
+<<<<<<< ours
 import {DatabaseSync} from 'node:sqlite';
+=======
+import {DatabaseSync,backup as onlineBackup} from 'node:sqlite';
+>>>>>>> theirs
 import {mkdirSync,existsSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 
@@ -49,7 +53,11 @@ export function githubBackgroundSqlite(file) {
     }),
   };
   return {db,storage,
+<<<<<<< ours
     async checkpoint(destination){await tail;if(depth||existsSync(destination)||resolve(destination)===resolve(file))throw Error('Invalid checkpoint destination');mkdirSync(dirname(destination),{recursive:true});db.prepare('VACUUM INTO ?').run(destination);},
+=======
+    async checkpoint(destination,{online=false}={}){await tail;if(depth||existsSync(destination)||resolve(destination)===resolve(file))throw Error('Invalid checkpoint destination');mkdirSync(dirname(destination),{recursive:true});if(online)await onlineBackup(db,destination,{rate:128});else db.prepare('VACUUM INTO ?').run(destination);},
+>>>>>>> theirs
     async close(){await tail;db.close();},
   };
 }

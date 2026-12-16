@@ -161,7 +161,11 @@ export function openManager(id, ctx = { scope: 'portfolio' }) {
 function exportManager(rows, manager, snapshot, title, scope, range) {
   if (managers.meta()?.sourceRevision !== snapshot.sourceRevision) return;
   const keys = manager.kind !== 'fund' && !['Holdings', 'Units'].includes(title) ? ['date', 'dateSheet', 'security', 'isin', 'side', 'quantity', 'amount', 'unitPrice', 'transfer'] : ['security', 'isin', 'quantity', 'marketValue', 'costBasis', 'weightPct', 'assetClass'];
+<<<<<<< ours
   return exportRows({ companyMarket: manager.kind !== 'fund', filename: `glow-${manager.id}-${title.toLowerCase().replaceAll(' ', '-')}`, sheetName: title,
+=======
+  return exportRows({ companyMarket: manager.kind !== 'fund', filename: `sattva-${manager.id}-${title.toLowerCase().replaceAll(' ', '-')}`, sheetName: title,
+>>>>>>> theirs
     rows, canExport: () => managers.meta()?.sourceRevision === snapshot.sourceRevision, columns: [...keys.map(key => ({ key, header: key, get: r => r[key] ?? null })),
       { key: 'basis', header: 'Source and scope', width: 80, get: () => `${manager.name}; ${scope}${range ? `; ${range.from || 'All retained history'} to ${range.to}` : ''}; ${sourcePeriod(manager)}; checked ${snapshot.checkedAt}; ${snapshot.coverage.note}` }] });
 }

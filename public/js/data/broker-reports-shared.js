@@ -14,10 +14,14 @@
 //   price, because the price the broker measured from is not in the post;
 // - the cited POINTS are the post's own words after the company name, reproduced unchanged.
 //
+<<<<<<< ours
 // A post whose caption is empty carries its report title in the attached PDF's file name, which this
 // parser reads as the header ("Yes Securities sees 19% UPSIDE in Chalet Hotels.pdf"). The PDF's own
 // contents (target, rating, revenue growth, EPS) are read on the runner by scripts/lib/broker_pdf.py
 // and merged in build-broker-reports.mjs; this pure parser reads only the post's text and file name.
+=======
+// The PDF behind a post is not read — the capture holds its file name, not its contents.
+>>>>>>> theirs
 
 export const BROKER_FEED = 'broker-reports';
 export const BROKER_WINDOW_DAYS = 30;
@@ -37,6 +41,7 @@ const UPSIDE = /(-?\d+(?:\.\d+)?)\s*%\s*(UPSIDE|DOWNSIDE)/i;
 const TARGET_REVISION = /\b(?:cut|cuts|raise[sd]?|hike[sd]?|lower(?:s|ed)?|revise[sd]?|trim(?:s|med)?)\s+(?:our\s+|the\s+)?(?:TP|target(?:\s+price)?)\b|\b(?:TP|target(?:\s+price)?)\s+(?:cut|raised|hiked|lowered|revised|trimmed)\b/i;
 const RATING_CHANGE = /\b(?:upgrade[sd]?|downgrade[sd]?)\b/i;
 
+<<<<<<< ours
 // The client's broker table wants a Revenue-growth and an EPS column. The precise estimate tables
 // live inside the broker's PDF, which the capture does not hold — but a post's own words often STATE
 // the figure ("50% revenue growth", "Cut EPS estimates", "EPS CAGR of 18%"). We read only what the
@@ -63,6 +68,8 @@ function firstStated(text, patterns) {
   return null;
 }
 
+=======
+>>>>>>> theirs
 const clean = (value) => String(value || '').replace(/#\w+/g, '').replace(/\s+/g, ' ').trim();
 const normRating = (value) => {
   const word = clean(value).toUpperCase().replace('EQUAL-WEIGHT', 'EQUAL WEIGHT');
@@ -101,7 +108,10 @@ function report(post, fields) {
   const points = fields.points ? clean(fields.points) : null;
   const pointsRating = !rating && points ? normRating(points.match(RATING_IN_POINTS)?.[1]) : null;
   const finalRating = rating || pointsRating;
+<<<<<<< ours
   const stated = `${points || ''} ${fields.reportTitle || ''}`;
+=======
+>>>>>>> theirs
   return {
     broker: fields.broker,
     named: clean(fields.company),
@@ -110,8 +120,11 @@ function report(post, fields) {
     rating: finalRating,
     stance: finalRating ? STANCE_OF[finalRating] : null,
     target: fields.target ?? null,
+<<<<<<< ours
     revGrowth: firstStated(stated, REV_GROWTH_PATTERNS),
     eps: firstStated(stated, EPS_PATTERNS),
+=======
+>>>>>>> theirs
     points,
     reportTitle: fields.reportTitle ? clean(fields.reportTitle) : null,
     targetRevision: TARGET_REVISION.test(`${points || ''} ${fields.reportTitle || ''}`),
@@ -137,6 +150,7 @@ function digestLine(line) {
   return { company: cells[0], rating: rating || null, target: tp ? number(tp[1]) : null, points: null, initiation };
 }
 
+<<<<<<< ours
 // A broker channel that posts the report as a PDF with no caption carries the report's title in the
 // file name ("Yes Securities sees 19% UPSIDE in Chalet Hotels Ltd-.pdf") — the same shape the caption
 // channels print. The trailing "-"/spaces a truncated file name leaves behind are dropped.
@@ -153,19 +167,28 @@ function brokerDocTitle(post) {
   return base.replace(/_/g, ' ').replace(/\s+/g, ' ').replace(/[\s\-–—,]+$/, '').trim();
 }
 
+=======
+>>>>>>> theirs
 /**
  * Every broker report one post carries. An empty array means the post names no broker report this
  * reader recognises — an IPO note, a strategy note, a greeting — never that the post was unread.
  */
 export function parseBrokerPost(post) {
+<<<<<<< ours
   // The caption, or — for a channel that posts the report as an uncaptioned PDF — its file name.
   const text = String(post?.text || '').trim() || brokerDocTitle(post);
+=======
+  const text = String(post?.text || '');
+>>>>>>> theirs
   if (!text.trim() || !post?.url) return [];
   const lines = text.split('\n').map((line) => line.trim()).filter(Boolean);
   const header = clean(lines[0]);
   if (/\bIPO\s+No\w*\b/i.test(header)) return [];
+<<<<<<< ours
   const mo = !String(post?.text || '').trim() && header.match(MOFSL_DOC);
   if (mo) return [report(post, { broker: 'Motilal Oswal', company: mo[1], points: null, upsidePct: null, initiation: mo[2] === 'IC' })];
+=======
+>>>>>>> theirs
 
   // "<Broker> sees 33% UPSIDE in <Company>- <points>"
   const sees = header.match(/^(.+?)\s+sees\s+(-?\d+(?:\.\d+)?)\s*%\s*(UPSIDE|DOWNSIDE)\s+in\s+(.+)$/i);
@@ -227,6 +250,7 @@ export function mergeReports(reports, key = (r) => r.ticker || `name:${broker(r.
     const held = byKey.get(id);
     if (!held) { byKey.set(id, { ...r, urls: [r.url] }); continue; }
     if (!held.urls.includes(r.url)) held.urls.push(r.url);
+<<<<<<< ours
     for (const field of ['rating', 'stance', 'target', 'upsidePct', 'revGrowth', 'eps', 'epsCagr', 'epsSeries', 'epsLine', 'points', 'reportTitle', 'figuresFromPdf']) if (held[field] == null && r[field] != null) held[field] = r[field];
     if (r.kind === 'initiation') held.kind = 'initiation';
     held.targetRevision ||= r.targetRevision;
@@ -243,11 +267,18 @@ export function mergeReports(reports, key = (r) => r.ticker || `name:${broker(r.
     if (!held) { across.set(id, r); continue; }
     for (const u of r.urls || [r.url]) if (!held.urls.includes(u)) held.urls.push(u);
     for (const field of ['stance', 'revGrowth', 'eps', 'epsCagr', 'epsSeries', 'epsLine', 'points', 'reportTitle', 'figuresFromPdf']) if (held[field] == null && r[field] != null) held[field] = r[field];
+=======
+    for (const field of ['rating', 'stance', 'target', 'upsidePct', 'points', 'reportTitle']) if (held[field] == null && r[field] != null) held[field] = r[field];
+>>>>>>> theirs
     if (r.kind === 'initiation') held.kind = 'initiation';
     held.targetRevision ||= r.targetRevision;
     held.ratingChangeWords ||= r.ratingChangeWords;
   }
+<<<<<<< ours
   return [...across.values()];
+=======
+  return [...byKey.values()];
+>>>>>>> theirs
 }
 
 /**

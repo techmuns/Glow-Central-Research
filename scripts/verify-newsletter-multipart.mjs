@@ -17,7 +17,11 @@ const {handleGithubNewsletter}=await load('worker/newsletter-github.mjs');
 const {SEND_TIMEOUT_MS,EMAIL_SEND_URL}=await load('worker/newsletter-schedule.mjs');
 const {NEWSLETTER_DEADLINE}=await load('worker/newsletter-request.mjs');
 const {renderBriefEmails}=await load('worker/newsletter-email.mjs');
+<<<<<<< ours
 let at=Date.parse('2026-09-17T02:30:00Z'); const now=()=>at,repo='techmuns/Glow-Central-Research';
+=======
+let at=Date.parse('2026-09-17T02:30:00Z'); const now=()=>at,repo='techmuns/Sattva-Central-Research';
+>>>>>>> theirs
 fs.mkdirSync('.cache',{recursive:true});
 const book=JSON.parse(fs.readFileSync(path.join(sourceRoot,'scripts/fixtures/newsletter/book.json')));
 const articles=book.holdings.filter(h=>h.ticker).flatMap(h=>Array.from({length:8},(_,i)=>({
@@ -44,7 +48,11 @@ async function buildRuntime(options){
 const dir=fs.mkdtempSync(path.resolve('.cache/newsletter-multipart-'));
 const requested=mode.startsWith('requested-test-'),legacyTest=mode==='legacy-test-reply',testCase=requested||legacyTest;
 at=Date.parse('2026-09-17T02:30:00Z');
+<<<<<<< ours
 payloads['/data/market-news.json']={articles:mode.startsWith('complete-report')?articles.map(row=>({...row,summary:row.summary.repeat(4)})):articles};
+=======
+payloads['/data/market-news.json']={articles};
+>>>>>>> theirs
 const env={NEWSLETTER_PROCESSING_ENABLED:'true',GITHUB_REPOSITORY:repo,GITHUB_ACTIONS:'true',GITHUB_REF:'refs/heads/main',GITHUB_SHA:'a'.repeat(40),GITHUB_RUN_ID:'12345',GITHUB_RUN_ATTEMPT:'1',GITHUB_TOKEN:'fixture-only',BACKGROUND_STATE_KEY:'fixture-master-secret-only-123456789',MUNS_TOKEN:'fixture-mail-only',ASSETS:{fetch:async request=>{
  const value=payloads[new URL(request.url).pathname];return value?Response.json(value):new Response(null,{status:404});
 }}};

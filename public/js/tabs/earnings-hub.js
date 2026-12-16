@@ -931,7 +931,11 @@ async function exportCalendar(rows, payload, date = '') {
       `Market cap in Rs. crore. Blank cells mean not known, not zero.`,
   };
   await exportRows({ companyMarket: { cmpLabel: 'Price' },
+<<<<<<< ours
     filename: 'glow-earnings-calendar',
+=======
+    filename: 'sattva-earnings-calendar',
+>>>>>>> theirs
     sheetName: 'Results Calendar',
     columns: [
       { header: 'Event Date', key: 'd', width: 14, get: (r) => (r.__banner ? r.__banner : r.resultDate) },
@@ -968,7 +972,11 @@ async function exportResults(rows, m) {
   const pri = reportingPeriodLabel(m?.priorPeriod, 'Comparison period');
   const val = (mm, field) => (mm?.[field] ?? '');
   await exportRows({ companyMarket: { cmpLabel: 'Price' },
+<<<<<<< ours
     filename: 'glow-earnings',
+=======
+    filename: 'sattva-earnings',
+>>>>>>> theirs
     sheetName: 'Latest Results',
     columns: [
       { header: 'Result Date', key: 'd', width: 14, get: (r) => (r.__banner ? r.__banner : r.resultDate) },

@@ -8,10 +8,17 @@ import { filterByScope } from '../public/js/data/scope.js';
 import { writeEntry } from '../public/js/core/store.js';
 
 const read = path => JSON.parse(readFileSync(new URL(`../public/data/${path}`, import.meta.url)));
+<<<<<<< ours
 const bse = read('announcement-identities.json'), nse = read('filing-capture/nse-identities.json');
 // Mock successful source replies explicitly; the retained production snapshot
 // may carry a real overnight refusal, which must not redefine this fixture.
 for (const directory of Object.values(nse.directories)) directory.error = null;
+=======
+const bse = read('announcement-identities.json'), nseCapture = read('filing-capture/nse-identities.json');
+// Real directory identities are retained, but the successful-read fixture must not inherit
+// a transient collector error. Failure/revalidation states are injected explicitly below.
+const nse = { ...nseCapture, directories: Object.fromEntries(Object.entries(nseCapture.directories).map(([kind, directory]) => [kind, { ...directory, error: null }])) };
+>>>>>>> theirs
 const built = buildExchangeUniverse(bse, nse);
 let yields = 0;
 assert.deepEqual(await buildExchangeUniverseAsync(bse, nse, {
@@ -78,7 +85,9 @@ await listed.load({ read: async path => ({ value: path.includes('nse-identities'
 assert.deepEqual(listed.all(), buildExchangeUniverse(changedBse, nse).companies, 'a changed source replaces the entire derived result with exact current data');
 assert.equal(builds, firstBuilds + 2, 'only the changed source and combined directory are rebuilt');
 assert.equal(listed.meta().sources.find(s => s.label === 'BSE').checkedAt, changedBse.capturedAt);
-assert.deepEqual(listed.meta().errors, [], 'fresh successful checks clear previous failures');
+const sourceWarnings = ['equity', 'sme'].filter(kind => nse.directories[kind].error)
+  .map(kind => `NSE ${kind === 'sme' ? 'SME' : 'main board'} directory has not been fully checked.`);
+assert.deepEqual(listed.meta().errors, sourceWarnings, 'successful revalidation clears request failures while preserving captured source warnings');
 const changedRows = listed.all();
 await listed.load({ read: async path => ({ value: path.includes('nse-identities') ? nse : changedBse, stale: true }), build: trackedBuild });
 assert.equal(listed.all(), changedRows);
@@ -164,6 +173,7 @@ assert.equal(overlapReads, 6, 'each overlapping return burst adds one subsequent
 assert.deepEqual(overlapping.all(), buildExchangeUniverse(deliveredBse, nse).companies,
   'the return check includes a listing published after the previous source request began');
 assert.equal(overlapping.meta().sources.find(s => s.label === 'BSE').checkedAt, deliveredBse.capturedAt);
+<<<<<<< ours
 // Retained identities from a failed check are still readable, but not complete.
 const partialNse = { ...nse, directories: { ...nse.directories, equity: {
   ...nse.directories.equity, error: 'Fixture: source check unavailable',
@@ -173,4 +183,13 @@ assert.deepEqual(overlapping.all(), buildExchangeUniverse(deliveredBse, nse).com
 assert(overlapping.meta().errors.some(e => e.includes('main board directory has not been fully checked')));
 await overlapping.load({ read: async path => ({ value: path.includes('nse-identities') ? nse : deliveredBse, stale: false }) });
 assert.deepEqual(overlapping.meta().errors, [], 'an explicit successful source check clears the prior failure');
+=======
+const failedNse = { ...nse, directories: { ...nse.directories,
+  equity: { ...nse.directories.equity, error: 'Fixture source check failed; verified entries retained.' } } };
+await overlapping.load({ read: async path => ({ value: path.includes('nse-identities') ? failedNse : deliveredBse, stale: false }) });
+assert.deepEqual(overlapping.all(), buildExchangeUniverse(deliveredBse, nse).companies, 'a source-check error preserves every verified identity');
+assert(overlapping.meta().errors.some(error => error.includes('NSE main board directory has not been fully checked')), 'retained source failures remain visible');
+await overlapping.load({ read: async path => ({ value: path.includes('nse-identities') ? nse : deliveredBse, stale: false }) });
+assert.deepEqual(overlapping.meta().errors, [], 'an explicitly successful source fixture clears its earlier check failure');
+>>>>>>> theirs
 console.log(`PASS ${expected.size} exchange equity identities: complete union, BSE/NSE collisions, automatic enrollment, persisted exclusions and failure retention.`);

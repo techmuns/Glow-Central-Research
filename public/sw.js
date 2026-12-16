@@ -23,8 +23,13 @@
 // stylesheet it depends on does not, and the result is a half-applied design nobody can see a
 // fault in. Advancing a revision here is the whole mechanism; editing the CSS is not enough.
 const CACHE_PREFIX = 'sattva-dashboard-';
+<<<<<<< ours
 const CACHE_NAME = `${CACHE_PREFIX}2026-10-28-glow-private-companies-v1`;
 const CMP_RELEASE = '2026-10-29-cmp-opening-v2-bank-alert-pilot-v4';
+=======
+const CACHE_NAME = `${CACHE_PREFIX}2026-10-21-momentum-open-interest-v1-momentum-response-cpu-v1-momentum-packed-reader-v1`;
+const CMP_RELEASE = '2026-10-29-cmp-opening-v2';
+>>>>>>> theirs
 const APP_ENTRY = '/js/app.js';
 const CORE = ['/', '/index.html', '/css/tailwind.css', '/css/theme.css', '/css/glow.css', '/glow-bridge.html', '/js/core/json-worker.js', '/data/portfolio-companies.json',
   '/assets/brand/glow-ventures-wordmark.svg', '/assets/brand/favicon.svg', '/assets/brand/favicon.svg'];
@@ -34,7 +39,11 @@ const WARM_CONCURRENCY = 8;
 // Keep content revisions separate from the shared marker: concurrent dashboard
 // releases can update that marker without conflicting with these fixes. Every
 // install, read and eviction uses the same combined key, retaining atomic upgrades.
+<<<<<<< ours
 const CACHE_KEY = `${CACHE_NAME}-news-story-companions-v1-telegram-content-v1-watchlist-reliability-v4-sme-scope-v1-alert-arrivals-v3-notification-inbox-v1-breakout-layout-v2-dated-grades-all-alerts-restore-v2-ai-card-updates-v1-story-updates-v2-shared-reading-performance-ownership-v1-sattva-newsletter-v3-source-evidence-bounded-history-memory-v5-news-query-performance-v1-hot-path-caches-v1-sliced-rankings-v1-alert-pool-v3-content-reuse-investor-evidence-v2-initial-state-source-reliability-v1-scrollbar-grab-v2-measured-anchor-filing-particulars-v1-table-drag-v2-mutual-funds-v13-upstox-minute-v2-muns-price-label-v2-kpi-impact-v2-alert-notes-luna-v1-announcement-company-search-v1-announcement-search-clarity-v1-source-picker-stability-v1-fund-navigation-v1-private-price-alerts-v2-ai-reading-v2-factual-summaries-v1-alert-timelines-v1-announcement-recovery-v1-sliced-announcement-history-v1-retained-failure-cache-v1-story-order-v1-company-feed-recovery-v9-momentum-calculations-v1-announcement-read-stream-v1-super-investor-ux-v2-glow-sheet-date-pickers-v5-github-summary-runtime-v1-news-name-context-v3-news-renamed-ticker-v1-glow-renamed-symbols-v1-announcement-impact-math-v1-ai-recommendations-v1-ai-insights-latest-results-v1-ai-insights-dcf-v1-shareholding-dilution-note-v1-private-founders-v1-quiet-dashboard-upgrades-v2`;
+=======
+const CACHE_KEY = `${CACHE_NAME}-news-story-companions-v1-telegram-content-v1-watchlist-reliability-v4-sme-scope-v1-alert-arrivals-v3-notification-inbox-v1-breakout-layout-v2-dated-grades-all-alerts-restore-v2-ai-card-updates-v1-story-updates-v2-shared-reading-performance-ownership-v1-sattva-newsletter-v3-source-evidence-bounded-history-memory-v5-news-query-performance-v1-hot-path-caches-v1-sliced-rankings-v1-alert-pool-v3-content-reuse-investor-evidence-v2-initial-state-source-reliability-v1-scrollbar-grab-v2-measured-anchor-filing-particulars-v1-table-drag-v2-mutual-funds-v13-upstox-minute-v2-muns-price-label-v2-kpi-impact-v2-alert-notes-luna-v1-announcement-company-search-v1-announcement-search-clarity-v1-source-picker-stability-v1-fund-navigation-v1-private-price-alerts-v2-ai-reading-v2-factual-summaries-v1-alert-timelines-v1-announcement-recovery-v1-sliced-announcement-history-v1-retained-failure-cache-v1-story-order-v1-company-feed-recovery-v9-momentum-calculations-v1-announcement-read-stream-v1-super-investor-ux-v2-github-summary-runtime-v1-news-name-context-v3`;
+>>>>>>> theirs
 
 function moduleSpecifiers(source) {
   const found = new Set();
@@ -46,17 +55,29 @@ function moduleSpecifiers(source) {
 
 // Compose with every other module revision without editing their shared version lines.
 function releaseCacheKey() {
+<<<<<<< ours
   return `${RELEASE_CACHE_KEY}-${CMP_RELEASE}-2026-10-09-full-exchange-universe-v1-directory-recovery-v1-responsive-directory-v1-super-investor-clean-heading-v1-news-coverage-detail-v1-all-alerts-history-only-v1-super-investor-managers-v1-json-worker-v1-scoped-alert-pool-v4-glow-watchlist-parity-v1-funding-date-range-v1-nav-screener-core-v1-drop-bank-pilot-v1-framework-autoscore-v1-technical-entry-v1-broker-table-v1-recos-in-picker-v1-demerger-filter-v1-broker-pdf-v1-metric-history-v3-mcap-hundredths-v1`;
+=======
+  return `${RELEASE_CACHE_KEY}-${CMP_RELEASE}-2026-10-09-full-exchange-universe-v1-directory-recovery-v1-responsive-directory-v1-super-investor-clean-heading-v1-news-coverage-detail-v1-all-alerts-history-only-v1-super-investor-managers-v1-json-worker-v1-scoped-alert-pool-v4`;
+>>>>>>> theirs
 }
 
 // Compose this UI revision without editing another release's version marker.
 function appReleaseCacheKey() {
+<<<<<<< ours
   return `${releaseCacheKey()}-compact-ai-status-v2-compact-ai-toolbar-v2-insider-capture-recovery-v2-hide-screener-source-buttons-v1-universe-saved-first-v1-source-cache-recovery-v2-reorder-research-tabs-v2-lift-manager-images-v2-all-investors-clean-layout-v1-investors-audience-first-v1-my-managers-clean-heading-v1-all-investors-clean-heading-v1-screens-label-v1-glow-ai-holding-category-v1-company-market-columns-v8-ai-alerts-instant-scope-v1-compact-archive-v1-compact-reports-toggle-v1-ai-alerts-steady-list-v1-ai-alerts-search-v1-ai-alerts-new-pill-v1`;
+=======
+  return `${releaseCacheKey()}-compact-ai-status-v2-compact-ai-toolbar-v2-insider-capture-recovery-v2-hide-screener-source-buttons-v1-universe-saved-first-v1-source-cache-recovery-v2-reorder-research-tabs-v2-lift-manager-images-v2-all-investors-clean-layout-v1-investors-audience-first-v1-my-managers-clean-heading-v1-all-investors-clean-heading-v1-screens-label-v1-ai-alerts-instant-scope-v1-ai-alerts-steady-list-v1-ai-alerts-search-v1-ai-alerts-new-pill-v1`;
+>>>>>>> theirs
 }
 
 // Keep the News presentation release independent of other UI version markers.
 function newsCardCacheKey() {
+<<<<<<< ours
   return `${appReleaseCacheKey()}-news-card-parity-v1-private-market-intelligence-v2-private-market-funding-columns-v1-mf-net-volume-houses-v2-private-market-round-types-v1-global-holding-filter-v1-glow-previously-owned-scope-v1-private-deals-multi-source-v1-private-company-cards-v1-framework-ai-answers-v1-framework-screener-view-v1`;
+=======
+  return `${appReleaseCacheKey()}-news-card-parity-v1-compact-news-reader-v4-private-market-intelligence-v2-ai-recommendations-v2-catalyst-engine-v1-private-market-round-types-v1`;
+>>>>>>> theirs
 }
 
 async function cacheOne(cache, input, init = {}, timeoutMs = 8000) {
@@ -143,7 +164,11 @@ async function cacheModuleGraph(cache, entry) {
 }
 
 // This UI revision composes with the shared release without competing for its version line.
+<<<<<<< ours
 const RELEASE_CACHE_KEY = `${CACHE_KEY}-ai-alerts-clean-search-v1-direct-earnings-reports-v2-paid-news-market-hours-v1-free-company-news-v1-news-every-2-hours-v1-empty-day-alerts-v1-finology-period-labels-v1-insider-source-gaps-v1-research-settle-v1-news-identity-retention-v1-lazy-tab-interfaces-v2-momentum-scanner-v1-momentum-scanner-polish-v1-relevance-ranking-v1-momentum-scanner-names-v1-glow-alert-delivery-v1-recovery-revisions-v1-context-restart-v1-active-deal-poller-v1-startup-reads-v1-cancelled-alert-warmups-v1-empty-news-query-v1-sliced-feed-normalization-v1-source-churn-warmups-v1-shared-company-archives-v1-remove-ask-research-tab-v1-research-navigation-order-v1-alerts-subtabs-v1-alerts-table-spacing-v2-announcements-subtabs-v1-earnings-subtabs-v1-publisher-merge-evidence-v1-results-period-labels-v1-news-subtabs-v1-news-newest-first-v1-remove-chatter-uncovered-tab-v1-telegram-hide-link-only-v1-chatter-table-first-v1-ai-alerts-compact-v1-ai-insights-remove-themes-v1-pm-r3-v1-themes-r1-research-declutter-v1-framework-v1-screening-funnel-v1-ai-insights-decision-v1-ai-insights-quality-v1-sector-valuation-v1-kpi-trend-v1-funnel-dcf-trajectory-v1-framework-ai-answers-v1-funnel-universe-note-off-v1-book-revalidate-on-return-v1-framework-answer-lenient-v1-funnel-fill-header-v1-drill-declutter-v1-ai-alerts-insight-lead-v1-bse-universe-v1-news-subtab-nav-more-polish-v1-declutter-idea-pm-v1-deepdive-reads-v1-framework-generate-oneclick-v1-street-table-popup-v1-framework-news-evidence-v1-reverse-dcf-chip-v1-declutter-subtitles-v1-generate-overlay-v1-web-search-governance-v1-call-quick-fixes-v1-framework-criteria-filter-v1-saved-frameworks-v1-thesis-change-v1-update-offer-v2-saved-name-v2-idea-thumb-v1-shared-saved-frameworks-v1-long-link-room-v1-saved-frameworks-sync-v1-review-fixes-v9-subsectors-v1-sector-funding-v1-subsector-review-v1-chart-review-v1-peers-sector-news-v1-themes-v1-live-gap-fixes-v1-nse-in-host-v1-dcf-dashboard-v1-framework-revalidate-v1-dcf-dash-clear-v1-screener-kpi-table-v1-kpi-review-v2-themes-c1-c4-c9-v1-family-sectors-v1-broker-filenames-v1-theme-review-v1-family-sectors-v2-review-fixes-v10-theme-store-notice-v1-tables-declutter-v1-sector-spellings-v1-theme-popover-v1-company-ai-popup-v1-market-tabs-v1-theme-report-v1-theme-gaps-v3-report-polish-v1-pm-polish-v1-pm-auto-sectors-v1`;
+=======
+const RELEASE_CACHE_KEY = `${CACHE_KEY}-ai-alerts-clean-search-v1-direct-earnings-reports-v2-paid-news-market-hours-v1-free-company-news-v1-news-every-2-hours-v1-empty-day-alerts-v1-finology-period-labels-v1-insider-source-gaps-v1-research-settle-v1-news-identity-retention-v1-lazy-tab-interfaces-v2-momentum-scanner-v1-momentum-scanner-polish-v1-relevance-ranking-v1-momentum-scanner-names-v1-glow-alert-delivery-v1-recovery-revisions-v1-context-restart-v1-active-deal-poller-v1-startup-reads-v1-cancelled-alert-warmups-v1-empty-news-query-v1-sliced-feed-normalization-v1-source-churn-warmups-v1-shared-company-archives-v1-remove-ask-research-tab-v1-research-navigation-order-v1-alerts-subtabs-v1-alerts-table-spacing-v2-announcements-subtabs-v1-earnings-subtabs-v1-publisher-merge-evidence-v1-results-period-labels-v1-news-subtabs-v1-news-newest-first-v1-remove-chatter-uncovered-tab-v1-telegram-hide-link-only-v1-chatter-table-first-v1-momentum-universe-macd-crossover-v1-alerts-page-scroll-v1-all-table-scroll-v1`;
+>>>>>>> theirs
 
 self.addEventListener('install', (event) => {
   // Leave activation to the browser: a tab or embedded dashboard may still be
@@ -288,7 +313,11 @@ function sharedWorkspaceCacheKey() {
 
 // Version the tab dialog independently of concurrent table and navigation releases.
 function tabDialogCacheKey() {
+<<<<<<< ours
   return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-framework-funnel-ui-v1-funnel-declutter-v1-framework-scope-bar-v1-five-minute-idea-onepager-v1-framework-cites-v1-framework-drill-emphasis-v1-funnel-fold-colours-v1-framework-drill-readability-v1-steady-header-watch-v1-ai-alerts-top-anchor-v2-client-list-no-banner-v1-framework-quant-columns-d-v1-five-minute-idea-sources-ic-numbers-pdf-g-v1-street-eps-cagr-g6-v1`;
+=======
+  return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-glow-ports-anchor-identity-v1-ai-compact-broker-theme-v1-company-market-columns-v1-mf-directional-v1-private-market-scope-v1`;
+>>>>>>> theirs
 }
 
 function tableLayoutCacheKey() {

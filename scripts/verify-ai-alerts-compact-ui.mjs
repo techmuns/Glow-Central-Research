@@ -9,7 +9,11 @@ import { extname, resolve, sep } from 'node:path';
 const { chromium } = await import(`${process.env.PLAYWRIGHT_ROOT}/index.mjs`);
 const root = resolve('public');
 
+<<<<<<< ours
 const html = `<!doctype html><html><head><script src="/js/theme-init.js"></script><link rel="stylesheet" href="/css/tailwind.css"><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/glow.css"></head>
+=======
+const html = `<!doctype html><html><head><script src="/js/theme-init.js"></script><link rel="stylesheet" href="/css/tailwind.css"><link rel="stylesheet" href="/css/theme.css"></head>
+>>>>>>> theirs
 <body><main id="root" style="padding:24px;max-width:1400px;margin:auto"></main><script type="module">
 import * as tab from '/js/tabs/ai-alerts.js';
 import * as coverage from '/js/data/coverage.js';
@@ -178,7 +182,11 @@ try {
   await page.waitForSelector('[data-ai-card]');
   assert.equal(await page.locator('[data-ai-compact]').count(), 0);
   assert(await page.locator('[data-ai-card][data-ticker="TAPE"]').count() === 1, 'Detailed still shows what Compact leaves out');
+<<<<<<< ours
   assert.equal(await page.evaluate(() => localStorage.getItem('glow:ai-alerts:layout:v1')), 'detailed');
+=======
+  assert.equal(await page.evaluate(() => localStorage.getItem('sattva:ai-alerts:layout:v1')), 'detailed');
+>>>>>>> theirs
   await page.reload();
   await page.waitForSelector('[data-ai-card]');
   assert.equal(await page.locator('[data-ai-view="detailed"]').getAttribute('aria-pressed'), 'true', 'the reader\'s layout is remembered');

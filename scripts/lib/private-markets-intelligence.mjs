@@ -8,7 +8,7 @@ export const title = TITLE;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const fingerprint = (row, notes=[]) => createHash('sha256').update(JSON.stringify([FIELDS.map(k=>row[k]), row.sourceFields, !!row.sourceMissing, row.publishedAt, notes])).digest('hex');
 const clock = v => Number.isFinite(Date.parse(v)) ? new Date(v).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST' : 'Unavailable';
-const deskBrand = url => {const host=new URL(url).hostname;return host.startsWith('glow-')?'Glow Research Central':host.startsWith('sattva-')?'Sattva Research Central':'Research Central';};
+const deskBrand = url => {const host=new URL(url).hostname;return host.startsWith('glow-')?'Glow Research Central':host.startsWith('sattva-')?'Glow Research Central':'Research Central';};
 const sourceUrl = raw => {try {const u=new URL(raw);return u.origin==='https://inc42.com'&&u.protocol==='https:'?u.href:'https://inc42.com/tag/funding-galore/';}catch{return 'https://inc42.com/tag/funding-galore/';}};
 export function validRoster(value) {
  if(value?.ok!==true||value.version!==1||!Array.isArray(value.funds)||value.funds.length>1000||!value.funds.every(f=>typeof f.name==='string'&&f.name.trim()&&f.name.length<=300)||!Number.isFinite(Date.parse(value.checkedAt))) throw Error('Invested fund roster unavailable');

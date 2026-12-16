@@ -118,7 +118,10 @@ await new Promise((done) => server.listen(0, '127.0.0.1', done));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const familyOrigin = origin;
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH });
+<<<<<<< ours
 // These checks read the Detailed cards; Compact (the default) has its own suite.
+=======
+>>>>>>> theirs
 useAiAlertsLayout(browser, 'detailed');
 // A browser in California must still roll the Indian market date at 18:30 UTC.
 const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, timezoneId: 'America/Los_Angeles' });
@@ -888,10 +891,15 @@ try {
     tab.render({ root: document.querySelector('#root'), scope: 'universe', params: {}, savedView: { reading: { extras } } });
   }, savedFilters);
   await waitFor(savedReader, () => document.querySelector('[data-ai-feed-status]')?.dataset.state === 'complete');
+<<<<<<< ours
   // The holding category is the header's Holding filter now, so a saved reading carries none; the
   // reader's own layout is kept.
   assert.deepEqual(await savedReader.evaluate(async () => (await import('/js/tabs/ai-alerts.js')).getSavedView()), { ...savedFilters, aiLayout: 'detailed' }, 'saved readings follow the header Holding filter and keep the reader\'s own layout');
   assert.equal(await savedReader.locator('[data-ai-holding-category]').count(), 0, 'AI Alerts draws no Holding control of its own');
+=======
+  // A saved reading also keeps the reader's own Compact | Detailed layout.
+  assert.deepEqual(await savedReader.evaluate(async () => (await import('/js/tabs/ai-alerts.js')).getSavedView()), { ...savedFilters, aiLayout: 'detailed' });
+>>>>>>> theirs
   assert.equal(await savedReader.locator('[data-ai-search]').inputValue(), 'Zenith');
   assert.equal(await savedReader.locator('[data-ai-type="results"]').isChecked(), true);
   await savedReader.locator('[data-ai-sort]').selectOption('newest');

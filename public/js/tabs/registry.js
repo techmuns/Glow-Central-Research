@@ -11,11 +11,15 @@ export const researchTabs = [
   // (hidden from the tab bar) so their routes, the scoring grid and the one-pager still resolve.
   lazyTab(TAB_META.funnel, () => import('./funnel.js')),
   lazyTab(TAB_META['ai-alerts'], () => import('./ai-alerts.js')),
+<<<<<<< ours
   lazyTab(TAB_META['ai-insights'], () => import('./ai-insights.js')),
   lazyTab(TAB_META['ai-recommendations'], () => import('./ai-recommendations.js')),
   lazyTab(TAB_META.portfolio, () => import('./portfolio.js')),
   lazyTab(TAB_META.watchlist, () => import('./watchlist.js')),
   lazyTab(TAB_META.framework, () => import('./framework.js')),
+=======
+  lazyTab(TAB_META['ai-recommendations'], () => import('./ai-recommendations.js')),
+>>>>>>> theirs
   lazyTab(TAB_META['daily-alerts'], () => import('./daily-alerts.js')),
   lazyTab(TAB_META['corp-announcements'], () => import('./corp-announcements.js')),
   lazyTab(TAB_META['corporate-actions'], () => import('./corporate-actions.js')),
@@ -27,9 +31,12 @@ export const researchTabs = [
   lazyTab(TAB_META.concall, () => import('./concall.js')),
   lazyTab(TAB_META.news, () => import('./news.js')),
   lazyTab(TAB_META['private-market-news'], () => import('./private-market-news.js')),
+<<<<<<< ours
   lazyTab(TAB_META['private-funding-sectors'], () => import('./private-funding-sectors.js')),
   lazyTab(TAB_META['private-sector-news'], () => import('./private-sector-news.js')),
   lazyTab(TAB_META.themes, () => import('./themes.js')),
+=======
+>>>>>>> theirs
   lazyTab(TAB_META['public-chatter'], () => import('./public-chatter.js')),
   lazyTab(TAB_META['super-investors'], () => import('./super-investors.js')),
   bookmarks,

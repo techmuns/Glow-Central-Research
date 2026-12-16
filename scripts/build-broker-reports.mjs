@@ -16,11 +16,19 @@
 //
 // A capture that cannot be read, or that yields no report at all while the previous file had
 // some, leaves the committed file untouched.
+<<<<<<< ours
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndex, resolveTicker, tokenise, matchStrength } from './lib/company-index.mjs';
 import { parseBrokerPost, mergeReports, BROKER_WINDOW_DAYS, STANCE_OF } from '../public/js/data/broker-reports-shared.js';
+=======
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildIndex, resolveTicker, tokenise, matchStrength } from './lib/company-index.mjs';
+import { parseBrokerPost, mergeReports, BROKER_WINDOW_DAYS } from '../public/js/data/broker-reports-shared.js';
+>>>>>>> theirs
 import { telegramReadHealth } from '../public/js/data/telegram-health.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +44,7 @@ const now = Number(process.env.BROKER_NOW_MS) || Date.now();
 const capture = readJson(input);
 if (!Array.isArray(capture?.posts) || !capture.posts.length) throw new Error(`${input} carries no Telegram posts`);
 
+<<<<<<< ours
 // A9 multi-channel — additional reviewed broker-research channels, each its own capture under
 // public/data/broker-channels/<channel>.json (the workflow runs the collector once per channel). Their
 // posts join the primary researchreportss capture before parsing; a report cross-posted to more than one
@@ -57,6 +66,22 @@ const tech = readJson(data('technicals.json'));
 const mc = readJson(data('mc-ticker-map.json'));
 const book = readJson(data('portfolio-companies.json'));
 const index = buildIndex({ mc, tech, book });
+=======
+const tech = readJson(data('technicals.json'));
+const mc = readJson(data('mc-ticker-map.json'));
+const book = readJson(data('portfolio-companies.json'));
+// SATTVA: the exchange directory's legal names ("Bharat Heavy Electricals Ltd") for symbols the
+// feeds above already carry. Moneycontrol and the technicals capture print some companies only by
+// a short form ("BHEL", "B H E L"), which left a broker's full-name title unresolved. Only Active
+// listings whose symbol is already a dashboard ticker are added, so no new symbol can appear.
+const known = new Set([...Object.values(mc?.map || {}).map((e) => String(e?.ticker || '').toUpperCase()),
+  ...(tech?.companies || []).map((c) => String(c?.ticker || '').toUpperCase())].filter(Boolean));
+const directory = readJson(data('announcement-identities.json'), null);
+const directoryNames = (directory?.entries || [])
+  .filter((e) => e?.status === 'Active' && e.name && known.has(String(e.ticker || '').toUpperCase()))
+  .map((e) => ({ name: e.name, ticker: String(e.ticker).toUpperCase(), from: 'the exchange directory' }));
+const index = buildIndex({ mc, tech, book, names: directoryNames });
+>>>>>>> theirs
 
 // Display names: the book's own, else the technicals capture's, else Moneycontrol's full name.
 const names = new Map();
@@ -97,6 +122,7 @@ function resolveName(named) {
 
 const all = [];
 let parsedPosts = 0;
+<<<<<<< ours
 for (const post of allPosts) {
   const reports = parseBrokerPost(post);
   if (reports.length) parsedPosts += 1;
@@ -132,6 +158,14 @@ for (const post of allPosts) {
       };
     }
     all.push({ ...withPdf, ticker: ticker || null, company: ticker ? names.get(ticker) || r.named : r.named });
+=======
+for (const post of capture.posts) {
+  const reports = parseBrokerPost(post);
+  if (reports.length) parsedPosts += 1;
+  for (const r of reports) {
+    const { ticker } = resolveName(r.named);
+    all.push({ ...r, ticker: ticker || null, company: ticker ? names.get(ticker) || r.named : r.named });
+>>>>>>> theirs
   }
 }
 const merged = mergeReports(all);
@@ -169,9 +203,13 @@ if (!recent.length && previousFile?.reports?.length) {
 
 const compact = (r) => Object.fromEntries(Object.entries({
   id: `${r.postId}:${r.ticker || r.named}`.replace(/\s+/g, ' '), broker: r.broker, ticker: r.ticker, company: r.company, named: r.named,
+<<<<<<< ours
   kind: r.kind, upsidePct: r.upsidePct, rating: r.rating, stance: r.stance, target: r.target,
   revGrowth: r.revGrowth, eps: r.eps, epsCagr: r.epsCagr || undefined, epsSeries: r.epsSeries || undefined, epsLine: r.epsLine || undefined,
   figuresFromPdf: r.figuresFromPdf || undefined, points: r.points, reportTitle: r.reportTitle,
+=======
+  kind: r.kind, upsidePct: r.upsidePct, rating: r.rating, stance: r.stance, target: r.target, points: r.points, reportTitle: r.reportTitle,
+>>>>>>> theirs
   targetRevision: r.targetRevision || undefined, ratingChangeWords: r.ratingChangeWords || undefined,
   publishedAt: r.publishedAt, url: r.url, urls: r.urls.length > 1 ? r.urls : undefined,
   previous: r.previous?.rating ? r.previous : undefined,
@@ -192,10 +230,17 @@ const out = {
     error: capture.lastRun?.error || capture.reason || null }))(telegramReadHealth(capture, now)),
   windowDays: BROKER_WINDOW_DAYS,
   from,
+<<<<<<< ours
   counts: { archivedPosts: allPosts.length, brokerPosts: parsedPosts, reports: recent.length,
     resolved: recent.filter((r) => r.ticker).length, unresolved: recent.filter((r) => !r.ticker).length },
   unresolvedNames: [...unresolved].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([name, count]) => ({ name, count })),
   note: 'Report titles, ratings and targets as the channel printed them — in the post, or for channels that post the report as an uncaptioned PDF, read from that PDF on the runner. A stance exists only where a rating word was printed, and no target is derived from an upside.',
+=======
+  counts: { archivedPosts: capture.posts.length, brokerPosts: parsedPosts, reports: recent.length,
+    resolved: recent.filter((r) => r.ticker).length, unresolved: recent.filter((r) => !r.ticker).length },
+  unresolvedNames: [...unresolved].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([name, count]) => ({ name, count })),
+  note: 'Report titles, ratings and targets as the channel printed them. PDF contents are not read; a stance exists only where a rating word was printed, and no target is derived from an upside.',
+>>>>>>> theirs
   reports: recent.map(compact),
 };
 

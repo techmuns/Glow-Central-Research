@@ -16,7 +16,11 @@ async function bounded(response, limit) {
   return Buffer.concat(chunks);
 }
 export function privateMarketRelease({ env = process.env, fetcher = fetch, head = () => execFileSync('git', ['rev-parse','HEAD'], { encoding:'utf8' }).trim(), sleep = ms => new Promise(r => setTimeout(r,ms)) } = {}) {
+<<<<<<< ours
   if (![REPO,'techmuns/Glow-Central-Research'].includes(env.GITHUB_REPOSITORY)) throw Error('Funding release repository mismatch');
+=======
+  if (env.GITHUB_REPOSITORY !== REPO) throw Error('Funding release repository mismatch');
+>>>>>>> theirs
   const root = `https://api.github.com/repos/${REPO}`, downloadRoot = `https://github.com/${REPO}/releases/download/${TAG}/`;
   async function api(suffix, options = {}) {
     const url = suffix === 'graphql' ? 'https://api.github.com/graphql' : suffix.startsWith('https://uploads.github.com/') ? suffix : root + suffix;
@@ -68,7 +72,11 @@ export function privateMarketRelease({ env = process.env, fetcher = fetch, head 
     return validateCapture(JSON.parse(gunzipSync(compressed, { maxOutputLength:MAX }).toString()));
   }
   async function publish(value) {
+<<<<<<< ours
     if (env.GITHUB_REPOSITORY !== REPO || env.GITHUB_ACTIONS !== 'true' || env.GITHUB_REF !== 'refs/heads/main' || !/^\d+$/.test(env.GITHUB_RUN_ID || '') || !/^\d+$/.test(env.GITHUB_RUN_ATTEMPT || '') || !/^[a-f0-9]{40}$/.test(env.GITHUB_SHA || '') || head() !== env.GITHUB_SHA) throw Error('Funding publication requires the exact main-branch Actions checkout');
+=======
+    if (env.GITHUB_ACTIONS !== 'true' || env.GITHUB_REF !== 'refs/heads/main' || !/^\d+$/.test(env.GITHUB_RUN_ID || '') || !/^\d+$/.test(env.GITHUB_RUN_ATTEMPT || '') || !/^[a-f0-9]{40}$/.test(env.GITHUB_SHA || '') || head() !== env.GITHUB_SHA) throw Error('Funding publication requires the exact main-branch Actions checkout');
+>>>>>>> theirs
     const plain = JSON.stringify(validateCapture(value)); if (Buffer.byteLength(plain) > MAX) throw Error('Funding capture exceeds publication budget');
     const compressed = gzipSync(plain), phase=value.error === RESERVATION_ERROR ? 0 : 1, name = `funding-${env.GITHUB_RUN_ID}-${env.GITHUB_RUN_ATTEMPT}-${phase}-${hash(compressed)}.json.gz`;
     if (compressed.length >= MAX) throw Error('Compressed funding capture exceeds publication budget');

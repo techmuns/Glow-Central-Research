@@ -17,12 +17,17 @@ on:
     - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
   # A dense cron alone dropped the 19 October morning sends. Independent main-branch
   # collector completions also wake the runner; the two gates coalesce their frequency.
+<<<<<<< ours
   # News capture recovery is the steady clock: it completes after every news, filings and
   # announcement capture (about every 12 minutes, around the clock), which is what the Alert pool
   # and Announcement index wakes were really delivering, a few minutes later and at a pool build
   # each. Market news and TradingView remain as independent clocks if recovery itself stops.
   workflow_run:
     workflows: [News capture recovery, Market news refresh, TradingView portfolio news, Family book sync, Data refresh]
+=======
+  workflow_run:
+    workflows: [Alert pool refresh, Announcement index refresh, Corporate announcements refresh, Market news refresh, RSS news refresh, TradingView portfolio news, Family book sync, Data refresh]
+>>>>>>> theirs
     branches: [main]
     types: [completed]
   workflow_dispatch:
@@ -77,6 +82,10 @@ jobs:
     timeout-minutes: 70
     env:
       PRIVATE_MARKETS_INTELLIGENCE_ENABLED: 'true'
+<<<<<<< ours
+=======
+      FAMILY_HOLDINGS_TOKEN: ${{ secrets.FAMILY_HOLDINGS_TOKEN }}
+>>>>>>> theirs
       NEWSLETTER_PROCESSING_ENABLED: ${{ vars.NEWSLETTER_GITHUB_ENABLED == 'true' }}
       GITHUB_TOKEN: ${{ github.token }}
       GH_DISPATCH_TOKEN: ${{ github.token }}
@@ -88,7 +97,11 @@ jobs:
       NEWSLETTER_NEWS_AI_PROVIDER: openai
       BEDROCK_REGION: ap-south-1
       BEDROCK_MODEL_ID: global.anthropic.claude-sonnet-5
+<<<<<<< ours
       DASHBOARD_ORIGIN: https://glow-central-research.tech-441.workers.dev
+=======
+      DASHBOARD_ORIGIN: https://sattva-central-research.tech-441.workers.dev
+>>>>>>> theirs
       NEWSLETTER_PRODUCT_NAME: Research Central
     steps:
       - uses: actions/checkout@v5

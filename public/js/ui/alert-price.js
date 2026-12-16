@@ -1,6 +1,10 @@
 import { escapeHtml } from '../core/dom.js';
 import { formatRupee } from '../core/format.js';
+<<<<<<< ours
 import * as sheetMarket from '../data/sheet-market.js';
+=======
+import * as shareMarketCap from '../data/share-market-cap.js';
+>>>>>>> theirs
 import * as live from '../data/breakout-live.js';
 import * as technicals from '../data/technicals.js';
 import { reconcileMarkup } from './reconcile-markup.js';
@@ -26,14 +30,23 @@ export function alertPriceHtml(ticker, { variant = 'card' } = {}) {
 const crore = (value) => `₹${Math.round(value).toLocaleString('en-IN')} Cr`;
 /**
  * The Compact row's CMP and market cap: two grid cells under one node, so the watcher below patches
+<<<<<<< ours
  * both when the quote moves. Market cap is shares outstanding × this CMP, the Portfolio sheet's own
  * figure (`sheet-market.marketCap`), and an em dash where no share count or price is held.
+=======
+ * both when the quote moves. Market cap is shares outstanding × this CMP
+ * (`share-market-cap.marketCap`), and an em dash where no share count or price is held.
+>>>>>>> theirs
  */
 function compactPriceHtml(ticker, info) {
   const available = Number.isFinite(info.price) && info.price > 0;
   const change = available && Number.isFinite(info.change) ? info.change : null;
   const direction = change > 0 ? 'positive' : change < 0 ? 'negative' : 'neutral';
+<<<<<<< ours
   const cap = available ? sheetMarket.marketCap(ticker, info.price) : null;
+=======
+  const cap = available ? shareMarketCap.marketCap(ticker, info.price) : null;
+>>>>>>> theirs
   return `<div class="ai-compact-market" data-ai-price data-price-variant="compact" data-price-ticker="${escapeHtml(ticker || '')}" data-price-stale="${info.stale}">
     <div class="ai-compact-cmp" title="${escapeHtml(live.priceCaption(info))}"><div class="ai-compact-cmp-value" data-ai-cmp>${available ? escapeHtml(formatRupee(info.price, { decimals: 2 })) : '—'}</div>
       <div class="ai-compact-change" data-direction="${direction}">${change == null ? '' : `${change > 0 ? '+' : ''}${change.toFixed(2)}%`}</div></div>
@@ -57,7 +70,11 @@ export function watchAlertPrices(root) {
   };
   const offDaily = technicals.onChange(update);
   const offLive = live.watch(update);
+<<<<<<< ours
   const offShares = sheetMarket.onChange(update);
+=======
+  const offShares = shareMarketCap.onChange(update);
+>>>>>>> theirs
   // Prepared alerts stay independent of full technical-history downloads. The shared
   // quote reader retains its own last-good snapshot; use daily closes when already loaded.
   return () => { stopped = true; offDaily(); offLive(); offShares(); };

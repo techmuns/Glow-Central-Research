@@ -9,7 +9,11 @@ import {installPreparedBackground} from './lib/github-background-deployment.mjs'
 import {backgroundContract} from '../worker/github-background-contract.mjs';
 import {readBackgroundView} from '../worker/github-background-views.mjs';
 fs.mkdirSync('.cache',{recursive:true});const root=fs.mkdtempSync(path.resolve('.cache/background-release-'));
+<<<<<<< ours
 const repo='techmuns/Glow-Central-Research',env={GITHUB_REPOSITORY:repo,GITHUB_ACTIONS:'true',GITHUB_REF:'refs/heads/main',GITHUB_SHA:'a'.repeat(40),GITHUB_RUN_ID:'12345',GITHUB_RUN_ATTEMPT:'1',GITHUB_TOKEN:'fixture-actions-only',BACKGROUND_STATE_KEY:'fixture-state-key-1234567890'};
+=======
+const repo='techmuns/Sattva-Central-Research',env={GITHUB_REPOSITORY:repo,GITHUB_ACTIONS:'true',GITHUB_REF:'refs/heads/main',GITHUB_SHA:'a'.repeat(40),GITHUB_RUN_ID:'12345',GITHUB_RUN_ATTEMPT:'1',GITHUB_TOKEN:'fixture-actions-only',BACKGROUND_STATE_KEY:'fixture-state-key-1234567890'};
+>>>>>>> theirs
 let at=Date.parse('2026-10-15T10:00:00Z'),exists=false,sequence=1000,failUpload=false,tamper=false,assetPages=0,releaseBody='';
 const remote=new Map(),mutations=[],pauses=[],removed=[],signature=await backgroundContract('breakouts'),secret='fixture-reader-key-123456789';
 const metadata=asset=>{const {bytes,...rest}=asset;return rest;};

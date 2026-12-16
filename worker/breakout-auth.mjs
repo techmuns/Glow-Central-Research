@@ -16,7 +16,11 @@ export async function breakoutCollectorIdentity(request, { fetcher = fetch, now 
       claims.iss !== ISSUER || claims.aud !== endpoint ||
       claims.repository !== 'techmuns/Glow-Central-Research' || String(claims.repository_id) !== '1339395437' ||
       String(claims.repository_owner_id) !== '278697674' || claims.ref !== 'refs/heads/main' ||
+<<<<<<< ours
       claims.workflow_ref !== `${'techmuns/Glow-Central-Research'}/.github/workflows/${workflow}@refs/heads/main` ||
+=======
+      claims.workflow_ref !== `${'techmuns/Sattva-Central-Research'}/.github/workflows/${workflow}@refs/heads/main` ||
+>>>>>>> theirs
       !(['push', 'schedule', 'workflow_dispatch', 'repository_dispatch'].includes(claims.event_name) ||
         workflow === 'newsletter-refresh.yml' && claims.event_name === 'workflow_run') ||
       !Number.isFinite(claims.exp) || claims.exp <= seconds || !Number.isFinite(claims.iat) ||

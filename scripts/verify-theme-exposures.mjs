@@ -28,10 +28,21 @@ const tickersOf = readings => readings.flatMap(r => r.exposures.map(e => e.ticke
 // ── 1. The reviewed map ─────────────────────────────────────────────────────────────────────
 const book = JSON.parse(readFileSync(join(ROOT, 'public/data/portfolio-companies.json'), 'utf8'));
 const bookRows = book.holdings;
+<<<<<<< ours
 const tracked = new Set(JSON.parse(readFileSync(join(ROOT, 'public/data/tracked-universe.json'), 'utf8')).companies.map(c => c.ticker));
 for (const theme of THEMES) {
   assert.match(theme.id, /^[a-z0-9-]+$/);
   const segmentIds = new Set(theme.segments.map(([id]) => id));
+=======
+// Sattva carries no tracked-universe.json: a tracked listed company is one the technicals capture
+// or Moneycontrol's ticker map names.
+const readData = file => JSON.parse(readFileSync(join(ROOT, 'public/data', file), 'utf8'));
+const tracked = new Set([...readData('technicals.json').companies.map(c => c.ticker),
+  ...Object.values(readData('mc-ticker-map.json').map || {}).map(e => e.ticker)].filter(Boolean));
+const segmentIds = new Set(GLP1.segments.map(([id]) => id));
+for (const theme of THEMES) {
+  assert.match(theme.id, /^[a-z0-9-]+$/);
+>>>>>>> theirs
   for (const [from, to, text] of theme.readAcross) {
     assert(theme.segments.some(([id]) => id === from) && theme.segments.some(([id]) => id === to), `read-across ${from}→${to} names real segments`);
     assert(/\b(?:potential|could|bears? on)\b/.test(text), `read-across "${text}" states a mechanism, never a verdict`);

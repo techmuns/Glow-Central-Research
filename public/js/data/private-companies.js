@@ -1,3 +1,4 @@
+<<<<<<< ours
 // THE FAMILY'S PRIVATE COMPANIES (GLOW-OWNED) — the unlisted shares and private investments in
 // GlowVentures' book, named as the COMPANY rather than as the statement line, with the exact names a
 // funding report or a headline may print for it. scripts/build-book.mjs writes them into
@@ -41,6 +42,22 @@ export const REVIEWED = {
   'zenith-leisure-holidays': { name: 'Zenith Leisure Holidays', aliases: [] },
   'sks-fasteners': { name: 'SKS Fasteners', aliases: [] },
   'assetgro-fintech-private-limited-1-series-b-pref-25nv44': { name: 'Assetgro Fintech', legalName: 'Assetgro Fintech Private Limited', aliases: ['Assetgro'] },
+=======
+// THE FAMILY'S PRIVATE COMPANIES — the unlisted lines in the book (`portfolio-companies.json`,
+// `listed: false`), named as the COMPANY with the exact names a funding report may print for it.
+// The Private Market tab reads them for its Portfolio scope. Pure: no fetch, no DOM.
+//
+// Ported from Glow Central Research, where the list comes from the GlowVentures book. Here the book
+// is the family office's direct-equity statement, so a private company is a line the resolver marks
+// not listed for a reason other than being warrants on a listed company. Every alias below is the
+// company's own legal-name/brand pair, keyed by ISIN; matching is EXACT on a normalised name — never
+// a substring, a token overlap or a fuzzy score.
+
+/** ISIN → the brand a funding report prints and the other names the company is reported under. */
+export const REVIEWED = {
+  // Finbud Financial Services trades as FinBud (finbud.in).
+  INE0EDU01014: { name: 'FinBud', aliases: ['Finbud Financial Services'] },
+>>>>>>> theirs
 };
 
 const clean = (value) => String(value || '').replace(/\s+/g, ' ').trim();
@@ -49,6 +66,7 @@ const LEGAL = /\b(private|pvt|limited|ltd|llp|plc)\b\.?/gi;
 /** The key two names must share to be the same name: lower case, legal suffixes and punctuation gone. */
 export const nameKey = (value) => clean(value).toLowerCase().replace(/&/g, ' and ').replace(LEGAL, ' ').replace(/[^a-z0-9]+/g, '');
 
+<<<<<<< ours
 /** A statement line's own company name: its first segment, before any " - person / vehicle". */
 const firstSegment = (security) => clean(String(security || '').split(/\s+[-–—]\s+|\(/)[0]);
 // A name printed all in capitals reads as one in title case; short initialisms (URB, SKS) stay.
@@ -77,6 +95,31 @@ export function privateCompaniesFrom(positions = []) {
     // GlowVentures' own category axis: a holding carried at cost is a private investment.
     const category = p.valuedAtCost === true ? 'private-investment' : 'unlisted';
     if (!entry.categories.includes(category)) entry.categories.push(category);
+=======
+const displayName = (value) => clean(String(value || '').replace(LEGAL, ' ').replace(/\s*\.\s*$/, ''));
+const isWarrant = (line) => /\bwarrants?\b/i.test(`${line?.name || ''} ${line?.bookName || ''} ${line?.reason || ''}`);
+
+/**
+ * The private companies in the book: lines the resolver marks not listed, less warrants on a listed
+ * company. `current`, when given, is the set of ISINs the reader's live book holds — a line the
+ * family no longer holds is dropped. One entry per company, every book line under it.
+ */
+export function privateCompaniesFromBook(holdings = [], current = null) {
+  const byId = new Map();
+  for (const line of holdings) {
+    if (line?.listed !== false || line.ticker || isWarrant(line)) continue;
+    if (current && !current.has(line.isin)) continue;
+    const reviewed = REVIEWED[line.isin];
+    const name = reviewed?.name || displayName(line.name) || clean(line.bookName);
+    if (!nameKey(name)) continue;
+    const id = `private:${nameKey(name)}`;
+    const entry = byId.get(id) || { id, name, legalName: clean(line.bookName) || null, aliases: [], isins: [], bookNames: [] };
+    for (const alias of [displayName(line.name), ...(reviewed?.aliases || [])]) {
+      if (alias && alias !== name && !entry.aliases.includes(alias)) entry.aliases.push(alias);
+    }
+    if (line.isin && !entry.isins.includes(line.isin)) entry.isins.push(line.isin);
+    if (line.bookName && !entry.bookNames.includes(line.bookName)) entry.bookNames.push(line.bookName);
+>>>>>>> theirs
     byId.set(id, entry);
   }
   return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -86,8 +129,13 @@ export function privateCompaniesFrom(positions = []) {
 export const matchNames = (company) => [company.name, company.legalName, ...(company.aliases || [])].filter(Boolean);
 
 /**
+<<<<<<< ours
  * `(name) => company | null` over a list of private companies. EXACT normalised equality only; a
  * name two companies share matches neither, because it cannot say which one it means.
+=======
+ * `(name) => company | null` over a list of companies. EXACT normalised equality only; a name two
+ * companies share matches neither, because it cannot say which one it means.
+>>>>>>> theirs
  */
 export function privateCompanyMatcher(companies = []) {
   const byKey = new Map();
@@ -99,6 +147,7 @@ export function privateCompanyMatcher(companies = []) {
   }
   return (name) => byKey.get(nameKey(name)) || null;
 }
+<<<<<<< ours
 
 /** The private companies a published company list carries (`privateCompanies`), validated. */
 export function readPrivateCompanies(list) {
@@ -131,3 +180,5 @@ export function privateHeadlineMatcher(companies = []) {
     return hits;
   };
 }
+=======
+>>>>>>> theirs

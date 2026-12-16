@@ -143,7 +143,11 @@ const tab = makeFilingsTab({
     </div>
   </div>`,
   onExport: async (visible, meta) => exportRows({ companyMarket: true,
+<<<<<<< ours
     filename: 'glow-corporate-actions', sheetName: 'Corporate Actions',
+=======
+    filename: 'sattva-corporate-actions', sheetName: 'Corporate Actions',
+>>>>>>> theirs
     columns: [
       { header: 'Ticker', key: 'ticker', width: 14, get: (r) => r.ticker },
       { header: 'Company', key: 'company', width: 38, get: (r) => r.company },

@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import {ensureBreakoutRunner} from './lib/breakout-handover.mjs';
+<<<<<<< ours
 const repo='techmuns/Glow-Central-Research',env={GITHUB_ACTIONS:'true',GITHUB_REF:'refs/heads/main',GITHUB_REPOSITORY:repo,GITHUB_RUN_ID:'12',GITHUB_TOKEN:'fixture'},now=Date.parse('2026-10-22T06:00Z');
+=======
+const repo='techmuns/Sattva-Central-Research',env={GITHUB_ACTIONS:'true',GITHUB_REF:'refs/heads/main',GITHUB_REPOSITORY:repo,GITHUB_RUN_ID:'12',GITHUB_TOKEN:'fixture'},now=Date.parse('2026-10-22T06:00Z');
+>>>>>>> theirs
 function fixture(runs=[],{incomplete=false,postStatus=204}={}){const calls=[];return {calls,fetcher:async(url,options)=>{calls.push({url,options});assert.equal(options.redirect,'manual');assert(url.startsWith(`https://api.github.com/repos/${repo}/actions/workflows/breakouts-refresh.yml/`));if(options.method==='POST'){assert.deepEqual(JSON.parse(options.body),{ref:'main',inputs:{source:'automatic-handover'}});return new Response(null,{status:postStatus});}return Response.json({total_count:runs.length+(incomplete?1:0),workflow_runs:runs});}};}
 const closed=fixture();assert.deepEqual(await ensureBreakoutRunner({env,now:Date.parse('2026-10-25T06:00Z'),fetcher:closed.fetcher}),{requested:false,reason:'closed'});assert.equal(closed.calls.length,0);
 const absent=fixture();assert.equal((await ensureBreakoutRunner({env,now,fetcher:absent.fetcher})).requested,true);assert.equal(absent.calls.length,6);

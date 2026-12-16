@@ -602,7 +602,11 @@ const tab = makeFilingsTab({
     const { rows, total } = await query.all();
     const truncated = total > rows.length;
     await exportRows({ companyMarket: true,
+<<<<<<< ours
       filename: 'glow-corp-announcements',
+=======
+      filename: 'sattva-corp-announcements',
+>>>>>>> theirs
       sheetName: 'Announcements',
       columns: [
         {

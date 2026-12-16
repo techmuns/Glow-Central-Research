@@ -1,4 +1,7 @@
+<<<<<<< ours
 import { returnAfterWorkerUpdate } from './lib/return-after-worker-update.mjs';
+=======
+>>>>>>> theirs
 // Saved-first price paint, automatic updates and the actual returning-reader cache.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -15,11 +18,19 @@ const capture=row=>({version:1,state:'complete',rows:[row],targets:['SKYGOLD'],f
 const html=`<!doctype html><main id="reading"></main><script type="module">
 import * as prices from '/js/data/breakout-live.js';
 import {writeEntry} from '/js/core/store.js';
+<<<<<<< ours
 
 if(location.search.includes('seed'))await writeEntry('sattva:breakout-capture:v1',{value:${JSON.stringify(capture(quote(858.3,at-18*3600000)))}});
 const render=()=>{const info=prices.priceInfo({ticker:'SKYGOLD'});reading.textContent=JSON.stringify(info);};
 window.disposePrices=prices.watch(render);render();
 
+=======
+import {watchWorkerChanges} from '/js/core/app-updates.js';
+if(location.search.includes('seed'))await writeEntry('sattva:breakout-capture:v1',{value:${JSON.stringify(capture(quote(858.3,at-18*3600000)))}});
+const render=()=>{const info=prices.priceInfo({ticker:'SKYGOLD'});reading.textContent=JSON.stringify(info);};
+window.disposePrices=prices.watch(render);render();
+watchWorkerChanges(navigator.serviceWorker,()=>location.reload());
+>>>>>>> theirs
 await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;window.ready=true;
 </script>`;
 const server=createServer((req,res)=>{
@@ -69,16 +80,23 @@ try{
  const oldReading=await page.evaluate(async()=>{const live=await import('/js/data/breakout-live.js');return {info:JSON.parse(reading.textContent||'{}'),failed:live.unavailable(),now:Date.now(),usesMinuteExpiry:live.priceInfo.toString().includes(' || minuteStale'),capture:live.snapshot()};});
  assert.equal(oldReading.info.stale,false,JSON.stringify(oldReading));
  assert((await page.evaluate(()=>caches.keys())).some(key=>key.includes('previous-cmp-release')));
+<<<<<<< ours
  upgraded=true;await returnAfterWorkerUpdate(page);
+=======
+ upgraded=true;await page.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).update());
+>>>>>>> theirs
  await page.waitForFunction(()=>JSON.parse(reading.textContent||'{}').price===870.25&&JSON.parse(reading.textContent||'{}').stale===true);
  assert(!(await page.evaluate(()=>caches.keys())).some(key=>key.includes('previous-cmp-release')),'Old immutable modules are evicted');
  const originalAt=await page.evaluate(()=>JSON.parse(reading.textContent||'{}').at);
  await page.clock.runFor(15000);assert.equal(await page.evaluate(()=>JSON.parse(reading.textContent||'{}').at),originalAt,'304 reads never restamp source time');
  await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));});
+<<<<<<< ours
  // The 15s check fired by the runFor above may still be on the wire: it began while the reader was
  // visible, so it is not the read this asserts against. Joining the shared check (refresh() returns
  // the one in flight, or reads once) settles it before the count is taken.
  await page.evaluate(async()=>{await (await import('/js/data/breakout-live.js')).refresh();});
+=======
+>>>>>>> theirs
  const hiddenReads=reads;await page.clock.runFor(30000);assert.equal(reads,hiddenReads,'Hidden readers stop quote checks');
  quoteAt=await page.evaluate(()=>Date.now());price=871;
  await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});window.dispatchEvent(new Event('focus'));});

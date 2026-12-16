@@ -1,5 +1,65 @@
 # Data Contracts
 
+## `public/data/ai-catalysts.json` — DERIVED, the AI Recommendations ideas (30 October 2026)
+
+Built by `scripts/build-catalyst-ideas.mjs` from captures already in `public/data/` (filings, results,
+insider and deal disclosures, investor books, broker calls, con-call highlights, technicals, market
+caps, the sector ontology) and committed by `.github/workflows/catalyst-ideas-refresh.yml`. No network
+read and no model call. The engine and its rules: [CATALYST-ENGINE.md](CATALYST-ENGINE.md).
+
+Envelope: `{version:2,stage:"catalyst-ideas",engine,playbooks,generatedAt,asOfDay,windowDays,contentHash,
+rowCount,counts:{opportunity,mixed,risk,watch,screened,companiesSeen},coverage:{filingsRead,filingsInWindow,
+filingsWithCatalysts,minUniverseMcapCr,resultsQuarter,catalystTypes},inputs:{<file>:{ok,capturedAt,…}},
+vocabulary:{catalysts,themes},method,ideas}`.
+Each idea: `{id,rank,ticker,isin,bseCode,company,inBook,sector,industry,group,groupLabel,sectorInferred,mcapCr,
+capBand,price:{cmp,asOf,changePct,source},stance:"opportunity"|"mixed"|"risk"|"watch",tier,conviction(0–100),
+risk(0–100),net,pillars:{earnings/30,growth/40,smart/20,technical/10},pricedIn,headline,why[],risks[],lens,watch[],
+kpis[],orderSummary,themes[],result,technical,nextResult,latestCatalystAt,evidence[]}`. Evidence items:
+`{type,date,title,source,url,points,kind?,generic?,amountCr?,amountBand?,ratio?,ratioBasis?,valueCr?,who?,upsidePct?,govt?,export?}`.
+`title` is the source's own statement (lead-ins and legal citations removed, never reworded);
+`amountCr` is a figure the filing states (or the lower bound of the company's own size band, with
+`amountBand: true`); `ratio` is derived from two source figures. Scores are evidence points, not
+probabilities or targets. The file is rewritten only when the ideas change or it is six hours old.
+IndexedDB `ai-catalysts:v2` retains the last valid publication through failed reads and reloads.
+
+## AI Recommendations — prepared public research (verified-filing foundation)
+
+`data/ai-recommendations.json` is prepared on GitHub Actions, retained as a hash-named public Release
+asset and installed into static delivery by the existing automatic deployment. There is no browser
+scoring, on-demand model request or paid data dependency. The tab loads it lazily, outside startup,
+on opening/return and every five minutes while visible. IndexedDB `ai-recommendations:v1` retains
+the last valid publication through failed reads/reloads. Empty verified publications can withdraw
+all names; a failure or older publication cannot replace the last good list.
+
+Envelope: `{version:1,modelVersion,repository,sourceRun,sourceSha,foundationAsset:{id,name},generatedAt,
+status:"partial",stage:"research-candidates",rowCount,rows,policy,models,coverage,backtest}`.
+Each row: `{id,isin,ticker,company,model,modelName,score,catalyst,price,priceAsOf,priceCheckedAt,
+issuedAt,sourceUrl,evidenceDate,details}`. One row per company, with the strongest qualifying case;
+the permanent ledger retains every model and assessment. Prices are INR official end-of-day closes,
+not streaming quotes. Statement basis, source versions, literal annexure quotes/pages and policy
+are retained in `details`. All source URLs are original NSE/BSE HTTPS documents.
+
+This finance-audit path intentionally preserves prices, financial values, ratios and measured
+return percentages as exact decimal strings rather than binary floating-point values. `score` is
+an integer evidence-point total, not a calibrated probability or expected return. `coverage`
+separates actual source check times/errors, unread/failed documents and unfinished history.
+Optional `coverage.financialHistory` contains the prepared, partial financial-gap audit summary:
+`{version,at,universe,currentQuarterCompanies,unsupportedBSEOnly,ambiguousSymbols,targetedCollection,modelRulesChanged:false,status,details}`.
+Counts distinguish absent values, reported nonpositive cash flow and conflicting sources. Exact
+per-company metric/period/value/source-version rows remain in archived `financial_gap_state`;
+they are not downloaded into the tab. This additive coverage field changes no UI or model policy.
+`coverage.sourceChecks` includes global host/input/source/market checks. Per-company financial-index
+checks stay in the referenced archive's `checks` table. `sourceCheckInventory` reports
+`{total,included,archivedCompanyChecks,summaryRows,fullDetails}`; `financialHistory.targetedCollection`
+retains aggregate queue states and failed-check counts. One compact summary row in `sourceChecks`
+keeps archived failure counts and actual attempt times visible in the existing coverage view.
+Its successful-read time is the earliest company success only when every latest check succeeded;
+any failed check prevents an aggregate successful-read claim. `included` counts original global
+checks; `summaryRows` counts added aggregate rows. Full company evidence remains archived.
+`backtest` reports actual first-observed signals, measured sample sizes and unresolved outcome
+statuses separately; initial historical performance is unavailable. See
+[model rules and limitations](RECOMMENDATION-MODELS.md). No private portfolio membership is published.
+
 ## Personal bookmarked notebook
 
 `js/core/bookmarks.js` owns IndexedDB `sattva-notebook` v1 / object store `bookmarks`,
@@ -204,6 +264,14 @@ The browser reads it in `public/js/data/broker-reports.js` as the `broker-report
 event per report, high importance for an initiation, a downside or bearish call, a rating change, a
 stated revision, or two or more brokers on the company inside the 14-day AI window.
 
+<<<<<<< ours
+=======
+Sattva (ported from Glow, 29 October 2026): names also resolve through the exchange directory's
+legal names (`announcement-identities.json`, Active listings whose symbol is already a dashboard
+ticker), so a broker's full-name title such as "Bharat Heavy Electricals" resolves where the feeds
+print only a short form. No new symbol can appear and every collision guard still applies.
+
+>>>>>>> theirs
 ## `public/data/technicals.json` — LIVE
 
 **The dashboard's one genuinely live feed.** Written by `scripts/scrape-technicals.mjs`, refreshed
@@ -6052,6 +6120,7 @@ new evidence. `storyReports` keeps the underlying source events, `storyHistory` 
 checked developments, and `sourceEvents` remains the ungrouped searchable input on each card.
 The original capture/feed contracts and All Alerts exports are unchanged. The alert pool v3 adds
 company-news `storyText` so pooled and direct readers classify the same supplied facts.
+<<<<<<< ours
 
 ## Theme trackers — `themes/<theme-id>.json` (GLOW-OWNED, C1–C9, 7 December 2026)
 
@@ -6489,3 +6558,72 @@ last 10 years) with the 3/5/10-year CAGRs the feed carries; the report draws the
 sparklines in a "The trajectory" section. Deterministic from the Screener annual series — no model
 call. The estimate-vs-guidance-vs-actual and street-estimate parts of A5.8 need consensus data we do
 not hold and are not built.
+=======
+## Private Market News — Inc42 Funding Galore (21 October 2026)
+
+`data/private-market-news.json` is a lazy, public factual funding-table capture. News
+places Private Market between Public Market and Public Chatter. The reader follows
+the scope switch by EXACT company name, since a funding record carries no ISIN:
+Universe is every record, Portfolio the rounds of the book's unlisted private companies
+(`listed: false` lines that are not warrants, via `js/data/private-companies.js`, with a
+reviewed brand per ISIN) and Watchlist the rounds of watched companies. This is Inc42's Indian startup funding coverage, not an exhaustive
+global VC/PE transaction database. The separate weekly delivery and invested-fund mapping now follow
+`docs/PRIVATE-MARKETS-INTELLIGENCE.md`.
+
+Version 1 carries `source`, `createdAt`, `generatedAt`, `sourceCheckedAt`,
+`attemptedAt`, `cooldownUntil`, `error`, `lastRun`, `archive`, `articles`, `deals`.
+`sourceCheckedAt` records a successful source listing read, not completion of every
+roundup or a browser refresh. `articles` independently records each URL's status,
+publication time, successful table check, attempt, retry time, source footnotes and
+row count. Unsupported historical/image-only/paywalled tables remain explicitly
+unavailable and linked; there is no OCR inference or access-control bypass.
+
+Each deal retains the source strings `date`, `company`, `sector`, `subsector`,
+`businessModel`, `amount`, `round`, `investors`, `leadInvestor`, plus all original
+columns in `sourceFields`. Blank/undisclosed values remain blank or the source's
+dash. Amount currencies, units, equity/debt footnotes and investor wording are never
+converted or inferred. `dateISO` exists only for a fully parseable source date;
+source publication and first capture times stay separate. Source article URL/title,
+stable per-article company/occurrence ID, `firstSeenAt`, `updatedAt`, earlier
+`revisions`, and `sourceMissing` retain corrections and removed observations.
+Repeat rounds in other articles remain distinct source observations; cross-week
+roundups can repeat an announcement, so row counts are not unique transaction totals.
+
+`private-market-news.yml` wakes hourly on standard free GitHub Actions runners.
+A serialized, persisted six-hour reservation bounds source walks across triggers,
+including failed runs. Each walk has at most 32 sequential requests, separated by
+three seconds. The normal source loop also yields after five minutes, leaving
+time to publish its checkpoint before the runner timeout; pending articles resume
+in later walks. No immediate source retries occur. HTTP 401/403/429 or an access
+challenge stops the walk and records at least a 24-hour cooldown (honoring longer
+Retry-After up to seven days). New/latest roundups and resumable public Load More
+archive traversal share the budget; old checks rotate for corrections. Archive
+inventory is reconciled weekly. A failed page never advances its checkpoint, and
+failures never delete saved rows. Best-effort GitHub schedules can be delayed;
+the reader marks source checks overdue after 12 hours and exposes failed/partial
+coverage separately. Existing scheduled workflow health also inventories this job.
+
+Immutable, compressed, integrity-checked snapshots remain in the GitHub release
+`private-market-news-data`, including durable progress and all retained rows. There
+is no artifact expiry or data commit to main. Deployment planning reads a bounded
+reverse cursor of recent asset metadata, keeping older evidence without repeatedly
+downloading an ever-growing release inventory. Only this public snapshot enters
+Cloudflare static hosting, through the existing automatic Deploy workflow's prepared
+input comparison. A capture may be published even when collection reports a failure,
+so coverage can show the failure alongside the last good rows. Private-source data
+and encrypted background transports remain separate. A 24 MiB uncompressed limit
+fails closed before exceeding static asset limits; growth beyond it requires sharding.
+
+The initial view is the latest successfully captured roundup; All captured history
+and roundup publication-year filters retain access to older records without
+guessing missing funding dates. All captured history also includes undated records. Search covers
+company, investor and every normalized table field. Shared bounded table mounting,
+sorting, source links, complete filtered Excel export and source notes use the same
+row model. Opening, returning, reconnecting and visible five-minute checks revalidate
+published data without requesting Inc42 or dispatching a production workflow.
+The last verified public capture is also stored in IndexedDB, with the shared
+worker-backed memory budget. Offline reloads retain saved rows and disclose the
+failed publication check; older or incomplete replacements cannot delete reader history.
+Ask Research includes private funding rows in Universe research only; narrowed
+portfolio/Watchlist questions cannot imply an invested-fund or listed-holding mapping.
+>>>>>>> theirs

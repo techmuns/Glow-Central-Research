@@ -1,52 +1,11 @@
 #!/usr/bin/env node
 // Full-data interaction sweep. Only local captures/fixtures; no production API or write calls.
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
-import { resolve, dirname, extname, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {readFileSync} from 'node:fs';
+import { dashboardFixture } from './lib/dashboard-browser-fixture.mjs';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../public');
 const { chromium } = await import(`${process.env.PLAYWRIGHT_ROOT}/index.mjs`);
-const server = createServer((req, res) => {
-  const url = new URL(req.url, 'http://localhost');
-  if (req.method !== 'GET') { res.writeHead(503); res.end('{}'); return; }
-  if (url.pathname === '/fixture/table') {
-    res.setHeader('content-type', 'text/html');
-    res.end(`<!doctype html><link rel="stylesheet" href="/css/tailwind.css"><main id="fixture"></main><script type="module">
-      import { scoreTable } from '/js/ui/screener.js';
-      window.records = Array.from({ length: 3000 }, (_, i) => ({ id: String(i), title: 'Record ' + i, value: i,
-        detail: i % 9 === 0 ? 'Complete variable-height detail. '.repeat(50) : 'Short detail ' + i }));
-      window.renderFixture = () => {
-        window.disposeFixture?.();
-        window.fixtureTable = scoreTable({ rows: records, key: r => r.id, name: r => r.title, showAvatar: false,
-          showRank: false, stickyHead: '500px', searchable: r => r.title + ' ' + r.detail,
-          columns: [{ label: 'Value', get: r => r.value }, { label: 'Detail', html: true,
-            get: r => '<div style="width:320px;white-space:normal">' + r.detail + '</div>' }],
-          initialSort: { key: 'Value', dir: 'asc' }, onExport: rows => window.exportedIds = rows.map(r => r.id) });
-        document.querySelector('#fixture').innerHTML = fixtureTable.html;
-        window.disposeFixture = fixtureTable.wire(document.querySelector('#fixture'));
-      }; renderFixture();
-    </script>`); return;
-  }
-  if (url.pathname === '/embed') {
-    // The route the dashboard opens on; a fixed allow-list shape, never markup from the query.
-    const route = /^[a-z/-]+\?scope=[a-z]+$/.test(url.searchParams.get('route') || '') ? url.searchParams.get('route') : 'news?scope=portfolio';
-    res.setHeader('content-type', 'text/html');
-    res.end(`<!doctype html><body style="margin:0;overflow:hidden"><main style="position:fixed;inset:16px 16px 16px 64px;display:flex;flex-direction:column"><header style="height:48px;flex:none">Local performance fixture</header><iframe title="Research dashboard" src="/#/research/${route}" style="flex:1;min-height:0;width:100%;border:0"></iframe></main>`); return;
-  }
-  const api = { '/api/earnings': 'earnings-live.json', '/api/concalls': 'concall-scans.json',
-    '/api/nse-announcements': 'nse-announcements.json', '/api/ipo-filings': 'ipo-filings.json' }[url.pathname];
-  let path = resolve(root, `.${url.pathname === '/' ? '/index.html' : url.pathname}`);
-  if (api) path = resolve(root, 'data', api);
-  if (url.pathname === '/fixture/chatter/dashboard') path = resolve(root, '../scripts/fixtures/chatter-dashboard.json');
-  if (url.pathname.startsWith('/api/') && !api) { res.writeHead(503); res.end('{}'); return; }
-  if (!path.startsWith(root + sep) && !url.pathname.startsWith('/fixture/')) { res.writeHead(403); res.end(); return; }
-  try { res.setHeader('content-type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' }[extname(path)] || 'application/octet-stream'); res.end(readFileSync(path)); }
-  catch { res.writeHead(404); res.end('{}'); }
-});
-await new Promise(done => server.listen(0, '127.0.0.1', done));
-const origin = `http://127.0.0.1:${server.address().port}`;
+const { server, origin } = await dashboardFixture();
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const audit = process.env.TAB_PERF_AUDIT === '1';
 const results = [];
@@ -64,10 +23,17 @@ async function fixtureContext(options = {}) {
 try {
   const context = await fixtureContext();
   const page = await context.newPage();
+<<<<<<< ours
   // This sweep measures the full captured dataset, independently of when CI runs.
   // Fix Date only; performance timers/limits stay native. The separate empty-day
   // scenario below still exercises the complete collection after IST midnight.
   const snapshotAt=Date.parse(JSON.parse(readFileSync(resolve(root,'data/market-news.json'),'utf8')).capturedAt);
+=======
+  // Measure the full saved dataset on its source date regardless of the CI wall clock.
+  // Date is fixed; performance timers and budgets remain native. The separate empty-day
+  // scenario below still exercises full collection after IST midnight.
+  const snapshotAt=Date.parse(JSON.parse(readFileSync(new URL('../public/data/market-news.json',import.meta.url),'utf8')).capturedAt);
+>>>>>>> theirs
   assert(Number.isFinite(snapshotAt),'The full-data sweep needs its captured snapshot time');
   await page.clock.setFixedTime(new Date(snapshotAt));
   const errors = [];
@@ -189,6 +155,50 @@ try {
       const taskBudgetMs = { 'insider-trades?scope=universe': 2500, 'ai-alerts?scope=universe': 1800, 'daily-alerts?scope=universe': 1800 }[route];
       if (taskBudgetMs) assert(result.maxTaskMs < taskBudgetMs, `${route}: longest main-thread task ${result.maxTaskMs}ms stays under ${taskBudgetMs}ms`);
     }
+    if (route === 'daily-alerts?scope=universe') {
+      // Exercise the shipped shell as well as the table: the isolated tab fixture cannot catch
+      // a body scroll lock or flex rules that clip the table beneath the header/subview controls.
+      await frame.getByRole('combobox', { name: 'Date range' }).selectOption('all');
+      await frame.waitForFunction(() => !document.querySelector('[data-table-loading]') &&
+        Number(document.querySelector('[data-score-table]')?.dataset.virtualTotal) > 100);
+      for (const viewport of [{ width: 1345, height: 622 }, { width: 1024, height: 640 },
+        { width: 390, height: 600 }, { width: 1440, height: 1100 }]) {
+        await page.setViewportSize(viewport);
+        await frame.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await frame.waitForTimeout(250);
+        const scroller = frame.locator('[data-table-scroll]');
+        const layout = await scroller.evaluate(el => ({ height: el.getBoundingClientRect().height,
+          bottom: el.getBoundingClientRect().bottom, viewport: innerHeight,
+          overflow: document.documentElement.scrollWidth - innerWidth }));
+        assert(layout.height >= 319, `All Alerts retains a usable table at ${viewport.width}x${viewport.height}: ${JSON.stringify(layout)}`);
+        assert(layout.overflow <= 2, 'short frames do not introduce horizontal page overflow');
+        if (layout.bottom > layout.viewport + 2) {
+          const iframe = await page.locator('iframe').boundingBox();
+          await page.mouse.move(iframe.x + 4, iframe.y + 100);
+          await page.mouse.wheel(0, 2000);
+          await frame.waitForFunction(() => window.scrollY > 0 &&
+            document.querySelector('[data-table-scroll]').getBoundingClientRect().bottom <= innerHeight + 2);
+          // Refitting while the page is scrolled must not add that scroll offset to its height.
+          await frame.evaluate(() => window.dispatchEvent(new Event('resize')));
+          await frame.waitForTimeout(100);
+          assert(Math.abs(await scroller.evaluate(el => el.getBoundingClientRect().height) - layout.height) <= 1,
+            'resizing a scrolled page preserves the bounded table height');
+        }
+        await scroller.evaluate(el => { el.scrollTop = 0; });
+        await scroller.hover({ position: { x: 100, y: 100 } });
+        await page.mouse.wheel(0, 1000);
+        await frame.waitForFunction(() => document.querySelector('[data-table-scroll]').scrollTop > 100);
+        await scroller.focus();
+        await page.keyboard.press('Control+End');
+        await frame.waitForFunction(() => {
+          const el = document.querySelector('[data-table-scroll]');
+          const rows = [...el.querySelectorAll('tr[data-row-key]')];
+          return el.scrollHeight - el.clientHeight - el.scrollTop < 2 && rows.length > 0 && rows.length <= 160 &&
+            rows.at(-1).getBoundingClientRect().bottom <= Math.min(el.getBoundingClientRect().bottom, innerHeight) + 2;
+        });
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+    }
   }
   assert.deepEqual(errors, [], 'zero application exceptions across the complete tab sweep');
   console.log(`PASS: ${routes.length} full-data route/view visits inside an iframe.`);
@@ -285,8 +295,13 @@ try {
 
   // ALL ALERTS OPENED ON AN EMPTY NEW DAY. Just after IST midnight nothing captured is dated Today,
   // so the table holds its placeholders until every source has been read: the reader waits for the
+<<<<<<< ours
   // whole live collection, and every long task in it lands while they wait. The sweep above used to
   // run on the real clock and measure until the first paint, meeting this case only when CI ran between
+=======
+  // whole live collection, and every long task in it lands while they wait. The sweep above used to run on
+  // the real clock and measure until the first paint, meeting this case only when CI ran between
+>>>>>>> theirs
   // 18:30 UTC and the first capture of the new day: browser jobs in that window failed at 4.8–5.9
   // seconds while the same code had passed earlier the same day. Pin the page clock ten
   // minutes past the next IST midnight (after every committed capture, in UTC as the runners are)

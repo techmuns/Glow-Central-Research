@@ -320,7 +320,11 @@ const tab = makeFilingsTab({
   onExport: async (visible, m) => {
     const headers = (m.headers || []).filter((h) => !/^source$/i.test(h) && !looksLikeLink(h));
     await exportRows({ companyMarket: true,
+<<<<<<< ours
       filename: 'glow-bulk-block-deal',
+=======
+      filename: 'sattva-bulk-block-deal',
+>>>>>>> theirs
       sheetName: 'Bulk-Block Deal',
       columns: [
         {

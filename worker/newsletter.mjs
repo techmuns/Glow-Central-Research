@@ -56,8 +56,13 @@ export async function handleNewsletter(request, env) {
   const dashboardUrl = String(env.DASHBOARD_ORIGIN || url.origin).replace(/\/+$/, '');
 
   if(url.pathname==='/api/newsletter/collector'){
+<<<<<<< ours
     if(request.method!=='POST'||url.origin!=='https://glow-central-research.tech-441.workers.dev')return fail('collector-origin',403);
     try{await breakoutCollectorIdentity(request,{endpoint:'https://glow-central-research.tech-441.workers.dev/api/newsletter/collector',workflow:'newsletter-refresh.yml'});}catch{return fail('collector-identity',403);}
+=======
+    if(request.method!=='POST'||url.origin!=='https://sattva-central-research.tech-441.workers.dev')return fail('collector-origin',403);
+    try{await breakoutCollectorIdentity(request,{endpoint:'https://sattva-central-research.tech-441.workers.dev/api/newsletter/collector',workflow:'newsletter-refresh.yml'});}catch{return fail('collector-identity',403);}
+>>>>>>> theirs
     try{const input=await boundedJson(new Response(request.body),32768);if(input.action==='configuration')return reply({ok:true,runtime:env.NEWSLETTER_RUNTIME||'cloudflare',rowidCursor:2});if(env.NEWSLETTER_RUNTIME!=='github')return fail('awaiting-cutover',409);if(!['export','inputs'].includes(input.action))return fail('github-actions-only',410);return reply(await object.newsletterExport({table:input.table,cursor:input.cursor,inputs:input.action==='inputs'}));}catch{return fail('transfer-unavailable',503);}
   }
   if(env.NEWSLETTER_RUNTIME==='github'){
