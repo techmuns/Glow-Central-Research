@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T08:19:47.751Z",
+ "newsCapturedAt": "2026-12-16T09:53:53.659Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:mint:www.livemint.com/market/stock-market-news/ipo-listings-today-veritas-finance-vs-incred-holdings-check-gains-discount-vs-share-price-band-buy-sell-or-hold-11797406869125.html:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-16T08:01:05.000Z",
+   "firstSeenAt": "2026-12-16T08:23:21.174Z",
+   "title": "IPO Listings Today: Veritas Finance vs InCred Holdings - Check gains, discount vs share price band | Buy, sell or hold?",
+   "summary": "Veritas Finance and InCred Holdings made muted stock market debuts, listing 7.40% and up to 0.76% below their IPO issue prices, respectively. Both shares later recovered, with InCred trading above its issue price. Their IPOs were subscribed 1.06 times and 4.41 times, respectively.",
+   "url": "https://www.livemint.com/market/stock-market-news/ipo-listings-today-veritas-finance-vs-incred-holdings-check-gains-discount-vs-share-price-band-buy-sell-or-hold-11797406869125.html",
+   "publisher": "Mint"
+  },
   {
    "id": "pcn:business-standard:www.business-standard.com/markets/news/incred-holdings-debuts-on-a-tepid-note-lists-at-0-8-discount-to-ipo-price-126121600258_1.html:private:incredholdings",
    "entityId": "private:incredholdings",
@@ -427,5 +441,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-16T08:20:54.175Z"
+ "generatedAt": "2026-12-16T09:55:08.300Z"
 }
