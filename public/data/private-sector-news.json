@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T07:19:44.234Z",
+ "newsCapturedAt": "2026-12-16T08:19:47.751Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 102,
+   "count": 101,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 83,
+   "count": 84,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/aditya-birla-renewables-to-get-another-1-500-crore-from-blackrock-126121600267_1.html",
+     "title": "Aditya Birla Renewables to get another ₹1,500 crore from BlackRock",
+     "url": "https://www.business-standard.com/companies/news/aditya-birla-renewables-to-get-another-1-500-crore-from-blackrock-126121600267_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T05:14:24.000Z",
+     "firstSeenAt": "2026-12-16T07:21:24.460Z",
+     "term": "Renewables"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/rooftop-solar-economics-face-a-reset-as-india-proposes-new-storage-rules-126121501278_1.html",
      "title": "Rooftop solar economics face a reset as India proposes new storage rules",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-04T16:07:29.000Z",
      "firstSeenAt": "2026-12-04T17:08:41.165Z",
      "term": "solar"
-    },
-    {
-     "id": "14095313",
-     "title": "Inox Clean Energy deal faces governance questions as SES flags Rs 53,000-crore notional investor loss",
-     "url": "https://www.moneycontrol.com/news/business/markets/inox-clean-energy-deal-faces-governance-questions-as-ses-flags-rs-53-000-crore-notional-investor-loss-14095313.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-03T13:58:21.000Z",
-     "firstSeenAt": "2026-12-03T17:06:39.860Z",
-     "term": "Clean Energy"
     }
    ]
   },
@@ -1309,8 +1309,35 @@
    ]
   },
   "AI": {
-   "count": 450,
+   "count": 453,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/meta-launches-muse-ai-agent-in-india-what-it-can-do-subscription-plans-126121600360_1.html",
+     "title": "Meta launches Muse AI agent in India: What it can do, subscription plans",
+     "url": "https://www.business-standard.com/technology/tech-news/meta-launches-muse-ai-agent-in-india-what-it-can-do-subscription-plans-126121600360_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T06:15:19.000Z",
+     "firstSeenAt": "2026-12-16T07:21:24.460Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/metas-muse-ai-agent-launched-in-india-check-pricing-availability-and-more/articleshow/136779055.cms",
+     "title": "Meta’s Muse AI agent launched in India",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/metas-muse-ai-agent-launched-in-india-check-pricing-availability-and-more/articleshow/136779055.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T05:52:41.000Z",
+     "firstSeenAt": "2026-12-16T07:21:24.460Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/meta-launches-personalised-ai-agent-muse-in-india-available-on-ios-126121600306_1.html",
+     "title": "Meta launches AI agent Muse in India with plans starting at ₹1,099",
+     "url": "https://www.business-standard.com/technology/tech-news/meta-launches-personalised-ai-agent-muse-in-india-available-on-ios-126121600306_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T05:34:00.000Z",
+     "firstSeenAt": "2026-12-16T07:21:24.460Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/india-australia-canada-agree-on-action-plan-for-closer-cooperation-on-ai-126121501607_1.html",
      "title": "India, Australia, Canada agree on action plan for closer cooperation on AI",
@@ -1552,33 +1579,6 @@
      "publisher": "Mint",
      "at": "2026-12-14T17:17:21.000Z",
      "firstSeenAt": "2026-12-14T18:28:50.123Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/book/toby-walsh-s-book-on-ai-weighs-technological-promise-against-human-risks-126121401464_1.html",
-     "title": "Toby Walsh's book on AI weighs technological promise against human risks",
-     "url": "https://www.business-standard.com/book/toby-walsh-s-book-on-ai-weighs-technological-promise-against-human-risks-126121401464_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T16:44:58.000Z",
-     "firstSeenAt": "2026-12-14T18:28:50.123Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/editorial/rbi-s-ai-guidance-puts-banks-oversight-and-customer-protection-in-focus-126121401420_1.html",
-     "title": "RBI's AI guidance puts banks' oversight and customer protection in focus",
-     "url": "https://www.business-standard.com/opinion/editorial/rbi-s-ai-guidance-puts-banks-oversight-and-customer-protection-in-focus-126121401420_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T16:15:29.000Z",
-     "firstSeenAt": "2026-12-14T18:28:50.123Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/melento-acquires-ai-startup-onecap-to-expand-finance-automation-offerings-126121401257_1.html",
-     "title": "Melento acquires AI startup OneCap to expand finance automation offerings",
-     "url": "https://www.business-standard.com/companies/start-ups/melento-acquires-ai-startup-onecap-to-expand-finance-automation-offerings-126121401257_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T14:39:52.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
      "term": "AI"
     }
    ]
@@ -2166,8 +2166,26 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 18,
+   "count": 20,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-live-streaming-when-and-where-start-sports-network-jiohotstar-to-watch-2nd-odi-check-playing-11-weather-report-pitc",
+     "title": "India vs Sri Lanka: Live streaming, playing 11",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-live-streaming-when-and-where-start-sports-network-jiohotstar-to-watch-2nd-odi-check-playing-11-weather-report-pitch-and-squads/articleshow/136780148.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T06:45:21.000Z",
+     "firstSeenAt": "2026-12-16T07:21:24.460Z",
+     "term": "streaming"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/cricket/ipl/ipl-2027-auction-sold-unsold-players-list-big-buys-live-streaming-126121600285_1.html",
+     "title": "IPL 2027 auction live streaming: Full list of sold, unsold players big buys",
+     "url": "https://www.business-standard.com/cricket/ipl/ipl-2027-auction-sold-unsold-players-list-big-buys-live-streaming-126121600285_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T05:21:18.000Z",
+     "firstSeenAt": "2026-12-16T07:21:24.460Z",
+     "term": "streaming"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-1st-odi-live-streaming-when-and-where-to-watch-ind-vs-sl-match-live-on-tv-and-online/articleshow/136693875.cms",
      "title": "India vs Sri Lanka 1st ODI: Live streaming details",
@@ -4273,8 +4291,17 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 119,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/you-can-now-seek-mutual-fund-managers-salary-details-from-amcs-what-sebis-revised-remuneration-disclosure-rules-say-11797394471034.html",
+     "title": "You can now seek mutual fund managers' salary details from AMCs: What SEBI's revised remuneration disclosure rules say",
+     "url": "https://www.livemint.com/money/personal-finance/you-can-now-seek-mutual-fund-managers-salary-details-from-amcs-what-sebis-revised-remuneration-disclosure-rules-say-11797394471034.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T06:11:14.000Z",
+     "firstSeenAt": "2026-12-16T07:21:24.460Z",
+     "term": "mutual fund"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/multiasset-allocation-mutual-funds-how-gold-debt-and-equity-shape-returns-amid-interest-rate-volatility-top-schemes-11797385482926.html",
      "title": "Multi-asset allocation mutual funds: How gold, debt and equity shape returns amid interest rate volatility; top schemes",
@@ -4535,15 +4562,6 @@
      "at": "2026-12-10T06:40:30.000Z",
      "firstSeenAt": "2026-12-10T06:58:41.783Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/nfo-alert-abakkus-mutual-fund-launches-open-ended-dynamic-asset-allocation-fund-check-closing-date-min-investment-11796840587689.html",
-     "title": "NFO alert: Abakkus Mutual Fund launches open-ended dynamic asset allocation fund – Check closing date, min investment",
-     "url": "https://www.livemint.com/money/personal-finance/nfo-alert-abakkus-mutual-fund-launches-open-ended-dynamic-asset-allocation-fund-check-closing-date-min-investment-11796840587689.html",
-     "publisher": "Mint",
-     "at": "2026-12-09T19:17:15.000Z",
-     "firstSeenAt": "2026-12-09T20:58:09.227Z",
-     "term": "Mutual Fund"
     }
    ]
   },
@@ -4661,8 +4679,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 40,
+   "count": 41,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/american-highways-are-getting-a-punjabi-makeover-us-chef-shows-how-old-buildings-from-new-york-to-san-francisco-are-being-turned-into-",
+     "title": "American highways getting Punjabi dhaba makeover",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/american-highways-are-getting-a-punjabi-makeover-us-chef-shows-how-old-buildings-from-new-york-to-san-francisco-are-being-turned-into-dhabas-serving-butter-chicken-and-dal-makhani/articleshow/136778219.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T05:55:37.000Z",
+     "firstSeenAt": "2026-12-16T07:21:24.460Z",
+     "term": "highways"
+    },
     {
      "id": "mint:www.livemint.com/companies/stonebridge-targets-c-1-billion-for-infrastructure-debt-fund-11797359811971.html",
      "title": "Stonebridge Targets C$1 Billion for Infrastructure Debt Fund",
@@ -4923,15 +4950,6 @@
      "at": "2026-11-26T07:14:21.000Z",
      "firstSeenAt": "2026-11-26T08:10:38.143Z",
      "term": "highway"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/cabinet-approves-11-000-cr-scheme-for-construction-equipment-manufacturing-126112500797_1.html",
-     "title": "Cabinet approves ₹11,000 cr scheme for construction equipment manufacturing",
-     "url": "https://www.business-standard.com/industry/news/cabinet-approves-11-000-cr-scheme-for-construction-equipment-manufacturing-126112500797_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-25T11:05:34.000Z",
-     "firstSeenAt": "2026-11-25T12:15:02.322Z",
-     "term": "construction"
     }
    ]
   },
@@ -4995,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-16T07:21:04.306Z"
+ "generatedAt": "2026-12-16T08:20:55.272Z"
 }
