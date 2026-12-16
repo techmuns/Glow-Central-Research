@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-12-15T21:08:44.241Z",
-  "from": "2026-12-12",
-  "to": "2027-01-05",
+  "capturedAt": "2026-12-16T13:01:18.123Z",
+  "from": "2026-12-13",
+  "to": "2027-01-06",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2027-01-06",
+      "displayDate": "06 Jan",
+      "count": 0
+    },
     {
       "date": "2027-01-05",
       "displayDate": "05 Jan",
@@ -114,7 +119,7 @@
     {
       "date": "2026-12-15",
       "displayDate": "15 Dec",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-14",
@@ -124,11 +129,6 @@
     {
       "date": "2026-12-13",
       "displayDate": "13 Dec",
-      "count": 0
-    },
-    {
-      "date": "2026-12-12",
-      "displayDate": "12 Dec",
       "count": 0
     }
   ],
@@ -143,9 +143,9 @@
           "displayDate": "17 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 4.25,
-          "changePct": -1.39,
-          "marketCap": 11.17,
+          "ltp": 4.2,
+          "changePct": -1.18,
+          "marketCap": 11.04,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
         },
@@ -157,9 +157,9 @@
           "displayDate": "17 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 12.07,
-          "changePct": 9.93,
-          "marketCap": 4.49,
+          "ltp": 11.67,
+          "changePct": -3.31,
+          "marketCap": 4.34,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/ground-freight-logistics-services/gconnectlogitechsupplychain/GLSCL"
         }
@@ -180,16 +180,16 @@
           "displayDate": "16 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 100.7,
-          "changePct": -5,
-          "marketCap": 164.37,
+          "ltp": 95.7,
+          "changePct": -4.97,
+          "marketCap": 156.21,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/tv-broadcasting-software-production/phantomdigitaleffects/PDE",
           "ticker": "PHANTOMFX",
           "fullName": "Phantom Digital",
           "industry": "TV Broadcasting & Software Production",
           "shares": 16322800,
-          "mktCapAtBuild": 164.37
+          "mktCapAtBuild": 156.21
         },
         {
           "scId": "GLC",
@@ -199,9 +199,9 @@
           "displayDate": "16 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 33.61,
-          "changePct": -1.23,
-          "marketCap": 27.54,
+          "ltp": 34,
+          "changePct": 1.16,
+          "marketCap": 27.86,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/logistics/gblogisticscommerce/GLC"
         }
@@ -222,19 +222,38 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 135.05,
-          "changePct": -3.22,
-          "marketCap": 143.6,
+          "ltp": 128.4,
+          "changePct": -4.92,
+          "marketCap": 136.53,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 143.6
+          "mktCapAtBuild": 136.53
+        },
+        {
+          "scId": "MP22",
+          "name": "Mono Pharmacare",
+          "shortName": null,
+          "resultDate": "2026-12-15",
+          "displayDate": "15 Dec",
+          "quarter": "Q2-2026",
+          "time": null,
+          "ltp": 8.65,
+          "changePct": null,
+          "marketCap": 15.28,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
+          "ticker": "MONOPHARMA",
+          "fullName": "Mono Pharmacare",
+          "industry": "Trading",
+          "shares": 17668564,
+          "mktCapAtBuild": 15.28
         }
       ],
-      "scheduledCount": 1,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
@@ -250,16 +269,16 @@
           "displayDate": "14 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 87,
-          "changePct": -1.69,
-          "marketCap": 208.28,
+          "ltp": 86.05,
+          "changePct": -1.09,
+          "marketCap": 206,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/infrastructure/masoninfratech/MIL21",
           "ticker": "MASON",
           "fullName": "Mason Infratech",
           "industry": "Infrastructure",
           "shares": 23940000,
-          "mktCapAtBuild": 208.28
+          "mktCapAtBuild": 206
         }
       ],
       "scheduledCount": 1,
