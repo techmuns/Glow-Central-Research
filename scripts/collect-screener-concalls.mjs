@@ -21,6 +21,8 @@ import {
   upcomingDiagnostics,
   upcomingRegionSkeleton,
   upcomingLinks,
+  upcomingRegionSkeletons,
+  upcomingSources,
 } from './lib/screener-upcoming.mjs';
 import {
   mergeScreenerConcallCapture,
@@ -48,6 +50,8 @@ let documents = null;
 let failureDetail = null;
 let failureLayout = null;
 let failureLinks = null;
+let failureRegions = null;
+let failureSources = null;
 let failureShape = null;
 let confirmedCalendarShape = false;
 
@@ -302,6 +306,8 @@ async function main() {
           failureShape = upcomingDiagnostics(html, checkedAt);
           failureLayout = upcomingRegionSkeleton(html);
           failureLinks = upcomingLinks(html);
+          failureRegions = upcomingRegionSkeletons(html);
+          failureSources = upcomingSources(html);
           throw collectionError('shape');
         }
       } catch (error) {
@@ -378,6 +384,8 @@ try {
   // Tags, class names and calendar words only (upcomingRegionSkeleton masks every other word).
   if (failureLayout) console.error(`Portfolio calendar layout: ${failureLayout}`);
   if (failureLinks?.length) console.error(`Portfolio calendar links: ${JSON.stringify(failureLinks)}`);
+  failureRegions?.forEach((region, i) => console.error(`Portfolio calendar region ${i + 1}: ${region}`));
+  if (failureSources?.length) console.error(`Portfolio calendar sources: ${JSON.stringify(failureSources)}`);
   process.exitCode = 1;
 } finally {
   await browser?.close().catch(() => {});

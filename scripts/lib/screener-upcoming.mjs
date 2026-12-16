@@ -127,11 +127,36 @@ export function upcomingLinks(html) {
     }).slice(0, 10);
 }
 
-/** The tag-and-class skeleton after the "Upcoming" label, with words masked by safeText. */
-export function upcomingRegionSkeleton(html, limit = 140) {
+/** Every attribute that names an upcoming/calendar/event resource (lazy panels load from these). */
+export function upcomingSources(html) {
+  const found = new Set();
+  for (const match of String(html || '').matchAll(/\s([a-z][a-z0-9:_-]*)\s*=\s*(["'])([^"']*?(?:upcoming|calendar|event)[^"']*)\2/gi)) {
+    const name = match[1].toLowerCase(), value = decode(match[3]);
+    // Class, id and data-/hx- values are markup names; any other attribute (title, aria-label, alt)
+    // can carry page text, so it goes through the word mask.
+    const markup = /^(?:class|id|data-[a-z0-9-]+|hx-[a-z-]+)$/.test(name);
+    const shown = /^(?:\/|https?:)/i.test(value) ? maskedPath(value)
+      : markup ? value.split(/\s+/).filter(word => /^[a-z][a-z0-9_-]{0,30}$/.test(word)).slice(0, 6).join(' ') : safeText(value);
+    found.add(`${name}=${shown}`);
+    if (found.size >= 20) break;
+  }
+  return [...found];
+}
+
+/** The tag-and-class skeleton around each "Upcoming" label, with words masked by safeText. */
+export function upcomingRegionSkeletons(html, limit = 50) {
   const source = String(html || '');
-  const at = source.search(/>\s*Upcoming\b/i);
-  if (at < 0) return null;
+  return [...source.matchAll(/>\s*Upcoming\b/gi)].slice(0, 6).map(match => {
+    const start = Math.max(0, source.lastIndexOf('<', Math.max(0, source.lastIndexOf('<', Math.max(0, source.lastIndexOf('<', match.index) - 1)) - 1)));
+    return upcomingRegionSkeleton(source.slice(start), limit, true);
+  });
+}
+
+/** The tag-and-class skeleton after the "Upcoming" label, with words masked by safeText. */
+export function upcomingRegionSkeleton(html, limit = 140, fromStart = false) {
+  const source = String(html || '');
+  const at = fromStart ? -1 : source.search(/>\s*Upcoming\b/i);
+  if (!fromStart && at < 0) return null;
   const tokens = [];
   for (const match of source.slice(at + 1, at + 40000).matchAll(/<(\/?)([a-z][a-z0-9]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/gi)) {
     if (tokens.length >= limit) break;

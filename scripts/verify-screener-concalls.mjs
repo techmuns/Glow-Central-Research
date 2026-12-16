@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { addResolvedTickers, parseScreenerConcallPage, parseScreenerMarketUpcomingPage, screenerTime } from './lib/screener-concalls.mjs';
-import { parseScreenerUpcomingPage as parseScreenerPortfolioUpcomingPage, upcomingDay, upcomingTime, upcomingDiagnostics, upcomingRegionSkeleton, upcomingLinks } from './lib/screener-upcoming.mjs';
+import { parseScreenerUpcomingPage as parseScreenerPortfolioUpcomingPage, upcomingDay, upcomingTime, upcomingDiagnostics, upcomingRegionSkeleton, upcomingLinks, upcomingRegionSkeletons, upcomingSources } from './lib/screener-upcoming.mjs';
 import {
   enrichConcallScans,
   groupScreenerConcalls,
@@ -108,6 +108,10 @@ test('S Screen parser keeps today, times, event types and year rollover without 
   assert.equal(upcomingRegionSkeleton('<p>No panel here</p>'), null);
   const links = upcomingLinks('<a href="/dash/10850427/upcoming/?p=2"><div>Upcoming events</div><span class="tag">3 Secret</span></a><a href="/company/SECRET/">Upcoming SECRET</a>');
   assert.deepEqual(links, ['/dash/10850427/upcoming/?p=… "upcoming events 9 w"', '/company/w/ "upcoming w"']);
+  assert.deepEqual(upcomingSources('<div hx-get="/dash/10850427/upcoming/?x=1" class="upcoming-panel Secret Name"></div><a title="Upcoming events for SECRETCO" href="/company/SECRET/">x</a>'),
+    ['hx-get=/dash/10850427/upcoming/?x=…', 'class=upcoming-panel', 'title=upcoming events for w']);
+  const regions = upcomingRegionSkeletons('<nav><ul><li><a href="/ipo/">Upcoming IPOs</a></li></ul></nav><aside><div class="side"><h4>Upcoming</h4><p>Nothing for SECRETCO</p></div></aside>');
+  assert.equal(regions.length, 2); assert(regions[1].includes('<h4>"upcoming"</h4><p>"nothing for w"</p>'), regions[1]); assert(!regions.join().includes('SECRETCO'));
   assert.deepEqual(upcomingLinks('<a href="/agenda/x1/"><b>Upcoming Earnings</b> <i>4</i> events</a>'), ['/agenda/w/ "upcoming earnings 9 events"']);
   assert.equal(upcomingTime('12 p.m.'), '12:00');
   assert.equal(upcomingTime('12:15 a.m.'), '00:15');
