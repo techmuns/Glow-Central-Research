@@ -582,7 +582,7 @@ try {
       rows: s.querySelectorAll('tbody tr').length, links: s.querySelectorAll('td a[href^="http"]').length,
       zeroForMissing: [...s.querySelectorAll('td.fwk-empty')].some((td) => td.textContent.trim() !== '—') };
   });
-  assert.equal(kpi.heading, 'Sector KPIs (Screener)');
+  assert.equal(kpi.heading, 'Company KPIs', 'the company’s own KPIs, not sector-level numbers (client call, 10 Dec 2026)');
   assert.deepEqual(kpi.kinds, ['quarterly', 'yearly'], 'both the quarterly and the yearly table');
   assert.ok(kpi.rows >= 5 && kpi.links >= 10, `metric rows (${kpi.rows}) with source links (${kpi.links})`);
   assert.match(kpi.meta, /read \d{1,2} \w+ \d{4}/, 'the table states when it was read');

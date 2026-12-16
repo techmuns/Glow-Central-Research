@@ -699,6 +699,26 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   Then the super-investor read was red twice when run soon after another run: Cloudflare can answer
   from a saved copy older than the book the last run captured, and that was filed as a failure for
   all 90. The newer book we already hold is now kept and the run is not red for it.
+- **16 Dec 2026 — client call of 10 Dec: the build** — Built from the call checklist:
+  **AI for every company, in bands** — the daily AI batch (now every day, 120 a run, under a 55-minute
+  budget that saves every 20 answers) works through the whole 5,630-company universe in the order the
+  client asked: ₹5,000–50,000 Cr first, then above ₹50,000 Cr, then ₹1,000–5,000 Cr, then the rest; the
+  book, the client list and the screen's survivors stay first, and a third of each run re-reads companies
+  with news. **The list shows the AI score** — answers generated from the popup (Cupid read 9 on the list
+  while its AI read said 7) now reach the list at once and after a reload, and the nightly batch folds
+  them into the file. **Every total says where it came from**: AI / Desk / Part AI / Quick, on the score.
+  **Run AI (N)** on the list reads up to 20 of the companies on screen that only have the quick score, one
+  at a time, after a confirm press, with Stop. **The popup**: Generate AI sits beside the company name;
+  ⤢ opens it full screen (remembered); "Sector KPIs" is now **Company KPIs**; broker links say they open
+  in Telegram (TG badge). A **DCF dashboard link** is built and hidden until the www.muns.io address is
+  set in `window.GLOW_DCF_DASHBOARD_URL` (index.html). **Broker numbers ("What the Street says")** — the
+  main research channel read each broker PDF but the step that packs the capture threw the figures away,
+  so none reached the table and the same PDFs were downloaded again every run; they are kept now (recent
+  60 days, known fields only). Multi-company PDFs (Motilal's Morning India, Antique Daily, sector reviews)
+  now give each company its own target and rating — from its own page, or its row of a sector rating
+  table whose CMP, target and upside agree — and a figure is filed only where the PDF names that company.
+  This fills in over the next runs as the collector re-reads recent PDFs (50 a run). Re-run on the call's
+  companies: Cupid 9 → 7, Aditya Infotech 8 → 8, SBI Cards 2 → 5, Jindal Stainless 2 → 5.
 
 ## Full transcript (as shared by the user, unedited)
 

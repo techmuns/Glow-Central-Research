@@ -1,7 +1,7 @@
 // verify-answer-framework.mjs — A7b runner: selection, resume, re-score, failure handling, bounds. Offline.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { runFrameworkAnswers, selectDue } from './answer-framework.mjs';
+import { runFrameworkAnswers, selectDue, bandTier, pickBatch, storeAnswerRecord, foldStoreAnswers } from './answer-framework.mjs';
 import { FA_ANSWER_VERSION } from '../public/js/data/framework-answer-shared.js';
 
 const fw = JSON.parse(readFileSync(new URL('../public/data/framework.json', import.meta.url)));
@@ -98,6 +98,51 @@ await ok('a stored con-call citation carries the exact call document it was read
 await ok('F4: within a rank the family\'s own holdings are answered first', async () => {
   const list = [{ key: 'AAA', ticker: 'AAA' }, { key: 'ZZZ', ticker: 'ZZZ', book: true }, { key: 'MMM', ticker: 'MMM' }];
   assert.deepEqual(selectDue(list, {}, [], T1).map((c) => c.ticker), ['ZZZ', 'AAA', 'MMM']);
+});
+await ok('bands: ₹5,000–50,000 Cr first, then larger, then ₹1,000–5,000 Cr, then the rest', async () => {
+  assert.deepEqual([12000, 5000, 50000, 62553, 3000, 400, null].map(bandTier), [2, 2, 2, 3, 4, 5, 5]);
+  const list = [{ key: 'S', ticker: 'S', tier: 4 }, { key: 'L', ticker: 'L', tier: 3 }, { key: 'M', ticker: 'M', tier: 2 }, { key: 'B', ticker: 'B', tier: 0, book: true }];
+  assert.deepEqual(selectDue(list, {}, [], T1).map((c) => c.ticker), ['B', 'M', 'L', 'S']);
+});
+await ok('a batch keeps a third for news-driven re-scores, so the band fill cannot starve them (and vice versa)', async () => {
+  const ranked = [
+    ...['B1'].map((t) => ({ c: { ticker: t, tier: 0 }, r: 0 })),
+    ...['N1', 'N2', 'N3', 'N4', 'N5'].map((t) => ({ c: { ticker: t, tier: 2 }, r: 1 })),
+    ...['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8'].map((t) => ({ c: { ticker: t, tier: 2 }, r: 0 })),
+  ];
+  assert.deepEqual(pickBatch(ranked, 6).map((c) => c.ticker), ['B1', 'N1', 'N2', 'F1', 'F2', 'F3']);
+  assert.deepEqual(pickBatch(ranked.filter((x) => x.r === 1), 6).map((c) => c.ticker), ['N1', 'N2', 'N3', 'N4', 'N5'], 'no band left: the rest of the run re-scores');
+});
+await ok('an on-demand answer joins the file only when newer, and only as a valid answer', async () => {
+  const good = { name: 'Jindal Stainless', answeredAt: '2026-12-16T08:13:35.404Z', model: 'claude-sonnet-5', answerVersion: FA_ANSWER_VERSION,
+    answers: Object.fromEntries(keys.map((k) => [k, { score: 1, rationale: 'read', citations: [] }])), gate: { value: 'unknown' } };
+  const rec = storeAnswerRecord('JSL', good, criteria);
+  assert.equal(rec.from, 'on-demand'); assert.equal(rec.ticker, 'JSL'); assert.equal(Object.keys(rec.answers).length, keys.length);
+  assert.equal(storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k) => [k, { score: null }])) }, criteria), null, 'nothing scored -> not an answer');
+  assert.equal(storeAnswerRecord('JSL', { ...good, answeredAt: 'soon' }, criteria), null, 'no date -> not an answer');
+  const prior = { companies: { OLD: { answeredAt: '2026-12-01T00:00:00Z' }, KEEP: { answeredAt: '2026-12-20T00:00:00Z' } } };
+  const store = { OLD: { ...good, answeredAt: '2026-12-10T00:00:00Z' }, KEEP: { ...good, answeredAt: '2026-12-10T00:00:00Z' }, NEW: good, BAD: { answeredAt: '2026-12-10T00:00:00Z' } };
+  const fetchImpl = async (u) => {
+    const q = new URL(u).searchParams;
+    const body = q.get('list') ? { ok: true, answers: Object.entries(store).map(([t, a]) => ({ ticker: t, answeredAt: a.answeredAt })) } : { ok: true, answer: store[q.get('ticker')] };
+    return { ok: true, json: async () => body };
+  };
+  const res = await foldStoreAnswers(prior, { origin: 'https://example.test', fetchImpl, criteria });
+  assert.deepEqual(res, { listed: 4, added: 2, skipped: 1, failed: 1 });
+  assert.equal(prior.companies.OLD.answeredAt, '2026-12-10T00:00:00Z', 'a newer store answer replaces an older batch one');
+  assert.equal(prior.companies.KEEP.answeredAt, '2026-12-20T00:00:00Z', 'a newer batch answer is kept');
+  assert.ok(prior.companies.NEW && !prior.companies.BAD);
+});
+await ok('past the time budget no new company is started, and progress is saved every 20 answers', async () => {
+  let t = 0; const clock = () => t;
+  const model = async () => { t += 10; return goodModel(); };
+  const r = await runFrameworkAnswers({ criteria, gate, companies: companies.slice(0, 2), fundByTicker, announcements: ann, prior: {}, modelCall: model, now: T1, limit: 10, deadline: 5, clock });
+  assert.equal(r.summary.answered, 1); assert.equal(r.summary.stoppedEarly, 1);
+  const many = Array.from({ length: 41 }, (_, i) => ({ key: `C${i}`, ticker: `C${i}`, name: `C${i}` }));
+  const fund = new Map(many.map((c) => [c.ticker, { ticker: c.ticker, roce: 20, screenerUrl: 'https://screener.in/x/' }]));
+  const saves = [];
+  await runFrameworkAnswers({ criteria, gate, companies: many, fundByTicker: fund, announcements: [], prior: {}, modelCall: goodModel, now: T1, limit: 41, checkpoint: (s) => saves.push(Object.keys(s.companies).length) });
+  assert.deepEqual(saves, [20, 40]);
 });
 console.log(`\nverify-answer-framework: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

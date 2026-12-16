@@ -1,0 +1,81 @@
+// Client call (10 Dec 2026, GLOW-OWNED) — file a multi-company broker PDF's figures under the right
+// company. scripts/lib/broker_pdf.py reads two per-company shapes out of a morning note or sector review:
+//   sections — a company's own page: { head, target, upsidePct, rating, revGrowth, eps }, where `head` is
+//              the page's opening text (it names the company);
+//   rows     — a sector rating-table row whose CMP, target and upside agree: { name, rating, cmp, target,
+//              upsidePct }.
+// This decides which of the post's reports each one belongs to, and refuses whenever that is not certain:
+//   - a section belongs to the report whose name appears, as a whole phrase, in the section's heading —
+//     the LONGEST such name when several do ("Siemens Energy India" over "Siemens"), none on a tie;
+//   - a row belongs to the report that resolves to the same NSE symbol (or, when either cannot be
+//     resolved, carries the same name);
+//   - a report given two sections, or two rows, that disagree on the target gets neither.
+// A company's own page wins over a table row. Pure — the resolver is passed in — so it is tested offline.
+
+const STOP = new Set(['ltd', 'limited', 'the', 'co']);
+
+export function nameTokens(s) {
+  return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((t) => t && !STOP.has(t));
+}
+const phrase = (s) => nameTokens(s).join(' ');
+const holds = (hay, needle) => needle && ` ${hay} `.includes(` ${needle} `);
+
+function one(list) {
+  if (!list.length) return null;
+  const targets = new Set(list.map((x) => (x.target == null ? null : Number(x.target))));
+  return targets.size === 1 ? list[0] : null;
+}
+
+/**
+ * @param reports  the post's parsed reports ({ named, ... })
+ * @param figures  the post's brokerFigures ({ sections?, rows? })
+ * @param resolve  (name) => ({ ticker }) — the build's own company resolver
+ * @returns Map(report index -> { from: 'pdf-page' | 'pdf-table', target, upsidePct, rating, revGrowth, eps })
+ */
+export function perCompanyFigures(reports, figures, resolve = () => ({ ticker: null })) {
+  const out = new Map();
+  if (!Array.isArray(reports) || !reports.length || !figures || typeof figures !== 'object') return out;
+  const named = reports.map((r) => phrase(r.named));
+
+  const bySection = new Map();
+  for (const sec of Array.isArray(figures.sections) ? figures.sections : []) {
+    const head = phrase(sec?.head);
+    if (!head) continue;
+    let best = -1, bestLen = 0, tie = false;
+    named.forEach((n, i) => {
+      if (!holds(head, n)) return;
+      const len = n.split(' ').length;
+      if (len > bestLen) { best = i; bestLen = len; tie = false; }
+      else if (len === bestLen && named[best] !== n) tie = true;
+    });
+    if (best < 0 || tie) continue;
+    if (!bySection.has(best)) bySection.set(best, []);
+    bySection.get(best).push(sec);
+  }
+
+  const tickers = reports.map((r) => resolve(r.named)?.ticker || null);
+  const byRow = new Map();
+  for (const row of Array.isArray(figures.rows) ? figures.rows : []) {
+    if (!row?.name || row.target == null) continue;
+    const t = resolve(row.name)?.ticker || null;
+    const p = phrase(row.name);
+    reports.forEach((r, i) => {
+      const hit = t && tickers[i] ? t === tickers[i] : p && p === named[i];
+      if (!hit) return;
+      if (!byRow.has(i)) byRow.set(i, []);
+      byRow.get(i).push(row);
+    });
+  }
+
+  reports.forEach((_, i) => {
+    const sec = one(bySection.get(i) || []);
+    if (sec) {
+      out.set(i, { from: 'pdf-page', target: sec.target ?? null, upsidePct: sec.upsidePct ?? null, rating: sec.rating || null,
+        revGrowth: sec.revGrowth || null, eps: sec.eps || null });
+      return;
+    }
+    const row = one(byRow.get(i) || []);
+    if (row) out.set(i, { from: 'pdf-table', target: row.target ?? null, upsidePct: row.upsidePct ?? null, rating: row.rating || null, revGrowth: null, eps: null });
+  });
+  return out;
+}

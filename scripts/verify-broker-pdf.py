@@ -181,7 +181,7 @@ ok('window stops at the next metric (target after EPS)',
 # figures_from_text surfaces the new fields with string year keys (JSON-safe) and a schema marker.
 ff = figures_from_text('BUY | TP 1,055. EPS CAGR of 24% over FY26-28E.')
 ok('figures_from_text carries epsCagr', ff.get('epsCagr') and ff['epsCagr']['pct'] == 24.0)
-ok('figures_from_text carries figuresVersion marker', ff.get('figuresVersion') == 4)
+ok('figures_from_text carries figuresVersion marker', ff.get('figuresVersion') == 5)
 ok('a report with no forward EPS carries epsCagr None', figures_from_text('BUY | TP 500. Good quarter.').get('epsCagr') is None)
 
 # 10) G6 (8 Dec 2026) — the KEY-FINANCIALS TABLE, in the layouts measured on real broker PDFs. Each case
@@ -243,6 +243,31 @@ ok('a long initiation with one EPS table is read', single_company_initiation(ini
 pack = 'Initiating coverage on X; results of Y\f' + mosl + '\fY/E MARCH FY26 FY27E FY28E \nEPS (INR) 10.0 12.0 15.0 \n'
 ok('two different EPS tables are a pack, not one company', not single_company_initiation(pack))
 ok('no initiation on page one: not read', not single_company_initiation('Morning India\f' + mosl))
+
+# Client call (10 Dec 2026): a MULTI-company PDF gives each company its own figures — its own page, or its
+# row of a sector rating table — and nothing a check cannot confirm.
+from broker_pdf import company_figures, multi_company_post  # noqa: E402
+morning = ('26 November 2026 Results Update | Sector: Capital Goods\nSiemens\nCMP: INR3,130 TP: INR3,250 (+4%) Neutral\n'
+           'Revenue growth of 9% in the quarter; we cut our FY27 EPS estimates\n'
+           '\fSector: Healthcare\nIndegene\nCMP: INR520 TP: INR640 (+23%) Buy\n'
+           '\fDefense: Strong performance\nCompany Reco CMP (INR) TP (INR) Upside (%)\n'
+           'Bharat Electronics BUY 410 490 20\nData Patterns Neutral 2,890 3,100 7\n'
+           'Wrong Row Buy 100 900 5\nPage 12 of 40 2026 3 4\n')
+cf = company_figures(morning)
+ok('a company page gives its own target, upside and rating',
+   cf['sections'][0]['target'] == 3250.0 and cf['sections'][0]['upsidePct'] == 4.0 and cf['sections'][0]['rating'] == 'NEUTRAL')
+ok('the page heading names the company', 'Siemens' in cf['sections'][0]['head'] and 'Indegene' in cf['sections'][1]['head'])
+ok('a page reads its own revenue growth and EPS words', cf['sections'][0].get('revGrowth') == 'Revenue growth of 9%' and 'eps estimates' in cf['sections'][0].get('eps', '').lower())
+ok('the next page\'s figures are not filed under the previous company', 'revGrowth' not in cf['sections'][1])
+rows = {r['name']: r for r in cf['rows']}
+ok('a sector-table row whose numbers agree is read', rows.get('Data Patterns', {}).get('target') == 3100.0 and rows['Data Patterns']['rating'] == 'NEUTRAL')
+ok('a row whose upside does not follow from CMP and TP is refused', 'Wrong Row' not in rows)
+ok('a page-number line is not a row', not any(n.startswith('Page') for n in rows))
+bad = company_figures('Acme Ltd\nCMP: INR100 TP: INR900 (+5%) Buy\n')
+ok('a page whose printed upside disagrees, and whose TP is implausible, keeps no target', 'target' not in (bad['sections'][0] if bad['sections'] else {}))
+ok('a single-company page with no CMP/TP gives no section', company_figures('We met the management of Acme.')['sections'] == [])
+ok('a morning note post names several calls', multi_company_post({'text': 'Morning India\nSiemens, with 4% UPSIDE- x\nIndegene, with 23% UPSIDE- y'}))
+ok('a one-company post is not a multi-company post', not multi_company_post({'text': 'ICICI Securities sees 16% UPSIDE in Just Dial'}))
 
 print(f'\nverify-broker-pdf: {passed} passed, {failed} failed')
 sys.exit(1 if failed else 0)
