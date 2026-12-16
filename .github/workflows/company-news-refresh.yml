@@ -162,6 +162,8 @@ jobs:
           # owner's read-only Upstox Analytics Token for Upstox News (skipped when it is not set).
           NEWS_PROVIDER: google
           UPSTOX_ANALYTICS_TOKEN: ${{ secrets.UPSTOX_ANALYTICS_TOKEN }}
+          # Fallback: the Upstox token the breakout capture already uses (read only here, for News).
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
           # Global queries per walk, stalest first; each is up to five reads within the step's
           # six-minute budget. Twelve walks a day at 20 queries keep Google's daily load where six
           # walks at 40 had it. Official IR pages and the retained publisher feeds are read in full.

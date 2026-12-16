@@ -42,7 +42,7 @@ function pdfText(buffer) {
 
 export async function enrichCompanyNews({ dataDir = DATA, baseUrl = BASE, fetcher = fetch,
   now = Date.now(), budgetMs = 6 * 60000, gapMs = 2500, extractPdf = pdfText, maxQueries = Infinity,
-  provider = 'worker', upstoxToken = null } = {}) {
+  provider = 'worker', upstoxToken = null, upstoxTokenSource = null } = {}) {
   const dir = join(dataDir, 'company-news'), index = readCompanyNewsIndex(dir);
   const entities = index.entities || [];
   if (!entities.length) throw Error('No captured portfolio registry; enrichment cannot guess the active book.');
@@ -74,10 +74,10 @@ export async function enrichCompanyNews({ dataDir = DATA, baseUrl = BASE, fetche
     try {
       const result = await fetchUpstoxNews({ entities, token: upstoxToken, fetcher });
       for (const { entity, row } of result.rows) incoming.push(...observedCompanyArticles([row], entity, 'upstox-news', at));
-      upstox = { configured: true, checkedAt: at, instruments: result.instruments, requests: result.requests,
+      upstox = { configured: true, tokenSource: upstoxTokenSource, checkedAt: at, instruments: result.instruments, requests: result.requests,
         articles: result.rows.length, failedRequests: result.errors.length, errors: result.errors.slice(0, 5) };
     } catch (err) {
-      upstox = { configured: true, checkedAt: at, error: String(err?.message || err).slice(0, 160) };
+      upstox = { configured: true, tokenSource: upstoxTokenSource, checkedAt: at, error: String(err?.message || err).slice(0, 160) };
     }
   }
 
@@ -202,7 +202,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const maxQueries = Number(process.env.NEWS_DISCOVERY_MAX_QUERIES || 0);
   const result = await enrichCompanyNews({ ...(maxQueries > 0 ? { maxQueries } : {}),
     provider: String(process.env.NEWS_PROVIDER || '').toLowerCase() === 'google' ? 'google' : 'worker',
-    upstoxToken: process.env.UPSTOX_ANALYTICS_TOKEN || null });
+    // The read-only Analytics Token first; otherwise the Upstox access token this repository already
+    // holds for the breakout capture (the owner, 16 Dec 2026: "use Upstox more for company news").
+    upstoxToken: process.env.UPSTOX_ANALYTICS_TOKEN || process.env.UPSTOX_ACCESS_TOKEN || null,
+    upstoxTokenSource: process.env.UPSTOX_ANALYTICS_TOKEN ? 'UPSTOX_ANALYTICS_TOKEN' : process.env.UPSTOX_ACCESS_TOKEN ? 'UPSTOX_ACCESS_TOKEN' : null });
   console.log(JSON.stringify(result));
   if (result.staleOrIncompleteQueries || result.pagesFailed) console.log('::warning::News enrichment has incomplete coverage; retained articles are preserved and incomplete work will be retried on the next schedule.');
 }
