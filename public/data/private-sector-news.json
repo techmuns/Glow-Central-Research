@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T16:40:37.078Z",
+ "newsCapturedAt": "2026-12-16T19:58:10.322Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/india-eu-fta-to-ease-market-access-for-generics-boost-medtech-exports-126121601562_1.html",
+     "title": "India-EU FTA to ease market access for generics, boost medtech exports",
+     "url": "https://www.business-standard.com/economy/news/india-eu-fta-to-ease-market-access-for-generics-boost-medtech-exports-126121601562_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T16:39:26.000Z",
+     "firstSeenAt": "2026-12-16T19:18:26.185Z",
+     "term": "medtech"
+    },
     {
      "id": "14104730",
      "title": "Bulk Deals: Vijay Kedia buys 2.9% stake in Bajaj Healthcare; Alpha Alternatives acquires 1.72% in Yatra Online",
@@ -1309,8 +1318,35 @@
    ]
   },
   "AI": {
-   "count": 458,
+   "count": 460,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/google-to-allow-us-schools-to-opt-out-of-ai-tools-under-ftc-deal-terms-126121601705_1.html",
+     "title": "Google to allow US schools to opt out of AI tools under FTC deal terms",
+     "url": "https://www.business-standard.com/technology/tech-news/google-to-allow-us-schools-to-opt-out-of-ai-tools-under-ftc-deal-terms-126121601705_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T18:18:08.000Z",
+     "firstSeenAt": "2026-12-16T19:18:26.185Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/anthropic-in-talks-for-17bn-financing-to-purchase-nvidia-ai-chips-126121601675_1.html",
+     "title": "Anthropic in talks for $17bn financing to purchase Nvidia AI chips",
+     "url": "https://www.business-standard.com/companies/news/anthropic-in-talks-for-17bn-financing-to-purchase-nvidia-ai-chips-126121601675_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T17:46:54.000Z",
+     "firstSeenAt": "2026-12-16T19:18:26.185Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/feds-bowman-flags-inflation-risks-warns-of-ai-linked-financial-vulnerabilities/articleshow/136798645.cms",
+     "title": "Fed’s Michelle Bowman flags inflation risks, warns of AI linked financial vulnerabilities",
+     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/feds-bowman-flags-inflation-risks-warns-of-ai-linked-financial-vulnerabilities/articleshow/136798645.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T17:12:05.000Z",
+     "firstSeenAt": "2026-12-16T19:18:26.185Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/l-t-finance-eyes-returns-on-ai-investments-through-cross-selling-cost-cuts-126121601315_1.html",
      "title": "L&T Finance eyes returns on AI investments through cross-selling, cost cuts",
@@ -1551,33 +1587,6 @@
      "url": "https://www.business-standard.com/world-news/oracle-s-ai-contract-backlog-falls-to-638-bn-despite-42-bn-in-new-deals-126121501500_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-15T16:06:37.000Z",
-     "firstSeenAt": "2026-12-15T20:22:38.485Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/nvidia-halts-shipments-of-china-bound-ai-chips-amid-scrutiny-report-126121501488_1.html",
-     "title": "Nvidia halts shipments of China-bound AI chips amid scrutiny: Report",
-     "url": "https://www.business-standard.com/world-news/nvidia-halts-shipments-of-china-bound-ai-chips-amid-scrutiny-report-126121501488_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T15:59:42.000Z",
-     "firstSeenAt": "2026-12-15T20:22:38.485Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/trump-urges-g20-leaders-to-boost-energy-production-advance-ai-innovation-126121500338_1.html",
-     "title": "Trump urges G20 leaders to boost energy production, advance AI innovation",
-     "url": "https://www.business-standard.com/world-news/trump-urges-g20-leaders-to-boost-energy-production-advance-ai-innovation-126121500338_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T15:52:47.000Z",
-     "firstSeenAt": "2026-12-15T20:22:38.485Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-pilots-must-deliver-real-outcomes-at-scale-google-india-s-preeti-lobana-126121501315_1.html",
-     "title": "AI pilots must deliver real outcomes at scale: Google India's Preeti Lobana",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-pilots-must-deliver-real-outcomes-at-scale-google-india-s-preeti-lobana-126121501315_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T14:10:44.000Z",
      "firstSeenAt": "2026-12-15T20:22:38.485Z",
      "term": "AI"
     }
@@ -3276,8 +3285,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 14,
+   "count": 15,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/india-eu-fta-to-boost-electronic-payments-gccs-and-it-services-exports-126121601503_1.html",
+     "title": "India-EU FTA to boost electronic payments, GCCs and IT services exports",
+     "url": "https://www.business-standard.com/external-affairs-defence-security/news/india-eu-fta-to-boost-electronic-payments-gccs-and-it-services-exports-126121601503_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T16:35:02.000Z",
+     "firstSeenAt": "2026-12-16T19:18:26.185Z",
+     "term": "GCCs"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/gcc-boom-and-disciplined-supply-power-bengalurus-next-real-estate-wave-say-industry-leaders/articleshow/1367804",
      "title": "GCC boom and disciplined supply power Bengaluru's next real estate wave, say industry leaders",
@@ -3714,8 +3732,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/apple-micron-join-hands-in-8-5-billion-deal-to-make-advanced-memory-chips-in-us-amid-trumps-manufacturing-push-11797443692070.html",
+     "title": "Apple, Micron join hands in $8.5 billion deal to make advanced memory chips in US amid Trump's manufacturing push",
+     "url": "https://www.livemint.com/companies/news/apple-micron-join-hands-in-8-5-billion-deal-to-make-advanced-memory-chips-in-us-amid-trumps-manufacturing-push-11797443692070.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T18:04:44.000Z",
+     "firstSeenAt": "2026-12-16T19:18:26.185Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/auto-component-exports-to-north-america-rise-nearly-12-despite-us-tariffs-126121601174_1.html",
      "title": "Auto component exports to North America rise nearly 12% despite US tariffs",
@@ -3974,15 +4001,6 @@
      "url": "https://www.business-standard.com/companies/news/ikea-aims-to-double-production-in-india-in-5-years-increase-manufacturing-126112900314_1.html",
      "publisher": "Business Standard",
      "at": "2026-11-29T09:25:22.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/retail/ikea-aims-to-double-production-in-india-in-next-5-years-increase-furniture-manufacturing/articleshow/136263304.cms",
-     "title": "IKEA aims to double production in India in next 5 years; increase furniture manufacturing",
-     "url": "https://economictimes.indiatimes.com/industry/services/retail/ikea-aims-to-double-production-in-india-in-next-5-years-increase-furniture-manufacturing/articleshow/136263304.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-29T09:07:27.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "manufacturing"
     }
@@ -4652,8 +4670,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 41,
+   "count": 42,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/everyday-trust-and-kindness-are-essential-infrastructure-for-cities-126121601686_1.html",
+     "title": "Everyday trust and kindness are essential infrastructure for cities",
+     "url": "https://www.business-standard.com/opinion/columns/everyday-trust-and-kindness-are-essential-infrastructure-for-cities-126121601686_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T17:49:19.000Z",
+     "firstSeenAt": "2026-12-16T19:18:26.185Z",
+     "term": "infrastructure"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/niti-aayog-seeks-inclusion-of-dredgers-in-finmin-s-infrastructure-list-126121601242_1.html",
      "title": "NITI Aayog seeks inclusion of dredgers in FinMin's infrastructure list",
@@ -4914,15 +4941,6 @@
      "at": "2026-11-26T12:16:49.000Z",
      "firstSeenAt": "2026-11-26T12:50:44.899Z",
      "term": "Infra projects"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/infra-projects-see-cost-overrun-of-3-28-trillion-in-october-mospi-126112600997_1.html",
-     "title": "Infra projects see cost overrun of ₹3.28 trillion in October: MoSPI",
-     "url": "https://www.business-standard.com/india-news/infra-projects-see-cost-overrun-of-3-28-trillion-in-october-mospi-126112600997_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T11:50:56.000Z",
-     "firstSeenAt": "2026-11-26T12:50:44.899Z",
-     "term": "Infra projects"
     }
    ]
   },
@@ -4986,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-16T18:24:44.186Z"
+ "generatedAt": "2026-12-16T19:59:22.545Z"
 }
