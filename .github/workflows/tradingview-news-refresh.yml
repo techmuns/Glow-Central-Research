@@ -14,7 +14,8 @@ concurrency:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    # The capture reads every portfolio symbol in one run (an 11-minute budget) plus setup and publish.
+    timeout-minutes: 18
     permissions:
       contents: write
       actions: write

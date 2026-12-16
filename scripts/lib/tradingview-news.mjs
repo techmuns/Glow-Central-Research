@@ -19,7 +19,9 @@ export function tradingViewTargets(entities, directory = [], { nseEntries = null
   const identities = createAnnouncementIdentity(directory);
   const nseIdentities = nseEntries?.length ? createAnnouncementIdentity(nseEntries) : null;
   // Reviewed provider-specific spellings, NOT a general substitution rule for exchanges.
-  const bseAliases = { 'INE168A01041': 'J_KBANK', 'INE101A01026': 'M_M', 'INE774D01024': 'M_MFIN' };
+  // Surana Telecom & Power: TradingView's symbol search lists BSE:SURANAT_P for this exact ISIN
+  // (checked 16 Dec 2026); BSE:SURANAT&P answers 422.
+  const bseAliases = { 'INE168A01041': 'J_KBANK', 'INE101A01026': 'M_M', 'INE774D01024': 'M_MFIN', 'INE130B01031': 'SURANAT_P' };
   return entities.map(entity => {
     const identity = { isin: entity.entityId?.startsWith('isin:') ? entity.entityId.slice(5) : entity.portfolioIsins?.[0], ticker: entity.ticker };
     const hit = identities.find(identity);

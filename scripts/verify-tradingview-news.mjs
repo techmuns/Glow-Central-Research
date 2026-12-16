@@ -43,6 +43,11 @@ assert.deepEqual(targets.find(t => t.entity.ticker === 'ALPHA').symbols, ['NSE:A
 assert.deepEqual(targets.find(t => t.entity.name === 'BSE Beta').symbols, ['BSE:BETAB']);
 assert.equal(targets.find(t => t.entity.name === 'Private Robotics').reason, 'no-verified-exchange-symbol');
 assert.equal(tradingViewTargets(portfolioNewsEntities([{ name: 'Alpex Solar', ticker: 'ALPEXSOLAR-SM' }]))[0].symbols[0], 'NSE:ALPEXSOLAR');
+// TradingView spells a BSE symbol carrying "&" its own way; reviewed per ISIN, never a general rule.
+const surana = buildAnnouncementIdentities([{ ISIN_NUMBER: 'INE130B01031', SCRIP_CD: '532800', scrip_id: 'SURANAT&P',
+  Scrip_Name: 'Surana Telecom and Power Ltd', Status: 'Active' }]);
+assert.deepEqual(tradingViewTargets(portfolioNewsEntities([{ isin: 'INE130B01031', ticker: 'SURANAT&P', name: 'Surana Telecom' }]),
+  surana.entries, { nseEntries: [{ isin: 'INE130B01031', ticker: 'SURANAT&P' }] })[0].symbols, ['NSE:SURANAT&P', 'BSE:SURANAT_P']);
 assert.throws(() => tradingViewNewsUrl('NSE:ALPHA&filter=other'));
 const url = new URL(tradingViewNewsUrl('NSE:ALPHA'));
 assert.deepEqual(url.searchParams.getAll('filter'), ['lang:en', 'symbol:NSE:ALPHA']);
