@@ -699,6 +699,12 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   Then the super-investor read was red twice when run soon after another run: Cloudflare can answer
   from a saved copy older than the book the last run captured, and that was filed as a failure for
   all 90. The newer book we already hold is now kept and the run is not red for it.
+- **16 Dec 2026 — Screener con-call job (PR #1684)** — Screener took the portfolio **Upcoming** panel off
+  the S Screen dashboard on 14 Dec (only an "Upcoming IPOs" menu link is left), and our job stopped on it,
+  so nothing from Screener was published for two days (con-call documents, market con-call invites). It now
+  publishes the rest and warns; the portfolio calendar shows as unavailable (never as an empty week). Book
+  con-calls still reach the Earnings Calendar through the market-wide invite list, and results through
+  Moneycontrol's calendar. First run after the fix: 5,202 documents (10 new) and 3 invites.
 - **16 Dec 2026 — red background jobs (this PR)** — Fixed what turned eight scheduled jobs red:
   **NSE company list** answers runners only with browser headers and moved to nseindia.in (list read again:
   2,661 main-board + 587 SME); **filings health** now holds the family book (187 companies) to the 48-hour
