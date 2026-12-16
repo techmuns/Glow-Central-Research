@@ -132,9 +132,9 @@ export function upcomingSources(html) {
   const found = new Set();
   for (const match of String(html || '').matchAll(/\s([a-z][a-z0-9:_-]*)\s*=\s*(["'])([^"']*?(?:upcoming|calendar|event)[^"']*)\2/gi)) {
     const name = match[1].toLowerCase(), value = decode(match[3]);
-    // Class, id and data-/hx- values are markup names; any other attribute (title, aria-label, alt)
-    // can carry page text, so it goes through the word mask.
-    const markup = /^(?:class|id|data-[a-z0-9-]+|hx-[a-z-]+)$/.test(name);
+    // Only class and id values are markup names. Every other attribute (data-*, hx-*, title,
+    // aria-label, alt) can carry page or account text, so it goes through the word mask.
+    const markup = /^(?:class|id)$/.test(name);
     const shown = /^(?:\/|https?:)/i.test(value) ? maskedPath(value)
       : markup ? value.split(/\s+/).filter(word => /^[a-z][a-z0-9_-]{0,30}$/.test(word)).slice(0, 6).join(' ') : safeText(value);
     found.add(`${name}=${shown}`);

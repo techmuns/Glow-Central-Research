@@ -116,6 +116,8 @@ test('S Screen parser keeps today, times, event types and year rollover without 
   assert.deepEqual(links, ['/dash/10850427/upcoming/?p=… "upcoming events 9 w"', '/company/w/ "upcoming w"']);
   assert.deepEqual(upcomingSources('<div hx-get="/dash/10850427/upcoming/?x=1" class="upcoming-panel Secret Name"></div><a title="Upcoming events for SECRETCO" href="/company/SECRET/">x</a>'),
     ['hx-get=/dash/10850427/upcoming/?x=…', 'class=upcoming-panel', 'title=upcoming events for w']);
+  assert.deepEqual(upcomingSources('<div data-event-label="private-client event" hx-vals="upcoming SECRETCO"></div>'),
+    ['data-event-label=w event', 'hx-vals=upcoming w'], 'data- and hx- text is masked like page text');
   const regions = upcomingRegionSkeletons('<nav><ul><li><a href="/ipo/">Upcoming IPOs</a></li></ul></nav><aside><div class="side"><h4>Upcoming</h4><p>Nothing for SECRETCO</p></div></aside>');
   assert.equal(regions.length, 2); assert(regions[1].includes('<h4>"upcoming"</h4><p>"nothing for w"</p>'), regions[1]); assert(!regions.join().includes('SECRETCO'));
   // The dashboard after Screener removed the panel (14 Dec 2026): only the "Upcoming IPOs" link and a
