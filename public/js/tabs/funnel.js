@@ -360,11 +360,13 @@ function paintWhenFree() {
   pendingPaint = false;
   freshPaint();
 }
-function freshPaint() {
+function freshPaint() { keepTablePosition(paint); }
+// Run a repaint and put the table's scroll offset (and the page's) back where the reader left them.
+function keepTablePosition(repaint) {
   const sel = '.fnl-right [data-table-scroll]';
   const sc = ctxRef?.root?.querySelector(sel);
   const top = sc ? sc.scrollTop : 0, left = sc ? sc.scrollLeft : 0, pageY = window.scrollY;
-  paint();
+  repaint();
   if (!top && !left) return;
   // Rows after the first screenful stream in, so the offset is put back as they arrive (a few frames).
   let frames = 0;
@@ -575,7 +577,8 @@ function runAiButton(rows, byKey) {
 function repaintRunAi() {
   if (!ctxRef || !loaded) return;
   if (savedForm || colMenuOpen) { pendingPaint = true; return; }
-  repaintTable();
+  // Each progress step rebuilds the table; keep the reader's place in it (Codex review, PR #1683).
+  keepTablePosition(repaintTable);
 }
 
 async function startRunAi() {
@@ -1193,7 +1196,9 @@ function fwTotalCell(f) {
 export function scoreSourceKind(f) {
   if (!f || !f.scoredCount) return null;
   if (!f.autoCount) return f.aiCount ? 'ai' : 'desk';
-  return f.aiCount || f.typedCount ? 'part' : 'quick';
+  // "Part AI" needs a real AI reading: desk scores mixed with the screen's proxies are still Quick
+  // (Codex review, PR #1683), and the Quick tooltip says how many the desk typed.
+  return f.aiCount ? 'part' : 'quick';
 }
 function scoreSourceTag(f) {
   const kind = scoreSourceKind(f);
@@ -1203,7 +1208,7 @@ function scoreSourceTag(f) {
     ai: `AI score — read from the company's own documents${when}`,
     desk: 'Scored by the desk',
     part: `Part AI${when}: ${f.autoCount} of ${f.scoredCount} questions are still the quick screen score — Generate AI to read them all`,
-    quick: 'Quick score from the screen\'s numbers, not an AI read yet — it can change a lot. Open the company and press Generate AI.',
+    quick: `${f.typedCount ? `Desk-typed for ${f.typedCount} of ${f.scoredCount} questions; the rest are the` : 'Quick score from'} screen's numbers, not an AI read yet — it can change a lot. Open the company and press Generate AI.`,
   }[kind];
   const label = { ai: 'AI', desk: 'Desk', part: 'Part AI', quick: 'Quick' }[kind];
   return ` <span class="fnl-src fnl-src-${kind}" data-score-source="${kind}" title="${escapeHtml(tip)}">${label}</span>`;

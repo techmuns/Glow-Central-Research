@@ -119,8 +119,13 @@ try {
   await btn.click();
   assert.match(await page.locator('[data-fnl-runai]').textContent(), /Confirm: run AI for \d+\?/, 'the first press only arms it');
   assert.equal(posts.length, 0, 'arming spends nothing');
+  // The reader scrolls the table while the run is going: progress repaints must keep that place.
+  const scrolled = await page.evaluate(() => { const sc = document.querySelector('.fnl-right [data-table-scroll]'); if (!sc) return 0; sc.scrollTop = 300; return sc.scrollTop; });
   await page.locator('[data-fnl-runai]').click();
   await page.locator('[data-fnl-runai-state="finished"]').waitFor({ timeout: 60000 });
+  await page.waitForTimeout(300);
+  const heldAt = await page.evaluate(() => document.querySelector('.fnl-right [data-table-scroll]')?.scrollTop ?? 0);
+  if (scrolled > 0) assert.ok(Math.abs(heldAt - scrolled) <= 2, `the table keeps its place during Run AI (${scrolled} -> ${heldAt})`);
   assert.equal(posts.length, n, `one read per company (${posts.length} of ${n})`);
   assert.equal(new Set(posts).size, n, 'no company read twice');
   assert.match(await page.locator('[data-fnl-runai-state="finished"]').textContent(), new RegExp(`AI read ${n} of ${n}`), 'the result is stated');
@@ -129,7 +134,7 @@ try {
     return tr ? tr.querySelector('[data-score-source]')?.dataset.scoreSource || 'none' : 'off-page';
   }), posts.slice(0, 5));
   assert.ok(after.filter((k) => k !== 'off-page').every((k) => k === 'ai'), `read companies now show AI (${after.join(', ')})`);
-  pass(`Run AI: armed, then read ${n} companies one at a time; rows now AI`);
+  pass(`Run AI: armed, then read ${n} companies one at a time; rows now AI; table held its place (${scrolled} px)`);
 
   // 3) A reload keeps the AI reads (the shared store overlays the nightly file).
   await page.reload();

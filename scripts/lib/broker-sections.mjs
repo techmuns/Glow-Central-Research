@@ -12,7 +12,7 @@
 //   - a section whose heading continues the matched name with a group-business word ("Siemens Energy …"
 //     for the report "Siemens"), or whose longer heading resolves to a DIFFERENT company, is not filed —
 //     it is another company of the same group (Codex review, PR #1683);
-//   - a report given two sections, or two rows, that disagree on the target gets neither.
+//   - a report given two sections, or two rows, that disagree on the target or the rating gets neither.
 // A company's own page wins over a table row. Pure — the resolver is passed in — so it is tested offline.
 
 const STOP = new Set(['ltd', 'limited', 'the', 'co']);
@@ -46,10 +46,15 @@ function namesGroupCompany(head, name, ticker, resolve) {
   return false;
 }
 
+// One reading for a company, or none: two readings that disagree on the target OR on the printed rating
+// give that company neither (Codex review, PR #1683 — equal targets with HOLD and BUY are not one call).
 function one(list) {
   if (!list.length) return null;
   const targets = new Set(list.map((x) => (x.target == null ? null : Number(x.target))));
-  return targets.size === 1 ? list[0] : null;
+  const ratings = new Set(list.map((x) => (x.rating ? String(x.rating).toUpperCase() : null)).filter(Boolean));
+  if (targets.size !== 1 || ratings.size > 1) return null;
+  const rating = [...ratings][0] || null;
+  return rating && !list[0].rating ? { ...list[0], rating } : list[0];
 }
 
 /**
