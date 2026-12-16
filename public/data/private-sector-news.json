@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T04:18:22.314Z",
+ "newsCapturedAt": "2026-12-16T07:06:20.693Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 101,
+   "count": 102,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
+     "title": "GrowthCap Ventures launches ₹1,000 crore fund for deep tech, AI, fintech",
+     "url": "https://www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T00:35:39.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "fintech"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/fixed-deposit-rates-up-to-8-75-sbi-bob-dcb-bank-and-nbfcs-revise-rates-126121500462_1.html",
      "title": "Fixed deposit rates up to 8.75%: SBI, BoB, DCB Bank and NBFCs revise rates",
@@ -268,15 +277,6 @@
      "at": "2026-12-04T09:11:32.000Z",
      "firstSeenAt": "2026-12-04T12:18:05.091Z",
      "term": "fintech"
-    },
-    {
-     "id": "mint:www.livemint.com/market/chart-beat-gold-nbfcs-pain-has-a-contagion-risk-11796364063741.html",
-     "title": "Chart beat: Gold NBFCs' pain has a contagion risk",
-     "url": "https://www.livemint.com/market/chart-beat-gold-nbfcs-pain-has-a-contagion-risk-11796364063741.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T07:24:46.000Z",
-     "firstSeenAt": "2026-12-04T08:03:10.207Z",
-     "term": "NBFCs"
     }
    ]
   },
@@ -1309,8 +1309,80 @@
    ]
   },
   "AI": {
-   "count": 447,
+   "count": 450,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/india-australia-canada-agree-on-action-plan-for-closer-cooperation-on-ai-126121501607_1.html",
+     "title": "India, Australia, Canada agree on action plan for closer cooperation on AI",
+     "url": "https://www.business-standard.com/external-affairs-defence-security/news/india-australia-canada-agree-on-action-plan-for-closer-cooperation-on-ai-126121501607_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T03:25:24.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/start-ups/mettle-capital-closes-335-million-debut-fund-to-back-ai-startups-126121600129_1.html",
+     "title": "Mettle Capital closes $335 million debut fund to back AI startups",
+     "url": "https://www.business-standard.com/companies/start-ups/mettle-capital-closes-335-million-debut-fund-to-back-ai-startups-126121600129_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T03:03:03.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/g20-takeaways-russia-s-win-xi-s-warm-welcome-and-little-progress-on-ai-126121600125_1.html",
+     "title": "G20 takeaways: Russia's win, Xi's warm welcome and little progress on AI",
+     "url": "https://www.business-standard.com/world-news/g20-takeaways-russia-s-win-xi-s-warm-welcome-and-little-progress-on-ai-126121600125_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T02:53:47.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/g20-takeaways-ai-anxiety-putins-virtual-return-trump-branded-diplomacy-rekindled-xi-bromance/articleshow/136775742.cms",
+     "title": "G20's big talking points: AI, Putin and Trump",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/g20-takeaways-ai-anxiety-putins-virtual-return-trump-branded-diplomacy-rekindled-xi-bromance/articleshow/136775742.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T02:33:52.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/trump-hails-g20-s-doral-declaration-for-backing-deregulation-energy-ai-126121600065_1.html",
+     "title": "Trump hails G20's Doral Declaration for backing deregulation, energy, AI",
+     "url": "https://www.business-standard.com/world-news/trump-hails-g20-s-doral-declaration-for-backing-deregulation-energy-ai-126121600065_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T02:21:37.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
+     "title": "GrowthCap Ventures launches ₹1,000 crore fund for deep tech, AI, fintech",
+     "url": "https://www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T00:35:39.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/bpm-dealmaking-doubles-in-new-race-for-ai-relevance-and-growth/articleshow/136767863.cms",
+     "title": "BPM dealmaking doubles in new race for AI relevance",
+     "url": "https://economictimes.indiatimes.com/tech/technology/bpm-dealmaking-doubles-in-new-race-for-ai-relevance-and-growth/articleshow/136767863.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T00:30:00.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/india/pm-modi-calls-for-g20-push-on-energy-security-grid-equipment-critical-minerals-and-ai-regulation/articleshow/136767769.cms",
+     "title": "Modi calls for G20 push on energy, minerals & AI",
+     "url": "https://economictimes.indiatimes.com/news/india/pm-modi-calls-for-g20-push-on-energy-security-grid-equipment-critical-minerals-and-ai-regulation/articleshow/136767769.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-15T17:43:13.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/j-p-morgan-jefferies-cut-sp-500-targets-as-ai-risks-and-fed-uncertainty-cloud-outlook/articleshow/136767535.cms",
      "title": "JP Morgan, Jefferies cut S&P 500 targets as AI risks and Fed uncertainty cloud outlook",
@@ -1507,78 +1579,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-14T14:39:52.000Z",
      "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/bajaj-finance-invests-1-mn-in-vaani-ai-to-scale-multilingual-voice-tech-126121401136_1.html",
-     "title": "Bajaj Finance invests $1 mn in Vaani AI to scale multilingual voice tech",
-     "url": "https://www.business-standard.com/companies/news/bajaj-finance-invests-1-mn-in-vaani-ai-to-scale-multilingual-voice-tech-126121401136_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T13:32:44.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/centre-looks-to-automate-building-plan-checks-with-ai-for-instant-approvals-126121401021_1.html",
-     "title": "Centre looks to automate building plan checks with AI for instant approvals",
-     "url": "https://www.business-standard.com/economy/news/centre-looks-to-automate-building-plan-checks-with-ai-for-instant-approvals-126121401021_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T12:38:00.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/ai-pcs-and-smartphones-in-2026-what-delivered-and-what-fell-short-126121400925_1.html",
-     "title": "AI PCs and smartphones in 2026: What delivered and what fell short",
-     "url": "https://www.business-standard.com/technology/tech-news/ai-pcs-and-smartphones-in-2026-what-delivered-and-what-fell-short-126121400925_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T11:46:02.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/elevenlabs-opens-first-india-office-in-bengaluru-to-deepen-ai-presence-126121400756_1.html",
-     "title": "ElevenLabs opens first India office in Bengaluru to deepen AI presence",
-     "url": "https://www.business-standard.com/companies/news/elevenlabs-opens-first-india-office-in-bengaluru-to-deepen-ai-presence-126121400756_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T10:18:18.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/why-ai-s-cryptography-breakthrough-has-global-finance-worried-126121400424_1.html",
-     "title": "Why AI's cryptography breakthrough has global finance worried",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/why-ai-s-cryptography-breakthrough-has-global-finance-worried-126121400424_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T07:11:45.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/anthropic-ceo-warns-tech-leaders-are-underestimating-risks-of-ai-systems-126121400367_1.html",
-     "title": "Anthropic CEO warns tech leaders are underestimating risks of AI systems",
-     "url": "https://www.business-standard.com/world-news/anthropic-ceo-warns-tech-leaders-are-underestimating-risks-of-ai-systems-126121400367_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T06:31:50.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/apple-s-2027-roadmap-iphone-20-ai-smart-glasses-airpods-with-cameras-126121400341_1.html",
-     "title": "Apple's 2027 roadmap: iPhone 20, AI smart glasses, AirPods with cameras",
-     "url": "https://www.business-standard.com/technology/tech-news/apple-s-2027-roadmap-iphone-20-ai-smart-glasses-airpods-with-cameras-126121400341_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T06:09:26.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/merriam-webster-names-agency-its-2026-word-of-the-year-amid-ai-fears-126121400309_1.html",
-     "title": "Merriam-Webster names 'agency' its 2026 word of the year amid AI fears",
-     "url": "https://www.business-standard.com/world-news/merriam-webster-names-agency-its-2026-word-of-the-year-amid-ai-fears-126121400309_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T06:05:08.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
      "term": "AI"
     }
    ]
@@ -1909,8 +1909,26 @@
    ]
   },
   "Deeptech": {
-   "count": 26,
+   "count": 28,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
+     "title": "GrowthCap Ventures launches ₹1,000 crore fund for deep tech, AI, fintech",
+     "url": "https://www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-16T00:35:39.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "deep tech"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/funding/deeptech-debt-funding-rises-but-capex-financing-lags/articleshow/136768191.cms",
+     "title": "Deeptech debt funding rises, but capex financing lags",
+     "url": "https://economictimes.indiatimes.com/tech/funding/deeptech-debt-funding-rises-but-capex-financing-lags/articleshow/136768191.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T00:30:00.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "Deeptech"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/dubais-lab-of-future-expands-to-mumbai-how-it-aims-to-strengthen-deep-tech-learning-11797146756182.html",
      "title": "Dubai's Lab of  Future expands to Mumbai: How it aims to strengthen deep-tech learning",
@@ -2148,7 +2166,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 19,
+   "count": 18,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-1st-odi-live-streaming-when-and-where-to-watch-ind-vs-sl-match-live-on-tv-and-online/articleshow/136693875.cms",
@@ -2311,15 +2329,6 @@
      "at": "2026-11-17T08:28:29.000Z",
      "firstSeenAt": "2026-11-17T09:10:16.253Z",
      "term": "streaming"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/entertainment/ramayana-box-office-collection-day-11-crosses-rs-1-300-cr-mark-worldwide-nc-126111600868_1.html",
-     "title": "Ramayana box office collection day 11 crosses Rs 1,300 cr mark worldwide",
-     "url": "https://www.business-standard.com/entertainment/ramayana-box-office-collection-day-11-crosses-rs-1-300-cr-mark-worldwide-nc-126111600868_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-16T06:19:51.000Z",
-     "firstSeenAt": "2026-11-16T06:26:10.907Z",
-     "term": "box office"
     }
    ]
   },
@@ -2347,7 +2356,7 @@
    ]
   },
   "Traveltech": {
-   "count": 48,
+   "count": 46,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/opinion/editorial/india-s-heritage-tourism-plan-needs-private-expertise-and-public-oversight-126121401423_1.html",
@@ -3714,7 +3723,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 53,
+   "count": 52,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-asks-defence-psus-to-step-up-r-d-modernise-manufacturing-126121500939_1.html",
@@ -3989,7 +3998,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 46,
+   "count": 45,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/psu-dividend-king-ongc-bpcl-indian-oil-or-chennai-petro-which-oil-gas-psu-pays-most-keeps-raising-dividend-11797335261081.html",
@@ -4264,8 +4273,35 @@
    ]
   },
   "Financial Services": {
-   "count": 115,
+   "count": 118,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/multiasset-allocation-mutual-funds-how-gold-debt-and-equity-shape-returns-amid-interest-rate-volatility-top-schemes-11797385482926.html",
+     "title": "Multi-asset allocation mutual funds: How gold, debt and equity shape returns amid interest rate volatility; top schemes",
+     "url": "https://www.livemint.com/money/personal-finance/multiasset-allocation-mutual-funds-how-gold-debt-and-equity-shape-returns-amid-interest-rate-volatility-top-schemes-11797385482926.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T02:58:13.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "mutual funds"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/aif-investment-of-1-crore-why-your-investment-horizon-matters-more-than-wealth-finds-1-finance-study-11797385707827.html",
+     "title": "AIF investment of  ₹1 crore: Why your investment horizon matters more than wealth, finds 1 Finance study",
+     "url": "https://www.livemint.com/money/personal-finance/aif-investment-of-1-crore-why-your-investment-horizon-matters-more-than-wealth-finds-1-finance-study-11797385707827.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T02:35:26.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "AIF"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-sip-after-investor-s-death-what-happens-to-future-instalments-and-existing-investments-expert-explains-11797345699767.html",
+     "title": "Mutual fund SIP after investor’s death: What happens to future instalments and existing investments? Expert explains",
+     "url": "https://www.livemint.com/money/personal-finance/mutual-fund-sip-after-investor-s-death-what-happens-to-future-instalments-and-existing-investments-expert-explains-11797345699767.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T01:04:23.000Z",
+     "firstSeenAt": "2026-12-16T04:20:28.553Z",
+     "term": "Mutual fund"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/explained-your-1-cr-aif-investment-could-take-8-yrs-or-more-to-come-back-126121500484_1.html",
      "title": "Explained: Your ₹1 cr AIF investment could take 8 yrs or more to come back",
@@ -4508,38 +4544,11 @@
      "at": "2026-12-09T19:17:15.000Z",
      "firstSeenAt": "2026-12-09T20:58:09.227Z",
      "term": "Mutual Fund"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/eyeing-overseas-invtestment-these-international-mutual-funds-topped-the-1-year-performance-charts/slideshow/136594180.cms",
-     "title": "Eyeing overseas invtestment? These international mutual funds topped the 1-year performance charts",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/eyeing-overseas-invtestment-these-international-mutual-funds-topped-the-1-year-performance-charts/slideshow/136594180.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-09T12:46:10.000Z",
-     "firstSeenAt": "2026-12-09T14:24:06.433Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/how-us-fed-rate-changes-impact-indian-debt-mutual-funds-what-rising-global-interest-rates-mean-for-your-portfolio-11796804483517.html",
-     "title": "How US Fed rate changes impact Indian debt mutual funds: What rising global interest rates mean for your portfolio",
-     "url": "https://www.livemint.com/money/personal-finance/how-us-fed-rate-changes-impact-indian-debt-mutual-funds-what-rising-global-interest-rates-mean-for-your-portfolio-11796804483517.html",
-     "publisher": "Mint",
-     "at": "2026-12-09T09:31:13.000Z",
-     "firstSeenAt": "2026-12-09T12:51:18.316Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/income-tax-cuts-gst-2-0-8th-pay-commission-kotak-mutual-fund-lists-6-sectors-set-for-10-lakh-crore-consumption-boost-11796791894010.html",
-     "title": "Income tax cuts, GST 2.0, 8th Pay Commission: Kotak Mutual Fund lists 6 sectors set for  ₹10 lakh crore consumption boost",
-     "url": "https://www.livemint.com/money/personal-finance/income-tax-cuts-gst-2-0-8th-pay-commission-kotak-mutual-fund-lists-6-sectors-set-for-10-lakh-crore-consumption-boost-11796791894010.html",
-     "publisher": "Mint",
-     "at": "2026-12-09T07:18:06.000Z",
-     "firstSeenAt": "2026-12-09T12:51:18.316Z",
-     "term": "Mutual Fund"
     }
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 13,
+   "count": 12,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/power-discoms-near-operating-break-even-as-losses-narrow-crisil-126121400715_1.html",
@@ -4648,20 +4657,11 @@
      "at": "2026-11-18T12:01:50.000Z",
      "firstSeenAt": "2026-11-18T14:17:56.011Z",
      "term": "power demand"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/kpil-wins-2-610-cr-epc-order-for-power-transmission-lines-substations-126111600761_1.html",
-     "title": "KPIL wins ₹2,610 cr EPC order for power transmission lines, substations",
-     "url": "https://www.business-standard.com/companies/news/kpil-wins-2-610-cr-epc-order-for-power-transmission-lines-substations-126111600761_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-16T04:49:21.000Z",
-     "firstSeenAt": "2026-11-16T06:26:10.907Z",
-     "term": "power transmission"
     }
    ]
   },
   "Infrastructure": {
-   "count": 41,
+   "count": 40,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/stonebridge-targets-c-1-billion-for-infrastructure-debt-fund-11797359811971.html",
@@ -4995,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-16T04:19:39.118Z"
+ "generatedAt": "2026-12-16T07:11:53.324Z"
 }
