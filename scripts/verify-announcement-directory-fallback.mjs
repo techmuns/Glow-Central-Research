@@ -63,7 +63,7 @@ try {
     };
   `);
   const run = failure => spawnSync(process.execPath,['--import',join(temporary,'fixture.mjs'),join(temporary,'scripts/scrape-bse-announcements.mjs')],{
-    cwd:temporary, env:{PATH:process.env.PATH, ANN_FROM:'2026-09-24',ANN_TO:'2026-09-24',...(failure?{FIXTURE_SOURCE_FAILURE:'1'}:{})},encoding:'utf8',timeout:30000
+    cwd:temporary, env:{PATH:process.env.PATH, ANN_FROM:'2026-09-24',ANN_TO:'2026-09-24',ANN_RETRY_DELAY_MS:'0',...(failure?{FIXTURE_SOURCE_FAILURE:'1'}:{})},encoding:'utf8',timeout:30000
   });
   const first=run(false); assert.equal(first.status,0,first.stderr);
   const captureText=readFileSync(join(data,'corp-announcements.json'),'utf8');

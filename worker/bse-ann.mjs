@@ -236,7 +236,7 @@ async function fetchBsePage(url, ctx, { fetchImpl, timeoutMs, maxResponseBytes }
   const timeout = new Promise((_, reject) => {
     timer = setTimeout(() => {
       controller.abort();
-      reject(new BseAnnError('upstream', `BSE page did not answer within ${timeoutMs}ms.`, ctx));
+      reject(new BseAnnError('upstream', `BSE page did not answer within ${timeoutMs}ms.`, { ...ctx, transient: true }));
     }, timeoutMs);
   });
   const read = (async () => {
@@ -244,14 +244,15 @@ async function fetchBsePage(url, ctx, { fetchImpl, timeoutMs, maxResponseBytes }
     try { response = await fetchImpl(url, { headers: HEADERS, signal: controller.signal }); }
     catch (error) {
       if (controller.signal.aborted || error?.name === 'AbortError' || error?.name === 'TimeoutError') {
-        throw new BseAnnError('upstream', `BSE page did not answer within ${timeoutMs}ms.`, ctx);
+        throw new BseAnnError('upstream', `BSE page did not answer within ${timeoutMs}ms.`, { ...ctx, transient: true });
       }
-      throw new BseAnnError('upstream', 'BSE page could not be read.', { ...ctx, cause: String(error?.message || error) });
+      throw new BseAnnError('upstream', 'BSE page could not be read.', { ...ctx, cause: String(error?.message || error), transient: true });
     }
     if (!response?.ok) {
       await cancelResponse(response);
+      // A server error is worth another try; a refusal (4xx, including 429) is not.
       throw new BseAnnError('upstream', `BSE answered HTTP ${response?.status ?? 'unknown'}.`, {
-        ...ctx, status: response?.status ?? null,
+        ...ctx, status: response?.status ?? null, transient: response?.status >= 500,
       });
     }
     return boundedResponseJson(response, maxResponseBytes, ctx);

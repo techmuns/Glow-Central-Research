@@ -67,6 +67,8 @@ const MERGE = process.env.ANN_MERGE !== '0';
 const RUN_STARTED = Date.now();
 const CHUNK_DAYS = Number(process.env.ANN_CHUNK_DAYS || 3);
 const BUDGET_MS = Number(process.env.ANN_BUDGET_MS || 8 * 60_000);
+// The pause before a walk restarts (a timed-out or 5xx page waits three times this, longer each try).
+const RETRY_DELAY_MS = Math.min(30_000, Math.max(0, Number(process.env.ANN_RETRY_DELAY_MS ?? 1000) || 0));
 
 const num = (n) => Number(n).toLocaleString('en-IN');
 
@@ -145,6 +147,7 @@ async function main() {
       maxDays: CHUNK_DAYS,
       lastCompleteTo,
       deadline: RUN_STARTED + BUDGET_MS,
+      retryDelayMs: RETRY_DELAY_MS,
       onRetry: ({ nextAttempt, error }) => console.warn(`\n  ${error.message} Restarting this date window (attempt ${nextAttempt}/3).`),
       onProgress: ({ category, page, got, declared }) => {
         process.stdout.write(`\r  ${category.padEnd(20)} page ${String(page).padStart(3)}  ${String(got).padStart(5)}/${declared ?? '?'}   `);
