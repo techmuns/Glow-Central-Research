@@ -284,6 +284,12 @@ ok('two company boxes on one page give two sections, each under its own heading'
    and 'Alpha' in same['sections'][0]['head'] and same['sections'][1]['head'].endswith('Beta Ltd') and same['sections'][1]['target'] == 250.0)
 ok('on a page with several companies, no growth or EPS sentence is filed under any of them',
    all('revGrowth' not in x and 'eps' not in x for x in same['sections']))
+cross = company_figures('Alpha Ltd Results Update\nCMP: INR100 TP: INR120 (+20%)\nBeta Ltd Rating: SELL\nCMP: INR200 TP: INR180 (-10%)\n')
+ok('on a shared page the next company\'s rating is not filed under the previous one',
+   len(cross['sections']) == 2 and 'rating' not in cross['sections'][0] and 'Beta' in cross['sections'][1]['head'])
+inline = company_figures('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%) BUY\nBeta Ltd\nCMP: INR200 TP: INR180 (-10%) SELL\n')
+ok('on a shared page a rating on the box\'s own line still counts',
+   [x.get('rating') for x in inline['sections']] == ['BUY', 'SELL'])
 ok('a morning note post names several calls', multi_company_post({'text': 'Morning India\nSiemens, with 4% UPSIDE- x\nIndegene, with 23% UPSIDE- y'}))
 ok('a one-company post is not a multi-company post', not multi_company_post({'text': 'ICICI Securities sees 16% UPSIDE in Just Dial'}))
 

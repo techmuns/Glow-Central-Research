@@ -444,9 +444,14 @@ def company_figures(text):
             boxes = []
         several = len(boxes) > 1
         prev_end = 0
-        for m in boxes:
+        for i, m in enumerate(boxes):
             cmp_, target = _num(m.group(1)), _num(m.group(2))
             after = page[m.end(): m.end() + 60]
+            if several:
+                # The next company's heading and rating can sit within the window: on a shared page a rating
+                # counts only on the box's own line, and never past the next box (Codex review, PR #1683).
+                stop = boxes[i + 1].start() - m.end() if i + 1 < len(boxes) else len(after)
+                after = after[:stop].split('\n', 1)[0]
             pct = _PAREN_PCT.match(after)
             upside = float(pct.group(1)) if pct else None
             if upside is not None and not _agrees(cmp_, target, upside):
