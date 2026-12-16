@@ -92,12 +92,23 @@ assert(!scannerCaptureHealthy({failed:1},{expectedCompanies:2,currentCompanies:2
 assert(!scannerCaptureHealthy({failed:0},{expectedCompanies:2,currentCompanies:1}));
 assert(!scannerCaptureHealthy({failed:0,reason:'source-cooldown'},{expectedCompanies:2,currentCompanies:2}));
 // A run whose only gaps are the source's own passes with a warning; a refused or interrupted read does not.
-assert(scannerGapsAreSource({completed:159,failed:21,failures:{unmatched:21}}),'an older month and companies with no page are the source being behind');
-assert(scannerGapsAreSource({completed:5,failed:0,failures:{}}));
-assert(!scannerGapsAreSource({completed:150,failed:2,failures:{unmatched:1,'http-429':1}}),'a rate limit still fails the run');
-assert(!scannerGapsAreSource({completed:150,failed:1,failures:{'invalid-page':1}}),'an unreadable page still fails the run');
-assert(!scannerGapsAreSource({completed:10,failed:0,failures:{},reason:'capture-window'}),'an interrupted run still fails');
-assert(!scannerGapsAreSource({completed:0,failed:0,failures:{}}),'a run that read nothing still fails');
+{
+  const T=Date.parse('2026-12-16T09:00:00Z'),recent='2026-12-16T08:50:00Z',stale='2026-12-16T07:00:00Z';
+  const ok=(n,at=recent)=>Array.from({length:n},(_,i)=>({isin:`OK${i}`,state:'ok',failure:null,checkedAt:at,lastAttemptAt:at}));
+  const none=(n,at=recent)=>Array.from({length:n},(_,i)=>({isin:`NP${i}`,state:'unmatched',failure:{kind:'unmatched'},checkedAt:null,lastAttemptAt:at}));
+  const st=(rows)=>({expectedCompanies:rows.length,companies:rows});
+  assert(scannerGapsAreSource({completed:159,failed:21,failures:{unmatched:21}},st([...ok(159),...none(21)]),T),'an older month and companies with no page are the source being behind');
+  assert(scannerGapsAreSource({completed:5,failed:0,failures:{}},st(ok(5)),T));
+  assert(!scannerGapsAreSource({completed:150,failed:2,failures:{unmatched:1,'http-429':1}},st(ok(152)),T),'a rate limit still fails the run');
+  assert(!scannerGapsAreSource({completed:150,failed:1,failures:{'invalid-page':1}},st(ok(151)),T),'an unreadable page still fails the run');
+  assert(!scannerGapsAreSource({completed:10,failed:0,failures:{},reason:'capture-window'},st(ok(10)),T),'an interrupted run still fails');
+  assert(!scannerGapsAreSource({completed:0,failed:0,failures:{}},st([]),T),'a run that read nothing still fails');
+  assert(!scannerGapsAreSource({completed:180,failed:0,failures:{}},st([...ok(180),...ok(6,stale)]),T),'companies the request budget never reached keep the run red');
+  assert(!scannerGapsAreSource({completed:180,failed:0,failures:{}},st([...ok(180),{isin:'X',state:'timeout',failure:{kind:'timeout'},checkedAt:stale,lastAttemptAt:recent}]),T),'a company holding a transport failure keeps the run red');
+  assert(!scannerGapsAreSource({completed:180,failed:0,failures:{}},st([...ok(180),{isin:'Y',state:'checking',failure:null,checkedAt:recent,lastAttemptAt:recent}]),T),'a company still being read keeps the run red');
+  assert(!scannerGapsAreSource({completed:5,failed:0,failures:{}},null,T),'no per-company status, no warning');
+  assert(!scannerGapsAreSource({completed:5,failed:0,failures:{}},{expectedCompanies:6,companies:ok(5)},T),'a status that does not cover every company is not enough');
+}
 console.log('PASS research source provenance and unattended incomplete-capture health gate');
 
 const {providerMutualFunds}=await import('../public/js/research/evidence-shared.js');const packed=providerMutualFunds({id:'mutual-funds',source:'AmfiBeas; MF Scanner',asOf:'2026-09-18',rows:evidence});

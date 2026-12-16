@@ -62,7 +62,19 @@ export async function collectScanner({client=collectorClient(),fetcher=fetch,sle
 // red every fifteen minutes with nothing anybody could fix here. A run whose only gaps are the source's
 // own (an older month, a company with no page, a source-side partial page) passes with a warning; a
 // refused, rate-limited, unreadable or interrupted read still fails.
-export const scannerGapsAreSource=(result)=>!result.reason&&result.completed>0&&Object.keys(result.failures||{}).every(k=>k==='unmatched');
+// The run's own counts are not enough: a run stops at its request budget, so some companies may not have
+// been asked this run, and a company can keep an earlier failure. So the saved per-company state decides —
+// every company the capture covers must have been read (or found to have no page) within the store's own
+// 45-minute "current" window; one company unvisited, still being read, or holding any other failure keeps
+// the run red.
+const SCANNER_FRESH_MS=45*60000;
+export const scannerGapsAreSource=(result,status,now=Date.now())=>{
+  if(result.reason||!(result.completed>0)||!Object.keys(result.failures||{}).every(k=>k==='unmatched'))return false;
+  const rows=Array.isArray(status?.companies)?status.companies:null;
+  if(!rows||!rows.length||rows.length!==status.expectedCompanies)return false;
+  const fresh=at=>Number.isFinite(Date.parse(at||''))&&now-Date.parse(at)<=SCANNER_FRESH_MS;
+  return rows.every(c=>(c.state==='ok'&&!c.failure&&fresh(c.checkedAt))||(c.state==='unmatched'&&fresh(c.lastAttemptAt)));
+};
 export const scannerCaptureHealthy=(result,status)=>!result.failed&&status?.expectedCompanies>0&&status.currentCompanies===status.expectedCompanies&&!['source-cooldown','in-flight','reservation-expired','capture-window'].includes(result.reason);
 async function main() {
   const book=await loadActivePortfolio('public/data/portfolio-companies.json',{live:true});
@@ -78,7 +90,7 @@ async function main() {
   if(status?.cooldownUntil>Date.now())console.log(`Source access paused until ${new Date(status.cooldownUntil).toISOString()}; saved progress is retained.`);
   if(!scannerCaptureHealthy(result,status)) {
     const line=`MF Scanner coverage incomplete: ${status?.currentCompanies||0}/${status?.expectedCompanies||companies.length} current company pages${status?.targetMonth?` for ${status.targetMonth}`:''}. Saved observations remain available; the next automatic run resumes collection.`;
-    if(scannerGapsAreSource(result))console.log(`::warning title=MF Scanner is behind its own schedule::${line} Every page this run asked for was read; the gaps are the source's (an older month or no page for the company).`);
+    if(scannerGapsAreSource(result,status))console.log(`::warning title=MF Scanner is behind its own schedule::${line} Every page this run asked for was read; the gaps are the source's (an older month or no page for the company).`);
     else {console.error(line);process.exitCode=1;}
   }
 }
