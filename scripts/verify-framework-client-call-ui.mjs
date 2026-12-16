@@ -89,6 +89,28 @@ try {
   assert.ok(kinds.has('quick') || kinds.has('part'), 'quick-only totals are tagged Quick / Part AI');
   pass(`score source tags: ${[...kinds].join(', ')} on ${words.length} rows`);
 
+  // 2a) Run AI follows the table's own search: searching one quick-scored company offers exactly it.
+  const quickRow = await page.evaluate(() => {
+    const tr = [...document.querySelectorAll('.fnl-right tbody tr.row-line')].find((r) => ['quick', 'part'].includes(r.querySelector('[data-score-source]')?.dataset.scoreSource));
+    return tr ? tr.querySelector('[data-record-name]')?.textContent.trim() : null;
+  });
+  assert.ok(quickRow, 'a quick-scored row to search for');
+  await page.fill('.fnl-right [data-table-search]', quickRow);
+  await page.waitForTimeout(700);
+  const searched = Number(await page.locator('[data-fnl-runai]').getAttribute('data-fnl-runai-count'));
+  const shownQuick = await page.evaluate(() => [...document.querySelectorAll('.fnl-right tbody tr.row-line')].filter((r) => ['quick', 'part'].includes(r.querySelector('[data-score-source]')?.dataset.scoreSource) || !r.querySelector('[data-score-source]')).length);
+  assert.ok(searched >= 1 && searched <= shownQuick, `the count follows the search (${searched} offered, ${shownQuick} quick rows shown for "${quickRow}")`);
+  await page.locator('[data-fnl-runai]').click();
+  await page.locator('[data-fnl-runai]').click();
+  await page.locator('[data-fnl-runai-state="finished"]').waitFor({ timeout: 30000 });
+  assert.equal(posts.length, searched, 'only the searched companies were read');
+  const visibleText = await page.evaluate(() => document.querySelector('.fnl-right tbody')?.textContent || '');
+  assert.ok(posts.every((t) => visibleText.includes(t)), `every company read was on screen (${posts.join(', ')})`);
+  pass(`Run AI follows the search: "${quickRow}" → read ${posts.join(', ')}`);
+  posts.length = 0;
+  await page.fill('.fnl-right [data-table-search]', '');
+  await page.waitForTimeout(700);
+
   // 2) Run AI: arms, then runs, at most 20, one POST per company, and the rows turn to AI.
   const btn = page.locator('[data-fnl-runai]');
   await btn.waitFor({ timeout: 8000 });

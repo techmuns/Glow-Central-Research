@@ -266,6 +266,11 @@ ok('a page-number line is not a row', not any(n.startswith('Page') for n in rows
 bad = company_figures('Acme Ltd\nCMP: INR100 TP: INR900 (+5%) Buy\n')
 ok('a page whose printed upside disagrees, and whose TP is implausible, keeps no target', 'target' not in (bad['sections'][0] if bad['sections'] else {}))
 ok('a single-company page with no CMP/TP gives no section', company_figures('We met the management of Acme.')['sections'] == [])
+two = company_figures('Sector table\nZen Technologies BUY 100 120 20\nZen Technologies BUY 100 140 40\nZen Technologies BUY 100 120 20\n')
+ok('two rows that disagree are both kept (the build then files neither); an identical repeat is folded',
+   sorted(r['target'] for r in two['rows']) == [120.0, 140.0])
+spill = company_figures('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%) BUY\n\fBeta Ltd Results Update\nRevenue growth of 42%. We cut EPS estimates.\n')
+ok('the next page\'s words are never filed under this page\'s company', len(spill['sections']) == 1 and 'revGrowth' not in spill['sections'][0] and 'eps' not in spill['sections'][0])
 ok('a morning note post names several calls', multi_company_post({'text': 'Morning India\nSiemens, with 4% UPSIDE- x\nIndegene, with 23% UPSIDE- y'}))
 ok('a one-company post is not a multi-company post', not multi_company_post({'text': 'ICICI Securities sees 16% UPSIDE in Just Dial'}))
 

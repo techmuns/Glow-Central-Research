@@ -375,7 +375,9 @@ function freshPaint() {
 
 function watchFreshness() {
   if (!onFreshVisible) {
-    onFreshVisible = () => { if (document.visibilityState === 'visible') revalidate(); };
+    // Returning to the page also asks the shared store for AI reads made while it was hidden (the store
+    // read keeps its own one-minute gate), so a colleague's Generate shows here without the 10-minute wait.
+    onFreshVisible = () => { if (document.visibilityState === 'visible') { revalidate(); refreshOverlay(); } };
     document.addEventListener('visibilitychange', onFreshVisible);
   }
   if (!freshTimer) freshTimer = setInterval(() => { if (document.visibilityState !== 'visible') return; paintWhenFree(); revalidate(REVALIDATE_MS); refreshOverlay(); }, REVALIDATE_MS);
@@ -511,6 +513,8 @@ function rightHead(rows, byKey) {
 export const RUN_AI_CAP = 20;
 const RUN_AI_ARM_MS = 6000;
 let runAi = null;        // { list:[{ticker,name}], index, done, failed, stopped, finished }
+let runAiVisible = null; // the table's visible rows (filtered + sorted), reported through countLabel
+let runAiByKey = null;
 let runAiArmedUntil = 0;
 let runAiArmTimer = null;
 
@@ -529,7 +533,20 @@ export function runAiCandidates(rows, byKey, cap = RUN_AI_CAP) {
   return out;
 }
 
+// Keep the button's count in step with the table while the reader types a search or flips Watchlist,
+// without repainting the head (an armed confirm or a run in progress is left as it is).
+function syncRunAiButton() {
+  const btn = ctxRef?.root?.querySelector('[data-fnl-runai]');
+  if (!btn || Date.now() < runAiArmedUntil || (runAi && !runAi.finished)) return;
+  const n = runAiCandidates(runAiVisible || [], runAiByKey).length;
+  btn.hidden = n === 0;
+  btn.dataset.fnlRunaiCount = String(n);
+  btn.textContent = `Run AI (${n})`;
+}
+
 function runAiButton(rows, byKey) {
+  rows = runAiVisible || rows;
+  byKey = runAiByKey || byKey;
   if (runAi && !runAi.finished) {
     const n = runAi.list.length;
     const at = Math.min(runAi.index + 1, n);
@@ -541,12 +558,11 @@ function runAiButton(rows, byKey) {
   const cands = runAiCandidates(rows, byKey);
   const last = runAi && runAi.finished
     ? `<span class="fnl-runai-note" data-fnl-runai-state="finished">AI read ${runAi.done} of ${runAi.list.length}${runAi.failed ? ` · ${runAi.failed} could not be read` : ''}${runAi.stopped ? ' · stopped' : ''}</span>` : '';
-  if (!cands.length) return last;
-  const armed = Date.now() < runAiArmedUntil;
+  // Rendered even at zero (hidden), so a search that brings quick-scored rows into view can show it.
+  const armed = cands.length > 0 && Date.now() < runAiArmedUntil;
   const label = armed ? `Confirm: run AI for ${cands.length}?` : `Run AI (${cands.length})`;
-  const tip = `Read the company's own documents with AI for ${cands.length} compan${cands.length === 1 ? 'y' : 'ies'} on this list that only have the quick score`
-    + `${cands.length === RUN_AI_CAP ? ` (at most ${RUN_AI_CAP} per press)` : ''}, one at a time. Each takes about a minute.`;
-  return `${last}<button type="button" class="fnl-seg fnl-runai-btn${armed ? ' fnl-runai-armed' : ''}" data-fnl-runai data-fnl-runai-count="${cands.length}"
+  const tip = `Read the company's own documents with AI for up to ${RUN_AI_CAP} companies shown in this table (search and Watchlist applied, in its order) that only have the quick score, one at a time. Each takes about a minute.`;
+  return `${last}<button type="button" class="fnl-seg fnl-runai-btn${armed ? ' fnl-runai-armed' : ''}" data-fnl-runai data-fnl-runai-count="${cands.length}"${cands.length ? '' : ' hidden'}
     title="${escapeHtml(tip)}">${label}</button>`;
 }
 
@@ -558,7 +574,7 @@ function repaintRunAi() {
 
 async function startRunAi() {
   const fw = frameworkRowsFor(frameworkListCompanies());
-  const list = runAiCandidates(orderedRows(activeDisplayRows(), fw), fw.byKey);
+  const list = runAiCandidates(runAiVisible || orderedRows(activeDisplayRows(), fw), fw.byKey);
   if (!list.length || (runAi && !runAi.finished)) return;
   runAi = { list, index: 0, done: 0, failed: 0, stopped: false, finished: false };
   repaintRunAi();
@@ -1123,6 +1139,9 @@ function buildTable(rows, fwByKey) {
     // a header click still re-sorts for the rest of the visit.
     initialSort: qualitative ? { key: 'Total', dir: 'desc' } : { key: 'Framework', dir: 'desc' },
     exportName: `glow-framework-${listMode}-${qualitative ? 'qualitative' : 'financial'}`,
+    // Run AI reads the rows the reader can SEE — this table's search, Watchlist toggle and sort applied —
+    // so it never spends a model call on a hidden company. The table reports them on every change.
+    countLabel: (visible) => { runAiVisible = visible; runAiByKey = fwByKey; syncRunAiButton(); return null; },
     onRowClick: (r) => openDeepDive(r, fwByKey),
     rowActionLabel: () => 'Open the full view',
   });

@@ -418,7 +418,7 @@ def company_figures(text):
     """{'sections': [...], 'rows': [...]} — per-company figures read from a (multi-company) PDF's text."""
     pages = (text or '').split('\f')
     sections, rows, seen_rows = [], [], set()
-    for i, page in enumerate(pages):
+    for page in pages:
         m = _CMP_TP.search(page[:1500])
         if m:
             cmp_, target = _num(m.group(1)), _num(m.group(2))
@@ -432,12 +432,10 @@ def company_figures(text):
                 target = None
             word = _RATING_ANY.search(after)
             head = re.sub(r'\s+', ' ', page[:m.start()]).strip()[:160]
-            # The company's own pages run until the next page that opens another company's figures.
+            # Page-local: the words read beside the figures come from this page only. A following page
+            # may be another company's (a results note with no CMP/TP box), and nothing on it proves it
+            # continues this company — so its growth or EPS words are never filed under this heading.
             body = page
-            for nxt in pages[i + 1:i + 4]:
-                if _CMP_TP.search(nxt[:1500]):
-                    break
-                body += '\n' + nxt
             if head and (target is not None or word):
                 sec = {'head': head, 'target': target, 'upsidePct': upside,
                        'rating': word.group(1).upper() if word else None,
@@ -453,9 +451,12 @@ def company_figures(text):
                     continue
                 name, c, t, u, word = r.group(1), _num(r.group(2)), _num(r.group(3)), float(r.group(4)), r.group(5)
             name = re.sub(r'\s+', ' ', name).strip(' .-')
-            if len(name) < 3 or not _agrees(c, t, u) or name.lower() in seen_rows:
+            # Only an IDENTICAL repeat is folded. Two rows for one company that disagree are both kept, so
+            # the build sees the disagreement and files neither (scripts/lib/broker-sections.mjs).
+            reading = (name.lower(), c, t, u, word.upper())
+            if len(name) < 3 or not _agrees(c, t, u) or reading in seen_rows:
                 continue
-            seen_rows.add(name.lower())
+            seen_rows.add(reading)
             rows.append({'name': name, 'rating': word.upper(), 'cmp': c, 'target': t, 'upsidePct': u})
     return {'sections': sections[:24], 'rows': rows[:60]}
 
