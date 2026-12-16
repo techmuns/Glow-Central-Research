@@ -107,6 +107,12 @@ export function mergeCaptureData(sourceDir, targetDir, { baselineIndex = null, b
   const identitiesByKey = new Map([...historical.values()].flatMap(entity => [entity.key, entity.ticker].filter(Boolean).map(key => [key, entity])));
   const queries = Object.fromEntries([...new Set([...Object.keys(target.index.queries), ...Object.keys(source.index.queries)])].sort()
     .map(key => [key, mergeCheckMap(target.index.queries[key], source.index.queries[key], baselineIndex?.queries?.[key])]));
+  // Upstox reads per entity merge exactly as the name-search watermarks do: newest attempt owns
+  // its error, the latest success survives. A main without them keeps the capture's.
+  const targetChecks = object(target.index.sourceChecks) ? target.index.sourceChecks : {};
+  const sourceChecksIn = object(source.index.sourceChecks) ? source.index.sourceChecks : {};
+  const sourceChecks = Object.fromEntries([...new Set([...Object.keys(targetChecks), ...Object.keys(sourceChecksIn)])].sort()
+    .map(key => [key, mergeCheckMap(targetChecks[key], sourceChecksIn[key], baselineIndex?.sourceChecks?.[key])]));
   const outputs = [], headArchive = new Map();
   // Preserve every head observation in permanent history before deriving the rolling first
   // paint. This includes captured universe companies that have not been portfolio holdings.
@@ -141,7 +147,7 @@ export function mergeCaptureData(sourceDir, targetDir, { baselineIndex = null, b
   const updatedAt = latest(target.index.updatedAt, source.index.updatedAt);
   const index = { ...target.index, createdAt: earliest(target.index.createdAt, source.index.createdAt), updatedAt,
     entities, universeEntities, historicalEntities: [...historical.values()].filter(entity => !active.has(entity.entityId)
-      && !universeIds.has(entity.entityId)), queries, archive, articleCount };
+      && !universeIds.has(entity.entityId)), queries, ...(Object.keys(sourceChecks).length ? { sourceChecks } : {}), archive, articleCount };
   let discovery = target.discovery || source.discovery;
   if (target.discovery && source.discovery) {
     const [older, newer] = ordered(target.discovery.coverage, source.discovery.coverage, 'capturedAt');

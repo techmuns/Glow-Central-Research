@@ -2,7 +2,9 @@
 // requested instrument's news from the last 7 days, up to 30 instrument keys per request. The
 // read-only Analytics Token lasts a year and needs no static IP for News, so a scheduled job can
 // use it unattended. It covers listed instruments only; Google News still searches every company
-// by name. Without UPSTOX_ANALYTICS_TOKEN this source is skipped and reported as not configured.
+// by name. Without UPSTOX_ANALYTICS_TOKEN the Upstox access token the breakout capture already holds
+// (UPSTOX_ACCESS_TOKEN) is used; with neither, this source is skipped and reported as not configured.
+// A listed holding Upstox read in full counts as a news check (index.json -> sourceChecks).
 
 const ENDPOINT = 'https://api.upstox.com/v2/news';
 export const UPSTOX_KEYS_PER_REQUEST = 30;
@@ -45,10 +47,11 @@ export async function fetchUpstoxNews({ entities, token, fetcher = fetch }) {
     for (const key of upstoxInstrumentKeys(entity)) if (!owners.has(key)) owners.set(key, entity);
   }
   const keys = [...owners.keys()];
-  const rows = [], errors = [];
+  const rows = [], errors = [], checkedKeys = [];
   let requests = 0;
   for (let i = 0; i < keys.length; i += UPSTOX_KEYS_PER_REQUEST) {
     const batch = keys.slice(i, i + UPSTOX_KEYS_PER_REQUEST);
+    let batchFailed = false;
     for (let page = 1; page <= MAX_PAGES; page++) {
       const url = `${ENDPOINT}?category=instrument_keys&instrument_keys=${encodeURIComponent(batch.join(','))}&page_number=${page}&page_size=${PAGE_SIZE}`;
       const abort = new AbortController();
@@ -63,6 +66,7 @@ export async function fetchUpstoxNews({ entities, token, fetcher = fetch }) {
         }
       } catch (err) {
         errors.push({ batch: i / UPSTOX_KEYS_PER_REQUEST, page, error: abort.signal.aborted ? 'timeout' : String(err?.message || err).slice(0, 120) });
+        batchFailed = true;
         break;
       } finally {
         clearTimeout(timer);
@@ -78,7 +82,33 @@ export async function fetchUpstoxNews({ entities, token, fetcher = fetch }) {
       }
       const pages = Number(body?.metadata?.page?.total_pages);
       if (!Number.isFinite(pages) || page >= pages) break;
+      // More pages than this run reads: the batch was read only in part, so it is not a check.
+      if (page === MAX_PAGES) batchFailed = true;
     }
+    if (!batchFailed) checkedKeys.push(...batch);
   }
-  return { rows, requests, instruments: keys.length, errors };
+  return { rows, requests, instruments: keys.length, errors, checkedKeys };
+}
+
+/**
+ * Whether one entity was READ by Upstox in a run: it has a listed NSE symbol (an ISIN-only or
+ * private holding has no Upstox instrument this read can vouch for) and every one of its
+ * instrument keys was in a batch Upstox answered in full.
+ */
+export function upstoxCheckedEntity(entity, checkedKeys) {
+  if (!entity?.ticker || /^\d+$/.test(String(entity.ticker))) return false;
+  const keys = upstoxInstrumentKeys(entity);
+  const checked = checkedKeys instanceof Set ? checkedKeys : new Set(checkedKeys || []);
+  return keys.length > 0 && keys.every((key) => checked.has(key));
+}
+
+/**
+ * The newest time ANY source finished reading this entity's news: its own name search, or an
+ * Upstox read of its listed instrument. The capture uses it to give the name search's limited
+ * budget to the companies nothing has read recently, first.
+ */
+export function lastNewsCheckAt(entity, searchState, sourceChecks) {
+  const times = [searchState?.lastSuccessAt, entity?.ticker ? sourceChecks?.[entity.entityId]?.upstox?.lastSuccessAt : null]
+    .filter((value) => typeof value === 'string' && Number.isFinite(Date.parse(value)));
+  return times.sort().at(-1) || '';
 }

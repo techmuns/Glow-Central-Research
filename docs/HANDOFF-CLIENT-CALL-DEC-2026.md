@@ -746,6 +746,14 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   a page that times out or drops the connection (BSE was slow all morning; the scheduled run had failed
   twice and passed on main straight after the merge). TradingView's news run gets 11 minutes instead of 8
   (the 18-minute job limit covers it) and Surana Telecom's BSE symbol is read as `SURANAT_P`.
+- **16 Dec 2026 — company news uses Upstox (PR to follow)** — "use Upstox more for company news". The
+  Upstox News reader was switched off: it waited for `UPSTOX_ANALYTICS_TOKEN`, which is not set. It now
+  falls back to the `UPSTOX_ACCESS_TOKEN` the breakout capture already holds. Test run on the branch:
+  186 holdings read in 7 requests, 0 failures, 51 stories. A listed holding Upstox read in the last 4 hours
+  now counts as checked, so Google refusing a search (it lets about 15–30 of 219 through a walk) is a
+  named warning, not a red job; companies with no NSE symbol still need the Google search. Google's
+  few searches go first to the companies nothing else has read. That secret is the one-year read-only
+  Analytics Token set on 16 Sep 2026 (docs/BREAKOUT-CAPTURE.md): renew it before Sep 2027.
 
 ## Full transcript (as shared by the user, unedited)
 

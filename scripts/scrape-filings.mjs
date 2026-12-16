@@ -48,6 +48,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchNews, fetchInsiderTrades, MunsError } from '../worker/muns.mjs';
 import { fetchGoogleNews } from '../worker/free-news.mjs';
+import { lastNewsCheckAt } from './lib/upstox-news.mjs';
 import { mergeLastGoodFilings } from './lib/filings-snapshot.mjs';
 import { captureCompanies } from './lib/company-capture.mjs';
 import { mergeInsiderTrades } from '../public/js/data/insider-history.js';
@@ -246,6 +247,10 @@ async function runNews(list, portfolio, book) {
       : state;
     return { entity, query, state: inherited, range: incrementalNewsRange(inherited, Date.now(), { overlapHours }) };
   })).sort((a, b) => Number(b.entity.portfolio) - Number(a.entity.portfolio)
+    // The company read longest ago by ANY source first: a listed holding Upstox read on the last
+    // walk waits behind one nothing has read, so the name search's few successful queries a walk
+    // go where they are the only check (the owner, 16 Dec 2026: "use Upstox more").
+    || lastNewsCheckAt(a.entity, a.state, archiveBefore.sourceChecks).localeCompare(lastNewsCheckAt(b.entity, b.state, archiveBefore.sourceChecks))
     || String(a.state?.lastSuccessAt || '').localeCompare(String(b.state?.lastSuccessAt || ''))
     || String(a.state?.lastAttemptAt || '').localeCompare(String(b.state?.lastAttemptAt || '')));
 

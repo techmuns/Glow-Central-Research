@@ -12,7 +12,7 @@ import { companyNewsArchiveRows, commitCompanyNewsArchive, observedCompanyArticl
 import { discoveryRange, discoverNewsRange, officialDocumentLinks, officialDocumentDate } from './lib/news-discovery.mjs';
 import { matchPortfolioNews } from '../public/js/data/portfolio-news-matching.js';
 import { fetchGoogleNews, GOOGLE_NEWS_LIMIT } from '../worker/free-news.mjs';
-import { fetchUpstoxNews } from './lib/upstox-news.mjs';
+import { fetchUpstoxNews, upstoxCheckedEntity } from './lib/upstox-news.mjs';
 
 const DATA = fileURLToPath(new URL('../public/data', import.meta.url));
 const BASE = 'https://glow-central-research.tech-441.workers.dev';
@@ -42,7 +42,7 @@ function pdfText(buffer) {
 
 export async function enrichCompanyNews({ dataDir = DATA, baseUrl = BASE, fetcher = fetch,
   now = Date.now(), budgetMs = 6 * 60000, gapMs = 2500, extractPdf = pdfText, maxQueries = Infinity,
-  provider = 'worker', upstoxToken = null } = {}) {
+  provider = 'worker', upstoxToken = null, upstoxTokenSource = null } = {}) {
   const dir = join(dataDir, 'company-news'), index = readCompanyNewsIndex(dir);
   const entities = index.entities || [];
   if (!entities.length) throw Error('No captured portfolio registry; enrichment cannot guess the active book.');
@@ -69,16 +69,33 @@ export async function enrichCompanyNews({ dataDir = DATA, baseUrl = BASE, fetche
   }
 
   // Upstox News for every listed holding, when the owner's read-only token is configured.
+  // A listed holding Upstox read in full is a news check of its own, written per entity beside the
+  // name-search watermarks (index.json -> sourceChecks). A holding with no NSE symbol is not marked:
+  // Upstox answers quietly for an instrument it does not know, so silence there proves nothing.
   let upstox = { configured: false };
+  const sourceChecks = structuredClone(index.sourceChecks || {});
   if (upstoxToken) {
+    let checked = new Set(), failed = false;
     try {
       const result = await fetchUpstoxNews({ entities, token: upstoxToken, fetcher });
       for (const { entity, row } of result.rows) incoming.push(...observedCompanyArticles([row], entity, 'upstox-news', at));
-      upstox = { configured: true, checkedAt: at, instruments: result.instruments, requests: result.requests,
+      checked = new Set(result.checkedKeys || []);
+      upstox = { configured: true, tokenSource: upstoxTokenSource, checkedAt: at, instruments: result.instruments, requests: result.requests,
         articles: result.rows.length, failedRequests: result.errors.length, errors: result.errors.slice(0, 5) };
     } catch (err) {
-      upstox = { configured: true, checkedAt: at, error: String(err?.message || err).slice(0, 160) };
+      failed = true;
+      upstox = { configured: true, tokenSource: upstoxTokenSource, checkedAt: at, error: String(err?.message || err).slice(0, 160) };
     }
+    let checkedEntities = 0;
+    for (const entity of entities) {
+      if (!entity.ticker || /^\d+$/.test(String(entity.ticker))) continue;
+      const ok = !failed && upstoxCheckedEntity(entity, checked);
+      const previous = sourceChecks[entity.entityId]?.upstox || {};
+      sourceChecks[entity.entityId] = { ...sourceChecks[entity.entityId],
+        upstox: { ...previous, lastAttemptAt: at, ...(ok ? { lastSuccessAt: at, error: null } : { error: 'upstox-read-failed' }) } };
+      if (ok) checkedEntities++;
+    }
+    upstox.checkedEntities = checkedEntities;
   }
 
   const documents = companyNewsArchiveRows(dir).filter(r => r.discoverySource === 'official-ir');
@@ -181,7 +198,7 @@ export async function enrichCompanyNews({ dataDir = DATA, baseUrl = BASE, fetche
     documentsRead: docsRead, documentsPending: docQueue.length - docsSucceeded,
     note: 'Additive global and IR discovery; search-provider coverage is not exhaustive. Pending date partitions, document failures and stale queries remain retryable.' };
   writeJson(join(dir, 'discovery.json'), { ...state, coverage });
-  const archive = commitCompanyNewsArchive({ dir, entities, articles: incoming, capturedAt: at });
+  const archive = commitCompanyNewsArchive({ dir, entities, articles: incoming, capturedAt: at, sourceChecks });
   const byTicker = { ...head.byTicker };
   for (const entity of entities) delete byTicker[entity.key];
   const entityById = new Map(entities.map(e => [e.entityId, e]));
@@ -202,7 +219,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const maxQueries = Number(process.env.NEWS_DISCOVERY_MAX_QUERIES || 0);
   const result = await enrichCompanyNews({ ...(maxQueries > 0 ? { maxQueries } : {}),
     provider: String(process.env.NEWS_PROVIDER || '').toLowerCase() === 'google' ? 'google' : 'worker',
-    upstoxToken: process.env.UPSTOX_ANALYTICS_TOKEN || null });
+    // The read-only Analytics Token first; otherwise the Upstox access token this repository already
+    // holds for the breakout capture (the owner, 16 Dec 2026: "use Upstox more for company news").
+    upstoxToken: process.env.UPSTOX_ANALYTICS_TOKEN || process.env.UPSTOX_ACCESS_TOKEN || null,
+    upstoxTokenSource: process.env.UPSTOX_ANALYTICS_TOKEN ? 'UPSTOX_ANALYTICS_TOKEN' : process.env.UPSTOX_ACCESS_TOKEN ? 'UPSTOX_ACCESS_TOKEN' : null });
   console.log(JSON.stringify(result));
   if (result.staleOrIncompleteQueries || result.pagesFailed) console.log('::warning::News enrichment has incomplete coverage; retained articles are preserved and incomplete work will be retried on the next schedule.');
 }

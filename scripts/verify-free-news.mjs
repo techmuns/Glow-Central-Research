@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import worker from '../worker/index.js';
 import { fetchGoogleNews, googleNewsUrl, parseGoogleNewsRss, GOOGLE_NEWS_LIMIT } from '../worker/free-news.mjs';
-import { fetchUpstoxNews, upstoxArticle, upstoxInstrumentKeys, UPSTOX_KEYS_PER_REQUEST } from './lib/upstox-news.mjs';
+import { fetchUpstoxNews, lastNewsCheckAt, upstoxArticle, upstoxCheckedEntity, upstoxInstrumentKeys, UPSTOX_KEYS_PER_REQUEST } from './lib/upstox-news.mjs';
 import { portfolioNewsEntities } from '../public/js/data/company-news-identity.js';
 import { enrichCompanyNews } from './enrich-company-news.mjs';
 import { readJson, writeJson } from './lib/company-capture.mjs';
@@ -150,6 +150,19 @@ assert.equal(upstox.requests, 3, 'two pages of the first batch, then the failed 
 assert.deepEqual(upstox.rows.map(({ entity, row }) => [entity.entityId, row.title]), [['e0', 'Story 1'], ['e0', 'Story 2']], 'unrequested keys are ignored');
 assert.equal(upstox.errors.length, 1);
 assert.equal(upstox.errors[0].error, 'UDAPI1193');
+assert.equal(upstox.checkedKeys.length, UPSTOX_KEYS_PER_REQUEST, 'only the batch Upstox answered in full is checked');
+assert(upstoxCheckedEntity(many[0], upstox.checkedKeys), 'a listed holding in the answered batch was read');
+assert(!upstoxCheckedEntity(many.at(-1), upstox.checkedKeys), 'one in the failed batch was not');
+assert(!upstoxCheckedEntity({ entityId: 'p', ticker: null, portfolioIsins: ['INE000000000'] }, upstox.checkedKeys),
+  'an ISIN-only holding is never marked read: Upstox answers quietly for an instrument it does not know');
+const longBatch = await fetchUpstoxNews({ entities: [many[0]], token: 'fixture-token', fetcher: async () =>
+  Response.json({ status: 'success', data: {}, metadata: { page: { total_pages: 9 } } }) });
+assert.deepEqual(longBatch.checkedKeys, [], 'more pages than a run reads is a partial read, not a check');
+assert.equal(lastNewsCheckAt({ entityId: 'a', ticker: 'A' }, { lastSuccessAt: '2026-10-01T00:00:00Z' },
+  { a: { upstox: { lastSuccessAt: '2026-10-02T00:00:00Z' } } }), '2026-10-02T00:00:00Z', 'the newest read from any source');
+assert.equal(lastNewsCheckAt({ entityId: 'a', ticker: null }, { lastSuccessAt: '2026-10-01T00:00:00Z' },
+  { a: { upstox: { lastSuccessAt: '2026-10-02T00:00:00Z' } } }), '2026-10-01T00:00:00Z', 'no symbol: only the name search counts');
+assert.equal(lastNewsCheckAt({ entityId: 'a', ticker: 'A' }, null, {}), '', 'never read sorts first');
 
 // The real enrichment pipeline with both free sources, in disposable files.
 const scratch = mkdtempSync(join(tmpdir(), 'free-news-enrichment-test-'));
@@ -186,6 +199,10 @@ try {
   assert(rows.some((row) => row.discoverySource === 'upstox-news' && row.title === 'Coforge order win'));
   assert(rows.some((row) => row.discoverySource === 'global-news-search' && row.url.startsWith('https://news.google.com/')));
   assert(rows.some((row) => row.url === 'https://example.test/old'), 'retained history is kept');
+  const checks = readJson(join(dir, 'index.json')).sourceChecks?.[entity.entityId]?.upstox;
+  assert.equal(coverage.upstox.checkedEntities, 1);
+  assert.deepEqual({ lastAttemptAt: checks.lastAttemptAt, lastSuccessAt: checks.lastSuccessAt, error: checks.error },
+    { lastAttemptAt: new Date(now).toISOString(), lastSuccessAt: new Date(now).toISOString(), error: null }, 'the Upstox read is written per company');
 
   googleStatus = 429;
   calls.length = 0;
@@ -193,6 +210,14 @@ try {
   assert.equal(calls.filter((host) => host === 'news.google.com').length, 1, 'a rate limit stops the walk after one refused read');
   assert.equal(limited.upstox.configured, false, 'no token: Upstox is skipped and says so');
   assert(!calls.includes('api.upstox.com'));
+  assert.equal(readJson(join(dir, 'index.json')).sourceChecks[entity.entityId].upstox.lastSuccessAt, new Date(now).toISOString(),
+    'a run without a token keeps the earlier read, which then ages out by its own time');
+  const refused = await enrichCompanyNews({ ...options, now: now + 27 * 3600000, fetcher: async (input, init) =>
+    new URL(input).hostname === 'api.upstox.com' ? Response.json({ status: 'error', errors: [{ errorCode: 'UDAPI100050' }] }, { status: 401 }) : fetcher(input, init) });
+  const afterRefusal = readJson(join(dir, 'index.json')).sourceChecks[entity.entityId].upstox;
+  assert.equal(refused.upstox.checkedEntities, 0);
+  assert.deepEqual({ success: afterRefusal.lastSuccessAt, error: afterRefusal.error },
+    { success: new Date(now).toISOString(), error: 'upstox-read-failed' }, 'a refused Upstox read is recorded, never as a success');
   assert(companyNewsArchiveRows(dir).length >= rows.length, 'a refused read never retracts articles');
   assert.equal(readJson(join(dir, 'discovery.json')).coverage.provider, 'google-news');
 } finally { rmSync(scratch, { recursive: true, force: true }); }

@@ -158,10 +158,13 @@ jobs:
         # Core search progress must still be committed when an independent enrichment source fails.
         continue-on-error: true
         env:
-          # Free sources: Google News's international edition for the global search, and the
-          # owner's read-only Upstox Analytics Token for Upstox News (skipped when it is not set).
+          # Free sources: Google News's international edition for the global search, and Upstox News
+          # for listed holdings: the owner's read-only Analytics Token first, else the access token
+          # below. A holding Upstox reads in full counts as checked (index.json -> sourceChecks).
           NEWS_PROVIDER: google
           UPSTOX_ANALYTICS_TOKEN: ${{ secrets.UPSTOX_ANALYTICS_TOKEN }}
+          # Fallback: the Upstox token the breakout capture already uses (read only here, for News).
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
           # Global queries per walk, stalest first; each is up to five reads within the step's
           # six-minute budget. Twelve walks a day at 20 queries keep Google's daily load where six
           # walks at 40 had it. Official IR pages and the retained publisher feeds are read in full.
