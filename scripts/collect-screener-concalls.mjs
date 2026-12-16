@@ -23,6 +23,7 @@ import {
   upcomingLinks,
   upcomingRegionSkeletons,
   upcomingSources,
+  upcomingPanelAbsent,
 } from './lib/screener-upcoming.mjs';
 import {
   mergeScreenerConcallCapture,
@@ -49,6 +50,7 @@ let failureFeed = null;
 let documents = null;
 let failureDetail = null;
 let failureLayout = null;
+let portfolioPanelAbsent = false;
 let failureLinks = null;
 let failureRegions = null;
 let failureSources = null;
@@ -293,6 +295,13 @@ async function main() {
         try {
           return parseScreenerPortfolioUpcomingPage(html, checkedAt);
         } catch (error) {
+          // Screener took the Upcoming panel off the dashboard. The rest of this capture (documents,
+          // market invitations) is still good, so it is published and the portfolio calendar is left
+          // out: the Worker then reports it unavailable rather than empty, and the run warns.
+          if (error.message === 'Screener Upcoming panel unavailable or ambiguous' && upcomingPanelAbsent(html, checkedAt)) {
+            portfolioPanelAbsent = true;
+            return null;
+          }
           confirmedCalendarShape = await recognisedCalendarResponse(dashboard, page, 'portfolio', checkedAt);
           const diagnostics = new Map([
             ['Screener Upcoming panel unavailable or ambiguous', 'panel'],
@@ -335,7 +344,7 @@ async function main() {
     pagesFetched,
     fullHistory: full,
     duplicatesRemoved,
-    portfolioUpcoming,
+    ...(portfolioUpcoming ? { portfolioUpcoming } : {}),
     rows: resolved.map((row) => ({ ...row, observedAt: checkedAt })),
     upcomingPublishedTotal: upcomingFirst.publishedTotal,
     upcomingPagesFetched,
@@ -350,6 +359,9 @@ async function main() {
   stage = 'artifact write';
   writeFileSync(output, bytes);
   writeDocumentCheckpoint(documentOutput, documents, 'complete');
+  if (portfolioPanelAbsent) {
+    console.log('::warning title=S Screen calendar not published::The S Screen dashboard no longer shows an Upcoming panel, so the portfolio calendar was not captured. Documents and the market-wide con-call invitations were published.');
+  }
   console.log(
     JSON.stringify({
       checkedAt: capture.checkedAt,
@@ -358,7 +370,7 @@ async function main() {
       duplicatesRemoved: capture.duplicatesRemoved,
       pagesFetched,
       fullHistory: full,
-      portfolioUpcoming: capture.portfolioUpcoming.length,
+      portfolioUpcoming: Array.isArray(capture.portfolioUpcoming) ? capture.portfolioUpcoming.length : null,
       upcomingPublishedTotal: capture.upcomingPublishedTotal,
       upcomingUniqueRecords: capture.upcoming.length,
       upcomingDuplicatesRemoved: capture.upcomingDuplicatesRemoved,

@@ -170,6 +170,19 @@ export function upcomingRegionSkeleton(html, limit = 140, fromStart = false) {
   return tokens.join('');
 }
 
+/**
+ * True when the dashboard carries no Upcoming panel at all: no list dated like the panel, and the word
+ * "Upcoming" appears only inside navigation links (Screener's "Upcoming IPOs", added on 14 Dec 2026
+ * when the dashboard's portfolio Upcoming panel was taken away). A panel that is present but cannot
+ * be read (a redesigned row, a missing label, two candidate lists) is NOT absent and still fails.
+ */
+export function upcomingPanelAbsent(html, observedAt) {
+  const shape = upcomingDiagnostics(html, observedAt);
+  if (shape.dateLists || shape.dateHeadings || shape.tomorrowHeadings || shape.upcomingHeading) return false;
+  const outsideLinks = String(html || '').replace(/<a\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/a\s*>/gi, '');
+  return !/>\s*Upcoming\b/i.test(outsideLinks);
+}
+
 // Counts and fixed flags only: a failing authenticated page must not leak HTML, account labels,
 // form values or source text into public workflow logs.
 export function upcomingDiagnostics(html, observedAt) {

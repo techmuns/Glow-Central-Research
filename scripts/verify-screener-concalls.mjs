@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { addResolvedTickers, parseScreenerConcallPage, parseScreenerMarketUpcomingPage, screenerTime } from './lib/screener-concalls.mjs';
-import { parseScreenerUpcomingPage as parseScreenerPortfolioUpcomingPage, upcomingDay, upcomingTime, upcomingDiagnostics, upcomingRegionSkeleton, upcomingLinks, upcomingRegionSkeletons, upcomingSources } from './lib/screener-upcoming.mjs';
+import { parseScreenerUpcomingPage as parseScreenerPortfolioUpcomingPage, upcomingDay, upcomingTime, upcomingDiagnostics, upcomingRegionSkeleton, upcomingLinks, upcomingRegionSkeletons, upcomingSources, upcomingPanelAbsent } from './lib/screener-upcoming.mjs';
 import {
   enrichConcallScans,
   groupScreenerConcalls,
@@ -82,6 +82,12 @@ test('authenticated page parser keeps every document and its fixed Screener iden
   assert.equal(rows[2].url, 'https://media.example.com:3000/leap.pdf', 'publisher document ports are preserved');
   assert.equal(rows[0].summaryUrl, 'https://www.screener.in/concalls/summary/23328860/');
   validateScreenerConcallCapture(capture, Date.parse(observedAt));
+  // With the dashboard's Upcoming panel gone, the capture leaves the portfolio calendar out (never [])
+  // and still validates and merges, so documents and market invitations keep publishing.
+  const { portfolioUpcoming: _dropped, ...withoutCalendar } = capture;
+  validateScreenerConcallCapture(withoutCalendar, Date.parse(observedAt));
+  assert.equal('portfolioUpcoming' in mergeScreenerConcallCapture({ ...withoutCalendar, fullHistory: true }, capture, Date.parse(observedAt)), false,
+    'a missing calendar is not filled from the previous capture');
 });
 
 test('S Screen parser keeps today, times, event types and year rollover without inventing a BSE ticker', () => {
@@ -112,6 +118,15 @@ test('S Screen parser keeps today, times, event types and year rollover without 
     ['hx-get=/dash/10850427/upcoming/?x=…', 'class=upcoming-panel', 'title=upcoming events for w']);
   const regions = upcomingRegionSkeletons('<nav><ul><li><a href="/ipo/">Upcoming IPOs</a></li></ul></nav><aside><div class="side"><h4>Upcoming</h4><p>Nothing for SECRETCO</p></div></aside>');
   assert.equal(regions.length, 2); assert(regions[1].includes('<h4>"upcoming"</h4><p>"nothing for w"</p>'), regions[1]); assert(!regions.join().includes('SECRETCO'));
+  // The dashboard after Screener removed the panel (14 Dec 2026): only the "Upcoming IPOs" link and a
+  // news list. That is an absent panel; a present panel that will not parse is not.
+  const redesigned = '<ul><li><a href="/ipo/"><div class="shrink-text"><i class="icon-ipo"></i>Upcoming IPOs</div><div><span class="tag">4 new</span></div></a></li></ul>'
+    + '<ul class="list-style-none"><li class="news-item-section-title">Today</li><li class="news-item"><a href="/company/X/">X Ltd</a></li></ul>';
+  assert.equal(upcomingPanelAbsent(redesigned, observedAt), true);
+  assert.throws(() => parseScreenerPortfolioUpcomingPage(redesigned, observedAt), /panel unavailable/);
+  assert.equal(upcomingPanelAbsent(portfolioUpcomingHtml, observedAt), false);
+  assert.equal(upcomingPanelAbsent('<h2>Upcoming</h2><div>Nothing scheduled</div>', observedAt), false, 'a visible but unreadable panel still fails');
+  assert.equal(upcomingPanelAbsent('<aside><h2>Upcoming</h2><ul><li><strong>Tue, 8 Sep</strong></li><li><a href="/company/X/">X</a></li></ul></aside>', observedAt), false);
   assert.deepEqual(upcomingLinks('<a href="/agenda/x1/"><b>Upcoming Earnings</b> <i>4</i> events</a>'), ['/agenda/w/ "upcoming earnings 9 events"']);
   assert.equal(upcomingTime('12 p.m.'), '12:00');
   assert.equal(upcomingTime('12:15 a.m.'), '00:15');
