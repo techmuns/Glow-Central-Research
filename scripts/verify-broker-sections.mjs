@@ -48,6 +48,17 @@ ok('a page that names two of the post\'s companies equally is not filed', () => 
 ok('a page naming no company of the post is ignored', () => {
   assert.equal(perCompanyFigures([{ named: 'Alpha' }], { sections: [{ head: 'Market outlook', target: 10 }] }).size, 0);
 });
+ok('a heading naming a group company ("Siemens Energy India") is not filed under "Siemens" when that report is absent', () => {
+  const only = perCompanyFigures([{ named: 'Siemens' }], { sections: [{ head: 'Results Update Siemens Energy India Beat', target: 3400 }] }, resolve);
+  assert.equal(only.size, 0);
+});
+ok('a longer heading that resolves to a different company is refused too', () => {
+  const r2 = (n) => ({ ticker: { alpha: 'ALPHA', 'alpha pharma': 'ALPHAPH' }[nameTokens(n).join(' ')] || null });
+  const got2 = perCompanyFigures([{ named: 'Alpha' }], { sections: [{ head: 'Alpha Pharma Q3 results', target: 10 }] }, r2);
+  assert.equal(got2.size, 0);
+  const plain = perCompanyFigures([{ named: 'Alpha' }], { sections: [{ head: 'Alpha Q3 results', target: 10 }] }, r2);
+  assert.equal(plain.get(0)?.target, 10);
+});
 ok('no figures, no match', () => assert.equal(perCompanyFigures(reports, null).size, 0));
 
 const now = Date.parse('2026-12-16T00:00:00Z');

@@ -129,10 +129,13 @@ export function newerAnswer(a, b) {
 /**
  * The desk's on-demand answers (the popup's Generate button, saved in the shared store) that are NEWER
  * than the ones `have` holds (company key → record, i.e. framework-answers.json's companies). One list
- * read, then each newer answer, newest first, at most `limit`. A failed read returns {} — the list keeps
- * what it has, never an empty set.
+ * read, then EVERY newer answer, newest first, read `limit` at a time (four in flight) until none is left
+ * or `max` have been read — a whole-universe batch saves hundreds, and stopping at the newest 40 left
+ * the rest on their quick scores until the next file rebuild (Codex review, PR #1683). `onBatch(found)` is
+ * called after each batch so the list can repaint as answers land. A failed read returns {} — the list
+ * keeps what it has, never an empty set.
  */
-export async function newerStoreAnswers(have, { limit = 40, fetchImpl = fetch } = {}) {
+export async function newerStoreAnswers(have, { limit = 40, max = 600, onBatch = null, fetchImpl = fetch } = {}) {
   let list;
   try {
     const r = await fetchImpl(`${ANSWER_ROUTE}?list=1`, { headers: { accept: 'application/json' }, cache: 'no-cache' });
@@ -144,11 +147,18 @@ export async function newerStoreAnswers(have, { limit = 40, fetchImpl = fetch } 
     .map((row) => ({ t: normTicker(row?.ticker), at: Date.parse(row?.answeredAt || '') }))
     .filter((x) => shareable(x.t) && Number.isFinite(x.at) && !(Date.parse(have?.[x.t]?.answeredAt || '') >= x.at))
     .sort((a, b) => b.at - a.at)
-    .slice(0, limit);
+    .slice(0, max);
   const out = {};
-  for (const { t } of wanted) {
-    const read = await readAnswer(t, { fetchImpl });
-    if (read.status === 'found' && read.answer?.answers) out[t] = { ticker: t, ...read.answer };
+  const size = Math.max(1, limit);
+  for (let i = 0; i < wanted.length; i += size) {
+    const found = {};
+    const batch = wanted.slice(i, i + size);
+    for (let j = 0; j < batch.length; j += 4) {
+      const reads = await Promise.all(batch.slice(j, j + 4).map(({ t }) => readAnswer(t, { fetchImpl }).then((read) => [t, read])));
+      for (const [t, read] of reads) if (read.status === 'found' && read.answer?.answers) found[t] = { ticker: t, ...read.answer };
+    }
+    Object.assign(out, found);
+    if (onBatch && Object.keys(found).length) { try { onBatch(found); } catch { /* a repaint failure never stops the read */ } }
   }
   return out;
 }

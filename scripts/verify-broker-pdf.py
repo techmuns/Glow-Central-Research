@@ -271,6 +271,14 @@ ok('two rows that disagree are both kept (the build then files neither); an iden
    sorted(r['target'] for r in two['rows']) == [120.0, 140.0])
 spill = company_figures('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%) BUY\n\fBeta Ltd Results Update\nRevenue growth of 42%. We cut EPS estimates.\n')
 ok('the next page\'s words are never filed under this page\'s company', len(spill['sections']) == 1 and 'revGrowth' not in spill['sections'][0] and 'eps' not in spill['sections'][0])
+verb = company_figures('Alpha Ltd Results Update\nCMP: INR100 TP: INR120 (+20%)\nWe hold EPS estimates unchanged.\n')
+ok('a lower-case verb ("We hold EPS estimates") is not a rating', verb['sections'] and 'rating' not in verb['sections'][0])
+for text, want in (('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%)\nRating: Buy\n', 'BUY'),
+                   ('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%)\nHold\n', 'HOLD'),
+                   ('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%) | Add |\n', 'ADD'),
+                   ('Alpha Ltd\nCMP: INR100 TP: INR120 (+20%) we add to the position\n', None)):
+    got = (company_figures(text)['sections'] or [{}])[0].get('rating')
+    ok(f'a page rating reads {want!r} from {text.splitlines()[-1]!r}', got == want)
 ok('a morning note post names several calls', multi_company_post({'text': 'Morning India\nSiemens, with 4% UPSIDE- x\nIndegene, with 23% UPSIDE- y'}))
 ok('a one-company post is not a multi-company post', not multi_company_post({'text': 'ICICI Securities sees 16% UPSIDE in Just Dial'}))
 

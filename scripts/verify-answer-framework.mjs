@@ -120,6 +120,9 @@ await ok('an on-demand answer joins the file only when newer, and only as a vali
   assert.equal(rec.from, 'on-demand'); assert.equal(rec.ticker, 'JSL'); assert.equal(Object.keys(rec.answers).length, keys.length);
   assert.equal(storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k) => [k, { score: null }])) }, criteria), null, 'nothing scored -> not an answer');
   assert.equal(storeAnswerRecord('JSL', { ...good, answeredAt: 'soon' }, criteria), null, 'no date -> not an answer');
+  const gateOnly = storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k) => [k, { score: null }])), gate: { value: 'fail', rationale: 'pledge', citations: [1] } }, criteria);
+  assert.equal(gateOnly?.gate?.value, 'fail', 'a gate-only answer (a cited pass/fail) is kept');
+  assert.equal(storeAnswerRecord('JSL', { ...good, answers: Object.fromEntries(keys.map((k) => [k, { score: null }])), gate: { value: 'unknown' } }, criteria), null, 'an unknown gate alone is not an answer');
   const prior = { companies: { OLD: { answeredAt: '2026-12-01T00:00:00Z' }, KEEP: { answeredAt: '2026-12-20T00:00:00Z' } } };
   const store = { OLD: { ...good, answeredAt: '2026-12-10T00:00:00Z' }, KEEP: { ...good, answeredAt: '2026-12-10T00:00:00Z' }, NEW: good, BAD: { answeredAt: '2026-12-10T00:00:00Z' } };
   const fetchImpl = async (u) => {

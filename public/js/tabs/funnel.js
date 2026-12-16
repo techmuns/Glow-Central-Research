@@ -269,18 +269,24 @@ function mergeOverlay() {
   for (const k of keys) out[k] = newerAnswer(out[k], storeOverlay[k]);
   aiAnswers = out;
 }
-// Pull the store's newer on-demand answers (one list read; at most a minute apart) and repaint if any.
+// Pull the store's newer on-demand answers (one list read; at most a minute apart) — every one of them,
+// a batch at a time — and repaint as each batch lands.
+let overlayReading = false;
 function refreshOverlay() {
-  if (Date.now() - overlayChecked < OVERLAY_MIN_MS) return;
+  if (overlayReading || Date.now() - overlayChecked < OVERLAY_MIN_MS) return;
   overlayChecked = Date.now();
-  newerStoreAnswers({ ...(fileAnswers || {}), ...storeOverlay }).then((found) => {
+  overlayReading = true;
+  const take = (found) => {
     const keys = Object.keys(found || {});
     if (!keys.length) return;
     for (const k of keys) storeOverlay[k] = newerAnswer(storeOverlay[k], found[k]);
     mergeOverlay();
     pendingPaint = true;
     if (ctxRef) paintWhenFree();
-  }).catch(() => {});
+  };
+  newerStoreAnswers({ ...(fileAnswers || {}), ...storeOverlay }, { onBatch: take })
+    .catch(() => {})
+    .finally(() => { overlayReading = false; });
 }
 
 // A file's validator from a header-only request: the ETag where the server sends one, else its
@@ -586,6 +592,8 @@ async function startRunAi() {
     let end = await job.done.catch(() => job);
     if (end?.status === 'failed' && /rate-limit|HTTP 429/.test(String(end.reason || ''))) {
       await new Promise((r) => setTimeout(r, 60_000));
+      // Stop pressed during the minute's wait: do not start another paid run (Codex review, PR #1683).
+      if (runAi.stopped) break;
       job = generateAnswer({ ticker, name });
       end = await job.done.catch(() => job);
     }

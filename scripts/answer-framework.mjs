@@ -168,7 +168,10 @@ export function storeAnswerRecord(ticker, a, criteria) {
     if (keys.size && !keys.has(k)) continue;
     if (v && (v.score === null || Number.isInteger(v.score))) answers[k] = v;
   }
-  if (!Object.values(answers).some((v) => Number.isInteger(v.score))) return null;
+  // A pass/fail Governance gate is itself a usable answer (selectDue and the store accept a gate-only read),
+  // so an answer whose only finding is the gate is kept rather than dropped (Codex review, PR #1683).
+  const gated = a.gate && (a.gate.value === 'pass' || a.gate.value === 'fail');
+  if (!Object.values(answers).some((v) => Number.isInteger(v.score)) && !gated) return null;
   return { ticker, name: a.name || ticker, answeredAt: a.answeredAt, model: a.model || null, answerVersion: a.answerVersion ?? FA_ANSWER_VERSION,
     answers, gate: a.gate || null, evidenceKinds: Array.isArray(a.evidenceKinds) ? a.evidenceKinds : [], sourceCount: a.sourceCount ?? null, from: 'on-demand' };
 }

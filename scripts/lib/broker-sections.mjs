@@ -9,16 +9,42 @@
 //     the LONGEST such name when several do ("Siemens Energy India" over "Siemens"), none on a tie;
 //   - a row belongs to the report that resolves to the same NSE symbol (or, when either cannot be
 //     resolved, carries the same name);
+//   - a section whose heading continues the matched name with a group-business word ("Siemens Energy …"
+//     for the report "Siemens"), or whose longer heading resolves to a DIFFERENT company, is not filed —
+//     it is another company of the same group (Codex review, PR #1683);
 //   - a report given two sections, or two rows, that disagree on the target gets neither.
 // A company's own page wins over a table row. Pure — the resolver is passed in — so it is tested offline.
 
 const STOP = new Set(['ltd', 'limited', 'the', 'co']);
+
+// A word that, right after a company's name, names a distinct business of the same group ("Mahindra &
+// Mahindra Financial", "Siemens Energy"). One list, also read by build-broker-reports.mjs's resolver guard.
+export const GROUP_SUFFIX = new Set(['financial', 'finance', 'fin', 'services', 'hotels', 'hotel', 'realty', 'lifespace', 'holidays',
+  'logistics', 'ventures', 'capital', 'securities', 'insurance', 'life', 'housing', 'amc', 'asset', 'ports', 'sez', 'energy',
+  'power', 'renewables', 'green', 'infra', 'infrastructure', 'consumer', 'motors', 'steel', 'cement', 'chemicals', 'textiles',
+  'telecom', 'media', 'digital', 'investments', 'credit']);
 
 export function nameTokens(s) {
   return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((t) => t && !STOP.has(t));
 }
 const phrase = (s) => nameTokens(s).join(' ');
 const holds = (hay, needle) => needle && ` ${hay} `.includes(` ${needle} `);
+
+// Does the heading, where it names `name`, go on to name another company of the same group?
+function namesGroupCompany(head, name, ticker, resolve) {
+  const words = head.split(' ');
+  const size = name.split(' ').length;
+  for (let at = 0; at + size <= words.length; at += 1) {
+    if (words.slice(at, at + size).join(' ') !== name) continue;
+    if (GROUP_SUFFIX.has(words[at + size])) return true;
+    if (!ticker) continue;
+    for (let more = 1; more <= 3 && at + size + more <= words.length; more += 1) {
+      const longer = resolve(words.slice(at, at + size + more).join(' '))?.ticker || null;
+      if (longer && longer !== ticker) return true;
+    }
+  }
+  return false;
+}
 
 function one(list) {
   if (!list.length) return null;
@@ -36,6 +62,7 @@ export function perCompanyFigures(reports, figures, resolve = () => ({ ticker: n
   const out = new Map();
   if (!Array.isArray(reports) || !reports.length || !figures || typeof figures !== 'object') return out;
   const named = reports.map((r) => phrase(r.named));
+  const tickers = reports.map((r) => resolve(r.named)?.ticker || null);
 
   const bySection = new Map();
   for (const sec of Array.isArray(figures.sections) ? figures.sections : []) {
@@ -49,11 +76,11 @@ export function perCompanyFigures(reports, figures, resolve = () => ({ ticker: n
       else if (len === bestLen && named[best] !== n) tie = true;
     });
     if (best < 0 || tie) continue;
+    if (namesGroupCompany(head, named[best], tickers[best], resolve)) continue;
     if (!bySection.has(best)) bySection.set(best, []);
     bySection.get(best).push(sec);
   }
 
-  const tickers = reports.map((r) => resolve(r.named)?.ticker || null);
   const byRow = new Map();
   for (const row of Array.isArray(figures.rows) ? figures.rows : []) {
     if (!row?.name || row.target == null) continue;

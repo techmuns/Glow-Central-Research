@@ -385,7 +385,23 @@ SECTION_PAGES = 60
 _PRICE = r'(?:₹|rs\.?\s*|inr\s*)?([\d,]+(?:\.\d+)?)'
 _CMP_TP = re.compile(r'\bCMP\b[^\d₹]{0,12}' + _PRICE + r'[\s\S]{0,120}?\b(?:TP|Target(?:\s+price)?)\b[^\d₹]{0,12}' + _PRICE, re.I)
 _PAREN_PCT = re.compile(r'^\s*\(?\s*([+-]?\d+(?:\.\d+)?)\s*%\s*\)?')
-_RATING_ANY = re.compile(r'\b(' + _RATING_WORDS + r')\b', re.I)
+# A page's rating beside its CMP/TP box, read only where it is plainly the rating: a word printed IN
+# CAPITALS ("BUY"), after an explicit "Rating:" / "Reco:" field, straight after the printed upside
+# ("(+4%) Neutral"), or standing alone on its line or between "|" ("| Buy |") — the last two only when the
+# word starts with a capital. A lower-case verb in a sentence ("We hold EPS estimates") is not a rating,
+# and a case-insensitive search alone invented one (Codex review, PR #1683).
+_RATING_FIELD = re.compile(r'\b(?:rating|reco(?:mmendation)?)\b\s*[:\-]?\s*(' + _RATING_WORDS + r')\b', re.I)
+_RATING_AFTER_UPSIDE = re.compile(r'^[ \t]*\(?\s*[+-]?\d+(?:\.\d+)?\s*%\s*\)?[ \t]*(' + _RATING_WORDS + r')\b', re.I)
+_RATING_ALONE = re.compile(r'(?:^|\|)[ \t]*(' + _RATING_WORDS + r')[ \t]*(?=$|\|)', re.I | re.M)
+
+
+def _page_rating(after):
+    after = after or ''
+    for pattern, capital in ((_RATING_FIELD, False), (_RATING, False), (_RATING_AFTER_UPSIDE, True), (_RATING_ALONE, True)):
+        m = pattern.search(after)
+        if m and (not capital or m.group(1)[:1].isupper()):
+            return m.group(1).upper()
+    return None
 _ROW_NUM = r'([\d,]+(?:\.\d+)?)'
 _ROW_RATING_FIRST = re.compile(
     r'^\s*([A-Z][A-Za-z0-9&.\'()\- ]{1,60}?)\s+(' + _RATING_WORDS + r')\s+' + _ROW_NUM + r'\s+' + _ROW_NUM +
@@ -430,7 +446,7 @@ def company_figures(text):
                 target = None if not _sane_pair(cmp_, target) else target
             if target is not None and not _sane_pair(cmp_, target):
                 target = None
-            word = _RATING_ANY.search(after)
+            word = _page_rating(after)
             head = re.sub(r'\s+', ' ', page[:m.start()]).strip()[:160]
             # Page-local: the words read beside the figures come from this page only. A following page
             # may be another company's (a results note with no CMP/TP box), and nothing on it proves it
@@ -438,7 +454,7 @@ def company_figures(text):
             body = page
             if head and (target is not None or word):
                 sec = {'head': head, 'target': target, 'upsidePct': upside,
-                       'rating': word.group(1).upper() if word else None,
+                       'rating': word,
                        'revGrowth': _first(body, _REV_GROWTH), 'eps': _first(body, _EPS)}
                 sections.append({k: v for k, v in sec.items() if v is not None})
         for line in page.split('\n'):

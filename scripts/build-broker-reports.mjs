@@ -21,7 +21,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndex, resolveTicker, tokenise, matchStrength } from './lib/company-index.mjs';
 import { parseBrokerPost, mergeReports, BROKER_WINDOW_DAYS, STANCE_OF } from '../public/js/data/broker-reports-shared.js';
-import { perCompanyFigures } from './lib/broker-sections.mjs';
+import { perCompanyFigures, GROUP_SUFFIX } from './lib/broker-sections.mjs';
 import { telegramReadHealth } from '../public/js/data/telegram-health.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,10 +70,7 @@ const symbols = new Set(names.keys());
 // COMPANY. The index accepts "Mahindra & Mahindra" for a longer query because Moneycontrol cuts
 // names short — and so, with no M&M Financial in the index, "Mahindra & Mahindra Financial
 // Services" resolved to M&M. A trailing word that names a distinct group business refuses it.
-const GROUP_SUFFIX = new Set(['financial', 'finance', 'fin', 'services', 'hotels', 'hotel', 'realty', 'lifespace', 'holidays',
-  'logistics', 'ventures', 'capital', 'securities', 'insurance', 'life', 'housing', 'amc', 'asset', 'ports', 'sez', 'energy',
-  'power', 'renewables', 'green', 'infra', 'infrastructure', 'consumer', 'motors', 'steel', 'cement', 'chemicals', 'textiles',
-  'telecom', 'media', 'digital', 'investments', 'credit']);
+// GROUP_SUFFIX lives in ./lib/broker-sections.mjs, so the resolver and the PDF-section filing share one list.
 function groupCompanyGuard(named, ticker) {
   const tokens = tokenise(named);
   const best = index.entries.filter((e) => e.ticker === ticker).map((e) => ({ e, s: matchStrength(e, tokens) })).sort((a, b) => b.s - a.s)[0]?.e;
