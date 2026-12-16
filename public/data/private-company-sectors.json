@@ -38,6 +38,19 @@
    "confidence": "high",
    "note": "Name is truncated from the headline: the company is BimaPay (BimaPay Finsure). Listed NBFC Mufin Green Finance buying a 23% stake; a related-party deal (BimaPay is a Mufin promoter-group company)."
   },
+  "82e": {
+   "name": "82°E",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "A D2C skincare and self-care brand by Deepika Padukone selling clean, vegan beauty products",
+   "url": "https://tracxn.com/d/companies/82e/__Drtbc7N9D0Zz20UwalEPlyBtsBKvcy5GcoWYTbvUGIQ",
+   "publisher": "tracxn.com",
+   "quote": "It operates as a Provider of skincare products utilizing clinically tested, nature-based ingredients and cruelty-free, vegan formulations",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
+  },
   "a2b": {
    "name": "A2B",
    "sector": "Foodtech",
@@ -193,6 +206,19 @@
    "quote": "Akasa Air is India’s most dependable airline, offering warm and efficient customer service, reliable operations, and affordable fares",
    "confidence": "high",
    "note": "Unlisted airline, not a startup in the tech sense; the Dec 2026 round (Amansa Capital, MIT Investment Management plus existing backers) has no disclosed amount. Deal coverage: https://yourstory.com/2026/12/akasa-air-to-raise-funds-from-two-global-investors"
+  },
+  "aktoria": {
+   "name": "Aktoria",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Robotics",
+   "businessModel": "B2B",
+   "what": "Provides teleoperation services and real-world training data collection for robotics companies using trained robot operators worldwide",
+   "url": "https://www.business-standard.com/companies/start-ups/aktoria-raises-6-million-to-scale-real-world-data-collection-for-robots-126121501330_1.html",
+   "publisher": "business-standard.com",
+   "quote": "a teleoperation company that supplies real-world training data to developers of robot foundation models",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
   },
   "algorithmicbiologics": {
    "name": "Algorithmic Biologics",
@@ -1619,6 +1645,19 @@
    "confidence": "medium",
    "note": "B2B2C rests on the same profile: it integrates its courses into university degree programmes. Company website returned 503."
   },
+  "imgears": {
+   "name": "IM Gears",
+   "sector": "Enterprise Services",
+   "subsector": "Manufacturing services",
+   "businessModel": "B2B",
+   "what": "Manufactures high-precision forged and machined gears, shafts, and assemblies for automotive, aerospace, and industrial sectors",
+   "url": "https://imgears.com/",
+   "publisher": "imgears.com",
+   "quote": "IM Gears is part of global supply chains, providing high-precision solutions across for the automotive, aerospace, and industrial sectors",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
+  },
   "immergix": {
    "name": "Immergix",
    "sector": "Enterprise Services",
@@ -1795,6 +1834,19 @@
    "confidence": "medium",
    "note": "Karanja Terminal & Logistics Pvt Ltd, bought out of insolvency (CIRP) by listed Adani Ports; not a startup. New subsector: none of the Logistics subsectors covers a port."
   },
+  "kello": {
+   "name": "Kello",
+   "sector": "Enterprise Tech",
+   "subsector": "HR Tech",
+   "businessModel": "B2B",
+   "what": "AI-powered recruiting platform that finds, researches and reaches job candidates for companies",
+   "url": "https://economictimes.indiatimes.com/tech/funding/ai-recruitment-platform-kello-raises-3-7-million-led-by-peak-xv/articleshow/136770492.cms",
+   "publisher": "economictimes.indiatimes.com",
+   "quote": "Bengaluru-based AI recruiting startup Kello has raised $3.71 million (around Rs 33 crore) in a round led by Peak XV",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
+  },
   "khiladipro": {
    "name": "KhiladiPro",
    "sector": "Consumer Services",
@@ -1957,6 +2009,19 @@
    "quote": "It reportedly has a lending book of about Rs 500 crore and around 2 million loan accounts. It disburses credit with co-lending partners, and has lending partnerships with PayU and Finnable.",
    "confidence": "medium",
    "note": "Name is wrong: 'Lending Arm' is Flipkart's NBFC lending unit (reported as Flipkart Finance). Intra-Walmart-group transfer to PhonePe; the ₹56.7 Cr figure was not checked."
+  },
+  "licious": {
+   "name": "Licious",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "Licious is a D2C meat and seafood company that sells fresh chicken, mutton, and seafood online in India",
+   "url": "https://www.licious.in/",
+   "publisher": "licious.in",
+   "quote": "buy meat online anytime at your convenience. Indulge in our diverse selection: Chicken, Mutton, Seafood",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
   },
   "littleleap": {
    "name": "Little Leap",
@@ -3617,6 +3682,42 @@
    "why": "This is a subsidiary of a large listed conglomerate (L&T), not an independent startup",
    "method": "auto",
    "checkedAt": "2026-12-15T12:59:26.861Z"
+  },
+  "firstticket": {
+   "name": "First Ticket",
+   "why": "Headline describes a government official buying a cricket ticket, not a startup acquisition deal",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
+  },
+  "aiinfraarm": {
+   "name": "AI infra arm",
+   "why": "This is a subsidiary of a listed conglomerate (L&T), not an independent startup",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
+  },
+  "controlofyatraonline": {
+   "name": "Control Of Yatra Online",
+   "why": "Yatra Online is a listed company being acquired, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
+  },
+  "rcbdeal": {
+   "name": "RCB deal",
+   "why": "This is a listed company (TVS Motor) making a strategic investment in an IPL franchise acquisition vehicle, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
+  },
+  "rcbthroughtimescricket": {
+   "name": "RCB through Times Cricket LLP",
+   "why": "This is an investment in an IPL cricket franchise, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
+  },
+  "adityabirlarenewables": {
+   "name": "Aditya Birla Renewables",
+   "why": "This is a subsidiary of listed company Grasim Industries/Aditya Birla Group, not an independent startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-16T06:47:17.920Z"
   }
  },
  "notFound": {
@@ -3865,8 +3966,69 @@
     "name": "Yatra in deal",
     "at": "2026-12-15T12:59:26.861Z",
     "result": "found"
+   },
+   "kello": {
+    "name": "Kello",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "found"
+   },
+   "82e": {
+    "name": "82°E",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "found"
+   },
+   "firstticket": {
+    "name": "First Ticket",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "not-a-startup-deal"
+   },
+   "aiinfraarm": {
+    "name": "AI infra arm",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "not-a-startup-deal"
+   },
+   "controlofyatraonline": {
+    "name": "Control Of Yatra Online",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "not-a-startup-deal"
+   },
+   "licious": {
+    "name": "Licious",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "found"
+   },
+   "rcbdeal": {
+    "name": "RCB deal",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "not-a-startup-deal"
+   },
+   "rcbthroughtimescricket": {
+    "name": "RCB through Times Cricket LLP",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "not-a-startup-deal"
+   },
+   "aktoria": {
+    "name": "Aktoria",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "found"
+   },
+   "adityabirlarenewables": {
+    "name": "Aditya Birla Renewables",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "not-a-startup-deal"
+   },
+   "exmahindraexecutiveshumanizetech": {
+    "name": "Ex-Tech Mahindra Executives’ humanizetech.ai",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "not-found",
+    "why": "Sources only confirm funding and name but not enough detail on what the product automates"
+   },
+   "imgears": {
+    "name": "IM Gears",
+    "at": "2026-12-16T06:47:17.920Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-15T12:59:26.861Z"
+  "lastRunAt": "2026-12-16T06:47:17.920Z"
  }
 }
