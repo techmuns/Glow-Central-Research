@@ -8,10 +8,10 @@
     "financialYear": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=5"
   },
   "generator": "scripts/scrape-fpi-activity.mjs",
-  "capturedAt": "2026-12-16T08:07:39.176Z",
+  "capturedAt": "2026-12-16T22:16:25.534Z",
   "currency": "INR crore",
-  "asOn": "2026-12-15",
-  "flowsAsOn": "2026-12-15",
+  "asOn": "2026-12-16",
+  "flowsAsOn": "2026-12-16",
   "reportingDates": [
     "2024-01-01",
     "2024-01-02",
@@ -740,12 +740,13 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "archive": {
-    "count": 3359,
+    "count": 3360,
     "oldest": "2011-09-30",
-    "newest": "2026-12-15"
+    "newest": "2026-12-16"
   },
   "levels": [
     {
@@ -1515,6 +1516,17 @@
       "gsecVrr": 1520.525,
       "sdlVrr": 0,
       "corpBondVrr": 147976,
+      "gsecLongTerm": null,
+      "layout": "single-line"
+    },
+    {
+      "date": "2026-12-16",
+      "gsec": 76127.816,
+      "sdl": 2894.214,
+      "corpBond": 118730,
+      "gsecVrr": 1520.525,
+      "sdlVrr": 0,
+      "corpBondVrr": 147886,
       "gsecLongTerm": null,
       "layout": "single-line"
     }
@@ -2520,6 +2532,17 @@
       "mutualFunds": 18.18,
       "aifs": 0,
       "total": 2020.03
+    },
+    {
+      "date": "2026-12-16",
+      "equity": 2713.89,
+      "debtGeneral": -59.28,
+      "debtVrr": -1.9,
+      "debtFar": -368.63,
+      "hybrid": 23.68,
+      "mutualFunds": 24.18,
+      "aifs": 0,
+      "total": 2331.94
     }
   ],
   "months": [
@@ -2894,18 +2917,18 @@
     {
       "period": "2026-12",
       "partial": true,
-      "equity": 22001,
-      "debtGeneral": -1995,
-      "debtVrr": 112,
-      "debtFar": -4746,
-      "hybrid": -23,
-      "mfEquity": 141,
+      "equity": 24715,
+      "debtGeneral": -2054,
+      "debtVrr": 110,
+      "debtFar": -5114,
+      "hybrid": 1,
+      "mfEquity": 165,
       "mfDebt": 15,
       "mfHybrid": -6,
       "mfSolutionOriented": 0,
-      "mfOther": 140,
+      "mfOther": 141,
       "aifs": 0,
-      "total": 15640
+      "total": 17972
     }
   ],
   "calendarYears": [
@@ -2928,18 +2951,18 @@
     {
       "period": "2026",
       "partial": true,
-      "equity": -116655,
-      "debtGeneral": 59052,
-      "debtVrr": -21304,
-      "debtFar": 25022,
-      "hybrid": -6709,
-      "mfEquity": 11602,
+      "equity": -113941,
+      "debtGeneral": 58993,
+      "debtVrr": -21306,
+      "debtFar": 24654,
+      "hybrid": -6685,
+      "mfEquity": 11626,
       "mfDebt": -334,
       "mfHybrid": -380,
       "mfSolutionOriented": 0,
-      "mfOther": 636,
+      "mfOther": 637,
       "aifs": -3,
-      "total": -49072
+      "total": -46740
     }
   ],
   "financialYears": [
@@ -3059,7 +3082,7 @@
       "period": "2022-23",
       "partial": false,
       "equity": -37632,
-      "debtGeneral": -8938,
+      "debtGeneral": -8937,
       "debtVrr": 5814,
       "debtFar": 0,
       "hybrid": -181,
@@ -3069,7 +3092,7 @@
       "mfSolutionOriented": 0,
       "mfOther": 0,
       "aifs": 0,
-      "total": -40937
+      "total": -40936
     },
     {
       "period": "2023-24",
@@ -3122,18 +3145,18 @@
     {
       "period": "2026-27",
       "partial": true,
-      "equity": 14466,
-      "debtGeneral": 54676,
-      "debtVrr": -22908,
-      "debtFar": 14668,
-      "hybrid": -4913,
-      "mfEquity": 11146,
+      "equity": 17179,
+      "debtGeneral": 54617,
+      "debtVrr": -22909,
+      "debtFar": 14299,
+      "hybrid": -4890,
+      "mfEquity": 11169,
       "mfDebt": -56,
       "mfHybrid": -82,
       "mfSolutionOriented": 0,
-      "mfOther": 1102,
+      "mfOther": 1103,
       "aifs": 1,
-      "total": 68100
+      "total": 70431
     }
   ],
   "monthlyCoverage": [
@@ -3254,7 +3277,7 @@
     },
     {
       "period": "2026-12",
-      "days": 11,
+      "days": 12,
       "reconciles": true
     }
   ],
