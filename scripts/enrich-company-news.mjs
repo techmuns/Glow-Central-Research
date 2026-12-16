@@ -12,7 +12,7 @@ import { companyNewsArchiveRows, commitCompanyNewsArchive, observedCompanyArticl
 import { discoveryRange, discoverNewsRange, officialDocumentLinks, officialDocumentDate } from './lib/news-discovery.mjs';
 import { matchPortfolioNews } from '../public/js/data/portfolio-news-matching.js';
 import { fetchGoogleNews, GOOGLE_NEWS_LIMIT } from '../worker/free-news.mjs';
-import { fetchUpstoxNews } from './lib/upstox-news.mjs';
+import { fetchUpstoxNews, upstoxCheckedEntity } from './lib/upstox-news.mjs';
 
 const DATA = fileURLToPath(new URL('../public/data', import.meta.url));
 const BASE = 'https://glow-central-research.tech-441.workers.dev';
@@ -69,16 +69,33 @@ export async function enrichCompanyNews({ dataDir = DATA, baseUrl = BASE, fetche
   }
 
   // Upstox News for every listed holding, when the owner's read-only token is configured.
+  // A listed holding Upstox read in full is a news check of its own, written per entity beside the
+  // name-search watermarks (index.json -> sourceChecks). A holding with no NSE symbol is not marked:
+  // Upstox answers quietly for an instrument it does not know, so silence there proves nothing.
   let upstox = { configured: false };
+  const sourceChecks = structuredClone(index.sourceChecks || {});
   if (upstoxToken) {
+    let checked = new Set(), failed = false;
     try {
       const result = await fetchUpstoxNews({ entities, token: upstoxToken, fetcher });
       for (const { entity, row } of result.rows) incoming.push(...observedCompanyArticles([row], entity, 'upstox-news', at));
+      checked = new Set(result.checkedKeys || []);
       upstox = { configured: true, tokenSource: upstoxTokenSource, checkedAt: at, instruments: result.instruments, requests: result.requests,
         articles: result.rows.length, failedRequests: result.errors.length, errors: result.errors.slice(0, 5) };
     } catch (err) {
+      failed = true;
       upstox = { configured: true, tokenSource: upstoxTokenSource, checkedAt: at, error: String(err?.message || err).slice(0, 160) };
     }
+    let checkedEntities = 0;
+    for (const entity of entities) {
+      if (!entity.ticker || /^\d+$/.test(String(entity.ticker))) continue;
+      const ok = !failed && upstoxCheckedEntity(entity, checked);
+      const previous = sourceChecks[entity.entityId]?.upstox || {};
+      sourceChecks[entity.entityId] = { ...sourceChecks[entity.entityId],
+        upstox: { ...previous, lastAttemptAt: at, ...(ok ? { lastSuccessAt: at, error: null } : { error: 'upstox-read-failed' }) } };
+      if (ok) checkedEntities++;
+    }
+    upstox.checkedEntities = checkedEntities;
   }
 
   const documents = companyNewsArchiveRows(dir).filter(r => r.discoverySource === 'official-ir');
@@ -181,7 +198,7 @@ export async function enrichCompanyNews({ dataDir = DATA, baseUrl = BASE, fetche
     documentsRead: docsRead, documentsPending: docQueue.length - docsSucceeded,
     note: 'Additive global and IR discovery; search-provider coverage is not exhaustive. Pending date partitions, document failures and stale queries remain retryable.' };
   writeJson(join(dir, 'discovery.json'), { ...state, coverage });
-  const archive = commitCompanyNewsArchive({ dir, entities, articles: incoming, capturedAt: at });
+  const archive = commitCompanyNewsArchive({ dir, entities, articles: incoming, capturedAt: at, sourceChecks });
   const byTicker = { ...head.byTicker };
   for (const entity of entities) delete byTicker[entity.key];
   const entityById = new Map(entities.map(e => [e.entityId, e]));

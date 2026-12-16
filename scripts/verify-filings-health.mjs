@@ -243,6 +243,40 @@ for (const [label, mutate, code] of [
   assert(!result.ok && result.findings.some(f => f.source === 'news' && f.code === code), label);
   assert(!JSON.stringify(result).includes('secret'));
 }
+
+// A listed holding Upstox read in full inside the window WAS checked: a refused, unfinished or
+// overdue name search becomes a named warning, never a silence. A tickerless holding, or an Upstox
+// read older than the window, keeps the critical finding (16 Dec 2026, "use Upstox more").
+{
+  const listed = structuredClone(healthy);
+  const old = new Date(now - 7 * 3600000).toISOString();
+  listed.news.entities.push({ entityId: 'isin:INE000A01011', key: 'LISTED', ticker: 'LISTED', queries: ['Listed Ltd'] });
+  listed.news.queries['isin:INE000A01011'] = { 'Listed Ltd': { lastAttemptAt: recent, lastSuccessAt: old, error: { reason: 'rate-limited' } } };
+  const softened = (value) => assess(value).findings.filter((f) => f.source === 'news');
+  assert(softened(listed).some((f) => f.code === 'company-check-overdue' && f.severity === 'critical' && f.affected.includes('LISTED')),
+    'no Upstox read: an overdue listed holding stays critical');
+  listed.news.sourceChecks = { 'isin:INE000A01011': { upstox: { lastAttemptAt: recent, lastSuccessAt: recent, error: null } } };
+  const read = assess(listed);
+  assert.equal(read.ok, true, 'a fresh Upstox read keeps the gate green');
+  assert.equal(read.status, 'degraded', 'and still names the degraded search');
+  for (const code of ['search-overdue-upstox-read', 'search-failed-upstox-read']) {
+    assert(read.findings.some((f) => f.code === code && f.severity === 'warning' && f.affected.includes('LISTED')), code);
+  }
+  const tickerless = structuredClone(listed);
+  tickerless.news.entities.at(-1).ticker = null;
+  assert(assess(tickerless).findings.some((f) => f.code === 'company-check-overdue' && f.severity === 'critical'),
+    'a holding with no NSE symbol has no Upstox read to lean on');
+  const stale = structuredClone(listed);
+  stale.news.sourceChecks['isin:INE000A01011'].upstox.lastSuccessAt = old;
+  assert(assess(stale).findings.some((f) => f.code === 'company-check-overdue' && f.severity === 'critical'), 'an old Upstox read is no check');
+  const future = structuredClone(listed);
+  future.news.sourceChecks['isin:INE000A01011'].upstox.lastSuccessAt = new Date(now + 3600000).toISOString();
+  assert(!assess(future).ok, 'a future Upstox time is no check');
+  const never = structuredClone(listed);
+  delete never.news.queries['isin:INE000A01011'];
+  assert(assess(never).findings.some((f) => f.code === 'company-never-checked' && f.severity === 'critical'),
+    'a name never searched stays critical: Upstox reads seven days, not the history');
+}
 for (const fixture of [null, { posts: [], failed: [], capturedAt: null },
   { posts: [{ text: 'retained' }], failed: [], capturedAt: recent, collection: { status: 'disabled' } },
   { posts: [], failed: [], capturedAt: recent, collection: { status: 'unavailable' } }]) {

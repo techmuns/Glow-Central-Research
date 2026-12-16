@@ -78,6 +78,16 @@ export function assessFilingsHealth(captures, { now = Date.now(), sources = Obje
         if (!groups.has(code)) groups.set(code, new Set());
         groups.get(code).add(entity);
       };
+      // A listed holding whose news Upstox read in full inside the same window WAS checked, so a
+      // name search Google refused or has not reached yet is a degraded second source (a warning,
+      // still named) rather than an unchecked company. A holding with no NSE symbol has no such read.
+      const upstoxRead = (entity) => {
+        if (!entity.ticker) return false;
+        const at = stamp(body.sourceChecks?.[entity.entityId]?.upstox?.lastSuccessAt);
+        return Number.isFinite(at) && at <= now + 600000 && now - at <= FILINGS_HEALTH_LIMITS.newsHours * 3600000;
+      };
+      const SEARCH_ONLY = { 'company-check-overdue': 'search-overdue-upstox-read', 'source-read-failed': 'search-failed-upstox-read',
+        'company-reads-incomplete': 'search-incomplete-upstox-read' };
       const seen = new Set();
       for (const entity of body.entities) {
         if (!object(entity) || typeof entity.entityId !== 'string' || !entity.entityId || seen.has(entity.entityId) ||
@@ -86,24 +96,27 @@ export function assessFilingsHealth(captures, { now = Date.now(), sources = Obje
         }
         seen.add(entity.entityId);
         const key = entity.key || entity.ticker || entity.entityId;
+        const read = upstoxRead(entity);
+        const searchGroup = (code) => group(read && SEARCH_ONLY[code] || code, key);
         for (const query of new Set(entity.queries)) {
           const entry = body.queries[entity.entityId]?.[query];
           if (!object(entry) || !entry.lastSuccessAt) group('company-never-checked', key);
           if (!object(entry)) continue;
-          if (entry.error) group(['no-token', 'unauthorised'].includes(entry.error.reason) ? 'authentication-failed' : 'source-read-failed', key);
+          if (entry.error) searchGroup(['no-token', 'unauthorised'].includes(entry.error.reason) ? 'authentication-failed' : 'source-read-failed');
           if (entry.lastSuccessAt) {
             const success = stamp(entry.lastSuccessAt);
             if (!Number.isFinite(success) || success > now + 600000) group('invalid-check-time', key);
-            else if (now - success > FILINGS_HEALTH_LIMITS.newsHours * 3600000) group('company-check-overdue', key);
+            else if (now - success > FILINGS_HEALTH_LIMITS.newsHours * 3600000) searchGroup('company-check-overdue');
           }
           // A newer attempt without a matching success is unfinished even if a checkpoint forgot
           // to include an error. Zero results from a completed query are valid, not a failure.
           const attempt = stamp(entry.lastAttemptAt);
           if (!Number.isFinite(attempt) || attempt > now + 600000) group('invalid-check-time', key);
-          else if (entry.lastSuccessAt && attempt > stamp(entry.lastSuccessAt)) group('company-reads-incomplete', key);
+          else if (entry.lastSuccessAt && attempt > stamp(entry.lastSuccessAt)) searchGroup('company-reads-incomplete');
         }
       }
-      for (const [code, affected] of groups) add(source, code, 'critical', [...affected]);
+      const softened = new Set(Object.values(SEARCH_ONLY));
+      for (const [code, affected] of groups) add(source, code, softened.has(code) ? 'warning' : 'critical', [...affected]);
     } else if (source === 'company') {
       if (body.version !== 1 || !Array.isArray(body.companies) || !body.companies.length || body.companies.some((c) => !object(c) || typeof c.ticker !== 'string' || !/^[A-Z0-9&._-]{1,80}$/.test(c.ticker)) || !object(body.sources)) {
         add(source, 'invalid-capture', 'critical'); continue;

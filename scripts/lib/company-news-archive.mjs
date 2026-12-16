@@ -143,7 +143,7 @@ export function companyNewsArchiveRows(dir) {
  * File every supplied observation, then rewrite only the shards it touched.
  * Existing shards absent from this run are retained and remain in the manifest.
  */
-export function commitCompanyNewsArchive({ dir, articles = [], entities = [], universeEntities = null, capturedAt = new Date().toISOString(), queries = null, overlapHours = DEFAULT_OVERLAP_HOURS, archivePrefix = 'company-news' }) {
+export function commitCompanyNewsArchive({ dir, articles = [], entities = [], universeEntities = null, capturedAt = new Date().toISOString(), queries = null, sourceChecks = null, overlapHours = DEFAULT_OVERLAP_HOURS, archivePrefix = 'company-news' }) {
   const previous = readCompanyNewsIndex(dir);
   const buckets = new Map();
   for (const row of articles) {
@@ -192,6 +192,9 @@ export function commitCompanyNewsArchive({ dir, articles = [], entities = [], un
     entities,
     ...(universeEntities ? { universeEntities } : {}),
     queries: queries || previous.queries || {},
+    // Per-entity reads by a source other than the name search (Upstox News), each with its own
+    // attempt and success times. Kept from the previous index when this writer did not read one.
+    ...(sourceChecks || previous.sourceChecks ? { sourceChecks: sourceChecks || previous.sourceChecks } : {}),
     archive,
     articleCount: archive.reduce((sum, item) => sum + item.count, 0),
   };

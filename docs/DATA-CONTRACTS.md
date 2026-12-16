@@ -4022,6 +4022,25 @@ identity registry, per-alias success watermarks and shard manifest. Established 
 48 hours; newly reviewed names backfill 30 days. Captured rows are append-only, and successful
 empty reads cannot retract them. Topic, materiality and portfolio filters run only in consumers.
 
+**Upstox News counts as a check for listed holdings (16 December 2026).** The enrichment step reads
+Upstox News with `UPSTOX_ANALYTICS_TOKEN`, or, when that is not set, the `UPSTOX_ACCESS_TOKEN` the
+breakout capture already holds. A holding with an NSE symbol whose every instrument key was in a
+batch Upstox answered in full gets `index.json → sourceChecks[entityId].upstox = { lastAttemptAt,
+lastSuccessAt, error }` (merged on publication like the search watermarks: the newest attempt owns
+its error, the latest success survives). A batch that failed, or had more pages than one run reads,
+marks nothing; a holding with no NSE symbol is never marked, because Upstox answers quietly for an
+instrument it does not know. Two consumers read it:
+
+- **Health.** For a holding Upstox read inside the four-hour window, an overdue, refused or
+  unfinished Google search is a named *warning* (`search-overdue-upstox-read`,
+  `search-failed-upstox-read`, `search-incomplete-upstox-read`) instead of a critical finding. A
+  name never searched (`company-never-checked`) stays critical, because Upstox reads seven days and
+  the search is what backfills history. A tickerless holding, an Upstox read older than the window
+  or one dated in the future leans on nothing.
+- **Search order.** The capture gives the name search's limited queries to the company read longest
+  ago by ANY source (`lastNewsCheckAt` in `scripts/lib/upstox-news.mjs`), so a listed holding Upstox
+  read on the last walk waits behind a company nothing else reads.
+
 **On-open freshness re-reads the FILE; it never performs the forty-company walk.**
 `js/data/capture-watchdog.js` compares the capture timestamps with source-specific windows,
 dispatches only the workflow that is behind, and calls `refreshSnapshot()` when the new deployment

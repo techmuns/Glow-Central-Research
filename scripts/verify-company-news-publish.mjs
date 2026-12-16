@@ -29,7 +29,7 @@ const digest = dir => {
   };
   walk(dir); return entries;
 };
-function capture(name, { entities, universeEntities = [], rows, archived = [], at, queries = {}, discovery = null, extraBuckets = {}, maxBytes } = {}) {
+function capture(name, { entities, universeEntities = [], rows, archived = [], at, queries = {}, sourceChecks = null, discovery = null, extraBuckets = {}, maxBytes } = {}) {
   const dir = join(scratch, name); mkdirSync(dir, { recursive: true });
   const byTicker = Object.fromEntries([['A', rows], ...Object.entries(extraBuckets)]);
   writeNewsJson(join(dir, 'news.json'), { capturedAt: at, newsUpdatedAt: at, from: '2026-08-08', entities, universeEntities,
@@ -47,7 +47,7 @@ function capture(name, { entities, universeEntities = [], rows, archived = [], a
     archive.push({ month, file, count: articles.length });
   }
   writeNewsJson(join(dir, 'company-news/index.json'), { createdAt: oldAt, updatedAt: at, entities, universeEntities, queries, archive,
-    articleCount: archived.length });
+    articleCount: archived.length, ...(sourceChecks ? { sourceChecks } : {}) });
   if (discovery) writeNewsJson(join(dir, 'company-news/discovery.json'), discovery);
   return dir;
 }
@@ -86,11 +86,14 @@ try {
   const target = capture('target', { entities: [A, NEW], at: mainAt,
     universeEntities: [entity('UNIVERSEMAIN', { portfolio: false })],
     rows: [row('main'), duplicateMain, historical], archived: [row('archive-main'), document],
-    queries: { A: { A: good(mainAt) }, NEW: {} }, discovery: discovery(mainAt, current) });
+    queries: { A: { A: good(mainAt) }, NEW: {} }, discovery: discovery(mainAt, current),
+    sourceChecks: { A: { upstox: { lastAttemptAt: mainAt, lastSuccessAt: mainAt, error: null } } } });
   const source = capture('source', { entities: [entity('A', { aliases: ['Stale capture alias'] }), EXIT, LIVE], at: newAt,
     universeEntities: [entity('UNIVERSESUNDAY', { portfolio: false })],
     rows: [row('capture'), duplicateCapture, row('same', { title: 'Corrected headline at identical URL' })],
     archived: [row('archive-source')], queries: { A: { A: good(newAt) }, EXIT: { EXIT: good(newAt) }, LIVE: { LIVE: good(newAt) } },
+    sourceChecks: { A: { upstox: { lastAttemptAt: newAt, lastSuccessAt: oldAt, error: 'upstox-read-failed' } },
+      LIVE: { upstox: { lastAttemptAt: newAt, lastSuccessAt: newAt, error: null } } },
     extraBuckets: JSON.parse('{"__proto__":[]}'), discovery: discovery(newAt, incoming) });
   const sourceBefore = digest(source);
   const report = mergeCaptureData(source, target, { baselineIndex, baselineDiscovery });
@@ -111,6 +114,9 @@ try {
   assert.equal(original.firstSeenAt, duplicateCapture.firstSeenAt); assert.equal(original.lastSeenAt, newAt);
   assert.deepEqual(new Set(original.matchedQueries), new Set(['A', 'alias']));
   assert.equal(head.queryCoverage.publicationUnverifiedQueries, 1, 'new current-main identity is not falsely reported checked');
+  assert.deepEqual(index.sourceChecks.A.upstox, { lastAttemptAt: newAt, lastSuccessAt: mainAt, error: 'upstox-read-failed' },
+    "Upstox reads merge like search watermarks: the newest attempt owns its error, main's later success survives");
+  assert.equal(index.sourceChecks.LIVE.upstox.lastSuccessAt, newAt, "the capture's Upstox read reaches main");
   const combinedDiscovery = read(target, 'company-news/discovery.json');
   assert.deepEqual(combinedDiscovery.queries['A|ALL|A'].pending, [pendingCapture, pendingMain]);
   assert.equal(combinedDiscovery.coverage.documentsPending, 1, 'target-only unread IR document is not hidden by newer scalar zero');

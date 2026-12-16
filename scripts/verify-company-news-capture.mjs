@@ -155,6 +155,30 @@ try {
   assert.deepEqual(emptyUniverse.byTicker.UNIVERSEA.map(row => row.url), universeRows.map(row => row.url), 'an empty universe response retains observed news');
   assert((await readJson(join(dataDir, 'company-news/index.json'))).articleCount >= 4, 'universe news is retained permanently');
 
+  // The name search's few queries a walk go to the company read longest ago by ANY source: a listed
+  // holding Upstox read since its last search waits behind one nothing else reads (16 Dec 2026).
+  const ordering = await readJson(join(dataDir, 'company-news/index.json'));
+  const stamp = (hours) => new Date(now - hours * 3600000).toISOString();
+  const searched = (hours) => ({ lastAttemptAt: stamp(hours), lastSuccessAt: stamp(hours), lastResultCount: 0, error: null });
+  ordering.queries['isin:INE000000001'] = { 'Alpha Solar Limited': searched(10) };
+  ordering.queries['isin:INE000000002'] = { 'Private Beta Limited': searched(6), BetaPay: searched(6) };
+  delete ordering.sourceChecks;
+  await writeFile(join(dataDir, 'company-news/index.json'), JSON.stringify(ordering));
+  mode = 'empty';
+  await runCapture({ maxQueries: '1' });
+  assert.deepEqual(calls.splice(0).map(call => call.query), ['Alpha Solar Limited'], 'with no other read, the stalest search goes first');
+  const read = await readJson(join(dataDir, 'company-news/index.json'));
+  read.queries['isin:INE000000001'] = { 'Alpha Solar Limited': searched(10) };
+  read.queries['isin:INE000000002'] = { 'Private Beta Limited': searched(6), BetaPay: searched(6) };
+  read.sourceChecks = { 'isin:INE000000001': { upstox: { lastAttemptAt: stamp(1), lastSuccessAt: stamp(1), error: null } },
+    'isin:INE000000002': { upstox: { lastAttemptAt: stamp(1), lastSuccessAt: stamp(1), error: null } } };
+  await writeFile(join(dataDir, 'company-news/index.json'), JSON.stringify(read));
+  await runCapture({ maxQueries: '1' });
+  assert.notEqual(calls.splice(0)[0].query, 'Alpha Solar Limited',
+    'an Upstox-read listed holding waits; a tickerless one cannot lean on an Upstox read');
+  assert.equal((await readJson(join(dataDir, 'company-news/index.json'))).sourceChecks['isin:INE000000001'].upstox.lastSuccessAt, stamp(1),
+    'the capture keeps the Upstox reads it did not make');
+
   console.log('PASS company-news capture: real scheduled script, primary/alias watermarks, tickerless ISIN rows, permanent empty-safe archive and last-good failure retention verified');
 } finally {
   await new Promise((resolve) => server.listening ? server.close(resolve) : resolve());
