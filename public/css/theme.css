@@ -1745,6 +1745,16 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
    it. Semantic dots only: emerald = saved, amber = could not check or not saved yet. Only transform
    and opacity animate; the spinner is the one constant motion and stops under reduced motion. */
 .fwd-report-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+/* 17 Dec 2026: the two report buttons sit together at the right edge, one height. */
+.fwd-report-head > .fwd-report-actions { flex: none; margin-left: auto; }
+.fwd-report-actions .fwd-run, .fwd-report-actions .fwd-regen { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding-block: 0; font-size: 13px; }
+/* The framework's own Regenerate with AI sits on its section heading, not in the popup's top bar. */
+.fwd-sh-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; margin: 22px 0 6px; }
+.fwd-sh-row .fwd-sh { margin: 0; }
+.fwd-sh-row .fwd-fw-ai { margin-left: auto; }
+/* Sources last: the list is moved here after the report paints; nothing shows without a report. */
+.fwd-sources-end { margin-top: 22px; }
+.fwd-sources-end:empty, .fwd-idea:not(:has([data-fwd-report-out] .fwi-sheet)) .fwd-sources-end { display: none; }
 .fwd-report-actions:empty { display: none; }
 .fwd-report-actions button { transition: transform 160ms var(--fwd-ease); }
 .fwd-report-actions button:active:not(:disabled) { transform: scale(0.97); }

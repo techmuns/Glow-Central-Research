@@ -106,7 +106,7 @@ console.log('PASS broker posts: sees / downside / initiation / digest colon and 
   execFileSync(process.execPath, ['scripts/build-broker-reports.mjs', 'public/data/telegram-posts.json', out], { env: { ...process.env, BROKER_NOW_MS: String(newest) }, stdio: 'pipe' });
   const file = JSON.parse(readFileSync(out, 'utf8'));
   assert.equal(file.schemaVersion, 1);
-  assert(file.reports.length > 50, 'the last 30 days of the capture carry broker reports');
+  assert(file.reports.length > 50, 'the window of the capture carries broker reports');
   assert(readFileSync(out).length < 600_000, 'small enough for the landing tab');
   const named = (re) => file.reports.filter((r) => re.test(r.named));
   for (const r of named(/^Mahindra & Mahindra Financial/i)) assert.notEqual(r.ticker, 'M&M', 'a group company is never filed under its parent');

@@ -20,7 +20,9 @@
 // and merged in build-broker-reports.mjs; this pure parser reads only the post's text and file name.
 
 export const BROKER_FEED = 'broker-reports';
-export const BROKER_WINDOW_DAYS = 30;
+// 60 days (17 Dec 2026, was 30): a company the Street covers every few weeks showed one note or none,
+// so the popup's "What the Street says" read as a single, often figure-less, view.
+export const BROKER_WINDOW_DAYS = 60;
 
 /** The broker's own rating word, and the stance it states. Nothing else maps to a stance. */
 export const STANCE_OF = {

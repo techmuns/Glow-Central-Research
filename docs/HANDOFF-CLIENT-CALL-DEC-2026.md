@@ -768,13 +768,19 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   "returnSinceResultPct"), the popup says a report takes 2 to 4 minutes (it said half a minute), and the
   stream's last event carries Claude's own token counts so one run can be costed exactly. The user then
   asked for one real run on Astra Microwave, saved for the client.
-- **17 Dec 2026 — 5-Minute Idea read the wrong evidence (PR to follow)** — the first real run (3 min 25 s,
+- **17 Dec 2026 — 5-Minute Idea read the wrong evidence (PR #1689)** — the first real run (3 min 25 s,
   saved) said Astra Microwave had no revenue, profit, margin or P/E data and no recent announcement. Two
   causes: the evidence was retrieved on the whole report template, whose words ("fact", "total",
   "investor", broker names) matched six companies and turned it into a portfolio-wide comparison that
   took 62K of the 90K budget, with a window cut to a broker note's date; and the financials block reads a
   file of 181 companies. Now retrieval names only the company, and the financials fall back to the
   Framework screen's file (~5,600 companies). Re-run once on Astra Microwave and saved; PDF sent.
+- **17 Dec 2026 — popup tidy-up (PR to follow)** — the user: two Regenerate buttons, sources must be
+  last, only 1-2 broker reports and blank columns. The framework's Regenerate with AI moved from the top bar
+  to the Framework tab's heading; the 5-Minute Idea's Save as PDF and Regenerate sit together at the right,
+  one height; the sources list is moved to the very end of the tab (after Company KPIs) and of the PDF;
+  broker reports keep 60 days, not 30 (Astra had one figure-less note in 30 days; the 23 Oct Systematix
+  initiation and 17 Nov ICICI Direct note were older). 90 days would cross the 600 KB landing-file bound.
 
 ## Full transcript (as shared by the user, unedited)
 

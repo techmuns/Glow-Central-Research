@@ -47,6 +47,13 @@ function renderReport(out, text, streaming) {
     const ticker = out?.closest?.('[data-fwd-ticker]')?.dataset.fwdTicker || '';
     renderIdeaReport(out, text, { streaming: !!streaming, resolve: reportSourceResolver(ticker) });
   } catch { if (out) out.textContent = String(text || ''); }
+  // The user (17 Dec 2026): sources go LAST in the 5-Minute Idea. The report draws its numbered list at
+  // the foot of its own sheet, but The numbers, What the Street says and Company KPIs follow the sheet,
+  // so the list is moved to the end of the whole view after every paint.
+  try {
+    const end = out?.closest?.('.fwd-idea')?.querySelector('[data-fwd-sources-end]');
+    if (end) { const list = out.querySelector('.fwi-sources'); end.replaceChildren(...(list ? [list] : [])); }
+  } catch { /* the list simply stays where the report drew it */ }
 }
 
 // Which of a report's "[Dashboard: …]" citations can be opened, and where (G2 — "make the citation
@@ -501,6 +508,7 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
     ${streetView(company.ticker, company.name)}
     ${kpiSectionHtml(company.ticker, company.name)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
+    <div class="fwd-sources-end" data-fwd-sources-end></div>
   </div>`;
 }
 
@@ -654,7 +662,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   const html = `<div class="fwd" data-fwd-ticker="${escapeHtml(company.ticker || '')}">
     <header class="fwd-hero">
       <div class="fwd-hero-id"><h3>${escapeHtml(company.name || company.ticker || '')}</h3><p>${sub}</p>${thumbHtml(row?.key || company.key || company.ticker)}</div>
-      <div class="fwd-hero-right"><div class="fwd-hero-ai" data-fwd-regen-ai></div><span data-fwd-total>${totalBadge(row, criteriaLen)}</span><button type="button" class="fwd-full-btn" data-fwd-full-toggle aria-pressed="false" aria-label="Full screen" title="Full screen">⤢</button><button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
+      <div class="fwd-hero-right"><span data-fwd-total>${totalBadge(row, criteriaLen)}</span><button type="button" class="fwd-full-btn" data-fwd-full-toggle aria-pressed="false" aria-label="Full screen" title="Full screen">⤢</button><button type="button" class="fwd-x" data-modal-close aria-label="Close">×</button></div>
     </header>
     <div class="fwd-switch" role="tablist" aria-label="View">
       <button type="button" class="fwd-seg fwd-seg-on" data-fwd-view="framework" role="tab" aria-selected="true">Framework</button>
@@ -662,7 +670,7 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     </div>
     <div class="fwd-body">
       <div data-fwd-panel="framework">
-        <div class="fwd-sh">The framework</div>
+        <div class="fwd-sh-row"><div class="fwd-sh">The framework</div><div class="fwd-hero-ai fwd-fw-ai" data-fwd-regen-ai></div></div>
         <div data-fwd-fw-body>${frameworkBody(criteria, row, fund, company)}</div>
       </div>
       <div data-fwd-panel="idea" hidden>${ideaBody({ company, criteria, row, fund, hasFull: !!onOpenFull })}</div>
