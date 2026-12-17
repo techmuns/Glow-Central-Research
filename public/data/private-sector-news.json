@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T03:07:02.652Z",
+ "newsCapturedAt": "2026-12-17T05:24:05.283Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -559,6 +559,15 @@
    "count": 46,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/world-news/legacy-system-was-impacted-in-cybersecurity-incident-us-justice-dept-126121700121_1.html",
+     "title": "'Legacy system' was impacted in cybersecurity incident: US Justice Dept",
+     "url": "https://www.business-standard.com/world-news/legacy-system-was-impacted-in-cybersecurity-incident-us-justice-dept-126121700121_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T03:01:08.000Z",
+     "firstSeenAt": "2026-12-17T03:10:23.497Z",
+     "term": "cybersecurity"
+    },
+    {
      "id": "business-standard:www.business-standard.com/companies/news/carrier-targets-1-billion-india-revenue-by-2030-bets-on-data-centre-boom-126121501285_1.html",
      "title": "Carrier targets $1 billion India revenue by 2030, bets on data centre boom",
      "url": "https://www.business-standard.com/companies/news/carrier-targets-1-billion-india-revenue-by-2030-bets-on-data-centre-boom-126121501285_1.html",
@@ -818,15 +827,6 @@
      "at": "2026-11-26T02:53:31.000Z",
      "firstSeenAt": "2026-11-26T04:03:57.406Z",
      "term": "data centre"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/data-centres-in-space-spacex-gets-approval-for-a-million-satellite-network-126112600061_1.html",
-     "title": "Data centres in space? SpaceX gets approval for a million-satellite network",
-     "url": "https://www.business-standard.com/world-news/data-centres-in-space-spacex-gets-approval-for-a-million-satellite-network-126112600061_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T02:47:09.000Z",
-     "firstSeenAt": "2026-11-26T02:55:26.435Z",
-     "term": "Data centres"
     }
    ]
   },
@@ -1318,8 +1318,35 @@
    ]
   },
   "AI": {
-   "count": 459,
+   "count": 457,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/ai-bubble-hyperscaler-credit-risks-top-market-concerns-56-expect-capex-cuts-bofa/articleshow/136807152.cms",
+     "title": "AI bubble, hyperscaler credit risks top market concerns; 56% expect capex cuts: BofA",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/ai-bubble-hyperscaler-credit-risks-top-market-concerns-56-expect-capex-cuts-bofa/articleshow/136807152.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T02:29:30.000Z",
+     "firstSeenAt": "2026-12-17T03:10:23.497Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/chinese-companies-hunt-for-access-to-ai-chips-in-cat-and-mouse-game-with-us/articleshow/136807066.cms",
+     "title": "Chinese cos hunt AI chips access in game with US",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/chinese-companies-hunt-for-access-to-ai-chips-in-cat-and-mouse-game-with-us/articleshow/136807066.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T02:23:21.000Z",
+     "firstSeenAt": "2026-12-17T03:10:23.497Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/business/spacex-developing-in-house-ai-chip-with-broadcom-sources-say/articleshow/136806021.cms",
+     "title": "SpaceX developing AI chips with Broadcom",
+     "url": "https://economictimes.indiatimes.com/news/international/business/spacex-developing-in-house-ai-chip-with-broadcom-sources-say/articleshow/136806021.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T01:03:18.000Z",
+     "firstSeenAt": "2026-12-17T03:10:23.497Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement-11797456758820.html",
      "title": "Google says it will let schools turn off its AI features following a $1B settlement",
@@ -1561,33 +1588,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-16T00:30:00.000Z",
      "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/96-since-july-and-still-holding-the-ai-pick-most-investors-might-have-sold-5759752",
-     "title": "+96% since July and still holding: The AI pick most investors might have sold",
-     "url": "https://in.investing.com/news/stock-market-news/96-since-july-and-still-holding-the-ai-pick-most-investors-might-have-sold-5759752",
-     "publisher": "Investing.com",
-     "at": "2026-12-15T23:38:09.000Z",
-     "firstSeenAt": "2026-12-16T08:23:21.174Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/india/pm-modi-calls-for-g20-push-on-energy-security-grid-equipment-critical-minerals-and-ai-regulation/articleshow/136767769.cms",
-     "title": "Modi calls for G20 push on energy, minerals & AI",
-     "url": "https://economictimes.indiatimes.com/news/india/pm-modi-calls-for-g20-push-on-energy-security-grid-equipment-critical-minerals-and-ai-regulation/articleshow/136767769.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-15T17:43:13.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/j-p-morgan-jefferies-cut-sp-500-targets-as-ai-risks-and-fed-uncertainty-cloud-outlook/articleshow/136767535.cms",
-     "title": "JP Morgan, Jefferies cut S&P 500 targets as AI risks and Fed uncertainty cloud outlook",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/j-p-morgan-jefferies-cut-sp-500-targets-as-ai-risks-and-fed-uncertainty-cloud-outlook/articleshow/136767535.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-15T17:37:25.000Z",
-     "firstSeenAt": "2026-12-15T20:22:38.485Z",
      "term": "AI"
     }
    ]
@@ -4007,8 +4007,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 50,
+   "count": 51,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/reliance-joins-repsol-ongc-for-7-5-bn-heavy-oil-project-in-venezuela-126121700045_1.html",
+     "title": "Reliance joins Repsol, ONGC for $7.5 bn heavy oil project in Venezuela",
+     "url": "https://www.business-standard.com/industry/news/reliance-joins-repsol-ongc-for-7-5-bn-heavy-oil-project-in-venezuela-126121700045_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T02:28:28.000Z",
+     "firstSeenAt": "2026-12-17T03:10:23.497Z",
+     "term": "ONGC"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/india-us-trade-deal-to-benefit-lng-lpg-imports-more-than-crude-oil-flows-126121601006_1.html",
      "title": "India-US trade deal to benefit LNG, LPG imports more than crude oil flows",
@@ -4269,20 +4278,11 @@
      "at": "2026-12-01T07:08:19.000Z",
      "firstSeenAt": "2026-12-01T08:51:14.133Z",
      "term": "Crude oil"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/blue-energy-motors-launches-india-s-first-amt-equipped-lng-heavy-duty-truck-126113000404_1.html",
-     "title": "Blue Energy Motors launches India's first AMT-equipped LNG heavy-duty truck",
-     "url": "https://www.business-standard.com/companies/news/blue-energy-motors-launches-india-s-first-amt-equipped-lng-heavy-duty-truck-126113000404_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-30T07:34:51.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "LNG"
     }
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 118,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
@@ -4670,7 +4670,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 42,
+   "count": 41,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/opinion/columns/everyday-trust-and-kindness-are-essential-infrastructure-for-cities-126121601686_1.html",
@@ -5013,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T03:08:36.333Z"
+ "generatedAt": "2026-12-17T05:25:19.453Z"
 }
