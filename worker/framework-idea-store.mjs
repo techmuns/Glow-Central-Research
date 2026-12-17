@@ -25,12 +25,16 @@
 // verbatim and rendered through the research renderer's escaping DOM model on the browser side.
 
 export const FRAMEWORK_IDEA_OBJECT = 'framework-idea:v1';
-// One detailed report's markdown. Generous — a full VERDICT + two bullet lists + a table + what-to-watch
-// is ~6-12 KB — but bounded so the shared object cannot be used as a blob store.
-export const FRAMEWORK_IDEA_MAX_BYTES = 60_000;
-// How long "somebody is writing this now" holds. A generation takes about half a minute; a claim
-// older than this is a run that died without saying so, and must not hold the next reader back.
-export const FRAMEWORK_IDEA_CLAIM_MS = 4 * 60_000;
+// One detailed report's markdown. A full VERDICT + themes + a table + what-to-watch is ~10-30 KB.
+// Sized to hold the longest report the model may write (research-claude.mjs DEEP_DIVE_LIMITS: 64,000
+// tokens, up to 400,000 characters) so a long report is never refused after it was paid for
+// (17 Dec 2026, "there should be no limits in output"), and still bounded so the shared object
+// cannot be used as a blob store.
+export const FRAMEWORK_IDEA_MAX_BYTES = 1_000_000;
+// How long "somebody is writing this now" holds. A long report can take many minutes, and the
+// Worker allows a deep dive up to thirty (DEEP_DIVE_LIMITS.totalMs), so the claim outlives that: a
+// claim older than this is a run that died without saying so, and must not hold the next reader back.
+export const FRAMEWORK_IDEA_CLAIM_MS = 35 * 60_000;
 // An NSE symbol (M&M, BAJAJ-AUTO, NAM-INDIA…). The same rule names the archived file on GitHub, so a
 // ticker that could escape a path is refused here rather than sanitised somewhere downstream.
 export const FRAMEWORK_IDEA_TICKER = /^[A-Z0-9][A-Z0-9&._-]{0,39}$/;

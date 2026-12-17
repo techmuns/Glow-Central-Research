@@ -4449,6 +4449,11 @@ threw, the packet was well-formed and under bound, and the suite asserted only i
 **The `CLAUDE_KEY` Worker secret is an AWS Bedrock API key and selects Claude on Bedrock** through
 `worker/research-claude.mjs`, using `global.anthropic.claude-sonnet-5`, streaming, 2,048 output tokens and
 explicitly disabled thinking. Non-default sampling parameters are not supported by Sonnet 5.
+**The 5-Minute Idea's full report (`deepDive: true`) is the one exception (17 Dec 2026, the user: "don't
+limit output; detailed is fine, just no filler"):** it runs on `DEEP_DIVE_LIMITS` — 64,000 output
+tokens (the model's ceiling), adaptive thinking, five minutes to first words, thirty in all, no
+250-word rule in either the system text or the output contract — and the idea store holds a report
+up to 1 MB with a 35-minute claim. Ask Research keeps `QA_LIMITS`. `verify-research-claude.mjs` asserts both.
 Only the shared system instructions have a five-minute prompt-cache breakpoint; customer
 holdings, source readings and conversation history are sent fresh and not marked for caching.
 The entire canonical provider-facing evidence packet is preserved. The key goes only to the
