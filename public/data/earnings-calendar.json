@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-17T05:43:32.267Z",
+  "capturedAt": "2026-12-17T07:58:06.349Z",
   "from": "2026-12-14",
   "to": "2027-01-07",
   "pageSize": 20,
@@ -143,16 +143,16 @@
           "displayDate": "19 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 123.85,
-          "changePct": -3.54,
-          "marketCap": 131.69,
+          "ltp": 125,
+          "changePct": -2.65,
+          "marketCap": 132.91,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 131.69
+          "mktCapAtBuild": 132.91
         }
       ],
       "scheduledCount": 1,
@@ -199,9 +199,9 @@
           "displayDate": "17 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 4.02,
-          "changePct": -4.29,
-          "marketCap": 10.57,
+          "ltp": 4.31,
+          "changePct": 2.62,
+          "marketCap": 11.33,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
         },
@@ -213,9 +213,9 @@
           "displayDate": "17 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 11.27,
-          "changePct": -3.43,
-          "marketCap": 4.19,
+          "ltp": 11.22,
+          "changePct": -3.86,
+          "marketCap": 4.17,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/ground-freight-logistics-services/gconnectlogitechsupplychain/GLSCL"
         }
@@ -255,9 +255,9 @@
           "displayDate": "16 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 35.79,
-          "changePct": 5.26,
-          "marketCap": 29.33,
+          "ltp": 35.5,
+          "changePct": 4.41,
+          "marketCap": 29.09,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/logistics/gblogisticscommerce/GLC"
         }
@@ -306,16 +306,16 @@
           "displayDate": "14 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 90.45,
-          "changePct": 5.11,
-          "marketCap": 216.54,
+          "ltp": 97.5,
+          "changePct": 13.31,
+          "marketCap": 233.41,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/infrastructure/masoninfratech/MIL21",
           "ticker": "MASON",
           "fullName": "Mason Infratech",
           "industry": "Infrastructure",
           "shares": 23940000,
-          "mktCapAtBuild": 216.54
+          "mktCapAtBuild": 233.41
         }
       ],
       "scheduledCount": 1,
