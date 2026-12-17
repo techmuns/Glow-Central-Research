@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T06:02:15.966Z",
+ "newsCapturedAt": "2026-12-17T06:48:14.362Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1321,6 +1321,15 @@
    "count": 459,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/google-adds-agentic-capabilities-to-gemini-live-with-new-models-what-s-new-126121700363_1.html",
+     "title": "Google adds agentic capabilities to Gemini Live with new models: What's new",
+     "url": "https://www.business-standard.com/technology/tech-news/google-adds-agentic-capabilities-to-gemini-live-with-new-models-what-s-new-126121700363_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T06:29:50.000Z",
+     "firstSeenAt": "2026-12-17T06:48:14.362Z",
+     "term": "agentic"
+    },
+    {
      "id": "business-standard:www.business-standard.com/world-news/elon-musk-denies-report-of-spacex-broadcom-ai-chip-development-plans-126121700176_1.html",
      "title": "Elon Musk denies report of SpaceX-Broadcom AI chip development plans",
      "url": "https://www.business-standard.com/world-news/elon-musk-denies-report-of-spacex-broadcom-ai-chip-development-plans-126121700176_1.html",
@@ -1578,15 +1587,6 @@
      "url": "https://www.business-standard.com/world-news/g20-takeaways-russia-s-win-xi-s-warm-welcome-and-little-progress-on-ai-126121600125_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-16T02:53:47.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/g20-takeaways-ai-anxiety-putins-virtual-return-trump-branded-diplomacy-rekindled-xi-bromance/articleshow/136775742.cms",
-     "title": "G20's big talking points: AI, Putin and Trump",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/g20-takeaways-ai-anxiety-putins-virtual-return-trump-branded-diplomacy-rekindled-xi-bromance/articleshow/136775742.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-16T02:33:52.000Z",
      "firstSeenAt": "2026-12-16T04:20:28.553Z",
      "term": "AI"
     }
@@ -4019,6 +4019,15 @@
    "count": 54,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/industry/news/slug-ovl-ril-repsol-pdvsa-venezuela-carabobo-1-project-agreement-126121700364_1.html",
+     "title": "OVL, RIL, and Repsol join hands with PDVSA for Venezuela oilfield project",
+     "url": "https://www.business-standard.com/industry/news/slug-ovl-ril-repsol-pdvsa-venezuela-carabobo-1-project-agreement-126121700364_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T06:29:03.000Z",
+     "firstSeenAt": "2026-12-17T06:48:14.362Z",
+     "term": "oilfield"
+    },
+    {
      "id": "business-standard:www.business-standard.com/companies/news/reliance-enters-venezuela-oil-production-with-ongc-repsol-in-new-pact-126121700232_1.html",
      "title": "Reliance enters Venezuela oil production with ONGC, Repsol in new pact",
      "url": "https://www.business-standard.com/companies/news/reliance-enters-venezuela-oil-production-with-ongc-repsol-in-new-pact-126121700232_1.html",
@@ -4278,15 +4287,6 @@
      "at": "2026-12-03T01:43:59.000Z",
      "firstSeenAt": "2026-12-03T04:06:00.469Z",
      "term": "Crude oil"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/us-crude-oil-inventories-dip-as-product-inventories-increase-200641547",
-     "title": "US Crude Oil Inventories Dip as Product Inventories Increase",
-     "url": "https://in.investing.com/analysis/us-crude-oil-inventories-dip-as-product-inventories-increase-200641547",
-     "publisher": "Investing.com",
-     "at": "2026-12-02T07:28:00.000Z",
-     "firstSeenAt": "2026-12-02T10:04:53.210Z",
-     "term": "Crude Oil"
     }
    ]
   },
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T06:39:48.423Z"
+ "generatedAt": "2026-12-17T06:50:13.993Z"
 }
