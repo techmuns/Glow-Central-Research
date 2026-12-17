@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T22:35:57.088Z",
+ "newsCapturedAt": "2026-12-17T01:28:14.617Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4945,8 +4945,17 @@
    ]
   },
   "Retail": {
-   "count": 6,
+   "count": 7,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/india-shields-dairy-rice-wheat-from-eu-imports-under-trade-pact/articleshow/136796449.cms",
+     "title": "India's EU deal has a grocery list of red lines",
+     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-shields-dairy-rice-wheat-from-eu-imports-under-trade-pact/articleshow/136796449.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-16T15:45:42.000Z",
+     "firstSeenAt": "2026-12-17T01:20:49.025Z",
+     "term": "grocery"
+    },
     {
      "id": "mint:www.livemint.com/companies/netflix-india-content-strategy-creators-11797237299263.html",
      "title": "Why Netflix is serving ‘gourmet cheeseburger’ content in India",
@@ -5004,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T00:38:35.938Z"
+ "generatedAt": "2026-12-17T01:29:13.476Z"
 }
