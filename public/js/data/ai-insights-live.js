@@ -20,6 +20,7 @@ import * as alerts from './ai-alerts.js';
 import * as kpi from './kpi-impact.js';
 import * as coverage from './coverage.js';
 import * as fundamentals from './fundamentals.js';
+import * as screen from './funnel-fundamentals.js';
 import * as brokers from './broker-reports.js';
 import { brokerHeadline, brokerDirection } from './broker-reports-shared.js';
 import { currentSymbol } from './announcement-identity.js';
@@ -240,6 +241,55 @@ function fundamentalsBrief(sym, name) {
   return L.join('\n');
 }
 
+// The same kind of block from the Framework screen's file (funnel-fundamentals.json, Screener's
+// tracked-universe export, ~5,600 companies), for a company the richer fundamentals capture above does
+// not hold. Astra Microwave's report on 17 Dec 2026 was written with no revenue, profit, margin or P/E
+// because that capture covers 181 companies. Every figure is Screener's own; ROE by year is derived and
+// says so. Returns '' when the company is in neither file.
+const fin = (v) => Number.isFinite(v);
+function screenBrief(sym, name) {
+  const r = screen.byTicker(sym);
+  if (!r) return '';
+  const L = [`FUNDAMENTALS (Screener, reproduced; ${name}) — cite as [Dashboard: Screener]; use these exact figures:`];
+  const rat = [];
+  const add = (ok, text) => { if (ok) rat.push(text); };
+  add(fin(r.marketCapCr), `Market cap ₹${Math.round(r.marketCapCr)} cr`);
+  add(fin(r.cmp), `Price ₹${r.cmp}`);
+  add(fin(r.pe), `P/E ${r.pe}`);
+  add(fin(r.pb), `P/B ${r.pb}`);
+  add(fin(r.evEbitda), `EV/EBITDA ${r.evEbitda}`);
+  add(fin(r.roce), `ROCE ${r.roce}%`);
+  add(fin(r.roe), `ROE ${r.roe}%`);
+  add(fin(r.opmPct), `Operating margin ${r.opmPct}%`);
+  add(fin(r.npmPct), `Net margin ${r.npmPct}%`);
+  add(fin(r.debtToEquity), `Debt/Equity ${r.debtToEquity}`);
+  add(fin(r.intCoverage), `Interest cover ${r.intCoverage}x`);
+  add(fin(r.divYieldPct), `Dividend yield ${r.divYieldPct}%`);
+  add(fin(r.pledgedPct), `Promoter shares pledged ${r.pledgedPct}%`);
+  if (rat.length) L.push('Ratios: ' + rat.join(', '));
+  const gr = [];
+  if (fin(r.salesGrowth3y)) gr.push(`sales 3y ${r.salesGrowth3y}%`);
+  if (fin(r.profitVar3y)) gr.push(`profit 3y ${r.profitVar3y}%`);
+  if (fin(r.epsGrowth3y)) gr.push(`EPS 3y ${r.epsGrowth3y}%`);
+  if (fin(r.epsGrowth5y)) gr.push(`EPS 5y ${r.epsGrowth5y}%`);
+  if (fin(r.salesCagrFy19)) gr.push(`sales ${r.salesCagrFy19Span || 'since FY19'} ${r.salesCagrFy19}% a year`);
+  if (fin(r.profitCagrFy19) && r.profitCagrFy19Kind === 'ok') gr.push(`profit ${r.profitCagrFy19Span || 'since FY19'} ${r.profitCagrFy19}% a year`);
+  if (gr.length) L.push('Compounded growth: ' + gr.join(', '));
+  const yrs = Array.isArray(r.annualYears) ? r.annualYears : [];
+  const series = (lbl, arr) => (Array.isArray(arr) && arr.length === yrs.length && arr.some(fin)) ? `  ${lbl}: ${arr.map((v) => (fin(v) ? v : '—')).join(' / ')}` : null;
+  const rows = [series('Sales ₹cr', r.revenueSeries), series('Net profit ₹cr', r.patSeries)].filter(Boolean);
+  if (yrs.length && rows.length) { L.push(`Annual by year (${yrs.join(' / ')}):`); L.push(...rows); }
+  const byFy = (lbl, arr) => (Array.isArray(arr) && arr.length ? `${lbl}: ${arr.filter((x) => fin(x?.v)).map((x) => `${x.fy} ${x.v}%`).join(', ')}` : null);
+  for (const line of [byFy('ROCE by year', r.roce3), byFy('ROE by year (derived from Screener profit and equity)', r.roe3Derived)]) if (line) L.push(line);
+  const cash = [];
+  const rs = (v) => (v < 0 ? `−₹${-v}` : `₹${v}`);
+  if (fin(r.cfOperationsLy)) cash.push(`operating cash flow last year ${rs(r.cfOperationsLy)} cr${fin(r.cfOperationsPy) ? ` (year before ${rs(r.cfOperationsPy)} cr)` : ''}`);
+  if (fin(r.fcfLy)) cash.push(`free cash flow last year ${rs(r.fcfLy)} cr${fin(r.fcfPctEbitda) ? ` (${r.fcfPctEbitda}% of EBITDA)` : ''}`);
+  if (fin(r.cashConversionPct)) cash.push(`cash conversion ${r.cashConversionPct}%`);
+  if (cash.length) L.push('Cash: ' + cash.join(', '));
+  return L.length > 1 ? L.join('\n') : '';
+}
+
 // The desk's captured broker research on the company — reproduced verbatim (each broker's own rating,
 // target, upside and rating change), never invented — handed to the AI writer so it can weigh the
 // Street's view against the numbers. Latest report per broker, newest first. Broker reports are not an
@@ -290,6 +340,7 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
   const label = name || sym;
   try { await fundamentals.load(); } catch { /* the brief is optional; the alert/earnings evidence still stands */ }
   try { await brokers.load(); } catch { /* broker notes are optional too */ }
+  try { await screen.load(); } catch { /* the screen file is the fallback brief; optional too */ }
   // G4: Screener's sector-KPI table (stores, SSSG, order book …) — optional, like the two above.
   let kpiText = '';
   try {
@@ -298,7 +349,7 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
     const hit = kpiFor(sym);
     kpiText = hit ? kpiBrief(hit.company, label) : '';
   } catch { /* no KPI table: the report is written without it */ }
-  const brief = fundamentalsBrief(sym, label);
+  const brief = fundamentalsBrief(sym, label) || screenBrief(sym, label);
   const brokerText = brokerBrief(sym);
 
   const question = `You are an experienced equity analyst writing a sharp, specific "5-minute stock idea" on ${label} (${sym}) for a professional investor. Use ONLY the dashboard's own data, the sources (its con-calls, exchange filings, announcements, news and holdings), and the FUNDAMENTALS, BROKER NOTES and SECTOR KPIs blocks below. Where a SECTOR KPIs block is given, use its operating metrics (stores, same-store growth, order book, volumes, market share and the like) in the analysis and in the KPI tags. Never invent, estimate or guess a number — but DO cite the specific figures you are given. Where the broker notes carry a rating or target, weigh what the Street thinks against the numbers; never invent a rating or price target that is not printed below.
@@ -360,7 +411,13 @@ ${brief ? `\n${brief}\n` : ''}${brokerText ? `\n${brokerText}\n` : ''}${kpiText 
     const estate = await import('../research/estate.js');
     // A deep-dive report reads the company's whole recent history, not Ask Research's Q&A sample —
     // so it fits to the much larger DEEP_DIVE budget and tells the Worker to admit the bigger packet.
-    evidence = await estate.buildResearchEvidence({ question, scope, charBudget: DEEP_DIVE_CHAR_BUDGET });
+    // The evidence is retrieved for THE COMPANY, not for the template. Retrieving on the whole template
+    // read its words ("fact", "total", "investor", broker names) as six companies, turned it into a
+    // portfolio-wide comparison that took 62K of the 90K budget, and narrowed the window to the date
+    // of a broker note — so Astra Microwave's 17 Dec 2026 report was written from three generic rows
+    // a source and said there was no recent announcement. The template still goes to the writer as is.
+    const retrieval = `${label} (${sym}): results, con-calls, orders, filings, announcements, broker reports, news, holdings, insider trades`;
+    evidence = await estate.buildResearchEvidence({ question: retrieval, scope, charBudget: DEEP_DIVE_CHAR_BUDGET });
   } catch { return { status: 'error', message: 'Could not gather the data to write from.' }; }
   if (!isCurrent()) return { status: 'stale' };
 

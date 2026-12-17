@@ -768,6 +768,13 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   "returnSinceResultPct"), the popup says a report takes 2 to 4 minutes (it said half a minute), and the
   stream's last event carries Claude's own token counts so one run can be costed exactly. The user then
   asked for one real run on Astra Microwave, saved for the client.
+- **17 Dec 2026 — 5-Minute Idea read the wrong evidence (PR to follow)** — the first real run (3 min 25 s,
+  saved) said Astra Microwave had no revenue, profit, margin or P/E data and no recent announcement. Two
+  causes: the evidence was retrieved on the whole report template, whose words ("fact", "total",
+  "investor", broker names) matched six companies and turned it into a portfolio-wide comparison that
+  took 62K of the 90K budget, with a window cut to a broker note's date; and the financials block reads a
+  file of 181 companies. Now retrieval names only the company, and the financials fall back to the
+  Framework screen's file (~5,600 companies). Re-run once on Astra Microwave and saved; PDF sent.
 
 ## Full transcript (as shared by the user, unedited)
 
