@@ -2939,6 +2939,19 @@
    "method": "auto",
    "checkedAt": "2026-12-14T16:20:33.242Z"
   },
+  "skkydesserts": {
+   "name": "SKKY Desserts Pvt Ltd",
+   "sector": "Foodtech",
+   "subsector": "F&B",
+   "businessModel": "D2C",
+   "what": "Makes Go Zero, a wellness-focused ice cream brand",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBHUEZTQk1OUGd5MldncWd5YjM4RGdkakVtcnFfNTFkaElJajZsUHNhbi1oQVI4RlQ1UGFR?oc=5",
+   "publisher": "Howl.Link",
+   "quote": "Go Zero, India's leading wellness ice cream brand",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T00:36:06.711Z"
+  },
   "solara": {
    "name": "Solara",
    "sector": "Ecommerce",
@@ -3846,6 +3859,30 @@
    "why": "This is a subsidiary of a large listed conglomerate (L&T Group), not an independent startup deal",
    "method": "auto",
    "checkedAt": "2026-12-16T18:21:42.011Z"
+  },
+  "nationalhighwaysinfratrust": {
+   "name": "National Highways Infra Trust",
+   "why": "This is a government-sponsored InvIT (NHAI entity) raising funds, not a private startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-17T00:36:06.711Z"
+  },
+  "superdial": {
+   "name": "SuperDial",
+   "why": "SuperDial is a US-based company (investors include N47) with no indication of being an Indian private company",
+   "method": "auto",
+   "checkedAt": "2026-12-17T00:36:06.711Z"
+  },
+  "sbifundsmanagement": {
+   "name": "SBI Funds Management",
+   "why": "This is a listed asset management company's pre-IPO share sale, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-17T00:36:06.711Z"
+  },
+  "ltncompute": {
+   "name": "LTN Compute",
+   "why": "This is a stake purchase by Nvidia in a subsidiary of listed conglomerate L&T, not an independent startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-17T00:36:06.711Z"
   }
  },
  "notFound": {
@@ -4215,8 +4252,33 @@
     "name": "AI and data centre firm",
     "at": "2026-12-16T18:21:42.011Z",
     "result": "not-a-startup-deal"
+   },
+   "skkydesserts": {
+    "name": "SKKY Desserts Pvt Ltd",
+    "at": "2026-12-17T00:36:06.711Z",
+    "result": "found"
+   },
+   "nationalhighwaysinfratrust": {
+    "name": "National Highways Infra Trust",
+    "at": "2026-12-17T00:36:06.711Z",
+    "result": "not-a-startup-deal"
+   },
+   "superdial": {
+    "name": "SuperDial",
+    "at": "2026-12-17T00:36:06.711Z",
+    "result": "not-a-startup-deal"
+   },
+   "sbifundsmanagement": {
+    "name": "SBI Funds Management",
+    "at": "2026-12-17T00:36:06.711Z",
+    "result": "not-a-startup-deal"
+   },
+   "ltncompute": {
+    "name": "LTN Compute",
+    "at": "2026-12-17T00:36:06.711Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-16T18:21:42.011Z"
+  "lastRunAt": "2026-12-17T00:36:06.711Z"
  }
 }
