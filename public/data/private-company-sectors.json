@@ -765,6 +765,19 @@
    "confidence": "high",
    "note": "Name is wrong: 'By Xometry' is the acquirer fragment; the company is CBCatalyst (same deal as key 'cbcatalyst')."
   },
+  "cashfree": {
+   "name": "Cashfree",
+   "sector": "Fintech",
+   "subsector": "Payments",
+   "businessModel": "B2B",
+   "what": "Payments company providing payment gateway, API banking, and payout solutions for Indian businesses",
+   "url": "https://www.cashfree.com/about-us/",
+   "publisher": "cashfree.com",
+   "quote": "Cashfree Payments is a leader in India's payments landscape, processing $80B annually for over 1.5 Million+ businesses since 2015.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T19:16:47.081Z"
+  },
   "cashify": {
    "name": "Cashify",
    "sector": "Ecommerce",
@@ -1638,6 +1651,19 @@
    "publisher": "Economic Times",
    "quote": "The Gurugram-based startup is building a technology-led wealth management platform focused on investment advisory services for retail investors.",
    "confidence": "high"
+  },
+  "holydrip": {
+   "name": "Holy Drip",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "AI-powered men's fashion and clothing D2C startup",
+   "url": "https://www.moneycontrol.com/news/business/startup/ai-powered-men-s-fashion-startup-holy-drip-in-talks-to-raise-seed-round-from-peak-xv-cred-activate-14106283.html",
+   "publisher": "moneycontrol.com",
+   "quote": "AI-powered men's clothing startup Holy Drip is in talks to raise a seed funding round from Peak XV Partners",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T19:16:47.081Z"
   },
   "hubhopper": {
    "name": "Hubhopper",
@@ -2591,6 +2617,19 @@
    "confidence": "medium",
    "method": "auto",
    "checkedAt": "2026-12-16T18:21:42.011Z"
+  },
+  "plutas": {
+   "name": "Plutas.ai",
+   "sector": "Fintech",
+   "subsector": "Insurtech",
+   "businessModel": "B2B-B2C",
+   "what": "AI-driven parametric climate insurance platform offering risk intelligence and automated weather-triggered payouts",
+   "url": "https://entrackr.com/snippets/plutasai-raises-rs-125-cr-in-seed-round-led-by-next-bharat-ventures-12918659",
+   "publisher": "entrackr.com",
+   "quote": "climate-risk intelligence and insurance technology startup Plutas.ai has raised Rs 12.5 crore in a seed funding round",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T19:16:47.081Z"
   },
   "prepbytes": {
    "name": "PrepBytes",
@@ -3980,6 +4019,12 @@
    "why": "This is an event/conclave aggregating commitments across many startups, not a single startup funding deal.",
    "method": "auto",
    "checkedAt": "2026-12-17T13:44:27.301Z"
+  },
+  "nothingjoinssmartphonepricehikewave": {
+   "name": "Nothing Joins Smartphone Price Hike Wave",
+   "why": "Headline is about a price hike, not a funding round for a startup",
+   "method": "auto",
+   "checkedAt": "2026-12-17T19:16:47.081Z"
   }
  },
  "notFound": {
@@ -4414,8 +4459,28 @@
     "name": "Conclave 2026",
     "at": "2026-12-17T13:44:27.301Z",
     "result": "not-a-startup-deal"
+   },
+   "nothingjoinssmartphonepricehikewave": {
+    "name": "Nothing Joins Smartphone Price Hike Wave",
+    "at": "2026-12-17T19:16:47.081Z",
+    "result": "not-a-startup-deal"
+   },
+   "cashfree": {
+    "name": "Cashfree",
+    "at": "2026-12-17T19:16:47.081Z",
+    "result": "found"
+   },
+   "plutas": {
+    "name": "Plutas.ai",
+    "at": "2026-12-17T19:16:47.081Z",
+    "result": "found"
+   },
+   "holydrip": {
+    "name": "Holy Drip",
+    "at": "2026-12-17T19:16:47.081Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-17T13:44:27.301Z"
+  "lastRunAt": "2026-12-17T19:16:47.081Z"
  }
 }
