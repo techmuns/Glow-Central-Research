@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T09:13:26.340Z",
+ "newsCapturedAt": "2026-12-17T10:39:58.076Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 96,
+   "count": 93,
    "items": [
     {
      "id": "14105927",
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 47,
+   "count": 46,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/pe-investment-in-realty-data-centre-up-11-to-7-bn-in-jan-nov-anarock-126121700429_1.html",
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 79,
    "items": [
     {
      "id": "mint:www.livemint.com/money/saur-krushi-vahini-yojana-2-0-avaada-group-commissions-1k-mw-solar-capacity-in-maharashtra-how-farmers-will-benefit-11797418311920.html",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 453,
+   "count": 448,
    "items": [
     {
      "id": "14106018",
@@ -2640,7 +2640,7 @@
    ]
   },
   "Agritech": {
-   "count": 41,
+   "count": 40,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/dap-sales-rise-13-in-november-2026-as-overall-fertiliser-sales-fall-10-126121601393_1.html",
@@ -2915,8 +2915,17 @@
    ]
   },
   "Proptech": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/arkade-makes-commercial-real-estate-debut-with-1-000-crore-office-project-126121700593_1.html",
+     "title": "Arkade makes commercial real estate debut with ₹1,000 crore office project",
+     "url": "https://www.business-standard.com/companies/news/arkade-makes-commercial-real-estate-debut-with-1-000-crore-office-project-126121700593_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T09:02:20.000Z",
+     "firstSeenAt": "2026-12-17T10:39:58.076Z",
+     "term": "real estate"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/real-estate-beats-all-sectors-to-emerge-as-the-biggest-draw-for-aif-money-126121700469_1.html",
      "title": "Real estate beats all sectors to emerge as the biggest draw for AIF money",
@@ -3118,8 +3127,17 @@
    ]
   },
   "Logistics": {
-   "count": 19,
+   "count": 20,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/tvs-ilp-plans-6-lakh-sq-ft-industrial-logistics-park-in-uttarakhand-126121700643_1.html",
+     "title": "TVS ILP plans to set up industrial & logistics park in Uttarakhand",
+     "url": "https://www.business-standard.com/companies/news/tvs-ilp-plans-6-lakh-sq-ft-industrial-logistics-park-in-uttarakhand-126121700643_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T09:59:59.000Z",
+     "firstSeenAt": "2026-12-17T10:39:58.076Z",
+     "term": "logistics"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/columns/india-needs-a-new-resilient-supply-chain-playbook-with-japan-126121401442_1.html",
      "title": "India needs a new resilient supply chain playbook with Japan",
@@ -3529,8 +3547,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-eu-fta-domestic-alcobev-industry-seeks-safeguards-for-winemakers-126121700662_1.html",
+     "title": "India-EU FTA: Domestic alcobev industry seeks safeguards for winemakers",
+     "url": "https://www.business-standard.com/industry/news/india-eu-fta-domestic-alcobev-industry-seeks-safeguards-for-winemakers-126121700662_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T10:08:11.000Z",
+     "firstSeenAt": "2026-12-17T10:39:58.076Z",
+     "term": "alcobev"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/indiaus-trade-deal-from-food-products-and-wine-to-energy-aircraft-engines-and-gpus-what-could-get-cheaper-for-you-11797298303119.html",
      "title": "India-US trade deal: From food products and wine to energy, aircraft engines and GPUs, what could get cheaper for you?",
@@ -3741,7 +3768,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 53,
+   "count": 51,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/zydus-lifesciences-receives-usfda-eir-for-ahmedabad-manufacturing-plant-126121700414_1.html",
@@ -4016,8 +4043,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 53,
+   "count": 52,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/dividend-jackpot-who-paid-the-biggest-dividends-in-2026-tcs-hdfc-bank-itc-infosys-or-ongc-top-7-companies-ranked-11797497394750.html",
+     "title": "Dividend jackpot: Who paid the biggest dividends in 2026? TCS, HDFC Bank, ITC, Infosys or ONGC? Top 7 companies ranked",
+     "url": "https://www.livemint.com/market/stock-market-news/dividend-jackpot-who-paid-the-biggest-dividends-in-2026-tcs-hdfc-bank-itc-infosys-or-ongc-top-7-companies-ranked-11797497394750.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T09:42:07.000Z",
+     "firstSeenAt": "2026-12-17T10:39:58.076Z",
+     "term": "ONGC"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/deep-industries-secures-rs-208-crore-ongc-contract-for-gas-services-in-karaikal-all-you-need-to-know-11797489541096.html",
      "title": "Deep Industries secures  ₹208 crore ONGC contract for gas services in Karaikal: All you need to know",
@@ -4278,21 +4314,21 @@
      "at": "2026-12-10T13:36:00.000Z",
      "firstSeenAt": "2026-12-10T15:26:20.193Z",
      "term": "LNG"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/who-is-sunil-kumar-meet-ongc-s-new-chairman-the-first-executive-director-to-rise-directly-to-the-top-post-11796719169591.html",
-     "title": "Who is Sunil Kumar? Meet ONGC’s new chairman, the first executive director to rise directly to the top post",
-     "url": "https://www.livemint.com/companies/news/who-is-sunil-kumar-meet-ongc-s-new-chairman-the-first-executive-director-to-rise-directly-to-the-top-post-11796719169591.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T09:13:37.000Z",
-     "firstSeenAt": "2026-12-08T10:14:58.181Z",
-     "term": "ONGC"
     }
    ]
   },
   "Financial Services": {
    "count": 119,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/investing-in-equity-mutual-funds-5-vs-10-years-which-is-the-best-long-term-investment-horizon-for-better-returns-11797497838517.html",
+     "title": "Investing in equity mutual funds – 5 vs 10 years: Which is the best long-term investment horizon for better returns?",
+     "url": "https://www.livemint.com/money/personal-finance/investing-in-equity-mutual-funds-5-vs-10-years-which-is-the-best-long-term-investment-horizon-for-better-returns-11797497838517.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T09:30:23.000Z",
+     "firstSeenAt": "2026-12-17T10:39:58.076Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/gold-etf-vs-gold-mutual-fund-vs-physical-gold-vs-digital-gold-which-is-best-investment-for-2027-what-experts-say-11797492806562.html",
      "title": "Gold ETF vs Gold mutual fund vs Physical gold vs Digital gold: Which is best investment for 2027? What experts say",
@@ -4553,15 +4589,6 @@
      "at": "2026-12-11T08:13:25.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/amid-tata-row-rbi-proposes-tweaks-to-rules-for-trust-run-nbfcs-new-trustees-to-need-prior-nod-noel-tata/articleshow/13664",
-     "title": "RBI to tweak trust-run NBFC rules amid Tata row",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/amid-tata-row-rbi-proposes-tweaks-to-rules-for-trust-run-nbfcs-new-trustees-to-need-prior-nod-noel-tata/articleshow/136646312.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T07:20:02.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -5022,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T09:14:30.507Z"
+ "generatedAt": "2026-12-17T13:48:47.239Z"
 }

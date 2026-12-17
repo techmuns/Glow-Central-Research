@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T09:13:26.340Z",
+ "newsCapturedAt": "2026-12-17T10:39:58.076Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:14106137:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-17T09:42:19.000Z",
+   "firstSeenAt": "2026-12-17T10:35:43.478Z",
+   "title": "InCred Holdings shares extend rally to 2nd day post-listing, surge up to 21%",
+   "summary": "The stock climbed as much as 12.7% to an intraday high of Rs 159 on the NSE, extending its gains after surging 8.53% on the debut day.",
+   "url": "https://www.moneycontrol.com/news/business/markets/incred-holdings-shares-extend-rally-to-2nd-day-post-listing-surge-up-to-21-14106137.html",
+   "publisher": "Moneycontrol"
+  },
   {
    "id": "pcn:mint:www.livemint.com/market/stock-market-news/why-incred-holdings-shares-jumped-14-in-2nd-session-gained-22-over-ipo-price-should-investors-book-profit-or-wait-11797480501989.html:private:incredholdings",
    "entityId": "private:incredholdings",
@@ -483,5 +497,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-17T09:14:29.372Z"
+ "generatedAt": "2026-12-17T13:48:46.038Z"
 }
