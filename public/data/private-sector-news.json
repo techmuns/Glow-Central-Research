@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T01:28:14.617Z",
+ "newsCapturedAt": "2026-12-17T03:07:02.652Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 83,
+   "count": 82,
    "items": [
     {
      "id": "mint:www.livemint.com/money/saur-krushi-vahini-yojana-2-0-avaada-group-commissions-1k-mw-solar-capacity-in-maharashtra-how-farmers-will-benefit-11797418311920.html",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 460,
+   "count": 459,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement-11797456758820.html",
@@ -1634,7 +1634,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 35,
+   "count": 34,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/ss-innovations-to-invest-1-000-cr-in-medical-robotics-facility-in-up-126121500326_1.html",
@@ -3732,7 +3732,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 53,
+   "count": 52,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/apple-micron-join-hands-in-8-5-billion-deal-to-make-advanced-memory-chips-in-us-amid-trumps-manufacturing-push-11797443692070.html",
@@ -4282,7 +4282,7 @@
    ]
   },
   "Financial Services": {
-   "count": 120,
+   "count": 119,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
@@ -5013,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T01:29:13.476Z"
+ "generatedAt": "2026-12-17T03:08:36.333Z"
 }
