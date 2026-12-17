@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-16T19:58:10.322Z",
+ "newsCapturedAt": "2026-12-16T22:35:57.088Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 96,
+   "count": 95,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 459,
+   "count": 460,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement-11797456758820.html",
+     "title": "Google says it will let schools turn off its AI features following a $1B settlement",
+     "url": "https://www.livemint.com/companies/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement-11797456758820.html",
+     "publisher": "Mint",
+     "at": "2026-12-16T21:32:38.000Z",
+     "firstSeenAt": "2026-12-16T22:35:57.088Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/google-to-allow-us-schools-to-opt-out-of-ai-tools-under-ftc-deal-terms-126121601705_1.html",
      "title": "Google to allow US schools to opt out of AI tools under FTC deal terms",
@@ -1578,15 +1587,6 @@
      "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/j-p-morgan-jefferies-cut-sp-500-targets-as-ai-risks-and-fed-uncertainty-cloud-outlook/articleshow/136767535.cms",
      "publisher": "Economic Times",
      "at": "2026-12-15T17:37:25.000Z",
-     "firstSeenAt": "2026-12-15T20:22:38.485Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/oracle-s-ai-contract-backlog-falls-to-638-bn-despite-42-bn-in-new-deals-126121501500_1.html",
-     "title": "Oracle's AI contract backlog falls to $638 bn despite $42 bn in new deals",
-     "url": "https://www.business-standard.com/world-news/oracle-s-ai-contract-backlog-falls-to-638-bn-despite-42-bn-in-new-deals-126121501500_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T16:06:37.000Z",
      "firstSeenAt": "2026-12-15T20:22:38.485Z",
      "term": "AI"
     }
@@ -5004,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-16T22:05:16.066Z"
+ "generatedAt": "2026-12-17T00:38:35.938Z"
 }
