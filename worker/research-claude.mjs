@@ -114,6 +114,10 @@ export async function consumeClaudeStream(stream, emit, { maxTextChars = QA_LIMI
   let buffer = '', data = [], eventSize = 0, textChars = 0, bytes = 0;
   let started = false, stopped = false, wroteText = false, stopReason = null;
   let providerStreamFailure = null;
+  // What the provider billed for this answer, as it reported it: input on message_start, output
+  // (thinking included) on message_delta. Counts only, so a reader can see what one run cost.
+  const usage = { inputTokens: null, cacheReadTokens: null, cacheWriteTokens: null, outputTokens: null };
+  const count = value => (Number.isFinite(value) && value >= 0 ? value : null);
   const blocks = new Map();
   const malformed = () => { providerStreamFailure = 'Claude returned an incomplete or malformed answer stream. Your source readings are still available; please retry.'; };
   const write = text => {
@@ -133,6 +137,13 @@ export async function consumeClaudeStream(stream, emit, { maxTextChars = QA_LIMI
     if (event.type === 'message_start') {
       if (started) malformed();
       started = true;
+      const first = event.message?.usage;
+      if (first) {
+        usage.inputTokens = count(first.input_tokens);
+        usage.cacheReadTokens = count(first.cache_read_input_tokens);
+        usage.cacheWriteTokens = count(first.cache_creation_input_tokens);
+        usage.outputTokens = count(first.output_tokens);
+      }
     } else if (event.type === 'content_block_start') {
       if (!started || blocks.has(event.index)) { malformed(); return; }
       blocks.set(event.index, event.content_block?.type);
@@ -145,6 +156,8 @@ export async function consumeClaudeStream(stream, emit, { maxTextChars = QA_LIMI
     } else if (event.type === 'message_delta') {
       if (!started) { malformed(); return; }
       if (event.delta?.stop_reason) stopReason = event.delta.stop_reason;
+      if (count(event.usage?.output_tokens) != null) usage.outputTokens = event.usage.output_tokens;
+      if (count(event.usage?.input_tokens) != null) usage.inputTokens = event.usage.input_tokens;
     } else if (event.type === 'message_stop') {
       stopped = true;
       if (!started || blocks.size) malformed();
@@ -190,7 +203,7 @@ export async function consumeClaudeStream(stream, emit, { maxTextChars = QA_LIMI
     if (!providerStreamFailure && stopReason !== 'end_turn') providerStreamFailure = stopReason === 'max_tokens'
       ? 'Claude reached its answer limit. The partial answer and source readings are saved; you can retry.'
       : 'Claude did not finish the answer normally. The available answer and source readings are saved.';
-    return { providerStreamFailure, wroteText };
+    return { providerStreamFailure, wroteText, usage: Object.values(usage).some(v => v != null) ? usage : null };
   } finally {
     // Explicit completion is terminal; pending teardown or a late transport
     // failure must not delay done or turn a completed answer into Retry answer.

@@ -331,6 +331,24 @@ try {
     assert.equal(beats, 0, 'a Q&A answer sends no keep-alive');
   } finally { globalThis.setInterval = realSetInterval; }
   pass('a 5-Minute Idea report thinks first and streams in full to the model ceiling with no word count; a Q&A answer keeps 250 words and its limits');
+
+  // WHAT A RUN COST IS THE PROVIDER'S OWN COUNT, carried on the final event: input (and cache) from
+  // message_start, output — thinking included — from message_delta. A stream with no counts sends none.
+  const billed = frame({ type: 'message_start', message: { role: 'assistant', usage: { input_tokens: 31_000, cache_read_input_tokens: 2_900, cache_creation_input_tokens: 0, output_tokens: 1 } } })
+    + open + token('VERDICT: Watch') + close
+    + frame({ type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 9_400 } }) + frame({ type: 'message_stop' });
+  globalThis.fetch = async () => response(billed);
+  const counted = await events(await handleResearch(request({ ...body, deepDive: true }), env));
+  assert.deepEqual(counted.at(-1), { type: 'done', usage: { inputTokens: 31_000, cacheReadTokens: 2_900, cacheWriteTokens: 0, outputTokens: 9_400 } });
+  const cut = frame({ type: 'message_start', message: { role: 'assistant', usage: { input_tokens: 31_000 } } })
+    + open + token('VERDICT') + close + frame({ type: 'message_delta', delta: { stop_reason: 'max_tokens' }, usage: { output_tokens: 64_000 } }) + frame({ type: 'message_stop' });
+  globalThis.fetch = async () => response(cut);
+  const cutOff = await events(await handleResearch(request({ ...body, deepDive: true }), env));
+  assert.equal(cutOff.at(-1).type, 'error');
+  assert.equal(cutOff.at(-1).usage.outputTokens, 64_000, 'a run that stopped early still says what it cost');
+  globalThis.fetch = async () => response(full);
+  assert.deepEqual((await events(await handleResearch(request(), env))).at(-1), { type: 'done' }, 'no counts, no usage field');
+  pass('the final event carries the provider\'s own token counts, on a finished and a cut-off run');
 } finally { globalThis.fetch = originalFetch; }
 
 console.log(`\n${checks} Claude transport groups passed. Simulated provider only; no live quality or latency claim.`);

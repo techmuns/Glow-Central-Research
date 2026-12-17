@@ -417,8 +417,9 @@ function researchStream(request, env, input) {
             result = await streamClaudeChat(request, env, input, researchInstructions(input), upstreamCancellation.signal,
               text => { if (text.trim()) quiet(); ndjson(controller, { type: 'text', text }); });
           } finally { quiet(); }
-          if (result.providerStreamFailure) finish({ type: 'error', reason: 'provider', message: result.providerStreamFailure });
-          else finish({ type: 'done' });
+          const usage = result.usage ? { usage: result.usage } : {};
+          if (result.providerStreamFailure) finish({ type: 'error', reason: 'provider', message: result.providerStreamFailure, ...usage });
+          else finish({ type: 'done', ...usage });
           return;
         }
         const upstream = await streamMunsChat(request, env, buildMunsRequest(input, env), upstreamCancellation.signal);
