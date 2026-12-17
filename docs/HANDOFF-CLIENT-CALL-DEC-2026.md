@@ -775,12 +775,17 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   took 62K of the 90K budget, with a window cut to a broker note's date; and the financials block reads a
   file of 181 companies. Now retrieval names only the company, and the financials fall back to the
   Framework screen's file (~5,600 companies). Re-run once on Astra Microwave and saved; PDF sent.
-- **17 Dec 2026 — popup tidy-up (PR to follow)** — the user: two Regenerate buttons, sources must be
+- **17 Dec 2026 — popup tidy-up (PR #1690)** — the user: two Regenerate buttons, sources must be
   last, only 1-2 broker reports and blank columns. The framework's Regenerate with AI moved from the top bar
   to the Framework tab's heading; the 5-Minute Idea's Save as PDF and Regenerate sit together at the right,
   one height; the sources list is moved to the very end of the tab (after Company KPIs) and of the PDF;
   broker reports keep 60 days, not 30 (Astra had one figure-less note in 30 days; the 23 Oct Systematix
   initiation and 17 Nov ICICI Direct note were older). 90 days would cross the 600 KB landing-file bound.
+- **17 Dec 2026 — sector initiations read per company (PR to follow, deploy held until after the 1 PM call)** —
+  Systematix's 23 Oct note "Initiating Coverage on Defence Electronics" printed each company on its own line
+  ("Astra Microwave Products Ltd, with 68% UPSIDE- …", "Data Patterns (India) Ltd, with 31% UPSIDE- …"); the
+  parser took "Defence Electronics" as the company and lost both. Now each such line is that broker's
+  initiation on that company, with its stated upside. No rating or target is invented: the post prints none.
 
 ## Full transcript (as shared by the user, unedited)
 

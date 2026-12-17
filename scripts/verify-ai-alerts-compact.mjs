@@ -72,6 +72,14 @@ const post = (id, text, publishedAt = '2026-10-19T10:43:05.000Z') => ({ id, text
     ['Motilal Oswal', 'Urban Company', 'view', 22], ['Motilal Oswal', 'Symbiotec Pharmalab', 'initiation', 23],
     ['Motilal Oswal', 'B P C L', 'view', -4], ['Motilal Oswal', 'CEAT', 'view', null]]);
 }
+{
+  // A sector initiation: the header names the sector, each company is a line of its own (the channel's
+  // post 105595 of 23 Oct 2026, verbatim). The sector is not a company; each line is an initiation.
+  const sector = parseBrokerPost(post(15, 'Systematix Initiating Coverage on Defence Electronics- Emerging leaders of Indian defence electronics\n\n\nAstra Microwave Products Ltd, with 68% UPSIDE- Scaling Up with Indigenisation\nData Patterns (India) Ltd, with 31% UPSIDE- Building IP-led moats for the long\n\n\n#sector'));
+  assert.deepEqual(sector.map((r) => [r.broker, r.named, r.kind, r.upsidePct, r.points]), [
+    ['Systematix', 'Astra Microwave Products Ltd', 'initiation', 68, 'Scaling Up with Indigenisation'],
+    ['Systematix', 'Data Patterns (India) Ltd', 'initiation', 31, 'Building IP-led moats for the long']], 'a sector initiation reads each company line');
+}
 assert.deepEqual(parseBrokerPost(post(12, 'Antique IPO Note on Jio Platforms- Subscriber growth and ARPU upside not in the price!')), [], 'an IPO note is not a listed-company report');
 assert.deepEqual(parseBrokerPost(post(13, 'Jai Mata Di')), []);
 assert.deepEqual(parseBrokerPost({ id: 14, text: null, url: 'https://t.me/x/14' }), []);
