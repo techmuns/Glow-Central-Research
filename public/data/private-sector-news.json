@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T19:25:00.766Z",
+ "newsCapturedAt": "2026-12-17T20:39:21.926Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 449,
+   "count": 451,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/openais-gpt-6-3-astra-fuelling-ai-doomsday-fears-chatgpts-new-ai-model-can-diagnose-car-problems-build-3d-worlds-and-gues",
+     "title": "GPT-6.3 Astra fuelling AI doomsday fears",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/openais-gpt-6-3-astra-fuelling-ai-doomsday-fears-chatgpts-new-ai-model-can-diagnose-car-problems-build-3d-worlds-and-guess-phone-passwords-check-price-features-and-more/articleshow/136831819.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T19:22:34.000Z",
+     "firstSeenAt": "2026-12-17T20:39:21.926Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
      "title": "US approves natural gas pipeline for Oracle-OpenAI's $165 billion AI data centre project",
@@ -1354,6 +1363,15 @@
      "publisher": "Economic Times",
      "at": "2026-12-17T18:33:05.000Z",
      "firstSeenAt": "2026-12-17T19:25:00.766Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/feds-beth-hammack-signals-more-rate-hikes-in-2027-as-inflation-risks-persist-goolsbee-flags-ai-spending/articleshow",
+     "title": "Fed’s Beth Hammack signals more rate hikes in 2027; Goolsbee flags AI spending",
+     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/feds-beth-hammack-signals-more-rate-hikes-in-2027-as-inflation-risks-persist-goolsbee-flags-ai-spending/articleshow/136830391.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T18:06:57.000Z",
+     "firstSeenAt": "2026-12-17T20:39:21.926Z",
      "term": "AI"
     },
     {
@@ -1589,24 +1607,6 @@
      "at": "2026-12-16T08:11:23.000Z",
      "firstSeenAt": "2026-12-16T08:23:21.174Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/delhi-ncr-beats-beijing-mumbai-and-bengaluru-make-global-top-20-ai-cities/articleshow/136782186.cms",
-     "title": "Delhi NCR breaks into the world's top 10 AI cities",
-     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/delhi-ncr-beats-beijing-mumbai-and-bengaluru-make-global-top-20-ai-cities/articleshow/136782186.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-16T07:56:01.000Z",
-     "firstSeenAt": "2026-12-16T09:53:53.659Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/more-ai-agents-than-employees-anthropic-says-artificial-intelligence-is-outnumbering-human-employees-by-81/articleshow/13",
-     "title": "This US firm has \"more AI agents than employees\"",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/more-ai-agents-than-employees-anthropic-says-artificial-intelligence-is-outnumbering-human-employees-by-81/articleshow/136780801.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-16T07:42:54.000Z",
-     "firstSeenAt": "2026-12-16T09:53:53.659Z",
-     "term": "AI agents"
     }
    ]
   },
@@ -5067,5 +5067,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T19:38:54.286Z"
+ "generatedAt": "2026-12-17T20:40:47.704Z"
 }
