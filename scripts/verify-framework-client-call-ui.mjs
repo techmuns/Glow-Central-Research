@@ -157,10 +157,11 @@ try {
 
   // 4) The popup: Generate AI beside the name, full screen remembered, Company KPIs.
   await page.locator('.fnl-right tbody tr.row-line').first().click();
-  await page.locator('.fwd-hero [data-fwd-regen-ai]').waitFor({ timeout: 10000 });
-  await page.locator('.fwd-hero [data-fwd-regen-ai] button').first().waitFor({ timeout: 10000 });
-  const heroBtn = (await page.locator('.fwd-hero [data-fwd-regen-ai] button').first().textContent()).trim();
+  await page.locator('[data-fwd-panel="framework"] [data-fwd-regen-ai]').waitFor({ timeout: 10000 });
+  await page.locator('[data-fwd-panel="framework"] [data-fwd-regen-ai] button').first().waitFor({ timeout: 10000 });
+  const heroBtn = (await page.locator('[data-fwd-panel="framework"] [data-fwd-regen-ai] button').first().textContent()).trim();
   assert.match(heroBtn, /Generate|Regenerate|AI/i, `the header offers the AI read (${heroBtn})`);
+  assert.equal(await page.locator('.fwd-hero [data-fwd-regen-ai]').count(), 0, 'no second Regenerate in the popup\'s top bar');
   await page.click('[data-fwd-full-toggle]');
   assert.ok(await page.evaluate(() => document.getElementById('modal-container')?.classList.contains('fwd-fullscreen')), 'full screen on request');
   const h = await page.evaluate(() => document.querySelector('#modal-container .fwd')?.getBoundingClientRect().height || 0);
@@ -173,7 +174,7 @@ try {
   assert.ok(!(await page.evaluate(() => document.getElementById('modal-container')?.classList.contains('fwd-fullscreen'))), 'and can be turned off');
   assert.equal(await page.locator('.fwd-dcf-link').count(), 0, 'no DCF link until the www.muns.io address is set');
   await page.keyboard.press('Escape');
-  pass(`popup: "${heroBtn}" in the header, full screen on/off and remembered, no DCF link yet`);
+  pass(`popup: "${heroBtn}" on the Framework heading (none in the top bar), full screen on/off and remembered, no DCF link yet`);
 
   // 5) The DCF link's address rules.
   const hrefs = await page.evaluate(async () => {

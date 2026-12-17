@@ -173,6 +173,9 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     // G4: the sector-KPI table drawn beside the report goes into the PDF too, when it holds a table.
     const kpis = out.closest('.fwd-idea')?.querySelector('[data-fwd-kpis]');
     if (kpis?.querySelector('table')) root.appendChild(kpis.cloneNode(true));
+    // Sources last, in the PDF as on screen (the drill moves the list to the end of the view).
+    const sources = out.closest('.fwd-idea')?.querySelector('[data-fwd-sources-end] .fwi-sources') || null;
+    if (sources) root.appendChild(sources.cloneNode(true));
     const foot = document.createElement('p');
     foot.className = 'fwi-print-foot';
     foot.textContent = `Glow Central Research · 5-Minute Idea · printed ${today}. Figures are reproduced from the dashboard’s own sources; this is research for the desk, not investment advice.`;

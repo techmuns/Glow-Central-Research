@@ -92,11 +92,13 @@ try {
     const panel = await page.locator('[data-fwd-panel="idea"]').innerText();
     assert.ok(!/\[Dashboard:|\[KPI:/.test(panel), 'no citation or KPI bracket in the prose');
     assert.ok(!/dated 2026-/.test(panel), 'no "dated …" fragments mid-sentence');
-    assert.equal(await page.locator('.fwd-report-out .fwi-sources li').count(), 3, 'each source listed once at the foot');
+    assert.equal(await page.locator('.fwd-idea .fwi-sources').count(), 1, 'one sources list');
+    assert.equal(await page.locator('[data-fwd-sources-end] .fwi-sources li').count(), 3, 'each source listed once, at the end of the view');
+    assert.ok(await page.evaluate(() => { const idea = document.querySelector('.fwd-idea'); const end = idea?.querySelector('[data-fwd-sources-end]'); const kpis = idea?.querySelector('[data-fwd-kpis]'); return !!end && (!kpis || !!(kpis.compareDocumentPosition(end) & Node.DOCUMENT_POSITION_FOLLOWING)); }), 'sources come after Company KPIs');
     assert.equal(await page.locator('.fwd-report-out .fwi-ref').count(), 5, 'a numbered marker where each citation was');
     const marker = page.locator('.fwd-report-out .fwi-ref a').first();
     assert.ok(await marker.getAttribute('aria-label'), 'a marker names its source for a screen reader');
-    assert.ok((await page.locator('.fwd-report-out .fwi-sources a').count()) >= 1, 'sources that can be opened are links');
+    assert.ok((await page.locator('[data-fwd-sources-end] .fwi-sources a').count()) >= 1, 'sources that can be opened are links');
     assert.equal(await page.locator('.fwd-report-out .fwi-kpi').count(), 5, 'KPI brackets become quiet tags');
     assert.equal(await page.locator('.fwd-report-out .fwi-tile').count(), 3, 'key financials as tiles');
     assert.equal(await page.locator('.fwd-report-out .fwi-watch li').count(), 2, 'a What to watch box');
