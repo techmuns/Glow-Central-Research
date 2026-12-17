@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Provider transport fixtures only. No real credentials, paid calls or accuracy claims.
 import assert from 'node:assert/strict';
-import { buildClaudeRequest, CLAUDE_MODEL, BEDROCK_REGION, bedrockConfig, bedrockConfigured, claudeCredential, consumeClaudeStream } from '../worker/research-claude.mjs';
+import { buildClaudeRequest, CLAUDE_MODEL, BEDROCK_REGION, bedrockConfig, bedrockConfigured, claudeCredential, consumeClaudeStream, QA_LIMITS, DEEP_DIVE_LIMITS } from '../worker/research-claude.mjs';
 import { handleResearch, researchConfigured, providerEvidence } from '../worker/research.mjs';
 import { modelScenarios, scenarioBody } from './lib/research-model-scenarios.mjs';
 import { checkClaudeAccess, claudeKeyFormat } from './check-research-claude-access.mjs';
@@ -270,6 +270,67 @@ try {
   const outputs = await Promise.all(questions.map(question => handleResearch(request({ ...body, question }), env).then(events)));
   for (let i = 0; i < questions.length; i++) assert.equal(outputs[i].filter(e => e.type === 'text').map(e => e.text).join(''), questions[i]);
   pass('concurrent company requests keep prompts and answers isolated');
+
+  // THE 5-MINUTE IDEA'S FULL REPORT (deepDive) IS NOT A Q&A ANSWER. Under the Q&A limits it stopped
+  // with "Claude reached its answer limit" (17 Dec 2026). A long report must stream to the end; a
+  // Q&A answer keeps every one of its limits.
+  let sent;
+  const report = '## Theme\n' + '- A specific figure and why it matters for earnings. [Dashboard: Screener]\n'.repeat(1200);
+  assert(report.length > QA_LIMITS.maxTextChars * 10, 'the fixture report is far beyond the Q&A display limit');
+  const reportFrames = start + open + report.match(/[\s\S]{1,6}/g).map(token).join('') + close + ending();
+  assert(encoder.encode(reportFrames).byteLength > QA_LIMITS.maxStreamBytes, 'the fixture stream is far beyond the Q&A stream bound');
+  globalThis.fetch = async (_url, options) => { sent = JSON.parse(options.body); return response(reportFrames); };
+  const deep = await events(await handleResearch(request({ ...body, deepDive: true }), env));
+  assert.equal(deep.at(-1).type, 'done', 'a long report finishes');
+  assert.equal(deep.filter(e => e.type === 'text').map(e => e.text).join(''), report, 'every character of the report arrives');
+  assert.equal(sent.max_tokens, DEEP_DIVE_LIMITS.maxTokens);
+  assert(DEEP_DIVE_LIMITS.maxTokens >= 64_000 && DEEP_DIVE_LIMITS.totalMs >= 30 * 60_000, 'the report runs to the model ceiling');
+  assert.deepEqual(sent.thinking, { type: 'adaptive' }, 'the report thinks before it writes');
+  assert.match(JSON.parse(sent.messages[0].content).OUTPUT_CONTRACT, /never filler/);
+  const deepContract = JSON.parse(sent.messages[0].content).OUTPUT_CONTRACT;
+  assert(!/250 words|220/.test(deepContract), 'the report contract sets no word count');
+  assert(!/within 250 words/.test(sent.system[0].text), 'the report instructions set no word count');
+  assert.match(sent.system[0].text, /never shorten it to fit a word count/);
+  globalThis.fetch = async (_url, options) => { sent = JSON.parse(options.body); return response(reportFrames); };
+  const qa = await events(await handleResearch(request(), env));
+  assert.equal(qa.at(-1).type, 'error', 'a Q&A answer keeps its display limit');
+  assert.equal(sent.max_tokens, QA_LIMITS.maxTokens);
+  assert.deepEqual(sent.thinking, { type: 'disabled' }, 'a Q&A answer writes at once');
+  assert.match(JSON.parse(sent.messages[0].content).OUTPUT_CONTRACT, /within 250 words/);
+  assert.match(sent.system[0].text, /within 250 words/);
+  // The report waits longer for its first words (a 90,000-character evidence packet), the Q&A does not.
+  const waits = [];
+  const realSetTimeout = globalThis.setTimeout;
+  try {
+    globalThis.setTimeout = (callback, ms, ...args) => { waits.push(ms); return realSetTimeout(callback, ms, ...args); };
+    globalThis.fetch = async () => response(full);
+    await events(await handleResearch(request({ ...body, deepDive: true }), env));
+    await events(await handleResearch(request(), env));
+  } finally { globalThis.setTimeout = realSetTimeout; }
+  assert(waits.includes(DEEP_DIVE_LIMITS.firstTextMs) && waits.includes(QA_LIMITS.firstTextMs));
+  // A thinking block (its text omitted, only a signature) comes before the report: it is skipped,
+  // the report that follows arrives whole, and the reader gets a phase line while it waits.
+  const thinkingFirst = start + frame({ type: 'content_block_start', index: 0, content_block: { type: 'thinking', thinking: '' } })
+    + frame({ type: 'content_block_delta', index: 0, delta: { type: 'signature_delta', signature: 'sig' } })
+    + frame({ type: 'content_block_stop', index: 0 })
+    + frame({ type: 'content_block_start', index: 1, content_block: { type: 'text', text: '' } })
+    + frame({ type: 'content_block_delta', index: 1, delta: { type: 'text_delta', text: 'VERDICT: Watch' } })
+    + frame({ type: 'content_block_stop', index: 1 }) + ending();
+  const realSetInterval = globalThis.setInterval;
+  let beats = 0;
+  try {
+    globalThis.setInterval = (callback, ms, ...args) => { if (ms === 15_000) { beats++; callback(); } return realSetInterval(callback, ms, ...args); };
+    globalThis.fetch = async () => response(thinkingFirst);
+    const thought = await events(await handleResearch(request({ ...body, deepDive: true }), env));
+    assert.equal(thought.filter(e => e.type === 'text').map(e => e.text).join(''), 'VERDICT: Watch');
+    assert.equal(thought.at(-1).type, 'done');
+    assert(thought.some(e => e.type === 'phase' && /Thinking/.test(e.phase)), 'a waiting reader is told the report is being thought through');
+    beats = 0;
+    globalThis.fetch = async () => response(full);
+    await events(await handleResearch(request(), env));
+    assert.equal(beats, 0, 'a Q&A answer sends no keep-alive');
+  } finally { globalThis.setInterval = realSetInterval; }
+  pass('a 5-Minute Idea report thinks first and streams in full to the model ceiling with no word count; a Q&A answer keeps 250 words and its limits');
 } finally { globalThis.fetch = originalFetch; }
 
 console.log(`\n${checks} Claude transport groups passed. Simulated provider only; no live quality or latency claim.`);

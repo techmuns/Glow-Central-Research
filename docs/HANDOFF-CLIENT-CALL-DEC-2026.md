@@ -746,7 +746,7 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   a page that times out or drops the connection (BSE was slow all morning; the scheduled run had failed
   twice and passed on main straight after the merge). TradingView's news run gets 11 minutes instead of 8
   (the 18-minute job limit covers it) and Surana Telecom's BSE symbol is read as `SURANAT_P`.
-- **16 Dec 2026 — company news uses Upstox (PR to follow)** — "use Upstox more for company news". The
+- **16 Dec 2026 — company news uses Upstox (PR #1687)** — "use Upstox more for company news". The
   Upstox News reader was switched off: it waited for `UPSTOX_ANALYTICS_TOKEN`, which is not set. It now
   falls back to the `UPSTOX_ACCESS_TOKEN` the breakout capture already holds. Test run on the branch:
   186 holdings read in 7 requests, 0 failures, 51 stories. A listed holding Upstox read in the last 4 hours
@@ -754,6 +754,16 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   named warning, not a red job; companies with no NSE symbol still need the Google search. Google's
   few searches go first to the companies nothing else has read. That secret is the one-year read-only
   Analytics Token set on 16 Sep 2026 (docs/BREAKOUT-CAPTURE.md): renew it before Sep 2027.
+  After the merge: the 15:15 UTC run was green — 0 serious problems (135 that morning), Upstox read 180
+  companies with 0 failures, Google let 85 of 219 searches through, and the 5 companies with no NSE
+  symbol were searched first.
+- **17 Dec 2026 — 5-Minute Idea had an output limit (PR to follow)** — "Couldn't write a new report just
+  now (Claude reached its answer limit)". The full report went through Ask Research's short-answer
+  route: 2,048 output tokens, 8,000 characters, 45 seconds and a "within 250 words" rule, all made for a
+  one-paragraph answer. The user: "don't limit output; detailed is fine, just no filler; the client runs
+  one company at a time". The report now has its own limits: 64,000 output tokens (the model's ceiling),
+  Claude thinks before writing, 30 minutes in all, no word count, and a stricter "no filler" rule. The
+  shared store keeps reports up to 1 MB (was 60 KB). Ask Research keeps its short limits.
 
 ## Full transcript (as shared by the user, unedited)
 

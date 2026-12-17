@@ -229,12 +229,21 @@ export function validateResearchBody(body) {
     // The Muns query-router contract has no hosted web-search mode. Ignore stale clients that
     // still submit this flag instead of claiming an external search happened when it did not.
     webResearch: false,
+    // The 5-Minute Idea's full report. Carried through so the Claude transport gives it the report
+    // limits (research-claude.mjs → DEEP_DIVE_LIMITS) rather than the 250-word Q&A ones.
+    deepDive: body.deepDive === true,
     evidence,
     history: researchHistory(body.history),
   };
 }
 
+// A deep-dive report keeps every Q&A rule except the word count: its template sets its own length.
+const DEEP_DIVE_INSTRUCTIONS = SYSTEM_INSTRUCTIONS.replace(' Complete the answer within 250 words.',
+  ' This request is a complete single-company report: write it in full, in the format and depth QUESTION sets, and never shorten it to fit a word count.');
+if (DEEP_DIVE_INSTRUCTIONS === SYSTEM_INSTRUCTIONS) throw new Error('research.mjs: the Q&A word-count sentence moved; update DEEP_DIVE_INSTRUCTIONS');
+
 function researchInstructions(input) {
+  if (input.deepDive === true) return DEEP_DIVE_INSTRUCTIONS;
   return input.evidence.businessContext?.kind === 'portfolio-reasoning' ? PORTFOLIO_REASONING_INSTRUCTIONS : SYSTEM_INSTRUCTIONS;
 }
 
@@ -396,8 +405,18 @@ function researchStream(request, env, input) {
         ndjson(controller, { type: 'start', provider: researchProvider(env) });
         ndjson(controller, { type: 'phase', phase: 'Writing from dashboard evidence' });
         if (researchProvider(env) === 'bedrock') {
-          const result = await streamClaudeChat(request, env, input, researchInstructions(input), upstreamCancellation.signal,
-            text => ndjson(controller, { type: 'text', text }));
+          // A deep-dive report thinks before it writes, which can take minutes with nothing to send.
+          // A phase line every 15 seconds keeps the reader's connection visibly alive until the
+          // first words arrive (the 5-Minute Idea reads only text and error events, so it is inert).
+          let beat = input.deepDive === true
+            ? setInterval(() => { try { ndjson(controller, { type: 'phase', phase: 'Thinking through the evidence' }); } catch { /* reader gone */ } }, 15_000)
+            : null;
+          const quiet = () => { if (beat) { clearInterval(beat); beat = null; } };
+          let result;
+          try {
+            result = await streamClaudeChat(request, env, input, researchInstructions(input), upstreamCancellation.signal,
+              text => { if (text.trim()) quiet(); ndjson(controller, { type: 'text', text }); });
+          } finally { quiet(); }
           if (result.providerStreamFailure) finish({ type: 'error', reason: 'provider', message: result.providerStreamFailure });
           else finish({ type: 'done' });
           return;

@@ -310,7 +310,7 @@ await (async () => {
 
   await test('a report with many newlines and quotes still fits the request bound', async () => {
     const store = makeStore();
-    const text = ('"quoted"\n'.repeat(5_000)).slice(0, FRAMEWORK_IDEA_MAX_BYTES - 10);
+    const text = ('"quoted"\n'.repeat(Math.ceil(FRAMEWORK_IDEA_MAX_BYTES / 9))).slice(0, FRAMEWORK_IDEA_MAX_BYTES - 10);
     const res = await handleFrameworkIdea(req('POST', { body: JSON.stringify({ ticker: 'INFY', text }) }), mockEnv(store));
     assert.equal(res.status, 200, 'JSON escaping roughly doubles the bytes; the bound allows it');
     assert.equal(store.get('INFY').text, text.trim());
@@ -344,7 +344,7 @@ await (async () => {
     assert.deepEqual(plan.map((p) => p.ticker), ['INFY', 'TRAVELFOOD']);
     assert.equal(archivedReport('INFY', { ticker: 'INFY', text: '  ', generatedAt: '2026-11-26T08:00:00.000Z' }), null);
     assert.equal(archivedReport('INFY', { ticker: 'HAL', text: REPORT, generatedAt: '2026-11-26T08:00:00.000Z' }), null);
-    assert.equal(archivedReport('INFY', { ticker: 'INFY', text: 'x'.repeat(60_001), generatedAt: '2026-11-26T08:00:00.000Z' }), null);
+    assert.equal(archivedReport('INFY', { ticker: 'INFY', text: 'x'.repeat(FRAMEWORK_IDEA_MAX_BYTES + 1), generatedAt: '2026-11-26T08:00:00.000Z' }), null);
     assert.equal(archivedReport('INFY', { ticker: 'INFY', text: REPORT, generatedAt: '2026-11-26T08:00:00.000Z' }).text, REPORT);
   });
 

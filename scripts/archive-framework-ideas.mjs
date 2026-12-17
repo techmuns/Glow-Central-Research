@@ -27,7 +27,7 @@ export const DEFAULT_ORIGIN = 'https://glow-central-research.tech-441.workers.de
 export const ARCHIVE_DIR = 'public/data/framework-ideas';
 // Same rule as worker/framework-idea-store.mjs — it names a file here, so it is checked again.
 export const TICKER = /^[A-Z0-9][A-Z0-9&._-]{0,39}$/;
-const MAX_BYTES = 60_000;
+export const MAX_BYTES = 1_000_000; // = FRAMEWORK_IDEA_MAX_BYTES in worker/framework-idea-store.mjs
 const PASSES = 3;
 
 export const emptyIndex = () => ({ schema: 1, updatedAt: null, ideas: {} });
