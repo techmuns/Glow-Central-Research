@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T15:53:45.656Z",
+ "newsCapturedAt": "2026-12-17T17:01:01.236Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 80,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/mnre-to-roll-out-1-200-crore-scheme-to-boost-green-hydrogen-production-126121701106_1.html",
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 449,
+   "count": 447,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/ai-doomsday-fears-bill-gates-warns-therell-be-something-happening-every-week-as-ai-cyberattacks-rise-and-canada-tells-cit",
+     "title": "Bill Gates' warning amid AI doomsday fears",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/ai-doomsday-fears-bill-gates-warns-therell-be-something-happening-every-week-as-ai-cyberattacks-rise-and-canada-tells-citizens-to-prepare-for-digital-collapse/articleshow/136827798.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T16:21:22.000Z",
+     "firstSeenAt": "2026-12-17T17:01:01.236Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/founder-mode-on-sergey-brin-steps-up-on-ai-as-hassabis-steps-aside-top-talent-exits-in-google-s-205bn-spending-year-11797509231345.html",
      "title": "Founder mode on: Sergey Brin steps up on AI as Hassabis steps aside, top talent exits in Google’s $205bn spending year",
@@ -1596,15 +1605,6 @@
      "url": "https://www.business-standard.com/technology/tech-news/meta-launches-muse-ai-agent-in-india-what-it-can-do-subscription-plans-126121600360_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-16T06:15:19.000Z",
-     "firstSeenAt": "2026-12-16T07:21:24.460Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/metas-muse-ai-agent-launched-in-india-check-pricing-availability-and-more/articleshow/136779055.cms",
-     "title": "Meta’s Muse AI agent launched in India",
-     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/metas-muse-ai-agent-launched-in-india-check-pricing-availability-and-more/articleshow/136779055.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-16T05:52:41.000Z",
      "firstSeenAt": "2026-12-16T07:21:24.460Z",
      "term": "AI"
     }
@@ -1927,7 +1927,7 @@
    ]
   },
   "Deeptech": {
-   "count": 28,
+   "count": 27,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/india-s-deep-tech-funding-hits-record-3-1-billion-in-2026-as-deals-shrink-126121700741_1.html",
@@ -2171,15 +2171,6 @@
      "at": "2026-11-18T01:59:14.000Z",
      "firstSeenAt": "2026-11-18T03:27:34.632Z",
      "term": "satellite"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/farm-fires-fall-on-paper-but-are-satellites-missing-evening-hour-burning-126111701541_1.html",
-     "title": "Farm fires fall on paper, but are satellites missing evening-hour burning?",
-     "url": "https://www.business-standard.com/industry/agriculture/farm-fires-fall-on-paper-but-are-satellites-missing-evening-hour-burning-126111701541_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T17:37:16.000Z",
-     "firstSeenAt": "2026-11-17T21:37:27.869Z",
-     "term": "satellites"
     }
    ]
   },
@@ -2392,8 +2383,17 @@
    ]
   },
   "Traveltech": {
-   "count": 46,
+   "count": 47,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/book/a-himalayan-anthology-links-tourism-ecological-strain-and-local-rights-126121701399_1.html",
+     "title": "A Himalayan anthology links tourism, ecological strain and local rights",
+     "url": "https://www.business-standard.com/book/a-himalayan-anthology-links-tourism-ecological-strain-and-local-rights-126121701399_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T16:22:05.000Z",
+     "firstSeenAt": "2026-12-17T17:01:01.236Z",
+     "term": "tourism"
+    },
     {
      "id": "14106052",
      "title": "Nomura upgrades Chalet Hotels to 'Buy', raises targets for Indian Hotels, ITC Hotels and Leela as room rates set to rise",
@@ -2654,15 +2654,6 @@
      "at": "2026-11-29T05:53:31.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Hospitality"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/nri/visit/cold-comfort-in-store-for-middle-east-hotels-as-west-asia-conflict-dents-winter-recovery/articleshow/136202151.cms",
-     "title": "Cold comfort in store for Middle East hotels",
-     "url": "https://economictimes.indiatimes.com/nri/visit/cold-comfort-in-store-for-middle-east-hotels-as-west-asia-conflict-dents-winter-recovery/articleshow/136202151.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T19:13:32.000Z",
-     "firstSeenAt": "2026-11-26T20:53:20.817Z",
-     "term": "hotels"
     }
    ]
   },
@@ -3795,8 +3786,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/railways-to-begin-design-manufacturing-of-indigenous-350-kmph-trainsets-126121701418_1.html",
+     "title": "Railways to begin design, manufacturing of indigenous 350 kmph trainsets",
+     "url": "https://www.business-standard.com/india-news/railways-to-begin-design-manufacturing-of-indigenous-350-kmph-trainsets-126121701418_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T16:32:56.000Z",
+     "firstSeenAt": "2026-12-17T17:01:01.236Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/dpiit-secy-backs-aggressive-push-to-tap-global-manufacturing-opportunities-126121701045_1.html",
      "title": "DPIIT secy backs aggressive push to tap global manufacturing opportunities",
@@ -4055,15 +4055,6 @@
      "url": "https://www.business-standard.com/world-news/china-manufacturing-growth-hits-3-month-low-pmi-falls-to-51-6-in-nov-126120100106_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-01T02:43:03.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/maruti-inks-pact-with-gujarat-govt-to-set-up-manufacturing-labs-at-itis-126113000420_1.html",
-     "title": "Maruti, Gujarat govt ink pact to set up advanced manufacturing labs at ITIs",
-     "url": "https://www.business-standard.com/companies/news/maruti-inks-pact-with-gujarat-govt-to-set-up-manufacturing-labs-at-itis-126113000420_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-30T07:55:00.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "manufacturing"
     }
@@ -5076,5 +5067,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T15:54:55.923Z"
+ "generatedAt": "2026-12-17T19:22:14.725Z"
 }
