@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T08:16:22.428Z",
+ "newsCapturedAt": "2026-12-17T08:36:31.159Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 455,
+   "count": 454,
    "items": [
     {
      "id": "14106018",
@@ -2166,7 +2166,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 21,
+   "count": 20,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/entertainment/avengers-doomsday-box-office-collection-day-1-robert-downey-jr-s-film-opens-big-nc-126121700446_1.html",
@@ -2347,15 +2347,6 @@
      "at": "2026-11-20T13:17:31.000Z",
      "firstSeenAt": "2026-11-20T15:03:54.072Z",
      "term": "OTT"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/cricket/ipl/ipl-2027-retained-and-released-players-list-announcement-time-streaming-126111700251_1.html",
-     "title": "IPL 2027: Retained and released players list announcement, time, streaming",
-     "url": "https://www.business-standard.com/cricket/ipl/ipl-2027-retained-and-released-players-list-announcement-time-streaming-126111700251_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T08:28:29.000Z",
-     "firstSeenAt": "2026-11-17T09:10:16.253Z",
-     "term": "streaming"
     }
    ]
   },
@@ -4034,7 +4025,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/deep-industries-secures-rs-208-crore-ongc-contract-for-gas-services-in-karaikal-all-you-need-to-know-11797489541096.html",
@@ -4080,6 +4071,15 @@
      "at": "2026-12-17T03:30:49.000Z",
      "firstSeenAt": "2026-12-17T05:27:17.285Z",
      "term": "oil exploration"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/reliance-industries-ongc-repsol-ink-pact-for-venezuelan-crude-oil/articleshow/136807477.cms",
+     "title": "Reliance, ONGC, Repsol ink deal for Venezuela oil",
+     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/reliance-industries-ongc-repsol-ink-pact-for-venezuelan-crude-oil/articleshow/136807477.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T02:47:53.000Z",
+     "firstSeenAt": "2026-12-17T08:36:31.159Z",
+     "term": "ONGC"
     },
     {
      "id": "business-standard:www.business-standard.com/industry/news/reliance-joins-repsol-ongc-for-7-5-bn-heavy-oil-project-in-venezuela-126121700045_1.html",
@@ -4295,15 +4295,6 @@
      "publisher": "Mint",
      "at": "2026-12-08T09:13:37.000Z",
      "firstSeenAt": "2026-12-08T10:14:58.181Z",
-     "term": "ONGC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/ongc-aims-to-unlock-250-cr-annual-gains-by-pooling-petrochem-marketing-ops/articleshow/136464417.cms",
-     "title": "ONGC eyes ₹250 cr boost by ending its own price war",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/ongc-aims-to-unlock-250-cr-annual-gains-by-pooling-petrochem-marketing-ops/articleshow/136464417.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T19:08:18.000Z",
-     "firstSeenAt": "2026-12-05T08:02:29.911Z",
      "term": "ONGC"
     }
    ]
@@ -5040,5 +5031,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T08:17:39.206Z"
+ "generatedAt": "2026-12-17T08:37:49.236Z"
 }
