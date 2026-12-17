@@ -757,13 +757,17 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   After the merge: the 15:15 UTC run was green — 0 serious problems (135 that morning), Upstox read 180
   companies with 0 failures, Google let 85 of 219 searches through, and the 5 companies with no NSE
   symbol were searched first.
-- **17 Dec 2026 — 5-Minute Idea had an output limit (PR to follow)** — "Couldn't write a new report just
+- **17 Dec 2026 — 5-Minute Idea had an output limit (PR #1688)** — "Couldn't write a new report just
   now (Claude reached its answer limit)". The full report went through Ask Research's short-answer
   route: 2,048 output tokens, 8,000 characters, 45 seconds and a "within 250 words" rule, all made for a
   one-paragraph answer. The user: "don't limit output; detailed is fine, just no filler; the client runs
   one company at a time". The report now has its own limits: 64,000 output tokens (the model's ceiling),
   Claude thinks before writing, 30 minutes in all, no word count, and a stricter "no filler" rule. The
   shared store keeps reports up to 1 MB (was 60 KB). Ask Research keeps its short limits.
+  Same PR: the report names every measure in plain English (the 26 Nov Astra Microwave copy printed
+  "returnSinceResultPct"), the popup says a report takes 2 to 4 minutes (it said half a minute), and the
+  stream's last event carries Claude's own token counts so one run can be costed exactly. The user then
+  asked for one real run on Astra Microwave, saved for the client.
 
 ## Full transcript (as shared by the user, unedited)
 
