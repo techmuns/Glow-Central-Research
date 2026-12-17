@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-12-16T13:01:18.123Z",
-  "from": "2026-12-13",
-  "to": "2027-01-06",
+  "capturedAt": "2026-12-17T05:43:32.267Z",
+  "from": "2026-12-14",
+  "to": "2027-01-07",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2027-01-07",
+      "displayDate": "07 Jan",
+      "count": 0
+    },
     {
       "date": "2027-01-06",
       "displayDate": "06 Jan",
@@ -99,12 +104,12 @@
     {
       "date": "2026-12-19",
       "displayDate": "19 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-18",
       "displayDate": "18 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-17",
@@ -119,20 +124,71 @@
     {
       "date": "2026-12-15",
       "displayDate": "15 Dec",
-      "count": 2
+      "count": 1
     },
     {
       "date": "2026-12-14",
       "displayDate": "14 Dec",
       "count": 1
-    },
-    {
-      "date": "2026-12-13",
-      "displayDate": "13 Dec",
-      "count": 0
     }
   ],
   "byDate": {
+    "2026-12-19": {
+      "rows": [
+        {
+          "scId": "RI45",
+          "name": "RBM Infracon",
+          "shortName": null,
+          "resultDate": "2026-12-19",
+          "displayDate": "19 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 123.85,
+          "changePct": -3.54,
+          "marketCap": 131.69,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
+          "ticker": "RBMINFRA",
+          "fullName": "RBM Infracon",
+          "industry": "Engineering",
+          "shares": 10633000,
+          "mktCapAtBuild": 131.69
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "17/12/2026"
+    },
+    "2026-12-18": {
+      "rows": [
+        {
+          "scId": "API02",
+          "name": "Ansal Properties & Infrastructure",
+          "shortName": null,
+          "resultDate": "2026-12-18",
+          "displayDate": "18 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 3.73,
+          "changePct": 1.91,
+          "marketCap": 58.71,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/construction-contracting-housing/ansalpropertiesinfrastructure/API07",
+          "ticker": "ANSALAPI",
+          "fullName": "Ansal Propertie",
+          "industry": "Construction - Residential & Commercial Complexes",
+          "shares": 157404876,
+          "mktCapAtBuild": 58.71
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "17/12/2026"
+    },
     "2026-12-17": {
       "rows": [
         {
@@ -143,9 +199,9 @@
           "displayDate": "17 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 4.2,
-          "changePct": -1.18,
-          "marketCap": 11.04,
+          "ltp": 4.02,
+          "changePct": -4.29,
+          "marketCap": 10.57,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
         },
@@ -157,9 +213,9 @@
           "displayDate": "17 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 11.67,
-          "changePct": -3.31,
-          "marketCap": 4.34,
+          "ltp": 11.27,
+          "changePct": -3.43,
+          "marketCap": 4.19,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/ground-freight-logistics-services/gconnectlogitechsupplychain/GLSCL"
         }
@@ -168,7 +224,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "16/12/2026"
+      "asOnDate": "17/12/2026"
     },
     "2026-12-16": {
       "rows": [
@@ -180,16 +236,16 @@
           "displayDate": "16 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 95.7,
-          "changePct": -4.97,
-          "marketCap": 156.21,
+          "ltp": 90.95,
+          "changePct": -4.96,
+          "marketCap": 148.46,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/tv-broadcasting-software-production/phantomdigitaleffects/PDE",
           "ticker": "PHANTOMFX",
           "fullName": "Phantom Digital",
           "industry": "TV Broadcasting & Software Production",
           "shares": 16322800,
-          "mktCapAtBuild": 156.21
+          "mktCapAtBuild": 148.46
         },
         {
           "scId": "GLC",
@@ -199,9 +255,9 @@
           "displayDate": "16 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 34,
-          "changePct": 1.16,
-          "marketCap": 27.86,
+          "ltp": 35.79,
+          "changePct": 5.26,
+          "marketCap": 29.33,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/logistics/gblogisticscommerce/GLC"
         }
@@ -210,29 +266,10 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "16/12/2026"
+      "asOnDate": "17/12/2026"
     },
     "2026-12-15": {
       "rows": [
-        {
-          "scId": "RI45",
-          "name": "RBM Infracon",
-          "shortName": null,
-          "resultDate": "2026-12-15",
-          "displayDate": "15 Dec",
-          "quarter": "Q2-2026",
-          "time": null,
-          "ltp": 128.4,
-          "changePct": -4.92,
-          "marketCap": 136.53,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
-          "ticker": "RBMINFRA",
-          "fullName": "RBM Infracon",
-          "industry": "Engineering",
-          "shares": 10633000,
-          "mktCapAtBuild": 136.53
-        },
         {
           "scId": "MP22",
           "name": "Mono Pharmacare",
@@ -241,23 +278,23 @@
           "displayDate": "15 Dec",
           "quarter": "Q2-2026",
           "time": null,
-          "ltp": 8.65,
-          "changePct": null,
-          "marketCap": 15.28,
+          "ltp": 9.05,
+          "changePct": 4.62,
+          "marketCap": 15.99,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
           "ticker": "MONOPHARMA",
           "fullName": "Mono Pharmacare",
           "industry": "Trading",
           "shares": 17668564,
-          "mktCapAtBuild": 15.28
+          "mktCapAtBuild": 15.99
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "16/12/2026"
+      "asOnDate": "17/12/2026"
     },
     "2026-12-14": {
       "rows": [
@@ -269,23 +306,23 @@
           "displayDate": "14 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 86.05,
-          "changePct": -1.09,
-          "marketCap": 206,
+          "ltp": 90.45,
+          "changePct": 5.11,
+          "marketCap": 216.54,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/infrastructure/masoninfratech/MIL21",
           "ticker": "MASON",
           "fullName": "Mason Infratech",
           "industry": "Infrastructure",
           "shares": 23940000,
-          "mktCapAtBuild": 206
+          "mktCapAtBuild": 216.54
         }
       ],
       "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "16/12/2026"
+      "asOnDate": "17/12/2026"
     }
   }
 }
