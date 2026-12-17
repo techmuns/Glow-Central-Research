@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T10:39:58.076Z",
+ "newsCapturedAt": "2026-12-17T15:53:45.656Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 93,
+   "count": 92,
    "items": [
     {
      "id": "14105927",
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 60,
+   "count": 61,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/rs-34317-worth-of-dhaniya-222-page-printout-at-424-am-rs-72053-in-tips-instamart-reveals-indias-most-unbelievable-shopping-orders-of-2",
+     "title": "Instamart reveals India's craziest orders of 2026",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/rs-34317-worth-of-dhaniya-222-page-printout-at-424-am-rs-72053-in-tips-instamart-reveals-indias-most-unbelievable-shopping-orders-of-2026/articleshow/136817525.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T10:46:32.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "Instamart"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/instamart-in-2026-3-59-lakh-on-cat-food-83-729-rakhis-ordered-in-an-hour-126121601071_1.html",
      "title": "Instamart in 2026: ₹3.59 lakh on cat food, 83,729 rakhis ordered in an hour",
@@ -543,15 +552,6 @@
      "at": "2026-12-02T17:28:44.000Z",
      "firstSeenAt": "2026-12-03T04:09:02.487Z",
      "term": "Flipkart"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/csm-tech-wins-810-000-malawi-contracts-to-expand-e-commerce-model-126120201150_1.html",
-     "title": "CSM Tech wins $810,000 Malawi contracts to expand e-commerce model",
-     "url": "https://www.business-standard.com/companies/news/csm-tech-wins-810-000-malawi-contracts-to-expand-e-commerce-model-126120201150_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T14:12:55.000Z",
-     "firstSeenAt": "2026-12-03T04:09:02.487Z",
-     "term": "e-commerce"
     }
    ]
   },
@@ -831,8 +831,26 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 81,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/mnre-to-roll-out-1-200-crore-scheme-to-boost-green-hydrogen-production-126121701106_1.html",
+     "title": "MNRE to roll out ₹1,200 crore scheme to boost green hydrogen production",
+     "url": "https://www.business-standard.com/india-news/mnre-to-roll-out-1-200-crore-scheme-to-boost-green-hydrogen-production-126121701106_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T13:37:27.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "green hydrogen"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/renew-to-invest-13-000-crore-in-2-gw-renewable-energy-projects-in-gujarat-126121701086_1.html",
+     "title": "ReNew to invest ₹13,000 crore in 2 GW renewable energy projects in Gujarat",
+     "url": "https://www.business-standard.com/companies/news/renew-to-invest-13-000-crore-in-2-gw-renewable-energy-projects-in-gujarat-126121701086_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T13:27:38.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "renewable"
+    },
     {
      "id": "mint:www.livemint.com/money/saur-krushi-vahini-yojana-2-0-avaada-group-commissions-1k-mw-solar-capacity-in-maharashtra-how-farmers-will-benefit-11797418311920.html",
      "title": "Saur Krushi Vahini Yojana 2.0: Avaada Group commissions 1K MW solar capacity in Maharashtra; how farmers will benefit",
@@ -1084,30 +1102,30 @@
      "at": "2026-12-07T08:51:46.000Z",
      "firstSeenAt": "2026-12-07T09:55:38.837Z",
      "term": "EV"
-    },
-    {
-     "id": "14097495",
-     "title": "Nomura sees power demand growth slowing to 4-5% in 2027, projects up to 94% EBITDA growth for renewable energy players",
-     "url": "https://www.moneycontrol.com/news/business/stocks/nomura-sees-power-demand-growth-slowing-to-4-5-in-2027-projects-up-to-94-ebitda-growth-for-renewable-energy-players-14097495.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-07T04:52:19.000Z",
-     "firstSeenAt": "2026-12-07T09:50:52.924Z",
-     "term": "renewable"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/solar-industry-seeks-sops-for-making-parts-machinery/articleshow/136464632.cms",
-     "title": "India's solar boom needs a homegrown Rs 7,000 cr fix",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/solar-industry-seeks-sops-for-making-parts-machinery/articleshow/136464632.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T19:16:43.000Z",
-     "firstSeenAt": "2026-12-06T02:50:31.864Z",
-     "term": "solar"
     }
    ]
   },
   "Healthtech": {
-   "count": 23,
+   "count": 25,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/medical-device-makers-seek-review-of-centre-s-2027-mercury-phase-out-plan-126121701151_1.html",
+     "title": "Medical device makers seek review of Centre's 2027 mercury phase-out plan",
+     "url": "https://www.business-standard.com/industry/news/medical-device-makers-seek-review-of-centre-s-2027-mercury-phase-out-plan-126121701151_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T14:03:42.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "Medical device"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/fortis-healthcare-to-add-400-beds-in-mohali-eyes-expansion-across-punjab-126121700936_1.html",
+     "title": "Fortis Healthcare to add 400 beds in Mohali, eyes expansion across Punjab",
+     "url": "https://www.business-standard.com/companies/news/fortis-healthcare-to-add-400-beds-in-mohali-eyes-expansion-across-punjab-126121700936_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T12:12:57.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "Healthcare"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/india-eu-fta-to-ease-market-access-for-generics-boost-medtech-exports-126121601562_1.html",
      "title": "India-EU FTA to ease market access for generics, boost medtech exports",
@@ -1318,8 +1336,35 @@
    ]
   },
   "AI": {
-   "count": 448,
+   "count": 449,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/founder-mode-on-sergey-brin-steps-up-on-ai-as-hassabis-steps-aside-top-talent-exits-in-google-s-205bn-spending-year-11797509231345.html",
+     "title": "Founder mode on: Sergey Brin steps up on AI as Hassabis steps aside, top talent exits in Google’s $205bn spending year",
+     "url": "https://www.livemint.com/companies/news/founder-mode-on-sergey-brin-steps-up-on-ai-as-hassabis-steps-aside-top-talent-exits-in-google-s-205bn-spending-year-11797509231345.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T13:55:03.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/ai-could-kill-all-humans-why-bernie-sanders-sam-altman-jon-stewart-and-pope-leo-xiv-are-raising-alarm-over-artificial-int",
+     "title": "AI could kill all humans?",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/ai-could-kill-all-humans-why-bernie-sanders-sam-altman-jon-stewart-and-pope-leo-xiv-are-raising-alarm-over-artificial-intelligence-doomsday-fears-in-2026/articleshow/136821635.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T12:35:46.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/from-ai-adoption-to-opt-outs-why-companies-rethink-ai-use-in-creative-work-126121700856_1.html",
+     "title": "From AI adoption to opt-outs: Why companies rethink AI use in creative work",
+     "url": "https://www.business-standard.com/technology/tech-news/from-ai-adoption-to-opt-outs-why-companies-rethink-ai-use-in-creative-work-126121700856_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T11:33:22.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "AI"
+    },
     {
      "id": "14106018",
      "title": "L&T Finance's AI push drives productivity gains, loan sanctions in under 2 minutes; Nomura retains 'Buy' with Rs 370 target",
@@ -1561,33 +1606,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-16T05:52:41.000Z",
      "firstSeenAt": "2026-12-16T07:21:24.460Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/meta-launches-personalised-ai-agent-muse-in-india-available-on-ios-126121600306_1.html",
-     "title": "Meta launches AI agent Muse in India with plans starting at ₹1,099",
-     "url": "https://www.business-standard.com/technology/tech-news/meta-launches-personalised-ai-agent-muse-in-india-available-on-ios-126121600306_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T05:34:00.000Z",
-     "firstSeenAt": "2026-12-16T07:21:24.460Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/india-australia-canada-agree-on-action-plan-for-closer-cooperation-on-ai-126121501607_1.html",
-     "title": "India, Australia, Canada agree on action plan for closer cooperation on AI",
-     "url": "https://www.business-standard.com/external-affairs-defence-security/news/india-australia-canada-agree-on-action-plan-for-closer-cooperation-on-ai-126121501607_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T03:25:24.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/mettle-capital-closes-335-million-debut-fund-to-back-ai-startups-126121600129_1.html",
-     "title": "Mettle Capital closes $335 million debut fund to back AI startups",
-     "url": "https://www.business-standard.com/companies/start-ups/mettle-capital-closes-335-million-debut-fund-to-back-ai-startups-126121600129_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T03:03:03.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
      "term": "AI"
     }
    ]
@@ -1909,8 +1927,17 @@
    ]
   },
   "Deeptech": {
-   "count": 27,
+   "count": 28,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/start-ups/india-s-deep-tech-funding-hits-record-3-1-billion-in-2026-as-deals-shrink-126121700741_1.html",
+     "title": "India's deep-tech funding hits record $3.1 billion in 2026 as deals shrink",
+     "url": "https://www.business-standard.com/companies/start-ups/india-s-deep-tech-funding-hits-record-3-1-billion-in-2026-as-deals-shrink-126121700741_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T10:45:48.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "deep-tech"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/starlink-seeks-two-year-spectrum-to-test-india-made-satellite-terminals-126121700199_1.html",
      "title": "Starlink seeks two-year spectrum to test India-made satellite terminals",
@@ -2915,8 +2942,17 @@
    ]
   },
   "Proptech": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/real-estate-leads-aif-investments-in-2026-as-domestic-foreign-bets-rise-126121700896_1.html",
+     "title": "Real estate leads AIF investments in 2026 as domestic, foreign bets rise",
+     "url": "https://www.business-standard.com/industry/news/real-estate-leads-aif-investments-in-2026-as-domestic-foreign-bets-rise-126121700896_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T11:52:01.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "Real estate"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/arkade-makes-commercial-real-estate-debut-with-1-000-crore-office-project-126121700593_1.html",
      "title": "Arkade makes commercial real estate debut with ₹1,000 crore office project",
@@ -3312,7 +3348,7 @@
    ]
   },
   "Enterprise Services": {
-   "count": 15,
+   "count": 14,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/india-eu-fta-to-boost-electronic-payments-gccs-and-it-services-exports-126121601503_1.html",
@@ -3438,15 +3474,6 @@
      "publisher": "Mint",
      "at": "2026-11-19T00:30:20.000Z",
      "firstSeenAt": "2026-11-19T01:12:46.127Z",
-     "term": "GCC"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/us-fintech-major-sei-opens-hyderabad-gcc-plans-to-scale-up-operations-126111701330_1.html",
-     "title": "US fintech major SEI opens Hyderabad GCC, plans to scale up operations",
-     "url": "https://www.business-standard.com/industry/news/us-fintech-major-sei-opens-hyderabad-gcc-plans-to-scale-up-operations-126111701330_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-17T15:22:35.000Z",
-     "firstSeenAt": "2026-11-17T21:37:27.869Z",
      "term": "GCC"
     }
    ]
@@ -3768,8 +3795,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 51,
+   "count": 52,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/dpiit-secy-backs-aggressive-push-to-tap-global-manufacturing-opportunities-126121701045_1.html",
+     "title": "DPIIT secy backs aggressive push to tap global manufacturing opportunities",
+     "url": "https://www.business-standard.com/industry/news/dpiit-secy-backs-aggressive-push-to-tap-global-manufacturing-opportunities-126121701045_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T13:07:33.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/zydus-lifesciences-receives-usfda-eir-for-ahmedabad-manufacturing-plant-126121700414_1.html",
      "title": "Zydus Lifesciences receives USFDA EIR for Ahmedabad manufacturing plant",
@@ -4030,21 +4066,21 @@
      "at": "2026-11-30T07:55:00.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/auto/auto-news/maruti-suzuki-inks-pact-with-gujarat-govt-to-set-up-advanced-manufacturing-labs-at-itis/articleshow/136286631.cms",
-     "title": "Maruti Suzuki inks pact with Gujarat govt to set up advanced manufacturing labs at ITIs",
-     "url": "https://economictimes.indiatimes.com/industry/auto/auto-news/maruti-suzuki-inks-pact-with-gujarat-govt-to-set-up-advanced-manufacturing-labs-at-itis/articleshow/136286631.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-30T07:48:02.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "manufacturing"
     }
    ]
   },
   "Oil & Gas": {
    "count": 52,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/soaring-lng-prices-push-global-coal-demand-toward-another-record-high-200641904",
+     "title": "Soaring LNG Prices Push Global Coal Demand Toward Another Record High",
+     "url": "https://in.investing.com/analysis/soaring-lng-prices-push-global-coal-demand-toward-another-record-high-200641904",
+     "publisher": "Investing.com",
+     "at": "2026-12-17T13:28:00.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "LNG"
+    },
     {
      "id": "mint:www.livemint.com/market/stock-market-news/dividend-jackpot-who-paid-the-biggest-dividends-in-2026-tcs-hdfc-bank-itc-infosys-or-ongc-top-7-companies-ranked-11797497394750.html",
      "title": "Dividend jackpot: Who paid the biggest dividends in 2026? TCS, HDFC Bank, ITC, Infosys or ONGC? Top 7 companies ranked",
@@ -4305,21 +4341,21 @@
      "at": "2026-12-11T01:09:56.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "LNG"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/european-gas-prices-hover-near-2month-lows-as-lng-floods-in-200641746",
-     "title": "European Gas Prices Hover Near 2-Month Lows as LNG Floods In",
-     "url": "https://in.investing.com/analysis/european-gas-prices-hover-near-2month-lows-as-lng-floods-in-200641746",
-     "publisher": "Investing.com",
-     "at": "2026-12-10T13:36:00.000Z",
-     "firstSeenAt": "2026-12-10T15:26:20.193Z",
-     "term": "LNG"
     }
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 120,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/real-estate-leads-aif-investments-in-2026-as-domestic-foreign-bets-rise-126121700896_1.html",
+     "title": "Real estate leads AIF investments in 2026 as domestic, foreign bets rise",
+     "url": "https://www.business-standard.com/industry/news/real-estate-leads-aif-investments-in-2026-as-domestic-foreign-bets-rise-126121700896_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T11:52:01.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "AIF"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/investing-in-equity-mutual-funds-5-vs-10-years-which-is-the-best-long-term-investment-horizon-for-better-returns-11797497838517.html",
      "title": "Investing in equity mutual funds – 5 vs 10 years: Which is the best long-term investment horizon for better returns?",
@@ -4580,15 +4616,6 @@
      "at": "2026-12-11T09:18:45.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "Mutual Fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/flexicap-vs-multi-cap-mutual-funds-where-are-investors-finding-diversification-check-2026-inflow-trends-and-returns-11796971396585.html",
-     "title": "Flexi-cap vs multi-cap mutual funds: Where are investors finding diversification? Check 2026 inflow trends and returns",
-     "url": "https://www.livemint.com/money/personal-finance/flexicap-vs-multi-cap-mutual-funds-where-are-investors-finding-diversification-check-2026-inflow-trends-and-returns-11796971396585.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T08:13:25.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -4706,8 +4733,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 41,
+   "count": 42,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/highway-builders-seek-prospective-application-of-contractor-rating-system-126121701143_1.html",
+     "title": "Highway builders seek prospective application of contractor rating system",
+     "url": "https://www.business-standard.com/industry/news/highway-builders-seek-prospective-application-of-contractor-rating-system-126121701143_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T13:59:30.000Z",
+     "firstSeenAt": "2026-12-17T14:42:06.120Z",
+     "term": "Highway"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/columns/everyday-trust-and-kindness-are-essential-infrastructure-for-cities-126121601686_1.html",
      "title": "Everyday trust and kindness are essential infrastructure for cities",
@@ -4968,15 +5004,6 @@
      "at": "2026-11-26T14:12:34.000Z",
      "firstSeenAt": "2026-11-26T15:31:15.744Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/economy/infrastructure/infrastructure-projects-record-rs-3-28-lakh-cr-cost-overrun-in-october-revised-cost-rises-to-rs-38-11-lakh-cr/articleshow/1",
-     "title": "Infra projects see Rs 3.28 lakh cr overrun: MoSPI",
-     "url": "https://economictimes.indiatimes.com/news/economy/infrastructure/infrastructure-projects-record-rs-3-28-lakh-cr-cost-overrun-in-october-revised-cost-rises-to-rs-38-11-lakh-cr/articleshow/136191426.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T12:16:49.000Z",
-     "firstSeenAt": "2026-11-26T12:50:44.899Z",
-     "term": "Infra projects"
     }
    ]
   },
@@ -5049,5 +5076,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T13:48:47.239Z"
+ "generatedAt": "2026-12-17T15:54:55.923Z"
 }
