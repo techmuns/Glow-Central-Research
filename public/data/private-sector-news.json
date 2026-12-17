@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T05:24:05.283Z",
+ "newsCapturedAt": "2026-12-17T06:02:15.966Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 95,
+   "count": 96,
    "items": [
+    {
+     "id": "14105927",
+     "title": "Maharashtra triggers fresh microfinance stress cycle, Kotak sees limited impact on credit costs",
+     "url": "https://www.moneycontrol.com/news/business/stocks/maharashtra-triggers-fresh-microfinance-stress-cycle-kotak-sees-limited-impact-on-credit-costs-14105927.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-17T05:28:52.000Z",
+     "firstSeenAt": "2026-12-17T06:02:15.966Z",
+     "term": "microfinance"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
      "title": "NBFC vehicle loan AUM to grow 13% annually to ₹12 trillion by FY28: Crisil",
@@ -268,15 +277,6 @@
      "at": "2026-12-07T04:09:11.000Z",
      "firstSeenAt": "2026-12-07T09:50:52.924Z",
      "term": "NBFC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/bonds/banks-bond-market-entry-threatens-to-raise-borrowing-costs-for-nbfcs/articleshow/136511604.cms",
-     "title": "Banks' bond market entry threatens to raise borrowing costs for NBFCs",
-     "url": "https://economictimes.indiatimes.com/markets/bonds/banks-bond-market-entry-threatens-to-raise-borrowing-costs-for-nbfcs/articleshow/136511604.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-07T00:31:01.000Z",
-     "firstSeenAt": "2026-12-07T01:08:27.250Z",
-     "term": "NBFCs"
     }
    ]
   },
@@ -1318,8 +1318,35 @@
    ]
   },
   "AI": {
-   "count": 457,
+   "count": 459,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/elon-musk-denies-report-of-spacex-broadcom-ai-chip-development-plans-126121700176_1.html",
+     "title": "Elon Musk denies report of SpaceX-Broadcom AI chip development plans",
+     "url": "https://www.business-standard.com/world-news/elon-musk-denies-report-of-spacex-broadcom-ai-chip-development-plans-126121700176_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T04:02:50.000Z",
+     "firstSeenAt": "2026-12-17T05:27:17.285Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/anthropic-suspends-work-with-ai-data-startup-mercor-after-cyberattack-126121700171_1.html",
+     "title": "Anthropic suspends work with AI data startup Mercor after cyberattack",
+     "url": "https://www.business-standard.com/world-news/anthropic-suspends-work-with-ai-data-startup-mercor-after-cyberattack-126121700171_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T03:59:22.000Z",
+     "firstSeenAt": "2026-12-17T05:27:17.285Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/delhi-airport-indigo-air-india-flight-status-today-december-17-check-latest-update-on-delayed-or-cancelled-fligths-due-to-heavy-fog/ar",
+     "title": "Check Delhi airport IndiGo, AI flight status today",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/delhi-airport-indigo-air-india-flight-status-today-december-17-check-latest-update-on-delayed-or-cancelled-fligths-due-to-heavy-fog/articleshow/136808097.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T03:38:53.000Z",
+     "firstSeenAt": "2026-12-17T05:27:17.285Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/ai-bubble-hyperscaler-credit-risks-top-market-concerns-56-expect-capex-cuts-bofa/articleshow/136807152.cms",
      "title": "AI bubble, hyperscaler credit risks top market concerns; 56% expect capex cuts: BofA",
@@ -1560,33 +1587,6 @@
      "url": "https://economictimes.indiatimes.com/news/international/world-news/g20-takeaways-ai-anxiety-putins-virtual-return-trump-branded-diplomacy-rekindled-xi-bromance/articleshow/136775742.cms",
      "publisher": "Economic Times",
      "at": "2026-12-16T02:33:52.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/trump-hails-g20-s-doral-declaration-for-backing-deregulation-energy-ai-126121600065_1.html",
-     "title": "Trump hails G20's Doral Declaration for backing deregulation, energy, AI",
-     "url": "https://www.business-standard.com/world-news/trump-hails-g20-s-doral-declaration-for-backing-deregulation-energy-ai-126121600065_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T02:21:37.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
-     "title": "GrowthCap Ventures launches ₹1,000 crore fund for deep tech, AI, fintech",
-     "url": "https://www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T00:35:39.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/bpm-dealmaking-doubles-in-new-race-for-ai-relevance-and-growth/articleshow/136767863.cms",
-     "title": "BPM dealmaking doubles in new race for AI relevance",
-     "url": "https://economictimes.indiatimes.com/tech/technology/bpm-dealmaking-doubles-in-new-race-for-ai-relevance-and-growth/articleshow/136767863.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-16T00:30:00.000Z",
      "firstSeenAt": "2026-12-16T04:20:28.553Z",
      "term": "AI"
     }
@@ -1909,8 +1909,17 @@
    ]
   },
   "Deeptech": {
-   "count": 27,
+   "count": 28,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/starlink-seeks-two-year-spectrum-to-test-india-made-satellite-terminals-126121700199_1.html",
+     "title": "Starlink seeks two-year spectrum to test India-made satellite terminals",
+     "url": "https://www.business-standard.com/companies/news/starlink-seeks-two-year-spectrum-to-test-india-made-satellite-terminals-126121700199_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T04:22:47.000Z",
+     "firstSeenAt": "2026-12-17T05:27:17.285Z",
+     "term": "satellite"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/vyomic-raises-11-5-million-satellite-navigation-gps-jamming-126121600803_1.html",
      "title": "VyomIC raises $11.5 mn to develop GPS-jamming-resistant satellite network",
@@ -4007,8 +4016,35 @@
    ]
   },
   "Oil & Gas": {
-   "count": 51,
+   "count": 54,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/reliance-enters-venezuela-oil-production-with-ongc-repsol-in-new-pact-126121700232_1.html",
+     "title": "Reliance enters Venezuela oil production with ONGC, Repsol in new pact",
+     "url": "https://www.business-standard.com/companies/news/reliance-enters-venezuela-oil-production-with-ongc-repsol-in-new-pact-126121700232_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T04:52:12.000Z",
+     "firstSeenAt": "2026-12-17T05:27:17.285Z",
+     "term": "ONGC"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/reliance-industries-ongc-videsh-repsol-venezuela-oil-gas-deal-11797478549561.html",
+     "title": "Reliance enters upstream operations in Venezuela, partners with OVL, Repsol for Carabobo-1 oil project",
+     "url": "https://www.livemint.com/companies/news/reliance-industries-ongc-videsh-repsol-venezuela-oil-gas-deal-11797478549561.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T04:46:42.000Z",
+     "firstSeenAt": "2026-12-17T05:27:17.285Z",
+     "term": "upstream"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/reliance-enters-venezuelas-oil-exploration-and-production-sector-with-7-5-billion-project-alongside-repsol-ongc-11797477735318.html",
+     "title": "Reliance enters Venezuela's oil exploration and production sector with $7.5 billion project alongside Repsol, ONGC",
+     "url": "https://www.livemint.com/companies/news/reliance-enters-venezuelas-oil-exploration-and-production-sector-with-7-5-billion-project-alongside-repsol-ongc-11797477735318.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T03:30:49.000Z",
+     "firstSeenAt": "2026-12-17T05:27:17.285Z",
+     "term": "oil exploration"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/reliance-joins-repsol-ongc-for-7-5-bn-heavy-oil-project-in-venezuela-126121700045_1.html",
      "title": "Reliance joins Repsol, ONGC for $7.5 bn heavy oil project in Venezuela",
@@ -4251,38 +4287,11 @@
      "at": "2026-12-02T07:28:00.000Z",
      "firstSeenAt": "2026-12-02T10:04:53.210Z",
      "term": "Crude Oil"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/gujarat-energy-signs-10-year-lng-supply-agreement-with-qatarenergy-trading-126120100998_1.html",
-     "title": "Gujarat Energy signs 10-year LNG supply agreement with QatarEnergy Trading",
-     "url": "https://www.business-standard.com/industry/news/gujarat-energy-signs-10-year-lng-supply-agreement-with-qatarenergy-trading-126120100998_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T12:58:18.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "LNG"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/crude-oil-forecast-could-renewed-strikes-in-iran-take-wti-back-to-90-200641516",
-     "title": "Crude Oil Forecast: Could Renewed Strikes in Iran Take WTI Back to $90?",
-     "url": "https://in.investing.com/analysis/crude-oil-forecast-could-renewed-strikes-in-iran-take-wti-back-to-90-200641516",
-     "publisher": "Investing.com",
-     "at": "2026-12-01T07:10:00.000Z",
-     "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "Crude Oil"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/crude-oil-upside-likely-limited-on-supply-surplus-mirae-asset-sharekhan-126120100412_1.html",
-     "title": "Crude oil upside likely limited on supply surplus: Mirae Asset Sharekhan",
-     "url": "https://www.business-standard.com/markets/news/crude-oil-upside-likely-limited-on-supply-surplus-mirae-asset-sharekhan-126120100412_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T07:08:19.000Z",
-     "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "Crude oil"
     }
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 117,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
@@ -5013,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T05:25:19.453Z"
+ "generatedAt": "2026-12-17T06:39:48.423Z"
 }

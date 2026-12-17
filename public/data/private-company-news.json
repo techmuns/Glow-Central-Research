@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T05:24:05.283Z",
+ "newsCapturedAt": "2026-12-17T06:02:15.966Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:mint:www.livemint.com/market/stock-market-news/why-incred-holdings-shares-jumped-14-in-2nd-session-gained-22-over-ipo-price-should-investors-book-profit-or-wait-11797480501989.html:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-17T04:33:13.000Z",
+   "firstSeenAt": "2026-12-17T05:27:17.285Z",
+   "title": "Why InCred Holdings shares jumped 14% in 2nd session; gained 22% over IPO price? Should investors book profit or wait?",
+   "summary": "InCred Holdings shares rose for a second straight session, reaching  ₹159 on Thursday—about 14% above the previous close and 22.3% above the  ₹130 IPO price. The rally followed a mixed debut. Analysts say future performance will depend on sustained loan growth, asset quality and profitability.",
+   "url": "https://www.livemint.com/market/stock-market-news/why-incred-holdings-shares-jumped-14-in-2nd-session-gained-22-over-ipo-price-should-investors-book-profit-or-wait-11797480501989.html",
+   "publisher": "Mint"
+  },
   {
    "id": "pcn:economic-times:economictimes.indiatimes.com/markets/stocks/news/incred-holdings-shares-bounce-back-after-tepid-debut-end-8-5-pc-higher/articleshow/136792336.cms:private:incredholdings",
    "entityId": "private:incredholdings",
@@ -469,5 +483,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-17T05:25:18.520Z"
+ "generatedAt": "2026-12-17T06:39:47.282Z"
 }
