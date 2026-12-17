@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T06:48:14.362Z",
+ "newsCapturedAt": "2026-12-17T08:16:22.428Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 61,
+   "count": 60,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/instamart-in-2026-3-59-lakh-on-cat-food-83-729-rakhis-ordered-in-an-hour-126121601071_1.html",
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 46,
+   "count": 47,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/pe-investment-in-realty-data-centre-up-11-to-7-bn-in-jan-nov-anarock-126121700429_1.html",
+     "title": "PE, investment in realty, data centre up 11% to $7 bn in Jan-Nov: Anarock",
+     "url": "https://www.business-standard.com/industry/news/pe-investment-in-realty-data-centre-up-11-to-7-bn-in-jan-nov-anarock-126121700429_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T07:15:58.000Z",
+     "firstSeenAt": "2026-12-17T08:14:45.268Z",
+     "term": "data centre"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/legacy-system-was-impacted-in-cybersecurity-incident-us-justice-dept-126121700121_1.html",
      "title": "'Legacy system' was impacted in cybersecurity incident: US Justice Dept",
@@ -818,15 +827,6 @@
      "at": "2026-11-26T16:28:07.000Z",
      "firstSeenAt": "2026-11-26T16:48:04.239Z",
      "term": "data centres"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/business/data-center-financing-faces-crisis-as-us-chip-curbs-halt-billions-in-loans-for-asian-tech-giants/articleshow/136176811.cms",
-     "title": "Chip curbs throw data centre deals into limbo",
-     "url": "https://economictimes.indiatimes.com/news/international/business/data-center-financing-faces-crisis-as-us-chip-curbs-halt-billions-in-loans-for-asian-tech-giants/articleshow/136176811.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T02:53:31.000Z",
-     "firstSeenAt": "2026-11-26T04:03:57.406Z",
-     "term": "data centre"
     }
    ]
   },
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 459,
+   "count": 455,
    "items": [
+    {
+     "id": "14106018",
+     "title": "L&T Finance's AI push drives productivity gains, loan sanctions in under 2 minutes; Nomura retains 'Buy' with Rs 370 target",
+     "url": "https://www.moneycontrol.com/news/business/stocks/l-t-finance-s-ai-push-drives-productivity-gains-loan-sanctions-in-under-2-minutes-nomura-retains-buy-with-rs-370-target-14106018.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-17T06:59:18.000Z",
+     "firstSeenAt": "2026-12-17T07:20:48.384Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/google-adds-agentic-capabilities-to-gemini-live-with-new-models-what-s-new-126121700363_1.html",
      "title": "Google adds agentic capabilities to Gemini Live with new models: What's new",
@@ -1578,15 +1587,6 @@
      "url": "https://www.business-standard.com/companies/start-ups/mettle-capital-closes-335-million-debut-fund-to-back-ai-startups-126121600129_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-16T03:03:03.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/g20-takeaways-russia-s-win-xi-s-warm-welcome-and-little-progress-on-ai-126121600125_1.html",
-     "title": "G20 takeaways: Russia's win, Xi's warm welcome and little progress on AI",
-     "url": "https://www.business-standard.com/world-news/g20-takeaways-russia-s-win-xi-s-warm-welcome-and-little-progress-on-ai-126121600125_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T02:53:47.000Z",
      "firstSeenAt": "2026-12-16T04:20:28.553Z",
      "term": "AI"
     }
@@ -2166,8 +2166,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 20,
+   "count": 21,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/entertainment/avengers-doomsday-box-office-collection-day-1-robert-downey-jr-s-film-opens-big-nc-126121700446_1.html",
+     "title": "Avengers: Doomsday box office collection: Robert Downey Jr's film opens big",
+     "url": "https://www.business-standard.com/entertainment/avengers-doomsday-box-office-collection-day-1-robert-downey-jr-s-film-opens-big-nc-126121700446_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T07:23:21.000Z",
+     "firstSeenAt": "2026-12-17T08:14:45.268Z",
+     "term": "box office"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-live-streaming-when-and-where-start-sports-network-jiohotstar-to-watch-2nd-odi-check-playing-11-weather-report-pitc",
      "title": "India vs Sri Lanka: Live streaming, playing 11",
@@ -2374,8 +2383,17 @@
    ]
   },
   "Traveltech": {
-   "count": 45,
+   "count": 46,
    "items": [
+    {
+     "id": "14106052",
+     "title": "Nomura upgrades Chalet Hotels to 'Buy', raises targets for Indian Hotels, ITC Hotels and Leela as room rates set to rise",
+     "url": "https://www.moneycontrol.com/news/business/stocks/nomura-upgrades-chalet-hotels-to-buy-raises-targets-for-indian-hotels-itc-hotels-and-leela-as-room-rates-set-to-rise-14106052.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-17T07:29:07.000Z",
+     "firstSeenAt": "2026-12-17T08:07:55.056Z",
+     "term": "Hotels"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/editorial/india-s-heritage-tourism-plan-needs-private-expertise-and-public-oversight-126121401423_1.html",
      "title": "India's heritage tourism plan needs private expertise and public oversight",
@@ -2636,15 +2654,6 @@
      "at": "2026-11-26T19:13:32.000Z",
      "firstSeenAt": "2026-11-26T20:53:20.817Z",
      "term": "hotels"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/odisha-clears-19-projects-worth-3-810-crore-power-and-tourism-lead-126112601553_1.html",
-     "title": "Odisha clears 19 projects worth ₹3,810 crore, power and tourism lead",
-     "url": "https://www.business-standard.com/india-news/odisha-clears-19-projects-worth-3-810-crore-power-and-tourism-lead-126112601553_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T17:00:13.000Z",
-     "firstSeenAt": "2026-11-26T18:17:59.573Z",
-     "term": "tourism"
     }
    ]
   },
@@ -2924,8 +2933,17 @@
    ]
   },
   "Proptech": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/real-estate-beats-all-sectors-to-emerge-as-the-biggest-draw-for-aif-money-126121700469_1.html",
+     "title": "Real estate beats all sectors to emerge as the biggest draw for AIF money",
+     "url": "https://www.business-standard.com/finance/personal-finance/real-estate-beats-all-sectors-to-emerge-as-the-biggest-draw-for-aif-money-126121700469_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T07:36:52.000Z",
+     "firstSeenAt": "2026-12-17T08:14:45.268Z",
+     "term": "Real estate"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/gcc-boom-and-disciplined-supply-power-bengalurus-next-real-estate-wave-say-industry-leaders/articleshow/1367804",
      "title": "GCC boom and disciplined supply power Bengaluru's next real estate wave, say industry leaders",
@@ -3741,8 +3759,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/zydus-lifesciences-receives-usfda-eir-for-ahmedabad-manufacturing-plant-126121700414_1.html",
+     "title": "Zydus Lifesciences receives USFDA EIR for Ahmedabad manufacturing plant",
+     "url": "https://www.business-standard.com/companies/news/zydus-lifesciences-receives-usfda-eir-for-ahmedabad-manufacturing-plant-126121700414_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T07:22:51.000Z",
+     "firstSeenAt": "2026-12-17T08:14:45.268Z",
+     "term": "manufacturing"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/apple-micron-join-hands-in-8-5-billion-deal-to-make-advanced-memory-chips-in-us-amid-trumps-manufacturing-push-11797443692070.html",
      "title": "Apple, Micron join hands in $8.5 billion deal to make advanced memory chips in US amid Trump's manufacturing push",
@@ -4003,21 +4030,21 @@
      "at": "2026-11-30T07:48:02.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/ikea-aims-to-double-production-in-india-in-5-years-increase-manufacturing-126112900314_1.html",
-     "title": "Ikea aims to double production in India in 5 years, increase manufacturing",
-     "url": "https://www.business-standard.com/companies/news/ikea-aims-to-double-production-in-india-in-5-years-increase-manufacturing-126112900314_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-29T09:25:22.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "manufacturing"
     }
    ]
   },
   "Oil & Gas": {
    "count": 54,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/deep-industries-secures-rs-208-crore-ongc-contract-for-gas-services-in-karaikal-all-you-need-to-know-11797489541096.html",
+     "title": "Deep Industries secures  ₹208 crore ONGC contract for gas services in Karaikal: All you need to know",
+     "url": "https://www.livemint.com/companies/news/deep-industries-secures-rs-208-crore-ongc-contract-for-gas-services-in-karaikal-all-you-need-to-know-11797489541096.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T06:51:02.000Z",
+     "firstSeenAt": "2026-12-17T08:14:45.268Z",
+     "term": "ONGC"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/slug-ovl-ril-repsol-pdvsa-venezuela-carabobo-1-project-agreement-126121700364_1.html",
      "title": "OVL, RIL, and Repsol join hands with PDVSA for Venezuela oilfield project",
@@ -4278,21 +4305,39 @@
      "at": "2026-12-04T19:08:18.000Z",
      "firstSeenAt": "2026-12-05T08:02:29.911Z",
      "term": "ONGC"
-    },
-    {
-     "id": "14094480",
-     "title": "Commodity Corner: Crude oil rises for third day on US-Iran tensions; gold gains on weak US jobs data",
-     "url": "https://www.moneycontrol.com/news/business/commodities/commodity-corner-crude-oil-rises-for-third-day-on-us-iran-tensions-gold-gains-on-weak-us-jobs-data-14094480.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-03T01:43:59.000Z",
-     "firstSeenAt": "2026-12-03T04:06:00.469Z",
-     "term": "Crude oil"
     }
    ]
   },
   "Financial Services": {
-   "count": 117,
+   "count": 120,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/gold-etf-vs-gold-mutual-fund-vs-physical-gold-vs-digital-gold-which-is-best-investment-for-2027-what-experts-say-11797492806562.html",
+     "title": "Gold ETF vs Gold mutual fund vs Physical gold vs Digital gold: Which is best investment for 2027? What experts say",
+     "url": "https://www.livemint.com/money/personal-finance/gold-etf-vs-gold-mutual-fund-vs-physical-gold-vs-digital-gold-which-is-best-investment-for-2027-what-experts-say-11797492806562.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T07:47:56.000Z",
+     "firstSeenAt": "2026-12-17T08:14:45.268Z",
+     "term": "mutual fund"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/real-estate-beats-all-sectors-to-emerge-as-the-biggest-draw-for-aif-money-126121700469_1.html",
+     "title": "Real estate beats all sectors to emerge as the biggest draw for AIF money",
+     "url": "https://www.business-standard.com/finance/personal-finance/real-estate-beats-all-sectors-to-emerge-as-the-biggest-draw-for-aif-money-126121700469_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T07:36:52.000Z",
+     "firstSeenAt": "2026-12-17T08:14:45.268Z",
+     "term": "AIF"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/loan-against-mutual-funds-costs-margin-calls-and-repayment-risks-126121700440_1.html",
+     "title": "Loan against mutual funds: Costs, margin calls and repayment risks",
+     "url": "https://www.business-standard.com/markets/news/loan-against-mutual-funds-costs-margin-calls-and-repayment-risks-126121700440_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T07:13:14.000Z",
+     "firstSeenAt": "2026-12-17T08:14:45.268Z",
+     "term": "mutual funds"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
      "title": "NBFC vehicle loan AUM to grow 13% annually to ₹12 trillion by FY28: Crisil",
@@ -4535,33 +4580,6 @@
      "at": "2026-12-11T07:20:02.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/nfo-alert-tata-mutual-fund-launches-2-new-sectoral-index-funds-check-minimum-investment-closing-date-fund-category-11796920585830.html",
-     "title": "NFO alert: Tata Mutual Fund launches 2 new sectoral index funds – Check minimum Investment, closing date, fund category",
-     "url": "https://www.livemint.com/money/personal-finance/nfo-alert-tata-mutual-fund-launches-2-new-sectoral-index-funds-check-minimum-investment-closing-date-fund-category-11796920585830.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T18:12:36.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "Mutual Fund"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
-     "title": "RBI proposes prior approval for trustee changes in trusts controlling NBFCs",
-     "url": "https://www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T15:56:20.000Z",
-     "firstSeenAt": "2026-12-10T16:40:47.302Z",
-     "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/amfi-equity-mutual-fund-inflows-hit-a-3-5-year-low-in-nov-falling-79-what-drove-the-sharp-decline-experts-explain-11796898239012.html",
-     "title": "AMFI: Equity mutual fund inflows hit a 3.5-year low in Nov, falling 79%: What drove the sharp decline? Experts explain",
-     "url": "https://www.livemint.com/money/personal-finance/amfi-equity-mutual-fund-inflows-hit-a-3-5-year-low-in-nov-falling-79-what-drove-the-sharp-decline-experts-explain-11796898239012.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T10:37:00.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "mutual fund"
     }
    ]
   },
@@ -5022,5 +5040,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T06:50:13.993Z"
+ "generatedAt": "2026-12-17T08:17:39.206Z"
 }
