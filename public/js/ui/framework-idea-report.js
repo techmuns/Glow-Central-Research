@@ -325,7 +325,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
         else if (!shown) loading(true, 'Writing the report — saved for the desk even if you close this.');
         if (changed) {
           state('writing');
-          say('busy', 'Writing the report — about half a minute. It’s saved for everyone when it finishes, even if you close this.');
+          say('busy', 'Writing the full report — usually 2 to 4 minutes. It’s saved for everyone when it finishes, even if you close this.');
           setButtons(busyButton('Writing…'));
         }
         return;
