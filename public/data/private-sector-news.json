@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T20:39:21.926Z",
+ "newsCapturedAt": "2026-12-17T22:39:56.265Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3786,7 +3786,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 53,
+   "count": 52,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/railways-to-begin-design-manufacturing-of-indigenous-350-kmph-trainsets-126121701418_1.html",
@@ -5067,5 +5067,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T20:40:47.704Z"
+ "generatedAt": "2026-12-17T23:06:08.083Z"
 }
