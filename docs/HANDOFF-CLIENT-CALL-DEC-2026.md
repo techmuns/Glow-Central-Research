@@ -781,11 +781,13 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   one height; the sources list is moved to the very end of the tab (after Company KPIs) and of the PDF;
   broker reports keep 60 days, not 30 (Astra had one figure-less note in 30 days; the 23 Oct Systematix
   initiation and 17 Nov ICICI Direct note were older). 90 days would cross the 600 KB landing-file bound.
-- **17 Dec 2026 — sector initiations read per company (PR to follow, deploy held until after the 1 PM call)** —
+- **17 Dec 2026 — sector initiations read per company (PR #1691, merged at the user's request before the call)** —
   Systematix's 23 Oct note "Initiating Coverage on Defence Electronics" printed each company on its own line
   ("Astra Microwave Products Ltd, with 68% UPSIDE- …", "Data Patterns (India) Ltd, with 31% UPSIDE- …"); the
   parser took "Defence Electronics" as the company and lost both. Now each such line is that broker's
   initiation on that company, with its stated upside. No rating or target is invented: the post prints none.
+  Live check 07:17 UTC after the broker rebuild: Astra's Street table reads 3 brokers (Motilal Oswal, ICICI
+  Securities +16%, Systematix initiation +68%); Data Patterns carries the Systematix initiation at +31%.
 
 ## Full transcript (as shared by the user, unedited)
 
