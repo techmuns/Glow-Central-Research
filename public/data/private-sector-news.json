@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T17:01:01.236Z",
+ "newsCapturedAt": "2026-12-17T19:25:00.766Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 61,
+   "count": 62,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/fiveyear-fight-over-630-orpat-hand-blender-bought-on-flipkart-ends-with-9-interest-refund-and-4-000-payout-11797525695429.html",
+     "title": "Five-year fight over  ₹630 Orpat hand blender bought on Flipkart ends with 9% interest refund and  ₹4,000 payout",
+     "url": "https://www.livemint.com/money/fiveyear-fight-over-630-orpat-hand-blender-bought-on-flipkart-ends-with-9-interest-refund-and-4-000-payout-11797525695429.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T17:47:30.000Z",
+     "firstSeenAt": "2026-12-17T19:25:00.766Z",
+     "term": "Flipkart"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/rs-34317-worth-of-dhaniya-222-page-printout-at-424-am-rs-72053-in-tips-instamart-reveals-indias-most-unbelievable-shopping-orders-of-2",
      "title": "Instamart reveals India's craziest orders of 2026",
@@ -543,21 +552,30 @@
      "at": "2026-12-03T04:53:20.000Z",
      "firstSeenAt": "2026-12-03T07:16:48.384Z",
      "term": "Flipkart"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/columns/flipkart-ceo-exit-sharpens-questions-over-its-delayed-ipo-and-profitability-126120201444_1.html",
-     "title": "Flipkart CEO exit sharpens questions over its delayed IPO and profitability",
-     "url": "https://www.business-standard.com/opinion/columns/flipkart-ceo-exit-sharpens-questions-over-its-delayed-ipo-and-profitability-126120201444_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T17:28:44.000Z",
-     "firstSeenAt": "2026-12-03T04:09:02.487Z",
-     "term": "Flipkart"
     }
    ]
   },
   "Enterprise Tech": {
-   "count": 46,
+   "count": 48,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
+     "title": "US approves natural gas pipeline for Oracle-OpenAI's $165 billion AI data centre project",
+     "url": "https://www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T18:37:19.000Z",
+     "firstSeenAt": "2026-12-17T19:25:00.766Z",
+     "term": "data centre"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/waging-the-data-centre-battle-in-water-scarce-states-as-costs-mount-126121701464_1.html",
+     "title": "Waging the data centre battle in water-scarce states as costs mount",
+     "url": "https://www.business-standard.com/economy/news/waging-the-data-centre-battle-in-water-scarce-states-as-costs-mount-126121701464_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-17T16:55:25.000Z",
+     "firstSeenAt": "2026-12-17T19:25:00.766Z",
+     "term": "data centre"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/pe-investment-in-realty-data-centre-up-11-to-7-bn-in-jan-nov-anarock-126121700429_1.html",
      "title": "PE, investment in realty, data centre up 11% to $7 bn in Jan-Nov: Anarock",
@@ -809,24 +827,6 @@
      "at": "2026-12-01T04:22:30.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "cybersecurity"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ai-data-centre-boom-pushes-up-prices-of-phones-laptops-in-india/articleshow/136266222.cms",
-     "title": "AI data centre boom pushes up prices of phones, laptops in India",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/ai-data-centre-boom-pushes-up-prices-of-phones-laptops-in-india/articleshow/136266222.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-29T11:46:04.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "data centre"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/explained-what-is-starmind-spacex-gets-fcc-nod-for-1-million-space-based-data-centres-full-details-11795706894438.html",
-     "title": "Explained: What is ‘Starmind’? SpaceX gets FCC nod for 1 million space-based data centres - Full details",
-     "url": "https://www.livemint.com/companies/news/explained-what-is-starmind-spacex-gets-fcc-nod-for-1-million-space-based-data-centres-full-details-11795706894438.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T16:28:07.000Z",
-     "firstSeenAt": "2026-11-26T16:48:04.239Z",
-     "term": "data centres"
     }
    ]
   },
@@ -1336,8 +1336,26 @@
    ]
   },
   "AI": {
-   "count": 447,
+   "count": 449,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
+     "title": "US approves natural gas pipeline for Oracle-OpenAI's $165 billion AI data centre project",
+     "url": "https://www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T18:37:19.000Z",
+     "firstSeenAt": "2026-12-17T19:25:00.766Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/et-leadership-dialogues-india-incs-ai-test-look-beyond-staff-productivity/articleshow/136830997.cms",
+     "title": "ET Leadership Dialogues: India Inc's AI test",
+     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/et-leadership-dialogues-india-incs-ai-test-look-beyond-staff-productivity/articleshow/136830997.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-17T18:33:05.000Z",
+     "firstSeenAt": "2026-12-17T19:25:00.766Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/ai-doomsday-fears-bill-gates-warns-therell-be-something-happening-every-week-as-ai-cyberattacks-rise-and-canada-tells-cit",
      "title": "Bill Gates' warning amid AI doomsday fears",
@@ -1589,24 +1607,6 @@
      "at": "2026-12-16T07:42:54.000Z",
      "firstSeenAt": "2026-12-16T09:53:53.659Z",
      "term": "AI agents"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/blackrocks-2027-outlook-the-next-winners-of-the-ai-revolution-200641859",
-     "title": "BlackRock’s 2027 Outlook: The Next Winners of the AI Revolution",
-     "url": "https://in.investing.com/analysis/blackrocks-2027-outlook-the-next-winners-of-the-ai-revolution-200641859",
-     "publisher": "Investing.com",
-     "at": "2026-12-16T07:30:00.000Z",
-     "firstSeenAt": "2026-12-16T08:23:21.174Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/meta-launches-muse-ai-agent-in-india-what-it-can-do-subscription-plans-126121600360_1.html",
-     "title": "Meta launches Muse AI agent in India: What it can do, subscription plans",
-     "url": "https://www.business-standard.com/technology/tech-news/meta-launches-muse-ai-agent-in-india-what-it-can-do-subscription-plans-126121600360_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T06:15:19.000Z",
-     "firstSeenAt": "2026-12-16T07:21:24.460Z",
-     "term": "AI"
     }
    ]
   },
@@ -4061,8 +4061,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
+     "title": "US approves natural gas pipeline for Oracle-OpenAI's $165 billion AI data centre project",
+     "url": "https://www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
+     "publisher": "Mint",
+     "at": "2026-12-17T18:37:19.000Z",
+     "firstSeenAt": "2026-12-17T19:25:00.766Z",
+     "term": "natural gas"
+    },
     {
      "id": "investing:in.investing.com/analysis/soaring-lng-prices-push-global-coal-demand-toward-another-record-high-200641904",
      "title": "Soaring LNG Prices Push Global Coal Demand Toward Another Record High",
@@ -4323,15 +4332,6 @@
      "at": "2026-12-11T04:52:07.000Z",
      "firstSeenAt": "2026-12-11T06:28:53.815Z",
      "term": "ONGC"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/27-since-picked-ais-indian-lng-pick-hits-a-oneyear-high-as-oil-slides-5752858",
-     "title": "+27% since picked: AI’s Indian LNG pick hits a one-year high as oil slides",
-     "url": "https://in.investing.com/news/stock-market-news/27-since-picked-ais-indian-lng-pick-hits-a-oneyear-high-as-oil-slides-5752858",
-     "publisher": "Investing.com",
-     "at": "2026-12-11T01:09:56.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "LNG"
     }
    ]
   },
@@ -5067,5 +5067,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T19:22:14.725Z"
+ "generatedAt": "2026-12-17T19:38:54.286Z"
 }
