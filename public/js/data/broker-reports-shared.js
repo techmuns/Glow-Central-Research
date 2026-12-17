@@ -35,6 +35,8 @@ const RATING_WORDS = 'STRONG BUY|BUY|ADD|ACCUMULATE|OUTPERFORM|OVERWEIGHT|HOLD|N
 const RATING_CELL = new RegExp(`^(?:${RATING_WORDS})$`);
 const RATING_IN_POINTS = new RegExp(`\\b(?:initiate|maintain|reiterate|retain|upgrade(?:d)? to|downgrade(?:d)? to)\\s+(?:with\\s+|a\\s+|an\\s+)?["'“]?(${RATING_WORDS})\\b`, 'i');
 const UPSIDE = /(-?\d+(?:\.\d+)?)\s*%\s*(UPSIDE|DOWNSIDE)/i;
+// One company per line, as a digest or a sector initiation prints it: "<Company>, with 25% UPSIDE- <points>".
+const IDEA_LINE = /^(initiating coverage on\s+)?([^,|:]+?),\s*with\s+(-?\d+(?:\.\d+)?)\s*%\s*(UPSIDE|DOWNSIDE)(?:\s*[-–]\s*(.*))?$/i;
 // A target revision the broker states in its own title ("cut TP on slow ramp-up").
 const TARGET_REVISION = /\b(?:cut|cuts|raise[sd]?|hike[sd]?|lower(?:s|ed)?|revise[sd]?|trim(?:s|med)?)\s+(?:our\s+|the\s+)?(?:TP|target(?:\s+price)?)\b|\b(?:TP|target(?:\s+price)?)\s+(?:cut|raised|hiked|lowered|revised|trimmed)\b/i;
 const RATING_CHANGE = /\b(?:upgrade[sd]?|downgrade[sd]?)\b/i;
@@ -181,6 +183,15 @@ export function parseBrokerPost(post) {
   if (init && !/^initiating\b/i.test(header)) {
     const broker = brokerName(init[1]);
     const upside = init[2].match(UPSIDE);
+    // A SECTOR initiation names the sector in the header and each company on a line of its own (17 Dec
+    // 2026: "Systematix Initiating Coverage on Defence Electronics- …" then "Astra Microwave Products Ltd,
+    // with 68% UPSIDE- Scaling Up with Indigenisation"). Read as one company called "Defence Electronics",
+    // every company in it was lost. Each such line is that broker's initiation on that company.
+    const ideas = broker && !upside ? lines.slice(1).map((line) => clean(line).match(IDEA_LINE)).filter(Boolean) : [];
+    if (ideas.length) {
+      const title = clean(init[2]) || null;
+      return ideas.map((m) => report(post, { broker, company: m[2], upsidePct: signedUpside([null, m[3], m[4]]), points: m[5] || null, initiation: true, reportTitle: m[5] ? null : title }));
+    }
     const { company, points } = companyAndPoints(init[2].replace(/,?\s*with\s+-?\d+(?:\.\d+)?\s*%\s*(?:UPSIDE|DOWNSIDE)/i, ''));
     return broker && company ? [report(post, { broker, company, points, upsidePct: signedUpside(upside), initiation: true })] : [];
   }
@@ -202,7 +213,7 @@ export function parseBrokerPost(post) {
     }
     // Morning India's top ideas: "<Company>, with 25% UPSIDE- <points>" or "<Company>- <points>".
     if (!morning) continue;
-    const idea = clean(line).match(/^(initiating coverage on\s+)?([^,|:]+?),\s*with\s+(-?\d+(?:\.\d+)?)\s*%\s*(UPSIDE|DOWNSIDE)(?:\s*[-–]\s*(.*))?$/i);
+    const idea = clean(line).match(IDEA_LINE);
     if (idea) { out.push(report(post, { broker, company: idea[2], upsidePct: signedUpside([null, idea[3], idea[4]]), points: idea[5] || null, initiation: !!idea[1] })); continue; }
     const plain = companyAndPoints(line);
     if (plain.company && plain.points && plain.company.split(' ').length <= 6) out.push(report(post, { broker, company: plain.company, points: plain.points }));
