@@ -287,6 +287,7 @@ try {
   assert(DEEP_DIVE_LIMITS.maxTokens >= 64_000 && DEEP_DIVE_LIMITS.totalMs >= 30 * 60_000, 'the report runs to the model ceiling');
   assert.deepEqual(sent.thinking, { type: 'adaptive' }, 'the report thinks before it writes');
   assert.match(JSON.parse(sent.messages[0].content).OUTPUT_CONTRACT, /never filler/);
+  assert.match(JSON.parse(sent.messages[0].content).OUTPUT_CONTRACT, /never a data field or key name/, 'the report names measures in plain English');
   const deepContract = JSON.parse(sent.messages[0].content).OUTPUT_CONTRACT;
   assert(!/250 words|220/.test(deepContract), 'the report contract sets no word count');
   assert(!/within 250 words/.test(sent.system[0].text), 'the report instructions set no word count');
