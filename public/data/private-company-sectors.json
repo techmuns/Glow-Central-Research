@@ -2335,6 +2335,19 @@
    "quote": "NeuralGarage develops proprietary AI models for the media and entertainment industry.",
    "confidence": "high"
   },
+  "newsvyomic": {
+   "name": "News: VyomIC",
+   "sector": "Deeptech",
+   "subsector": "Semiconductors",
+   "businessModel": "B2B",
+   "what": "A deep-tech startup building semiconductor/chip technology in India",
+   "url": "https://www.tice.news/tice-trending/india-deep-tech-startups-vyomic-spacerelays-funding-december-2026-12916799",
+   "publisher": "tice.news",
+   "quote": "India's Deep-Tech Startups Attract Big Bets as VyomIC Raises $11.5 Million",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T06:33:18.621Z"
+  },
   "newtonschool": {
    "name": "Newton School",
    "sector": "Edtech",
@@ -4277,8 +4290,13 @@
     "name": "LTN Compute",
     "at": "2026-12-17T00:36:06.711Z",
     "result": "not-a-startup-deal"
+   },
+   "newsvyomic": {
+    "name": "News: VyomIC",
+    "at": "2026-12-17T06:33:18.621Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-17T00:36:06.711Z"
+  "lastRunAt": "2026-12-17T06:33:18.621Z"
  }
 }
