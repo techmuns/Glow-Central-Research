@@ -51,6 +51,19 @@
    "method": "auto",
    "checkedAt": "2026-12-16T06:47:17.920Z"
   },
+  "82east": {
+   "name": "82 East",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "A D2C skincare brand founded by Deepika Padukone, acquired by Nykaa for its beauty portfolio",
+   "url": "https://www.businessoffashion.com/articles/beauty/nykaa-acquires-deepika-padukones-skincare-label-82-east/",
+   "publisher": "businessoffashion.com",
+   "quote": "The brand was founded in 2022, initially selling direct to consumer and targeting a premium market in India",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T13:44:27.301Z"
+  },
   "a2b": {
    "name": "A2B",
    "sector": "Foodtech",
@@ -1275,6 +1288,32 @@
    "confidence": "high",
    "note": "Known sector 'Fintech' is wrong (copied from Inc42's table): Filo is an edtech company."
   },
+  "fincfriends": {
+   "name": "FincFriends",
+   "sector": "Fintech",
+   "subsector": "Lending Tech",
+   "businessModel": "B2C",
+   "what": "A non-banking financial company that provides unsecured digital consumer loans through its RupeeRedee platform.",
+   "url": "https://economictimes.indiatimes.com/small-biz/sme-sector/fincfriends-raises-rs-393-crore-in-debt-funding/articleshow/136809692.cms",
+   "publisher": "economictimes.indiatimes.com",
+   "quote": "FincFriends offers digital loans through RupeeRedee, its digital lending platform.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T13:44:27.301Z"
+  },
+  "finovamotors": {
+   "name": "Finova Motors",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Space Tech",
+   "businessModel": "B2B",
+   "what": "Develops patented hubless/in-wheel electric motors and motor systems for electric vehicles, satellites, robotics and aerospace applications",
+   "url": "https://www.bwdisrupt.com/article/homegrown-spacetech-company-finova-motors-secures-maiden-institutional-investment-from-ipv-638687",
+   "publisher": "bwdisrupt.com",
+   "quote": "validate its motors and satellite attitude-control components for space application",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T13:44:27.301Z"
+  },
   "flockenergy": {
    "name": "Flock Energy",
    "sector": "Cleantech",
@@ -1636,6 +1675,19 @@
    "confidence": "high",
    "note": "Company name is Humyn Labs (\"of Bangalore\" is from the headline). Sector AI already known."
   },
+  "hylanpowerone": {
+   "name": "Hylan Power One",
+   "sector": "Cleantech",
+   "subsector": "Energy Tech",
+   "businessModel": "B2B",
+   "what": "Develops hydrogen and renewable energy solutions, including electrolyzer and solid oxide cell technology for green hydrogen production",
+   "url": "https://www.hylan.in/",
+   "publisher": "hylan.in",
+   "quote": "specializing in hydrogen and renewable energy solutions. The company focuses on the design, development, and deployment of electrolyzer technology",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T13:44:27.301Z"
+  },
   "hypdstore": {
    "name": "Hypd Store",
    "sector": "Media & Entertainment",
@@ -1731,6 +1783,19 @@
    "publisher": "Inc42",
    "quote": "Inamo helps businesses set up, scale and optimise dark store operations by offering dark store management solutions, fleets for last mile deliveries, among other services.",
    "confidence": "high"
+  },
+  "incoresemiconductors": {
+   "name": "InCore Semiconductors",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Semiconductors",
+   "businessModel": "B2B",
+   "what": "Designs customizable RISC-V based processor IP cores for global customers",
+   "url": "https://www.startupwire.in/company/incore-semiconductors",
+   "publisher": "startupwire.in",
+   "quote": "Architecting customizable, royalty-efficient RISC-V processor IP cores",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T13:44:27.301Z"
   },
   "indiangamingleagueigl": {
    "name": "Indian Gaming League (IGL)",
@@ -2847,6 +2912,19 @@
    "confidence": "medium",
    "note": "Name is wrong (headline fragment \"Rigi Through 1,543 Shares\"); the company is Rigi. Duplicate of row rigi. Creator Economy is the alternative subsector for its original creator business."
   },
+  "rioinnobev": {
+   "name": "Rio Innobev",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "Pune-based D2C beverage brand manufacturing fruit and energy drinks",
+   "url": "https://www.indiamart.com/rio-innobev/profile.html",
+   "publisher": "indiamart.com",
+   "quote": "Manufacturer of Fruit Drink and Energy Drink since 2012 in Pune, Maharashtra.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-17T13:44:27.301Z"
+  },
   "ripik": {
    "name": "Ripik.ai",
    "subsector": "Application Layer",
@@ -3896,6 +3974,12 @@
    "why": "This is a stake purchase by Nvidia in a subsidiary of listed conglomerate L&T, not an independent startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-17T00:36:06.711Z"
+  },
+  "conclave2026": {
+   "name": "Conclave 2026",
+   "why": "This is an event/conclave aggregating commitments across many startups, not a single startup funding deal.",
+   "method": "auto",
+   "checkedAt": "2026-12-17T13:44:27.301Z"
   }
  },
  "notFound": {
@@ -4295,8 +4379,43 @@
     "name": "News: VyomIC",
     "at": "2026-12-17T06:33:18.621Z",
     "result": "found"
+   },
+   "rioinnobev": {
+    "name": "Rio Innobev",
+    "at": "2026-12-17T13:44:27.301Z",
+    "result": "found"
+   },
+   "finovamotors": {
+    "name": "Finova Motors",
+    "at": "2026-12-17T13:44:27.301Z",
+    "result": "found"
+   },
+   "fincfriends": {
+    "name": "FincFriends",
+    "at": "2026-12-17T13:44:27.301Z",
+    "result": "found"
+   },
+   "hylanpowerone": {
+    "name": "Hylan Power One",
+    "at": "2026-12-17T13:44:27.301Z",
+    "result": "found"
+   },
+   "82east": {
+    "name": "82 East",
+    "at": "2026-12-17T13:44:27.301Z",
+    "result": "found"
+   },
+   "incoresemiconductors": {
+    "name": "InCore Semiconductors",
+    "at": "2026-12-17T13:44:27.301Z",
+    "result": "found"
+   },
+   "conclave2026": {
+    "name": "Conclave 2026",
+    "at": "2026-12-17T13:44:27.301Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-17T06:33:18.621Z"
+  "lastRunAt": "2026-12-17T13:44:27.301Z"
  }
 }
