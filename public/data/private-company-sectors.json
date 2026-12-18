@@ -3011,6 +3011,19 @@
    "confidence": "high",
    "note": "Name wrong: company is SatSure. Customers include government (B2G also applies). ₹60 Cr is the first close of a ₹200 Cr Series B."
   },
+  "savitar": {
+   "name": "Savitar",
+   "sector": "Enterprise Tech",
+   "subsector": "Vertical SaaS",
+   "businessModel": "B2B",
+   "what": "Builds an AI-native operating system software for the energy and utilities sector",
+   "url": "https://www.business-standard.com/companies/start-ups/savitar-raises-45-million-eyes-india-workforce-expansion-to-up-to-1-000-126121801191_1.html",
+   "publisher": "business-standard.com",
+   "quote": "a technology company building an AI-native operating system for the energy and utilities sector",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-18T16:29:44.761Z"
+  },
   "scentials": {
    "name": "Scentials",
    "sector": "Healthtech",
@@ -3476,6 +3489,19 @@
    "quote": "VVDN an acronym for Voice, Video, Data, Network - is a Software, Product Engineering and Manufacturing company uniquely positioned to deliver versatile innovative products.",
    "confidence": "high",
    "note": "TR Capital stake is a secondary purchase per the headline; the stake itself was not verified."
+  },
+  "wealthq": {
+   "name": "WealthQ",
+   "sector": "Fintech",
+   "subsector": "Wealth Tech",
+   "businessModel": "B2C",
+   "what": "An AI-powered personal finance and wealth intelligence platform that consolidates user finances and provides insights",
+   "url": "https://tracxn.com/d/companies/wealthq-ai/__WnDi5Q9u4Y3SeHTWcx24DAhRxOMQ4ap9FarAkojdJBA",
+   "publisher": "tracxn.com",
+   "quote": "WealthQ AI is an unfunded company based in Bengaluru ( India ), founded in 2026. It operates as a Personal finance platform.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-18T16:29:44.761Z"
   },
   "webscale": {
    "name": "Webscale",
@@ -4056,6 +4082,18 @@
    "why": "This is a mutual fund's final close by a listed AMC, not a startup equity funding round",
    "method": "auto",
    "checkedAt": "2026-12-18T10:01:13.977Z"
+  },
+  "rcb": {
+   "name": "RCB",
+   "why": "This is an acquisition of a cricket franchise, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-18T16:29:44.761Z"
+  },
+  "25gwrenewablepowerdeal": {
+   "name": "2.5 GW renewable power deal",
+   "why": "Adani Group is a listed conglomerate, not a startup, and this is an infrastructure investment with a state government",
+   "method": "auto",
+   "checkedAt": "2026-12-18T16:29:44.761Z"
   }
  },
  "notFound": {
@@ -4530,8 +4568,34 @@
     "name": "HDFC AMC Structured Credit Fund",
     "at": "2026-12-18T10:01:13.977Z",
     "result": "not-a-startup-deal"
+   },
+   "savitar": {
+    "name": "Savitar",
+    "at": "2026-12-18T16:29:44.761Z",
+    "result": "found"
+   },
+   "rcb": {
+    "name": "RCB",
+    "at": "2026-12-18T16:29:44.761Z",
+    "result": "not-a-startup-deal"
+   },
+   "25gwrenewablepowerdeal": {
+    "name": "2.5 GW renewable power deal",
+    "at": "2026-12-18T16:29:44.761Z",
+    "result": "not-a-startup-deal"
+   },
+   "wealthq": {
+    "name": "WealthQ",
+    "at": "2026-12-18T16:29:44.761Z",
+    "result": "found"
+   },
+   "19yearold": {
+    "name": "19-year-old",
+    "at": "2026-12-18T16:29:44.761Z",
+    "result": "refused",
+    "why": "the quote is not in the cited page"
    }
   },
-  "lastRunAt": "2026-12-18T10:01:13.977Z"
+  "lastRunAt": "2026-12-18T16:29:44.761Z"
  }
 }
