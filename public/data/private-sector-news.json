@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T14:01:21.797Z",
+ "newsCapturedAt": "2026-12-18T15:54:13.153Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 90,
+   "count": 89,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/banking/sa-dhan-seeks-statutory-definition-microfinance-rbi-regulation-unregulated-lenders-126121800986_1.html",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 438,
+   "count": 437,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-vaishnaw-126121800644_1.html",
@@ -1909,7 +1909,7 @@
    ]
   },
   "Deeptech": {
-   "count": 24,
+   "count": 23,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/mh370-mystery-solved-researchers-claim-to-have-found-satellite-images-pointing-to-exact-crash-location-explain-why-malaysian-plane-has",
@@ -2117,15 +2117,6 @@
      "at": "2026-11-19T03:29:27.000Z",
      "firstSeenAt": "2026-11-19T03:41:05.329Z",
      "term": "deep-tech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/space-tech-firm-digantara-eyes-200-million-fundraise-expansion-in-us-126111801319_1.html",
-     "title": "Space tech firm Digantara eyes $200 million fundraise, expansion in US",
-     "url": "https://www.business-standard.com/companies/news/space-tech-firm-digantara-eyes-200-million-fundraise-expansion-in-us-126111801319_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T14:47:47.000Z",
-     "firstSeenAt": "2026-11-18T18:09:16.266Z",
-     "term": "Space tech"
     }
    ]
   },
@@ -2356,7 +2347,7 @@
    ]
   },
   "Traveltech": {
-   "count": 48,
+   "count": 47,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/juniper-hotels-approves-up-to-250-crore-fundraise-via-qip-names-cfo-126121800635_1.html",
@@ -3529,7 +3520,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 24,
+   "count": 23,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-eu-fta-domestic-alcobev-industry-seeks-safeguards-for-winemakers-126121700662_1.html",
@@ -3737,15 +3728,6 @@
      "at": "2026-11-19T02:29:22.000Z",
      "firstSeenAt": "2026-11-19T03:41:05.329Z",
      "term": "whisky"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/india-new-zealand-fta-to-cut-wine-tariffs-from-150-to-25-50-over-10-years/articleshow/135966771.cms",
-     "title": "India-New Zealand FTA to cut wine tariffs from 150% to 25-50% over 10 years",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/liquor/india-new-zealand-fta-to-cut-wine-tariffs-from-150-to-25-50-over-10-years/articleshow/135966771.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-18T15:23:05.000Z",
-     "firstSeenAt": "2026-11-18T18:09:16.266Z",
-     "term": "wine"
     }
    ]
   },
@@ -5031,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T14:03:18.206Z"
+ "generatedAt": "2026-12-18T15:55:35.543Z"
 }
