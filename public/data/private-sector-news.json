@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T19:00:43.401Z",
+ "newsCapturedAt": "2026-12-18T22:53:40.146Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 439,
+   "count": 437,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-says-two-japan-chip-materials-companies-committed-to-investing-in-india-govt-to-call-meta-on-restri",
+     "title": "Govt to call Meta on AI 'restrictive' policy",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-says-two-japan-chip-materials-companies-committed-to-investing-in-india-govt-to-call-meta-on-restrictive-policy/articleshow/136862453.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T19:34:38.000Z",
+     "firstSeenAt": "2026-12-18T21:09:56.561Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/micron-shares-fall-over-10-as-sales-outlook-raises-concerns-over-ai-demand/articleshow/136861284.cms",
      "title": "Micron slides over 10% as sales outlook raises concerns over AI demand",
@@ -1578,15 +1587,6 @@
      "url": "https://www.business-standard.com/companies/news/anthropic-in-talks-for-17bn-financing-to-purchase-nvidia-ai-chips-126121601675_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-16T17:46:54.000Z",
-     "firstSeenAt": "2026-12-16T19:18:26.185Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/feds-bowman-flags-inflation-risks-warns-of-ai-linked-financial-vulnerabilities/articleshow/136798645.cms",
-     "title": "Fed’s Michelle Bowman flags inflation risks, warns of AI linked financial vulnerabilities",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/feds-bowman-flags-inflation-risks-warns-of-ai-linked-financial-vulnerabilities/articleshow/136798645.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-16T17:12:05.000Z",
      "firstSeenAt": "2026-12-16T19:18:26.185Z",
      "term": "AI"
     }
@@ -3529,8 +3529,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 24,
+   "count": 25,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/india-uk-consider-corrigendum-to-resolve-bulk-scotch-whisky-duty-row/articleshow/136856943.cms",
+     "title": "India, UK consider corrigendum to resolve bulk Scotch whisky duty row",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/liquor/india-uk-consider-corrigendum-to-resolve-bulk-scotch-whisky-duty-row/articleshow/136856943.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T18:55:16.000Z",
+     "firstSeenAt": "2026-12-18T21:09:56.561Z",
+     "term": "whisky"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/mcgavock-high-school-teacher-placed-on-leave-after-assignment-jokes-about-jesus-turning-water-into-wine-to-impress-women-",
      "title": "US teacher's Jesus, wine joke sparks probe",
@@ -5031,5 +5040,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T19:02:08.699Z"
+ "generatedAt": "2026-12-18T22:54:55.840Z"
 }
