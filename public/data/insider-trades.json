@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-18T02:46:16.379Z",
-  "oldestDataAt": "2026-12-18T02:46:16.379Z",
+  "capturedAt": "2026-12-18T08:41:37.295Z",
+  "oldestDataAt": "2026-12-18T08:41:37.295Z",
   "from": "2025-12-18",
   "to": "2026-12-18",
   "windowDays": 365,
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-18T02:46:16.379Z",
+      "capturedAt": "2026-12-18T08:41:37.295Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-18T02:46:16.379Z",
+      "capturedAt": "2026-12-18T08:41:37.295Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -49,12 +49,12 @@
       "label": "SAST",
       "url": "https://www.screener.in/trades/sast/?o=-2",
       "pagesRead": 2,
-      "latestDate": "2026-12-16",
+      "latestDate": "2026-12-17",
       "oldestDate": "2026-11-27",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-18T02:46:16.379Z",
+      "capturedAt": "2026-12-18T08:41:37.295Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,7 +67,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-18T02:46:16.379Z",
+      "capturedAt": "2026-12-18T08:41:37.295Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2569,
   "emptyCount": 0,
-  "rowCount": 31715,
+  "rowCount": 31717,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -487471,6 +487471,21 @@
     "HINDCON": [
       {
         "ticker": "HINDCON",
+        "date": "2026-12-17",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Hindcon Chemical",
+          "Insider": "Sanjay Goenka",
+          "Transaction": "Acquisition",
+          "Trade Shares": "7100",
+          "Broadcast Date": "2026-12-17",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "HINDCON",
         "date": "2026-12-10",
         "url": "https://www.screener.in/trades/sast/?o=-2",
         "sourceId": "sast",
@@ -577535,6 +577550,21 @@
       }
     ],
     "ITALIANE": [
+      {
+        "ticker": "ITALIANE",
+        "date": "2026-12-17",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Italian Edibles",
+          "Insider": "Akshay Ajay Makhija",
+          "Transaction": "Sell",
+          "Trade Shares": "376000",
+          "Broadcast Date": "2026-12-17",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "ITALIANE",
         "date": "2026-12-09",
