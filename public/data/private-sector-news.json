@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T10:44:31.816Z",
+ "newsCapturedAt": "2026-12-18T12:27:53.674Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
    "count": 90,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/content/specials/zero-forex-markup-credit-cards-for-international-payments-explained-126120300195_1.html",
+     "title": "Zero Forex Markup Credit Cards for International Payments: Explained",
+     "url": "https://www.business-standard.com/content/specials/zero-forex-markup-credit-cards-for-international-payments-explained-126120300195_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T09:32:23.000Z",
+     "firstSeenAt": "2026-12-18T10:46:12.211Z",
+     "term": "Credit Cards"
+    },
     {
      "id": "14105927",
      "title": "Maharashtra triggers fresh microfinance stress cycle, Kotak sees limited impact on credit costs",
@@ -268,15 +277,6 @@
      "at": "2026-12-07T14:41:43.000Z",
      "firstSeenAt": "2026-12-07T15:43:40.949Z",
      "term": "Fintech"
-    },
-    {
-     "id": "14097401",
-     "title": "Will tighter monetary policy threaten NBFC margins, deepen sector divergence?",
-     "url": "https://www.moneycontrol.com/news/business/stocks/will-tighter-monetary-policy-threaten-nbfc-margins-deepen-sector-divergence-14097401.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-07T04:09:11.000Z",
-     "firstSeenAt": "2026-12-07T09:50:52.924Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 50,
+   "count": 49,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/economy/news/from-data-centres-to-manufacturing-where-india-attracted-capital-in-2026-126121800161_1.html",
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 24,
+   "count": 23,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/content/specials/two-brothers-are-creating-a-new-starting-point-for-healthcare-in-india-with-me100-126121700920_1.html",
@@ -1314,21 +1314,21 @@
      "at": "2026-11-19T00:35:29.000Z",
      "firstSeenAt": "2026-11-19T01:12:46.127Z",
      "term": "Healthcare"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/lords-mark-industries-reports-82-crore-h1-profit-plans-ai-healthcare-product-launches-in-2027/articleshow/135962",
-     "title": "Lord’s Mark Industries reports ₹82 Crore H1 profit; plans AI healthcare product launches in 2027",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/lords-mark-industries-reports-82-crore-h1-profit-plans-ai-healthcare-product-launches-in-2027/articleshow/135962278.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-18T11:49:52.000Z",
-     "firstSeenAt": "2026-11-18T14:17:56.011Z",
-     "term": "healthcare"
     }
    ]
   },
   "AI": {
-   "count": 442,
+   "count": 438,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/ai-made-apps-widgets-agents-changing-smartphone-experience-126121800541_1.html",
+     "title": "Beyond app stores: How AI could change the way people use smartphones",
+     "url": "https://www.business-standard.com/technology/tech-news/ai-made-apps-widgets-agents-changing-smartphone-experience-126121800541_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T09:05:24.000Z",
+     "firstSeenAt": "2026-12-18T10:46:12.211Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/oracle-layoffs-mike-sicilia-explains-which-jobs-the-company-will-cut-and-add-amid-ai-push-11797577053583.html",
      "title": "Oracle layoffs: Mike Sicilia explains which jobs the company will cut and add amid AI push",
@@ -1589,15 +1589,6 @@
      "at": "2026-12-16T10:59:09.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
      "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/canada-issues-ai-cyberattack-advisory-urges-citizens-to-plan-for-outages-126121600851_1.html",
-     "title": "Canada issues AI cyberattack advisory, urges citizens to plan for outages",
-     "url": "https://www.business-standard.com/technology/tech-news/canada-issues-ai-cyberattack-advisory-urges-citizens-to-plan-for-outages-126121600851_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T10:57:18.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "AI"
     }
    ]
   },
@@ -1643,8 +1634,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 33,
+   "count": 34,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/two-major-semiconductor-material-manufacturers-commit-to-manufacturing-in-india-vaishnaw/articleshow/136847546.cms",
+     "title": "Two major semiconductor material manufacturers commit to manufacturing in India: Ashwini Vaishnaw",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/two-major-semiconductor-material-manufacturers-commit-to-manufacturing-in-india-vaishnaw/articleshow/136847546.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T09:48:25.000Z",
+     "firstSeenAt": "2026-12-18T10:46:12.211Z",
+     "term": "semiconductor"
+    },
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/govt-plans-drone-manufacturing-hub-in-kanpur-to-reduce-china-reliance-126121800469_1.html",
      "title": "Govt plans drone manufacturing hub in Kanpur to reduce China reliance",
@@ -1904,15 +1904,6 @@
      "publisher": "Business Standard",
      "at": "2026-11-21T04:38:04.000Z",
      "firstSeenAt": "2026-11-21T06:10:35.682Z",
-     "term": "drones"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/defence/russia-launches-over-400-drones-110-missiles-at-ukraine-in-one-of-its-biggest-attacks-zelenskiy-says/articleshow/136024709.cms",
-     "title": "Russia fires 400 drones, 110 missiles at Ukraine",
-     "url": "https://economictimes.indiatimes.com/news/defence/russia-launches-over-400-drones-110-missiles-at-ukraine-in-one-of-its-biggest-attacks-zelenskiy-says/articleshow/136024709.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-20T11:21:40.000Z",
-     "firstSeenAt": "2026-11-20T12:32:49.613Z",
      "term": "drones"
     }
    ]
@@ -2347,8 +2338,17 @@
    ]
   },
   "Traveltech": {
-   "count": 47,
+   "count": 48,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/juniper-hotels-approves-up-to-250-crore-fundraise-via-qip-names-cfo-126121800635_1.html",
+     "title": "Juniper Hotels approves up to ₹250 crore fundraise via QIP, names CFO",
+     "url": "https://www.business-standard.com/companies/news/juniper-hotels-approves-up-to-250-crore-fundraise-via-qip-names-cfo-126121800635_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T10:06:02.000Z",
+     "firstSeenAt": "2026-12-18T10:46:12.211Z",
+     "term": "Hotels"
+    },
     {
      "id": "business-standard:www.business-standard.com/book/a-himalayan-anthology-links-tourism-ecological-strain-and-local-rights-126121701399_1.html",
      "title": "A Himalayan anthology links tourism, ecological strain and local rights",
@@ -2607,15 +2607,6 @@
      "url": "https://www.business-standard.com/companies/news/archer-hospitality-targets-300-crore-revenue-plans-200-crore-investment-126112900176_1.html",
      "publisher": "Business Standard",
      "at": "2026-11-29T05:59:07.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Hospitality"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/archer-hospitality-targets-rs-300-cr-revenue-750-keys-by-2031-plans-rs-200-cr-investment/articleshow/136260591.c",
-     "title": "Archer Hospitality targets Rs 300 cr revenue, 750 keys by 2031; plans Rs 200 cr investment",
-     "url": "https://economictimes.indiatimes.com/industry/services/hotels-/-restaurants/archer-hospitality-targets-rs-300-cr-revenue-750-keys-by-2031-plans-rs-200-cr-investment/articleshow/136260591.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-29T05:53:31.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Hospitality"
     }
@@ -2900,6 +2891,15 @@
    "count": 24,
    "items": [
     {
+     "id": "investing:in.investing.com/analysis/lennar-highlights-real-estate-market-woes-200641926",
+     "title": "Lennar Highlights Real Estate Market Woes",
+     "url": "https://in.investing.com/analysis/lennar-highlights-real-estate-market-woes-200641926",
+     "publisher": "Investing.com",
+     "at": "2026-12-18T09:54:00.000Z",
+     "firstSeenAt": "2026-12-18T10:46:12.211Z",
+     "term": "Real Estate"
+    },
+    {
      "id": "business-standard:www.business-standard.com/industry/news/real-estate-leads-aif-investments-in-2026-as-domestic-foreign-bets-rise-126121700896_1.html",
      "title": "Real estate leads AIF investments in 2026 as domestic, foreign bets rise",
      "url": "https://www.business-standard.com/industry/news/real-estate-leads-aif-investments-in-2026-as-domestic-foreign-bets-rise-126121700896_1.html",
@@ -3105,15 +3105,6 @@
      "at": "2026-11-18T13:24:30.000Z",
      "firstSeenAt": "2026-11-18T14:17:56.011Z",
      "term": "Real estate"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/content/specials/why-shamshabad-and-the-airport-corridor-are-becoming-south-hyderabad-s-next-real-estate-hub-126111700468_1.html",
-     "title": "Why Shamshabad and the Airport Corridor Are Becoming South Hyderabad's Next Real Estate Hub",
-     "url": "https://www.business-standard.com/content/specials/why-shamshabad-and-the-airport-corridor-are-becoming-south-hyderabad-s-next-real-estate-hub-126111700468_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T10:54:53.000Z",
-     "firstSeenAt": "2026-11-18T14:17:56.011Z",
-     "term": "Real Estate"
     }
    ]
   },
@@ -3759,8 +3750,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 54,
+   "count": 55,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/two-major-semiconductor-material-manufacturers-commit-to-manufacturing-in-india-vaishnaw/articleshow/136847546.cms",
+     "title": "Two major semiconductor material manufacturers commit to manufacturing in India: Ashwini Vaishnaw",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/two-major-semiconductor-material-manufacturers-commit-to-manufacturing-in-india-vaishnaw/articleshow/136847546.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T09:48:25.000Z",
+     "firstSeenAt": "2026-12-18T10:46:12.211Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/govt-plans-drone-manufacturing-hub-in-kanpur-to-reduce-china-reliance-126121800469_1.html",
      "title": "Govt plans drone manufacturing hub in Kanpur to reduce China reliance",
@@ -4021,21 +4021,21 @@
      "at": "2026-12-01T18:44:54.000Z",
      "firstSeenAt": "2026-12-01T19:08:27.311Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/manufacturing-pmi-rises-to-9-mth-high-as-output-grows-cost-pressures-ease-126120100375_1.html",
-     "title": "Manufacturing PMI rises to 9-mth high as output grows, cost pressures ease",
-     "url": "https://www.business-standard.com/economy/news/manufacturing-pmi-rises-to-9-mth-high-as-output-grows-cost-pressures-ease-126120100375_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T06:43:51.000Z",
-     "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "Manufacturing"
     }
    ]
   },
   "Oil & Gas": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/india-open-to-buying-more-us-lng-if-prices-are-competitive-says-hardeep-singh-puri/articleshow/136845385.cms",
+     "title": "India open to buying more US LNG: Hardeep Puri",
+     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/india-open-to-buying-more-us-lng-if-prices-are-competitive-says-hardeep-singh-puri/articleshow/136845385.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T08:49:58.000Z",
+     "firstSeenAt": "2026-12-18T10:46:12.211Z",
+     "term": "LNG"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/crude-oil-outlook-oversold-signals-trigger-recovery-despite-bearish-fundamentals-126121800227_1.html",
      "title": "Crude Oil: Oversold signals trigger recovery; despite bearish fundamentals",
@@ -4296,21 +4296,21 @@
      "at": "2026-12-11T08:09:56.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "ONGC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/reliance-industries-ongc-repsol-close-to-signing-venezuelan-crude-oil-deal/articleshow/136646791.cms",
-     "title": "Reliance and ONGC set to partner with a Spanish firm for Venezuelan crude oil deal",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/reliance-industries-ongc-repsol-close-to-signing-venezuelan-crude-oil-deal/articleshow/136646791.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T07:30:41.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "crude oil"
     }
    ]
   },
   "Financial Services": {
    "count": 121,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/short-vs-long-duration-debt-mutual-funds-which-attracted-more-money-in-2026-amid-interest-rate-hikes-check-top-schemes-11797570305607.html",
+     "title": "Short vs long-duration debt mutual funds: Which attracted more money in 2026 amid interest rate hikes? Check top schemes",
+     "url": "https://www.livemint.com/money/personal-finance/short-vs-long-duration-debt-mutual-funds-which-attracted-more-money-in-2026-amid-interest-rate-hikes-check-top-schemes-11797570305607.html",
+     "publisher": "Mint",
+     "at": "2026-12-18T10:24:26.000Z",
+     "firstSeenAt": "2026-12-18T10:46:12.211Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/large-mid-and-small-cap-mutual-funds-debt-gold-silver-etfs-global-funds-how-to-position-your-portfolio-for-2027-11797559742471.html",
      "title": "Large-, mid- and small-cap mutual funds, debt, gold, silver ETFs, global funds: How to position your portfolio for 2027?",
@@ -4571,20 +4571,11 @@
      "at": "2026-12-11T10:41:36.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/largecap-mutual-funds-see-3-521-crore-outflows-in-november-2026-what-drove-the-reversal-and-how-top-schemes-performed-11796981028690.html",
-     "title": "Large-cap mutual funds see  ₹3,521 crore outflows in November 2026: What drove the reversal and how top schemes performed",
-     "url": "https://www.livemint.com/money/personal-finance/largecap-mutual-funds-see-3-521-crore-outflows-in-november-2026-what-drove-the-reversal-and-how-top-schemes-performed-11796981028690.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T10:24:27.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "mutual funds"
     }
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 13,
+   "count": 12,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/west-bengal-discom-signs-pact-with-adani-group-firm-to-buy-renewable-energy-126121800438_1.html",
@@ -4693,20 +4684,11 @@
      "at": "2026-11-20T08:32:41.000Z",
      "firstSeenAt": "2026-11-20T09:00:03.535Z",
      "term": "discom"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/india-s-power-demand-growth-to-average-8-5-in-fy27-says-icra-report-126111800966_1.html",
-     "title": "India's power demand growth to average 8.5% in FY27, says ICRA report",
-     "url": "https://www.business-standard.com/industry/news/india-s-power-demand-growth-to-average-8-5-in-fy27-says-icra-report-126111800966_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T12:01:50.000Z",
-     "firstSeenAt": "2026-11-18T14:17:56.011Z",
-     "term": "power demand"
     }
    ]
   },
   "Infrastructure": {
-   "count": 42,
+   "count": 41,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/highway-builders-seek-prospective-application-of-contractor-rating-system-126121701143_1.html",
@@ -5049,5 +5031,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T10:45:43.087Z"
+ "generatedAt": "2026-12-18T12:29:04.005Z"
 }
