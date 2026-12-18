@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T09:06:55.990Z",
+ "newsCapturedAt": "2026-12-18T10:44:31.816Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 25,
+   "count": 24,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/content/specials/two-brothers-are-creating-a-new-starting-point-for-healthcare-in-india-with-me100-126121700920_1.html",
@@ -1323,20 +1323,11 @@
      "at": "2026-11-18T11:49:52.000Z",
      "firstSeenAt": "2026-11-18T14:17:56.011Z",
      "term": "healthcare"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/fractal-analytics-eyes-20-25-startups-in-healthcare-ai-engineering-and-agentic-ai-whats-driving-the-acquisition-push-11794994352172.html",
-     "title": "Fractal Analytics eyes 20-25 startups in healthcare, AI engineering and agentic AI: What's driving the acquisition push?",
-     "url": "https://www.livemint.com/companies/news/fractal-analytics-eyes-20-25-startups-in-healthcare-ai-engineering-and-agentic-ai-whats-driving-the-acquisition-push-11794994352172.html",
-     "publisher": "Mint",
-     "at": "2026-11-18T10:13:03.000Z",
-     "firstSeenAt": "2026-11-18T11:01:50.860Z",
-     "term": "healthcare"
     }
    ]
   },
   "AI": {
-   "count": 443,
+   "count": 442,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/oracle-layoffs-mike-sicilia-explains-which-jobs-the-company-will-cut-and-add-amid-ai-push-11797577053583.html",
@@ -1652,7 +1643,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 34,
+   "count": 33,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/govt-plans-drone-manufacturing-hub-in-kanpur-to-reduce-china-reliance-126121800469_1.html",
@@ -3461,7 +3452,7 @@
    ]
   },
   "Foodtech": {
-   "count": 10,
+   "count": 9,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
@@ -3543,15 +3534,6 @@
      "at": "2026-11-19T14:18:40.000Z",
      "firstSeenAt": "2026-11-19T14:58:18.542Z",
      "term": "restaurants"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/gurugram-restaurant-adds-10-service-charge-to-bill-customer-takes-legal-action-know-who-wins-case-what-you-can-do-11794990425190.html",
-     "title": "Gurugram restaurant adds 10% service charge to bill: Customer takes legal action; know who wins case, what you can do",
-     "url": "https://www.livemint.com/money/personal-finance/gurugram-restaurant-adds-10-service-charge-to-bill-customer-takes-legal-action-know-who-wins-case-what-you-can-do-11794990425190.html",
-     "publisher": "Mint",
-     "at": "2026-11-18T09:29:39.000Z",
-     "firstSeenAt": "2026-11-18T11:01:50.860Z",
-     "term": "restaurant"
     }
    ]
   },
@@ -5067,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T09:09:50.420Z"
+ "generatedAt": "2026-12-18T10:45:43.087Z"
 }
