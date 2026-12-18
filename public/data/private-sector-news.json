@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T08:25:31.327Z",
+ "newsCapturedAt": "2026-12-18T09:06:55.990Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 80,
+   "count": 81,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/west-bengal-discom-signs-pact-with-adani-group-firm-to-buy-renewable-energy-126121800438_1.html",
+     "title": "West Bengal discom signs pact with Adani Group firm to buy renewable energy",
+     "url": "https://www.business-standard.com/india-news/west-bengal-discom-signs-pact-with-adani-group-firm-to-buy-renewable-energy-126121800438_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T08:26:45.000Z",
+     "firstSeenAt": "2026-12-18T09:04:26.628Z",
+     "term": "renewable"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/mnre-to-roll-out-1-200-crore-scheme-to-boost-green-hydrogen-production-126121701106_1.html",
      "title": "MNRE to roll out ₹1,200 crore scheme to boost green hydrogen production",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-07T09:32:18.000Z",
      "firstSeenAt": "2026-12-07T09:55:38.837Z",
      "term": "renewable"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/indl-goods/svs/engineering/meil-to-pump-rs-27100-crore-into-telangana-backs-energy-storage-and-ev-ecosystem/articleshow/136520547.cms",
-     "title": "MEIL to pump Rs 27,100 crore into Telangana, backs energy storage and EV ecosystem",
-     "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/engineering/meil-to-pump-rs-27100-crore-into-telangana-backs-energy-storage-and-ev-ecosystem/articleshow/136520547.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-07T08:51:46.000Z",
-     "firstSeenAt": "2026-12-07T09:55:38.837Z",
-     "term": "EV"
     }
    ]
   },
@@ -1336,8 +1336,26 @@
    ]
   },
   "AI": {
-   "count": 441,
+   "count": 443,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/oracle-layoffs-mike-sicilia-explains-which-jobs-the-company-will-cut-and-add-amid-ai-push-11797577053583.html",
+     "title": "Oracle layoffs: Mike Sicilia explains which jobs the company will cut and add amid AI push",
+     "url": "https://www.livemint.com/companies/news/oracle-layoffs-mike-sicilia-explains-which-jobs-the-company-will-cut-and-add-amid-ai-push-11797577053583.html",
+     "publisher": "Mint",
+     "at": "2026-12-18T07:29:27.000Z",
+     "firstSeenAt": "2026-12-18T09:04:26.628Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/sports/business/ipl-commercial-growth-ai-sponsors-live-commerce-fan-travel-beyond-jersey-126121800403_1.html",
+     "title": "How AI, food orders and fan travel are taking IPL beyond jersey ads",
+     "url": "https://www.business-standard.com/sports/business/ipl-commercial-growth-ai-sponsors-live-commerce-fan-travel-beyond-jersey-126121800403_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T07:25:51.000Z",
+     "firstSeenAt": "2026-12-18T09:04:26.628Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/rupee-outlook-clouds-as-oil-prices-rise-and-ai-trade-regains-momentum-126121800075_1.html",
      "title": "Rupee outlook clouds as oil prices rise and AI trade regains momentum",
@@ -1589,24 +1607,6 @@
      "at": "2026-12-16T10:57:18.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
      "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/personal-finance/india-has-world-s-largest-ai-talent-pool-with-729-100-professionals-cbre-126121600808_1.html",
-     "title": "India has world's largest AI talent pool with 729,100 professionals: CBRE",
-     "url": "https://www.business-standard.com/finance/personal-finance/india-has-world-s-largest-ai-talent-pool-with-729-100-professionals-cbre-126121600808_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T10:40:41.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/india-tops-ai-talent-pool-rankings-among-15-nations-beats-us-china-cbre-126121600733_1.html",
-     "title": "India tops AI talent pool rankings among 15 nations, beats US, China: CBRE",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/india-tops-ai-talent-pool-rankings-among-15-nations-beats-us-china-cbre-126121600733_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T10:19:51.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "AI"
     }
    ]
   },
@@ -1652,8 +1652,26 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 32,
+   "count": 34,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/govt-plans-drone-manufacturing-hub-in-kanpur-to-reduce-china-reliance-126121800469_1.html",
+     "title": "Govt plans drone manufacturing hub in Kanpur to reduce China reliance",
+     "url": "https://www.business-standard.com/external-affairs-defence-security/news/govt-plans-drone-manufacturing-hub-in-kanpur-to-reduce-china-reliance-126121800469_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T08:16:14.000Z",
+     "firstSeenAt": "2026-12-18T09:04:26.628Z",
+     "term": "drone"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/defence/india-plans-drone-manufacturing-hub-to-reduce-china-reliance/articleshow/136843398.cms",
+     "title": "India wants to clip China’s wings in drone game",
+     "url": "https://economictimes.indiatimes.com/news/defence/india-plans-drone-manufacturing-hub-to-reduce-china-reliance/articleshow/136843398.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T07:38:50.000Z",
+     "firstSeenAt": "2026-12-18T09:04:26.628Z",
+     "term": "drone"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/ss-innovations-to-invest-1-000-cr-in-medical-robotics-facility-in-up-126121500326_1.html",
      "title": "SS Innovations to invest ₹1,000 cr in medical robotics facility in UP",
@@ -1905,24 +1923,6 @@
      "at": "2026-11-20T11:21:40.000Z",
      "firstSeenAt": "2026-11-20T12:32:49.613Z",
      "term": "drones"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/globalfoundries-invests-10-million-cyient-semiconductors-asic-126111900309_1.html",
-     "title": "Cyient Semiconductors gets $10 mn strategic investment from GlobalFoundries",
-     "url": "https://www.business-standard.com/companies/news/globalfoundries-invests-10-million-cyient-semiconductors-asic-126111900309_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-19T05:22:17.000Z",
-     "firstSeenAt": "2026-11-19T06:40:56.845Z",
-     "term": "Semiconductors"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/cyient-semiconductors-secures-10-million-investment-from-globalfoundries-126111900252_1.html",
-     "title": "Cyient Semiconductors secures $10 million investment from GlobalFoundries",
-     "url": "https://www.business-standard.com/companies/news/cyient-semiconductors-secures-10-million-investment-from-globalfoundries-126111900252_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-19T04:41:53.000Z",
-     "firstSeenAt": "2026-11-19T04:55:13.870Z",
-     "term": "Semiconductors"
     }
    ]
   },
@@ -3777,8 +3777,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/govt-plans-drone-manufacturing-hub-in-kanpur-to-reduce-china-reliance-126121800469_1.html",
+     "title": "Govt plans drone manufacturing hub in Kanpur to reduce China reliance",
+     "url": "https://www.business-standard.com/external-affairs-defence-security/news/govt-plans-drone-manufacturing-hub-in-kanpur-to-reduce-china-reliance-126121800469_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T08:16:14.000Z",
+     "firstSeenAt": "2026-12-18T09:04:26.628Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/from-data-centres-to-manufacturing-where-india-attracted-capital-in-2026-126121800161_1.html",
      "title": "From data centres to manufacturing: Where India attracted capital in 2026",
@@ -4038,15 +4047,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-01T06:43:51.000Z",
      "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "Manufacturing"
-    },
-    {
-     "id": "14090146",
-     "title": "Capex Revival, Manufacturing & FII Flows: Abhay Laijawala's Playbook",
-     "url": "https://www.moneycontrol.com/news/business/earnings/capex-revival-manufacturing-fii-flows-abhay-laijawala-s-playbook-14090146.html",
-     "publisher": "Moneycontrol",
-     "at": null,
-     "firstSeenAt": "2026-12-01T05:48:03.199Z",
      "term": "Manufacturing"
     }
    ]
@@ -4602,8 +4602,17 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 12,
+   "count": 13,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/west-bengal-discom-signs-pact-with-adani-group-firm-to-buy-renewable-energy-126121800438_1.html",
+     "title": "West Bengal discom signs pact with Adani Group firm to buy renewable energy",
+     "url": "https://www.business-standard.com/india-news/west-bengal-discom-signs-pact-with-adani-group-firm-to-buy-renewable-energy-126121800438_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T08:26:45.000Z",
+     "firstSeenAt": "2026-12-18T09:04:26.628Z",
+     "term": "discom"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/power-discoms-near-operating-break-even-as-losses-narrow-crisil-126121400715_1.html",
      "title": "Power discoms near operating break-even as losses narrow: Crisil",
@@ -5058,5 +5067,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T08:51:53.171Z"
+ "generatedAt": "2026-12-18T09:09:50.420Z"
 }
