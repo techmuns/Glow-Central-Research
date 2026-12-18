@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T15:54:13.153Z",
+ "newsCapturedAt": "2026-12-18T19:00:43.401Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 89,
+   "count": 87,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
+     "title": "Credit card alert: Check revised fees, user rewards and benefits across banks from January 2027; here's what changes",
+     "url": "https://www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
+     "publisher": "Mint",
+     "at": "2026-12-18T14:59:36.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "Credit card"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/banking/sa-dhan-seeks-statutory-definition-microfinance-rbi-regulation-unregulated-lenders-126121800986_1.html",
      "title": "Sa-Dhan seeks statutory definition of microfinance to curb rogue lenders",
@@ -268,21 +277,21 @@
      "at": "2026-12-08T02:42:12.000Z",
      "firstSeenAt": "2026-12-08T05:10:49.541Z",
      "term": "Credit card"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/banks-sfbs-reduce-microfinance-exposure-but-nbfcs-stay-put/articleshow/136544977.cms",
-     "title": "Banks, SFBs reduce microfinance exposure, but NBFCs stay put",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/banks-sfbs-reduce-microfinance-exposure-but-nbfcs-stay-put/articleshow/136544977.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-07T18:47:50.000Z",
-     "firstSeenAt": "2026-12-08T02:14:06.258Z",
-     "term": "microfinance"
     }
    ]
   },
   "Ecommerce": {
-   "count": 62,
+   "count": 63,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/75000-units-gone-in-two-months-vijay-deverakonda-s-skincare-brand-unhype-races-to-restock-eyes-quick-commerce-11797603726146.html",
+     "title": "75,000 units gone in two months: Vijay Deverakonda’s skincare brand Unhype races to restock, eyes quick commerce",
+     "url": "https://www.livemint.com/companies/news/75000-units-gone-in-two-months-vijay-deverakonda-s-skincare-brand-unhype-races-to-restock-eyes-quick-commerce-11797603726146.html",
+     "publisher": "Mint",
+     "at": "2026-12-18T14:36:19.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "quick commerce"
+    },
     {
      "id": "mint:www.livemint.com/money/fiveyear-fight-over-630-orpat-hand-blender-bought-on-flipkart-ends-with-9-interest-refund-and-4-000-payout-11797525695429.html",
      "title": "Five-year fight over  ₹630 Orpat hand blender bought on Flipkart ends with 9% interest refund and  ₹4,000 payout",
@@ -543,21 +552,30 @@
      "at": "2026-12-03T05:26:46.000Z",
      "firstSeenAt": "2026-12-03T07:16:48.384Z",
      "term": "Flipkart"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/walmart-appoints-rohit-bhagat-as-flipkart-group-ceo/articleshow/136401775.cms",
-     "title": "Chris finishes 1st Flipkart task with choice of new boss",
-     "url": "https://economictimes.indiatimes.com/tech/technology/walmart-appoints-rohit-bhagat-as-flipkart-group-ceo/articleshow/136401775.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-03T04:53:20.000Z",
-     "firstSeenAt": "2026-12-03T07:16:48.384Z",
-     "term": "Flipkart"
     }
    ]
   },
   "Enterprise Tech": {
-   "count": 49,
+   "count": 51,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/powergrid-launches-440-crore-14-mw-sovereign-data-centre-in-manesar-126121801267_1.html",
+     "title": "Power Grid launches ₹440 crore, 14 MW sovereign data centre in Manesar",
+     "url": "https://www.business-standard.com/industry/news/powergrid-launches-440-crore-14-mw-sovereign-data-centre-in-manesar-126121801267_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T15:09:11.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "data centre"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/start-ups/saas-company-savitar-enterprises-raises-45-million-from-rmb-capitalworks-11797576724206.html",
+     "title": "SaaS company Savitar Enterprises raises $45 million from RMB Capitalworks",
+     "url": "https://www.livemint.com/companies/start-ups/saas-company-savitar-enterprises-raises-45-million-from-rmb-capitalworks-11797576724206.html",
+     "publisher": "Mint",
+     "at": "2026-12-18T14:00:46.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "SaaS"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/from-data-centres-to-manufacturing-where-india-attracted-capital-in-2026-126121800161_1.html",
      "title": "From data centres to manufacturing: Where India attracted capital in 2026",
@@ -809,24 +827,6 @@
      "at": "2026-12-01T18:19:26.000Z",
      "firstSeenAt": "2026-12-01T19:08:27.311Z",
      "term": "Cybersecurity"
-    },
-    {
-     "id": "14093255",
-     "title": "SEBI extends IT, cybersecurity framework to subsidiaries of market infrastructure institutions",
-     "url": "https://www.moneycontrol.com/news/business/markets/sebi-extends-it-cybersecurity-framework-to-subsidiaries-of-market-infrastructure-institutions-14093255.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-01T14:32:51.000Z",
-     "firstSeenAt": "2026-12-01T15:11:09.412Z",
-     "term": "cybersecurity"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/sebi-extends-technology-governance-cybersecurity-framework-to-mii-subsidiaries-from-april-2027/articleshow/136334523.cms",
-     "title": "Sebi extends technology governance, cybersecurity framework to MII subsidiaries from April 2027",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-extends-technology-governance-cybersecurity-framework-to-mii-subsidiaries-from-april-2027/articleshow/136334523.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T13:54:03.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "cybersecurity"
     }
    ]
   },
@@ -1318,8 +1318,35 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 439,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/micron-shares-fall-over-10-as-sales-outlook-raises-concerns-over-ai-demand/articleshow/136861284.cms",
+     "title": "Micron slides over 10% as sales outlook raises concerns over AI demand",
+     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/micron-shares-fall-over-10-as-sales-outlook-raises-concerns-over-ai-demand/articleshow/136861284.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T18:19:17.000Z",
+     "firstSeenAt": "2026-12-18T19:00:43.401Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/lentra-plans-ai-platform-for-banks-eyes-expansion-into-overseas-markets-126121801499_1.html",
+     "title": "Lentra plans AI platform for banks, eyes expansion into overseas markets",
+     "url": "https://www.business-standard.com/companies/news/lentra-plans-ai-platform-for-banks-eyes-expansion-into-overseas-markets-126121801499_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T18:13:45.000Z",
+     "firstSeenAt": "2026-12-18T19:00:43.401Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/just-5-000-people-globally-can-develop-frontier-ai-models-vishal-sikka-126121801285_1.html",
+     "title": "Just 5,000 people globally can develop frontier AI models: Vishal Sikka",
+     "url": "https://www.business-standard.com/technology/tech-news/just-5-000-people-globally-can-develop-frontier-ai-models-vishal-sikka-126121801285_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T15:21:49.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-vaishnaw-126121800644_1.html",
      "title": "Govt to call Meta over WhatsApp cutting off rival AI agents: Vaishnaw",
@@ -1562,33 +1589,6 @@
      "at": "2026-12-16T17:12:05.000Z",
      "firstSeenAt": "2026-12-16T19:18:26.185Z",
      "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/l-t-finance-eyes-returns-on-ai-investments-through-cross-selling-cost-cuts-126121601315_1.html",
-     "title": "L&T Finance eyes returns on AI investments through cross-selling, cost cuts",
-     "url": "https://www.business-standard.com/companies/news/l-t-finance-eyes-returns-on-ai-investments-through-cross-selling-cost-cuts-126121601315_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T16:25:49.000Z",
-     "firstSeenAt": "2026-12-16T16:40:37.078Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/hope-ai-investments-will-improve-profits-going-forward-l-t-cmd-126121600869_1.html",
-     "title": "AI investments should translate into higher profits over time: L&T CMD",
-     "url": "https://www.business-standard.com/industry/news/hope-ai-investments-will-improve-profits-going-forward-l-t-cmd-126121600869_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T11:44:50.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/openai-delays-unveiling-of-its-first-ai-hardware-device-until-2027-report-126121600918_1.html",
-     "title": "OpenAI delays unveiling of its first AI hardware device until 2027: Report",
-     "url": "https://www.business-standard.com/technology/tech-news/openai-delays-unveiling-of-its-first-ai-hardware-device-until-2027-report-126121600918_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T11:31:51.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "AI"
     }
    ]
   },
@@ -1636,6 +1636,15 @@
   "Advanced Hardware & Technology": {
    "count": 34,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/teradyne-robotics-opens-bengaluru-r-d-centre-as-india-s-robot-demand-rises-126121801251_1.html",
+     "title": "Teradyne Robotics opens Bengaluru R&D centre as India's robot demand rises",
+     "url": "https://www.business-standard.com/companies/news/teradyne-robotics-opens-bengaluru-r-d-centre-as-india-s-robot-demand-rises-126121801251_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T14:56:52.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "Robotics"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/two-major-semiconductor-material-manufacturers-commit-to-manufacturing-in-india-vaishnaw/articleshow/136847546.cms",
      "title": "Two major semiconductor material manufacturers commit to manufacturing in India: Ashwini Vaishnaw",
@@ -1896,15 +1905,6 @@
      "at": "2026-11-22T02:16:32.000Z",
      "firstSeenAt": "2026-11-22T03:09:06.910Z",
      "term": "Drones"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/russian-missiles-drones-land-in-poland-nato-calls-it-a-violation-126112100018_1.html",
-     "title": "Russian missiles, drones land in Poland, Nato calls it a 'violation'",
-     "url": "https://www.business-standard.com/world-news/russian-missiles-drones-land-in-poland-nato-calls-it-a-violation-126112100018_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-21T04:38:04.000Z",
-     "firstSeenAt": "2026-11-21T06:10:35.682Z",
-     "term": "drones"
     }
    ]
   },
@@ -2350,6 +2350,15 @@
    "count": 47,
    "items": [
     {
+     "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/jain-group-plans-rs-900cr-investment-in-real-estate-hospitality-in-bengal-over-four-years/articleshow/136855316",
+     "title": "Jain Group plans Rs 900cr investment in real estate, hospitality in Bengal over four years",
+     "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/jain-group-plans-rs-900cr-investment-in-real-estate-hospitality-in-bengal-over-four-years/articleshow/136855316.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T14:24:10.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "hospitality"
+    },
+    {
      "id": "business-standard:www.business-standard.com/companies/news/juniper-hotels-approves-up-to-250-crore-fundraise-via-qip-names-cfo-126121800635_1.html",
      "title": "Juniper Hotels approves up to ₹250 crore fundraise via QIP, names CFO",
      "url": "https://www.business-standard.com/companies/news/juniper-hotels-approves-up-to-250-crore-fundraise-via-qip-names-cfo-126121800635_1.html",
@@ -2609,15 +2618,6 @@
      "at": "2026-11-29T14:17:52.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Hotels"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/archer-hospitality-targets-300-crore-revenue-plans-200-crore-investment-126112900176_1.html",
-     "title": "Archer Hospitality targets ₹300 crore revenue, plans ₹200 crore investment",
-     "url": "https://www.business-standard.com/companies/news/archer-hospitality-targets-300-crore-revenue-plans-200-crore-investment-126112900176_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-29T05:59:07.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Hospitality"
     }
    ]
   },
@@ -2897,8 +2897,26 @@
    ]
   },
   "Proptech": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/aditya-birla-real-estate-partners-with-shipra-group-to-build-rs-5300-cr-housing-project-in-noida/articleshow/13",
+     "title": "Aditya Birla Real Estate partners with Shipra Group to build Rs 5,300 cr housing project in Noida",
+     "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/aditya-birla-real-estate-partners-with-shipra-group-to-build-rs-5300-cr-housing-project-in-noida/articleshow/136856268.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T15:02:20.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "Real Estate"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/jain-group-plans-rs-900cr-investment-in-real-estate-hospitality-in-bengal-over-four-years/articleshow/136855316",
+     "title": "Jain Group plans Rs 900cr investment in real estate, hospitality in Bengal over four years",
+     "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/jain-group-plans-rs-900cr-investment-in-real-estate-hospitality-in-bengal-over-four-years/articleshow/136855316.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T14:24:10.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "real estate"
+    },
     {
      "id": "investing:in.investing.com/analysis/lennar-highlights-real-estate-market-woes-200641926",
      "title": "Lennar Highlights Real Estate Market Woes",
@@ -3096,15 +3114,6 @@
      "at": "2026-11-22T09:02:48.000Z",
      "firstSeenAt": "2026-11-22T10:39:57.995Z",
      "term": "Real Estate"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/real-estate-stares-at-project-delays-due-to-grap-restrictions-in-delhi-ncr-126111701030_1.html",
-     "title": "Real estate stares at project delays due to GRAP restrictions in Delhi-NCR",
-     "url": "https://www.business-standard.com/industry/news/real-estate-stares-at-project-delays-due-to-grap-restrictions-in-delhi-ncr-126111701030_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T18:43:09.000Z",
-     "firstSeenAt": "2026-11-18T19:19:13.848Z",
-     "term": "Real estate"
     }
    ]
   },
@@ -3520,8 +3529,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/mcgavock-high-school-teacher-placed-on-leave-after-assignment-jokes-about-jesus-turning-water-into-wine-to-impress-women-",
+     "title": "US teacher's Jesus, wine joke sparks probe",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/mcgavock-high-school-teacher-placed-on-leave-after-assignment-jokes-about-jesus-turning-water-into-wine-to-impress-women-includes-sexual-innuendo/articleshow/136854851.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T14:09:51.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "wine"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-eu-fta-domestic-alcobev-industry-seeks-safeguards-for-winemakers-126121700662_1.html",
      "title": "India-EU FTA: Domestic alcobev industry seeks safeguards for winemakers",
@@ -3732,8 +3750,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 55,
+   "count": 56,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/over-75-of-incremental-demand-driven-by-manufacturing-space-rambhia-126121700966_1.html",
+     "title": "Over 75% of incremental demand driven by manufacturing space: Rambhia",
+     "url": "https://www.business-standard.com/companies/news/over-75-of-incremental-demand-driven-by-manufacturing-space-rambhia-126121700966_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T17:58:05.000Z",
+     "firstSeenAt": "2026-12-18T19:00:43.401Z",
+     "term": "manufacturing"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/two-major-semiconductor-material-manufacturers-commit-to-manufacturing-in-india-vaishnaw/articleshow/136847546.cms",
      "title": "Two major semiconductor material manufacturers commit to manufacturing in India: Ashwini Vaishnaw",
@@ -3994,15 +4021,6 @@
      "at": "2026-12-01T20:05:00.000Z",
      "firstSeenAt": "2026-12-02T05:04:09.163Z",
      "term": "Manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/rayzon-solar-bets-2-200-cr-on-5-1-gw-solar-cell-manufacturing-facility-126113001185_1.html",
-     "title": "Rayzon Solar bets ₹2,200 cr on 5.1 Gw solar cell manufacturing facility",
-     "url": "https://www.business-standard.com/companies/news/rayzon-solar-bets-2-200-cr-on-5-1-gw-solar-cell-manufacturing-facility-126113001185_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T18:44:54.000Z",
-     "firstSeenAt": "2026-12-01T19:08:27.311Z",
-     "term": "manufacturing"
     }
    ]
   },
@@ -4282,7 +4300,7 @@
    ]
   },
   "Financial Services": {
-   "count": 121,
+   "count": 120,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/short-vs-long-duration-debt-mutual-funds-which-attracted-more-money-in-2026-amid-interest-rate-hikes-check-top-schemes-11797570305607.html",
@@ -4557,8 +4575,17 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 12,
+   "count": 13,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/powergrid-launches-440-crore-14-mw-sovereign-data-centre-in-manesar-126121801267_1.html",
+     "title": "Power Grid launches ₹440 crore, 14 MW sovereign data centre in Manesar",
+     "url": "https://www.business-standard.com/industry/news/powergrid-launches-440-crore-14-mw-sovereign-data-centre-in-manesar-126121801267_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T15:09:11.000Z",
+     "firstSeenAt": "2026-12-18T16:24:47.725Z",
+     "term": "Power Grid"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/west-bengal-discom-signs-pact-with-adani-group-firm-to-buy-renewable-energy-126121800438_1.html",
      "title": "West Bengal discom signs pact with Adani Group firm to buy renewable energy",
@@ -4670,8 +4697,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 41,
+   "count": 42,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/couple-pays-5-2-lakh-for-a-26-lakh-bungalow-in-2018-finds-no-construction-after-4-years-wins-refund-with-interest-11797618706535.html",
+     "title": "Couple pays  ₹5.2 lakh for a  ₹26 lakh bungalow in 2018, finds no construction after 4 years, wins refund with interest",
+     "url": "https://www.livemint.com/money/couple-pays-5-2-lakh-for-a-26-lakh-bungalow-in-2018-finds-no-construction-after-4-years-wins-refund-with-interest-11797618706535.html",
+     "publisher": "Mint",
+     "at": "2026-12-18T18:51:56.000Z",
+     "firstSeenAt": "2026-12-18T19:00:43.401Z",
+     "term": "construction"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/highway-builders-seek-prospective-application-of-contractor-rating-system-126121701143_1.html",
      "title": "Highway builders seek prospective application of contractor rating system",
@@ -4932,20 +4968,11 @@
      "at": "2026-11-29T09:49:59.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/govt-approves-19983-health-infrastructure-units-under-pm-abhim/articleshow/136195002.cms",
-     "title": "Govt approves 19,983 health infrastructure units under PM-ABHIM",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/govt-approves-19983-health-infrastructure-units-under-pm-abhim/articleshow/136195002.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T14:12:34.000Z",
-     "firstSeenAt": "2026-11-26T15:31:15.744Z",
-     "term": "infrastructure"
     }
    ]
   },
   "Retail": {
-   "count": 7,
+   "count": 6,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/india-shields-dairy-rice-wheat-from-eu-imports-under-trade-pact/articleshow/136796449.cms",
@@ -5000,18 +5027,9 @@
      "at": "2026-11-19T03:52:38.000Z",
      "firstSeenAt": "2026-11-19T04:55:13.870Z",
      "term": "grocery"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/sellside-analysts-rip-short-seller-report-on-retailer-dynamite-11795027352005.html",
-     "title": "Sell-Side Analysts Rip Short-Seller Report on Retailer Dynamite",
-     "url": "https://www.livemint.com/companies/sellside-analysts-rip-short-seller-report-on-retailer-dynamite-11795027352005.html",
-     "publisher": "Mint",
-     "at": "2026-11-18T18:42:31.000Z",
-     "firstSeenAt": "2026-11-18T19:19:13.848Z",
-     "term": "Retailer"
     }
    ]
   }
  },
- "generatedAt": "2026-12-18T15:55:35.543Z"
+ "generatedAt": "2026-12-18T19:02:08.699Z"
 }
