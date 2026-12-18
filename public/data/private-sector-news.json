@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-17T22:39:56.265Z",
+ "newsCapturedAt": "2026-12-18T00:47:53.960Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,7 +1336,7 @@
    ]
   },
   "AI": {
-   "count": 451,
+   "count": 450,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/openais-gpt-6-3-astra-fuelling-ai-doomsday-fears-chatgpts-new-ai-model-can-diagnose-car-problems-build-3d-worlds-and-gues",
@@ -5067,5 +5067,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-17T23:06:08.083Z"
+ "generatedAt": "2026-12-18T00:49:11.539Z"
 }
