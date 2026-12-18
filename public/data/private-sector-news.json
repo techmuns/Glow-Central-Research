@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T01:55:31.106Z",
+ "newsCapturedAt": "2026-12-18T04:36:03.545Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 92,
+   "count": 91,
    "items": [
     {
      "id": "14105927",
@@ -1336,7 +1336,7 @@
    ]
   },
   "AI": {
-   "count": 450,
+   "count": 447,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/openais-gpt-6-3-astra-fuelling-ai-doomsday-fears-chatgpts-new-ai-model-can-diagnose-car-problems-build-3d-worlds-and-gues",
@@ -1652,7 +1652,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 34,
+   "count": 33,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/ss-innovations-to-invest-1-000-cr-in-medical-robotics-facility-in-up-126121500326_1.html",
@@ -1927,7 +1927,7 @@
    ]
   },
   "Deeptech": {
-   "count": 26,
+   "count": 24,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/india-s-deep-tech-funding-hits-record-3-1-billion-in-2026-as-deals-shrink-126121700741_1.html",
@@ -2143,24 +2143,6 @@
      "publisher": "Mint",
      "at": "2026-11-18T05:19:15.000Z",
      "firstSeenAt": "2026-11-18T08:23:44.624Z",
-     "term": "satellite"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/india-space-startups-ai-standards-spacecraft-recovery-framework-126111800190_1.html",
-     "title": "Indian space startups seek rules on re-entry, AI standards as sector scales",
-     "url": "https://www.business-standard.com/industry/news/india-space-startups-ai-standards-spacecraft-recovery-framework-126111800190_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T03:48:34.000Z",
-     "firstSeenAt": "2026-11-18T04:33:46.023Z",
-     "term": "space startups"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/reliance-group-seeks-to-build-satellite-capacity-for-starlink-challenge-126111800174_1.html",
-     "title": "Reliance group seeks to build satellite capacity for Starlink challenge",
-     "url": "https://www.business-standard.com/industry/news/reliance-group-seeks-to-build-satellite-capacity-for-starlink-challenge-126111800174_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-18T03:30:26.000Z",
-     "firstSeenAt": "2026-11-18T04:33:46.023Z",
      "term": "satellite"
     }
    ]
@@ -2649,7 +2631,7 @@
    ]
   },
   "Agritech": {
-   "count": 40,
+   "count": 39,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/dap-sales-rise-13-in-november-2026-as-overall-fertiliser-sales-fall-10-126121601393_1.html",
@@ -3777,8 +3759,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "14106687",
+     "title": "India's next growth boom will come from manufacturing, not consumption: Kenneth Andrade",
+     "url": "https://www.moneycontrol.com/news/business/markets/india-s-next-growth-boom-will-come-from-manufacturing-not-consumption-kenneth-andrade-14106687.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-18T03:30:36.000Z",
+     "firstSeenAt": "2026-12-18T04:36:03.545Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/railways-to-begin-design-manufacturing-of-indigenous-350-kmph-trainsets-126121701418_1.html",
      "title": "Railways to begin design, manufacturing of indigenous 350 kmph trainsets",
@@ -4039,15 +4030,6 @@
      "at": "2026-12-01T05:06:35.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/china-manufacturing-growth-hits-3-month-low-pmi-falls-to-51-6-in-nov-126120100106_1.html",
-     "title": "China manufacturing growth hits 3-month low, PMI falls to 51.6 in Nov",
-     "url": "https://www.business-standard.com/world-news/china-manufacturing-growth-hits-3-month-low-pmi-falls-to-51-6-in-nov-126120100106_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T02:43:03.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "manufacturing"
     }
    ]
   },
@@ -5058,5 +5040,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T02:45:36.474Z"
+ "generatedAt": "2026-12-18T04:37:20.645Z"
 }
