@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T04:36:03.545Z",
+ "newsCapturedAt": "2026-12-18T06:45:59.254Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,26 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 48,
+   "count": 50,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/from-data-centres-to-manufacturing-where-india-attracted-capital-in-2026-126121800161_1.html",
+     "title": "From data centres to manufacturing: Where India attracted capital in 2026",
+     "url": "https://www.business-standard.com/economy/news/from-data-centres-to-manufacturing-where-india-attracted-capital-in-2026-126121800161_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T04:25:38.000Z",
+     "firstSeenAt": "2026-12-18T06:40:07.127Z",
+     "term": "data centres"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/black-box-additional-140-million-order-us-hyperscaler-texas-data-centre-126121800125_1.html",
+     "title": "Black Box secures $140 million order for Texas data centre programme",
+     "url": "https://www.business-standard.com/companies/news/black-box-additional-140-million-order-us-hyperscaler-texas-data-centre-126121800125_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T03:52:32.000Z",
+     "firstSeenAt": "2026-12-18T04:38:27.721Z",
+     "term": "data centre"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
      "title": "US approves natural gas pipeline for Oracle-OpenAI's $165 billion AI data centre project",
@@ -808,24 +826,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-01T13:54:03.000Z",
      "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "cybersecurity"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/budget/news/indian-enterprises-expect-cybersecurity-budgets-to-rise-in-fy27-pwc-report-126120100927_1.html",
-     "title": "Indian enterprises expect cybersecurity budgets to rise in FY27: PwC report",
-     "url": "https://www.business-standard.com/budget/news/indian-enterprises-expect-cybersecurity-budgets-to-rise-in-fy27-pwc-report-126120100927_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T12:26:24.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "cybersecurity"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/ctrl-alt-consolidate-how-consolidation-is-redrawing-the-global-cybersecurity-map/articleshow/136313258.cms",
-     "title": "How consolidation is redrawing the cybersecurity map",
-     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/ctrl-alt-consolidate-how-consolidation-is-redrawing-the-global-cybersecurity-map/articleshow/136313258.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T04:22:30.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "cybersecurity"
     }
    ]
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 25,
+   "count": 26,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/content/specials/two-brothers-are-creating-a-new-starting-point-for-healthcare-in-india-with-me100-126121700920_1.html",
+     "title": "Two Brothers Are Creating a New Starting Point for Healthcare in India with Me100",
+     "url": "https://www.business-standard.com/content/specials/two-brothers-are-creating-a-new-starting-point-for-healthcare-in-india-with-me100-126121700920_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T06:22:54.000Z",
+     "firstSeenAt": "2026-12-18T06:40:07.127Z",
+     "term": "Healthcare"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/medical-device-makers-seek-review-of-centre-s-2027-mercury-phase-out-plan-126121701151_1.html",
      "title": "Medical device makers seek review of Centre's 2027 mercury phase-out plan",
@@ -1336,8 +1345,35 @@
    ]
   },
   "AI": {
-   "count": 447,
+   "count": 444,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rupee-outlook-clouds-as-oil-prices-rise-and-ai-trade-regains-momentum-126121800075_1.html",
+     "title": "Rupee outlook clouds as oil prices rise and AI trade regains momentum",
+     "url": "https://www.business-standard.com/finance/news/rupee-outlook-clouds-as-oil-prices-rise-and-ai-trade-regains-momentum-126121800075_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T03:25:38.000Z",
+     "firstSeenAt": "2026-12-18T04:38:27.721Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/trump-downplays-prospects-of-us-china-adopting-joint-ai-guardrails-126121800092_1.html",
+     "title": "Trump downplays prospects of US, China adopting joint AI guardrails",
+     "url": "https://www.business-standard.com/world-news/trump-downplays-prospects-of-us-china-adopting-joint-ai-guardrails-126121800092_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T03:05:08.000Z",
+     "firstSeenAt": "2026-12-18T04:38:27.721Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/503-since-may-this-ai-pick-kept-climbing-in-december-is-your-2027-list-ready-5764321",
+     "title": "+503% since May: This AI pick kept climbing in December. Is your 2027 list ready?",
+     "url": "https://in.investing.com/news/stock-market-news/503-since-may-this-ai-pick-kept-climbing-in-december-is-your-2027-list-ready-5764321",
+     "publisher": "Investing.com",
+     "at": "2026-12-17T21:06:09.000Z",
+     "firstSeenAt": "2026-12-18T06:40:07.127Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/openais-gpt-6-3-astra-fuelling-ai-doomsday-fears-chatgpts-new-ai-model-can-diagnose-car-problems-build-3d-worlds-and-gues",
      "title": "GPT-6.3 Astra fuelling AI doomsday fears",
@@ -1579,33 +1615,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-16T10:19:51.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/emergent-ai-platform-report-six-in-ten-builders-aim-to-monetise-projects-126121600737_1.html",
-     "title": "Six in 10 builders on AI platform Emergent are building to make money",
-     "url": "https://www.business-standard.com/industry/news/emergent-ai-platform-report-six-in-ten-builders-aim-to-monetise-projects-126121600737_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T09:58:15.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/citadel-securities-nohshad-shah-on-ai-inflation-and-the-federal-reserve-200641866",
-     "title": "Citadel Securities’ Nohshad Shah on AI, Inflation and the Federal Reserve",
-     "url": "https://in.investing.com/analysis/citadel-securities-nohshad-shah-on-ai-inflation-and-the-federal-reserve-200641866",
-     "publisher": "Investing.com",
-     "at": "2026-12-16T09:16:00.000Z",
-     "firstSeenAt": "2026-12-16T09:53:53.659Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/ai-roles-non-it-sectors-drive-white-collar-hiring-growth-in-2026-report-126121600557_1.html",
-     "title": "AI roles, non-IT sectors drive white-collar hiring growth in 2026: Report",
-     "url": "https://www.business-standard.com/india-news/ai-roles-non-it-sectors-drive-white-collar-hiring-growth-in-2026-report-126121600557_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T08:11:23.000Z",
-     "firstSeenAt": "2026-12-16T08:23:21.174Z",
      "term": "AI"
     }
    ]
@@ -1930,6 +1939,15 @@
    "count": 24,
    "items": [
     {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/mh370-mystery-solved-researchers-claim-to-have-found-satellite-images-pointing-to-exact-crash-location-explain-why-malaysian-plane-has",
+     "title": "MH370 mystery solved? New satellite images found",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/mh370-mystery-solved-researchers-claim-to-have-found-satellite-images-pointing-to-exact-crash-location-explain-why-malaysian-plane-hasnt-been-found-yet/articleshow/136838285.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T04:46:27.000Z",
+     "firstSeenAt": "2026-12-18T06:40:07.127Z",
+     "term": "satellite"
+    },
+    {
      "id": "business-standard:www.business-standard.com/companies/start-ups/india-s-deep-tech-funding-hits-record-3-1-billion-in-2026-as-deals-shrink-126121700741_1.html",
      "title": "India's deep-tech funding hits record $3.1 billion in 2026 as deals shrink",
      "url": "https://www.business-standard.com/companies/start-ups/india-s-deep-tech-funding-hits-record-3-1-billion-in-2026-as-deals-shrink-126121700741_1.html",
@@ -2135,15 +2153,6 @@
      "at": "2026-11-18T14:47:47.000Z",
      "firstSeenAt": "2026-11-18T18:09:16.266Z",
      "term": "Space tech"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/reliance-vs-starlink-ambani-s-firm-explores-manufacturing-partnerships-to-counter-musk-s-satellite-service-details-11794978152675.html",
-     "title": "Reliance vs Starlink: Ambani’s firm explores manufacturing partnerships to counter Musk’s satellite service | Details",
-     "url": "https://www.livemint.com/companies/news/reliance-vs-starlink-ambani-s-firm-explores-manufacturing-partnerships-to-counter-musk-s-satellite-service-details-11794978152675.html",
-     "publisher": "Mint",
-     "at": "2026-11-18T05:19:15.000Z",
-     "firstSeenAt": "2026-11-18T08:23:44.624Z",
-     "term": "satellite"
     }
    ]
   },
@@ -2631,8 +2640,17 @@
    ]
   },
   "Agritech": {
-   "count": 39,
+   "count": 40,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/amul-plans-100-cr-dairy-development-initiative-in-tripura-over-5-years-126121800037_1.html",
+     "title": "Amul plans ₹100 cr dairy development initiative in Tripura over 5 years",
+     "url": "https://www.business-standard.com/india-news/amul-plans-100-cr-dairy-development-initiative-in-tripura-over-5-years-126121800037_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T02:03:37.000Z",
+     "firstSeenAt": "2026-12-18T04:38:27.721Z",
+     "term": "dairy"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/dap-sales-rise-13-in-november-2026-as-overall-fertiliser-sales-fall-10-126121601393_1.html",
      "title": "DAP sales rise 13% in November 2026 as overall fertiliser sales fall 10%",
@@ -2893,15 +2911,6 @@
      "at": "2026-11-24T16:29:28.000Z",
      "firstSeenAt": "2026-11-25T08:01:46.327Z",
      "term": "Fertiliser"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/indl-goods/svs/chem-/-fertilisers/sales-of-major-fertilisers-decline-8-in-april-october/articleshow/136112362.cms",
-     "title": "Sales of major fertilisers decline 8% in April-October",
-     "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/chem-/-fertilisers/sales-of-major-fertilisers-decline-8-in-april-october/articleshow/136112362.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-23T18:28:12.000Z",
-     "firstSeenAt": "2026-11-23T19:32:32.254Z",
-     "term": "fertilisers"
     }
    ]
   },
@@ -3127,8 +3136,17 @@
    ]
   },
   "Logistics": {
-   "count": 20,
+   "count": 21,
    "items": [
+    {
+     "id": "14106822",
+     "title": "NDR InvIT Trust IPO: Warehousing assets offer steady income and growth potential",
+     "url": "https://www.moneycontrol.com/news/business/moneycontrol-research/ndr-invit-trust-ipo-warehousing-assets-offer-steady-income-and-growth-potential-14106822.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-18T05:21:41.000Z",
+     "firstSeenAt": "2026-12-18T06:10:34.010Z",
+     "term": "Warehousing"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/tvs-ilp-plans-6-lakh-sq-ft-industrial-logistics-park-in-uttarakhand-126121700643_1.html",
      "title": "TVS ILP plans to set up industrial & logistics park in Uttarakhand",
@@ -3312,8 +3330,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 14,
+   "count": 15,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/gccs-cut-around-10000-jobs-in-a-year-even-as-hiring-continues/articleshow/136826657.cms",
+     "title": "GCCs cut around 10,000 jobs in a year",
+     "url": "https://economictimes.indiatimes.com/tech/technology/gccs-cut-around-10000-jobs-in-a-year-even-as-hiring-continues/articleshow/136826657.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-18T00:30:00.000Z",
+     "firstSeenAt": "2026-12-18T04:38:27.721Z",
+     "term": "GCCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/india-eu-fta-to-boost-electronic-payments-gccs-and-it-services-exports-126121601503_1.html",
      "title": "India-EU FTA to boost electronic payments, GCCs and IT services exports",
@@ -3762,6 +3789,15 @@
    "count": 53,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/economy/news/from-data-centres-to-manufacturing-where-india-attracted-capital-in-2026-126121800161_1.html",
+     "title": "From data centres to manufacturing: Where India attracted capital in 2026",
+     "url": "https://www.business-standard.com/economy/news/from-data-centres-to-manufacturing-where-india-attracted-capital-in-2026-126121800161_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T04:25:38.000Z",
+     "firstSeenAt": "2026-12-18T06:40:07.127Z",
+     "term": "manufacturing"
+    },
+    {
      "id": "14106687",
      "title": "India's next growth boom will come from manufacturing, not consumption: Kenneth Andrade",
      "url": "https://www.moneycontrol.com/news/business/markets/india-s-next-growth-boom-will-come-from-manufacturing-not-consumption-kenneth-andrade-14106687.html",
@@ -4021,21 +4057,21 @@
      "at": null,
      "firstSeenAt": "2026-12-01T05:48:03.199Z",
      "term": "Manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/india-manufacturing-pmi-november-2026-orders-output-hiring-126120100230_1.html",
-     "title": "Manufacturing PMI rises to 9-month high of 55.7 in Nov on strong orders",
-     "url": "https://www.business-standard.com/economy/news/india-manufacturing-pmi-november-2026-orders-output-hiring-126120100230_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T05:06:35.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Manufacturing"
     }
    ]
   },
   "Oil & Gas": {
-   "count": 53,
+   "count": 52,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/crude-oil-outlook-oversold-signals-trigger-recovery-despite-bearish-fundamentals-126121800227_1.html",
+     "title": "Crude Oil: Oversold signals trigger recovery; despite bearish fundamentals",
+     "url": "https://www.business-standard.com/markets/news/crude-oil-outlook-oversold-signals-trigger-recovery-despite-bearish-fundamentals-126121800227_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T05:22:30.000Z",
+     "firstSeenAt": "2026-12-18T06:40:07.127Z",
+     "term": "Crude Oil"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
      "title": "US approves natural gas pipeline for Oracle-OpenAI's $165 billion AI data centre project",
@@ -4296,21 +4332,21 @@
      "at": "2026-12-11T07:30:41.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "crude oil"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/reliance-ongc-close-to-signing-venezuela-oil-deal-with-spain-s-repsol-126121100236_1.html",
-     "title": "Reliance, ONGC close to signing Venezuela oil deal with Spain's Repsol",
-     "url": "https://www.business-standard.com/companies/news/reliance-ongc-close-to-signing-venezuela-oil-deal-with-spain-s-repsol-126121100236_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T04:52:07.000Z",
-     "firstSeenAt": "2026-12-11T06:28:53.815Z",
-     "term": "ONGC"
     }
    ]
   },
   "Financial Services": {
-   "count": 120,
+   "count": 121,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/large-mid-and-small-cap-mutual-funds-debt-gold-silver-etfs-global-funds-how-to-position-your-portfolio-for-2027-11797559742471.html",
+     "title": "Large-, mid- and small-cap mutual funds, debt, gold, silver ETFs, global funds: How to position your portfolio for 2027?",
+     "url": "https://www.livemint.com/money/personal-finance/large-mid-and-small-cap-mutual-funds-debt-gold-silver-etfs-global-funds-how-to-position-your-portfolio-for-2027-11797559742471.html",
+     "publisher": "Mint",
+     "at": "2026-12-18T03:46:59.000Z",
+     "firstSeenAt": "2026-12-18T04:38:27.721Z",
+     "term": "mutual funds"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/real-estate-leads-aif-investments-in-2026-as-domestic-foreign-bets-rise-126121700896_1.html",
      "title": "Real estate leads AIF investments in 2026 as domestic, foreign bets rise",
@@ -4571,15 +4607,6 @@
      "at": "2026-12-11T10:24:27.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/new-nfo-alert-dsp-mutual-fund-launches-dsp-contra-fund-check-offer-period-minimum-investment-benchmark-other-details-11796976309840.html",
-     "title": "New NFO alert! DSP Mutual Fund launches DSP Contra Fund—Check offer period, minimum investment, benchmark, other details",
-     "url": "https://www.livemint.com/money/new-nfo-alert-dsp-mutual-fund-launches-dsp-contra-fund-check-offer-period-minimum-investment-benchmark-other-details-11796976309840.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T09:18:45.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "Mutual Fund"
     }
    ]
   },
@@ -5040,5 +5067,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T04:37:20.645Z"
+ "generatedAt": "2026-12-18T06:47:38.145Z"
 }
