@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T12:27:53.674Z",
+ "newsCapturedAt": "2026-12-18T14:01:21.797Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
    "count": 90,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/banking/sa-dhan-seeks-statutory-definition-microfinance-rbi-regulation-unregulated-lenders-126121800986_1.html",
+     "title": "Sa-Dhan seeks statutory definition of microfinance to curb rogue lenders",
+     "url": "https://www.business-standard.com/industry/banking/sa-dhan-seeks-statutory-definition-microfinance-rbi-regulation-unregulated-lenders-126121800986_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T12:47:12.000Z",
+     "firstSeenAt": "2026-12-18T13:55:20.314Z",
+     "term": "microfinance"
+    },
     {
      "id": "business-standard:www.business-standard.com/content/specials/zero-forex-markup-credit-cards-for-international-payments-explained-126120300195_1.html",
      "title": "Zero Forex Markup Credit Cards for International Payments: Explained",
@@ -268,15 +277,6 @@
      "at": "2026-12-07T18:47:50.000Z",
      "firstSeenAt": "2026-12-08T02:14:06.258Z",
      "term": "microfinance"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms",
-     "title": "StockGro parent AssetGro Fintech gets Sebi nod to float IPO",
-     "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-07T14:41:43.000Z",
-     "firstSeenAt": "2026-12-07T15:43:40.949Z",
-     "term": "Fintech"
     }
    ]
   },
@@ -1321,6 +1321,15 @@
    "count": 438,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-vaishnaw-126121800644_1.html",
+     "title": "Govt to call Meta over WhatsApp cutting off rival AI agents: Vaishnaw",
+     "url": "https://www.business-standard.com/technology/tech-news/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-vaishnaw-126121800644_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T10:47:12.000Z",
+     "firstSeenAt": "2026-12-18T12:30:15.686Z",
+     "term": "AI agents"
+    },
+    {
      "id": "business-standard:www.business-standard.com/technology/tech-news/ai-made-apps-widgets-agents-changing-smartphone-experience-126121800541_1.html",
      "title": "Beyond app stores: How AI could change the way people use smartphones",
      "url": "https://www.business-standard.com/technology/tech-news/ai-made-apps-widgets-agents-changing-smartphone-experience-126121800541_1.html",
@@ -1578,15 +1587,6 @@
      "url": "https://www.business-standard.com/technology/tech-news/openai-delays-unveiling-of-its-first-ai-hardware-device-until-2027-report-126121600918_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-16T11:31:51.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/ai-drives-indian-it-sector-s-m-a-deal-value-to-record-6-6-billion-in-2026-126121600854_1.html",
-     "title": "AI drives Indian IT sector's M&A deal value to record $6.6 billion in 2026",
-     "url": "https://www.business-standard.com/technology/tech-news/ai-drives-indian-it-sector-s-m-a-deal-value-to-record-6-6-billion-in-2026-126121600854_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T10:59:09.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
      "term": "AI"
     }
@@ -2130,8 +2130,26 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 20,
+   "count": 22,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/entertainment/avengers-doomsday-box-office-day-2-marvel-film-continues-strong-run-nc-126121800801_1.html",
+     "title": "Avengers: Doomsday box office day 2: Marvel film continues strong run",
+     "url": "https://www.business-standard.com/entertainment/avengers-doomsday-box-office-day-2-marvel-film-continues-strong-run-nc-126121800801_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T11:37:34.000Z",
+     "firstSeenAt": "2026-12-18T12:30:15.686Z",
+     "term": "box office"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-much-awaited-new-movies-and-shows-on-ott-platforms-nc-126121800783_1.html",
+     "title": "OTT releases this week: Much awaited new movies and shows on OTT platforms",
+     "url": "https://www.business-standard.com/entertainment/ott-releases-this-week-much-awaited-new-movies-and-shows-on-ott-platforms-nc-126121800783_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-18T11:35:33.000Z",
+     "firstSeenAt": "2026-12-18T12:30:15.686Z",
+     "term": "OTT"
+    },
     {
      "id": "business-standard:www.business-standard.com/entertainment/avengers-doomsday-box-office-collection-day-1-robert-downey-jr-s-film-opens-big-nc-126121700446_1.html",
      "title": "Avengers: Doomsday box office collection: Robert Downey Jr's film opens big",
@@ -2888,7 +2906,7 @@
    ]
   },
   "Proptech": {
-   "count": 24,
+   "count": 23,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/lennar-highlights-real-estate-market-woes-200641926",
@@ -3096,20 +3114,11 @@
      "at": "2026-11-18T18:43:09.000Z",
      "firstSeenAt": "2026-11-18T19:19:13.848Z",
      "term": "Real estate"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/ipos/fpos/real-estate-firm-assetz-gets-sebi-nod-to-float-rs-1200-cr-ipo/articleshow/135964641.cms",
-     "title": "Real estate firm Assetz gets Sebi nod to float Rs 1,200-cr IPO",
-     "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/real-estate-firm-assetz-gets-sebi-nod-to-float-rs-1200-cr-ipo/articleshow/135964641.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-18T13:24:30.000Z",
-     "firstSeenAt": "2026-11-18T14:17:56.011Z",
-     "term": "Real estate"
     }
    ]
   },
   "Logistics": {
-   "count": 21,
+   "count": 20,
    "items": [
     {
      "id": "14106822",
@@ -3289,15 +3298,6 @@
      "publisher": "Business Standard",
      "at": "2026-11-19T05:33:18.000Z",
      "firstSeenAt": "2026-11-19T06:40:56.845Z",
-     "term": "logistics"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/indospace-launches-1-05m-sq-ft-narasapura-ii-industrial-and-logistics-park-in-karnataka/articleshow/135964779.c",
-     "title": "IndoSpace launches 1.05M sq ft Narasapura-II industrial and logistics park in Karnataka",
-     "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/indospace-launches-1-05m-sq-ft-narasapura-ii-industrial-and-logistics-park-in-karnataka/articleshow/135964779.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-18T13:32:10.000Z",
-     "firstSeenAt": "2026-11-18T14:17:56.011Z",
      "term": "logistics"
     }
    ]
@@ -4025,7 +4025,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 53,
+   "count": 52,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/india-open-to-buying-more-us-lng-if-prices-are-competitive-says-hardeep-singh-puri/articleshow/136845385.cms",
@@ -5031,5 +5031,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T12:29:04.005Z"
+ "generatedAt": "2026-12-18T14:03:18.206Z"
 }
