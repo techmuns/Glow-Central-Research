@@ -3024,6 +3024,19 @@
    "method": "auto",
    "checkedAt": "2026-12-18T16:29:44.761Z"
   },
+  "savitarenterprises": {
+   "name": "Savitar Enterprises",
+   "sector": "Enterprise Tech",
+   "subsector": "Vertical SaaS",
+   "businessModel": "B2B",
+   "what": "Builds an AI-native operating system (SaaS) for the energy and utilities sector",
+   "url": "https://www.business-standard.com/companies/start-ups/savitar-raises-45-million-eyes-india-workforce-expansion-to-up-to-1-000-126121801191_1.html",
+   "publisher": "business-standard.com",
+   "quote": "a technology company building an AI-native operating system for the energy and utilities sector",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-18T20:47:18.782Z"
+  },
   "scentials": {
    "name": "Scentials",
    "sector": "Healthtech",
@@ -4594,8 +4607,13 @@
     "at": "2026-12-18T16:29:44.761Z",
     "result": "refused",
     "why": "the quote is not in the cited page"
+   },
+   "savitarenterprises": {
+    "name": "Savitar Enterprises",
+    "at": "2026-12-18T20:47:18.782Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-18T16:29:44.761Z"
+  "lastRunAt": "2026-12-18T20:47:18.782Z"
  }
 }
