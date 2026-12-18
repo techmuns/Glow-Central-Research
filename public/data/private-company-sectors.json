@@ -3225,6 +3225,19 @@
    "confidence": "medium",
    "note": "symbo.ai is an unrelated US dialer company; Inc42 profile used."
   },
+  "taskgenie": {
+   "name": "TaskGenie",
+   "sector": "AI",
+   "subsector": "Application Layer",
+   "businessModel": "B2C",
+   "what": "Developer of AI voice assistant/call assistant app hiRobin for managing phone calls",
+   "url": "https://tracxn.com/d/companies/taskgenie-private-limited/__KJ6_n-ga7rizrz4QLfNstZjADS0vYQVpCA1Nc6j0ARY",
+   "publisher": "tracxn.com",
+   "quote": "Developer of automated software for managing incoming mobile phone calls",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-18T10:01:13.977Z"
+  },
   "tbx": {
    "name": "TBX",
    "sector": "Fintech",
@@ -4025,6 +4038,24 @@
    "why": "Headline is about a price hike, not a funding round for a startup",
    "method": "auto",
    "checkedAt": "2026-12-17T19:16:47.081Z"
+  },
+  "rcbownershipvehicle": {
+   "name": "RCB ownership vehicle",
+   "why": "This is an investment into a sports franchise ownership vehicle, not a startup deal",
+   "method": "auto",
+   "checkedAt": "2026-12-18T10:01:13.977Z"
+  },
+  "hdfccancercurefund": {
+   "name": "HDFC Cancer Cure Fund",
+   "why": "This is a mutual fund charity scheme by HDFC AMC, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-18T10:01:13.977Z"
+  },
+  "hdfcamcstructuredcreditfund": {
+   "name": "HDFC AMC Structured Credit Fund",
+   "why": "This is a mutual fund's final close by a listed AMC, not a startup equity funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-18T10:01:13.977Z"
   }
  },
  "notFound": {
@@ -4479,8 +4510,28 @@
     "name": "Holy Drip",
     "at": "2026-12-17T19:16:47.081Z",
     "result": "found"
+   },
+   "rcbownershipvehicle": {
+    "name": "RCB ownership vehicle",
+    "at": "2026-12-18T10:01:13.977Z",
+    "result": "not-a-startup-deal"
+   },
+   "taskgenie": {
+    "name": "TaskGenie",
+    "at": "2026-12-18T10:01:13.977Z",
+    "result": "found"
+   },
+   "hdfccancercurefund": {
+    "name": "HDFC Cancer Cure Fund",
+    "at": "2026-12-18T10:01:13.977Z",
+    "result": "not-a-startup-deal"
+   },
+   "hdfcamcstructuredcreditfund": {
+    "name": "HDFC AMC Structured Credit Fund",
+    "at": "2026-12-18T10:01:13.977Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-17T19:16:47.081Z"
+  "lastRunAt": "2026-12-18T10:01:13.977Z"
  }
 }
