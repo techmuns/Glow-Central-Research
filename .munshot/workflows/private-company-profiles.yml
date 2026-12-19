@@ -1,6 +1,7 @@
 # Munshot Actions copy of .github/workflows/private-company-profiles.yml (batch 1, 19 December 2026).
-# Same scripts, same timer (UTC, as on GitHub) and the same data checks. The shared steps are in
-# .munshot/job.mjs: only the save step holds GCR_GITHUB_TOKEN, and it never saves over newer data.
+# Same scripts and data checks, and the same timer written in Indian time (Munshot reads IST, GitHub
+# reads UTC). The shared steps are in .munshot/job.mjs: only the save step holds GCR_GITHUB_TOKEN,
+# and it saves from a temporary copy, never over newer data and never into Munshot's stored copy.
 # The GitHub copy stays on, timer included, until this one has been seen to save; see .munshot/README.md.
 #
 # Munshot has no read key for this step, so the script reads the committed funding file
@@ -8,8 +9,9 @@
 name: "Private company descriptions (Munshot)"
 
 on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 23 1,13 * * *.
   schedule:
-    - cron: "23 1,13 * * *"
+    - cron: "53 6,18 * * *"
   workflow_dispatch:
 
 concurrency:

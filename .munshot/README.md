@@ -2,8 +2,11 @@
 
 Fourteen data jobs that run on GitHub Actions today also have a Munshot Actions copy here, in
 `.munshot/workflows/`. Each copy runs **the same scripts on the same timer** as its GitHub copy in
-`.github/workflows/` (timers are UTC, written exactly as on GitHub), plus a manual start. The
-GitHub copies are unchanged and **their timers stay on** until each Munshot copy has been seen to work.
+`.github/workflows/`, plus a manual start. **Munshot reads a timer in Indian time (IST), GitHub in
+UTC** (checked on live Munshot runs, 19 December 2026), so every fixed-hour timer is rewritten to fire
+at the same moments: GitHub's `0 4-15 * * 1-5` (UTC) is Munshot's `30 9-20 * * 1-5` (IST). An hourly
+timer keeps its minute past the hour. The GitHub copies are unchanged and **their timers stay on until
+the owner says to turn one off**.
 
 The shared steps live in one script, `.munshot/job.mjs`:
 
@@ -11,7 +14,7 @@ The shared steps live in one script, `.munshot/job.mjs`:
 | --- | --- |
 | `prepare` | Node 22 (the setup-node step, else Node v22.24.0 from nodejs.org checked against its pinned SHA-256), curl for the five jobs whose scripts use it, and the commit this run starts from. |
 | `run` | One collecting step. The key is removed from its environment whatever the runner passes. If the source refuses the runner (the same exit code the GitHub copy turns into a warning), nothing later runs and nothing is saved. |
-| `save` | The only step given `GCR_GITHUB_TOKEN`. Saves the job's data files to `main`, then starts on GitHub the jobs that follow this one there. |
+| `save` | The only step given `GCR_GITHUB_TOKEN`. Saves the job's data files to `main` from a temporary copy (below), then starts on GitHub the jobs that follow this one there. |
 
 ## The one key: `GCR_GITHUB_TOKEN`
 
@@ -35,11 +38,20 @@ variable. If it is missing, the save step stops with a message naming it and sav
 2. Only the files the GitHub copy commits are saved, and only paths under `public/data/`.
 3. An empty or unreadable `.json` / `.json.gz`, or a listed file that disappeared, is refused: the
    committed copy is kept. Files inside a listed folder may be pruned (old days, old parts).
-4. The change is put on top of the **newest** `main`, fetched one commit deep (the history is ~72 GB
-   and is never fetched in full). If `main` changed any of this job's files since the run began,
-   another run saved newer data first: **nothing is saved**, nothing is overwritten, and the next run
-   starts from the newer copy. That is what the GitHub copies' `git rebase || abort` does too.
-5. The commit says which job made it (`Munshot-Job: <name>`).
+4. A listed folder the capture left with no files at all is refused too.
+5. **Munshot's stored copy is never changed.** Munshot's checkout is a git worktree of one stored copy
+   of the repository, shared by every run on the machine; a `git fetch --depth=1` into it would make
+   that copy shallow, and Munshot's next fetch would become a forced update that may be refused. So
+   save only *reads* the checkout (where the run started, and the files the capture wrote) and does
+   the fetch, the commit and the push in a **temporary clone** of `main`: one commit deep, with
+   folder listings but no file contents (`--depth=1 --filter=blob:none`, about a second and well
+   under a megabyte), deleted when save ends, whether it saved or not. The push sends whole files
+   (`--no-thin`), because that clone does not hold main's older copies to send differences against.
+6. The change is put on top of the **newest** `main` (the history is ~72 GB and is never fetched in
+   full). If `main` changed any of this job's files since the run began, another run saved newer data
+   first: **nothing is saved**, nothing is overwritten, and the next run starts from the newer copy.
+   That is what the GitHub copies' `git rebase || abort` does too.
+7. The commit says which job made it (`Munshot-Job: <name>`).
 
 ## What a Munshot save starts on GitHub
 
@@ -79,22 +91,27 @@ is missing, so a new follower on GitHub cannot be forgotten here.
 
 ## The jobs
 
-| Job | Timer (UTC) | Needs | Ready? |
-| --- | --- | --- | --- |
-| rss-news-refresh | `20 * * * *` | curl | yes, switch on first |
-| nse-announcements-refresh | `0 4-15 * * 1-5` | — | yes, switch on first |
-| private-company-news | `47 * * * *` | — | yes, switch on first |
-| market-news-refresh | `*/30 3-14 * * *`, `0 15-23,0-2 * * *` | curl | yes |
-| private-deals-refresh | `23 * * * *` | curl | yes |
-| private-company-profiles | `23 1,13 * * *` | — | yes (reads the committed funding file, its own fallback, because the step has no GitHub read key) |
-| sector-kpis-refresh | `37 1 * * *` | curl | yes |
-| fundamentals-refresh | `19 2 * * 0` | — | yes |
-| fpi-activity-refresh | `30 14 * * 1-5`, `30 17 * * 1-5` | — | yes (no run artifact: Munshot ignores `upload-artifact`) |
-| sheet-history-refresh | `43 2 * * 1-5` | — | yes |
-| framework-ideas-archive | `23 */6 * * *` | — | yes |
-| dcf-dash-sync | `37 3 * * *` | — | yes |
-| theme-tracker | `53 * * * *` | curl | yes |
-| private-market-funding-copy | `17 * * * *` | a GitHub read key | **no** — its copy step reads Sattva's release through GitHub's GraphQL API, which needs a key, and a collecting step may not have `GCR_GITHUB_TOKEN`. Keep it on GitHub. |
+| Job | Munshot timer (IST) | GitHub timer (UTC), the same moments | Needs | Ready? |
+| --- | --- | --- | --- | --- |
+| rss-news-refresh | `20 * * * *` (hourly) | `20 * * * *` (hourly) | curl | yes, switch on first |
+| nse-announcements-refresh | `30 9-20 * * 1-5` | `0 4-15 * * 1-5` | — | yes, switch on first |
+| private-company-news | `47 * * * *` (hourly) | `47 * * * *` (hourly) | — | yes, switch on first |
+| market-news-refresh | `*/30 9-19 * * *`, `0 20 * * *`, `30 0-8,20-23 * * *` | `*/30 3-14 * * *`, `0 15-23,0-2 * * *` | curl | yes |
+| private-deals-refresh | `23 * * * *` (hourly) | `23 * * * *` (hourly) | curl | yes |
+| private-company-profiles | `53 6,18 * * *` | `23 1,13 * * *` | — | yes (reads the committed funding file, its own fallback, because the step has no GitHub read key) |
+| sector-kpis-refresh | `7 7 * * *` | `37 1 * * *` | curl | yes |
+| fundamentals-refresh | `49 7 * * 0` | `19 2 * * 0` | — | yes |
+| fpi-activity-refresh | `0 20 * * 1-5`, `0 23 * * 1-5` | `30 14 * * 1-5`, `30 17 * * 1-5` | — | yes (no run artifact: Munshot ignores `upload-artifact`) |
+| sheet-history-refresh | `13 8 * * 1-5` | `43 2 * * 1-5` | — | yes |
+| framework-ideas-archive | `53 5,11,17,23 * * *` | `23 */6 * * *` | — | yes |
+| dcf-dash-sync | `7 9 * * *` | `37 3 * * *` | — | yes |
+| theme-tracker | `53 * * * *` (hourly) | `53 * * * *` (hourly) | curl | yes |
+| private-market-funding-copy | **none** (by hand only) | `17 * * * *` | a GitHub read key | **no — stays on GitHub.** Its copy step reads Sattva's release through GitHub's GraphQL API, which needs a key, and a collecting step may not have `GCR_GITHUB_TOKEN`. The Munshot copy has no timer, so it cannot run on its own. |
+
+An hourly Munshot timer fires at its minute past each Indian hour, which is half an hour away from the
+same minute on GitHub (`20 * * * *` is :20 IST on Munshot and :50 IST on GitHub); the cadence is the
+same. `scripts/verify-munshot-jobs.mjs` expands every timer to the minutes of the week it fires at and
+fails unless each fixed-hour Munshot timer, read in IST, fires at exactly the GitHub timer's moments.
 
 No batch-1 job reads BSE. **curl**: the runner has none, and two RSS publishers, Moneycontrol,
 Screener's classification pages and the theme market reader refuse node's fetch. If curl is missing,
@@ -110,7 +127,8 @@ the 4 GB limit.
 2. Start the job by hand once. A good run's save step ends with `Saved <commit> to main` and, where
    it has follow-ups, `Follow-up <name>: started on GitHub` for each.
 3. Leave its timer on. While both copies run, either one can lose a race and show one red run saying
-   `main changed … of this job's files`; nothing is lost. Turn the GitHub timer off soon after.
+   `main changed … of this job's files`; nothing is lost. **The GitHub timer stays on until the owner
+   says to turn it off.**
 
 ## Turning a GitHub timer off (after the Munshot copy works)
 
@@ -129,10 +147,15 @@ Two extra steps for the jobs other jobs start:
 - **theme-tracker** and **private-company-news**: also delete their `workflow_run:` block on GitHub,
   and remove them from the `--follow-ups` of the Munshot jobs that start them (rss, market news,
   NSE announcements, private deals). Their Munshot timers then carry them.
-- **rss-news-refresh / market-news-refresh**: they share one group (`market-news-capture`) on both
-  sides, because both write the same news files; move them together.
+- **rss-news-refresh and market-news-refresh write the same news files**, so their GitHub timers are
+  turned off **together, in one pull request, and only after both Munshot copies are proven** (each
+  started by hand and seen to save, then a few of its timed runs saved). They share one group
+  (`market-news-capture`) on each side, but the two runners cannot see each other's group: with one
+  on Munshot and the other on GitHub they would race for those files, and every lost race is a red
+  run (nothing is overwritten, but the alarms are noise).
+- **private-market-funding-copy** stays on GitHub: never turn its GitHub timer off.
 
 ## Note
 
 `AGENTS.md` asks that no other runner be introduced. This move is the owner's explicit request
-(19 December 2026).
+(19 December 2026). Every GitHub timer stays on until the owner says otherwise.

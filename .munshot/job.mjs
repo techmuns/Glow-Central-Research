@@ -18,17 +18,26 @@
 //       newest main, never over somebody else's newer copy of the same files, then starts on GitHub
 //       the jobs that follow this one there (Munshot runs fire no workflow_run on GitHub).
 //
+// Munshot's checkout is a git worktree of ONE stored copy of the repository, shared by every run on
+// the machine. Save never fetches, commits or pushes there: a "git fetch --depth=1" into it makes the
+// stored copy shallow, and Munshot's next fetch then becomes a forced update that may be refused. It
+// only reads the checkout (its HEAD, its tree at the start and the files the capture wrote) and does
+// the rest in a temporary clone of main, one commit deep and without file contents
+// (--depth=1 --filter=blob:none: a second and well under a megabyte), deleted when save ends.
+//
 // What "save" refuses, and why:
 //   - a key that is missing: nothing can be saved, so the run stops and says which secret to add;
 //   - a path outside public/data/: these jobs capture data and nothing else;
-//   - an empty or unreadable .json/.json.gz, or a listed file that disappeared: a failed capture must
-//     never overwrite good data (each capture script's own checks run first, unchanged);
+//   - an empty or unreadable .json/.json.gz, a listed file that disappeared, or a listed directory
+//     left with no files: a failed capture must never overwrite good data (each capture script's own
+//     checks run first, unchanged);
 //   - a newer main that changed any of the same files since this run began: another run saved newer
 //     data first, and overwriting it would drop that data. Nothing is saved and the next run starts
 //     from the newer copy, which is what the GitHub copies' "git rebase || abort" does too.
 // The repository's history is about 72 GB, so main is only ever fetched one commit deep. The key is
 // never printed, never put in a URL or on a command line: git reads it through a credential helper
-// that names the environment variable, and only the push and the follow-up requests see it.
+// that names the environment variable, and only the temporary clone's git and the follow-up
+// requests see it.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -67,10 +76,13 @@ const jobName = (value) => /^[a-z0-9][a-z0-9-]{1,60}$/.test(value || '') ? value
 export const stateDir = (cwd, job) => path.join(cwd, '.munshot', '.state', jobName(job));
 const toolsBin = (cwd) => path.join(cwd, '.munshot', '.tools', 'bin');
 
+const GIT_REDIRECTS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_COMMON_DIR'];
 // Child processes never inherit the key, whatever the runner exported.
 export function cleanEnv(env = process.env, cwd = process.cwd()) {
   const out = { ...env };
   for (const key of Object.keys(out)) if (key.toUpperCase().includes(TOKEN_NAME)) delete out[key];
+  // A runner that exported one of these would point every git command here at another repository.
+  for (const key of GIT_REDIRECTS) delete out[key];
   out.PATH = `${toolsBin(cwd)}${path.delimiter}${out.PATH || ''}`;
   return out;
 }
@@ -198,8 +210,19 @@ const readable = (file) => {
   if (file.endsWith('.json')) { JSON.parse(bytes.toString('utf8')); return true; }
   return true;
 };
-function staged(cwd, paths) {
-  const listed = git(cwd, ['diff', '--cached', '--name-status', '--no-renames', '-z', '--', ...paths]).stdout.split('\0').filter(Boolean);
+// Files under the listed paths at a commit: path -> "mode oid". Read-only, from either repository.
+function entries(repo, rev, paths) {
+  const out = new Map();
+  for (const line of git(repo, ['ls-tree', '-r', '-z', '--full-tree', rev, '--', ...paths]).stdout.split('\0').filter(Boolean)) {
+    const tab = line.indexOf('\t');
+    const [mode, , oid] = line.slice(0, tab).split(' ');
+    out.set(line.slice(tab + 1), `${mode} ${oid}`);
+  }
+  return out;
+}
+const differing = (a, b) => [...new Set([...a.keys(), ...b.keys()])].filter((file) => a.get(file) !== b.get(file)).sort();
+function staged(repo, tip, paths) {
+  const listed = git(repo, ['diff', '--cached', '--name-status', '--no-renames', '-z', tip, '--', ...paths]).stdout.split('\0').filter(Boolean);
   const rows = [];
   for (let i = 0; i < listed.length; i += 2) rows.push({ status: listed[i], file: listed[i + 1] });
   return rows;
@@ -220,7 +243,7 @@ async function dispatch(files, { token, fetcher, log }) {
   return results;
 }
 export async function save(job, { cwd = process.cwd(), message, paths = [], followUps = [], env = process.env, remote = REMOTE,
-  fetcher = fetch, now = new Date(), log = console.log, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  fetcher = fetch, now = new Date(), log = console.log, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tempRoot = os.tmpdir() } = {}) {
   const dir = stateDir(cwd, job);
   const token = env[TOKEN_NAME];
   if (!token || /\s/.test(token)) fail(`${TOKEN_NAME} is not set for this job's save step, so nothing was saved. Add it to Munshot's secrets: a fine-grained GitHub key for ${REPOSITORY} only, with Contents and Actions read and write.`);
@@ -232,58 +255,66 @@ export async function save(job, { cwd = process.cwd(), message, paths = [], foll
   if (!fs.existsSync(baseFile)) fail('The prepare step did not run for this job');
   if (fs.existsSync(path.join(dir, 'source-refused'))) { log('Nothing to save: the source refused this runner this run, and the committed data is unchanged.'); return { saved: false, reason: 'source-refused' }; }
   const base = fs.readFileSync(baseFile, 'utf8').trim();
+  // Reads only, on the stored copy: where this run started, and its files there.
   if (git(cwd, ['rev-parse', 'HEAD']).stdout.trim() !== base) fail('This checkout moved during the run; nothing was saved');
+  const atBase = entries(cwd, base, paths);
 
-  // Stage exactly the listed paths. A listed directory may lose files (pruned days, old parts);
-  // a listed FILE may not vanish.
-  for (const p of paths) {
-    const tracked = git(cwd, ['ls-files', '--', p]).stdout.trim();
-    if (fs.existsSync(path.join(cwd, p)) || tracked) git(cwd, ['add', '-A', '--', p]);
-  }
-  const rows = staged(cwd, paths);
-  if (!rows.length) { log('No changes to save.'); return { saved: false, reason: 'unchanged' }; }
-  for (const { status, file } of rows) {
-    if (status === 'D') { if (paths.includes(file)) fail(`Refusing to save: the capture removed ${file}; the committed copy is kept`); continue; }
-    let ok = false;
-    try { ok = readable(path.join(cwd, file)); } catch { ok = false; }
-    if (!ok) fail(`Refusing to save: ${file} is empty or unreadable; the committed copy is kept`);
-  }
-  const patch = path.join(dir, 'capture.patch');
-  git(cwd, ['diff', '--cached', '--binary', '--no-renames', `--output=${patch}`, base, '--', ...paths]);
-  const stamp = now.toISOString().slice(0, 16).replace('T', ' ');
-  const commitArgs = [...COMMITTER, 'commit', '--quiet', '--no-verify', '-m', `${message} (${stamp} UTC)`, '-m', `Munshot-Job: ${job}`];
-
-  let pushed = null;
-  for (let attempt = 1; attempt <= 4 && !pushed; attempt++) {
-    // Always land on main's newest commit, so a checkout that is not main's tip can only ever add
-    // this run's data to main, never the commits underneath it.
-    git(cwd, ['fetch', '--quiet', '--depth=1', '--no-tags', remote, 'refs/heads/main']);
-    const tip = git(cwd, ['rev-parse', 'FETCH_HEAD']).stdout.trim();
-    if (tip !== base) {
-      const overlap = git(cwd, ['diff', '--name-only', '--no-renames', base, tip, '--', ...paths]).stdout.split('\n').filter(Boolean);
-      if (overlap.length) fail(`Nothing was saved: main changed ${overlap.length} of this job's files since this run began (another run saved newer data first, e.g. ${overlap[0]}). Nothing was overwritten; the next run starts from the newer copy.`);
+  const temp = fs.mkdtempSync(path.join(tempRoot, 'glow-munshot-save-'));
+  try {
+    const repo = path.join(temp, 'repo');
+    const withKey = { env: { ...cleanEnv(env, cwd), [TOKEN_NAME]: token, GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '' } };
+    const auth = ['-c', 'credential.helper=', '-c', `credential.helper=${CREDENTIAL_HELPER}`, '-c', 'credential.useHttpPath=false'];
+    git(temp, [...auth, 'clone', '--quiet', '--depth=1', '--single-branch', '--branch', 'main', '--no-tags', '--no-checkout', '--filter=blob:none', remote, repo], withKey);
+    const stamp = now.toISOString().slice(0, 16).replace('T', ' ');
+    let pushed = null;
+    for (let attempt = 1; attempt <= 4 && !pushed; attempt++) {
+      if (attempt > 1) git(repo, [...auth, 'fetch', '--quiet', '--depth=1', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main'], withKey);
+      const tip = git(repo, ['rev-parse', 'refs/remotes/origin/main']).stdout.trim();
+      if (tip !== base) {
+        const overlap = differing(atBase, entries(repo, tip, paths));
+        if (overlap.length) fail(`Nothing was saved: main changed ${overlap.length} of this job's files since this run began (another run saved newer data first, e.g. ${overlap[0]}). Nothing was overwritten; the next run starts from the newer copy.`);
+      }
+      // main's tip, then this run's copy of exactly the listed paths, read from the checkout. Main
+      // holds the same copy of those paths as this run's start (checked above), so the commit is
+      // exactly this run's change, on top of everything else main has.
+      git(repo, ['read-tree', tip]);
+      for (const p of paths) {
+        if (fs.existsSync(path.join(cwd, p)) || git(repo, ['ls-files', '--', p]).stdout.trim()) git(repo, [`--work-tree=${cwd}`, 'add', '-A', '--', p]);
+      }
+      const rows = staged(repo, tip, paths);
+      if (!rows.length) { log('No changes to save.'); return { saved: false, reason: 'unchanged' }; }
+      for (const { status, file } of rows) {
+        if (status === 'D') { if (paths.includes(file)) fail(`Refusing to save: the capture removed ${file}; the committed copy is kept`); continue; }
+        let ok = false;
+        try { ok = readable(path.join(cwd, file)); } catch { ok = false; }
+        if (!ok) fail(`Refusing to save: ${file} is empty or unreadable; the committed copy is kept`);
+      }
+      for (const p of paths) {
+        const had = git(repo, ['ls-tree', '-r', '--name-only', '--full-tree', tip, '--', p]).stdout.trim();
+        if (had && had !== p && !git(repo, ['ls-files', '--', p]).stdout.trim()) fail(`Refusing to save: the capture left ${p} with no files; the committed copy is kept`);
+      }
+      // The blobs main already has are not downloaded: the tree is written without checking for them.
+      const tree = git(repo, ['write-tree', '--missing-ok']).stdout.trim();
+      const commit = git(repo, [...COMMITTER, 'commit-tree', tree, '-p', tip, '-m', `${message} (${stamp} UTC)`, '-m', `Munshot-Job: ${job}`]).stdout.trim();
+      // --no-thin: a thin pack would read main's older copies of the changed files, which this clone
+      // does not hold, to send them as differences.
+      const push = git(repo, [...auth, 'push', '--quiet', '--no-thin', 'origin', `${commit}:refs/heads/main`], { ...withKey, allowFail: true });
+      if (push.status === 0) { pushed = commit; break; }
+      const why = scrub(push.stderr);
+      if (/\b40[13]\b|Authentication failed|Permission to .* denied|could not read Username|Invalid username or password|Write access to repository not granted/i.test(why))
+        fail(`GitHub refused ${TOKEN_NAME} for the push, so nothing was saved. The key needs Contents: read and write on ${REPOSITORY}.`);
+      log(`Push not accepted (attempt ${attempt} of 4): ${why.trim().split('\n').pop() || 'no reason given'}`);
+      if (attempt < 4) await sleep(attempt * 3000);
     }
-    // The same rebuild every attempt: main's tip, this job's paths cleared of anything untracked,
-    // then exactly this run's change to those paths. Nothing else in the checkout is carried over.
-    git(cwd, ['checkout', '--quiet', '--detach', '--force', tip]);
-    git(cwd, ['clean', '-fdq', '--', ...paths]);
-    git(cwd, ['apply', '--index', '--binary', patch]);
-    git(cwd, commitArgs);
-    const push = git(cwd, ['-c', 'credential.helper=', '-c', `credential.helper=${CREDENTIAL_HELPER}`, '-c', 'credential.useHttpPath=false',
-      'push', '--quiet', remote, 'HEAD:refs/heads/main'], { env: { ...cleanEnv(env, cwd), [TOKEN_NAME]: token, GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '' }, allowFail: true });
-    if (push.status === 0) { pushed = git(cwd, ['rev-parse', 'HEAD']).stdout.trim(); break; }
-    const why = scrub(push.stderr);
-    if (/\b40[13]\b|Authentication failed|Permission to .* denied|could not read Username|Invalid username or password|Write access to repository not granted/i.test(why))
-      fail(`GitHub refused ${TOKEN_NAME} for the push, so nothing was saved. The key needs Contents: read and write on ${REPOSITORY}.`);
-    log(`Push not accepted (attempt ${attempt} of 4): ${why.trim().split('\n').pop() || 'no reason given'}`);
-    if (attempt < 4) await sleep(attempt * 3000);
+    if (!pushed) fail('Nothing was saved: main did not accept the push after 4 attempts');
+    log(`Saved ${pushed.slice(0, 12)} to main. Deploy starts from this push (public/data changed).`);
+    const results = followUps.length ? await dispatch(followUps, { token, fetcher, log }) : [];
+    const failed = results.filter((r) => !r.ok);
+    if (failed.length) fail(`The data is saved, but ${failed.length} follow-up job(s) did not start: ${failed.map((r) => `${r.file} (${r.status})`).join(', ')}. The key needs Actions: read and write.`);
+    return { saved: true, commit: pushed, followUps: results };
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
   }
-  if (!pushed) fail('Nothing was saved: main did not accept the push after 4 attempts');
-  log(`Saved ${pushed.slice(0, 12)} to main. Deploy starts from this push (public/data changed).`);
-  const results = followUps.length ? await dispatch(followUps, { token, fetcher, log }) : [];
-  const failed = results.filter((r) => !r.ok);
-  if (failed.length) fail(`The data is saved, but ${failed.length} follow-up job(s) did not start: ${failed.map((r) => `${r.file} (${r.status})`).join(', ')}. The key needs Actions: read and write.`);
-  return { saved: true, commit: pushed, followUps: results };
 }
 
 // ---------------------------------------------------------------------------------------------
