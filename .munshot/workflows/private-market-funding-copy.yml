@@ -1,0 +1,46 @@
+# Munshot Actions copy of .github/workflows/private-market-funding-copy.yml (batch 1, 19 December 2026).
+# Same scripts and data checks, and the same timer written in Indian time (Munshot reads IST, GitHub
+# reads UTC). The shared steps are in .munshot/job.mjs: only the save step holds GCR_GITHUB_TOKEN,
+# and it saves from a temporary copy, never over newer data and never into Munshot's stored copy.
+# The GitHub copy stays on, timer included, until this one has been seen to save; see .munshot/README.md.
+#
+# NOT READY TO SWITCH ON. The copy step reads Sattva's funding release through GitHub's GraphQL
+# API, which needs a GitHub key, and the collecting step must not be given GCR_GITHUB_TOKEN.
+# Without a read-only key of its own the copy fails on every run. It stays on GitHub, so this copy
+# has no timer: it runs only when started by hand.
+name: "Private market funding copy (Inc42 table from Sattva) (Munshot)"
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: private-market-funding-copy
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 10
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Prepare: Node 22 and the starting point"
+        run: node .munshot/job.mjs prepare private-market-funding-copy
+      - name: "Copy Sattva's published Inc42 capture when it is newer"
+        run: node .munshot/job.mjs run private-market-funding-copy -- node scripts/copy-private-market-funding.mjs
+      - name: "Read Inc42 directly when the copy has stalled"
+        env:
+          STEP: |
+            if node -e "const d=require('./public/data/private-market-news.json');process.exit(Date.now()-Date.parse(d.sourceCheckedAt||0)>36*3600e3?0:1)"; then
+              echo "The copied capture is over 36 hours old; walking Inc42 directly."
+              node scripts/collect-private-market-news.mjs
+            else
+              echo "The copied capture is current; no direct walk."
+            fi
+        run: node .munshot/job.mjs run private-market-funding-copy -- "$STEP"
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node .munshot/job.mjs save private-market-funding-copy --message "Private market funding copy" --paths public/data/private-market-news.json

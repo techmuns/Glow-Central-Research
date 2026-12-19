@@ -5,6 +5,13 @@ on:
   pull_request:
   push:
     branches: [main]
+    # A push that changes nothing but data does not start the suite (19 December 2026). Data captures
+    # saved with the workflow token never started it; captures moving to Munshot Actions save with a
+    # repository key, whose pushes do, and at a capture every half hour that would be ~100 full
+    # suites a day on the org's 20 shared job slots. A pull request that changes data still runs
+    # Verify as a pull request, and a push that changes any code file runs it as before.
+    paths-ignore:
+      - "public/data/**"
 
 # Only the current revision of a development branch needs this full suite.
 # Main verification retains its runs; this does not cancel source collectors.
@@ -119,7 +126,7 @@ jobs:
       - name: Verify public TradingView ingestion and automatic portfolio membership
         run: node scripts/verify-tradingview-news.mjs && node scripts/verify-continuous-news.mjs && node scripts/verify-news-recovery.mjs
       - name: Verify source connections and scheduled pipeline health
-        run: node scripts/verify-source-connections.mjs && node scripts/verify-workflow-health.mjs
+        run: node scripts/verify-source-connections.mjs && node scripts/verify-workflow-health.mjs && node scripts/verify-munshot-jobs.mjs
       - name: Verify research and portfolio evidence
         run: node scripts/verify-research.mjs && node scripts/verify-research-completion.mjs && node scripts/verify-research-claude.mjs && node scripts/verify-research-retrieval.mjs && node scripts/verify-research-catalysts.mjs && node scripts/verify-research-evaluation.mjs && node scripts/verify-research-preview.mjs && node scripts/verify-deep-dive-question.mjs
       - name: Verify Claude streaming in the native local Worker runtime

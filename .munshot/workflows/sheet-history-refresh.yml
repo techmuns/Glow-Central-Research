@@ -1,0 +1,34 @@
+# Munshot Actions copy of .github/workflows/sheet-history-refresh.yml (batch 1, 19 December 2026).
+# Same scripts and data checks, and the same timer written in Indian time (Munshot reads IST, GitHub
+# reads UTC). The shared steps are in .munshot/job.mjs: only the save step holds GCR_GITHUB_TOKEN,
+# and it saves from a temporary copy, never over newer data and never into Munshot's stored copy.
+# The GitHub copy stays on, timer included, until this one has been seen to save; see .munshot/README.md.
+name: "Portfolio sheet history refresh (Munshot)"
+
+on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 43 2 * * 1-5.
+  schedule:
+    - cron: "13 8 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: sheet-history-refresh
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 20
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Prepare: Node 22 and the starting point"
+        run: node .munshot/job.mjs prepare sheet-history-refresh
+      - name: "Capture dividends, splits and the Nifty 500 history"
+        run: node .munshot/job.mjs run sheet-history-refresh -- node scripts/scrape-sheet-history.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node .munshot/job.mjs save sheet-history-refresh --message "Portfolio sheet history refresh" --paths public/data/sheet-history.json

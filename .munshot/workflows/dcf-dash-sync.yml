@@ -1,0 +1,36 @@
+# Munshot Actions copy of .github/workflows/dcf-dash-sync.yml (batch 1, 19 December 2026).
+# Same scripts and data checks, and the same timer written in Indian time (Munshot reads IST, GitHub
+# reads UTC). The shared steps are in .munshot/job.mjs: only the save step holds GCR_GITHUB_TOKEN,
+# and it saves from a temporary copy, never over newer data and never into Munshot's stored copy.
+# The GitHub copy stays on, timer included, until this one has been seen to save; see .munshot/README.md.
+name: "DCF dashboard sync (Munshot)"
+
+on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 37 3 * * *.
+  schedule:
+    - cron: "7 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: dcf-dash-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 10
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Prepare: Node 22 and the starting point"
+        run: node .munshot/job.mjs prepare dcf-dash-sync
+      - name: "Copy the DCF dashboard index"
+        run: node .munshot/job.mjs run dcf-dash-sync -- node scripts/sync-dcf-dash.mjs
+      - name: "Check the copy"
+        run: node .munshot/job.mjs run dcf-dash-sync -- node scripts/verify-dcf-dash.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node .munshot/job.mjs save dcf-dash-sync --message "DCF dashboard sync" --paths public/data/dcf-dash.json
