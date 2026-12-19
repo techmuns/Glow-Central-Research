@@ -1,0 +1,32 @@
+# Munshot Actions copy of .github/workflows/private-deals-refresh.yml (batch 1, 19 December 2026).
+# Same scripts, same timer (UTC, as on GitHub) and the same data checks. The shared steps are in
+# .munshot/job.mjs: only the save step holds GCR_GITHUB_TOKEN, and it never saves over newer data.
+# The GitHub copy stays on, timer included, until this one has been seen to save; see .munshot/README.md.
+name: "Private deals refresh (Munshot)"
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: private-deals-capture
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 15
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Prepare: Node 22, curl and the starting point"
+        run: node .munshot/job.mjs prepare private-deals-refresh --needs curl
+      - name: "Read funding and M&A headlines"
+        run: node .munshot/job.mjs run private-deals-refresh --source-refused 2 -- node scripts/collect-private-deals.mjs
+      - name: "Save to main and start the jobs that follow this one"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node .munshot/job.mjs save private-deals-refresh --message "Private deals refresh" --paths public/data/private-deals.json --follow-ups theme-tracker.yml

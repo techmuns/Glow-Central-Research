@@ -302,6 +302,20 @@ a link to the CGChecklist dashboard from each company.
 - Cloudflare's **preview** build fails on every pull request (#1641–#1644, #1572, #1555), so no PR gets a working preview link. Production builds on main pass.
 - Section G (#1643) said "not to be merged until the desk approved" but was merged on 4 Dec — show it to the desk.
 
+### Moving background jobs to Munshot Actions (19 Dec 2026)
+
+Batch 1 is ready in the repository but is not switched on yet. It has 14 jobs (the list is in
+`.munshot/README.md`). Each has a Munshot copy in `.munshot/workflows/`. Each copy runs the same scripts
+on the same timer as its GitHub copy and can also be started by hand. The shared steps are in
+`.munshot/job.mjs`. Only the save step gets the one key, `GCR_GITHUB_TOKEN`: a fine-grained key for this
+repository only, with Contents and Actions read and write. A save puts its files on top of the newest
+`main`, fetched one commit deep. It refuses an empty or unreadable file, and it refuses a file that
+changed on `main` meanwhile. It then starts on GitHub the jobs that follow that job there. Deploy starts
+from the push itself. Verify no longer runs on a data-only push to `main`. The GitHub timers stay on until
+each Munshot copy has worked. Switch on rss-news-refresh, nse-announcements-refresh and
+private-company-news first. private-market-funding-copy stays on GitHub, because it needs a GitHub read
+key in its collecting step. `scripts/verify-munshot-jobs.mjs` checks all of this, and Verify runs it.
+
 ---
 
 ## Founder feedback (9 Dec 2026) — the 37-item checklist

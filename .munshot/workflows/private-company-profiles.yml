@@ -1,0 +1,37 @@
+# Munshot Actions copy of .github/workflows/private-company-profiles.yml (batch 1, 19 December 2026).
+# Same scripts, same timer (UTC, as on GitHub) and the same data checks. The shared steps are in
+# .munshot/job.mjs: only the save step holds GCR_GITHUB_TOKEN, and it never saves over newer data.
+# The GitHub copy stays on, timer included, until this one has been seen to save; see .munshot/README.md.
+#
+# Munshot has no read key for this step, so the script reads the committed funding file
+# (public/data/private-market-news.json), its own fallback, instead of the funding release.
+name: "Private company descriptions (Munshot)"
+
+on:
+  schedule:
+    - cron: "23 1,13 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: private-company-profiles
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 40
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Prepare: Node 22 and the starting point"
+        run: node .munshot/job.mjs prepare private-company-profiles
+      - name: "Look up company descriptions"
+        env:
+          PROFILES_LIMIT: "120"
+        run: node .munshot/job.mjs run private-company-profiles -- node scripts/build-private-company-profiles.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node .munshot/job.mjs save private-company-profiles --message "Private company descriptions" --paths public/data/private-company-profiles.json
