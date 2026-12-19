@@ -155,6 +155,28 @@ MF arithmetic, source, denominator, coverage, correction and scanner checks rema
 
 The currently active Cloudflare Git build connection is separate from this code. Before disconnecting it, an operator must authorize and install a user API token scoped to this account with the minimum Worker deployment permissions, then verify a successful GitHub deployment. Do not reuse Wrangler's broad personal OAuth token. Disconnect the Cloudflare Git trigger only after that path works, and verify a subsequent normal main-branch push reaches the live site without a Workers Build. Creating the credential, changing the build connection, or manually starting a production deployment requires the user's specific authorization under AGENTS.md.
 
+**The Git build was never disconnected, and that is why Mutual Funds stayed on 15 October 2026**
+(measured 19 December 2026). Both publishers stayed live from 15 October: `deploy.yml` uploads with
+the prepared reader files, and the Workers Build of a plain clone (no `public/generated-views/`, no
+`public/data/capture-status.json`; both gitignored) replaced each upload seconds later. Version
+`fcde4f02` from `deploy.yml` went live at 10:12:51 UTC and Git build `ebe389f4` replaced it at
+10:12:57. In a 4-second window at 10:18:35 the Mutual Funds route answered `delivery: static-assets`
+with that morning's run `50473161696:1`; outside such windows the assets had no
+`generated-views/mutual-funds/head.json`, so `githubMutualFunds()` read the pre-migration
+`mutual-funds-data` release, whose only manifest is run `38763380011` of 15 October (`targetMonth`
+2026-09). Every capture since then succeeded and published, and none of it reached readers. The same
+race removed the prepared breakouts, summaries, price-level and newsletter views and the prepared
+capture status (`/api/capture-status` answered `prepared-status-unavailable`).
+
+`wrangler.jsonc` now runs `scripts/check-deploy-publisher.mjs` as the custom build. Inside a
+Cloudflare Git build (`WORKERS_CI=1`) a production `wrangler deploy` of a checkout without the
+prepared files fails before anything is bundled, so the live version stays `deploy.yml`'s upload.
+GitHub uploads, the Verify and template-sync dry runs, local development and Git preview uploads
+pass. Until an operator disconnects the Git build in the Cloudflare dashboard (Workers & Pages →
+glow-central-research → Settings → Build), each main-branch Git build reports a failed check that
+says why. `node scripts/verify-deploy-publisher.mjs` is the test, and it runs real Wrangler as a Git
+build would.
+
 Collector commits made with GITHUB_TOKEN do not create another push-triggered Actions run. A five-minute best-effort GitHub schedule therefore checks the current main commit as well. The deployment record stores the exact successfully uploaded SHA; unchanged public/worker/configuration trees are skipped. Only an acknowledged Wrangler upload advances this baseline. The comparison uses Git tree IDs before downloading the full site, never data blobs or Cloudflare database work. Publication is serialized so one upload can finish while a newer main commit waits. GitHub scheduling delays remain possible.
 
 The transitional old reader uses cached anonymous GitHub release metadata. The

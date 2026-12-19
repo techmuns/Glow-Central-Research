@@ -844,6 +844,17 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   pages asked for at the same time; a page is also kept in Cloudflare's short-term cache for at most five
   minutes, and only while no freshness label on it could change; private (signed-in) data is never shared or
   kept. Measured: about 7.5 ms a page. Answers are unchanged. Test: `verify-mutual-funds-worker-budget.mjs`.
+  Live after merging (#1698): 7 pages at once, 4 times over — 28 of 28 answered, all from Cloudflare's
+  short-term copy, median 0.1 s (before: several 1102 errors).
+- **19 Dec 2026 — Telegram archive still not merging** — the job itself works; it stops because the full
+  test run on its pull request must pass. On 17–19 Dec two tests failed it: the broker alerts test (fixed by
+  #1697, merged 11:00 UTC, after the last try) and the sheet's "drag to fill down" browser test, which fails
+  now and then on a busy machine (twice in 37 recent runs, both on the Telegram pull request; reproduced here
+  by running 2–3 copies at once). Causes in the test, not the sheet: most likely the press landed a few pixels off
+  the 16-pixel handle when the page moved just before it, and two checks gave the save only 8 seconds. Now
+  the test checks the drag really started (one re-aim, logged, and a clear error naming what was under the
+  pointer), and waits for this device's queued edits to be sent before reading the shared store — the
+  pattern the same file already uses for paste.
 
 ## Full transcript (as shared by the user, unedited)
 
