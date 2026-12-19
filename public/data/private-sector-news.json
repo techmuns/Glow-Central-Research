@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-19T08:11:28.929Z",
+ "newsCapturedAt": "2026-12-19T08:48:47.713Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2329,7 +2329,7 @@
    ]
   },
   "Traveltech": {
-   "count": 46,
+   "count": 45,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/jain-group-plans-rs-900cr-investment-in-real-estate-hospitality-in-bengal-over-four-years/articleshow/136855316",
@@ -4995,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-19T08:12:46.815Z"
+ "generatedAt": "2026-12-19T08:53:38.587Z"
 }
