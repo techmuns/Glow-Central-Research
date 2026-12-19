@@ -4237,9 +4237,9 @@
    },
    "sharktankfeaturedthehealthybinge": {
     "name": "Shark Tank India-featured The Healthy Binge",
-    "at": "2026-12-12T04:30:10.498Z",
+    "at": "2026-12-19T06:54:59.383Z",
     "result": "not-found",
-    "why": "Sources only mention the funding headline; no description of what the company actually makes or sells is given."
+    "why": "Sources only mention funding amount and name, not what the company actually makes or sells"
    },
    "agrininjacart": {
     "name": "Agri-tech co. Ninjacart",
@@ -4623,8 +4623,14 @@
     "name": "24 Acres in Haridwar",
     "at": "2026-12-19T00:52:52.471Z",
     "result": "not-a-startup-deal"
+   },
+   "bymelento": {
+    "name": "By Melento",
+    "at": "2026-12-19T06:54:59.383Z",
+    "result": "not-found",
+    "why": "Sources only confirm the acquisition headline; no details on what By Melento builds or does"
    }
   },
-  "lastRunAt": "2026-12-19T00:52:52.471Z"
+  "lastRunAt": "2026-12-19T06:54:59.383Z"
  }
 }
