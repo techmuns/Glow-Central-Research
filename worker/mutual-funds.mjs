@@ -22,8 +22,10 @@ const privateReply=(body,status=200)=>Response.json(body,{status,headers:{'cache
 // 1,500-company index at all. Only public pages; never a private read. The key
 // carries the page code's fingerprint, so a page of an older shape is never served.
 async function edgePageKey(url,snapshot) {
-  const id=snapshot.manifest.files[snapshot.manifest.publicIndex],ids=url.searchParams.get('isins');
-  const scope=ids?'isins:'+[...new Set(ids.split(',').filter(Boolean))].sort().join(','):'cursor:'+(url.searchParams.get('cursor')||'');
+  // The scope is read exactly as githubMutualFunds reads it: an `isins` parameter, even an
+  // empty one, is a company scope (no rows), never the unscoped first page.
+  const id=snapshot.manifest.files[snapshot.manifest.publicIndex],scoped=url.searchParams.has('isins');
+  const scope=scoped?'isins:'+[...new Set(url.searchParams.get('isins').split(',').filter(Boolean))].sort().join(','):'cursor:'+(url.searchParams.get('cursor')||'');
   return new Request(`${MF_ORIGIN}/api/mutual-funds/page-cache?code=${mfPageCode()}&snapshot=${id}&delivery=${snapshot.delivery||'release'}&scope=${await hash(new TextEncoder().encode(scope))}`);
 }
 export async function handleMutualFunds(request,env,{identity=breakoutCollectorIdentity,authorise=authoriseMutualFundsReader,fetcher=fetch,edgeCache=globalThis.caches?.default}={}) {

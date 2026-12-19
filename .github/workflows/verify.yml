@@ -63,8 +63,8 @@ jobs:
     env:
       # On a pull request, the expensive checks nothing it changes can reach ("[ id … ]"); empty otherwise.
       SKIP: ${{ needs.workflow-syntax.outputs.skip }}
-    # Keep the full retained Glow history and the upstream checks. Their growing
-    # alert pools plus Glow sheet checks need room beyond the upstream job budget.
+    # Keep the full retained Glow history and the upstream checks. The three heaviest checks
+    # (the team brief and both alert pools) run beside this job in contracts-heavy.
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -175,9 +175,6 @@ jobs:
         run: node scripts/verify-framework-idea.mjs
       - name: Verify the shared AI Insights runs contract, durable store and route
         run: node scripts/verify-ai-runs.mjs
-      - name: Verify the team brief — contract, store, fixture-built editions and the sending alarm
-        if: ${{ !contains(env.SKIP, ' newsletter ') }}
-        run: node scripts/verify-private-markets-intelligence.mjs && node scripts/verify-newsletter-markets.mjs && node scripts/verify-newsletter.mjs && node scripts/verify-newsletter-request.mjs && node scripts/verify-newsletter-quotes.mjs && node scripts/verify-newsletter-coverage.mjs && node scripts/verify-newsletter-policy.mjs && node scripts/verify-newsletter-retained.mjs && node scripts/verify-newsletter-github.mjs && node scripts/verify-newsletter-multipart.mjs && node scripts/verify-newsletter-scheduling.mjs && npx --yes --package=wrangler@4.119.0 -c 'node scripts/verify-newsletter-github-runtime.mjs' && node scripts/verify-newsletter-reading.mjs && node scripts/verify-newsletter-email.mjs && node scripts/verify-newsletter-events.mjs && node scripts/verify-newsletter-content.mjs && node scripts/verify-newsletter-openai.mjs && node scripts/verify-newsletter-price-reasons.mjs && node scripts/verify-newsletter-upgrade.mjs && node scripts/verify-announcement-types.mjs
       - name: Verify investor newsletter relevance, bounded inbox and retained evidence
         run: node scripts/verify-newsletter-parity.mjs && node scripts/verify-newsletter-investor.mjs && node scripts/verify-newsletter-output.mjs
       - name: Verify story grouping, material updates, history and durable review budget
@@ -218,12 +215,6 @@ jobs:
         run: node scripts/verify-concall-summaries.mjs && node scripts/verify-github-background-sqlite.mjs && node scripts/verify-background-rowids.mjs && node scripts/verify-summaries-local.mjs && node scripts/verify-summaries-export.mjs && node scripts/verify-summaries-github.mjs && node scripts/verify-background-export-ready.mjs && node scripts/verify-summary-catalogue-github.mjs && node scripts/verify-github-private-records.mjs
       - name: Verify Screener Insights capture and context-only correlation
         run: node scripts/verify-screener-insights.mjs
-      - name: Verify complete General Alerts pool and scope isolation
-        if: ${{ !contains(env.SKIP, ' general-alerts ') }}
-        run: node scripts/verify-general-alerts.mjs && node scripts/verify-all-alerts-restore.mjs
-      - name: Verify the precomputed alert pool is exact and stands aside honestly
-        if: ${{ !contains(env.SKIP, ' alert-pool ') }}
-        run: node scripts/verify-announcement-delivery.mjs && node scripts/verify-alert-pool-cache.mjs && node scripts/verify-alert-pool-delivery.mjs && node --max-old-space-size=4096 scripts/verify-alert-pool.mjs
       - name: Verify AI alert search, calendar dates and the KPIs in play
         run: node scripts/verify-ai-alerts.mjs && node scripts/verify-ai-alert-search.mjs && node scripts/verify-ai-alerts-compact.mjs && node scripts/verify-ai-alert-types.mjs && node scripts/verify-alert-timeline.mjs && node scripts/verify-alert-capacity.mjs && node scripts/verify-kpi-impact.mjs && node scripts/verify-screener-classification.mjs
       - name: Verify indirect theme exposure on AI Alerts
@@ -240,6 +231,32 @@ jobs:
         run: node scripts/verify-breakouts.mjs && node scripts/verify-breakout-snapshot.mjs && node scripts/verify-cmp-watchers.mjs && node scripts/verify-breakout-primary.mjs && node scripts/verify-breakout-local.mjs && node scripts/verify-breakout-export.mjs && node scripts/verify-breakout-inputs.mjs && node scripts/verify-breakout-runner.mjs && node scripts/verify-breakout-continuation.mjs && node scripts/verify-breakout-handover.mjs && node scripts/verify-breakout-publication.mjs && node scripts/verify-breakout-minute-journal.mjs && node scripts/verify-breakout-prepared-history.mjs && node scripts/verify-breakouts-github.mjs && node scripts/verify-breakouts-runtime.mjs && node scripts/verify-mutual-funds-budget-runtime.mjs
       - name: Verify private summary persistence in the local Worker runtime
         run: node scripts/verify-concall-summaries-runtime.mjs
+  contracts-heavy:
+    # The three heaviest contract checks, moved out of `contracts` unchanged so the two run side by
+    # side. Together they were ~20 of the contracts job's ~30 minutes, and on 19 December 2026
+    # `contracts` ran out of its 30-minute limit on main and twice on one pull request with every
+    # check passing. Same commands, same gates (.github/verify-scope.mjs HEAVY), same limit.
+    needs: workflow-syntax
+    if: ${{ !cancelled() && needs.workflow-syntax.outputs.mode != 'narrow' && !(contains(needs.workflow-syntax.outputs.skip, ' newsletter ') && contains(needs.workflow-syntax.outputs.skip, ' general-alerts ') && contains(needs.workflow-syntax.outputs.skip, ' alert-pool ')) }}
+    runs-on: ubuntu-latest
+    env:
+      # On a pull request, the expensive checks nothing it changes can reach ("[ id … ]"); empty otherwise.
+      SKIP: ${{ needs.workflow-syntax.outputs.skip }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Verify the team brief — contract, store, fixture-built editions and the sending alarm
+        if: ${{ !contains(env.SKIP, ' newsletter ') }}
+        run: node scripts/verify-private-markets-intelligence.mjs && node scripts/verify-newsletter-markets.mjs && node scripts/verify-newsletter.mjs && node scripts/verify-newsletter-request.mjs && node scripts/verify-newsletter-quotes.mjs && node scripts/verify-newsletter-coverage.mjs && node scripts/verify-newsletter-policy.mjs && node scripts/verify-newsletter-retained.mjs && node scripts/verify-newsletter-github.mjs && node scripts/verify-newsletter-multipart.mjs && node scripts/verify-newsletter-scheduling.mjs && npx --yes --package=wrangler@4.119.0 -c 'node scripts/verify-newsletter-github-runtime.mjs' && node scripts/verify-newsletter-reading.mjs && node scripts/verify-newsletter-email.mjs && node scripts/verify-newsletter-events.mjs && node scripts/verify-newsletter-content.mjs && node scripts/verify-newsletter-openai.mjs && node scripts/verify-newsletter-price-reasons.mjs && node scripts/verify-newsletter-upgrade.mjs && node scripts/verify-announcement-types.mjs
+      - name: Verify complete General Alerts pool and scope isolation
+        if: ${{ !contains(env.SKIP, ' general-alerts ') }}
+        run: node scripts/verify-general-alerts.mjs && node scripts/verify-all-alerts-restore.mjs
+      - name: Verify the precomputed alert pool is exact and stands aside honestly
+        if: ${{ !contains(env.SKIP, ' alert-pool ') }}
+        run: node scripts/verify-announcement-delivery.mjs && node scripts/verify-alert-pool-cache.mjs && node scripts/verify-alert-pool-delivery.mjs && node --max-old-space-size=4096 scripts/verify-alert-pool.mjs
   browser-tests:
     name: browser (${{ matrix.part }}/3)
     needs: workflow-syntax
