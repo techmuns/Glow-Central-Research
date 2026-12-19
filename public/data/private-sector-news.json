@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-19T14:51:45.114Z",
+ "newsCapturedAt": "2026-12-19T17:49:22.912Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 84,
+   "count": 83,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/content/specials/newgen-enables-intelligent-digital-lending-through-ai-powered-loan-origination-and-workflow-automation-126121900207_1.html",
@@ -1285,6 +1285,33 @@
    "count": 432,
    "items": [
     {
+     "id": "mint:www.livemint.com/money/personal-finance/on-paper-i-earn-well-debt-medical-bills-leave-27-year-old-earning-25-lpa-with-zero-savings-amid-wedding-ai-fears-11797692457942.html",
+     "title": "‘On paper I earn well’: Debt, medical bills leave 27-year-old earning  ₹25 LPA with zero savings amid wedding, AI fears",
+     "url": "https://www.livemint.com/money/personal-finance/on-paper-i-earn-well-debt-medical-bills-leave-27-year-old-earning-25-lpa-with-zero-savings-amid-wedding-ai-fears-11797692457942.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T15:39:48.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/air-india-files-police-complaint-over-alleged-theft-of-aircraft-parts-worth-rs-2-5-crore-fir-names-15-peopl",
+     "title": "AI files FIR over alleged theft of aircraft parts",
+     "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/air-india-files-police-complaint-over-alleged-theft-of-aircraft-parts-worth-rs-2-5-crore-fir-names-15-people-2-firms/articleshow/136879894.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-19T15:08:17.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/world/business/car-insurance-rates-are-rising-can-ai-help-you-find-cheaper-coverage-and-save-money-what-drivers-should-check-before-renewing/articlesho",
+     "title": "Car insurance costs soaring? Let AI find savings",
+     "url": "https://economictimes.indiatimes.com/world/business/car-insurance-rates-are-rising-can-ai-help-you-find-cheaper-coverage-and-save-money-what-drivers-should-check-before-renewing/articleshow/136877371.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-19T13:22:43.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "AI"
+    },
+    {
      "id": "business-standard:www.business-standard.com/world-news/china-s-wang-yi-seeks-global-safeguards-against-unchecked-ai-development-126121900615_1.html",
      "title": "China's Wang Yi seeks global safeguards against unchecked AI development",
      "url": "https://www.business-standard.com/world-news/china-s-wang-yi-seeks-global-safeguards-against-unchecked-ai-development-126121900615_1.html",
@@ -1526,33 +1553,6 @@
      "at": "2026-12-17T18:06:57.000Z",
      "firstSeenAt": "2026-12-17T20:39:21.926Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/ai-doomsday-fears-bill-gates-warns-therell-be-something-happening-every-week-as-ai-cyberattacks-rise-and-canada-tells-cit",
-     "title": "Bill Gates' warning amid AI doomsday fears",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/ai-doomsday-fears-bill-gates-warns-therell-be-something-happening-every-week-as-ai-cyberattacks-rise-and-canada-tells-citizens-to-prepare-for-digital-collapse/articleshow/136827798.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T16:21:22.000Z",
-     "firstSeenAt": "2026-12-17T17:01:01.236Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/founder-mode-on-sergey-brin-steps-up-on-ai-as-hassabis-steps-aside-top-talent-exits-in-google-s-205bn-spending-year-11797509231345.html",
-     "title": "Founder mode on: Sergey Brin steps up on AI as Hassabis steps aside, top talent exits in Google’s $205bn spending year",
-     "url": "https://www.livemint.com/companies/news/founder-mode-on-sergey-brin-steps-up-on-ai-as-hassabis-steps-aside-top-talent-exits-in-google-s-205bn-spending-year-11797509231345.html",
-     "publisher": "Mint",
-     "at": "2026-12-17T13:55:03.000Z",
-     "firstSeenAt": "2026-12-17T14:42:06.120Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/ai-could-kill-all-humans-why-bernie-sanders-sam-altman-jon-stewart-and-pope-leo-xiv-are-raising-alarm-over-artificial-int",
-     "title": "AI could kill all humans?",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/ai-could-kill-all-humans-why-bernie-sanders-sam-altman-jon-stewart-and-pope-leo-xiv-are-raising-alarm-over-artificial-intelligence-doomsday-fears-in-2026/articleshow/136821635.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T12:35:46.000Z",
-     "firstSeenAt": "2026-12-17T14:42:06.120Z",
-     "term": "AI"
     }
    ]
   },
@@ -1598,8 +1598,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 33,
+   "count": 34,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/black-sea-drone-attack-targets-oil-tanker-carrying-two-indian-seafarers-126121900831_1.html",
+     "title": "Black Sea drone attack targets oil tanker carrying two Indian seafarers",
+     "url": "https://www.business-standard.com/world-news/black-sea-drone-attack-targets-oil-tanker-carrying-two-indian-seafarers-126121900831_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-19T16:53:36.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "drone"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/trump-calls-china-global-centre-of-chipmaking-in-slight-to-taiwan-126121900119_1.html",
      "title": "Trump calls China 'global centre of chipmaking' in slight to Taiwan",
@@ -1860,15 +1869,6 @@
      "at": "2026-11-22T12:50:39.000Z",
      "firstSeenAt": "2026-11-22T16:16:10.364Z",
      "term": "semiconductors"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/india-news-indian-army-buying-chinese-drone-components-dfi-chief-smit-shah-126112200276_1.html",
-     "title": "Indian Army buying Chinese-made drone components, says DFI president",
-     "url": "https://www.business-standard.com/external-affairs-defence-security/news/india-news-indian-army-buying-chinese-drone-components-dfi-chief-smit-shah-126112200276_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-22T07:37:55.000Z",
-     "firstSeenAt": "2026-11-22T07:52:06.872Z",
-     "term": "drone"
     }
    ]
   },
@@ -3091,8 +3091,26 @@
    ]
   },
   "Logistics": {
-   "count": 20,
+   "count": 22,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/delhivery-adds-2-35-lakh-sq-ft-nagpur-facility-to-expand-logistics-network-126121900870_1.html",
+     "title": "Delhivery adds 2.35 lakh sq ft Nagpur facility to expand logistics network",
+     "url": "https://www.business-standard.com/companies/news/delhivery-adds-2-35-lakh-sq-ft-nagpur-facility-to-expand-logistics-network-126121900870_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-19T15:58:21.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "logistics"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/essar-ports-wins-bid-to-develop-rs-8-000-crore-indias-largest-multi-modal-logistics-hub-in-greater-noida-11797689914872.html",
+     "title": "Essar Ports wins bid to develop  ₹8,000 crore India's largest multi-modal logistics hub in Greater Noida",
+     "url": "https://www.livemint.com/companies/news/essar-ports-wins-bid-to-develop-rs-8-000-crore-indias-largest-multi-modal-logistics-hub-in-greater-noida-11797689914872.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T15:06:10.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "logistics"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/essar-ports-wins-rs-8000-crore-multimodal-logistics-hub-dadri-greater-noida-126121900661_1.html",
      "title": "Essar Ports wins ₹8,000 crore multimodal logistics hub project in Dadri",
@@ -3717,6 +3735,15 @@
    "count": 55,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/india-news/bengal-minister-urges-garment-industry-to-make-state-a-manufacturing-hub-126121900768_1.html",
+     "title": "Bengal minister urges garment industry to make state a manufacturing hub",
+     "url": "https://www.business-standard.com/india-news/bengal-minister-urges-garment-industry-to-make-state-a-manufacturing-hub-126121900768_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-19T14:42:57.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "manufacturing"
+    },
+    {
      "id": "business-standard:www.business-standard.com/companies/news/over-75-of-incremental-demand-driven-by-manufacturing-space-rambhia-126121700966_1.html",
      "title": "Over 75% of incremental demand driven by manufacturing space: Rambhia",
      "url": "https://www.business-standard.com/companies/news/over-75-of-incremental-demand-driven-by-manufacturing-space-rambhia-126121700966_1.html",
@@ -3976,21 +4003,21 @@
      "at": "2026-12-02T04:15:49.000Z",
      "firstSeenAt": "2026-12-02T05:04:09.163Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/tech-investment-boosts-us-manufacturing-and-construction-200641537",
-     "title": "Tech Investment Boosts US Manufacturing and Construction",
-     "url": "https://in.investing.com/analysis/tech-investment-boosts-us-manufacturing-and-construction-200641537",
-     "publisher": "Investing.com",
-     "at": "2026-12-01T20:05:00.000Z",
-     "firstSeenAt": "2026-12-02T05:04:09.163Z",
-     "term": "Manufacturing"
     }
    ]
   },
   "Oil & Gas": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/iraq-clears-preliminary-chevron-exxon-oilfield-deals-tied-to-oil-prices--report-5766493",
+     "title": "Iraq clears preliminary Chevron, Exxon oilfield deals tied to oil prices - report",
+     "url": "https://in.investing.com/news/stock-market-news/iraq-clears-preliminary-chevron-exxon-oilfield-deals-tied-to-oil-prices--report-5766493",
+     "publisher": "Investing.com",
+     "at": "2026-12-19T10:34:11.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "oilfield"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/ongc-s-overseas-arm-incorporates-us-subsidiary-to-pursue-energy-biz-126121900354_1.html",
      "title": "ONGC's overseas arm incorporates US subsidiary to pursue energy biz",
@@ -4251,21 +4278,30 @@
      "at": "2026-12-13T07:13:36.000Z",
      "firstSeenAt": "2026-12-13T14:28:48.610Z",
      "term": "ONGC"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/from-election-day-petition-to-settlement-ongc-s-13-yr-gas-dispute-ends-126121300287_1.html",
-     "title": "From election-day petition to settlement: ONGC's 13 yr gas dispute ends",
-     "url": "https://www.business-standard.com/companies/news/from-election-day-petition-to-settlement-ongc-s-13-yr-gas-dispute-ends-126121300287_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-13T07:09:34.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "ONGC"
     }
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 120,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/yearend-mutual-fund-portfolio-review-7-things-diy-investors-should-check-before-2027-11797697106129.html",
+     "title": "Year-end mutual fund portfolio review: 7 things DIY investors should check before 2027",
+     "url": "https://www.livemint.com/money/personal-finance/yearend-mutual-fund-portfolio-review-7-things-diy-investors-should-check-before-2027-11797697106129.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T16:39:30.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "mutual fund"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/top-5-flexi-cap-mutual-funds-reshuffle-portfolios-in-november-2026-what-they-bought-and-sold-11797690870694.html",
+     "title": "Top 5 flexi-cap mutual funds reshuffle portfolios in November 2026: What they bought and sold",
+     "url": "https://www.livemint.com/money/personal-finance/top-5-flexi-cap-mutual-funds-reshuffle-portfolios-in-november-2026-what-they-bought-and-sold-11797690870694.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T14:54:45.000Z",
+     "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-scorecard-2026-pharma-sectoral-funds-lead-with-over-32-gains-check-top-schemes-by-1-3-5-year-returns-11797655219793.html",
      "title": "Mutual fund scorecard 2026: Pharma sectoral funds lead with over 32% gains; check top schemes by 1-, 3-, 5-year returns",
@@ -4517,24 +4553,6 @@
      "at": "2026-12-12T08:56:52.000Z",
      "firstSeenAt": "2026-12-12T15:19:51.816Z",
      "term": "NBFC"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/tata-trusts-tata-sons-assess-impact-of-rbi-s-proposed-nbfc-rules-report-126121200284_1.html",
-     "title": "Tata Trusts, Tata Sons assess impact of RBI's proposed NBFC rules: Report",
-     "url": "https://www.business-standard.com/companies/news/tata-trusts-tata-sons-assess-impact-of-rbi-s-proposed-nbfc-rules-report-126121200284_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-12T06:06:12.000Z",
-     "firstSeenAt": "2026-12-12T08:00:11.516Z",
-     "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/debt-mutual-funds-in-2027-what-higher-interest-rates-and-bond-yields-mean-for-investors-and-where-they-can-invest-now-11797002270234.html",
-     "title": "Debt mutual funds in 2027: What higher interest rates and bond yields mean for investors and where they can invest now",
-     "url": "https://www.livemint.com/money/personal-finance/debt-mutual-funds-in-2027-what-higher-interest-rates-and-bond-yields-mean-for-investors-and-where-they-can-invest-now-11797002270234.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T15:54:17.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -4977,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-19T14:53:13.542Z"
+ "generatedAt": "2026-12-19T17:56:25.059Z"
 }
