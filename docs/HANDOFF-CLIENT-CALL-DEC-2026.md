@@ -788,6 +788,10 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   initiation on that company, with its stated upside. No rating or target is invented: the post prints none.
   Live check 07:17 UTC after the broker rebuild: Astra's Street table reads 3 brokers (Motilal Oswal, ICICI
   Securities +16%, Systematix initiation +68%); Data Patterns carries the Systematix initiation at +31%.
+- **19 Dec 2026 — the 5-Minute Idea PDF carries the broker table (PR to follow)** — the user asked for the
+  dashboard's own Save as PDF to include "What the Street says" (it held only the report, the KPI table and
+  the sources) and to print without the beige block under the last line. The broker table is printed
+  before the sources, every row on screen; the printed page is white.
 
 ## Full transcript (as shared by the user, unedited)
 

@@ -104,6 +104,30 @@ try {
     assert.equal(await page.locator('.fwd-report-out .fwi-watch li').count(), 2, 'a What to watch box');
     pass('sources are quiet numbered markers with one list; KPI tags, figure tiles and a watch box');
 
+    // The PDF carries the broker table when the view has one, and the sources still close it; the
+    // printed page is white, not the beige page colour (17 Dec 2026, Astra Microwave for a client).
+    await page.evaluate(() => { window.print = () => {}; });
+    await page.locator('[data-fwd-pdf]').first().click();
+    await page.waitForSelector('#fwi-print', { state: 'attached' });
+    const printed = await page.evaluate(() => {
+      const root = document.querySelector('#fwi-print');
+      const kids = [...root.children].map((el) => el.className.split(' ')[0]);
+      return { kids, viewHasStreet: !!document.querySelector('.fwd-idea .fwd-street table'),
+        printedRows: root.querySelectorAll('.fwd-street tbody tr').length,
+        viewRows: document.querySelectorAll('.fwd-idea .fwd-street tbody tr').length };
+    });
+    assert.equal(printed.kids.at(-1), 'fwi-print-foot', 'the footer closes the PDF');
+    assert.equal(printed.kids.at(-2), 'fwi-sources', 'the sources come last, before the footer');
+    if (printed.viewHasStreet) {
+      assert.ok(printed.kids.indexOf('fwd-street') > 0 && printed.kids.indexOf('fwd-street') < printed.kids.indexOf('fwi-sources'), 'the broker table is printed before the sources');
+      assert.equal(printed.printedRows, printed.viewRows, 'every broker row on screen is printed');
+    } else assert.ok(!printed.kids.includes('fwd-street'), 'no empty broker section in the PDF');
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)', 'the printed page is white');
+    await page.emulateMedia({ media: 'screen' });
+    await page.evaluate(() => { window.dispatchEvent(new Event('afterprint')); });
+    pass(`the PDF ends with ${printed.viewHasStreet ? 'the broker table, then ' : ''}the sources, on a white page`);
+
     // 2) A streamed report keeps what it already drew; a non one-pager falls back; model text stays text.
     const s = await page.evaluate(async (report) => {
       const v = await import('/js/ui/framework-idea-view.js');
