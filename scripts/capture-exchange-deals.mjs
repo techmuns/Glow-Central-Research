@@ -15,12 +15,12 @@ export async function captureExchanges(previous, { now = new Date(), fetchText, 
   let snapshot = structuredClone(validateExchangeSnapshot(previous));
   const checkedAt = now.toISOString(), today = indiaDay(now.getTime());
   // NSE's CSV exports are never HTML; a page is asked again (scripts/lib/web-page-retry.mjs).
-  fetchText ||= async (url) => {
-    const read = async (u) => new TextDecoder().decode(await readLimited(await fetch(u, {
-      headers: exchangeRequestHeaders(u), signal: AbortSignal.timeout(30000),
+  fetchText ||= async (target) => {
+    const read = async (url) => new TextDecoder().decode(await readLimited(await fetch(url, {
+      headers: exchangeRequestHeaders(url), signal: AbortSignal.timeout(30000),
     })));
-    return /(^|\.)nseindia\.com$/i.test(new URL(url).hostname)
-      ? askAgainOnWebPage(read, url, { log: (note) => console.log(`NSE ${new URL(url).pathname}: ${note}`) }) : read(url);
+    return /(^|\.)nseindia\.(?:com|in)$/i.test(new URL(target).hostname)
+      ? askAgainOnWebPage(read, target, { log: (note) => console.log(`NSE ${new URL(target).pathname}: ${note}`) }) : read(target);
   };
   // Matching by ISIN avoids collisions between BSE security IDs and unrelated NSE symbols.
   try {

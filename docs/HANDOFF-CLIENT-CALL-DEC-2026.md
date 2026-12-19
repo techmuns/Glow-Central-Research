@@ -792,7 +792,7 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   dashboard's own Save as PDF to include "What the Street says" (it held only the report, the KPI table and
   the sources) and to print without the beige block under the last line. The broker table is printed
   before the sources, every row on screen; the printed page is white.
-- **19 Dec 2026 — failing background jobs, read from their own run logs (PR to follow)** — causes found and fixed:
+- **19 Dec 2026 — failing background jobs, read from their own run logs (PR #1694)** — causes found and fixed:
   *Private MF Scanner* (40 of 40 red): new SIF funds' first month (Nov 2026) reads "held, 0 before, 10,000
   now"; the parser called that a bad number and rejected 24 pages, so coverage never reached its bar. That
   first month is now read as the first disclosure. The catch-all now prints the cause, no secrets.
@@ -811,6 +811,11 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   answers, announcements, insider trades, theme tracker, DCF) are GitHub starting 2-hourly jobs every ~6
   hours; news-publication-health fails when a news source is partly read, with 0 stories missing.
   Still open: the Mutual Funds page serves the 15 Oct copy although the refresh publishes every half hour.
+  Found while checking the PR: Screener now links NSE notices on NSE's new `nseindia.in` address (VERTIS,
+  ALPEXSOLAR) and marks standalone periods "Sep 2023 (S)" (JAYBEE); both are read now (16/16 pages). After
+  review, All Alerts and the on-demand Framework answer read both broker files (the full 60 days); the
+  team brief, whose code is locked to Sattva's, counts brokers over the last 30 days, the window it was
+  written for. A same-run retry keeps its back-off if the run ends before the retry starts.
 
 ## Full transcript (as shared by the user, unedited)
 

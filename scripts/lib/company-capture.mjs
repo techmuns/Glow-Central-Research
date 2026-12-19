@@ -361,6 +361,13 @@ export async function captureCompanySources({ dir, companies, unresolved = [], n
       const job = takeJob();
       if (!job || !await reserve() || stop) return;
       const { kind, ticker, entry, company } = job;
+      // A same-run retry is the same attempt as the read that timed out, so the backoff that read earned is
+      // lifted now that the retry has its request, and only now (see the retry below).
+      for (const which of job.restore || []) {
+        const state = which === 'bse' ? entry.bse : entry;
+        state.failureCount = Math.max(0, (Number(state.failureCount) || 1) - 1);
+        state.nextRetryAt = new Date(now()).toISOString();
+      }
       const range = kind === 'announcements' && job.only !== 'bse' && retryDue(entry) ? nextRange(entry, from, to, now()) : null;
       const bseRange = kind === 'announcements' && job.only !== 'primary' && hasBseSource(entry) && retryDue(entry.bse)
         ? nextRange(entry.bse, from, to, now()) : null;
@@ -495,14 +502,11 @@ export async function captureCompanySources({ dir, companies, unresolved = [], n
           kind === 'domestic' || range ? ['primary', entry] : null,
           bseRange ? ['bse', entry.bse] : null,
         ].filter(item => item && TRANSIENT_REASONS.has(item[1]?.error?.reason));
-        if (again.length) {
-          for (const [, state] of again) {
-            state.failureCount = Math.max(0, (Number(state.failureCount) || 1) - 1);
-            state.nextRetryAt = new Date(now()).toISOString();
-          }
-          (kind === 'domestic' ? domestic : announcements).push({ ...job, retried: true,
-            only: kind === 'domestic' ? undefined : again.length === 2 ? undefined : again[0][0] });
-        }
+        // The failure stands, with its backoff, until the retry actually holds a request: a run that ends
+        // first (time or request budget) keeps the failure count and the delay it earned.
+        if (again.length) (kind === 'domestic' ? domestic : announcements).push({ ...job, retried: true,
+          restore: again.map(([which]) => which),
+          only: kind === 'domestic' ? undefined : again.length === 2 ? undefined : again[0][0] });
       }
       checkpoint();
       onProgress({ kind, ticker, count, error: entry.error, bseAttempted: !!bseRange, bseError: entry.bse?.error || null });

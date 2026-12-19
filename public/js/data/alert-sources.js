@@ -147,7 +147,9 @@ export const ADDITIONAL_SOURCES = [
     load:()=>privateCompanyAlerts.load(),read:(context)=>privateCompanyAlerts.readFeed(context)},
   { id: 'broker-reports', label: 'Broker reports', tab: 'public-chatter',
     what: 'Broker research titles from the monitored Telegram channel, one per broker and company: the broker, its rating and target where the post printed them, its stated upside or downside, and the words it cites. Report PDFs are not read.',
-    load: () => brokerReports.load(), read: ({ day }) => brokerReports.readFeed({ day }) },
+    // The last 30 days paint at once; days 31-60 (a separate file) follow and repaint when they land.
+    load: async () => { const file = await brokerReports.load(); brokerReports.loadOlder(); return file; },
+    read: ({ day }) => brokerReports.readFeed({ day }) },
   { id: 'nse-filings', label: 'NSE filings', tab: 'nse-filings', what: 'Every filing in the available retained NSE window, including unresolved and undated filings.',
     load: async (refresh) => { await nse.load(); if (refresh) await nse.refresh(); await nse.loadHistory(90, { updateWindow: false }); },
     warm: warmNse,

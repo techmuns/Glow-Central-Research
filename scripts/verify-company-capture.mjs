@@ -430,6 +430,14 @@ try {
       sleep: async (ms) => { t += ms; }, concurrency: 1, spacingMs: 2500, maxRequests: 20 });
     assert.equal(again.sources.announcements.H.error.reason, 'timeout', 'a second timeout is the run\'s answer');
     assert.equal(again.sources.announcements.H.failureCount, 1, 'the retry is the same attempt: the backoff counts it once');
+    // A run that ends before the retry gets its request keeps the failure and its backoff (review, 19 Dec 2026).
+    timeouts.set('announcements/H', 1);
+    const short = await captureCompanySources({ dir: join(scratch, 'transient-short'), companies: [companiesT[0]], request: reqT,
+      now: () => t, sleep: async (ms) => { t += ms; }, concurrency: 1, spacingMs: 2500, maxRequests: 1 });
+    const hs = short.sources.announcements.H;
+    assert.equal(hs.error.reason, 'timeout', 'the retry never ran, so the failure stands');
+    assert.equal(hs.failureCount, 1, 'and it is counted');
+    assert(Date.parse(hs.nextRetryAt) > t, 'with the delay it earned, not an immediate retry');
   }
 } finally {
   globalThis.fetch = originalFetch;

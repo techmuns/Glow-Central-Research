@@ -1,6 +1,7 @@
 // Free public company pages provide document links and a LIMITED recent-notice list.
 // This is a fallback, never evidence that a requested announcement window is complete.
 import { documentUrl } from '../../public/js/data/domestic-filings-shared.js';
+import { canonicalNseUrl } from '../../public/js/data/nse-xbrl-shared.js';
 
 const origin = 'https://www.screener.in';
 const decode = value => String(value || '').replace(/&#(x[\da-f]+|\d+);/gi, (_, raw) => {
@@ -53,8 +54,9 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
   const info = block(html, 'section', tag => attr(tag, 'id') === 'top')
     || html.slice(0, html.indexOf('id="quarters"'));
   // An exact exchange link proves the requested issuer. Similar company names do not.
+  // NSE moved its sites to nseindia.in (Dec 2026), so its quote link may be on either name.
   const exchangeLinks = links(info).map(a => { try { return new URL(a.href); } catch { return null; } }).filter(Boolean);
-  const identity = exchangeLinks.some(url => /^(www\.)?nseindia\.com$/.test(url.hostname)
+  const identity = exchangeLinks.some(url => /^(www\.)?nseindia\.(?:com|in)$/.test(url.hostname)
     && url.searchParams.get('symbol') === ticker)
     || exchangeLinks.some(url => /^(www\.)?bseindia\.com$/.test(url.hostname)
       && /^\d{6}$/.test(String(company.bseCode || ticker)) && url.pathname.split('/').includes(String(company.bseCode || ticker)));
@@ -75,7 +77,7 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
   };
   const add = (href, form, title, date) => {
     if (!String(href || '').trim() || String(href).trim().startsWith('#')) { skipped++; return; }
-    let url; try { url = documentUrl(new URL(href, origin).href); } catch {}
+    let url; try { url = documentUrl(canonicalNseUrl(new URL(href, origin).href)); } catch {}
     if (!url || !date) { skipped++; return; }
     documents.push({ ticker: company.ticker, form, title, date, url, provider: 'Screener company documents' });
   };
@@ -137,7 +139,9 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
       throw bad(quarterLinks.length ? 'incomplete quarterly report links' : 'unverified empty quarterly reports');
     }
     for (let i = 1; i < headings.length; i++) {
-      const header = /^([A-Z][a-z]{2}) (\d{4})$/.exec(text(headings[i][1]));
+      // Screener marks a period it shows as standalone on the consolidated page with "(S)" (JAYBEE,
+      // half-yearly SME results: "Sep 2023 (S)"). The period, and its PDF link, are the same.
+      const header = /^([A-Z][a-z]{2}) (\d{4})(?: \([SC]\))?$/.exec(text(headings[i][1]));
       const month = header && ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(header[1]) + 1;
       const cellLinks = links(pdfCells[i][1]);
       if (!month || cellLinks.length !== 1 || attr(cellLinks[0].attrs, 'aria-label') !== 'Raw PDF' ||
@@ -164,7 +168,9 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
       announcementUnlinked++;
       continue;
     }
-    let url; try { url = new URL(a?.href); } catch {}
+    // Screener links NSE notices on nsearchives.nseindia.in since NSE's move (VERTIS, ALPEXSOLAR, 19 Dec
+    // 2026); read under the .com name, as above, rather than refusing every NSE notice as unrecognised.
+    let url; try { url = new URL(canonicalNseUrl(a?.href)); } catch {}
     const source = /^(www\.)?bseindia\.com$/.test(url?.hostname || '') ? 'BSE'
       : /^(nsearchives\.|archives\.|www\.)?nseindia\.com$/.test(url?.hostname || '') ? 'NSE' : null;
     const at = Date.parse(publishedAt);

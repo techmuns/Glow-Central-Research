@@ -89,6 +89,24 @@ const partialQuarter = fixture.replace('<th>Jun 2026</th>', '<th>Jun 2026</th><t
 const partialQuarterParsed = assertDocumentFailure(partialQuarter, /incomplete quarterly report links/);
 assert.equal(partialQuarterParsed.documents.filter(d => d.form === 'earnings_report').length, 1,
   'the recognized quarterly document is retained while its unreadable neighbour stays incomplete');
+// A period Screener shows as standalone on the consolidated page carries "(S)" (JAYBEE, 19 Dec 2026).
+// It is the same period with the same PDF; any other suffix is still a changed page.
+const standalone = parseScreenerCompanyFilings(fixture.replace('<th>Jun 2026</th>', '<th>Jun 2026 (S)</th>'), company, at);
+assert.equal(standalone.skipped, 0, 'a standalone-marked period is read');
+assert.deepEqual(standalone.documents.filter(d => d.form === 'earnings_report').map(d => d.date), ['2026-06']);
+assertDocumentFailure(fixture.replace('<th>Jun 2026</th>', '<th>Jun 2026 (X)</th>'), /incomplete quarterly report period/);
+// NSE moved to nseindia.in (Dec 2026) and Screener links its notices there (VERTIS, ALPEXSOLAR). The
+// notice is NSE's and is kept under the .com name every reader here uses; an unrelated .in host is not.
+const nseIn = parseScreenerCompanyFilings(fixture.replace('https://www.bseindia.com/notice.pdf',
+  'https://nsearchives.nseindia.in/corporate/HIGHWAYS_11122026183007_Intimation_CreditRating.pdf'), company, at);
+assert.equal(nseIn.announcementSkipped, 0, 'an NSE .in notice is read');
+assert.equal(nseIn.announcementReadable, true);
+assert.equal(nseIn.announcements[0].source, 'NSE');
+assert.equal(nseIn.announcements[0].url, 'https://nsearchives.nseindia.com/corporate/HIGHWAYS_11122026183007_Intimation_CreditRating.pdf');
+assert.equal(parseScreenerCompanyFilings(fixture.replace('https://www.bseindia.com/notice.pdf',
+  'https://nsearchives.notnseindia.in/x.pdf'), company, at).announcementSkipped, 1, 'a look-alike host is not NSE');
+const nseInIdentity = parseScreenerCompanyFilings(fixture.replace('https://www.nseindia.com/get-quotes', 'https://www.nseindia.in/get-quotes'), company, at);
+assert.equal(nseInIdentity.documents.length, 4, 'the issuer is still identified by an NSE .in quote link');
 const mixedPage = parseScreenerCompanyFilings(fixture.replace('</li></ul></div>', '</li><li><a href="https://www.bseindia.com/undated.pdf">Unreadable notice</a></li></ul></div>'), company, at);
 const mixedResponse = screenerCompanyResponse({ ...mixedPage, fetchedAt: new Date(at).toISOString() }, 'announcements', { reason: 'not-found' });
 assert.equal(mixedResponse.announcements.length, 1, 'a malformed notice cannot discard its valid neighbour');

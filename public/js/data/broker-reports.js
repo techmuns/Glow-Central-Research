@@ -4,7 +4,7 @@
 import { revalidatedJson } from '../core/store.js';
 import { record, istDay } from './alert-records.js';
 import { AI_ALERT_WINDOW_DAYS } from '../core/alert-window.js';
-import { BROKER_FEED, BROKER_OLDER_FILE, brokerImportance, brokerHeadline, brokerCall, brokerDirection } from './broker-reports-shared.js';
+import { BROKER_FEED, BROKER_OLDER_FILE, BROKER_RECENT_DAYS, brokerImportance, brokerHeadline, brokerCall, brokerDirection } from './broker-reports-shared.js';
 
 const PATH = 'data/broker-reports.json';
 let file = null;
@@ -36,7 +36,7 @@ export async function load() {
 
 // Days 31-60 of the window, read only by the screens that show them (loadOlder). A file built before
 // the split names no older file and already carries the whole window.
-let older = null;
+let older = null, olderError = null;
 let combined = null, combinedOf = [null, null];
 export async function loadOlder() {
   if (!file) { try { await load(); } catch { return null; } }
@@ -44,9 +44,12 @@ export async function loadOlder() {
   try {
     const next = valid(await revalidatedJson(`data/${BROKER_OLDER_FILE}`));
     const changed = next.generatedAt !== older?.generatedAt;
-    older = next;
+    older = next; olderError = null;
     if (changed) emit();
-  } catch { /* the last 30 days still stand; the older part is retried on the next open */ }
+  } catch (err) {
+    // The last 30 days still stand; the older part is retried on the next open, and readFeed says so.
+    if (!older) { olderError = err?.message || 'Older broker reports unavailable'; emit(); }
+  }
   return older;
 }
 export const olderLoaded = () => !!older || (!!file && file.olderFile !== BROKER_OLDER_FILE);
@@ -100,8 +103,14 @@ export function readFeed({ day } = {}) {
   const today = day || istDay(new Date().toISOString());
   const first = shiftDay(today, -(AI_ALERT_WINDOW_DAYS - 1));
   // Distinct brokers per company inside the alert window — two or more makes each report material.
+  // THE WHOLE WINDOW, BOTH FILES (19 Dec 2026). The landing file holds the last 30 days; All Alerts
+  // shows the full window once the older part lands (the source's load starts it). Until then, or if it
+  // cannot be read, the note says which days are shown rather than calling 30 days the window.
+  const all = reports();
+  const missingOlder = file.olderFile === BROKER_OLDER_FILE && !older;
+  const shownDays = missingOlder ? BROKER_RECENT_DAYS : file.windowDays;
   const brokers = new Map();
-  for (const r of file.reports) {
+  for (const r of all) {
     const d = istDay(r.publishedAt);
     if (!r.ticker || !d || d < first || d > today) continue;
     if (!brokers.has(r.ticker)) brokers.set(r.ticker, new Set());
@@ -110,11 +119,11 @@ export function readFeed({ day } = {}) {
   const checked = file.captureCheckedAt || file.generatedAt;
   // A failed or partial Telegram collection is this feed's failure too, whatever this file's read.
   const upstream = file.captureHealth || {};
-  const degraded = !!error || upstream.failed === true || upstream.partial === true;
+  const degraded = !!error || (missingOlder && !!olderError) || upstream.failed === true || upstream.partial === true;
   return {
-    events: file.reports.map((r) => brokerRecord(r, brokers.get(r.ticker)?.size || 1)),
+    events: all.map((r) => brokerRecord(r, brokers.get(r.ticker)?.size || 1)),
     status: degraded ? 'failed' : 'ok', asOf: checked, reachesToday: !degraded && !!istDay(checked) && istDay(checked) >= today,
-    note: `Broker report titles from the Telegram research channel over the last ${file.windowDays} days: ${file.counts.reports} reports, ${file.counts.unresolved} not matched to an NSE symbol and left unassigned. Ratings and targets appear only where a post printed them; report PDFs are not read.${error ? ' The latest check failed; the last file read is shown.' : ''}${!error && (upstream.failed || upstream.partial) ? ` The latest Telegram collection ${upstream.failed ? 'failed' : 'was partial'}${upstream.lastRunAt ? ` (${upstream.lastRunAt})` : ''}; the reports shown are the last good read.` : ''}`,
+    note: `Broker report titles from the Telegram research channel over the last ${shownDays} days: ${all.length} reports, ${all.filter((r) => !r.ticker).length} not matched to an NSE symbol and left unassigned.${missingOlder ? (olderError ? ` Days ${BROKER_RECENT_DAYS + 1}-${file.windowDays} could not be read (${olderError}); the most recent ${BROKER_RECENT_DAYS} days are shown.` : ` Days ${BROKER_RECENT_DAYS + 1}-${file.windowDays} are still being read.`) : ''} Ratings and targets appear only where a post printed them; report PDFs are not read.${error ? ' The latest check failed; the last file read is shown.' : ''}${!error && (upstream.failed || upstream.partial) ? ` The latest Telegram collection ${upstream.failed ? 'failed' : 'was partial'}${upstream.lastRunAt ? ` (${upstream.lastRunAt})` : ''}; the reports shown are the last good read.` : ''}`,
     revision: file.generatedAt,
   };
 }

@@ -260,4 +260,47 @@ console.log(`PASS compact: ${rows.length} rows from ${all.length} cards — indi
   assert.equal(feed.events.length, 1, 'the last good reports stay');
   assert.match(feed.note, /latest Telegram collection failed/);
 }
+
+// All Alerts reads the whole broker window across both files (19 Dec 2026): the last 30 days at once,
+// days 31-60 when the older part lands, and an older part that cannot be read is said, not hidden.
+{
+  const reportsModule = await import('../public/js/data/broker-reports.js');
+  const report = (id, ticker, broker, when) => ({ id, broker, ticker, company: ticker, named: ticker, kind: 'view', rating: 'BUY',
+    stance: 'bullish', publishedAt: when, url: `https://t.me/researchreportss/${id}` });
+  const file = { schemaVersion: 1, generatedAt: '2026-12-19T08:00:00.000Z', captureCheckedAt: `${day}T08:30:00.000Z`, windowDays: 60,
+    olderFile: 'broker-reports-older.json', olderReports: 1, counts: { reports: 2, unresolved: 0 },
+    captureHealth: { state: 'ok', failed: false, partial: false },
+    reports: [report('10:ASTRAMICRO', 'ASTRAMICRO', 'ICICI Securities', `${day}T05:00:00.000Z`)] };
+  const olderFile = { schemaVersion: 1, generatedAt: file.generatedAt, windowDays: 60,
+    reports: [report('9:ASTRAMICRO', 'ASTRAMICRO', 'Systematix', '2026-09-20T05:00:00.000Z')] };
+  const realFetch = globalThis.fetch;
+  const serve = (older) => async (url) => {
+    if (String(url).includes('broker-reports-older.json')) {
+      if (!older) throw new Error('network down');
+      return new Response(JSON.stringify(older), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    return new Response(JSON.stringify(file), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+  try {
+    globalThis.fetch = serve(null);
+    await reportsModule.load();
+    let feed = reportsModule.readFeed({ day });
+    assert.equal(feed.events.length, 1, 'the last 30 days paint before the older part');
+    assert.equal(feed.status, 'ok', 'an older part still on its way is not a failure');
+    assert.match(feed.note, /last 30 days: 1 reports/);
+    assert.match(feed.note, /Days 31-60 are still being read/);
+    await reportsModule.loadOlder();
+    feed = reportsModule.readFeed({ day });
+    assert.equal(feed.status, 'failed', 'a missing older part is partial coverage');
+    assert.equal(feed.events.length, 1, 'the last 30 days stay');
+    assert.match(feed.note, /Days 31-60 could not be read/);
+    globalThis.fetch = serve(olderFile);
+    await reportsModule.loadOlder();
+    feed = reportsModule.readFeed({ day });
+    assert.equal(feed.status, 'ok');
+    assert.deepEqual(feed.events.map((e) => e.sourceRecord?.id || e.id).length, 2, 'both parts are read');
+    assert.match(feed.note, /last 60 days: 2 reports/);
+    assert.doesNotMatch(feed.note, /Days 31-60/);
+  } finally { globalThis.fetch = realFetch; }
+}
 console.log('PASS compact review fixes: rating words compared, call news needs schedule wording, one result period per row, upstream collection failure carried');
