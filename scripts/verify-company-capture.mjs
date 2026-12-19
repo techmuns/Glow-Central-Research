@@ -397,6 +397,40 @@ try {
   assert.equal(feed.rows().length, 2, 'failed archive refresh retains visible rows');
   assert(!feed.meta().archive.loaded, 'offline saved history does not claim a fresh complete read');
   assert(feed.meta().archive.error);
+
+  // A holding whose read timed out is asked again once, later in the same run, and only that source;
+  // a company outside the book, and any other kind of failure, waits for the next run as before.
+  {
+    let t = Date.parse('2026-12-19T02:40:00Z');
+    const asked = [];
+    const companiesT = [{ ticker: 'H', name: 'Holding', priority: true, bseCode: '500001' }, { ticker: 'W', name: 'Wider', priority: false }];
+    const timeouts = new Map([['announcements/H', 1], ['announcements/W', 1], ['domestic/H', 0]]);
+    const reqT = async (kind, ticker, range, company, extra) => {
+      asked.push(`${kind}/${ticker}${range ? '' : '-noprimary'}${extra?.bseRange ? '+bse' : ''}`);
+      const key = `${kind}/${ticker}`;
+      const bse = extra?.bseRange ? { ok: true, announcements: [], declared: 0, collected: 0, pages: 1, requests: 1, skipped: 0 } : undefined;
+      if (timeouts.get(key) > 0) { timeouts.set(key, timeouts.get(key) - 1); return { ok: false, reason: 'timeout', message: 'did not answer within 20s', bse }; }
+      return kind === 'domestic' ? { ok: true, documents: [], skipped: 0 } : { ok: true, announcements: [], skipped: 0, bse };
+    };
+    const dirT = join(scratch, 'transient');
+    const out = await captureCompanySources({ dir: dirT, companies: companiesT, request: reqT, now: () => t,
+      sleep: async (ms) => { t += ms; }, concurrency: 1, spacingMs: 2500, maxRequests: 20 });
+    const h = out.sources.announcements.H;
+    assert.equal(h.error, null, 'the holding\'s timed-out read is asked again in the same run and recorded once it answers');
+    assert.equal(h.failureCount, 0);
+    assert.equal(asked.filter(a => a.startsWith('announcements/H')).length, 2, 'exactly one retry for the holding');
+    assert(asked.includes('announcements/H-noprimary') === false && asked.filter(a => a === 'announcements/H+bse').length === 1,
+      'the retry asks only the source that timed out, not BSE again');
+    assert.equal(out.sources.announcements.W.error.reason, 'timeout', 'a company outside the book waits for the next run');
+    assert.equal(asked.filter(a => a.startsWith('announcements/W')).length, 1);
+    // A second timeout stands, counted once.
+    t += 3 * 3600000;
+    timeouts.set('announcements/H', 2);
+    const again = await captureCompanySources({ dir: dirT, companies: companiesT, request: reqT, now: () => t,
+      sleep: async (ms) => { t += ms; }, concurrency: 1, spacingMs: 2500, maxRequests: 20 });
+    assert.equal(again.sources.announcements.H.error.reason, 'timeout', 'a second timeout is the run\'s answer');
+    assert.equal(again.sources.announcements.H.failureCount, 1, 'the retry is the same attempt: the backoff counts it once');
+  }
 } finally {
   globalThis.fetch = originalFetch;
   await clearAll();

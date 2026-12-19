@@ -116,6 +116,17 @@ console.log('PASS broker posts: sees / downside / initiation / digest colon and 
   assert.equal(file.schemaVersion, 1);
   assert(file.reports.length > 50, 'the window of the capture carries broker reports');
   assert(readFileSync(out).length < 600_000, 'small enough for the landing tab');
+  // Days 31-60 sit beside it, read only by the screens that show them; together they are the window.
+  const olderPath = join(dir, 'broker-reports-older.json');
+  const older = JSON.parse(readFileSync(olderPath, 'utf8'));
+  assert.equal(file.olderFile, 'broker-reports-older.json', 'the landing file names its older part');
+  assert.equal(older.generatedAt, file.generatedAt, 'both parts come from one build');
+  assert(file.reports.every((r) => r.publishedAt >= file.fileFrom), 'the landing file holds only its last 30 days');
+  assert(older.reports.every((r) => r.publishedAt < file.fileFrom && r.publishedAt >= file.from), 'the older part holds the rest of the window');
+  assert.equal(file.reports.length + older.reports.length, file.counts.reports, 'together the two parts are every report in the window');
+  assert.equal(file.olderReports, older.reports.length);
+  const ids = new Set(file.reports.map((r) => r.id));
+  assert(older.reports.every((r) => !ids.has(r.id)), 'no report is in both parts');
   const named = (re) => file.reports.filter((r) => re.test(r.named));
   for (const r of named(/^Mahindra & Mahindra Financial/i)) assert.notEqual(r.ticker, 'M&M', 'a group company is never filed under its parent');
   for (const r of named(/^South Indian Bank/i)) assert.notEqual(r.ticker, 'INDIANB', 'South Indian Bank is not Indian Bank');

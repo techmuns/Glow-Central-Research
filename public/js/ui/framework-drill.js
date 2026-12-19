@@ -14,7 +14,7 @@ import { kpiSectionHtml, kpiBodyHtml } from './screener-kpi-table.js';
 import { load as kpisLoad, loaded as kpisLoaded } from '../data/screener-kpis.js';
 import { openModal } from './screener.js';
 import { fmtMetric } from '../data/funnel-metrics.js';
-import { isLoaded as brokersLoaded, reports as brokerReportsAll, load as brokersLoad } from '../data/broker-reports.js';
+import { isLoaded as brokersLoaded, reports as brokerReportsAll, load as brokersLoad, loadOlder as brokersLoadOlder, olderLoaded as brokersOlderLoaded } from '../data/broker-reports.js';
 import { brokerDirection, mergeReports, BROKER_WINDOW_DAYS } from '../data/broker-reports-shared.js';
 import { citesLine, upgradeCites, resolveConcallDoc } from './framework-cites.js';
 import { renderIdeaReport, quickSheetHtml, prettyDate } from './framework-idea-view.js';
@@ -707,8 +707,8 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   wireIdeaReport(root, company, { render: renderReport });
   // The broker valuation table fills whether or not the feed was loaded when the popup opened, so the
   // "What the Street says" block never silently vanishes on a company whose brokers we hadn't read yet.
-  if (company.ticker && !brokersLoaded()) {
-    brokersLoad().then(() => {
+  if (company.ticker && (!brokersLoaded() || !brokersOlderLoaded())) {
+    brokersLoad().then(() => brokersLoadOlder()).then(() => {
       const el = root.querySelector('[data-fwd-street-body]');
       if (el?.isConnected) el.innerHTML = streetTable(company.ticker, company.name);
     }).catch(() => {});

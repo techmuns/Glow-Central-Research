@@ -89,6 +89,18 @@ await captureMunsInsiders(viaCode, [{ ticker: 'HEG' }], { now: () => at + 3 * 36
   request: async (id) => { hegCalls.push(id); return { ok: true, trades: [] }; } });
 assert.deepEqual(hegCalls, ['509631'], 'the identifier that answered is asked first next time');
 
+// A check the clock cut short between identifiers records nothing (19 December 2026): OASIS was
+// refused by symbol, the run's time ran out before its BSE code was asked, and the half-check was
+// saved as a transient failure until it held the job red.
+{
+  let t = at; const asked = [];
+  const priorOasis = { checkedAt: '2026-12-10T00:00:00Z', error: 'The insider-trades API answered HTTP 500.', errorKind: 'refused', failures: 1, firstFailedAt: '2026-12-10T00:00:00Z', trades: [] };
+  const cut = await captureMunsInsiders({ targetTickers: ['OASIS'], byTicker: { OASIS: priorOasis } }, [{ ticker: 'OASIS', bseCode: '512063' }],
+    { now: () => t, budgetMs: 1000, gapMs: 0, request: async (id) => { asked.push(id); t += 2000; return refusal; } });
+  assert.deepEqual(asked, ['OASIS'], 'the time ran out before the BSE code was asked');
+  assert.deepEqual(cut.byTicker.OASIS, priorOasis, 'a half-finished check changes nothing');
+  assert.deepEqual([cut.run.attempted, cut.run.failed], [0, 0], 'and is not counted as a check');
+}
 const timeoutCalls = [];
 const timedOut = await captureMunsInsiders({ targetTickers: [], byTicker: {} }, [{ ticker: 'HEG' }], { now: () => at, gapMs: 0, alternates,
   request: async (id) => { timeoutCalls.push(id); return { ok: false, reason: 'timeout', message: 'The insider-trades API did not answer within 20s.' }; } });

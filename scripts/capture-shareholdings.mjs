@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { parseIndex, parseFiling, mergeFilings } from './lib/shareholding-filings.mjs';
 import { csvRows, SECURITY_URLS, exchangeRequestHeaders } from './lib/exchange-deals.mjs';
+import { askAgainOnWebPage, looksLikeWebPage, PAGE_ATTEMPTS } from './lib/web-page-retry.mjs';
 
 const PUBLIC_HOSTS = ['www.bseindia.com', 'api.bseindia.com', 'www.nseindia.com', 'nsearchives.nseindia.com', 'archives.nseindia.com'];
 // NSE's own move to its .in domain (December 2026): www.nseindia.com now answers 301 to the same path
@@ -59,12 +60,21 @@ export function truncatedIndex(all, prior, previousFilings, sourceId, from) {
   const before = new Set((previousFilings || []).filter((f) => f.sourceId === sourceId && overlap(f)).map(indexKey));
   return before.size > 100 && new Set(all.filter(overlap).map(indexKey)).size < before.size * 0.5;
 }
+// NSE SOMETIMES ANSWERS THE INDEX WITH A WEB PAGE (19 December 2026). The 05:24 UTC run on a GitHub
+// runner got an HTML page for both NSE indexes, while the same URL from elsewhere returned 5 MB of
+// JSON and the run six hours earlier had read it. A page is not an index, so it is asked again after
+// a short wait; a third page still fails the source, by name, and the last good index is kept.
+export async function readIndexJson(fetchText, url, sleep) {
+  const text = await askAgainOnWebPage(fetchText, url, sleep ? { sleep } : {});
+  try { return JSON.parse(text); }
+  catch { throw new Error(looksLikeWebPage(text) ? `Exchange answered a web page instead of its index (${PAGE_ATTEMPTS} tries)` : 'Exchange index is not valid JSON'); }
+}
 export function captureWindow(now) {
   const date = new Date(now), quarter = Math.floor(date.getUTCMonth() / 3) * 3;
   // Two completed quarters plus later event-driven disclosures, across all listed companies.
   return { from: new Date(Date.UTC(date.getUTCFullYear(), quarter - 3, 0)).toISOString().slice(0, 10), to: date.toISOString().slice(0, 10) };
 }
-export async function captureShareholdings(previous = {}, { now = new Date().toISOString(), fetchText = fetchPublic, maxFiles = 16000, concurrency = 4, checkpoint = () => {}, securityMap = {} } = {}) {
+export async function captureShareholdings(previous = {}, { now = new Date().toISOString(), fetchText = fetchPublic, maxFiles = 16000, concurrency = 4, checkpoint = () => {}, securityMap = {}, sleep } = {}) {
   const { from, to } = captureWindow(now), format = (s) => s.split('-').reverse().join('-');
   let securityMaster;
   try {
@@ -86,7 +96,7 @@ export async function captureShareholdings(previous = {}, { now = new Date().toI
   for (const source of sourceDefs) {
     const prior = previous.sources?.find((s) => s.id === source.id);
     try {
-      const all = parseIndex(JSON.parse(await fetchText(source.url)), source.id);
+      const all = parseIndex(await readIndexJson(fetchText, source.url, sleep), source.id);
       if (!all.length || truncatedIndex(all, prior, previous.filings, source.id, from)) throw new Error('Unexpected empty or sharply truncated exchange index');
       // A revised filing supersedes the prior filing for this venue, security and index date.
       // Previously captured versions remain in the archive for history and comparisons.

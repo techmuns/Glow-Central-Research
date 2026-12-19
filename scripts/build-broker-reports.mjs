@@ -20,7 +20,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndex, resolveTicker, tokenise, matchStrength } from './lib/company-index.mjs';
-import { parseBrokerPost, mergeReports, BROKER_WINDOW_DAYS, STANCE_OF } from '../public/js/data/broker-reports-shared.js';
+import { parseBrokerPost, mergeReports, BROKER_WINDOW_DAYS, BROKER_RECENT_DAYS, BROKER_OLDER_FILE, STANCE_OF } from '../public/js/data/broker-reports-shared.js';
 import { perCompanyFigures, GROUP_SUFFIX } from './lib/broker-sections.mjs';
 import { telegramReadHealth } from '../public/js/data/telegram-health.js';
 
@@ -32,6 +32,8 @@ const readJson = (path, fallback = undefined) => {
 
 const input = process.argv[2] ? resolve(process.argv[2]) : data('telegram-posts.json');
 const output = process.argv[3] ? resolve(process.argv[3]) : data('broker-reports.json');
+// Days 31-60 of the window, beside the landing file (see BROKER_RECENT_DAYS).
+const olderOutput = resolve(dirname(output), BROKER_OLDER_FILE);
 const now = Number(process.env.BROKER_NOW_MS) || Date.now();
 
 const capture = readJson(input);
@@ -185,7 +187,12 @@ const recent = merged.filter((r) => r.publishedAt && r.publishedAt >= from && Da
 const unresolved = new Map();
 for (const r of recent) if (!r.ticker) unresolved.set(r.named, (unresolved.get(r.named) || 0) + 1);
 
+const recentFrom = new Date(istMidnight(now) - (BROKER_RECENT_DAYS - 1) * 864e5).toISOString();
+const landing = recent.filter((r) => r.publishedAt >= recentFrom);
+const olderReports = recent.filter((r) => r.publishedAt < recentFrom);
+
 const previousFile = existsSync(output) ? readJson(output, null) : null;
+const previousOlder = existsSync(olderOutput) ? readJson(olderOutput, null) : null;
 if (!recent.length && previousFile?.reports?.length) {
   console.log(`No broker report in the last ${BROKER_WINDOW_DAYS} days of ${input}; the previous file is kept.`);
   process.exit(0);
@@ -214,23 +221,37 @@ const out = {
   captureHealth: (({ state, failed, partial, paused }) => ({ state, failed, partial, paused,
     lastRunStatus: capture.lastRun?.status || null, lastRunAt: capture.lastRun?.at || null,
     error: capture.lastRun?.error || capture.reason || null }))(telegramReadHealth(capture, now)),
+  // The window and counts describe both files together; `reports` here is the last BROKER_RECENT_DAYS,
+  // and the rest of the window is in `olderFile`.
   windowDays: BROKER_WINDOW_DAYS,
   from,
+  fileFrom: recentFrom,
+  olderFile: BROKER_OLDER_FILE,
+  olderReports: olderReports.length,
   counts: { archivedPosts: allPosts.length, brokerPosts: parsedPosts, reports: recent.length,
     resolved: recent.filter((r) => r.ticker).length, unresolved: recent.filter((r) => !r.ticker).length },
   unresolvedNames: [...unresolved].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([name, count]) => ({ name, count })),
   note: 'Report titles, ratings and targets as the channel printed them — in the post, or for channels that post the report as an uncaptioned PDF, read from that PDF on the runner. A stance exists only where a rating word was printed, and no target is derived from an upside.',
-  reports: recent.map(compact),
+  reports: landing.map(compact),
 };
+const olderOut = { schemaVersion: 1, generatedAt: out.generatedAt, windowDays: BROKER_WINDOW_DAYS, from, to: recentFrom,
+  note: 'Days 31-60 of the broker window; the most recent 30 days are in broker-reports.json.',
+  reports: olderReports.map(compact) };
 
 const json = `${JSON.stringify(out)}\n`;
+const olderJson = `${JSON.stringify(olderOut)}\n`;
 // COMMIT WHEN THE REPORTS MOVE, AND KEEP THE CHECK TIME HONEST WITHIN AN HOUR OTHERWISE. The
 // collector checks the channel every ten minutes; rewriting the file for each new check time would
 // be a commit per check. An unchanged file is still rewritten once its check time is an hour old,
 // so a quiet weekend never reads as a channel nobody looked at.
 const strip = (f) => JSON.stringify({ ...f, generatedAt: null, captureCheckedAt: null });
-const sameReports = previousFile && strip(previousFile) === strip(out);
+const stripOlder = (f) => JSON.stringify({ ...f, generatedAt: null });
+const sameReports = previousFile && strip(previousFile) === strip(out) && previousOlder && stripOlder(previousOlder) === stripOlder(olderOut);
 const checkAge = previousFile?.captureCheckedAt && out.captureCheckedAt ? Date.parse(out.captureCheckedAt) - Date.parse(previousFile.captureCheckedAt) : Infinity;
 if (sameReports && checkAge < 3600e3) console.log('Broker reports unchanged; the check time moved less than an hour.');
-else writeFileSync(output, json);
-console.log(`${out.counts.reports} broker reports in ${BROKER_WINDOW_DAYS} days (${out.counts.resolved} resolved, ${out.counts.unresolved} unresolved) from ${out.counts.brokerPosts} of ${out.counts.archivedPosts} posts · ${sectionFilled} filled from a multi-company PDF · ${(json.length / 1024).toFixed(0)} KB`);
+else {
+  // The older file first: a reader that sees the new landing file always finds its matching older part.
+  writeFileSync(olderOutput, olderJson);
+  writeFileSync(output, json);
+}
+console.log(`${out.counts.reports} broker reports in ${BROKER_WINDOW_DAYS} days (${out.counts.resolved} resolved, ${out.counts.unresolved} unresolved) from ${out.counts.brokerPosts} of ${out.counts.archivedPosts} posts · ${sectionFilled} filled from a multi-company PDF · last ${BROKER_RECENT_DAYS} days ${(json.length / 1024).toFixed(0)} KB, older ${(olderJson.length / 1024).toFixed(0)} KB`);

@@ -28,6 +28,24 @@ assert.equal(parsed.unavailableLinks, 1);
 assert.deepEqual(parsed.documents.filter(d => d.form === 'earnings_report').map(d => d.date), ['2026-06']);
 assert.equal(parsed.announcements[0].title, 'Order & update');
 assert(!JSON.stringify(parsed).includes('AI-generated'));
+// A notice Screener lists with no document (it links back to Screener's own company page, as Nicco
+// Corporation's 2015-2017 notices do) is read as a link the source does not publish, never as a parse
+// failure; a notice with no date, or an unknown host, still is.
+{
+  const unlinked = fixture.replace('<ul><li><a href="https://www.bseindia.com/notice.pdf">',
+    '<ul><li><a href="/company/id/2255/">Clarification sought<div><time datetime="2017-10-12T15:58:00+05:30">12 Oct 2017</time></div></a></li><li><a href="https://www.bseindia.com/notice.pdf">');
+  const read = parseScreenerCompanyFilings(unlinked, company, at);
+  assert.equal(read.announcements.length, 1, 'the document-backed notice is kept');
+  assert.equal(read.announcementSkipped, 0, 'a notice with no document is not an unparseable one');
+  assert.equal(read.announcementUnlinked, 1);
+  const response = screenerCompanyResponse({ ...read, fetchedAt: new Date(at).toISOString(), sourceUrl: 'https://www.screener.in/company/HEG/' }, 'announcements', { reason: 'not-found', message: 'HTTP 404' });
+  assert.equal(response.skipped, 0);
+  assert.equal(response.unavailableLinks, 1, 'it is reported as a link the source does not publish');
+  const undated = parseScreenerCompanyFilings(unlinked.replace('<time datetime="2017-10-12T15:58:00+05:30">12 Oct 2017</time>', ''), company, at);
+  assert.equal(undated.announcementSkipped, 1, 'an undated notice is still a parse failure');
+  const elsewhere = parseScreenerCompanyFilings(unlinked.replace('/company/id/2255/', 'https://elsewhere.example/x.pdf'), company, at);
+  assert.equal(elsewhere.announcementSkipped, 1, 'a document on an unknown host is still a parse failure');
+}
 const emptyRecent = fixture.replace(/<div id="company-announcements-tab">[\s\S]*?<\/ul><\/div>/,
   '<div id="company-announcements-tab"><p class="sub">No data available.</p></div>');
 const emptyParsed = parseScreenerCompanyFilings(emptyRecent, company, at);

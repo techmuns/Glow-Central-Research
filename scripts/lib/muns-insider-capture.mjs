@@ -94,13 +94,13 @@ export async function captureMunsInsiders(previous, companies, {
       const from = prior.lastSuccessAt ? shift(newsDay(prior.lastSuccessAt), -7) : shift(today, -365);
       // The identifier that last answered goes first, then the company's own, then the others.
       const ids = [...new Set([prior.via, ticker, ...alternates(ticker, company)].filter(Boolean).map(String))];
-      let refused = false, tried = 0;
+      let refused = false, tried = 0, cutShort = false;
       run.attempted++;
       if (!prior.error) run.healthyAttempted++;
       try {
         let body = null, via = null;
         for (const id of ids) {
-          if (tried) { await pace(); if (now() - started >= budgetMs || stopped) break; }
+          if (tried) { await pace(); if (now() - started >= budgetMs || stopped) { cutShort = true; break; } }
           tried++;
           // A refusal counts only when every identifier was refused; a timeout on any is transient.
           refused = false;
@@ -116,6 +116,12 @@ export async function captureMunsInsiders(previous, companies, {
         byTicker[ticker] = { checkedAt, lastSuccessAt: checkedAt, from: prior.from || from, to: today, error: null,
           ...(via !== ticker ? { via } : {}), trades: mergeInsiderTrades(prior.trades || [], incoming) };
       } catch (error) {
+        // A CHECK THE CLOCK CUT SHORT IS NOT A CHECK (19 December 2026). When the run's time ran out
+        // between a company's identifiers, the half-finished check was saved as a transient failure:
+        // OASIS, OLYMTFI and OMKAR were refused by NSE symbol, never asked by BSE code, and after 48
+        // hours of that held the whole job red. Nothing is recorded; the company keeps its last
+        // state, and its older check time puts it first in the next run's retry lane.
+        if (cutShort) { run.attempted--; if (!prior.error) run.healthyAttempted--; continue; }
         const errorKind = refused && tried === ids.length ? 'refused' : 'transient';
         const failures = (prior.error ? prior.failures || 1 : 0) + 1;
         const firstFailedAt = prior.error ? prior.firstFailedAt || prior.checkedAt || checkedAt : checkedAt;

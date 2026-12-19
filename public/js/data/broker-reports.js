@@ -4,7 +4,7 @@
 import { revalidatedJson } from '../core/store.js';
 import { record, istDay } from './alert-records.js';
 import { AI_ALERT_WINDOW_DAYS } from '../core/alert-window.js';
-import { BROKER_FEED, brokerImportance, brokerHeadline, brokerCall, brokerDirection } from './broker-reports-shared.js';
+import { BROKER_FEED, BROKER_OLDER_FILE, brokerImportance, brokerHeadline, brokerCall, brokerDirection } from './broker-reports-shared.js';
 
 const PATH = 'data/broker-reports.json';
 let file = null;
@@ -34,8 +34,35 @@ export async function load() {
   return file;
 }
 
+// Days 31-60 of the window, read only by the screens that show them (loadOlder). A file built before
+// the split names no older file and already carries the whole window.
+let older = null;
+let combined = null, combinedOf = [null, null];
+export async function loadOlder() {
+  if (!file) { try { await load(); } catch { return null; } }
+  if (file?.olderFile !== BROKER_OLDER_FILE) return null;
+  try {
+    const next = valid(await revalidatedJson(`data/${BROKER_OLDER_FILE}`));
+    const changed = next.generatedAt !== older?.generatedAt;
+    older = next;
+    if (changed) emit();
+  } catch { /* the last 30 days still stand; the older part is retried on the next open */ }
+  return older;
+}
+export const olderLoaded = () => !!older || (!!file && file.olderFile !== BROKER_OLDER_FILE);
+
 export const isLoaded = () => !!file;
-export const reports = () => file?.reports || [];
+// One array for both parts, rebuilt only when either file changes, so caches keyed on it hold.
+export const reports = () => {
+  if (!file) return [];
+  if (!older) return file.reports;
+  if (combinedOf[0] !== file || combinedOf[1] !== older) {
+    const ids = new Set(file.reports.map((r) => r.id));
+    combined = [...file.reports, ...older.reports.filter((r) => !ids.has(r.id))];
+    combinedOf = [file, older];
+  }
+  return combined;
+};
 export const meta = () => (file
   ? { generatedAt: file.generatedAt, captureCheckedAt: file.captureCheckedAt, windowDays: file.windowDays, counts: file.counts, error }
   : { error });

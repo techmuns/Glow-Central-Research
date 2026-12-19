@@ -150,11 +150,20 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
   try { recent = block(html, 'div', tag => attr(tag, 'id') === 'company-announcements-tab'); }
   catch (error) { announcementError = error.message; }
   const announcements = [];
-  let announcementSkipped = 0;
+  let announcementSkipped = 0, announcementUnlinked = 0;
   for (const item of items(recent)) {
     const a = links(item)[0];
     const publishedAt = attr(/<time\b([^>]*)>/i.exec(a?.html || '')?.[1], 'datetime');
     const title = text((a?.html || '').split(/<(?:i|time|span|div)\b/i)[0]);
+    // A NOTICE SCREENER LISTS WITH NO DOCUMENT. Some old notices (Nicco Corporation's, from 2015-2017)
+    // link back to Screener's own page for the company instead of to an exchange document. They are
+    // read, not broken: there is simply no document to keep. Counting them as unparseable marked the
+    // holding's source as failed on every run (19 Dec 2026). They are counted as links the source does
+    // not publish, the same as any other notice with no document, and nothing is saved for them.
+    if (title && Number.isFinite(Date.parse(publishedAt)) && /^\/company\/id\/\d+\/?$/.test(String(a?.href || '').trim())) {
+      announcementUnlinked++;
+      continue;
+    }
     let url; try { url = new URL(a?.href); } catch {}
     const source = /^(www\.)?bseindia\.com$/.test(url?.hostname || '') ? 'BSE'
       : /^(nsearchives\.|archives\.|www\.)?nseindia\.com$/.test(url?.hostname || '') ? 'NSE' : null;
@@ -164,7 +173,7 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
       date: publishedAt.slice(0, 10), publishedAt: new Date(at).toISOString(), source, sources: [source],
       providers: ['Screener company recent notices'], ...(company.isin ? { isin: company.isin } : {}) });
   }
-  return { documents, skipped, unavailableLinks, documentErrors, announcements, announcementSkipped, announcementError,
+  return { documents, skipped, unavailableLinks, documentErrors, announcements, announcementSkipped, announcementUnlinked, announcementError,
     // An explicitly empty recent list is readable, but still cannot certify a full history.
     announcementReadable: recent !== null && (announcements.length > 0 || /No (?:announcements|data available)/i.test(recent)) };
 }
@@ -175,7 +184,8 @@ export function screenerCompanyResponse(page, kind, primary) {
   if (kind === 'domestic') return { ok: true, documents: page.documents, skipped: page.skipped,
     unavailableLinks: page.unavailableLinks, parseError: page.documentErrors?.join(' ').slice(0, 300) || null, ...metadata };
   if (!page.announcementReadable) throw Error(page.announcementError || 'Recent notices could not be parsed.');
-  return { ok: true, announcements: page.announcements, limited: true, skipped: page.announcementSkipped, ...metadata };
+  return { ok: true, announcements: page.announcements, limited: true, skipped: page.announcementSkipped,
+    unavailableLinks: page.announcementUnlinked || 0, ...metadata };
 }
 
 export function createScreenerCompanyFallback({ fetcher = fetch, now = Date.now,

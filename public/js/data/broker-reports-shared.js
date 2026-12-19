@@ -23,6 +23,13 @@ export const BROKER_FEED = 'broker-reports';
 // 60 days (17 Dec 2026, was 30): a company the Street covers every few weeks showed one note or none,
 // so the popup's "What the Street says" read as a single, often figure-less, view.
 export const BROKER_WINDOW_DAYS = 60;
+// THE LANDING FILE HOLDS THE LAST 30 DAYS; DAYS 31-60 LIVE IN A SECOND FILE (19 Dec 2026). Doubling the
+// window to 60 days (so the company popup shows initiations such as Systematix's 23 Oct defence note)
+// took broker-reports.json to 733 KB, past the 600 KB the landing tabs are held to, while AI Alerts
+// reads only its 14-day window of it. The older notes are fetched only by the screens that show them
+// (the company popup's broker table, the 5-Minute Idea, the framework answers).
+export const BROKER_RECENT_DAYS = 30;
+export const BROKER_OLDER_FILE = 'broker-reports-older.json';
 
 /** The broker's own rating word, and the stance it states. Nothing else maps to a stance. */
 export const STANCE_OF = {

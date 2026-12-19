@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {parseScannerStock,parseScannerCatalogue,scannerStockUrl} from './lib/mutual-funds-scanner.mjs';
-import {scannerFetch,collectScanner,scannerCaptureHealthy,scannerGapsAreSource} from './collect-mutual-funds-scanner.mjs';
+import {scannerFetch,collectScanner,scannerCaptureHealthy,scannerGapsAreSource,interruptionCause} from './collect-mutual-funds-scanner.mjs';
 import {supplementCompany} from '../worker/mutual-funds-scanner-model.mjs';
 import {MutualFundsStore} from '../worker/mutual-funds-store.mjs';
 import {MutualFundsScannerStore} from '../worker/mutual-funds-scanner-store.mjs';
@@ -17,6 +17,17 @@ const parse=s=>parseScannerStock(s,{isin,url,checkedAt:new Date(clock).toISOStri
 let page=parse(sample);assert.equal(page.funds[0].months['2026-08'].shares,150);
 for(const malformed of [sample.replace(isin,'INE040A01034'),sample.replace('August 2026','October 2026'),sample.replace('+50','+60'),sample.replace('1 schemes','2 schemes'),sample.replace('</html>',''),html(row('a','A','held','100','100','0')+row('a','A','held','100','100','0'),2)])assert.throws(()=>parse(malformed));
 const pending=parse(html(row('a','A','pending','100','—','—')+row('b','B','new','0','20','+20')));assert.equal(pending.funds[0].months['2026-08'].shares,null);
+// A fund in its first month (MF Scanner prints a new SIF as "held", 0 before, +0) no longer throws the
+// whole page away: its month is kept and nothing at all is claimed about the month before.
+{
+  const first=parse(html(row('sif','HDFC First SIF','held','0','10,000','+0')+row('b','B','increased','100','150','+50'),2));
+  assert.equal(first.funds.length,2,'the rest of the page survives a first-month row');
+  assert.deepEqual(Object.keys(first.funds[0].months),['2026-08'],'the month before a first disclosure is not claimed');
+  assert.equal(first.funds[0].months['2026-08'].shares,10000);
+  assert.equal(first.funds[1].months['2026-07'].shares,100,'other rows keep both months');
+  for(const still of [row('x','X','held','0','10,000','+5'),row('x','X','held','5','10,000','+0'),row('x','X','increased','0','10,000','+0'),row('x','X','held','0','0','+0')])
+    assert.throws(()=>parse(html(still)),'only the exact first-month shape is read; every other contradiction still rejects the page');
+}
 const catHTML='<html><span>1</span> stocks.<a href="/stock/fixture-bank">Fixture Bank Limited</a></html>';
 const catalogue=parseScannerCatalogue(catHTML);assert.equal(scannerStockUrl(catalogue,{name:'Fixture Bank',ticker:'FIX'}),url);assert.throws(()=>parseScannerCatalogue(catHTML.replace('>1<','>2<')));
 assert.equal(scannerStockUrl([{name:'The North & South Bank Ltd.',url}],{name:'N&S Bank',aliases:['North and South Bank Ltd']}),url,'Company aliases survive articles and ampersand formatting');
@@ -169,3 +180,15 @@ console.log('PASS scanner diagnostics: current period vs complete coverage, pend
 const agedStatus=supplementStatus({supplement:{expectedCompanies:129,currentCompanies:0,targetMonth:'2026-09',olderPeriodCompanies:98,partialCompanies:5,latestPageCheckedAt:'2026-10-08T18:00:00Z'}});
 assert.match(agedStatus,/0\/129 complete company pages for September 2026/);assert.match(agedStatus,/98 retained pages from older periods/);assert.match(agedStatus,/5 pages have pending or unmapped fund reports/);assert(!agedStatus.includes('Not checked'));
 console.log('PASS visible scanner coverage: retained older observations, incomplete fund inventories and actual page check dates remain distinct');
+// The interruption names its cause, and nothing private.
+{
+  const fake='ghp_'+'a'.repeat(36);
+  const error=Object.assign(new TypeError(`fetch failed for https://example.invalid/x?token=${fake} with token ${fake}\nsecond line`),{code:'ECONNRESET'});
+  error.stack=`TypeError: x\n    at main (file:///home/runner/work/repo/scripts/collect-mutual-funds-scanner.mjs:88:5)`;
+  const cause=interruptionCause(error);
+  assert.match(cause,/^TypeError \(ECONNRESET\): fetch failed for \[address\]/);
+  assert.match(cause,/at scripts\/collect-mutual-funds-scanner\.mjs:88$/);
+  assert(!cause.includes(fake)&&!cause.includes('example.invalid')&&!cause.includes('second line'),'no token, address or second line is printed');
+  assert.equal(interruptionCause(undefined),'Error');
+  console.log('PASS MF Scanner: a first-month fund keeps its page; an interruption names its cause and nothing private');
+}
