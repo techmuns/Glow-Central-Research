@@ -95,7 +95,12 @@ async function assembleCompanyEvidence(env, ticker, name = null, now = Date.now(
   const fundamentals = fundArr.find((f) => normTicker(f?.ticker) === up) || null;
   const announcements = ann?.rows || ann?.announcements || (Array.isArray(ann) ? ann : []);
   const concalls = scans?.rows || scans?.scans || (Array.isArray(scans) ? scans : []);
-  const brokers = brk?.reports || brk?.rows || (Array.isArray(brk) ? brk : []);
+  // The broker file keeps its last 30 days; days 31-60 are a second file it names (19 Dec 2026). The
+  // answer reads the whole window, as the batch runner (scripts/answer-framework.mjs) does.
+  const brkOlder = brk?.olderFile === 'broker-reports-older.json' ? await readAsset(env, '/data/broker-reports-older.json') : null;
+  const brokerIds = new Set((brk?.reports || []).map((r) => r?.id));
+  const brokers = [...(brk?.reports || brk?.rows || (Array.isArray(brk) ? brk : [])),
+    ...(Array.isArray(brkOlder?.reports) ? brkOlder.reports.filter((r) => !brokerIds.has(r?.id)) : [])];
   const news = newsFiles.flatMap((mm) => (Array.isArray(mm?.articles) ? mm.articles : []));
   const web = await webEvidenceFor(env, { company: name || up, ticker: up }).catch(() => ({ items: [], reason: 'error' }));
   const evidence = assembleEvidence({ ticker: up, fundamentals, announcements, concalls, brokers, news, extra: web.items });

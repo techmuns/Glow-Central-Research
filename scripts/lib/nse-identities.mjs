@@ -33,13 +33,24 @@ export function parseNseIdentities(csv, kind) {
   });
 }
 
-export async function refreshNseIdentities(dataDir, { fetcher = fetch, now = Date.now } = {}) {
+// THE DIRECTORY IS ASKED UP TO THREE TIMES, AND A FAILURE SAYS WHY. From GitHub's runners NSE now and
+// then drops one of the two directory files (the SME list on 18 and 19 Dec 2026, while it answered from
+// anywhere else within a second), and one dropped read made the whole filings run critical. A short
+// second and third try closes that; a directory that still cannot be read keeps its last verified copy
+// and the reason (status, timeout, size or a short list) is written beside it instead of being thrown away.
+const DIRECTORY_ATTEMPTS = 3;
+const directoryCause = (error) => error?.name === 'TimeoutError' || error?.name === 'AbortError' ? 'NSE did not answer within 20s'
+  : String(error?.message || 'unknown error').replace(/https?:\/\/\S+/g, '[address]').slice(0, 120);
+
+export async function refreshNseIdentities(dataDir, { fetcher = fetch, now = Date.now, sleep = (ms) => new Promise((done) => setTimeout(done, ms)) } = {}) {
   const path = join(dataDir, 'filing-capture/nse-identities.json');
   const saved = readJson(path, { version: 1, directories: {} });
   const previousIdentities = new Map(Object.values(saved.directories || {}).flatMap(d => d.entries || []).map(e => [e.isin, e]));
   const directories = {};
   await Promise.all(Object.entries(NSE_DIRECTORIES).map(async ([kind, url]) => {
     const previous = saved.directories?.[kind];
+    let lastError = null;
+    for (let attempt = 1; attempt <= DIRECTORY_ATTEMPTS; attempt++) {
     try {
       // A desktop browser's headers, as every other NSE reader here sends: NSE refuses a request with
       // no user agent from GitHub's runners (the shareholding reader hit the same wall on 13 November),
@@ -52,7 +63,7 @@ export async function refreshNseIdentities(dataDir, { fetcher = fetch, now = Dat
         await response.body?.cancel();
         response = await fetcher(next.href, { signal: AbortSignal.timeout(20000), redirect: 'error', headers: nseRequestHeaders(now()) });
       }
-      if (!response.ok) throw new Error('NSE directory unavailable');
+      if (!response.ok) { await response.body?.cancel(); throw new Error(`NSE directory unavailable (HTTP ${response.status})`); }
       const reader = response.body.getReader(), parts = []; let bytes = 0;
       try {
         while (true) {
@@ -71,9 +82,17 @@ export async function refreshNseIdentities(dataDir, { fetcher = fetch, now = Dat
         if (aliases.length) entry.aliases = aliases;
       }
       directories[kind] = { url, checkedAt: new Date(now()).toISOString(), entries, error: null };
-    } catch {
-      directories[kind] = { ...previous, url, error: `NSE ${kind} company identities could not be checked; retaining the last verified directory.` };
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+      // A redirect off NSE's own hosts is refused at once: asking again cannot make it safe.
+      if (/Unexpected NSE directory redirect/.test(error?.message || '') || attempt === DIRECTORY_ATTEMPTS) break;
+      await sleep(attempt * 4000);
     }
+    }
+    if (lastError) directories[kind] = { ...previous, url,
+      error: `NSE ${kind} company identities could not be checked (${directoryCause(lastError)}); retaining the last verified directory.` };
   }));
   const result = { version: 1, attemptedAt: new Date(now()).toISOString(), directories };
   writeJson(path, result);

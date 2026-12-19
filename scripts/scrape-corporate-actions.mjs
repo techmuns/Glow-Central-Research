@@ -46,24 +46,44 @@ async function readPrevious() {
   try { return JSON.parse(await fs.readFile(OUTPUT, 'utf8')); } catch { return null; }
 }
 
+// NSE SOMETIMES ANSWERS A RUNNER WITH A WEB PAGE INSTEAD OF DATA (December 2026): four of the last
+// fifteen runs stopped on "response was not JSON" or HTTP 403 while the same request from elsewhere read the
+// file. A page is not an answer, so it is asked again after a short wait, twice; a third page still
+// fails the run by name, and the last good file is never touched before the read succeeds.
+const NSE_ATTEMPTS = 3;
+async function readNseJson(url) {
+  for (let attempt = 1; ; attempt++) {
+    const response = await fetch(url, {
+      headers: {
+        accept: 'application/json,text/plain,*/*',
+        referer: 'https://www.nseindia.com/companies-listing/corporate-filings-actions',
+        'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/128 Safari/537.36 SattvaResearch/1.0',
+      },
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (response.status === 403 && attempt < NSE_ATTEMPTS) {
+      await response.body?.cancel();
+      console.log(`NSE corporate actions answered HTTP 403; asking again (${attempt + 1} of ${NSE_ATTEMPTS}).`);
+      await new Promise((resolve) => setTimeout(resolve, attempt * 5000));
+      continue;
+    }
+    if (!response.ok) throw new Error(`NSE corporate actions answered HTTP ${response.status}${response.status === 403 ? ` (${attempt} tries)` : ''}.`);
+    const text = await response.text();
+    if (text.length > 8 * 1024 * 1024) throw new Error('NSE corporate actions response exceeded 8 MiB.');
+    try { return JSON.parse(text); } catch {}
+    if (!/^\s*</.test(text) || attempt >= NSE_ATTEMPTS) throw new Error(/^\s*</.test(text)
+      ? `NSE corporate actions answered a web page instead of data (${attempt} tries).` : 'NSE corporate actions response was not JSON.');
+    console.log(`NSE corporate actions answered a web page; asking again (${attempt + 1} of ${NSE_ATTEMPTS}).`);
+    await new Promise((resolve) => setTimeout(resolve, attempt * 5000));
+  }
+}
+
 async function fetchNse(previous) {
   const url = new URL(NSE_ENDPOINT);
   url.searchParams.set('index', 'equities');
   url.searchParams.set('from_date', queryDate(from));
   url.searchParams.set('to_date', queryDate(to));
-  const response = await fetch(url, {
-    headers: {
-      accept: 'application/json,text/plain,*/*',
-      referer: 'https://www.nseindia.com/companies-listing/corporate-filings-actions',
-      'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/128 Safari/537.36 SattvaResearch/1.0',
-    },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) throw new Error(`NSE corporate actions answered HTTP ${response.status}.`);
-  const text = await response.text();
-  if (text.length > 8 * 1024 * 1024) throw new Error('NSE corporate actions response exceeded 8 MiB.');
-  let raw;
-  try { raw = JSON.parse(text); } catch { throw new Error('NSE corporate actions response was not JSON.'); }
+  const raw = await readNseJson(url);
   const parsed = normaliseNseCorporateActions(raw);
   if (!parsed.rows.length) throw new Error('NSE corporate actions response contained no usable rows; previous capture retained.');
   const priorNse = previous?.rows?.filter((row) => (row.sources || [row.source]).includes('NSE')) || [];

@@ -1,6 +1,7 @@
 // Free public company pages provide document links and a LIMITED recent-notice list.
 // This is a fallback, never evidence that a requested announcement window is complete.
 import { documentUrl } from '../../public/js/data/domestic-filings-shared.js';
+import { canonicalNseUrl } from '../../public/js/data/nse-xbrl-shared.js';
 
 const origin = 'https://www.screener.in';
 const decode = value => String(value || '').replace(/&#(x[\da-f]+|\d+);/gi, (_, raw) => {
@@ -53,8 +54,9 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
   const info = block(html, 'section', tag => attr(tag, 'id') === 'top')
     || html.slice(0, html.indexOf('id="quarters"'));
   // An exact exchange link proves the requested issuer. Similar company names do not.
+  // NSE moved its sites to nseindia.in (Dec 2026), so its quote link may be on either name.
   const exchangeLinks = links(info).map(a => { try { return new URL(a.href); } catch { return null; } }).filter(Boolean);
-  const identity = exchangeLinks.some(url => /^(www\.)?nseindia\.com$/.test(url.hostname)
+  const identity = exchangeLinks.some(url => /^(www\.)?nseindia\.(?:com|in)$/.test(url.hostname)
     && url.searchParams.get('symbol') === ticker)
     || exchangeLinks.some(url => /^(www\.)?bseindia\.com$/.test(url.hostname)
       && /^\d{6}$/.test(String(company.bseCode || ticker)) && url.pathname.split('/').includes(String(company.bseCode || ticker)));
@@ -75,7 +77,7 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
   };
   const add = (href, form, title, date) => {
     if (!String(href || '').trim() || String(href).trim().startsWith('#')) { skipped++; return; }
-    let url; try { url = documentUrl(new URL(href, origin).href); } catch {}
+    let url; try { url = documentUrl(canonicalNseUrl(new URL(href, origin).href)); } catch {}
     if (!url || !date) { skipped++; return; }
     documents.push({ ticker: company.ticker, form, title, date, url, provider: 'Screener company documents' });
   };
@@ -137,7 +139,9 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
       throw bad(quarterLinks.length ? 'incomplete quarterly report links' : 'unverified empty quarterly reports');
     }
     for (let i = 1; i < headings.length; i++) {
-      const header = /^([A-Z][a-z]{2}) (\d{4})$/.exec(text(headings[i][1]));
+      // Screener marks a period it shows as standalone on the consolidated page with "(S)" (JAYBEE,
+      // half-yearly SME results: "Sep 2023 (S)"). The period, and its PDF link, are the same.
+      const header = /^([A-Z][a-z]{2}) (\d{4})(?: \([SC]\))?$/.exec(text(headings[i][1]));
       const month = header && ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(header[1]) + 1;
       const cellLinks = links(pdfCells[i][1]);
       if (!month || cellLinks.length !== 1 || attr(cellLinks[0].attrs, 'aria-label') !== 'Raw PDF' ||
@@ -150,12 +154,23 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
   try { recent = block(html, 'div', tag => attr(tag, 'id') === 'company-announcements-tab'); }
   catch (error) { announcementError = error.message; }
   const announcements = [];
-  let announcementSkipped = 0;
+  let announcementSkipped = 0, announcementUnlinked = 0;
   for (const item of items(recent)) {
     const a = links(item)[0];
     const publishedAt = attr(/<time\b([^>]*)>/i.exec(a?.html || '')?.[1], 'datetime');
     const title = text((a?.html || '').split(/<(?:i|time|span|div)\b/i)[0]);
-    let url; try { url = new URL(a?.href); } catch {}
+    // A NOTICE SCREENER LISTS WITH NO DOCUMENT. Some old notices (Nicco Corporation's, from 2015-2017)
+    // link back to Screener's own page for the company instead of to an exchange document. They are
+    // read, not broken: there is simply no document to keep. Counting them as unparseable marked the
+    // holding's source as failed on every run (19 Dec 2026). They are counted as links the source does
+    // not publish, the same as any other notice with no document, and nothing is saved for them.
+    if (title && Number.isFinite(Date.parse(publishedAt)) && /^\/company\/id\/\d+\/?$/.test(String(a?.href || '').trim())) {
+      announcementUnlinked++;
+      continue;
+    }
+    // Screener links NSE notices on nsearchives.nseindia.in since NSE's move (VERTIS, ALPEXSOLAR, 19 Dec
+    // 2026); read under the .com name, as above, rather than refusing every NSE notice as unrecognised.
+    let url; try { url = new URL(canonicalNseUrl(a?.href)); } catch {}
     const source = /^(www\.)?bseindia\.com$/.test(url?.hostname || '') ? 'BSE'
       : /^(nsearchives\.|archives\.|www\.)?nseindia\.com$/.test(url?.hostname || '') ? 'NSE' : null;
     const at = Date.parse(publishedAt);
@@ -164,7 +179,7 @@ export function parseScreenerCompanyFilings(html, company, now = Date.now()) {
       date: publishedAt.slice(0, 10), publishedAt: new Date(at).toISOString(), source, sources: [source],
       providers: ['Screener company recent notices'], ...(company.isin ? { isin: company.isin } : {}) });
   }
-  return { documents, skipped, unavailableLinks, documentErrors, announcements, announcementSkipped, announcementError,
+  return { documents, skipped, unavailableLinks, documentErrors, announcements, announcementSkipped, announcementUnlinked, announcementError,
     // An explicitly empty recent list is readable, but still cannot certify a full history.
     announcementReadable: recent !== null && (announcements.length > 0 || /No (?:announcements|data available)/i.test(recent)) };
 }
@@ -175,7 +190,8 @@ export function screenerCompanyResponse(page, kind, primary) {
   if (kind === 'domestic') return { ok: true, documents: page.documents, skipped: page.skipped,
     unavailableLinks: page.unavailableLinks, parseError: page.documentErrors?.join(' ').slice(0, 300) || null, ...metadata };
   if (!page.announcementReadable) throw Error(page.announcementError || 'Recent notices could not be parsed.');
-  return { ok: true, announcements: page.announcements, limited: true, skipped: page.announcementSkipped, ...metadata };
+  return { ok: true, announcements: page.announcements, limited: true, skipped: page.announcementSkipped,
+    unavailableLinks: page.announcementUnlinked || 0, ...metadata };
 }
 
 export function createScreenerCompanyFallback({ fetcher = fetch, now = Date.now,

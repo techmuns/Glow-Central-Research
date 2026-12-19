@@ -72,12 +72,20 @@ export function parseScannerStock(html, {isin,url,checkedAt=new Date().toISOStri
     if(!link || ids.has(link[1]))throw scannerError('Duplicate or missing scheme identity');ids.add(link[1]);
     const action=text(cells[1]),p=quantity(text(cells[2]),{nullable:true}),c=quantity(text(cells[3]),{nullable:true}),delta=quantity(text(cells[4]),{signed:true,nullable:true});
     if(!['new','exited','held','increased','decreased','pending'].includes(action))throw scannerError('Unknown fund action');
+    // A FUND IN ITS FIRST MONTH. SEBI's new Specialised Investment Funds began disclosing in November
+    // 2026, and MF Scanner prints each one's first month as "held", 0 shares the month before and a +0
+    // change — a row that contradicts itself, and one such row threw away the company's whole page (24
+    // of the book's pages, every run, from 1 December). Read only that exact shape as a first disclosure:
+    // the month it reports is kept, and the month before is claimed as nothing at all — not an absence,
+    // not a holding. Every other inconsistent row still rejects the page.
+    const firstDisclosure=action==='held' && p===0 && delta===0 && c!==null && c>0;
     if(action==='pending') { if(c!==null || delta!==null)throw scannerError('Pending report has shares'); }
+    else if(firstDisclosure) {}
     else if(c===null || p===null || delta!==c-p || (action==='new' && !(p===0&&c>0)) || (action==='exited' && !(c===0&&p>0)) || (action==='held' && c!==p) || (action==='increased' && !(c>p&&p>0)) || (action==='decreased' && !(p>c&&c>0))) throw scannerError('Inconsistent monthly share change');
     if(c>0)currentCount++;
     if(!amc){unknownAmcs++;continue;}
     const point=(shares,period)=>({shares,valueCr:null,pctOfAum:null,checkedAt,sourceUrl:url,source:'MF Scanner',absenceVerified:shares===0,reportedMonth:period});
-    funds.push({id:`scanner:${link[1].slice(6)}`,name:text(link[2]),amc,months:{[prior]:point(p,prior),[month]:point(c,month)}});
+    funds.push({id:`scanner:${link[1].slice(6)}`,name:text(link[2]),amc,months:firstDisclosure?{[month]:point(c,month)}:{[prior]:point(p,prior),[month]:point(c,month)}});
   }
   if(!Number.isSafeInteger(expected)||!rows.length||rows.length>5000||currentCount!==expected)throw scannerError('Incomplete fund inventory');
   const pending=Number(/(\d+) funds that held this stock in/.exec(text(html))?.[1]||0);

@@ -98,13 +98,14 @@ await test('applyAiToRow: typed wins, AI fills the rest, keeps a reading where t
 });
 
 // ---- the route, end to end (ASSETS + Bedrock stubbed) ------------------------------------------
-function mockEnv(store, { hasBinding = true, limiterOk = true } = {}) {
+function mockEnv(store, { hasBinding = true, limiterOk = true, extraAssets = {} } = {}) {
   const assets = {
     '/data/framework.json': { criteria: [{ key: 'biz', label: 'Business quality', question: 'Good?', levels: ['weak', 'ok', 'strong'] }], gate: { label: 'Governance' } },
     '/data/funnel-fundamentals.json': { companies: [{ ticker: 'TESTCO', roce: 25, opmPct: 20, salesGrowth3y: 15, revenueSeries: [100, 120], patSeries: [10, 14] }] },
     '/data/screener-announcements.json': { rows: [] },
     '/data/concall-scans.json': { rows: [] },
     '/data/broker-reports.json': { reports: [] },
+    ...extraAssets,
   };
   return {
     CLAUDE_KEY: 'ABSK-dummy-key-for-tests-only-00000',
@@ -132,13 +133,32 @@ let modelAnswer = {
   gate: { value: 'unknown', rationale: '', citations: [] },
 };
 const realFetch = globalThis.fetch;
+let lastModelBody = null;
 globalThis.fetch = async (url, opts) => {
   if (String(url).includes('bedrock-runtime')) {
+    lastModelBody = String(opts?.body || '');
     return Response.json({ stop_reason: 'tool_use', model: 'claude-sonnet-5',
       content: [{ type: 'tool_use', name: 'record_framework_answer', input: modelAnswer }] });
   }
   return realFetch(url, opts);
 };
+
+// First, while the Worker's asset cache is empty: the broker feed keeps days 31-60 in a second file it
+// names (19 Dec 2026), and the on-demand answer reads both, as the batch runner does.
+await test('POST generate reads the broker window across both broker files', async () => {
+  const report = (id, broker) => ({ id, broker, ticker: 'TESTCO', company: 'Test Co', named: 'Test Co', kind: 'view', rating: 'BUY',
+    stance: 'bullish', points: `${broker} sees order wins`, publishedAt: '2026-12-01T05:00:00.000Z', url: `https://t.me/researchreportss/${id}` });
+  const extraAssets = {
+    '/data/broker-reports.json': { schemaVersion: 1, windowDays: 60, olderFile: 'broker-reports-older.json', reports: [report('2:TESTCO', 'Recent Securities')] },
+    '/data/broker-reports-older.json': { schemaVersion: 1, windowDays: 60, reports: [report('1:TESTCO', 'Older Capital')] },
+  };
+  lastModelBody = null;
+  const res = await handleFrameworkAnswer(req('POST', { body: { mode: 'generate', ticker: 'TESTCO', name: 'Test Co' } }), mockEnv(makeStore(), { extraAssets }), { waitUntil() {} });
+  const b = await res.json();
+  assert.equal(b.ok, true, `generate failed: ${b.reason}`);
+  assert.match(lastModelBody || '', /Recent Securities/, 'the last 30 days reach the model');
+  assert.match(lastModelBody || '', /Older Capital/, 'days 31-60 reach the model too');
+});
 
 await test('GET ?ticker before any generation → answer:null', async () => {
   const res = await handleFrameworkAnswer(req('GET', { query: '?ticker=TESTCO' }), mockEnv(makeStore()), null);

@@ -217,7 +217,9 @@ async function main() {
   const scans = readJson(data('concall-scans.json'), { rows: [] });
   const concalls = scans.rows || scans.scans || (Array.isArray(scans) ? scans : []);
   const brk = readJson(data('broker-reports.json'), { reports: [] });
-  const brokers = brk.reports || brk.rows || (Array.isArray(brk) ? brk : []);
+  // The last 30 days, then days 31-60 from the older file the landing file names.
+  const brkOlder = brk.olderFile === 'broker-reports-older.json' ? readJson(data('broker-reports-older.json'), { reports: [] }) : { reports: [] };
+  const brokers = [...(brk.reports || brk.rows || (Array.isArray(brk) ? brk : [])), ...(brkOlder.reports || [])];
   // Recent company news — the two most recent committed monthly archives (same window the on-demand
   // worker route reads), flattened to one articles array. A missing month contributes nothing.
   const newsMonths = (() => { const d = new Date(); const o = []; for (let i = 0; i < 2; i++) { o.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`); d.setUTCMonth(d.getUTCMonth() - 1); } return o; })();

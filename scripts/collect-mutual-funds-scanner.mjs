@@ -1,3 +1,4 @@
+import { errorCause } from './lib/error-cause.mjs';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { collectorClient } from './collect-mutual-funds.mjs';
@@ -94,4 +95,6 @@ async function main() {
     else {console.error(line);process.exitCode=1;}
   }
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(()=>{console.error('Private MF Scanner collection interrupted; saved progress will resume automatically.');process.exitCode=1;});
+// The cause, without secrets: see scripts/lib/error-cause.mjs.
+export const interruptionCause = errorCause;
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(error=>{console.error(`Private MF Scanner collection interrupted — ${interruptionCause(error)}. Saved progress will resume automatically.`);process.exitCode=1;});

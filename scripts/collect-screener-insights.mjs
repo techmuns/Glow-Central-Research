@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Authenticated Insights -> resumable immutable checkpoints, one due company at a time.
+import { errorCause } from './lib/error-cause.mjs';
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { resolve } from 'node:path';
@@ -230,6 +231,8 @@ async function main() {
         return [...targets.values()];
       } catch (error) {
         if (stage === 'target identity reconciliation') console.error(JSON.stringify(insightInventoryDiagnostic(error, inventoryInputs)));
+        // "inventory" alone said nothing on 19 December 2026: name the step and the cause, no secrets.
+        if (!error?.insightCode) console.error(JSON.stringify({ stage, reason: 'inventory', cause: errorCause(error) }));
         throw error?.insightCode ? error : insightError('inventory');
       }
     },
@@ -250,7 +253,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     await main();
   } catch (error) {
     if (stage === 'target identity reconciliation') console.error(JSON.stringify(insightInventoryDiagnostic(error, inventoryInputs)));
-    console.error(JSON.stringify({ stage, reason: insightFailureCode(error), outcome: 'failed' }));
+    console.error(JSON.stringify({ stage, reason: insightFailureCode(error), outcome: 'failed', cause: errorCause(error) }));
     process.exitCode = 1;
   } finally {
     await browser?.close().catch(() => {});

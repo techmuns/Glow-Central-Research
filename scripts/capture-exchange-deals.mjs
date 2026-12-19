@@ -8,14 +8,20 @@ import { parseExchange, exchangeUrl, shiftDay, applyExchangeSlice, SECURITY_URLS
 import { latestExchangeArtifact, readLimited, MAX_CAPTURE_BYTES } from '../worker/exchange-artifact.mjs';
 import { captureMunsInsiders, insiderCaptureCompanies, insiderAlternates, insiderCaptureHealth } from './lib/muns-insider-capture.mjs';
 import { captureCompanies } from './lib/company-capture.mjs';
+import { askAgainOnWebPage } from './lib/web-page-retry.mjs';
 import { loadActivePortfolio } from './lib/active-portfolio.mjs';
 
 export async function captureExchanges(previous, { now = new Date(), fetchText, checkpoint = () => {} } = {}) {
   let snapshot = structuredClone(validateExchangeSnapshot(previous));
   const checkedAt = now.toISOString(), today = indiaDay(now.getTime());
-  fetchText ||= async (url) => new TextDecoder().decode(await readLimited(await fetch(url, {
-    headers: exchangeRequestHeaders(url), signal: AbortSignal.timeout(30000),
-  })));
+  // NSE's CSV exports are never HTML; a page is asked again (scripts/lib/web-page-retry.mjs).
+  fetchText ||= async (target) => {
+    const read = async (url) => new TextDecoder().decode(await readLimited(await fetch(url, {
+      headers: exchangeRequestHeaders(url), signal: AbortSignal.timeout(30000),
+    })));
+    return /(^|\.)nseindia\.(?:com|in)$/i.test(new URL(target).hostname)
+      ? askAgainOnWebPage(read, target, { log: (note) => console.log(`NSE ${new URL(target).pathname}: ${note}`) }) : read(target);
+  };
   // Matching by ISIN avoids collisions between BSE security IDs and unrelated NSE symbols.
   try {
     const [nse, bse] = await Promise.all([fetchText(SECURITY_URLS.nse), fetchText(SECURITY_URLS.bse)]);

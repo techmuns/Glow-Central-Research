@@ -1064,7 +1064,7 @@ export function render(ctx) {
   fundamentals.load().then(() => { if (ctxRef === ctx) { const b = ctx.root.querySelector('[data-gi-body]'); if (b) b.innerHTML = tableRows().map(rowHtml).join(''); } }).catch(() => {});
   // Warm the broker-reports feed so the "What the Street says" block (and the PDF) is ready when a
   // one-pager opens. A missing or failed file is not an error — the block shows its own honest state.
-  brokerReports.load().catch(() => {});
+  brokerReports.load().then(() => brokerReports.loadOlder()).catch(() => {});
   // Bring in the desk's shared runs (colleagues' runs on other laptops), then repaint the list. A
   // static origin or an outage changes nothing.
   hydrateSharedRuns(ctx);
@@ -2149,7 +2149,7 @@ async function fillLive(d) {
 // Fill the broker-view block once data/broker-reports.json has loaded (warmed at mount, so usually
 // already there). Patches #gi-brokers in place so it never disturbs the live-alerts box's own fill.
 async function fillBrokers(d) {
-  try { await brokerReports.load(); } catch { /* keep whatever is already held */ }
+  try { await brokerReports.load(); await brokerReports.loadOlder(); } catch { /* keep whatever is already held */ }
   const host = document.getElementById('modal-content');
   const pager = host?.querySelector('.gi-pager');
   if (!pager || pager.dataset.ticker !== d.ticker) return;    // modal closed, or switched away
