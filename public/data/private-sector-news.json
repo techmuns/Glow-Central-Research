@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 87,
+   "count": 86,
    "items": [
     {
      "id": "mint:www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/content/specials/two-brothers-are-creating-a-new-starting-point-for-healthcare-in-india-with-me100-126121700920_1.html",
@@ -1305,15 +1305,6 @@
      "at": "2026-11-19T11:55:08.000Z",
      "firstSeenAt": "2026-11-19T11:59:09.370Z",
      "term": "healthcare"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/healthcare-startup-vituscare-secures-30-crore-in-a-series-b-funding-round-126111801393_1.html",
-     "title": "Healthcare startup VitusCare secures ₹30 crore in a Series B funding round",
-     "url": "https://www.business-standard.com/companies/start-ups/healthcare-startup-vituscare-secures-30-crore-in-a-series-b-funding-round-126111801393_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-19T00:35:29.000Z",
-     "firstSeenAt": "2026-11-19T01:12:46.127Z",
-     "term": "Healthcare"
     }
    ]
   },
@@ -3303,7 +3294,7 @@
    ]
   },
   "Enterprise Services": {
-   "count": 15,
+   "count": 14,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/gccs-cut-around-10000-jobs-in-a-year-even-as-hiring-continues/articleshow/136826657.cms",
@@ -3429,15 +3420,6 @@
      "publisher": "Economic Times",
      "at": "2026-11-22T18:56:40.000Z",
      "firstSeenAt": "2026-11-22T21:47:31.470Z",
-     "term": "GCC"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/cognizant-infosys-gccs-bengaluru-it-companies-11795009462357.html",
-     "title": "In GCC race, Cognizant bets on reskilling talent, Infosys on rewiring legacy tech",
-     "url": "https://www.livemint.com/companies/news/cognizant-infosys-gccs-bengaluru-it-companies-11795009462357.html",
-     "publisher": "Mint",
-     "at": "2026-11-19T00:30:20.000Z",
-     "firstSeenAt": "2026-11-19T01:12:46.127Z",
      "term": "GCC"
     }
    ]
@@ -5040,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T22:54:55.840Z"
+ "generatedAt": "2026-12-19T00:54:50.378Z"
 }
