@@ -836,6 +836,18 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   review, All Alerts and the on-demand Framework answer read both broker files (the full 60 days); the
   team brief, whose code is locked to Sattva's, counts brokers over the last 30 days, the window it was
   written for. A same-run retry keeps its back-off if the run ends before the retry starts.
+- **19 Dec 2026 — Munshot jobs move to a tiny launcher branch** — Munshot downloads the whole history of
+  the branch a job runs on, and main's is about 72–81 GB. So the 13 Munshot jobs now run from the new
+  branch `munshot-launcher` (only `launcher.mjs`, a README and the 13 job files; no data, none of main's
+  history). Each run makes a temporary copy of main one commit deep, without file contents, checking out
+  only what that job needs (`.munshot/sparse.json` on main lists it), runs the same scripts, saves as
+  before (key only in the save step, never over newer data), then deletes the copy. A read guard fails
+  a step that touches a file it was not given. Trial runs, nothing saved: RSS news 17.8 s / 15.4 MB /
+  587 MB largest process; NSE announcements 9.4 s / 8.3 MB / 120 MB; private company news 8.2 s /
+  15.5 MB / 190 MB; the other 9 tried also ran clean. Timers stay in IST; every GitHub timer stays on.
+  The folder `munshot-launcher/` on main is the branch's source, copied by
+  `munshot-launcher-publish.yml`. Size plan: `docs/REPO-SIZE-PLAN.md` (GitHub reports ~81 GB; ~229 data
+  commits a day rewrite ~1.26 GB of files; seven files/folders are ~1.1 GB of that).
 
 ## Full transcript (as shared by the user, unedited)
 

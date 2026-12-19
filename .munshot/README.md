@@ -1,18 +1,49 @@
 # Glow jobs on Munshot Actions — batch 1
 
-Fourteen data jobs that run on GitHub Actions today also have a Munshot Actions copy here, in
-`.munshot/workflows/`. Each copy runs **the same scripts on the same timer** as its GitHub copy in
-`.github/workflows/`, plus a manual start. **Munshot reads a timer in Indian time (IST), GitHub in
-UTC** (checked on live Munshot runs, 19 December 2026), so every fixed-hour timer is rewritten to fire
-at the same moments: GitHub's `0 4-15 * * 1-5` (UTC) is Munshot's `30 9-20 * * 1-5` (IST). An hourly
-timer keeps its minute past the hour. The GitHub copies are unchanged and **their timers stay on until
-the owner says to turn one off**.
+Thirteen data jobs that run on GitHub Actions today also have a Munshot Actions job. **They are
+scheduled on the small branch `munshot-launcher`, never on `main`**: Munshot downloads the full history
+of the branch a job is scheduled on, and `main`'s history is about 72 GB. That branch holds only
+`launcher.mjs`, its `README.md` and the thirteen job files (`.munshot/workflows/`), with no data and no
+history from `main`. They are kept here in `munshot-launcher/` and copied to the branch by
+`.github/workflows/munshot-launcher-publish.yml` whenever that folder changes on `main`.
 
-The shared steps live in one script, `.munshot/job.mjs`:
+Each job runs **the same scripts on the same timer** as its GitHub copy in `.github/workflows/`, plus
+a manual start. **Munshot reads a timer in Indian time (IST), GitHub in UTC** (checked on live Munshot
+runs, 19 December 2026), so every fixed-hour timer is rewritten to fire at the same moments: GitHub's
+`0 4-15 * * 1-5` (UTC) is Munshot's `30 9-20 * * 1-5` (IST). An hourly timer keeps its minute past the
+hour. The GitHub copies are unchanged and **their timers stay on until the owner says to turn one off**.
+
+## The launcher
+
+Each job is four steps of `node launcher.mjs` on the launcher branch:
 
 | Step | What it does |
 | --- | --- |
-| `prepare` | Node 22 (the setup-node step, else Node v22.24.0 from nodejs.org checked against its pinned SHA-256), curl for the five jobs whose scripts use it, and the commit this run starts from. |
+| `start <job>` | A temporary copy of `main`, one commit deep and without file contents (`--depth=1 --filter=blob:none`), checking out only `.munshot/`, the job's scripts and every module they import (the launcher reads the imports itself), and the data paths listed for the job in `.munshot/sparse.json` on `main`. Then the job's own `prepare` step below. |
+| `run <job> … -- <command>` | One collecting step in the copy, through `.munshot/job.mjs run`. A **read guard** runs in every Node process of the step: reading, listing or testing for a file of `main` that the copy did not check out **fails the step**, even if the script catches the error, so a job can never mistake a file it was not given for one that does not exist. |
+| `save <job> …` | The only step given `GCR_GITHUB_TOKEN`: `.munshot/job.mjs save`, unchanged (below), after checking every saved path was checked out whole. Then the copy is deleted. A copy of any branch but `main` (a trial) is never saved. |
+| `cleanup <job>` | The last step, whatever happened: deletes the copy if a failed step left it. A later start also removes this job's leftover and any copy older than six hours. |
+
+The launcher never runs git in Munshot's own checkout and writes nothing into it.
+
+Measured on 19 December 2026 with a copy of this branch (start and collecting steps, no save):
+
+| Job | Time | Downloaded | Largest process |
+| --- | --- | --- | --- |
+| rss-news-refresh | 17.8 s | 15.4 MB | 587 MB |
+| nse-announcements-refresh | 9.4 s | 8.3 MB | 120 MB |
+| private-company-news | 8.2 s | 15.5 MB | 190 MB |
+
+A new script or data file a job starts reading is caught on its first run (the step fails and names
+the file, nothing is saved): add it to that job's `data` in `.munshot/sparse.json` on `main`.
+`scripts/verify-munshot-launcher.mjs` tests the launcher; `scripts/verify-munshot-jobs.mjs` checks every
+job file against its GitHub copy and against `.munshot/sparse.json`.
+
+Inside the copy, the shared steps live in one script on `main`, `.munshot/job.mjs`:
+
+| Step | What it does |
+| --- | --- |
+| `prepare` | Node 22 (the setup-node step, else Node v22.24.0 from nodejs.org checked against its pinned SHA-256), curl for the jobs whose scripts use it, and the commit this run starts from. Run by `launcher.mjs start`. |
 | `run` | One collecting step. The key is removed from its environment whatever the runner passes. If the source refuses the runner (the same exit code the GitHub copy turns into a warning), nothing later runs and nothing is saved. |
 | `save` | The only step given `GCR_GITHUB_TOKEN`. Saves the job's data files to `main` from a temporary copy (below), then starts on GitHub the jobs that follow this one there. |
 
@@ -75,7 +106,7 @@ each job there, through `workflow_dispatch` (each keeps its own one-at-a-time gr
 | nse-announcements-refresh | Announcement index refresh, News capture recovery, Theme tracker |
 | sector-kpis-refresh | Announcement index refresh |
 | private-deals-refresh | Theme tracker |
-| the other nine | nothing besides Deploy |
+| the other eight | nothing besides Deploy |
 
 Two details keep these runs the same as after a GitHub capture:
 
@@ -106,7 +137,10 @@ is missing, so a new follower on GitHub cannot be forgotten here.
 | framework-ideas-archive | `53 5,11,17,23 * * *` | `23 */6 * * *` | — | yes |
 | dcf-dash-sync | `7 9 * * *` | `37 3 * * *` | — | yes |
 | theme-tracker | `53 * * * *` (hourly) | `53 * * * *` (hourly) | curl | yes |
-| private-market-funding-copy | **none** (by hand only) | `17 * * * *` | a GitHub read key | **no — stays on GitHub.** Its copy step reads Sattva's release through GitHub's GraphQL API, which needs a key, and a collecting step may not have `GCR_GITHUB_TOKEN`. The Munshot copy has no timer, so it cannot run on its own. |
+
+**private-market-funding-copy stays on GitHub** and has no Munshot job: its copy step reads Sattva's
+release through GitHub's GraphQL API, which needs a key, and a collecting step may not have
+`GCR_GITHUB_TOKEN`.
 
 An hourly Munshot timer fires at its minute past each Indian hour, which is half an hour away from the
 same minute on GitHub (`20 * * * *` is :20 IST on Munshot and :50 IST on GitHub); the cadence is the
@@ -118,13 +152,14 @@ Screener's classification pages and the theme market reader refuse node's fetch.
 `prepare` installs it once with `apt-get install curl` (Debian's signed packages, as root). If you
 would rather Munshot add curl to the runner image, do that and the step does nothing.
 
-Memory: the heaviest step measured here (splitting the news archive) peaked at about 800 MB, inside
-the 4 GB limit.
+Memory: each job has a 4 GB limit. The heaviest process measured (the RSS capture) peaked at about
+600 MB; with the launcher the news split works on the checked-out news files only.
 
 ## Switching a job on
 
 1. Make sure `GCR_GITHUB_TOKEN` is saved in Munshot.
-2. Start the job by hand once. A good run's save step ends with `Saved <commit> to main` and, where
+2. In Munshot, schedule the job from the branch **`munshot-launcher`** (never `main`), then start it by
+   hand once. A good run's save step ends with `Saved <commit> to main` and, where
    it has follow-ups, `Follow-up <name>: started on GitHub` for each.
 3. Leave its timer on. While both copies run, either one can lose a race and show one red run saying
    `main changed … of this job's files`; nothing is lost. **The GitHub timer stays on until the owner

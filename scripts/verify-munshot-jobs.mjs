@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// The Munshot Actions copies of batch-1 jobs (.munshot/workflows/) and their shared steps
-// (.munshot/job.mjs), checked offline:
+// The Munshot Actions jobs of batch 1 (munshot-launcher/.munshot/workflows/, published to the small
+// branch munshot-launcher with launcher.mjs), their per-job file lists (.munshot/sparse.json) and the
+// shared steps (.munshot/job.mjs), checked offline:
 //   1. each copy runs the same scripts on the same timer as its GitHub copy (Munshot reads its timer in
 //      Indian time, GitHub in UTC: the moments must match, and an hourly timer keeps its minute), saves exactly the same
 //      paths, starts on GitHub every job that follows the GitHub copy there (Deploy through the push
@@ -24,8 +25,11 @@ import { workflowCatalog } from './check-workflow-health.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BATCH = ['rss-news-refresh', 'market-news-refresh', 'private-deals-refresh', 'private-company-news', 'private-company-profiles',
-  'private-market-funding-copy', 'sector-kpis-refresh', 'fundamentals-refresh', 'fpi-activity-refresh', 'sheet-history-refresh',
+  'sector-kpis-refresh', 'fundamentals-refresh', 'fpi-activity-refresh', 'sheet-history-refresh',
   'nse-announcements-refresh', 'framework-ideas-archive', 'dcf-dash-sync', 'theme-tracker'];
+// The jobs live on the launcher branch, never on main (Munshot would download main's whole history).
+const JOBS = 'munshot-launcher/.munshot/workflows';
+const SPARSE = JSON.parse(fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), '.munshot/sparse.json'), 'utf8')).jobs;
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const crons = (text) => new Set([...text.matchAll(/^\s+-\s+cron:\s*["']([^"']+)["']/gm)].map((m) => m[1]));
 const scriptsRun = (text) => new Set([...text.matchAll(/\bnode\s+(?:--[\w=-]+\s+)*(scripts\/[\w./-]+\.mjs)/g)].map((m) => m[1]).filter((s) => s !== 'scripts/request-follow-ups.mjs'));
@@ -112,16 +116,18 @@ const deploy = pushPaths(read('.github/workflows/deploy.yml'));
 assert(deploy.paths.includes('public/**'), 'a push under public/ starts Deploy');
 const verify = pushPaths(read('.github/workflows/verify.yml'));
 assert.deepEqual(verify.ignore, ['public/data/**'], 'a data-only push does not start the full Verify suite');
-assert.deepEqual(fs.readdirSync(path.join(ROOT, '.munshot/workflows')).sort(), BATCH.map((id) => `${id}.yml`).sort(), 'one Munshot copy per batch-1 job, and no other');
+assert.deepEqual(fs.readdirSync(path.join(ROOT, JOBS)).sort(), BATCH.map((id) => `${id}.yml`).sort(), 'one Munshot job per batch-1 job, and no other');
+assert(!fs.existsSync(path.join(ROOT, '.munshot/workflows')), 'main holds no Munshot job: they run from the launcher branch');
+for (const id of KEPT_ON_GITHUB) assert(!BATCH.includes(id) && fs.existsSync(path.join(ROOT, `.github/workflows/${id}.yml`)), `${id} stays on GitHub`);
+assert.deepEqual(Object.keys(SPARSE).sort(), [...BATCH].sort(), 'every job, and no other, lists what it needs from main');
 const followed = new Set();
 for (const id of BATCH) {
-  const gh = read(`.github/workflows/${id}.yml`), mu = read(`.munshot/workflows/${id}.yml`);
+  const gh = read(`.github/workflows/${id}.yml`), mu = read(`${JOBS}/${id}.yml`);
   assert.match(mu, /^\s+runs-on: \[self-hosted, linux, muns\]$/m, `${id}: runs on the Munshot runner`);
   assert.match(mu, /^\s{2}workflow_dispatch:\s*$/m, `${id}: can be started by hand`);
   assert.match(gh, /^\s{2}workflow_dispatch:/m, `${id}: the GitHub copy keeps its manual start as the backup`);
   assert(crons(gh).size, `${id}: the GitHub timer stays on in this change`);
-  if (KEPT_ON_GITHUB.has(id)) assert.equal(crons(mu).size, 0, `${id}: stays on GitHub, so its Munshot copy has no timer`);
-  else if ([...crons(gh)].every((c) => c.trim().split(/\s+/)[1] === '*')) {
+  if ([...crons(gh)].every((c) => c.trim().split(/\s+/)[1] === '*')) {
     same(crons(mu), crons(gh), `${id}: hourly, at the same minute past each hour as the GitHub copy`);
     assert.match(mu, /^\s+# Hourly, at the same minute past each hour/m, `${id}: says how its timer is read`);
   } else {
@@ -140,7 +146,7 @@ for (const id of BATCH) {
   }
   assert.equal(groupOf(mu), groupOf(gh), `${id}: the same one-at-a-time group`);
   assert.equal(nameOf(mu), `${nameOf(gh)} (Munshot)`);
-  const saveLine = mu.match(/run: node \.munshot\/job\.mjs save (\S+) --message "([^"]+)" --paths ([^\n]*?)(?: --follow-ups ([^\n]*))?$/m);
+  const saveLine = mu.match(/run: node launcher\.mjs save (\S+) --message "([^"]+)" --paths ([^\n]*?)(?: --follow-ups ([^\n]*?))?( --keep-copy)?$/m);
   assert(saveLine, `${id}: one save step`);
   assert.equal(saveLine[1], id);
   const paths = saveLine[3].trim().split(/\s+/), follows = (saveLine[4] || '').trim().split(/\s+/).filter(Boolean);
@@ -168,12 +174,22 @@ for (const id of BATCH) {
   // The key: in the save step's env and nowhere else; no other secret, no GitHub runner token.
   const code = mu.split('\n').filter((line) => !/^\s*#/.test(line)).join('\n');
   assert.equal(code.match(/GCR_GITHUB_TOKEN/g).length, 2, `${id}: the key is set once (its env name and its secret)`);
-  assert.match(mu, /env:\n\s+GCR_GITHUB_TOKEN: \$\{\{ secrets\.GCR_GITHUB_TOKEN \}\}\n\s+run: node \.munshot\/job\.mjs save /, `${id}: the key goes only to the save step`);
+  assert.match(mu, /env:\n\s+GCR_GITHUB_TOKEN: \$\{\{ secrets\.GCR_GITHUB_TOKEN \}\}\n\s+run: node launcher\.mjs save /, `${id}: the key goes only to the save step`);
   assert.equal(code.match(/secrets\./g).length, 1, `${id}: no other secret`);
   assert(!/github\.token|CLOUDFLARE|bseindia/i.test(mu), `${id}: no runner token, no Cloudflare key, no BSE`);
-  for (const run of mu.matchAll(/^\s+run: (.*)$/gm)) assert.match(run[1], /^node \.munshot\/job\.mjs (?:prepare|run|save) /, `${id}: every step goes through the shared script`);
-  assert.equal(mu.match(/job\.mjs prepare /g).length, 1);
-  assert(mu.indexOf('job.mjs prepare') < mu.indexOf('job.mjs run'), `${id}: prepare comes first`);
+  const runs = [...mu.matchAll(/^\s+run: (.*)$/gm)].map((m) => m[1]);
+  for (const line of runs) assert.match(line, new RegExp(`^node launcher\\.mjs (?:start|run|save|cleanup) ${id}(?: |$)`), `${id}: every step goes through the launcher, for this job`);
+  assert.equal(runs.filter((l) => l.startsWith('node launcher.mjs start ')).length, 1, `${id}: one start`);
+  assert(runs[0].startsWith('node launcher.mjs start '), `${id}: the copy of main is made first`);
+  assert.equal(runs.at(-1), `node launcher.mjs cleanup ${id}`, `${id}: the copy is deleted last`);
+  assert.match(mu, /- name: "Delete the temporary copy of main"\n\s+if: always\(\)\n\s+run: node launcher\.mjs cleanup /, `${id}: whatever happened`);
+  // A step after the save needs the copy kept for it; otherwise save deletes it.
+  const afterSave = runs.slice(runs.findIndex((l) => l.startsWith('node launcher.mjs save ')) + 1, -1);
+  assert.equal(Boolean(saveLine[5]), afterSave.length > 0, `${id}: --keep-copy exactly when a step follows the save`);
+  // What the job needs from main: its scripts (the launcher adds what they import) and every path it saves, whole.
+  same(SPARSE[id].scripts, scriptsRun(mu), `${id}: .munshot/sparse.json names the scripts this job runs`);
+  for (const p of paths) assert(SPARSE[id].data.includes(p) || SPARSE[id].data.includes(`${p}/`), `${id}: saves ${p}, so .munshot/sparse.json lists it whole`);
+  for (const p of [...SPARSE[id].scripts, ...SPARSE[id].data]) assert(fs.existsSync(path.join(ROOT, p)) || p === 'public/data/market-news.parts/', `${id}: ${p} is on main`);
 }
 for (const f of followed) assert.match(read(`.github/workflows/${f}`), /^\s{2}workflow_dispatch:/m, `${f} can be started by a dispatch`);
 assert(!FOLLOW_UPS.includes('newsletter-refresh.yml'), 'newsletter processing is woken through its workflow_run check, never dispatched');

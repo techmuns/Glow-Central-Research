@@ -1,0 +1,38 @@
+name: Munshot launcher publish
+
+# GLOW-OWNED. Copies the munshot-launcher/ folder of main (launcher.mjs, its README and the Munshot job
+# files) to the small branch munshot-launcher, where the Munshot Actions jobs are scheduled. Munshot
+# downloads the full history of the branch a job is scheduled on, and main's is about 72 GB, so that
+# branch never holds main's history: each publish is one commit on top of the branch's own previous
+# one (scripts/publish-munshot-launcher.mjs). Checks out only that folder, one commit deep, without
+# other file contents. Its push is made with GitHub's own workflow key, so it starts no other workflow.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "munshot-launcher/**"
+      - "scripts/publish-munshot-launcher.mjs"
+  workflow_dispatch:
+
+concurrency:
+  group: munshot-launcher-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            munshot-launcher
+            scripts/publish-munshot-launcher.mjs
+          sparse-checkout-cone-mode: false
+      - name: Publish munshot-launcher/ to the munshot-launcher branch
+        run: node scripts/publish-munshot-launcher.mjs

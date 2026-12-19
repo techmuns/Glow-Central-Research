@@ -256,7 +256,7 @@ export function run(job, args, { cwd = process.cwd(), env = process.env, log = c
   if (result.error) fail(`The step could not start (${result.error.code || result.error.message})`);
   if (result.signal) fail(`The step was stopped by ${result.signal}`);
   const peak = memoryPeak();
-  if (peak) log(`Memory peak of this job so far: ${mb(peak)}.`);
+  if (peak) log(`Memory peak of this runner's memory group so far (the job's own where the runner gives each job one): ${mb(peak)}.`);
   return result.status;
 }
 
@@ -282,7 +282,7 @@ export function save(job, args, { cwd = process.cwd(), env = process.env, log = 
     const result = spawnSync(process.execPath, ['.munshot/job.mjs', 'save', job, ...args], { cwd: repo, env: saveEnv, stdio: 'inherit' });
     if (result.error) fail(`The save step could not start (${result.error.code || result.error.message})`);
     const peak = memoryPeak();
-    if (peak) log(`Memory peak of this job: ${mb(peak)}.`);
+    if (peak) log(`Memory peak of this runner's memory group (the job's own where the runner gives each job one): ${mb(peak)}.`);
     return result.status ?? 1;
   } finally {
     if (!keep) { fs.rmSync(dir, { recursive: true, force: true }); log(`Deleted the copy of main for ${job}.`); }
