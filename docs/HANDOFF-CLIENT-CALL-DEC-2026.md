@@ -877,6 +877,12 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   The folder `munshot-launcher/` on main is the branch's source, copied by
   `munshot-launcher-publish.yml`. Size plan: `docs/REPO-SIZE-PLAN.md` (GitHub reports ~81 GB; ~229 data
   commits a day rewrite ~1.26 GB of files; seven files/folders are ~1.1 GB of that).
+- **19 Dec 2026 — Telegram archive merged again; Munshot batch 1 on main** — after #1697, #1700 and #1702,
+  the Telegram archive job (run 50494807010) passed every check and merged its pull request (#1572) at
+  14:14 UTC, its first success since 20 Nov. #1695 (the 13 Munshot job copies, the shared save script and
+  the IST timers) merged at 14:25 UTC after one re-run of a browser test that fails now and then (the
+  embedded Framework page stayed on "Loading" when one of its code files was cut off; it passed on main
+  at the same time). Every GitHub timer is still on.
 
 ## Full transcript (as shared by the user, unedited)
 
