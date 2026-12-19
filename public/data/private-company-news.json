@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T22:53:40.146Z",
+ "newsCapturedAt": "2026-12-19T02:19:36.004Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:mint:www.livemint.com/market/stock-market-news/incred-holdings-vs-poonawalla-fincorp-incred-holdings-ipo-nbfc-stock-11797593929380.html:private:incredholdings",
+   "entityId": "private:incredholdings",
+   "company": "InCred Holdings",
+   "categories": [
+    "private-investment"
+   ],
+   "at": "2026-12-19T01:30:42.000Z",
+   "firstSeenAt": "2026-12-19T02:19:36.004Z",
+   "title": "InCred Holdings vs Poonawalla Fincorp: which NBFC stock is better?",
+   "summary": "InCred Holdings lists on 16 December, and Poonawalla Fincorp is valued at five times its IPO price. We compare both NBFCs on growth, profit, NPAs, returns, dividends, and valuation.",
+   "url": "https://www.livemint.com/market/stock-market-news/incred-holdings-vs-poonawalla-fincorp-incred-holdings-ipo-nbfc-stock-11797593929380.html",
+   "publisher": "Mint"
+  },
   {
    "id": "pcn:14106137:private:incredholdings",
    "entityId": "private:incredholdings",
@@ -497,5 +511,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2026-12-18T22:54:54.877Z"
+ "generatedAt": "2026-12-19T02:20:50.424Z"
 }

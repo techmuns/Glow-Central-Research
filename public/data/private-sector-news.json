@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-18T22:53:40.146Z",
+ "newsCapturedAt": "2026-12-19T02:19:36.004Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 438,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/second-google-engineer-resigns-publicly-amid-ai-concerns-11797645453062.html",
+     "title": "Second Google engineer resigns publicly amid AI concerns",
+     "url": "https://www.livemint.com/companies/second-google-engineer-resigns-publicly-amid-ai-concerns-11797645453062.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T01:57:32.000Z",
+     "firstSeenAt": "2026-12-19T02:19:36.004Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-says-two-japan-chip-materials-companies-committed-to-investing-in-india-govt-to-call-meta-on-restri",
      "title": "Govt to call Meta on AI 'restrictive' policy",
@@ -1569,15 +1578,6 @@
      "url": "https://www.business-standard.com/technology/tech-news/google-to-allow-us-schools-to-opt-out-of-ai-tools-under-ftc-deal-terms-126121601705_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-16T18:18:08.000Z",
-     "firstSeenAt": "2026-12-16T19:18:26.185Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/anthropic-in-talks-for-17bn-financing-to-purchase-nvidia-ai-chips-126121601675_1.html",
-     "title": "Anthropic in talks for $17bn financing to purchase Nvidia AI chips",
-     "url": "https://www.business-standard.com/companies/news/anthropic-in-talks-for-17bn-financing-to-purchase-nvidia-ai-chips-126121601675_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T17:46:54.000Z",
      "firstSeenAt": "2026-12-16T19:18:26.185Z",
      "term": "AI"
     }
@@ -4291,8 +4291,17 @@
    ]
   },
   "Financial Services": {
-   "count": 120,
+   "count": 121,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/8th-pay-commission-ripple-effect-which-sectoral-mutual-funds-could-benefit-from-higher-salaries-and-pension-payouts-11797641080734.html",
+     "title": "8th Pay Commission ripple effect: Which sectoral mutual funds could benefit from higher salaries and pension payouts?",
+     "url": "https://www.livemint.com/money/personal-finance/8th-pay-commission-ripple-effect-which-sectoral-mutual-funds-could-benefit-from-higher-salaries-and-pension-payouts-11797641080734.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T02:09:52.000Z",
+     "firstSeenAt": "2026-12-19T02:19:36.004Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/short-vs-long-duration-debt-mutual-funds-which-attracted-more-money-in-2026-amid-interest-rate-hikes-check-top-schemes-11797570305607.html",
      "title": "Short vs long-duration debt mutual funds: Which attracted more money in 2026 amid interest rate hikes? Check top schemes",
@@ -4553,15 +4562,6 @@
      "at": "2026-12-11T15:05:39.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/high-fd-interest-rate-top-nbfc-offers-8-40-returns-to-senior-citizens-check-calculator-11796985120389.html",
-     "title": "High FD interest rate: Top NBFC offers 8.40% returns to senior citizens | Check calculator",
-     "url": "https://www.livemint.com/money/personal-finance/high-fd-interest-rate-top-nbfc-offers-8-40-returns-to-senior-citizens-check-calculator-11796985120389.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T10:41:36.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-19T00:54:50.378Z"
+ "generatedAt": "2026-12-19T02:20:51.535Z"
 }
