@@ -7,6 +7,11 @@
   "name": "glow-central-research",
   "compatibility_date": "2026-05-23",
   "main": "worker/entry.js",
+  // deploy.yml is this Worker's only publisher. Cloudflare's Git build (Workers Builds) of a plain
+  // clone has none of the prepared reader files deploy.yml installs, and replacing deploy.yml's
+  // upload left Mutual Funds on the 15 October 2026 release. The check refuses only that build's
+  // production deploy; GitHub uploads, dry runs and local dev pass. See the script.
+  "build": { "command": "node scripts/check-deploy-publisher.mjs", "watch_dir": "scripts/check-deploy-publisher.mjs" },
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "durable_objects": {
     "bindings": [
