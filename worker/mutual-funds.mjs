@@ -1,14 +1,34 @@
 import { MF_OBJECT,MF_ENDPOINT,MF_WORKFLOW,MF_SCANNER_WORKFLOW,MF_ORIGIN,validIsin } from './mutual-funds-model.mjs';
 import { boundedJson } from '../public/js/data/family-book-contract.js';
 import { breakoutCollectorIdentity } from './breakout-auth.mjs';
-import { withTag,tagged,revalidate } from './http.mjs';
+import { withTag,tagged,revalidate,contentTag } from './http.mjs';
 import { authoriseMutualFundsReader } from './mutual-funds-auth.mjs';
 import { scannerOperationalStatus } from './mutual-funds-scanner-model.mjs';
-import { githubMutualFunds } from './mutual-funds-github.mjs';
-import { readerKeys,encode64 } from './mutual-funds-seal.mjs';
+import { githubMutualFunds,mfSnapshot,mfPageCode,SNAPSHOT_TAG_BASIS,PAGE_STABLE_FOR } from './mutual-funds-github.mjs';
+import { readerKeys,encode64,hash } from './mutual-funds-seal.mjs';
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store'}});
+// A page whose content is fixed by stated inputs is tagged from them; any other
+// payload keeps the full content hash.
+function snapshotTag(payload) {
+  const basis=payload?.[SNAPSHOT_TAG_BASIS];
+  if(!basis)return withTag(payload);
+  const tag=contentTag(JSON.stringify(basis));payload.meta.contentTag=tag;
+  return {body:JSON.stringify(payload),tag};
+}
 const privateReply=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'private, no-store',vary:'Authorization','x-content-type-options':'nosniff'}});
-export async function handleMutualFunds(request,env,{identity=breakoutCollectorIdentity,authorise=authoriseMutualFundsReader,fetcher=fetch}={}) {
+// A public list page, kept at the edge for as long as it provably stays the same
+// (pageStableFor, at most five minutes) and keyed by the published index's digest.
+// A Worker copy started by a new deployment then answers without unpacking the
+// 1,500-company index at all. Only public pages; never a private read. The key
+// carries the page code's fingerprint, so a page of an older shape is never served.
+async function edgePageKey(url,snapshot) {
+  // The scope is read exactly as githubMutualFunds reads it: an `isins` parameter, even an
+  // empty one, is a company scope (no rows), never the unscoped first page.
+  const id=snapshot.manifest.files[snapshot.manifest.publicIndex],scoped=url.searchParams.has('isins');
+  const scope=scoped?'isins:'+[...new Set(url.searchParams.get('isins').split(',').filter(Boolean))].sort().join(','):'cursor:'+(url.searchParams.get('cursor')||'');
+  return new Request(`${MF_ORIGIN}/api/mutual-funds/page-cache?code=${mfPageCode()}&snapshot=${id}&delivery=${snapshot.delivery||'release'}&scope=${await hash(new TextEncoder().encode(scope))}`);
+}
+export async function handleMutualFunds(request,env,{identity=breakoutCollectorIdentity,authorise=authoriseMutualFundsReader,fetcher=fetch,edgeCache=globalThis.caches?.default}={}) {
   const url=new URL(request.url);
   if(url.pathname==='/api/mutual-funds/publishing-key') {
     if(request.method!=='GET')return reply({ok:false},405);
@@ -42,11 +62,22 @@ export async function handleMutualFunds(request,env,{identity=breakoutCollectorI
     const ids=url.searchParams.has('isins')?url.searchParams.get('isins').split(',').filter(Boolean):null;
     if(ids && (ids.length>250||ids.some(id=>!validIsin(id))))return reply({ok:false},400);
     if(env.GH_REPO) {
-      const payload=await githubMutualFunds(request,env,{privateRead,fetcher});
+      const pageRead=url.pathname==='/api/mutual-funds'&&edgeCache;
+      const snapshot=pageRead?await mfSnapshot(request,env,{fetcher}):undefined;
+      const pageKey=snapshot?await edgePageKey(url,snapshot):null;
+      if(pageKey) {
+        const kept=await edgeCache.match(pageKey).catch(()=>null);
+        const tag=kept?.headers.get('x-mf-page-tag');
+        if(kept&&/^[a-f0-9]{16}$/.test(tag||''))return revalidate(request,tagged(await kept.text(),tag,0),'github-snapshot-edge');
+        await kept?.body?.cancel();
+      }
+      const payload=snapshot===null?null:await githubMutualFunds(request,env,{privateRead,fetcher,snapshot});
       if(payload) {
         if(url.pathname==='/api/mutual-funds/health')return reply({...payload.meta,schedule:{runtime:'github-actions',started:false}},payload.meta.health.state==='current'?200:503);
         if(privateRead)return privateReply(payload);
-        const {body,tag}=withTag(payload);return revalidate(request,tagged(body,tag,0),'github-snapshot');
+        const {body,tag}=snapshotTag(payload),seconds=pageKey&&payload[SNAPSHOT_TAG_BASIS]?payload[PAGE_STABLE_FOR]?.()||0:0;
+        if(seconds>=30)await edgeCache.put(pageKey,new Response(body,{headers:{'content-type':'application/json','cache-control':`public, max-age=${seconds}`,'x-mf-page-tag':tag}})).catch(()=>{});
+        return revalidate(request,tagged(body,tag,0),'github-snapshot');
       }
       // Only until the first verified GitHub publication: retain existing reads
       // during the transfer. No capture endpoint or alarm can write or re-arm.

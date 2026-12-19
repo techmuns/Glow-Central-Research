@@ -4113,6 +4113,12 @@
    "why": "This is a land/property acquisition by an established industrial parks developer, not a startup funding round.",
    "method": "auto",
    "checkedAt": "2026-12-19T00:52:52.471Z"
+  },
+  "ussupplementsfirm": {
+   "name": "US supplements firm",
+   "why": "This is an acquisition by a listed Indian pharma company of a US firm, not an Indian startup funding round.",
+   "method": "auto",
+   "checkedAt": "2026-12-19T13:33:17.480Z"
   }
  },
  "notFound": {
@@ -4629,8 +4635,13 @@
     "at": "2026-12-19T06:54:59.383Z",
     "result": "not-found",
     "why": "Sources only confirm the acquisition headline; no details on what By Melento builds or does"
+   },
+   "ussupplementsfirm": {
+    "name": "US supplements firm",
+    "at": "2026-12-19T13:33:17.480Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-19T06:54:59.383Z"
+  "lastRunAt": "2026-12-19T13:33:17.480Z"
  }
 }

@@ -207,9 +207,32 @@ async function dragFill(page, kind, source, target, field, { cancel = false, dur
     a = await handle.boundingBox();
   }
   if (!a) throw Error(`the fill handle for ${source} ${field} never had a box`);
-  const b = await cell(page, kind, target, field).evaluate(el => { const r = el.closest('td').getBoundingClientRect(); return { y: r.y + r.height / 2 }; });
+  let b = await cell(page, kind, target, field).evaluate(el => { const r = el.closest('td').getBoundingClientRect(); return { y: r.y + r.height / 2 }; });
   await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
   await page.mouse.down();
+  // The press must land on the handle for a gesture to exist at all. A repaint or a status line
+  // changing height between measuring the 16px handle and pressing can move it from under the
+  // pointer (seen twice in CI, never locally); that is this harness aiming at a stale box, not the
+  // fill failing. Re-aim once, say so in the log, and if the press still starts nothing, fail with
+  // what was under the pointer so the next failure explains itself.
+  const began = () => page.evaluate(() => document.body.classList.contains('sheet-filling'));
+  for (let tries = 0; !(await began()); tries += 1) {
+    const under = await page.evaluate(({ x, y }) => {
+      const el = document.elementFromPoint(x, y);
+      return el ? `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : ''}${el.dataset?.sheetField ? `[${el.dataset.sheetKey}/${el.dataset.sheetField}]` : ''}` : 'nothing';
+    }, { x: a.x + a.width / 2, y: a.y + a.height / 2 });
+    await page.mouse.up();
+    if (tries >= 1) throw Error(`pressing the fill handle for ${source} ${field} started no fill; under the pointer: ${under}`);
+    console.log(`  (re-aiming the fill handle for ${source} ${field}: the press landed on ${under})`);
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    await handle.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
+    await handle.hover();
+    a = await handle.boundingBox();
+    if (!a) throw Error(`the fill handle for ${source} ${field} lost its box`);
+    b = await cell(page, kind, target, field).evaluate(el => { const r = el.closest('td').getBoundingClientRect(); return { y: r.y + r.height / 2 }; });
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await page.mouse.down();
+  }
   await page.mouse.move(a.x + a.width / 2, b.y, { steps: 8 });
   if (during) await during();
   if (cancel) await page.keyboard.press('Escape');
@@ -516,8 +539,13 @@ try {
     ok('drag preview has not saved any destination', await a.page.evaluate(async ({ key, old }) => (await import('/js/core/research-sheet.js')).value(key, 'methodology') === old, { key: second, old: originalSecond }));
     await a.page.evaluate(async key => (await import('/js/core/research-sheet.js')).set(key, 'reference', 'Unrelated edit', 'Ravi'), fourth);
   } });
-  ok('release copies the entered text into just the selected rows', await waitFor(async () => [second, third].every(k => sheetStore.snapshot().values[k]?.methodology?.value === 'DCF'))
-    && sheetStore.snapshot().values[fourth]?.methodology?.value !== 'DCF');
+  // Read the server once this device's queued edits have been sent: on a loaded runner the
+  // fill's save can outlast a fixed wall-clock window while being perfectly healthy.
+  const fillSync = await drainSheet(a.page);
+  ok('release copies the entered text into just the selected rows', fillSync.pending === 0 && !fillSync.error
+    && await waitFor(async () => [second, third].every(k => sheetStore.snapshot().values[k]?.methodology?.value === 'DCF'))
+    && sheetStore.snapshot().values[fourth]?.methodology?.value !== 'DCF',
+    JSON.stringify({ ...fillSync, server: [second, third, fourth].map(k => sheetStore.snapshot().values[k]?.methodology?.value ?? null) }));
   await b.page.evaluate(async () => (await import('/js/core/research-sheet.js')).syncNow({ force: true }));
   ok('filled values reach another device through the shared store', await waitFor(async () => (await cell(b.page, 'portfolio', second, 'methodology').innerText()).trim() === 'DCF'));
   ok('unrelated edits survive a drag and drop', sheetStore.snapshot().values[fourth]?.reference?.value === 'Unrelated edit');
@@ -558,8 +586,11 @@ try {
   await search.fill('Fill subset');
   await a.page.waitForFunction(() => document.querySelectorAll('[data-sheet-table=portfolio] tbody tr[data-row-key]').length === 3);
   await dragFill(a.page, 'portfolio', first, fifth, 'reference');
-  ok('filtered fill follows displayed order and skips hidden rows', await waitFor(async () => [third, fifth].every(k => sheetStore.snapshot().values[k]?.reference?.value === 'FY28'))
-    && sheetStore.snapshot().values[fourth]?.reference?.value === 'Unrelated edit');
+  const subsetSync = await drainSheet(a.page);
+  ok('filtered fill follows displayed order and skips hidden rows', subsetSync.pending === 0 && !subsetSync.error
+    && await waitFor(async () => [third, fifth].every(k => sheetStore.snapshot().values[k]?.reference?.value === 'FY28'))
+    && sheetStore.snapshot().values[fourth]?.reference?.value === 'Unrelated edit',
+    JSON.stringify({ ...subsetSync, server: [first, third, fourth, fifth].map(k => sheetStore.snapshot().values[k]?.reference?.value ?? null) }));
   await a.page.evaluate(async key => (await import('/js/core/research-sheet.js')).set(key, 'targetWeight', 0, 'Ravi'), first);
   await waitFor(async () => (await cell(a.page, 'portfolio', first, 'targetWeight').innerText()).trim() === '0.0%');
   await fillHandle(a.page, 'portfolio', first, 'targetWeight').focus();
@@ -913,8 +944,15 @@ try {
   // read the target's position from a row that is still attached — a repaint landing between
   // resolving the cell and measuring it measured a detached row, whose rectangle is all zeros.
   await c.page.waitForFunction(() => !document.querySelector('[data-sheet-table="portfolio"] [data-score-table]')?.hasAttribute('data-rows-pending'));
-  await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').hover();
-  const th = await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').boundingBox();
+  // The handle is measured the same way: a repaint between hover() and boundingBox() leaves a
+  // detached node with no box (seen in CI as "Cannot read properties of null (reading 'x')").
+  let th = null;
+  for (let i = 0; i < 10 && !th; i++) {
+    if (i) await c.page.evaluate(() => new Promise(done => requestAnimationFrame(done)));
+    await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').hover();
+    th = await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').boundingBox();
+  }
+  if (!th) throw Error(`the fill handle for ${offlineKeys[0]} reference never had a box on the mobile sheet`);
   let ty = 0;
   for (let i = 0; i < 50 && !ty; i++) {
     ty = await cell(c.page, 'portfolio', offlineKeys[1], 'reference').evaluate(el => {

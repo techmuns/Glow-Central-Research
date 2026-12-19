@@ -836,6 +836,35 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   review, All Alerts and the on-demand Framework answer read both broker files (the full 60 days); the
   team brief, whose code is locked to Sattva's, counts brokers over the last 30 days, the window it was
   written for. A same-run retry keeps its back-off if the run ends before the retry starts.
+- **19 Dec 2026 — Mutual Funds "Worker exceeded resource limits" (error 1102)** — between 16:09 and 16:11
+  IST `/api/mutual-funds` failed several times. Cause: the site is on Cloudflare's free Worker plan (about
+  10 ms of computer time a request, 128 MB of memory), and every one of the 7 pages of the 1,527-company list
+  unlocked, unzipped and read the whole file again: about 47 ms a page, and ~70–94 MB with 7 pages at once.
+  Fix (separate from #1696): the file is unpacked once per Worker copy and shared by every page and by
+  pages asked for at the same time; a page is also kept in Cloudflare's short-term cache for at most five
+  minutes, and only while no freshness label on it could change; private (signed-in) data is never shared or
+  kept. Measured: about 7.5 ms a page. Answers are unchanged. Test: `verify-mutual-funds-worker-budget.mjs`.
+  Live after merging (#1698): 7 pages at once, 4 times over — 28 of 28 answered, all from Cloudflare's
+  short-term copy, median 0.1 s (before: several 1102 errors).
+- **19 Dec 2026 — Telegram archive still not merging** — the job itself works; it stops because the full
+  test run on its pull request must pass. On 17–19 Dec two tests failed it: the broker alerts test (fixed by
+  #1697, merged 11:00 UTC, after the last try) and the sheet's "drag to fill down" browser test, which fails
+  now and then on a busy machine (twice in 37 recent runs, both on the Telegram pull request; reproduced here
+  by running 2–3 copies at once). Causes in the test, not the sheet: most likely the press landed a few pixels off
+  the 16-pixel handle when the page moved just before it, and two checks gave the save only 8 seconds. Now
+  the test checks the drag really started (one re-aim, logged, and a clear error naming what was under the
+  pointer), and waits for this device's queued edits to be sent before reading the shared store — the
+  pattern the same file already uses for paste.
+- **19 Dec 2026 — Mutual Funds deploy, cache key and sheet tests (merged)** — #1696 (live 12:24 UTC): the page
+  now shows Nov 2026 holdings (Jul–Oct months, newest fund check 26 Nov) instead of the 15 Oct copy; a
+  Cloudflare build without the prepared files is refused. #1701 (live 12:48 UTC, from a code review of #1698):
+  an empty company list (`?isins=`) could be saved in the short-term cache under the same name as the first
+  page; now it returns 0 rows and the first page still returns 250. #1700 and #1702: the sheet's drag-to-fill
+  test re-aims once and waits for saves; the phone test waits for the handle to appear.
+- **19 Dec 2026 — Verify running out of time** — the `contracts` test job has taken 20–30 minutes every day
+  for a month against a 30-minute limit; on 19 Dec it ran out on main and twice on #1695 with every check
+  passing. Its three slowest checks (the team brief, ~6 min; General Alerts, ~4 min; the alert pool,
+  ~10 min) now run in their own job, `contracts-heavy`, beside it. Nothing is skipped or loosened.
 - **19 Dec 2026 — Munshot jobs move to a tiny launcher branch** — Munshot downloads the whole history of
   the branch a job runs on, and main's is about 72–81 GB. So the 13 Munshot jobs now run from the new
   branch `munshot-launcher` (only `launcher.mjs`, a README and the 13 job files; no data, none of main's
