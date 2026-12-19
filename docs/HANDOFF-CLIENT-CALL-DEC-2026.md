@@ -835,6 +835,16 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   the test checks the drag really started (one re-aim, logged, and a clear error naming what was under the
   pointer), and waits for this device's queued edits to be sent before reading the shared store — the
   pattern the same file already uses for paste.
+- **19 Dec 2026 — Mutual Funds deploy, cache key and sheet tests (merged)** — #1696 (live 12:24 UTC): the page
+  now shows Nov 2026 holdings (Jul–Oct months, newest fund check 26 Nov) instead of the 15 Oct copy; a
+  Cloudflare build without the prepared files is refused. #1701 (live 12:48 UTC, from a code review of #1698):
+  an empty company list (`?isins=`) could be saved in the short-term cache under the same name as the first
+  page; now it returns 0 rows and the first page still returns 250. #1700 and #1702: the sheet's drag-to-fill
+  test re-aims once and waits for saves; the phone test waits for the handle to appear.
+- **19 Dec 2026 — Verify running out of time** — the `contracts` test job has taken 20–30 minutes every day
+  for a month against a 30-minute limit; on 19 Dec it ran out on main and twice on #1695 with every check
+  passing. Its three slowest checks (the team brief, ~6 min; General Alerts, ~4 min; the alert pool,
+  ~10 min) now run in their own job, `contracts-heavy`, beside it. Nothing is skipped or loosened.
 
 ## Full transcript (as shared by the user, unedited)
 

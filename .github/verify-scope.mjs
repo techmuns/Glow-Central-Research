@@ -2,7 +2,7 @@
 // WHICH PARTS OF VERIFY A PULL REQUEST NEEDS — and the runner for a narrow one.
 //
 // The techmuns org shares 20 concurrent Actions jobs across every repository, and the full Verify
-// suite is 11 jobs and ~145 job-minutes. With several agent branches re-pushing at once, runs were
+// suite was 11 jobs and ~145 job-minutes. With several agent branches re-pushing at once, runs were
 // queueing 20–35 minutes per job (26 November 2026). Most pull requests touch one corner of the
 // dashboard, so most of that suite was checking code nobody changed.
 //
@@ -138,9 +138,9 @@ export const LANES = {
 //   browser: the step runs in a browser. app: it boots the whole dashboard from / (index.html,
 //   app.js, the service worker, the landing tab and the tabs its script routes to).
 export const HEAVY = {
-  'alert-pool': { job: 'contracts', step: 'Verify the precomputed alert pool is exact and stands aside honestly' },
-  newsletter: { job: 'contracts', step: 'Verify the team brief — contract, store, fixture-built editions and the sending alarm' },
-  'general-alerts': { job: 'contracts', step: 'Verify complete General Alerts pool and scope isolation' },
+  'alert-pool': { job: 'contracts-heavy', step: 'Verify the precomputed alert pool is exact and stands aside honestly' },
+  newsletter: { job: 'contracts-heavy', step: 'Verify the team brief — contract, store, fixture-built editions and the sending alarm' },
+  'general-alerts': { job: 'contracts-heavy', step: 'Verify complete General Alerts pool and scope isolation' },
   'all-alerts-ui': { job: 'browser-tests', step: 'Verify All Alerts time horizons, source controls and portfolio calendar isolation', browser: true, app: true, tabs: ['daily-alerts', 'ai-alerts'] },
   'alert-pool-ui': { job: 'browser-tests', step: 'Verify the precomputed alert pool paints the live rows and cards without the captures', browser: true, app: true, tabs: ['daily-alerts', 'ai-alerts'] },
   // These and the portfolio shards load only the research estate on a blank page
