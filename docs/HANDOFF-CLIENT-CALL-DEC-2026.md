@@ -836,6 +836,14 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   review, All Alerts and the on-demand Framework answer read both broker files (the full 60 days); the
   team brief, whose code is locked to Sattva's, counts brokers over the last 30 days, the window it was
   written for. A same-run retry keeps its back-off if the run ends before the retry starts.
+- **19 Dec 2026 — Mutual Funds "Worker exceeded resource limits" (error 1102)** — between 16:09 and 16:11
+  IST `/api/mutual-funds` failed several times. Cause: the site is on Cloudflare's free Worker plan (about
+  10 ms of computer time a request, 128 MB of memory), and every one of the 7 pages of the 1,527-company list
+  unlocked, unzipped and read the whole file again: about 47 ms a page, and ~70–94 MB with 7 pages at once.
+  Fix (separate from #1696): the file is unpacked once per Worker copy and shared by every page and by
+  pages asked for at the same time; a page is also kept in Cloudflare's short-term cache for at most five
+  minutes, and only while no freshness label on it could change; private (signed-in) data is never shared or
+  kept. Measured: about 7.5 ms a page. Answers are unchanged. Test: `verify-mutual-funds-worker-budget.mjs`.
 
 ## Full transcript (as shared by the user, unedited)
 
