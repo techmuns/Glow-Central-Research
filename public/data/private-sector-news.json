@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-19T13:21:40.717Z",
+ "newsCapturedAt": "2026-12-19T14:20:45.341Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 433,
+   "count": 432,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/china-s-wang-yi-seeks-global-safeguards-against-unchecked-ai-development-126121900615_1.html",
@@ -2311,7 +2311,7 @@
    ]
   },
   "Traveltech": {
-   "count": 45,
+   "count": 44,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/jain-group-plans-rs-900cr-investment-in-real-estate-hospitality-in-bengal-over-four-years/articleshow/136855316",
@@ -3416,7 +3416,7 @@
    ]
   },
   "Foodtech": {
-   "count": 9,
+   "count": 8,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
@@ -3489,15 +3489,6 @@
      "at": "2026-11-22T09:51:03.000Z",
      "firstSeenAt": "2026-11-22T10:39:57.995Z",
      "term": "Restaurants"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/delhi-hc-says-restaurants-hotels-cannot-impose-mandatory-service-charges-126111901187_1.html",
-     "title": "Delhi HC says restaurants, hotels cannot impose mandatory service charges",
-     "url": "https://www.business-standard.com/india-news/delhi-hc-says-restaurants-hotels-cannot-impose-mandatory-service-charges-126111901187_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-19T14:18:40.000Z",
-     "firstSeenAt": "2026-11-19T14:58:18.542Z",
-     "term": "restaurants"
     }
    ]
   },
@@ -3723,7 +3714,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 56,
+   "count": 55,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/over-75-of-incremental-demand-driven-by-manufacturing-space-rambhia-126121700966_1.html",
@@ -4986,5 +4977,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-19T13:37:03.089Z"
+ "generatedAt": "2026-12-19T14:21:58.973Z"
 }
