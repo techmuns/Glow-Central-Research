@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-19T02:19:36.004Z",
+ "newsCapturedAt": "2026-12-19T04:28:54.359Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 86,
+   "count": 85,
    "items": [
     {
      "id": "mint:www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
@@ -1309,7 +1309,7 @@
    ]
   },
   "AI": {
-   "count": 438,
+   "count": 435,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/second-google-engineer-resigns-publicly-amid-ai-concerns-11797645453062.html",
@@ -1900,7 +1900,7 @@
    ]
   },
   "Deeptech": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/mh370-mystery-solved-researchers-claim-to-have-found-satellite-images-pointing-to-exact-crash-location-explain-why-malaysian-plane-has",
@@ -2099,15 +2099,6 @@
      "at": "2026-11-20T06:54:19.000Z",
      "firstSeenAt": "2026-11-20T07:57:29.107Z",
      "term": "space startup"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/india-deep-tech-rdif-sovereign-capital-startups-bengaluru-tech-summit-126111900147_1.html",
-     "title": "India steps up sovereign capital push to build its deep-tech ecosystem",
-     "url": "https://www.business-standard.com/technology/tech-news/india-deep-tech-rdif-sovereign-capital-startups-bengaluru-tech-summit-126111900147_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-19T03:29:27.000Z",
-     "firstSeenAt": "2026-11-19T03:41:05.329Z",
-     "term": "deep-tech"
     }
    ]
   },
@@ -3511,7 +3502,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 25,
+   "count": 24,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/india-uk-consider-corrigendum-to-resolve-bulk-scotch-whisky-duty-row/articleshow/136856943.cms",
@@ -3727,15 +3718,6 @@
      "publisher": "Business Standard",
      "at": "2026-11-19T18:11:59.000Z",
      "firstSeenAt": "2026-11-19T18:24:32.228Z",
-     "term": "whisky"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/uk-seeks-urgent-resolution-of-scotch-whisky-tariff-dispute-with-india-126111801567_1.html",
-     "title": "UK seeks urgent resolution of Scotch whisky tariff dispute with India",
-     "url": "https://www.business-standard.com/world-news/uk-seeks-urgent-resolution-of-scotch-whisky-tariff-dispute-with-india-126111801567_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-19T02:29:22.000Z",
-     "firstSeenAt": "2026-11-19T03:41:05.329Z",
      "term": "whisky"
     }
    ]
@@ -4963,7 +4945,7 @@
    ]
   },
   "Retail": {
-   "count": 6,
+   "count": 5,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/india-shields-dairy-rice-wheat-from-eu-imports-under-trade-pact/articleshow/136796449.cms",
@@ -5009,18 +4991,9 @@
      "at": "2026-11-19T10:20:55.000Z",
      "firstSeenAt": "2026-11-19T10:53:18.754Z",
      "term": "retail space"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/weight-loss-drugs-cut-uk-grocery-spending-by-1-billion-study-finds-126111900185_1.html",
-     "title": "Weight-loss drugs cut UK grocery spending by £1 billion, study finds",
-     "url": "https://www.business-standard.com/world-news/weight-loss-drugs-cut-uk-grocery-spending-by-1-billion-study-finds-126111900185_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-19T03:52:38.000Z",
-     "firstSeenAt": "2026-11-19T04:55:13.870Z",
-     "term": "grocery"
     }
    ]
   }
  },
- "generatedAt": "2026-12-19T02:20:51.535Z"
+ "generatedAt": "2026-12-19T04:30:41.895Z"
 }
