@@ -339,7 +339,7 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
   const scope = coverage.has(sym) ? 'portfolio' : 'universe';
   const label = name || sym;
   try { await fundamentals.load(); } catch { /* the brief is optional; the alert/earnings evidence still stands */ }
-  try { await brokers.load(); } catch { /* broker notes are optional too */ }
+  try { await brokers.load(); await brokers.loadOlder(); } catch { /* broker notes are optional too */ }
   try { await screen.load(); } catch { /* the screen file is the fallback brief; optional too */ }
   // G4: Screener's sector-KPI table (stores, SSSG, order book …) — optional, like the two above.
   let kpiText = '';

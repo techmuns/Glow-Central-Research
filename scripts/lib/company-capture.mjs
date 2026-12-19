@@ -163,6 +163,9 @@ export function captureCompanies(dataDir, { announcements = false, holdings = nu
     nonExchange: [...new Map(nonExchange.map(c => [c.isin, c])).values()] };
 }
 
+// Reasons a read can fail for a moment and succeed when asked again within the same run.
+const TRANSIENT_REASONS = new Set(['timeout', 'unreachable']);
+
 /** Bounded, restartable capture. Dependencies are injectable for offline failure/recovery tests. */
 export async function captureCompanySources({ dir, companies, unresolved = [], nonExchange = [], portfolio = null, registration = null, identitySources = null, request, now = Date.now,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), budgetMs = 20 * 60000,
@@ -358,8 +361,15 @@ export async function captureCompanySources({ dir, companies, unresolved = [], n
       const job = takeJob();
       if (!job || !await reserve() || stop) return;
       const { kind, ticker, entry, company } = job;
-      const range = kind === 'announcements' && retryDue(entry) ? nextRange(entry, from, to, now()) : null;
-      const bseRange = kind === 'announcements' && hasBseSource(entry) && retryDue(entry.bse)
+      // A same-run retry is the same attempt as the read that timed out, so the backoff that read earned is
+      // lifted now that the retry has its request, and only now (see the retry below).
+      for (const which of job.restore || []) {
+        const state = which === 'bse' ? entry.bse : entry;
+        state.failureCount = Math.max(0, (Number(state.failureCount) || 1) - 1);
+        state.nextRetryAt = new Date(now()).toISOString();
+      }
+      const range = kind === 'announcements' && job.only !== 'bse' && retryDue(entry) ? nextRange(entry, from, to, now()) : null;
+      const bseRange = kind === 'announcements' && job.only !== 'primary' && hasBseSource(entry) && retryDue(entry.bse)
         ? nextRange(entry.bse, from, to, now()) : null;
       const attemptedAt = new Date(now()).toISOString();
       if (kind === 'domestic' || range) entry.lastAttemptAt = attemptedAt;
@@ -479,6 +489,24 @@ export async function captureCompanySources({ dir, companies, unresolved = [], n
           if (kind === 'announcements') authFailedThisRun = true;
           if (!independentBseAvailable) stop = true;
         }
+      }
+      // A HOLDING'S READ THAT TIMED OUT IS ASKED AGAIN BEFORE THE RUN ENDS. The book is held to a
+      // 48-hour promise and one failed read of a holding makes the whole run critical, so a source that
+      // was merely slow for a moment (the announcements API not answering inside 20s for four holdings
+      // on 19 Dec 2026, all of them read fine an hour later) turned the run red. Only a timeout or a
+      // connection that never opened is asked again, once, at the back of the queue and only for the
+      // source that failed; a refusal, a changed page or a missing record is not, and a second failure
+      // stands as the run's answer. The retry is the same attempt, so it does not double the backoff.
+      if (entry.priority && !job.retried) {
+        const again = [
+          kind === 'domestic' || range ? ['primary', entry] : null,
+          bseRange ? ['bse', entry.bse] : null,
+        ].filter(item => item && TRANSIENT_REASONS.has(item[1]?.error?.reason));
+        // The failure stands, with its backoff, until the retry actually holds a request: a run that ends
+        // first (time or request budget) keeps the failure count and the delay it earned.
+        if (again.length) (kind === 'domestic' ? domestic : announcements).push({ ...job, retried: true,
+          restore: again.map(([which]) => which),
+          only: kind === 'domestic' ? undefined : again.length === 2 ? undefined : again[0][0] });
       }
       checkpoint();
       onProgress({ kind, ticker, count, error: entry.error, bseAttempted: !!bseRange, bseError: entry.bse?.error || null });

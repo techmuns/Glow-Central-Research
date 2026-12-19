@@ -74,11 +74,11 @@ try {
   assert.equal(captureCompanies(dir, { announcements: true, holdings: active.holdings }).companies.find(c => c.ticker === 'C0').priority, false);
   for (const bad of ['<html>Source unavailable</html>', header + 'X,Name,SM,NOTANISIN', header + `X,Name,SM,${isin(1)}\nX,Name,SM,${isin(2)}`, header + 'X,"unfinished,SM,ISIN']) assert.throws(() => parseNseIdentities(bad, 'sme'));
   clock += 3600000;
-  directories = await refreshNseIdentities(dir, { now: () => clock, fetcher: async url => String(url).includes('SME') ? new Response(csv(2, 1000, 'sme')) : fetcher(url) });
+  directories = await refreshNseIdentities(dir, { now: () => clock, sleep: async () => {}, fetcher: async url => String(url).includes('SME') ? new Response(csv(2, 1000, 'sme')) : fetcher(url) });
   assert.equal(directories.directories.sme.entries.length, 100, 'a truncated directory cannot erase verified mappings');
   assert(directories.directories.sme.error);
   assert.equal(directories.directories.equity.error, null, 'one directory failure does not block the other');
-  directories = await refreshNseIdentities(dir, { fetcher: unavailable });
+  directories = await refreshNseIdentities(dir, { fetcher: unavailable, sleep: async () => {} });
   assert.equal(directories.directories.equity.entries.length, 1000);
   assert(directories.directories.equity.error);
   const renamedCsv = csv(1000, 0, 'equity').replace('C1,', 'RENAMED,');
@@ -101,8 +101,22 @@ try {
   assert.equal(directories.directories.equity.error, null, 'a browser-like request reads the directory');
   assert(asked.every(a => /Chrome\//.test(a.ua)), 'every NSE directory request carries a browser user agent');
   assert(asked.some(a => a.url.includes('nsearchives.nseindia.in/')), 'the .in twin is followed');
-  directories = await refreshNseIdentities(dir, { now: () => clock, fetcher: async (url) => new Response(null, { status: 302, headers: { location: 'https://evil.example/EQUITY_L.csv' } }) });
+  let redirects = 0;
+  directories = await refreshNseIdentities(dir, { now: () => clock, sleep: async () => {}, fetcher: async (url) => { if (String(url).includes('/equities/EQUITY_L')) redirects++; return new Response(null, { status: 302, headers: { location: 'https://evil.example/EQUITY_L.csv' } }); } });
   assert(directories.directories.equity.error, 'a redirect to any other host is refused');
+  assert.equal(redirects, 1, 'a refused redirect is not asked again');
+  // A dropped read is asked again (NSE dropped the SME list from GitHub's runners on 18-19 Dec 2026);
+  // three failures keep the verified copy and say why.
+  let smeAsked = 0, waits = 0;
+  directories = await refreshNseIdentities(dir, { now: () => clock, sleep: async () => { waits++; },
+    fetcher: async (url) => String(url).includes('SME') && ++smeAsked === 1 ? new Response('busy', { status: 503 }) : fetcher(url) });
+  assert.equal(directories.directories.sme.error, null, 'a directory that answers on the second try is read');
+  assert.equal(smeAsked, 2);
+  assert.equal(waits, 1);
+  directories = await refreshNseIdentities(dir, { now: () => clock, sleep: async () => {},
+    fetcher: async (url) => String(url).includes('SME') ? new Response('busy', { status: 503 }) : fetcher(url) });
+  assert.match(directories.directories.sme.error, /could not be checked \(NSE directory unavailable \(HTTP 503\)\); retaining/, 'the failure says why');
+  assert.equal(directories.directories.sme.entries.length, 100, 'the verified copy is kept');
 
   const captureDir = join(dir, 'runs');
   const request = async () => ({ ok: true, announcements: [], documents: [] });

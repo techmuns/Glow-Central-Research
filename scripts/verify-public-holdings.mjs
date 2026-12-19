@@ -166,6 +166,43 @@ assert.equal(captured.operationalFailure, true);
   } });
   assert.match(truncatedCapture.sources.find((s) => s.id === 'nse-sme').error, /sharply truncated/);
 }
+// NSE ANSWERING WITH A WEB PAGE IS ASKED AGAIN (19 December 2026), and a page that persists fails the
+// source by name rather than as a JSON parse message.
+{
+  const page = '\n<!DOCTYPE html><html><body>Access denied</body></html>';
+  let asked = 0; const waits = [];
+  const oneRow = [{ name: 'SME 1', symbol: 'SME1', isin: 'INE000000001', date: '2026-09-30', broadcastDate: '2026-10-10 10:00:00' }];
+  const recovered = await captureShareholdings({}, { now: '2026-10-12T08:00:00Z', maxFiles: 0, sleep: async (ms) => { waits.push(ms); }, fetchText: async (url) => {
+    if (url.includes('index=sme')) return ++asked < 2 ? page : JSON.stringify(oneRow);
+    throw new Error('not needed here');
+  } });
+  const smeRead = recovered.sources.find((s) => s.id === 'nse-sme');
+  assert.equal(smeRead.ok, true, `a web page on the first try is asked again (${smeRead.error})`);
+  assert.deepEqual([asked, waits], [2, [5000]]);
+  const blocked = await captureShareholdings({ sources: [{ id: 'nse-sme', ok: true, lastSuccessAt: '2026-10-11T08:00:00Z', indexed: 1 }] }, { now: '2026-10-12T08:00:00Z', maxFiles: 0, sleep: async () => {}, fetchText: async (url) => {
+    if (url.includes('index=sme')) return page;
+    throw new Error('not needed here');
+  } });
+  const smeBlocked = blocked.sources.find((s) => s.id === 'nse-sme');
+  assert.equal(smeBlocked.ok, false);
+  assert.match(smeBlocked.error, /web page instead of its index \(3 tries\)/);
+  assert.equal(smeBlocked.lastSuccessAt, '2026-10-11T08:00:00Z', 'the last good read is kept');
+  assert.equal(blocked.operationalFailure, true, 'a persistent page is still a failed run');
+}
+// The shared helper behind it, as the bulk/block CSV export uses it: real data is never re-asked,
+// and an XML filing is not mistaken for a page.
+{
+  const { askAgainOnWebPage, looksLikeWebPage } = await import('./lib/web-page-retry.mjs');
+  assert.equal(looksLikeWebPage('Date,Symbol\n01-DEC-2026,ABC'), false);
+  assert.equal(looksLikeWebPage('<?xml version="1.0"?><xbrli:xbrl>'), false, 'an XBRL filing is not a web page');
+  assert.equal(looksLikeWebPage(' <html><body>Access Denied</body></html>'), true);
+  let reads = 0;
+  assert.equal(await askAgainOnWebPage(async () => { reads++; return 'Date,Symbol'; }, 'u', { sleep: async () => {} }), 'Date,Symbol');
+  assert.equal(reads, 1, 'data is read once');
+  reads = 0;
+  const last = await askAgainOnWebPage(async () => { reads++; return '<html>blocked</html>'; }, 'u', { sleep: async () => {} });
+  assert.deepEqual([reads, last], [3, '<html>blocked</html>'], 'three pages: the last is handed to the caller\'s own check');
+}
 // A pending filing does not vanish from collection when its quarter leaves the index window.
 const oldPending = { ...entry, id: 'old-pending', indexAsOf: '2025-12-31', sourceUrl: 'https://www.bseindia.com/old-pending.xml', status: 'failed', lastAttemptAt: '2026-09-01T00:00:00Z' };
 let oldReads = 0, checkpoints = 0;
