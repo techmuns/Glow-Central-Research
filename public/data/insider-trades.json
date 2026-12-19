@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-19T02:42:09.490Z",
-  "oldestDataAt": "2026-12-19T02:42:09.490Z",
+  "capturedAt": "2026-12-19T08:26:28.189Z",
+  "oldestDataAt": "2026-12-19T08:26:28.189Z",
   "from": "2025-12-19",
   "to": "2026-12-19",
   "windowDays": 365,
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-19T02:42:09.490Z",
+      "capturedAt": "2026-12-19T08:26:28.189Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-19T02:42:09.490Z",
+      "capturedAt": "2026-12-19T08:26:28.189Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -49,12 +49,12 @@
       "label": "SAST",
       "url": "https://www.screener.in/trades/sast/?o=-2",
       "pagesRead": 2,
-      "latestDate": "2026-12-17",
-      "oldestDate": "2026-11-29",
+      "latestDate": "2026-12-18",
+      "oldestDate": "2026-11-30",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-19T02:42:09.490Z",
+      "capturedAt": "2026-12-19T08:26:28.189Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,15 +67,15 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-19T02:42:09.490Z",
+      "capturedAt": "2026-12-19T08:26:28.189Z",
       "coverageFrom": "2026-08-18"
     }
   ],
   "asked": 4,
   "covered": 4,
-  "withRows": 2585,
+  "withRows": 2586,
   "emptyCount": 0,
-  "rowCount": 32016,
+  "rowCount": 32024,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -396438,6 +396438,21 @@
     "SILGO": [
       {
         "ticker": "SILGO",
+        "date": "2026-12-18",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Silgo Retail",
+          "Insider": "Nitin Jain",
+          "Transaction": "Creation",
+          "Trade Shares": "12934399",
+          "Broadcast Date": "2026-12-18",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "SILGO",
         "date": "2026-11-02",
         "url": "https://www.screener.in/trades/sast/?o=-2",
         "sourceId": "sast",
@@ -492751,6 +492766,21 @@
     "ARVINDPORT": [
       {
         "ticker": "ARVINDPORT",
+        "date": "2026-12-18",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Arvind Port &",
+          "Insider": "Vinit Arvind Shah",
+          "Transaction": "Acquisition",
+          "Trade Shares": "3000",
+          "Broadcast Date": "2026-12-18",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ARVINDPORT",
         "date": "2026-12-10",
         "url": "https://www.screener.in/trades/sast/?o=-2",
         "sourceId": "sast",
@@ -522531,6 +522561,36 @@
       }
     ],
     "AKG": [
+      {
+        "ticker": "AKG",
+        "date": "2026-12-18",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "AKG Exim",
+          "Insider": "Kalapi Vinit Nagada",
+          "Transaction": "Sell",
+          "Trade Shares": "753011",
+          "Broadcast Date": "2026-12-18",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "AKG",
+        "date": "2026-12-18",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "AKG Exim",
+          "Insider": "Kalapi Vinit Nagada",
+          "Transaction": "Sell",
+          "Trade Shares": "858320",
+          "Broadcast Date": "2026-12-18",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "AKG",
         "date": "2026-12-09",
@@ -581219,6 +581279,21 @@
     "ITALIANE": [
       {
         "ticker": "ITALIANE",
+        "date": "2026-12-18",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Italian Edibles",
+          "Insider": "Akshay Ajay Makhija",
+          "Transaction": "Sell",
+          "Trade Shares": "376000",
+          "Broadcast Date": "2026-12-18",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ITALIANE",
         "date": "2026-12-17",
         "url": "https://www.screener.in/trades/sast/?o=-2",
         "sourceId": "sast",
@@ -590235,6 +590310,21 @@
     "RILINFRA": [
       {
         "ticker": "RILINFRA",
+        "date": "2026-12-18",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Rachana Infra.",
+          "Insider": "GIRISHKUMAR OCHCHHAVLAL RAVAL",
+          "Transaction": "Acquisition",
+          "Trade Shares": "700",
+          "Broadcast Date": "2026-12-18",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "RILINFRA",
         "date": "2026-12-07",
         "url": "https://www.screener.in/trades/sast/?o=-2",
         "sourceId": "sast",
@@ -596127,6 +596217,21 @@
       }
     ],
     "TIMESCAN": [
+      {
+        "ticker": "TIMESCAN",
+        "date": "2026-12-18",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Timescan Logist.",
+          "Insider": "Mrs. AM Benasir Begum",
+          "Transaction": "Acquisition",
+          "Trade Shares": "2033880",
+          "Broadcast Date": "2026-12-18",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "TIMESCAN",
         "date": "2026-12-09",
@@ -602934,6 +603039,23 @@
           "Transaction": "Bought",
           "Trade Shares": "80055",
           "Trade Value": "10.09 lacs",
+          "Broadcast Date": "2026-12-18",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "FELIX": [
+      {
+        "ticker": "FELIX",
+        "date": "2026-12-18",
+        "url": "https://www.screener.in/trades/sast/?o=-2",
+        "sourceId": "sast",
+        "cells": {
+          "Trade Category": "SAST",
+          "Company": "Felix Industries",
+          "Insider": "Ritesh Vinay Patel",
+          "Transaction": "Acquisition",
+          "Trade Shares": "5000",
           "Broadcast Date": "2026-12-18",
           "Source": "Screener.in"
         }
