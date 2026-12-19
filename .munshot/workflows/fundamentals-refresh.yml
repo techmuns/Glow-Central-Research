@@ -1,0 +1,40 @@
+# Munshot Actions job for .github/workflows/fundamentals-refresh.yml (batch 1, 19 December 2026).
+# Scheduled on the small branch munshot-launcher, never on main (main's history is about 72 GB).
+# launcher.mjs makes a temporary copy of main one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
+# written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
+# until the owner switches it off; see README.md.
+name: "Fundamentals refresh (Munshot)"
+
+on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 19 2 * * 0.
+  schedule:
+    - cron: "49 7 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: fundamentals-refresh
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 25
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22"
+        run: node launcher.mjs start fundamentals-refresh
+      - name: "Capture Screener fundamentals for the book"
+        run: node launcher.mjs run fundamentals-refresh -- node scripts/scrape-screener-fundamentals.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save fundamentals-refresh --message "Fundamentals refresh" --paths public/data/fundamentals.json
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup fundamentals-refresh

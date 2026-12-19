@@ -1,0 +1,42 @@
+# Munshot Actions job for .github/workflows/private-company-profiles.yml (batch 1, 19 December 2026).
+# Scheduled on the small branch munshot-launcher, never on main (main's history is about 72 GB).
+# launcher.mjs makes a temporary copy of main one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
+# written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
+# until the owner switches it off; see README.md.
+name: "Private company descriptions (Munshot)"
+
+on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 23 1,13 * * *.
+  schedule:
+    - cron: "53 6,18 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: private-company-profiles
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 40
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22"
+        run: node launcher.mjs start private-company-profiles
+      - name: "Look up company descriptions"
+        env:
+          PROFILES_LIMIT: "120"
+        run: node launcher.mjs run private-company-profiles -- node scripts/build-private-company-profiles.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save private-company-profiles --message "Private company descriptions" --paths public/data/private-company-profiles.json
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup private-company-profiles
