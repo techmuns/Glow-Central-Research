@@ -147,8 +147,12 @@ export const ADDITIONAL_SOURCES = [
     load:()=>privateCompanyAlerts.load(),read:(context)=>privateCompanyAlerts.readFeed(context)},
   { id: 'broker-reports', label: 'Broker reports', tab: 'public-chatter',
     what: 'Broker research titles from the monitored Telegram channel, one per broker and company: the broker, its rating and target where the post printed them, its stated upside or downside, and the words it cites. Report PDFs are not read.',
-    // The last 30 days paint at once; days 31-60 (a separate file) follow and repaint when they land.
-    load: async () => { const file = await brokerReports.load(); brokerReports.loadOlder(); return file; },
+    // Both parts of the 60-day window: the last 30 days and days 31-60 (a separate file). The source
+    // settles only once both are read, so every collection sees the same window. Nothing re-collects
+    // the alerts when the older part lands later, so a read that did not wait for it kept only 30 days
+    // until the next check, and two collections of one day could disagree. loadOlder never throws: a
+    // failed read of days 31-60 is recorded and readFeed says which days it leaves unconfirmed.
+    load: async () => { const file = await brokerReports.load(); await brokerReports.loadOlder(); return file; },
     read: ({ day }) => brokerReports.readFeed({ day }) },
   { id: 'nse-filings', label: 'NSE filings', tab: 'nse-filings', what: 'Every filing in the available retained NSE window, including unresolved and undated filings.',
     load: async (refresh) => { await nse.load(); if (refresh) await nse.refresh(); await nse.loadHistory(90, { updateWindow: false }); },
