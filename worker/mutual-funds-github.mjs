@@ -1,9 +1,10 @@
 import { boundedJson } from '../public/js/data/family-book-contract.js';
-import { readableOwnership } from '../public/js/data/mutual-funds-ownership.js';
+import { readableOwnership,freshShareCount } from '../public/js/data/mutual-funds-ownership.js';
 import { coverageState, validIsin, MF_ORIGIN,projectCompany } from './mutual-funds-model.mjs';
 import {ACTIVITY_BASIS} from '../public/js/data/mutual-funds-activity.js';
 import { openForReader, hash,decode64 } from './mutual-funds-seal.mjs';
 import {readBackgroundView} from './github-background-views.mjs';
+import { contentTag } from './http.mjs';
 
 export const MF_RELEASE='mutual-funds-data';
 export const MF_PARTS=64;
@@ -14,9 +15,27 @@ export function mfRepo(env) {
   if(env.GH_REPO!==expected)throw Error('Snapshot repository unavailable');
   return env.GH_REPO;
 }
-export async function releaseAsset(asset,repo,{fetcher=fetch,limit=8*1024*1024,edgeCache=globalThis.caches?.default,validate=async()=>{}}={}) {
+// One validated copy per Worker isolate of an immutable release file (public JSON,
+// or still-encrypted private ciphertext), keyed by its asset id AND the digest the
+// manifest expects. Revalidating it meant re-serialising and hashing the whole
+// 1,500-company index on every page of a walk.
+const sharedAssets=new Map(),SHARED_ASSETS=6;
+export const sharedReleaseAssets={size:()=>sharedAssets.size,clear:()=>sharedAssets.clear()};
+export async function releaseAsset(asset,repo,{fetcher=fetch,limit=8*1024*1024,edgeCache=globalThis.caches?.default,validate=async()=>{},share=null}={}) {
   const prefix=`https://github.com/${repo}/releases/download/${MF_RELEASE}/`;
   if(!asset?.browser_download_url?.startsWith(prefix))throw Error('Invalid snapshot asset');
+  if(share&&Number.isSafeInteger(asset.id)) {
+    const key=`${repo}:${asset.id}:${limit}:${share}`;
+    let pending=sharedAssets.get(key);
+    if(pending){sharedAssets.delete(key);sharedAssets.set(key,pending);} // Least recently read leaves first.
+    else {
+      pending=releaseAsset(asset,repo,{fetcher,limit,edgeCache,validate});
+      if(sharedAssets.size>=SHARED_ASSETS)sharedAssets.delete(sharedAssets.keys().next().value);
+      sharedAssets.set(key,pending);
+      pending.catch(()=>{if(sharedAssets.get(key)===pending)sharedAssets.delete(key);});
+    }
+    return pending;
+  }
   const cacheKey=Number.isSafeInteger(asset.id)?new Request(`${MF_ORIGIN}/api/mutual-funds/immutable-asset?id=${asset.id}`):null;
   if(cacheKey&&edgeCache){try{const cached=await edgeCache.match(cacheKey);if(cached){const value=await boundedJson(cached,limit);await validate(value);return value;}}catch{/* Recheck the immutable asset. */}}
   const value=await boundedJson(await fetcher(asset.browser_download_url,{redirect:'follow',signal:AbortSignal.timeout(20000)}),limit);
@@ -61,10 +80,12 @@ export async function mfManifest(env,options={}) {
 export async function mfSnapshotFile(snapshot,name,env,{privateRead=false,fetcher=fetch}={}) {
   if(!Object.hasOwn(snapshot.manifest.files,name))throw Error('Unlisted snapshot part');
   if(snapshot.delivery==='static'){
-    const value=await readBackgroundView(env,snapshot.origin,'mutual-funds',name,{expectedHash:snapshot.manifest.files[name]});
+    // A decrypted private file is never shared between requests.
+    const value=await readBackgroundView(env,snapshot.origin,'mutual-funds',name,{expectedHash:snapshot.manifest.files[name],share:!privateRead});
     if(!value)throw Error('Prepared ownership file missing');return value;
   }
-  const payload=await releaseAsset(snapshot.assets.get(name),mfRepo(env),{fetcher,validate:async value=>{
+  // The shared copy is the validated value; private files are still ciphertext here.
+  const payload=await releaseAsset(snapshot.assets.get(name),mfRepo(env),{fetcher,share:snapshot.manifest.files[name],validate:async value=>{
     if(await hash(new TextEncoder().encode(JSON.stringify(value)))!==snapshot.manifest.files[name])throw Error('Snapshot integrity failed');
   }});
   if(!privateRead)return payload;
@@ -72,15 +93,36 @@ export async function mfSnapshotFile(snapshot,name,env,{privateRead=false,fetche
   if(plain.byteLength>5*1024*1024)throw Error('Private snapshot part too large');
   return JSON.parse(new TextDecoder().decode(plain));
 }
-export async function githubMutualFunds(request,env,{privateRead=false,fetcher=fetch}={}) {
-  const prepared=await readBackgroundView(env,request.url,'mutual-funds','head.json');
+// The published generation this deployment serves: prepared static files, else the release.
+export async function mfSnapshot(request,env,{fetcher=fetch}={}) {
+  // The head names files and digests only; it is shared like the public index.
+  const prepared=await readBackgroundView(env,request.url,'mutual-funds','head.json',{share:true});
   if(prepared&&(prepared.version!==1||prepared.repo!==mfRepo(env)||prepared.delivery!=='static-v1'||!prepared.files||!Object.hasOwn(prepared.files,prepared.publicIndex)||!Object.hasOwn(prepared.files,prepared.privateIndex)||Object.entries(prepared.files).some(([name,digest])=>!/^mf-\d+-\d+-[a-z0-9-]+\.json$/.test(name)||!/^[a-f0-9]{64}$/.test(digest))))throw Error('Invalid prepared ownership manifest');
-  const snapshot=prepared?{manifest:prepared,delivery:'static',origin:request.url}:await mfManifest(env,{fetcher});if(!snapshot)return null;
+  return prepared?{manifest:prepared,delivery:'static',origin:request.url}:await mfManifest(env,{fetcher});
+}
+// How many seconds (0, 30, 60, 120 or 300) a public page stays exactly as built at
+// now: each fund house's freshness reading and each row's share-count reading is
+// taken again at later instants with the same functions the page used. A reading
+// cannot flip and flip back inside five minutes (its two edges are 45 minutes or
+// seven days apart), so equal readings at every step mean an unchanged page.
+export function pageStableFor(meta,page,now) {
+  const readings=at=>JSON.stringify([(meta?.amcs||[]).map(amc=>coverageState({...meta,amcs:[amc]},at)),page.map(row=>row?.denominator?freshShareCount(row.denominator,at):null)]);
+  const base=readings(now);let stable=0;
+  for(const seconds of [30,60,120,300]){if(readings(now+seconds*1000)!==base)break;stable=seconds;}
+  return stable;
+}
+// A shared index is sorted once, not on every page. The sort is stable, so filtering
+// the sorted rows gives exactly the order filtering then sorting gave.
+const sortedIndexes=new WeakMap();
+const sortedRows=rows=>{let sorted=sortedIndexes.get(rows);if(!sorted){sorted=[...rows].sort((a,b)=>a.isin.localeCompare(b.isin));sortedIndexes.set(rows,sorted);}return sorted;};
+export async function githubMutualFunds(request,env,{privateRead=false,fetcher=fetch,snapshot}={}) {
+  snapshot??=await mfSnapshot(request,env,{fetcher});if(!snapshot)return null;
   const url=new URL(request.url),company=url.pathname.endsWith('/company');
   const ids=url.searchParams.has('isins')?url.searchParams.get('isins').split(',').filter(Boolean):null;
   if(ids&&(ids.length>250||ids.some(id=>!validIsin(id))))throw Error('Invalid company scope');
   const index=await mfSnapshotFile(snapshot,privateRead?snapshot.manifest.privateIndex:snapshot.manifest.publicIndex,env,{privateRead,fetcher});
-  const meta={...index.meta,health:coverageState(index.meta),runtime:'github-actions',...(prepared?{delivery:'static-assets'}:{}),
+  const now=Date.now();
+  const meta={...index.meta,health:coverageState(index.meta,now),runtime:'github-actions',...(snapshot.delivery==='static'?{delivery:'static-assets'}:{}),
     ...(!privateRead?{publicSnapshotId:snapshot.manifest.files[snapshot.manifest.publicIndex]}:{})};
   if(company) {
     const isin=url.searchParams.get('isin'),month=url.searchParams.get('month');
@@ -97,7 +139,23 @@ export async function githubMutualFunds(request,env,{privateRead=false,fetcher=f
     return {meta,company:value?readableOwnership(value.activityBasis===ACTIVITY_BASIS?value:{...projectCompany(value,{month:value.month}),months:value.months}):null};
   }
   const cursor=url.searchParams.get('cursor')||'',scope=ids?new Set(ids):null;
-  const eligible=index.rows.filter(row=>scope?scope.has(row.isin):row.isin>cursor).sort((a,b)=>a.isin.localeCompare(b.isin));
-  const rows=eligible.slice(0,250).map(row=>readableOwnership(row));
-  return {meta,rows,nextCursor:!ids&&eligible.length>250?rows.at(-1).isin:null};
+  const eligible=sortedRows(index.rows).filter(row=>scope?scope.has(row.isin):row.isin>cursor);
+  const page=eligible.slice(0,250),rows=page.map(row=>readableOwnership(row,now));
+  const payload={meta,rows,nextCursor:!ids&&eligible.length>250?rows.at(-1).isin:null};
+  // A public page is fixed by the published index, the request, and the two
+  // clock readings above. Its ETag is taken from those, not by re-serialising and
+  // hashing the ~600 KB page again on every request.
+  if(!privateRead&&meta.publicSnapshotId)Object.defineProperty(payload,SNAPSHOT_TAG_BASIS,{value:{code:mfPageCode(),snapshot:meta.publicSnapshotId,delivery:meta.delivery||'release',
+    scope:scope?[...scope].sort():null,cursor:scope?null:cursor,health:meta.health,
+    shareCounts:page.map(row=>row?.denominator?freshShareCount(row.denominator,now):null)}});
+  // Asked only where the page can be kept at the edge.
+  if(!privateRead)Object.defineProperty(payload,PAGE_STABLE_FOR,{value:()=>pageStableFor(index.meta,page,now)});
+  return payload;
 }
+export const SNAPSHOT_TAG_BASIS=Symbol('mutual-funds-tag-basis'),PAGE_STABLE_FOR=Symbol('mutual-funds-page-stable-for');
+// What shapes a public page besides its data and the clock readings: the code that
+// builds it. A deployment that changes any of it changes every ETag and edge key, so
+// a browser or the edge never keeps a page of an older shape. (A change in what a
+// helper ANSWERS, such as the share-count rule, already shows in the readings.)
+let pageCode;
+export const mfPageCode=()=>pageCode??=contentTag([githubMutualFunds,readableOwnership,coverageState,pageStableFor].map(String).join('\n')+ACTIVITY_BASIS);
