@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-19T18:39:04.591Z",
+ "newsCapturedAt": "2026-12-19T21:04:22.556Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 432,
+   "count": 433,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/in-an-ai-debt-deluge-hedge-funds-gain-more-sway-11797711918179.html",
+     "title": "In an AI Debt Deluge, Hedge Funds Gain More Sway",
+     "url": "https://www.livemint.com/market/in-an-ai-debt-deluge-hedge-funds-gain-more-sway-11797711918179.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T20:25:17.000Z",
+     "firstSeenAt": "2026-12-19T21:04:22.556Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/on-paper-i-earn-well-debt-medical-bills-leave-27-year-old-earning-25-lpa-with-zero-savings-amid-wedding-ai-fears-11797692457942.html",
      "title": "‘On paper I earn well’: Debt, medical bills leave 27-year-old earning  ₹25 LPA with zero savings amid wedding, AI fears",
@@ -1543,15 +1552,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-17T18:33:05.000Z",
      "firstSeenAt": "2026-12-17T19:25:00.766Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/feds-beth-hammack-signals-more-rate-hikes-in-2027-as-inflation-risks-persist-goolsbee-flags-ai-spending/articleshow",
-     "title": "Fed’s Beth Hammack signals more rate hikes in 2027; Goolsbee flags AI spending",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/feds-beth-hammack-signals-more-rate-hikes-in-2027-as-inflation-risks-persist-goolsbee-flags-ai-spending/articleshow/136830391.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T18:06:57.000Z",
-     "firstSeenAt": "2026-12-17T20:39:21.926Z",
      "term": "AI"
     }
    ]
@@ -3091,7 +3091,7 @@
    ]
   },
   "Logistics": {
-   "count": 22,
+   "count": 23,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/delhivery-adds-2-35-lakh-sq-ft-nagpur-facility-to-expand-logistics-network-126121900870_1.html",
@@ -3109,6 +3109,15 @@
      "publisher": "Mint",
      "at": "2026-12-19T15:06:10.000Z",
      "firstSeenAt": "2026-12-19T17:36:13.288Z",
+     "term": "logistics"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/shipping-/-transport/essar-ports-wins-bid-for-rs-8000-crore-largest-ever-logistics-hub-in-greater-noida/articleshow/136876662.c",
+     "title": "Essar Ports’ ₹8,000-cr bet on Greater Noida logistics",
+     "url": "https://economictimes.indiatimes.com/industry/transportation/shipping-/-transport/essar-ports-wins-bid-for-rs-8000-crore-largest-ever-logistics-hub-in-greater-noida/articleshow/136876662.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-19T12:37:23.000Z",
+     "firstSeenAt": "2026-12-19T21:04:22.556Z",
      "term": "logistics"
     },
     {
@@ -4986,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-19T19:06:03.858Z"
+ "generatedAt": "2026-12-19T21:42:53.909Z"
 }
