@@ -1,0 +1,42 @@
+# Munshot Actions job for .github/workflows/dcf-dash-sync.yml (batch 1, 19 December 2026).
+# Scheduled on the small branch munshot-launcher, never on main (main's history is about 72 GB).
+# launcher.mjs makes a temporary copy of main one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
+# written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
+# until the owner switches it off; see README.md.
+name: "DCF dashboard sync (Munshot)"
+
+on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 37 3 * * *.
+  schedule:
+    - cron: "7 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: dcf-dash-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 10
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22"
+        run: node launcher.mjs start dcf-dash-sync
+      - name: "Copy the DCF dashboard index"
+        run: node launcher.mjs run dcf-dash-sync -- node scripts/sync-dcf-dash.mjs
+      - name: "Check the copy"
+        run: node launcher.mjs run dcf-dash-sync -- node scripts/verify-dcf-dash.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save dcf-dash-sync --message "DCF dashboard sync" --paths public/data/dcf-dash.json
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup dcf-dash-sync
