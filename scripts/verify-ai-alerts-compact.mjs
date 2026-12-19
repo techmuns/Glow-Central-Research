@@ -301,6 +301,47 @@ console.log(`PASS compact: ${rows.length} rows from ${all.length} cards — indi
     assert.deepEqual(feed.events.map((e) => e.sourceRecord?.id || e.id).length, 2, 'both parts are read');
     assert.match(feed.note, /last 60 days: 2 reports/);
     assert.doesNotMatch(feed.note, /Days 31-60/);
+
+    // A rebuild moves day 31 into the older part. If the new older part cannot be read, the report that
+    // crossed over stays and the failed read is said (review, 19 Dec 2026).
+    const genA = { ...file, generatedAt: '2026-12-20T08:00:00.000Z', from: '2026-08-29T00:00:00.000Z', fileFrom: '2026-09-28T00:00:00.000Z',
+      reports: [report('20:ASTRAMICRO', 'ASTRAMICRO', 'ICICI Securities', `${day}T05:00:00.000Z`), report('19:DATAPATTNS', 'DATAPATTNS', 'Systematix', '2026-09-28T05:00:00.000Z')] };
+    const olderA = { schemaVersion: 1, generatedAt: genA.generatedAt, windowDays: 60, reports: [report('18:ASTRAMICRO', 'ASTRAMICRO', 'Motilal Oswal', '2026-09-01T05:00:00.000Z')] };
+    const genB = { ...genA, generatedAt: '2026-12-21T08:00:00.000Z', from: '2026-08-30T00:00:00.000Z', fileFrom: '2026-09-29T00:00:00.000Z',
+      reports: [genA.reports[0], report('21:ASTRAMICRO', 'ASTRAMICRO', 'Nuvama', `${day}T06:00:00.000Z`)] };
+    const olderB = { ...olderA, generatedAt: genB.generatedAt, reports: [genA.reports[1], olderA.reports[0]] };
+    const serveGen = (landing, olderPart) => async (url) => {
+      if (String(url).includes('broker-reports-older.json')) {
+        if (!olderPart) throw new Error('network down');
+        return new Response(JSON.stringify(olderPart), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      return new Response(JSON.stringify(landing), { status: 200, headers: { 'content-type': 'application/json' } });
+    };
+    globalThis.fetch = serveGen(genA, olderA);
+    await reportsModule.load(); await reportsModule.loadOlder();
+    assert.equal(reportsModule.readFeed({ day }).status, 'ok');
+    assert.equal(reportsModule.reports().length, 3);
+    globalThis.fetch = serveGen(genB, null);
+    await reportsModule.load(); await reportsModule.loadOlder();
+    feed = reportsModule.readFeed({ day });
+    assert.equal(reportsModule.reports().length, 4, 'the report that crossed into the older part is kept');
+    assert(reportsModule.reports().some((r) => r.id === '19:DATAPATTNS'));
+    assert.equal(feed.status, 'failed', 'an older part from an earlier build, with its refresh failing, is not complete coverage');
+    assert.equal(feed.reachesToday, false);
+    assert.match(feed.note, /latest read of days 31-60 failed/);
+    globalThis.fetch = serveGen(genB, olderB);
+    await reportsModule.loadOlder();
+    feed = reportsModule.readFeed({ day });
+    assert.equal(feed.status, 'ok');
+    assert.equal(reportsModule.reports().length, 4, 'once this build\'s older part is read, nothing is counted twice');
+    assert.doesNotMatch(feed.note, /failed|refreshed/);
+    // A re-check that fails while this build's older part is held is said, and changes no figure.
+    globalThis.fetch = serveGen(genB, null);
+    await reportsModule.loadOlder();
+    feed = reportsModule.readFeed({ day });
+    assert.equal(feed.status, 'ok', 'the held copy is this same build, so nothing is missing');
+    assert.match(feed.note, /latest re-check of days 31-60 failed/);
+    assert.equal(reportsModule.reports().length, 4);
   } finally { globalThis.fetch = realFetch; }
 }
 console.log('PASS compact review fixes: rating words compared, call news needs schedule wording, one result period per row, upstream collection failure carried');
