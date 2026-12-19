@@ -944,8 +944,15 @@ try {
   // read the target's position from a row that is still attached — a repaint landing between
   // resolving the cell and measuring it measured a detached row, whose rectangle is all zeros.
   await c.page.waitForFunction(() => !document.querySelector('[data-sheet-table="portfolio"] [data-score-table]')?.hasAttribute('data-rows-pending'));
-  await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').hover();
-  const th = await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').boundingBox();
+  // The handle is measured the same way: a repaint between hover() and boundingBox() leaves a
+  // detached node with no box (seen in CI as "Cannot read properties of null (reading 'x')").
+  let th = null;
+  for (let i = 0; i < 10 && !th; i++) {
+    if (i) await c.page.evaluate(() => new Promise(done => requestAnimationFrame(done)));
+    await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').hover();
+    th = await fillHandle(c.page, 'portfolio', offlineKeys[0], 'reference').boundingBox();
+  }
+  if (!th) throw Error(`the fill handle for ${offlineKeys[0]} reference never had a box on the mobile sheet`);
   let ty = 0;
   for (let i = 0; i < 50 && !ty; i++) {
     ty = await cell(c.page, 'portfolio', offlineKeys[1], 'reference').evaluate(el => {
