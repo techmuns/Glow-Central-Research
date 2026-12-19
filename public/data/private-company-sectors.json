@@ -4107,6 +4107,12 @@
    "why": "Adani Group is a listed conglomerate, not a startup, and this is an infrastructure investment with a state government",
    "method": "auto",
    "checkedAt": "2026-12-18T16:29:44.761Z"
+  },
+  "24acresinharidwar": {
+   "name": "24 Acres in Haridwar",
+   "why": "This is a land/property acquisition by an established industrial parks developer, not a startup funding round.",
+   "method": "auto",
+   "checkedAt": "2026-12-19T00:52:52.471Z"
   }
  },
  "notFound": {
@@ -4612,8 +4618,13 @@
     "name": "Savitar Enterprises",
     "at": "2026-12-18T20:47:18.782Z",
     "result": "found"
+   },
+   "24acresinharidwar": {
+    "name": "24 Acres in Haridwar",
+    "at": "2026-12-19T00:52:52.471Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-18T20:47:18.782Z"
+  "lastRunAt": "2026-12-19T00:52:52.471Z"
  }
 }
