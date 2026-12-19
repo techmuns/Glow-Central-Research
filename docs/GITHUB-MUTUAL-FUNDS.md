@@ -202,3 +202,38 @@ prepared public index. When it matches a complete saved snapshot, one API probe
 revalidates all its rows. A changed or missing digest requires full pagination,
 including changes outside the first page. This does not advance source check
 times, weaken private authorization or persist private supplemental rows.
+
+## Staying inside the Worker's limits (19 December 2026)
+
+Between 16:09 and 16:11 IST on 19 December the live `/api/mutual-funds` answered
+Cloudflare error 1102, "Worker exceeded resource limits". The account is on Workers
+Free: about 10 ms of CPU per request and 128 MB of memory per Worker copy. Every page
+of the 1,527-company walk decrypted, unzipped and parsed the WHOLE public index again,
+then re-serialised it to check its digest and re-serialised the ~600 KB page to hash an
+ETag. Rebuilt from the live pages and timed in V8: about 47 ms a page, and seven pages
+in flight held about 70-94 MB. Cloudflare's own logs were not readable from this
+session, so the exact limit hit (CPU or memory) is inferred from these measurements.
+
+What changed, with nothing in the answers changed:
+
+- A file holding no private facts (the head, the public index, a public detail part)
+  is decoded once per Worker copy and shared, keyed by the SHA-256 of the exact bytes
+  served, the file name and the reader key. Concurrent pages wait on the one pending
+  decode. A changed, corrupt or differently keyed file is never answered from memory.
+  A decrypted private file is never shared; the release fallback keeps the validated
+  copy of a release asset (still ciphertext for a private one) per asset id and
+  expected digest.
+- The digest check reads the raw bytes, which are what the publisher hashed.
+- A public page's ETag is taken from what fixes its content (the published index
+  digest, the request, the coverage reading and each row's share-count reading), not
+  by hashing the serialised page.
+- A public page is kept at the edge under this Worker's own origin, keyed by the
+  index digest, for at most five minutes and only while `pageStableFor` shows every
+  fund house's freshness and every row's share-count reading unchanged, so a copy of
+  the Worker started by a new deployment answers without unpacking the index. Private
+  reads are never kept.
+
+Measured on the same rebuilt index: about 7 ms a page warm, one decode for a whole walk
+or for seven concurrent pages, about 0 MB growth for seven pages in flight. The first
+read in a fresh Worker copy that misses the edge still pays the decode once.
+`verify-mutual-funds-worker-budget.mjs` holds each rule.
