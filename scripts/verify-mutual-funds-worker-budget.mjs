@@ -108,6 +108,17 @@ assert.equal(inflations,1,'A new Worker copy unpacks only the small head, never 
 const notModified=await get('?cursor='+cursors[2],{edgeCache,headers:{'if-none-match':kept.headers.get('etag')}});assert.equal(notModified.status,304);
 // The first page holds row 7, whose share count turns stale in ~10 minutes: at most 300 s.
 fresh();await (await get('',{edgeCache})).text();assert.equal(puts.at(-1).ttl,300);
+// An empty company scope answers no rows; it must never be kept as, or served for, the
+// unscoped first page (or the reverse), whichever is asked first.
+for(const order of [['?isins=',''],['','?isins='],['?isins=,',''],['?isins=&cursor='+cursors[2],'?cursor='+cursors[2]]]) {
+  const own=new Map(),ownCache={match:async key=>{const hit=own.get(key.url);return hit?new Response(hit.body,{headers:hit.headers}):undefined;},
+    put:async(key,response)=>own.set(key.url,{body:await response.text(),headers:Object.fromEntries(response.headers)})};
+  fresh();const first=await (await get(order[0],{edgeCache:ownCache})).json();
+  fresh();const second=await (await get(order[1],{edgeCache:ownCache})).json();
+  const [scoped,open]=order[0].startsWith('?isins')?[first,second]:[second,first];
+  assert.equal(scoped.rows.length,0,`${order} — the empty company scope has no rows`);
+  assert(open.rows.length>0,`${order} — the unscoped page is not served the empty scope's answer`);
+}
 // A fund house whose last check turns 45 minutes old within 20 s: kept for none of it.
 const edgeOf=new Date(now-45*60000+20000).toISOString();
 const turning={...index.meta,amcs:index.meta.amcs.map((a,i)=>i?a:{...a,checkedAt:edgeOf,lastAttemptAt:edgeOf})};
