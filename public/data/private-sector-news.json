@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-19T06:52:34.357Z",
+ "newsCapturedAt": "2026-12-19T08:11:28.929Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 84,
+   "count": 85,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/you-pay-3-gst-face-buy-sell-price-gap-and-have-no-sebi-protection-is-buying-digital-gold-via-upi-really-worth-it-11797660064203.html",
+     "title": "You pay 3% GST, face buy-sell price gap and have no SEBI protection | Is buying digital gold via UPI really worth it?",
+     "url": "https://www.livemint.com/money/personal-finance/you-pay-3-gst-face-buy-sell-price-gap-and-have-no-sebi-protection-is-buying-digital-gold-via-upi-really-worth-it-11797660064203.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T06:32:58.000Z",
+     "firstSeenAt": "2026-12-19T08:11:28.929Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
      "title": "Credit card alert: Check revised fees, user rewards and benefits across banks from January 2027; here's what changes",
@@ -268,15 +277,6 @@
      "at": "2026-12-09T09:31:11.000Z",
      "firstSeenAt": "2026-12-09T12:51:18.316Z",
      "term": "credit card"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/credit-card-interest-rates-in-2026-which-banks-offer-the-lowest-rates-compare-canara-bank-pnb-sbi-hdfc-and-axis-11796696531126.html",
-     "title": "Credit card interest rates in 2026: Which banks offer the lowest rates? Compare Canara Bank, PNB, SBI, HDFC and Axis",
-     "url": "https://www.livemint.com/money/personal-finance/credit-card-interest-rates-in-2026-which-banks-offer-the-lowest-rates-compare-canara-bank-pnb-sbi-hdfc-and-axis-11796696531126.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T02:42:12.000Z",
-     "firstSeenAt": "2026-12-08T05:10:49.541Z",
-     "term": "Credit card"
     }
    ]
   },
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 80,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/west-bengal-discom-signs-pact-with-adani-group-firm-to-buy-renewable-energy-126121800438_1.html",
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 435,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/jobs/hr-policies-trends/ai-threatens-the-entry-level-jobs-that-built-indias-it-middle-class/articleshow/136871413.cms",
+     "title": "India's IT dream is losing its entry-level jobs to AI",
+     "url": "https://economictimes.indiatimes.com/jobs/hr-policies-trends/ai-threatens-the-entry-level-jobs-that-built-indias-it-middle-class/articleshow/136871413.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-19T07:27:41.000Z",
+     "firstSeenAt": "2026-12-19T08:11:28.929Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/ai-encryption-threat-microsoft-wants-to-make-windows-and-office-quantum-safe-by-2027-11797653482425.html",
      "title": "AI encryption threat: Microsoft wants to make Windows and Office quantum-safe by 2027",
@@ -1569,15 +1578,6 @@
      "url": "https://www.business-standard.com/world-news/anthropic-suspends-work-with-ai-data-startup-mercor-after-cyberattack-126121700171_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-17T03:59:22.000Z",
-     "firstSeenAt": "2026-12-17T05:27:17.285Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/delhi-airport-indigo-air-india-flight-status-today-december-17-check-latest-update-on-delayed-or-cancelled-fligths-due-to-heavy-fog/ar",
-     "title": "Check Delhi airport IndiGo, AI flight status today",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/delhi-airport-indigo-air-india-flight-status-today-december-17-check-latest-update-on-delayed-or-cancelled-fligths-due-to-heavy-fog/articleshow/136808097.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T03:38:53.000Z",
      "firstSeenAt": "2026-12-17T05:27:17.285Z",
      "term": "AI"
     }
@@ -2329,7 +2329,7 @@
    ]
   },
   "Traveltech": {
-   "count": 47,
+   "count": 46,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/jain-group-plans-rs-900cr-investment-in-real-estate-hospitality-in-bengal-over-four-years/articleshow/136855316",
@@ -3276,8 +3276,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 14,
+   "count": 15,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/gccs-to-sustain-india-s-office-demand-at-75-85-mn-sq-ft-in-2027-colliers-126121900309_1.html",
+     "title": "GCCs to sustain India's office demand at 75-85 mn sq ft in 2027: Colliers",
+     "url": "https://www.business-standard.com/industry/news/gccs-to-sustain-india-s-office-demand-at-75-85-mn-sq-ft-in-2027-colliers-126121900309_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-19T07:44:01.000Z",
+     "firstSeenAt": "2026-12-19T08:11:28.929Z",
+     "term": "GCCs"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/gccs-cut-around-10000-jobs-in-a-year-even-as-hiring-continues/articleshow/136826657.cms",
      "title": "GCCs cut around 10,000 jobs in a year",
@@ -3989,7 +3998,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 52,
+   "count": 51,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/india-open-to-buying-more-us-lng-if-prices-are-competitive-says-hardeep-singh-puri/articleshow/136845385.cms",
@@ -4264,7 +4273,7 @@
    ]
   },
   "Financial Services": {
-   "count": 122,
+   "count": 121,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-scorecard-2026-pharma-sectoral-funds-lead-with-over-32-gains-check-top-schemes-by-1-3-5-year-returns-11797655219793.html",
@@ -4986,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-19T06:59:13.868Z"
+ "generatedAt": "2026-12-19T08:12:46.815Z"
 }
