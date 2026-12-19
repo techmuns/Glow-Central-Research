@@ -23,7 +23,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { start, run, save, cleanup, copyDir, LaunchError } from '../munshot-launcher/launcher.mjs';
 import { save as jobSave } from '../.munshot/job.mjs';
-import { publish, BRANCH } from './publish-munshot-launcher.mjs';
+import { publish, BRANCH, FOLDER } from './publish-munshot-launcher.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const KEY = ['github', 'pat', 'LAUNCHERTEST_0123456789abcdefgh'].join('_'); // fake, built at run time
@@ -157,7 +157,8 @@ try {
     const quiet = () => {};
     const first = publish({ cwd: pubSrc, log: quiet });
     assert.equal(first.published, true); assert.equal(first.parent, null, 'the first publish starts a branch with no history');
-    assert.deepEqual(sh(pubBare, ['ls-tree', '-r', '--name-only', BRANCH]).split('\n').sort(), ['.munshot/workflows/test-job.yml', 'README.md', 'launcher.mjs'], 'the branch holds the folder\'s files at its root, and no data');
+    assert.deepEqual(sh(pubBare, ['ls-tree', '-r', '--name-only', BRANCH]).split('\n').sort(), sh(pubSrc, ['ls-tree', '-r', '--name-only', `HEAD:${FOLDER}`]).split('\n').sort(), 'the branch holds the folder\'s files at its root, and no data');
+    assert.equal(sh(pubBare, ['ls-tree', '-r', '--name-only', BRANCH]).split('\n').length, 3, 'the launcher, its README and the one job file');
     assert.equal(sh(pubBare, ['rev-list', '--count', BRANCH]), '1', 'none of main\'s history');
     assert.equal(publish({ cwd: pubSrc, log: quiet }).published, false, 'an unchanged folder publishes nothing');
     write(pubSrc, 'munshot-launcher/launcher.mjs', '// launcher v2\n'); sh(pubSrc, ['commit', '--quiet', '-am', 'launcher v2']);

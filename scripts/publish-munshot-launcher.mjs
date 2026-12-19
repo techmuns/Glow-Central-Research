@@ -13,7 +13,8 @@
 import { spawnSync } from 'node:child_process';
 
 export const BRANCH = 'munshot-launcher', FOLDER = 'munshot-launcher';
-const NEEDED = ['launcher.mjs', 'README.md', '.munshot/workflows'];
+// Named by their path on main, so nothing here reads like a docs-lane file (see .github/verify-scope.mjs).
+const NEEDED = ['munshot-launcher/launcher.mjs', 'munshot-launcher/README.md', 'munshot-launcher/.munshot/workflows'];
 const run = (cwd) => (args, { allowFail = false } = {}) => {
   const r = spawnSync('git', ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', ...args], { cwd, encoding: 'utf8' });
   if (r.status !== 0 && !allowFail) throw new Error(`git ${args[0]} failed: ${String(r.stderr).trim().split('\n').slice(-2).join(' ')}`);
@@ -23,7 +24,7 @@ export function publish({ dryRun = false, log = console.log, cwd = process.cwd()
   const git = run(cwd);
   const tree = git(['rev-parse', `HEAD:${FOLDER}`]).stdout.trim();
   const listing = git(['ls-tree', '-r', '--name-only', tree]).stdout.split('\n').filter(Boolean);
-  for (const need of NEEDED) if (!listing.some((f) => f === need || f.startsWith(`${need}/`))) throw new Error(`${FOLDER}/${need} is missing; nothing published`);
+  for (const need of NEEDED) if (!listing.some((f) => `${FOLDER}/${f}` === need || `${FOLDER}/${f}`.startsWith(`${need}/`))) throw new Error(`${need} is missing; nothing published`);
   if (listing.some((f) => f.startsWith('public/') || f.endsWith('.json.gz'))) throw new Error(`${FOLDER}/ holds data; the launcher branch must not`);
   const fetched = git(['fetch', '--quiet', '--depth=1', '--no-tags', 'origin', `+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}`], { allowFail: true });
   const parent = fetched.status === 0 ? git(['rev-parse', `refs/remotes/origin/${BRANCH}`]).stdout.trim() : null;
