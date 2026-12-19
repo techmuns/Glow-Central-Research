@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-19T04:28:54.359Z",
+ "newsCapturedAt": "2026-12-19T06:52:34.357Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 85,
+   "count": 84,
    "items": [
     {
      "id": "mint:www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 63,
+   "count": 62,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/75000-units-gone-in-two-months-vijay-deverakonda-s-skincare-brand-unhype-races-to-restock-eyes-quick-commerce-11797603726146.html",
@@ -1309,8 +1309,53 @@
    ]
   },
   "AI": {
-   "count": 435,
+   "count": 437,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/ai-encryption-threat-microsoft-wants-to-make-windows-and-office-quantum-safe-by-2027-11797653482425.html",
+     "title": "AI encryption threat: Microsoft wants to make Windows and Office quantum-safe by 2027",
+     "url": "https://www.livemint.com/companies/news/ai-encryption-threat-microsoft-wants-to-make-windows-and-office-quantum-safe-by-2027-11797653482425.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T04:33:56.000Z",
+     "firstSeenAt": "2026-12-19T06:11:15.097Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/second-google-engineer-resigns-warns-ai-safety-research-is-falling-behind-126121900075_1.html",
+     "title": "Second Google engineer resigns, warns AI safety research is falling behind",
+     "url": "https://www.business-standard.com/technology/tech-news/second-google-engineer-resigns-warns-ai-safety-research-is-falling-behind-126121900075_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-19T04:16:30.000Z",
+     "firstSeenAt": "2026-12-19T06:11:15.097Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/whistleblower-warns-faa-s-ai-tool-could-increase-risk-of-plane-collisions-126121900122_1.html",
+     "title": "Whistleblower warns FAA's AI tool could increase risk of plane collisions",
+     "url": "https://www.business-standard.com/world-news/whistleblower-warns-faa-s-ai-tool-could-increase-risk-of-plane-collisions-126121900122_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-19T03:58:01.000Z",
+     "firstSeenAt": "2026-12-19T06:11:15.097Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/foreign-investors-shift-focus-to-new-india-in-search-of-growth-beyond-ai-126121900104_1.html",
+     "title": "Foreign investors shift focus to 'new India' in search of growth beyond AI",
+     "url": "https://www.business-standard.com/markets/news/foreign-investors-shift-focus-to-new-india-in-search-of-growth-beyond-ai-126121900104_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-19T03:36:54.000Z",
+     "firstSeenAt": "2026-12-19T06:11:15.097Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/business/second-google-engineer-neel-nanda-resigns-publicly-amid-ai-concerns/articleshow/136867084.cms",
+     "title": "'AI is going too fast': Google's Neel Nanda quits",
+     "url": "https://economictimes.indiatimes.com/news/international/business/second-google-engineer-neel-nanda-resigns-publicly-amid-ai-concerns/articleshow/136867084.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-19T02:18:58.000Z",
+     "firstSeenAt": "2026-12-19T06:11:15.097Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/second-google-engineer-resigns-publicly-amid-ai-concerns-11797645453062.html",
      "title": "Second Google engineer resigns publicly amid AI concerns",
@@ -1535,51 +1580,6 @@
      "at": "2026-12-17T03:38:53.000Z",
      "firstSeenAt": "2026-12-17T05:27:17.285Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/ai-bubble-hyperscaler-credit-risks-top-market-concerns-56-expect-capex-cuts-bofa/articleshow/136807152.cms",
-     "title": "AI bubble, hyperscaler credit risks top market concerns; 56% expect capex cuts: BofA",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/ai-bubble-hyperscaler-credit-risks-top-market-concerns-56-expect-capex-cuts-bofa/articleshow/136807152.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T02:29:30.000Z",
-     "firstSeenAt": "2026-12-17T03:10:23.497Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/chinese-companies-hunt-for-access-to-ai-chips-in-cat-and-mouse-game-with-us/articleshow/136807066.cms",
-     "title": "Chinese cos hunt AI chips access in game with US",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/chinese-companies-hunt-for-access-to-ai-chips-in-cat-and-mouse-game-with-us/articleshow/136807066.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T02:23:21.000Z",
-     "firstSeenAt": "2026-12-17T03:10:23.497Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/business/spacex-developing-in-house-ai-chip-with-broadcom-sources-say/articleshow/136806021.cms",
-     "title": "SpaceX developing AI chips with Broadcom",
-     "url": "https://economictimes.indiatimes.com/news/international/business/spacex-developing-in-house-ai-chip-with-broadcom-sources-say/articleshow/136806021.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T01:03:18.000Z",
-     "firstSeenAt": "2026-12-17T03:10:23.497Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement-11797456758820.html",
-     "title": "Google says it will let schools turn off its AI features following a $1B settlement",
-     "url": "https://www.livemint.com/companies/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement-11797456758820.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T21:32:38.000Z",
-     "firstSeenAt": "2026-12-16T22:35:57.088Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/google-to-allow-us-schools-to-opt-out-of-ai-tools-under-ftc-deal-terms-126121601705_1.html",
-     "title": "Google to allow US schools to opt out of AI tools under FTC deal terms",
-     "url": "https://www.business-standard.com/technology/tech-news/google-to-allow-us-schools-to-opt-out-of-ai-tools-under-ftc-deal-terms-126121601705_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T18:18:08.000Z",
-     "firstSeenAt": "2026-12-16T19:18:26.185Z",
-     "term": "AI"
     }
    ]
   },
@@ -1625,8 +1625,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 34,
+   "count": 33,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/trump-calls-china-global-centre-of-chipmaking-in-slight-to-taiwan-126121900119_1.html",
+     "title": "Trump calls China 'global centre of chipmaking' in slight to Taiwan",
+     "url": "https://www.business-standard.com/world-news/trump-calls-china-global-centre-of-chipmaking-in-slight-to-taiwan-126121900119_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-19T03:51:40.000Z",
+     "firstSeenAt": "2026-12-19T06:11:15.097Z",
+     "term": "chipmaking"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/teradyne-robotics-opens-bengaluru-r-d-centre-as-india-s-robot-demand-rises-126121801251_1.html",
      "title": "Teradyne Robotics opens Bengaluru R&D centre as India's robot demand rises",
@@ -1887,15 +1896,6 @@
      "at": "2026-11-22T07:37:55.000Z",
      "firstSeenAt": "2026-11-22T07:52:06.872Z",
      "term": "drone"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/drones-texts-and-diversions-how-mexico-captured-a-most-wanted-man-126112200083_1.html",
-     "title": "Drones, texts and diversions: How Mexico captured a most wanted man",
-     "url": "https://www.business-standard.com/world-news/drones-texts-and-diversions-how-mexico-captured-a-most-wanted-man-126112200083_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-22T02:16:32.000Z",
-     "firstSeenAt": "2026-11-22T03:09:06.910Z",
-     "term": "Drones"
     }
    ]
   },
@@ -3100,7 +3100,7 @@
    ]
   },
   "Logistics": {
-   "count": 20,
+   "count": 19,
    "items": [
     {
      "id": "14106822",
@@ -3272,15 +3272,6 @@
      "at": "2026-11-20T12:12:01.000Z",
      "firstSeenAt": "2026-11-20T13:13:23.058Z",
      "term": "freight"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/tci-express-to-invest-500-crore-in-5-years-to-expand-logistics-infra-126111900225_1.html",
-     "title": "TCI Express to invest ₹500 crore in 5 years to expand logistics infra",
-     "url": "https://www.business-standard.com/companies/news/tci-express-to-invest-500-crore-in-5-years-to-expand-logistics-infra-126111900225_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-19T05:33:18.000Z",
-     "firstSeenAt": "2026-11-19T06:40:56.845Z",
-     "term": "logistics"
     }
    ]
   },
@@ -4273,8 +4264,17 @@
    ]
   },
   "Financial Services": {
-   "count": 121,
+   "count": 122,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-scorecard-2026-pharma-sectoral-funds-lead-with-over-32-gains-check-top-schemes-by-1-3-5-year-returns-11797655219793.html",
+     "title": "Mutual fund scorecard 2026: Pharma sectoral funds lead with over 32% gains; check top schemes by 1-, 3-, 5-year returns",
+     "url": "https://www.livemint.com/money/personal-finance/mutual-fund-scorecard-2026-pharma-sectoral-funds-lead-with-over-32-gains-check-top-schemes-by-1-3-5-year-returns-11797655219793.html",
+     "publisher": "Mint",
+     "at": "2026-12-19T05:43:06.000Z",
+     "firstSeenAt": "2026-12-19T06:11:15.097Z",
+     "term": "Mutual fund"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/8th-pay-commission-ripple-effect-which-sectoral-mutual-funds-could-benefit-from-higher-salaries-and-pension-payouts-11797641080734.html",
      "title": "8th Pay Commission ripple effect: Which sectoral mutual funds could benefit from higher salaries and pension payouts?",
@@ -4535,15 +4535,6 @@
      "at": "2026-12-11T15:54:17.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html",
-     "title": "RBI cancels registration of 36 NBFCs on December 11 — check full list of affected firms",
-     "url": "https://www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T15:05:39.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "NBFCs"
     }
    ]
   },
@@ -4670,7 +4661,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 42,
+   "count": 41,
    "items": [
     {
      "id": "mint:www.livemint.com/money/couple-pays-5-2-lakh-for-a-26-lakh-bungalow-in-2018-finds-no-construction-after-4-years-wins-refund-with-interest-11797618706535.html",
@@ -4995,5 +4986,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-19T04:30:41.895Z"
+ "generatedAt": "2026-12-19T06:59:13.868Z"
 }
