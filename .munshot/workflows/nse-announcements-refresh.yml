@@ -5,6 +5,11 @@
 # The GitHub copy stays on, timer included, until this one has been seen to save; see .munshot/README.md.
 name: "NSE announcements refresh (Munshot)"
 
+# As on GitHub: the capture resolves announcements against the family's current holdings (read from
+# the dashboard's own family-portfolio route), not only the committed portfolio file.
+env:
+  FAMILY_HOLDINGS_LIVE: 'true'
+
 on:
   # Indian time (IST), the same moments as the GitHub copy's UTC 0 4-15 * * 1-5.
   schedule:

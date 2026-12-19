@@ -30,6 +30,25 @@ const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const crons = (text) => new Set([...text.matchAll(/^\s+-\s+cron:\s*["']([^"']+)["']/gm)].map((m) => m[1]));
 const scriptsRun = (text) => new Set([...text.matchAll(/\bnode\s+(?:--[\w=-]+\s+)*(scripts\/[\w./-]+\.mjs)/g)].map((m) => m[1]).filter((s) => s !== 'scripts/request-follow-ups.mjs'));
 const nameOf = (text) => text.match(/^name:\s*["']?(.+?)["']?\s*$/m)[1];
+// Every `KEY: value` under any env: block (workflow, job or step), value unquoted; block values (|) as one.
+function envOf(text) {
+  const out = new Map(), lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const head = lines[i].match(/^(\s*)env:\s*$/);
+    if (!head) continue;
+    for (let j = i + 1; j < lines.length; j++) {
+      const line = lines[j];
+      if (!line.trim() || /^\s*#/.test(line)) continue;
+      if (line.match(/^\s*/)[0].length <= head[1].length) break;
+      const entry = line.match(/^\s+([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$/);
+      if (!entry) continue;
+      const value = entry[2].trim();
+      if (value === '|' || value === '>') { const indent = line.match(/^\s*/)[0].length; while (j + 1 < lines.length && (!lines[j + 1].trim() || lines[j + 1].match(/^\s*/)[0].length > indent)) j++; out.set(entry[1], '<block>'); continue; }
+      out.set(entry[1], value.replace(/^(['"])(.*)\1$/, '$2'));
+    }
+  }
+  return out;
+}
 const groupOf = (text) => text.match(/^concurrency:\s*\n\s+group:\s*(\S+)/m)?.[1];
 const same = (a, b, label) => assert.deepEqual([...a].sort(), [...b].sort(), label);
 const INDIRECT = new Set(['newsletter-refresh.yml']);
@@ -110,6 +129,15 @@ for (const id of BATCH) {
     assert.match(mu, /^\s+# Indian time \(IST\)/m, `${id}: says its timer is Indian time`);
   }
   same(scriptsRun(mu), scriptsRun(gh), `${id}: the same scripts as the GitHub copy`);
+  // The same settings as the GitHub copy. GitHub's own token only started the follow-ups, which the
+  // save step does here; a manual-run input becomes its default; no other secret may be needed.
+  const muEnv = envOf(mu);
+  for (const [key, value] of envOf(gh)) {
+    if (key === 'GITHUB_TOKEN' && /^\$\{\{ (?:github\.token|secrets\.GITHUB_TOKEN) \}\}$/.test(value)) { assert(!muEnv.has(key), `${id}: no GitHub runner token`); continue; }
+    assert(!/secrets\./.test(value), `${id}: the GitHub copy's ${key} needs a secret, which a collecting step here may not have`);
+    const input = value.match(/^\$\{\{ (?:github\.event\.)?inputs\.[\w-]+ \|\| '([^']*)' \}\}$/);
+    assert.equal(muEnv.get(key), input ? input[1] : value, `${id}: the same ${key} setting as the GitHub copy`);
+  }
   assert.equal(groupOf(mu), groupOf(gh), `${id}: the same one-at-a-time group`);
   assert.equal(nameOf(mu), `${nameOf(gh)} (Munshot)`);
   const saveLine = mu.match(/run: node \.munshot\/job\.mjs save (\S+) --message "([^"]+)" --paths ([^\n]*?)(?: --follow-ups ([^\n]*))?$/m);
