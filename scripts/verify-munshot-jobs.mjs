@@ -16,7 +16,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { save, run, prepare, installNode, cleanEnv, checkPaths, FOLLOW_UPS, NODE, stateDir } from '../.munshot/job.mjs';
+import { save, run, prepare, installNode, cleanEnv, checkPaths, FOLLOW_UPS, FOLLOW_UP_INPUTS, NODE, stateDir } from '../.munshot/job.mjs';
 import { workflowCatalog } from './check-workflow-health.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,6 +29,7 @@ const scriptsRun = (text) => new Set([...text.matchAll(/\bnode\s+(?:--[\w=-]+\s+
 const nameOf = (text) => text.match(/^name:\s*["']?(.+?)["']?\s*$/m)[1];
 const groupOf = (text) => text.match(/^concurrency:\s*\n\s+group:\s*(\S+)/m)?.[1];
 const same = (a, b, label) => assert.deepEqual([...a].sort(), [...b].sort(), label);
+const INDIRECT = new Set(['newsletter-refresh.yml']);
 
 // The workflows each GitHub workflow waits for (`on: workflow_run: workflows:`), inline or block lists.
 function waitsFor(text) {
@@ -83,7 +84,12 @@ for (const id of BATCH) {
       assert(!filter.paths.some((g) => glob(g).test(p) || glob(g).test(`${p}/x.json`)), `${id}: saving ${p} would start ${file} by its push`);
     }
   }
-  const expected = followersOf(nameOf(gh)).filter((f) => f !== 'deploy.yml');
+  // A follower reached through another follow-up's own completion is not dispatched twice: Newsletter
+  // processing gates on workflow_run (a plain dispatch skips its "is a brief due?" check), and News
+  // capture recovery, a follow-up here, is one of the runs it waits for.
+  const indirect = (f) => INDIRECT.has(f) && follows.some((g) => waitsFor(read(`.github/workflows/${f}`)).includes(nameOf(read(`.github/workflows/${g}`))));
+  const expected = followersOf(nameOf(gh)).filter((f) => f !== 'deploy.yml' && !indirect(f));
+  for (const f of followersOf(nameOf(gh))) if (INDIRECT.has(f)) assert(indirect(f), `${id}: ${f} is still reached after this job saves`);
   same(follows, expected, `${id}: starts every GitHub job that follows "${nameOf(gh)}" there`);
   for (const f of follows) { assert(FOLLOW_UPS.includes(f)); followed.add(f); }
   if (followersOf(nameOf(gh)).length) assert(followersOf(nameOf(gh)).includes('deploy.yml') || paths.length, `${id}: Deploy still follows`);
@@ -98,6 +104,20 @@ for (const id of BATCH) {
   assert(mu.indexOf('job.mjs prepare') < mu.indexOf('job.mjs run'), `${id}: prepare comes first`);
 }
 for (const f of followed) assert.match(read(`.github/workflows/${f}`), /^\s{2}workflow_dispatch:/m, `${f} can be started by a dispatch`);
+assert(!FOLLOW_UPS.includes('newsletter-refresh.yml'), 'newsletter processing is woken through its workflow_run check, never dispatched');
+// A dispatched follow-up runs as it would after a GitHub capture: each input it is sent is one the
+// workflow declares, and publication health keeps its browser probe off for it.
+for (const [file, inputs] of Object.entries(FOLLOW_UP_INPUTS)) {
+  const text = read(`.github/workflows/${file}`);
+  const declared = text.match(/^\s{2}workflow_dispatch:\s*\n\s{4}inputs:\s*\n((?:\s{6,}.*\n)+)/m)?.[1] || '';
+  for (const name of Object.keys(inputs)) assert.match(declared, new RegExp(`^\\s{6}${name}:`, 'm'), `${file} declares ${name}`);
+}
+{
+  const health = read('.github/workflows/news-publication-health.yml');
+  const heavy = [...health.matchAll(/^\s+- name: (?:Install pinned read-only delivery probe runtime|Verify retained portfolio stories reach News and Alerts)\n(?:\s+#.*\n)*\s+if: (.*)$/gm)].map((m) => m[1]);
+  assert.equal(heavy.length, 2, 'both browser-probe steps found');
+  for (const condition of heavy) assert.match(condition, /github\.event_name != 'workflow_run' && !inputs\.after_capture$/, 'the browser probe stays off after a capture');
+}
 console.log(`PASS Munshot copies: ${BATCH.length} jobs match their GitHub copies (timer, scripts, saved paths, follow-ups); the key reaches only the save step; Deploy starts from the push and Verify does not`);
 
 // ---------------------------------------------------------------------------------------------
@@ -225,6 +245,14 @@ write(work, 'public/data/a.json', '{"v":5}');
 assert.equal((await save(job, opts())).saved, true);
 assert.equal(remoteFile('scripts/unmerged.mjs').status, 128, 'the unmerged commit stays off main');
 assert.equal(spawnSync('git', ['--git-dir', bare, 'rev-parse', 'main^'], { encoding: 'utf8' }).stdout.trim(), mainBefore);
+
+// publication health is started as a capture's light check, not as a person's full request
+sync(work); await prep();
+write(work, 'public/data/a.json', '{"v":5.5}');
+calls.length = 0;
+assert.equal((await save(job, opts({ followUps: ['news-publication-health.yml', 'news-recovery.yml'] }))).saved, true);
+assert.deepEqual(calls.map((c) => JSON.parse(c.init.body)), [{ ref: 'main', inputs: { after_capture: 'true' } }, { ref: 'main' }]);
+await assert.rejects(save(job, opts({ followUps: ['newsletter-refresh.yml'] })), /Refusing to start newsletter-refresh\.yml/);
 
 // a follow-up GitHub refuses: the data is saved and the run still fails, naming the permission
 sync(work); await prep();

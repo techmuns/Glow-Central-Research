@@ -35,4 +35,4 @@ jobs:
       - name: "Save to main and start the jobs that follow this one"
         env:
           GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
-        run: node .munshot/job.mjs save market-news-refresh --message "Market news refresh" --paths public/data/market-news.json public/data/market-news public/data/market-news.parts --follow-ups alert-pool-refresh.yml news-publication-health.yml news-recovery.yml newsletter-refresh.yml private-company-news.yml theme-tracker.yml
+        run: node .munshot/job.mjs save market-news-refresh --message "Market news refresh" --paths public/data/market-news.json public/data/market-news public/data/market-news.parts --follow-ups alert-pool-refresh.yml news-publication-health.yml news-recovery.yml private-company-news.yml theme-tracker.yml

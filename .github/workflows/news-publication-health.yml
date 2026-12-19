@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "11,41 * * * *"
   workflow_dispatch:
+    inputs:
+      after_capture:
+        description: Started by a capture saved outside GitHub (Munshot); runs only the light checks, as after a GitHub capture
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -38,12 +43,13 @@ jobs:
       - name: Install pinned read-only delivery probe runtime
         # The light transport check runs after every capture. Keep the heavier browser probe
         # half-hourly (or explicitly requested) to bound Actions minutes and repeated downloads.
-        if: always() && github.event_name != 'workflow_run'
+        # A capture saved on Munshot starts this with after_capture, the same light run as workflow_run.
+        if: always() && github.event_name != 'workflow_run' && !inputs.after_capture
         run: |
           npm install --prefix "$RUNNER_TEMP/news-browser" --no-save --package-lock=false playwright@1.62.1
           node "$RUNNER_TEMP/news-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Verify retained portfolio stories reach News and Alerts
-        if: always() && github.event_name != 'workflow_run'
+        if: always() && github.event_name != 'workflow_run' && !inputs.after_capture
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/news-browser/node_modules/playwright
           NEWS_DELIVERY_BASE: https://glow-central-research.tech-441.workers.dev

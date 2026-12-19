@@ -59,11 +59,20 @@ each job there, through `workflow_dispatch` (each keeps its own one-at-a-time gr
 | Munshot job | Starts on GitHub |
 | --- | --- |
 | rss-news-refresh | Alert pool refresh, News publication health, News capture recovery, Private company headlines, Theme tracker |
-| market-news-refresh | the same five, plus Newsletter processing |
+| market-news-refresh | the same five |
 | nse-announcements-refresh | Announcement index refresh, News capture recovery, Theme tracker |
 | sector-kpis-refresh | Announcement index refresh |
 | private-deals-refresh | Theme tracker |
 | the other nine | nothing besides Deploy |
+
+Two details keep these runs the same as after a GitHub capture:
+
+- **News publication health** is started with `after_capture`, so it runs only its light checks. Its
+  browser probe stays on its own half-hourly timer and on a person's manual run, as before.
+- **Newsletter processing** follows Market news refresh on GitHub but is not started directly. A plain
+  start would skip its cheap "is a brief due?" check, which runs only after another job finishes. News
+  capture recovery, which these saves do start, is one of the jobs it waits for, so it still wakes
+  through that check. It also has its own 5-minute timer.
 
 `scripts/verify-munshot-jobs.mjs` recomputes this table from `.github/workflows/` and fails if a link
 is missing, so a new follower on GitHub cannot be forgotten here.

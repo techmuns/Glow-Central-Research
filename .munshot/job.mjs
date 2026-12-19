@@ -42,8 +42,14 @@ export const REMOTE = `https://github.com/${REPOSITORY}.git`;
 export const TOKEN_NAME = 'GCR_GITHUB_TOKEN';
 // GitHub jobs a batch-1 job may start when it saves. Deploy is not here: every batch-1 job saves only
 // under public/data/, and a push there starts deploy.yml through its own `push: paths: public/**`.
+// Newsletter processing is not here: its cheap "is a brief due?" check runs only on workflow_run (a
+// plain dispatch is taken as a request to process). News capture recovery, which is a follow-up, wakes
+// it on completion through that check, as a GitHub capture does.
 export const FOLLOW_UPS = ['alert-pool-refresh.yml', 'announcement-index-refresh.yml', 'news-publication-health.yml',
-  'news-recovery.yml', 'newsletter-refresh.yml', 'private-company-news.yml', 'theme-tracker.yml'];
+  'news-recovery.yml', 'private-company-news.yml', 'theme-tracker.yml'];
+// Inputs a follow-up needs so it runs as it would after a GitHub capture, not as a person's request:
+// publication health keeps its heavy browser probe for its own timer and explicit runs.
+export const FOLLOW_UP_INPUTS = { 'news-publication-health.yml': { after_capture: 'true' } };
 // Node 22 for a runner whose setup-node did nothing. Checksums from nodejs.org/dist/v22.24.0/SHASUMS256.txt,
 // and the x64 one confirmed against a download on 19 Dec 2026.
 export const NODE = { version: 'v22.24.0', builds: {
@@ -203,7 +209,7 @@ async function dispatch(files, { token, fetcher, log }) {
   for (const file of files) {
     try {
       const response = await fetcher(`https://api.github.com/repos/${REPOSITORY}/actions/workflows/${file}/dispatches`, {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000), body: JSON.stringify({ ref: 'main' }),
+        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000), body: JSON.stringify({ ref: 'main', ...(FOLLOW_UP_INPUTS[file] ? { inputs: FOLLOW_UP_INPUTS[file] } : {}) }),
         headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'GlowMunshotFollowUps', 'x-github-api-version': '2022-11-28' },
       });
       await response.body?.cancel?.();
