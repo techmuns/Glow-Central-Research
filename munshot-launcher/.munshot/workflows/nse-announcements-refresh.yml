@@ -1,0 +1,45 @@
+# Munshot Actions job for .github/workflows/nse-announcements-refresh.yml (batch 1, 19 December 2026).
+# Scheduled on the small branch munshot-launcher, never on main (main's history is about 72 GB).
+# launcher.mjs makes a temporary copy of main one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
+# written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
+# until the owner switches it off; see README.md.
+name: "NSE announcements refresh (Munshot)"
+
+# As on GitHub: the capture resolves announcements against the family's current holdings (read from
+# the dashboard's own family-portfolio route), not only the committed portfolio file.
+env:
+  FAMILY_HOLDINGS_LIVE: 'true'
+
+on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 0 4-15 * * 1-5.
+  schedule:
+    - cron: "30 9-20 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: nse-announcements-refresh
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 10
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22"
+        run: node launcher.mjs start nse-announcements-refresh
+      - name: "Capture NSE announcements"
+        run: node launcher.mjs run nse-announcements-refresh --source-refused 2 -- node scripts/scrape-nse-announcements.mjs
+      - name: "Save to main and start the jobs that follow this one"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save nse-announcements-refresh --message "NSE announcements refresh" --paths public/data/nse-announcements.json public/data/nse-filings --follow-ups announcement-index-refresh.yml news-recovery.yml theme-tracker.yml
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup nse-announcements-refresh

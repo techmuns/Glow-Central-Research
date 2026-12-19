@@ -437,10 +437,20 @@ export function checkConfig(jobs, graph) {
     if (!existsSync(join(ROOT, file))) continue;
     for (const m of stripComments(readFileSync(join(ROOT, file), 'utf8')).matchAll(/['"`]([^'"`\n]*\.md)['"`]/g)) {
       const base = m[1].split('/').pop();
-      if (docs.has(base) && !m[1].includes('fixtures/')) problems.push(`${file} reads ${m[1]}, so the docs lane cannot skip it — remove "${base}" from the docs lane`);
+      if (docs.has(base) && mayReadDoc(m[1])) problems.push(`${file} reads ${m[1]}, so the docs lane cannot skip it — remove "${base}" from the docs lane`);
     }
   }
   return problems;
+}
+// Whether a quoted `.md` path could be a docs-lane file. A bare name ("README.md", "CLAUDE.md")
+// could be read from anywhere, so it always counts. A path naming its folder counts only when
+// the docs lane holds that path (after leading ./ and ../): "munshot-launcher/README.md" is not
+// a doc, and a change to it already runs the full suite. A path built at run time (`${…}`) and a
+// fixture are decided as before: the first always counts, the second never does.
+export function mayReadDoc(ref) {
+  if (ref.includes('fixtures/')) return false;
+  if (!ref.includes('/') || ref.includes('$')) return true;
+  return matchesAny(ref.replace(/^(?:\.{1,2}\/)+/, ''), LANES.docs.files);
 }
 // Comments name CLAUDE.md all the time; only code that could read one matters. Strings are kept
 // whole so a URL's "//" is not taken for a comment.
@@ -564,6 +574,9 @@ export function selfTest(jobs, graph) {
   const push = classify({ event: 'push', changes: [M('docs/HANDOFF.md')], graph });
   if (push.mode !== 'full') failures.push('push: expected full');
   if (!swKeyOnly(keyDiff) || swKeyOnly('')) failures.push('swKeyOnly basics');
+  for (const [ref, want] of [['README.md', true], ['CLAUDE.md', true], ['./README.md', true], ['../README.md', true], ['docs/HANDOFF.md', true],
+    ['../docs/x/y.md', true], ['${dir}/README.md', true], ['munshot-launcher/README.md', false], ['scripts/fixtures/newsletter/x.md', false], ['fixtures/a.md', false]])
+    if (mayReadDoc(ref) !== want) failures.push(`mayReadDoc(${ref}) should be ${want}`);
   if (!globToRegExp('docs/**/*.md').test('docs/a/b.md') || !globToRegExp('docs/**/*.md').test('docs/b.md') || globToRegExp('*.md').test('docs/b.md')) failures.push('globToRegExp basics');
   const sel = selectedSteps(jobs, ['framework']);
   if (!sel.contracts.length || !sel['browser-tests'].length) failures.push('framework lane selects no steps');

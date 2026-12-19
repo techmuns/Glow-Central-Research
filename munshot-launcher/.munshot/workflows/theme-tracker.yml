@@ -1,0 +1,48 @@
+# Munshot Actions job for .github/workflows/theme-tracker.yml (batch 1, 19 December 2026).
+# Scheduled on the small branch munshot-launcher, never on main (main's history is about 72 GB).
+# launcher.mjs makes a temporary copy of main one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
+# written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
+# until the owner switches it off; see README.md.
+name: "Theme tracker (Munshot)"
+
+on:
+  # Hourly, at the same minute past each hour as the GitHub copy.
+  schedule:
+    - cron: "53 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: theme-tracker
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 15
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22 and curl"
+        run: node launcher.mjs start theme-tracker --needs curl
+      - name: "Copy the desk's own themes"
+        env:
+          CUSTOM_THEMES_BASE: "https://glow-central-research.tech-441.workers.dev"
+        run: node launcher.mjs run theme-tracker -- node scripts/sync-custom-themes.mjs
+      - name: "Build the theme trackers"
+        run: node launcher.mjs run theme-tracker -- node scripts/build-theme-tracker.mjs
+      - name: "Read the listed gaps from Screener"
+        run: node launcher.mjs run theme-tracker -- node scripts/scrape-theme-market.mjs
+      - name: "Rebuild the theme trackers with the listed gaps filled"
+        run: node launcher.mjs run theme-tracker -- node scripts/build-theme-tracker.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save theme-tracker --message "Theme trackers" --paths public/data/themes
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup theme-tracker

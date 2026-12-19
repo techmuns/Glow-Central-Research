@@ -1,0 +1,57 @@
+{
+  "about": "What each Munshot job needs from main. The launcher (branch munshot-launcher) checks out .munshot/, each job's scripts and every module they import (it reads the imports itself), and the data listed here, then fails the step if the job reads, lists or tests any other file of main. A path the job SAVES must be listed whole. A folder ends with '/'. Measured by running every job's steps with the read guard recording, 19 December 2026.",
+  "jobs": {
+    "rss-news-refresh": {
+      "scripts": ["scripts/scrape-rss-news.mjs", "scripts/partition-news-data.mjs"],
+      "data": ["public/data/market-news.json", "public/data/market-news/", "public/data/market-news.parts/"]
+    },
+    "market-news-refresh": {
+      "scripts": ["scripts/scrape-mc-news.mjs", "scripts/partition-news-data.mjs"],
+      "data": ["public/data/market-news.json", "public/data/market-news/", "public/data/market-news.parts/"]
+    },
+    "nse-announcements-refresh": {
+      "scripts": ["scripts/scrape-nse-announcements.mjs"],
+      "data": ["public/data/nse-announcements.json", "public/data/nse-filings/", "public/data/mc-ticker-map.json", "public/data/portfolio-companies.json", "public/data/technicals.json"]
+    },
+    "private-company-news": {
+      "scripts": ["scripts/build-private-company-news.mjs", "scripts/build-private-sector-news.mjs"],
+      "data": ["public/data/market-news.json", "public/data/market-news/", "public/data/portfolio-companies.json", "public/data/private-company-news.json", "public/data/private-sector-news.json"]
+    },
+    "private-deals-refresh": {
+      "scripts": ["scripts/collect-private-deals.mjs"],
+      "data": ["public/data/private-deals.json", "public/data/market-news.json", "public/data/mc-ticker-map.json", "public/data/news.json", "public/data/news.parts/", "public/data/universe.json"]
+    },
+    "private-company-profiles": {
+      "scripts": ["scripts/build-private-company-profiles.mjs"],
+      "data": ["public/data/private-company-profiles.json", "public/data/portfolio-companies.json", "public/data/private-deals.json", "public/data/private-market-news.json"]
+    },
+    "sector-kpis-refresh": {
+      "scripts": ["scripts/classify-companies.mjs", "scripts/build-sector-kpis.mjs"],
+      "data": ["public/data/company-classification.json", "public/data/sector-kpis.json", "public/data/portfolio-companies.json", "public/data/tracked-universe.json", "public/data/universe.json", "scripts/fixtures/sector-kpi-ontology.yaml"]
+    },
+    "fundamentals-refresh": {
+      "scripts": ["scripts/scrape-screener-fundamentals.mjs"],
+      "data": ["public/data/fundamentals.json", "public/data/portfolio-companies.json"]
+    },
+    "fpi-activity-refresh": {
+      "scripts": ["scripts/scrape-fpi-activity.mjs", "scripts/verify-fpi-activity.mjs"],
+      "data": ["public/data/fpi-activity.json"]
+    },
+    "sheet-history-refresh": {
+      "scripts": ["scripts/scrape-sheet-history.mjs"],
+      "data": ["public/data/sheet-history.json", "public/data/book.json", "public/data/portfolio-companies.json", "public/data/technicals.json"]
+    },
+    "framework-ideas-archive": {
+      "scripts": ["scripts/archive-framework-ideas.mjs"],
+      "data": ["public/data/framework-ideas/"]
+    },
+    "dcf-dash-sync": {
+      "scripts": ["scripts/sync-dcf-dash.mjs", "scripts/verify-dcf-dash.mjs"],
+      "data": ["public/data/dcf-dash.json"]
+    },
+    "theme-tracker": {
+      "scripts": ["scripts/sync-custom-themes.mjs", "scripts/build-theme-tracker.mjs", "scripts/scrape-theme-market.mjs"],
+      "data": ["public/data/themes/", "public/data/announcements-archive/", "public/data/market-news.json", "public/data/market-news/", "public/data/nse-announcements.json", "public/data/nse-filings/", "public/data/funnel-fundamentals.json", "public/data/portfolio-companies.json", "public/data/private-company-profiles.json", "public/data/private-deals.json", "public/data/private-market-news.json", "public/data/sector-kpis.json", "public/data/technicals.json", "scripts/fixtures/theme-private-facts.json"]
+    }
+  }
+}

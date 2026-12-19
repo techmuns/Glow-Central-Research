@@ -1,0 +1,44 @@
+# Munshot Actions job for .github/workflows/sector-kpis-refresh.yml (batch 1, 19 December 2026).
+# Scheduled on the small branch munshot-launcher, never on main (main's history is about 72 GB).
+# launcher.mjs makes a temporary copy of main one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
+# written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
+# until the owner switches it off; see README.md.
+name: "Sector KPIs refresh (Munshot)"
+
+on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 37 1 * * *.
+  schedule:
+    - cron: "7 7 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sector-kpis-refresh
+  cancel-in-progress: false
+
+jobs:
+  classify:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 40
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22 and curl"
+        run: node launcher.mjs start sector-kpis-refresh --needs curl
+      - name: "Classify companies (NSE-500 export, then Screener pages)"
+        run: node launcher.mjs run sector-kpis-refresh -- node scripts/classify-companies.mjs
+      - name: "Resolve them into the sector → KPI ontology"
+        run: node launcher.mjs run sector-kpis-refresh -- node scripts/build-sector-kpis.mjs
+      - name: "Save to main and start the jobs that follow this one"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save sector-kpis-refresh --message "Sector KPIs refresh" --paths public/data/company-classification.json public/data/sector-kpis.json --follow-ups announcement-index-refresh.yml --keep-copy
+      - name: "Check every listed holding is classified"
+        run: node launcher.mjs run sector-kpis-refresh -- node scripts/build-sector-kpis.mjs --check-book
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup sector-kpis-refresh
