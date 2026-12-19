@@ -173,6 +173,11 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     // G4: the sector-KPI table drawn beside the report goes into the PDF too, when it holds a table.
     const kpis = out.closest('.fwd-idea')?.querySelector('[data-fwd-kpis]');
     if (kpis?.querySelector('table')) root.appendChild(kpis.cloneNode(true));
+    // The broker table ("What the Street says") goes into the PDF too, once its reports have loaded
+    // (17 Dec 2026: the desk printed Astra's idea for a client and the brokers were missing). It is
+    // the same table as on screen, every row of it; sources still close the document.
+    const street = out.closest('.fwd-idea')?.querySelector('.fwd-street');
+    if (street?.querySelector('table')) root.appendChild(street.cloneNode(true));
     // Sources last, in the PDF as on screen (the drill moves the list to the end of the view).
     const sources = out.closest('.fwd-idea')?.querySelector('[data-fwd-sources-end] .fwi-sources') || null;
     if (sources) root.appendChild(sources.cloneNode(true));

@@ -430,6 +430,20 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
   #fwi-print .fwk-table .fwk-metric { position: static; }
   #fwi-print .fwk-block { break-inside: avoid; }
   #fwi-print .fwd-sh { font-size: 13px; font-weight: 800; margin: 0 0 6px; }
+  /* The page itself prints white: with backgrounds on, the beige page colour filled every page below
+     the report's last line. */
+  html, body { background: #fff !important; }
+  #fwi-print .fwd-street { margin-top: 18px; break-inside: avoid; }
+  #fwi-print .fwd-brk-wrap { overflow: visible; max-height: none; }
+  #fwi-print .fwd-brk-tbl { width: 100%; table-layout: fixed; font-size: 11px; }
+  #fwi-print .fwd-brk-tbl th, #fwi-print .fwd-brk-tbl td { white-space: normal; padding-left: 6px; padding-right: 6px; }
+  #fwi-print .fwd-brk-tbl th { font-size: 9.5px; letter-spacing: 0.02em; }
+  #fwi-print .fwd-brk-tbl th:nth-child(1) { width: 24%; }
+  #fwi-print .fwd-brk-tbl th:nth-child(2) { width: 14%; }
+  #fwi-print .fwd-brk-tbl th:nth-child(3) { width: 18%; }
+  #fwi-print .fwd-brk-tbl th:nth-child(4), #fwi-print .fwd-brk-tbl th:nth-child(5) { width: 9%; }
+  #fwi-print .fwd-brk-tbl th:nth-child(6), #fwi-print .fwd-brk-tbl th:nth-child(7) { width: 13%; }
+  #fwi-print .fwd-brk-tbl td:nth-child(2) { white-space: nowrap; }
   @page { margin: 14mm 14mm 16mm; }
 }
 
