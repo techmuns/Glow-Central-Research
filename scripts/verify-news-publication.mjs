@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { readNewsJson, writeNewsJson } from './lib/news-json-storage.mjs';
 import { hydrateJsonShards, shardSpec } from '../public/js/core/json-shards.js';
 import { conditionalJson, readEntry, writeEntry, clearAll } from '../public/js/core/store.js';
-import { checkNewsPublication } from './check-news-publication.mjs';
+import { checkNewsPublication, carryingDeploy } from './check-news-publication.mjs';
 import { withNewsHistory } from '../public/js/data/news-history.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'sattva-news-publication-'));
@@ -94,6 +94,33 @@ try {
   assert(behind.findings.some(f => f.code === 'capture-not-published'), 'successful capture cannot conceal an old live deployment');
   unavailable = newer._jsonShards.parts[0].file;
   assert.equal((await checkNewsPublication(options)).ok, false, 'reachable manifest alone is not publication success');
+  // Which Deploy run carries the checked commit: only a queued/running one may extend the wait.
+  {
+    const C = 'c'.repeat(40), NEW = 'd'.repeat(40), OLD = 'b'.repeat(40);
+    const github = (runs, order = { [NEW]: 'ahead', [C]: 'identical', [OLD]: 'behind' }) => async url => {
+      const u = new URL(url);
+      assert.equal(u.hostname, 'api.github.com');
+      if (u.pathname.endsWith('/actions/workflows/deploy.yml/runs')) return Response.json({ workflow_runs: runs });
+      const m = u.pathname.match(/compare\/([a-f0-9]{40})\.\.\.([a-f0-9]{40})$/);
+      assert(m && m[1] === C, 'every comparison starts from the checked commit');
+      return Response.json({ status: order[m[2]] });
+    };
+    const ask = (runs, extra) => carryingDeploy({ repository: 'techmuns/Glow-Central-Research', token: 't', sha: C, fetcher: github(runs, extra) });
+    const run = (id, head_sha, status, conclusion = null) => ({ id, head_sha, status, conclusion, created_at: '2026-12-20T09:00:00Z' });
+    assert.equal((await ask([run(3, NEW, 'queued'), run(2, C, 'completed', 'cancelled'), run(1, OLD, 'completed', 'success')])).state, 'running',
+      'a queued Deploy run that includes the commit extends the wait');
+    assert.equal((await ask([run(3, NEW, 'completed', 'cancelled'), run(2, C, 'in_progress')])).state, 'running',
+      'a superseded queued run does not hide the run still uploading the commit');
+    assert.equal((await ask([run(2, C, 'completed', 'success'), run(1, OLD, 'in_progress')])).state, 'done',
+      'a finished Deploy of the commit ends the wait: the site must already show it');
+    assert.equal((await ask([run(2, C, 'completed', 'failure')])).state, 'failed', 'a Deploy of the commit that failed is reported');
+    assert.equal((await ask([run(1, OLD, 'in_progress')])).state, 'none', 'a Deploy of an older commit never extends the wait');
+    assert.equal((await carryingDeploy({ repository: 'techmuns/Glow-Central-Research', token: '', sha: C, fetcher: github([]) })).state, 'unknown',
+      'without a token the wait is never extended');
+    assert.equal((await carryingDeploy({ repository: 'techmuns/Glow-Central-Research', token: 't', sha: C, fetcher: async () => new Response('', { status: 503 }) })).state,
+      'unknown', 'an unreadable run list never extends the wait');
+    console.log('PASS publication waits past 8 minutes only for a Deploy run that carries the checked commit');
+  }
   let archiveFails = false, indexRevision = 1, headRows = [{ ...row(1), ticker: 'ALPHA' }], notifyBase = () => {};
   const oldStory = { ...row(800), ticker: 'ALPHA', entityId: 'ticker:ALPHA', date: '2020-01-01' };
   const base = { rows: () => headRows, meta: () => ({ ok: true, archive: { index: 'company-news/index.json' } }),

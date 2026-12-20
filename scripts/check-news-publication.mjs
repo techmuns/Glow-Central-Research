@@ -2,6 +2,7 @@
 // Read-only, end-to-end publication check. Never dispatches, deploys, retries or repairs a job.
 import { readFileSync, appendFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { hydrateJsonShards } from '../public/js/core/json-shards.js';
 
@@ -37,17 +38,60 @@ export async function checkNewsPublication({ dataDir, base, fetcher = fetch, now
     note: 'Publication integrity only. Source completeness and capture cadence have independent health checks.' };
 }
 
+// THE DEPLOY THAT CARRIES THE CHECKED COMMIT. A capture reaches the site only through a Deploy
+// run, one at a time: a commit that lands while one is uploading waits for it to finish and then
+// for its own run (about 5 minutes each, so up to about 11 minutes). A fixed 8-minute wait therefore
+// failed on busy mornings although the site caught up within 1-3 minutes of giving up (20 Dec 2026:
+// four failures, each a deploy still running). So past the base wait this check keeps waiting only
+// while a Deploy run that INCLUDES the checked commit is queued or running, and reports a Deploy
+// that included it and did not succeed. It never starts, re-runs or cancels anything.
+export async function carryingDeploy({ repository, token, sha, fetcher = fetch }) {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repository || '') || !/^[a-f0-9]{40}$/.test(sha || '') || !token) return { state: 'unknown' };
+  const read = async path => {
+    const response = await fetcher(`https://api.github.com/repos/${repository}/${path}`, { redirect: 'error', signal: AbortSignal.timeout(15000),
+      headers: { accept: 'application/vnd.github+json', authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' } });
+    if (!response.ok) throw Error(`GitHub read returned HTTP ${response.status}`);
+    return response.json();
+  };
+  try {
+    const runs = (await read('actions/workflows/deploy.yml/runs?branch=main&per_page=20')).workflow_runs || [];
+    let failed = null;
+    for (const run of runs) {
+      if (!/^[a-f0-9]{40}$/.test(run.head_sha || '')) continue;
+      const includes = run.head_sha === sha || ['ahead', 'identical'].includes((await read(`compare/${sha}...${run.head_sha}`)).status);
+      // Runs are newest first and main only moves forward: once a run predates the commit, so do the rest.
+      if (!includes) break;
+      if (run.status !== 'completed') return { state: 'running', run: { id: run.id, status: run.status, createdAt: run.created_at } };
+      if (run.conclusion === 'success') return { state: 'done', run: { id: run.id, conclusion: run.conclusion } };
+      // A superseded queued run is cancelled by design; only a run that ran and failed is a failure.
+      if (run.conclusion !== 'cancelled' && run.conclusion !== 'skipped') failed ||= { id: run.id, conclusion: run.conclusion };
+    }
+    return failed ? { state: 'failed', run: failed } : { state: 'none' };
+  } catch (error) { return { state: 'unknown', detail: error.message }; }
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const waitMs = Math.min(8 * 60000, Math.max(0, Number(process.env.PUBLICATION_WAIT_MS || 0)));
-  const until = Date.now() + waitMs;
-  let report;
+  // Past the base wait, only a Deploy run carrying this commit that is still going may extend it.
+  const deployWaitMs = Math.min(16 * 60000, Math.max(waitMs, Number(process.env.PUBLICATION_DEPLOY_WAIT_MS || 0)));
+  const started = Date.now(), until = started + waitMs, hardUntil = started + deployWaitMs;
+  let head = null;
+  try { head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* no checkout */ }
+  let report, deploy = null;
   do {
     report = await checkNewsPublication({ dataDir: fileURLToPath(new URL('../public/data/', import.meta.url)),
       base: process.env.NEWS_PUBLICATION_BASE || 'https://glow-central-research.tech-441.workers.dev' });
-    if (report.ok || Date.now() >= until || report.findings.some(f => f.code !== 'capture-not-published')) break;
-    console.log('Awaiting normal Git publication; no production action is requested.');
-    await new Promise(resolve => setTimeout(resolve, Math.min(30000, until - Date.now())));
+    if (report.ok || report.findings.some(f => f.code !== 'capture-not-published')) break;
+    if (Date.now() >= until) {
+      if (Date.now() >= hardUntil) break;
+      deploy = await carryingDeploy({ repository: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN, sha: head });
+      if (deploy.state !== 'running') break;
+      console.log(`A Deploy run carrying ${head.slice(0, 9)} is ${deploy.run.status} (run ${deploy.run.id}); waiting for it, no production action is requested.`);
+    } else console.log('Awaiting normal Git publication; no production action is requested.');
+    await new Promise(resolve => setTimeout(resolve, Math.max(1000, Math.min(30000, (Date.now() < until ? until : hardUntil) - Date.now()))));
   } while (true);
+  if (!report.ok && deploy && deploy.state !== 'unknown') report.deploy = deploy;
+  if (!report.ok && deploy?.state === 'failed') report.findings.push({ path: 'deploy', code: 'deploy-failed', run: deploy.run.id });
   console.log(JSON.stringify(report));
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
     `## News delivery to customers\n\n${report.ok ? 'Published captures and all referenced parts verified.' : 'Publication incomplete; customer data is not confirmed current.'}\n\n${report.findings.map(f => `- ${f.path}: ${f.code}`).join('\n')}\n`);
