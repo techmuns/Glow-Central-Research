@@ -4125,6 +4125,12 @@
    "why": "This is a government minister receiving a dividend cheque from a PSU, not a startup funding deal",
    "method": "auto",
    "checkedAt": "2026-12-20T11:07:06.436Z"
+  },
+  "whollyownedsubsidiary": {
+   "name": "Wholly-Owned Subsidiary",
+   "why": "Headline names no startup, only an internal investment by listed company Info Edge into its own subsidiary",
+   "method": "auto",
+   "checkedAt": "2026-12-20T16:18:59.664Z"
   }
  },
  "notFound": {
@@ -4651,8 +4657,13 @@
     "name": "Nirmala Sitharaman",
     "at": "2026-12-20T11:07:06.436Z",
     "result": "not-a-startup-deal"
+   },
+   "whollyownedsubsidiary": {
+    "name": "Wholly-Owned Subsidiary",
+    "at": "2026-12-20T16:18:59.664Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-20T11:07:06.436Z"
+  "lastRunAt": "2026-12-20T16:18:59.664Z"
  }
 }
