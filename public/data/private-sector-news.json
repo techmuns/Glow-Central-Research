@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T05:14:42.850Z",
+ "newsCapturedAt": "2026-12-20T06:36:32.769Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 60,
+   "count": 59,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/75000-units-gone-in-two-months-vijay-deverakonda-s-skincare-brand-unhype-races-to-restock-eyes-quick-commerce-11797603726146.html",
@@ -1282,8 +1282,26 @@
    ]
   },
   "AI": {
-   "count": 423,
+   "count": 425,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/former-infosys-ceo-vishal-sikka-warns-ai-could-hurt-it-bpo-sectors-reduce-demand-for-software-developers-heres-why-11797747893300.html",
+     "title": "Former Infosys CEO Vishal Sikka warns AI could hurt IT, BPO sectors, reduce demand for software developers: Here's why",
+     "url": "https://www.livemint.com/companies/news/former-infosys-ceo-vishal-sikka-warns-ai-could-hurt-it-bpo-sectors-reduce-demand-for-software-developers-heres-why-11797747893300.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T06:31:52.000Z",
+     "firstSeenAt": "2026-12-20T06:36:32.769Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/us-faa-officials-push-for-ai-to-take-some-air-traffic-control-duties-126122000200_1.html",
+     "title": "US FAA officials push for AI to take some air traffic control duties",
+     "url": "https://www.business-standard.com/world-news/us-faa-officials-push-for-ai-to-take-some-air-traffic-control-duties-126122000200_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T06:16:51.000Z",
+     "firstSeenAt": "2026-12-20T06:36:32.769Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/openai-says-researchers-often-can-t-track-key-decisions-made-by-ai-tools-126122000108_1.html",
      "title": "OpenAI says researchers often can't track key decisions made by AI tools",
@@ -1534,24 +1552,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-18T07:25:51.000Z",
      "firstSeenAt": "2026-12-18T09:04:26.628Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/rupee-outlook-clouds-as-oil-prices-rise-and-ai-trade-regains-momentum-126121800075_1.html",
-     "title": "Rupee outlook clouds as oil prices rise and AI trade regains momentum",
-     "url": "https://www.business-standard.com/finance/news/rupee-outlook-clouds-as-oil-prices-rise-and-ai-trade-regains-momentum-126121800075_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-18T03:25:38.000Z",
-     "firstSeenAt": "2026-12-18T04:38:27.721Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/trump-downplays-prospects-of-us-china-adopting-joint-ai-guardrails-126121800092_1.html",
-     "title": "Trump downplays prospects of US, China adopting joint AI guardrails",
-     "url": "https://www.business-standard.com/world-news/trump-downplays-prospects-of-us-china-adopting-joint-ai-guardrails-126121800092_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-18T03:05:08.000Z",
-     "firstSeenAt": "2026-12-18T04:38:27.721Z",
      "term": "AI"
     }
    ]
@@ -3529,8 +3529,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/man-travels-on-vande-bharat-with-96-bottles-of-liquor-rs-14000-worth-of-alcohol-taped-to-his-body-and-hidden-in-two-bags-leaves-railwa",
+     "title": "Man travels on Vande Bharat with 96 liquor bottles",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/man-travels-on-vande-bharat-with-96-bottles-of-liquor-rs-14000-worth-of-alcohol-taped-to-his-body-and-hidden-in-two-bags-leaves-railway-police-stunned-nalanda-resident-arrested/articleshow/136889862.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-20T05:20:11.000Z",
+     "firstSeenAt": "2026-12-20T06:36:32.769Z",
+     "term": "liquor"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/india-uk-consider-corrigendum-to-resolve-bulk-scotch-whisky-duty-row/articleshow/136856943.cms",
      "title": "India, UK consider corrigendum to resolve bulk Scotch whisky duty row",
@@ -4291,7 +4300,7 @@
    ]
   },
   "Financial Services": {
-   "count": 120,
+   "count": 119,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/yearend-mutual-fund-portfolio-review-7-things-diy-investors-should-check-before-2027-11797697106129.html",
@@ -5004,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T05:41:14.980Z"
+ "generatedAt": "2026-12-20T06:37:50.301Z"
 }
