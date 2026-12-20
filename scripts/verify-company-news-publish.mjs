@@ -88,7 +88,7 @@ try {
     rows: [row('main'), duplicateMain, historical], archived: [row('archive-main'), document],
     queries: { A: { A: good(mainAt) }, NEW: {} }, discovery: discovery(mainAt, current),
     sourceChecks: { A: { upstox: { lastAttemptAt: mainAt, lastSuccessAt: mainAt, error: null } } } });
-  const source = capture('source', { entities: [entity('A', { aliases: ['Stale capture alias'] }), EXIT, LIVE], at: newAt,
+  const source = capture('source', { entities: [entity('A', { aliases: ['Stale capture alias'], officialPages: ['https://example.test/ir'] }), EXIT, LIVE], at: newAt,
     universeEntities: [entity('UNIVERSESUNDAY', { portfolio: false })],
     rows: [row('capture'), duplicateCapture, row('same', { title: 'Corrected headline at identical URL' })],
     archived: [row('archive-source')], queries: { A: { A: good(newAt) }, EXIT: { EXIT: good(newAt) }, LIVE: { LIVE: good(newAt) } },
@@ -120,6 +120,7 @@ try {
   const combinedDiscovery = read(target, 'company-news/discovery.json');
   assert.deepEqual(combinedDiscovery.queries['A|ALL|A'].pending, [pendingCapture, pendingMain]);
   assert.equal(combinedDiscovery.coverage.documentsPending, 1, 'target-only unread IR document is not hidden by newer scalar zero');
+  assert.equal(combinedDiscovery.coverage.documentsOffReview, 0, 'a document on a reviewed site of an active company is pending, not off review');
   assert.equal(read(target, 'company-news/2026-09.json').capturedAt, newAt, 'archive clock includes newly retained head capture');
   assert.deepEqual(digest(source), sourceBefore, 'capture source bytes are immutable');
   const payloadBefore = [head, index, allArchive(target), combinedDiscovery];

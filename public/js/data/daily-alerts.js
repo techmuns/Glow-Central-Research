@@ -77,7 +77,7 @@ import { portfolioNewsEntities } from './company-news-identity.js';
 import { mapThemeExposureEvents, isThemeExposureContext } from './theme-exposures.js';
 import { attributeNewsRow, attributionFor, newsSearchText } from './company-news-attribution.js';
 import { matchPortfolioNews, newsEventTopics } from './portfolio-news-matching.js';
-import { enrichmentCoverageIncomplete } from '../core/news-view-status.js';
+import { enrichmentCoverageIncomplete, officialAccessNote } from '../core/news-view-status.js';
 import * as alertPool from './alert-pool.js';
 import { POOL_FEEDS } from './alert-pool-shared.js';
 
@@ -2261,7 +2261,7 @@ export function companyNewsState(day, m = news.meta(), now = Date.now()) {
     note: [m.newsHistory?.error,
       delivery ? ['core', 'publishers', 'tradingView'].map(key => delivery[key] ? `${key === 'core' ? 'Company news' : key === 'publishers' ? 'Publisher feeds' : 'TradingView'}: ${delivery[key].status}.${delivery[key].error ? ` ${delivery[key].error}` : ''}${delivery[key].historyError ? ` ${delivery[key].historyError}` : ''}` : null).filter(Boolean).join(' ') : null,
       capturedDay && capturedDay >= day ? null : `The newest company-news capture ran on ${capturedDay || 'an unknown date'}.`,
-      m.enrichmentCoverage ? `${enrichmentStale ? 'Global/IR discovery check time is stale or unverified. ' : ''}Last reported: ${Number(m.enrichmentCoverage.staleOrIncompleteQueries) || 0} stale or incomplete global queries; ${Number(m.enrichmentCoverage.pagesFailed) || 0} IR pages need recovery; ${Number(m.enrichmentCoverage.documentsPending) || 0} documents not yet read. Checked ${m.enrichmentCoverage.capturedAt || 'time not supplied'}.` : 'Global/IR enrichment has not reported coverage yet.',
+      m.enrichmentCoverage ? `${enrichmentStale ? 'Global/IR discovery check time is stale or unverified. ' : ''}Last reported: ${Number(m.enrichmentCoverage.staleOrIncompleteQueries) || 0} stale or incomplete global queries; ${Number(m.enrichmentCoverage.pagesFailed) || 0} IR pages need recovery; ${Number(m.enrichmentCoverage.documentsPending) || 0} documents not yet read. Checked ${m.enrichmentCoverage.capturedAt || 'time not supplied'}.${officialAccessNote(m.enrichmentCoverage) ? ` ${officialAccessNote(m.enrichmentCoverage)}` : ''}` : 'Global/IR enrichment has not reported coverage yet.',
       m.tradingViewCoverage ? `TradingView public headlines: ${m.tradingViewCoverage.mappedCompanies}/${m.tradingViewCoverage.activeCompanies} companies mapped; ${m.tradingViewCoverage.staleOrFailedSymbols} stale/failed symbol reads; ${m.tradingViewCoverage.possibleGapSymbols} possible window gaps; ${m.tradingViewCoverage.restrictedHeadlines} restricted headlines not extracted. Checked ${m.tradingViewCoverage.checkedAt}.${m.tradingViewHealth?.ok === false ? ' TradingView coverage is stale or incomplete.' : ''}${m.tradingViewCoverage.portfolioError ? ' Portfolio changes could not be verified.' : ''}${m.tradingViewReadError ? ' Latest published snapshot could not be confirmed; retained headlines remain visible.' : ''}` : 'TradingView enrichment has not reported coverage yet.']
       .filter(Boolean).join(' ') || null,
   };

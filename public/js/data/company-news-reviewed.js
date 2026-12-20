@@ -66,7 +66,11 @@ export const reviewedNewsIdentities = [
   {
     match: { ticker: 'EDELWEISS' },
     officialDomains: ['edelweissfin.com'],
-    officialPages: ['https://www.edelweissfin.com/investor-relations', 'https://www.eaaa.in/ipo-page/'],
+    // 20 Dec 2026: the reviewed address now redirects to its trailing-slash form, and the reader
+    // follows no redirect, so it had failed since 8 Nov. The EAAA IPO page (www.eaaa.in/ipo-page/) is
+    // no longer read: it now lists its documents only after a visitor accepts the offer-document
+    // disclaimer, which a program must not accept for anyone, and its earlier files answer 404.
+    officialPages: ['https://www.edelweissfin.com/investor-relations/'],
     evidenceUrls: ['https://cdn1.edelweissfin.com/wp-content/uploads/2026/01/EFSLExchangeIntimation.pdf'],
     relatedEntities: [
       { name: 'EAAA India Alternatives', aliases: ['EAAA', 'Edelweiss Alternative Asset Advisors'], relationship: 'group-company',

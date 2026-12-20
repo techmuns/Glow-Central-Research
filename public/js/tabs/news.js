@@ -29,7 +29,7 @@ import { TAB_META } from './catalog.js';
 import { escapeHtml } from '../core/dom.js';
 import { formatDate, formatNumber } from '../core/format.js';
 import { canonicalPublisherName, newsPublisherFilter } from '../core/news-publishers.js';
-import { newsViewStatus } from '../core/news-view-status.js';
+import { newsViewStatus, officialAccessNote } from '../core/news-view-status.js';
 import { exportRows } from '../ui/export.js';
 import { makeFilingsTab, coverageBlock } from './filings-tab.js';
 import { recentNews as feed } from '../data/filings.js';
@@ -109,6 +109,7 @@ function deliveryDetails(meta) {
     ${queries || pages || documents ? 'Coverage remains partial.' : 'No pending gaps reported in this capture.'}
     ${escapeHtml(formatNumber(queries))} queries awaiting completion; ${escapeHtml(formatNumber(pages))} page reads failed;
     ${escapeHtml(formatNumber(documents))} documents not yet read. Last discovery capture: ${escapeHtml(formatCheck(enrichment.capturedAt))}.
+    ${escapeHtml(officialAccessNote(enrichment))}
     Previously captured stories remain visible; a partial discovery run does not retract them.</p>`;
 }
 

@@ -60,3 +60,76 @@ export function officialDocumentDate(text) {
   const ms = Date.parse(value);
   return Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : null;
 }
+
+// OFFICIAL PAGES AND DOCUMENTS: WHAT IS STILL OWED, AND WHAT CAN NEVER BE READ (20 Dec 2026).
+// Pending is work a later run can still do. Three other answers are not pending and are counted
+// and named on their own, never folded into "done":
+//   refused     the site refused this program (robots 401/403 or disallow, or a 401/403 on the
+//               read itself). The owner's rule: a site that refuses programs is not read directly;
+//               it is asked again once a week, through its robots file only.
+//   unreadable  the site answered and the answer cannot be read: gone (404/410), moved, not a
+//               PDF, too large, or no text even after OCR. Asked again after 30 days.
+//   off-review  no reader will ever ask: the company left the book, or the host is not one of the
+//               company's reviewed official sites.
+export const DOCUMENT_RECHECK_MS = { refused: 7 * 86400000, unreadable: 30 * 86400000 };
+const hostOf = url => { try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } };
+const siteOf = (sites, url) => { try { return sites?.[new URL(url).hostname.toLowerCase()]; } catch { return null; } };
+const time = value => Number.isFinite(Date.parse(value || '')) ? Date.parse(value) : -Infinity;
+
+/** Hosts a reader may ask for this book: each active company's reviewed pages and evidence links. */
+export function reviewedHosts(entities = []) {
+  return new Set(entities.flatMap(entity => [...(entity.officialPages || []), ...(entity.evidenceUrls || [])].map(hostOf)).filter(Boolean));
+}
+
+/** How a failed document read is filed. Only `retry` keeps it pending. */
+export function documentOutcome({ reason, httpStatus } = {}) {
+  if (httpStatus === 401 || httpStatus === 403 || /^robots-(forbidden|disallow)$/.test(reason || '')) return 'refused';
+  if (httpStatus === 404 || httpStatus === 410 || ['too-large', 'not-a-pdf', 'no-text-layer', 'redirected'].includes(reason)) return 'unreadable';
+  return 'retry';
+}
+
+/** Page and document coverage for the active book, from the saved checkpoints and archive rows. */
+export function officialCoverage({ entities = [], rows = [], state = {} } = {}) {
+  const active = new Set(entities.map(entity => entity.entityId)), allowed = reviewedHosts(entities);
+  const pages = state.pages || {}, documents = state.documents || {}, sites = state.sites || {};
+  const pageKeys = entities.flatMap(entity => (entity.officialPages || []).map(page => ({ key: `${entity.entityId}|${page}`, page })));
+  const refusedPages = [], failedPages = [];
+  for (const { key, page } of pageKeys) {
+    const check = pages[key], site = siteOf(sites, page);
+    if (check?.status === 'refused' || site?.status === 'refused') { refusedPages.push({ page, reason: check?.reason || site?.reason || null }); continue; }
+    if (!check?.lastSuccessAt || check.error || time(check.lastAttemptAt) > time(check.lastSuccessAt)) failedPages.push(page);
+  }
+  const byUrl = new Map();
+  for (const row of rows) {
+    if (row?.discoverySource !== 'official-ir' || !row.url) continue;
+    const held = byUrl.get(row.url) || { read: false, active: false };
+    held.read ||= !!row.articleBody;
+    held.active ||= active.has(row.entityId);
+    byUrl.set(row.url, held);
+  }
+  const counts = { pending: 0, refused: 0, unreadable: 0, offReview: 0 }, unreadable = [], refusedHosts = new Map();
+  for (const [url, held] of byUrl) {
+    if (held.read) continue;
+    if (!held.active || !allowed.has(hostOf(url))) { counts.offReview++; continue; }
+    const check = documents[url], site = siteOf(sites, url);
+    if (check?.status === 'refused' || site?.status === 'refused') {
+      counts.refused++;
+      const host = new URL(url).hostname.toLowerCase(), answer = site?.status === 'refused' ? site : check;
+      refusedHosts.set(host, { host, reason: answer.reason || null, httpStatus: answer.httpStatus ?? null, checkedAt: answer.lastAttemptAt || null,
+        documents: (refusedHosts.get(host)?.documents || 0) + 1 });
+      continue;
+    }
+    if (check?.status === 'unreadable') { counts.unreadable++; unreadable.push({ url, reason: check.reason || null, checkedAt: check.lastAttemptAt || null }); continue; }
+    counts.pending++;
+  }
+  for (const { page, reason } of refusedPages) {
+    const host = new URL(page).hostname.toLowerCase(), site = sites[host];
+    const hostRefused = site?.status === 'refused';
+    if (!refusedHosts.has(host)) refusedHosts.set(host, { host, reason: hostRefused ? site.reason : reason,
+      httpStatus: hostRefused ? site.httpStatus ?? null : null, checkedAt: site?.lastAttemptAt || null, documents: 0 });
+  }
+  return { pagesFailed: failedPages.length, pagesRefused: refusedPages.length, documentsPending: counts.pending,
+    documentsRefused: counts.refused, documentsUnreadable: counts.unreadable, documentsOffReview: counts.offReview,
+    refusedSites: [...refusedHosts.values()].sort((a, b) => a.host.localeCompare(b.host)),
+    unreadableDocuments: unreadable.sort((a, b) => a.url.localeCompare(b.url)).slice(0, 25) };
+}

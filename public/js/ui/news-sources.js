@@ -3,6 +3,7 @@ import { news, recentNews } from '../data/filings.js';
 import * as marketNews from '../data/market-news.js';
 import * as screenerInsights from '../data/screener-insights.js';
 import { sourceReadState } from './source-connections.js';
+import { officialAccessNote } from '../core/news-view-status.js';
 
 export const NEWS_PUBLISHERS = [
   { id: 'moneycontrol', name: 'Moneycontrol', url: 'https://www.moneycontrol.com/news/business/stocks/' },
@@ -57,7 +58,7 @@ export function newsSourceItems(meta = newsSourceMeta(), publishers = marketNews
       readState: sourceReadState({ at: discovery?.capturedAt, partial: !!discovery?.pagesFailed || !!discovery?.documentsPending, maxAgeMs: 4 * 3600000 }),
       cadence: 'Every 2 hours, around the clock · reviewed official pages and bounded document extraction',
       feeds: 'Official presentations, press releases and linked documents from explicitly reviewed company pages. Available metadata is retained before document-reading or relevance filters.',
-      details: [discovery ? `${discovery.pagesFailed} page reads need retry; ${discovery.documentsPending} documents await bounded extraction.` : 'The scheduled capture reports which reviewed pages and documents have been read.',
+      details: [discovery ? `${discovery.pagesFailed} page reads need retry; ${discovery.documentsPending} documents await bounded extraction.${officialAccessNote(discovery) ? ` ${officialAccessNote(discovery)}` : ''}` : 'The scheduled capture reports which reviewed pages and documents have been read.',
         'This is the reviewed official-page set, not a claim that every portfolio IR website is connected.'],
       file: 'scripts/enrich-company-news.mjs · public/js/data/company-news-reviewed.js' },
     ...NEWS_PUBLISHERS.map(p => {

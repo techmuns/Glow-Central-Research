@@ -14,6 +14,18 @@ export function enrichmentCoverageIncomplete(coverage, now = Date.now()) {
     (coverage.documentsPending != null && (!Number.isSafeInteger(coverage.documentsPending) || coverage.documentsPending !== 0));
 }
 
+// Sites that refuse automated reads, and documents that cannot be read, are not pending work and
+// are not hidden either: one sentence names them wherever the pending counts are shown (20 Dec 2026).
+export function officialAccessNote(coverage) {
+  if (!coverage) return '';
+  const sites = Array.isArray(coverage.refusedSites) ? coverage.refusedSites : [];
+  const refused = Number(coverage.documentsRefused) || 0, unreadable = Number(coverage.documentsUnreadable) || 0;
+  const parts = [];
+  if (sites.length) parts.push(`${sites.length} official site${sites.length === 1 ? '' : 's'} refuse${sites.length === 1 ? 's' : ''} automated reads and ${sites.length === 1 ? 'is' : 'are'} not read directly (${sites.map(site => site.host).join(', ')})${refused ? `; ${refused} of ${sites.length === 1 ? 'its' : 'their'} documents wait unread` : ''}.`);
+  if (unreadable) parts.push(`${unreadable} official document${unreadable === 1 ? '' : 's'} could not be read (removed, moved or not a PDF) and ${unreadable === 1 ? 'is' : 'are'} checked again monthly.`);
+  return parts.join(' ');
+}
+
 export function newsViewStatus(meta) {
   const delivery = meta.newsDelivery || {};
   const parts = Object.values(delivery).filter(part => part && typeof part === 'object' && 'status' in part);
@@ -28,7 +40,8 @@ export function newsViewStatus(meta) {
     state: 'partial', label: hasRows ? 'Partial coverage · retained articles shown' : 'Some sources unavailable',
     detail: 'At least one source, discovery or history read is incomplete. Available articles remain searchable; missing results are not proof of no news.' +
       (meta.enrichmentCoverage && !enrichmentCheckCurrent(meta.enrichmentCoverage) ? ' Related-company / official-site discovery check time is stale or unverified.' : '') +
-      (enrichmentPartial ? ` Related-company / official-site discovery: ${Number(enrichment.staleOrIncompleteQueries) || 0} queries awaiting completion; ${Number(enrichment.pagesFailed) || 0} page reads failed; ${Number(enrichment.documentsPending) || 0} documents not yet read.` : ''),
+      (enrichmentPartial ? ` Related-company / official-site discovery: ${Number(enrichment.staleOrIncompleteQueries) || 0} queries awaiting completion; ${Number(enrichment.pagesFailed) || 0} page reads failed; ${Number(enrichment.documentsPending) || 0} documents not yet read.` : '') +
+      (officialAccessNote(meta.enrichmentCoverage) ? ` ${officialAccessNote(meta.enrichmentCoverage)}` : ''),
   };
   if (pending) return {
     state: 'loading', label: hasRows ? 'Loading remaining sources · partial view' : 'Loading news sources…',
