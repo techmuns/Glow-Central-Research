@@ -118,10 +118,12 @@ export function maturedBy(name, month) {
   return false;
 }
 
-// A dropped file, in the open data's 15-column layout, for one house and month.
+// A dropped file, in the open data's 15-column layout, for one house and month. Rows the reader
+// cannot parse are counted against the folder's month (Codex review on #1711), so a dropped month
+// with a lost row is held back rather than published as complete without it.
 export async function readDrops(dir) {
-  const out = new Map();
-  if (!dir || !fs.existsSync(dir)) return out;
+  const out = new Map(), unread = new Map();
+  if (!dir || !fs.existsSync(dir)) return { drops: out, unread };
   for (const slug of fs.readdirSync(dir).filter(s => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s))) {
     if (!fs.statSync(path.join(dir, slug)).isDirectory()) continue;
     for (const month of fs.readdirSync(path.join(dir, slug)).filter(m => /^20\d\d-\d\d$/.test(m)).sort()) {
@@ -129,12 +131,15 @@ export async function readDrops(dir) {
         // Each dropped file carries its own header and only its own month is taken from it.
         const one = holdingsCollector({ from: RESOLVE_FROM });
         one.push(fs.readFileSync(path.join(dir, slug, month, f), 'utf8'));
-        const schemes = one.end().months.get(month);
+        const read = one.end(), schemes = read.months.get(month);
         if (schemes) out.set(slug, merge(out.get(slug), month, schemes));
+        // A row whose month cannot be read, in a file filed under one month, is that month's.
+        const lost = (read.badByMonth.get(month) || 0) + read.unplacedRows;
+        if (lost) { const u = unread.get(slug) || unread.set(slug, new Map()).get(slug); u.set(month, (u.get(month) || 0) + lost); }
       }
     }
   }
-  return out;
+  return { drops: out, unread };
 }
 // On GitHub the drop folder is a release of this repository (MF_HOLDINGS_DROPS_RELEASE,
 // "<owner>/<repo>@<tag>"): a person attaches "<slug>--<YYYY-MM>--<name>.csv" to it in the browser.
@@ -273,7 +278,7 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   // November the open data holds (Codex review on #1711).
   const dropDir = path.resolve(env.MF_HOLDINGS_DROPS || 'data-drops/mutual-funds');
   if (env.MF_HOLDINGS_DROPS_RELEASE) report.drops = await fetchDrops({ release: env.MF_HOLDINGS_DROPS_RELEASE, dir: dropDir, fetcher, token: env.GITHUB_TOKEN || null });
-  const drops = await readDrops(dropDir);
+  const { drops, unread: dropUnread } = await readDrops(dropDir);
   for (const [slug, months] of drops) {
     // Every dropped month is merged and checked, whether or not it is newer than the open data's
     // newest: a complete dropped November must replace a half-read open-data November (Codex
@@ -288,8 +293,14 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
       expected: l?.recentFundCount ? { count: l.recentFundCount, months: l.recentMonths, source: 'AmfiBeas final copy (26 Nov 2026): funds read in its last three months' } : null,
       disclosureUrl: l?.disclosureUrl || null }),
       months: merged, sourceUrlFor: m => (months.has(m) ? null : open?.options.sourceUrlFor(m) || null),
-      // The open data's unread rows still count for the months the drop did not replace.
-      unread: open?.options.unread ? { byMonth: new Map([...open.options.unread.byMonth].filter(([m]) => !months.has(m))), unplaced: open.options.unread.unplaced } : null });
+      // The open data's unread rows still count for the months the drop did not replace, and the
+      // drop's own unread rows count for its months.
+      unread: (() => {
+        const byMonth = new Map([...(open?.options.unread?.byMonth || [])].filter(([m]) => !months.has(m)));
+        for (const [m, n] of dropUnread.get(slug) || []) if (months.has(m)) byMonth.set(m, (byMonth.get(m) || 0) + n);
+        const unplaced = open?.options.unread?.unplaced || 0;
+        return byMonth.size || unplaced ? { byMonth, unplaced } : null;
+      })() });
     if (open && !open.checkedAt) b.check.checkedAt = b.check.lastCompleteCheckedAt = null;
     b.check.source = fromOpen.length && open ? 'open-data + dropped-file' : 'dropped-file';
     b.check.droppedMonths = [...months.keys()].sort();

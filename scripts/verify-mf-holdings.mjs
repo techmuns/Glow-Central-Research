@@ -78,6 +78,39 @@ assert.equal(beforeRename.months.get('2026-09')[0].name, unseen.months.get('2026
   assert.notEqual(twinHouse.check.month, '2026-11', 'and that month is held back, not published with one fund missing');
 }
 
+// Two funds under one cleaned name keep their names across runs (Codex review on #1711): the fund
+// that appeared first keeps the shared name, whatever later months add to the other one.
+{
+  const A = { scheme: 'Fixture Fixed Term Plan (Series 1)', sheet: 'FTP1' }, B = { scheme: 'Fixture Fixed Term Plan (Series 2)', sheet: 'FTP2' };
+  const at = (list) => { const m = new Map(); for (const [month, xs] of list) for (const x of xs) {
+    const one = parse(csv(book('fx', month, x.scheme, x.sheet, x === B ? { isins: [INFY, TCS, RIL] } : {}))).months.get(month);
+    if (!m.has(month)) m.set(month, new Map()); for (const [k, v] of one) m.get(month).set(k, v); } return m; };
+  const run1 = resolveFunds(at([['2026-08', [A]], ['2026-09', [A, B]], ['2026-10', [B]]]), { amcName: 'Fixture' });
+  const run2 = resolveFunds(at([['2026-08', [A]], ['2026-09', [A, B]], ['2026-10', [B]], ['2026-11', [B]]]), { amcName: 'Fixture' });
+  const sep = r => r.months.get('2026-09').map(x => `${x.sheet}=${x.name}`).sort();
+  assert.deepEqual(sep(run1), sep(run2), 'a later month never swaps the names of two funds that share one');
+  assert.equal(new Set(run2.months.get('2026-09').map(x => x.name)).size, 2, 'and the two are still two funds');
+  assert.equal(run2.months.get('2026-11')[0].name, run1.months.get('2026-10')[0].name, 'the later fund keeps its own name as it grows');
+}
+
+// A sheet code or a stored name two schemes share in one month identifies neither: two dated
+// gilt funds whose sheet codes both cut to "FX GILT" never swap between months, and four funds
+// the store filed under one name each keep their own name (real cases: Bandhan, Edelweiss).
+{
+  const J = { scheme: 'Fixture Gilt June 2027 Index Fund', sheet: 'FX GILT June 2027' }, P = { scheme: 'Fixture Gilt April 2028 Index Fund', sheet: 'FX GILT April 2028' };
+  assert.equal(sheetKey(J.sheet), sheetKey(P.sheet), 'the fixture reproduces a cut sheet code shared by two funds');
+  const m = new Map();
+  for (const [month, order] of [['2026-08', [J, P]], ['2026-09', [P, J]], ['2026-10', [J, P]], ['2026-11', [P, J]]]) {
+    m.set(month, new Map());
+    for (const x of order) for (const [k, v] of parse(csv(book('fx', month, x.scheme, x.sheet, x === P ? { isins: [INFY, TCS, RIL] } : {}))).months.get(month)) m.get(month).set(k, v);
+  }
+  const r = resolveFunds(m, { amcName: 'Fixture' });
+  for (const [month, list] of r.months) for (const x of list) assert.equal(x.name, cleanSchemeName(x.scheme, 'Fixture'), `${month}: each gilt fund keeps its own name (${x.scheme})`);
+  const crosswalk = { names: { '2026-08|Fixture Gilt June 2027 Index Fund|FX GILT June 2027': 'FIXTURE GILT –', '2026-08|Fixture Gilt April 2028 Index Fund|FX GILT April 2028': 'FIXTURE GILT –' } };
+  const shared = resolveFunds(m, { amcName: 'Fixture', crosswalk });
+  assert(![...shared.months.values()].flat().some(x => x.name === 'FIXTURE GILT –'), 'a stored name the store gave two funds is used for neither');
+}
+
 // 3. The checks, one house each. A house whose newest month fails is HELD at its last good month.
 const actions = corporateActions(tmp);
 const house = (lines, opts = {}) => {
@@ -177,7 +210,7 @@ zst(path.join(assets, 'jioblackrock.csv.zst'), book('jioblackrock', '2026-10', '
 fs.writeFileSync(path.join(manifests, 'fx.csv'), 'period,filename,url,sha256,fetched\n2026-11,fx-2026-11.xlsx,https://fixture.example/fx-nov.xlsx,00,2026-12-08\n');
 fs.writeFileSync(path.join(manifests, 'jioblackrock.csv'), 'period,filename,url,sha256,fetched\n');
 fs.writeFileSync(path.join(drops, 'jio-blackrock/2026-11/portfolio.csv'), csv([...book('jioblackrock', '2026-10', 'Jio BlackRock Flexi Cap Fund', 'JFC'), ...book('jioblackrock', '2026-11', 'Jio BlackRock Flexi Cap Fund', 'JFC')]));
-assert.deepEqual([...(await readDrops(drops)).get('jio-blackrock').keys()], ['2026-11'], 'A dropped file adds only its own month');
+assert.deepEqual([...(await readDrops(drops)).drops.get('jio-blackrock').keys()], ['2026-11'], 'A dropped file adds only its own month');
 const out = path.join(tmp, 'out');
 const noNetwork = async url => { throw Error(`no network in this test: ${url}`); };
 const { feed: built, report } = await collect({ now, root, fetcher: noNetwork, env: { MF_HOLDINGS_PATH: out, MF_HOLDINGS_CACHE: path.join(tmp, 'cache'),
@@ -297,6 +330,23 @@ assert.equal(loadSharedHoldings(out, { now }).amcs.length, 3, 'The collector wri
   assert.equal(c2.hist.source, 'open-data + dropped-file');
   const histFile = JSON.parse(fs.readFileSync(path.join(o2, 'public/amc-holdings/hist.json')));
   assert.deepEqual(histFile.history.map(h => h.asOfMonth), ['2026-10'], 'a dropped older month fills history');
+}
+
+// 5e-2. A dropped file with a row the reader cannot parse: its month is held back, never
+// published as complete without the row (Codex review on #1711).
+{
+  const r3 = path.join(tmp, 'root2'), d3 = path.join(tmp, 'drops3');
+  for (const d of [path.join(d3, 'solo/2026-11'), path.join(tmp, 'no-assets')]) fs.mkdirSync(d, { recursive: true });
+  const good = [...book('solo', '2026-10', 'Solo Alpha Fund', 'AL'), ...book('solo', '2026-11', 'Solo Alpha Fund', 'AL')];
+  fs.mkdirSync(path.join(d3, 'solo/2026-10'), { recursive: true });
+  fs.writeFileSync(path.join(d3, 'solo/2026-10/portfolio.csv'), csv(good.slice(0, 3)));
+  fs.writeFileSync(path.join(d3, 'solo/2026-11/portfolio.csv'), csv(good.slice(3)) + 'solo,2026-11,2026-11-30,Solo Alpha Fund,AL,Equity\n');
+  const { unread } = await readDrops(d3);
+  assert.equal(unread.get('solo').get('2026-11'), 1, 'the short row is counted against the dropped month');
+  const { feed: f3 } = await collect({ now, root: r3, fetcher: async url => { throw Error(`no network: ${url}`); },
+    env: { MF_HOLDINGS_PATH: path.join(tmp, 'out3'), MF_HOLDINGS_CACHE: path.join(tmp, 'cache3'), MF_HOLDINGS_ASSETS_DIR: path.join(tmp, 'no-assets'), MF_HOLDINGS_MANIFEST_DIR: path.join(tmp, 'no-manifests'), MF_HOLDINGS_DROPS: d3 } });
+  const solo = f3.coverage.amcs.find(a => a.slug === 'solo');
+  assert.equal(solo.month, '2026-10', 'the dropped November with a lost row is held back at October');
 }
 
 // 5f. A release list that cannot be read: the cached files are published, and the run reports the

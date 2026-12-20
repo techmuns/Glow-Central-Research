@@ -170,7 +170,12 @@ months; every dropped month is merged and checked, including one the open data a
 complete dropped November replaces a half-read open-data November) and an older one (it fills
 history). A drop replaces its whole month, never fund by fund, so one fund under two spellings is
 never counted twice: drop the house's whole month. A release list that cannot be read publishes the
-cached files and fails the run, so recovery asks again. A fund the AmfiBeas crosswalk never saw keeps the first name it carried here, so a later
+cached files and fails the run, so recovery asks again. A dropped file's unreadable rows hold its
+month back, like the open data's. Two funds that share a cleaned name: the one that appeared first
+keeps it and the later one takes another, so new months never swap their names. A sheet code or an
+AmfiBeas name that two funds share in one month identifies neither (Bandhan's gilt index funds both
+cut to "BANDHAN CRISIL IBX"; AmfiBeas filed all four Bharat Bond FOFs as "BHARAT BOND FOF –"), so
+each such fund is followed on its own name and holdings. A fund the AmfiBeas crosswalk never saw keeps the first name it carried here, so a later
 rename never opens a second fund over the same months.
 
 **When it runs.** `mutual-funds-refresh.yml`, once a day from the 5th to the 25th (09:13 IST) for

@@ -920,7 +920,12 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   too: every dropped month is now used, including one the open data already has (a full dropped
   November replaces a half-read one); three failed tries on the 26th no longer stop the monthly re-read
   for the rest of the month (each day gets its own three); and a file list that cannot be read now
-  fails the run, so recovery tries again.
+  fails the run, so recovery tries again. Then two more: unreadable rows in a dropped file now hold its
+  month back, and two funds with the same short name no longer swap names when a new month arrives.
+  Checking that on the real files found an older bug: Bandhan's April 2032 gilt fund was being
+  labelled "April 2028" or "June 2027" in some months (their sheet labels match once the date is cut),
+  and Edelweiss's four Bharat Bond FOFs and ETFs shared one cut-off name from AmfiBeas. Each now keeps
+  its own name. Only those 2 houses changed (13 fund-months); still 46 of 58 at Nov 2026, 1,880 funds.
 - **20 Dec 2026 — review notes on the day's merged fixes, checked and fixed** — the code reviewer left
   notes on #1706, #1709 and #1710 after they merged. Each was checked against main; the real ones are fixed
   in #1712 (merged 13:58 UTC): (1) the Fundamentals restart sent an input its workflow did not declare, so GitHub

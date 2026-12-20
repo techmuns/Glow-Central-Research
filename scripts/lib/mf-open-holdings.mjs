@@ -148,8 +148,26 @@ export function overlap(a, b) {
 export function resolveFunds(months, { amcName = '', crosswalk = {} } = {}) {
   const byCanon = crosswalk.byCanon || {}, names = crosswalk.names || {};
   const chains = [], findings = [];
+  // A sheet code or a stored name that two schemes share in one month identifies neither. Bandhan's
+  // two gilt index funds both read as sheet "BANDHAN CRISIL IBX" once the date is cut, so chaining on
+  // it swapped the funds between months; AmfiBeas filed all four Bharat Bond FOFs under the one
+  // name "BHARAT BOND FOF –". Such a code or name is not used anywhere; the fund is followed on its
+  // name and holdings instead, and filed under its own name.
+  const ambiguousSheets = new Set(), ambiguousNames = new Set();
+  for (const [month, map] of months) {
+    const sk = new Map(), target = new Map();
+    for (const x of map.values()) {
+      const k = sheetKey(x.sheet); if (k) sk.set(k, (sk.get(k) || 0) + 1);
+      const t = names[`${month}|${x.scheme}|${x.sheet}`] || byCanon[canonical(x.scheme, amcName)];
+      if (t) target.set(t, (target.get(t) || 0) + 1);
+    }
+    for (const [k, n] of sk) if (n > 1) ambiguousSheets.add(k);
+    for (const [t, n] of target) if (n > 1) ambiguousNames.add(t);
+  }
+  const usable = n => n && !ambiguousNames.has(n) ? n : null;
   for (const month of [...months.keys()].sort()) {
-    const schemes = [...months.get(month).values()].map(s => ({ ...s, month, canon: canonical(s.scheme, amcName), sk: sheetKey(s.sheet), isins: isinsOf(s.rows), clean: cleanSchemeName(s.scheme, amcName) }));
+    const schemes = [...months.get(month).values()].map(s => { const k = sheetKey(s.sheet);
+      return { ...s, month, canon: canonical(s.scheme, amcName), sk: k && !ambiguousSheets.has(k) ? k : null, isins: isinsOf(s.rows), clean: cleanSchemeName(s.scheme, amcName) }; });
     const open = () => chains.filter(c => !c.members.has(month));
     const take = (s, c) => { c.members.set(month, s); c.sheet = s.sk || c.sheet; c.canon = s.canon; c.isins = s.isins; s.chain = c; };
     const passes = [
@@ -167,8 +185,8 @@ export function resolveFunds(months, { amcName = '', crosswalk = {} } = {}) {
   }
   for (const c of chains) {
     // The newest month matched on holdings decides; a cleaned-name match only where none did.
-    const byHoldings = [...c.members].sort((a, b) => b[0].localeCompare(a[0])).map(([m, s]) => names[`${m}|${s.scheme}|${s.sheet}`]).find(Boolean);
-    const byName = [...c.members.values()].map(s => byCanon[s.canon]).filter(Boolean);
+    const byHoldings = [...c.members].sort((a, b) => b[0].localeCompare(a[0])).map(([m, s]) => usable(names[`${m}|${s.scheme}|${s.sheet}`])).find(Boolean);
+    const byName = [...c.members.values()].map(s => usable(byCanon[s.canon])).filter(Boolean);
     c.aliases = [...new Set([byHoldings, ...byName].filter(Boolean))];
     // A fund the crosswalk never saw is filed under the FIRST name it carried here, not the
     // latest: the retained store keys funds by name, so a later rename must not open a second
@@ -176,7 +194,13 @@ export function resolveFunds(months, { amcName = '', crosswalk = {} } = {}) {
     c.name = byHoldings || byName.at(-1) || [...c.members.values()][0].clean;
   }
   // Two chains filed under one name: the same fund broken by a rename (merge them when their
-  // months do not overlap), or two funds (the smaller keeps its own cleaned name).
+  // months do not overlap), or two funds. Of two funds, the one that appeared first keeps the name
+  // and the later one takes another: an order that new months cannot change, so a fund's name never
+  // swaps between runs (chain length did, as months arrived: Codex review on #1711). Ties go to the
+  // name and sheet the source printed in that first month.
+  const firstOf = c => { const [m, x] = [...c.members].sort((a, b) => a[0].localeCompare(b[0]))[0]; return `${m}\u0000${x.scheme}\u0000${x.sheet}`; };
+  for (const c of chains) c.order = firstOf(c);
+  chains.sort((a, b) => a.order < b.order ? -1 : a.order > b.order ? 1 : 0);
   for (const c of chains) for (const d of chains) {
     if (c === d || c.dead || d.dead || c.name !== d.name) continue;
     if ([...d.members.keys()].every(m => !c.members.has(m))) { for (const [m, s] of d.members) c.members.set(m, s); c.aliases = [...new Set([...c.aliases, ...d.aliases])]; d.dead = true; continue; }
@@ -184,8 +208,10 @@ export function resolveFunds(months, { amcName = '', crosswalk = {} } = {}) {
     // source printed it (a series or portfolio descriptor kept), else its name with its sheet code.
     // Two funds are never filed as one: if no distinct name exists, the months they share are held
     // back rather than one of them dropped (Codex review on #1711).
-    const loser = d.members.size <= c.members.size ? d : c, other = loser === c ? d : c, shared = c.name;
-    const taken = new Set(chains.filter(x => !x.dead && x !== loser).map(x => x.name));
+    const loser = d.order > c.order ? d : c, other = loser === c ? d : c, shared = c.name;
+    // Only names of funds that appeared earlier are off limits: a later fund carrying the same
+    // name yields to this one in its own turn, so this choice does not depend on later months.
+    const taken = new Set(chains.filter(x => !x.dead && x !== loser && x.order < loser.order).map(x => x.name));
     const members = [...loser.members.values()];
     const alt = [...members.map(x => x.clean), ...members.map(x => String(x.scheme || '').replace(/\s+/g, ' ').trim()),
       ...members.map(x => x.sk ? `${x.clean} (${x.sk})` : null)].find(n => n && !taken.has(n));
