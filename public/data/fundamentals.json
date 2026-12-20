@@ -1,7 +1,7 @@
 {
   "_provenance": "REAL DATA from Screener.in public company pages (no login). Multi-year financials and ratios are Screener's own figures, reproduced, in Rs crore / % as they publish them. The fair-value band shown on the dashboard is derived from these by js/data/fair-value.js and is labelled ours — not a Screener figure and not a price target.",
   "source": "https://www.screener.in/company/<SYMBOL>/",
-  "fetchedAt": "2026-12-20T08:25:50.827Z",
+  "fetchedAt": "2026-12-20T12:26:50.817Z",
   "count": 181,
   "okThisRun": 180,
   "companies": {
@@ -409,7 +409,7 @@
         "Company might be capitalizing the interest cost",
         "Dividend payout has been low at 6.72% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:16:04.228Z",
+      "fetchedAt": "2026-12-20T12:19:08.440Z",
       "sector": "Health Care"
     },
     "ABCAPITAL": {
@@ -734,7 +734,7 @@
         "Company has low interest coverage ratio.",
         "Company has a low return on equity of 12.5% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:16:07.574Z",
+      "fetchedAt": "2026-12-20T12:19:11.096Z",
       "sector": "Financials"
     },
     "ALIVUS": {
@@ -936,7 +936,7 @@
       "epsTtm": 32.61,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:16:10.773Z",
+      "fetchedAt": "2026-12-20T12:19:13.606Z",
       "sector": "Health Care"
     },
     "AMRUTANJAN": {
@@ -1306,7 +1306,7 @@
         "The company has delivered a poor sales growth of 11.8% over past five years.",
         "Promoter holding has decreased over last 3 years: -4.07%"
       ],
-      "fetchedAt": "2026-12-20T08:16:13.893Z",
+      "fetchedAt": "2026-12-20T12:19:16.046Z",
       "sector": "Health Care"
     },
     "ANUP": {
@@ -1616,7 +1616,7 @@
       "cons": [
         "Company has high debtors of 185 days."
       ],
-      "fetchedAt": "2026-12-20T08:16:17.215Z",
+      "fetchedAt": "2026-12-20T12:19:18.897Z",
       "sector": "Industrials"
     },
     "APOLLOPIPE": {
@@ -1884,7 +1884,7 @@
         "Company has low interest coverage ratio.",
         "Company has a low return on equity of 3.83% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:16:20.380Z",
+      "fetchedAt": "2026-12-20T12:19:21.378Z",
       "sector": "Unclassified"
     },
     "ARVINDFASN": {
@@ -2263,7 +2263,7 @@
       "cons": [
         "Company has a low return on equity of 6.31% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:16:23.673Z",
+      "fetchedAt": "2026-12-20T12:19:23.991Z",
       "sector": "Unclassified"
     },
     "ATHERENERG": {
@@ -2542,7 +2542,7 @@
         "Stock is trading at 20.4 times its book value",
         "Company has low interest coverage ratio."
       ],
-      "fetchedAt": "2026-12-20T08:16:26.828Z",
+      "fetchedAt": "2026-12-20T12:19:26.466Z",
       "sector": "Consumer Discretionary"
     },
     "AUROPHARMA": {
@@ -2947,7 +2947,7 @@
         "Company has a low return on equity of 10.8% over last 3 years.",
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:16:29.900Z",
+      "fetchedAt": "2026-12-20T12:19:28.866Z",
       "sector": "Health Care"
     },
     "BAJAJ-AUTO": {
@@ -3354,7 +3354,7 @@
       "cons": [
         "Stock is trading at 7.77 times its book value"
       ],
-      "fetchedAt": "2026-12-20T08:16:33.226Z",
+      "fetchedAt": "2026-12-20T12:19:31.519Z",
       "sector": "Consumer Discretionary"
     },
     "BANCOINDIA": {
@@ -3760,7 +3760,7 @@
       "cons": [
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:16:36.513Z",
+      "fetchedAt": "2026-12-20T12:19:34.126Z",
       "sector": "Consumer Discretionary"
     },
     "BECTORFOOD": {
@@ -4162,7 +4162,7 @@
         "Company has been maintaining a healthy dividend payout of 22.5%"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:16:39.837Z",
+      "fetchedAt": "2026-12-20T12:19:36.771Z",
       "sector": "Unclassified"
     },
     "BELRISE": {
@@ -4476,7 +4476,7 @@
         "Promoter holding has decreased over last quarter: -5.32%",
         "Company has a low return on equity of 13.3% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:16:42.959Z",
+      "fetchedAt": "2026-12-20T12:19:39.211Z",
       "sector": "Unclassified"
     },
     "BHEL": {
@@ -4885,7 +4885,7 @@
         "Company has a low return on equity of 3.21% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -5.00%"
       ],
-      "fetchedAt": "2026-12-20T08:16:46.033Z",
+      "fetchedAt": "2026-12-20T12:19:41.603Z",
       "sector": "Industrials"
     },
     "BIOCON": {
@@ -5291,7 +5291,7 @@
         "Dividend payout has been low at 10.9% of profits over last 3 years",
         "Promoter holding has decreased over last 3 years: -16.0%"
       ],
-      "fetchedAt": "2026-12-20T08:16:49.359Z",
+      "fetchedAt": "2026-12-20T12:19:44.251Z",
       "sector": "Health Care"
     },
     "BLS": {
@@ -5697,7 +5697,7 @@
       "cons": [
         "Tax rate seems low"
       ],
-      "fetchedAt": "2026-12-20T08:16:52.672Z",
+      "fetchedAt": "2026-12-20T12:19:46.883Z",
       "sector": "Consumer Discretionary"
     },
     "BLUEJET": {
@@ -5855,7 +5855,7 @@
         "Company has reduced debt."
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:16:55.850Z",
+      "fetchedAt": "2026-12-20T12:19:49.386Z",
       "sector": "Health Care"
     },
     "BORORENEW": {
@@ -6217,7 +6217,7 @@
         "Promoter holding has decreased over last quarter: -2.77%",
         "Company has a low return on equity of 5.17% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:16:58.937Z",
+      "fetchedAt": "2026-12-20T12:19:51.790Z",
       "sector": "Unclassified"
     },
     "BSOFT": {
@@ -6622,7 +6622,7 @@
       "cons": [
         "The company has delivered a poor sales growth of 8.35% over past five years."
       ],
-      "fetchedAt": "2026-12-20T08:17:02.255Z",
+      "fetchedAt": "2026-12-20T12:19:54.470Z",
       "sector": "Unclassified"
     },
     "BUILDPRO": {
@@ -6841,7 +6841,7 @@
         "Company&#x27;s working capital requirements have reduced from 28.2 days to 22.4 days"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:17:05.614Z",
+      "fetchedAt": "2026-12-20T12:19:57.142Z",
       "sector": "Unclassified"
     },
     "CANFINHOME": {
@@ -7154,7 +7154,7 @@
       "epsTtm": 81.54,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:17:08.664Z",
+      "fetchedAt": "2026-12-20T12:19:59.513Z",
       "sector": "Financials"
     },
     "CAPLIPOINT": {
@@ -7559,7 +7559,7 @@
         "Company&#x27;s median sales growth is 19.9% of last 10 years"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:17:12.000Z",
+      "fetchedAt": "2026-12-20T12:20:02.165Z",
       "sector": "Health Care"
     },
     "CEATLTD": {
@@ -7961,7 +7961,7 @@
         "Company has been maintaining a healthy dividend payout of 21.6%"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:17:15.327Z",
+      "fetchedAt": "2026-12-20T12:20:04.811Z",
       "sector": "Unclassified"
     },
     "CGCL": {
@@ -8288,7 +8288,7 @@
         "Promoter holding has decreased over last quarter: -8.50%",
         "Company has a low return on equity of 12.6% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:17:18.661Z",
+      "fetchedAt": "2026-12-20T12:20:07.461Z",
       "sector": "Unclassified"
     },
     "CHEMFAB": {
@@ -8694,7 +8694,7 @@
         "The company has delivered a poor sales growth of 11.5% over past five years.",
         "Company has a low return on equity of 1.02% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:17:21.982Z",
+      "fetchedAt": "2026-12-20T12:20:10.105Z",
       "sector": "Materials"
     },
     "CLEANMAX": {
@@ -8987,7 +8987,7 @@
         "Company has a low return on equity of 0.29% over last 3 years.",
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:17:25.144Z",
+      "fetchedAt": "2026-12-20T12:20:12.602Z",
       "sector": "Unclassified"
     },
     "CMLL": {
@@ -9263,7 +9263,7 @@
       "cons": [
         "Though the company is reporting repeated profits, it is not paying out dividend"
       ],
-      "fetchedAt": "2026-12-20T08:17:28.201Z",
+      "fetchedAt": "2026-12-20T12:20:14.981Z",
       "sector": "Unclassified"
     },
     "CNL": {
@@ -9668,7 +9668,7 @@
       "cons": [
         "Debtor days have increased from 52.0 to 76.3 days."
       ],
-      "fetchedAt": "2026-12-20T08:17:31.260Z",
+      "fetchedAt": "2026-12-20T12:20:17.350Z",
       "sector": "Unclassified"
     },
     "COSMOFIRST": {
@@ -10076,7 +10076,7 @@
         "Dividend payout has been low at 9.09% of profits over last 3 years",
         "Promoter holding has decreased over last 3 years: -4.26%"
       ],
-      "fetchedAt": "2026-12-20T08:17:34.419Z",
+      "fetchedAt": "2026-12-20T12:20:19.835Z",
       "sector": "Unclassified"
     },
     "CROMPTON": {
@@ -10482,7 +10482,7 @@
         "The company has delivered a poor sales growth of 11.0% over past five years.",
         "Debtor days have increased from 39.2 to 48.9 days."
       ],
-      "fetchedAt": "2026-12-20T08:17:37.738Z",
+      "fetchedAt": "2026-12-20T12:20:22.474Z",
       "sector": "Consumer Discretionary"
     },
     "CUB": {
@@ -10795,7 +10795,7 @@
       "epsTtm": 13.39,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:17:40.924Z",
+      "fetchedAt": "2026-12-20T12:20:24.977Z",
       "sector": "Unclassified"
     },
     "CYIENT": {
@@ -11200,7 +11200,7 @@
         "The company has delivered a poor sales growth of 12.0% over past five years.",
         "Company has a low return on equity of 12.8% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:17:44.487Z",
+      "fetchedAt": "2026-12-20T12:20:27.632Z",
       "sector": "Information Technology"
     },
     "DBL": {
@@ -11611,7 +11611,7 @@
         "Promoter holding has decreased over last 3 years: -7.01%",
         "Working capital days have increased from 77.1 days to 122 days"
       ],
-      "fetchedAt": "2026-12-20T08:17:47.831Z",
+      "fetchedAt": "2026-12-20T12:20:30.289Z",
       "sector": "Unclassified"
     },
     "DCW": {
@@ -11910,7 +11910,7 @@
         "Company has a low return on equity of 9.07% over last 3 years.",
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:17:51.011Z",
+      "fetchedAt": "2026-12-20T12:20:32.789Z",
       "sector": "Unclassified"
     },
     "DEEPAKFERT": {
@@ -12314,7 +12314,7 @@
       "cons": [
         "Company has a low return on equity of 11.5% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:17:54.341Z",
+      "fetchedAt": "2026-12-20T12:20:35.439Z",
       "sector": "Unclassified"
     },
     "DEEPINDS": {
@@ -12653,7 +12653,7 @@
         "Company has a low return on equity of 12.4% over last 3 years.",
         "Company has high debtors of 197 days."
       ],
-      "fetchedAt": "2026-12-20T08:17:57.662Z",
+      "fetchedAt": "2026-12-20T12:20:38.086Z",
       "sector": "Unclassified"
     },
     "ECLERX": {
@@ -13055,7 +13055,7 @@
         "Company has a good return on equity (ROE) track record: 3 Years ROE 25.7%"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:18:00.792Z",
+      "fetchedAt": "2026-12-20T12:20:40.530Z",
       "sector": "Information Technology"
     },
     "EDELWEISS": {
@@ -13463,7 +13463,7 @@
         "The company has delivered a poor sales growth of 0.05% over past five years.",
         "Company has a low return on equity of 9.83% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:18:04.304Z",
+      "fetchedAt": "2026-12-20T12:20:43.159Z",
       "sector": "Unclassified"
     },
     "EIHOTEL": {
@@ -13866,7 +13866,7 @@
         "Company has delivered good profit growth of 31.7% CAGR over last 5 years"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:18:07.634Z",
+      "fetchedAt": "2026-12-20T12:20:45.806Z",
       "sector": "Consumer Discretionary"
     },
     "EIMCOELECO": {
@@ -14217,7 +14217,7 @@
         "Company has high debtors of 150 days.",
         "Promoter holding has decreased over last 3 years: -25.1%"
       ],
-      "fetchedAt": "2026-12-20T08:18:10.963Z",
+      "fetchedAt": "2026-12-20T12:20:48.638Z",
       "sector": "Industrials"
     },
     "ELECON": {
@@ -14617,7 +14617,7 @@
       "epsTtm": 10.91,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:18:14.272Z",
+      "fetchedAt": "2026-12-20T12:20:51.279Z",
       "sector": "Industrials"
     },
     "EMAPARTNER": {
@@ -14860,7 +14860,7 @@
         "Company has a low return on equity of 12.7% over last 3 years.",
         "Working capital days have increased from 41.5 days to 65.9 days"
       ],
-      "fetchedAt": "2026-12-20T08:18:17.589Z",
+      "fetchedAt": "2026-12-20T12:20:53.909Z",
       "sector": "Unclassified"
     },
     "EMIL": {
@@ -15174,7 +15174,7 @@
         "Company might be capitalizing the interest cost",
         "Promoter holding has decreased over last 3 years: -7.80%"
       ],
-      "fetchedAt": "2026-12-20T08:18:20.647Z",
+      "fetchedAt": "2026-12-20T12:20:56.291Z",
       "sector": "Unclassified"
     },
     "ENGINERSIN": {
@@ -15581,7 +15581,7 @@
         "The company has delivered a poor sales growth of 4.55% over past five years.",
         "Earnings include an other income of Rs.370 Cr."
       ],
-      "fetchedAt": "2026-12-20T08:18:23.753Z",
+      "fetchedAt": "2026-12-20T12:20:58.708Z",
       "sector": "Information Technology"
     },
     "ESDS": {
@@ -15841,7 +15841,7 @@
         "Stock is trading at 9.20 times its book value",
         "Though the company is reporting repeated profits, it is not paying out dividend"
       ],
-      "fetchedAt": "2026-12-20T08:18:27.076Z",
+      "fetchedAt": "2026-12-20T12:21:01.353Z",
       "sector": "Unclassified"
     },
     "ESTER": {
@@ -16248,7 +16248,7 @@
         "Company has a low return on equity of -6.55% over last 3 years.",
         "Contingent liabilities of Rs.514 Cr."
       ],
-      "fetchedAt": "2026-12-20T08:18:30.129Z",
+      "fetchedAt": "2026-12-20T12:21:03.735Z",
       "sector": "Unclassified"
     },
     "EUREKAFORB": {
@@ -16656,7 +16656,7 @@
         "Promoters have pledged 81.5% of their holding.",
         "Promoter holding has decreased over last 3 years: -10.0%"
       ],
-      "fetchedAt": "2026-12-20T08:18:33.436Z",
+      "fetchedAt": "2026-12-20T12:21:06.376Z",
       "sector": "Consumer Discretionary"
     },
     "EXIDEIND": {
@@ -17061,7 +17061,7 @@
         "The company has delivered a poor sales growth of 11.7% over past five years.",
         "Company has a low return on equity of 6.22% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:18:36.548Z",
+      "fetchedAt": "2026-12-20T12:21:08.805Z",
       "sector": "Consumer Discretionary"
     },
     "FEDERALBNK": {
@@ -17385,7 +17385,7 @@
         "Company might be capitalizing the interest cost",
         "Dividend payout has been low at 7.14% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:18:39.874Z",
+      "fetchedAt": "2026-12-20T12:21:11.463Z",
       "sector": "Unclassified"
     },
     "FRACTAL": {
@@ -17680,7 +17680,7 @@
         "Tax rate seems low",
         "Company has a low return on equity of 7.68% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:18:47.294Z",
+      "fetchedAt": "2026-12-20T12:21:16.851Z",
       "sector": "Unclassified"
     },
     "FUSION": {
@@ -17942,7 +17942,7 @@
       "epsTtm": 0.86,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:18:50.349Z",
+      "fetchedAt": "2026-12-20T12:21:19.223Z",
       "sector": "Unclassified"
     },
     "GAEL": {
@@ -18346,7 +18346,7 @@
         "Company has a low return on equity of 10.4% over last 3 years.",
         "Dividend payout has been low at 3.06% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:18:53.460Z",
+      "fetchedAt": "2026-12-20T12:21:21.648Z",
       "sector": "Consumer Staples"
     },
     "GATEWAY": {
@@ -18685,7 +18685,7 @@
         "Company has a low return on equity of 12.4% over last 3 years.",
         "Contingent liabilities of Rs.6,660 Cr."
       ],
-      "fetchedAt": "2026-12-20T08:18:56.794Z",
+      "fetchedAt": "2026-12-20T12:21:24.295Z",
       "sector": "Industrials"
     },
     "GCHOTELS": {
@@ -18951,7 +18951,7 @@
         "Tax rate seems low",
         "Company has a low return on equity of 13.8% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:18:59.913Z",
+      "fetchedAt": "2026-12-20T12:21:26.729Z",
       "sector": "Unclassified"
     },
     "GESHIP": {
@@ -19360,7 +19360,7 @@
         "The company has delivered a poor sales growth of 10.2% over past five years.",
         "Tax rate seems low"
       ],
-      "fetchedAt": "2026-12-20T08:19:02.976Z",
+      "fetchedAt": "2026-12-20T12:21:29.108Z",
       "sector": "Unclassified"
     },
     "GHCL": {
@@ -19753,7 +19753,7 @@
         "The company has delivered a poor sales growth of 4.23% over past five years.",
         "Promoter holding is low: 19.8%"
       ],
-      "fetchedAt": "2026-12-20T08:19:06.311Z",
+      "fetchedAt": "2026-12-20T12:21:31.942Z",
       "sector": "Unclassified"
     },
     "GHCLTEXTIL": {
@@ -20007,7 +20007,7 @@
       "epsTtm": 7.36,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:19:09.630Z",
+      "fetchedAt": "2026-12-20T12:21:34.567Z",
       "sector": "Unclassified"
     },
     "GLAND": {
@@ -20414,7 +20414,7 @@
         "Promoter holding has decreased over last quarter: -6.02%",
         "Company has a low return on equity of 9.29% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:19:12.729Z",
+      "fetchedAt": "2026-12-20T12:21:36.973Z",
       "sector": "Health Care"
     },
     "GLENMARK": {
@@ -20823,7 +20823,7 @@
         "Debtor days have increased from 85.2 to 107 days.",
         "Working capital days have increased from 41.2 days to 80.5 days"
       ],
-      "fetchedAt": "2026-12-20T08:19:15.867Z",
+      "fetchedAt": "2026-12-20T12:21:39.419Z",
       "sector": "Health Care"
     },
     "GMMPFAUDLR": {
@@ -21230,7 +21230,7 @@
         "Company has a low return on equity of 10.6% over last 3 years.",
         "Dividend payout has been low at 12.6% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:19:19.223Z",
+      "fetchedAt": "2026-12-20T12:21:42.067Z",
       "sector": "Industrials"
     },
     "GRAPHITE": {
@@ -21639,7 +21639,7 @@
         "Company has a low return on equity of 4.14% over last 3 years.",
         "Earnings include an other income of Rs.317 Cr."
       ],
-      "fetchedAt": "2026-12-20T08:19:22.732Z",
+      "fetchedAt": "2026-12-20T12:21:44.707Z",
       "sector": "Industrials"
     },
     "GREAVESCOT": {
@@ -22045,7 +22045,7 @@
         "Stock is trading at 6.47 times its book value",
         "Company has a low return on equity of 4.50% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:19:26.071Z",
+      "fetchedAt": "2026-12-20T12:21:47.355Z",
       "sector": "Industrials"
     },
     "HAL": {
@@ -22455,7 +22455,7 @@
         "Earnings include an other income of Rs.4,087 Cr.",
         "Working capital days have increased from 153 days to 301 days"
       ],
-      "fetchedAt": "2026-12-20T08:19:29.408Z",
+      "fetchedAt": "2026-12-20T12:21:50.016Z",
       "sector": "Industrials"
     },
     "HDFCAMC": {
@@ -22861,7 +22861,7 @@
       "cons": [
         "Stock is trading at 13.4 times its book value"
       ],
-      "fetchedAt": "2026-12-20T08:19:35.911Z",
+      "fetchedAt": "2026-12-20T12:21:55.151Z",
       "sector": "Financials"
     },
     "HEGAM": {
@@ -23332,7 +23332,7 @@
         "Earnings include an other income of Rs.1,23,056 Cr.",
         "Working capital days have increased from 55.4 days to 108 days"
       ],
-      "fetchedAt": "2026-12-20T08:19:39.095Z",
+      "fetchedAt": "2026-12-20T12:21:57.640Z",
       "sector": "Financials"
     },
     "ICIL": {
@@ -23739,7 +23739,7 @@
         "The company has delivered a poor sales growth of 10.4% over past five years.",
         "Company has a low return on equity of 11.2% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:19:42.696Z",
+      "fetchedAt": "2026-12-20T12:22:00.555Z",
       "sector": "Unclassified"
     },
     "IEX": {
@@ -24145,7 +24145,7 @@
         "Company has been maintaining a healthy dividend payout of 63.0%"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:19:46.029Z",
+      "fetchedAt": "2026-12-20T12:22:03.204Z",
       "sector": "Financials"
     },
     "IFBIND": {
@@ -24550,7 +24550,7 @@
         "Though the company is reporting repeated profits, it is not paying out dividend",
         "Company has a low return on equity of 12.3% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:19:49.203Z",
+      "fetchedAt": "2026-12-20T12:22:05.699Z",
       "sector": "Unclassified"
     },
     "IMFA": {
@@ -24957,7 +24957,7 @@
       "cons": [
         "The company has delivered a poor sales growth of 8.91% over past five years."
       ],
-      "fetchedAt": "2026-12-20T08:19:52.529Z",
+      "fetchedAt": "2026-12-20T12:22:08.347Z",
       "sector": "Unclassified"
     },
     "INDIANB": {
@@ -25283,7 +25283,7 @@
         "Contingent liabilities of Rs.2,66,319 Cr.",
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:19:58.921Z",
+      "fetchedAt": "2026-12-20T12:22:13.373Z",
       "sector": "Unclassified"
     },
     "INDRAMEDCO": {
@@ -25675,7 +25675,7 @@
       "epsTtm": 20.03,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:20:02.209Z",
+      "fetchedAt": "2026-12-20T12:22:15.972Z",
       "sector": "Health Care"
     },
     "INDUSINDBK": {
@@ -26004,7 +26004,7 @@
         "Promoters have pledged 42.8% of their holding.",
         "Dividend payout has been low at 9.15% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:20:05.564Z",
+      "fetchedAt": "2026-12-20T12:22:18.637Z",
       "sector": "Unclassified"
     },
     "INGERRAND": {
@@ -26396,7 +26396,7 @@
       "epsTtm": 81.1,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:20:08.951Z",
+      "fetchedAt": "2026-12-20T12:22:21.344Z",
       "sector": "Industrials"
     },
     "INTELLECT": {
@@ -26803,7 +26803,7 @@
         "Promoter holding is low: 29.6%",
         "Company has a low return on equity of 13.0% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:20:12.285Z",
+      "fetchedAt": "2026-12-20T12:22:23.995Z",
       "sector": "Information Technology"
     },
     "ISGEC": {
@@ -27210,7 +27210,7 @@
         "The company has delivered a poor sales growth of 4.59% over past five years.",
         "Company has a low return on equity of 7.03% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:20:15.522Z",
+      "fetchedAt": "2026-12-20T12:22:26.542Z",
       "sector": "Industrials"
     },
     "J&KBANK": {
@@ -27537,7 +27537,7 @@
         "Company might be capitalizing the interest cost",
         "Promoter holding has decreased over last 3 years: -4.01%"
       ],
-      "fetchedAt": "2026-12-20T08:20:18.801Z",
+      "fetchedAt": "2026-12-20T12:22:29.137Z",
       "sector": "Financials"
     },
     "JAMNAAUTO": {
@@ -27944,7 +27944,7 @@
       "cons": [
         "Promoter holding has decreased over last quarter: -5.03%"
       ],
-      "fetchedAt": "2026-12-20T08:20:22.142Z",
+      "fetchedAt": "2026-12-20T12:22:31.790Z",
       "sector": "Consumer Discretionary"
     },
     "JARO": {
@@ -28172,7 +28172,7 @@
         "Company has a good return on equity (ROE) track record: 3 Years ROE 27.7%"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:20:25.455Z",
+      "fetchedAt": "2026-12-20T12:22:34.418Z",
       "sector": "Unclassified"
     },
     "JAYNECOIND": {
@@ -28450,7 +28450,7 @@
         "Company might be capitalizing the interest cost",
         "Promoters have pledged 99.9% of their holding."
       ],
-      "fetchedAt": "2026-12-20T08:20:28.518Z",
+      "fetchedAt": "2026-12-20T12:22:36.799Z",
       "sector": "Unclassified"
     },
     "JPPOWER": {
@@ -28860,7 +28860,7 @@
         "Contingent liabilities of Rs.9,729 Cr.",
         "Promoters have pledged 73.0% of their holding."
       ],
-      "fetchedAt": "2026-12-20T08:20:31.859Z",
+      "fetchedAt": "2026-12-20T12:22:39.446Z",
       "sector": "Utilities"
     },
     "JSL": {
@@ -29260,7 +29260,7 @@
       "epsTtm": 40.46,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:20:35.185Z",
+      "fetchedAt": "2026-12-20T12:22:42.287Z",
       "sector": "Materials"
     },
     "JYOTHYLAB": {
@@ -29652,7 +29652,7 @@
         "The company has delivered a poor sales growth of 10.7% over past five years.",
         "Debtor days have increased from 27.4 to 35.2 days."
       ],
-      "fetchedAt": "2026-12-20T08:20:38.520Z",
+      "fetchedAt": "2026-12-20T12:22:44.942Z",
       "sector": "Unclassified"
     },
     "KAJARIACER": {
@@ -30057,7 +30057,7 @@
         "Promoter holding has decreased over last quarter: -0.95%",
         "The company has delivered a poor sales growth of 11.7% over past five years."
       ],
-      "fetchedAt": "2026-12-20T08:20:41.820Z",
+      "fetchedAt": "2026-12-20T12:22:47.751Z",
       "sector": "Unclassified"
     },
     "KALYANKJIL": {
@@ -30440,7 +30440,7 @@
       "cons": [
         "Stock is trading at 11.3 times its book value"
       ],
-      "fetchedAt": "2026-12-20T08:20:45.164Z",
+      "fetchedAt": "2026-12-20T12:22:50.407Z",
       "sector": "Unclassified"
     },
     "KARURVYSYA": {
@@ -30753,7 +30753,7 @@
       "epsTtm": 25.97,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:20:48.272Z",
+      "fetchedAt": "2026-12-20T12:22:52.832Z",
       "sector": "Financials"
     },
     "KINGFA": {
@@ -31145,7 +31145,7 @@
       "epsTtm": 136.71,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:20:54.940Z",
+      "fetchedAt": "2026-12-20T12:22:58.132Z",
       "sector": "Unclassified"
     },
     "KIRLFER": {
@@ -31550,7 +31550,7 @@
         "Company has a low return on equity of 11.6% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -5.80%"
       ],
-      "fetchedAt": "2026-12-20T08:20:58.259Z",
+      "fetchedAt": "2026-12-20T12:23:00.754Z",
       "sector": "Unclassified"
     },
     "KOVAI": {
@@ -31919,7 +31919,7 @@
         "Stock is trading at 27.5 times its book value",
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:21:01.577Z",
+      "fetchedAt": "2026-12-20T12:23:03.385Z",
       "sector": "Health Care"
     },
     "KPIL": {
@@ -32326,7 +32326,7 @@
         "Company&#x27;s cost of borrowing seems high",
         "Promoter holding has decreased over last 3 years: -7.48%"
       ],
-      "fetchedAt": "2026-12-20T08:21:04.888Z",
+      "fetchedAt": "2026-12-20T12:23:06.005Z",
       "sector": "Industrials"
     },
     "KSB": {
@@ -32731,7 +32731,7 @@
       "cons": [
         "Debtor days have increased from 97.1 to 118 days."
       ],
-      "fetchedAt": "2026-12-20T08:21:08.226Z",
+      "fetchedAt": "2026-12-20T12:23:08.663Z",
       "sector": "Industrials"
     },
     "KSCL": {
@@ -33137,7 +33137,7 @@
         "Tax rate seems low",
         "Working capital days have increased from 117 days to 171 days"
       ],
-      "fetchedAt": "2026-12-20T08:21:11.556Z",
+      "fetchedAt": "2026-12-20T12:23:11.316Z",
       "sector": "Consumer Staples"
     },
     "LICI": {
@@ -33497,7 +33497,7 @@
         "The company has delivered a poor sales growth of 7.19% over past five years.",
         "Tax rate seems low"
       ],
-      "fetchedAt": "2026-12-20T08:21:14.873Z",
+      "fetchedAt": "2026-12-20T12:23:13.939Z",
       "sector": "Financials"
     },
     "LUPIN": {
@@ -33901,7 +33901,7 @@
         "Company&#x27;s working capital requirements have reduced from 46.4 days to 28.0 days"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:21:17.990Z",
+      "fetchedAt": "2026-12-20T12:23:16.369Z",
       "sector": "Health Care"
     },
     "LXCHEM": {
@@ -34309,7 +34309,7 @@
         "Dividend payout has been low at 12.1% of profits over last 3 years",
         "Promoter holding has decreased over last 3 years: -3.23%"
       ],
-      "fetchedAt": "2026-12-20T08:21:21.356Z",
+      "fetchedAt": "2026-12-20T12:23:19.058Z",
       "sector": "Unclassified"
     },
     "M&M": {
@@ -34715,7 +34715,7 @@
         "Stock is trading at 4.40 times its book value",
         "Promoter holding is low: 18.4%"
       ],
-      "fetchedAt": "2026-12-20T08:21:24.495Z",
+      "fetchedAt": "2026-12-20T12:23:21.502Z",
       "sector": "Consumer Discretionary"
     },
     "MANINDS": {
@@ -35124,7 +35124,7 @@
         "Debtor days have increased from 79.3 to 103 days.",
         "Promoter holding has decreased over last 3 years: -6.40%"
       ],
-      "fetchedAt": "2026-12-20T08:21:27.837Z",
+      "fetchedAt": "2026-12-20T12:23:24.157Z",
       "sector": "Unclassified"
     },
     "MANORAMA": {
@@ -35530,7 +35530,7 @@
         "Stock is trading at 8.19 times its book value",
         "Promoter holding has decreased over last quarter: -2.94%"
       ],
-      "fetchedAt": "2026-12-20T08:21:31.645Z",
+      "fetchedAt": "2026-12-20T12:23:26.809Z",
       "sector": "Unclassified"
     },
     "MASTEK": {
@@ -35934,7 +35934,7 @@
         "Company&#x27;s median sales growth is 18.3% of last 10 years"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:21:34.798Z",
+      "fetchedAt": "2026-12-20T12:23:29.284Z",
       "sector": "Unclassified"
     },
     "MIDHANI": {
@@ -36342,7 +36342,7 @@
         "Company has a low return on equity of 8.06% over last 3 years.",
         "Company has high debtors of 167 days."
       ],
-      "fetchedAt": "2026-12-20T08:21:38.126Z",
+      "fetchedAt": "2026-12-20T12:23:31.935Z",
       "sector": "Unclassified"
     },
     "MOTILALOFS": {
@@ -36748,7 +36748,7 @@
         "Promoter holding has decreased over last quarter: -0.50%",
         "Company has high debtors of 158 days."
       ],
-      "fetchedAt": "2026-12-20T08:21:41.302Z",
+      "fetchedAt": "2026-12-20T12:23:34.434Z",
       "sector": "Financials"
     },
     "MPSLTD": {
@@ -37151,7 +37151,7 @@
         "Company has a good return on equity (ROE) track record: 3 Years ROE 28.7%"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:21:44.614Z",
+      "fetchedAt": "2026-12-20T12:23:37.062Z",
       "sector": "Information Technology"
     },
     "NAVNETEDUL": {
@@ -37558,7 +37558,7 @@
         "Earnings include an other income of Rs.298 Cr.",
         "Dividend payout has been low at 10.7% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:21:47.936Z",
+      "fetchedAt": "2026-12-20T12:23:39.709Z",
       "sector": "Consumer Staples"
     },
     "NEULANDLAB": {
@@ -37964,7 +37964,7 @@
         "Stock is trading at 14.6 times its book value",
         "Promoter holding has decreased over last quarter: -0.36%"
       ],
-      "fetchedAt": "2026-12-20T08:21:51.272Z",
+      "fetchedAt": "2026-12-20T12:23:42.364Z",
       "sector": "Unclassified"
     },
     "NITINSPIN": {
@@ -38356,7 +38356,7 @@
       "epsTtm": 31.58,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:21:54.578Z",
+      "fetchedAt": "2026-12-20T12:23:44.995Z",
       "sector": "Unclassified"
     },
     "NUVAMA": {
@@ -38764,7 +38764,7 @@
         "Promoter holding has decreased over last quarter: -0.58%",
         "Promoters have pledged 62.8% of their holding."
       ],
-      "fetchedAt": "2026-12-20T08:21:57.897Z",
+      "fetchedAt": "2026-12-20T12:23:47.643Z",
       "sector": "Financials"
     },
     "OBEROIRLTY": {
@@ -39168,7 +39168,7 @@
       "cons": [
         "Dividend payout has been low at 13.3% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:22:00.998Z",
+      "fetchedAt": "2026-12-20T12:23:50.059Z",
       "sector": "Real Estate"
     },
     "PANACEABIO": {
@@ -39576,7 +39576,7 @@
         "Earnings include an other income of Rs.26.7 Cr.",
         "Company&#x27;s cost of borrowing seems high"
       ],
-      "fetchedAt": "2026-12-20T08:22:04.247Z",
+      "fetchedAt": "2026-12-20T12:23:52.630Z",
       "sector": "Health Care"
     },
     "PARAS": {
@@ -39939,7 +39939,7 @@
         "Company has high debtors of 278 days.",
         "Promoter holding has decreased over last 3 years: -5.74%"
       ],
-      "fetchedAt": "2026-12-20T08:22:10.911Z",
+      "fetchedAt": "2026-12-20T12:23:57.918Z",
       "sector": "Unclassified"
     },
     "PARTH": {
@@ -40170,7 +40170,7 @@
       "epsTtm": 10.42,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:22:14.014Z",
+      "fetchedAt": "2026-12-20T12:24:00.337Z",
       "sector": "Unclassified"
     },
     "PFC": {
@@ -40497,7 +40497,7 @@
         "The company has delivered a poor sales growth of 10.0% over past five years.",
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:22:17.089Z",
+      "fetchedAt": "2026-12-20T12:24:02.764Z",
       "sector": "Financials"
     },
     "PNB": {
@@ -40826,7 +40826,7 @@
         "Company might be capitalizing the interest cost",
         "Promoter holding has decreased over last 3 years: -3.07%"
       ],
-      "fetchedAt": "2026-12-20T08:22:20.407Z",
+      "fetchedAt": "2026-12-20T12:24:05.414Z",
       "sector": "Financials"
     },
     "POKARNA": {
@@ -41231,7 +41231,7 @@
         "Company might be capitalizing the interest cost",
         "Debtor days have increased from 76.3 to 92.1 days."
       ],
-      "fetchedAt": "2026-12-20T08:22:23.925Z",
+      "fetchedAt": "2026-12-20T12:24:08.060Z",
       "sector": "Unclassified"
     },
     "POLYPLEX": {
@@ -41640,7 +41640,7 @@
         "Company might be capitalizing the interest cost",
         "Promoter holding has decreased over last 3 years: -24.2%"
       ],
-      "fetchedAt": "2026-12-20T08:22:27.235Z",
+      "fetchedAt": "2026-12-20T12:24:10.691Z",
       "sector": "Unclassified"
     },
     "PRAJIND": {
@@ -42047,7 +42047,7 @@
         "Promoter holding is low: 32.8%",
         "Company has a low return on equity of 12.5% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:22:33.860Z",
+      "fetchedAt": "2026-12-20T12:24:15.955Z",
       "sector": "Industrials"
     },
     "PRICOLLTD": {
@@ -42450,7 +42450,7 @@
         "Company has delivered good profit growth of 39.5% CAGR over last 5 years"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:22:37.206Z",
+      "fetchedAt": "2026-12-20T12:24:18.611Z",
       "sector": "Unclassified"
     },
     "PURVA": {
@@ -42856,7 +42856,7 @@
         "Company has a low return on equity of -1.38% over last 3 years.",
         "Earnings include an other income of Rs.270 Cr."
       ],
-      "fetchedAt": "2026-12-20T08:22:40.392Z",
+      "fetchedAt": "2026-12-20T12:24:21.121Z",
       "sector": "Unclassified"
     },
     "PVRINOX": {
@@ -43261,7 +43261,7 @@
         "Company has low interest coverage ratio.",
         "Company has a low return on equity of 0.01% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:22:43.694Z",
+      "fetchedAt": "2026-12-20T12:24:23.742Z",
       "sector": "Consumer Discretionary"
     },
     "RATNAMANI": {
@@ -43663,7 +43663,7 @@
         "Company is almost debt free."
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:22:47.026Z",
+      "fetchedAt": "2026-12-20T12:24:26.404Z",
       "sector": "Industrials"
     },
     "RBLBANK": {
@@ -43989,7 +43989,7 @@
         "Dividend payout has been low at 7.57% of profits over last 3 years",
         "Working capital days have increased from 179 days to 280 days"
       ],
-      "fetchedAt": "2026-12-20T08:22:50.348Z",
+      "fetchedAt": "2026-12-20T12:24:29.049Z",
       "sector": "Unclassified"
     },
     "RECLTD": {
@@ -44315,7 +44315,7 @@
         "The company has delivered a poor sales growth of 10.9% over past five years.",
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:22:53.556Z",
+      "fetchedAt": "2026-12-20T12:24:31.574Z",
       "sector": "Financials"
     },
     "SAGILITY": {
@@ -44559,7 +44559,7 @@
       "cons": [
         "Company has a low return on equity of 7.59% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:22:56.856Z",
+      "fetchedAt": "2026-12-20T12:24:34.196Z",
       "sector": "Information Technology"
     },
     "SANSERA": {
@@ -44943,7 +44943,7 @@
         "Company has a low return on equity of 12.1% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -6.19%"
       ],
-      "fetchedAt": "2026-12-20T08:22:59.924Z",
+      "fetchedAt": "2026-12-20T12:24:36.590Z",
       "sector": "Unclassified"
     },
     "SBFC": {
@@ -45171,7 +45171,7 @@
         "Company has a low return on equity of 10.9% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -11.8%"
       ],
-      "fetchedAt": "2026-12-20T08:23:03.046Z",
+      "fetchedAt": "2026-12-20T12:24:39.027Z",
       "sector": "Financials"
     },
     "SBIN": {
@@ -45496,7 +45496,7 @@
         "Company might be capitalizing the interest cost",
         "Earnings include an other income of Rs.2,02,645 Cr."
       ],
-      "fetchedAt": "2026-12-20T08:23:06.152Z",
+      "fetchedAt": "2026-12-20T12:24:41.447Z",
       "sector": "Financials"
     },
     "SGMART": {
@@ -45812,7 +45812,7 @@
         "Company has a low return on equity of 7.57% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -17.1%"
       ],
-      "fetchedAt": "2026-12-20T08:23:09.473Z",
+      "fetchedAt": "2026-12-20T12:24:44.084Z",
       "sector": "Unclassified"
     },
     "SHAKTIPUMP": {
@@ -46219,7 +46219,7 @@
         "Company has high debtors of 173 days.",
         "Promoter holding has decreased over last 3 years: -5.82%"
       ],
-      "fetchedAt": "2026-12-20T08:23:12.700Z",
+      "fetchedAt": "2026-12-20T12:24:46.627Z",
       "sector": "Unclassified"
     },
     "SHARDACROP": {
@@ -46626,7 +46626,7 @@
         "Company has a low return on equity of 13.2% over last 3 years.",
         "Company has high debtors of 166 days."
       ],
-      "fetchedAt": "2026-12-20T08:23:16.022Z",
+      "fetchedAt": "2026-12-20T12:24:49.263Z",
       "sector": "Unclassified"
     },
     "SHARDAMOTR": {
@@ -47033,7 +47033,7 @@
       "cons": [
         "Promoter holding has decreased over last 3 years: -8.89%"
       ],
-      "fetchedAt": "2026-12-20T08:23:19.241Z",
+      "fetchedAt": "2026-12-20T12:24:51.798Z",
       "sector": "Consumer Discretionary"
     },
     "SHOPERSTOP": {
@@ -47437,7 +47437,7 @@
         "Company has low interest coverage ratio.",
         "Company has a low return on equity of 8.27% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:23:22.478Z",
+      "fetchedAt": "2026-12-20T12:24:54.345Z",
       "sector": "Consumer Discretionary"
     },
     "SHREDIGCEM": {
@@ -47845,7 +47845,7 @@
         "Company has a low return on equity of 12.6% over last 3 years.",
         "Working capital days have increased from 83.1 days to 180 days"
       ],
-      "fetchedAt": "2026-12-20T08:23:25.800Z",
+      "fetchedAt": "2026-12-20T12:24:56.990Z",
       "sector": "Materials"
     },
     "SONATSOFTW": {
@@ -48251,7 +48251,7 @@
       "cons": [
         "Promoter holding is low: 28.2%"
       ],
-      "fetchedAt": "2026-12-20T08:23:32.187Z",
+      "fetchedAt": "2026-12-20T12:25:02.011Z",
       "sector": "Information Technology"
     },
     "STARHEALTH": {
@@ -48643,7 +48643,7 @@
       "epsTtm": 9.47,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:23:35.494Z",
+      "fetchedAt": "2026-12-20T12:25:04.635Z",
       "sector": "Financials"
     },
     "STLNETWORK": {
@@ -48842,7 +48842,7 @@
         "Company has high debtors of 377 days.",
         "Working capital days have increased from 208 days to 291 days"
       ],
-      "fetchedAt": "2026-12-20T08:23:38.608Z",
+      "fetchedAt": "2026-12-20T12:25:07.074Z",
       "sector": "Unclassified"
     },
     "STLTECH": {
@@ -49250,7 +49250,7 @@
         "Company has a low return on equity of -2.74% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -11.7%"
       ],
-      "fetchedAt": "2026-12-20T08:23:41.673Z",
+      "fetchedAt": "2026-12-20T12:25:09.465Z",
       "sector": "Unclassified"
     },
     "STOVEKRAFT": {
@@ -49552,7 +49552,7 @@
       "cons": [
         "Stock is trading at 4.26 times its book value"
       ],
-      "fetchedAt": "2026-12-20T08:23:45.014Z",
+      "fetchedAt": "2026-12-20T12:25:12.124Z",
       "sector": "Unclassified"
     },
     "SUPRAJIT": {
@@ -49957,7 +49957,7 @@
         "Stock is trading at 4.01 times its book value",
         "Company has a low return on equity of 10.3% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:23:48.146Z",
+      "fetchedAt": "2026-12-20T12:25:14.574Z",
       "sector": "Consumer Discretionary"
     },
     "SYRMA": {
@@ -50273,7 +50273,7 @@
         "Company has a low return on equity of 10.5% over last 3 years.",
         "Working capital days have increased from 46.9 days to 68.2 days"
       ],
-      "fetchedAt": "2026-12-20T08:23:51.483Z",
+      "fetchedAt": "2026-12-20T12:25:17.232Z",
       "sector": "Unclassified"
     },
     "TATATECH": {
@@ -50585,7 +50585,7 @@
       "cons": [
         "Stock is trading at 7.17 times its book value"
       ],
-      "fetchedAt": "2026-12-20T08:23:54.590Z",
+      "fetchedAt": "2026-12-20T12:25:19.657Z",
       "sector": "Information Technology"
     },
     "TCI": {
@@ -50990,7 +50990,7 @@
         "The company has delivered a poor sales growth of 11.9% over past five years.",
         "Tax rate seems low"
       ],
-      "fetchedAt": "2026-12-20T08:23:57.685Z",
+      "fetchedAt": "2026-12-20T12:25:22.068Z",
       "sector": "Industrials"
     },
     "TECHM": {
@@ -51396,7 +51396,7 @@
         "The company has delivered a poor sales growth of 8.46% over past five years.",
         "Company has a low return on equity of 13.6% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:24:01.029Z",
+      "fetchedAt": "2026-12-20T12:25:24.733Z",
       "sector": "Information Technology"
     },
     "TEJASNET": {
@@ -51803,7 +51803,7 @@
         "Company has a low return on equity of -4.01% over last 3 years.",
         "Company has high debtors of 1,077 days."
       ],
-      "fetchedAt": "2026-12-20T08:24:04.397Z",
+      "fetchedAt": "2026-12-20T12:25:27.404Z",
       "sector": "Communication Services"
     },
     "TENNIND": {
@@ -52072,7 +52072,7 @@
         "Stock is trading at 12.8 times its book value",
         "Promoter holding has decreased over last quarter: -15.0%"
       ],
-      "fetchedAt": "2026-12-20T08:24:07.582Z",
+      "fetchedAt": "2026-12-20T12:25:29.906Z",
       "sector": "Consumer Discretionary"
     },
     "THERMAX": {
@@ -52475,7 +52475,7 @@
         "Company has a low return on equity of 12.6% over last 3 years.",
         "Earnings include an other income of Rs.328 Cr."
       ],
-      "fetchedAt": "2026-12-20T08:24:10.648Z",
+      "fetchedAt": "2026-12-20T12:25:32.300Z",
       "sector": "Industrials"
     },
     "TIMETECHNO": {
@@ -52880,7 +52880,7 @@
         "Company has a low return on equity of 13.3% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -4.21%"
       ],
-      "fetchedAt": "2026-12-20T08:24:14.453Z",
+      "fetchedAt": "2026-12-20T12:25:34.955Z",
       "sector": "Unclassified"
     },
     "TRANSRAILL": {
@@ -53169,7 +53169,7 @@
       "cons": [
         "Company&#x27;s cost of borrowing seems high"
       ],
-      "fetchedAt": "2026-12-20T08:24:17.756Z",
+      "fetchedAt": "2026-12-20T12:25:37.565Z",
       "sector": "Unclassified"
     },
     "TRITURBINE": {
@@ -53578,7 +53578,7 @@
         "Debtor days have increased from 70.8 to 107 days.",
         "Working capital days have increased from 26.3 days to 71.2 days"
       ],
-      "fetchedAt": "2026-12-20T08:24:20.842Z",
+      "fetchedAt": "2026-12-20T12:25:39.955Z",
       "sector": "Industrials"
     },
     "V2RETAIL": {
@@ -53983,7 +53983,7 @@
       "cons": [
         "Though the company is reporting repeated profits, it is not paying out dividend"
       ],
-      "fetchedAt": "2026-12-20T08:24:27.423Z",
+      "fetchedAt": "2026-12-20T12:25:45.157Z",
       "sector": "Unclassified"
     },
     "VAIBHAVGBL": {
@@ -54391,7 +54391,7 @@
         "Company has a low return on equity of 13.7% over last 3 years.",
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:24:30.735Z",
+      "fetchedAt": "2026-12-20T12:25:47.773Z",
       "sector": "Unclassified"
     },
     "VAML": {
@@ -54552,7 +54552,7 @@
       "cons": [
         "Stock is trading at 5.92 times its book value"
       ],
-      "fetchedAt": "2026-12-20T08:24:34.098Z",
+      "fetchedAt": "2026-12-20T12:25:50.445Z",
       "sector": "Materials"
     },
     "VARROC": {
@@ -54954,7 +54954,7 @@
         "Company has delivered good profit growth of 19.0% CAGR over last 5 years"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:24:37.164Z",
+      "fetchedAt": "2026-12-20T12:25:52.823Z",
       "sector": "Unclassified"
     },
     "VBL": {
@@ -55354,7 +55354,7 @@
         "Stock is trading at 7.53 times its book value",
         "Promoter holding has decreased over last 3 years: -3.66%"
       ],
-      "fetchedAt": "2026-12-20T08:24:40.343Z",
+      "fetchedAt": "2026-12-20T12:25:55.307Z",
       "sector": "Unclassified"
     },
     "VEDL": {
@@ -55766,7 +55766,7 @@
         "Earnings include an other income of Rs.13,605 Cr.",
         "Promoter holding has decreased over last 3 years: -8.99%"
       ],
-      "fetchedAt": "2026-12-20T08:24:43.530Z",
+      "fetchedAt": "2026-12-20T12:25:57.807Z",
       "sector": "Materials"
     },
     "VIPIND": {
@@ -56171,7 +56171,7 @@
         "Company has a low return on equity of -26.2% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -8.88%"
       ],
-      "fetchedAt": "2026-12-20T08:24:50.173Z",
+      "fetchedAt": "2026-12-20T12:26:03.080Z",
       "sector": "Consumer Discretionary"
     },
     "VISHNU": {
@@ -56573,7 +56573,7 @@
       "cons": [
         "Dividend payout has been low at 1.65% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:24:53.516Z",
+      "fetchedAt": "2026-12-20T12:26:05.743Z",
       "sector": "Unclassified"
     },
     "VIYASH": {
@@ -56981,7 +56981,7 @@
         "Company has a low return on equity of 3.80% over last 3 years.",
         "Working capital days have increased from 71.6 days to 111 days"
       ],
-      "fetchedAt": "2026-12-20T08:24:57.022Z",
+      "fetchedAt": "2026-12-20T12:26:08.360Z",
       "sector": "Unclassified"
     },
     "VMART": {
@@ -57373,7 +57373,7 @@
       "epsTtm": 15.61,
       "pros": [],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:25:00.335Z",
+      "fetchedAt": "2026-12-20T12:26:10.989Z",
       "sector": "Unclassified"
     },
     "WAAREEENER": {
@@ -57662,7 +57662,7 @@
         "Company has a good return on equity (ROE) track record: 3 Years ROE 31.0%"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:25:03.594Z",
+      "fetchedAt": "2026-12-20T12:26:13.554Z",
       "sector": "Industrials"
     },
     "WOCKPHARMA": {
@@ -58067,7 +58067,7 @@
         "Company has a low return on equity of -1.43% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -5.81%"
       ],
-      "fetchedAt": "2026-12-20T08:25:06.678Z",
+      "fetchedAt": "2026-12-20T12:26:15.950Z",
       "sector": "Health Care"
     },
     "WPIL": {
@@ -58470,7 +58470,7 @@
         "Company has high debtors of 196 days.",
         "Working capital days have increased from 87.6 days to 130 days"
       ],
-      "fetchedAt": "2026-12-20T08:25:10.033Z",
+      "fetchedAt": "2026-12-20T12:26:18.605Z",
       "sector": "Unclassified"
     },
     "ZENSARTECH": {
@@ -58878,7 +58878,7 @@
       "cons": [
         "The company has delivered a poor sales growth of 8.51% over past five years."
       ],
-      "fetchedAt": "2026-12-20T08:25:13.357Z",
+      "fetchedAt": "2026-12-20T12:26:21.233Z",
       "sector": "Unclassified"
     },
     "ZFCVINDIA": {
@@ -59283,7 +59283,7 @@
       "cons": [
         "Promoter holding has decreased over last 3 years: -15.0%"
       ],
-      "fetchedAt": "2026-12-20T08:25:16.713Z",
+      "fetchedAt": "2026-12-20T12:26:23.897Z",
       "sector": "Consumer Discretionary"
     },
     "ZYDUSLIFE": {
@@ -59685,7 +59685,7 @@
         "Company has delivered good profit growth of 18.8% CAGR over last 5 years"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:25:20.017Z",
+      "fetchedAt": "2026-12-20T12:26:26.503Z",
       "sector": "Health Care"
     },
     "CREDITACC": {
@@ -60008,7 +60008,7 @@
         "Company has a low return on equity of 13.8% over last 3 years.",
         "Dividend payout has been low at 3.67% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:25:26.667Z",
+      "fetchedAt": "2026-12-20T12:26:31.768Z",
       "sector": "Unclassified"
     },
     "KRISHCA": {
@@ -60299,7 +60299,7 @@
         "Contingent liabilities of Rs.8,518 Cr.",
         "Promoter holding has decreased over last 3 years: -14.8%"
       ],
-      "fetchedAt": "2026-12-20T08:25:29.845Z",
+      "fetchedAt": "2026-12-20T12:26:34.254Z",
       "sector": "Unclassified"
     },
     "MANALIPETC": {
@@ -60708,7 +60708,7 @@
         "Company has a low return on equity of 3.81% over last 3 years.",
         "Earnings include an other income of Rs.128 Cr."
       ],
-      "fetchedAt": "2026-12-20T08:25:32.932Z",
+      "fetchedAt": "2026-12-20T12:26:36.645Z",
       "sector": "Unclassified"
     },
     "PUNJABCHEM": {
@@ -61111,7 +61111,7 @@
         "The company has delivered a poor sales growth of 8.71% over past five years.",
         "Dividend payout has been low at 7.35% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:25:36.277Z",
+      "fetchedAt": "2026-12-20T12:26:39.281Z",
       "sector": "Unclassified"
     },
     "SASKEN": {
@@ -61517,7 +61517,7 @@
         "Stock is trading at 3.80 times its book value",
         "Company has a low return on equity of 7.61% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:25:42.933Z",
+      "fetchedAt": "2026-12-20T12:26:44.525Z",
       "sector": "Information Technology"
     },
     "FINCABLES": {
@@ -61924,7 +61924,7 @@
         "Company has a low return on equity of 13.2% over last 3 years.",
         "Earnings include an other income of Rs.375 Cr."
       ],
-      "fetchedAt": "2026-12-20T08:18:43.292Z",
+      "fetchedAt": "2026-12-20T12:21:14.195Z",
       "sector": "Unclassified"
     },
     "HAVELLS": {
@@ -62328,7 +62328,7 @@
         "Company has been maintaining a healthy dividend payout of 41.4%"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:19:32.587Z",
+      "fetchedAt": "2026-12-20T12:21:52.512Z",
       "sector": "Unclassified"
     },
     "INA": {
@@ -62621,7 +62621,7 @@
         "Debtor days have increased from 34.6 to 47.9 days.",
         "Promoter holding has decreased over last 3 years: -3.86%"
       ],
-      "fetchedAt": "2026-12-20T08:19:55.815Z",
+      "fetchedAt": "2026-12-20T12:22:10.945Z",
       "sector": "Unclassified"
     },
     "KEI": {
@@ -63024,7 +63024,7 @@
         "Company has delivered good profit growth of 27.4% CAGR over last 5 years"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:20:51.626Z",
+      "fetchedAt": "2026-12-20T12:22:55.503Z",
       "sector": "Unclassified"
     },
     "PARACABLES": {
@@ -63430,7 +63430,7 @@
         "Company has a low return on equity of 12.2% over last 3 years.",
         "Promoter holding has decreased over last 3 years: -16.8%"
       ],
-      "fetchedAt": "2026-12-20T08:22:07.579Z",
+      "fetchedAt": "2026-12-20T12:23:55.267Z",
       "sector": "Unclassified"
     },
     "POWERGRID": {
@@ -63836,7 +63836,7 @@
         "Tax rate seems low",
         "Company might be capitalizing the interest cost"
       ],
-      "fetchedAt": "2026-12-20T08:22:30.565Z",
+      "fetchedAt": "2026-12-20T12:24:13.335Z",
       "sector": "Unclassified"
     },
     "SMARTWORKS": {
@@ -64127,7 +64127,7 @@
         "Company has low interest coverage ratio.",
         "Company has a low return on equity of -23.8% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:23:29.114Z",
+      "fetchedAt": "2026-12-20T12:24:59.610Z",
       "sector": "Unclassified"
     },
     "UNIVCABLES": {
@@ -64534,7 +64534,7 @@
         "Earnings include an other income of Rs.157 Cr.",
         "Dividend payout has been low at 11.6% of profits over last 3 years"
       ],
-      "fetchedAt": "2026-12-20T08:24:24.103Z",
+      "fetchedAt": "2026-12-20T12:25:42.524Z",
       "sector": "Unclassified"
     },
     "VINDHYATEL": {
@@ -64942,7 +64942,7 @@
         "Dividend payout has been low at 6.29% of profits over last 3 years",
         "Company has high debtors of 212 days."
       ],
-      "fetchedAt": "2026-12-20T08:24:46.848Z",
+      "fetchedAt": "2026-12-20T12:26:00.443Z",
       "sector": "Unclassified"
     },
     "BHAGYANGR": {
@@ -65347,7 +65347,7 @@
         "Contingent liabilities of Rs.108 Cr.",
         "Promoter holding has decreased over last 3 years: -8.48%"
       ],
-      "fetchedAt": "2026-12-20T08:25:23.353Z",
+      "fetchedAt": "2026-12-20T12:26:29.153Z",
       "sector": "Unclassified"
     },
     "RPOWER": {
@@ -65754,7 +65754,7 @@
         "Promoter holding is low: 25.0%",
         "Company has a low return on equity of -6.06% over last 3 years."
       ],
-      "fetchedAt": "2026-12-20T08:25:39.615Z",
+      "fetchedAt": "2026-12-20T12:26:41.920Z",
       "sector": "Unclassified"
     },
     "SURANAT&P": {
@@ -66161,7 +66161,7 @@
         "Earnings include an other income of Rs.49.6 Cr.",
         "Company has high debtors of 258 days."
       ],
-      "fetchedAt": "2026-12-20T08:25:46.263Z",
+      "fetchedAt": "2026-12-20T12:26:47.166Z",
       "sector": "Unclassified"
     },
     "VADILALIND": {
@@ -66563,7 +66563,7 @@
         "Company is expected to give good quarter"
       ],
       "cons": [],
-      "fetchedAt": "2026-12-20T08:25:49.602Z",
+      "fetchedAt": "2026-12-20T12:26:49.821Z",
       "sector": "Unclassified"
     }
   },
