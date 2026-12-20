@@ -66,7 +66,8 @@ export function robotsAllows(text, userAgent, pathWithQuery) {
 /**
  * One checker per run. `saved` is the persisted `sites` map ({ [host]: { status, reason, ... } });
  * a host refused within the last week is not asked again until the week is up, and then only its
- * robots file is asked.
+ * robots file is asked. A path its robots file disallowed is kept under `disallowed` ({ path: at })
+ * and is not asked about again for the same week.
  */
 export function siteAccess({ fetcher = fetch, userAgent, saved = {}, at = new Date().toISOString(), now = Date.now(), timeoutMs = 15000 } = {}) {
   const sites = structuredClone(saved || {});
@@ -88,7 +89,11 @@ export function siteAccess({ fetcher = fetch, userAgent, saved = {}, at = new Da
       if (res.status === 404 || res.status === 410) return { status: 'allowed', reason: 'no-robots-file', text: '' };
       if (res.status === 401 || res.status === 403) return { status: 'refused', reason: 'robots-forbidden', httpStatus: res.status };
       if (!res.ok) return { status: 'unknown', reason: `robots-http-${res.status}`, httpStatus: res.status };
-      const text = (await res.text()).slice(0, 512 * 1024);
+      // The body can still fail after good headers (a reset or a timeout mid-file): that is an
+      // unknown answer, asked again next run, never a refusal and never a crash of the whole walk.
+      let text;
+      try { text = (await res.text()).slice(0, 512 * 1024); }
+      catch { return { status: 'unknown', reason: 'robots-unreadable' }; }
       return { status: 'allowed', reason: 'robots-read', text };
     })();
     robots.set(host, pending);
@@ -97,7 +102,8 @@ export function siteAccess({ fetcher = fetch, userAgent, saved = {}, at = new Da
       sites[host] = answer.status === 'refused'
         ? { status: 'refused', reason: answer.reason, httpStatus: answer.httpStatus ?? null, lastAttemptAt: at, url: `${origin}/robots.txt` }
         : answer.status === 'allowed'
-          ? { status: 'allowed', reason: answer.reason, lastAttemptAt: at, lastSuccessAt: at }
+          ? { status: 'allowed', reason: answer.reason, httpStatus: null, lastAttemptAt: at, lastSuccessAt: at,
+            ...(sites[host]?.disallowed ? { disallowed: sites[host].disallowed } : {}) }
           : { ...sites[host], status: sites[host]?.status === 'refused' ? 'refused' : 'unknown', reason: answer.reason, lastAttemptAt: at };
     }
     return answer;
@@ -106,12 +112,25 @@ export function siteAccess({ fetcher = fetch, userAgent, saved = {}, at = new Da
   return {
     /** { ok: true } to read; otherwise { ok: false, status: 'refused' | 'unknown', reason }. */
     async check(url) {
-      const target = new URL(url), host = target.hostname.toLowerCase();
+      const target = new URL(url), host = target.hostname.toLowerCase(), path = `${target.pathname}${target.search}`;
+      // A path the robots file disallowed stays refused for the week, like a refusing site: nothing,
+      // not even the robots file, is asked for it again until then.
+      const disallowedAt = sites[host]?.disallowed?.[path];
+      if (disallowedAt && now - Date.parse(disallowedAt) < RECHECK_REFUSED_MS)
+        return { ok: false, status: 'refused', reason: 'robots-disallow', asked: false };
       const answer = await robotsFor(target.origin, host);
       // `asked` is false when the refusal was carried from an earlier run and nothing was requested.
       if (answer.status === 'refused') return { ok: false, status: 'refused', reason: answer.reason, httpStatus: answer.httpStatus ?? null, asked: !answer.carried };
       if (answer.status !== 'allowed') return { ok: false, status: 'unknown', reason: answer.reason, asked: true };
-      if (!robotsAllows(answer.text, userAgent, `${target.pathname}${target.search}`)) return { ok: false, status: 'refused', reason: 'robots-disallow', asked: true };
+      const entry = sites[host];
+      if (!robotsAllows(answer.text, userAgent, path)) {
+        if (entry) entry.disallowed = { ...(entry.disallowed || {}), [path]: at };
+        return { ok: false, status: 'refused', reason: 'robots-disallow', asked: true };
+      }
+      if (entry?.disallowed?.[path]) {
+        const { [path]: _lifted, ...rest } = entry.disallowed;
+        if (Object.keys(rest).length) entry.disallowed = rest; else delete entry.disallowed;
+      }
       return { ok: true };
     },
     /** A content read answered 401/403: the host refuses this program for the rest of the run. */

@@ -156,7 +156,10 @@ export async function enrichCompanyNews({ dataDir = DATA, baseUrl = BASE, fetche
         incoming.push(row);
         if (!documentsByUrl.has(row.url)) documentsByUrl.set(row.url, row);
       }
-      state.pages[key] = { lastAttemptAt: at, lastSuccessAt: at, lastResultCount: links.length, error: links.length ? null : 'empty-index-unverified' };
+      // Every refusal field is reset in words: the publisher merges a newer checkpoint over an older
+      // one, so a field left out would keep an earlier run's refusal on a page that now reads.
+      state.pages[key] = { lastAttemptAt: at, lastSuccessAt: at, status: 'read', reason: null, httpStatus: null,
+        lastResultCount: links.length, error: links.length ? null : 'empty-index-unverified' };
     } catch (err) {
       const reason = err?.reason || 'index-read-failed', httpStatus = err?.httpStatus ?? null;
       if (httpStatus === 401 || httpStatus === 403) {
@@ -204,7 +207,7 @@ export async function enrichCompanyNews({ dataDir = DATA, baseUrl = BASE, fetche
       incoming.push({ ...row, date: officialDocumentDate(text) || row.date,
         articleBody: { text: text.slice(0, 6000), provenance: 'publisher-article-body', sourceUrl: row.url, fetchedAt: at, extraction,
           bounded: `first-three-pdf-pages${extraction === 'ocr' ? '; OCR' : ''}; 6000 characters` } });
-      state.documents[row.url] = { lastAttemptAt: at, lastSuccessAt: at, status: 'read', extraction, error: null };
+      state.documents[row.url] = { lastAttemptAt: at, lastSuccessAt: at, status: 'read', reason: null, httpStatus: null, extraction, error: null };
       docsSucceeded++;
     } catch (err) {
       const reason = err?.reason || 'document-read-failed', httpStatus = err?.httpStatus ?? null;

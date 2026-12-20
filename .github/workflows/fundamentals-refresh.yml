@@ -11,9 +11,18 @@ name: Fundamentals refresh
 on:
   schedule:
     - cron: "19 2 * * 0"   # Sundays ~07:49 IST
+  # News capture recovery (scripts/recover-news-captures.mjs) starts an overdue walk with
+  # source=recovery. GitHub refuses a dispatch that sends an input the workflow does not declare
+  # (HTTP 422), so the input must be here.
   workflow_dispatch:
+    inputs:
+      source:
+        description: "Who asked for this run — recovery or manual"
+        required: false
+        type: string
+        default: "manual"
 
-run-name: Fundamentals refresh (${{ github.event_name == 'schedule' && 'github-cron' || 'manual' }})
+run-name: Fundamentals refresh (${{ github.event_name == 'schedule' && 'github-cron' || inputs.source || 'manual' }})
 
 concurrency:
   group: fundamentals-refresh

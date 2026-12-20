@@ -883,6 +883,16 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   the IST timers) merged at 14:25 UTC after one re-run of a browser test that fails now and then (the
   embedded Framework page stayed on "Loading" when one of its code files was cut off; it passed on main
   at the same time). Every GitHub timer is still on.
+- **20 Dec 2026 — review notes on the day's merged fixes, checked and fixed** — the code reviewer left
+  notes on #1706, #1709 and #1710 after they merged. Each was checked against main; the real ones are fixed
+  in one follow-up PR: (1) the Fundamentals restart sent an input its workflow did not declare, so GitHub
+  would refuse it (HTTP 422) — the input is declared and a test now checks every restart target; (2) the
+  news publication check could fail on a reading taken just before the site update finished — it now reads
+  the site again after the update, and may wait up to 16 more minutes (not 8) while an update carrying the
+  capture is still running; the pass rule is unchanged; (3) a company page refused once kept showing
+  "refused" after it became readable — a good read now clears it; (4) a page a site's robots file forbids
+  is remembered for a week instead of re-asking every 2 hours; (5) a robots file that broke off mid-read
+  crashed the whole news walk — it is now "unknown, try next run".
 
 ## Full transcript (as shared by the user, unedited)
 
