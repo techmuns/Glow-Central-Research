@@ -42,6 +42,11 @@ assert.throws(()=>decision([{...run(16),updatedAt:'invalid'}],{now}));
 assert.throws(()=>decision([{...run(16),createdAt:iso(now+120000)}],{now}));
 assert(decision([run(1,{duration:20})],{now,importer:true,sourcePublishedAt:iso(now-2*60000)}).due,'Import newly published partial progress after an older import');
 assert(!decision([run(1)],{now,importer:true,sourcePublishedAt:iso(now-2*60000)}).due);
+// The importer copies a published snapshot: an unchanged source is never re-imported on a clock.
+assert.equal(decision([run(16)],{now,importer:true}).reason,'source-unchanged','No source change, no import, however old the last import');
+assert.equal(decision([run(24*60)],{now,importer:true,sourcePublishedAt:iso(now-3*86400000)}).reason,'source-unchanged');
+assert.equal(decision(streak(9,121),{now,importer:true}).reason,'source-unchanged');
+assert(decision([],{now,importer:true}).due,'A never-run importer still runs once');
 
 let mode='ok',posts=[];
 const fetcher=async(url,options={})=>{
@@ -77,7 +82,9 @@ for(const test of ['recent','old-waiting','bad-active']){
   assert.equal(report.ok,test!=='bad-active');
 }
 for(const test of ['bad-source','bad-schema','future-source']){
-  mode=test;posts=[];report=await recoverMutualFunds({...opts,apply:true});assert.equal(posts.length,2);assert(!report.ok,'Failed public source observations do not stop independent retained imports and supplement checks');
+  mode=test;posts=[];report=await recoverMutualFunds({...opts,apply:true});
+  assert.deepEqual(posts.map(p=>p.file),['mutual-funds-scanner.yml'],'A source that cannot be read has nothing new to import; the supplement still runs');
+  assert(!report.ok,'A failed public source observation is reported');
   assert.equal(report.source.reason,'check-failed');
 }
 mode='ambiguous';posts=[];report=await recoverMutualFunds({...opts,apply:true});assert.equal(posts.length,2);assert(report.results.every(r=>r.error==='dispatch-uncertain'),'Each ambiguous POST is attempted exactly once');

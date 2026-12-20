@@ -8,8 +8,9 @@ on:
       - 'worker/mutual-funds*.mjs'
       - 'scripts/*mutual-funds*.mjs'
       - 'scripts/lib/mutual-funds*.mjs'
-  schedule:
-    - cron: '7,22,37,52 * * * *'
+  # No clock (20 Dec 2026): AmfiBeas, the source this job imports, stopped publishing on 26 Nov
+  # 2026, so a timed run only re-imported the same snapshot. Recovery (recover-mutual-funds.mjs)
+  # starts it when the source publishes something new; a person can start it from the Actions tab.
   workflow_dispatch:
     inputs:
       source:

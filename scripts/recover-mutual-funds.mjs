@@ -45,6 +45,12 @@ export function mutualFundsRecoveryDecision(runs,{now=Date.now(),sourcePublished
   // validates the complete inventory/checksums; this clock only requests a read.
   if(importer&&sourcePublishedAt&&time(sourcePublishedAt,now)>created&&now-created>=INTERVAL)
     return {due:true,reason:'new-source-snapshot',run:latest.id};
+  // THE IMPORTER ONLY RE-READS A SOURCE THAT CHANGED (20 Dec 2026). It copies one published
+  // snapshot into the retained store; re-running it on a clock re-imports the same bytes. AmfiBeas
+  // stopped publishing on 26 Nov 2026, and the 15-minute cadence then re-imported an unchanged
+  // snapshot about 96 times a day (and re-deployed the site for it). The source's own check times
+  // travel inside the snapshot, so a re-import never made them fresher.
+  if(importer)return {due:false,reason:'source-unchanged',run:latest.id};
   // A partial disclosure is not a transport outage. The source collectors retain
   // their own refusal cooldowns; don't back off every other healthy source too —
   // until the same failure has repeated (see MF_FAILURE_STREAK above).
