@@ -1350,6 +1350,8 @@
       // module graph, fires `error` on the script below and never retries. So the page reloads ONCE
       // by itself; a second failure within a minute shows a message and a Reload button instead of
       // looping. Only a fetch failure reaches this: an error while the app runs is reported as usual.
+      // The script tag below stays exactly as it is (test harnesses swap it out by its text), so the
+      // failure is caught here: a script's load error does not bubble, but the capture phase sees it.
       window.__glowBootFailed = function () {
         var KEY = 'glow:boot-retry', now = Date.now(), last = 0, stored = false;
         try {
@@ -1365,7 +1367,11 @@
           + '<button type="button" style="border:0;border-radius:8px;padding:5px 12px;background:#6366f1;color:#fff;font-weight:600;cursor:pointer">Reload</button></div>';
         app.querySelector('button').addEventListener('click', function () { location.reload(); });
       };
+      window.addEventListener('error', function (event) {
+        var target = event.target;
+        if (target && target.tagName === 'SCRIPT' && /\/js\/app\.js(?:[?#]|$)/.test(target.src || '')) window.__glowBootFailed();
+      }, true);
     </script>
-    <script type="module" src="js/app.js" onerror="window.__glowBootFailed && window.__glowBootFailed()"></script>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>
