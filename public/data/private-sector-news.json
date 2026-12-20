@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-19T23:25:28.650Z",
+ "newsCapturedAt": "2026-12-20T01:10:40.658Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 433,
+   "count": 431,
    "items": [
     {
      "id": "mint:www.livemint.com/market/in-an-ai-debt-deluge-hedge-funds-gain-more-sway-11797711918179.html",
@@ -1291,6 +1291,15 @@
      "publisher": "Mint",
      "at": "2026-12-19T20:25:17.000Z",
      "firstSeenAt": "2026-12-19T21:04:22.556Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/techs-perfect-storm-isnt-over-why-yorkville-is-still-betting-on-ai-5766609",
+     "title": "Tech’s perfect storm isn’t over: Why Yorkville is still betting on AI",
+     "url": "https://in.investing.com/news/stock-market-news/techs-perfect-storm-isnt-over-why-yorkville-is-still-betting-on-ai-5766609",
+     "publisher": "Investing.com",
+     "at": "2026-12-19T18:34:11.000Z",
+     "firstSeenAt": "2026-12-20T01:10:40.658Z",
      "term": "AI"
     },
     {
@@ -1542,15 +1551,6 @@
      "url": "https://www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
      "publisher": "Mint",
      "at": "2026-12-17T18:37:19.000Z",
-     "firstSeenAt": "2026-12-17T19:25:00.766Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/et-leadership-dialogues-india-incs-ai-test-look-beyond-staff-productivity/articleshow/136830997.cms",
-     "title": "ET Leadership Dialogues: India Inc's AI test",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/et-leadership-dialogues-india-incs-ai-test-look-beyond-staff-productivity/articleshow/136830997.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T18:33:05.000Z",
      "firstSeenAt": "2026-12-17T19:25:00.766Z",
      "term": "AI"
     }
@@ -4995,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T00:02:11.484Z"
+ "generatedAt": "2026-12-20T01:12:02.800Z"
 }
