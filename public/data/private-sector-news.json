@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T18:36:13.201Z",
+ "newsCapturedAt": "2026-12-20T19:54:23.415Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 80,
+   "count": 79,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/auto/statsguru-india-s-electric-vehicle-growth-story-has-a-charging-problem-126122000764_1.html",
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 416,
+   "count": 415,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/economy/news/india-stays-plugged-into-us-ai-chip-trust-network-126122000705_1.html",
@@ -4986,5 +4986,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T18:37:24.692Z"
+ "generatedAt": "2026-12-20T20:19:15.022Z"
 }
