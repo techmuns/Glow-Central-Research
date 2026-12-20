@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T11:41:56.673Z",
+ "newsCapturedAt": "2026-12-20T12:17:31.037Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 419,
+   "count": 417,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-needs-measured-regulation-not-heavy-handed-rules-zscaler-ceo-126122000282_1.html",
@@ -3082,7 +3082,7 @@
    ]
   },
   "Logistics": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/delhivery-adds-2-35-lakh-sq-ft-nagpur-facility-to-expand-logistics-network-126121900870_1.html",
@@ -3281,15 +3281,6 @@
      "at": "2026-11-22T15:48:00.000Z",
      "firstSeenAt": "2026-11-22T16:16:10.364Z",
      "term": "logistics"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/reliance-indian-oil-other-indian-refiners-race-to-secure-oil-tankers-as-freight-costs-rise/articleshow/136026329.cms",
-     "title": "Reliance, Indian Oil, other Indian refiners race to secure oil tankers as freight costs rise",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/reliance-indian-oil-other-indian-refiners-race-to-secure-oil-tankers-as-freight-costs-rise/articleshow/136026329.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-20T12:12:01.000Z",
-     "firstSeenAt": "2026-11-20T13:13:23.058Z",
-     "term": "freight"
     }
    ]
   },
@@ -4986,5 +4977,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T11:43:27.548Z"
+ "generatedAt": "2026-12-20T12:25:20.843Z"
 }
