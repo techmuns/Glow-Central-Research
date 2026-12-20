@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T15:07:43.485Z",
+ "newsCapturedAt": "2026-12-20T16:15:32.096Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 413,
+   "count": 414,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/people/ai-could-wipe-out-millions-of-jobs-why-microsoft-ai-chief-mustafa-suleyman-wants-to-tax-the-rich-11797771760478.html",
+     "title": "AI could wipe out millions of jobs: Why Microsoft AI chief Mustafa Suleyman wants to tax the rich",
+     "url": "https://www.livemint.com/companies/people/ai-could-wipe-out-millions-of-jobs-why-microsoft-ai-chief-mustafa-suleyman-wants-to-tax-the-rich-11797771760478.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T13:45:13.000Z",
+     "firstSeenAt": "2026-12-20T15:09:57.795Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-needs-measured-regulation-not-heavy-handed-rules-zscaler-ceo-126122000282_1.html",
      "title": "AI needs measured regulation, not heavy-handed rules: Zscaler CEO",
@@ -1544,15 +1553,6 @@
      "at": "2026-12-18T10:47:12.000Z",
      "firstSeenAt": "2026-12-18T12:30:15.686Z",
      "term": "AI agents"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/ai-made-apps-widgets-agents-changing-smartphone-experience-126121800541_1.html",
-     "title": "Beyond app stores: How AI could change the way people use smartphones",
-     "url": "https://www.business-standard.com/technology/tech-news/ai-made-apps-widgets-agents-changing-smartphone-experience-126121800541_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-18T09:05:24.000Z",
-     "firstSeenAt": "2026-12-18T10:46:12.211Z",
-     "term": "AI"
     }
    ]
   },
@@ -4255,7 +4255,7 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 117,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/fd-vs-debt-mutual-funds-vs-gold-vs-savings-account-where-would-rs-1-lakh-have-earned-the-highest-returns-in-2026-11797763461417.html",
@@ -4918,8 +4918,17 @@
    ]
   },
   "Retail": {
-   "count": 4,
+   "count": 5,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/how-to/buying-grocery-packets-check-the-unit-price-printed-on-the-label-to-find-which-pack-is-actually-cheaper/articleshow/136897116.cms",
+     "title": "Grocery Shopping: Check unit price before buying",
+     "url": "https://economictimes.indiatimes.com/news/how-to/buying-grocery-packets-check-the-unit-price-printed-on-the-label-to-find-which-pack-is-actually-cheaper/articleshow/136897116.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-20T13:31:07.000Z",
+     "firstSeenAt": "2026-12-20T15:09:57.795Z",
+     "term": "Grocery"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/india-shields-dairy-rice-wheat-from-eu-imports-under-trade-pact/articleshow/136796449.cms",
      "title": "India's EU deal has a grocery list of red lines",
@@ -4959,5 +4968,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T15:08:58.901Z"
+ "generatedAt": "2026-12-20T16:20:56.674Z"
 }
