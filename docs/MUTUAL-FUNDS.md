@@ -161,6 +161,14 @@ its published data files only; none of its code runs here. Its per-house manifes
 original file at the fund house, and every scheme row links to it. Only files whose release digest
 changed are downloaded (about 150 MB the first time, kept in the Actions cache, never committed).
 
+**Four safety rules (Codex review on #1711).** A changed file that cannot be downloaded leaves its
+cached copy on the page, named on the house's row ("could not be downloaded"), with its old check
+time, and the run fails so recovery tries again. A month with a row the reader cannot parse is never
+published as complete (held at the last good month); a row whose month cannot be read makes the house
+partial. A dropped file and the open data are merged by month, the drop winning only for its own
+months. A fund the AmfiBeas crosswalk never saw keeps the first name it carried here, so a later
+rename never opens a second fund over the same months.
+
 **When it runs.** `mutual-funds-refresh.yml`, once a day from the 5th to the 25th (09:13 IST) for
 the fund houses not yet at the month, and once on the 26th (09:47 IST) as a full re-read for files a
 house replaced. On the 1st (09:13 IST) one run refreshes company share counts only: nothing is read

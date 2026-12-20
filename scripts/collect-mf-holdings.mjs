@@ -215,7 +215,7 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   }
   const settled = slug => { const c = state.checks?.[slug]; return c && c.status === 'ok' && c.month === target && !c.heldBack; };
   const report = { checkedAt: at, mode, target, assets: [] };
-  const built = [];
+  const built = [], openData = new Map();
   for (const a of assets) {
     const slug = slugOf(a.asset), file = a.local || path.join(assetsDir, a.name), prior = state.assets?.[a.name];
     const changed = !a.local && (!prior || prior.version !== versionOf(a) || !fs.existsSync(file));
@@ -240,21 +240,29 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
         urls = manifestUrls(text); (state.manifests ||= {})[a.asset] = urls;
       } catch { urls = urls || {}; }
     }
-    const { months, badRows } = await readAsset(file);
+    const { months, badRows, badByMonth, unplacedRows } = await readAsset(file);
     const l = legacy.amcs?.[slug] || null;
     const amcName = l?.name || a.asset;
-    const b = buildAmc({ asset: a.asset, slug, amcName, months, legacy: l, exceptions, target, now,
+    // A changed file that could not be downloaded: the cached copy is still shown, the failed
+    // attempt is named on the house's row, and the run fails at the end so recovery tries again.
+    const downloadFailed = failed || (!readsSource && !!state.checks?.[slug]?.downloadFailed);
+    const options = { asset: a.asset, slug, amcName, legacy: l, exceptions, target, now,
       matured: maturedBy, actions,
       expected: l?.recentFundCount ? { count: l.recentFundCount, months: l.recentMonths, source: 'AmfiBeas final copy (26 Nov 2026): funds read in its last three months' } : null,
       sourceUrlFor: m => urls?.[m] || null, disclosureUrl: l?.disclosureUrl || null,
-      checkedAt: checkedAt || at, pendingReplacement, attemptedAt: readsSource ? null : state.checks?.[slug]?.lastAttemptAt || null });
+      checkedAt: checkedAt || at, pendingReplacement, downloadFailed, attemptedAt: readsSource ? null : state.checks?.[slug]?.lastAttemptAt || null,
+      unread: badRows ? { byMonth: badByMonth, unplaced: unplacedRows } : null };
+    openData.set(slug, { file, options, checkedAt });
+    const b = buildAmc({ ...options, months });
     if (!checkedAt) b.check.checkedAt = b.check.lastCompleteCheckedAt = null;
     if (badRows) b.check.unreadRows = badRows;
     built.push(compact(b));
     report.assets.push({ asset: a.asset, slug, downloaded, month: b.check.month, status: b.check.status, reason: b.check.reason, schemes: b.check.schemeCount,
       secondSource: b.check.secondSource || null, heldBack: b.check.heldBack || null, skippedMonths: b.check.skippedMonths || [] });
   }
-  // 2. Drops: a house's own file, placed by a person. A dropped month newer than the open data wins.
+  // 2. Drops: a house's own file, placed by a person. The drop and the open data are merged by
+  // month, the drop winning only for the months it carries, so a December drop never hides a
+  // November the open data holds (Codex review on #1711).
   const dropDir = path.resolve(env.MF_HOLDINGS_DROPS || 'data-drops/mutual-funds');
   if (env.MF_HOLDINGS_DROPS_RELEASE) report.drops = await fetchDrops({ release: env.MF_HOLDINGS_DROPS_RELEASE, dir: dropDir, fetcher, token: env.GITHUB_TOKEN || null });
   const drops = await readDrops(dropDir);
@@ -262,10 +270,19 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
     const prior = built.find(b => b.slug === slug), l = legacy.amcs?.[slug] || null;
     const newest = [...months.keys()].sort().at(-1);
     if (prior && prior.check.month && prior.check.month >= newest) continue;
-    const b = buildAmc({ asset: `drop:${slug}`, slug, amcName: l?.name || slug, months, legacy: l, exceptions, target, now, matured: maturedBy, actions,
+    const open = openData.get(slug);
+    const merged = new Map(open ? (await readAsset(open.file)).months : []);
+    const fromOpen = [...merged.keys()].filter(m => !months.has(m));
+    for (const [m, schemes] of months) merged.set(m, schemes);
+    const b = buildAmc({ ...(open?.options || { asset: `drop:${slug}`, slug, amcName: l?.name || slug, legacy: l, exceptions, target, now, matured: maturedBy, actions,
       expected: l?.recentFundCount ? { count: l.recentFundCount, months: l.recentMonths, source: 'AmfiBeas final copy (26 Nov 2026): funds read in its last three months' } : null,
-      disclosureUrl: l?.disclosureUrl || null });
-    b.check.source = 'dropped-file';
+      disclosureUrl: l?.disclosureUrl || null }),
+      months: merged, sourceUrlFor: m => (months.has(m) ? null : open?.options.sourceUrlFor(m) || null),
+      // The open data's unread rows still count for the months the drop did not replace.
+      unread: open?.options.unread ? { byMonth: new Map([...open.options.unread.byMonth].filter(([m]) => !months.has(m))), unplaced: open.options.unread.unplaced } : null });
+    if (open && !open.checkedAt) b.check.checkedAt = b.check.lastCompleteCheckedAt = null;
+    b.check.source = fromOpen.length && open ? 'open-data + dropped-file' : 'dropped-file';
+    b.check.droppedMonths = [...months.keys()].sort();
     if (prior) built.splice(built.indexOf(prior), 1, compact(b)); else built.push(compact(b));
   }
   // 3. Houses the open data does not carry keep AmfiBeas's last month, named as such.
@@ -283,6 +300,7 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   state.checks = Object.fromEntries(feed.coverage.amcs.map(c => [c.slug, c]));
   writeJsonAtomic(path.join(cache, 'state.json'), state);
   report.coverage = feed.coverage.coverage;
+  report.downloadFailures = report.assets.filter(a => a.error).map(a => a.asset);
   report.extra = extra.map(e => ({ slug: e.slug, month: e.month, reason: e.reason }));
   return { feed, report };
 }
@@ -294,4 +312,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const held = report.assets.filter(a => a.heldBack).map(a => `${a.slug} held at ${a.month}`);
   console.log(`Open-data holdings: ${feed.coverage.coverage.current}/${feed.coverage.coverage.total} fund houses at ${report.target}; ${feed.files.length} files written (${report.mode}).${held.length ? ' ' + held.join('; ') + '.' : ''}`);
   if (feed.coverage.directory.status !== 'ok') console.warn(`${process.env.GITHUB_ACTIONS === 'true' ? '::warning::' : ''}Open-data release list unavailable (${feed.coverage.directory.reason}); built from cached files.`);
+  // Not a failure of this step: the feed is still written from the cached copies, and the
+  // workflow's last step fails the run so recovery tries the download again.
+  if (report.downloadFailures.length) console.warn(`${process.env.GITHUB_ACTIONS === 'true' ? '::warning::' : ''}Could not download: ${report.downloadFailures.join(', ')}; their cached copies are shown and named on their rows.`);
 }

@@ -125,6 +125,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/request-follow-ups.mjs deploy.yml
+      # A changed open-data file that could not be downloaded leaves its cached copy on the page,
+      # named on its Coverage row. The run still fails, so recovery tries that day (or the monthly
+      # full re-read) again instead of counting it done.
+      - name: Fail the run when an open-data file could not be downloaded
+        if: always() && steps.holdings.outcome == 'success'
+        run: node -e 'const r=require("./artifacts/mf-holdings-report.json");const f=r.downloadFailures||[];if(f.length){console.log("::error::Could not download "+f.join(", ")+"; recovery will try again.");process.exit(1)}'
       - uses: actions/upload-artifact@v5
         if: always()
         with:

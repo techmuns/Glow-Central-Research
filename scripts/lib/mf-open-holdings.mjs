@@ -54,20 +54,23 @@ export const HEADER = ['amc', 'period', 'as_on', 'scheme', 'sheet', 'section', '
 
 // Collects one fund house's rows from `from` onwards: month -> scheme -> rows.
 export function holdingsCollector({ from = RESOLVE_FROM } = {}) {
-  const months = new Map();
-  let header = null, bad = 0;
+  const months = new Map(), badByMonth = new Map();
+  let header = null, bad = 0, unplaced = 0;
+  // A row that cannot be read is counted against its month where its month can still be read, so
+  // that month is never published as complete without it; otherwise against the whole house.
+  const miss = period => { bad++; if (/^20\d\d-(0[1-9]|1[0-2])$/.test(period || '')) badByMonth.set(period, (badByMonth.get(period) || 0) + 1); else unplaced++; };
   const onRow = cells => {
     if (!header) {
       header = cells;
       if (HEADER.some((k, i) => header[i] !== k)) throw Error(`Unexpected open-data header: ${header.join(',')}`);
       return;
     }
-    if (cells.length !== HEADER.length) { bad++; return; }
     const period = cells[1];
-    if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(period)) { bad++; return; }
-    if (period < from) return;
+    if (/^20\d\d-(0[1-9]|1[0-2])$/.test(period || '') && period < from) return;
+    if (cells.length !== HEADER.length) return miss(period);
+    if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(period)) return miss(null);
     const scheme = cells[3].trim(), sheet = cells[4].trim();
-    if (!scheme) { bad++; return; }
+    if (!scheme) return miss(period);
     let month = months.get(period); if (!month) months.set(period, month = new Map());
     const key = scheme + '\u0000' + sheet;
     let s = month.get(key);
@@ -78,7 +81,7 @@ export function holdingsCollector({ from = RESOLVE_FROM } = {}) {
       industry: cells[9], quantity: cells[10], valueLakh: cells[11], pct: cells[12] });
   };
   const parser = csvParser(onRow);
-  return { push: parser.push, end() { parser.end(); return { months, badRows: bad }; } };
+  return { push: parser.push, end() { parser.end(); return { months, badRows: bad, badByMonth, unplacedRows: unplaced }; } };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -167,14 +170,18 @@ export function resolveFunds(months, { amcName = '', crosswalk = {} } = {}) {
     const byHoldings = [...c.members].sort((a, b) => b[0].localeCompare(a[0])).map(([m, s]) => names[`${m}|${s.scheme}|${s.sheet}`]).find(Boolean);
     const byName = [...c.members.values()].map(s => byCanon[s.canon]).filter(Boolean);
     c.aliases = [...new Set([byHoldings, ...byName].filter(Boolean))];
-    c.name = byHoldings || byName.at(-1) || [...c.members.values()].at(-1).clean;
+    // A fund the crosswalk never saw is filed under the FIRST name it carried here, not the
+    // latest: the retained store keys funds by name, so a later rename must not open a second
+    // fund over the same months (Codex review on #1711).
+    c.name = byHoldings || byName.at(-1) || [...c.members.values()][0].clean;
   }
   // Two chains filed under one name: the same fund broken by a rename (merge them when their
   // months do not overlap), or two funds (the smaller keeps its own cleaned name).
   for (const c of chains) for (const d of chains) {
     if (c === d || c.dead || d.dead || c.name !== d.name) continue;
     if ([...d.members.keys()].every(m => !c.members.has(m))) { for (const [m, s] of d.members) c.members.set(m, s); c.aliases = [...new Set([...c.aliases, ...d.aliases])]; d.dead = true; continue; }
-    const loser = d.members.size <= c.members.size ? d : c, alt = [...loser.members.values()].at(-1).clean;
+    const loser = d.members.size <= c.members.size ? d : c, cleans = [...loser.members.values()].map(x => x.clean);
+    const alt = cleans.find(n => n !== c.name) || cleans[0];
     findings.push({ month: [...loser.members.keys()].at(-1), check: 'identity', detail: `two funds read as "${loser.name}"; one kept as "${alt}"` });
     loser.name = alt; loser.aliases = loser.aliases.filter(a => a !== c.name);
   }
@@ -328,7 +335,9 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
   expected = null, target, now, sourceUrlFor = () => null, disclosureUrl = null,
   // When the source itself was confirmed for this house: now if its file was read or confirmed
   // unchanged against the release list in this run, else the last time it was.
-  checkedAt = new Date(now).toISOString(), pendingReplacement = false, attemptedAt = null }) {
+  checkedAt = new Date(now).toISOString(), pendingReplacement = false, attemptedAt = null,
+  // Rows the reader could not parse: by month (that month fails), or unplaced (the house is partial).
+  unread = null, downloadFailed = false }) {
   // A run that read nothing for this house (the share-count day) keeps the last real attempt.
   const attemptAt = attemptedAt || new Date(now).toISOString();
   const crosswalk = { byCanon: legacy?.byCanon || {}, names: legacy?.names || {} };
@@ -343,6 +352,8 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
     if (month > target) continue;
     const previous = before && before.month === shiftMonth(month, -1) ? before : null;
     const r = checkMonth({ slug, month, schemes: resolved.months.get(month), previous, history, exceptions, matured, actions });
+    const unreadHere = unread?.byMonth?.get?.(month) || 0;
+    if (unreadHere) { r.ok = false; r.findings.push({ check: 'unread-rows', detail: `${unreadHere} row(s) of this month could not be read; the month is not published as complete without them` }); }
     results.push(r);
     history.push({ month, names: new Set(r.kept.map(s => s.name)) });
     before = { month, schemes: r.kept.map(s => s.name), raw: new Map(r.kept.map(s => [s.name, s.scheme])), isins: new Map(r.kept.map(s => [s.name, s.isins])), equity: equityTotals(r.kept), fileDate: r.fileDate };
@@ -371,13 +382,17 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
   if (!latest) reason = newest ? 'no-month-passed-checks' : 'no-recent-month';
   else if (behind) reason = 'not-newer-than-stored';
   else if (short) { status = 'partial'; reason = 'fewer-funds-than-second-source'; }
+  else if (unread?.unplaced) { status = 'partial'; reason = 'unread-rows'; }
   else if (heldBack) reason = 'held-at-last-good-month';
+  else if (downloadFailed) reason = 'download-failed';
   else if (latest.month < target) reason = 'source-not-yet-published';
   else if (pendingReplacement) reason = 'replaced-file-pending';
   const check = { slug, name: amcName, month: behind ? stored : latest?.month || null, status,
     checkedAt: status === 'ok' ? checkedAt : null, lastAttemptAt: attemptAt,
     lastCompleteCheckedAt: status === 'ok' ? checkedAt : null, partialCheckedAt: status === 'partial' ? checkedAt : null,
     ...(pendingReplacement ? { replacedFilePending: true } : {}),
+    ...(downloadFailed ? { downloadFailed: true } : {}),
+    ...(unread?.unplaced ? { unreadRows: unread.unplaced } : {}),
     schemeCount, reason, source: 'open-data', asset, ...(disclosureUrl ? { monthlyDisclosureUrl: disclosureUrl } : {}),
     ...(expected ? { secondSource: { ...expected, published: schemeCount } } : {}),
     ...(heldBack ? { heldBack: { month: heldBack.month, findings: heldBack.findings } } : {}),

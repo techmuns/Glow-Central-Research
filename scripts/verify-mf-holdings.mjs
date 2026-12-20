@@ -52,8 +52,13 @@ for (const [m, name] of [['2026-09', 'Fixture Bluechip Fund'], ['2026-10', 'Fixt
 }
 const resolved = resolveFunds(months, { amcName: 'Fixture', crosswalk: { names: { '2026-10|Fixture Large Cap Fund|LARGE': 'FIXTURE LARGECAP FUND' } } });
 assert.deepEqual([...resolved.months.values()].map(v => v.map(s => s.name)), [['FIXTURE LARGECAP FUND'], ['FIXTURE LARGECAP FUND'], ['FIXTURE LARGECAP FUND']], 'One fund, one name, across a rename');
+// A fund AmfiBeas never saw is filed under the first name it carried here, and keeps it through a
+// later rename: the store keys funds by name, so a second name would open a second fund over the
+// same months (two runs: before the rename, then after it).
 const unseen = resolveFunds(months, { amcName: 'Fixture' });
-assert.equal(unseen.months.get('2026-11')[0].name, 'Large Cap Fund', 'A fund AmfiBeas never saw keeps its own current name');
+assert.deepEqual([...unseen.months.values()].map(v => v[0].name), ['Bluechip Fund', 'Bluechip Fund', 'Bluechip Fund'], 'A fund AmfiBeas never saw keeps its first name');
+const beforeRename = resolveFunds(new Map([...months].slice(0, 1)), { amcName: 'Fixture' });
+assert.equal(beforeRename.months.get('2026-09')[0].name, unseen.months.get('2026-09')[0].name, 'the name a run gave before the rename is the name the next run gives after it');
 
 // 3. The checks, one house each. A house whose newest month fails is HELD at its last good month.
 const actions = corporateActions(tmp);
@@ -146,7 +151,7 @@ const root = path.join(tmp, 'root'), assets = path.join(tmp, 'assets'), manifest
 for (const d of [assets, manifests, path.join(root, 'scripts/fixtures/mf-holdings'), path.join(drops, 'jio-blackrock/2026-11')]) fs.mkdirSync(d, { recursive: true });
 fs.writeFileSync(path.join(root, 'scripts/fixtures/mf-holdings/legacy-amfibeas.json'), JSON.stringify({ amcs: {
   fx: { name: 'Fixture Mutual Fund', funds: {}, byCanon: {}, bySheet: {}, recentFundCount: 2 },
-  'jio-blackrock': { name: 'Jio BlackRock Mutual Fund', month: '2026-10', funds: {}, byCanon: {}, bySheet: {} },
+  'jio-blackrock': { name: 'Jio BlackRock Mutual Fund', month: '2026-09', funds: {}, byCanon: {}, bySheet: {} },
   choice: { name: 'Choice Mutual Fund', month: '2026-10', funds: {}, byCanon: {}, bySheet: {} } } }));
 fs.copyFileSync('scripts/fixtures/mf-holdings/exceptions.json', path.join(root, 'scripts/fixtures/mf-holdings/exceptions.json'));
 zst(path.join(assets, 'fx.csv.zst'), [...three('2026-10'), ...three('2026-11')]);
@@ -161,7 +166,12 @@ const { feed: built, report } = await collect({ now, root, fetcher: noNetwork, e
   MF_HOLDINGS_ASSETS_DIR: assets, MF_HOLDINGS_MANIFEST_DIR: manifests, MF_HOLDINGS_DROPS: drops } });
 const bySlug = Object.fromEntries(built.coverage.amcs.map(a => [a.slug, a]));
 assert.equal(bySlug.fx.month, '2026-11'); assert.equal(bySlug.fx.status, 'ok');
-assert.equal(bySlug['jio-blackrock'].month, '2026-11'); assert.equal(bySlug['jio-blackrock'].source, 'dropped-file', 'A dropped newer month wins over the open data');
+assert.equal(bySlug['jio-blackrock'].month, '2026-11'); assert.equal(bySlug['jio-blackrock'].source, 'open-data + dropped-file', 'A dropped newer month wins over the open data');
+// The drop and the open data are merged by month: November from the drop, October from the open
+// data, both after the stored September. A drop never hides a month only the open data holds.
+const jioFile = JSON.parse(fs.readFileSync(path.join(out, 'public/amc-holdings/jio-blackrock.json')));
+assert.equal(jioFile.asOfMonth, '2026-11');
+assert.deepEqual(jioFile.history.map(h => h.asOfMonth), ['2026-10'], 'the open data\'s October is kept beside the dropped November');
 assert.equal(bySlug.choice.reason, 'not-in-open-data'); assert.equal(bySlug.choice.month, '2026-10', 'A house only the store has keeps its stored month, named as such');
 assert.equal(report.target, target);
 const fxFile = JSON.parse(fs.readFileSync(path.join(out, 'public/amc-holdings/fx.json')));
@@ -192,6 +202,47 @@ assert.equal(loadSharedHoldings(out, { now }).amcs.length, 3, 'The collector wri
   fs.rmSync(path.join(cache, 'assets', 'fx.csv.zst'));
   await assert.rejects(collect({ now, root, fetcher: async () => { throw Error('no'); }, env: { MF_HOLDINGS_PATH: path.join(tmp, 'shares-out2'), MF_HOLDINGS_CACHE: cache, MF_HOLDINGS_MODE: 'shares' } }),
     /Nothing cached/, 'with nothing cached the share-count run fails in words, writes nothing');
+}
+
+// 5c. A changed file that cannot be downloaded: the cached copy is still shown, the failed
+// attempt is named on the house's row, its old check time stands, and the run is marked failed.
+{
+  const cache = path.join(tmp, 'fail-cache'), held = '2026-12-19T03:43:00.000Z';
+  fs.mkdirSync(path.join(cache, 'assets'), { recursive: true });
+  fs.copyFileSync(path.join(assets, 'fx.csv.zst'), path.join(cache, 'assets', 'fx.csv.zst'));
+  fs.writeFileSync(path.join(cache, 'state.json'), JSON.stringify({
+    assets: { 'fx.csv.zst': { name: 'fx.csv.zst', asset: 'fx', file: 'fx.csv.zst', version: 'old', url: 'https://github.com/fixture/fx.csv.zst' } },
+    manifests: { fx: {} }, checks: { fx: { slug: 'fx', status: 'ok', month: '2026-11', checkedAt: held, lastAttemptAt: held } } }));
+  const fetcher = async url => {
+    const u = String(url);
+    if (u.includes('/releases/tags/')) return Response.json({ assets: [{ name: 'fx.csv.zst', size: 99, updated_at: '2026-12-20T00:00:00Z', digest: 'sha256:' + '1'.repeat(64), browser_download_url: 'https://github.com/fixture/fx.csv.zst' }] });
+    return new Response('busy', { status: 503 });
+  };
+  const { feed: f, report: r } = await collect({ now, root, fetcher, env: { MF_HOLDINGS_PATH: path.join(tmp, 'fail-out'), MF_HOLDINGS_CACHE: cache, MF_HOLDINGS_MODE: 'full', MF_HOLDINGS_DROPS: path.join(tmp, 'no-drops') } });
+  const fx = f.coverage.amcs.find(a => a.slug === 'fx');
+  assert.equal(fx.month, '2026-11', 'the cached copy is still shown');
+  assert.equal(fx.reason, 'download-failed', 'and the failed download is named on its row');
+  assert.equal(fx.downloadFailed, true);
+  assert.equal(fx.checkedAt, held, 'its last real check time stands, not today');
+  assert.deepEqual(r.downloadFailures, ['fx'], 'the run reports the failure, so the workflow fails it and recovery tries again');
+}
+
+// 5d. Rows the reader cannot parse: a month with unread rows is never published as complete, and
+// rows whose month cannot be read make the whole house partial.
+{
+  const good = [...three('2026-10'), ...three('2026-11')];
+  const broken = csv(good) + 'fx,2026-11,2026-11-30,Fixture Large Cap Fund,LARGE,Equity\n';
+  const parsed = parse(broken);
+  assert.equal(parsed.badByMonth.get('2026-11'), 1, 'a short row is counted against its own month');
+  const b = buildAmc({ asset: 'fx', slug: 'fx', amcName: 'Fixture', months: parsed.months, legacy: null, exceptions: {}, target, now, actions,
+    unread: { byMonth: parsed.badByMonth, unplaced: parsed.unplacedRows } });
+  assert.equal(b.check.month, '2026-10', 'November is held back at October');
+  assert(b.check.heldBack.findings.some(x => x.check === 'unread-rows'), 'and the reason is the unread row');
+  const lost = parse(csv(good) + 'fx,not-a-month,2026-11-30,X,Y,Equity,,A,INE002A01018,,1,1,1,,src\n');
+  assert.equal(lost.unplacedRows, 1);
+  const p = buildAmc({ asset: 'fx', slug: 'fx', amcName: 'Fixture', months: lost.months, legacy: null, exceptions: {}, target, now, actions,
+    unread: { byMonth: lost.badByMonth, unplaced: lost.unplacedRows } });
+  assert.equal(p.check.status, 'partial'); assert.equal(p.check.reason, 'unread-rows', 'a row with no readable month makes the house partial');
 }
 
 // 6. An honest request: our own name, no browser label, GitHub hosts only.

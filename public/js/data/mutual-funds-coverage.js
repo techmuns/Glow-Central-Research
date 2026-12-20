@@ -14,6 +14,8 @@ export function coverageNote(a={}) {
   if(a.reason==='no-month-passed-checks')return 'No month passed the checks yet.';
   if(a.reason==='not-newer-than-stored')return `Nothing newer than ${monthText(a.month)} in the open data yet.`;
   if(a.reason==='replaced-file-pending')return 'A replaced file waits for the monthly full re-read.';
+  if(a.reason==='download-failed')return 'The newest file could not be downloaded; showing the copy read before. Trying again.';
+  if(a.reason==='unread-rows')return 'Some rows of the source file could not be read; shown as partial.';
   if(a.status==='partial'&&a.validationFindings>0)return `${a.validationFindings} fund${a.validationFindings>1?'s':''} in ${monthText(a.month)} need${a.validationFindings>1?'':'s'} checking; shown as partial.`;
   return '';
 }
