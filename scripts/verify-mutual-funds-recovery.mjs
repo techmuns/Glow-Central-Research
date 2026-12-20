@@ -70,6 +70,15 @@ const titled=(t,age,at,extra={})=>({...run(0),id:7,createdAt:iso(at-age*60000),u
 assert.deepEqual(imp([titled('Mutual Fund capture · schedule · missing',60,at27)],at27).inputs,{mode:'full'},'The 26th onwards: one full re-read');
 assert.equal(imp([titled('Mutual Fund capture · schedule · full',24*60,at27)],at27).reason,'monthly-full-done');
 assert.equal(imp([titled('Mutual Fund capture · schedule · full',3*24*60,at27)],at27).reason,'monthly-full','A full run before the 26th is last month\'s');
+// Failed attempts count against the current day only (Codex review on #1711): three failed full
+// runs on the 26th leave the 27th free to try again; three on the 27th itself are the day's limit.
+const failedOn=(at,n)=>Array.from({length:n},(_,i)=>titled('Mutual Fund capture · schedule · full',i*121,at,{id:40+i,conclusion:'failure'}));
+const at26late=Date.parse('2026-10-26T14:00:00Z'); // 19:30 IST on the 26th
+assert.equal(imp(failedOn(at26late,3),at27).reason,'monthly-full','a day of failed full runs on the 26th does not give up the month');
+assert.deepEqual(imp(failedOn(at26late,3),at27).inputs,{mode:'full'});
+assert.equal(imp(failedOn(at27-7*3600000,3),at27).reason,'attempts-used','three failed full runs on one day are that day\'s limit');
+const at2=Date.parse('2026-11-02T06:00:00Z');
+assert.equal(imp(Array.from({length:3},(_,i)=>({...run(0),id:60+i,conclusion:'failure',createdAt:iso(at1-(i+1)*3*3600000),updatedAt:iso(at1-(i+1)*3*3600000)})),at2).reason,'share-count-refresh','three failed share-count runs on the 1st leave the 2nd free to try');
 
 let mode='ok',posts=[];
 const fetcher=async(url,options={})=>{

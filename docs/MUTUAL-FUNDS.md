@@ -166,7 +166,11 @@ cached copy on the page, named on the house's row ("could not be downloaded"), w
 time, and the run fails so recovery tries again. A month with a row the reader cannot parse is never
 published as complete (held at the last good month); a row whose month cannot be read makes the house
 partial. A dropped file and the open data are merged by month, the drop winning only for its own
-months. A fund the AmfiBeas crosswalk never saw keeps the first name it carried here, so a later
+months; every dropped month is merged and checked, including one the open data also carries (a
+complete dropped November replaces a half-read open-data November) and an older one (it fills
+history). A drop replaces its whole month, never fund by fund, so one fund under two spellings is
+never counted twice: drop the house's whole month. A release list that cannot be read publishes the
+cached files and fails the run, so recovery asks again. A fund the AmfiBeas crosswalk never saw keeps the first name it carried here, so a later
 rename never opens a second fund over the same months.
 
 **When it runs.** `mutual-funds-refresh.yml`, once a day from the 5th to the 25th (09:13 IST) for
@@ -174,7 +178,8 @@ the fund houses not yet at the month, and once on the 26th (09:47 IST) as a full
 house replaced. On the 1st (09:13 IST) one run refreshes company share counts only: nothing is read
 from the open data and the feed is rebuilt from the files already held, because share counts expire
 after seven days and the 26th to the 5th is nine or ten. GitHub drops some scheduled runs; `recover-mutual-funds.mjs` starts a missed one (at
-most three attempts a day, two hours apart). The page's "check overdue" clock follows the same
+most three attempts a day, two hours apart; a failed day does not use up the next day's three, so
+an outage on the 26th leaves the monthly re-read to the 27th). The page's "check overdue" clock follows the same
 timetable: 26 hours inside the window, and the 25th's check stands until the 5th
 (`mutual-funds-freshness.js`). It is a plain Node script that runs in under 4 GB
 (measured 20 Dec 2026: 72 s, 664 MB peak under a 1.5 GB limit; the workflow sets 2 GB), so it can move to Munshot later unchanged.
@@ -211,7 +216,8 @@ the open data, a person attaches its monthly file, converted to the open data's 
 (`amc, period, as_on, scheme, sheet, section, subsection, name, isin, industry_rating, quantity,
 market_value_lakh, pct_nav, ytm, source`), to this repository's release **`mf-holdings-drops`**,
 named `<slug>--<YYYY-MM>--<name>.csv` (for example `jio-blackrock--2026-11--portfolio.csv`). The next
-run reads it, applies the same checks, and uses it when it is newer than the open data. Locally,
+run reads it, applies the same checks, and uses it for the months it carries, in place of the open
+data's copy of those months. Drop the house's whole month, not part of it. Locally,
 the same file goes in `data-drops/mutual-funds/<slug>/<YYYY-MM>/` (ignored by git). Excel files are
 not read yet (PR 2).
 

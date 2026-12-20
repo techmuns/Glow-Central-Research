@@ -182,7 +182,7 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   const actions = corporateActions(root);
 
   // 1. Which files exist, and which changed.
-  let assets, directory;
+  let assets, directory, listFailure = null;
   // The record and the files are cached separately, so a record can name a newer file than the
   // one on disk. A file counts as held only when its size is the size the record downloaded.
   const held = a => { try { const size = fs.statSync(path.join(assetsDir, a.file)).size; return !a.size || size === a.size; } catch { return false; } };
@@ -217,7 +217,8 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
       // The list could not be read: keep building from the files this cache holds, and say so.
       assets = cached();
       if (!assets.length) throw Error(`Open-data release unavailable and nothing cached: ${error.message}`);
-      directory = { status: 'unavailable', checkedAt: at, lastAttemptAt: at, reason: error.status ? `http-${error.status}` : 'network', source: `${OPEN_DATA.url}/releases/tag/${OPEN_DATA.release}`, records: assets.map(a => ({ id: a.asset, name: legacy.amcs[slugOf(a.asset)]?.name || a.asset })) };
+      listFailure = error.status ? `http-${error.status}` : 'network';
+      directory = { status: 'unavailable', checkedAt: at, lastAttemptAt: at, reason: listFailure, source: `${OPEN_DATA.url}/releases/tag/${OPEN_DATA.release}`, records: assets.map(a => ({ id: a.asset, name: legacy.amcs[slugOf(a.asset)]?.name || a.asset })) };
     }
   }
   const settled = slug => { const c = state.checks?.[slug]; return c && c.status === 'ok' && c.month === target && !c.heldBack; };
@@ -274,9 +275,11 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   if (env.MF_HOLDINGS_DROPS_RELEASE) report.drops = await fetchDrops({ release: env.MF_HOLDINGS_DROPS_RELEASE, dir: dropDir, fetcher, token: env.GITHUB_TOKEN || null });
   const drops = await readDrops(dropDir);
   for (const [slug, months] of drops) {
+    // Every dropped month is merged and checked, whether or not it is newer than the open data's
+    // newest: a complete dropped November must replace a half-read open-data November (Codex
+    // review on #1711), and a dropped older month fills history. A drop replaces its whole month,
+    // never fund by fund, so one fund under two spellings can never be counted twice.
     const prior = built.find(b => b.slug === slug), l = legacy.amcs?.[slug] || null;
-    const newest = [...months.keys()].sort().at(-1);
-    if (prior && prior.check.month && prior.check.month >= newest) continue;
     const open = openData.get(slug);
     const merged = new Map(open ? (await readAsset(open.file)).months : []);
     const fromOpen = [...merged.keys()].filter(m => !months.has(m));
@@ -308,6 +311,9 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   writeJsonAtomic(path.join(cache, 'state.json'), state);
   report.coverage = feed.coverage.coverage;
   report.downloadFailures = report.assets.filter(a => a.error).map(a => a.asset);
+  // The release list could not be read: the cached files were published, but the source was not
+  // checked, so the run is failed by the workflow and recovery asks again (Codex review on #1711).
+  report.listFailure = listFailure;
   report.extra = extra.map(e => ({ slug: e.slug, month: e.month, reason: e.reason }));
   return { feed, report };
 }

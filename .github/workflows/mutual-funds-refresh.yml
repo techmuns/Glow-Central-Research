@@ -141,12 +141,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/request-follow-ups.mjs deploy.yml
-      # A changed open-data file that could not be downloaded leaves its cached copy on the page,
-      # named on its Coverage row. The run still fails, so recovery tries that day (or the monthly
-      # full re-read) again instead of counting it done.
-      - name: Fail the run when an open-data file could not be downloaded
+      # A changed open-data file that could not be downloaded, or a release list that could not be
+      # read, leaves the cached copies on the page, named on the Coverage rows. The run still fails,
+      # so recovery tries that day (or the monthly full re-read) again instead of counting it done.
+      - name: Fail the run when the open data could not be read
         if: always() && steps.holdings.outcome == 'success'
-        run: node -e 'const r=require("./artifacts/mf-holdings-report.json");const f=r.downloadFailures||[];if(f.length){console.log("::error::Could not download "+f.join(", ")+"; recovery will try again.");process.exit(1)}'
+        run: node -e 'const r=require("./artifacts/mf-holdings-report.json");const f=r.downloadFailures||[];if(r.listFailure)console.log("::error::The open-data release list could not be read ("+r.listFailure+"); recovery will try again.");if(f.length)console.log("::error::Could not download "+f.join(", ")+"; recovery will try again.");if(r.listFailure||f.length)process.exit(1)'
       - uses: actions/upload-artifact@v5
         if: always()
         with:

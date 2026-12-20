@@ -916,7 +916,11 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   retried; a dropped file is merged with the open data by month; a month with unreadable rows is held
   back; a fund keeps its first name through a rename; two funds with near-identical names are kept
   apart (this kept 3 fund-months that were being dropped); the collector's check record is cached
-  every run. Still 46 of 58 houses at Nov 2026.
+  every run. Still 46 of 58 houses at Nov 2026. Three more notes (on the merge with main) are fixed
+  too: every dropped month is now used, including one the open data already has (a full dropped
+  November replaces a half-read one); three failed tries on the 26th no longer stop the monthly re-read
+  for the rest of the month (each day gets its own three); and a file list that cannot be read now
+  fails the run, so recovery tries again.
 - **20 Dec 2026 — review notes on the day's merged fixes, checked and fixed** — the code reviewer left
   notes on #1706, #1709 and #1710 after they merged. Each was checked against main; the real ones are fixed
   in #1712 (merged 13:58 UTC): (1) the Fundamentals restart sent an input its workflow did not declare, so GitHub

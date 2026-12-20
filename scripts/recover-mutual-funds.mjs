@@ -33,7 +33,7 @@ export const MF_RECOVERY_TARGETS=[
 // (scripts/collect-mf-holdings.mjs, open data in place of techmuns/AmfiBeas): once a day from the
 // 5th to the 25th (IST) for the fund houses not yet at the month, and once a month from the 26th a
 // full re-read for files a house replaced. GitHub drops some scheduled runs; this starts the one
-// that is due. A failed day is retried at most twice, two hours apart. From the 1st to the 4th one
+// that is due. A failed day is retried at most twice, two hours apart; the next day starts afresh. From the 1st to the 4th one
 // run refreshes company share counts only (mode `shares`, nothing read from the open data): they
 // expire after seven days, and the 26th to the 5th is nine or ten.
 export const MF_DAILY_FROM=5,MF_DAILY_TO=25,MF_FULL_FROM=26,MF_DAILY_ATTEMPTS=3,MF_RETRY_AFTER=2*3600000;
@@ -46,9 +46,13 @@ export function mutualFundsImporterDecision(runs,{now=Date.now()}={}) {
   const full=/·\s*full\s*$/;
   const attempts=(list,sinceDay)=>list.filter(r=>istDate(time(r.createdAt,now))>=sinceDay);
   const DONE={'monthly-full':'monthly-full-done','share-count-refresh':'share-counts-done'};
+  // A success anywhere in the window (today, the month since the 26th, or since the 1st) is done.
+  // Failed attempts count against today only, so a one-day outage on the 26th does not give up the
+  // monthly re-read for the rest of the month (Codex review on #1711).
   const pace=(list,reason,inputs)=>{
     if(list.some(r=>r.conclusion==='success'))return {due:false,reason:DONE[reason]||'checked-today',run:list.find(r=>r.conclusion==='success').id};
-    if(list.length>=MF_DAILY_ATTEMPTS)return {due:false,reason:'attempts-used',run:list[0].id};
+    const tries=attempts(list,today);
+    if(tries.length>=MF_DAILY_ATTEMPTS)return {due:false,reason:'attempts-used',run:tries[0].id};
     if(list.length&&now-time(list[0].updatedAt,now)<MF_RETRY_AFTER)return {due:false,reason:'failure-backoff',run:list[0].id};
     return {due:true,reason,inputs,...(list[0]?{run:list[0].id}:{})};
   };

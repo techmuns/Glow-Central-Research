@@ -26,7 +26,8 @@ four-hourly fallback schedule and on demand; it no longer starts once per Deploy
 completion (520 runs a day on 26 November 2026). The script recovers Glow's importer
 and private supplement once their latest run has finished at least fifteen minutes
 ago (the supplement), and the importer on its own calendar: once a day from the 5th to
-the 25th (IST), at most three attempts two hours apart, one full re-read from the 26th, and from
+the 25th (IST), at most three attempts a day two hours apart, one full re-read from the 26th (retried
+the next day if the 26th's three fail), and from
 the 1st to the 4th one share-count run (mode `shares`).
 The importer still verifies the complete inventory and file checksums before adopting a
 feed. A failure streak is different: from the third consecutive failed

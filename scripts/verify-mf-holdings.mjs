@@ -272,6 +272,50 @@ assert.equal(loadSharedHoldings(out, { now }).amcs.length, 3, 'The collector wri
   assert.equal(p.check.status, 'partial'); assert.equal(p.check.reason, 'unread-rows', 'a row with no readable month makes the house partial');
 }
 
+// 5e. Every dropped month is merged and checked, not only one newer than the open data's newest
+// (Codex review on #1711): a complete dropped November replaces a half-read open-data November,
+// and a dropped older month fills history beside a newer open-data month.
+{
+  const r2 = path.join(tmp, 'root2'), a2 = path.join(tmp, 'assets2'), d2 = path.join(tmp, 'drops2');
+  for (const d of [a2, path.join(r2, 'scripts/fixtures/mf-holdings'), path.join(d2, 'duo/2026-11'), path.join(d2, 'hist/2026-10')]) fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(r2, 'scripts/fixtures/mf-holdings/legacy-amfibeas.json'), JSON.stringify({ amcs: {
+    duo: { name: 'Duo Mutual Fund', month: '2026-09', funds: {}, byCanon: {}, bySheet: {}, recentFundCount: 2 },
+    hist: { name: 'Hist Mutual Fund', month: '2026-09', funds: {}, byCanon: {}, bySheet: {}, recentFundCount: 2 } } }));
+  fs.copyFileSync('scripts/fixtures/mf-holdings/exceptions.json', path.join(r2, 'scripts/fixtures/mf-holdings/exceptions.json'));
+  const two = (amc, m, a, b) => [...book(amc, m, `${a} Alpha Fund`, 'AL'), ...book(amc, m, `${b} Beta Fund`, 'BE', { isins: [INFY, TCS, RIL] })];
+  zst(path.join(a2, 'duo.csv.zst'), book('duo', '2026-11', 'Duo Alpha Fund', 'AL'));
+  zst(path.join(a2, 'hist.csv.zst'), two('hist', '2026-11', 'Hist', 'Hist'));
+  fs.writeFileSync(path.join(d2, 'duo/2026-11/portfolio.csv'), csv(two('duo', '2026-11', 'Duo', 'Duo')));
+  fs.writeFileSync(path.join(d2, 'hist/2026-10/portfolio.csv'), csv(two('hist', '2026-10', 'Hist', 'Hist')));
+  const o2 = path.join(tmp, 'out2');
+  const { feed: f2 } = await collect({ now, root: r2, fetcher: async url => { throw Error(`no network: ${url}`); },
+    env: { MF_HOLDINGS_PATH: o2, MF_HOLDINGS_CACHE: path.join(tmp, 'cache2'), MF_HOLDINGS_ASSETS_DIR: a2, MF_HOLDINGS_MANIFEST_DIR: path.join(tmp, 'no-manifests'), MF_HOLDINGS_DROPS: d2 } });
+  const c2 = Object.fromEntries(f2.coverage.amcs.map(a => [a.slug, a]));
+  assert.equal(c2.duo.month, '2026-11'); assert.equal(c2.duo.status, 'ok', 'a complete dropped November replaces the half-read open-data November');
+  assert.equal(c2.duo.schemeCount, 2); assert.deepEqual(c2.duo.droppedMonths, ['2026-11']);
+  assert.equal(c2.hist.month, '2026-11', 'the open data\'s newer November stays the head');
+  assert.equal(c2.hist.source, 'open-data + dropped-file');
+  const histFile = JSON.parse(fs.readFileSync(path.join(o2, 'public/amc-holdings/hist.json')));
+  assert.deepEqual(histFile.history.map(h => h.asOfMonth), ['2026-10'], 'a dropped older month fills history');
+}
+
+// 5f. A release list that cannot be read: the cached files are published, and the run reports the
+// failed list so the workflow fails it and recovery asks again (Codex review on #1711).
+{
+  const cache = path.join(tmp, 'list-cache'), held = '2026-12-19T03:43:00.000Z';
+  fs.mkdirSync(path.join(cache, 'assets'), { recursive: true });
+  fs.copyFileSync(path.join(assets, 'fx.csv.zst'), path.join(cache, 'assets', 'fx.csv.zst'));
+  fs.writeFileSync(path.join(cache, 'state.json'), JSON.stringify({
+    assets: { 'fx.csv.zst': { name: 'fx.csv.zst', asset: 'fx', file: 'fx.csv.zst', version: 'v1', url: 'https://github.com/fixture/fx.csv.zst' } },
+    manifests: { fx: {} }, checks: { fx: { slug: 'fx', status: 'ok', month: '2026-11', checkedAt: held, lastAttemptAt: held } } }));
+  const { feed: f, report: r } = await collect({ now, root, fetcher: async () => new Response('busy', { status: 503 }),
+    env: { MF_HOLDINGS_PATH: path.join(tmp, 'list-out'), MF_HOLDINGS_CACHE: cache, MF_HOLDINGS_MODE: 'full', MF_HOLDINGS_DROPS: path.join(tmp, 'no-drops') } });
+  assert.equal(f.coverage.directory.status, 'unavailable');
+  assert.equal(f.coverage.amcs.find(a => a.slug === 'fx').month, '2026-11', 'the cached copy is still published');
+  assert.equal(r.listFailure, 'http-503', 'and the run reports the failed list, so the workflow fails it');
+  assert.equal(report.listFailure, null, 'a run that read the list reports no failure');
+}
+
 // 6. An honest request: our own name, no browser label, GitHub hosts only.
 let seen;
 await listRelease({ fetcher: async (url, opts) => { seen = { url: String(url), ua: opts.headers['user-agent'], auth: opts.headers.authorization };
@@ -292,6 +336,7 @@ assert(!/AMFIBEAS_PATH|git clone|repository: techmuns\/AmfiBeas/.test(wf), 'The 
 assert.match(wf, /cron: '43 3 5-25 \* \*'/); assert.match(wf, /cron: '17 4 26 \* \*'/); assert.match(wf, /cron: '43 3 1 \* \*'/);
 assert.match(wf, /github\.event\.schedule == '43 3 1 \* \*' && 'shares'/, 'the 1st runs the share counts only');
 assert(!/\*\/15/.test(wf), 'No 15-minute timer');
+assert.match(wf, /if\(r\.listFailure\|\|f\.length\)process\.exit\(1\)/, 'a release list that could not be read fails the run, like a failed download');
 // The collector's record of its checks is cached under a key that moves every run, apart from the
 // files (keyed by their versions), so a run with unchanged files never loses its newer checks.
 assert.match(wf, /path: \.cache\/mf-holdings\/state\.json\n\s+key: mfstate-\$\{\{ github\.run_id \}\}\n\s+restore-keys: mfstate-/);
