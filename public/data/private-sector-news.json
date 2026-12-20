@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T10:56:40.679Z",
+ "newsCapturedAt": "2026-12-20T11:41:56.673Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 83,
+   "count": 82,
    "items": [
     {
      "id": "mint:www.livemint.com/money/india-digital-personal-loans-lending-may-triple-rs-7-3-lakh-crore-fy31-insurance-premiums-top-rs-6-lk-cr-28-pc-razorpay-11797759652651.html",
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 80,
+   "count": 81,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/rooftop-solar-installations-may-slow-after-march-2027-as-subsidy-rules-tighten-bernstein/articleshow/136894418.cms",
+     "title": "Rooftop solar installations may slow after March 2027 as subsidy rules tighten: Bernstein",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/rooftop-solar-installations-may-slow-after-march-2027-as-subsidy-rules-tighten-bernstein/articleshow/136894418.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-20T11:00:29.000Z",
+     "firstSeenAt": "2026-12-20T11:41:56.673Z",
+     "term": "solar"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/ownership-concerns-remains-major-hurdle-for-faster-ev-adoption-honda-126122000330_1.html",
      "title": "Ownership concerns remains major hurdle for faster EV adoption: Honda",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-09T13:23:46.000Z",
      "firstSeenAt": "2026-12-10T05:40:50.367Z",
      "term": "EV"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
-     "title": "Adani Green doubles down on battery storage at Khavda, takes capacity to 10.14 GWh: What it means for India",
-     "url": "https://www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T17:22:41.000Z",
-     "firstSeenAt": "2026-12-08T19:00:27.191Z",
-     "term": "battery storage"
     }
    ]
   },
@@ -4282,8 +4282,17 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 119,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/fd-vs-debt-mutual-funds-vs-gold-vs-savings-account-where-would-rs-1-lakh-have-earned-the-highest-returns-in-2026-11797763461417.html",
+     "title": "FD vs Debt Mutual Funds vs Gold vs Savings Account: Where would  ₹1 lakh have earned the highest returns in 2026?",
+     "url": "https://www.livemint.com/money/personal-finance/fd-vs-debt-mutual-funds-vs-gold-vs-savings-account-where-would-rs-1-lakh-have-earned-the-highest-returns-in-2026-11797763461417.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T11:15:28.000Z",
+     "firstSeenAt": "2026-12-20T11:41:56.673Z",
+     "term": "Mutual Funds"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/mutual-fund/mutual-funds-add-8-65-trn-in-2026-eye-100-trn-in-assets-next-year-126122000395_1.html",
      "title": "Mutual funds add ₹8.65 trn in 2026, eye ₹100 trn in assets next year",
@@ -4543,15 +4552,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-13T06:06:04.000Z",
      "firstSeenAt": "2026-12-13T06:57:58.462Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/smallcap-mutual-funds-what-nippon-india-sbi-hdfc-and-bandhan-bought-and-sold-in-november-11797081067883.html",
-     "title": "Small-cap mutual funds: What Nippon India, SBI, HDFC and Bandhan bought and sold in November",
-     "url": "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-what-nippon-india-sbi-hdfc-and-bandhan-bought-and-sold-in-november-11797081067883.html",
-     "publisher": "Mint",
-     "at": "2026-12-12T14:18:28.000Z",
-     "firstSeenAt": "2026-12-12T15:19:51.816Z",
      "term": "mutual funds"
     }
    ]
@@ -4986,5 +4986,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T11:34:22.583Z"
+ "generatedAt": "2026-12-20T11:43:27.548Z"
 }
