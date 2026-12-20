@@ -16,6 +16,8 @@ on:
 
 permissions:
   contents: read
+  # Read-only: which Deploy run carries the checked commit (scripts/check-news-publication.mjs).
+  actions: read
 
 concurrency:
   group: news-publication-health
@@ -24,7 +26,7 @@ concurrency:
 jobs:
   publication:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       # Never execute a workflow_run artifact or code supplied by its triggering run.
       - uses: actions/checkout@v5
@@ -36,6 +38,9 @@ jobs:
       - name: Verify news reached the customer-facing site
         env:
           PUBLICATION_WAIT_MS: '480000'
+          # Beyond 8 minutes only while a Deploy run that includes this commit is still queued or running.
+          PUBLICATION_DEPLOY_WAIT_MS: '960000'
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/check-news-publication.mjs
       - name: Audit capacity without deleting history
         if: always()
