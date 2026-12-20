@@ -3,10 +3,10 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-20T17:46:00.848Z",
-  "oldestDataAt": "2026-12-20T17:46:00.848Z",
-  "from": "2025-12-20",
-  "to": "2026-12-20",
+  "capturedAt": "2026-12-20T18:45:31.810Z",
+  "oldestDataAt": "2026-12-20T18:45:31.810Z",
+  "from": "2025-12-21",
+  "to": "2026-12-21",
   "windowDays": 365,
   "coverageFrom": "2026-09-08",
   "scope": "exchange",
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-20T17:46:00.848Z",
+      "capturedAt": "2026-12-20T18:45:31.810Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-20T17:46:00.848Z",
+      "capturedAt": "2026-12-20T18:45:31.810Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-20T17:46:00.848Z",
+      "capturedAt": "2026-12-20T18:45:31.810Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,15 +67,15 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-20T17:46:00.848Z",
+      "capturedAt": "2026-12-20T18:45:31.810Z",
       "coverageFrom": "2026-08-18"
     }
   ],
   "asked": 4,
   "covered": 4,
-  "withRows": 2585,
+  "withRows": 2584,
   "emptyCount": 0,
-  "rowCount": 31996,
+  "rowCount": 31981,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -131901,72 +131901,6 @@
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "KIRLFER",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "KIRLFER",
-          "Insider": "Geetanjali Vikram Kirloskar",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "200",
-          "Trade %": "0",
-          "Trade Value": "88026",
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-20",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "KIRLFER",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "KIRLFER",
-          "Insider": "Kirloskar Systems Private Limited",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "2150",
-          "Trade %": "0",
-          "Trade Value": "946413",
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-20",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "KIRLFER",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "KIRLFER",
-          "Insider": "Srinivasa Kadaramandalagi",
-          "Category": "Employee",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "250",
-          "Trade %": "0",
-          "Trade Value": "111250",
-          "Post Holding Shares": "4650",
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-20",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "KSCL": [
@@ -132560,72 +132494,6 @@
           "From Date": "2025-12-24",
           "To Date": "2025-12-24",
           "Broadcast Date": "2025-12-26",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "KSCL",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Kaveri Seed Company Ltd",
-          "Insider": "KAVERI EMPLOYEES TRUST",
-          "Category": "Connected Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "10910",
-          "Trade %": "0.02",
-          "Trade Value": "10317537",
-          "Post Holding Shares": "669977",
-          "Post Holding %": "1.3",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-20",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "KSCL",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Kaveri Seed Company Ltd",
-          "Insider": "KAVERI EMPLOYEES TRUST",
-          "Category": "Connected Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "11590",
-          "Trade %": "0.03",
-          "Trade Value": "11102496",
-          "Post Holding Shares": "651567",
-          "Post Holding %": "1.27",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-17",
-          "To Date": "2025-12-17",
-          "Broadcast Date": "2025-12-20",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "KSCL",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Kaveri Seed Company Ltd",
-          "Insider": "KAVERI EMPLOYEES TRUST",
-          "Category": "Connected Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "7500",
-          "Trade %": "0.01",
-          "Trade Value": "7169635",
-          "Post Holding Shares": "659067",
-          "Post Holding %": "1.28",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-20",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -137457,94 +137325,6 @@
           "From Date": "2025-12-19",
           "To Date": "2025-12-19",
           "Broadcast Date": "2025-12-23",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHREDIGCEM",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Shree Digvijay Cement Company Ltd-$",
-          "Insider": "Girish Mehta",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "12698",
-          "Trade %": "0.01",
-          "Trade Value": "1146649",
-          "Post Holding Shares": "174802",
-          "Post Holding %": "0.12",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-20",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHREDIGCEM",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Shree Digvijay Cement Company Ltd-$",
-          "Insider": "Girish Mehta",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "25000",
-          "Trade %": "0.02",
-          "Trade Value": "2256290",
-          "Post Holding Shares": "149802",
-          "Post Holding %": "0.1",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-20",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHREDIGCEM",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Shree Digvijay Cement Company Ltd-$",
-          "Insider": "Girish Mehta",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "32223",
-          "Trade %": "0.02",
-          "Trade Value": "2896173",
-          "Post Holding Shares": "67579",
-          "Post Holding %": "0.05",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-20",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHREDIGCEM",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Shree Digvijay Cement Company Ltd-$",
-          "Insider": "Girish Mehta",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "50000",
-          "Trade %": "0.03",
-          "Trade Value": "4502560",
-          "Post Holding Shares": "99802",
-          "Post Holding %": "0.07",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-20",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -180427,30 +180207,6 @@
         }
       }
     ],
-    "IOB": [
-      {
-        "ticker": "IOB",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Indian Overseas Bank",
-          "Insider": "President of India acting through Department of Financial Services",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "417838271",
-          "Trade %": "2.17",
-          "Trade Value": "4178382710",
-          "Post Holding Shares": "17800488299",
-          "Post Holding %": "92.44",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-17",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-20",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      }
-    ],
     "GICRE": [
       {
         "ticker": "GICRE",
@@ -181280,50 +181036,6 @@
           "From Date": "2025-12-22",
           "To Date": "2025-12-22",
           "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "KEI",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "KEI Industries Ltd",
-          "Insider": "Kishore Kunal",
-          "Category": "KMP",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "1000",
-          "Trade %": "0.01",
-          "Trade Value": "4283913",
-          "Post Holding Shares": "43367",
-          "Post Holding %": "0.04",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-20",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "KEI",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "KEI Industries Ltd",
-          "Insider": "Lalit Sharma",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "3000",
-          "Trade %": "0",
-          "Trade Value": "12253165",
-          "Post Holding Shares": "77252",
-          "Post Holding %": "0.08",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-20",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -202903,28 +202615,6 @@
           "From Date": "2026-05-12",
           "To Date": "2026-05-13",
           "Broadcast Date": "2026-05-13",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "USHAMART",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Usha Martin Ltd",
-          "Insider": "Usha Martin Limited Employee Welfare Trust",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "2000",
-          "Trade %": "0",
-          "Trade Value": "897302",
-          "Post Holding Shares": "341500",
-          "Post Holding %": "0.11",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-20",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -262353,28 +262043,6 @@
           "From Date": "2025-12-19",
           "To Date": "2025-12-19",
           "Broadcast Date": "2025-12-23",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "GANDHAR",
-        "date": "2025-12-20",
-        "cells": {
-          "Company": "Gandhar Oil Refinery (India) Ltd",
-          "Insider": "Gandhar Coals & Mines Private Limited",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "100000",
-          "Trade %": "0",
-          "Trade Value": "14363816",
-          "Post Holding Shares": "1055175",
-          "Post Holding %": "0.97",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-20",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
