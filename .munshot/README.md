@@ -49,13 +49,23 @@ Inside the copy, the shared steps live in one script on `main`, `.munshot/job.mj
 
 ## The one key: `GCR_GITHUB_TOKEN`
 
-A **fine-grained** GitHub personal access token:
+A **fine-grained** GitHub personal access token for this repository only.
 
-- Resource owner: `techmuns`. Repository access: **Only select repositories → `Glow-Central-Research`**.
-- Repository permissions: **Contents: Read and write** (to save data to `main`) and **Actions: Read
-  and write** (to start the follow-up jobs). Metadata: Read is added automatically. Nothing else.
-- Set an expiry date and a reminder to renew it. If the `techmuns` organisation requires approval for
-  fine-grained tokens, an owner approves it once.
+**It must be made while signed in to GitHub as `techmuns`.** `techmuns` is a personal account, not an
+organisation, and a fine-grained key can only reach repositories its own account owns. A
+collaborator cannot make it: their key can choose only repositories that they own, so
+`techmuns/Glow-Central-Research` is never offered to them. There is no organisation approval step.
+
+Signed in as `techmuns`:
+
+1. **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.**
+2. Name it, for example `GCR Munshot save`. Set an expiry date, and a reminder to renew it before then.
+3. Resource owner: `techmuns` (the only choice on a personal account).
+4. Repository access: **Only select repositories → `Glow-Central-Research`**.
+5. Repository permissions: **Contents: Read and write** (to save data to `main`) and **Actions: Read
+   and write** (to start the follow-up jobs). Metadata: Read is added automatically. Nothing else.
+6. Generate it, copy it once, and save it in Munshot's secrets as `GCR_GITHUB_TOKEN`. Do not paste it
+   anywhere else.
 
 Saved keys on Munshot are shared by every project, so these jobs use this one key and no other
 (not `CLOUDFLARE_API_TOKEN`). The key goes only to the save step. It is never printed, never put in a

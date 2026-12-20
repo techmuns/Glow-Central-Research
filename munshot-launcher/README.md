@@ -54,5 +54,7 @@ on, timers included, until the owner turns one off (see `.munshot/README.md` on 
 ## The one key
 
 `GCR_GITHUB_TOKEN`: a fine-grained GitHub key for `techmuns/Glow-Central-Research` only, with
-**Contents: Read and write** and **Actions: Read and write**. It goes only to the save step, is never
+**Contents: Read and write** and **Actions: Read and write**. It must be made while signed in to
+GitHub as `techmuns`: that is a personal account, so a collaborator's key cannot reach this
+repository (steps in `.munshot/README.md` on `main`). It goes only to the save step, is never
 printed, and if it is missing the save step stops and says so.

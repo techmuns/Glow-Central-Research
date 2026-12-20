@@ -246,7 +246,7 @@ export async function save(job, { cwd = process.cwd(), message, paths = [], foll
   fetcher = fetch, now = new Date(), log = console.log, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tempRoot = os.tmpdir() } = {}) {
   const dir = stateDir(cwd, job);
   const token = env[TOKEN_NAME];
-  if (!token || /\s/.test(token)) fail(`${TOKEN_NAME} is not set for this job's save step, so nothing was saved. Add it to Munshot's secrets: a fine-grained GitHub key for ${REPOSITORY} only, with Contents and Actions read and write.`);
+  if (!token || /\s/.test(token)) fail(`${TOKEN_NAME} is not set for this job's save step, so nothing was saved. Add it to Munshot's secrets: a fine-grained GitHub key for ${REPOSITORY} only, with Contents and Actions read and write, made while signed in to GitHub as the repository's owner (a collaborator's key cannot reach it).`);
   secret = token;
   if (!message || /[\r\n]/.test(message)) fail('save needs a one-line --message');
   checkPaths(paths);
