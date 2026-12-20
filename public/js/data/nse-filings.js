@@ -37,15 +37,26 @@ export function createNseFeed({
   const valid = (payload) => payload?.ok !== false && Array.isArray(payload?.rows);
   const from = () => firstHistoryDay(windowDays, now());
 
-  function ingest(payload, origin, checkedAt) {
-    if (!valid(payload)) return false;
+  // Every payload of one read is merged in ONE pass over the retained ninety days. Merging the
+  // snapshot and then the live window separately walked about 90,000 filings four times in one
+  // task, which is what pushed All Alerts past its main-thread budget on 20 Dec 2026.
+  function absorb(payloads) {
+    if (!payloads.length) return;
     const cutoff = firstHistoryDay(90, now());
-    retained = mergeFilings(retained, capturedRows(payload)).filter((row) => inHistoryRange(row, cutoff));
-    held = mergeFilings(held, capturedRows(payload)).filter((row) => inHistoryRange(row, cutoff));
+    const lists = payloads.map(capturedRows);
+    retained = mergeFilings(retained, ...lists).filter((row) => inHistoryRange(row, cutoff));
+    held = mergeFilings(held, ...lists).filter((row) => inHistoryRange(row, cutoff));
+  }
+  function note(payload, origin, checkedAt) {
     const capturedAt = payload.capturedAt || null;
     if (!source.capturedAt || Date.parse(capturedAt || '') >= Date.parse(source.capturedAt)) {
       source = { capturedAt, checkedAt, origin, degraded: payload.degraded || null };
     }
+  }
+  function ingest(payload, origin, checkedAt) {
+    if (!valid(payload)) return false;
+    absorb([payload]);
+    note(payload, origin, checkedAt);
     return true;
   }
 
@@ -53,8 +64,12 @@ export function createNseFeed({
     // The snapshot is a history input even when the live route succeeds, not just a fallback.
     const [snapshot, live, archive] = await Promise.all([safe(readSnapshot), safe(readLive), safe(readIndex)]);
     if (gen !== generation) return;
-    const snapshotOk = ingest(snapshot, 'snapshot', now());
-    const liveOk = live && [200, 304].includes(live.status) && ingest(live.value, 'live', live.checkedAt || now());
+    const snapshotOk = valid(snapshot);
+    const liveOk = !!live && [200, 304].includes(live.status) && valid(live.value);
+    // Live after the snapshot, as before: on an equal observation time the later list wins.
+    absorb([snapshotOk && snapshot, liveOk && live.value].filter(Boolean));
+    if (snapshotOk) note(snapshot, 'snapshot', now());
+    if (liveOk) note(live.value, 'live', live.checkedAt || now());
     if (!liveOk) source = { ...source, degraded: 'Live NSE feed unavailable; showing retained captures.' };
     indexFailed = !Array.isArray(archive?.days);
     if (!indexFailed) index = archive;
@@ -71,6 +86,7 @@ export function createNseFeed({
       /^(\d{4}-\d{2}-\d{2}|undated)$/.test(entry.day) && (entry.day === 'undated' || entry.day >= cutoff));
     const queue = needed.filter((entry) => !loadedDays.has(entry.day) || loadedDays.get(entry.day) !== entry.revision || failedDays.has(entry.day));
     // At most four archive requests in flight; 90 days must not fan out ninety requests.
+    const fetched = [];
     await Promise.all(Array.from({ length: Math.min(4, queue.length) }, async () => {
       while (queue.length) {
         const entry = queue.shift();
@@ -82,16 +98,24 @@ export function createNseFeed({
         }
         const payload = await pending;
         if (gen !== generation) return;
-        pendingDays.delete(requestKey);
         if (!valid(payload) || (Number.isInteger(entry.count) && payload.rows.length !== entry.count)) {
+          pendingDays.delete(requestKey);
           failedDays.add(entry.day); continue;
         }
-        // Observation timestamps let newer archive corrections win without reverting live ones.
-        held = mergeFilings(capturedRows(payload), held);
-        loadedDays.set(entry.day, entry.revision);
-        failedDays.delete(entry.day);
+        // Kept in flight until merged below, so a concurrent read reuses this payload.
+        fetched.push({ entry, payload, requestKey });
       }
     }));
+    if (gen === generation && fetched.length) {
+      // ONE merge for every day read. Merging each day as it arrived re-sorted the whole retained
+      // history once per day (79 times for ninety days, about five seconds of main thread). The
+      // lists are reversed so ties resolve as the day-by-day merges did: what was held wins, then
+      // the day read first. Observation timestamps let newer archive corrections win without
+      // reverting live ones.
+      held = mergeFilings(...fetched.map((item) => capturedRows(item.payload)).reverse(), held);
+      for (const { entry } of fetched) { loadedDays.set(entry.day, entry.revision); failedDays.delete(entry.day); }
+    }
+    for (const { requestKey } of fetched) pendingDays.delete(requestKey);
     if (gen === generation) emit();
     return rows();
   }

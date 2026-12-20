@@ -22,32 +22,55 @@ export function capturedRows(payload) {
     .map((row) => ({ ...row, observedAt: row.observedAt || payload.capturedAt || null }));
 }
 
+// Ties sort by company and then key, exactly as `localeCompare` does: ECMA-402 defines it as this
+// collator's compare, and one shared collator avoids building that comparison for every pair.
+const COLLATOR = new Intl.Collator();
+const timeOf = (value) => Date.parse(value || '') || 0;
+
+// A row's sort time and key, read once per row object. Rows are replaced, never edited, and a row no
+// later version replaces is carried into the next merge as the same object, so ninety retained days
+// are not re-parsed on every merge. The fields read are checked, so an edited row is read again.
+const sortFacts = new WeakMap();
+function factsOf(row) {
+  const held = sortFacts.get(row);
+  if (held && held.url === row.url && held.publishedAt === row.publishedAt && held.company === row.company && held.subject === row.subject) return held;
+  const facts = { url: row.url, publishedAt: row.publishedAt, company: row.company, subject: row.subject, at: timeOf(row.publishedAt), key: filingKey(row) };
+  sortFacts.set(row, facts);
+  return facts;
+}
+
 export function mergeFilings(...lists) {
   const byId = new Map();
   for (const list of lists) {
-    for (const found of Array.isArray(list) ? list : []) {
+    if (!Array.isArray(list)) continue;
+    for (const found of list) {
       if (!found || typeof found.company !== 'string' || !found.company.trim()) continue;
       // Rows captured while NSE linked `nsearchives.nseindia.in` (7 Dec 2026) are stored under the
       // `.com` host every reader trusts, so the retained copy and a later `.com` capture are one filing.
       const url = canonicalNseUrl(found.url);
       const row = url === found.url ? found : { ...found, url };
-      const key = filingKey(row);
+      const key = factsOf(row).key;
       const previous = byId.get(key);
-      const older = (Date.parse(row.observedAt || '') || 0) < (Date.parse(previous?.observedAt || '') || 0);
+      // The first copy of a filing is kept as it is: copying every retained row on every merge was
+      // most of the garbage the page collected while ninety days of history loaded.
+      if (!previous) { byId.set(key, row); continue; }
+      const older = timeOf(row.observedAt) < timeOf(previous.observedAt);
       const preferred = older ? previous : row;
       const other = older ? row : previous;
       const merged = { ...other, ...preferred };
       // A poorer resolver response must not erase an already-known identity.
-      if (!preferred.ticker && other?.ticker) {
+      if (!preferred.ticker && other.ticker) {
         merged.ticker = other.ticker;
         merged.resolvedBy = other.resolvedBy;
       }
       byId.set(key, merged);
     }
   }
-  return [...byId.values()].sort((a, b) =>
-    (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0) ||
-    a.company.localeCompare(b.company) || filingKey(a).localeCompare(filingKey(b)));
+  // Newest first; ties by company, then key. Each row's time and key are read once per merge.
+  const order = [];
+  for (const row of byId.values()) { const facts = factsOf(row); order.push({ row, at: facts.at, key: facts.key }); }
+  order.sort((a, b) => (b.at - a.at) || COLLATOR.compare(a.row.company, b.row.company) || COLLATOR.compare(a.key, b.key));
+  return order.map((entry) => entry.row);
 }
 
 export function inHistoryRange(row, from) {
