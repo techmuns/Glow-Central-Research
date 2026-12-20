@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T16:15:32.096Z",
+ "newsCapturedAt": "2026-12-20T18:36:13.201Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 81,
+   "count": 82,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/fintechs-keep-tech-teams-on-standby-for-year-end-holidays-amid-cyber-risks-126122000846_1.html",
+     "title": "Fintechs keep tech teams on standby for year-end holidays amid cyber risks",
+     "url": "https://www.business-standard.com/finance/news/fintechs-keep-tech-teams-on-standby-for-year-end-holidays-amid-cyber-risks-126122000846_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T18:15:19.000Z",
+     "firstSeenAt": "2026-12-20T18:36:13.201Z",
+     "term": "Fintechs"
+    },
     {
      "id": "mint:www.livemint.com/money/india-digital-personal-loans-lending-may-triple-rs-7-3-lakh-crore-fy31-insurance-premiums-top-rs-6-lk-cr-28-pc-razorpay-11797759652651.html",
      "title": "India's digital lending, insurance markets set to grow 27-28% by FY31, as per Razorpay estimates",
@@ -268,20 +277,11 @@
      "at": "2026-12-11T06:13:37.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "fintech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
-     "title": "RBI proposes prior approval for trustee changes in trusts controlling NBFCs",
-     "url": "https://www.business-standard.com/finance/news/rbi-proposes-prior-approval-for-trustee-changes-in-trusts-controlling-nbfcs-126121001418_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T15:56:20.000Z",
-     "firstSeenAt": "2026-12-10T16:40:47.302Z",
-     "term": "NBFCs"
     }
    ]
   },
   "Ecommerce": {
-   "count": 58,
+   "count": 57,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/75000-units-gone-in-two-months-vijay-deverakonda-s-skincare-brand-unhype-races-to-restock-eyes-quick-commerce-11797603726146.html",
@@ -831,8 +831,26 @@
    ]
   },
   "Cleantech": {
-   "count": 78,
+   "count": 80,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/auto/statsguru-india-s-electric-vehicle-growth-story-has-a-charging-problem-126122000764_1.html",
+     "title": "Statsguru: India's electric vehicle growth story has a charging problem",
+     "url": "https://www.business-standard.com/industry/auto/statsguru-india-s-electric-vehicle-growth-story-has-a-charging-problem-126122000764_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T16:37:28.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "electric vehicle"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/jk-tyres-big-rs-6-000-crore-bet-production-capacity-to-rise-25-per-cent-as-ev-and-export-plans-take-shape-11797780456562.html",
+     "title": "JK Tyre's big  ₹6,000 crore bet: Production capacity to rise 25% as EV and export plans take shape",
+     "url": "https://www.livemint.com/companies/news/jk-tyres-big-rs-6-000-crore-bet-production-capacity-to-rise-25-per-cent-as-ev-and-export-plans-take-shape-11797780456562.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T15:46:42.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "EV"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/rooftop-solar-installations-may-slow-after-march-2027-as-subsidy-rules-tighten-bernstein/articleshow/136894418.cms",
      "title": "Rooftop solar installations may slow after March 2027 as subsidy rules tighten: Bernstein",
@@ -1084,30 +1102,21 @@
      "at": "2026-12-10T03:22:03.000Z",
      "firstSeenAt": "2026-12-10T05:40:50.367Z",
      "term": "EVs"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/coal-india-bags-rs-8000-cr-order-for-975-mw-solar-project-with-battery-storage-in-rajasthan/articleshow/136600490.cms",
-     "title": "Coal India bags Rs 8,000-cr order for 975-MW solar project with battery storage in Rajasthan",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/coal-india-bags-rs-8000-cr-order-for-975-mw-solar-project-with-battery-storage-in-rajasthan/articleshow/136600490.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-09T17:06:17.000Z",
-     "firstSeenAt": "2026-12-09T18:45:28.024Z",
-     "term": "solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/meil-to-invest-10-000-crore-in-telangana-ev-hub-create-over-10-000-jobs-126120901054_1.html",
-     "title": "MEIL to invest ₹10,000 crore in Telangana EV hub, create over 10,000 jobs",
-     "url": "https://www.business-standard.com/companies/news/meil-to-invest-10-000-crore-in-telangana-ev-hub-create-over-10-000-jobs-126120901054_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-09T13:23:46.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "EV"
     }
    ]
   },
   "Healthtech": {
    "count": 19,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/big-ticket-hospital-deals-returned-healthcare-tech-funding-took-a-hit-126122000798_1.html",
+     "title": "Big-ticket hospital deals returned, healthcare tech funding took a hit",
+     "url": "https://www.business-standard.com/economy/news/big-ticket-hospital-deals-returned-healthcare-tech-funding-took-a-hit-126122000798_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T17:13:31.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "healthcare"
+    },
     {
      "id": "business-standard:www.business-standard.com/content/specials/two-brothers-are-creating-a-new-starting-point-for-healthcare-in-india-with-me100-126121700920_1.html",
      "title": "Two Brothers Are Creating a New Starting Point for Healthcare in India with Me100",
@@ -1269,21 +1278,39 @@
      "at": "2026-11-23T10:58:18.000Z",
      "firstSeenAt": "2026-11-23T11:42:00.070Z",
      "term": "Healthcare"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/philanthropy-boosts-healthcare-donations-in-india-by-82-to-rs-1768-crore-in-fy26-edelgive-hurun-report/articlesh",
-     "title": "Healthcare philanthropy in India up 82 pc to Rs 1,768 crore in FY26: Report",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/philanthropy-boosts-healthcare-donations-in-india-by-82-to-rs-1768-crore-in-fy26-edelgive-hurun-report/articleshow/136034804.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-20T17:11:40.000Z",
-     "firstSeenAt": "2026-11-20T17:44:55.043Z",
-     "term": "Healthcare"
     }
    ]
   },
   "AI": {
-   "count": 414,
+   "count": 416,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/india-stays-plugged-into-us-ai-chip-trust-network-126122000705_1.html",
+     "title": "India stays plugged into US AI chip trust network amid fresh export curbs",
+     "url": "https://www.business-standard.com/economy/news/india-stays-plugged-into-us-ai-chip-trust-network-126122000705_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T15:51:42.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/funds-flow-in-but-indian-voice-ai-startups-face-a-reliability-test-126122000657_1.html",
+     "title": "Funds flow in, but Indian voice AI startups face a reliability test",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/funds-flow-in-but-indian-voice-ai-startups-face-a-reliability-test-126122000657_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T15:20:31.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-engineers-cash-in-on-salary-premiums-as-global-hiring-slows-down-126122000650_1.html",
+     "title": "AI engineers cash in on salary premiums as global hiring slows down",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-engineers-cash-in-on-salary-premiums-as-global-hiring-slows-down-126122000650_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T15:14:04.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/people/ai-could-wipe-out-millions-of-jobs-why-microsoft-ai-chief-mustafa-suleyman-wants-to-tax-the-rich-11797771760478.html",
      "title": "AI could wipe out millions of jobs: Why Microsoft AI chief Mustafa Suleyman wants to tax the rich",
@@ -1526,33 +1553,6 @@
      "at": "2026-12-18T18:19:17.000Z",
      "firstSeenAt": "2026-12-18T19:00:43.401Z",
      "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/lentra-plans-ai-platform-for-banks-eyes-expansion-into-overseas-markets-126121801499_1.html",
-     "title": "Lentra plans AI platform for banks, eyes expansion into overseas markets",
-     "url": "https://www.business-standard.com/companies/news/lentra-plans-ai-platform-for-banks-eyes-expansion-into-overseas-markets-126121801499_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-18T18:13:45.000Z",
-     "firstSeenAt": "2026-12-18T19:00:43.401Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/just-5-000-people-globally-can-develop-frontier-ai-models-vishal-sikka-126121801285_1.html",
-     "title": "Just 5,000 people globally can develop frontier AI models: Vishal Sikka",
-     "url": "https://www.business-standard.com/technology/tech-news/just-5-000-people-globally-can-develop-frontier-ai-models-vishal-sikka-126121801285_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-18T15:21:49.000Z",
-     "firstSeenAt": "2026-12-18T16:24:47.725Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-vaishnaw-126121800644_1.html",
-     "title": "Govt to call Meta over WhatsApp cutting off rival AI agents: Vaishnaw",
-     "url": "https://www.business-standard.com/technology/tech-news/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-vaishnaw-126121800644_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-18T10:47:12.000Z",
-     "firstSeenAt": "2026-12-18T12:30:15.686Z",
-     "term": "AI agents"
     }
    ]
   },
@@ -2058,8 +2058,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/entertainment/bigg-boss-20-grand-finale-when-and-where-to-watch-salman-khan-s-show-winners-list-nc-126121700799_1.html",
+     "title": "Bigg Boss 20 grand finale: JioHotstar streaming and timings",
+     "url": "https://www.business-standard.com/entertainment/bigg-boss-20-grand-finale-when-and-where-to-watch-salman-khan-s-show-winners-list-nc-126121700799_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T15:17:11.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "streaming"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-3rd-odi-live-streaming-when-where-to-watch-series-decider-live-in-india-check-match-time-tv-channel-pitch-report-we",
      "title": "India vs Sri Lanka 3rd ODI live streaming details",
@@ -2275,8 +2284,17 @@
    ]
   },
   "Traveltech": {
-   "count": 43,
+   "count": 44,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/city-hotels-turn-into-weekend-getaways-as-demand-for-staycations-rises-126122000562_1.html",
+     "title": "City hotels turn into weekend getaways as demand for staycations rises",
+     "url": "https://www.business-standard.com/industry/news/city-hotels-turn-into-weekend-getaways-as-demand-for-staycations-rises-126122000562_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T18:00:01.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "hotels"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/jain-group-plans-rs-900cr-investment-in-real-estate-hospitality-in-bengal-over-four-years/articleshow/136855316",
      "title": "Jain Group plans Rs 900cr investment in real estate, hospitality in Bengal over four years",
@@ -2535,15 +2553,6 @@
      "url": "https://www.business-standard.com/companies/news/bat-completes-exit-from-itc-hotels-debt-reduction-deal-value-explained-126113000400_1.html",
      "publisher": "Business Standard",
      "at": "2026-11-30T07:06:10.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Hotels"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/bat-to-sell-6-3-stake-in-itc-hotels-via-block-deal-worth-2-288-crore-126112900659_1.html",
-     "title": "BAT to sell 6.3% stake in ITC Hotels via block deal worth ₹2,288 crore",
-     "url": "https://www.business-standard.com/companies/news/bat-to-sell-6-3-stake-in-itc-hotels-via-block-deal-worth-2-288-crore-126112900659_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-29T14:17:52.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Hotels"
     }
@@ -3064,8 +3073,17 @@
    ]
   },
   "Logistics": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/gm-enters-tomahawk-missile-supply-chain-as-raytheon-awards-new-manufacturing-deal-to-defence-arm-11797780411377.html",
+     "title": "GM enters Tomahawk missile supply chain as Raytheon awards new manufacturing deal to defence arm",
+     "url": "https://www.livemint.com/companies/news/gm-enters-tomahawk-missile-supply-chain-as-raytheon-awards-new-manufacturing-deal-to-defence-arm-11797780411377.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T16:23:15.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "supply chain"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/delhivery-adds-2-35-lakh-sq-ft-nagpur-facility-to-expand-logistics-network-126121900870_1.html",
      "title": "Delhivery adds 2.35 lakh sq ft Nagpur facility to expand logistics network",
@@ -3407,8 +3425,17 @@
    ]
   },
   "Foodtech": {
-   "count": 8,
+   "count": 9,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/ownly-to-pass-delivery-costs-to-customers-while-keeping-restaurant-commissions-at-zero-rapido-cofounder-11797780828621.html",
+     "title": "Ownly to pass delivery costs to customers while keeping restaurant commissions at zero: Rapido co-founder",
+     "url": "https://www.livemint.com/companies/news/ownly-to-pass-delivery-costs-to-customers-while-keeping-restaurant-commissions-at-zero-rapido-cofounder-11797780828621.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T15:58:43.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "restaurant"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
      "title": "Skye Air to foray into food delivery from March 2027 in Gurugram",
@@ -3484,7 +3511,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 24,
+   "count": 23,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/man-travels-on-vande-bharat-with-96-bottles-of-liquor-rs-14000-worth-of-alcohol-taped-to-his-body-and-hidden-in-two-bags-leaves-railwa",
@@ -3692,21 +3719,30 @@
      "at": "2026-11-21T08:50:28.000Z",
      "firstSeenAt": "2026-11-21T11:25:36.722Z",
      "term": "liquor"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/bone-of-contention-a-scotch-whisky-tariff-dispute-brews-between-india-uk-126112001299_1.html",
-     "title": "Bone of contention: A Scotch whisky tariff dispute brews between India, UK",
-     "url": "https://www.business-standard.com/economy/news/bone-of-contention-a-scotch-whisky-tariff-dispute-brews-between-india-uk-126112001299_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-20T17:46:12.000Z",
-     "firstSeenAt": "2026-11-20T18:59:42.707Z",
-     "term": "whisky"
     }
    ]
   },
   "Manufacturing": {
-   "count": 54,
+   "count": 56,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/interviews/manufacturing-infra-to-draw-more-private-capital-srini-sriniwasan-126122000495_1.html",
+     "title": "Manufacturing, infra to draw more private capital: Srini Sriniwasan",
+     "url": "https://www.business-standard.com/markets/interviews/manufacturing-infra-to-draw-more-private-capital-srini-sriniwasan-126122000495_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T17:57:47.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "Manufacturing"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/gm-enters-tomahawk-missile-supply-chain-as-raytheon-awards-new-manufacturing-deal-to-defence-arm-11797780411377.html",
+     "title": "GM enters Tomahawk missile supply chain as Raytheon awards new manufacturing deal to defence arm",
+     "url": "https://www.livemint.com/companies/news/gm-enters-tomahawk-missile-supply-chain-as-raytheon-awards-new-manufacturing-deal-to-defence-arm-11797780411377.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T16:23:15.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/bengal-minister-urges-garment-industry-to-make-state-a-manufacturing-hub-126121900768_1.html",
      "title": "Bengal minister urges garment industry to make state a manufacturing hub",
@@ -3957,24 +3993,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-04T06:49:09.000Z",
      "firstSeenAt": "2026-12-04T09:09:28.540Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/piramal-pharma-receives-usfda-eir-for-uk-manufacturing-facility/articleshow/136413988.cms",
-     "title": "Piramal Pharma receives USFDA EIR for UK manufacturing facility",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/piramal-pharma-receives-usfda-eir-for-uk-manufacturing-facility/articleshow/136413988.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-03T10:41:50.000Z",
-     "firstSeenAt": "2026-12-03T11:08:11.912Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/tariffs-making-us-rich-trump-claims-22-trn-investment-in-manufacturing-126120101428_1.html",
-     "title": "Tariffs making US rich: Trump claims $22 trn investment in manufacturing",
-     "url": "https://www.business-standard.com/world-news/tariffs-making-us-rich-trump-claims-22-trn-investment-in-manufacturing-126120101428_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T04:15:49.000Z",
-     "firstSeenAt": "2026-12-02T05:04:09.163Z",
      "term": "manufacturing"
     }
    ]
@@ -4255,8 +4273,17 @@
    ]
   },
   "Financial Services": {
-   "count": 117,
+   "count": 118,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/street-signs-offshore-investors-back-in-pms-easy-demat-and-wider-reach-126122000483_1.html",
+     "title": "Street signs: Offshore investors back in PMS, easy demat, and wider reach",
+     "url": "https://www.business-standard.com/markets/news/street-signs-offshore-investors-back-in-pms-easy-demat-and-wider-reach-126122000483_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T18:00:25.000Z",
+     "firstSeenAt": "2026-12-20T18:10:57.199Z",
+     "term": "PMS"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/fd-vs-debt-mutual-funds-vs-gold-vs-savings-account-where-would-rs-1-lakh-have-earned-the-highest-returns-in-2026-11797763461417.html",
      "title": "FD vs Debt Mutual Funds vs Gold vs Savings Account: Where would  ₹1 lakh have earned the highest returns in 2026?",
@@ -4517,15 +4544,6 @@
      "at": "2026-12-13T07:59:18.000Z",
      "firstSeenAt": "2026-12-13T14:28:48.610Z",
      "term": "Mutual Fund"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/mf/analysis/new-fund-offers-5-mutual-funds-and-1-sif-will-open-for-subscription-this-week-check-dates-and-key-detailsme/slideshow/136695423.cms",
-     "title": "New fund offers: 5 mutual funds and 1 SIF will open for subscription this week. Check dates and key details",
-     "url": "https://economictimes.indiatimes.com/mf/analysis/new-fund-offers-5-mutual-funds-and-1-sif-will-open-for-subscription-this-week-check-dates-and-key-detailsme/slideshow/136695423.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-13T06:06:04.000Z",
-     "firstSeenAt": "2026-12-13T06:57:58.462Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -4968,5 +4986,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T16:20:56.674Z"
+ "generatedAt": "2026-12-20T18:37:24.692Z"
 }
