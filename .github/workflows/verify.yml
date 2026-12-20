@@ -313,11 +313,11 @@ jobs:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
           TAB_PERF_PROFILE: '1'
         run: node scripts/verify-tab-performance-ui.mjs
-      - name: Verify shared early startup reads and active-reader polling
+      - name: Verify shared early startup reads, active-reader polling and boot recovery
         if: ${{ matrix.part == 2 }}
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/family-browser/node_modules/playwright
-        run: node scripts/verify-startup-ui.mjs && node scripts/verify-exchange-deals-poller-ui.mjs
+        run: node scripts/verify-startup-ui.mjs && node scripts/verify-exchange-deals-poller-ui.mjs && node scripts/verify-boot-recovery-ui.mjs
       - name: Verify exchange-wide Universe search, returning sessions and automatic directory updates
         if: ${{ matrix.part == 3 }}
         env:
