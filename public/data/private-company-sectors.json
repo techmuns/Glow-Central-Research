@@ -4119,6 +4119,12 @@
    "why": "This is an acquisition by a listed Indian pharma company of a US firm, not an Indian startup funding round.",
    "method": "auto",
    "checkedAt": "2026-12-19T13:33:17.480Z"
+  },
+  "nirmalasitharaman": {
+   "name": "Nirmala Sitharaman",
+   "why": "This is a government minister receiving a dividend cheque from a PSU, not a startup funding deal",
+   "method": "auto",
+   "checkedAt": "2026-12-20T11:07:06.436Z"
   }
  },
  "notFound": {
@@ -4640,8 +4646,13 @@
     "name": "US supplements firm",
     "at": "2026-12-19T13:33:17.480Z",
     "result": "not-a-startup-deal"
+   },
+   "nirmalasitharaman": {
+    "name": "Nirmala Sitharaman",
+    "at": "2026-12-20T11:07:06.436Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-19T13:33:17.480Z"
+  "lastRunAt": "2026-12-20T11:07:06.436Z"
  }
 }
