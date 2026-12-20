@@ -1,13 +1,40 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T08:58:27.418Z",
+ "newsCapturedAt": "2026-12-20T10:56:40.679Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 83,
+   "count": 84,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/india-digital-personal-loans-lending-may-triple-rs-7-3-lakh-crore-fy31-insurance-premiums-top-rs-6-lk-cr-28-pc-razorpay-11797759652651.html",
+     "title": "India's digital lending, insurance markets set to grow 27-28% by FY31, as per Razorpay estimates",
+     "url": "https://www.livemint.com/money/india-digital-personal-loans-lending-may-triple-rs-7-3-lakh-crore-fy31-insurance-premiums-top-rs-6-lk-cr-28-pc-razorpay-11797759652651.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T10:06:53.000Z",
+     "firstSeenAt": "2026-12-20T10:56:40.679Z",
+     "term": "digital lending"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/india-s-digital-lending-insurance-markets-set-for-27-28-growth-razorpay-126122000247_1.html",
+     "title": "India's digital lending, insurance markets set for 27-28% growth: Razorpay",
+     "url": "https://www.business-standard.com/finance/news/india-s-digital-lending-insurance-markets-set-for-27-28-growth-razorpay-126122000247_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T08:33:40.000Z",
+     "firstSeenAt": "2026-12-20T09:00:29.678Z",
+     "term": "digital lending"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/upi-alert-rules-change-from-january-why-bank-customers-must-update-these-4-settings-to-track-transactions-11797754608183.html",
+     "title": "UPI alert rules change from January: Why bank customers must update these 4 settings to track transactions",
+     "url": "https://www.livemint.com/money/personal-finance/upi-alert-rules-change-from-january-why-bank-customers-must-update-these-4-settings-to-track-transactions-11797754608183.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T08:24:28.000Z",
+     "firstSeenAt": "2026-12-20T09:00:29.678Z",
+     "term": "UPI"
+    },
     {
      "id": "business-standard:www.business-standard.com/content/specials/newgen-enables-intelligent-digital-lending-through-ai-powered-loan-origination-and-workflow-automation-126121900207_1.html",
      "title": "Newgen Enables Intelligent Digital Lending Through AI-Powered Loan Origination and Workflow Automation",
@@ -250,38 +277,11 @@
      "at": "2026-12-10T15:56:20.000Z",
      "firstSeenAt": "2026-12-10T16:40:47.302Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/wealth/spend/upi-payments-making-you-overspend-5-ways-to-track-expenses-and-control-impulsive-purchases/articleshow/136616367.cms",
-     "title": "UPI payments: 5 ways to avoid impulse buys",
-     "url": "https://economictimes.indiatimes.com/wealth/spend/upi-payments-making-you-overspend-5-ways-to-track-expenses-and-control-impulsive-purchases/articleshow/136616367.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T08:42:28.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/india-microfinance-overdue-loans-decline-september-2026-sidbi-equifax-report-126121000473_1.html",
-     "title": "Microfinance loans overdue by 30-179 days fall to 1.8% in Sept: Report",
-     "url": "https://www.business-standard.com/finance/news/india-microfinance-overdue-loans-decline-september-2026-sidbi-equifax-report-126121000473_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T07:39:41.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "Microfinance"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/hdfc-bank-times-internet-launch-credit-card-with-entertainment-benefits-126120901279_1.html",
-     "title": "HDFC Bank, Times Internet launch credit card with entertainment benefits",
-     "url": "https://www.business-standard.com/companies/news/hdfc-bank-times-internet-launch-credit-card-with-entertainment-benefits-126120901279_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-09T15:28:32.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "credit card"
     }
    ]
   },
   "Ecommerce": {
-   "count": 59,
+   "count": 58,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/75000-units-gone-in-two-months-vijay-deverakonda-s-skincare-brand-unhype-races-to-restock-eyes-quick-commerce-11797603726146.html",
@@ -831,8 +831,26 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 80,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/ownership-concerns-remains-major-hurdle-for-faster-ev-adoption-honda-126122000330_1.html",
+     "title": "Ownership concerns remains major hurdle for faster EV adoption: Honda",
+     "url": "https://www.business-standard.com/companies/news/ownership-concerns-remains-major-hurdle-for-faster-ev-adoption-honda-126122000330_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T09:43:43.000Z",
+     "firstSeenAt": "2026-12-20T10:56:40.679Z",
+     "term": "EV"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/ownership-concerns-major-hurdle-for-faster-ev-adoption-honda-cars-india/articleshow/136893093.cms",
+     "title": "Ownership concerns major hurdle for faster EV adoption: Honda Cars India",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/ownership-concerns-major-hurdle-for-faster-ev-adoption-honda-cars-india/articleshow/136893093.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-20T09:34:19.000Z",
+     "firstSeenAt": "2026-12-20T10:56:40.679Z",
+     "term": "EV"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/delhi-records-1-08-lakh-ev-registrations-in-2026-up-51-8-after-new-policy-launch/articleshow/136874370.cms",
      "title": "Delhi records 1.08 lakh EV registrations in 2026, up 51.8% after new policy launch",
@@ -1084,24 +1102,6 @@
      "at": "2026-12-08T17:22:41.000Z",
      "firstSeenAt": "2026-12-08T19:00:27.191Z",
      "term": "battery storage"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/l-t-energy-greentech-torrent-power-partner-for-green-hydrogen-projects-126120801183_1.html",
-     "title": "L&T Energy GreenTech, Torrent Power partner for green hydrogen projects",
-     "url": "https://www.business-standard.com/companies/news/l-t-energy-greentech-torrent-power-partner-for-green-hydrogen-projects-126120801183_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-08T13:29:23.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "green hydrogen"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/ev-owners-can-get-their-toll-tax-back-maharashtra-govt-says-if-you-have-travelled-on-these-3-highways-then-you-are-eligible-for-a-refu",
-     "title": "Maharashtra announces toll refunds for EV owners",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/ev-owners-can-get-their-toll-tax-back-maharashtra-govt-says-if-you-have-travelled-on-these-3-highways-then-you-are-eligible-for-a-refund-check-the-process-to-apply-and-deadline/articleshow/136553432.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-08T08:46:25.000Z",
-     "firstSeenAt": "2026-12-08T10:14:58.181Z",
-     "term": "EV"
     }
    ]
   },
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 421,
+   "count": 419,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-needs-measured-regulation-not-heavy-handed-rules-zscaler-ceo-126122000282_1.html",
+     "title": "AI needs measured regulation, not heavy-handed rules: Zscaler CEO",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-needs-measured-regulation-not-heavy-handed-rules-zscaler-ceo-126122000282_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T08:51:52.000Z",
+     "firstSeenAt": "2026-12-20T10:56:40.679Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/blackrock-sees-opportunities-beyond-ai-buildout-as-electrification-gains-momentum/articleshow/136891529.cms",
      "title": "BlackRock sees opportunities beyond AI buildout as electrification gains momentum",
@@ -1543,15 +1552,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-18T09:05:24.000Z",
      "firstSeenAt": "2026-12-18T10:46:12.211Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/oracle-layoffs-mike-sicilia-explains-which-jobs-the-company-will-cut-and-add-amid-ai-push-11797577053583.html",
-     "title": "Oracle layoffs: Mike Sicilia explains which jobs the company will cut and add amid AI push",
-     "url": "https://www.livemint.com/companies/news/oracle-layoffs-mike-sicilia-explains-which-jobs-the-company-will-cut-and-add-amid-ai-push-11797577053583.html",
-     "publisher": "Mint",
-     "at": "2026-12-18T07:29:27.000Z",
-     "firstSeenAt": "2026-12-18T09:04:26.628Z",
      "term": "AI"
     }
    ]
@@ -3732,7 +3732,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 55,
+   "count": 54,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/bengal-minister-urges-garment-industry-to-make-state-a-manufacturing-hub-126121900768_1.html",
@@ -4282,8 +4282,17 @@
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 118,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/mutual-fund/mutual-funds-add-8-65-trn-in-2026-eye-100-trn-in-assets-next-year-126122000395_1.html",
+     "title": "Mutual funds add ₹8.65 trn in 2026, eye ₹100 trn in assets next year",
+     "url": "https://www.business-standard.com/markets/mutual-fund/mutual-funds-add-8-65-trn-in-2026-eye-100-trn-in-assets-next-year-126122000395_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T10:08:51.000Z",
+     "firstSeenAt": "2026-12-20T10:56:40.679Z",
+     "term": "Mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/yearend-mutual-fund-portfolio-review-7-things-diy-investors-should-check-before-2027-11797697106129.html",
      "title": "Year-end mutual fund portfolio review: 7 things DIY investors should check before 2027",
@@ -4544,15 +4553,6 @@
      "at": "2026-12-12T14:18:28.000Z",
      "firstSeenAt": "2026-12-12T15:19:51.816Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/rbi-s-draft-nbfc-ownership-rules-what-they-mean-for-investors-and-trusts-126121200454_1.html",
-     "title": "RBI's draft NBFC ownership rules: What they mean for investors and trusts",
-     "url": "https://www.business-standard.com/industry/news/rbi-s-draft-nbfc-ownership-rules-what-they-mean-for-investors-and-trusts-126121200454_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-12T08:56:52.000Z",
-     "firstSeenAt": "2026-12-12T15:19:51.816Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -4986,5 +4986,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T08:59:33.328Z"
+ "generatedAt": "2026-12-20T11:11:51.675Z"
 }
