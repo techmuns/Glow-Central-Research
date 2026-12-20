@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T06:36:32.769Z",
+ "newsCapturedAt": "2026-12-20T07:45:25.578Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 425,
+   "count": 422,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/former-infosys-ceo-vishal-sikka-warns-ai-could-hurt-it-bpo-sectors-reduce-demand-for-software-developers-heres-why-11797747893300.html",
@@ -1873,7 +1873,7 @@
    ]
   },
   "Deeptech": {
-   "count": 22,
+   "count": 20,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/mh370-mystery-solved-researchers-claim-to-have-found-satellite-images-pointing-to-exact-crash-location-explain-why-malaysian-plane-has",
@@ -2054,24 +2054,6 @@
      "at": "2026-11-23T09:15:24.000Z",
      "firstSeenAt": "2026-11-23T10:18:35.293Z",
      "term": "satellite"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/antariksh-venture-capital-fund-invests-rs-60-crore-satsure-series-b-126112000483_1.html",
-     "title": "SatSure targets ₹200 cr in Series B to expand satellite and AI capabilities",
-     "url": "https://www.business-standard.com/companies/start-ups/antariksh-venture-capital-fund-invests-rs-60-crore-satsure-series-b-126112000483_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-20T07:42:58.000Z",
-     "firstSeenAt": "2026-11-20T07:57:29.107Z",
-     "term": "satellite"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/indian-space-startup-satsure-raises-60-crore-from-govt-backed-space-fund-126112000381_1.html",
-     "title": "Indian space startup SatSure raises ₹60 crore from govt-backed space fund",
-     "url": "https://www.business-standard.com/companies/start-ups/indian-space-startup-satsure-raises-60-crore-from-govt-backed-space-fund-126112000381_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-20T06:54:19.000Z",
-     "firstSeenAt": "2026-11-20T07:57:29.107Z",
-     "term": "space startup"
     }
    ]
   },
@@ -5013,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T06:37:50.301Z"
+ "generatedAt": "2026-12-20T07:46:35.556Z"
 }
