@@ -31,6 +31,8 @@ run-name: Funnel universe refresh (${{ github.event_name == 'schedule' && 'githu
 
 permissions:
   contents: write
+  # Only for the Deploy request at the end, after a recovery-started run.
+  actions: write
 
 concurrency:
   group: funnel-universe-${{ github.ref_name }}
@@ -101,3 +103,13 @@ jobs:
       - name: Publish the filled metrics to main
         if: ${{ always() && inputs.dry_run != '1' }}
         run: bash scripts/ci/commit-funnel-universe.sh metrics
+
+      # A run that News capture recovery started with the workflow token fires no workflow_run or
+      # push event, so it requests the Deploy that publishes what it committed
+      # (scripts/request-follow-ups.mjs). Any other run skips this: its completion starts it.
+      - name: Request the follow-ups this run's completion cannot start
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/request-follow-ups.mjs --if-committed deploy.yml
