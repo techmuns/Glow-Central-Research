@@ -89,8 +89,13 @@ Fund AUM % is the AMC-disclosed position weight. The screenshot-compatible AUM (
 
 ## Collection, delivery and retention
 
-The normal merge pipeline starts the independent `mutual-funds:v1` durable timer. It requests the
-fixed `mutual-funds-refresh.yml` workflow with a 15-minute target. A GitHub schedule is a fallback.
+**20 December 2026: the importer has no clock.** AmfiBeas, the source it imports, stopped
+publishing on 26 November 2026, and a timed run only re-imported the same snapshot (about 96 times a
+day, each followed by a site deploy). `mutual-funds-refresh.yml` now runs when recovery sees the
+source publish something new, on a change to its own code, or by hand. The private supplement
+(`mutual-funds-scanner.yml`) is unchanged. A collector in this repository replaces AmfiBeas next.
+Before that: the normal merge pipeline started the independent `mutual-funds:v1` durable timer,
+which requested the fixed workflow with a 15-minute target and a GitHub schedule as fallback.
 An in-progress job is never duplicated; source download duration, GitHub queueing and unavailable
 endpoints can extend this interval. The existing read-only health workflow checks source coverage
 and the durable timer. `/api/mutual-funds/health` returns 503 for stale, partial, unavailable or
