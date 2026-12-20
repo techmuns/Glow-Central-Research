@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { compactObservations } from '../compact-news-data.mjs';
 import { readNewsJson, writeNewsJson } from './news-json-storage.mjs';
+import { officialCoverage } from './news-discovery.mjs';
 
 const instant = value => Number.isFinite(Date.parse(value || '')) ? Date.parse(value) : -Infinity;
 const latest = (...values) => values.filter(value => Number.isFinite(instant(value))).sort((a, b) => instant(b) - instant(a))[0] || null;
@@ -155,6 +156,7 @@ export function mergeCaptureData(sourceDir, targetDir, { baselineIndex = null, b
       queries: mergeCheckMap(target.discovery.queries, source.discovery.queries, baselineDiscovery?.queries),
       pages: mergeCheckMap(target.discovery.pages, source.discovery.pages, baselineDiscovery?.pages),
       documents: mergeCheckMap(target.discovery.documents, source.discovery.documents, baselineDiscovery?.documents),
+      sites: mergeCheckMap(target.discovery.sites, source.discovery.sites, baselineDiscovery?.sites),
       coverage: { ...older, ...newer } };
   }
   if (discovery) {
@@ -165,15 +167,11 @@ export function mergeCaptureData(sourceDir, targetDir, { baselineIndex = null, b
       return !checkpoint?.lastSuccessAt || checkpoint.error || checkpoint.pending?.length ||
         instant(checkpoint.lastAttemptAt) > instant(checkpoint.lastSuccessAt) || instant(at) - instant(checkpoint.lastSuccessAt) > 86400000;
     }).length;
-    const pageKeys = entities.flatMap(entity => (entity.officialPages || []).map(page => `${entity.entityId}|${page}`));
-    const pagesFailed = pageKeys.filter(key => !discovery.pages[key]?.lastSuccessAt || discovery.pages[key]?.error ||
-      instant(discovery.pages[key]?.lastAttemptAt) > instant(discovery.pages[key]?.lastSuccessAt)).length;
-    const documents = new Map(outputs.flatMap(([, body]) => body.articles || []).filter(row => row.discoverySource === 'official-ir')
-      .map(row => [row.url, row]));
-    const readDocuments = new Set(outputs.flatMap(([, body]) => body.articles || []).filter(row => row.articleBody).map(row => row.url));
-    const documentsPending = [...documents.keys()].filter(url => !readDocuments.has(url)).length;
+    // One definition of what is still owed (lib/news-discovery.mjs). A newer scalar zero cannot hide
+    // an unread document from the other branch: every archive row is counted again here.
+    const official = officialCoverage({ entities, rows: outputs.flatMap(([, body]) => body.articles || []), state: discovery });
     discovery = { ...discovery, coverage: { ...discovery.coverage, plannedQueries: activeKeys.length,
-      staleOrIncompleteQueries: stale, pagesFailed, documentsPending } };
+      staleOrIncompleteQueries: stale, ...official } };
     outputs.push(['company-news/discovery.json', discovery]);
   }
   const rowCount = Object.values(byTicker).reduce((count, rows) => count + rows.length, 0);

@@ -9,7 +9,8 @@ import { matchPortfolioNews, newsEventTopics } from '../public/js/data/portfolio
 import { mapPortfolioDiscoveryEvents, newsSignal, materializePublicAlertWindow } from '../public/js/data/daily-alerts.js';
 import { rankReport } from '../public/js/data/ai-alerts.js';
 import { twitterSearchPlan } from './prepare-twitter-search.mjs';
-import { discoveryRange, discoverNewsRange, officialDocumentLinks, officialDocumentDate } from './lib/news-discovery.mjs';
+import { discoveryRange, discoverNewsRange, officialDocumentLinks, officialDocumentDate, officialCoverage, documentOutcome } from './lib/news-discovery.mjs';
+import { robotsAllows, siteAccess } from './lib/site-access.mjs';
 import { enrichCompanyNews } from './enrich-company-news.mjs';
 import { readJson, writeJson } from './lib/company-capture.mjs';
 import { commitCompanyNewsArchive, companyNewsArchiveRows } from './lib/company-news-archive.mjs';
@@ -131,6 +132,7 @@ try {
   const requestedRanges = [];
   const fetcher = async input => {
     const url = new URL(input);
+    if (url.pathname === '/robots.txt') return new Response('', { status: 404 });
     if (url.pathname === '/ir') return new Response('<a href="/statement.pdf">Clarification on media reports</a>');
     if (url.pathname.endsWith('.pdf')) return new Response('%PDF-fixture');
     assert.equal(url.hostname, 'fixture.test');
@@ -165,4 +167,114 @@ try {
   assert.equal(requestedRanges[0].to, '2026-09-10', 'current discovery proceeds before an old incomplete partition');
   assert(requestedRanges[0].from <= '2026-09-06', 'resumption covers the outage gap, not only the latest two days');
 } finally { rmSync(scratch, { recursive: true, force: true }); }
-console.log('PASS portfolio discovery: customer regressions, tickerless cards, cautious relations, social exclusion, feed dedupe, global recovery, official IR and append-only failure retention.');
+
+// ROBOTS FILES (RFC 9309 subset): agent groups, longest match, Allow on a tie, wildcards and $.
+const robots = `User-agent: *\nDisallow: /private/\nAllow: /private/open.pdf\nDisallow: /*.zip$\n\nUser-agent: SattvaResearch-NewsDiscovery\nUser-agent: OtherBot\nDisallow: /reports/drafts/\n`;
+assert.equal(robotsAllows(robots, 'SattvaResearch-NewsDiscovery/1.0', '/reports/drafts/a.pdf'), false, 'our named group applies');
+assert.equal(robotsAllows(robots, 'SattvaResearch-NewsDiscovery/1.0', '/private/x.pdf'), true, 'a named group replaces the * group');
+assert.equal(robotsAllows(robots, 'SomeoneElse/2', '/private/x.pdf'), false);
+assert.equal(robotsAllows(robots, 'SomeoneElse/2', '/private/open.pdf'), true, 'the longer Allow wins');
+assert.equal(robotsAllows(robots, 'SomeoneElse/2', '/files/a.zip'), false);
+assert.equal(robotsAllows(robots, 'SomeoneElse/2', '/files/a.zip?x=1'), true, '$ anchors the end');
+assert.equal(robotsAllows('User-agent: *\nDisallow:\n', 'X/1', '/anything'), true, 'an empty Disallow allows everything');
+assert.equal(documentOutcome({ httpStatus: 403 }), 'refused');
+assert.equal(documentOutcome({ reason: 'robots-disallow' }), 'refused');
+assert.equal(documentOutcome({ httpStatus: 404, reason: 'http-404' }), 'unreadable');
+assert.equal(documentOutcome({ reason: 'no-text-layer' }), 'unreadable');
+for (const reason of ['timeout', 'network', 'http-503', 'needs-ocr', 'robots-unreachable']) assert.equal(documentOutcome({ reason }), 'retry', reason);
+
+// A refused robots file is the site's answer for the week: one request, then nothing until the re-check.
+{
+  let asked = 0;
+  const access = siteAccess({ userAgent: 'SattvaResearch-NewsDiscovery/1.0', at: `${day}T07:00:00Z`, now,
+    fetcher: async () => { asked++; return new Response('Access Denied', { status: 403 }); } });
+  assert.deepEqual(await access.check('https://refuses.test/ir'), { ok: false, status: 'refused', reason: 'robots-forbidden', httpStatus: 403, asked: true });
+  await access.check('https://refuses.test/a.pdf');
+  assert.equal(asked, 1, 'a host is asked once a run');
+  const carried = siteAccess({ userAgent: 'X/1', saved: access.sites(), now: now + 86400000, fetcher: async () => { asked++; return new Response(''); } });
+  assert.equal((await carried.check('https://refuses.test/ir')).asked, false, 'within the week nothing is requested');
+  assert.equal(asked, 1);
+  const recheck = siteAccess({ userAgent: 'X/1', saved: access.sites(), now: now + 8 * 86400000, fetcher: async () => { asked++; return new Response('', { status: 404 }); } });
+  assert.deepEqual(await recheck.check('https://refuses.test/ir'), { ok: true }, 'after a week the robots file is asked again');
+  const down = siteAccess({ userAgent: 'X/1', fetcher: async () => { throw Error('offline'); } });
+  assert.equal((await down.check('https://down.test/a.pdf')).status, 'unknown', 'an unreachable robots file is not a refusal');
+}
+
+// REFUSED, UNREADABLE, SCANNED AND PENDING DOCUMENTS through the real enrichment stage. Before
+// 20 Dec 2026 every one of these was "pending" for ever and the delivery check could never pass.
+{
+  const scratch2 = mkdtempSync(join(tmpdir(), 'sattva-news-refusal-test-'));
+  try {
+    const dir = join(scratch2, 'company-news');
+    const entity = { ...neco, queries: ['Datasel'], officialPages: ['https://open.test/ir', 'https://refuses.test/ir', 'https://rules.test/ir'], evidenceUrls: [] };
+    const official = (url, entityId = entity.entityId) => ({ entityId, ticker: entity.ticker, title: url, date: null, url, discoverySource: 'official-ir' });
+    commitCompanyNewsArchive({ dir, entities: [entity], articles: [official('https://refuses.test/old.pdf'),
+      official('https://gone.test/left-the-book.pdf', 'isin:EXITED0001')] });
+    writeJson(join(scratch2, 'news.json'), { byTicker: {}, capturedAt: `${day}T00:00:00Z`, empty: [entity.key] });
+    writeJson(join(scratch2, 'market-news.json'), { articles: [] });
+    const requests = [];
+    const fetcher = async input => {
+      const url = new URL(input); requests.push(url.href);
+      if (url.hostname === 'refuses.test') return new Response('Access Denied', { status: 403 });
+      if (url.pathname === '/robots.txt') return url.hostname === 'rules.test'
+        ? new Response('User-agent: *\nDisallow: /ir\n') : new Response('', { status: 404 });
+      if (url.pathname === '/ir') return new Response('<a href="/text.pdf">Text</a><a href="/scan.pdf">Scan</a><a href="/missing.pdf">Gone</a><a href="/later.pdf">Later</a>');
+      if (url.pathname === '/missing.pdf') return new Response('', { status: 404 });
+      if (url.pathname === '/later.pdf') return new Response('', { status: 503 });
+      if (url.pathname.endsWith('.pdf')) return new Response(`%PDF-${url.pathname}`);
+      return Response.json({ ok: true, country: 'ALL', articles: [] });
+    };
+    const options = { dataDir: scratch2, baseUrl: 'https://fixture.test', fetcher, now, gapMs: 0,
+      extractPdf: buffer => buffer.toString().includes('/text.pdf') ? 'Date: 04.09.2026 '.padEnd(120, 'x') : '',
+      ocrPdf: buffer => buffer.toString().includes('/scan.pdf') ? 'Scanned board letter '.padEnd(120, 'y') : null };
+    const first = await enrichCompanyNews(options);
+    assert.equal(requests.filter(u => u.startsWith('https://refuses.test/')).length, 1, 'a refusing site gets its robots file asked, nothing more');
+    assert(!requests.includes('https://rules.test/ir'), 'a disallowed page is never requested');
+    assert.equal(first.pagesFailed, 0); assert.equal(first.pagesRefused, 2);
+    assert.deepEqual(first.refusedSites.map(site => [site.host, site.reason, site.documents]),
+      [['refuses.test', 'robots-forbidden', 1], ['rules.test', 'robots-disallow', 0]]);
+    assert.equal(first.documentsRefused, 1, 'the refusing site\'s documents are refused, named, not pending');
+    assert.equal(first.documentsOffReview, 1, 'a document of a company no longer held is not owed');
+    const rows = companyNewsArchiveRows(dir), body = url => rows.find(r => r.url === url && r.articleBody)?.articleBody;
+    assert.equal(body('https://open.test/text.pdf').extraction, 'text-layer');
+    assert.equal(body('https://open.test/scan.pdf').extraction, 'ocr', 'a scanned PDF is read with OCR');
+    assert.match(body('https://open.test/scan.pdf').bounded, /OCR/);
+    assert.equal(first.documentsUnreadable, 1); assert.equal(first.unreadableDocuments[0].reason, 'http-404');
+    assert.equal(first.documentsPending, 1, 'only a document a later run can read stays pending (HTTP 503)');
+    const state = readJson(join(dir, 'discovery.json'));
+    assert.equal(state.documents['https://open.test/later.pdf'].status, 'retry');
+    assert.equal(state.sites['refuses.test'].status, 'refused');
+    // Without OCR a scanned document is still owed: it is pending, not unreadable.
+    const noOcr = await enrichCompanyNews({ ...options, now: now + 3600000, ocrPdf: () => null,
+      fetcher: async input => (new URL(input).pathname === '/later.pdf' ? new Response('%PDF-blank') : fetcher(input)), extractPdf: () => '' });
+    assert.equal(readJson(join(dir, 'discovery.json')).documents['https://open.test/later.pdf'].reason, 'needs-ocr');
+    assert.equal(noOcr.documentsPending, 1);
+    // The refusal holds across runs without a request, and the publisher counts it the same way.
+    const before = requests.filter(u => u.startsWith('https://refuses.test/')).length;
+    await enrichCompanyNews({ ...options, now: now + 2 * 3600000 });
+    assert.equal(requests.filter(u => u.startsWith('https://refuses.test/')).length, before, 'no request to a refusing site inside its week');
+    const recount = officialCoverage({ entities: [entity], rows: companyNewsArchiveRows(dir), state: readJson(join(dir, 'discovery.json')) });
+    assert.equal(recount.documentsRefused, 1); assert.equal(recount.pagesRefused, 2); assert.equal(recount.pagesFailed, 0);
+  } finally { rmSync(scratch2, { recursive: true, force: true }); }
+}
+
+// A query with a backlog of date partitions gets fifteen reads; a fresh one keeps five.
+{
+  const scratch3 = mkdtempSync(join(tmpdir(), 'sattva-news-backlog-test-'));
+  try {
+    const dir = join(scratch3, 'company-news');
+    const entity = { ...neco, queries: ['Busy name'], officialPages: [], evidenceUrls: [] };
+    commitCompanyNewsArchive({ dir, entities: [entity], articles: [] });
+    writeJson(join(scratch3, 'news.json'), { byTicker: {}, capturedAt: `${day}T00:00:00Z`, empty: [entity.key] });
+    writeJson(join(scratch3, 'market-news.json'), { articles: [] });
+    const pending = Array.from({ length: 12 }, (_, i) => ({ from: `2026-08-${String(i + 10).padStart(2, '0')}`, to: `2026-08-${String(i + 10).padStart(2, '0')}`, reason: 'budget-deferred' }));
+    writeJson(join(dir, 'discovery.json'), { queries: { [`${entity.entityId}|ALL|Busy name`]: { lastAttemptAt: `${day}T00:00:00Z`,
+      lastSuccessAt: '2026-08-09T00:00:00Z', range: { from: '2026-08-10', to: day }, pending, error: 'incomplete-discovery' } }, pages: {}, documents: {} });
+    let reads = 0;
+    const result = await enrichCompanyNews({ dataDir: scratch3, baseUrl: 'https://fixture.test', now, gapMs: 0,
+      fetcher: async () => { reads++; return Response.json({ ok: true, country: 'ALL', articles: [] }); } });
+    assert.equal(reads, 13, 'the catch-up range and all twelve deferred days are read in one walk');
+    assert.equal(result.staleOrIncompleteQueries, 0, 'the backlog clears');
+  } finally { rmSync(scratch3, { recursive: true, force: true }); }
+}
+console.log('PASS portfolio discovery: customer regressions, tickerless cards, cautious relations, social exclusion, feed dedupe, global recovery, official IR, append-only failure retention, robots files, refusing sites, unreadable and scanned documents and query backlogs.');

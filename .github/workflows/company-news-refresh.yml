@@ -152,7 +152,9 @@ jobs:
 
       - name: Install bounded official-document reader
         continue-on-error: true
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+        # tesseract reads the first three pages of a scanned official PDF, which has no text layer.
+        # Without it a scanned document stays pending (needs-ocr), never "unreadable".
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr
 
       - name: Enrich from global search, official IR pages and retained publisher feeds
         # Core search progress must still be committed when an independent enrichment source fails.
@@ -169,6 +171,9 @@ jobs:
           # six-minute budget. Twelve walks a day at 20 queries keep Google's daily load where six
           # walks at 40 had it. Official IR pages and the retained publisher feeds are read in full.
           NEWS_DISCOVERY_MAX_QUERIES: "20"
+          # Eight minutes rather than six: a scanned document's OCR takes about ten seconds, and the
+          # queries must not lose their time to it. The query count above is unchanged.
+          NEWS_DISCOVERY_BUDGET_MS: "480000"
         run: node scripts/enrich-company-news.mjs
 
       - name: Compact identical observations without removing source history

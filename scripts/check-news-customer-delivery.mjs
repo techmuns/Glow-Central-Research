@@ -122,7 +122,12 @@ export async function checkNewsCustomerDelivery({ base = null, publicDir = fileU
         sourceStates: Object.fromEntries(Object.entries(meta.newsDelivery || {}).map(([key, part]) => [key, part.status])),
         captureCoverage: { globalAndOfficialWebsites: { status: enrichmentComplete ? 'ok' : 'partial',
           capturedAt: enrichment?.capturedAt || null, staleOrIncompleteQueries: enrichment?.staleOrIncompleteQueries ?? null,
-          pagesFailed: enrichment?.pagesFailed ?? null, documentsPending: enrichment?.documentsPending ?? null } },
+          pagesFailed: enrichment?.pagesFailed ?? null, documentsPending: enrichment?.documentsPending ?? null,
+          // Not pending, and named rather than hidden: sites that refuse automated reads, documents
+          // that cannot be read, and documents of companies no longer in the book.
+          pagesRefused: enrichment?.pagesRefused ?? null, documentsRefused: enrichment?.documentsRefused ?? null,
+          documentsUnreadable: enrichment?.documentsUnreadable ?? null, documentsOffReview: enrichment?.documentsOffReview ?? null,
+          refusedSites: (enrichment?.refusedSites || []).map(site => `${site.host} (${site.reason})`) } },
         onemi, findings,
         note: 'Published public news delivery and current saved-portfolio scope only. All Alerts retains routine/unverified records; AI is a separate 14-day materiality view. Other source families and upstream exhaustiveness are not certified.' };
     }), new Promise((_, reject) => { deadline = setTimeout(() => reject(Error('delivery-probe-timeout')), timeoutMs); })]);
