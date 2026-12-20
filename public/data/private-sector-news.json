@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T13:32:27.826Z",
+ "newsCapturedAt": "2026-12-20T15:07:43.485Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 82,
+   "count": 81,
    "items": [
     {
      "id": "mint:www.livemint.com/money/india-digital-personal-loans-lending-may-triple-rs-7-3-lakh-crore-fy31-insurance-premiums-top-rs-6-lk-cr-28-pc-razorpay-11797759652651.html",
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/brazil-risks-losing-10-billion-in-data-centre-projects-over-tax-delays-126122000095_1.html",
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 415,
+   "count": 413,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-needs-measured-regulation-not-heavy-handed-rules-zscaler-ceo-126122000282_1.html",
@@ -4255,7 +4255,7 @@
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 118,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/fd-vs-debt-mutual-funds-vs-gold-vs-savings-account-where-would-rs-1-lakh-have-earned-the-highest-returns-in-2026-11797763461417.html",
@@ -4959,5 +4959,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T13:33:37.114Z"
+ "generatedAt": "2026-12-20T15:08:58.901Z"
 }
