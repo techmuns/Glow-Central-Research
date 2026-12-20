@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 84,
+   "count": 83,
    "items": [
     {
      "id": "mint:www.livemint.com/money/india-digital-personal-loans-lending-may-triple-rs-7-3-lakh-crore-fy31-insurance-premiums-top-rs-6-lk-cr-28-pc-razorpay-11797759652651.html",
@@ -1598,7 +1598,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 35,
+   "count": 34,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/us-blacklists-51-entities-linked-to-semiconductor-cloud-computing-sectors-126121901004_1.html",
@@ -4986,5 +4986,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T11:11:51.675Z"
+ "generatedAt": "2026-12-20T11:34:22.583Z"
 }
