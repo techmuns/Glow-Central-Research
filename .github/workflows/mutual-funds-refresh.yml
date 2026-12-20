@@ -80,6 +80,16 @@ jobs:
           path: .cache/mf-holdings
           key: mf-holdings-${{ github.run_id }}
           restore-keys: mf-holdings-
+      # The collector's own record (each house's last check and attempt, the release list's last
+      # reading) changes every run, so it is kept under a key of its own that moves every run. The
+      # files above are keyed by their versions, and a cache cannot be updated under a key it
+      # already has: without this, a run with unchanged files would lose its newer checks.
+      - name: Restore the collector's record of its checks
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/mf-holdings/state.json
+          key: mfstate-${{ github.run_id }}
+          restore-keys: mfstate-
       - name: Build our holdings feed from the fund houses' own files (open data)
         id: holdings
         timeout-minutes: 30
@@ -99,6 +109,12 @@ jobs:
           path: .cache/mf-holdings
           # Saved only when a file changed: an unchanged set of files is already in the cache.
           key: mf-holdings-${{ hashFiles('.cache/mf-holdings/assets.lock') }}
+      - name: Save the collector's record of its checks
+        if: always() && steps.holdings.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/mf-holdings/state.json
+          key: mfstate-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify shared source inventory and snapshot checksums
         id: sources
         run: node scripts/read-mutual-funds-feed.mjs

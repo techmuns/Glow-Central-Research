@@ -60,6 +60,24 @@ assert.deepEqual([...unseen.months.values()].map(v => v[0].name), ['Bluechip Fun
 const beforeRename = resolveFunds(new Map([...months].slice(0, 1)), { amcName: 'Fixture' });
 assert.equal(beforeRename.months.get('2026-09')[0].name, unseen.months.get('2026-09')[0].name, 'the name a run gave before the rename is the name the next run gives after it');
 
+// Two different funds whose cleaned names collide (only a series descriptor tells them apart)
+// stay two funds: the second keeps its name as printed. Neither is dropped.
+{
+  const series = new Map([['2026-11', parse(csv([...book('fx', '2026-11', 'Fixture Fixed Term Plan (Series 1)', 'FTP1'),
+    ...book('fx', '2026-11', 'Fixture Fixed Term Plan (Series 2)', 'FTP2', { isins: [INFY, TCS, HDFC] })])).months.get('2026-11')]]);
+  const both = resolveFunds(series, { amcName: 'Fixture' }).months.get('2026-11');
+  assert.equal(both.length, 2, 'both funds are kept');
+  assert.equal(new Set(both.map(s => s.name)).size, 2, 'under two different names');
+  // Two schemes no name can tell apart: the month is held back, never published with one missing.
+  const twins = new Map([['2026-11', parse(csv([...book('fx', '2026-11', 'Twin Fund', ''),
+    ...book('fx', '2026-11', 'Twin  Fund', '', { isins: [INFY, TCS, HDFC] })])).months.get('2026-11')]]);
+  const held = resolveFunds(twins, { amcName: 'Fixture' });
+  assert(held.findings.some(f => f.check === 'identity-collision' && f.blocking && f.month === '2026-11'),
+    'two funds that cannot be told apart are never silently merged into one');
+  const twinHouse = buildAmc({ asset: 'fx', slug: 'fx', amcName: 'Fixture', months: twins, legacy: null, exceptions: {}, target, now, actions: () => false });
+  assert.notEqual(twinHouse.check.month, '2026-11', 'and that month is held back, not published with one fund missing');
+}
+
 // 3. The checks, one house each. A house whose newest month fails is HELD at its last good month.
 const actions = corporateActions(tmp);
 const house = (lines, opts = {}) => {
@@ -199,7 +217,16 @@ assert.equal(loadSharedHoldings(out, { now }).amcs.length, 3, 'The collector wri
   assert.equal(fx.lastAttemptAt, held, 'and its last real attempt');
   assert.equal(kept.coverage.directory.checkedAt, held, 'the release list keeps its last real reading');
   assert.equal(loadSharedHoldings(path.join(tmp, 'shares-out'), { now }).amcs.find(a => a.slug === 'fx').status, 'ok', 'the importer still accepts the rebuilt feed');
-  fs.rmSync(path.join(cache, 'assets', 'fx.csv.zst'));
+  // The record and the files are cached apart: a record naming a newer file than the one on disk
+  // is refused in words, never shown under the newer check time.
+  const record = JSON.parse(fs.readFileSync(path.join(cache, 'state.json')));
+  fs.copyFileSync(path.join(assets, 'jioblackrock.csv.zst'), path.join(cache, 'assets', 'jioblackrock.csv.zst'));
+  record.assets['jioblackrock.csv.zst'] = { name: 'jioblackrock.csv.zst', asset: 'jioblackrock', file: 'jioblackrock.csv.zst', version: 'v2',
+    size: fs.statSync(path.join(cache, 'assets', 'jioblackrock.csv.zst')).size + 1 };
+  fs.writeFileSync(path.join(cache, 'state.json'), JSON.stringify(record));
+  await assert.rejects(collect({ now, root, fetcher: async () => { throw Error('no'); }, env: { MF_HOLDINGS_PATH: path.join(tmp, 'shares-out3'), MF_HOLDINGS_CACHE: cache, MF_HOLDINGS_MODE: 'shares', MF_HOLDINGS_DROPS: path.join(tmp, 'no-drops') } }),
+    /do not match the collector's record \(jioblackrock\)/, 'a cached file older than its record is refused, by name');
+  fs.rmSync(path.join(cache, 'assets', 'fx.csv.zst')); fs.rmSync(path.join(cache, 'assets', 'jioblackrock.csv.zst'));
   await assert.rejects(collect({ now, root, fetcher: async () => { throw Error('no'); }, env: { MF_HOLDINGS_PATH: path.join(tmp, 'shares-out2'), MF_HOLDINGS_CACHE: cache, MF_HOLDINGS_MODE: 'shares' } }),
     /Nothing cached/, 'with nothing cached the share-count run fails in words, writes nothing');
 }
@@ -265,5 +292,10 @@ assert(!/AMFIBEAS_PATH|git clone|repository: techmuns\/AmfiBeas/.test(wf), 'The 
 assert.match(wf, /cron: '43 3 5-25 \* \*'/); assert.match(wf, /cron: '17 4 26 \* \*'/); assert.match(wf, /cron: '43 3 1 \* \*'/);
 assert.match(wf, /github\.event\.schedule == '43 3 1 \* \*' && 'shares'/, 'the 1st runs the share counts only');
 assert(!/\*\/15/.test(wf), 'No 15-minute timer');
+// The collector's record of its checks is cached under a key that moves every run, apart from the
+// files (keyed by their versions), so a run with unchanged files never loses its newer checks.
+assert.match(wf, /path: \.cache\/mf-holdings\/state\.json\n\s+key: mfstate-\$\{\{ github\.run_id \}\}\n\s+restore-keys: mfstate-/);
+assert.match(wf, /path: \.cache\/mf-holdings\/state\.json\n\s+key: mfstate-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/);
+assert(wf.indexOf("Restore the collector's record") > wf.indexOf('Restore the open-data holdings cache'), 'the record is restored after the files, so the newer record wins');
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('PASS MF holdings collector: fund-name chains, date/weights/ISIN/fund-count/share-count checks with reviewed exceptions, hold-back at the last good month, stored months left alone, second fund count, drops, honest requests, and a feed the importer accepts');

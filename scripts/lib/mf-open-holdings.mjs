@@ -180,17 +180,35 @@ export function resolveFunds(months, { amcName = '', crosswalk = {} } = {}) {
   for (const c of chains) for (const d of chains) {
     if (c === d || c.dead || d.dead || c.name !== d.name) continue;
     if ([...d.members.keys()].every(m => !c.members.has(m))) { for (const [m, s] of d.members) c.members.set(m, s); c.aliases = [...new Set([...c.aliases, ...d.aliases])]; d.dead = true; continue; }
-    const loser = d.members.size <= c.members.size ? d : c, cleans = [...loser.members.values()].map(x => x.clean);
-    const alt = cleans.find(n => n !== c.name) || cleans[0];
-    findings.push({ month: [...loser.members.keys()].at(-1), check: 'identity', detail: `two funds read as "${loser.name}"; one kept as "${alt}"` });
-    loser.name = alt; loser.aliases = loser.aliases.filter(a => a !== c.name);
+    // The smaller one takes a name no other fund carries: its cleaned name, else its name as the
+    // source printed it (a series or portfolio descriptor kept), else its name with its sheet code.
+    // Two funds are never filed as one: if no distinct name exists, the months they share are held
+    // back rather than one of them dropped (Codex review on #1711).
+    const loser = d.members.size <= c.members.size ? d : c, other = loser === c ? d : c, shared = c.name;
+    const taken = new Set(chains.filter(x => !x.dead && x !== loser).map(x => x.name));
+    const members = [...loser.members.values()];
+    const alt = [...members.map(x => x.clean), ...members.map(x => String(x.scheme || '').replace(/\s+/g, ' ').trim()),
+      ...members.map(x => x.sk ? `${x.clean} (${x.sk})` : null)].find(n => n && !taken.has(n));
+    if (alt) {
+      findings.push({ month: [...loser.members.keys()].at(-1), check: 'identity', detail: `two funds read as "${shared}"; one kept as "${alt}"` });
+      loser.name = alt; loser.aliases = loser.aliases.filter(a => a !== shared);
+    } else for (const m of [...loser.members.keys()].filter(m => other.members.has(m)))
+      findings.push({ month: m, check: 'identity-collision', blocking: true, detail: `two funds read as "${shared}" and no distinct name was found; the month is held back` });
   }
   const out = new Map();
   for (const c of chains.filter(c => !c.dead)) for (const [m, s] of c.members) {
     if (!out.has(m)) out.set(m, []);
     out.get(m).push({ ...s, chain: undefined, name: c.name, aliases: c.aliases });
   }
-  for (const m of out.keys()) { const seen = new Set(); out.set(m, out.get(m).filter(s => !seen.has(s.name) && seen.add(s.name))); }
+  // Two schemes left under one name in a month are never published as one: the month is held back.
+  for (const [m, list] of out) {
+    const seen = new Set();
+    for (const s of list) {
+      if (seen.has(s.name)) findings.push({ month: m, check: 'identity-collision', blocking: true, detail: `two funds read as "${s.name}"; the month is held back` });
+      seen.add(s.name);
+    }
+    out.set(m, list.filter((s, i) => list.findIndex(x => x.name === s.name) === i));
+  }
   return { months: out, findings };
 }
 
@@ -352,6 +370,7 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
     if (month > target) continue;
     const previous = before && before.month === shiftMonth(month, -1) ? before : null;
     const r = checkMonth({ slug, month, schemes: resolved.months.get(month), previous, history, exceptions, matured, actions });
+    for (const f of resolved.findings.filter(f => f.blocking && f.month === month)) { r.ok = false; r.findings.push({ check: f.check, detail: f.detail }); }
     const unreadHere = unread?.byMonth?.get?.(month) || 0;
     if (unreadHere) { r.ok = false; r.findings.push({ check: 'unread-rows', detail: `${unreadHere} row(s) of this month could not be read; the month is not published as complete without them` }); }
     results.push(r);

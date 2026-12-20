@@ -183,10 +183,17 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
 
   // 1. Which files exist, and which changed.
   let assets, directory;
-  const cached = () => Object.values(state.assets || {}).filter(a => a.file && fs.existsSync(path.join(assetsDir, a.file)));
+  // The record and the files are cached separately, so a record can name a newer file than the
+  // one on disk. A file counts as held only when its size is the size the record downloaded.
+  const held = a => { try { const size = fs.statSync(path.join(assetsDir, a.file)).size; return !a.size || size === a.size; } catch { return false; } };
+  const cached = () => Object.values(state.assets || {}).filter(held);
   if (!readsSource) {
     assets = cached();
     if (!assets.length) throw Error('Nothing cached to rebuild from: the share-count run reads no open data');
+    // A file older than its record would be shown under the record's newer check time. Refuse
+    // rather than guess: the next daily run downloads it again.
+    const stale = Object.values(state.assets || {}).filter(a => a.file && !held(a)).map(a => a.asset);
+    if (stale.length) throw Error(`Cached files do not match the collector's record (${stale.join(', ')}); the share-count run reads no open data, so it stops here`);
     // The release list's last real reading stands; it was not asked again.
     directory = state.directory ? { ...state.directory, records: assets.map(a => ({ id: a.asset, name: legacy.amcs[slugOf(a.asset)]?.name || a.asset, url: a.url || null })) }
       : { status: 'unavailable', reason: 'not-read-this-run', checkedAt: null, source: `${OPEN_DATA.url}/releases/tag/${OPEN_DATA.release}`, records: assets.map(a => ({ id: a.asset, name: legacy.amcs[slugOf(a.asset)]?.name || a.asset })) };
@@ -218,8 +225,8 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   const built = [], openData = new Map();
   for (const a of assets) {
     const slug = slugOf(a.asset), file = a.local || path.join(assetsDir, a.name), prior = state.assets?.[a.name];
-    const changed = !a.local && (!prior || prior.version !== versionOf(a) || !fs.existsSync(file));
-    const wanted = !fs.existsSync(file) || mode === 'full' || !settled(slug);
+    const changed = !a.local && (!prior || prior.version !== versionOf(a) || !held(prior));
+    const wanted = !held(prior) || mode === 'full' || !settled(slug);
     let downloaded = false, failed = false;
     if (readsSource && changed && wanted && a.url) {
       try { const digest = await download(fetcher, a, file); state.assets[a.name] = { ...a, file: a.name, version: versionOf(a), sha256: digest, downloadedAt: at }; downloaded = true; }
