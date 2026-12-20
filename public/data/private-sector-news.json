@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T01:44:21.439Z",
+ "newsCapturedAt": "2026-12-20T05:14:42.850Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 61,
+   "count": 60,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/75000-units-gone-in-two-months-vijay-deverakonda-s-skincare-brand-unhype-races-to-restock-eyes-quick-commerce-11797603726146.html",
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/brazil-risks-losing-10-billion-in-data-centre-projects-over-tax-delays-126122000095_1.html",
+     "title": "Brazil risks losing $10 billion in data centre projects over tax delays",
+     "url": "https://www.business-standard.com/world-news/brazil-risks-losing-10-billion-in-data-centre-projects-over-tax-delays-126122000095_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T04:03:30.000Z",
+     "firstSeenAt": "2026-12-20T05:14:42.850Z",
+     "term": "data centre"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/us-blacklists-51-entities-linked-to-semiconductor-cloud-computing-sectors-126121901004_1.html",
      "title": "US blacklists 51 entities linked to semiconductor, cloud computing sectors",
@@ -818,15 +827,6 @@
      "at": "2026-12-08T00:00:12.000Z",
      "firstSeenAt": "2026-12-08T02:14:06.258Z",
      "term": "cybersecurity"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/amazon-meta-elon-musk-s-xai-face-lawsuits-over-data-centre-noise-issues-126120300133_1.html",
-     "title": "Amazon, Meta, Elon Musk's xAI face lawsuits over data centre noise issues",
-     "url": "https://www.business-standard.com/world-news/amazon-meta-elon-musk-s-xai-face-lawsuits-over-data-centre-noise-issues-126120300133_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-03T03:40:09.000Z",
-     "firstSeenAt": "2026-12-03T04:09:02.487Z",
-     "term": "data centre"
     }
    ]
   },
@@ -1282,8 +1282,35 @@
    ]
   },
   "AI": {
-   "count": 431,
+   "count": 423,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/openai-says-researchers-often-can-t-track-key-decisions-made-by-ai-tools-126122000108_1.html",
+     "title": "OpenAI says researchers often can't track key decisions made by AI tools",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/openai-says-researchers-often-can-t-track-key-decisions-made-by-ai-tools-126122000108_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T04:19:25.000Z",
+     "firstSeenAt": "2026-12-20T05:14:42.850Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/money/ai-job-cuts-slow-bengaluru-property-sales-how-it-workforce-tech-layoffs-impact-housing-market-salary-20-year-home-loans-11797738044671.html",
+     "title": "Could AI job cuts slow Bengaluru home sales? Here's how IT workforce layoffs could impact the housing market",
+     "url": "https://www.livemint.com/money/ai-job-cuts-slow-bengaluru-property-sales-how-it-workforce-tech-layoffs-impact-housing-market-salary-20-year-home-loans-11797738044671.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T04:17:51.000Z",
+     "firstSeenAt": "2026-12-20T05:14:42.850Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ai-ceo-warns-of-massive-job-losses-calls-for-higher-taxes-and-wealth-redistribution/articleshow/136889138.cms",
+     "title": "'AI may take jobs, taxes must pay the price'",
+     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ai-ceo-warns-of-massive-job-losses-calls-for-higher-taxes-and-wealth-redistribution/articleshow/136889138.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-20T04:05:38.000Z",
+     "firstSeenAt": "2026-12-20T05:14:42.850Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/in-an-ai-debt-deluge-hedge-funds-gain-more-sway-11797711918179.html",
      "title": "In an AI Debt Deluge, Hedge Funds Gain More Sway",
@@ -1525,33 +1552,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-18T03:05:08.000Z",
      "firstSeenAt": "2026-12-18T04:38:27.721Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/503-since-may-this-ai-pick-kept-climbing-in-december-is-your-2027-list-ready-5764321",
-     "title": "+503% since May: This AI pick kept climbing in December. Is your 2027 list ready?",
-     "url": "https://in.investing.com/news/stock-market-news/503-since-may-this-ai-pick-kept-climbing-in-december-is-your-2027-list-ready-5764321",
-     "publisher": "Investing.com",
-     "at": "2026-12-17T21:06:09.000Z",
-     "firstSeenAt": "2026-12-18T06:40:07.127Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/openais-gpt-6-3-astra-fuelling-ai-doomsday-fears-chatgpts-new-ai-model-can-diagnose-car-problems-build-3d-worlds-and-gues",
-     "title": "GPT-6.3 Astra fuelling AI doomsday fears",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/openais-gpt-6-3-astra-fuelling-ai-doomsday-fears-chatgpts-new-ai-model-can-diagnose-car-problems-build-3d-worlds-and-guess-phone-passwords-check-price-features-and-more/articleshow/136831819.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T19:22:34.000Z",
-     "firstSeenAt": "2026-12-17T20:39:21.926Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
-     "title": "US approves natural gas pipeline for Oracle-OpenAI's $165 billion AI data centre project",
-     "url": "https://www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
-     "publisher": "Mint",
-     "at": "2026-12-17T18:37:19.000Z",
-     "firstSeenAt": "2026-12-17T19:25:00.766Z",
      "term": "AI"
     }
    ]
@@ -2861,8 +2861,17 @@
    ]
   },
   "Proptech": {
-   "count": 25,
+   "count": 26,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/ai-job-cuts-slow-bengaluru-property-sales-how-it-workforce-tech-layoffs-impact-housing-market-salary-20-year-home-loans-11797738044671.html",
+     "title": "Could AI job cuts slow Bengaluru home sales? Here's how IT workforce layoffs could impact the housing market",
+     "url": "https://www.livemint.com/money/ai-job-cuts-slow-bengaluru-property-sales-how-it-workforce-tech-layoffs-impact-housing-market-salary-20-year-home-loans-11797738044671.html",
+     "publisher": "Mint",
+     "at": "2026-12-20T04:17:51.000Z",
+     "firstSeenAt": "2026-12-20T05:14:42.850Z",
+     "term": "home sales"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/indian-equities-gold-real-estate-debt-us-markets-which-asset-class-delivered-most-consistent-returns-over-1-20-yrs-11797668417296.html",
      "title": "Indian equities, gold, real estate, debt, US markets: Which asset class delivered most consistent returns over 1–20 yrs?",
@@ -4995,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T01:45:21.435Z"
+ "generatedAt": "2026-12-20T05:41:14.980Z"
 }
