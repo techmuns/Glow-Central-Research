@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T22:33:49.732Z",
+ "newsCapturedAt": "2026-12-20T23:40:37.787Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2058,8 +2058,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/general-news/dunesday-powers-to-biggest-weekend-in-north-american-box-office-history-5767147",
+     "title": "‘Dunesday’ powers to biggest weekend in North American box office history",
+     "url": "https://in.investing.com/news/general-news/dunesday-powers-to-biggest-weekend-in-north-american-box-office-history-5767147",
+     "publisher": "Investing.com",
+     "at": "2026-12-20T16:00:09.000Z",
+     "firstSeenAt": "2026-12-20T23:40:37.787Z",
+     "term": "box office"
+    },
     {
      "id": "business-standard:www.business-standard.com/entertainment/bigg-boss-20-grand-finale-when-and-where-to-watch-salman-khan-s-show-winners-list-nc-126121700799_1.html",
      "title": "Bigg Boss 20 grand finale: JioHotstar streaming and timings",
@@ -4986,5 +4995,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T23:14:19.829Z"
+ "generatedAt": "2026-12-20T23:52:12.725Z"
 }
