@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { readNewsJson, writeNewsJson } from './lib/news-json-storage.mjs';
 import { hydrateJsonShards, shardSpec } from '../public/js/core/json-shards.js';
 import { conditionalJson, readEntry, writeEntry, clearAll } from '../public/js/core/store.js';
-import { checkNewsPublication, carryingDeploy } from './check-news-publication.mjs';
+import { checkNewsPublication, carryingDeploy, awaitPublication } from './check-news-publication.mjs';
 import { withNewsHistory } from '../public/js/data/news-history.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'sattva-news-publication-'));
@@ -120,6 +120,34 @@ try {
     assert.equal((await carryingDeploy({ repository: 'techmuns/Glow-Central-Research', token: 't', sha: C, fetcher: async () => new Response('', { status: 503 }) })).state,
       'unknown', 'an unreadable run list never extends the wait');
     console.log('PASS publication waits past 8 minutes only for a Deploy run that carries the checked commit');
+    // The wait itself, on a fake clock.
+    const MIN = 60000, late = { ok: false, findings: [{ path: 'news.json', code: 'capture-not-published' }] }, good = { ok: true, findings: [] };
+    const drive = async ({ reads, deploys }) => {
+      let t = 0, checks = 0, asks = 0;
+      const report = await awaitPublication({ waitMs: 8 * MIN, deployWaitMs: 16 * MIN, clock: () => t, sleep: async ms => { t += ms; },
+        check: async () => reads(t, checks++), deployState: async () => deploys(t, asks++) });
+      return { report, t, checks, asks };
+    };
+    // The Deploy finishes between the site read and the run-list read: the site is read again.
+    let r0done = false;
+    let r = await drive({ reads: (t, n) => (t >= 9 * MIN && n > 0 && r0done ? good : late), deploys: t => (t >= 9 * MIN ? (r0done = true, { state: 'done' }) : { state: 'running', run: { id: 1, status: 'in_progress' } }) });
+    assert.equal(r.report.ok, true, 'a Deploy that finished after the last reading is followed by a fresh reading, not a failure');
+    // Edge propagation: a few seconds after the Deploy, the site is read for up to two minutes more.
+    let shownAt = null;
+    r = await drive({ reads: t => (shownAt !== null && t >= shownAt + 60000 ? good : late), deploys: t => { shownAt ??= t; return { state: 'done' }; } });
+    assert.equal(r.report.ok, true, 'the site is read again while the deployed copy reaches the edge');
+    r = await drive({ reads: () => late, deploys: () => ({ state: 'done' }) });
+    assert.equal(r.report.ok, false); assert(r.t <= 8 * MIN + 2 * MIN + 30000, 'a finished Deploy that never shows ends the wait about two minutes later');
+    // A carrying Deploy that is still going may extend the wait by the full 16 minutes past the 8.
+    r = await drive({ reads: t => (t >= 22 * MIN ? good : late), deploys: () => ({ state: 'running', run: { id: 2, status: 'queued' } }) });
+    assert.equal(r.report.ok, true, 'a Deploy that takes 22 minutes is waited for (8 + up to 16)');
+    r = await drive({ reads: () => late, deploys: () => ({ state: 'running', run: { id: 2, status: 'queued' } }) });
+    assert.equal(r.report.ok, false); assert(r.t >= 24 * MIN && r.t < 25 * MIN, 'and never past 8 + 16 minutes');
+    r = await drive({ reads: () => late, deploys: () => ({ state: 'none' }) });
+    assert(r.t >= 8 * MIN && r.t < 9 * MIN && r.asks === 1, 'no carrying Deploy: the wait ends at 8 minutes');
+    r = await drive({ reads: () => late, deploys: () => ({ state: 'failed', run: { id: 3 } }) });
+    assert(r.report.findings.some(f => f.code === 'deploy-failed'), 'a failed carrying Deploy is reported');
+    console.log('PASS the publication wait reads the site again after the carrying Deploy, and extends only while it runs');
   }
   let archiveFails = false, indexRevision = 1, headRows = [{ ...row(1), ticker: 'ALPHA' }], notifyBase = () => {};
   const oldStory = { ...row(800), ticker: 'ALPHA', entityId: 'ticker:ALPHA', date: '2020-01-01' };

@@ -21,6 +21,14 @@ export const NEWS_RECOVERY_TARGETS = [
   { file: 'twitter-refresh.yml', path: 'twitter-posts.json', interval: 30 },
   { file: 'telegram-refresh.yml', path: 'telegram-posts.json', interval: 30 },
   { file: 'private-deals-refresh.yml', path: 'private-deals.json', interval: 75, captureClock: 'generatedAt' },
+  // GITHUB DROPS MOST OF THESE SCHEDULES (20 Dec 2026). Filings and four-category trades is timed
+  // every 30 minutes and ran about ten times a day, none after 06:18 UTC that day; Fundamentals'
+  // weekly run never fired on 29 Nov. Recovery runs whenever another collector finishes, so it is
+  // the dependable clock: it starts the job only once the capture is past its own cadence (an hour
+  // for the trades; a week and six hours for the two weekly walks) and nothing is running.
+  { file: 'insider-trades-refresh.yml', path: 'insider-trades.json', interval: 60, inputs: { source: 'auto' } },
+  { file: 'fundamentals-refresh.yml', path: 'fundamentals.json', interval: 7 * 24 * 60 + 360, captureClock: 'fetchedAt' },
+  { file: 'funnel-universe-refresh.yml', path: 'funnel-fundamentals.json', interval: 7 * 24 * 60 + 360, inputs: { source: 'auto' } },
 ];
 const timestamp = (value, now) => {
   const parsed = Date.parse(value || '');

@@ -14,6 +14,7 @@ import { robotsAllows, siteAccess } from './lib/site-access.mjs';
 import { enrichCompanyNews } from './enrich-company-news.mjs';
 import { readJson, writeJson } from './lib/company-capture.mjs';
 import { commitCompanyNewsArchive, companyNewsArchiveRows } from './lib/company-news-archive.mjs';
+import { mergeQueryCheckpoint } from './lib/company-news-publish.mjs';
 
 const day = '2026-09-05', now = Date.parse(`${day}T07:00:00Z`);
 const holdings = [
@@ -198,6 +199,24 @@ for (const reason of ['timeout', 'network', 'http-503', 'needs-ocr', 'robots-unr
   assert.deepEqual(await recheck.check('https://refuses.test/ir'), { ok: true }, 'after a week the robots file is asked again');
   const down = siteAccess({ userAgent: 'X/1', fetcher: async () => { throw Error('offline'); } });
   assert.equal((await down.check('https://down.test/a.pdf')).status, 'unknown', 'an unreachable robots file is not a refusal');
+  // Good headers and then a body that fails mid-file: unknown, asked next run, and the walk goes on.
+  const cut = siteAccess({ userAgent: 'X/1', fetcher: async () => ({ ok: true, status: 200, text: async () => { throw Error('reset'); } }) });
+  assert.deepEqual(await cut.check('https://cut.test/a.pdf'), { ok: false, status: 'unknown', reason: 'robots-unreadable', asked: true },
+    'a robots body that fails to arrive is an unknown answer, not a crash');
+  // A path the robots file disallows is remembered for the week: the next run asks nothing for it.
+  let rules = 0;
+  const rulesFetch = async () => { rules++; return new Response('User-agent: *\nDisallow: /ir\n'); };
+  const first = siteAccess({ userAgent: 'X/1', at: `${day}T07:00:00Z`, now, fetcher: rulesFetch });
+  assert.equal((await first.check('https://rules.test/ir')).reason, 'robots-disallow');
+  assert.equal(first.sites()['rules.test'].disallowed['/ir'], `${day}T07:00:00Z`, 'the disallowed path is saved with its date');
+  const later = siteAccess({ userAgent: 'X/1', saved: first.sites(), now: now + 2 * 3600000, fetcher: rulesFetch });
+  assert.deepEqual(await later.check('https://rules.test/ir'), { ok: false, status: 'refused', reason: 'robots-disallow', asked: false },
+    'two hours later nothing is requested for that page');
+  assert.equal(rules, 1, 'not even the robots file is asked again inside the week');
+  const week = siteAccess({ userAgent: 'X/1', saved: first.sites(), now: now + 8 * 86400000, at: '2026-12-30T07:00:00Z',
+    fetcher: async () => { rules++; return new Response('User-agent: *\nDisallow: /private\n'); } });
+  assert.deepEqual(await week.check('https://rules.test/ir'), { ok: true }, 'after a week the rules are read again and a lifted rule is honoured');
+  assert.equal(week.sites()['rules.test'].disallowed, undefined, 'a lifted disallow is forgotten');
 }
 
 // REFUSED, UNREADABLE, SCANNED AND PENDING DOCUMENTS through the real enrichment stage. Before
@@ -255,6 +274,22 @@ for (const reason of ['timeout', 'network', 'http-503', 'needs-ocr', 'robots-unr
     assert.equal(requests.filter(u => u.startsWith('https://refuses.test/')).length, before, 'no request to a refusing site inside its week');
     const recount = officialCoverage({ entities: [entity], rows: companyNewsArchiveRows(dir), state: readJson(join(dir, 'discovery.json')) });
     assert.equal(recount.documentsRefused, 1); assert.equal(recount.pagesRefused, 2); assert.equal(recount.pagesFailed, 0);
+    // A week later the site lets us in: the page reads, and its refusal is cleared in the saved
+    // checkpoint AND after the publisher merges the new checkpoint over main's older one.
+    const pageKey = `${entity.entityId}|https://refuses.test/ir`;
+    const refusedPage = readJson(join(dir, 'discovery.json')).pages[pageKey];
+    assert.equal(refusedPage.status, 'refused');
+    await enrichCompanyNews({ ...options, now: now + 8 * 86400000,
+      fetcher: async input => (new URL(input).hostname === 'refuses.test'
+        ? (new URL(input).pathname === '/robots.txt' ? new Response('', { status: 404 }) : new Response('<p>No documents this week</p>'))
+        : fetcher(input)) });
+    const readPage = readJson(join(dir, 'discovery.json')).pages[pageKey];
+    assert.equal(readPage.status, 'read', 'a page that now reads is filed as read');
+    const merged = mergeQueryCheckpoint(refusedPage, readPage);
+    assert.equal(merged.status, 'read', 'the publisher merge keeps the newer read, not the older refusal');
+    assert.equal(merged.reason, null); assert.equal(merged.httpStatus, null);
+    const after = officialCoverage({ entities: [entity], rows: companyNewsArchiveRows(dir), state: readJson(join(dir, 'discovery.json')) });
+    assert.equal(after.pagesRefused, 1, 'only the page whose robots file still disallows it stays refused');
   } finally { rmSync(scratch2, { recursive: true, force: true }); }
 }
 

@@ -911,7 +911,22 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   directly). Not in the open data: Choice (stays at Oct), Marcellus, Nuvama. Jio BlackRock and Bandhan
   can come in through the `mf-holdings-drops` release. A run on the 1st refreshes company share counts
   only (nothing read from the open data): they expire after 7 days, and without it the "% of company"
-  column would go blank for about 2 days each month between the 26th and the 5th.
+  column would go blank for about 2 days each month between the 26th and the 5th. The code reviewer's
+  six notes on this PR are fixed: a failed download is named on its row and the run fails so it is
+  retried; a dropped file is merged with the open data by month; a month with unreadable rows is held
+  back; a fund keeps its first name through a rename; two funds with near-identical names are kept
+  apart (this kept 3 fund-months that were being dropped); the collector's check record is cached
+  every run. Still 46 of 58 houses at Nov 2026.
+- **20 Dec 2026 — review notes on the day's merged fixes, checked and fixed** — the code reviewer left
+  notes on #1706, #1709 and #1710 after they merged. Each was checked against main; the real ones are fixed
+  in #1712 (merged 13:58 UTC): (1) the Fundamentals restart sent an input its workflow did not declare, so GitHub
+  would refuse it (HTTP 422) — the input is declared and a test now checks every restart target; (2) the
+  news publication check could fail on a reading taken just before the site update finished — it now reads
+  the site again after the update, and may wait up to 16 more minutes (not 8) while an update carrying the
+  capture is still running; the pass rule is unchanged; (3) a company page refused once kept showing
+  "refused" after it became readable — a good read now clears it; (4) a page a site's robots file forbids
+  is remembered for a week instead of re-asking every 2 hours; (5) a robots file that broke off mid-read
+  crashed the whole news walk — it is now "unknown, try next run".
 
 ## Full transcript (as shared by the user, unedited)
 
