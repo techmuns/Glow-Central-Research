@@ -1343,6 +1343,29 @@
       class="pointer-events-none fixed bottom-4 right-4 z-30 flex w-[min(22rem,calc(100vw-2rem))] flex-col-reverse gap-2"
     ></div>
 
-    <script type="module" src="js/app.js"></script>
+    <script>
+      // A FAILED CODE DOWNLOAD MUST NOT LEAVE THE PAGE ON "Loading…" FOR EVER. If any module of the
+      // app cannot be fetched (a dropped connection, a service-worker read cut off mid-way: CI saw
+      // `/js/ui/column-order.js net::ERR_ABORTED` on 16-19 Dec 2026), the browser abandons the whole
+      // module graph, fires `error` on the script below and never retries. So the page reloads ONCE
+      // by itself; a second failure within a minute shows a message and a Reload button instead of
+      // looping. Only a fetch failure reaches this: an error while the app runs is reported as usual.
+      window.__glowBootFailed = function () {
+        var KEY = 'glow:boot-retry', now = Date.now(), last = 0, stored = false;
+        try {
+          last = Number(sessionStorage.getItem(KEY)) || 0;
+          sessionStorage.setItem(KEY, String(now));
+          stored = sessionStorage.getItem(KEY) === String(now);
+        } catch (e) { /* no session storage: never reload automatically, so it cannot loop */ }
+        if (stored && now - last > 60000) { location.reload(); return; }
+        var app = document.getElementById('app');
+        if (!app) return;
+        app.innerHTML = '<div role="alert" data-boot-failed class="mx-auto max-w-lg px-6 py-24 text-center text-sm text-slate-500">'
+          + 'The dashboard could not finish loading: part of its code did not download. '
+          + '<button type="button" style="border:0;border-radius:8px;padding:5px 12px;background:#6366f1;color:#fff;font-weight:600;cursor:pointer">Reload</button></div>';
+        app.querySelector('button').addEventListener('click', function () { location.reload(); });
+      };
+    </script>
+    <script type="module" src="js/app.js" onerror="window.__glowBootFailed && window.__glowBootFailed()"></script>
   </body>
 </html>

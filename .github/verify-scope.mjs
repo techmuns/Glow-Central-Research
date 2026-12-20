@@ -105,7 +105,7 @@ export const LANES = {
       'browser-tests': [
         'Verify instant repeat visits and interaction cache boundaries',
         'Verify deferred tab interfaces and delayed navigation without user data',
-        'Verify shared early startup reads and active-reader polling',
+        'Verify shared early startup reads, active-reader polling and boot recovery',
         'Verify the shared peer map and the one-pager peers editor across two devices',
         'Verify a 5-Minute Idea generated once is read free on every other device',
       ],
