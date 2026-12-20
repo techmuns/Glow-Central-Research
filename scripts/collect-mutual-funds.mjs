@@ -51,10 +51,10 @@ async function main() {
   if(process.argv.includes('--bootstrap')) {
     console.log('Mutual Funds runs on GitHub Actions; no Cloudflare timer is armed.');return;
   }
-  const source=path.resolve(process.env.AMFIBEAS_PATH||'/tmp/sattva-amfibeas-source');
+  const source=path.resolve(process.env.MF_HOLDINGS_PATH||process.env.AMFIBEAS_PATH||'/tmp/glow-mf-holdings');
   const publish=process.argv.includes('--publish');
   const book=await loadActivePortfolio('public/data/portfolio-companies.json',{live:publish});
-  const {snapshots,amcs}=loadSharedHoldings(source);
+  const {snapshots,amcs,manifest}=loadSharedHoldings(source);
   const denomFile=process.env.MF_DENOMINATORS||'artifacts/mutual-funds-denominators.json';
   const denominators=fs.existsSync(denomFile)?JSON.parse(fs.readFileSync(denomFile)):{};
   const checkFile='artifacts/mutual-funds-share-count-checks.json';
@@ -78,8 +78,8 @@ async function main() {
     if(issues&&amc.status==='ok'){amc.status='partial';amc.partialCheckedAt=amc.checkedAt;amc.lastAttemptAt=amc.lastAttemptAt||amc.checkedAt;amc.checkedAt=null;amc.lastCompleteCheckedAt=null;}
   }
   const meta={state:'complete',checkedAt:amcs.map(c=>c.checkedAt||c.lastAttemptAt).filter(Boolean).sort()[0]||null,
-    targetMonth:targetMonth(),amcs,warnings:warnings.length,source:'AMC monthly portfolio disclosures via AmfiBeas',
-    sourceRevision:process.env.AMFIBEAS_REVISION||null,
+    targetMonth:targetMonth(),amcs,warnings:warnings.length,source:manifest.source||'AMC monthly portfolio disclosures',
+    sourceRevision:process.env.MF_HOLDINGS_REVISION||process.env.AMFIBEAS_REVISION||null,
     retention:'All captured months and corrected company revisions retained; starting history varies by AMC. No claim of an exhaustive archive.'};
   fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/mutual-funds-health.json',JSON.stringify({meta,companies:companies.length,warnings},null,2));
   if(publish) {

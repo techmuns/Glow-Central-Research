@@ -3,6 +3,7 @@
 // Comparisons/history are already computed and retained by the shared collector.
 import { conditionalJson, readEntry, writeEntry } from '../core/store.js';
 import { readableOwnership } from './mutual-funds-ownership.js';
+import { checkedOnSchedule } from './mutual-funds-freshness.js';
 import * as coverage from './coverage.js';
 import * as watchlist from '../core/watchlist.js';
 import { filterByScope, scopeHoldings, holdingMembership, watchScopeCompanies } from './scope.js';
@@ -137,8 +138,7 @@ export function health(m = meta(), now = Date.now()) {
   if (m.readFailed) return 'Read failed · showing saved disclosures';
   if (m.revalidating) return 'Saved disclosures · checking for updates';
   if (!m.checkedAt) return 'Source checks pending';
-  const age = now - Date.parse(m.checkedAt);
-  if (!Number.isFinite(age) || age < -60000 || age > 45 * 60000) return 'Source checks overdue';
+  if (!checkedOnSchedule(m.checkedAt, now)) return 'Source checks overdue';
   const date = new Date(now); date.setUTCDate(1); date.setUTCMonth(date.getUTCMonth() - 1);
   const target = date.toISOString().slice(0, 7), total = m.amcs?.length || 0;
   const current = m.amcs?.filter(a => a.status === 'ok' && a.month === target).length || 0;

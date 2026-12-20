@@ -1,0 +1,191 @@
+// Our own mutual fund holdings collector (20 Dec 2026), offline: constructed open-data files only,
+// no network. Covers the fund-name chains, every publication check, the hold-back at the last good
+// month, months the retained store already holds, the second fund count, a dropped file, the
+// honest request header, and that the files it writes are the ones loadSharedHoldings reads.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { HEADER, isinValid, monthEndDate, canonical, cleanSchemeName, sheetKey, buildAmc, feedFiles, resolveFunds, holdingsCollector, schemeRecord } from './lib/mf-open-holdings.mjs';
+import { readAsset } from './lib/mf-open-holdings-io.mjs';
+import { collect, corporateActions, maturedBy, readDrops, listRelease } from './collect-mf-holdings.mjs';
+import { loadSharedHoldings } from './lib/mutual-funds-feed.mjs';
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mf-holdings-'));
+const now = Date.parse('2026-12-20T06:00:00Z'), target = '2026-11';
+const END = { '2026-09': '2026-09-30', '2026-10': '2026-10-31', '2026-11': '2026-11-30' };
+const RIL = 'INE002A01018', HDFC = 'INE040A01034', ICICI = 'INE090A01021', INFY = 'INE009A01021';
+const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+// One holding row in the open data's 15 columns.
+const row = (amc, month, scheme, sheet, isin, qty, lakh, pct, { name = isin, section = 'Equity', asOn = END[month] } = {}) =>
+  [amc, month, asOn, scheme, sheet, section, '', name, isin, 'Banks', qty, lakh, pct, '', `${amc}-${month}.xlsx`].map(q).join(',');
+const TCS = 'INE467B01029';
+const book = (amc, month, scheme, sheet, opts = {}) => { const [a, b, c] = opts.isins || [RIL, HDFC, ICICI]; return [
+  row(amc, month, scheme, sheet, a, opts.ril ?? 1000, opts.rilLakh ?? 300, 30, opts),
+  row(amc, month, scheme, sheet, b, 2000, 400, 40, opts),
+  row(amc, month, scheme, sheet, c, 1500, 300, opts.lastPct ?? 30, opts)]; };
+const csv = lines => [HEADER.join(','), ...lines].join('\n') + '\n';
+const zst = (file, lines) => fs.writeFileSync(file, zlib.zstdCompressSync(Buffer.from(csv(lines))));
+const parse = text => { const c = holdingsCollector({ from: '2025-11' }); c.push(text); return c.end(); };
+
+// 1. Small rules.
+assert(isinValid(RIL) && !isinValid('INE002A01019') && !isinValid('INE403DO8157'), 'ISIN check digit; a letter O for a zero fails');
+assert(monthEndDate('2026-11-30', '2026-11') && monthEndDate('2026-11-27', '2026-11'), 'The last day, or the last business day before a weekend');
+assert(!monthEndDate('2026-11-25', '2026-11') && !monthEndDate('2026-10-31', '2026-11'), 'Mid-month, or another month, is not a month-end file');
+assert.equal(cleanSchemeName('Fixture Flexi Cap Fund (An open ended dynamic equity scheme)', 'Fixture'), 'Flexi Cap Fund');
+assert.equal(canonical('MO Nifty 50 Index Fund', 'Motilal Oswal Mutual Fund'), canonical('Motilal Oswal Nifty 50 Index Fund', 'Motilal Oswal Mutual Fund'), 'Brand initials are the brand');
+assert.equal(canonical('Fixture Ttl Mkt FOF', 'Fixture'), canonical('Fixture Total Market Fund of Funds', 'Fixture'), 'Abbreviations and "fund of funds"');
+assert.equal(sheetKey('CMFLEXI_31st October 2026'), 'CMFLEXI', 'A dated sheet code keeps its code');
+assert.equal(sheetKey('Sheet3'), null, 'A generic sheet name is no identity');
+assert(maturedBy('Fixture FMP Series 4 - Oct 2026', '2026-11') && !maturedBy('Fixture SDL Apr 2027 Index Fund', '2026-11'), 'A dated name has matured only after its date');
+assert(maturedBy('Fixture Interval Plan 15/10/2026', '2026-10'));
+const quoted = parse(csv([row('fx', '2026-11', 'Fixture Fund, Growth', 'F1', RIL, 1, 1, 100, { name: 'Reliance "RIL"' })]));
+assert.equal(quoted.months.get('2026-11').values().next().value.rows[0].name, 'Reliance "RIL"', 'Quoted fields with commas and quotes parse');
+assert.throws(() => parse('amc,period\nfx,2026-11\n'), /Unexpected open-data header/, 'A changed header is refused, never guessed');
+
+// 2. Names: a renamed fund keeps one chain through its sheet code, and takes the name the store
+// files it under — matched on its holdings in AmfiBeas's last month, whatever the spelling.
+const months = new Map();
+for (const [m, name] of [['2026-09', 'Fixture Bluechip Fund'], ['2026-10', 'Fixture Large Cap Fund'], ['2026-11', 'Fixture Large Cap Fund']]) {
+  months.set(m, parse(csv(book('fx', m, name, 'LARGE'))).months.get(m));
+}
+const resolved = resolveFunds(months, { amcName: 'Fixture', crosswalk: { names: { '2026-10|Fixture Large Cap Fund|LARGE': 'FIXTURE LARGECAP FUND' } } });
+assert.deepEqual([...resolved.months.values()].map(v => v.map(s => s.name)), [['FIXTURE LARGECAP FUND'], ['FIXTURE LARGECAP FUND'], ['FIXTURE LARGECAP FUND']], 'One fund, one name, across a rename');
+const unseen = resolveFunds(months, { amcName: 'Fixture' });
+assert.equal(unseen.months.get('2026-11')[0].name, 'Large Cap Fund', 'A fund AmfiBeas never saw keeps its own current name');
+
+// 3. The checks, one house each. A house whose newest month fails is HELD at its last good month.
+const actions = corporateActions(tmp);
+const house = (lines, opts = {}) => {
+  const file = path.join(tmp, `${opts.asset || 'fx'}.csv.zst`); zst(file, lines);
+  return readAsset(file).then(({ months }) => buildAmc({ asset: opts.asset || 'fx', amcName: 'Fixture', months, legacy: opts.legacy || null,
+    exceptions: opts.exceptions || {}, matured: maturedBy, actions: opts.actions || actions, expected: opts.expected || null, target, now }));
+};
+// Two funds with different holdings (a fund whose holdings now sit in another is a merger).
+const three = (m, extra = {}) => [...book('fx', m, 'Fixture Flexi Cap Fund', 'FLEXI', extra[m]?.flexi), ...book('fx', m, 'Fixture Large Cap Fund', 'LARGE', { isins: [INFY, TCS, HDFC], ...extra[m]?.large })];
+const good = await house([...three('2026-09'), ...three('2026-10'), ...three('2026-11')]);
+assert.equal(good.check.status, 'ok'); assert.equal(good.check.month, '2026-11'); assert.equal(good.check.reason, null); assert.equal(good.check.schemeCount, 2);
+assert.equal(good.snapshot.asOfMonth, '2026-11'); assert.equal(good.snapshot.history.length, 2, 'Every good month is written');
+assert.equal(good.snapshot.schemes[0].holdings[0].marketValueCr, 3, 'Lakh is converted to crore');
+const heldBy = async (lines, check, opts) => {
+  const b = await house(lines, opts);
+  assert.equal(b.check.month, '2026-10', `${check}: held at the last good month`);
+  assert.equal(b.check.heldBack?.month, '2026-11'); assert.equal(b.check.heldBack.findings[0].check, check);
+  assert.equal(b.check.reason, 'held-at-last-good-month'); assert.equal(b.snapshot.asOfMonth, '2026-10', `${check}: the failed month is not published`);
+  return b;
+};
+await heldBy([...three('2026-10'), ...three('2026-11', { '2026-11': { flexi: { lastPct: 0 } } })], 'weights');
+await heldBy([...three('2026-10'), ...three('2026-11').map(l => l.replace('2026-11-30', '2026-11-14'))], 'date');
+await heldBy([...three('2026-10'), ...three('2026-11'), row('fx', '2026-11', 'Fixture Flexi Cap Fund', 'FLEXI', 'INE002A01019', 1, 0, 0)], 'isin');
+await heldBy([...three('2026-10'), ...book('fx', '2026-11', 'Fixture Flexi Cap Fund', 'FLEXI')], 'fund-count');
+const merged = await house([...three('2026-10'), ...book('fx', '2026-11', 'Fixture Large Cap Fund', 'LARGE', { isins: [INFY, TCS, HDFC] }), ...book('fx', '2026-11', 'Fixture Focused Fund', 'FOCUS')]);
+assert.equal(merged.check.month, '2026-11', 'A fund whose holdings now sit in another fund was merged or renamed, not lost');
+// Share count doubled, value unchanged, no bonus on record: a unit error in the file.
+const jump = { '2026-11': { flexi: { ril: 2000 } } };
+const jumped = await heldBy([...three('2026-10'), ...three('2026-11', jump)], 'share-count');
+assert.match(jumped.check.heldBack.findings[0].detail, /×2\.00/);
+const withBonus = await house([...three('2026-10'), ...three('2026-11', jump)], { actions: (isin, from, to) => isin.slice(0, 7) === RIL.slice(0, 7) && from < '2026-11-20' && to >= '2026-11-20' });
+assert.equal(withBonus.check.month, '2026-11', 'A bonus on record explains the jump');
+// Reviewed exceptions: a placeholder code in a TREPS line, an arbitrage fund that does not add to 100%.
+const ex = { all: { codeSections: ['treps'], weightNamePatterns: ['arbitrage'] } };
+const excepted = await house([...three('2026-10'), ...three('2026-11'), row('fx', '2026-11', 'Fixture Flexi Cap Fund', 'FLEXI', 'TREP011225', 1, 0, 0, { section: 'TREPS' }),
+  ...book('fx', '2026-10', 'Fixture Arbitrage Fund', 'ARB', { lastPct: 2 }), ...book('fx', '2026-11', 'Fixture Arbitrage Fund', 'ARB', { lastPct: 2 })], { exceptions: ex });
+assert.equal(excepted.check.month, '2026-11', 'Reviewed exceptions pass'); assert.equal(excepted.check.schemeCount, 3);
+// A missing fund is explained when it matured, or publishes only at quarter ends.
+const matured = await house([...three('2026-10'), ...book('fx', '2026-10', 'Fixture FMP Series 4 - Oct 2026', 'FMP4'), ...three('2026-11')]);
+assert.equal(matured.check.month, '2026-11', 'A matured fund is not a drop');
+const quarterly = await house([...three('2026-09'), ...book('fx', '2026-09', 'Fixture Nifty 500 Index Fund', 'N500'), ...three('2026-10'), ...three('2026-11')]);
+assert.equal(quarterly.check.month, '2026-11', 'A fund seen only at a quarter end may skip a month');
+// A month before the newest that failed is skipped and named; the newest good month still publishes.
+const skipped = await house([...three('2026-09'), ...three('2026-10', { '2026-10': { flexi: { lastPct: 0 } } }), ...three('2026-11')]);
+assert.equal(skipped.check.month, '2026-11'); assert.equal(skipped.check.skippedMonths[0].month, '2026-10');
+assert.deepEqual([skipped.snapshot.asOfMonth, ...skipped.snapshot.history.map(h => h.asOfMonth)], ['2026-11', '2026-09'], 'The failed month is left out, never published');
+// Only months after the last one the store holds are written: a stored month is never replaced,
+// and never sent again under another spelling (which would count its shares twice).
+const legacyAt = month => ({ month, byCanon: {}, names: { [`2026-10|Fixture Flexi Cap Fund|FLEXI`]: 'FIXTURE FLEXICAP FUND' } });
+const stored = await house([...three('2026-09'), ...three('2026-10'), ...three('2026-11')], { legacy: legacyAt('2026-10') });
+assert.deepEqual([stored.snapshot.asOfMonth, ...stored.snapshot.history.map(h => h.asOfMonth)], ['2026-11'], 'Stored months are left to the store');
+assert(stored.snapshot.schemes.some(s => s.schemeName === 'FIXTURE FLEXICAP FUND'), 'and November carries the name October is stored under');
+const caughtUp = await house([...three('2026-10'), ...three('2026-11')], { legacy: legacyAt('2026-11') });
+assert.equal(caughtUp.check.status, 'ok'); assert.equal(caughtUp.snapshot.schemes.length, 0, 'Nothing newer than the store: an empty month, nothing replaced');
+const behind = await house([...three('2026-09')], { legacy: legacyAt('2026-10') });
+assert.equal(behind.check.month, '2026-10'); assert.equal(behind.check.reason, 'not-newer-than-stored', 'The open data behind the store never moves a house backwards');
+// A second fund count: a house read in part is never complete.
+const half = await house([...three('2026-10'), ...three('2026-11')], { expected: { count: 5, months: ['2026-10'], source: 'fixture' } });
+assert.equal(half.check.status, 'partial'); assert.equal(half.check.reason, 'fewer-funds-than-second-source'); assert.equal(half.check.secondSource.published, 2);
+// Not yet published: the open data is at October.
+const october = await house([...three('2026-09'), ...three('2026-10')]);
+assert.equal(october.check.reason, 'source-not-yet-published'); assert.equal(october.check.status, 'ok');
+
+// Futures are exposure, not shares; one owned share printed in two sections is one holding.
+const hedged = schemeRecord({ name: 'Fixture Balanced Advantage Fund', sheet: 'BAF', asOn: new Map([['2026-11-30', 3]]), sources: new Set(), rows: [
+  { section: 'Equity', isin: RIL, name: 'Reliance', quantity: '1000', valueLakh: '300', pct: '30' },
+  { section: 'Arbitrage', isin: RIL, name: 'Reliance', quantity: '500', valueLakh: '150', pct: '15' },
+  { section: 'Derivatives', isin: RIL, name: 'Reliance Dec26 Fut', quantity: '500', valueLakh: '-150', pct: '-15' }] }, { checkedAt: null, sourceUrl: null });
+assert.deepEqual(hedged.holdings.filter(h => h.isin === RIL).map(h => h.quantity), [1500], 'Owned lines add');
+assert.equal(hedged.holdings.find(h => h.underlyingIsin === RIL).isin, '', 'A futures line keeps its company only as its underlying');
+
+// 4. The feed is exactly what loadSharedHoldings reads.
+const writeFeed = (dir, feed) => {
+  const d = path.join(dir, 'public/amc-holdings'); fs.mkdirSync(d, { recursive: true });
+  for (const f of feed.files) fs.writeFileSync(path.join(d, f.file), f.body);
+  fs.writeFileSync(path.join(d, 'index.json'), JSON.stringify(feed.index)); fs.writeFileSync(path.join(d, 'coverage.json'), JSON.stringify(feed.coverage));
+};
+const feedDir = path.join(tmp, 'feed');
+const feed = feedFiles({ built: [good, { ...half, slug: 'half', check: { ...half.check, slug: 'half' }, snapshot: { ...half.snapshot, amcSlug: 'half' } }], directory: { status: 'ok' }, now, target });
+writeFeed(feedDir, feed);
+const loaded = loadSharedHoldings(feedDir, { now });
+assert.deepEqual(loaded.amcs.map(a => [a.slug, a.status, a.month]), [['fx', 'ok', '2026-11'], ['half', 'partial', '2026-11']]);
+assert.equal(loaded.snapshots.length, 2); assert.equal(feed.coverage.licence.licence, 'MIT');
+const stale = feedFiles({ built: [good], directory: { status: 'stale' }, now, target });writeFeed(path.join(tmp, 'stale'), stale);
+assert.equal(loadSharedHoldings(path.join(tmp, 'stale'), { now }).amcs[0].status, 'partial', 'A stopped open-data source never reads as complete');
+
+// 5. End to end, offline: local files, the manifest, a dropped file, a house only the store has.
+const root = path.join(tmp, 'root'), assets = path.join(tmp, 'assets'), manifests = path.join(tmp, 'manifests'), drops = path.join(tmp, 'drops');
+for (const d of [assets, manifests, path.join(root, 'scripts/fixtures/mf-holdings'), path.join(drops, 'jio-blackrock/2026-11')]) fs.mkdirSync(d, { recursive: true });
+fs.writeFileSync(path.join(root, 'scripts/fixtures/mf-holdings/legacy-amfibeas.json'), JSON.stringify({ amcs: {
+  fx: { name: 'Fixture Mutual Fund', funds: {}, byCanon: {}, bySheet: {}, recentFundCount: 2 },
+  'jio-blackrock': { name: 'Jio BlackRock Mutual Fund', month: '2026-10', funds: {}, byCanon: {}, bySheet: {} },
+  choice: { name: 'Choice Mutual Fund', month: '2026-10', funds: {}, byCanon: {}, bySheet: {} } } }));
+fs.copyFileSync('scripts/fixtures/mf-holdings/exceptions.json', path.join(root, 'scripts/fixtures/mf-holdings/exceptions.json'));
+zst(path.join(assets, 'fx.csv.zst'), [...three('2026-10'), ...three('2026-11')]);
+zst(path.join(assets, 'jioblackrock.csv.zst'), book('jioblackrock', '2026-10', 'Jio BlackRock Flexi Cap Fund', 'JFC'));
+fs.writeFileSync(path.join(manifests, 'fx.csv'), 'period,filename,url,sha256,fetched\n2026-11,fx-2026-11.xlsx,https://fixture.example/fx-nov.xlsx,00,2026-12-08\n');
+fs.writeFileSync(path.join(manifests, 'jioblackrock.csv'), 'period,filename,url,sha256,fetched\n');
+fs.writeFileSync(path.join(drops, 'jio-blackrock/2026-11/portfolio.csv'), csv([...book('jioblackrock', '2026-10', 'Jio BlackRock Flexi Cap Fund', 'JFC'), ...book('jioblackrock', '2026-11', 'Jio BlackRock Flexi Cap Fund', 'JFC')]));
+assert.deepEqual([...(await readDrops(drops)).get('jio-blackrock').keys()], ['2026-11'], 'A dropped file adds only its own month');
+const out = path.join(tmp, 'out');
+const noNetwork = async url => { throw Error(`no network in this test: ${url}`); };
+const { feed: built, report } = await collect({ now, root, fetcher: noNetwork, env: { MF_HOLDINGS_PATH: out, MF_HOLDINGS_CACHE: path.join(tmp, 'cache'),
+  MF_HOLDINGS_ASSETS_DIR: assets, MF_HOLDINGS_MANIFEST_DIR: manifests, MF_HOLDINGS_DROPS: drops } });
+const bySlug = Object.fromEntries(built.coverage.amcs.map(a => [a.slug, a]));
+assert.equal(bySlug.fx.month, '2026-11'); assert.equal(bySlug.fx.status, 'ok');
+assert.equal(bySlug['jio-blackrock'].month, '2026-11'); assert.equal(bySlug['jio-blackrock'].source, 'dropped-file', 'A dropped newer month wins over the open data');
+assert.equal(bySlug.choice.reason, 'not-in-open-data'); assert.equal(bySlug.choice.month, '2026-10', 'A house only the store has keeps its stored month, named as such');
+assert.equal(report.target, target);
+const fxFile = JSON.parse(fs.readFileSync(path.join(out, 'public/amc-holdings/fx.json')));
+assert.equal(fxFile.sourceUrl, 'https://fixture.example/fx-nov.xlsx', 'Each month links to the fund house\'s own file');
+assert.equal(loadSharedHoldings(out, { now }).amcs.length, 3, 'The collector writes a feed the importer accepts');
+
+// 6. An honest request: our own name, no browser label, GitHub hosts only.
+let seen;
+await listRelease({ fetcher: async (url, opts) => { seen = { url: String(url), ua: opts.headers['user-agent'], auth: opts.headers.authorization };
+  return Response.json({ assets: [{ name: 'fx.csv.zst', size: 10, updated_at: '2026-12-19T00:00:00Z', digest: 'sha256:' + '0'.repeat(64), browser_download_url: 'https://github.com/x' }] }); }, token: 'fixture' });
+assert.match(seen.ua, /^GlowResearch-MFHoldings\//); assert(!/Mozilla|Chrome|Safari/.test(seen.ua), 'No browser label');
+assert.equal(seen.auth, 'Bearer fixture', 'The token goes to api.github.com only');
+await assert.rejects(listRelease({ fetcher: async () => Response.json({}), token: null }), /lists no holdings files/);
+const source = fs.readFileSync('scripts/collect-mf-holdings.mjs', 'utf8') + fs.readFileSync('scripts/lib/mf-open-holdings.mjs', 'utf8');
+assert(!/Mozilla|Chrome\//.test(source), 'No browser label anywhere in the collector');
+
+// 7. Nothing private and nothing raw: the reviewed fixtures name market securities only.
+const fixtures = fs.readdirSync('scripts/fixtures/mf-holdings');
+assert(fixtures.every(f => f.endsWith('.json') && fs.statSync(path.join('scripts/fixtures/mf-holdings', f)).size < 1024 * 1024), 'Only small reviewed JSON fixtures are committed');
+const ignore = fs.readFileSync('.gitignore', 'utf8');
+assert(/data-drops\//.test(ignore), 'Dropped files are never committed');
+const wf = fs.readFileSync('.github/workflows/mutual-funds-refresh.yml', 'utf8');
+assert(!/AMFIBEAS_PATH|git clone|repository: techmuns\/AmfiBeas/.test(wf), 'The workflow no longer clones AmfiBeas');
+assert.match(wf, /cron: '43 3 5-25 \* \*'/); assert.match(wf, /cron: '17 4 26 \* \*'/);
+assert(!/\*\/15/.test(wf), 'No 15-minute timer');
+fs.rmSync(tmp, { recursive: true, force: true });
+console.log('PASS MF holdings collector: fund-name chains, date/weights/ISIN/fund-count/share-count checks with reviewed exceptions, hold-back at the last good month, stored months left alone, second fund count, drops, honest requests, and a feed the importer accepts');

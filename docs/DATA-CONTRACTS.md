@@ -6052,6 +6052,31 @@ preserve the last good company data. The durable timer and source health are exp
 at `/api/mutual-funds/health`. See [Mutual Fund ownership](MUTUAL-FUNDS.md) for calculation,
 publication, retention and incomplete-source boundaries.
 
+### The holdings feed our collector writes (20 December 2026)
+
+`scripts/collect-mf-holdings.mjs` writes `<MF_HOLDINGS_PATH>/public/amc-holdings/` in the shape
+`loadSharedHoldings` (`scripts/lib/mutual-funds-feed.mjs`) has always read (schemaVersion 1):
+`coverage.json`, `index.json` and one `<slug>.json` per fund house with its byte count and SHA-256
+in `coverage.files`. A runner temp directory, never committed. Fields it adds to each
+`coverage.amcs[]` check, all read by the Coverage panel's note (`coverageNote` in
+`public/js/data/mutual-funds-coverage.js`):
+
+| field | meaning |
+| --- | --- |
+| `source` | `open-data` (captn3m0/india-mutual-funds-info) or `dropped-file` (a person's file) |
+| `asset` | the open-data file it came from (`hdfc`, `jioblackrock`, …) |
+| `heldBack` | `{month, findings[{check, detail}]}` — the newest month failed a check; `month` above is the last good one |
+| `skippedMonths` | earlier months that failed a check, each with its findings; never published |
+| `secondSource` | `{count, months, source, published}` — the fund count to compare with (AmfiBeas's last three months) |
+| `reason` | `held-at-last-good-month`, `fewer-funds-than-second-source` (status `partial`), `source-not-yet-published`, `not-in-open-data` (a house only the retained store has), `no-month-passed-checks`, `replaced-file-pending` |
+| `replacedFilePending` | a file changed upstream for a house already at the month; read by the monthly full re-read |
+| `excludedSheets` | sheets in the newest file dated outside the month (a wound-up scheme repeating an old date) |
+
+`coverage.licence` is `{data, licence: 'MIT', notice}` and `coverage.directory.status` is `stale`
+(`open-data-not-refreshed`) when no open-data file has changed for ten days, which downgrades every
+house to partial exactly as an interrupted AmfiBeas capture did. A scheme's `sourceUrl` is the fund
+house's own file for that month, from the open data's manifest.
+
 
 ### AI Alert story reading (23 September 2026)
 

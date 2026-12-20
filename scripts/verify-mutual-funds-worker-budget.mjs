@@ -10,6 +10,7 @@
 // and a page kept at the edge only for as long as it provably stays the same.
 // Offline: no Worker, no network.
 import assert from 'node:assert/strict';
+import {MF_CHECK_MAX_AGE_MS} from '../public/js/data/mutual-funds-freshness.js';
 import fs from 'node:fs';
 import {readerKeys,encode64} from '../worker/mutual-funds-seal.mjs';
 import {sealBackgroundView} from './lib/github-background-views.mjs';
@@ -119,10 +120,13 @@ for(const order of [['?isins=',''],['','?isins='],['?isins=,',''],['?isins=&curs
   assert.equal(scoped.rows.length,0,`${order} — the empty company scope has no rows`);
   assert(open.rows.length>0,`${order} — the unscoped page is not served the empty scope's answer`);
 }
-// A fund house whose last check turns 45 minutes old within 20 s: kept for none of it.
-const edgeOf=new Date(now-45*60000+20000).toISOString();
-const turning={...index.meta,amcs:index.meta.amcs.map((a,i)=>i?a:{...a,checkedAt:edgeOf,lastAttemptAt:edgeOf})};
-assert.equal(pageStableFor(turning,sorted.slice(0,250),Date.now()),0,'A page about to change is not kept');
+// A fund house whose last check reaches its limit within 20 s: kept for none of it. The limit
+// follows the collector's timetable (mutual-funds-freshness.js): 26 hours from the 5th to the 25th
+// (IST), when it moves with the clock; outside that the 25th's check stands until the 5th.
+const inWindow=Date.parse('2026-12-10T06:00:00Z'),outside=Date.parse('2026-12-27T06:00:00Z');
+const turnAt=t=>({...index.meta,amcs:index.meta.amcs.map((a,i)=>i?a:{...a,checkedAt:t,lastAttemptAt:t})});
+assert.equal(pageStableFor(turnAt(stamp(inWindow-MF_CHECK_MAX_AGE_MS+20000)),sorted.slice(0,250),inWindow),0,'A page about to change is not kept');
+assert.equal(pageStableFor(turnAt(stamp(Date.parse('2026-12-25T04:00:00Z'))),sorted.slice(0,250),outside),300,'Outside the daily window the 25th check does not turn');
 assert.equal(pageStableFor(index.meta,sorted.slice(250,500),Date.now()),300);
 assert.equal(pageStableFor(index.meta,[rows[7]],Date.now()),300,'Row 7 turns stale after the longest window');
 assert.equal(pageStableFor(index.meta,[{...rows[7],denominator:{...rows[7].denominator,checkedAt:stamp(Date.now()-SHARE_COUNT_MAX_AGE+90000)}}],Date.now()),60,'A share count turning stale in 90 s keeps the page 60 s');
