@@ -26,7 +26,8 @@ concurrency:
 jobs:
   publication:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The publication wait is at most 8 + 16 minutes, and the browser probe follows it.
+    timeout-minutes: 45
     steps:
       # Never execute a workflow_run artifact or code supplied by its triggering run.
       - uses: actions/checkout@v5
@@ -38,7 +39,8 @@ jobs:
       - name: Verify news reached the customer-facing site
         env:
           PUBLICATION_WAIT_MS: '480000'
-          # Beyond 8 minutes only while a Deploy run that includes this commit is still queued or running.
+          # Up to 16 minutes MORE, only while a Deploy run that includes this commit is still queued
+          # or running (Deploys queue one at a time; on 20 Dec one took 25 minutes from its first queue).
           PUBLICATION_DEPLOY_WAIT_MS: '960000'
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/check-news-publication.mjs

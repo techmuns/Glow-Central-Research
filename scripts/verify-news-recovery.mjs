@@ -211,4 +211,15 @@ try {
     assert.match(step, new RegExp(`run: node scripts/request-follow-ups\\.mjs .*deploy\\.yml${pooled.includes(target.file) ? ' alert-pool-refresh\\.yml' : ''}\\n`), target.file);
   }
   console.log('PASS token-dispatched captures request Deploy and the alert pool themselves, once, and only when their completion cannot.');
+  // GitHub answers HTTP 422 to a dispatch that sends an input the workflow does not declare, so a
+  // recovery target that never declared `source` could never be started (Fundamentals, 20 Dec 2026).
+  for (const target of NEWS_RECOVERY_TARGETS) {
+    if (target.file === 'tradingview-news-refresh.yml') continue; // dispatched with no inputs
+    const text = readFileSync(new URL(`../.github/workflows/${target.file}`, import.meta.url), 'utf8');
+    const dispatch = text.slice(text.indexOf('workflow_dispatch:'));
+    const declared = dispatch.match(/^\s+inputs:\n((?:\s{6}\S[^\n]*:\n(?:\s{8,}[^\n]*\n)*)+)/m)?.[1] || '';
+    for (const key of Object.keys({ source: 'recovery', ...(target.inputs || {}) }))
+      assert.match(declared, new RegExp(`^\\s{6}${key}:`, 'm'), `${target.file} declares the ${key} input recovery sends`);
+  }
+  console.log('PASS every recovery dispatch sends only inputs its workflow declares.');
 }

@@ -70,28 +70,48 @@ export async function carryingDeploy({ repository, token, sha, fetcher = fetch }
   } catch (error) { return { state: 'unknown', detail: error.message }; }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const waitMs = Math.min(8 * 60000, Math.max(0, Number(process.env.PUBLICATION_WAIT_MS || 0)));
-  // Past the base wait, only a Deploy run carrying this commit that is still going may extend it.
-  const deployWaitMs = Math.min(16 * 60000, Math.max(waitMs, Number(process.env.PUBLICATION_DEPLOY_WAIT_MS || 0)));
-  const started = Date.now(), until = started + waitMs, hardUntil = started + deployWaitMs;
-  let head = null;
-  try { head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* no checkout */ }
-  let report, deploy = null;
+// THE WAIT. Up to `waitMs` for normal publication; past it, up to a further `deployWaitMs` but only
+// while a Deploy run carrying the checked commit is queued or running. A Deploy can finish between a
+// snapshot read and the run-list read, so a finished one ends the wait only after the site has been
+// read again (and, for edge propagation, for up to `settleMs` more): the answer is always a reading
+// taken after the deploy, never the one taken before it (20 Dec 2026).
+export async function awaitPublication({ check, deployState, waitMs, deployWaitMs, settleMs = 120000,
+  clock = Date.now, sleep = ms => new Promise(r => setTimeout(r, ms)), log = () => {} }) {
+  const started = clock(), until = started + waitMs, hardUntil = until + deployWaitMs;
+  let report, deploy = null, settledFrom = 0;
   do {
-    report = await checkNewsPublication({ dataDir: fileURLToPath(new URL('../public/data/', import.meta.url)),
-      base: process.env.NEWS_PUBLICATION_BASE || 'https://glow-central-research.tech-441.workers.dev' });
+    report = await check();
     if (report.ok || report.findings.some(f => f.code !== 'capture-not-published')) break;
-    if (Date.now() >= until) {
-      if (Date.now() >= hardUntil) break;
-      deploy = await carryingDeploy({ repository: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN, sha: head });
+    const now = clock();
+    if (settledFrom) {
+      if (now - settledFrom >= settleMs || now >= hardUntil) break;
+      log('The Deploy carrying this commit has finished; reading the site again.');
+    } else if (now >= until) {
+      if (now >= hardUntil) break;
+      deploy = await deployState();
+      if (deploy.state === 'done') { settledFrom = clock(); continue; }
       if (deploy.state !== 'running') break;
-      console.log(`A Deploy run carrying ${head.slice(0, 9)} is ${deploy.run.status} (run ${deploy.run.id}); waiting for it, no production action is requested.`);
-    } else console.log('Awaiting normal Git publication; no production action is requested.');
-    await new Promise(resolve => setTimeout(resolve, Math.max(1000, Math.min(30000, (Date.now() < until ? until : hardUntil) - Date.now()))));
+      log(`A Deploy run carrying this commit is ${deploy.run.status} (run ${deploy.run.id}); waiting for it, no production action is requested.`);
+    } else log('Awaiting normal Git publication; no production action is requested.');
+    const target = settledFrom ? Math.min(hardUntil, settledFrom + settleMs) : clock() < until ? until : hardUntil;
+    await sleep(Math.max(1000, Math.min(30000, target - clock())));
   } while (true);
   if (!report.ok && deploy && deploy.state !== 'unknown') report.deploy = deploy;
   if (!report.ok && deploy?.state === 'failed') report.findings.push({ path: 'deploy', code: 'deploy-failed', run: deploy.run.id });
+  return report;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const waitMs = Math.min(8 * 60000, Math.max(0, Number(process.env.PUBLICATION_WAIT_MS || 0)));
+  // Past the base wait, only a Deploy run carrying this commit that is still going may extend it,
+  // by at most this much more.
+  const deployWaitMs = Math.min(16 * 60000, Math.max(0, Number(process.env.PUBLICATION_DEPLOY_WAIT_MS || 0)));
+  let head = null;
+  try { head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* no checkout */ }
+  const report = await awaitPublication({ waitMs, deployWaitMs, log: line => console.log(line),
+    check: () => checkNewsPublication({ dataDir: fileURLToPath(new URL('../public/data/', import.meta.url)),
+      base: process.env.NEWS_PUBLICATION_BASE || 'https://glow-central-research.tech-441.workers.dev' }),
+    deployState: () => carryingDeploy({ repository: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN, sha: head }) });
   console.log(JSON.stringify(report));
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
     `## News delivery to customers\n\n${report.ok ? 'Published captures and all referenced parts verified.' : 'Publication incomplete; customer data is not confirmed current.'}\n\n${report.findings.map(f => `- ${f.path}: ${f.code}`).join('\n')}\n`);
