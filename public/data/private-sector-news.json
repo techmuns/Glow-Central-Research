@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T12:17:31.037Z",
+ "newsCapturedAt": "2026-12-20T13:32:27.826Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 78,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/rooftop-solar-installations-may-slow-after-march-2027-as-subsidy-rules-tighten-bernstein/articleshow/136894418.cms",
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 417,
+   "count": 415,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-needs-measured-regulation-not-heavy-handed-rules-zscaler-ceo-126122000282_1.html",
@@ -2058,7 +2058,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 23,
+   "count": 21,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-3rd-odi-live-streaming-when-where-to-watch-series-decider-live-in-india-check-match-time-tv-channel-pitch-report-we",
@@ -2248,24 +2248,6 @@
      "at": "2026-11-22T09:36:49.000Z",
      "firstSeenAt": "2026-11-22T10:39:57.995Z",
      "term": "streaming"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/entertainment/om-operation-mole-box-office-day-1-dhanush-mammootty-film-starts-strong-nc-126112001030_1.html",
-     "title": "OM: Operation Mole box office Day 1: Dhanush-Mammootty film starts strong",
-     "url": "https://www.business-standard.com/entertainment/om-operation-mole-box-office-day-1-dhanush-mammootty-film-starts-strong-nc-126112001030_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-20T13:25:31.000Z",
-     "firstSeenAt": "2026-11-20T15:03:54.072Z",
-     "term": "box office"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-list-of-new-otts-to-watch-on-various-platforms-126112001014_1.html",
-     "title": "OTT releases this week: List of new OTTs to watch on various platforms",
-     "url": "https://www.business-standard.com/entertainment/ott-releases-this-week-list-of-new-otts-to-watch-on-various-platforms-126112001014_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-20T13:17:31.000Z",
-     "firstSeenAt": "2026-11-20T15:03:54.072Z",
-     "term": "OTT"
     }
    ]
   },
@@ -4551,6 +4533,15 @@
    "count": 12,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/markets/ipo/india-s-largest-power-discom-msedcl-plans-10-000-crore-ipo-in-march-126122000531_1.html",
+     "title": "India's largest power discom MSEDCL plans ₹10,000 crore IPO in March",
+     "url": "https://www.business-standard.com/markets/ipo/india-s-largest-power-discom-msedcl-plans-10-000-crore-ipo-in-march-126122000531_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-20T12:38:32.000Z",
+     "firstSeenAt": "2026-12-20T13:32:27.826Z",
+     "term": "discom"
+    },
+    {
      "id": "business-standard:www.business-standard.com/industry/news/powergrid-launches-440-crore-14-mw-sovereign-data-centre-in-manesar-126121801267_1.html",
      "title": "Power Grid launches ₹440 crore, 14 MW sovereign data centre in Manesar",
      "url": "https://www.business-standard.com/industry/news/powergrid-launches-440-crore-14-mw-sovereign-data-centre-in-manesar-126121801267_1.html",
@@ -4648,20 +4639,11 @@
      "at": "2026-11-21T09:00:43.000Z",
      "firstSeenAt": "2026-11-21T10:35:46.361Z",
      "term": "discom"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/auto/discoms-not-cooperative-on-ev-charging-infra-says-pm-adviser-tarun-kapoor-126112000991_1.html",
-     "title": "Discoms not cooperative on EV charging infra, says PM adviser Tarun Kapoor",
-     "url": "https://www.business-standard.com/industry/auto/discoms-not-cooperative-on-ev-charging-infra-says-pm-adviser-tarun-kapoor-126112000991_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-20T13:01:23.000Z",
-     "firstSeenAt": "2026-11-20T13:13:23.058Z",
-     "term": "Discoms"
     }
    ]
   },
   "Infrastructure": {
-   "count": 41,
+   "count": 40,
    "items": [
     {
      "id": "mint:www.livemint.com/money/couple-pays-5-2-lakh-for-a-26-lakh-bungalow-in-2018-finds-no-construction-after-4-years-wins-refund-with-interest-11797618706535.html",
@@ -4977,5 +4959,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T12:25:20.843Z"
+ "generatedAt": "2026-12-20T13:33:37.114Z"
 }
