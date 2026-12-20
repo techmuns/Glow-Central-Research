@@ -60,7 +60,12 @@ assert.equal(imp([run(121,{conclusion:'failure'})]).reason,'daily-check','then t
 assert.equal(imp(streak(3,130)).reason,'attempts-used','At most three attempts a day');
 assert.equal(imp([run(1,{status:'in_progress',conclusion:null})]).reason,'already-running');
 const at3=Date.parse('2026-11-03T06:00:00Z'),at27=Date.parse('2026-10-27T06:00:00Z');
-assert.equal(imp([run(24*60)],at3).reason,'outside-collection-window','Nothing is due before the 5th');
+// The 1st to the 4th: one share-count run (no open-data read), because share counts expire after
+// seven days and the 26th to the 5th is nine or ten.
+assert.deepEqual(imp([run(3*24*60,{createdAt:iso(at3-3*86400000),updatedAt:iso(at3-3*86400000)})],at3).inputs,{mode:'shares'},'Before the 5th only the share counts are due');
+const at1=Date.parse('2026-11-01T06:00:00Z');
+assert.equal(imp([{...run(0),createdAt:iso(at1-3600000),updatedAt:iso(at1-3600000)}],at3).reason,'share-counts-done','A successful run since the 1st refreshed them');
+assert.equal(imp([{...run(0),conclusion:'failure',createdAt:iso(at3-3600000),updatedAt:iso(at3-3600000)}],at3).reason,'failure-backoff','A failed share-count run waits two hours too');
 const titled=(t,age,at,extra={})=>({...run(0),id:7,createdAt:iso(at-age*60000),updatedAt:iso(at-age*60000),title:t,...extra});
 assert.deepEqual(imp([titled('Mutual Fund capture · schedule · missing',60,at27)],at27).inputs,{mode:'full'},'The 26th onwards: one full re-read');
 assert.equal(imp([titled('Mutual Fund capture · schedule · full',24*60,at27)],at27).reason,'monthly-full-done');

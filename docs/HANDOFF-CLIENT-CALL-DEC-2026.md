@@ -909,7 +909,9 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   missing, though it still runs), Unifi (a fund adds to 68%). Open data still at Oct: Jio BlackRock,
   Sundaram, Carnelian, Lakshya. Bandhan partial (23 of ~78; its site terms forbid copying, so not read
   directly). Not in the open data: Choice (stays at Oct), Marcellus, Nuvama. Jio BlackRock and Bandhan
-  can come in through the `mf-holdings-drops` release.
+  can come in through the `mf-holdings-drops` release. A run on the 1st refreshes company share counts
+  only (nothing read from the open data): they expire after 7 days, and without it the "% of company"
+  column would go blank for about 2 days each month between the 26th and the 5th.
 
 ## Full transcript (as shared by the user, unedited)
 

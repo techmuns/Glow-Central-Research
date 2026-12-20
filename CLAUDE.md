@@ -1229,7 +1229,7 @@ wherever the window is longest, which is a fact about the calendar rather than a
 
 techmuns/AmfiBeas stopped on 26 Nov 2026. `scripts/collect-mf-holdings.mjs` builds the same feed
 files from open data (captn3m0/india-mutual-funds-info, MIT; its data files only) once a day from the
-5th to the 25th and in full on the 26th (`mutual-funds-refresh.yml`); the page and retained store are
+5th to the 25th, in full on the 26th, and for share counts only on the 1st (`mutual-funds-refresh.yml`); the page and retained store are
 unchanged. A fund house is published only when its newest month passes five checks (month-end date,
 weights ≈100%, valid ISINs, no unexplained fund drop, share-count jumps explained by a split or bonus);
 otherwise it stays at its last good month with the reason on the Coverage row. Reviewed exceptions:

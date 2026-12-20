@@ -265,7 +265,7 @@ export function sourceGroups() {
 
     const groups = [
     { title: 'Mutual Funds', icon: '📋', tabs: 'Mutual Funds', items: [{
-      name: 'AMC monthly portfolio disclosures', feeds: mutualFunds.health(), cadence: 'Checked once a day from the 5th to the 25th (IST) and re-read in full on the 26th; monthly source publications',
+      name: 'AMC monthly portfolio disclosures', feeds: mutualFunds.health(), cadence: 'Checked once a day from the 5th to the 25th (IST) and re-read in full on the 26th; company share counts also refreshed on the 1st; monthly source publications',
       status: 'live', readState: sourceReadState({at:mutualFunds.meta().checkedAt,failed:mutualFunds.meta().readFailed,partial:mutualFunds.health()!=='Latest reported disclosures',maxAgeMs:Math.max(MF_CHECK_MAX_AGE_MS,Date.now()-checkDeadline())}),
       note: 'Each fund house\u2019s own monthly portfolio file, read from open data (captn3m0/india-mutual-funds-info, MIT). A house whose newest file fails a check stays at its last good month. Missing and stale AMC reports remain explicit; only adjacent, comparable months contribute to net change. Estimates of company shares outstanding are labelled. Every captured month is retained.'
     }] },

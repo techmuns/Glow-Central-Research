@@ -16,7 +16,8 @@ from overwriting the other's state. Capture duration and GitHub scheduling delay
 can make checks late; source timestamps and partial/failure states remain truthful.
 Since 20 December 2026 the holdings importer is our own collector (`collect-mf-holdings.mjs`, open
 data in place of AmfiBeas, which stopped on 26 November 2026). It runs once a day from the 5th to
-the 25th and once in full on the 26th; the private supplement keeps its 15-minute cadence.
+the 25th, once in full on the 26th, and on the 1st for company share counts only (no open-data
+read); the private supplement keeps its 15-minute cadence.
 
 `recover-mutual-funds.mjs` runs as the last step of every Deploy job (`deploy.yml`),
 which completes after every capture that changed the site, both Mutual Fund
@@ -25,7 +26,8 @@ four-hourly fallback schedule and on demand; it no longer starts once per Deploy
 completion (520 runs a day on 26 November 2026). The script recovers Glow's importer
 and private supplement once their latest run has finished at least fifteen minutes
 ago (the supplement), and the importer on its own calendar: once a day from the 5th to
-the 25th (IST), at most three attempts two hours apart, and one full re-read from the 26th.
+the 25th (IST), at most three attempts two hours apart, one full re-read from the 26th, and from
+the 1st to the 4th one share-count run (mode `shares`).
 The importer still verifies the complete inventory and file checksums before adopting a
 feed. A failure streak is different: from the third consecutive failed
 run of the same workflow the wait doubles (30, then 60 minutes) and stops at two

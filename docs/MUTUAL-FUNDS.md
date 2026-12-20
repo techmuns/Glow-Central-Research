@@ -163,7 +163,9 @@ changed are downloaded (about 150 MB the first time, kept in the Actions cache, 
 
 **When it runs.** `mutual-funds-refresh.yml`, once a day from the 5th to the 25th (09:13 IST) for
 the fund houses not yet at the month, and once on the 26th (09:47 IST) as a full re-read for files a
-house replaced. GitHub drops some scheduled runs; `recover-mutual-funds.mjs` starts a missed one (at
+house replaced. On the 1st (09:13 IST) one run refreshes company share counts only: nothing is read
+from the open data and the feed is rebuilt from the files already held, because share counts expire
+after seven days and the 26th to the 5th is nine or ten. GitHub drops some scheduled runs; `recover-mutual-funds.mjs` starts a missed one (at
 most three attempts a day, two hours apart). The page's "check overdue" clock follows the same
 timetable: 26 hours inside the window, and the 25th's check stands until the 5th
 (`mutual-funds-freshness.js`). It is a plain Node script that runs in under 4 GB

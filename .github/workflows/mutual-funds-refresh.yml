@@ -1,7 +1,7 @@
 name: Mutual Fund disclosure capture
 # The run name ends in the mode, which recovery (scripts/recover-mutual-funds.mjs) reads to tell a
 # monthly full re-read from a daily check.
-run-name: Mutual Fund capture · ${{ inputs.source || github.event_name }} · ${{ inputs.mode || (github.event.schedule == '17 4 26 * *' && 'full') || 'missing' }}
+run-name: Mutual Fund capture · ${{ inputs.source || github.event_name }} · ${{ inputs.mode || (github.event.schedule == '17 4 26 * *' && 'full') || (github.event.schedule == '43 3 1 * *' && 'shares') || 'missing' }}
 on:
   push:
     branches: [main]
@@ -16,11 +16,15 @@ on:
   # OUR OWN HOLDINGS COLLECTOR (20 Dec 2026), in place of techmuns/AmfiBeas, which stopped on 26 Nov
   # 2026. Fund houses publish a month's portfolio in the first ten days of the next, so:
   #   - once a day from the 5th to the 25th, 09:13 IST, for the houses not yet at the month;
-  #   - once a month, on the 26th, 09:47 IST, a full re-read for files a house replaced.
+  #   - once a month, on the 26th, 09:47 IST, a full re-read for files a house replaced;
+  #   - on the 1st, 09:13 IST, company share counts only: nothing is read from the open data, the
+  #     feed is rebuilt from the files already held. Share counts expire after seven days, and the
+  #     26th to the 5th is nine or ten.
   # GitHub drops some scheduled runs; recovery (scripts/recover-mutual-funds.mjs) starts a missed one.
   schedule:
     - cron: '43 3 5-25 * *'
     - cron: '17 4 26 * *'
+    - cron: '43 3 1 * *'
   workflow_dispatch:
     inputs:
       source:
@@ -28,9 +32,9 @@ on:
         type: string
         default: manual
       mode:
-        description: missing (houses not yet at the month) or full (re-read every changed file)
+        description: missing (houses not yet at the month), full (re-read every changed file) or shares (share counts only; no open-data read)
         type: choice
-        options: [missing, full]
+        options: [missing, full, shares]
         default: missing
 permissions:
   contents: write
@@ -81,7 +85,7 @@ jobs:
         timeout-minutes: 30
         env:
           MF_HOLDINGS_PATH: ${{ runner.temp }}/mf-holdings
-          MF_HOLDINGS_MODE: ${{ inputs.mode || (github.event.schedule == '17 4 26 * *' && 'full') || 'missing' }}
+          MF_HOLDINGS_MODE: ${{ inputs.mode || (github.event.schedule == '17 4 26 * *' && 'full') || (github.event.schedule == '43 3 1 * *' && 'shares') || 'missing' }}
           MF_HOLDINGS_DROPS_RELEASE: ${{ github.repository }}@mf-holdings-drops
         run: |
           node --max-old-space-size=2048 scripts/collect-mf-holdings.mjs

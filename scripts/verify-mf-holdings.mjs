@@ -168,6 +168,32 @@ const fxFile = JSON.parse(fs.readFileSync(path.join(out, 'public/amc-holdings/fx
 assert.equal(fxFile.sourceUrl, 'https://fixture.example/fx-nov.xlsx', 'Each month links to the fund house\'s own file');
 assert.equal(loadSharedHoldings(out, { now }).amcs.length, 3, 'The collector writes a feed the importer accepts');
 
+// 5b. The share-count run (the 1st): nothing is read, every house keeps its last real check.
+{
+  const cache = path.join(tmp, 'shares-cache'), held = '2026-11-26T04:17:00.000Z';
+  fs.mkdirSync(path.join(cache, 'assets'), { recursive: true });
+  fs.copyFileSync(path.join(assets, 'fx.csv.zst'), path.join(cache, 'assets', 'fx.csv.zst'));
+  fs.writeFileSync(path.join(cache, 'state.json'), JSON.stringify({
+    assets: { 'fx.csv.zst': { name: 'fx.csv.zst', asset: 'fx', file: 'fx.csv.zst', version: 'v1', url: 'https://github.com/fixture/fx.csv.zst' } },
+    manifests: { fx: { '2026-11': 'https://fixture.example/fx-nov.xlsx' } },
+    checks: { fx: { slug: 'fx', status: 'ok', month: '2026-11', checkedAt: held, lastAttemptAt: held } },
+    directory: { status: 'ok', checkedAt: held, source: 'fixture release' } }));
+  let asked = 0;
+  const { feed: kept, report: shares } = await collect({ now, root, fetcher: async url => { asked++; throw Error(`no read on the share-count day: ${url}`); },
+    env: { MF_HOLDINGS_PATH: path.join(tmp, 'shares-out'), MF_HOLDINGS_CACHE: cache, MF_HOLDINGS_MODE: 'shares', MF_HOLDINGS_DROPS: path.join(tmp, 'no-drops') } });
+  assert.equal(asked, 0, 'the share-count run reads nothing from the open data');
+  assert.equal(shares.mode, 'shares');
+  const fx = kept.coverage.amcs.find(a => a.slug === 'fx');
+  assert.equal(fx.month, '2026-11'); assert.equal(fx.status, 'ok');
+  assert.equal(fx.checkedAt, held, 'the house keeps its last real check time, not today');
+  assert.equal(fx.lastAttemptAt, held, 'and its last real attempt');
+  assert.equal(kept.coverage.directory.checkedAt, held, 'the release list keeps its last real reading');
+  assert.equal(loadSharedHoldings(path.join(tmp, 'shares-out'), { now }).amcs.find(a => a.slug === 'fx').status, 'ok', 'the importer still accepts the rebuilt feed');
+  fs.rmSync(path.join(cache, 'assets', 'fx.csv.zst'));
+  await assert.rejects(collect({ now, root, fetcher: async () => { throw Error('no'); }, env: { MF_HOLDINGS_PATH: path.join(tmp, 'shares-out2'), MF_HOLDINGS_CACHE: cache, MF_HOLDINGS_MODE: 'shares' } }),
+    /Nothing cached/, 'with nothing cached the share-count run fails in words, writes nothing');
+}
+
 // 6. An honest request: our own name, no browser label, GitHub hosts only.
 let seen;
 await listRelease({ fetcher: async (url, opts) => { seen = { url: String(url), ua: opts.headers['user-agent'], auth: opts.headers.authorization };
@@ -185,7 +211,8 @@ const ignore = fs.readFileSync('.gitignore', 'utf8');
 assert(/data-drops\//.test(ignore), 'Dropped files are never committed');
 const wf = fs.readFileSync('.github/workflows/mutual-funds-refresh.yml', 'utf8');
 assert(!/AMFIBEAS_PATH|git clone|repository: techmuns\/AmfiBeas/.test(wf), 'The workflow no longer clones AmfiBeas');
-assert.match(wf, /cron: '43 3 5-25 \* \*'/); assert.match(wf, /cron: '17 4 26 \* \*'/);
+assert.match(wf, /cron: '43 3 5-25 \* \*'/); assert.match(wf, /cron: '17 4 26 \* \*'/); assert.match(wf, /cron: '43 3 1 \* \*'/);
+assert.match(wf, /github\.event\.schedule == '43 3 1 \* \*' && 'shares'/, 'the 1st runs the share counts only');
 assert(!/\*\/15/.test(wf), 'No 15-minute timer');
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('PASS MF holdings collector: fund-name chains, date/weights/ISIN/fund-count/share-count checks with reviewed exceptions, hold-back at the last good month, stored months left alone, second fund count, drops, honest requests, and a feed the importer accepts');

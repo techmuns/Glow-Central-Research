@@ -33,7 +33,9 @@ export const MF_RECOVERY_TARGETS=[
 // (scripts/collect-mf-holdings.mjs, open data in place of techmuns/AmfiBeas): once a day from the
 // 5th to the 25th (IST) for the fund houses not yet at the month, and once a month from the 26th a
 // full re-read for files a house replaced. GitHub drops some scheduled runs; this starts the one
-// that is due. A failed day is retried at most twice, two hours apart.
+// that is due. A failed day is retried at most twice, two hours apart. From the 1st to the 4th one
+// run refreshes company share counts only (mode `shares`, nothing read from the open data): they
+// expire after seven days, and the 26th to the 5th is nine or ten.
 export const MF_DAILY_FROM=5,MF_DAILY_TO=25,MF_FULL_FROM=26,MF_DAILY_ATTEMPTS=3,MF_RETRY_AFTER=2*3600000;
 const IST=330*60000,istDate=t=>new Date(t+IST).toISOString().slice(0,10);
 export function mutualFundsImporterDecision(runs,{now=Date.now()}={}) {
@@ -43,14 +45,16 @@ export function mutualFundsImporterDecision(runs,{now=Date.now()}={}) {
   const today=istDate(now),day=+today.slice(8,10),fullFrom=`${today.slice(0,8)}${MF_FULL_FROM}`;
   const full=/·\s*full\s*$/;
   const attempts=(list,sinceDay)=>list.filter(r=>istDate(time(r.createdAt,now))>=sinceDay);
+  const DONE={'monthly-full':'monthly-full-done','share-count-refresh':'share-counts-done'};
   const pace=(list,reason,inputs)=>{
-    if(list.some(r=>r.conclusion==='success'))return {due:false,reason:reason==='monthly-full'?'monthly-full-done':'checked-today',run:list.find(r=>r.conclusion==='success').id};
+    if(list.some(r=>r.conclusion==='success'))return {due:false,reason:DONE[reason]||'checked-today',run:list.find(r=>r.conclusion==='success').id};
     if(list.length>=MF_DAILY_ATTEMPTS)return {due:false,reason:'attempts-used',run:list[0].id};
     if(list.length&&now-time(list[0].updatedAt,now)<MF_RETRY_AFTER)return {due:false,reason:'failure-backoff',run:list[0].id};
     return {due:true,reason,inputs,...(list[0]?{run:list[0].id}:{})};
   };
   if(day>=MF_FULL_FROM)return pace(attempts(sorted.filter(r=>full.test(r.title||'')),fullFrom),'monthly-full',{mode:'full'});
-  if(day<MF_DAILY_FROM)return {due:false,reason:'outside-collection-window',...(sorted[0]?{run:sorted[0].id}:{})};
+  // Any successful run since the 1st refreshed the share counts.
+  if(day<MF_DAILY_FROM)return pace(attempts(sorted,`${today.slice(0,8)}01`),'share-count-refresh',{mode:'shares'});
   return pace(attempts(sorted,today),'daily-check',{mode:'missing'});
 }
 function time(value,now) {

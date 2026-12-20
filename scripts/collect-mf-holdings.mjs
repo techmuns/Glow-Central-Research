@@ -12,6 +12,8 @@
 //   MF_HOLDINGS_MODE   missing (default): download only fund houses not yet at the target month
 //                      full: download every asset that changed — the monthly re-read for
 //                      files a fund house replaced
+//                      shares: read nothing new; rebuild from the cached files so the run can
+//                      refresh company share counts (the 1st of the month)
 //   MF_HOLDINGS_ASSETS_DIR / MF_HOLDINGS_MANIFEST_DIR  read local copies instead (offline runs)
 //   MF_HOLDINGS_DROPS  a folder where a person drops a fund house's own file (default
 //                      data-drops/mutual-funds): <slug>/<YYYY-MM>/<file>.csv, in the open data's
@@ -167,7 +169,12 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   const out = env.MF_HOLDINGS_PATH; if (!out) throw Error('MF_HOLDINGS_PATH is required');
   const cache = path.resolve(env.MF_HOLDINGS_CACHE || '.cache/mf-holdings'), assetsDir = path.join(cache, 'assets');
   fs.mkdirSync(assetsDir, { recursive: true });
-  const mode = env.MF_HOLDINGS_MODE === 'full' ? 'full' : 'missing';
+  // `shares` (the 1st of the month): read nothing new from the open data. The feed is rebuilt
+  // from the files this cache already holds, every house keeps its last real check, and the run
+  // exists only so company share counts are refreshed between the 26th and the 5th (they expire
+  // after seven days; the holdings themselves are read only from the 5th to the 26th).
+  const mode = ['full', 'shares'].includes(env.MF_HOLDINGS_MODE) ? env.MF_HOLDINGS_MODE : 'missing';
+  const readsSource = mode !== 'shares';
   const target = targetMonth(now), at = new Date(now).toISOString();
   const state = readJson(path.join(cache, 'state.json'), { assets: {}, checks: {}, manifests: {} });
   const legacy = readJson(path.join(root, 'scripts/fixtures/mf-holdings/legacy-amfibeas.json'), { amcs: {} });
@@ -176,7 +183,14 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
 
   // 1. Which files exist, and which changed.
   let assets, directory;
-  if (env.MF_HOLDINGS_ASSETS_DIR) {
+  const cached = () => Object.values(state.assets || {}).filter(a => a.file && fs.existsSync(path.join(assetsDir, a.file)));
+  if (!readsSource) {
+    assets = cached();
+    if (!assets.length) throw Error('Nothing cached to rebuild from: the share-count run reads no open data');
+    // The release list's last real reading stands; it was not asked again.
+    directory = state.directory ? { ...state.directory, records: assets.map(a => ({ id: a.asset, name: legacy.amcs[slugOf(a.asset)]?.name || a.asset, url: a.url || null })) }
+      : { status: 'unavailable', reason: 'not-read-this-run', checkedAt: null, source: `${OPEN_DATA.url}/releases/tag/${OPEN_DATA.release}`, records: assets.map(a => ({ id: a.asset, name: legacy.amcs[slugOf(a.asset)]?.name || a.asset })) };
+  } else if (env.MF_HOLDINGS_ASSETS_DIR) {
     assets = fs.readdirSync(env.MF_HOLDINGS_ASSETS_DIR).filter(f => /^[a-z0-9]+\.csv\.zst$/.test(f)).sort().map(f => {
       const file = path.join(env.MF_HOLDINGS_ASSETS_DIR, f), size = fs.statSync(file).size;
       return { name: f, asset: f.replace('.csv.zst', ''), size, updatedAt: null, digest: null, url: null, local: file };
@@ -190,9 +204,11 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
       // source, which is what happened to AmfiBeas — say so rather than read it as current.
       const newest = Math.max(...assets.map(a => Date.parse(a.updatedAt) || 0));
       if (newest && now - newest > 10 * 86400000) Object.assign(directory, { status: 'stale', reason: 'open-data-not-refreshed', newestFileAt: new Date(newest).toISOString() });
+      const { records: _records, ...reading } = directory;
+      state.directory = reading;
     } catch (error) {
       // The list could not be read: keep building from the files this cache holds, and say so.
-      assets = Object.values(state.assets || {}).filter(a => a.file && fs.existsSync(path.join(assetsDir, a.file)));
+      assets = cached();
       if (!assets.length) throw Error(`Open-data release unavailable and nothing cached: ${error.message}`);
       directory = { status: 'unavailable', checkedAt: at, lastAttemptAt: at, reason: error.status ? `http-${error.status}` : 'network', source: `${OPEN_DATA.url}/releases/tag/${OPEN_DATA.release}`, records: assets.map(a => ({ id: a.asset, name: legacy.amcs[slugOf(a.asset)]?.name || a.asset })) };
     }
@@ -205,19 +221,19 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
     const changed = !a.local && (!prior || prior.version !== versionOf(a) || !fs.existsSync(file));
     const wanted = !fs.existsSync(file) || mode === 'full' || !settled(slug);
     let downloaded = false, failed = false;
-    if (changed && wanted && a.url) {
+    if (readsSource && changed && wanted && a.url) {
       try { const digest = await download(fetcher, a, file); state.assets[a.name] = { ...a, file: a.name, version: versionOf(a), sha256: digest, downloadedAt: at }; downloaded = true; }
       catch (error) { failed = true; report.assets.push({ asset: a.asset, error: error.message }); if (!fs.existsSync(file)) continue; }
     }
     if (!fs.existsSync(file)) continue;
     // The source counts as checked now only when this run read the file or confirmed it unchanged
     // against the release list; a skipped or failed download keeps the last real check.
-    const confirmed = a.local || downloaded || (directory.status === 'ok' && !changed);
-    const checkedAt = confirmed ? at : (state.checks?.[slug]?.checkedAt || state.assets?.[a.name]?.downloadedAt || null);
-    const pendingReplacement = changed && !wanted && !failed;
+    const confirmed = readsSource && (a.local || downloaded || (directory.status === 'ok' && !changed));
+    const checkedAt = confirmed ? at : (state.checks?.[slug]?.checkedAt || state.checks?.[slug]?.partialCheckedAt || state.assets?.[a.name]?.downloadedAt || null);
+    const pendingReplacement = (changed && !wanted && !failed) || (!readsSource && !!state.checks?.[slug]?.replacedFilePending);
     // The month-by-month source file at the fund house, from the open data's manifest.
     let urls = state.manifests?.[a.asset] || null;
-    if (downloaded || !urls) {
+    if (readsSource && (downloaded || !urls)) {
       try {
         const text = env.MF_HOLDINGS_MANIFEST_DIR ? fs.readFileSync(path.join(env.MF_HOLDINGS_MANIFEST_DIR, `${a.asset}.csv`), 'utf8')
           : await (await get(fetcher, MANIFEST_URL(a.asset), { accept: 'text/csv' })).text();
@@ -231,7 +247,7 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
       matured: maturedBy, actions,
       expected: l?.recentFundCount ? { count: l.recentFundCount, months: l.recentMonths, source: 'AmfiBeas final copy (26 Nov 2026): funds read in its last three months' } : null,
       sourceUrlFor: m => urls?.[m] || null, disclosureUrl: l?.disclosureUrl || null,
-      checkedAt: checkedAt || at, pendingReplacement });
+      checkedAt: checkedAt || at, pendingReplacement, attemptedAt: readsSource ? null : state.checks?.[slug]?.lastAttemptAt || null });
     if (!checkedAt) b.check.checkedAt = b.check.lastCompleteCheckedAt = null;
     if (badRows) b.check.unreadRows = badRows;
     built.push(compact(b));

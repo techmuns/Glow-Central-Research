@@ -328,8 +328,9 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
   expected = null, target, now, sourceUrlFor = () => null, disclosureUrl = null,
   // When the source itself was confirmed for this house: now if its file was read or confirmed
   // unchanged against the release list in this run, else the last time it was.
-  checkedAt = new Date(now).toISOString(), pendingReplacement = false }) {
-  const attemptAt = new Date(now).toISOString();
+  checkedAt = new Date(now).toISOString(), pendingReplacement = false, attemptedAt = null }) {
+  // A run that read nothing for this house (the share-count day) keeps the last real attempt.
+  const attemptAt = attemptedAt || new Date(now).toISOString();
   const crosswalk = { byCanon: legacy?.byCanon || {}, names: legacy?.names || {} };
   const resolved = resolveFunds(months, { amcName, crosswalk });
   const stored = legacy?.month || null;
