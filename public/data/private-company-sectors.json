@@ -1990,6 +1990,19 @@
    "method": "auto",
    "checkedAt": "2026-12-16T06:47:17.920Z"
   },
+  "kharesiyabrands": {
+   "name": "Kharesiya Brands",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "A digitally-native house of brands making OYOBABY baby care products like strollers, carriers and car seats",
+   "url": "https://pitchbook.com/profiles/company/520671-25",
+   "publisher": "pitchbook.com",
+   "quote": "Manufacturer of baby care products based in Haryana, India . The company offers baby strollers, carriers, car seats",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-21T16:08:15.724Z"
+  },
   "khiladipro": {
    "name": "KhiladiPro",
    "sector": "Consumer Services",
@@ -4182,6 +4195,12 @@
    "why": "This is an intra-group stake acquisition by a listed company, not a startup funding deal.",
    "method": "auto",
    "checkedAt": "2026-12-21T13:53:02.351Z"
+  },
+  "nabfid": {
+   "name": "NaBFID",
+   "why": "NaBFID is a government-backed statutory development finance institution, not a private startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-21T16:08:15.724Z"
   }
  },
  "notFound": {
@@ -4744,8 +4763,18 @@
     "name": "Subsidiary Ethos Lifestyle Private Limited",
     "at": "2026-12-21T13:53:02.351Z",
     "result": "not-a-startup-deal"
+   },
+   "kharesiyabrands": {
+    "name": "Kharesiya Brands",
+    "at": "2026-12-21T16:08:15.724Z",
+    "result": "found"
+   },
+   "nabfid": {
+    "name": "NaBFID",
+    "at": "2026-12-21T16:08:15.724Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-21T13:53:02.351Z"
+  "lastRunAt": "2026-12-21T16:08:15.724Z"
  }
 }
