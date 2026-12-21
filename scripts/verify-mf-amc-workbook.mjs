@@ -163,6 +163,29 @@ const sumPct = (rows) => rows.reduce((s, r) => s + (r[12] === '' ? 0 : Number(r[
   assert.equal(asOnDate('as of 30th November 2026'), '2026-11-30');
   assert.equal(asOnDate('as on 31-11-2026'), null, 'an impossible date is no date');
   assert.throws(() => workbookRows(workbook({}), { amc: 'x', month: 'Nov' }), /drop month/);
+  // A stated date that is not real refuses the sheet; it never falls back to the month's last day.
+  const impossible = workbookRows(workbook({ S1: [['', 'Delta Value Fund'], ['', 'Portfolio as on 31 November 2026'], ...head('(Rs. lakh)').slice(2)] }), { amc: 'delta', month: '2026-11' });
+  assert.equal(impossible.rows.length, 0);
+  assert.match(impossible.refused[0].reason, /not a real date/, '31 November is refused, not read as 30 November');
+  // A month-only date line is never the scheme's name; the index's name is used instead.
+  const dated = workbookRows(workbook({
+    Index: [['Sr', 'Fund Name', 'Code'], [1, 'Beta Nifty Railways PSU Index', 'RP1']],
+    RP1: [['', 'Portfolio for November 2026'], ...head('(Rs. lakh)').slice(2)] }), { amc: 'beta', month: '2026-11' });
+  assert.deepEqual(dated.refused, []);
+  assert.equal(dated.schemes[0].scheme, 'Beta Nifty Railways PSU Index', 'the date heading is not the fund');
+  assert.equal(dated.schemes[0].asOn, '2026-11-30');
+  // A sheet the index lists, whose header is not recognised, is refused by name, not skipped.
+  const listed = workbookRows(workbook({
+    Index: [['Sr', 'Fund Name', 'Code'], [1, 'Delta Value Fund', 'S1'], [2, 'Delta Small Cap Fund', 'S2']],
+    S1: head('(Rs. lakh)'),
+    S2: [['', 'Delta Small Cap Fund'], ['', 'Portfolio for November 2026'], ['', 'Code', 'Security Description', 'Market Value (Rs. lakh)', 'Weight'], ['', RIL, 'Reliance', 2, 100]] }), { amc: 'delta', month: '2026-11' });
+  assert.equal(listed.schemes.length, 1);
+  assert.deepEqual(listed.refused.map((x) => [x.sheet, x.scheme]), [['S2', 'Delta Small Cap Fund']], 'the unread fund is named');
+  assert.match(listed.refused[0].reason, /listed in the index/);
+  // A holding with an ISIN whose value and weight both cannot be read is unread, not dropped.
+  const blank = workbookRows(workbook({ S1: [...head('(Rs. lakh)').slice(0, 4), ['', RIL, 'Reliance', 'Energy', 10, 2, 98], ['', HDFC, 'HDFC Bank', 'Banks', 5, '#N/A', '#N/A'], ['', '', 'Grand Total', '', '', 2, 98]] }), { amc: 'delta', month: '2026-11' });
+  assert.equal(blank.rows.length, 0);
+  assert.match(blank.refused[0].reason, /1 holding\(s\) with an ISIN have no readable/, 'the month is held back, not published at 98%');
 }
 
 // 5. The rows go through the open data's own reader unchanged.

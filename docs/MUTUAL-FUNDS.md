@@ -235,8 +235,11 @@ stored as a fraction is read as one only when the fund's weights add to about 1;
 swap's notional and a short futures leg listed among the holdings keep their quantity and value but
 carry no share of net assets (the file's own portfolio total leaves them out); and a header printed
 one column away from its rows is read where the ISINs pass the check digit, and the run's log names
-the sheet. A value whose unit (lakh or crore) the header does not state, or a scheme sheet with no
-name, is refused and holds that month back. An old-format `.xls` is named in the log: save it as
+the sheet. A value whose unit (lakh or crore) the header does not state, a scheme sheet with no
+name, a stated date that is not a real one ("31 November"), a sheet the file's own index lists but
+whose holdings header is not recognised, and a holding with an ISIN whose value and weight both
+cannot be read are each refused and hold that month back. A date line is never taken as a fund's
+name. An old-format `.xls` is named in the log: save it as
 `.xlsx` and drop it again.
 
 Checked on 21 Dec 2026 against three houses' own November files (read once by hand, not committed):

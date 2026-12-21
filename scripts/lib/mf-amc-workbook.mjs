@@ -69,16 +69,22 @@ const iso = (y, m, d) => {
 const year = (y) => (String(y).length === 2 ? 2000 + Number(y) : Number(y));
 
 // "Portfolio as on 30-NOV-2026", "AS ON NOVEMBER 30, 2026", "as on 30-11-26", "30th November 2026".
-export function asOnDate(line) {
+// statedDate says whether the line states a full date at all, and the date where it is a real one:
+// "31 November 2026" is stated and not real, so it must not fall back to "the month's last day".
+export function statedDate(line) {
   const s = String(line || '');
+  const mon = (w) => MON.indexOf(String(w).slice(0, 3).toLowerCase()) + 1;
   let m = s.match(/\b(\d{1,2})(?:st|nd|rd|th)?[\s.\/-]+([A-Za-z]{3,9})[\s.,\/-]+(\d{4}|\d{2})\b/);
-  if (m && MON.includes(m[2].slice(0, 3).toLowerCase())) return iso(year(m[3]), MON.indexOf(m[2].slice(0, 3).toLowerCase()) + 1, +m[1]);
+  if (m && mon(m[2])) return { stated: true, iso: iso(year(m[3]), mon(m[2]), +m[1]) };
   m = s.match(/\b([A-Za-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/);
-  if (m && MON.includes(m[1].slice(0, 3).toLowerCase())) return iso(+m[3], MON.indexOf(m[1].slice(0, 3).toLowerCase()) + 1, +m[2]);
+  if (m && mon(m[1])) return { stated: true, iso: iso(+m[3], mon(m[1]), +m[2]) };
   m = s.match(/\b(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4}|\d{2})\b/);
-  if (m) return iso(year(m[3]), +m[2], +m[1]);
-  return null;
+  if (m) return { stated: true, iso: iso(year(m[3]), +m[2], +m[1]) };
+  return { stated: false, iso: null };
 }
+export const asOnDate = (line) => statedDate(line).iso;
+// "November 2026", "Nov-26" is not enough: a month name and a four-digit year.
+const MONTH_YEAR = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s,'-]+(20\d\d)\b/i;
 
 function findHeader(rows) {
   for (let r = 0; r < Math.min(rows.length, 60); r++) {
@@ -126,16 +132,18 @@ function titleOf(rows, headerRow) {
     .filter((c) => c && !c.startsWith('(') && !NOT_TITLE.test(c) && !/\bmutual fund\s*$/i.test(c) && c.length <= 160);
   for (const c of lines) { const named = c.match(/^scheme\s*name\s*[:\-]\s*(.+)$/i); if (named) return named[1].trim(); }
   return lines.find((c) => /\b(?:fund|etf|fof|scheme|plan)\b/i.test(c))
-    || lines.find((c) => !/^[A-Z0-9]{1,5}$/.test(c) && !asOnDate(c) && /[a-z]{3}/i.test(c) && !/^[•*]/.test(c)) || null;
+    || lines.find((c) => !/^[A-Z0-9]{1,5}$/.test(c) && !statedDate(c).stated && !MONTH_YEAR.test(c) && /[a-z]{3}/i.test(c) && !/^[•*]/.test(c)) || null;
 }
 // The date the portfolio is stated at, from a line that says so ("Portfolio as on 30-11-26"); a
 // line naming only the month ("Portfolio for November 2026") is that month's last day.
 function asOfLine(rows, headerRow) {
   const lines = rows.slice(0, headerRow).flatMap((row) => row.map(text)).filter((c) => c && DATED.test(c));
-  for (const c of lines) { const d = asOnDate(c); if (d) return d; }
+  for (const c of lines) { const d = statedDate(c); if (d.iso) return d.iso; }
+  const bad = lines.find((c) => statedDate(c).stated);
+  if (bad) return { invalid: bad };
   for (const c of lines) {
-    const m = c.match(/\b([A-Za-z]{3,9})[\s,'-]+(20\d\d)\b/);
-    if (m && MON.includes(m[1].slice(0, 3).toLowerCase())) return new Date(Date.UTC(+m[2], MON.indexOf(m[1].slice(0, 3).toLowerCase()) + 1, 0)).toISOString().slice(0, 10);
+    const m = c.match(MONTH_YEAR);
+    if (m) return new Date(Date.UTC(+m[2], MON.indexOf(m[1].toLowerCase()) + 1, 0)).toISOString().slice(0, 10);
   }
   return null;
 }
@@ -155,12 +163,13 @@ export function workbookRows(buf, { amc, month, file = '' }) {
     if (!scheme) { refused.push({ sheet, reason: 'no scheme name on the sheet or in an index' }); continue; }
     if (!head.unit) { refused.push({ sheet, scheme, reason: `market value unit not stated ("${head.unitText}")` }); continue; }
     const asOn = asOfLine(sheetRows, head.row);
+    if (asOn && typeof asOn === 'object') { refused.push({ sheet, scheme, reason: `the stated date is not a real date ("${asOn.invalid.slice(0, 80)}")` }); continue; }
     // Where do the ISINs actually sit? Count codes that pass the check digit at each nearby offset.
     const body = sheetRows.slice(head.row + 1, head.row + 400);
     const at = (d) => body.filter((row) => isinValid(text(row[head.col.isin + d]).replace(/\s+/g, ''))).length;
     let shift = 0;
     for (const d of [-2, -1, 1, 2]) if (head.col.isin + d >= 0 && at(d) >= 5 && at(d) >= 3 * Math.max(1, at(0)) && at(d) > at(shift)) shift = d;
-    const col = Object.fromEntries(Object.entries(head.col).map(([k, i]) => [k, i + shift])), out = [];
+    const col = Object.fromEntries(Object.entries(head.col).map(([k, i]) => [k, i + shift])), out = [], unread = [];
     let section = '', subsection = '';
     for (const row of sheetRows.slice(head.row + 1)) {
       // A heading may put its "(b)" in the serial-number column and its words in the name column.
@@ -171,6 +180,7 @@ export function workbookRows(buf, { amc, month, file = '' }) {
       if (!isin && END.test(name)) break;
       const value = num(row[col.value]), pct = num(row[col.pct]);
       if (value === null && pct === null) {
+        if (isinValid(isin)) { unread.push(isin); continue; }
         if (!isin && name && !/^nil$/i.test(name)) {
           if (SUBHEAD.test(label)) subsection = label; else { section = label; subsection = ''; }
         }
@@ -189,6 +199,7 @@ export function workbookRows(buf, { amc, month, file = '' }) {
         quantity, value: value === null ? null : value * head.unit, pct: notional ? null : pct,
         ytm: col.ytm === undefined ? null : num(row[col.ytm]) });
     }
+    if (unread.length) { refused.push({ sheet, scheme, reason: `${unread.length} holding(s) with an ISIN have no readable market value or % to net assets (first: ${unread[0]})` }); continue; }
     const pcts = out.map((r) => r.pct).filter((p) => p !== null);
     const sum = pcts.reduce((a, b) => a + b, 0);
     const fraction = pcts.length && Math.max(...pcts.map(Math.abs)) <= 1.5 && sum > 0.5 && sum < 1.5;
@@ -199,6 +210,8 @@ export function workbookRows(buf, { amc, month, file = '' }) {
     }
     schemes.push({ sheet, scheme, asOn, rows: out.length, pctStoredAsFraction: Boolean(fraction), ...(shift ? { columnShift: shift } : {}) });
   }
+  const seen = new Set([...schemes.map((x) => x.sheet), ...refused.map((x) => x.sheet)]);
+  for (const [sheet, scheme] of index) if (!seen.has(sheet)) refused.push({ sheet, scheme, reason: 'listed in the index, but no holdings header (ISIN, name, market value, % to net assets) was recognised' });
   return { rows, schemes, refused };
 }
 
