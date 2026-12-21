@@ -4201,6 +4201,12 @@
    "why": "NaBFID is a government-backed statutory development finance institution, not a private startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-21T16:08:15.724Z"
+  },
+  "1lakhshares": {
+   "name": "1 lakh shares",
+   "why": "This is a promoter stake acquisition disclosure for a listed company under SEBI regulations, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-21T23:15:04.789Z"
   }
  },
  "notFound": {
@@ -4773,8 +4779,13 @@
     "name": "NaBFID",
     "at": "2026-12-21T16:08:15.724Z",
     "result": "not-a-startup-deal"
+   },
+   "1lakhshares": {
+    "name": "1 lakh shares",
+    "at": "2026-12-21T23:15:04.789Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-21T16:08:15.724Z"
+  "lastRunAt": "2026-12-21T23:15:04.789Z"
  }
 }
