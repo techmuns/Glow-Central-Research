@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T13:31:31.589Z",
+ "newsCapturedAt": "2026-12-21T13:50:31.183Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3777,8 +3777,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 59,
+   "count": 60,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/anil-agarwal-unveils-vedanta-s-1-lakh-cr-investment-plan-in-bihar-manufacturing-hub-mineral-exploration-and-ipl-team-11797856884832.html",
+     "title": "Anil Agarwal unveils Vedanta’s  ₹1 lakh cr investment plan in Bihar: Manufacturing hub, mineral exploration and IPL team",
+     "url": "https://www.livemint.com/companies/news/anil-agarwal-unveils-vedanta-s-1-lakh-cr-investment-plan-in-bihar-manufacturing-hub-mineral-exploration-and-ipl-team-11797856884832.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T13:31:43.000Z",
+     "firstSeenAt": "2026-12-21T13:50:31.183Z",
+     "term": "Manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/gwalior-telecom-manufacturing-zone-to-begin-production-in-h1-2028-scindia-126122100884_1.html",
      "title": "Gwalior telecom manufacturing zone to begin production in H1 2028: Scindia",
@@ -4038,15 +4047,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-10T13:16:22.000Z",
      "firstSeenAt": "2026-12-10T15:26:20.193Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/meet-pamela-anna-mathew-how-she-transformed-her-fathers-kerala-company-into-a-350-crore-manufacturing-business-11796885846750.html",
-     "title": "Meet Pamela Anna Mathew: How she transformed her father's Kerala company into a  ₹350-crore manufacturing business",
-     "url": "https://www.livemint.com/companies/people/meet-pamela-anna-mathew-how-she-transformed-her-fathers-kerala-company-into-a-350-crore-manufacturing-business-11796885846750.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T07:14:57.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
      "term": "manufacturing"
     }
    ]
@@ -4602,8 +4602,17 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 12,
+   "count": 13,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/rajasthan-s-neemrana-kotputli-project-to-boost-green-power-transmission-126122101026_1.html",
+     "title": "Rajasthan's Neemrana-Kotputli project to boost green power transmission",
+     "url": "https://www.business-standard.com/industry/news/rajasthan-s-neemrana-kotputli-project-to-boost-green-power-transmission-126122101026_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T13:27:15.000Z",
+     "firstSeenAt": "2026-12-21T13:50:31.183Z",
+     "term": "power transmission"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/data-centre-policies-financial-stress-power-discoms-csep-report-126122100439_1.html",
      "title": "Data centre policies creating financial stress for power discoms: Report",
@@ -5040,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T13:32:40.118Z"
+ "generatedAt": "2026-12-21T13:52:00.468Z"
 }
