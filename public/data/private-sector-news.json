@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T13:50:31.183Z",
+ "newsCapturedAt": "2026-12-21T14:00:49.652Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 57,
+   "count": 56,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/data-centre-policies-financial-stress-power-discoms-csep-report-126122100439_1.html",
@@ -4052,8 +4052,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 55,
+   "count": 56,
    "items": [
+    {
+     "id": "14108665",
+     "title": "MCX launches 500 MMBtu Natural Gas Lite futures contract to widen hedging options",
+     "url": "https://www.moneycontrol.com/news/business/markets/mcx-launches-500-mmbtu-natural-gas-lite-futures-contract-to-widen-hedging-options-14108665.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-21T13:26:58.000Z",
+     "firstSeenAt": "2026-12-21T14:00:49.652Z",
+     "term": "Natural Gas"
+    },
     {
      "id": "14107742",
      "title": "Commodity Corner: Crude oil rises, gold steadies ahead of key US inflation data",
@@ -4312,15 +4321,6 @@
      "url": "https://www.livemint.com/market/european-gas-set-for-fourth-weekly-drop-as-lng-flows-near-record-11797197999684.html",
      "publisher": "Mint",
      "at": "2026-12-13T21:39:59.000Z",
-     "firstSeenAt": "2026-12-14T00:20:23.499Z",
-     "term": "LNG"
-    },
-    {
-     "id": "investing:in.investing.com/news/company-news/exxon-mobil-set-to-reportedly-approve-45-billion-lng-projects-in-mozambique-png-5755444",
-     "title": "Exxon Mobil set to reportedly approve $45 billion LNG projects in Mozambique, PNG",
-     "url": "https://in.investing.com/news/company-news/exxon-mobil-set-to-reportedly-approve-45-billion-lng-projects-in-mozambique-png-5755444",
-     "publisher": "Investing.com",
-     "at": "2026-12-13T12:04:09.000Z",
      "firstSeenAt": "2026-12-14T00:20:23.499Z",
      "term": "LNG"
     }
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T13:52:00.468Z"
+ "generatedAt": "2026-12-21T14:02:20.199Z"
 }
