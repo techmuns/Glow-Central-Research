@@ -883,9 +883,52 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   the IST timers) merged at 14:25 UTC after one re-run of a browser test that fails now and then (the
   embedded Framework page stayed on "Loading" when one of its code files was cut off; it passed on main
   at the same time). Every GitHub timer is still on.
+- **20 Dec 2026 — stuck "Loading" page, news health, overdue jobs, key instructions (all merged)** —
+  #1705 (11:56 UTC): a code file cut off during download left the page on "Loading"; the page now notices
+  and reloads once, and the NSE history is merged once instead of on every update (that long task was the
+  real cause of the Telegram PR's failed browser test on 20 Dec). #1704, the Telegram archive, merged at
+  12:46 UTC. #1706 (11:55): News publication health failed 10 of 22 runs because it checked the site
+  while the deploy carrying the news was still running; it now waits for that deploy (up to 16 min),
+  never loosens the check. #1709 (12:45): news reading says why an official document is unread, reads
+  scanned PDFs, and respects sites that refuse programs. #1710 (12:53): Filings and four-category
+  trades, Funnel universe and Fundamentals were overdue because GitHub dropped their timers; recovery
+  now starts them and each asks for its own Deploy. #1707 (12:29): the Munshot key must be made while
+  signed in as techmuns (a personal account, not an organisation). #1708 (12:43): the 15-minute
+  Mutual Funds re-import of an unchanged AmfiBeas copy is stopped. Every other GitHub timer is still on.
+  Open: about 19 company-news searches stay stale because a walk may run only 20 searches (owner rule);
+  raising it needs the owner's yes.
+- **20 Dec 2026 — our own Mutual Fund holdings collector (PR open, waiting for the owner's review)** —
+  AmfiBeas stopped on 26 Nov 2026. `scripts/collect-mf-holdings.mjs` reads the open data
+  (captn3m0/india-mutual-funds-info, MIT; its files only, only those that changed) and writes the same
+  feed the page already reads. Daily 5th–25th and a full re-read on the 26th. Five checks before a house
+  is published; a house that fails keeps its last good month with the reason on its Coverage row. Only
+  months after AmfiBeas's last stored month are added, so nothing stored is replaced or counted twice
+  (a first draft would have double-counted ~980 fund-months under other spellings; caught before the
+  PR). Measured locally: 46 of 58 houses at Nov 2026, 2,134 funds, 68 s, 566 MB. Held at Oct by a check:
+  Franklin (one unnamed sheet gone), Groww (an index fund adds to 0%), Motilal Oswal (one fund-of-funds
+  missing, though it still runs), Unifi (a fund adds to 68%). Open data still at Oct: Jio BlackRock,
+  Sundaram, Carnelian, Lakshya. Bandhan partial (23 of ~78; its site terms forbid copying, so not read
+  directly). Not in the open data: Choice (stays at Oct), Marcellus, Nuvama. Jio BlackRock and Bandhan
+  can come in through the `mf-holdings-drops` release. A run on the 1st refreshes company share counts
+  only (nothing read from the open data): they expire after 7 days, and without it the "% of company"
+  column would go blank for about 2 days each month between the 26th and the 5th. The code reviewer's
+  six notes on this PR are fixed: a failed download is named on its row and the run fails so it is
+  retried; a dropped file is merged with the open data by month; a month with unreadable rows is held
+  back; a fund keeps its first name through a rename; two funds with near-identical names are kept
+  apart (this kept 3 fund-months that were being dropped); the collector's check record is cached
+  every run. Still 46 of 58 houses at Nov 2026. Three more notes (on the merge with main) are fixed
+  too: every dropped month is now used, including one the open data already has (a full dropped
+  November replaces a half-read one); three failed tries on the 26th no longer stop the monthly re-read
+  for the rest of the month (each day gets its own three); and a file list that cannot be read now
+  fails the run, so recovery tries again. Then two more: unreadable rows in a dropped file now hold its
+  month back, and two funds with the same short name no longer swap names when a new month arrives.
+  Checking that on the real files found an older bug: Bandhan's April 2032 gilt fund was being
+  labelled "April 2028" or "June 2027" in some months (their sheet labels match once the date is cut),
+  and Edelweiss's four Bharat Bond FOFs and ETFs shared one cut-off name from AmfiBeas. Each now keeps
+  its own name. Only those 2 houses changed (13 fund-months); still 46 of 58 at Nov 2026, 1,880 funds.
 - **20 Dec 2026 — review notes on the day's merged fixes, checked and fixed** — the code reviewer left
   notes on #1706, #1709 and #1710 after they merged. Each was checked against main; the real ones are fixed
-  in one follow-up PR: (1) the Fundamentals restart sent an input its workflow did not declare, so GitHub
+  in #1712 (merged 13:58 UTC): (1) the Fundamentals restart sent an input its workflow did not declare, so GitHub
   would refuse it (HTTP 422) — the input is declared and a test now checks every restart target; (2) the
   news publication check could fail on a reading taken just before the site update finished — it now reads
   the site again after the update, and may wait up to 16 more minutes (not 8) while an update carrying the

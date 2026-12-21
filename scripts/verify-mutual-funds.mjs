@@ -110,7 +110,8 @@ const {coverageRows,coverageTime}=await import('../public/js/data/mutual-funds-c
 const coverageMeta={state:'complete',amcs:[{name:'AMC',status:'ok',month:'2026-08',checkedAt:new Date(now).toISOString()}]};
 assert.equal(coverageRows(coverageMeta,now)[0].tone,'positive');
 for(const meta of [{...coverageMeta,readFailed:true},{...coverageMeta,state:'interrupted'}, {...coverageMeta,amcs:[{...coverageMeta.amcs[0],month:'2026-07'}]}])assert.notEqual(coverageRows(meta,now)[0].tone,'positive');
-assert.equal(coverageRows(coverageMeta,now+46*60000)[0].status,'Check overdue');
+assert.equal(coverageRows(coverageMeta,now+46*60000)[0].status,'Current','A fund house is checked daily: 46 minutes is not overdue');
+assert.equal(coverageRows(coverageMeta,now+27*3600000)[0].status,'Check overdue');
 assert.notEqual(coverageRows(coverageMeta,now-120000)[0].tone,'positive','Future dates cannot establish freshness');
 assert.equal(coverageRows(coverageMeta,Date.parse('2026-10-01'))[0].status,'Older report','The calendar determines the required month');
 const scannerCoverage={supplement:{expectedCompanies:1,catalogue:{state:'ok'},companies:[{state:'ok',month:'2026-08',checkedAt:new Date(now).toISOString()}]}};

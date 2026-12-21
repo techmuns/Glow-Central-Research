@@ -1,5 +1,7 @@
 name: Mutual Fund disclosure capture
-run-name: Mutual Fund capture · ${{ inputs.source || github.event_name }}
+# The run name ends in the mode, which recovery (scripts/recover-mutual-funds.mjs) reads to tell a
+# monthly full re-read from a daily check.
+run-name: Mutual Fund capture · ${{ inputs.source || github.event_name }} · ${{ inputs.mode || (github.event.schedule == '17 4 26 * *' && 'full') || (github.event.schedule == '43 3 1 * *' && 'shares') || 'missing' }}
 on:
   push:
     branches: [main]
@@ -8,15 +10,32 @@ on:
       - 'worker/mutual-funds*.mjs'
       - 'scripts/*mutual-funds*.mjs'
       - 'scripts/lib/mutual-funds*.mjs'
-  # No clock (20 Dec 2026): AmfiBeas, the source this job imports, stopped publishing on 26 Nov
-  # 2026, so a timed run only re-imported the same snapshot. Recovery (recover-mutual-funds.mjs)
-  # starts it when the source publishes something new; a person can start it from the Actions tab.
+      - 'scripts/*mf-holdings*.mjs'
+      - 'scripts/lib/mf-open-holdings*.mjs'
+      - 'scripts/fixtures/mf-holdings/**'
+  # OUR OWN HOLDINGS COLLECTOR (20 Dec 2026), in place of techmuns/AmfiBeas, which stopped on 26 Nov
+  # 2026. Fund houses publish a month's portfolio in the first ten days of the next, so:
+  #   - once a day from the 5th to the 25th, 09:13 IST, for the houses not yet at the month;
+  #   - once a month, on the 26th, 09:47 IST, a full re-read for files a house replaced;
+  #   - on the 1st, 09:13 IST, company share counts only: nothing is read from the open data, the
+  #     feed is rebuilt from the files already held. Share counts expire after seven days, and the
+  #     26th to the 5th is nine or ten.
+  # GitHub drops some scheduled runs; recovery (scripts/recover-mutual-funds.mjs) starts a missed one.
+  schedule:
+    - cron: '43 3 5-25 * *'
+    - cron: '17 4 26 * *'
+    - cron: '43 3 1 * *'
   workflow_dispatch:
     inputs:
       source:
         description: Collection trigger
         type: string
         default: manual
+      mode:
+        description: missing (houses not yet at the month), full (re-read every changed file) or shares (share counts only; no open-data read)
+        type: choice
+        options: [missing, full, shares]
+        default: missing
 permissions:
   contents: write
   actions: write
@@ -53,13 +72,49 @@ jobs:
         # Normally under a minute (a release download); a stalled one fails fast instead of holding a runner.
         timeout-minutes: 15
         run: node scripts/mutual-funds-github.mjs restore
-      - name: Set isolated source directory
-        run: echo "AMFIBEAS_PATH=$RUNNER_TEMP/amfibeas" >> "$GITHUB_ENV"
-      - name: Read verified AmfiBeas source snapshots
+      # The open data's files (about 150 MB) and the collector's state between runs. Never
+      # committed; a missing cache means one full download.
+      - name: Restore the open-data holdings cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/mf-holdings
+          key: mf-holdings-${{ github.run_id }}
+          restore-keys: mf-holdings-
+      # The collector's own record (each house's last check and attempt, the release list's last
+      # reading) changes every run, so it is kept under a key of its own that moves every run. The
+      # files above are keyed by their versions, and a cache cannot be updated under a key it
+      # already has: without this, a run with unchanged files would lose its newer checks.
+      - name: Restore the collector's record of its checks
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/mf-holdings/state.json
+          key: mfstate-${{ github.run_id }}
+          restore-keys: mfstate-
+      - name: Build our holdings feed from the fund houses' own files (open data)
+        id: holdings
+        timeout-minutes: 30
+        env:
+          MF_HOLDINGS_PATH: ${{ runner.temp }}/mf-holdings
+          MF_HOLDINGS_MODE: ${{ inputs.mode || (github.event.schedule == '17 4 26 * *' && 'full') || (github.event.schedule == '43 3 1 * *' && 'shares') || 'missing' }}
+          MF_HOLDINGS_DROPS_RELEASE: ${{ github.repository }}@mf-holdings-drops
         run: |
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/techmuns/AmfiBeas.git "$AMFIBEAS_PATH"
-          git -C "$AMFIBEAS_PATH" sparse-checkout set public/amc-holdings src/data/portfolio-tracker
-          echo "AMFIBEAS_REVISION=$(git -C "$AMFIBEAS_PATH" rev-parse HEAD)" >> "$GITHUB_ENV"
+          node --max-old-space-size=2048 scripts/collect-mf-holdings.mjs
+          echo "MF_HOLDINGS_PATH=$MF_HOLDINGS_PATH" >> "$GITHUB_ENV"
+          echo "MF_HOLDINGS_REVISION=$(sha256sum "$MF_HOLDINGS_PATH/public/amc-holdings/coverage.json" | cut -c1-16)" >> "$GITHUB_ENV"
+          node -e 'const s=require("./.cache/mf-holdings/state.json");console.log(Object.values(s.assets||{}).map(a=>a.name+":"+a.version).sort().join("\n"))' > .cache/mf-holdings/assets.lock
+      - name: Save the open-data holdings cache
+        if: always() && steps.holdings.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/mf-holdings
+          # Saved only when a file changed: an unchanged set of files is already in the cache.
+          key: mf-holdings-${{ hashFiles('.cache/mf-holdings/assets.lock') }}
+      - name: Save the collector's record of its checks
+        if: always() && steps.holdings.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/mf-holdings/state.json
+          key: mfstate-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify shared source inventory and snapshot checksums
         id: sources
         run: node scripts/read-mutual-funds-feed.mjs
@@ -86,6 +141,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/request-follow-ups.mjs deploy.yml
+      # A changed open-data file that could not be downloaded, or a release list that could not be
+      # read, leaves the cached copies on the page, named on the Coverage rows. The run still fails,
+      # so recovery tries that day (or the monthly full re-read) again instead of counting it done.
+      - name: Fail the run when the open data could not be read
+        if: always() && steps.holdings.outcome == 'success'
+        run: node -e 'const r=require("./artifacts/mf-holdings-report.json");const f=r.downloadFailures||[];if(r.listFailure)console.log("::error::The open-data release list could not be read ("+r.listFailure+"); recovery will try again.");if(f.length)console.log("::error::Could not download "+f.join(", ")+"; recovery will try again.");if(r.listFailure||f.length)process.exit(1)'
       - uses: actions/upload-artifact@v5
         if: always()
         with:
@@ -95,5 +156,6 @@ jobs:
             artifacts/mutual-funds-denominators.json
             artifacts/mutual-funds-share-count-checks.json
             artifacts/mutual-funds-source.json
+            artifacts/mf-holdings-report.json
           if-no-files-found: warn
           retention-days: 30

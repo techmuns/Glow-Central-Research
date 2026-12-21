@@ -26,7 +26,9 @@ try{
  const coverageMonth=coverageTarget.toISOString().slice(0,7),coverageCheck=new Date(coverageNow).toISOString();
  fixtureSeed.meta={...fixtureSeed.meta,state:'complete',amcs:[
    {slug:'current',name:'Current AMC',month:coverageMonth,status:'ok',checkedAt:coverageCheck},
-   {slug:'overdue',name:'Overdue AMC',month:coverageMonth,status:'ok',checkedAt:new Date(coverageNow-3600000).toISOString()},
+   // Overdue on the collector's daily timetable: older than 26 hours inside the 5th-25th window and
+   // older than the 25th's run outside it. 40 days is past both, whatever day the suite runs.
+   {slug:'overdue',name:'Overdue AMC',month:coverageMonth,status:'ok',checkedAt:new Date(coverageNow-40*86400000).toISOString()},
    {slug:'partial',name:'Partial AMC',month:coverageMonth,status:'partial',lastAttemptAt:coverageCheck,lastCompleteCheckedAt:new Date(coverageNow-86400000).toISOString()},
    {slug:'missing',name:'Unavailable AMC',status:'unavailable',lastAttemptAt:coverageCheck}
  ]};

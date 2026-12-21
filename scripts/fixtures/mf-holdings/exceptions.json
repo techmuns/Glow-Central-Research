@@ -1,0 +1,84 @@
+{
+  "note": "Reviewed exceptions to the open-data holdings checks in scripts/lib/mf-open-holdings.mjs. Each entry says why it is not an error. Add one only with its reason. None of these codes is an equity line that is counted: ownership counts only valid INE…10… share ISINs.",
+  "all": {
+    "codeSections": [
+      "deriv",
+      "future",
+      "option",
+      "swap",
+      "repo",
+      "treps",
+      "cblo",
+      "gold",
+      "silver",
+      "commodit",
+      "international mutual fund unit"
+    ],
+    "codeSectionsWhy": "Futures and options contracts, swaps, repo and TREPS deals, metals and overseas fund units carry the fund house's own contract or placeholder codes, not ISINs.",
+    "codePatterns": [
+      "^GSECREPO\\d+$",
+      "^INTREP\\d+$",
+      "^INTRPS\\d+$",
+      "^TREP\\d{8}$",
+      "^INCBL[OV]\\d+$",
+      "^INR0\\d+$",
+      "^GSESBIMF\\d+$",
+      "^IRSSWAP\\d+$",
+      "^IDIA\\d{8}$",
+      "^IDEA\\d{8}$",
+      "^IN011234455[89]$",
+      "^IN000GOLD999$",
+      "^DBXXXGOLD\\d+$",
+      "^DBXXXSILR\\d+$",
+      "^SILVER\\d{6}$",
+      "^DU\\d{4}A\\d{5}$",
+      "^DUM\\d{3}A\\d{5}$",
+      "^DUMMY\\d{7}$",
+      "^INDUMMY\\d{5}$",
+      "^DBXXXXADAN\\d+$",
+      "^INPYEQ[A-Z]{4}\\d{2}$",
+      "^IN\\d{2}[A-Z]\\d{2}DUM\\d{2}$",
+      "^INP\\d[A-Z]{4}\\d{4}$",
+      "^INEPUTA\\d{2}[A-Z]{2}\\d$",
+      "^MIDWPRE\\d{5}$"
+    ],
+    "codePatternsWhy": "Placeholders printed in place of an ISIN: repo, TREPS and reverse repo (GSECREPO, INTREP, INTRPS, TREP, INCBLO, INR0, GSESBIMF); interest-rate swaps (IRSSWAP); overseas fund units and a copper line (IDIA, IDEA); physical gold and silver and silver futures; shares awaiting listing after a demerger or an issue, or partly paid (DU…A, DUM…A, DUMMY, INDUMMY, DBXXXXADAN, INPYEQ, MIDWPRE); certificates of deposit, commercial paper and privately placed debt before an ISIN is issued (…DUM.., INP…, INEPUTA).",
+    "weightNamePatterns": [
+      "\\barbitrage\\b",
+      "\\bequity savings\\b",
+      "\\bsegregated\\b"
+    ],
+    "weightNamePatternsWhy": "Arbitrage and equity-savings funds list their hedged futures apart from the cash legs, so weights need not add to 100%; a segregated portfolio holds written-down paper at nil weight.",
+    "absentNamePatterns": [
+      "\\bfixed maturity plan\\b",
+      "\\bFMP\\b"
+    ],
+    "absentNamePatternsWhy": "A fixed maturity plan is close-ended by definition and leaves the portfolio files at maturity, whether or not its name prints the date."
+  },
+  "kotak": {
+    "codes": [
+      "INE345678912",
+      "INE123456987"
+    ],
+    "why": "Kotak prints these placeholder codes for the units its overseas funds of funds hold (SMAM Asia REIT Sub Trust, CI Emerging Markets Fund I)."
+  },
+  "il-fs-idf": {
+    "codes": [
+      "INE403DO8157",
+      "INE733EO8247"
+    ],
+    "why": "IL&FS prints the letter O for the digit 0 in two bond ISINs (Bharti Telecom, NTPC)."
+  },
+  "mirae": {
+    "codes": [
+      "INE102R19876"
+    ],
+    "why": "Placeholder for Allcargo Global shares received in a demerger, before listing."
+  },
+  "whiteoak-capital": {
+    "codes": [
+      "INE000A00005"
+    ],
+    "why": "Placeholder for partly paid Adani Enterprises shares."
+  }
+}

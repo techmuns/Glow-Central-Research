@@ -38,3 +38,8 @@ public/generated-views/
 /public/data/filings-health-plan.json
 /public/data/capture-status.json.tmp
 /public/data/filings-health-plan.json.tmp
+
+# Fund house portfolio files a person drops for the mutual fund collector (scripts/collect-mf-holdings.mjs).
+# Raw source files are never committed; on GitHub the drop folder is the mf-holdings-drops release.
+data-drops/
+artifacts/mf-holdings-report.json

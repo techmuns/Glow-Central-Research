@@ -89,11 +89,14 @@ Fund AUM % is the AMC-disclosed position weight. The screenshot-compatible AUM (
 
 ## Collection, delivery and retention
 
-**20 December 2026: the importer has no clock.** AmfiBeas, the source it imports, stopped
-publishing on 26 November 2026, and a timed run only re-imported the same snapshot (about 96 times a
-day, each followed by a site deploy). `mutual-funds-refresh.yml` now runs when recovery sees the
-source publish something new, on a change to its own code, or by hand. The private supplement
-(`mutual-funds-scanner.yml`) is unchanged. A collector in this repository replaces AmfiBeas next.
+**20 December 2026: our own holdings collector replaces AmfiBeas.** techmuns/AmfiBeas, the
+source this page imported, stopped publishing on 26 November 2026 and nobody here can restart it.
+`scripts/collect-mf-holdings.mjs` now builds the same feed files the importer already reads
+(`coverage.json`, `index.json`, one checksummed `<slug>.json` per fund house), so the page and the
+retained store are unchanged. See *Our own holdings collector* below. Before that, a 15-minute
+timer re-imported AmfiBeas's unchanged snapshot about 96 times a day; that timer is gone.
+
+The history below describes the AmfiBeas years and is kept as a record.
 Before that: the normal merge pipeline started the independent `mutual-funds:v1` durable timer,
 which requested the fixed workflow with a 15-minute target and a GitHub schedule as fallback.
 An in-progress job is never duplicated; source download duration, GitHub queueing and unavailable
@@ -149,6 +152,91 @@ summary rows; detail pages show 50 schemes at a time while searching all schemes
 check timestamps stay separate from the displayed month. Private portfolio weights never enter
 public snapshots, API payloads or browser persistence.
 
+## Our own holdings collector (20 December 2026)
+
+**Source.** Open data: [captn3m0/india-mutual-funds-info](https://github.com/captn3m0/india-mutual-funds-info)
+(MIT licence, Copyright Abhay Rana), release `holdings`: one `<amc>.csv.zst` per fund house, read by
+that project from each house's own monthly portfolio file and refreshed daily, with no key. We read
+its published data files only; none of its code runs here. Its per-house manifest names each month's
+original file at the fund house, and every scheme row links to it. Only files whose release digest
+changed are downloaded (about 150 MB the first time, kept in the Actions cache, never committed).
+
+**Four safety rules (Codex review on #1711).** A changed file that cannot be downloaded leaves its
+cached copy on the page, named on the house's row ("could not be downloaded"), with its old check
+time, and the run fails so recovery tries again. A month with a row the reader cannot parse is never
+published as complete (held at the last good month); a row whose month cannot be read makes the house
+partial. A dropped file and the open data are merged by month, the drop winning only for its own
+months; every dropped month is merged and checked, including one the open data also carries (a
+complete dropped November replaces a half-read open-data November) and an older one (it fills
+history). A drop replaces its whole month, never fund by fund, so one fund under two spellings is
+never counted twice: drop the house's whole month. A release list that cannot be read publishes the
+cached files and fails the run, so recovery asks again. A dropped file's unreadable rows hold its
+month back, like the open data's. Two funds that share a cleaned name: the one that appeared first
+keeps it and the later one takes another, so new months never swap their names. A sheet code or an
+AmfiBeas name that two funds share in one month identifies neither (Bandhan's gilt index funds both
+cut to "BANDHAN CRISIL IBX"; AmfiBeas filed all four Bharat Bond FOFs as "BHARAT BOND FOF –"), so
+each such fund is followed on its own name and holdings. A fund the AmfiBeas crosswalk never saw keeps the first name it carried here, so a later
+rename never opens a second fund over the same months.
+
+**When it runs.** `mutual-funds-refresh.yml`, once a day from the 5th to the 25th (09:13 IST) for
+the fund houses not yet at the month, and once on the 26th (09:47 IST) as a full re-read for files a
+house replaced. On the 1st (09:13 IST) one run refreshes company share counts only: nothing is read
+from the open data and the feed is rebuilt from the files already held, because share counts expire
+after seven days and the 26th to the 5th is nine or ten. GitHub drops some scheduled runs; `recover-mutual-funds.mjs` starts a missed one (at
+most three attempts a day, two hours apart; a failed day does not use up the next day's three, so
+an outage on the 26th leaves the monthly re-read to the 27th). The page's "check overdue" clock follows the same
+timetable: 26 hours inside the window, and the 25th's check stands until the 5th
+(`mutual-funds-freshness.js`). It is a plain Node script that runs in under 4 GB
+(measured 20 Dec 2026: 72 s, 664 MB peak under a 1.5 GB limit; the workflow sets 2 GB), so it can move to Munshot later unchanged.
+
+**Checks before a fund house is published.** Each month is compared with the calendar month before:
+1. the file is dated the month's last day or last business day;
+2. each fund's weights add to 95–105%;
+3. every ISIN has a valid check digit;
+4. the number of funds has not dropped — a missing fund must have matured (its name carries the
+   date), be close-ended or interval, have its holdings now in another fund (a merger or rename),
+   publish only at quarter ends, or be a fixed maturity plan;
+5. a share count that jumps 1.9× or more while the holding's value stays within 10% is explained by
+   a split or bonus on record (`public/data/corporate-actions.json`, matched by issuer).
+
+If the newest month fails, the house is **held at its last good month**: the coverage row shows that
+month and the reason ("Nov 2026 file held back: …"). A failed earlier month is skipped and named.
+The reviewed exceptions are in `scripts/fixtures/mf-holdings/exceptions.json`, each with why: repo,
+TREPS, swaps, gold and overseas units carry placeholder codes; arbitrage, equity-savings and
+segregated portfolios need not add to 100%; four fund houses print one known odd code.
+
+**A second fund count.** A house read only in part must never look complete, so each house's fund
+count is compared with the most funds AmfiBeas read in its last three months
+(`scripts/fixtures/mf-holdings/legacy-amfibeas.json`). Below 85% of it, the house is marked partial
+("Only 23 of about 78 funds read"). Some large index funds publish only every three months; that is
+not an error.
+
+**Nothing stored is replaced.** Each fund keeps the name the retained store files it under (the
+crosswalk of AmfiBeas's names). A fund-month the store already holds is not sent again; the store
+keeps every month it holds and adds the new ones. A fund house only AmfiBeas carried (Choice,
+Marcellus, Nuvama) keeps its last stored month, named "not in the open data".
+
+**A file a person drops.** For a fund house whose site forbids programs (Jio BlackRock) or is not in
+the open data, a person attaches its monthly file, converted to the open data's 15 columns
+(`amc, period, as_on, scheme, sheet, section, subsection, name, isin, industry_rating, quantity,
+market_value_lakh, pct_nav, ytm, source`), to this repository's release **`mf-holdings-drops`**,
+named `<slug>--<YYYY-MM>--<name>.csv` (for example `jio-blackrock--2026-11--portfolio.csv`). The next
+run reads it, applies the same checks, and uses it for the months it carries, in place of the open
+data's copy of those months. Drop the house's whole month, not part of it. Locally,
+the same file goes in `data-drops/mutual-funds/<slug>/<YYYY-MM>/` (ignored by git). Excel files are
+not read yet (PR 2).
+
+**Shares outstanding.** AmfiBeas's last share-count estimates are kept, with their date, in
+`scripts/fixtures/mf-holdings/shares-outstanding-2026-10-15.json`; direct NSE/BSE counts still come
+first and the estimate is labelled `≈`.
+
+**Bandhan.** The open data reads only Bandhan's debt file (23 of 77 funds). Bandhan publishes one file
+per fund, but its website terms forbid "aggregating, copying or duplicating in any manner any of the
+content", so it is not read directly. It stays marked partial until the owner decides (a dropped file
+works today).
+
+`node scripts/verify-mf-holdings.mjs` is the offline test.
+
 ## Initial evidence and limits (20 September 2026)
 
 The first direct source pass returned current August reports for 35 of 50 indexed AMCs.
@@ -168,7 +256,7 @@ search beyond mounted rows, keyboard close, light/dark/mobile layouts and existi
 upgrade. Ask Research receives all selected portfolio summary rows before other topic samples,
 within its separately validated expanded evidence bound; source coverage remains explicit.
 
-## Shared source implementation
+## Shared source implementation (AmfiBeas, until 26 November 2026)
 
 The source readers and their catalogue, workbook, timeout and recovery tests now
 live in [AmfiBeas](https://github.com/techmuns/AmfiBeas/tree/main/scripts/ingest/amc-factsheets/shared).

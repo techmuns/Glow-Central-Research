@@ -65,7 +65,7 @@ export function moneycontrolSearchCode(body,isin) {
 export async function collectShareCounts({companies,portfolioIsins=[],previous={},checks={},estimates={},map={},identities=[],fetcher=fetch,now=Date.now,pause=ms=>new Promise(done=>setTimeout(done,ms)),save=()=>{},maxCompanies=200,maxDurationMs=240000}={}) {
   const started=now(),denominators={...previous},sourceChecks={...checks},blocked=new Set();
   for(const [isin,e] of Object.entries(estimates)) {
-    const estimate={shares:e.sharesOutstanding,checkedAt:e.asOf,asOf:e.asOf,source:e.source,sourceName:'Screener via AmfiBeas',kind:'estimate',method:'Market capitalization divided by quoted price; rounded source values'};
+    const estimate={shares:e.sharesOutstanding,checkedAt:e.asOf,asOf:e.asOf,source:e.source,sourceName:'Screener via AmfiBeas (last copy, 26 Nov 2026)',kind:'estimate',method:'Market capitalization divided by quoted price; rounded source values'};
     denominators[isin]=selectShareCount(denominators[isin],estimate,now());
   }
   const wanted=new Set(portfolioIsins),last=c=>Date.parse(sourceChecks[c.isin]?.lastAttemptAt)||0;

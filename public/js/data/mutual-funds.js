@@ -1,5 +1,5 @@
 import {readableOwnership} from './mutual-funds-ownership.js';
-import {sourceFreshness} from './mutual-funds-freshness.js';
+import {sourceFreshness,checkedOnSchedule} from './mutual-funds-freshness.js';
 import { conditionalJson,revalidatedJson,readEntry,readEntries,writeEntry } from '../core/store.js';
 import * as coverage from './coverage.js';
 import * as watchlist from '../core/watchlist.js';
@@ -190,8 +190,7 @@ export function health(m=meta(),now=Date.now()) {
     return h.state==='partial'?`Partial coverage · ${h.currentAmcs}/${h.totalAmcs} AMCs reported`:'Latest reported disclosures';
   }
   if(!m.checkedAt)return 'Source checks pending';
-  const age=now-Date.parse(m.checkedAt);
-  if(!Number.isFinite(age)||age < -60000||age>45*60000)return 'Source checks overdue';
+  if(!checkedOnSchedule(m.checkedAt,now))return 'Source checks overdue';
   const date=new Date(now);date.setUTCDate(1);date.setUTCMonth(date.getUTCMonth()-1);
   const target=date.toISOString().slice(0,7);
   const total=m.amcs?.length||0,current=m.amcs?.filter(a=>a.status==='ok'&&a.month===target).length||0;

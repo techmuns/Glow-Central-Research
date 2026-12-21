@@ -14,7 +14,10 @@ existing reconciliation and source-cooldown rules on a standard GitHub runner, a
 publish prepared reader views. A shared concurrency group with the 100-run FIFO queue prevents one collector
 from overwriting the other's state. Capture duration and GitHub scheduling delays
 can make checks late; source timestamps and partial/failure states remain truthful.
-The upstream AmfiBeas source keeps its own independent 15-minute GitHub schedule.
+Since 20 December 2026 the holdings importer is our own collector (`collect-mf-holdings.mjs`, open
+data in place of AmfiBeas, which stopped on 26 November 2026). It runs once a day from the 5th to
+the 25th, once in full on the 26th, and on the 1st for company share counts only (no open-data
+read); the private supplement keeps its 15-minute cadence.
 
 `recover-mutual-funds.mjs` runs as the last step of every Deploy job (`deploy.yml`),
 which completes after every capture that changed the site, both Mutual Fund
@@ -22,10 +25,12 @@ collectors included. `mutual-funds-recovery.yml` runs the same check on a sparse
 four-hourly fallback schedule and on demand; it no longer starts once per Deploy
 completion (520 runs a day on 26 November 2026). The script recovers Glow's importer
 and private supplement once their latest run has finished at least fifteen minutes
-ago. A newly published AmfiBeas manifest can request an earlier import after the
-same fifteen-minute minimum since import start. Partial source progress remains
-eligible; the importer still verifies the complete inventory and file checksums
-before adopting it. A failure streak is different: from the third consecutive failed
+ago (the supplement), and the importer on its own calendar: once a day from the 5th to
+the 25th (IST), at most three attempts a day two hours apart, one full re-read from the 26th (retried
+the next day if the 26th's three fail), and from
+the 1st to the 4th one share-count run (mode `shares`).
+The importer still verifies the complete inventory and file checksums before adopting a
+feed. A failure streak is different: from the third consecutive failed
 run of the same workflow the wait doubles (30, then 60 minutes) and stops at two
 hours, and one success restores fifteen minutes. The supplement failed every run on
 26 November 2026 with the same 88 of 170 pages current, because 16 holdings have no
@@ -33,13 +38,10 @@ source page, and each retry repeated a twenty-minute walk. A run that recovery d
 `workflow_run` when it completes, so both collectors end by requesting the Deploy that
 publishes their prepared files (`scripts/request-follow-ups.mjs`).
 
-AMC source recovery belongs to `techmuns/AmfiBeas` (PR #242). Its watchdog uses
-that repository's own `GITHUB_TOKEN` to recover only its monthly collector,
-respecting active jobs and the fifteen-minute completion interval. Glow reads
-only the fixed public `coverage.json` publication clock without credentials. It
-never dispatches another repository's workflow or needs a broader automation token.
-A failed public source observation remains visible while independent Glow
-refreshes continue on their normal cadence.
+Until 26 November 2026, AMC source recovery belonged to `techmuns/AmfiBeas` (PR #242).
+Glow now reads no other repository's clock: the open data is downloaded by the
+collector itself, and recovery never dispatches another repository's workflow or
+needs a broader automation token.
 
 All active statuses are checked again before dispatch; failed queue reads fail
 closed, ambiguous dispatches are not retried, and active jobs are never cancelled

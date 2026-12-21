@@ -1225,6 +1225,20 @@ is a fraction of a point and five years' is tens of points, so one set of percen
 thresholds would paint every 1W cell neutral and every 5Y cell saturated — a heatmap brightest
 wherever the window is longest, which is a fact about the calendar rather than about the funds.
 
+### Mutual Fund holdings — our own collector (GLOW-OWNED, 20 December 2026)
+
+techmuns/AmfiBeas stopped on 26 Nov 2026. `scripts/collect-mf-holdings.mjs` builds the same feed
+files from open data (captn3m0/india-mutual-funds-info, MIT; its data files only) once a day from the
+5th to the 25th, in full on the 26th, and for share counts only on the 1st (`mutual-funds-refresh.yml`); the page and retained store are
+unchanged. A fund house is published only when its newest month passes five checks (month-end date,
+weights ≈100%, valid ISINs, no unexplained fund drop, share-count jumps explained by a split or bonus);
+otherwise it stays at its last good month with the reason on the Coverage row. Reviewed exceptions:
+`scripts/fixtures/mf-holdings/exceptions.json`. A month the store already holds is never re-sent. A
+site that forbids programs (Jio BlackRock, Bandhan's terms) is never read directly: a person drops its
+file into the `mf-holdings-drops` release. Never commit raw files. See *Our own holdings collector* in
+`docs/MUTUAL-FUNDS.md`; `verify-mf-holdings.mjs` is the test. The All Schemes / Category Performance
+returns API (`fund-returns.js`) still reads AmfiBeas's returns and stopped at 25 Nov 2026.
+
 ### The macro series store — two tabs that measure nothing (GLOW-OWNED)
 
 Macro Research and Economy & Macro are the last tabs in the bar, after every Sattva tab, and they

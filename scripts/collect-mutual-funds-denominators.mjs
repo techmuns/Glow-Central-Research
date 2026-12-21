@@ -8,7 +8,9 @@ import {freshShareCount} from '../public/js/data/mutual-funds-ownership.js';
 import {MF_ORIGIN,validIsin} from '../worker/mutual-funds-model.mjs';
 const book=await loadActivePortfolio('public/data/portfolio-companies.json');
 const read=(file,fallback)=>fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):fallback;
-const source=path.join(process.env.AMFIBEAS_PATH||'/tmp/sattva-amfibeas-source','src/data/portfolio-tracker/shares-outstanding.json');
+// AmfiBeas's last share-count estimates (15 Oct 2026 and earlier), kept with their dates: AmfiBeas
+// stopped on 26 Nov 2026. Each keeps its own asOf, so an old estimate never reads as a fresh count.
+const source=process.env.MF_SHARE_ESTIMATES||'scripts/fixtures/mf-holdings/shares-outstanding-2026-10-15.json';
 const estimates=read(source,{}).companies||{},previous={},checks={},companies=new Map();
 // Resume the oldest unchecked company across automatic runs, including Universe.
 let cursor='';const seen=new Set();
