@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-21T08:05:31.649Z",
+  "capturedAt": "2026-12-21T12:44:31.874Z",
   "from": "2026-12-18",
   "to": "2027-01-11",
   "pageSize": 20,
@@ -143,16 +143,16 @@
           "displayDate": "24 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 141.1,
-          "changePct": -3.53,
-          "marketCap": 403.79,
+          "ltp": 139.2,
+          "changePct": -4.83,
+          "marketCap": 398.35,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/auto-ancillaries-tyres-rubber-products/matangirubber/MRL01",
           "ticker": "MATANGI",
           "fullName": "Matangi Rubber",
           "industry": "Auto Ancillaries - Tyres & Rubber Products",
           "shares": 28617281,
-          "mktCapAtBuild": 403.79
+          "mktCapAtBuild": 398.35
         }
       ],
       "scheduledCount": 1,
@@ -171,16 +171,16 @@
           "displayDate": "23 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 87.31,
-          "changePct": -0.67,
-          "marketCap": 2486.89,
+          "ltp": 89.43,
+          "changePct": 1.74,
+          "marketCap": 2547.28,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/household-personal-products/swarababyproducts/SBP05",
           "ticker": "SWARA",
           "fullName": "Swara Baby",
           "industry": "Household & Personal Products",
           "shares": 284834592,
-          "mktCapAtBuild": 2486.89
+          "mktCapAtBuild": 2547.28
         }
       ],
       "scheduledCount": 1,
@@ -199,16 +199,16 @@
           "displayDate": "22 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 7.1,
-          "changePct": -4.7,
-          "marketCap": 13.65,
+          "ltp": 7.2,
+          "changePct": -3.36,
+          "marketCap": 13.84,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/sabarflexindia/SFI06",
           "ticker": "SABAR",
           "fullName": "Sabar Flex",
           "industry": "Packaging - Packaging Materials",
           "shares": 19219364,
-          "mktCapAtBuild": 13.65
+          "mktCapAtBuild": 13.84
         }
       ],
       "scheduledCount": 1,
@@ -227,16 +227,16 @@
           "displayDate": "21 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 168,
-          "changePct": 1.23,
-          "marketCap": 2645.12,
+          "ltp": 168.19,
+          "changePct": 1.34,
+          "marketCap": 2648.11,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/travel-services/travelstacktech/TTL05",
           "ticker": "TRAVELPLUS",
           "fullName": "Travelstack Tec",
           "industry": "Travel Services",
           "shares": 157447746,
-          "mktCapAtBuild": 2645.12
+          "mktCapAtBuild": 2648.11
         },
         {
           "scId": "NAG",
@@ -246,16 +246,16 @@
           "displayDate": "21 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 23.5,
-          "changePct": 0.21,
-          "marketCap": 18.82,
+          "ltp": 23.1,
+          "changePct": -1.49,
+          "marketCap": 18.5,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/agriculture/nirmanagrigenetics/NAG01",
           "ticker": "NIRMAN",
           "fullName": "Nirman Agri",
           "industry": "Agriculture",
           "shares": 8009825,
-          "mktCapAtBuild": 18.82
+          "mktCapAtBuild": 18.5
         }
       ],
       "scheduledCount": 2,
@@ -274,16 +274,16 @@
           "displayDate": "19 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 136,
-          "changePct": 6.21,
-          "marketCap": 144.61,
+          "ltp": 137.65,
+          "changePct": 7.5,
+          "marketCap": 146.36,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 144.61
+          "mktCapAtBuild": 146.36
         }
       ],
       "scheduledCount": 1,
