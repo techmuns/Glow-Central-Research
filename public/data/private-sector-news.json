@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T17:30:28.299Z",
+ "newsCapturedAt": "2026-12-21T17:50:38.685Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 83,
+   "count": 84,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/upi-frauds-touch-1-701-crore-in-first-eight-months-of-fy27-govt-data-126122100852_1.html",
+     "title": "UPI frauds touch ₹1,701 crore in first eight months of FY27: Govt data",
+     "url": "https://www.business-standard.com/finance/news/upi-frauds-touch-1-701-crore-in-first-eight-months-of-fy27-govt-data-126122100852_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T17:02:52.000Z",
+     "firstSeenAt": "2026-12-21T17:50:38.685Z",
+     "term": "UPI"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/gold-loan-nbfcs-scale-back-auctions-focus-on-collections-as-ltvs-rise-126122101099_1.html",
      "title": "Gold loan NBFCs scale back auctions, focus on collections as LTVs rise",
@@ -268,15 +277,6 @@
      "at": "2026-12-11T15:05:39.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/high-fd-interest-rate-top-nbfc-offers-8-40-returns-to-senior-citizens-check-calculator-11796985120389.html",
-     "title": "High FD interest rate: Top NBFC offers 8.40% returns to senior citizens | Check calculator",
-     "url": "https://www.livemint.com/money/personal-finance/high-fd-interest-rate-top-nbfc-offers-8-40-returns-to-senior-citizens-check-calculator-11796985120389.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T10:41:36.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -3777,8 +3777,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 60,
+   "count": 61,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/trade-deals-can-help-india-build-manufacturing-and-create-productive-jobs-126122101374_1.html",
+     "title": "Trade deals can help India build manufacturing and create productive jobs",
+     "url": "https://www.business-standard.com/opinion/columns/trade-deals-can-help-india-build-manufacturing-and-create-productive-jobs-126122101374_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T16:38:58.000Z",
+     "firstSeenAt": "2026-12-21T17:50:38.685Z",
+     "term": "manufacturing"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/anil-agarwal-unveils-vedanta-s-1-lakh-cr-investment-plan-in-bihar-manufacturing-hub-mineral-exploration-and-ipl-team-11797856884832.html",
      "title": "Anil Agarwal unveils Vedanta’s  ₹1 lakh cr investment plan in Bihar: Manufacturing hub, mineral exploration and IPL team",
@@ -4038,15 +4047,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-10T17:25:13.000Z",
      "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/toshiba-to-invest-737-crore-in-new-manufacturing-facilities-in-telangana-126121001118_1.html",
-     "title": "Toshiba to invest ₹737 crore in new manufacturing facilities in Telangana",
-     "url": "https://www.business-standard.com/companies/news/toshiba-to-invest-737-crore-in-new-manufacturing-facilities-in-telangana-126121001118_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T13:16:22.000Z",
-     "firstSeenAt": "2026-12-10T15:26:20.193Z",
      "term": "manufacturing"
     }
    ]
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T17:31:47.463Z"
+ "generatedAt": "2026-12-21T17:51:45.694Z"
 }
