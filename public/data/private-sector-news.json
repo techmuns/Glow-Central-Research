@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T16:30:19.809Z",
+ "newsCapturedAt": "2026-12-21T16:50:42.369Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 80,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/domestic-solar-cell-mandate-from-january-to-raise-costs-for-smaller-firms-126122101306_1.html",
+     "title": "Domestic solar cell mandate from January to raise costs for smaller firms",
+     "url": "https://www.business-standard.com/industry/news/domestic-solar-cell-mandate-from-january-to-raise-costs-for-smaller-firms-126122101306_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T15:51:22.000Z",
+     "firstSeenAt": "2026-12-21T16:50:42.369Z",
+     "term": "solar"
+    },
     {
      "id": "mint:www.livemint.com/market/battery-smart-ipo-ev-battery-swapping-network-files-drhp-with-sebi-for-1-650-crore-public-offering-11797835031390.html",
      "title": "Battery Smart IPO: EV battery-swapping network files DRHP with SEBI for  ₹1,650 crore public offering",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-10T17:42:37.000Z",
      "firstSeenAt": "2026-12-11T03:19:32.476Z",
      "term": "clean energy"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/european-auto-suppliers-feel-left-behind-in-ev-shift-heres-why/articleshow/136624928.cms",
-     "title": "EV shift: Europe's auto suppliers feel left behind",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/european-auto-suppliers-feel-left-behind-in-ev-shift-heres-why/articleshow/136624928.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T13:13:06.000Z",
-     "firstSeenAt": "2026-12-10T15:26:20.193Z",
-     "term": "EV"
     }
    ]
   },
@@ -2595,8 +2595,17 @@
    ]
   },
   "Agritech": {
-   "count": 40,
+   "count": 41,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/india-needs-a-broader-domestic-feedstock-strategy-to-cut-fertiliser-imports-126122101358_1.html",
+     "title": "India needs a broader domestic feedstock strategy to cut fertiliser imports",
+     "url": "https://www.business-standard.com/opinion/columns/india-needs-a-broader-domestic-feedstock-strategy-to-cut-fertiliser-imports-126122101358_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T16:24:19.000Z",
+     "firstSeenAt": "2026-12-21T16:50:42.369Z",
+     "term": "fertiliser"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/amul-plans-100-cr-dairy-development-initiative-in-tripura-over-5-years-126121800037_1.html",
      "title": "Amul plans ₹100 cr dairy development initiative in Tripura over 5 years",
@@ -2857,15 +2866,6 @@
      "at": "2026-11-26T02:42:31.000Z",
      "firstSeenAt": "2026-11-26T02:55:26.435Z",
      "term": "Farmers"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/editorial/fertiliser-subsidy-reform-must-go-beyond-sharing-costs-with-states-126112401086_1.html",
-     "title": "Fertiliser subsidy reform must go beyond sharing costs with states",
-     "url": "https://www.business-standard.com/opinion/editorial/fertiliser-subsidy-reform-must-go-beyond-sharing-costs-with-states-126112401086_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-24T16:29:28.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "Fertiliser"
     }
    ]
   },
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T16:31:52.723Z"
+ "generatedAt": "2026-12-21T16:52:01.542Z"
 }
