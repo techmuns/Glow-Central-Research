@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T19:13:54.502Z",
+ "newsCapturedAt": "2026-12-21T19:55:45.490Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 419,
+   "count": 420,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/ais-1-trillion-debt-binge-will-force-rates-to-climb-higher-11797882756089.html",
+     "title": "AI’s $1 Trillion Debt Binge Will Force Rates to Climb Higher",
+     "url": "https://www.livemint.com/market/ais-1-trillion-debt-binge-will-force-rates-to-climb-higher-11797882756089.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T19:52:35.000Z",
+     "firstSeenAt": "2026-12-21T19:55:45.490Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/ai-deflation-made-a-tough-year-even-worse-for-indian-it-services-firms-126122200019_1.html",
      "title": "AI deflation made a tough year even worse for Indian IT services firms",
@@ -1542,15 +1551,6 @@
      "url": "https://www.livemint.com/money/ai-job-cuts-slow-bengaluru-property-sales-how-it-workforce-tech-layoffs-impact-housing-market-salary-20-year-home-loans-11797738044671.html",
      "publisher": "Mint",
      "at": "2026-12-20T04:17:51.000Z",
-     "firstSeenAt": "2026-12-20T05:14:42.850Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ai-ceo-warns-of-massive-job-losses-calls-for-higher-taxes-and-wealth-redistribution/articleshow/136889138.cms",
-     "title": "'AI may take jobs, taxes must pay the price'",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ai-ceo-warns-of-massive-job-losses-calls-for-higher-taxes-and-wealth-redistribution/articleshow/136889138.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-20T04:05:38.000Z",
      "firstSeenAt": "2026-12-20T05:14:42.850Z",
      "term": "AI"
     }
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T19:15:32.635Z"
+ "generatedAt": "2026-12-21T19:57:20.859Z"
 }
