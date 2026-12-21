@@ -986,6 +986,29 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   real launcher with no keys (no saves): download 3–19 MB per copy, peak memory 83–459 MB, Chromium
   with five pages 851 MB; times in `.munshot/README.md`. `launcher.mjs` is unchanged: nothing to copy
   to `techmuns/glow-central-munshot`. Every GitHub timer stays on.
+- **21 Dec 2026 — Mutual Funds PR 2: fund houses' own Excel files, dropped by a person** — the user
+  asked for direct readers for the remaining gaps, only from sites that allow it. Checked each site's
+  robots.txt and terms (quoted in the PR): Carnelian's robots.txt blocks the file path; Choice, Franklin,
+  Lakshya, Marcellus and Nuvama forbid robots or automated access; Sundaram and Unifi forbid copying.
+  Motilal, Groww and Tata allow the path but allow copies only for "own needs" / "personal,
+  non-commercial use" — the owner's call, so no direct reader is built for any house. Marcellus and
+  Nuvama publish no monthly portfolio yet. What PR 2 does: a person can now drop a house's own `.xlsx`
+  unchanged into the `mf-holdings-drops` release (before, only a hand-made CSV). Tested on three real
+  November files (read once, not committed): Motilal 97/97 funds identical to the open data; Groww
+  61/62, and the 62nd — the fund whose header sits a column off, which is why Groww is held at October
+  — now reads 100%, so a Groww drop publishes November; Tata 63/68 identical and the other 5 add to the
+  file's own 100%. Shown to the user before merging. Test: `verify-mf-amc-workbook.mjs`.
+  Then, at the user's request, in the same PR: the drops moved to a PRIVATE place. A release on this
+  public repository can be downloaded by anyone, so a dropped file would have been republished (no
+  public drops release was ever made). The collector now reads drops only from the private repository
+  `techmuns/glow-mf-drops` (release `mf-holdings-drops`) with its own read-only key `MF_DROPS_TOKEN`,
+  refuses this repository or any public one, and sends the key only to api.github.com. The owner
+  decided (21 Dec) not to set up the repository or key until a fund house gives permission: no
+  house can be dropped today, so each run reads no drop and logs one line. Three more Codex notes
+  fixed before merging: an empty fund sheet, an index name taken from the classification column, and
+  an "As of" date heading each now hold the month back or read correctly instead of dropping a fund. The example name is now
+  `example-house--2026-11--portfolio.xlsx` (Sundaram's terms forbid copying). Motilal and Groww: no
+  drop for now, both held at October with the reason shown. No drop was made.
 
 - **21 Dec 2026 — AGENTS.md records the Munshot move; CMP cell time fixed** — the user asked for two
   small changes in one PR. (1) AGENTS.md's *Background processing budget* used to say every scheduled
