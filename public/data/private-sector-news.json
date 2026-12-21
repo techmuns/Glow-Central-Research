@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T06:10:52.341Z",
+ "newsCapturedAt": "2026-12-21T07:10:06.501Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2852,8 +2852,17 @@
    ]
   },
   "Proptech": {
-   "count": 26,
+   "count": 27,
    "items": [
+    {
+     "id": "14108321",
+     "title": "Can You Double Your Money in Real Estate by 2027? Niranjan Hiranandani & Anuj Puri",
+     "url": "https://www.moneycontrol.com/news/videos/business/markets/can-you-double-your-money-in-real-estate-by-2027-niranjan-hiranandani-anuj-puri-14108321.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-21T07:08:32.000Z",
+     "firstSeenAt": "2026-12-21T07:10:06.501Z",
+     "term": "Real Estate"
+    },
     {
      "id": "mint:www.livemint.com/money/ai-job-cuts-slow-bengaluru-property-sales-how-it-workforce-tech-layoffs-impact-housing-market-salary-20-year-home-loans-11797738044671.html",
      "title": "Could AI job cuts slow Bengaluru home sales? Here's how IT workforce layoffs could impact the housing market",
@@ -5004,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T06:22:15.345Z"
+ "generatedAt": "2026-12-21T07:18:37.273Z"
 }
