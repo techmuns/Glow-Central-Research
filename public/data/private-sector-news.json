@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T15:30:21.209Z",
+ "newsCapturedAt": "2026-12-21T15:50:30.087Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 417,
+   "count": 418,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/openai-offers-select-firms-access-to-powerful-internal-ai-models-days-after-agents-go-off-script/articleshow/136925976.cms",
+     "title": "OpenAI opens powerful AI models to select cos",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-offers-select-firms-access-to-powerful-internal-ai-models-days-after-agents-go-off-script/articleshow/136925976.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-21T14:42:00.000Z",
+     "firstSeenAt": "2026-12-21T15:50:30.087Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/more-customers-seeking-agentic-ai-solutions-than-last-year-tredence-ceo-126122100842_1.html",
      "title": "More customers seeking agentic AI solutions than last year: Tredence CEO",
@@ -1543,15 +1552,6 @@
      "publisher": "Investing.com",
      "at": "2026-12-19T18:34:11.000Z",
      "firstSeenAt": "2026-12-20T01:10:40.658Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/on-paper-i-earn-well-debt-medical-bills-leave-27-year-old-earning-25-lpa-with-zero-savings-amid-wedding-ai-fears-11797692457942.html",
-     "title": "‘On paper I earn well’: Debt, medical bills leave 27-year-old earning  ₹25 LPA with zero savings amid wedding, AI fears",
-     "url": "https://www.livemint.com/money/personal-finance/on-paper-i-earn-well-debt-medical-bills-leave-27-year-old-earning-25-lpa-with-zero-savings-amid-wedding-ai-fears-11797692457942.html",
-     "publisher": "Mint",
-     "at": "2026-12-19T15:39:48.000Z",
-     "firstSeenAt": "2026-12-19T17:36:13.288Z",
      "term": "AI"
     }
    ]
@@ -4327,8 +4327,17 @@
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 120,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/smallcap-mutual-funds-bandhan-invesco-and-nippon-india-attract-2-448-crore-in-november-how-do-portfolios-compare-11797867696687.html",
+     "title": "Small-cap mutual funds: Bandhan, Invesco and Nippon India attract  ₹2,448 crore in November. How do portfolios compare?",
+     "url": "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-bandhan-invesco-and-nippon-india-attract-2-448-crore-in-november-how-do-portfolios-compare-11797867696687.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T15:47:09.000Z",
+     "firstSeenAt": "2026-12-21T15:50:30.087Z",
+     "term": "mutual funds"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/gold-loan-nbfcs-scale-back-auctions-focus-on-collections-as-ltvs-rise-126122101099_1.html",
      "title": "Gold loan NBFCs scale back auctions, focus on collections as LTVs rise",
@@ -4589,15 +4598,6 @@
      "at": "2026-12-15T06:42:35.000Z",
      "firstSeenAt": "2026-12-15T13:20:40.624Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/can-a-15-000-monthly-sip-buy-gen-z-a-home-viral-post-says-sacrificing-20s-30s-for-mutual-funds-won-t-build-wealth-11797262875679.html",
-     "title": "Can a  ₹15,000 monthly SIP buy Gen Z a home? Viral post says sacrificing 20s-30s for mutual funds won’t build wealth",
-     "url": "https://www.livemint.com/money/can-a-15-000-monthly-sip-buy-gen-z-a-home-viral-post-says-sacrificing-20s-30s-for-mutual-funds-won-t-build-wealth-11797262875679.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T16:20:09.000Z",
-     "firstSeenAt": "2026-12-14T18:28:50.123Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T15:31:35.128Z"
+ "generatedAt": "2026-12-21T15:51:47.013Z"
 }
