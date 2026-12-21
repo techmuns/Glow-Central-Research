@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T13:01:07.877Z",
+ "newsCapturedAt": "2026-12-21T13:02:38.785Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 418,
+   "count": 417,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/more-customers-seeking-agentic-ai-solutions-than-last-year-tredence-ceo-126122100842_1.html",
@@ -5040,5 +5040,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T13:02:12.153Z"
+ "generatedAt": "2026-12-21T13:28:37.576Z"
 }
