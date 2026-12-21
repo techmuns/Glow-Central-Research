@@ -281,10 +281,14 @@ one column away from its rows is read where the ISINs pass the check digit, and 
 the sheet. A value whose unit (lakh or crore) the header does not state, a scheme sheet with no
 name, a stated date that is not a real one ("31 November"), a sheet the file's own index lists but
 whose holdings header is not recognised, a scheme sheet with a header but no holdings under it, a
-scheme sheet with no portfolio date, and a holding with an ISIN whose value and weight both cannot be
-read are each refused and hold that month back. A date line is never taken as a fund's
-name. An old-format `.xls` is named in the log: save it as
-`.xlsx` and drop it again.
+scheme sheet with no portfolio date, a fund the index lists under a code the workbook has no sheet
+for (unless a sheet read under its own title is that fund, as with Motilal's "Y054" for the sheet
+YO54), and a holding with an ISIN whose value and weight both cannot be read are each refused and hold
+that month back. A file refused in full (it cannot be opened, or no sheet in it is read) holds its
+month back too: the Coverage row reads "Nov 2026 file held back: the dropped file for this month was
+refused …" and names the month under `refusedDropMonths`, rather than the open data's month reading
+complete. A date line is never taken as a fund's name. An old-format `.xls` is named in the log: save
+it as `.xlsx` and drop it again.
 
 Checked on 21 Dec 2026 against three houses' own November files (read once by hand, not committed):
 Motilal Oswal 97 of 97 funds identical to the open data; Groww 61 of 62 identical, and the 62nd (the

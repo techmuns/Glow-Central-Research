@@ -427,6 +427,32 @@ assert.equal(loadSharedHoldings(out, { now }).amcs.length, 3, 'The collector wri
   assert.equal(solo.month, '2026-10', 'the dropped November with a lost row is held back at October');
 }
 
+// 5e-3. A dropped file refused in full (it cannot be opened) leaves no dropped month, and still holds
+// that month back on the Coverage row instead of the open data's month reading complete (Codex
+// review on #1715). A refused November newer than the open data's newest holds the house back too.
+{
+  const r4 = path.join(tmp, 'root2'), a4 = path.join(tmp, 'assets4'), d4 = path.join(tmp, 'drops4');
+  for (const d of [a4, path.join(d4, 'corr/2026-11'), path.join(d4, 'late/2026-11')]) fs.mkdirSync(d, { recursive: true });
+  const pair = (amc, m) => [...book(amc, m, `${amc} Alpha Fund`, 'AL'), ...book(amc, m, `${amc} Beta Fund`, 'BE', { isins: [INFY, TCS, RIL] })];
+  zst(path.join(a4, 'corr.csv.zst'), [...pair('corr', '2026-10'), ...pair('corr', '2026-11')]);
+  zst(path.join(a4, 'late.csv.zst'), pair('late', '2026-10'));
+  for (const slug of ['corr', 'late']) fs.writeFileSync(path.join(d4, `${slug}/2026-11/portfolio.xlsx`), Buffer.from('not a workbook'));
+  const read = await readDrops(d4);
+  assert.equal(read.drops.size, 0, 'nothing of either file could be read');
+  assert.equal(read.refused.get('corr').get('2026-11'), 1);
+  const { feed: f4 } = await collect({ now, root: r4, fetcher: async url => { throw Error(`no network: ${url}`); },
+    env: { MF_HOLDINGS_PATH: path.join(tmp, 'out4'), MF_HOLDINGS_CACHE: path.join(tmp, 'cache4'), MF_HOLDINGS_ASSETS_DIR: a4, MF_HOLDINGS_MANIFEST_DIR: path.join(tmp, 'no-manifests'), MF_HOLDINGS_DROPS: d4 } });
+  const c4 = Object.fromEntries(f4.coverage.amcs.map(a => [a.slug, a]));
+  for (const slug of ['corr', 'late']) {
+    assert.equal(c4[slug].month, '2026-10', `${slug}: held at October, not published as a complete November`);
+    assert.equal(c4[slug].heldBack?.month, '2026-11'); assert.equal(c4[slug].heldBack.findings[0].check, 'dropped-file');
+    assert.equal(c4[slug].reason, 'held-at-last-good-month'); assert.deepEqual(c4[slug].refusedDropMonths, ['2026-11']);
+    assert.equal(c4[slug].source, 'open-data', 'nothing dropped was used');
+  }
+  const { coverageNote } = await import('../public/js/data/mutual-funds-coverage.js');
+  assert.match(coverageNote(c4.corr), /^Nov 2026 file held back: the dropped file for this month was refused/);
+}
+
 // 5f. A release list that cannot be read: the cached files are published, and the run reports the
 // failed list so the workflow fails it and recovery asks again (Codex review on #1711).
 {

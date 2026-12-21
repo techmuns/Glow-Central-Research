@@ -376,6 +376,7 @@ export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 // when its newest month fails, and write the snapshot. Only months AFTER the last month AmfiBeas
 // stored for this house (`legacy.month`) are written: a stored month is never replaced, and is never
 // sent again under another spelling of a fund's name, which would count its shares twice.
+const dropRefusal = n => `the dropped file for this month was refused (${n} sheet${n > 1 ? 's' : ''} or file${n > 1 ? 's' : ''} not read; the reasons are in the run log)`;
 const shiftMonth = (month, by) => { const d = new Date(`${month}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() + by); return d.toISOString().slice(0, 7); };
 export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy = null, exceptions = {}, matured, actions,
   expected = null, target, now, sourceUrlFor = () => null, disclosureUrl = null,
@@ -383,7 +384,10 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
   // unchanged against the release list in this run, else the last time it was.
   checkedAt = new Date(now).toISOString(), pendingReplacement = false, attemptedAt = null,
   // Rows the reader could not parse: by month (that month fails), or unplaced (the house is partial).
-  unread = null, downloadFailed = false }) {
+  unread = null, downloadFailed = false,
+  // Files a person dropped for a month that were refused in whole or in part (sheet name -> count,
+  // by month). That month is never published as complete, even when nothing of it could be read.
+  refusedDrops = null }) {
   // A run that read nothing for this house (the share-count day) keeps the last real attempt.
   const attemptAt = attemptedAt || new Date(now).toISOString();
   const crosswalk = { byCanon: legacy?.byCanon || {}, names: legacy?.names || {} };
@@ -399,6 +403,8 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
     const previous = before && before.month === shiftMonth(month, -1) ? before : null;
     const r = checkMonth({ slug, month, schemes: resolved.months.get(month), previous, history, exceptions, matured, actions });
     for (const f of resolved.findings.filter(f => f.blocking && f.month === month)) { r.ok = false; r.findings.push({ check: f.check, detail: f.detail }); }
+    const refusedHere = refusedDrops?.get?.(month) || 0;
+    if (refusedHere) { r.ok = false; r.findings.push({ check: 'dropped-file', detail: dropRefusal(refusedHere) }); }
     const unreadHere = unread?.byMonth?.get?.(month) || 0;
     if (unreadHere) { r.ok = false; r.findings.push({ check: 'unread-rows', detail: `${unreadHere} row(s) of this month could not be read; the month is not published as complete without them` }); }
     results.push(r);
@@ -407,7 +413,10 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
   }
   const newest = results.at(-1) || null, good = results.filter(r => r.ok);
   const latest = good.at(-1) || null;
-  const heldBack = newest && !newest.ok ? { month: newest.month, findings: newest.findings } : null;
+  let heldBack = newest && !newest.ok ? { month: newest.month, findings: newest.findings } : null;
+  // A dropped file refused in full leaves no month to check; a newer one still holds the house back.
+  const refusedOnly = [...(refusedDrops?.keys?.() || [])].filter(m => m <= target && !resolved.months.has(m)).sort().at(-1);
+  if (refusedOnly && (!newest || refusedOnly > newest.month)) heldBack = { month: refusedOnly, findings: [{ check: 'dropped-file', detail: dropRefusal(refusedDrops.get(refusedOnly)) }] };
   const skipped = results.filter(r => !r.ok && r !== newest).map(r => ({ month: r.month, findings: r.findings }));
   const firstOut = latest ? shiftMonth(latest.month, -(OUTPUT_MONTHS - 1)) : null;
   const bucket = r => ({ asOfMonth: r.month, checkedAt, sourceUrl: sourceUrlFor(r.month) || disclosureUrl,

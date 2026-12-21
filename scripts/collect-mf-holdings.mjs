@@ -130,9 +130,10 @@ export function maturedBy(name, month) {
 // with a lost row or fund is held back rather than published as complete without it. A file no
 // reader can open is named in `files`, so a drop that changed nothing says why.
 export async function readDrops(dir) {
-  const out = new Map(), unread = new Map(), files = [];
-  if (!dir || !fs.existsSync(dir)) return { drops: out, unread, files };
-  const lose = (slug, month, n) => { const u = unread.get(slug) || unread.set(slug, new Map()).get(slug); u.set(month, (u.get(month) || 0) + n); };
+  const out = new Map(), unread = new Map(), refusals = new Map(), files = [];
+  if (!dir || !fs.existsSync(dir)) return { drops: out, unread, refused: refusals, files };
+  const add = (map, slug, month, n) => { const u = map.get(slug) || map.set(slug, new Map()).get(slug); u.set(month, (u.get(month) || 0) + n); };
+  const lose = (slug, month, n) => add(unread, slug, month, n);
   for (const slug of fs.readdirSync(dir).filter(s => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s))) {
     if (!fs.statSync(path.join(dir, slug)).isDirectory()) continue;
     for (const month of fs.readdirSync(path.join(dir, slug)).filter(m => /^20\d\d-\d\d$/.test(m)).sort()) {
@@ -149,7 +150,8 @@ export async function readDrops(dir) {
           } catch (error) { refused = [{ reason: `the workbook could not be read: ${error.message}` }]; }
         } else if (/\.xls$/i.test(f)) refused = [{ reason: 'an old-format .xls: open it and save it as .xlsx, then drop it again' }];
         else continue;
-        if (refused.length) { note.refused = refused; lose(slug, month, refused.length); }
+        // A refused sheet or file holds its month back, by name, in coverage (Codex review on #1715).
+        if (refused.length) { note.refused = refused; add(refusals, slug, month, refused.length); }
         files.push(note);
         if (text === null) continue;
         // Each dropped file carries its own header and only its own month is taken from it.
@@ -163,7 +165,7 @@ export async function readDrops(dir) {
       }
     }
   }
-  return { drops: out, unread, files };
+  return { drops: out, unread, refused: refusals, files };
 }
 // On GitHub the drop folder is a release on a PRIVATE repository (MF_HOLDINGS_DROPS_RELEASE,
 // "<owner>/<repo>@<tag>"), read with its own read-only key (MF_HOLDINGS_DROPS_TOKEN). A release on
@@ -318,9 +320,12 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
     console.log(`Drops: ${report.drops.reason === 'read' ? `${report.drops.files} file(s) read from the private release` : why || report.drops.reason}.`);
     if (report.drops.reason === 'refused-public') console.log(`${env.GITHUB_ACTIONS === 'true' ? '::error::' : ''}Drops ${why}; nothing was read.`);
   }
-  const { drops, unread: dropUnread, files: dropFiles } = await readDrops(dropDir);
+  const { drops, unread: dropUnread, refused: dropRefused, files: dropFiles } = await readDrops(dropDir);
   report.dropFiles = dropFiles;
-  for (const [slug, months] of drops) {
+  // A house whose dropped file was refused in full has no dropped month, and still goes through here:
+  // its refused month must hold it back, not leave the open data's month reading complete.
+  for (const slug of new Set([...drops.keys(), ...dropRefused.keys(), ...dropUnread.keys()])) {
+    const months = drops.get(slug) || new Map();
     // Every dropped month is merged and checked, whether or not it is newer than the open data's
     // newest: a complete dropped November must replace a half-read open-data November (Codex
     // review on #1711), and a dropped older month fills history. A drop replaces its whole month,
@@ -338,13 +343,15 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
       // drop's own unread rows count for its months.
       unread: (() => {
         const byMonth = new Map([...(open?.options.unread?.byMonth || [])].filter(([m]) => !months.has(m)));
-        for (const [m, n] of dropUnread.get(slug) || []) if (months.has(m)) byMonth.set(m, (byMonth.get(m) || 0) + n);
+        for (const [m, n] of dropUnread.get(slug) || []) byMonth.set(m, (byMonth.get(m) || 0) + n);
         const unplaced = open?.options.unread?.unplaced || 0;
         return byMonth.size || unplaced ? { byMonth, unplaced } : null;
-      })() });
+      })(), refusedDrops: dropRefused.get(slug) || null });
     if (open && !open.checkedAt) b.check.checkedAt = b.check.lastCompleteCheckedAt = null;
-    b.check.source = fromOpen.length && open ? 'open-data + dropped-file' : 'dropped-file';
+    b.check.source = !months.size && open ? 'open-data' : fromOpen.length && open ? 'open-data + dropped-file' : 'dropped-file';
     b.check.droppedMonths = [...months.keys()].sort();
+    const refusedMonths = [...(dropRefused.get(slug)?.keys() || [])].sort();
+    if (refusedMonths.length) b.check.refusedDropMonths = refusedMonths;
     if (prior) built.splice(built.indexOf(prior), 1, compact(b)); else built.push(compact(b));
   }
   // 3. Houses the open data does not carry keep AmfiBeas's last month, named as such.

@@ -207,6 +207,15 @@ const sumPct = (rows) => rows.reduce((s, r) => s + (r[12] === '' ? 0 : Number(r[
   assert.deepEqual(undated.schemes.map((x) => x.sheet), ['S1']);
   assert.deepEqual(undated.refused.map((x) => x.sheet), ['S2'], 'an undated scheme sheet is refused by name');
   assert.match(undated.refused[0].reason, /no portfolio date/);
+  // An index line whose scheme has no sheet in the workbook is refused by name, so the funds that are
+  // there are not published as the whole house (Codex review on #1715). A mistyped code whose fund
+  // is read under its own title (Motilal lists "Y054" for the sheet YO54) is not missing.
+  const gone = workbookRows(workbook({
+    Index: [['Sr', 'Fund Name', 'Fund Code'], [1, 'Delta Value Fund', 'S1'], [2, 'Delta Gone Fund', 'S2'], [3, 'Delta Typo Fund', 'S9']],
+    S1: sheetAt('Portfolio as on 30-Nov-2026'), S3: [['', 'Delta Typo Fund'], ...sheetAt('Portfolio as on 30-Nov-2026').slice(1)] }), { amc: 'delta', month: '2026-11' });
+  assert.deepEqual(gone.schemes.map((x) => x.sheet), ['S1', 'S3']);
+  assert.deepEqual(gone.refused.map((x) => [x.sheet, x.scheme]), [['S2', 'Delta Gone Fund']], 'the listed fund with no sheet is refused, the mistyped one is not');
+  assert.match(gone.refused[0].reason, /no sheet of that name/);
   // The index's scheme name comes from its labelled name column, not the longest cell: a
   // classification column ("Other Schemes - Exchange Traded Fund") is longer than the fund's name.
   const untitled = (rows) => [['', 'Portfolio as on 30-Nov-2026'], ['', 'ISIN', 'Name of Instrument', 'Industry', 'Quantity', 'Market Value (Rs. lakh)', '% to NAV'], ...rows];
@@ -249,7 +258,7 @@ const sumPct = (rows) => rows.reduce((s, r) => s + (r[12] === '' ? 0 : Number(r[
   fs.writeFileSync(path.join(drops, 'iota/2026-11/portfolio.xls'), Buffer.from('not read'));
   const read = await readDrops(drops);
   assert.deepEqual([...read.drops.get('eta').get('2026-11').values()].map((s) => s.scheme).sort(), ['Eta Flexi Cap Fund', 'Eta Large Cap Fund']);
-  assert.equal(read.unread.get('theta').get('2026-11'), 1, 'the refused sheet is counted against its month');
+  assert.equal(read.refused.get('theta').get('2026-11'), 1, 'the refused sheet is counted against its month');
   assert.match(read.files.find((f) => f.slug === 'iota').refused[0].reason, /save it as \.xlsx/, 'an old-format file is named, not skipped in silence');
   fs.mkdirSync(path.join(root, 'scripts/fixtures/mf-holdings'), { recursive: true });
   fs.writeFileSync(path.join(root, 'scripts/fixtures/mf-holdings/legacy-amfibeas.json'), JSON.stringify({ amcs: {
