@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T04:37:20.201Z",
+ "newsCapturedAt": "2026-12-21T04:43:26.404Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 57,
+   "count": 58,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/meta-outage-exposes-d2c-brands-dependence-on-digital-platforms/articleshow/136899106.cms",
+     "title": "Meta outage exposes D2C brands’ dependence",
+     "url": "https://economictimes.indiatimes.com/tech/technology/meta-outage-exposes-d2c-brands-dependence-on-digital-platforms/articleshow/136899106.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-21T00:30:00.000Z",
+     "firstSeenAt": "2026-12-21T04:40:36.480Z",
+     "term": "D2C"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/75000-units-gone-in-two-months-vijay-deverakonda-s-skincare-brand-unhype-races-to-restock-eyes-quick-commerce-11797603726146.html",
      "title": "75,000 units gone in two months: Vijay Deverakonda’s skincare brand Unhype races to restock, eyes quick commerce",
@@ -541,15 +550,6 @@
      "url": "https://www.livemint.com/companies/people/who-is-rohit-bhagat-flipkart-names-new-ceo-to-succeed-kalyan-krishnamurthy-enormous-opportunity-ahead-11796275707103.html",
      "publisher": "Mint",
      "at": "2026-12-03T05:33:46.000Z",
-     "firstSeenAt": "2026-12-03T07:16:48.384Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/flipkart-rohit-bhagat-executive-chair-ceo-kalyan-krishnamurthy-126120300272_1.html",
-     "title": "Flipkart names Rohit Bhagat executive chair, CEO from February 2027",
-     "url": "https://www.business-standard.com/companies/news/flipkart-rohit-bhagat-executive-chair-ceo-kalyan-krishnamurthy-126120300272_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-03T05:26:46.000Z",
      "firstSeenAt": "2026-12-03T07:16:48.384Z",
      "term": "Flipkart"
     }
@@ -1282,8 +1282,35 @@
    ]
   },
   "AI": {
-   "count": 414,
+   "count": 418,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/ai-tools-chatgpt-gemini-for-personal-finance-11797754922081.html",
+     "title": "Using AI for your finances? Tread with care",
+     "url": "https://www.livemint.com/money/personal-finance/ai-tools-chatgpt-gemini-for-personal-finance-11797754922081.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T04:10:34.000Z",
+     "firstSeenAt": "2026-12-21T04:40:36.480Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/openai-halts-internal-ai-experiment-after-agents-begin-pursuing-own-goals-126122100060_1.html",
+     "title": "OpenAI halts internal AI experiment after agents begin pursuing own goals",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/openai-halts-internal-ai-experiment-after-agents-begin-pursuing-own-goals-126122100060_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T02:29:41.000Z",
+     "firstSeenAt": "2026-12-21T04:40:36.480Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defence-126122100045_1.html",
+     "title": "Microsoft CEO Satya Nadella takes aim at AI labs' pricing for cyber defence",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defence-126122100045_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T02:16:53.000Z",
+     "firstSeenAt": "2026-12-21T04:40:36.480Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ceo-satya-nadella-calls-for-ai-industry-reset-to-strengthen-cyber-defence/articleshow/136907942.cms",
      "title": "Nadella wants AI to fight AI cyberattacks",
@@ -1300,6 +1327,15 @@
      "publisher": "Business Standard",
      "at": "2026-12-21T00:30:15.000Z",
      "firstSeenAt": "2026-12-21T02:06:25.515Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/ai-push-by-banks-threatens-up-to-2-2-billion-in-indian-it-services-revenue/articleshow/136898415.cms",
+     "title": "AI push threatens $2.2 billion in IT revenue",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-push-by-banks-threatens-up-to-2-2-billion-in-indian-it-services-revenue/articleshow/136898415.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-21T00:30:00.000Z",
+     "firstSeenAt": "2026-12-21T04:40:36.480Z",
      "term": "AI"
     },
     {
@@ -1515,42 +1551,6 @@
      "url": "https://www.livemint.com/companies/news/ai-encryption-threat-microsoft-wants-to-make-windows-and-office-quantum-safe-by-2027-11797653482425.html",
      "publisher": "Mint",
      "at": "2026-12-19T04:33:56.000Z",
-     "firstSeenAt": "2026-12-19T06:11:15.097Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/second-google-engineer-resigns-warns-ai-safety-research-is-falling-behind-126121900075_1.html",
-     "title": "Second Google engineer resigns, warns AI safety research is falling behind",
-     "url": "https://www.business-standard.com/technology/tech-news/second-google-engineer-resigns-warns-ai-safety-research-is-falling-behind-126121900075_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-19T04:16:30.000Z",
-     "firstSeenAt": "2026-12-19T06:11:15.097Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/whistleblower-warns-faa-s-ai-tool-could-increase-risk-of-plane-collisions-126121900122_1.html",
-     "title": "Whistleblower warns FAA's AI tool could increase risk of plane collisions",
-     "url": "https://www.business-standard.com/world-news/whistleblower-warns-faa-s-ai-tool-could-increase-risk-of-plane-collisions-126121900122_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-19T03:58:01.000Z",
-     "firstSeenAt": "2026-12-19T06:11:15.097Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/economy-news/faa-weighs-letting-ai-direct-aircraft-with-limited-human-intervention--nyt-5766355",
-     "title": "FAA weighs letting AI direct aircraft with limited human intervention - NYT",
-     "url": "https://in.investing.com/news/economy-news/faa-weighs-letting-ai-direct-aircraft-with-limited-human-intervention--nyt-5766355",
-     "publisher": "Investing.com",
-     "at": "2026-12-19T03:44:11.000Z",
-     "firstSeenAt": "2026-12-19T10:10:04.450Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/foreign-investors-shift-focus-to-new-india-in-search-of-growth-beyond-ai-126121900104_1.html",
-     "title": "Foreign investors shift focus to 'new India' in search of growth beyond AI",
-     "url": "https://www.business-standard.com/markets/news/foreign-investors-shift-focus-to-new-india-in-search-of-growth-beyond-ai-126121900104_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-19T03:36:54.000Z",
      "firstSeenAt": "2026-12-19T06:11:15.097Z",
      "term": "AI"
     }
@@ -3741,8 +3741,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 56,
+   "count": 57,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/mark-to-market/samvardhana-motherson-imi-akebono-acquisitions-11797822732678.html",
+     "title": "Samvardhana Motherson’s twin buys could power growth beyond auto components",
+     "url": "https://www.livemint.com/market/mark-to-market/samvardhana-motherson-imi-akebono-acquisitions-11797822732678.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T04:37:29.000Z",
+     "firstSeenAt": "2026-12-21T04:40:36.480Z",
+     "term": "auto components"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/interviews/manufacturing-infra-to-draw-more-private-capital-srini-sriniwasan-126122000495_1.html",
      "title": "Manufacturing, infra to draw more private capital: Srini Sriniwasan",
@@ -4002,15 +4011,6 @@
      "publisher": "Mint",
      "at": "2026-12-06T07:44:03.000Z",
      "firstSeenAt": "2026-12-06T10:56:04.699Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/indl-goods/svs/steel/irefcon-2026-shaping-a-sustainable-manufacturing-future-through-innovation-and-collaboration/articleshow/136443330.cms",
-     "title": "IREFCON 2026: Shaping a sustainable manufacturing future through innovation and collaboration",
-     "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/irefcon-2026-shaping-a-sustainable-manufacturing-future-through-innovation-and-collaboration/articleshow/136443330.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T06:49:09.000Z",
-     "firstSeenAt": "2026-12-04T09:09:28.540Z",
      "term": "manufacturing"
     }
    ]
@@ -5004,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T04:38:31.986Z"
+ "generatedAt": "2026-12-21T04:46:16.638Z"
 }
