@@ -1,0 +1,64 @@
+# Munshot Actions job for .github/workflows/technicals-refresh.yml (batch 2, 21 December 2026).
+# Started on Munshot from the small private repository techmuns/glow-central-munshot (branch main),
+# never from this repository on any branch: Munshot downloads every branch of the repository a job
+# starts on, and this one has 1,600+ (about 79 GB).
+# launcher.mjs makes a temporary copy of this repository's main, one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
+# written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
+# until the owner switches it off; see .munshot/README.md on main.
+# Keys: GCR_MUNS_TOKEN (the capture step, as MUNS_TOKEN) and GCR_GITHUB_TOKEN (the save step only).
+# It moves with price-move-verify: both write technicals.json, company-quotes.json and
+# price-move-checks.json (series-refresh on GitHub writes them too). A save never overwrites newer data.
+# Only the GitHub copy's first job (the scrape) is copied here. Its second job, the market caps, stays
+# on GitHub: public/data/market-caps.json is in announcement-index-refresh.yml's push filter, so a save
+# with GCR_GITHUB_TOKEN (a person's token) would start that job one extra time, which GitHub's own
+# token never does. See .munshot/README.md on main.
+name: "Data refresh (Munshot)"
+
+env:
+  FAMILY_HOLDINGS_LIVE: "true"
+
+on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 30 1 * * 1-5 (07:00 IST, weekdays).
+  schedule:
+    - cron: "0 7 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 60
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22"
+        run: node launcher.mjs start technicals-refresh
+      - name: "Run technicals scraper"
+        env:
+          MUNS_TOKEN: ${{ secrets.GCR_MUNS_TOKEN }}
+        run: node launcher.mjs run technicals-refresh --keys GCR_MUNS_TOKEN -- node scripts/scrape-technicals.mjs
+      - name: "Run earnings snapshot + ticker map"
+        run: node launcher.mjs run technicals-refresh --may-fail -- node scripts/scrape-earnings.mjs
+      - name: "Run result-day closes"
+        run: node launcher.mjs run technicals-refresh --may-fail -- node scripts/scrape-result-returns.mjs
+      - name: "Run results calendar capture"
+        run: node launcher.mjs run technicals-refresh --may-fail -- node scripts/scrape-calendar.mjs
+      - name: "Run con-call scan snapshot"
+        run: node launcher.mjs run technicals-refresh --may-fail -- node scripts/scrape-concalls.mjs
+      - name: "Run super-investor snapshot"
+        run: node launcher.mjs run technicals-refresh --may-fail -- node scripts/scrape-super-investors.mjs
+      - name: "Save to main and start the jobs that follow this one"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save technicals-refresh --message "Daily data refresh" --paths public/data/technicals.json public/data/company-quotes.json public/data/price-move-checks.json public/data/atr-history.json public/data/earnings-live.json public/data/mc-ticker-map.json public/data/result-returns.json public/data/earnings-calendar.json public/data/concall-scans.json public/data/super-investors.json --follow-ups alert-pool-refresh.yml announcement-index-refresh.yml theme-tracker.yml
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup technicals-refresh

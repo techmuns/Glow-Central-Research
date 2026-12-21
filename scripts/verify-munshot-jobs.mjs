@@ -21,13 +21,25 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { save, run, prepare, installNode, cleanEnv, checkPaths, FOLLOW_UPS, FOLLOW_UP_INPUTS, NODE, stateDir } from '../.munshot/job.mjs';
+import { save, run, prepare, installNode, cleanEnv, checkPaths, FOLLOW_UPS, FOLLOW_UP_INPUTS, NODE, stateDir, KEY_NAMES, EXTRA_SAVE_PATHS, PLAYWRIGHT,
+  TOKEN_NAME, stepEnv, failedSteps, finishSave, browserRoot, installPlaywright, setBrowserInstaller } from '../.munshot/job.mjs';
 import { workflowCatalog } from './check-workflow-health.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BATCH = ['rss-news-refresh', 'market-news-refresh', 'private-deals-refresh', 'private-company-news', 'private-company-profiles',
   'sector-kpis-refresh', 'fundamentals-refresh', 'fpi-activity-refresh', 'sheet-history-refresh',
   'nse-announcements-refresh', 'framework-ideas-archive', 'dcf-dash-sync', 'theme-tracker'];
+// Batch 2 (21 December 2026). Checked by the second loop below, which allows what batch 1 never needed:
+// several launcher jobs in one file, a key mapped into the one step that reads it, the browser, and a
+// long GitHub run split into shorter Munshot runs.
+const BATCH2 = ['technicals-refresh', 'price-move-verify', 'private-company-sectors', 'framework-answers-refresh', 'metric-history-refresh', 'funnel-universe-refresh'];
+// The GitHub run's work in shorter Munshot runs (each walk resumes where the last stopped): the setting
+// that bounds one run, its unit, and how many runs add up to the GitHub run's budget.
+const SPLIT = { 'metric-history-refresh': { budget: 'MH_BUDGET_MIN', perMinute: 1, runs: 3 }, 'funnel-universe-refresh': { budget: 'FUNIV_BUDGET_MS', perMinute: 60000, runs: 3 } };
+// A GitHub job left out of the Munshot copy, and why. The test checks the reason still holds: each file
+// that job commits is in another job's push filter, so a save with GCR_GITHUB_TOKEN (a person's token)
+// would start that job one extra time, which GitHub's own token never does.
+const STAYS_ON_GITHUB = { 'technicals-refresh': 'market-caps' };
 // The jobs' reviewed source is the munshot-launcher/ folder; Munshot starts them from techmuns/glow-central-munshot.
 const JOBS = 'munshot-launcher/.munshot/workflows';
 const SPARSE = JSON.parse(fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), '.munshot/sparse.json'), 'utf8')).jobs;
@@ -47,7 +59,8 @@ function envOf(text) {
       if (line.match(/^\s*/)[0].length <= head[1].length) break;
       const entry = line.match(/^\s+([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$/);
       if (!entry) continue;
-      const value = entry[2].trim();
+      // A trailing ` # comment` is YAML's, not the value's (a quoted value keeps a `#` inside its quotes).
+      const value = entry[2].trim().replace(/^((['"]).*?\2|[^'"#][^#]*?|)\s+#.*$/, '$1').trim();
       if (value === '|' || value === '>') { const indent = line.match(/^\s*/)[0].length; while (j + 1 < lines.length && (!lines[j + 1].trim() || lines[j + 1].match(/^\s*/)[0].length > indent)) j++; out.set(entry[1], '<block>'); continue; }
       out.set(entry[1], value.replace(/^(['"])(.*)\1$/, '$2'));
     }
@@ -116,8 +129,8 @@ function pushPaths(text) {
 const deploy = pushPaths(read('.github/workflows/deploy.yml'));
 assert(deploy.paths.includes('public/**'), 'a push under public/ starts Deploy');
 const verify = pushPaths(read('.github/workflows/verify.yml'));
-assert.deepEqual(verify.ignore, ['public/data/**'], 'a data-only push does not start the full Verify suite');
-assert.deepEqual(fs.readdirSync(path.join(ROOT, JOBS)).sort(), BATCH.map((id) => `${id}.yml`).sort(), 'one Munshot job per batch-1 job, and no other');
+assert.deepEqual(verify.ignore, ['public/data/**', ...Object.values(EXTRA_SAVE_PATHS).flat()], 'a data-only push does not start the full Verify suite');
+assert.deepEqual(fs.readdirSync(path.join(ROOT, JOBS)).sort(), [...BATCH, ...BATCH2].map((id) => `${id}.yml`).sort(), 'one Munshot job per batch-1 and batch-2 job, and no other');
 assert(!fs.existsSync(path.join(ROOT, '.munshot/workflows')), 'main holds no Munshot job outside munshot-launcher/');
 // The two READMEs say where the jobs start, and never to start one from this repository's branches.
 for (const doc of ['.munshot/README.md', 'munshot-launcher/README.md']) {
@@ -127,11 +140,14 @@ for (const doc of ['.munshot/README.md', 'munshot-launcher/README.md']) {
   assert(!/schedule the job from the branch|scheduled \*\*here\*\*|history is about 72 GB/i.test(text), `${doc}: no longer says to schedule jobs on the launcher branch`);
 }
 for (const id of KEPT_ON_GITHUB) assert(!BATCH.includes(id) && fs.existsSync(path.join(ROOT, `.github/workflows/${id}.yml`)), `${id} stays on GitHub`);
-assert.deepEqual(Object.keys(SPARSE).sort(), [...BATCH].sort(), 'every job, and no other, lists what it needs from main');
+// The launcher jobs a file starts: one per file (technicals-refresh's market-caps job stays on GitHub).
+const JOBS_OF = Object.fromEntries([...BATCH, ...BATCH2].map((id) => [id, [...read(`${JOBS}/${id}.yml`).matchAll(/run: node launcher\.mjs start (\S+)/g)].map((m) => m[1])]));
+assert.deepEqual(Object.keys(SPARSE).sort(), Object.values(JOBS_OF).flat().sort(), 'every job, and no other, lists what it needs from main');
 const followed = new Set();
 for (const id of BATCH) {
   const gh = read(`.github/workflows/${id}.yml`), mu = read(`${JOBS}/${id}.yml`);
   assert.match(mu, /^\s+runs-on: \[self-hosted, linux, muns\]$/m, `${id}: runs on the Munshot runner`);
+  assert.deepEqual(JOBS_OF[id], [id], `${id}: one launcher job, named after the file`);
   // Where it is started: the small repository, never this one (Munshot downloads every branch).
   assert.match(mu, /^# Started on Munshot from the small private repository techmuns\/glow-central-munshot \(branch main\),$/m, `${id}: says Munshot starts it from techmuns/glow-central-munshot`);
   assert(!/scheduled on the small branch|history is about 72 GB/i.test(mu), `${id}: no longer says it is scheduled on the launcher branch`);
@@ -202,6 +218,160 @@ for (const id of BATCH) {
   for (const p of paths) assert(SPARSE[id].data.includes(p) || SPARSE[id].data.includes(`${p}/`), `${id}: saves ${p}, so .munshot/sparse.json lists it whole`);
   for (const p of [...SPARSE[id].scripts, ...SPARSE[id].data]) assert(fs.existsSync(path.join(ROOT, p)) || p === 'public/data/market-news.parts/', `${id}: ${p} is on main`);
 }
+
+// ---------------------------------------------------------------------------------------------
+// 1b. Batch 2: the same rules, and the four things batch 1 never needed
+// ---------------------------------------------------------------------------------------------
+// The workflow jobs of a file and the steps of a job, by indentation (the files are written that way).
+const jobsOf = (text) => text.slice(text.search(/^jobs:\s*$/m)).split(/^ {2}(?=[A-Za-z][\w-]*:\s*$)/m).slice(1).map((t) => ({ name: t.match(/^([\w-]+):/)[1], text: `  ${t}` }));
+const stepsOf = (job) => job.text.split(/^ {6}- (?=name:|uses:)/m).slice(1).map((t) => ({ text: t, run: t.match(/^\s+run: (.*)$/m)?.[1] || null, env: envOf(t), ifs: t.match(/^\s+if: (.*)$/m)?.[1] || null }));
+const groupOf2 = (text) => text.match(/^concurrency:\s*\n\s+group:\s*(.+?)\s*$/m)?.[1];
+// What a GitHub copy commits: its own git add lines, those of a commit script it runs, a for-loop's
+// files written out, a backslash-continued line joined.
+function ghAdds(text) {
+  let all = text;
+  for (const m of text.matchAll(/\bbash (scripts\/ci\/[\w.-]+\.sh)\b/g)) all += `\n${read(m[1])}`;
+  all = all.replace(/\\\n\s*/g, ' ').replace(/for (\w+) in ([^;\n]+); do\n([\s\S]*?)\n\s*done/g, (_, v, list, body) => list.trim().split(/\s+/).map((x) => body.replaceAll(`$${v}`, x)).join('\n'));
+  return new Set([...all.matchAll(/git add (?:-A (?:-- )?)?([^\n;&|]+)/g)].flatMap((m) => m[1].trim().split(/\s+/).map((p) => p.replace(/^["']|["']$/g, ''))));
+}
+const istWeek = (set) => [...new Set([...set].flatMap((c) => [...weekMinutes(c)]))].sort((a, b) => a - b);
+const tracked = (pattern) => { const dir = path.posix.dirname(pattern); const re = glob(path.posix.basename(pattern).replace(/\?/g, '\u0001')); const rx = new RegExp(re.source.replace(/\u0001/g, '[^/]')); return fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir)).filter((f) => rx.test(f)) : []; };
+const readme = read('.munshot/README.md');
+const BLANK = /^\$\{\{ (?:github\.event\.)?(?:inputs|vars)\.[\w-]+ \}\}$/;
+for (const id of BATCH2) {
+  const ghFile = read(`.github/workflows/${id}.yml`), mu = read(`${JOBS}/${id}.yml`);
+  // The GitHub copy, less the job that stays on GitHub (its timer keeps running there).
+  let gh = ghFile;
+  if (STAYS_ON_GITHUB[id]) {
+    const left = jobsOf(ghFile).find((j) => j.name === STAYS_ON_GITHUB[id]);
+    assert(left, `${id}: its GitHub copy has the job ${STAYS_ON_GITHUB[id]} that stays on GitHub`);
+    gh = ghFile.replace(left.text.slice(2), '');
+    assert(!jobsOf(gh).some((j) => j.name === left.name) && jobsOf(gh).length === jobsOf(ghFile).length - 1);
+    const adds = [...ghAdds(left.text)];
+    assert(adds.length, `${id}/${left.name}: commits something`);
+    for (const p of adds) {
+      const starts = workflows.filter((f) => !['deploy.yml', 'verify.yml', `${id}.yml`].includes(f)).filter((f) => (pushPaths(read(`.github/workflows/${f}`))?.paths || []).some((g) => glob(g).test(p)));
+      assert(starts.length, `${id}/${left.name}: ${p} is in another job's push filter, the reason it stays on GitHub`);
+    }
+    assert(!jobsOf(mu).some((j) => [...scriptsRun(j.text)].some((x) => scriptsRun(left.text).has(x))), `${id}: the Munshot copy does not run ${left.name}`);
+    assert(readme.includes(`${id}`) && readme.includes(left.name), `${id}: the README says ${left.name} stays on GitHub`);
+  }
+  const code = mu.split('\n').filter((line) => !/^\s*#/.test(line)).join('\n');
+  assert.match(mu, /^# Started on Munshot from the small private repository techmuns\/glow-central-munshot \(branch main\),$/m, `${id}: says Munshot starts it from techmuns/glow-central-munshot`);
+  assert.match(mu, /^\s{2}workflow_dispatch:\s*$/m, `${id}: can be started by hand`);
+  assert.match(gh, /^\s{2}workflow_dispatch:/m, `${id}: the GitHub copy keeps its manual start as the backup`);
+  assert(crons(ghFile).size, `${id}: the GitHub timer stays on in this change`);
+  assert.equal(nameOf(mu), `${nameOf(gh)} (Munshot)`);
+  assert.equal(groupOf2(mu), groupOf2(gh).replace('${{ github.ref_name }}', 'main'), `${id}: the same one-at-a-time group (the GitHub copy runs on main)`);
+  assert(!/github\.token|CLOUDFLARE|bseindia|upload-artifact/i.test(code), `${id}: no runner token, no Cloudflare key, no BSE, no artifact (Munshot ignores them; diagnostics go to the log)`);
+  same(scriptsRun(mu), scriptsRun(gh), `${id}: the same scripts as the GitHub copy`);
+  // Timers. An hourly one keeps its minute; a split run fires `runs` times on each day the GitHub copy
+  // fires, between 00:00 and 06:00 IST, each run's time limit apart; any other fires at the GitHub moments.
+  const split = SPLIT[id];
+  if ([...crons(gh)].every((c) => c.trim().split(/\s+/)[1] === '*')) {
+    same(crons(mu), crons(gh), `${id}: hourly, at the same minute past each hour as the GitHub copy`);
+    assert.match(mu, /^\s+# Hourly, at the same minute past each hour/m, `${id}: says how its timer is read`);
+  } else if (split) {
+    const ghIst = istWeek(crons(gh)).length ? [...utcMoments(crons(gh))].map((t) => (t + IST_OFFSET) % WEEK) : [];
+    const mine = istWeek(crons(mu)), limit = Number(jobsOf(mu)[0].text.match(/timeout-minutes:\s*(\d+)/)[1]);
+    assert.equal(mine.length, split.runs * ghIst.length, `${id}: ${split.runs} Munshot runs for each GitHub run`);
+    for (const g of ghIst) {
+      const day = mine.filter((t) => Math.floor(t / 1440) === Math.floor(g / 1440));
+      assert.equal(day.length, split.runs, `${id}: ${split.runs} runs on each day the GitHub copy runs`);
+      for (const t of day) assert(t % 1440 < 360, `${id}: every run at a quiet hour in India (00:00-06:00 IST)`);
+      for (let i = 1; i < day.length; i++) assert(day[i] - day[i - 1] >= limit, `${id}: one run ends (time limit ${limit} min) before the next starts`);
+    }
+    assert(limit <= 30, `${id}: a run holds a shared machine for at most 30 minutes`);
+    assert.match(mu, /^\s+# Indian time \(IST\)/m, `${id}: says its timer is Indian time`);
+  } else {
+    same(istAsUtc(crons(mu)), utcMoments(crons(gh)), `${id}: fires at the same moments as the GitHub timer (Munshot reads IST, GitHub UTC)`);
+    assert.match(mu, /^\s+# Indian time \(IST\)/m, `${id}: says its timer is Indian time`);
+  }
+  // Settings: as the GitHub copy's, a manual-run input or a repository variable blank as on a timer
+  // run, each key mapped to its Munshot name, the browser from the launcher, the split budget shared.
+  const muEnv = envOf(mu), browser = /playwright@/.test(gh);
+  for (const [key, value] of envOf(gh)) {
+    if (key === 'GITHUB_TOKEN' && /^\$\{\{ (?:github\.token|secrets\.GITHUB_TOKEN) \}\}$/.test(value)) { assert(!muEnv.has(key), `${id}: no GitHub runner token`); continue; }
+    if (/^\$\{\{ secrets\.\w+ != '' \}\}$/.test(value)) { assert(!muEnv.has(key), `${id}: no presence check; the launcher stops on a missing key itself`); continue; }
+    const secret = value.match(/^\$\{\{ secrets\.(\w+) \}\}$/);
+    if (secret?.[1] === 'AWS_BEARER_TOKEN_BEDROCK') { assert(!muEnv.has(key), `${id}: the GitHub copy runs on CLAUDE_KEY (its log, 21 Dec 2026), so only that key is mapped`); continue; }
+    if (secret) { assert.equal(KEY_NAMES[`GCR_${secret[1]}`], key, `${id}: ${secret[1]} has a GCR_ name`); assert.equal(muEnv.get(key), `\${{ secrets.GCR_${secret[1]} }}`, `${id}: ${key} comes from GCR_${secret[1]}`); continue; }
+    if (key === 'PLAYWRIGHT_ROOT') { assert(browser && !muEnv.has(key), `${id}: the browser's place comes from the launcher`); continue; }
+    if (BLANK.test(value)) { assert.equal(muEnv.get(key), '', `${id}: ${key} is blank, as on a GitHub timer run`); continue; }
+    if (split?.budget === key) {
+      assert.equal(Number(muEnv.get(key)) * split.runs, Number(value), `${id}: ${split.runs} runs of ${muEnv.get(key)} add up to the GitHub run's ${value}`);
+      assert(Number(muEnv.get(key)) / split.perMinute <= 20, `${id}: one run's walk is about 20 minutes at most`);
+      continue;
+    }
+    const input = value.match(/^\$\{\{ (?:github\.event\.)?inputs\.[\w-]+ \|\| '([^']*)' \}\}$/);
+    assert(!/\$\{\{/.test(input ? '' : value), `${id}: ${key} = ${value} has a Munshot meaning`);
+    assert.equal(muEnv.get(key), input ? input[1] : value, `${id}: the same ${key} setting as the GitHub copy`);
+  }
+  if (browser) assert(gh.includes(`playwright@${PLAYWRIGHT.version}`), `${id}: the launcher installs the GitHub copy's pinned Playwright`);
+  // Each workflow job: one launcher job, started first, deleted last whatever happened, every step for it.
+  const saves = [];
+  let secretsSeen = 0;
+  for (const job of jobsOf(mu)) {
+    assert.match(job.text, /^\s+runs-on: \[self-hosted, linux, muns\]$/m, `${id}/${job.name}: runs on the Munshot runner`);
+    assert.match(job.text, /^\s+timeout-minutes: \d+$/m, `${id}/${job.name}: has a time limit`);
+    const steps = stepsOf(job).filter((st) => st.run), runs = steps.map((st) => st.run);
+    const own = runs[0]?.match(/^node launcher\.mjs start (\S+)(.*)$/);
+    assert(own, `${id}/${job.name}: the copy of main is made first`);
+    const J = own[1];
+    assert.equal(own[2].includes('--needs playwright'), browser, `${id}/${job.name}: the browser is installed exactly when the GitHub copy uses one`);
+    for (const line of runs) assert.match(line, new RegExp(`^node launcher\\.mjs (?:start|run|save|cleanup) ${J}(?: |$)`), `${id}/${job.name}: every step goes through the launcher, for ${J}`);
+    assert.equal(runs.filter((l) => l.startsWith('node launcher.mjs start ')).length, 1);
+    assert.equal(runs.at(-1), `node launcher.mjs cleanup ${J}`, `${id}/${job.name}: the copy is deleted last`);
+    assert.equal(steps.at(-1).ifs, 'always()', `${id}/${job.name}: whatever happened`);
+    for (const st of steps) {
+      const keys = (st.run.match(/ --keys((?: GCR_\w+)+)/)?.[1] || '').trim().split(/\s+/).filter(Boolean);
+      if (keys.length) assert(st.run.startsWith(`node launcher.mjs run ${J} `), `${id}: --keys only on a collecting step`);
+      for (const [k, v] of st.env) {
+        const secret = v.match(/^\$\{\{ secrets\.(\w+) \}\}$/);
+        if (!secret) { assert(!/secrets\./.test(v), `${id}: ${k} reads a secret only as a whole value`); continue; }
+        secretsSeen++;
+        if (secret[1] === TOKEN_NAME) { assert(k === TOKEN_NAME && st.run.startsWith(`node launcher.mjs save ${J} `), `${id}: ${TOKEN_NAME} reaches only the save step`); continue; }
+        assert.equal(KEY_NAMES[secret[1]], k, `${id}: ${secret[1]} is mapped to the name its script reads, ${KEY_NAMES[secret[1]]}`);
+        assert(keys.includes(secret[1]), `${id}: the step that reads ${secret[1]} declares it with --keys, so a missing key stops the job`);
+      }
+      for (const name of keys) assert.equal(st.env.get(KEY_NAMES[name]), `\${{ secrets.${name} }}`, `${id}: --keys ${name} has its value in that step`);
+    }
+    const saveAt = runs.findIndex((l) => l.startsWith('node launcher.mjs save '));
+    if (saveAt < 0) continue;
+    const saveLine = runs[saveAt].match(/^node launcher\.mjs save (\S+) --message "([^"]+)" --paths ([^\n]*?)(?: --follow-ups ([^\n]*?))?( --keep-copy)?$/);
+    assert(saveLine, `${id}/${job.name}: a well-formed save`);
+    assert.equal(steps[saveAt].env.get(TOKEN_NAME), `\${{ secrets.${TOKEN_NAME} }}`, `${id}: the save step has the key`);
+    assert.equal(runs.filter((l) => l.startsWith('node launcher.mjs save ')).length, 1, `${id}/${job.name}: one save`);
+    assert.equal(Boolean(saveLine[5]), runs.length - saveAt - 2 > 0, `${id}/${job.name}: --keep-copy exactly when a step follows the save`);
+    const paths = saveLine[3].trim().split(/\s+/), follows = (saveLine[4] || '').trim().split(/\s+/).filter(Boolean);
+    saves.push({ J, paths, follows });
+    assert.doesNotThrow(() => checkPaths(paths, J));
+    assert(paths.some((p) => glob('public/**').test(p) || glob('public/**').test(`${p}/x.json`)), `${id}: the push starts Deploy`);
+    for (const p of paths) {
+      assert(glob('public/data/**').test(p.includes('.') ? p : `${p}/x`) || (EXTRA_SAVE_PATHS[J] || []).includes(p) && verify.ignore.includes(p), `${id}: saving ${p} does not start Verify`);
+      for (const file of workflows.filter((f) => !['deploy.yml', 'verify.yml'].includes(f))) {
+        const filter = pushPaths(read(`.github/workflows/${file}`));
+        if (!filter?.paths) continue;
+        assert(!filter.paths.some((g) => glob(g).test(p) || glob(g).test(`${p}/x.json`)), `${id}: saving ${p} would start ${file} by its push`);
+      }
+    }
+    // What the job needs from main: its scripts, every path it saves (whole), and data that exists.
+    same(SPARSE[J].scripts, scriptsRun(job.text), `${J}: .munshot/sparse.json names the scripts this job runs`);
+    for (const p of paths) assert(SPARSE[J].data.includes(p) || SPARSE[J].data.includes(`${p}/`), `${J}: saves ${p}, so .munshot/sparse.json lists it whole`);
+    for (const p of [...SPARSE[J].scripts, ...SPARSE[J].data]) assert(/[*?]/.test(p) ? tracked(p).length > 0 : fs.existsSync(path.join(ROOT, p)), `${J}: ${p} is on main`);
+  }
+  assert.equal(secretsSeen, (code.match(/secrets\./g) || []).length, `${id}: no secret outside a step's env`);
+  same(saves.flatMap((x) => x.paths), ghAdds(gh), `${id}: saves exactly what the GitHub copy commits`);
+  // Follow-ups: once, after the last save, every GitHub job that waits for this one there. Newsletter
+  // processing is reached without a dispatch: its own timer checks every few minutes whether a brief is due.
+  const follows = saves.flatMap((x) => x.follows);
+  assert(saves.slice(0, -1).every((x) => !x.follows.length), `${id}: the follow-ups start after the last save, so they read every new file`);
+  const timerReach = (f) => INDIRECT.has(f) && (() => { const t = istWeek(crons(read(`.github/workflows/${f}`)).size ? crons(read(`.github/workflows/${f}`)) : []); return t.length > 1 && t.every((x, i) => (i ? x - t[i - 1] : x + WEEK - t.at(-1)) <= 15); })();
+  const indirect = (f) => INDIRECT.has(f) && (timerReach(f) || follows.some((g) => waitsFor(read(`.github/workflows/${g}`)).includes(nameOf(read(`.github/workflows/${g}`)))));
+  same(follows, followersOf(nameOf(gh)).filter((f) => f !== 'deploy.yml' && !indirect(f)), `${id}: starts every GitHub job that follows "${nameOf(gh)}" there`);
+  for (const f of follows) { assert(FOLLOW_UPS.includes(f)); followed.add(f); }
+}
+console.log(`PASS Munshot batch 2: ${BATCH2.length} jobs match their GitHub copies (scripts, settings, saved paths, follow-ups, timers in IST, ${Object.keys(SPLIT).length} long walks split into shorter runs at quiet hours); each key reaches only the step that reads it, under its GCR_ name`);
 for (const f of followed) assert.match(read(`.github/workflows/${f}`), /^\s{2}workflow_dispatch:/m, `${f} can be started by a dispatch`);
 assert(!FOLLOW_UPS.includes('newsletter-refresh.yml'), 'newsletter processing is woken through its workflow_run check, never dispatched');
 // A dispatched follow-up runs as it would after a GitHub capture: each input it is sent is one the
@@ -408,6 +578,73 @@ assert(!lines.join('\n').includes(KEY) && !cli.stdout.includes(KEY) && !cli.stde
   await assert.rejects(installNode({ cwd: dir, arch: 'ppc64', log, fetcher: ok }), /No pinned Node 22 build/);
   assert.match(NODE.builds.x64.sha256, /^[0-9a-f]{64}$/);
   fs.rmSync(dir, { recursive: true, force: true });
+}
+// Batch 2 — keys. A step names the keys it reads (--keys); each reaches only that step, under the name
+// its script reads; no GCR_ name reaches a step; a missing one stops the run before anything is
+// collected and save refuses; an unknown one is refused; the value never reaches the log.
+{
+  sync(work); await prep();
+  const keyEnv = { ...process.env, MUNS_TOKEN: KEY, CLAUDE_KEY: KEY, SCREENER_USERNAME: KEY, GCR_MUNS_TOKEN: KEY, GCR_GITHUB_TOKEN: KEY };
+  const se = stepEnv(job, { cwd: work, env: keyEnv, keys: ['GCR_MUNS_TOKEN'] });
+  assert.equal(se.MUNS_TOKEN, KEY, 'the declared key reaches its step');
+  assert.equal(se.CLAUDE_KEY, undefined, 'an undeclared key does not');
+  assert.equal(se.SCREENER_USERNAME, undefined);
+  assert(!Object.keys(se).some((k) => /^GCR_/i.test(k)), 'no GCR_ name reaches a step');
+  assert.equal(run(job, 'test "$MUNS_TOKEN" = "$WANT" && test -z "${CLAUDE_KEY:-}${GCR_MUNS_TOKEN:-}${GCR_GITHUB_TOKEN:-}"', { cwd: work, keys: ['GCR_MUNS_TOKEN'], env: { ...keyEnv, WANT: KEY }, log }), 0);
+  assert.equal(run(job, 'test -z "${MUNS_TOKEN:-}"', { cwd: work, env: keyEnv, log }), 0, 'a step that declares no key gets none');
+  assert.throws(() => run(job, 'true', { cwd: work, keys: ['GCR_SOMETHING_ELSE'], env: keyEnv, log }), /Unknown key GCR_SOMETHING_ELSE/);
+  assert.deepEqual(Object.keys(KEY_NAMES).sort(), ['GCR_CLAUDE_KEY', 'GCR_MUNS_TOKEN', 'GCR_SCREENER_PASSWORD', 'GCR_SCREENER_USERNAME'], 'only the names the owner gave');
+  assert.throws(() => run(job, 'echo collected > public/data/a.json', { cwd: work, keys: ['GCR_SCREENER_USERNAME', 'GCR_SCREENER_PASSWORD'], env: { ...process.env, SCREENER_USERNAME: KEY, SCREENER_PASSWORD: ' ' }, log }),
+    /GCR_SCREENER_PASSWORD is not saved in Munshot \(this step reads SCREENER_PASSWORD\), so the step did not run and nothing is saved/);
+  const kept = fs.readFileSync(path.join(work, 'public/data/a.json'), 'utf8');
+  assert.equal(run(job, 'echo collected > public/data/a.json', { cwd: work, log }), 0);
+  assert.equal(fs.readFileSync(path.join(work, 'public/data/a.json'), 'utf8'), kept, 'nothing runs after a missing key');
+  await assert.rejects(saveIn(opts()), /Nothing was saved: GCR_SCREENER_PASSWORD is not saved in Munshot/);
+  assert(!lines.join('\n').includes(KEY), 'no key value reaches the log');
+}
+// Batch 2 — --may-fail is the GitHub copy's continue-on-error; --keep-going lets the job save what was
+// read and then fail naming the step; a step that fails without either stops the job.
+{
+  sync(work); await prep();
+  assert.equal(run(job, 'exit 3', { cwd: work, mayFail: true, log }), 0);
+  assert.match(lines.at(-1), /::warning::This step failed \(exit 3\)/);
+  assert.deepEqual(failedSteps(job, { cwd: work }), []);
+  assert.doesNotThrow(() => finishSave(job, { cwd: work }));
+  assert.equal(run(job, 'exit 4', { cwd: work, keepGoing: true, log }), 0);
+  assert.equal(run(job, 'exit 5', { cwd: work, log }), 5, 'a plain step that fails still stops the job');
+  write(work, 'public/data/a.json', '{"v":7}');
+  assert.equal((await saveIn(opts())).saved, true, 'what was read is saved');
+  assert.throws(() => finishSave(job, { cwd: work }), /What was read is saved, but 1 step\(s\) failed this run: exit 4 \(exit 4\)/, 'and the run then fails');
+  assert.throws(() => run(job, 'true', { cwd: work, keys: ['GCR_MUNS_TOKEN'], mayFail: true, env: { ...process.env, MUNS_TOKEN: '' }, log }), /GCR_MUNS_TOKEN is not saved/, '--may-fail never covers a missing key');
+}
+// Batch 2 — saved paths outside public/data: only the funnel job's two checkpoints, only for that job.
+assert.doesNotThrow(() => checkPaths(['scripts/fixtures/funnel-universe-rich.json', 'public/data/funnel-fundamentals.json'], 'funnel-universe-refresh'));
+assert.throws(() => checkPaths(['scripts/fixtures/funnel-universe-rich.json'], 'metric-history-refresh'), /only data under public\/data/);
+assert.throws(() => checkPaths(['scripts/fixtures/tracked-universe.csv']), /only data under public\/data/);
+// Batch 2 — the browser: installed beside the launcher's copy (deleted with it), never inside the
+// checkout; the pinned version; root for Debian's libraries; no read guard in the installer; the step
+// finds it through PLAYWRIGHT_ROOT.
+{
+  assert.throws(() => browserRoot(work), /only beside the launcher's temporary copy/);
+  const copy = path.join(tmp, 'glow-munshot-browser-test'), repo = path.join(copy, 'repo');
+  fs.mkdirSync(path.join(repo, '.munshot', '.state', job), { recursive: true });
+  assert.equal(browserRoot(repo), path.join(copy, 'browser'));
+  assert.throws(() => installPlaywright({ cwd: repo, job, log, isRoot: () => false, spawn: () => assert.fail('nothing runs') }), /needs root/);
+  const spawned = [];
+  const stub = (command, args, o) => { spawned.push({ command, args, env: o.env, cwd: o.cwd }); return { status: 0 }; };
+  process.env.NODE_OPTIONS = `${process.env.NODE_OPTIONS || ''} --import=data:,`; process.env.GLOW_SPARSE_ROOT = repo;
+  try { assert.equal(installPlaywright({ cwd: repo, job, log, isRoot: () => true, spawn: stub }), 'installed'); } finally { delete process.env.GLOW_SPARSE_ROOT; process.env.NODE_OPTIONS = process.env.NODE_OPTIONS.replace(' --import=data:,', '').trim() || undefined; if (!process.env.NODE_OPTIONS) delete process.env.NODE_OPTIONS; }
+  assert.deepEqual(spawned[0].args, ['install', '--prefix', path.join(copy, 'browser'), '--no-save', '--package-lock=false', `playwright@${PLAYWRIGHT.version}`]);
+  assert.deepEqual(spawned[1].args.slice(1), ['install', '--with-deps', 'chromium']);
+  for (const s of spawned) { assert(!('NODE_OPTIONS' in s.env) && !Object.keys(s.env).some((k) => k.startsWith('GLOW_SPARSE_')), 'the installers run without the read guard'); assert(!s.cwd.startsWith(repo), 'never inside the checkout'); }
+  assert.equal(PLAYWRIGHT.version, '1.62.1', 'the version the GitHub copies pin');
+  const step = stepEnv(job, { cwd: repo, env: process.env });
+  assert.equal(step.PLAYWRIGHT_ROOT, path.join(copy, 'browser', 'node_modules', 'playwright'));
+  assert.equal(step.PLAYWRIGHT_BROWSERS_PATH, path.join(copy, 'browser', 'ms-playwright'));
+  let asked = 0; setBrowserInstaller(() => { asked++; return 'stub'; });
+  try { await prepare(job, { cwd: work, log, needs: ['playwright'], nodeInstaller: async () => assert.fail('Node 22 is here') }); } finally { setBrowserInstaller(null); }
+  assert.equal(asked, 1, 'prepare installs the browser only when asked');
+  await prep();
 }
 // The stored copy was never made shallow, and Munshot's own next fetch is an ordinary one.
 assert(checkedSaves >= 15, `every save was checked against the stored copy (${checkedSaves})`);

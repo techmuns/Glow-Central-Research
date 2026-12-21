@@ -968,6 +968,24 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   its own header comment still says "branch" and is left for the next real launcher change. Status: all
   13 batch 1 jobs ran by hand on Munshot on 20 Dec and saved; their Munshot timers wait on a Munshot
   server fix; every GitHub timer stays on.
+- **21 Dec 2026 — Munshot batch 2: six more job copies** — technicals-refresh, price-move-verify,
+  private-company-sectors, framework-answers-refresh, metric-history-refresh and funnel-universe-refresh
+  now have Munshot job files in `munshot-launcher/.munshot/workflows/`, made the same way as batch 1
+  (same scripts, launcher, save rules and follow-ups; timers in IST at the GitHub moments). Keys use only
+  the `GCR_` names, each mapped to its script's name in the one step that reads it (`--keys`); a
+  missing key stops the step with its name and nothing is saved. Both AI jobs run on `CLAUDE_KEY` on
+  GitHub today, so they use `GCR_CLAUDE_KEY`. The two browser jobs install the pinned Playwright 1.62.1
+  beside the temporary copy (`start <job> --needs playwright`) and delete it with the copy; their walks
+  are split into three shorter runs at quiet hours (metric history 01:05/02:05/03:05 IST daily at 15
+  min each; funnel universe Sunday 03:35/04:35/05:35 IST at 12.7 min each), the same total work.
+  technicals-refresh's second GitHub job, market-caps, stays on GitHub: its file is in Announcement
+  index refresh's push filter, so a save with a person's token would start that job an extra time; the
+  test checks that reason. Keep technicals-refresh's GitHub timer on until market caps has another home.
+  While both timers run, framework answers (both at 09:53 IST) are bought twice a day and one copy is
+  thrown away, so turn its GitHub timer off the day its Munshot timer goes on. Measured through the
+  real launcher with no keys (no saves): download 3–19 MB per copy, peak memory 83–459 MB, Chromium
+  with five pages 851 MB; times in `.munshot/README.md`. `launcher.mjs` is unchanged: nothing to copy
+  to `techmuns/glow-central-munshot`. Every GitHub timer stays on.
 
 ## Full transcript (as shared by the user, unedited)
 
