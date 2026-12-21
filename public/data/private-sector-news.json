@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T18:59:47.460Z",
+ "newsCapturedAt": "2026-12-21T19:13:54.502Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 418,
+   "count": 419,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/ai-deflation-made-a-tough-year-even-worse-for-indian-it-services-firms-126122200019_1.html",
+     "title": "AI deflation made a tough year even worse for Indian IT services firms",
+     "url": "https://www.business-standard.com/technology/tech-news/ai-deflation-made-a-tough-year-even-worse-for-indian-it-services-firms-126122200019_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T18:57:22.000Z",
+     "firstSeenAt": "2026-12-21T19:13:54.502Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/wall-street-higher-as-investors-eye-ai-inflation-risks-11797879079746.html",
      "title": "Wall Street higher as investors eye AI, inflation risks",
@@ -1543,15 +1552,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-20T04:05:38.000Z",
      "firstSeenAt": "2026-12-20T05:14:42.850Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/in-an-ai-debt-deluge-hedge-funds-gain-more-sway-11797711918179.html",
-     "title": "In an AI Debt Deluge, Hedge Funds Gain More Sway",
-     "url": "https://www.livemint.com/market/in-an-ai-debt-deluge-hedge-funds-gain-more-sway-11797711918179.html",
-     "publisher": "Mint",
-     "at": "2026-12-19T20:25:17.000Z",
-     "firstSeenAt": "2026-12-19T21:04:22.556Z",
      "term": "AI"
     }
    ]
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T19:00:56.102Z"
+ "generatedAt": "2026-12-21T19:15:32.635Z"
 }
