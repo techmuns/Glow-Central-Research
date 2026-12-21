@@ -6,10 +6,22 @@ const upper = value => String(value || '').trim().toUpperCase();
 const positive = value => Number.isFinite(value) && value > 0 ? value : null;
 const istDay = value => Number.isFinite(Date.parse(value)) ? new Date(Date.parse(value) + 19800000).toISOString().slice(0, 10) : null;
 // A machine timestamp is shown the way every other quote time on the page reads ("17 Dec, 11:18 am IST");
-// a value that is not one (already a label, or absent) is left exactly as supplied.
-const timeLabel = value => /^\d{4}-\d{2}-\d{2}T/.test(String(value || '')) && Number.isFinite(Date.parse(value))
-  ? `${new Date(value).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} IST`
-  : value;
+// a value that is not one (already a label, or absent) is left exactly as supplied. read() runs on
+// every sort comparison of a large table, so one formatter is shared and each distinct timestamp is
+// formatted once (a fresh toLocaleString per call cost Insider Trades a 7.6 s main-thread task).
+const IST_TIME = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const timeLabels = new Map();
+const timeLabel = value => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T/.test(value)) return value;
+  let label = timeLabels.get(value);
+  if (label === undefined) {
+    const ms = Date.parse(value);
+    label = Number.isFinite(ms) ? `${IST_TIME.format(ms)} IST` : value;
+    if (timeLabels.size >= 2048) timeLabels.clear();
+    timeLabels.set(value, label);
+  }
+  return label;
+};
 const quoteKey = ticker => /^\d{6}$/.test(upper(ticker)) ? `BSE:${ticker}` : upper(ticker);
 export function projectCompanyQuotes(payload, previous = null) {
   const rows = new Map((previous?.rows || []).map(row => [quoteKey(row.ticker), { ...row, retained: true, error: 'Not in the latest daily capture', attemptedAt: payload.generated_at }]));
