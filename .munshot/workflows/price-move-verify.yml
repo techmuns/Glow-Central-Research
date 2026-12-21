@@ -1,0 +1,47 @@
+# Munshot Actions job for .github/workflows/price-move-verify.yml (batch 2, 21 December 2026).
+# Started on Munshot from the small private repository techmuns/glow-central-munshot (branch main),
+# never from this repository on any branch: Munshot downloads every branch of the repository a job
+# starts on, and this one has 1,600+ (about 79 GB).
+# launcher.mjs makes a temporary copy of this repository's main, one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
+# written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
+# until the owner switches it off; see .munshot/README.md on main.
+# Keys: GCR_MUNS_TOKEN (the verify step, as MUNS_TOKEN) and GCR_GITHUB_TOKEN (the save step only).
+# It moves with technicals-refresh (the same group and files); a save never overwrites newer data.
+name: "Price-move verification (Munshot)"
+
+on:
+  # Indian time (IST), the same moments as the GitHub copy's UTC 0 3-15 * * 1-5 (08:30–20:30 IST, weekdays).
+  schedule:
+    - cron: "30 8-20 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 40
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22"
+        run: node launcher.mjs start price-move-verify
+      - name: "Ask the Muns market-data endpoint about every still-unverified flagged move"
+        env:
+          MUNS_TOKEN: ${{ secrets.GCR_MUNS_TOKEN }}
+          MUNS_VERIFY_BUDGET_MS: "1500000"
+        run: node launcher.mjs run price-move-verify --keys GCR_MUNS_TOKEN -- node scripts/verify-price-moves.mjs
+      - name: "Save to main and start the jobs that follow this one"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save price-move-verify --message "Price-move verification" --paths public/data/technicals.json public/data/price-move-checks.json public/data/company-quotes.json --follow-ups alert-pool-refresh.yml
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup price-move-verify
