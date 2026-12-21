@@ -1,12 +1,19 @@
 # munshot-launcher — how Glow's jobs run on Munshot Actions
 
-This branch is small on purpose. Munshot downloads the **full history of the branch a job is
-scheduled on**, and `main`'s history is about 72 GB. So Glow's Munshot jobs are scheduled **here**:
-this branch has no history from `main` and no data, only
+**Nothing is started on Munshot from this repository, on any branch, this one included.** Munshot
+downloads **every branch** of the repository a job is started on, not only the chosen branch, and
+`techmuns/Glow-Central-Research` has 1,600+ branches (about 79 GB). So Glow's Munshot jobs are started
+from a small private repository, **`techmuns/glow-central-munshot`, branch `main`**, which holds only
+an exact copy of `launcher.mjs` and a README.
 
-- `launcher.mjs` — the launcher, below;
+This branch is the **reviewed source** of what runs there:
+
+- `launcher.mjs` — the launcher, below. The copy in `techmuns/glow-central-munshot` must stay exactly
+  this file. **Whenever `launcher.mjs` changes, copy it there by hand** (the pull request that changes
+  it says so); nothing copies it automatically, because no key here may write to that repository.
 - `README.md` — this file;
-- `.munshot/workflows/*.yml` — the thirteen job files (batch 1).
+- `.munshot/workflows/*.yml` — the job files (batch 1), each entered in Munshot as a job started from
+  `techmuns/glow-central-munshot`.
 
 Do not edit this branch by hand. Its source is the `munshot-launcher/` folder on `main`; a change
 there is reviewed in a pull request like any other, and `.github/workflows/munshot-launcher-publish.yml`
@@ -35,9 +42,15 @@ copies the folder here as a new commit on this branch (never with `main`'s histo
 4. **`node launcher.mjs cleanup <job>`** runs last whatever happened and deletes the copy if a failed
    step left it. A later start also removes this job's leftover and any copy older than six hours.
 
-The launcher never runs git in Munshot's own checkout of this branch and writes nothing into it.
+The launcher never runs git in Munshot's own checkout of `techmuns/glow-central-munshot` and writes
+nothing into it. Its temporary copy is of `techmuns/Glow-Central-Research`'s `main` alone, one commit
+deep, so Munshot never downloads this repository's branches.
 
 ## Measured (19 December 2026, start and collecting steps, nothing saved)
+
+On 20 December 2026 all thirteen batch 1 jobs were run by hand on Munshot from
+`techmuns/glow-central-munshot` and all thirteen passed and saved. Their Munshot timers are not on yet.
+
 
 | Job | Time | Downloaded | Largest process |
 | --- | --- | --- | --- |
