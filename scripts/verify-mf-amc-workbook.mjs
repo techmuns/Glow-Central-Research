@@ -186,6 +186,15 @@ const sumPct = (rows) => rows.reduce((s, r) => s + (r[12] === '' ? 0 : Number(r[
   const blank = workbookRows(workbook({ S1: [...head('(Rs. lakh)').slice(0, 4), ['', RIL, 'Reliance', 'Energy', 10, 2, 98], ['', HDFC, 'HDFC Bank', 'Banks', 5, '#N/A', '#N/A'], ['', '', 'Grand Total', '', '', 2, 98]] }), { amc: 'delta', month: '2026-11' });
   assert.equal(blank.rows.length, 0);
   assert.match(blank.refused[0].reason, /1 holding\(s\) with an ISIN have no readable/, 'the month is held back, not published at 98%');
+  // A listed scheme whose sheet has its title, date, header and grand total but no holdings is refused,
+  // so the month is held back instead of publishing the other funds as if the file were complete.
+  const hollow = workbookRows(workbook({
+    Index: [['Sr', 'Fund Name', 'Code'], [1, 'Delta Value Fund', 'S1'], [2, 'Delta New Fund', 'S2']],
+    S1: head('(Rs. lakh)'),
+    S2: [...head('(Rs. lakh)').slice(0, 4), ['', '', 'Grand Total', '', '', 0, 0]] }), { amc: 'delta', month: '2026-11' });
+  assert.deepEqual(hollow.schemes.map((x) => x.sheet), ['S1'], 'only the populated scheme is read');
+  assert.deepEqual(hollow.refused.map((x) => x.sheet), ['S2'], 'the empty scheme sheet is refused by name');
+  assert.match(hollow.refused[0].reason, /no holdings under it/);
 }
 
 // 5. The rows go through the open data's own reader unchanged.

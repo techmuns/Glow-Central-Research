@@ -200,6 +200,9 @@ export function workbookRows(buf, { amc, month, file = '' }) {
         ytm: col.ytm === undefined ? null : num(row[col.ytm]) });
     }
     if (unread.length) { refused.push({ sheet, scheme, reason: `${unread.length} holding(s) with an ISIN have no readable market value or % to net assets (first: ${unread[0]})` }); continue; }
+    // A scheme sheet with a header and no holding at all would drop that fund from the month without a
+    // word (no rows means no weight check), so the month is held back rather than published without it.
+    if (!out.length) { refused.push({ sheet, scheme, reason: 'a holdings header but no holdings under it (not even cash or net current assets)' }); continue; }
     const pcts = out.map((r) => r.pct).filter((p) => p !== null);
     const sum = pcts.reduce((a, b) => a + b, 0);
     const fraction = pcts.length && Math.max(...pcts.map(Math.abs)) <= 1.5 && sum > 0.5 && sum < 1.5;
