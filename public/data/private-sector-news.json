@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T21:50:28.089Z",
+ "newsCapturedAt": "2026-12-21T22:51:10.428Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 420,
+   "count": 421,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/ai-chip-financing-is-key-credit-challenge-of-2027-jpmorgan-says-11797889832101.html",
+     "title": "AI Chip Financing Is Key Credit Challenge of 2027, JPMorgan Says",
+     "url": "https://www.livemint.com/market/ai-chip-financing-is-key-credit-challenge-of-2027-jpmorgan-says-11797889832101.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T21:50:31.000Z",
+     "firstSeenAt": "2026-12-21T22:51:10.428Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/ais-1-trillion-debt-binge-will-force-rates-to-climb-higher-11797882756089.html",
      "title": "AI’s $1 Trillion Debt Binge Will Force Rates to Climb Higher",
@@ -1542,15 +1551,6 @@
      "url": "https://www.business-standard.com/technology/artificial-intelligence/openai-says-researchers-often-can-t-track-key-decisions-made-by-ai-tools-126122000108_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-20T04:19:25.000Z",
-     "firstSeenAt": "2026-12-20T05:14:42.850Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/ai-job-cuts-slow-bengaluru-property-sales-how-it-workforce-tech-layoffs-impact-housing-market-salary-20-year-home-loans-11797738044671.html",
-     "title": "Could AI job cuts slow Bengaluru home sales? Here's how IT workforce layoffs could impact the housing market",
-     "url": "https://www.livemint.com/money/ai-job-cuts-slow-bengaluru-property-sales-how-it-workforce-tech-layoffs-impact-housing-market-salary-20-year-home-loans-11797738044671.html",
-     "publisher": "Mint",
-     "at": "2026-12-20T04:17:51.000Z",
      "firstSeenAt": "2026-12-20T05:14:42.850Z",
      "term": "AI"
     }
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T21:51:38.522Z"
+ "generatedAt": "2026-12-21T22:52:21.177Z"
 }
