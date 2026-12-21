@@ -34,6 +34,7 @@ import { collectBseAnnouncements, bseLastCompleteTo, bseCaptureCoverage, bseIndi
 import { archiveFilings } from './lib/filing-archive.mjs';
 import { readAnnouncementIdentityDirectory, retainedBseScripIndex } from './lib/announcement-identities.mjs';
 import { currentSymbol } from '../public/js/data/announcement-identity.js';
+import { isBlankFiling } from '../public/js/data/announcement-index-build.js';
 import { failedBseCapture } from './lib/bse-capture-state.mjs';
 import { writeJson } from './lib/company-capture.mjs';
 
@@ -210,7 +211,12 @@ async function main() {
 
   const existing = loadExisting();
   const merged = new Map();
+  // A record that carries nothing a filing is known by (no id, scrip code, subject, date or document)
+  // is not a filing: it would be kept for ever under "UNKNOWN" (an undated row survives every prune)
+  // and draw as a blank row. Dropped here, counted below, never archived.
+  let blankRows = 0;
   for (const r of [...existing.rows, ...resolved]) {
+    if (isBlankFiling(r)) { blankRows++; continue; }
     const key = r.newsId || `${r.scripCode || ''}|${r.date || ''}|${r.headline || ''}`;
     merged.set(key, r);
   }
@@ -277,6 +283,7 @@ async function main() {
     rowCount: all.length,
     keepDays: KEEP_DAYS,
     prunedRows: pruned,
+    ...(blankRows ? { blankRowsDropped: blankRows } : {}),
     requests,
     byCategory,
     unknownCategories,

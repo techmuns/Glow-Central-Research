@@ -1,11 +1,26 @@
 {
-  "capturedAt": "2026-12-18T07:19:28.335Z",
-  "from": "2026-12-15",
-  "to": "2027-01-08",
+  "capturedAt": "2026-12-21T05:01:39.097Z",
+  "from": "2026-12-18",
+  "to": "2027-01-11",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2027-01-11",
+      "displayDate": "11 Jan",
+      "count": 0
+    },
+    {
+      "date": "2027-01-10",
+      "displayDate": "10 Jan",
+      "count": 0
+    },
+    {
+      "date": "2027-01-09",
+      "displayDate": "09 Jan",
+      "count": 0
+    },
     {
       "date": "2027-01-08",
       "displayDate": "08 Jan",
@@ -84,7 +99,7 @@
     {
       "date": "2026-12-24",
       "displayDate": "24 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-23",
@@ -94,7 +109,7 @@
     {
       "date": "2026-12-22",
       "displayDate": "22 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-21",
@@ -115,24 +130,37 @@
       "date": "2026-12-18",
       "displayDate": "18 Dec",
       "count": 1
-    },
-    {
-      "date": "2026-12-17",
-      "displayDate": "17 Dec",
-      "count": 2
-    },
-    {
-      "date": "2026-12-16",
-      "displayDate": "16 Dec",
-      "count": 1
-    },
-    {
-      "date": "2026-12-15",
-      "displayDate": "15 Dec",
-      "count": 1
     }
   ],
   "byDate": {
+    "2026-12-24": {
+      "rows": [
+        {
+          "scId": "MRL01",
+          "name": "Matangi Rubber",
+          "shortName": null,
+          "resultDate": "2026-12-24",
+          "displayDate": "24 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 145,
+          "changePct": -0.86,
+          "marketCap": 414.95,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/auto-ancillaries-tyres-rubber-products/matangirubber/MRL01",
+          "ticker": "MATANGI",
+          "fullName": "Matangi Rubber",
+          "industry": "Auto Ancillaries - Tyres & Rubber Products",
+          "shares": 28617281,
+          "mktCapAtBuild": 414.95
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "21/12/2026"
+    },
     "2026-12-23": {
       "rows": [
         {
@@ -143,23 +171,51 @@
           "displayDate": "23 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 88.72,
-          "changePct": -2.59,
-          "marketCap": 2527.05,
+          "ltp": 87.07,
+          "changePct": -0.94,
+          "marketCap": 2480.05,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/household-personal-products/swarababyproducts/SBP05",
           "ticker": "SWARA",
           "fullName": "Swara Baby",
           "industry": "Household & Personal Products",
           "shares": 284834592,
-          "mktCapAtBuild": 2527.05
+          "mktCapAtBuild": 2480.05
         }
       ],
       "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "18/12/2026"
+      "asOnDate": "21/12/2026"
+    },
+    "2026-12-22": {
+      "rows": [
+        {
+          "scId": "SFI06",
+          "name": "Sabar Flex India",
+          "shortName": null,
+          "resultDate": "2026-12-22",
+          "displayDate": "22 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 7.1,
+          "changePct": -4.7,
+          "marketCap": 13.65,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/sabarflexindia/SFI06",
+          "ticker": "SABAR",
+          "fullName": "Sabar Flex",
+          "industry": "Packaging - Packaging Materials",
+          "shares": 19219364,
+          "mktCapAtBuild": 13.65
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "21/12/2026"
     },
     "2026-12-21": {
       "rows": [
@@ -171,16 +227,16 @@
           "displayDate": "21 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 158.97,
-          "changePct": 0.59,
-          "marketCap": 2502.95,
+          "ltp": 165.19,
+          "changePct": -0.46,
+          "marketCap": 2600.88,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/travel-services/travelstacktech/TTL05",
           "ticker": "TRAVELPLUS",
           "fullName": "Travelstack Tec",
           "industry": "Travel Services",
           "shares": 157447746,
-          "mktCapAtBuild": 2502.95
+          "mktCapAtBuild": 2600.88
         },
         {
           "scId": "NAG",
@@ -190,23 +246,23 @@
           "displayDate": "21 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 23.2,
-          "changePct": 0.65,
-          "marketCap": 18.58,
+          "ltp": 23.5,
+          "changePct": 0.21,
+          "marketCap": 18.82,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/agriculture/nirmanagrigenetics/NAG01",
           "ticker": "NIRMAN",
           "fullName": "Nirman Agri",
           "industry": "Agriculture",
           "shares": 8009825,
-          "mktCapAtBuild": 18.58
+          "mktCapAtBuild": 18.82
         }
       ],
       "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "18/12/2026"
+      "asOnDate": "21/12/2026"
     },
     "2026-12-19": {
       "rows": [
@@ -218,144 +274,46 @@
           "displayDate": "19 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 128.25,
-          "changePct": 2.64,
-          "marketCap": 136.37,
+          "ltp": 128.2,
+          "changePct": 0.12,
+          "marketCap": 136.32,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 136.37
+          "mktCapAtBuild": 136.32
         }
       ],
       "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "18/12/2026"
+      "asOnDate": "21/12/2026"
     },
     "2026-12-18": {
       "rows": [
         {
-          "scId": "API02",
-          "name": "Ansal Properties & Infrastructure",
+          "scId": "SER",
+          "name": "SER Industries",
           "shortName": null,
           "resultDate": "2026-12-18",
           "displayDate": "18 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 3.8,
-          "changePct": 1.88,
-          "marketCap": 59.81,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/construction-contracting-housing/ansalpropertiesinfrastructure/API07",
-          "ticker": "ANSALAPI",
-          "fullName": "Ansal Propertie",
-          "industry": "Construction - Residential & Commercial Complexes",
-          "shares": 157404876,
-          "mktCapAtBuild": 59.81
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "18/12/2026"
-    },
-    "2026-12-17": {
-      "rows": [
-        {
-          "scId": "DP14",
-          "name": "Dipna Pharmachem",
-          "shortName": null,
-          "resultDate": "2026-12-17",
-          "displayDate": "17 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 4.39,
-          "changePct": 0.69,
-          "marketCap": 11.54,
+          "ltp": 677.5,
+          "changePct": null,
+          "marketCap": 67.04,
           "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/dipnapharmachem/DP10"
-        },
-        {
-          "scId": "GLSCL",
-          "name": "Gconnect Logitech and Supply Chain",
-          "shortName": null,
-          "resultDate": "2026-12-17",
-          "displayDate": "17 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 11.3,
-          "changePct": -3.91,
-          "marketCap": 4.2,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/ground-freight-logistics-services/gconnectlogitechsupplychain/GLSCL"
-        }
-      ],
-      "scheduledCount": 2,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "18/12/2026"
-    },
-    "2026-12-16": {
-      "rows": [
-        {
-          "scId": "PDE",
-          "name": "Phantom Digital Effects",
-          "shortName": null,
-          "resultDate": "2026-12-16",
-          "displayDate": "16 Dec",
-          "quarter": "Q4-2026",
-          "time": null,
-          "ltp": 93.1,
-          "changePct": 2.36,
-          "marketCap": 151.97,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/tv-broadcasting-software-production/phantomdigitaleffects/PDE",
-          "ticker": "PHANTOMFX",
-          "fullName": "Phantom Digital",
-          "industry": "TV Broadcasting & Software Production",
-          "shares": 16322800,
-          "mktCapAtBuild": 151.97
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/transport-logistics/serindustries/SER"
         }
       ],
       "scheduledCount": 1,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "18/12/2026"
-    },
-    "2026-12-15": {
-      "rows": [
-        {
-          "scId": "MP22",
-          "name": "Mono Pharmacare",
-          "shortName": null,
-          "resultDate": "2026-12-15",
-          "displayDate": "15 Dec",
-          "quarter": "Q2-2026",
-          "time": null,
-          "ltp": 9.1,
-          "changePct": 0.55,
-          "marketCap": 16.08,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/monopharmacare/MP23",
-          "ticker": "MONOPHARMA",
-          "fullName": "Mono Pharmacare",
-          "industry": "Trading",
-          "shares": 17668564,
-          "mktCapAtBuild": 16.08
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "18/12/2026"
+      "asOnDate": "21/12/2026"
     }
   }
 }

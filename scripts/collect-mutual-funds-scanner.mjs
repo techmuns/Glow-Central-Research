@@ -23,7 +23,13 @@ export async function scannerFetch(url,{fetcher=fetch}={}) {
   finally{reader.releaseLock();}
   return {html:Buffer.concat(chunks).toString('utf8')};
 }
-export async function collectScanner({client=collectorClient(),fetcher=fetch,sleep=pause,now=Date.now,companies,maxRequests=180,maxDurationMs=20*60000}={}) {
+// ONE RUN READS THE WHOLE BOOK (21 Dec 2026). The budget was a fixed 180 while the book grew to 186,
+// so every run left six companies to the previous run, whose reads count as current for 45 minutes.
+// While GitHub started this job every 15 minutes that held; once it started it every one to six hours,
+// every run more than 45 minutes after the last went red with nothing wrong at the source. At the
+// store's five-second spacing the whole book (186 pages) takes about 16 minutes, inside the 20-minute
+// window; the 45-minute rule and the deadline are unchanged.
+export async function collectScanner({client=collectorClient(),fetcher=fetch,sleep=pause,now=Date.now,companies,maxRequests=companies.length,maxDurationMs=20*60000}={}) {
   const deadline=now()+maxDurationMs;
   await client({action:'scanner-inventory',companies});
   let requestId=0,catalogue=null,completed=0,failed=0,reason=null;const failures={},failureReasons={},periods={},partialPages={pending:0,unknownAmcs:0};
