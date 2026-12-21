@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T11:00:30.209Z",
+ "newsCapturedAt": "2026-12-21T11:30:22.929Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4309,7 +4309,7 @@
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 118,
    "items": [
     {
      "id": "mint:www.livemint.com/money/top-5-multi-cap-mutual-funds-that-outperformed-the-category-and-peers-in-2026-with-top-returns-exceeding-20-11797847681078.html",
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T11:01:37.738Z"
+ "generatedAt": "2026-12-21T11:31:49.343Z"
 }
