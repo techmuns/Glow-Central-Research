@@ -256,6 +256,24 @@ five minutes whether a brief is due.
 
 Munshot ignores `upload-artifact`; the short diagnostics the GitHub copies upload are in the step logs.
 
+**Measured** (21 December 2026, through the real launcher from a pushed branch, on a 16 GB cloud
+machine, with no keys given, so nothing was saved). Download is the copy of main; files are what it
+checked out; memory is the whole process tree's peak.
+
+| Job | Download / files | Time for one run | Peak memory |
+| --- | --- | --- | --- |
+| technicals-refresh | 3.8 MB / 8.5 MB | 29 min (prices 24 min, con-calls 5 min) | 257 MB |
+| price-move-verify | 3.0 MB / 3.6 MB | 25 min with no key (every check refused, so it used its whole budget) | 196 MB |
+| private-company-sectors | 3.1 MB / 4.9 MB | stopped at the missing key, as it should | 83 MB |
+| framework-answers-refresh | 6.1 MB / 22.8 MB | stopped at the missing key, as it should | 83 MB |
+| metric-history-refresh | 18.5 MB / 73.9 MB, plus the browser (671 MB on disk, installed in 12–17 s) | 16 min (15 min walk) | 459 MB; Chromium with five pages open: 851 MB |
+| funnel-universe-refresh | 5.1 MB / 24.5 MB, plus the browser | 13 min (12.7 min walk) | 418 MB (the browser install); the walk 244 MB |
+
+Without the Screener login neither walk opens Chromium; with it, add about 850 MB (measured
+separately), well inside the 4 GB limit. Moneycontrol refused this test machine, so the earnings and
+calendar steps failed and the job went on, as the GitHub copy does when they fail; on GitHub they
+succeed. Whether Munshot's machine can read Moneycontrol shows on its first run.
+
 ## Switching a job on
 
 1. Make sure `GCR_GITHUB_TOKEN` is saved in Munshot.
