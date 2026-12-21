@@ -1052,6 +1052,17 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   holds its month back on the Coverage row instead of the open data's month reading complete. Tests:
   `verify-mf-holdings.mjs`, `verify-mf-amc-workbook.mjs`.
 
+- **21 Dec 2026 — Screener insights run by hand; Munshot's single timer lines noted** — with the
+  user's yes, Screener insights was run once by hand on main with #1719 in it (today's 14:35 IST timed
+  run started before #1719 merged). It failed at the same step, but now says why: Screener answered
+  the watchlist export with HTTP 302 to its `/premium/` page instead of the file. Login still works
+  (the concall collection passes on the same account), so the account behind `SCREENER_USERNAME`
+  most likely lost Screener Premium around 19 December (the last good run was 18 December). The
+  owner checks the account; nothing here works around it, and the last good capture stays published.
+  `.munshot/README.md` now lists the one timer line Munshot uses for the two batch 1 jobs with
+  several lines: fpi-activity-refresh `0 20,23 * * 1-5` (the same moments) and market-news-refresh
+  `*/30 * * * *` (12 more night runs). The job files are unchanged.
+
 ## Full transcript (as shared by the user, unedited)
 
 ```
