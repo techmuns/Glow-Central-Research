@@ -952,6 +952,10 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   for the download while the universe export, which works, waits 60. It now waits 60, and if Screener
   answers with a web page instead of a file, the run says so at once (status and type only). The
   watchdog's rules are unchanged.
+  Also in this PR: Verify on main went red on 21 Dec ("every subject is a captured subject") because
+  the BSE capture had carried one blank record (`{source: BSE}` only, filed under UNKNOWN) since at
+  least 15 Dec; a quiet weekend left fewer than 500 filings, so the test reached it. A blank record is
+  now never indexed and the BSE scraper drops it (counted as `blankRowsDropped`).
 
 ## Full transcript (as shared by the user, unedited)
 
