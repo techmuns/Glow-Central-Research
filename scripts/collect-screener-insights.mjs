@@ -62,6 +62,7 @@ function writeCheckpoint(path, value, rawLimit, compressedLimit) {
   renameSync(`${path}.pending`, path);
 }
 
+export const EXPORT_DOWNLOAD_TIMEOUT_MS = 60_000;
 export async function exportPortfolioTargets(page) {
   stage = 'watchlist identity verification';
   const response = await page.goto(WATCHLIST, { waitUntil: 'domcontentloaded' });
@@ -74,14 +75,20 @@ export async function exportPortfolioTargets(page) {
   const exportUrl = new URL(action || '', ORIGIN);
   if (exportUrl.searchParams.get('sublist_id') !== SCREENER_PORTFOLIO_WATCHLIST_ID) throw Error('Unexpected watchlist export target');
   stage = 'watchlist export download';
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    (async () => {
-      const responsePromise = page.waitForResponse(response => response.request().method() === 'POST' && response.url() === exportUrl.href);
-      const [response] = await Promise.all([responsePromise, form.locator('button[type="submit"], input[type="submit"]').first().click()]);
-      checkResponse(response);
-    })(),
-  ]);
+  // The export of the whole watchlist can take Screener longer than 30 seconds to build; the universe
+  // export (scrape-screener-universe.mjs) already waits 60. And an answer that is a page, not a file,
+  // never becomes a download, so it is named at once (status and content type only, never the page's
+  // text, which can name holdings) instead of surfacing as a 60-second download timeout (21 Dec 2026).
+  const downloadPromise = page.waitForEvent('download', { timeout: EXPORT_DOWNLOAD_TIMEOUT_MS });
+  downloadPromise.catch(() => {});
+  const responsePromise = page.waitForResponse(response => response.request().method() === 'POST' && response.url() === exportUrl.href,
+    { timeout: EXPORT_DOWNLOAD_TIMEOUT_MS });
+  const [exported] = await Promise.all([responsePromise, form.locator('button[type="submit"], input[type="submit"]').first().click()]);
+  checkResponse(exported);
+  const headers = exported.headers(), type = headers['content-type'] || 'no content type';
+  if (exported.status() < 300 && !/attachment/i.test(headers['content-disposition'] || '') && /text\/html/i.test(type))
+    throw Error(`Watchlist export answered HTTP ${exported.status()} ${type.split(';')[0]} instead of a file`);
+  const download = await downloadPromise;
   if (await download.failure()) throw Error('Watchlist export download failed');
   const chunks = [];
   const stream = await download.createReadStream();

@@ -83,6 +83,19 @@ const timed=await collectScanner({companies:[{isin,name:'Fixture Bank'},{isin:'I
 assert.equal(budgetCompleted,1,'The in-flight response is saved before ending the capture window');
 assert.equal(timed.reason,'capture-window');assert(!scannerCaptureHealthy(timed,{expectedCompanies:1,currentCompanies:1}));
 assert.deepEqual(out.failureReasons,{});assert.deepEqual(out.periods,{});
+// One run asks about every company in the book, not a fixed 180 (21 Dec 2026): with 186 companies a
+// 180 budget left six to the previous run, and every run more than 45 minutes after it went red.
+{
+  const book=Array.from({length:186},(_,i)=>({isin:`INE${String(i).padStart(8,'0')}X`,name:`Fixture ${i}`}));
+  let asked=0,clientCompleted=0;
+  const whole=await collectScanner({companies:book,client:async body=>{
+    if(body.action==='scanner-reserve'){if(body.kind==='catalogue')return {catalogue:[]};const company=book[asked++];return company?{reservation:`r${asked}`,company}:{reason:'none-due'};}
+    if(body.action==='scanner-complete')clientCompleted++;
+    return {ok:true};
+  },fetcher:async()=>{throw Error('An unmatched company is never fetched');}});
+  assert.equal(asked,186,'one run reserves every company in a 186-company book');
+  assert.equal(clientCompleted,186);assert.deepEqual(whole.failures,{unmatched:186});
+}
 const invalidCatalogue=await collectScanner({companies:[{isin,name:'Fixture Bank'}],client:async body=>body.action==='scanner-reserve'?{reservation:'catalogue-fixture',url:'https://mfscanner.com/'}:{ok:true},fetcher:async()=>new Response('<html>truncated',{headers:{'content-type':'text/html'}})});
 assert.equal(invalidCatalogue.reason,'invalid-page');assert.equal(invalidCatalogue.failureReasons['incomplete-inventory'],1,'Early catalogue failures retain their validation reason');
 // A future portfolio company can arrive in the supplement before primary import.
