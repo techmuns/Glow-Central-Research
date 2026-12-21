@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 84,
+   "count": 83,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/news/upi-frauds-touch-1-701-crore-in-first-eight-months-of-fy27-govt-data-126122100852_1.html",
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T18:01:34.132Z"
+ "generatedAt": "2026-12-21T18:17:29.454Z"
 }
