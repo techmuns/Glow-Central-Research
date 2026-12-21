@@ -168,6 +168,15 @@ is missing, so a new follower on GitHub cannot be forgotten here.
 release through GitHub's GraphQL API, which needs a key, and a collecting step may not have
 `GCR_GITHUB_TOKEN`.
 
+**Munshot allows one timer per job.** Two rows above have several lines; on Munshot each runs on one
+line (set by the owner, 21 December 2026), and their job files keep the lines above:
+
+- **fpi-activity-refresh**: `0 20,23 * * 1-5`, the same moments as its two lines.
+- **market-news-refresh**: `*/30 * * * *`, the closest single line. It also runs on the hour from 21:00
+  to 08:00 IST, 12 more runs a night than its GitHub timer.
+
+Every batch 2 job has one line already (below).
+
 An hourly Munshot timer fires at its minute past each Indian hour, which is half an hour away from the
 same minute on GitHub (`20 * * * *` is :20 IST on Munshot and :50 IST on GitHub); the cadence is the
 same. `scripts/verify-munshot-jobs.mjs` expands every timer to the minutes of the week it fires at and
