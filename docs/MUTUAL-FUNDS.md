@@ -237,7 +237,12 @@ private, sends the key only to `api.github.com`, and downloads each file through
 key set, no drop is read and the run says so in its log; nothing else changes. The dropped files
 stay only in the private release and the run's temporary folder.
 
-How a person drops a file:
+**Not set up, on purpose (owner, 21 Dec 2026).** No fund house can be dropped today: the gap houses'
+sites forbid copying, and Motilal Oswal, Groww and Tata are not used. So neither the private
+repository nor `MF_DROPS_TOKEN` exists; each run reads no drop and writes one log line saying so.
+Set both up only if a fund house gives permission, as follows.
+
+How a person drops a file, once set up:
 
 1. Once: create the private repository `techmuns/glow-mf-drops` (a README is enough), then
    *Releases → Draft a new release*, tag `mf-holdings-drops`, *Publish release*. Create the key
@@ -249,7 +254,7 @@ How a person drops a file:
 
 **No drops for now (owner, 21 Dec 2026).** Motilal Oswal and Groww are not dropped: both stay at
 October 2026, held back by a check, with the reason on their Coverage row (Motilal: one
-fund-of-funds missing since October; Groww: an index fund adds to 0%).
+fund-of-funds missing since October; Groww: an index fund adds to 0%). Tata stays at November 2026.
 
 `scripts/lib/mf-amc-workbook.mjs` reads the workbook (21 Dec 2026): one sheet per scheme, found by a
 header row naming ISIN, instrument name, market value and % to net assets; the scheme name from the

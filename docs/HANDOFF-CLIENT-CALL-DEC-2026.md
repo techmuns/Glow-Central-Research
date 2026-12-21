@@ -1002,8 +1002,11 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   public repository can be downloaded by anyone, so a dropped file would have been republished (no
   public drops release was ever made). The collector now reads drops only from the private repository
   `techmuns/glow-mf-drops` (release `mf-holdings-drops`) with its own read-only key `MF_DROPS_TOKEN`,
-  refuses this repository or any public one, and sends the key only to api.github.com. Needs the user
-  to create that repository and key; until then no drop is read. The example name is now
+  refuses this repository or any public one, and sends the key only to api.github.com. The owner
+  decided (21 Dec) not to set up the repository or key until a fund house gives permission: no
+  house can be dropped today, so each run reads no drop and logs one line. Three more Codex notes
+  fixed before merging: an empty fund sheet, an index name taken from the classification column, and
+  an "As of" date heading each now hold the month back or read correctly instead of dropping a fund. The example name is now
   `example-house--2026-11--portfolio.xlsx` (Sundaram's terms forbid copying). Motilal and Groww: no
   drop for now, both held at October with the reason shown. No drop was made.
 
