@@ -24,6 +24,22 @@ const STEP_ROWS = 400;
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const dayOf = (row) => (DAY_RE.test(row.date || '') ? row.date : UNDATED);
+
+/**
+ * A BLANK FILING IS NOT A FILING (21 December 2026). The BSE capture carried, from at least 15 December,
+ * one record holding nothing but `{ source: 'BSE' }`: no company, no scrip code, no exchange id, no
+ * subject, no date, no document. It indexed as an undated row with an empty subject under
+ * "ticker:UNKNOWN", sorted last, and stayed hidden until a quiet weekend left fewer than 500 filings,
+ * when it surfaced and broke the "every subject is a captured subject" check. A record is blank only
+ * when it carries NONE of the things a filing is known by; a filing with any one of them is kept, even
+ * undated or unnamed. The scraper drops blank records at the source and counts them.
+ */
+export function isBlankFiling(row) {
+  if (!row || typeof row !== 'object') return true;
+  const has = (v) => v !== null && v !== undefined && String(v).trim() !== '';
+  return !['newsId', 'scripCode', 'title', 'headline', 'subject', 'summary', 'date', 'url', 'isin', 'symbol', 'company']
+    .some((k) => has(row[k]));
+}
 const timeOf = (row) => (DAY_RE.test(row.date || '') ? Date.parse(`${row.date}T${/^\d{2}:\d{2}(:\d{2})?$/.test(row.time || '') ? row.time.padEnd(8, ':00').slice(0, 8) : '00:00:00'}+05:30`) : null);
 const nameKey = (value) => String(value || '').toUpperCase().replace(/&/g, ' AND ').replace(/[^A-Z0-9]+/g, ' ').replace(/\b(LIMITED|LTD)\b/g, '').replace(/\s+/g, ' ').trim();
 
@@ -60,7 +76,9 @@ export function* buildIndexSteps({ rows, feed, profiles }) {
   // 1. One record per filing: identity, tags, base relevance.
   const records = [];
   const ids = new Map();
+  let blank = 0;
   for (const row of rows) {
+    if (isBlankFiling(row)) { blank++; continue; }
     const idx = companyOf(row);
     const company = idx >= 0 ? companies[idx] : null;
     const doc = announcementDocumentIdentity(row.url) || '';
@@ -139,7 +157,7 @@ export function* buildIndexSteps({ rows, feed, profiles }) {
   }
   for (const [idx, names] of companyNames) companies[idx].n = [...names.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
   const multiEvents = [...events.values()].filter((e) => e.members.length > 1).length;
-  return { companies, byDay, dict, counts: { rows: records.length, companies: companies.length, events: events.size, multiEvents } };
+  return { companies, byDay, dict, counts: { rows: records.length, companies: companies.length, events: events.size, multiEvents, ...(blank ? { blankRows: blank } : {}) } };
 }
 
 /** The same build, driven to completion now. */

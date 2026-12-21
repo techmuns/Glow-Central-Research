@@ -29,6 +29,7 @@ await context.route('**/*', async (route) => {
     if (url.pathname === '/watchlist/10850427/') return route.fulfill({ contentType: 'text/html', body: '<a href="/dash/10850427/">S Screen</a><form action="/api/export/screen/?sublist_id=10850427" method="post"><button type="submit">Export</button></form><a href="/company/TEST/">One table row only</a>' });
     if (url.pathname === '/api/export/screen/') {
       if (mode === 'export-rate') return route.fulfill({ status: 429, headers: { 'retry-after': '43200' }, body: 'Unavailable' });
+      if (mode === 'export-page') return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: '<p>Please try again later</p>' });
       return route.fulfill({ headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="watchlist.csv"' }, body: `Name,ISIN Code,NSE Code,BSE Code\nTest Export Display,INE000000001,TEST,\n${mode === 'unmatched-codeless' ? 'Unknown codeless name' : 'Delisted'},INE000000002,,\n` });
     }
     if (url.pathname === '/user/stocks/10850427/') return route.fulfill({ contentType: 'text/html', body: `<h1>Add companies to S Screen</h1><ul><li><span class="shrink-text">Test Ltd</span><button onclick="window.Watchlist.removeCompany('1')" type="button"><i class="icon-trash"></i></button></li>${mode === 'short-inventory' ? '' : '<li><span class="shrink-text">Delisted Ltd</span><button onclick="window.Watchlist.removeCompany(\'1234\')" type="button"><i class="icon-trash"></i></button></li>'}</ul><script>window.removalCalls=0;window.Watchlist={removeCompany:()=>window.removalCalls++};</script>` });
@@ -55,6 +56,11 @@ try {
   mode = 'export-rate';
   await assert.rejects(exportPortfolioTargets(page), error => error.insightCode === 'rate-limited' && error.retryAt > Date.now() + 43_190_000,
     'a refused export is identified before a generic download timeout');
+  mode = 'export-page';
+  const pageStarted = Date.now();
+  await assert.rejects(exportPortfolioTargets(page), /answered HTTP 200 text\/html instead of a file/,
+    'an export that answers with a page is named at once, not left to the download timeout');
+  assert(Date.now() - pageStarted < 15_000, 'and it does not wait for the 60-second download timeout');
   mode = 'ok';
   const { records, manageRows } = await exportPortfolioTargets(page);
   assert.deepEqual(manageRows, [{ companyId: '1', href: '', name: 'Test Ltd' }, { companyId: '1234', href: '', name: 'Delisted Ltd' }], 'production span-only markup yields names and public IDs, not fabricated links');

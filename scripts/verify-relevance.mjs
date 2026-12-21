@@ -33,6 +33,7 @@ const { handleAnnouncementIndex } = await import('../worker/announcement-index.m
 const { handleAnnouncementRead } = await import('../worker/announcement-read.mjs');
 const { sqliteStorage, directorySource } = await import('./lib/announcement-test-server.mjs');
 const { buildFixtureIndex, feedbackPair } = await import('./lib/announcement-index-fixture.mjs');
+const { isBlankFiling } = await import('../public/js/data/announcement-index-build.js');
 
 let checks = 0;
 const ok = (label) => { checks++; console.log(`  PASS  ${label}`); };
@@ -261,6 +262,17 @@ const tmp = mkdtempSync(join(tmpdir(), 'announcement-index-'));
 try {
   const built = buildFixtureIndex(tmp, { root });
   const { index } = built;
+  // A blank record (21 Dec 2026: `{ source: 'BSE' }` alone, kept for days under "UNKNOWN") is not a
+  // filing: never indexed, and counted. Anything a filing is known by keeps a record.
+  assert.equal(isBlankFiling({ source: 'BSE' }), true, 'a record with only its source is blank');
+  assert.equal(isBlankFiling({ source: 'BSE', ticker: 'UNKNOWN', title: '  ' }), true, 'an empty subject and a placeholder ticker are still blank');
+  assert.equal(isBlankFiling(null), true);
+  for (const field of ['newsId', 'scripCode', 'title', 'headline', 'summary', 'date', 'url', 'company'])
+    assert.equal(isBlankFiling({ source: 'NSE', [field]: field === 'date' ? '2026-12-18' : 'x' }), false, `a record with a ${field} is a filing`);
+  const blankIn = built.rows.filter(isBlankFiling).length;
+  assert.equal(built.built.counts.blankRows || 0, blankIn, 'every blank record is counted, and only those');
+  assert.equal(built.built.counts.rows, built.rows.length - blankIn, 'every other record is indexed');
+  ok(`a blank record is never indexed (${blankIn} in this capture) and every other record is`);
   // A real, multi-day capture — not an empty/toy fixture. The row COUNT is the calendar's business, not
   // an invariant: ANN_KEEP_DAYS holds ~3 days, a thin window (holidays, an off-hours near-empty NSE
   // snapshot) merges to a few hundred, and `> 1000` went red on main with nothing wrong (966 on
