@@ -3,6 +3,8 @@ import {checkedOnSchedule} from './mutual-funds-freshness.js';
 const fresh=(value,now)=>checkedOnSchedule(value,now);
 const scannerFresh=(value,now)=>Number.isFinite(Date.parse(value))&&now-Date.parse(value)>=-60000&&now-Date.parse(value)<=45*60000;
 const monthText=m=>/^20\d\d-\d\d$/.test(m||'')?new Date(`${m}-01T00:00:00Z`).toLocaleString('en-IN',{month:'short',year:'numeric',timeZone:'UTC'}):'';
+// A fund's name in the source's capitals, read as words: "TATA MID CAP FUND" -> "Tata Mid Cap Fund".
+const fundLabel=name=>String(name||'').toLowerCase().replace(/(^|[\s(\-/&])([a-z])/g,(m,p,c)=>p+c.toUpperCase());
 // Why a fund house is not current, in the source's own terms: the month a newer file failed a
 // check and the check, a house read only in part, or a file not yet published.
 export function coverageNote(a={}) {
@@ -16,6 +18,10 @@ export function coverageNote(a={}) {
   if(a.reason==='replaced-file-pending')return 'A replaced file waits for the monthly full re-read.';
   if(a.reason==='download-failed')return 'The newest file could not be downloaded; showing the copy read before. Trying again.';
   if(a.reason==='unread-rows')return 'Some rows of the source file could not be read; shown as partial.';
+  if(a.reason==='funds-read-short'&&a.shortFunds?.length){
+    const n=a.shortFunds.length,list=a.shortFunds.slice(0,6).map(f=>`${fundLabel(f.name)} ${Number(f.total).toFixed(2)}%`).join(', ');
+    return `${n} fund${n>1?'s':''} in ${monthText(a.month)} add${n>1?'':'s'} up to less than 100% in the open data: ${list}${n>6?`, +${n-6} more`:''}. Shown as partial.`;
+  }
   if(a.status==='partial'&&a.validationFindings>0)return `${a.validationFindings} fund${a.validationFindings>1?'s':''} in ${monthText(a.month)} need${a.validationFindings>1?'':'s'} checking; shown as partial.`;
   return '';
 }

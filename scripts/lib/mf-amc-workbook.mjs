@@ -114,23 +114,31 @@ function findHeader(rows) {
 // ("Other Schemes - Exchange Traded Fund") is often longer than the fund's name. An index with no
 // labelled name column names no scheme, so a sheet with no title of its own is refused, not misnamed.
 const NAME_HEAD = /^(?:scheme|fund|portfolio)s?\s*name$/i;
+// An index's labelled code column ("Fund Code", "SCHEME CODE", "Code"): every code under it names a scheme
+// sheet the workbook must carry. A listed scheme with no sheet is MISSING, and is refused by name
+// rather than the rest published as the whole house.
+const CODE_HEAD = /^(?:(?:scheme|fund|portfolio|sheet)s?\s*)?code$/i;
 function indexNames(workbook) {
-  const names = new Map(), sheets = new Map(Object.keys(workbook).map((n) => [n.trim().toLowerCase(), n]));
+  const names = new Map(), missing = [], sheets = new Map(Object.keys(workbook).map((n) => [n.trim().toLowerCase(), n]));
   for (const [sheet, rows] of Object.entries(workbook)) {
     if (findHeader(rows)) continue;
-    let nameCol = -1;
+    let nameCol = -1, codeCol = -1;
     for (const row of rows) {
       const cells = row.map(text);
       const labelled = cells.findIndex((c) => NAME_HEAD.test(c));
-      if (labelled >= 0) { nameCol = labelled; continue; }
+      if (labelled >= 0) { nameCol = labelled; codeCol = cells.findIndex((c, i) => i !== labelled && CODE_HEAD.test(c)); continue; }
       if (nameCol < 0) continue;
-      const code = cells.find((c, i) => i !== nameCol && sheets.has(c.toLowerCase()) && sheets.get(c.toLowerCase()) !== sheet);
-      if (!code) continue;
       const name = cells[nameCol];
+      const code = cells.find((c, i) => i !== nameCol && sheets.has(c.toLowerCase()) && sheets.get(c.toLowerCase()) !== sheet);
+      if (!code) {
+        const listed = codeCol >= 0 ? cells[codeCol] : '';
+        if (listed && name && !/^\d+$/.test(name) && !/^\d+$/.test(listed)) missing.push({ code: listed, scheme: name });
+        continue;
+      }
       if (name && !/^\d+$/.test(name) && !names.has(sheets.get(code.toLowerCase()))) names.set(sheets.get(code.toLowerCase()), name);
     }
   }
-  return names;
+  return { names, missing };
 }
 
 // The scheme's name from the lines above the header: a "Scheme Name:" line, else the first line
@@ -162,7 +170,7 @@ function asOfLine(rows, headerRow) {
  */
 export function workbookRows(buf, { amc, month, file = '' }) {
   if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(month || '')) throw Error('workbookRows needs the drop month (YYYY-MM)');
-  const workbook = readWorkbook(buf), index = indexNames(workbook);
+  const workbook = readWorkbook(buf), { names: index, missing } = indexNames(workbook);
   const rows = [], schemes = [], refused = [];
   for (const [sheet, sheetRows] of Object.entries(workbook)) {
     const head = findHeader(sheetRows);
@@ -226,6 +234,11 @@ export function workbookRows(buf, { amc, month, file = '' }) {
   }
   const seen = new Set([...schemes.map((x) => x.sheet), ...refused.map((x) => x.sheet)]);
   for (const [sheet, scheme] of index) if (!seen.has(sheet)) refused.push({ sheet, scheme, reason: 'listed in the index, but no holdings header (ISIN, name, market value, % to net assets) was recognised' });
+  // A listed code with no sheet is still found when a sheet read under its own title names the same
+  // scheme (Motilal's index lists "Y054" for the sheet YO54).
+  const key = (name) => String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const read = new Set([...schemes, ...refused].map((x) => key(x.scheme)));
+  for (const m of missing) if (!read.has(key(m.scheme))) refused.push({ sheet: m.code, scheme: m.scheme, reason: `listed in the index under code "${m.code}", but the workbook has no sheet of that name` });
   return { rows, schemes, refused };
 }
 

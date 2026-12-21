@@ -1034,6 +1034,24 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   never the body), and reads a file Screener shows in the page instead of downloading. The next timed run
   will either pass or say exactly what Screener answered. Test: `verify-screener-insights-ui.mjs`.
 
+- **21 Dec 2026 — Tata shows its 5 short funds as partial; two drop fixes from review** — the user said
+  Tata was never held at October and should stay at November, with its 5 short funds shown as partial
+  and the reason. Before: Tata's row read "1 fund in Nov 2026 needs checking" and the API still carried
+  a September file failure from the retired AmfiBeas reader. In the open data, five Tata funds add to
+  95.28% to 99.74% (Tata's own file adds each to 100%); they pass the 95–105% check, so on their own the
+  house would read complete. A reviewed entry for Tata in `exceptions.json` (`shortFundsMakePartial`)
+  now marks the house partial whenever a fund adds to less than 99.95%, and the Coverage row reads "5
+  funds in Nov 2026 add up to less than 100% in the open data: Tata Multi Asset Allocation Fund 95.28%,
+  … Shown as partial." November still publishes; the entry only ever marks a house partial, so Tata
+  reads complete again when the open data adds up. Rows built by our collector no longer carry the old
+  reader's file failures. Checked on Tata's real open-data file: November, partial, those 5 funds.
+  Also two Codex notes on the merged #1715, both in the drop path (which cannot run today: no drops key,
+  no drops): a fund the workbook's index lists under a code with no sheet is now refused (on Motilal's
+  own November file this names the missing Asset Allocation Passive FoF - Conservative, and a mistyped
+  code whose fund is read under its own title is not refused); and a dropped file refused in full now
+  holds its month back on the Coverage row instead of the open data's month reading complete. Tests:
+  `verify-mf-holdings.mjs`, `verify-mf-amc-workbook.mjs`.
+
 ## Full transcript (as shared by the user, unedited)
 
 ```

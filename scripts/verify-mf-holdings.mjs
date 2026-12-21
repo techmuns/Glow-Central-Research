@@ -170,6 +170,34 @@ assert.equal(behind.check.month, '2026-10'); assert.equal(behind.check.reason, '
 // A second fund count: a house read in part is never complete.
 const half = await house([...three('2026-10'), ...three('2026-11')], { expected: { count: 5, months: ['2026-10'], source: 'fixture' } });
 assert.equal(half.check.status, 'partial'); assert.equal(half.check.reason, 'fewer-funds-than-second-source'); assert.equal(half.check.secondSource.published, 2);
+// A reviewed house (Tata) whose own file adds each fund to 100%: a fund that adds to less in the
+// open data makes the house partial, named with its total. The month still publishes; arbitrage
+// funds stay excused; the same file under a house with no such entry stays complete.
+{
+  const baf = m => book('fx', m, 'Fixture Balanced Advantage Fund', 'BAF', { lastPct: 28.58 });
+  const arb = m => book('fx', m, 'Fixture Arbitrage Fund', 'ARB', { lastPct: 2 });
+  const lines = [...three('2026-10'), ...baf('2026-10'), ...arb('2026-10'), ...three('2026-11'), ...baf('2026-11'), ...arb('2026-11')];
+  const excused = { all: { weightNamePatterns: ['arbitrage'] } };
+  const reviewed = await house(lines, { exceptions: { ...excused, fx: { shortFundsMakePartial: true } } });
+  assert.equal(reviewed.check.status, 'partial'); assert.equal(reviewed.check.reason, 'funds-read-short');
+  assert.deepEqual(reviewed.check.shortFunds.map(f => [f.name.toUpperCase(), f.total]), [['BALANCED ADVANTAGE FUND', 98.58]], 'only the short fund is named, with its total');
+  assert.equal(reviewed.check.month, '2026-11'); assert.equal(reviewed.snapshot.asOfMonth, '2026-11', 'the month is still published, only shown as partial');
+  assert.equal(reviewed.check.checkedAt, null); assert(reviewed.check.partialCheckedAt, 'a partial read has its own clock');
+  const plain = await house(lines, { exceptions: excused });
+  assert.equal(plain.check.status, 'ok'); assert.equal(plain.check.shortFunds, undefined, 'a house with no reviewed entry is unchanged');
+  const whole = await house([...three('2026-10'), ...three('2026-11')], { exceptions: { fx: { shortFundsMakePartial: true } } });
+  assert.equal(whole.check.status, 'ok', 'every fund at 100%: the reviewed house is complete again');
+  const behindStore = await house([...three('2026-09'), ...baf('2026-09')], { exceptions: { fx: { shortFundsMakePartial: true } }, legacy: legacyAt('2026-10') });
+  assert.equal(behindStore.check.reason, 'not-newer-than-stored', 'open data behind the store is still reported as behind');
+  const { coverageNote } = await import('../public/js/data/mutual-funds-coverage.js');
+  assert.equal(coverageNote({ ...reviewed.check, shortFunds: [{ name: 'TATA MID CAP FUND', total: 99.05 }, { name: 'TATA MULTI ASSET ALLOCATION FUND', total: 95.28 }] }),
+    '2 funds in Nov 2026 add up to less than 100% in the open data: Tata Mid Cap Fund 99.05%, Tata Multi Asset Allocation Fund 95.28%. Shown as partial.');
+  const { reconcileSourceChecks } = await import('./lib/mutual-funds-checks.mjs');
+  const stored = { ...reviewed.check, resumeUrl: 'https://example.invalid/september.xlsx', fileFailures: [{ month: '2026-09' }], failure: { kind: 'validation-error' }, expectedFiles: 1, failedFiles: 1, byMonth: {} };
+  const kept = reconcileSourceChecks([stored], [reviewed.check])[0];
+  for (const k of ['resumeUrl', 'fileFailures', 'failure', 'expectedFiles', 'failedFiles', 'byMonth']) assert(!(k in kept), `the retired reader's ${k} is not carried onto an open-data row`);
+  assert.equal(kept.reason, 'funds-read-short'); assert.deepEqual(kept.shortFunds, reviewed.check.shortFunds);
+}
 // Not yet published: the open data is at October.
 const october = await house([...three('2026-09'), ...three('2026-10')]);
 assert.equal(october.check.reason, 'source-not-yet-published'); assert.equal(october.check.status, 'ok');
@@ -397,6 +425,32 @@ assert.equal(loadSharedHoldings(out, { now }).amcs.length, 3, 'The collector wri
     env: { MF_HOLDINGS_PATH: path.join(tmp, 'out3'), MF_HOLDINGS_CACHE: path.join(tmp, 'cache3'), MF_HOLDINGS_ASSETS_DIR: path.join(tmp, 'no-assets'), MF_HOLDINGS_MANIFEST_DIR: path.join(tmp, 'no-manifests'), MF_HOLDINGS_DROPS: d3 } });
   const solo = f3.coverage.amcs.find(a => a.slug === 'solo');
   assert.equal(solo.month, '2026-10', 'the dropped November with a lost row is held back at October');
+}
+
+// 5e-3. A dropped file refused in full (it cannot be opened) leaves no dropped month, and still holds
+// that month back on the Coverage row instead of the open data's month reading complete (Codex
+// review on #1715). A refused November newer than the open data's newest holds the house back too.
+{
+  const r4 = path.join(tmp, 'root2'), a4 = path.join(tmp, 'assets4'), d4 = path.join(tmp, 'drops4');
+  for (const d of [a4, path.join(d4, 'corr/2026-11'), path.join(d4, 'late/2026-11')]) fs.mkdirSync(d, { recursive: true });
+  const pair = (amc, m) => [...book(amc, m, `${amc} Alpha Fund`, 'AL'), ...book(amc, m, `${amc} Beta Fund`, 'BE', { isins: [INFY, TCS, RIL] })];
+  zst(path.join(a4, 'corr.csv.zst'), [...pair('corr', '2026-10'), ...pair('corr', '2026-11')]);
+  zst(path.join(a4, 'late.csv.zst'), pair('late', '2026-10'));
+  for (const slug of ['corr', 'late']) fs.writeFileSync(path.join(d4, `${slug}/2026-11/portfolio.xlsx`), Buffer.from('not a workbook'));
+  const read = await readDrops(d4);
+  assert.equal(read.drops.size, 0, 'nothing of either file could be read');
+  assert.equal(read.refused.get('corr').get('2026-11'), 1);
+  const { feed: f4 } = await collect({ now, root: r4, fetcher: async url => { throw Error(`no network: ${url}`); },
+    env: { MF_HOLDINGS_PATH: path.join(tmp, 'out4'), MF_HOLDINGS_CACHE: path.join(tmp, 'cache4'), MF_HOLDINGS_ASSETS_DIR: a4, MF_HOLDINGS_MANIFEST_DIR: path.join(tmp, 'no-manifests'), MF_HOLDINGS_DROPS: d4 } });
+  const c4 = Object.fromEntries(f4.coverage.amcs.map(a => [a.slug, a]));
+  for (const slug of ['corr', 'late']) {
+    assert.equal(c4[slug].month, '2026-10', `${slug}: held at October, not published as a complete November`);
+    assert.equal(c4[slug].heldBack?.month, '2026-11'); assert.equal(c4[slug].heldBack.findings[0].check, 'dropped-file');
+    assert.equal(c4[slug].reason, 'held-at-last-good-month'); assert.deepEqual(c4[slug].refusedDropMonths, ['2026-11']);
+    assert.equal(c4[slug].source, 'open-data', 'nothing dropped was used');
+  }
+  const { coverageNote } = await import('../public/js/data/mutual-funds-coverage.js');
+  assert.match(coverageNote(c4.corr), /^Nov 2026 file held back: the dropped file for this month was refused/);
 }
 
 // 5f. A release list that cannot be read: the cached files are published, and the run reports the
