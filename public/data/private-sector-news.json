@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T12:30:22.296Z",
+ "newsCapturedAt": "2026-12-21T12:50:43.992Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 417,
+   "count": 418,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/more-customers-seeking-agentic-ai-solutions-than-last-year-tredence-ceo-126122100842_1.html",
+     "title": "More customers seeking agentic AI solutions than last year: Tredence CEO",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/more-customers-seeking-agentic-ai-solutions-than-last-year-tredence-ceo-126122100842_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T11:57:43.000Z",
+     "firstSeenAt": "2026-12-21T12:50:43.992Z",
+     "term": "agentic"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-s-ai-research-restrictions-spark-debate-over-safety-competition-126122100699_1.html",
      "title": "Anthropic's AI research restrictions spark debate over safety, competition",
@@ -1542,15 +1551,6 @@
      "url": "https://www.livemint.com/money/personal-finance/on-paper-i-earn-well-debt-medical-bills-leave-27-year-old-earning-25-lpa-with-zero-savings-amid-wedding-ai-fears-11797692457942.html",
      "publisher": "Mint",
      "at": "2026-12-19T15:39:48.000Z",
-     "firstSeenAt": "2026-12-19T17:36:13.288Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/air-india-files-police-complaint-over-alleged-theft-of-aircraft-parts-worth-rs-2-5-crore-fir-names-15-peopl",
-     "title": "AI files FIR over alleged theft of aircraft parts",
-     "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/air-india-files-police-complaint-over-alleged-theft-of-aircraft-parts-worth-rs-2-5-crore-fir-names-15-people-2-firms/articleshow/136879894.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-19T15:08:17.000Z",
      "firstSeenAt": "2026-12-19T17:36:13.288Z",
      "term": "AI"
     }
@@ -3777,8 +3777,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 58,
+   "count": 59,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/gwalior-telecom-manufacturing-zone-to-begin-production-in-h1-2028-scindia-126122100884_1.html",
+     "title": "Gwalior telecom manufacturing zone to begin production in H1 2028: Scindia",
+     "url": "https://www.business-standard.com/companies/news/gwalior-telecom-manufacturing-zone-to-begin-production-in-h1-2028-scindia-126122100884_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T12:17:57.000Z",
+     "firstSeenAt": "2026-12-21T12:50:43.992Z",
+     "term": "manufacturing"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/gujarat-launches-semiconductor-policy-2-0-targets-end-to-end-chip-manufacturing-ecosystem/articleshow/136918357.cms",
      "title": "Gujarat launches Semiconductor Policy 2.0, targets end-to-end chip manufacturing ecosystem",
@@ -4038,15 +4047,6 @@
      "publisher": "Mint",
      "at": "2026-12-10T07:14:57.000Z",
      "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/foxconn-eyes-server-manufacturing-in-india-amid-ai-infrastructure-boom/articleshow/136601353.cms",
-     "title": "Foxconn eyes server manufacturing in India",
-     "url": "https://economictimes.indiatimes.com/tech/technology/foxconn-eyes-server-manufacturing-in-india-amid-ai-infrastructure-boom/articleshow/136601353.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T00:30:00.000Z",
-     "firstSeenAt": "2026-12-10T03:09:28.597Z",
      "term": "manufacturing"
     }
    ]
@@ -5040,5 +5040,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T12:31:28.363Z"
+ "generatedAt": "2026-12-21T12:52:09.278Z"
 }
