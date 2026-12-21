@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T09:00:27.742Z",
+ "newsCapturedAt": "2026-12-21T09:16:38.523Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 416,
+   "count": 417,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/aviation/indigo-ventures-invests-nuplay-ai-deploy-artificial-intelligence-across-airline-operations-126122100437_1.html",
@@ -1327,6 +1327,15 @@
      "publisher": "Mint",
      "at": "2026-12-21T04:10:34.000Z",
      "firstSeenAt": "2026-12-21T04:40:36.480Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/economy-news/senate-passes-ai-chip-export-controls-openai-halts-model--whats-moving-markets-5767522",
+     "title": "Senate passes AI chip export controls; OpenAI halts model - what’s moving markets",
+     "url": "https://in.investing.com/news/economy-news/senate-passes-ai-chip-export-controls-openai-halts-model--whats-moving-markets-5767522",
+     "publisher": "Investing.com",
+     "at": "2026-12-21T03:38:09.000Z",
+     "firstSeenAt": "2026-12-21T09:16:38.523Z",
      "term": "AI"
     },
     {
@@ -1543,15 +1552,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-19T13:22:43.000Z",
      "firstSeenAt": "2026-12-19T17:36:13.288Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/china-s-wang-yi-seeks-global-safeguards-against-unchecked-ai-development-126121900615_1.html",
-     "title": "China's Wang Yi seeks global safeguards against unchecked AI development",
-     "url": "https://www.business-standard.com/world-news/china-s-wang-yi-seeks-global-safeguards-against-unchecked-ai-development-126121900615_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-19T12:02:21.000Z",
-     "firstSeenAt": "2026-12-19T13:21:40.717Z",
      "term": "AI"
     }
    ]
@@ -2058,8 +2058,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 24,
+   "count": 25,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/entertainment/india-s-10-highest-grossing-films-of-2026-ramayana-dhurandhar-2-to-jailer-2-nc-126122100412_1.html",
+     "title": "Ramayana to Dhurandhar 2: 10 Indian films that ruled 2026 box office",
+     "url": "https://www.business-standard.com/entertainment/india-s-10-highest-grossing-films-of-2026-ramayana-dhurandhar-2-to-jailer-2-nc-126122100412_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T08:54:55.000Z",
+     "firstSeenAt": "2026-12-21T09:16:38.523Z",
+     "term": "box office"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/media/entertainment/box-office-collections-soar-but-sentiments-are-not-high/articleshow/136903759.cms",
      "title": "Box office hits highs, but sentiment stays low",
@@ -4300,8 +4309,17 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 119,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/nse-jio-platforms-lg-electronics-could-enter-large-cap-club-in-amfi-rejig-2027-check-full-list-11797841936552.html",
+     "title": "NSE, Jio Platforms, LG Electronics could enter large-cap club in AMFI rejig 2027; check full list",
+     "url": "https://www.livemint.com/market/stock-market-news/nse-jio-platforms-lg-electronics-could-enter-large-cap-club-in-amfi-rejig-2027-check-full-list-11797841936552.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T09:03:25.000Z",
+     "firstSeenAt": "2026-12-21T09:16:38.523Z",
+     "term": "AMFI"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/category-iii-aif-record-inflows-sifs-emerging-competition-126122100375_1.html",
      "title": "Record money flows into Category III AIFs, but SIFs are closing in",
@@ -4562,15 +4580,6 @@
      "at": "2026-12-14T09:24:20.000Z",
      "firstSeenAt": "2026-12-14T09:41:25.470Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/can-your-safe-debt-mutual-funds-lose-money-5-risks-investors-must-know-before-investing-their-hard-earned-savings-11797184037020.html",
-     "title": "Can your ‘safe’ debt mutual funds lose money? 5 risks investors must know before investing their hard-earned savings",
-     "url": "https://www.livemint.com/money/personal-finance/can-your-safe-debt-mutual-funds-lose-money-5-risks-investors-must-know-before-investing-their-hard-earned-savings-11797184037020.html",
-     "publisher": "Mint",
-     "at": "2026-12-13T18:00:42.000Z",
-     "firstSeenAt": "2026-12-14T00:20:23.499Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -5013,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T09:01:41.556Z"
+ "generatedAt": "2026-12-21T09:17:45.976Z"
 }
