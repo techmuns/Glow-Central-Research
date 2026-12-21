@@ -987,6 +987,19 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   with five pages 851 MB; times in `.munshot/README.md`. `launcher.mjs` is unchanged: nothing to copy
   to `techmuns/glow-central-munshot`. Every GitHub timer stays on.
 
+- **21 Dec 2026 — AGENTS.md records the Munshot move; CMP cell time fixed** — the user asked for two
+  small changes in one PR. (1) AGENTS.md's *Background processing budget* used to say every scheduled
+  job stays on GitHub's free runners; that was the owner's old rule, and code reviews kept flagging the
+  Munshot copies against it. It now says the owner has asked for the jobs to move to Munshot Actions
+  in batches, lists the 13 batch-1 and 6 batch-2 jobs already copied, notes that every GitHub timer
+  stays on until the owner says otherwise, and points to `.munshot/README.md` (whose *Note* now points
+  back). It also records the later step: when GitHub timers go off, technicals-refresh is split so
+  GitHub keeps only its market-caps half. (2) On the Mutual Funds page a company priced from
+  Screener's saved price (for example NSE, Yash Highvoltage) showed its CMP with a raw machine time
+  under it — "checked 2026-12-17T05:48:22.329Z". It now reads "checked 17 Dec, 11:18 am IST", the
+  same way the Upstox times read. Same fix for a retained quote's "attempted" time. Test:
+  `verify-company-market.mjs` (no raw timestamp in either label); `verify-company-market-ui.mjs` passes.
+
 ## Full transcript (as shared by the user, unedited)
 
 ```

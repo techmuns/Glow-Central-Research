@@ -140,7 +140,15 @@ records do not authorize changes to Glow credentials or production runs.
 
 ## Background processing budget — 15 October 2026
 
-Keep static hosting on Cloudflare. The user requires scheduled collection, calculations and retained background-job state on GitHub, using standard free public-repository Actions runners. Do not move these jobs or storage back into Cloudflare Workers, Durable Objects, D1, R2 or paid Workers Builds. Preserve private-source authorization and encryption; public repository artifacts are not private storage. Do not introduce another paid service or runner. See docs/GITHUB-MUTUAL-FUNDS.md for the implemented MF transfer and its operational boundaries.
+Keep static hosting on Cloudflare. Do not move scheduled collection, calculations or retained background-job state back into Cloudflare Workers, Durable Objects, D1, R2 or paid Workers Builds. Preserve private-source authorization and encryption; public repository artifacts are not private storage. Do not introduce another paid service. See docs/GITHUB-MUTUAL-FUNDS.md for the implemented MF transfer and its operational boundaries.
+
+**Updated 21 December 2026 (owner's request): jobs move from GitHub Actions to Munshot Actions in batches.** The old rule kept every scheduled job on GitHub's free runners only. The owner has since asked for the jobs to move to Munshot Actions, the owner's own platform, a batch at a time; a Munshot copy of a GitHub job is therefore allowed and expected, and is not "another runner" against this rule. The rules for the move are in [`.munshot/README.md`](.munshot/README.md): each Munshot job runs the same scripts on the same timer (written in IST), uses only the `GCR_*` keys named there, saves through the launcher's guarded save, and is started from the small private repository `techmuns/glow-central-munshot`, never from this repository. **Every GitHub timer stays on until the owner says to turn one off**, and a GitHub copy is never removed or changed to make room for its Munshot copy.
+
+Copied to Munshot so far (job files in `munshot-launcher/.munshot/workflows/`):
+- Batch 1 (19 December 2026): rss-news-refresh, nse-announcements-refresh, private-company-news, market-news-refresh, private-deals-refresh, private-company-profiles, sector-kpis-refresh, fundamentals-refresh, fpi-activity-refresh, sheet-history-refresh, framework-ideas-archive, dcf-dash-sync, theme-tracker.
+- Batch 2 (21 December 2026): technicals-refresh (its scrape job only; the market-caps job stays on GitHub), price-move-verify, private-company-sectors, framework-answers-refresh, metric-history-refresh, funnel-universe-refresh.
+
+Still GitHub-only, by the owner's list in `.munshot/README.md`: jobs whose result reaches the site through GitHub artifacts, jobs that read BSE, the heaviest collectors, and jobs that react to GitHub events. Later, when GitHub timers are switched off, technicals-refresh is split so GitHub keeps only its market-caps half; until then both copies of the technicals half may run, and the launcher's save refuses one that lost the race.
 
 The morning brief retains explicitly dated quotes and explanations for the latest completed
 trading session. This price context cannot admit old news, filings, trades or arbitrary older sessions.

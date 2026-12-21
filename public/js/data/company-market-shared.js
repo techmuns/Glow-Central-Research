@@ -5,6 +5,11 @@ import { marketTicker } from './market-identity.js';
 const upper = value => String(value || '').trim().toUpperCase();
 const positive = value => Number.isFinite(value) && value > 0 ? value : null;
 const istDay = value => Number.isFinite(Date.parse(value)) ? new Date(Date.parse(value) + 19800000).toISOString().slice(0, 10) : null;
+// A machine timestamp is shown the way every other quote time on the page reads ("17 Dec, 11:18 am IST");
+// a value that is not one (already a label, or absent) is left exactly as supplied.
+const timeLabel = value => /^\d{4}-\d{2}-\d{2}T/.test(String(value || '')) && Number.isFinite(Date.parse(value))
+  ? `${new Date(value).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} IST`
+  : value;
 const quoteKey = ticker => /^\d{6}$/.test(upper(ticker)) ? `BSE:${ticker}` : upper(ticker);
 export function projectCompanyQuotes(payload, previous = null) {
   const rows = new Map((previous?.rows || []).map(row => [quoteKey(row.ticker), { ...row, retained: true, error: 'Not in the latest daily capture', attemptedAt: payload.generated_at }]));
@@ -74,10 +79,10 @@ export function companyMarketLookup({ quotes = null, marketCaps = null, tickerMa
       let quote = priceTicker ? override ? { price: positive(override.price), label: override.label, at: null }
         : priceInfo(ownDaily || (dailyRow ? { ...dailyRow, ticker: priceTicker } : { ticker: priceTicker, cmp: null, price_date: null })) : null;
       let quoteInput = override ? 'provided' : quote?.at ? 'live' : 'quotes';
-      if (!override && quote && !quote.at && dailyRow?.retained) quote = { ...quote, label: `Retained · ${quote.label} · latest daily price unavailable${dailyRow.attemptedAt ? ` · attempted ${dailyRow.attemptedAt}` : ''}` };
+      if (!override && quote && !quote.at && dailyRow?.retained) quote = { ...quote, label: `Retained · ${quote.label} · latest daily price unavailable${dailyRow.attemptedAt ? ` · attempted ${timeLabel(dailyRow.attemptedAt)}` : ''}` };
       const captured = byIsin.get(upper(resolved.isin));
       if (!override && !(quote?.price > 0) && positive(captured?.cmp)) {
-        quote = { price: captured.cmp, label: `Screener saved price · ${captured.cmpPriceDateLabel || 'price date not supplied'} · checked ${captured.cmpCheckedAt || 'time not supplied'}${captured.error ? ' · latest source check failed' : ''}` };
+        quote = { price: captured.cmp, label: `Screener saved price · ${captured.cmpPriceDateLabel || 'price date not supplied'} · checked ${timeLabel(captured.cmpCheckedAt) || 'time not supplied'}${captured.error ? ' · latest source check failed' : ''}` };
         quoteInput = 'marketCaps';
       }
       const cmp = positive(quote?.price);

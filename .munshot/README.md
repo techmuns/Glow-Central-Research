@@ -316,5 +316,7 @@ Two extra steps for the jobs other jobs start:
 
 ## Note
 
-`AGENTS.md` asks that no other runner be introduced. This move is the owner's explicit request
-(19 December 2026). Every GitHub timer stays on until the owner says otherwise.
+`AGENTS.md` (*Background processing budget*) records this move as the owner's explicit request
+(batch 1 on 19 December 2026, batch 2 on 21 December 2026) and lists the jobs copied so far; keep
+that list in step with this file when a batch is added. Every GitHub timer stays on until the owner
+says otherwise.
