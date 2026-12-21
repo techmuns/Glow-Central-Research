@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T08:50:33.248Z",
+ "newsCapturedAt": "2026-12-21T09:00:27.742Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 80,
+   "count": 79,
    "items": [
     {
      "id": "mint:www.livemint.com/market/battery-smart-ipo-ev-battery-swapping-network-files-drhp-with-sebi-for-1-650-crore-public-offering-11797835031390.html",
@@ -4575,7 +4575,7 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 13,
+   "count": 12,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/data-centre-policies-financial-stress-power-discoms-csep-report-126122100439_1.html",
@@ -4684,15 +4684,6 @@
      "at": "2026-11-24T12:54:16.000Z",
      "firstSeenAt": "2026-11-24T13:58:12.691Z",
      "term": "power transmission"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/adani-energy-to-supply-2-500-mw-renewable-energy-to-west-bengal-discom-126112100401_1.html",
-     "title": "Adani Energy to supply 2,500 MW renewable energy to West Bengal discom",
-     "url": "https://www.business-standard.com/companies/news/adani-energy-to-supply-2-500-mw-renewable-energy-to-west-bengal-discom-126112100401_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-21T09:00:43.000Z",
-     "firstSeenAt": "2026-11-21T10:35:46.361Z",
-     "term": "discom"
     }
    ]
   },
@@ -5022,5 +5013,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T08:51:41.933Z"
+ "generatedAt": "2026-12-21T09:01:41.556Z"
 }
