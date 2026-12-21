@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // Copies the munshot-launcher/ folder of the current commit of main to the branch munshot-launcher, as
-// one new commit on that branch. The branch keeps its own short history and never main's: Munshot
-// downloads the full history of the branch a job is scheduled on, and main's is about 72 GB.
+// one new commit on that branch. The branch keeps its own short history and never main's. It is the
+// reviewed record of the launcher and the job files; nothing is started on Munshot from it (Munshot
+// downloads every branch of the repository a job starts on, and this one has 1,600+, about 79 GB). The
+// jobs start from the small private repository techmuns/glow-central-munshot, whose launcher.mjs is
+// copied there by hand from this folder.
 //
 //   node scripts/publish-munshot-launcher.mjs [--dry-run]
 //

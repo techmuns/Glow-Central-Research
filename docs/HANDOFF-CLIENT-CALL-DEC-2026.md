@@ -956,6 +956,18 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   the BSE capture had carried one blank record (`{source: BSE}` only, filed under UNKNOWN) since at
   least 15 Dec; a quiet weekend left fewer than 500 filings, so the test reached it. A blank record is
   now never indexed and the BSE scraper drops it (counted as `blankRowsDropped`).
+- **21 Dec 2026 — Munshot: where the jobs start (documents and comments only)** — Munshot downloads
+  every branch of the repository a job starts on, and this one has 1,600+ (about 79 GB), so nothing may
+  be started on Munshot from this repository, on any branch, `munshot-launcher` included. The jobs now
+  start from the small private repository `techmuns/glow-central-munshot` (branch `main`), which holds
+  an exact copy of `munshot-launcher/launcher.mjs` and a README. Corrected: `.munshot/README.md`,
+  `munshot-launcher/README.md`, the 13 job files' header comments, the publish script and workflow
+  comments, `.munshot/sparse.json`'s note and two test fixtures/messages; `verify-munshot-jobs.mjs` now
+  also fails if a job header or README goes back to the old wording. The `munshot-launcher` branch and
+  its publish workflow stay as the reviewed source. `launcher.mjs` is unchanged (no hand copy needed);
+  its own header comment still says "branch" and is left for the next real launcher change. Status: all
+  13 batch 1 jobs ran by hand on Munshot on 20 Dec and saved; their Munshot timers wait on a Munshot
+  server fix; every GitHub timer stays on.
 
 ## Full transcript (as shared by the user, unedited)
 

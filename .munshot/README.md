@@ -1,11 +1,25 @@
 # Glow jobs on Munshot Actions — batch 1
 
-Thirteen data jobs that run on GitHub Actions today also have a Munshot Actions job. **They are
-scheduled on the small branch `munshot-launcher`, never on `main`**: Munshot downloads the full history
-of the branch a job is scheduled on, and `main`'s history is about 72 GB. That branch holds only
-`launcher.mjs`, its `README.md` and the thirteen job files (`.munshot/workflows/`), with no data and no
-history from `main`. They are kept here in `munshot-launcher/` and copied to the branch by
-`.github/workflows/munshot-launcher-publish.yml` whenever that folder changes on `main`.
+Thirteen data jobs that run on GitHub Actions today also have a Munshot Actions job.
+
+**Nothing may be started on Munshot from this repository, on any branch** — not `main`, not
+`munshot-launcher`. Munshot downloads **every branch** of the repository a job is started on, not
+only the chosen one, and this repository has 1,600+ branches (about 79 GB). The jobs are started
+from a small private repository, **`techmuns/glow-central-munshot`, branch `main`**, which holds only
+an exact copy of `munshot-launcher/launcher.mjs` and a README. From there, the launcher copies only
+what each job needs from this repository's `main`, one commit deep.
+
+The reviewed source stays here: the `munshot-launcher/` folder on `main` (`launcher.mjs`, its
+`README.md` and the job files, `.munshot/workflows/`), copied to the branch `munshot-launcher` by
+`.github/workflows/munshot-launcher-publish.yml` whenever that folder changes on `main`. That branch
+is kept as the reviewed record; nothing is started from it. **Whenever `launcher.mjs` changes, it must
+be copied to `techmuns/glow-central-munshot` by hand** (nothing here holds a key that can write there);
+the pull request that changes it says so.
+
+**Status (21 December 2026).** All thirteen were run by hand on Munshot on 20 December 2026, from
+`techmuns/glow-central-munshot`, and all thirteen passed and saved correctly. Their Munshot timers are
+not on yet: Munshot's server returns an error when a schedule is created, and its team is fixing it.
+Every GitHub timer stays on.
 
 Each job runs **the same scripts on the same timer** as its GitHub copy in `.github/workflows/`, plus
 a manual start. **Munshot reads a timer in Indian time (IST), GitHub in UTC** (checked on live Munshot
@@ -15,7 +29,7 @@ hour. The GitHub copies are unchanged and **their timers stay on until the owner
 
 ## The launcher
 
-Each job is four steps of `node launcher.mjs` on the launcher branch:
+Each job is four steps of `node launcher.mjs`, run in Munshot's checkout of `techmuns/glow-central-munshot`:
 
 | Step | What it does |
 | --- | --- |
@@ -24,9 +38,10 @@ Each job is four steps of `node launcher.mjs` on the launcher branch:
 | `save <job> …` | The only step given `GCR_GITHUB_TOKEN`: `.munshot/job.mjs save`, unchanged (below), after checking every saved path was checked out whole. Then the copy is deleted. A copy of any branch but `main` (a trial) is never saved. |
 | `cleanup <job>` | The last step, whatever happened: deletes the copy if a failed step left it. A later start also removes this job's leftover and any copy older than six hours. |
 
-The launcher never runs git in Munshot's own checkout and writes nothing into it.
+The launcher never runs git in Munshot's own checkout of `techmuns/glow-central-munshot` and writes
+nothing into it.
 
-Measured on 19 December 2026 with a copy of this branch (start and collecting steps, no save):
+Measured on 19 December 2026 with a copy of the launcher (start and collecting steps, no save):
 
 | Job | Time | Downloaded | Largest process |
 | --- | --- | --- | --- |
@@ -80,16 +95,16 @@ variable. If it is missing, the save step stops with a message naming it and sav
 3. An empty or unreadable `.json` / `.json.gz`, or a listed file that disappeared, is refused: the
    committed copy is kept. Files inside a listed folder may be pruned (old days, old parts).
 4. A listed folder the capture left with no files at all is refused too.
-5. **Munshot's stored copy is never changed.** Munshot's checkout is a git worktree of one stored copy
-   of the repository, shared by every run on the machine; a `git fetch --depth=1` into it would make
+5. **Munshot's stored copy is never changed.** Munshot's checkout (of `techmuns/glow-central-munshot`)
+   is a git worktree of one stored copy of that repository, shared by every run on the machine; a `git fetch --depth=1` into it would make
    that copy shallow, and Munshot's next fetch would become a forced update that may be refused. So
    save only *reads* the checkout (where the run started, and the files the capture wrote) and does
    the fetch, the commit and the push in a **temporary clone** of `main`: one commit deep, with
    folder listings but no file contents (`--depth=1 --filter=blob:none`, about a second and well
    under a megabyte), deleted when save ends, whether it saved or not. The push sends whole files
    (`--no-thin`), because that clone does not hold main's older copies to send differences against.
-6. The change is put on top of the **newest** `main` (the history is ~72 GB and is never fetched in
-   full). If `main` changed any of this job's files since the run began, another run saved newer data
+6. The change is put on top of the **newest** `main` (the repository is about 79 GB and its history
+   is never fetched in full). If `main` changed any of this job's files since the run began, another run saved newer data
    first: **nothing is saved**, nothing is overwritten, and the next run starts from the newer copy.
    That is what the GitHub copies' `git rebase || abort` does too.
 7. The commit says which job made it (`Munshot-Job: <name>`).
@@ -168,8 +183,10 @@ Memory: each job has a 4 GB limit. The heaviest process measured (the RSS captur
 ## Switching a job on
 
 1. Make sure `GCR_GITHUB_TOKEN` is saved in Munshot.
-2. In Munshot, schedule the job from the branch **`munshot-launcher`** (never `main`), then start it by
-   hand once. A good run's save step ends with `Saved <commit> to main` and, where
+2. In Munshot, create the job from the repository **`techmuns/glow-central-munshot`, branch `main`**
+   (never from `techmuns/Glow-Central-Research`, on any branch: Munshot would download all its
+   branches), using its job file in `munshot-launcher/.munshot/workflows/` on `main`, then start it
+   by hand once. A good run's save step ends with `Saved <commit> to main` and, where
    it has follow-ups, `Follow-up <name>: started on GitHub` for each.
 3. Leave its timer on. While both copies run, either one can lose a race and show one red run saying
    `main changed … of this job's files`; nothing is lost. **The GitHub timer stays on until the owner

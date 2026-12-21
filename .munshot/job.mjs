@@ -34,7 +34,7 @@
 //   - a newer main that changed any of the same files since this run began: another run saved newer
 //     data first, and overwriting it would drop that data. Nothing is saved and the next run starts
 //     from the newer copy, which is what the GitHub copies' "git rebase || abort" does too.
-// The repository's history is about 72 GB, so main is only ever fetched one commit deep. The key is
+// The repository is about 79 GB (1,600+ branches), so main is only ever fetched one commit deep. The key is
 // never printed, never put in a URL or on a command line: git reads it through a credential helper
 // that names the environment variable, and only the temporary clone's git and the follow-up
 // requests see it.

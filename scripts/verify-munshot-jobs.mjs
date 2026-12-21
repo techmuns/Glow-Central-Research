@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// The Munshot Actions jobs of batch 1 (munshot-launcher/.munshot/workflows/, published to the small
-// branch munshot-launcher with launcher.mjs), their per-job file lists (.munshot/sparse.json) and the
+// The Munshot Actions jobs of batch 1 (munshot-launcher/.munshot/workflows/, the reviewed source, published
+// to the branch munshot-launcher; Munshot starts them from the small private repository
+// techmuns/glow-central-munshot), their per-job file lists (.munshot/sparse.json) and the
 // shared steps (.munshot/job.mjs), checked offline:
 //   1. each copy runs the same scripts on the same timer as its GitHub copy (Munshot reads its timer in
 //      Indian time, GitHub in UTC: the moments must match, and an hourly timer keeps its minute), saves exactly the same
@@ -27,7 +28,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BATCH = ['rss-news-refresh', 'market-news-refresh', 'private-deals-refresh', 'private-company-news', 'private-company-profiles',
   'sector-kpis-refresh', 'fundamentals-refresh', 'fpi-activity-refresh', 'sheet-history-refresh',
   'nse-announcements-refresh', 'framework-ideas-archive', 'dcf-dash-sync', 'theme-tracker'];
-// The jobs live on the launcher branch, never on main (Munshot would download main's whole history).
+// The jobs' reviewed source is the munshot-launcher/ folder; Munshot starts them from techmuns/glow-central-munshot.
 const JOBS = 'munshot-launcher/.munshot/workflows';
 const SPARSE = JSON.parse(fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), '.munshot/sparse.json'), 'utf8')).jobs;
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -117,13 +118,23 @@ assert(deploy.paths.includes('public/**'), 'a push under public/ starts Deploy')
 const verify = pushPaths(read('.github/workflows/verify.yml'));
 assert.deepEqual(verify.ignore, ['public/data/**'], 'a data-only push does not start the full Verify suite');
 assert.deepEqual(fs.readdirSync(path.join(ROOT, JOBS)).sort(), BATCH.map((id) => `${id}.yml`).sort(), 'one Munshot job per batch-1 job, and no other');
-assert(!fs.existsSync(path.join(ROOT, '.munshot/workflows')), 'main holds no Munshot job: they run from the launcher branch');
+assert(!fs.existsSync(path.join(ROOT, '.munshot/workflows')), 'main holds no Munshot job outside munshot-launcher/');
+// The two READMEs say where the jobs start, and never to start one from this repository's branches.
+for (const doc of ['.munshot/README.md', 'munshot-launcher/README.md']) {
+  const text = read(doc);
+  assert.match(text, /techmuns\/glow-central-munshot`?, branch `?main/, `${doc}: names the small repository the jobs start from`);
+  assert.match(text, /cop(?:y|ied) (?:it )?(?:to `techmuns\/glow-central-munshot` |there )by hand/, `${doc}: says a launcher change is copied there by hand`);
+  assert(!/schedule the job from the branch|scheduled \*\*here\*\*|history is about 72 GB/i.test(text), `${doc}: no longer says to schedule jobs on the launcher branch`);
+}
 for (const id of KEPT_ON_GITHUB) assert(!BATCH.includes(id) && fs.existsSync(path.join(ROOT, `.github/workflows/${id}.yml`)), `${id} stays on GitHub`);
 assert.deepEqual(Object.keys(SPARSE).sort(), [...BATCH].sort(), 'every job, and no other, lists what it needs from main');
 const followed = new Set();
 for (const id of BATCH) {
   const gh = read(`.github/workflows/${id}.yml`), mu = read(`${JOBS}/${id}.yml`);
   assert.match(mu, /^\s+runs-on: \[self-hosted, linux, muns\]$/m, `${id}: runs on the Munshot runner`);
+  // Where it is started: the small repository, never this one (Munshot downloads every branch).
+  assert.match(mu, /^# Started on Munshot from the small private repository techmuns\/glow-central-munshot \(branch main\),$/m, `${id}: says Munshot starts it from techmuns/glow-central-munshot`);
+  assert(!/scheduled on the small branch|history is about 72 GB/i.test(mu), `${id}: no longer says it is scheduled on the launcher branch`);
   assert.match(mu, /^\s{2}workflow_dispatch:\s*$/m, `${id}: can be started by hand`);
   assert.match(gh, /^\s{2}workflow_dispatch:/m, `${id}: the GitHub copy keeps its manual start as the backup`);
   assert(crons(gh).size, `${id}: the GitHub timer stays on in this change`);
