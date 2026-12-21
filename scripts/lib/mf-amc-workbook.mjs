@@ -50,7 +50,7 @@ const END = /^\s*(?:grand\s+total|total\s+net\s+assets|net\s+assets)\b/i;
 const TOTAL = /^\s*(?:sub[\s-]*)?total\b|\btotal\s*$/i;
 const DERIVATIVE = /deriv|futur|option|swap/i;
 const SWAP = /\birs\b|interest rate swap|\bswaps?\b/i;
-const DATED = /as on|as at|portfolio|statement/i;
+const DATED = /as on|as at|as of|portfolio|statement/i;
 const SUBHEAD = /^\s*(?:\((?:[a-z]|[ivx]+)\)|(?:[a-z]|[ivx]+)\)|[A-Z]\)\s)/;
 const NOT_TITLE = /asset management|investment manager|registered office|portfolio statement|portfolio as on|suitable for|investors should|risk-?o-?meter|\bcin\b|back to index|^\s*index\s*$/i;
 const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -109,17 +109,25 @@ function findHeader(rows) {
 }
 
 // Sheet name -> scheme name, from an index sheet whose rows name the sheet codes (Motilal's
-// "Sr No. | Fund Name | Fund Code", Tata's "CLASSIFICATION | SCHEME CODE | SCHEME NAME").
+// "Sr No. | Fund Name | Fund Code", Tata's "CLASSIFICATION | SCHEME CODE | SCHEME NAME"). The name is
+// read from the index's own labelled name column, never guessed from cell lengths: a classification
+// ("Other Schemes - Exchange Traded Fund") is often longer than the fund's name. An index with no
+// labelled name column names no scheme, so a sheet with no title of its own is refused, not misnamed.
+const NAME_HEAD = /^(?:scheme|fund|portfolio)s?\s*name$/i;
 function indexNames(workbook) {
   const names = new Map(), sheets = new Map(Object.keys(workbook).map((n) => [n.trim().toLowerCase(), n]));
   for (const [sheet, rows] of Object.entries(workbook)) {
     if (findHeader(rows)) continue;
+    let nameCol = -1;
     for (const row of rows) {
       const cells = row.map(text);
-      const code = cells.find((c) => sheets.has(c.toLowerCase()) && sheets.get(c.toLowerCase()) !== sheet);
+      const labelled = cells.findIndex((c) => NAME_HEAD.test(c));
+      if (labelled >= 0) { nameCol = labelled; continue; }
+      if (nameCol < 0) continue;
+      const code = cells.find((c, i) => i !== nameCol && sheets.has(c.toLowerCase()) && sheets.get(c.toLowerCase()) !== sheet);
       if (!code) continue;
-      const name = cells.filter((c) => c && c !== code && !/^\d+$/.test(c)).sort((a, b) => b.length - a.length)[0];
-      if (name && !names.has(sheets.get(code.toLowerCase()))) names.set(sheets.get(code.toLowerCase()), name);
+      const name = cells[nameCol];
+      if (name && !/^\d+$/.test(name) && !names.has(sheets.get(code.toLowerCase()))) names.set(sheets.get(code.toLowerCase()), name);
     }
   }
   return names;
@@ -164,6 +172,9 @@ export function workbookRows(buf, { amc, month, file = '' }) {
     if (!head.unit) { refused.push({ sheet, scheme, reason: `market value unit not stated ("${head.unitText}")` }); continue; }
     const asOn = asOfLine(sheetRows, head.row);
     if (asOn && typeof asOn === 'object') { refused.push({ sheet, scheme, reason: `the stated date is not a real date ("${asOn.invalid.slice(0, 80)}")` }); continue; }
+    // An undated sheet would be dropped from the month by the date check without a word, so it is
+    // refused by name and the month held back.
+    if (!asOn) { refused.push({ sheet, scheme, reason: 'no portfolio date ("as on", "as of" or the month) above the holdings header' }); continue; }
     // Where do the ISINs actually sit? Count codes that pass the check digit at each nearby offset.
     const body = sheetRows.slice(head.row + 1, head.row + 400);
     const at = (d) => body.filter((row) => isinValid(text(row[head.col.isin + d]).replace(/\s+/g, ''))).length;

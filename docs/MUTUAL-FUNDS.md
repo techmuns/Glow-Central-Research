@@ -253,7 +253,8 @@ fund-of-funds missing since October; Groww: an index fund adds to 0%).
 
 `scripts/lib/mf-amc-workbook.mjs` reads the workbook (21 Dec 2026): one sheet per scheme, found by a
 header row naming ISIN, instrument name, market value and % to net assets; the scheme name from the
-sheet's title lines or the workbook's index sheet; the date from its "Portfolio as on" line. Holdings
+sheet's title lines or, failing those, the index sheet's own labelled name column (never its longest
+cell, which is often the classification); the date from its "Portfolio as on" or "As of" line. Holdings
 are reproduced as printed; cash and receivable lines are kept for the weight check; totals and the
 notes under the grand total are not holdings. Three readings are stated, not guessed: a % column
 stored as a fraction is read as one only when the fund's weights add to about 1; an interest-rate
@@ -262,8 +263,9 @@ carry no share of net assets (the file's own portfolio total leaves them out); a
 one column away from its rows is read where the ISINs pass the check digit, and the run's log names
 the sheet. A value whose unit (lakh or crore) the header does not state, a scheme sheet with no
 name, a stated date that is not a real one ("31 November"), a sheet the file's own index lists but
-whose holdings header is not recognised, a scheme sheet with a header but no holdings under it, and a holding with an ISIN whose value and weight both
-cannot be read are each refused and hold that month back. A date line is never taken as a fund's
+whose holdings header is not recognised, a scheme sheet with a header but no holdings under it, a
+scheme sheet with no portfolio date, and a holding with an ISIN whose value and weight both cannot be
+read are each refused and hold that month back. A date line is never taken as a fund's
 name. An old-format `.xls` is named in the log: save it as
 `.xlsx` and drop it again.
 

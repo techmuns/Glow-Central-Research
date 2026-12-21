@@ -195,6 +195,31 @@ const sumPct = (rows) => rows.reduce((s, r) => s + (r[12] === '' ? 0 : Number(r[
   assert.deepEqual(hollow.schemes.map((x) => x.sheet), ['S1'], 'only the populated scheme is read');
   assert.deepEqual(hollow.refused.map((x) => x.sheet), ['S2'], 'the empty scheme sheet is refused by name');
   assert.match(hollow.refused[0].reason, /no holdings under it/);
+  // "As of 30-Nov-2026" is a date heading; a sheet with no date heading at all is refused by name,
+  // so the month is held back instead of that fund dropping out at the date check.
+  const sheetAt = (dateLine) => [['', 'Delta Value Fund'], ...(dateLine ? [['', dateLine]] : []),
+    ['', 'ISIN', 'Name of Instrument', 'Industry', 'Quantity', 'Market Value (Rs. lakh)', '% to NAV'],
+    ['', RIL, 'Reliance', 'Energy', 10, 2, 100], ['', '', 'Grand Total', '', '', 2, 100]];
+  const asOf = workbookRows(workbook({ S1: sheetAt('Portfolio as on 30-Nov-2026'), S2: sheetAt('As of 30-Nov-2026') }), { amc: 'delta', month: '2026-11' });
+  assert.deepEqual(asOf.refused, [], 'an "As of" heading is read as the date');
+  assert.deepEqual(asOf.schemes.map((x) => x.asOn), ['2026-11-30', '2026-11-30']);
+  const undated = workbookRows(workbook({ S1: sheetAt('Portfolio as on 30-Nov-2026'), S2: sheetAt('') }), { amc: 'delta', month: '2026-11' });
+  assert.deepEqual(undated.schemes.map((x) => x.sheet), ['S1']);
+  assert.deepEqual(undated.refused.map((x) => x.sheet), ['S2'], 'an undated scheme sheet is refused by name');
+  assert.match(undated.refused[0].reason, /no portfolio date/);
+  // The index's scheme name comes from its labelled name column, not the longest cell: a
+  // classification column ("Other Schemes - Exchange Traded Fund") is longer than the fund's name.
+  const untitled = (rows) => [['', 'Portfolio as on 30-Nov-2026'], ['', 'ISIN', 'Name of Instrument', 'Industry', 'Quantity', 'Market Value (Rs. lakh)', '% to NAV'], ...rows];
+  const gold = [['', 'INE00GOLD0A1', 'Gold', 'Gold', 1, 2, 100], ['', '', 'Grand Total', '', '', 2, 100]];
+  const classed = workbookRows(workbook({
+    Index: [['CLASSIFICATION', 'SCHEME CODE', 'SCHEME NAME'], ['Other Schemes - Exchange Traded Fund', 'AG', 'Alpha Gold ETF']],
+    AG: untitled(gold) }), { amc: 'alpha', month: '2026-11' });
+  assert.deepEqual(classed.schemes.map((x) => x.scheme), ['Alpha Gold ETF'], 'the scheme name is read from the SCHEME NAME column');
+  // An index with no labelled name column names nothing, so an untitled sheet is refused, not misnamed.
+  const unlabelled = workbookRows(workbook({
+    Index: [['Other Schemes - Exchange Traded Fund', 'AG', 'Alpha Gold ETF']], AG: untitled(gold) }), { amc: 'alpha', month: '2026-11' });
+  assert.deepEqual(unlabelled.schemes, []);
+  assert.match(unlabelled.refused[0].reason, /no scheme name/);
 }
 
 // 5. The rows go through the open data's own reader unchanged.
