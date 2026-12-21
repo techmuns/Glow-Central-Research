@@ -4170,6 +4170,18 @@
    "why": "Headline names no startup, only an internal investment by listed company Info Edge into its own subsidiary",
    "method": "auto",
    "checkedAt": "2026-12-20T16:18:59.664Z"
+  },
+  "ushealthsupplementsmaker": {
+   "name": "US health supplements maker",
+   "why": "This is a listed company (Aurobindo Pharma) acquiring a PE-owned firm, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-21T13:53:02.351Z"
+  },
+  "subsidiaryethoslifestyle": {
+   "name": "Subsidiary Ethos Lifestyle Private Limited",
+   "why": "This is an intra-group stake acquisition by a listed company, not a startup funding deal.",
+   "method": "auto",
+   "checkedAt": "2026-12-21T13:53:02.351Z"
   }
  },
  "notFound": {
@@ -4716,8 +4728,24 @@
     "name": "Epicure Robotics",
     "at": "2026-12-21T06:15:07.685Z",
     "result": "found"
+   },
+   "ofbrandskharesiya": {
+    "name": "Of Brands Kharesiya",
+    "at": "2026-12-21T13:53:02.351Z",
+    "result": "not-found",
+    "why": "Sources only mention the funding headline without describing what the company actually does"
+   },
+   "ushealthsupplementsmaker": {
+    "name": "US health supplements maker",
+    "at": "2026-12-21T13:53:02.351Z",
+    "result": "not-a-startup-deal"
+   },
+   "subsidiaryethoslifestyle": {
+    "name": "Subsidiary Ethos Lifestyle Private Limited",
+    "at": "2026-12-21T13:53:02.351Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-21T06:15:07.685Z"
+  "lastRunAt": "2026-12-21T13:53:02.351Z"
  }
 }
