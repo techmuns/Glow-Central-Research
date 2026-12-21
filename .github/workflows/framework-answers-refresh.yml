@@ -10,10 +10,6 @@ name: Framework answers refresh
 # founder's "run it periodically, don't waste credits" note. Set the `model` input to a cheaper Claude to cut
 # cost once confirmed (e.g. global.anthropic.claude-haiku-5).
 on:
-  schedule:
-    # Daily 04:23 UTC (~09:53 IST). 16 Dec 2026 (client call, 10 Dec): every company on the screener gets
-    # an AI read, in batches of ~120 a day — ₹5,000–50,000 Cr first, then larger, then the rest.
-    - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       per_run:

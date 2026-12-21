@@ -6,8 +6,6 @@ name: Private company sectors (automatic lookup)
 # found verbatim in a linked page (scripts/fill-private-company-sectors.mjs). At most 12 companies a run
 # and 60 a day; a company is never re-asked within 7 days. Without CLAUDE_KEY it warns and does nothing.
 on:
-  schedule:
-    - cron: "41 * * * *"
   workflow_dispatch:
 
 concurrency:

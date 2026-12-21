@@ -192,8 +192,8 @@ nothing new has to be copied to `techmuns/glow-central-munshot` for them.
 | --- | --- | --- | --- | --- |
 | technicals-refresh | `0 7 * * 1-5` | `30 1 * * 1-5` | `GCR_MUNS_TOKEN`, `GCR_GITHUB_TOKEN` | the scrape only; its market-caps job stays on GitHub (below) |
 | price-move-verify | `30 8-20 * * 1-5` | `0 3-15 * * 1-5` | `GCR_MUNS_TOKEN`, `GCR_GITHUB_TOKEN` | moves with technicals-refresh |
-| private-company-sectors | `41 * * * *` (hourly) | `41 * * * *` (hourly) | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
-| framework-answers-refresh | `53 9 * * *` | `23 4 * * *` | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
+| private-company-sectors | `41 * * * *` (hourly) | off (was `41 * * * *`, hourly) | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
+| framework-answers-refresh | `53 9 * * *` | off (was `23 4 * * *`) | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
 | metric-history-refresh | `5 1-3 * * *` (3 runs a day) | `53 0 * * *` (1 run) | `GCR_SCREENER_USERNAME`, `GCR_SCREENER_PASSWORD`, `GCR_GITHUB_TOKEN` | browser; split |
 | funnel-universe-refresh | `35 3-5 * * 0` (3 runs on Sunday) | `23 1 * * 0` (1 run) | `GCR_SCREENER_USERNAME`, `GCR_SCREENER_PASSWORD`, `GCR_GITHUB_TOKEN` | browser; split |
 
@@ -312,7 +312,10 @@ Two extra steps for the jobs other jobs start:
 - **private-market-funding-copy** stays on GitHub: never turn its GitHub timer off.
 - **technicals-refresh and price-move-verify** write the same files: turn their GitHub timers off
   together, and keep technicals-refresh's until market caps has another home (see *Batch 2*).
-- **framework-answers-refresh**: turn its GitHub timer off the day its Munshot timer goes on.
+- **framework-answers-refresh and private-company-sectors** call Claude, which is paid, so with both
+  copies on a timer every call is paid twice. Run each once by hand on Munshot, then switch its Munshot
+  timer on and its GitHub timer off on the same day. One pull request removes both GitHub timers;
+  `scripts/verify-munshot-jobs.mjs` keeps the moments they fired at and holds each Munshot timer to them.
 
 ## Note
 

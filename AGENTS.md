@@ -147,6 +147,7 @@ Keep static hosting on Cloudflare. Do not move scheduled collection, calculation
 Copied to Munshot so far (job files in `munshot-launcher/.munshot/workflows/`):
 - Batch 1 (19 December 2026): rss-news-refresh, nse-announcements-refresh, private-company-news, market-news-refresh, private-deals-refresh, private-company-profiles, sector-kpis-refresh, fundamentals-refresh, fpi-activity-refresh, sheet-history-refresh, framework-ideas-archive, dcf-dash-sync, theme-tracker.
 - Batch 2 (21 December 2026): technicals-refresh (its scrape job only; the market-caps job stays on GitHub), price-move-verify, private-company-sectors, framework-answers-refresh, metric-history-refresh, funnel-universe-refresh.
+- GitHub timer off at the owner's request (manual start kept as the backup): private-company-sectors, framework-answers-refresh (paid Claude calls, so one timer only).
 
 Still GitHub-only, by the owner's list in `.munshot/README.md`: jobs whose result reaches the site through GitHub artifacts, jobs that read BSE, the heaviest collectors, and jobs that react to GitHub events. Later, when GitHub timers are switched off, technicals-refresh is split so GitHub keeps only its market-caps half; until then both copies of the technicals half may run, and the launcher's save refuses one that lost the race.
 
