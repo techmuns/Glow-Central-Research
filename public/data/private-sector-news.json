@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T07:30:36.781Z",
+ "newsCapturedAt": "2026-12-21T07:50:35.991Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3759,8 +3759,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 57,
+   "count": 58,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/puncture-guard-tyres-and-more-jk-tyre-plans-6-000-crore-investment-aims-to-expand-manufacturing-capacity-by-25-11797836843124.html",
+     "title": "Puncture guard tyres and more: JK Tyre plans  ₹6,000 crore investment, aims to expand manufacturing capacity by 25%",
+     "url": "https://www.livemint.com/companies/news/puncture-guard-tyres-and-more-jk-tyre-plans-6-000-crore-investment-aims-to-expand-manufacturing-capacity-by-25-11797836843124.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T07:35:36.000Z",
+     "firstSeenAt": "2026-12-21T07:50:35.991Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/shyam-metalics-rs-1800-crore-investment-pipe-steel-facilities-126122100298_1.html",
      "title": "Shyam Metalics to invest ₹1,800 cr in pipe, steel manufacturing facilities",
@@ -4020,15 +4029,6 @@
      "publisher": "Mint",
      "at": "2026-12-09T07:58:58.000Z",
      "firstSeenAt": "2026-12-09T12:51:18.316Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "14098486",
-     "title": "Waaree Energies: Can retail expansion, US manufacturing reignite growth?",
-     "url": "https://www.moneycontrol.com/news/business/moneycontrol-research/waaree-energies-can-retail-expansion-us-manufacturing-reignite-growth-14098486.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-08T04:56:57.000Z",
-     "firstSeenAt": "2026-12-08T05:28:13.900Z",
      "term": "manufacturing"
     }
    ]
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T07:32:13.916Z"
+ "generatedAt": "2026-12-21T07:51:48.219Z"
 }
