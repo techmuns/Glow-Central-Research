@@ -936,6 +936,26 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   "refused" after it became readable — a good read now clears it; (4) a page a site's robots file forbids
   is remembered for a week instead of re-asking every 2 hours; (5) a robots file that broke off mid-read
   crashed the whole news walk — it is now "unknown, try next run".
+- **21 Dec 2026 — the overdue jobs: GitHub's timer versus our code** — the Filings health check lists
+  jobs whose last good run is older than their timer allows. Measured from 20 Dec 00:00 to 21 Dec 08:30
+  IST (scheduled runs only): eight jobs succeed every time GitHub starts them, but GitHub starts them
+  far less often than asked — hourly jobs (private-company-sectors, ipo-platform-refresh,
+  private-market-funding-copy) ran about every 5 hours; announcements-refresh (every 2 h) about every
+  6 h; the 6-hourly jobs (investor-refresh, framework-ideas-archive, sync-upstream) ran 3–5 hours late;
+  mutual-funds-recovery (every 4 h) up to 9 hours apart. Nothing in our code is wrong there; those are
+  the first jobs to move to Munshot once its timers work. Two jobs were broken in our code and are
+  fixed in this PR: (1) the Private MF Scanner read only 180 company pages a run while the book has
+  186, so each run leaned on the previous run's last six reads, which count as current for 45 minutes
+  — fine while GitHub started it every 15 minutes, red once it started it every 1–6 hours. One run now
+  reads the whole book (about 16 minutes at the store's 5-second spacing); the 45-minute rule is
+  unchanged. (2) Screener insights failed at the watchlist export since 19 Dec: it waited 30 seconds
+  for the download while the universe export, which works, waits 60. It now waits 60, and if Screener
+  answers with a web page instead of a file, the run says so at once (status and type only). The
+  watchdog's rules are unchanged.
+  Also in this PR: Verify on main went red on 21 Dec ("every subject is a captured subject") because
+  the BSE capture had carried one blank record (`{source: BSE}` only, filed under UNKNOWN) since at
+  least 15 Dec; a quiet weekend left fewer than 500 filings, so the test reached it. A blank record is
+  now never indexed and the BSE scraper drops it (counted as `blankRowsDropped`).
 - **21 Dec 2026 — Munshot: where the jobs start (documents and comments only)** — Munshot downloads
   every branch of the repository a job starts on, and this one has 1,600+ (about 79 GB), so nothing may
   be started on Munshot from this repository, on any branch, `munshot-launcher` included. The jobs now
