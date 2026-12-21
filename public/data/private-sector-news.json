@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T14:30:27.383Z",
+ "newsCapturedAt": "2026-12-21T14:50:28.760Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 82,
+   "count": 83,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/gold-loan-nbfcs-scale-back-auctions-focus-on-collections-as-ltvs-rise-126122101099_1.html",
+     "title": "Gold loan NBFCs scale back auctions, focus on collections as LTVs rise",
+     "url": "https://www.business-standard.com/finance/news/gold-loan-nbfcs-scale-back-auctions-focus-on-collections-as-ltvs-rise-126122101099_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T13:59:56.000Z",
+     "firstSeenAt": "2026-12-21T14:50:28.760Z",
+     "term": "NBFCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/bharatpe-gets-final-rbi-approval-for-offline-payment-aggregator-business-126122100597_1.html",
      "title": "BharatPe gets final RBI approval for its payment aggregator business",
@@ -266,15 +275,6 @@
      "url": "https://www.livemint.com/money/personal-finance/high-fd-interest-rate-top-nbfc-offers-8-40-returns-to-senior-citizens-check-calculator-11796985120389.html",
      "publisher": "Mint",
      "at": "2026-12-11T10:41:36.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "NBFC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/amid-tata-row-rbi-proposes-tweaks-to-rules-for-trust-run-nbfcs-new-trustees-to-need-prior-nod-noel-tata/articleshow/13664",
-     "title": "RBI to tweak trust-run NBFC rules amid Tata row",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/amid-tata-row-rbi-proposes-tweaks-to-rules-for-trust-run-nbfcs-new-trustees-to-need-prior-nod-noel-tata/articleshow/136646312.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T07:20:02.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "NBFC"
     }
@@ -4327,8 +4327,17 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 119,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/gold-loan-nbfcs-scale-back-auctions-focus-on-collections-as-ltvs-rise-126122101099_1.html",
+     "title": "Gold loan NBFCs scale back auctions, focus on collections as LTVs rise",
+     "url": "https://www.business-standard.com/finance/news/gold-loan-nbfcs-scale-back-auctions-focus-on-collections-as-ltvs-rise-126122101099_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T13:59:56.000Z",
+     "firstSeenAt": "2026-12-21T14:50:28.760Z",
+     "term": "NBFCs"
+    },
     {
      "id": "mint:www.livemint.com/money/top-5-multi-cap-mutual-funds-that-outperformed-the-category-and-peers-in-2026-with-top-returns-exceeding-20-11797847681078.html",
      "title": "Top 5 multi-cap mutual funds that outperformed the category and peers in 2026, with top returns exceeding 20%",
@@ -4589,15 +4598,6 @@
      "at": "2026-12-14T16:20:09.000Z",
      "firstSeenAt": "2026-12-14T18:28:50.123Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/nbfcs-hike-fd-rates-after-rbi-repo-rate-increase-bajaj-finance-shriram-finance-offer-up-to-8-95-check-latest-offers-11797243825293.html",
-     "title": "NBFCs hike FD rates after RBI repo rate increase: Bajaj Finance, Shriram Finance offer up to 8.95%- Check latest offers",
-     "url": "https://www.livemint.com/money/nbfcs-hike-fd-rates-after-rbi-repo-rate-increase-bajaj-finance-shriram-finance-offer-up-to-8-95-check-latest-offers-11797243825293.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T11:20:47.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "NBFCs"
     }
    ]
   },
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T14:31:42.998Z"
+ "generatedAt": "2026-12-21T14:51:37.618Z"
 }
