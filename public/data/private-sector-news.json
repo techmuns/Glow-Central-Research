@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T07:50:35.991Z",
+ "newsCapturedAt": "2026-12-21T08:00:45.943Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 416,
+   "count": 415,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/indigos-vc-arm-partners-with-an-agentic-ai-company-to-enhance-operational-efficiency/articleshow/136911975.",
@@ -4309,7 +4309,7 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 117,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/street-signs-offshore-investors-back-in-pms-easy-demat-and-wider-reach-126122000483_1.html",
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T07:51:48.219Z"
+ "generatedAt": "2026-12-21T08:01:58.037Z"
 }
