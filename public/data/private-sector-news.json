@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T10:30:28.070Z",
+ "newsCapturedAt": "2026-12-21T10:50:29.328Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 81,
+   "count": 82,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/bharatpe-gets-final-rbi-approval-for-offline-payment-aggregator-business-126122100597_1.html",
+     "title": "BharatPe gets final RBI approval for its payment aggregator business",
+     "url": "https://www.business-standard.com/finance/news/bharatpe-gets-final-rbi-approval-for-offline-payment-aggregator-business-126122100597_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T10:01:27.000Z",
+     "firstSeenAt": "2026-12-21T10:50:29.328Z",
+     "term": "payment aggregator"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/fintechs-keep-tech-teams-on-standby-for-year-end-holidays-amid-cyber-risks-126122000846_1.html",
      "title": "Fintechs keep tech teams on standby for year-end holidays amid cyber risks",
@@ -268,15 +277,6 @@
      "at": "2026-12-11T07:20:02.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "NBFC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/sachin-bansals-fintech-navi-limited-files-drhp-with-sebi-for-rs-3000-crore-ipo/articleshow/136644917.cms",
-     "title": "Sachin Bansal's fintech Navi Limited files DRHP with Sebi for Rs 3,000 crore IPO",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/sachin-bansals-fintech-navi-limited-files-drhp-with-sebi-for-rs-3000-crore-ipo/articleshow/136644917.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T06:13:37.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "fintech"
     }
    ]
   },
@@ -1598,8 +1598,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 33,
+   "count": 34,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/gujarat-launches-semiconductor-policy-2-0-targets-end-to-end-chip-manufacturing-ecosystem/articleshow/136918357.cms",
+     "title": "Gujarat launches Semiconductor Policy 2.0, targets end-to-end chip manufacturing ecosystem",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/gujarat-launches-semiconductor-policy-2-0-targets-end-to-end-chip-manufacturing-ecosystem/articleshow/136918357.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-21T10:18:39.000Z",
+     "firstSeenAt": "2026-12-21T10:50:29.328Z",
+     "term": "Semiconductor"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/us-blacklists-51-entities-linked-to-semiconductor-cloud-computing-sectors-126121901004_1.html",
      "title": "US blacklists 51 entities linked to semiconductor, cloud computing sectors",
@@ -1860,15 +1869,6 @@
      "at": "2026-11-23T06:00:20.000Z",
      "firstSeenAt": "2026-11-23T07:06:41.202Z",
      "term": "Robotics"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/start-ups/defence-tech-funding-cools-after-operation-sindoor-gold-rush-11795089406864.html",
-     "title": "Defence tech funding cools after Operation Sindoor gold rush",
-     "url": "https://www.livemint.com/companies/start-ups/defence-tech-funding-cools-after-operation-sindoor-gold-rush-11795089406864.html",
-     "publisher": "Mint",
-     "at": "2026-11-23T00:30:59.000Z",
-     "firstSeenAt": "2026-11-23T02:46:00.113Z",
-     "term": "Defence tech"
     }
    ]
   },
@@ -3759,8 +3759,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 57,
+   "count": 58,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/gujarat-launches-semiconductor-policy-2-0-targets-end-to-end-chip-manufacturing-ecosystem/articleshow/136918357.cms",
+     "title": "Gujarat launches Semiconductor Policy 2.0, targets end-to-end chip manufacturing ecosystem",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/gujarat-launches-semiconductor-policy-2-0-targets-end-to-end-chip-manufacturing-ecosystem/articleshow/136918357.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-21T10:18:39.000Z",
+     "firstSeenAt": "2026-12-21T10:50:29.328Z",
+     "term": "manufacturing"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/puncture-guard-tyres-and-more-jk-tyre-plans-6-000-crore-investment-aims-to-expand-manufacturing-capacity-by-25-11797836843124.html",
      "title": "Puncture guard tyres and more: JK Tyre plans  ₹6,000 crore investment, aims to expand manufacturing capacity by 25%",
@@ -4020,15 +4029,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-10T00:30:00.000Z",
      "firstSeenAt": "2026-12-10T03:09:28.597Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/novo-nordisk-plea-vs-torrent-oral-semaglutide-weight-loss-drug-11796800484838.html",
-     "title": "Delhi HC rejects Novo Nordisk's plea to stop Torrent from manufacturing oral semaglutide",
-     "url": "https://www.livemint.com/companies/news/novo-nordisk-plea-vs-torrent-oral-semaglutide-weight-loss-drug-11796800484838.html",
-     "publisher": "Mint",
-     "at": "2026-12-09T07:58:58.000Z",
-     "firstSeenAt": "2026-12-09T12:51:18.316Z",
      "term": "manufacturing"
     }
    ]
@@ -4309,8 +4309,17 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 119,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/top-5-multi-cap-mutual-funds-that-outperformed-the-category-and-peers-in-2026-with-top-returns-exceeding-20-11797847681078.html",
+     "title": "Top 5 multi-cap mutual funds that outperformed the category and peers in 2026, with top returns exceeding 20%",
+     "url": "https://www.livemint.com/money/top-5-multi-cap-mutual-funds-that-outperformed-the-category-and-peers-in-2026-with-top-returns-exceeding-20-11797847681078.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T10:38:51.000Z",
+     "firstSeenAt": "2026-12-21T10:50:29.328Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/market/stock-market-news/nse-jio-platforms-lg-electronics-could-enter-large-cap-club-in-amfi-rejig-2027-check-full-list-11797841936552.html",
      "title": "NSE, Jio Platforms, LG Electronics could enter large-cap club in AMFI rejig 2027; check full list",
@@ -4570,15 +4579,6 @@
      "publisher": "Mint",
      "at": "2026-12-14T11:20:47.000Z",
      "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/credit-boom-under-pressure-axis-capital-expert-explain-pressure-small-borrower-nbfc-gold-loans-account-12-6-pc-portfolio-11797233038315.html",
-     "title": "Credit boom under pressure? Expert explains pressure on borrowers, NBFCs as gold loans account for 12.6% of portfolio",
-     "url": "https://www.livemint.com/money/credit-boom-under-pressure-axis-capital-expert-explain-pressure-small-borrower-nbfc-gold-loans-account-12-6-pc-portfolio-11797233038315.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T09:24:20.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
      "term": "NBFCs"
     }
    ]
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T10:31:53.998Z"
+ "generatedAt": "2026-12-21T10:51:34.842Z"
 }
