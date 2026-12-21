@@ -21,6 +21,9 @@
 //                      reads it), or <file>.csv in the open data's 15-column layout — for houses whose
 //                      terms forbid programs (Jio BlackRock, Bandhan, and every gap house checked on
 //                      21 Dec 2026). An old-format .xls is named as unread: save it as .xlsx first.
+//   MF_HOLDINGS_DROPS_RELEASE / MF_HOLDINGS_DROPS_TOKEN  on GitHub, "<owner>/<repo>@<tag>" of a
+//                      PRIVATE repository's release and its read-only key; this public repository,
+//                      or any public one, is refused (a release here would republish the file).
 //
 // Rules (owner, 20 Dec 2026): nothing stored is deleted or replaced; a house whose newest month
 // fails a check is held at its last good month with the date and the reason; raw files are never
@@ -162,23 +165,33 @@ export async function readDrops(dir) {
   }
   return { drops: out, unread, files };
 }
-// On GitHub the drop folder is a release of this repository (MF_HOLDINGS_DROPS_RELEASE,
-// "<owner>/<repo>@<tag>"): a person attaches "<slug>--<YYYY-MM>--<name>.xlsx" (or .csv) to it in the
-// browser.
-// Nothing dropped is committed.
-export async function fetchDrops({ release, dir, fetcher = fetch, token = null }) {
+// On GitHub the drop folder is a release on a PRIVATE repository (MF_HOLDINGS_DROPS_RELEASE,
+// "<owner>/<repo>@<tag>"), read with its own read-only key (MF_HOLDINGS_DROPS_TOKEN). A release on
+// this public repository could be downloaded by anyone, so a dropped file would be republished:
+// this repository, a public one, or one the key cannot see is refused and nothing is read. A person
+// attaches "<slug>--<YYYY-MM>--<name>.xlsx" (or .csv) to the release in the browser. Nothing dropped
+// is committed, and the files are deleted with the run's temporary folder.
+export async function fetchDrops({ release, dir, fetcher = fetch, token = null, self = null }) {
   const m = /^([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)@([A-Za-z0-9_.-]+)$/.exec(release || '');
   if (!m) return { files: 0, reason: 'not-configured' };
+  if (self && m[1].toLowerCase() === String(self).toLowerCase()) return { files: 0, reason: 'refused-public', detail: 'the drops release may not be on this public repository' };
+  if (!token) return { files: 0, reason: 'no-token' };
+  let repo;
+  try { repo = await (await get(fetcher, `https://api.github.com/repos/${m[1]}`, { token })).json(); }
+  catch (error) { return { files: 0, reason: error.status === 404 ? 'no-access' : 'unavailable' }; }
+  if (repo.private !== true) return { files: 0, reason: 'refused-public', detail: `${m[1]} is not private` };
   let body;
   try { body = await (await get(fetcher, `https://api.github.com/repos/${m[1]}/releases/tags/${m[2]}`, { token })).json(); }
   catch (error) { return { files: 0, reason: error.status === 404 ? 'no-drops' : 'unavailable' }; }
   let files = 0;
   for (const a of body.assets || []) {
     const n = /^([a-z0-9]+(?:-[a-z0-9]+)*)--(20\d\d-\d\d)--([A-Za-z0-9_.-]+\.(?:csv|xlsx|xls))$/i.exec(a.name || '');
-    if (!n || !(a.size > 0 && a.size <= 64 * 1024 * 1024)) continue;
+    if (!n || !Number.isSafeInteger(a.id) || !(a.size > 0 && a.size <= 64 * 1024 * 1024)) continue;
     const target = path.join(dir, n[1], n[2], n[3]);
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, Buffer.from(await (await get(fetcher, a.browser_download_url, { accept: 'application/octet-stream' })).arrayBuffer()));
+    // A private release's file comes through the API with the key; the key goes to api.github.com only.
+    const res = await get(fetcher, `https://api.github.com/repos/${m[1]}/releases/assets/${a.id}`, { token, accept: 'application/octet-stream' });
+    fs.writeFileSync(target, Buffer.from(await res.arrayBuffer()));
     files++;
   }
   return { files, reason: 'read' };
@@ -299,7 +312,12 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   // month, the drop winning only for the months it carries, so a December drop never hides a
   // November the open data holds (Codex review on #1711).
   const dropDir = path.resolve(env.MF_HOLDINGS_DROPS || 'data-drops/mutual-funds');
-  if (env.MF_HOLDINGS_DROPS_RELEASE) report.drops = await fetchDrops({ release: env.MF_HOLDINGS_DROPS_RELEASE, dir: dropDir, fetcher, token: env.GITHUB_TOKEN || null });
+  if (env.MF_HOLDINGS_DROPS_RELEASE) {
+    report.drops = await fetchDrops({ release: env.MF_HOLDINGS_DROPS_RELEASE, dir: dropDir, fetcher, token: env.MF_HOLDINGS_DROPS_TOKEN || null, self: env.GITHUB_REPOSITORY || null });
+    const why = { 'no-token': 'MF_DROPS_TOKEN is not set, so the private drops release was not read', 'no-access': 'the drops key cannot see the drops repository (or it does not exist)', 'refused-public': `refused: ${report.drops.detail}`, unavailable: 'the drops release could not be read this run', 'no-drops': 'the drops repository has no mf-holdings-drops release yet' }[report.drops.reason];
+    console.log(`Drops: ${report.drops.reason === 'read' ? `${report.drops.files} file(s) read from the private release` : why || report.drops.reason}.`);
+    if (report.drops.reason === 'refused-public') console.log(`${env.GITHUB_ACTIONS === 'true' ? '::error::' : ''}Drops ${why}; nothing was read.`);
+  }
   const { drops, unread: dropUnread, files: dropFiles } = await readDrops(dropDir);
   report.dropFiles = dropFiles;
   for (const [slug, months] of drops) {

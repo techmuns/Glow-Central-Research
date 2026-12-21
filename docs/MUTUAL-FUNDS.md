@@ -218,13 +218,38 @@ Marcellus, Nuvama) keeps its last stored month, named "not in the open data".
 
 **A file a person drops.** For a fund house whose site forbids programs or is not in the open data,
 a person attaches the house's own monthly portfolio workbook **exactly as the house publishes it**
-(`.xlsx`) to this repository's release **`mf-holdings-drops`**, named `<slug>--<YYYY-MM>--<name>.xlsx`
-(for example `sundaram--2026-11--portfolio.xlsx`). A CSV in the open data's 15 columns (`amc, period,
-as_on, scheme, sheet, section, subsection, name, isin, industry_rating, quantity, market_value_lakh,
-pct_nav, ytm, source`) still works, named `.csv`. The next run reads it, applies the same five
-checks, and uses it for the months it carries, in place of the open data's copy of those months.
-Drop the house's whole month, not part of it. Locally, the same file goes in
-`data-drops/mutual-funds/<slug>/<YYYY-MM>/` (ignored by git). Never commit a dropped file.
+(`.xlsx`) to the release **`mf-holdings-drops`** on the **private** repository
+**`techmuns/glow-mf-drops`**, named `<slug>--<YYYY-MM>--<name>.xlsx` (for example
+`example-house--2026-11--portfolio.xlsx`; the slug is the one on the house's Coverage row). A CSV in
+the open data's 15 columns (`amc, period, as_on, scheme, sheet, section, subsection, name, isin,
+industry_rating, quantity, market_value_lakh, pct_nav, ytm, source`) still works, named `.csv`. The
+next run reads it, applies the same five checks, and uses it for the months it carries, in place of
+the open data's copy of those months. Drop the house's whole month, not part of it. Locally, the
+same file goes in `data-drops/mutual-funds/<slug>/<YYYY-MM>/` (ignored by git). Never commit a
+dropped file.
+
+**Why the drops are private (21 Dec 2026).** A release on this public repository can be downloaded
+by anyone, so a file dropped there would be republished. The collector therefore reads drops only
+from a private repository, with its own read-only key, the repository secret **`MF_DROPS_TOKEN`**
+(a fine-grained token, resource owner `techmuns`, repository `techmuns/glow-mf-drops` only,
+permission *Contents: Read-only*). It refuses this repository and any repository that is not
+private, sends the key only to `api.github.com`, and downloads each file through the API. With no
+key set, no drop is read and the run says so in its log; nothing else changes. The dropped files
+stay only in the private release and the run's temporary folder.
+
+How a person drops a file:
+
+1. Once: create the private repository `techmuns/glow-mf-drops` (a README is enough), then
+   *Releases → Draft a new release*, tag `mf-holdings-drops`, *Publish release*. Create the key
+   above and save it in this repository as the Actions secret `MF_DROPS_TOKEN`.
+2. Each time: open that release, *Edit*, attach the house's file named as above, *Update release*.
+3. The next run (daily from the 5th to the 25th, in full on the 26th) reads it, or start
+   *Mutual funds refresh* by hand. The house's Coverage row then shows the month and
+   `open-data + dropped-file`, or the reason the month is held back.
+
+**No drops for now (owner, 21 Dec 2026).** Motilal Oswal and Groww are not dropped: both stay at
+October 2026, held back by a check, with the reason on their Coverage row (Motilal: one
+fund-of-funds missing since October; Groww: an index fund adds to 0%).
 
 `scripts/lib/mf-amc-workbook.mjs` reads the workbook (21 Dec 2026): one sheet per scheme, found by a
 header row naming ISIN, instrument name, market value and % to net assets; the scheme name from the

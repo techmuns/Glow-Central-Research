@@ -96,7 +96,10 @@ jobs:
         env:
           MF_HOLDINGS_PATH: ${{ runner.temp }}/mf-holdings
           MF_HOLDINGS_MODE: ${{ inputs.mode || (github.event.schedule == '17 4 26 * *' && 'full') || (github.event.schedule == '43 3 1 * *' && 'shares') || 'missing' }}
-          MF_HOLDINGS_DROPS_RELEASE: ${{ github.repository }}@mf-holdings-drops
+          # Drops come from a PRIVATE repository's release with its own read-only key (never a release
+          # here: anyone can download a public repository's release). Unset key: no drops are read.
+          MF_HOLDINGS_DROPS_RELEASE: techmuns/glow-mf-drops@mf-holdings-drops
+          MF_HOLDINGS_DROPS_TOKEN: ${{ secrets.MF_DROPS_TOKEN }}
         run: |
           node --max-old-space-size=2048 scripts/collect-mf-holdings.mjs
           echo "MF_HOLDINGS_PATH=$MF_HOLDINGS_PATH" >> "$GITHUB_ENV"

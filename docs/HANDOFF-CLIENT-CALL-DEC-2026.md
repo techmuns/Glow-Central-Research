@@ -968,6 +968,14 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   61/62, and the 62nd — the fund whose header sits a column off, which is why Groww is held at October
   — now reads 100%, so a Groww drop publishes November; Tata 63/68 identical and the other 5 add to the
   file's own 100%. Shown to the user before merging. Test: `verify-mf-amc-workbook.mjs`.
+  Then, at the user's request, in the same PR: the drops moved to a PRIVATE place. A release on this
+  public repository can be downloaded by anyone, so a dropped file would have been republished (no
+  public drops release was ever made). The collector now reads drops only from the private repository
+  `techmuns/glow-mf-drops` (release `mf-holdings-drops`) with its own read-only key `MF_DROPS_TOKEN`,
+  refuses this repository or any public one, and sends the key only to api.github.com. Needs the user
+  to create that repository and key; until then no drop is read. The example name is now
+  `example-house--2026-11--portfolio.xlsx` (Sundaram's terms forbid copying). Motilal and Groww: no
+  drop for now, both held at October with the reason shown. No drop was made.
 
 ## Full transcript (as shared by the user, unedited)
 

@@ -1,7 +1,7 @@
 // scripts/lib/mf-amc-workbook.mjs — a fund house's OWN monthly portfolio workbook (.xlsx), read into
 // the open data's 15-column rows (HEADER in mf-open-holdings.mjs).
 //
-// WHY: a person may drop a fund house's own file into the mf-holdings-drops release when the open
+// WHY: a person may drop a fund house's own file into the private drops release when the open
 // data lacks a month or holds a broken one (CLAUDE.md, "Our own holdings collector"). Until now a
 // drop had to be a CSV in the open data's layout, made by hand. This reads the workbook as the house
 // publishes it, so the person drops the file unchanged, and every row then goes through the same

@@ -9,7 +9,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { HEADER, isinValid, monthEndDate, canonical, cleanSchemeName, sheetKey, buildAmc, feedFiles, resolveFunds, holdingsCollector, schemeRecord } from './lib/mf-open-holdings.mjs';
 import { readAsset } from './lib/mf-open-holdings-io.mjs';
-import { collect, corporateActions, maturedBy, readDrops, listRelease } from './collect-mf-holdings.mjs';
+import { collect, corporateActions, maturedBy, readDrops, fetchDrops, listRelease } from './collect-mf-holdings.mjs';
 import { loadSharedHoldings } from './lib/mutual-funds-feed.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mf-holdings-'));
@@ -211,6 +211,56 @@ fs.writeFileSync(path.join(manifests, 'fx.csv'), 'period,filename,url,sha256,fet
 fs.writeFileSync(path.join(manifests, 'jioblackrock.csv'), 'period,filename,url,sha256,fetched\n');
 fs.writeFileSync(path.join(drops, 'jio-blackrock/2026-11/portfolio.csv'), csv([...book('jioblackrock', '2026-10', 'Jio BlackRock Flexi Cap Fund', 'JFC'), ...book('jioblackrock', '2026-11', 'Jio BlackRock Flexi Cap Fund', 'JFC')]));
 assert.deepEqual([...(await readDrops(drops)).drops.get('jio-blackrock').keys()], ['2026-11'], 'A dropped file adds only its own month');
+
+// The drops release must be PRIVATE: a release on a public repository (this one included) can be
+// downloaded by anyone, so a dropped file there would be republished. Stub GitHub API.
+{
+  const dropTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mf-fetch-drops-'));
+  const KEY = 'test-drops-key';
+  const stub = ({ isPrivate = true, assets = [] } = {}) => {
+    const calls = [];
+    const fetcher = async (url, init) => {
+      const u = String(url); calls.push({ url: u, auth: init.headers.authorization || null, accept: init.headers.accept });
+      const json = (b) => ({ ok: true, status: 200, url: u, json: async () => b });
+      if (u === 'https://api.github.com/repos/owner/drops') return json({ private: isPrivate });
+      if (u === 'https://api.github.com/repos/owner/drops/releases/tags/mf-holdings-drops') return json({ assets });
+      const m = /\/releases\/assets\/(\d+)$/.exec(u);
+      if (m) return { ok: true, status: 200, url: 'https://release-assets.githubusercontent.com/x', arrayBuffer: async () => new TextEncoder().encode(`file-${m[1]}`).buffer };
+      return { ok: false, status: 404, url: u, body: null };
+    };
+    return { calls, fetcher };
+  };
+  const asset = (id, name, size = 10) => ({ id, name, size, browser_download_url: `https://github.com/owner/drops/releases/download/x/${name}` });
+  const release = 'owner/drops@mf-holdings-drops';
+
+  // This public repository is refused before any request, key or no key.
+  const own = stub();
+  assert.equal((await fetchDrops({ release: 'techmuns/Glow-Central-Research@mf-holdings-drops', dir: dropTmp, fetcher: own.fetcher, token: KEY, self: 'techmuns/Glow-Central-Research' })).reason, 'refused-public', 'A drops release on this repository is refused');
+  assert.equal(own.calls.length, 0, 'Nothing is asked of this repository');
+  // No key: nothing is read and nothing is asked.
+  const none = stub();
+  assert.equal((await fetchDrops({ release, dir: dropTmp, fetcher: none.fetcher, token: null })).reason, 'no-token', 'No drops key: nothing is read');
+  assert.equal(none.calls.length, 0, 'No request is made without the drops key');
+  // A public repository is refused after one check, and no file is downloaded.
+  const pub = stub({ isPrivate: false, assets: [asset(1, 'example-house--2026-11--portfolio.xlsx')] });
+  const pubOut = await fetchDrops({ release, dir: dropTmp, fetcher: pub.fetcher, token: KEY });
+  assert.equal(pubOut.reason, 'refused-public', 'A public drops repository is refused');
+  assert.equal(pubOut.files, 0, 'Nothing is downloaded from a public repository');
+  assert.ok(!pub.calls.some(c => /releases/.test(c.url)), 'A public repository\'s release is never read');
+  // A repository the key cannot see is "no-access", not an empty drop.
+  const hidden = { fetcher: async (url) => ({ ok: false, status: 404, url: String(url), body: null }) };
+  assert.equal((await fetchDrops({ release, dir: dropTmp, fetcher: hidden.fetcher, token: KEY })).reason, 'no-access', 'A repository the key cannot see is named');
+  // A private repository: well-named files come through the API with the key; others are skipped.
+  const priv = stub({ assets: [asset(7, 'example-house--2026-11--portfolio.xlsx'), asset(8, 'notes.txt'), asset(9, 'example-house--2026-11--big.xlsx', 65 * 1024 * 1024)] });
+  const privOut = await fetchDrops({ release, dir: dropTmp, fetcher: priv.fetcher, token: KEY });
+  assert.deepEqual(privOut, { files: 1, reason: 'read' }, 'One well-named file is read from the private release');
+  assert.equal(fs.readFileSync(path.join(dropTmp, 'example-house', '2026-11', 'portfolio.xlsx'), 'utf8'), 'file-7', 'The file lands under <slug>/<month>/');
+  const dl = priv.calls.find(c => /\/releases\/assets\/7$/.test(c.url));
+  assert.ok(dl && dl.auth === `Bearer ${KEY}` && dl.accept === 'application/octet-stream', 'The private file is fetched through the API with the key');
+  assert.ok(priv.calls.every(c => new URL(c.url).hostname === 'api.github.com'), 'The key is only ever sent to api.github.com');
+  assert.ok(!priv.calls.some(c => /releases\/download/.test(c.url)), 'The public download link is never used');
+  fs.rmSync(dropTmp, { recursive: true, force: true });
+}
 const out = path.join(tmp, 'out');
 const noNetwork = async url => { throw Error(`no network in this test: ${url}`); };
 const { feed: built, report } = await collect({ now, root, fetcher: noNetwork, env: { MF_HOLDINGS_PATH: out, MF_HOLDINGS_CACHE: path.join(tmp, 'cache'),
