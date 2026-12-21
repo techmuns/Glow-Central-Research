@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-21T05:01:39.097Z",
+  "capturedAt": "2026-12-21T08:05:31.649Z",
   "from": "2026-12-18",
   "to": "2027-01-11",
   "pageSize": 20,
@@ -143,16 +143,16 @@
           "displayDate": "24 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 145,
-          "changePct": -0.86,
-          "marketCap": 414.95,
+          "ltp": 141.1,
+          "changePct": -3.53,
+          "marketCap": 403.79,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/auto-ancillaries-tyres-rubber-products/matangirubber/MRL01",
           "ticker": "MATANGI",
           "fullName": "Matangi Rubber",
           "industry": "Auto Ancillaries - Tyres & Rubber Products",
           "shares": 28617281,
-          "mktCapAtBuild": 414.95
+          "mktCapAtBuild": 403.79
         }
       ],
       "scheduledCount": 1,
@@ -171,16 +171,16 @@
           "displayDate": "23 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 87.07,
-          "changePct": -0.94,
-          "marketCap": 2480.05,
+          "ltp": 87.31,
+          "changePct": -0.67,
+          "marketCap": 2486.89,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/household-personal-products/swarababyproducts/SBP05",
           "ticker": "SWARA",
           "fullName": "Swara Baby",
           "industry": "Household & Personal Products",
           "shares": 284834592,
-          "mktCapAtBuild": 2480.05
+          "mktCapAtBuild": 2486.89
         }
       ],
       "scheduledCount": 1,
@@ -227,16 +227,16 @@
           "displayDate": "21 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 165.19,
-          "changePct": -0.46,
-          "marketCap": 2600.88,
+          "ltp": 168,
+          "changePct": 1.23,
+          "marketCap": 2645.12,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/travel-services/travelstacktech/TTL05",
           "ticker": "TRAVELPLUS",
           "fullName": "Travelstack Tec",
           "industry": "Travel Services",
           "shares": 157447746,
-          "mktCapAtBuild": 2600.88
+          "mktCapAtBuild": 2645.12
         },
         {
           "scId": "NAG",
@@ -274,16 +274,16 @@
           "displayDate": "19 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 128.2,
-          "changePct": 0.12,
-          "marketCap": 136.32,
+          "ltp": 136,
+          "changePct": 6.21,
+          "marketCap": 144.61,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/rbminfracon/RI46",
           "ticker": "RBMINFRA",
           "fullName": "RBM Infracon",
           "industry": "Engineering",
           "shares": 10633000,
-          "mktCapAtBuild": 136.32
+          "mktCapAtBuild": 144.61
         }
       ],
       "scheduledCount": 1,
