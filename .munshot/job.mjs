@@ -59,6 +59,18 @@ export const FOLLOW_UPS = ['alert-pool-refresh.yml', 'announcement-index-refresh
 // Inputs a follow-up needs so it runs as it would after a GitHub capture, not as a person's request:
 // publication health keeps its heavy browser probe for its own timer and explicit runs.
 export const FOLLOW_UP_INPUTS = { 'news-publication-health.yml': { after_capture: 'true' } };
+// THE OTHER KEYS (batch 2, 21 December 2026). Munshot's saved keys are shared by every project on it,
+// so a Glow job reads only these names, each mapped in its own step's env to the name the script
+// expects, and only in the step that needs it. `run --keys GCR_…` checks each is there before the
+// step starts: a missing one stops the job with its name, and nothing is saved this run. Never printed.
+export const KEY_NAMES = { GCR_MUNS_TOKEN: 'MUNS_TOKEN', GCR_SCREENER_USERNAME: 'SCREENER_USERNAME',
+  GCR_SCREENER_PASSWORD: 'SCREENER_PASSWORD', GCR_CLAUDE_KEY: 'CLAUDE_KEY' };
+// Files a job may save outside public/data/: exactly what its GitHub copy commits there
+// (scripts/ci/commit-funnel-universe.sh: the tracked list and the walk's checkpoint).
+export const EXTRA_SAVE_PATHS = { 'funnel-universe-refresh': ['scripts/fixtures/funnel-universe-rich.json', 'scripts/fixtures/tracked-universe.csv'] };
+// The browser for the two Screener walks: the GitHub copies' pinned version, installed OUTSIDE the
+// checkout, in the launcher's temporary copy folder, and deleted with it.
+export const PLAYWRIGHT = { version: '1.62.1' };
 // Node 22 for a runner whose setup-node did nothing. Checksums from nodejs.org/dist/v22.24.0/SHASUMS256.txt,
 // and the x64 one confirmed against a download on 19 Dec 2026.
 export const NODE = { version: 'v22.24.0', builds: {
@@ -170,19 +182,81 @@ export async function prepare(job, { cwd = process.cwd(), needs = [], log = cons
   if (node.major < 22) { await nodeInstaller({ cwd, log }); node = nodeMajor(cwd); }
   if (node.major < 22) fail(`Node 22 is required and this runner has ${node.version}`);
   const curl = needs.includes('curl') ? ensureCurl({ cwd, log }) : 'not needed';
-  log(`Prepared ${job}: starts from ${base.slice(0, 12)}; node ${node.version}; curl ${curl}; memory ${Math.round(os.totalmem() / 1048576)} MB.`);
-  return { base, node: node.version, curl };
+  const browser = needs.includes('playwright') ? browserInstaller({ cwd, job, log }) : 'not needed';
+  log(`Prepared ${job}: starts from ${base.slice(0, 12)}; node ${node.version}; curl ${curl}; browser ${browser}; memory ${Math.round(os.totalmem() / 1048576)} MB.`);
+  return { base, node: node.version, curl, browser };
 }
+
+// The browser for the Screener walks (batch 2). It goes in the launcher's temporary copy folder, BESIDE
+// the checkout (<copy>/browser next to <copy>/repo), never inside it, so deleting the copy deletes it.
+// Its system libraries come from Debian's signed packages (playwright install --with-deps, as root) and
+// stay on the machine: other projects share it, so they are not removed.
+export function browserRoot(cwd) {
+  const copy = path.dirname(path.resolve(cwd));
+  if (path.basename(path.resolve(cwd)) !== 'repo' || !path.basename(copy).startsWith('glow-munshot-'))
+    fail('The browser is installed only beside the launcher\'s temporary copy (run this job through launcher.mjs)');
+  return path.join(copy, 'browser');
+}
+const dirBytes = (dir) => {
+  let total = 0;
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.isFile()) total += fs.statSync(p).size; } };
+  if (fs.existsSync(dir)) walk(dir);
+  return total;
+};
+export function installPlaywright({ cwd = process.cwd(), job, log = console.log, spawn = spawnSync, isRoot = () => typeof process.getuid === 'function' && process.getuid() === 0 } = {}) {
+  const root = browserRoot(cwd);
+  if (!isRoot()) fail('The browser needs root to install its system libraries (Debian), and this runner is not root');
+  if (!has('npm', cwd)) fail('This job needs npm (it comes with setup-node) to install the pinned browser, and the runner has none');
+  const env = { ...cleanEnv(process.env, cwd), PLAYWRIGHT_BROWSERS_PATH: path.join(root, 'ms-playwright'), DEBIAN_FRONTEND: 'noninteractive',
+    npm_config_update_notifier: 'false', npm_config_fund: 'false', npm_config_audit: 'false' };
+  // The installers touch nothing of the checkout, so the read guard is not loaded into them.
+  for (const key of Object.keys(env)) if (key === 'NODE_OPTIONS' || key.startsWith('GLOW_SPARSE_')) delete env[key];
+  fs.mkdirSync(root, { recursive: true });
+  const began = Date.now();
+  const steps = [['npm', ['install', '--prefix', root, '--no-save', '--package-lock=false', `playwright@${PLAYWRIGHT.version}`]],
+    [process.execPath, [path.join(root, 'node_modules', 'playwright', 'cli.js'), 'install', '--with-deps', 'chromium']]];
+  for (const [command, args] of steps) {
+    const result = spawn(command, args, { cwd: root, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    if (result.status !== 0) fail(`The pinned browser could not be installed (${path.basename(command)} ${args[0]}: ${String(result.stderr || result.error?.message || result.status).trim().split('\n').pop().slice(0, 200)})`);
+  }
+  fs.writeFileSync(path.join(stateDir(cwd, job), 'playwright'), `${root}\n`);
+  log(`Playwright ${PLAYWRIGHT.version} and Chromium installed beside the checkout (${(dirBytes(root) / 1048576).toFixed(0)} MB, ${((Date.now() - began) / 1000).toFixed(0)} s); deleted with the temporary copy.`);
+  return 'installed';
+}
+let browserInstaller = installPlaywright;
+export const setBrowserInstaller = (fn) => { browserInstaller = fn || installPlaywright; };
 
 // ---------------------------------------------------------------------------------------------
 // run
 // ---------------------------------------------------------------------------------------------
-export function run(job, command, { cwd = process.cwd(), sourceRefused = null, partial = null, log = console.log } = {}) {
+// The environment of one collecting step: no GitHub key, no Munshot key under its GCR_ name, and of the
+// mapped keys only those this step declared with --keys; the browser where prepare installed one.
+export function stepEnv(job, { cwd = process.cwd(), env = process.env, keys = [] } = {}) {
+  const out = cleanEnv(env, cwd);
+  for (const key of Object.keys(out)) if (/^GCR_/i.test(key)) delete out[key];
+  for (const [name, local] of Object.entries(KEY_NAMES)) if (!keys.includes(name)) delete out[local];
+  const marker = path.join(stateDir(cwd, job), 'playwright');
+  if (fs.existsSync(marker)) {
+    const root = fs.readFileSync(marker, 'utf8').trim();
+    out.PLAYWRIGHT_ROOT = path.join(root, 'node_modules', 'playwright');
+    out.PLAYWRIGHT_BROWSERS_PATH = path.join(root, 'ms-playwright');
+  }
+  return out;
+}
+export function run(job, command, { cwd = process.cwd(), sourceRefused = null, partial = null, keys = [], mayFail = false, keepGoing = false,
+  env = process.env, log = console.log } = {}) {
   const dir = stateDir(cwd, job);
   if (!fs.existsSync(path.join(dir, 'base'))) fail('The prepare step did not run for this job');
   if (fs.existsSync(path.join(dir, 'source-refused'))) { log('Skipped: the source refused this runner earlier in this run; the committed data is unchanged.'); return 0; }
+  if (fs.existsSync(path.join(dir, 'missing-key'))) { log('Skipped: a key was missing earlier in this run, so nothing is collected or saved.'); return 0; }
   if (!command.trim()) fail('No command to run');
-  const result = spawnSync('bash', ['-c', command], { cwd, env: cleanEnv(process.env, cwd), stdio: 'inherit' });
+  for (const name of keys) if (!KEY_NAMES[name]) fail(`Unknown key ${name}: Glow's Munshot jobs read only ${Object.keys(KEY_NAMES).join(', ')} (and ${TOKEN_NAME} in the save step)`);
+  const missing = keys.filter((name) => !String(env[KEY_NAMES[name]] || '').trim());
+  if (missing.length) {
+    fs.writeFileSync(path.join(dir, 'missing-key'), `${missing.join('\n')}\n`);
+    fail(`${missing.join(' and ')} ${missing.length > 1 ? 'are' : 'is'} not saved in Munshot (this step reads ${missing.map((n) => KEY_NAMES[n]).join(' and ')}), so the step did not run and nothing is saved this run. Add ${missing.length > 1 ? 'them' : 'it'} to Munshot's secrets.`);
+  }
+  const result = spawnSync('bash', ['-c', command], { cwd, env: stepEnv(job, { cwd, env, keys }), stdio: 'inherit' });
   if (result.error) fail(`The step could not start (${result.error.code || result.error.message})`);
   if (result.signal) fail(`The step was stopped by ${result.signal}`);
   if (sourceRefused !== null && result.status === sourceRefused) {
@@ -191,16 +265,31 @@ export function run(job, command, { cwd = process.cwd(), sourceRefused = null, p
     return 0;
   }
   if (partial !== null && result.status === partial) { log(`Partial read (exit ${result.status}): what was read is kept, and the next run resumes.`); return 0; }
+  // --may-fail is the GitHub copy's continue-on-error: the job goes on and stays green.
+  if (result.status && mayFail) { log(`::warning::This step failed (exit ${result.status}); the job goes on, as the GitHub copy's continue-on-error does.`); return 0; }
+  // --keep-going is a step whose GitHub copy is followed by always() steps: the rest of the job runs and
+  // saves what was read, and the run then fails naming this step (save reads the record).
+  if (result.status && keepGoing) {
+    fs.appendFileSync(path.join(dir, 'failed-steps'), `${command.split('\n')[0].slice(0, 160)} (exit ${result.status})\n`);
+    log(`::error::This step failed (exit ${result.status}). The rest of the job still runs and saves what was read, as on GitHub; the run will be marked failed.`);
+    return 0;
+  }
   return result.status;
 }
+// What --keep-going recorded, for the save step to report after saving.
+export const failedSteps = (job, { cwd = process.cwd() } = {}) => {
+  const file = path.join(stateDir(cwd, job), 'failed-steps');
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];
+};
 
 // ---------------------------------------------------------------------------------------------
 // save
 // ---------------------------------------------------------------------------------------------
-export function checkPaths(paths) {
+export function checkPaths(paths, job = null) {
   if (!paths.length) fail('save needs --paths');
-  for (const p of paths) if (!/^public\/data\/[A-Za-z0-9._-][A-Za-z0-9._/-]*$/.test(p) || p.split('/').some((part) => part === '..' || part === '.' || part === ''))
-    fail(`Refusing to save "${p}": batch-1 jobs save only data under public/data/`);
+  const extra = EXTRA_SAVE_PATHS[job] || [];
+  for (const p of paths) if (!extra.includes(p) && (!/^public\/data\/[A-Za-z0-9._-][A-Za-z0-9._/-]*$/.test(p) || p.split('/').some((part) => part === '..' || part === '.' || part === '')))
+    fail(`Refusing to save "${p}": these jobs save only data under public/data/${extra.length ? ` and ${extra.join(', ')}` : ''}`);
   return paths;
 }
 const readable = (file) => {
@@ -245,11 +334,12 @@ async function dispatch(files, { token, fetcher, log }) {
 export async function save(job, { cwd = process.cwd(), message, paths = [], followUps = [], env = process.env, remote = REMOTE,
   fetcher = fetch, now = new Date(), log = console.log, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tempRoot = os.tmpdir() } = {}) {
   const dir = stateDir(cwd, job);
+  if (fs.existsSync(path.join(dir, 'missing-key'))) fail(`Nothing was saved: ${fs.readFileSync(path.join(dir, 'missing-key'), 'utf8').trim().split('\n').join(' and ')} is not saved in Munshot (see the step that needs it).`);
   const token = env[TOKEN_NAME];
   if (!token || /\s/.test(token)) fail(`${TOKEN_NAME} is not set for this job's save step, so nothing was saved. Add it to Munshot's secrets: a fine-grained GitHub key for ${REPOSITORY} only, with Contents and Actions read and write, made while signed in to GitHub as the repository's owner (a collaborator's key cannot reach it).`);
   secret = token;
   if (!message || /[\r\n]/.test(message)) fail('save needs a one-line --message');
-  checkPaths(paths);
+  checkPaths(paths, job);
   for (const file of followUps) if (!FOLLOW_UPS.includes(file)) fail(`Refusing to start ${file}: follow-ups are limited to ${FOLLOW_UPS.join(', ')}`);
   const baseFile = path.join(dir, 'base');
   if (!fs.existsSync(baseFile)) fail('The prepare step did not run for this job');
@@ -348,13 +438,16 @@ async function main(argv) {
     return 0;
   }
   if (command === 'run') {
-    const o = options(rest, ['source-refused', 'partial']);
+    const o = options(rest, ['source-refused', 'partial', 'keys', 'may-fail', 'keep-going']);
     if (!o.rest?.length) fail('run needs -- <command>');
-    return run(job, o.rest.join(' '), { sourceRefused: code(o['source-refused'], 'source-refused'), partial: code(o.partial, 'partial') });
+    return run(job, o.rest.join(' '), { sourceRefused: code(o['source-refused'], 'source-refused'), partial: code(o.partial, 'partial'),
+      keys: o.keys || [], mayFail: Boolean(o['may-fail']), keepGoing: Boolean(o['keep-going']) });
   }
   if (command === 'save') {
     const o = options(rest, ['message', 'paths', 'follow-ups']);
     await save(job, { message: (o.message || []).join(' '), paths: o.paths || [], followUps: o['follow-ups'] || [] });
+    const failed = failedSteps(job);
+    if (failed.length) fail(`What was read is saved, but ${failed.length} step(s) failed this run: ${failed.join('; ')}.`);
     return 0;
   }
   fail('Usage: node .munshot/job.mjs prepare|run|save <job> …');

@@ -1,0 +1,52 @@
+# Munshot Actions job for .github/workflows/private-company-sectors.yml (batch 2, 21 December 2026).
+# Started on Munshot from the small private repository techmuns/glow-central-munshot (branch main),
+# never from this repository on any branch: Munshot downloads every branch of the repository a job
+# starts on, and this one has 1,600+ (about 79 GB).
+# launcher.mjs makes a temporary copy of this repository's main, one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
+# written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
+# until the owner switches it off; see .munshot/README.md on main.
+# Keys: GCR_CLAUDE_KEY (the lookup step, as CLAUDE_KEY: the GitHub copy runs on CLAUDE_KEY, its
+# AWS_BEARER_TOKEN_BEDROCK is empty) and GCR_GITHUB_TOKEN (the save step only). Each run can spend on
+# Claude (at most 12 companies a run, 60 a day, as on GitHub).
+name: "Private company sectors (automatic lookup) (Munshot)"
+
+on:
+  # Hourly, at the same minute past each hour as the GitHub copy.
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: private-company-sectors
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 20
+    env:
+      BEDROCK_REGION: ap-south-1
+      BEDROCK_MODEL_ID: global.anthropic.claude-sonnet-5
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22"
+        run: node launcher.mjs start private-company-sectors
+      - name: "Look up sectors for new companies"
+        env:
+          CLAUDE_KEY: ${{ secrets.GCR_CLAUDE_KEY }}
+        run: node launcher.mjs run private-company-sectors --keys GCR_CLAUDE_KEY -- node scripts/fill-private-company-sectors.mjs
+      - name: "Check the research file before saving"
+        run: node launcher.mjs run private-company-sectors -- node scripts/verify-private-company-research.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save private-company-sectors --message "Private company sectors" --paths public/data/private-company-sectors.json
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup private-company-sectors

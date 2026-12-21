@@ -1,0 +1,59 @@
+# Munshot Actions job for .github/workflows/metric-history-refresh.yml (batch 2, 21 December 2026).
+# Started on Munshot from the small private repository techmuns/glow-central-munshot (branch main),
+# never from this repository on any branch: Munshot downloads every branch of the repository a job
+# starts on, and this one has 1,600+ (about 79 GB).
+# launcher.mjs makes a temporary copy of this repository's main, one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The GitHub copy stays on, timer
+# included, until the owner switches it off; see .munshot/README.md on main.
+# Keys: GCR_SCREENER_USERNAME and GCR_SCREENER_PASSWORD (the walk, as SCREENER_USERNAME and
+# SCREENER_PASSWORD) and GCR_GITHUB_TOKEN (the save step only).
+# SPLIT INTO SHORTER RUNS. Munshot has two machines shared with other projects, so instead of the GitHub
+# copy's one 45-minute walk at 06:23 IST, three runs of a 15-minute walk at quiet hours (01:05, 02:05 and
+# 03:05 IST): the same 45 minutes of walking a day. The walk resumes on its own (it re-reads the entries
+# older than 7 days, oldest first), and each run starts from what the one before saved.
+# The browser (the GitHub copy's pinned Playwright, for the Screener login) is installed beside the
+# temporary copy, outside the checkout, and deleted with it.
+name: "Metric history refresh (Munshot)"
+
+on:
+  # Indian time (IST): 01:05, 02:05 and 03:05 every day.
+  schedule:
+    - cron: "5 1-3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: metric-history-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 30
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22 and the pinned browser"
+        run: node launcher.mjs start metric-history-refresh --needs playwright
+      - name: "Walk the universe for metric history"
+        env:
+          SCREENER_USERNAME: ${{ secrets.GCR_SCREENER_USERNAME }}
+          SCREENER_PASSWORD: ${{ secrets.GCR_SCREENER_PASSWORD }}
+          MH_ONLY: ""
+          MH_STALE_DAYS: ""
+          MH_BUDGET_MIN: "15"
+          DEBUG: ""
+          PWDEBUG: ""
+        run: node launcher.mjs run metric-history-refresh --keys GCR_SCREENER_USERNAME GCR_SCREENER_PASSWORD -- node scripts/scrape-metric-history.mjs
+      - name: "Check the capture before saving"
+        run: node launcher.mjs run metric-history-refresh -- node scripts/verify-metric-history.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save metric-history-refresh --message "Metric history refresh" --paths public/data/metric-history
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup metric-history-refresh

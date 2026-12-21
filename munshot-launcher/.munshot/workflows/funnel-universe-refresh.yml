@@ -1,0 +1,76 @@
+# Munshot Actions job for .github/workflows/funnel-universe-refresh.yml (batch 2, 21 December 2026).
+# Started on Munshot from the small private repository techmuns/glow-central-munshot (branch main),
+# never from this repository on any branch: Munshot downloads every branch of the repository a job
+# starts on, and this one has 1,600+ (about 79 GB).
+# launcher.mjs makes a temporary copy of this repository's main, one commit deep, without file contents
+# (--filter=blob:none), checking out only what this job needs (.munshot/sparse.json on main),
+# runs the same scripts as the GitHub copy, saves as before (only the save step holds
+# GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The GitHub copy stays on, timer
+# included, until the owner switches it off; see .munshot/README.md on main.
+# Keys: GCR_SCREENER_USERNAME and GCR_SCREENER_PASSWORD (discovery and the walk, as SCREENER_USERNAME
+# and SCREENER_PASSWORD) and GCR_GITHUB_TOKEN (the save step only).
+# SPLIT INTO SHORTER RUNS. Instead of the GitHub copy's one weekly run with a 38-minute walk (Sunday
+# 06:53 IST), three Sunday runs at quiet hours (03:35, 04:35 and 05:35 IST), each with a walk of 12 min
+# 40 s: the same 38 minutes. The walk checkpoints and resumes on its own (it re-reads entries older than
+# 7 days); each run starts from what the one before saved.
+# One save at the end, of the same files the GitHub copy commits in two pushes (the list first, so its
+# 55-minute job cannot lose it, then the metrics): a 20-minute run saves both together. A failed walk
+# still rebuilds and saves what was read, as the GitHub copy's always() steps do, and the run then fails.
+# The browser (the GitHub copy's pinned Playwright) is installed beside the temporary copy, outside the
+# checkout, and deleted with it.
+name: "Funnel universe refresh (Munshot)"
+
+on:
+  # Indian time (IST): 03:35, 04:35 and 05:35 on Sundays.
+  schedule:
+    - cron: "35 3-5 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: funnel-universe-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: [self-hosted, linux, muns]
+    timeout-minutes: 30
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Start: a temporary copy of main with only what this job needs; Node 22 and the pinned browser"
+        run: node launcher.mjs start funnel-universe-refresh --needs playwright
+      - name: "Discover the live universe (refresh the market-cap band from Screener)"
+        env:
+          SCREENER_USERNAME: ${{ secrets.GCR_SCREENER_USERNAME }}
+          SCREENER_PASSWORD: ${{ secrets.GCR_SCREENER_PASSWORD }}
+          SCREENER_UNIVERSE_SCREEN_URL: ""
+          SCREENER_UNIVERSE_FLOOR_CR: "0"
+          UNIVERSE_DRY_RUN: ""
+          DEBUG: ""
+          PWDEBUG: ""
+        run: node launcher.mjs run funnel-universe-refresh --keys GCR_SCREENER_USERNAME GCR_SCREENER_PASSWORD --may-fail -- node scripts/scrape-screener-universe.mjs
+      - name: "Refresh the tracked-universe list from the merged CSV"
+        run: node launcher.mjs run funnel-universe-refresh -- node scripts/import-tracked-universe.mjs
+      - name: "Build the funnel universe (full list; metrics filled where already known)"
+        run: node launcher.mjs run funnel-universe-refresh -- node scripts/build-funnel-fundamentals.mjs
+      - name: "Walk the universe for rich per-company metrics"
+        env:
+          SCREENER_USERNAME: ${{ secrets.GCR_SCREENER_USERNAME }}
+          SCREENER_PASSWORD: ${{ secrets.GCR_SCREENER_PASSWORD }}
+          FUNIV_STALE_DAYS: ""
+          FUNIV_BAND: "0-2000000"
+          FUNIV_BUDGET_MS: "760000"
+          DEBUG: ""
+          PWDEBUG: ""
+        run: node launcher.mjs run funnel-universe-refresh --keys GCR_SCREENER_USERNAME GCR_SCREENER_PASSWORD --keep-going -- node scripts/scrape-funnel-universe.mjs
+      - name: "Rebuild the funnel universe with the freshly walked metrics"
+        run: node launcher.mjs run funnel-universe-refresh -- node scripts/build-funnel-fundamentals.mjs
+      - name: "Save to main"
+        env:
+          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
+        run: node launcher.mjs save funnel-universe-refresh --message "Funnel universe refresh" --paths public/data/funnel-fundamentals.json scripts/fixtures/funnel-universe-rich.json scripts/fixtures/tracked-universe.csv public/data/tracked-universe.json
+      - name: "Delete the temporary copy of main"
+        if: always()
+        run: node launcher.mjs cleanup funnel-universe-refresh
