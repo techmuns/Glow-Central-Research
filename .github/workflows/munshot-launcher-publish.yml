@@ -1,10 +1,12 @@
 name: Munshot launcher publish
 
 # GLOW-OWNED. Copies the munshot-launcher/ folder of main (launcher.mjs, its README and the Munshot job
-# files) to the small branch munshot-launcher, where the Munshot Actions jobs are scheduled. Munshot
-# downloads the full history of the branch a job is scheduled on, and main's is about 72 GB, so that
-# branch never holds main's history: each publish is one commit on top of the branch's own previous
-# one (scripts/publish-munshot-launcher.mjs). Checks out only that folder, one commit deep, without
+# files) to the small branch munshot-launcher, the reviewed record of what runs on Munshot. Nothing is
+# started on Munshot from this repository, on any branch: Munshot downloads every branch of the
+# repository a job starts on (1,600+ here, about 79 GB). The jobs start from the small private
+# repository techmuns/glow-central-munshot, whose launcher.mjs is copied there by hand. The branch
+# never holds main's history: each publish is one commit on top of the branch's own previous one
+# (scripts/publish-munshot-launcher.mjs). Checks out only that folder, one commit deep, without
 # other file contents. Its push is made with GitHub's own workflow key, so it starts no other workflow.
 
 on:

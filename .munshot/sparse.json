@@ -1,5 +1,5 @@
 {
-  "about": "What each Munshot job needs from main. The launcher (branch munshot-launcher) checks out .munshot/, each job's scripts and every module they import (it reads the imports itself), and the data listed here, then fails the step if the job reads, lists or tests any other file of main. A path the job SAVES must be listed whole. A folder ends with '/'. Measured by running every job's steps with the read guard recording, 19 December 2026.",
+  "about": "What each Munshot job needs from main. The launcher (munshot-launcher/launcher.mjs, run by Munshot from techmuns/glow-central-munshot) checks out .munshot/, each job's scripts and every module they import (it reads the imports itself), and the data listed here, then fails the step if the job reads, lists or tests any other file of main. A path the job SAVES must be listed whole. A folder ends with '/'. Measured by running every job's steps with the read guard recording, 19 December 2026.",
   "jobs": {
     "rss-news-refresh": {
       "scripts": ["scripts/scrape-rss-news.mjs", "scripts/partition-news-data.mjs"],

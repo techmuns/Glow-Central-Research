@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// The Munshot launcher (munshot-launcher/launcher.mjs, published to the branch munshot-launcher),
+// The Munshot launcher (munshot-launcher/launcher.mjs, published to the branch munshot-launcher and copied
+// by hand to the small private repository techmuns/glow-central-munshot, where Munshot starts the jobs),
 // checked offline against throwaway git repositories:
 //   - the copy of main is one commit deep and without file contents, and checks out exactly
 //     .munshot/, the job's scripts, what they import (static and dynamic) and the listed data;
@@ -50,14 +51,14 @@ try {
   sh(seed, ['add', '-A']); sh(seed, ['commit', '--quiet', '-m', 'main']); sh(seed, ['push', '--quiet', remote, 'main']);
   const bigBlobs = sh(seed, ['ls-tree', '-r', 'HEAD', '--', 'public/data/big']).split('\n').map((l) => l.split(/\s+/)[2]);
 
-  // Munshot's checkout of the launcher branch: a git worktree of one stored copy.
+  // Munshot's checkout of the small repository (techmuns/glow-central-munshot, main): a git worktree of one stored copy.
   const branchRepo = path.join(tmp, 'branch');
-  sh(tmp, ['init', '--quiet', '--initial-branch=munshot-launcher', branchRepo]);
+  sh(tmp, ['init', '--quiet', '--initial-branch=main', branchRepo]);
   write(branchRepo, 'launcher.mjs', fs.readFileSync(path.join(ROOT, 'munshot-launcher/launcher.mjs'), 'utf8'));
   sh(branchRepo, ['add', '-A']); sh(branchRepo, ['commit', '--quiet', '-m', 'launcher']);
   const store = path.join(tmp, 'store.git'), work = path.join(tmp, 'work');
   sh(tmp, ['clone', '--quiet', '--bare', branchRepo, store]);
-  sh(store, ['worktree', 'add', '--quiet', work, 'munshot-launcher']);
+  sh(store, ['worktree', 'add', '--quiet', work, 'main']);
   const snapshot = () => {
     const h = createHash('sha256');
     const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) { const p = path.join(d, e.name); h.update(p); if (e.isDirectory()) walk(p); else h.update(fs.readFileSync(p)); } };
