@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T11:30:22.929Z",
+ "newsCapturedAt": "2026-12-21T11:50:28.833Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 417,
+   "count": 418,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-s-ai-research-restrictions-spark-debate-over-safety-competition-126122100699_1.html",
+     "title": "Anthropic's AI research restrictions spark debate over safety, competition",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-s-ai-research-restrictions-spark-debate-over-safety-competition-126122100699_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T10:45:13.000Z",
+     "firstSeenAt": "2026-12-21T11:50:28.833Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/aviation/indigo-ventures-invests-nuplay-ai-deploy-artificial-intelligence-across-airline-operations-126122100437_1.html",
      "title": "IndiGo's VC arm invests in NuPlay AI to deploy AI across airline operations",
@@ -1542,15 +1551,6 @@
      "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/air-india-files-police-complaint-over-alleged-theft-of-aircraft-parts-worth-rs-2-5-crore-fir-names-15-people-2-firms/articleshow/136879894.cms",
      "publisher": "Economic Times",
      "at": "2026-12-19T15:08:17.000Z",
-     "firstSeenAt": "2026-12-19T17:36:13.288Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/world/business/car-insurance-rates-are-rising-can-ai-help-you-find-cheaper-coverage-and-save-money-what-drivers-should-check-before-renewing/articlesho",
-     "title": "Car insurance costs soaring? Let AI find savings",
-     "url": "https://economictimes.indiatimes.com/world/business/car-insurance-rates-are-rising-can-ai-help-you-find-cheaper-coverage-and-save-money-what-drivers-should-check-before-renewing/articleshow/136877371.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-19T13:22:43.000Z",
      "firstSeenAt": "2026-12-19T17:36:13.288Z",
      "term": "AI"
     }
@@ -2058,8 +2058,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 25,
+   "count": 26,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/politics-and-nation/red-carpet-for-entry-closed-door-for-exit-raghav-chadha-flags-ott-subscription-traps-calls-for-optional-auto-debits/articlesho",
+     "title": "Raghav Chadha flags OTT 'subscription traps'",
+     "url": "https://economictimes.indiatimes.com/news/politics-and-nation/red-carpet-for-entry-closed-door-for-exit-raghav-chadha-flags-ott-subscription-traps-calls-for-optional-auto-debits/articleshow/136919410.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-21T11:04:52.000Z",
+     "firstSeenAt": "2026-12-21T11:50:28.833Z",
+     "term": "OTT"
+    },
     {
      "id": "business-standard:www.business-standard.com/entertainment/india-s-10-highest-grossing-films-of-2026-ramayana-dhurandhar-2-to-jailer-2-nc-126122100412_1.html",
      "title": "Ramayana to Dhurandhar 2: 10 Indian films that ruled 2026 box office",
@@ -2861,8 +2870,17 @@
    ]
   },
   "Proptech": {
-   "count": 28,
+   "count": 29,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/sebi-warns-investors-against-unregulated-fractional-real-estate-platforms-126122100727_1.html",
+     "title": "Sebi warns investors against unregulated fractional real estate platforms",
+     "url": "https://www.business-standard.com/markets/news/sebi-warns-investors-against-unregulated-fractional-real-estate-platforms-126122100727_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T11:03:30.000Z",
+     "firstSeenAt": "2026-12-21T11:50:28.833Z",
+     "term": "real estate"
+    },
     {
      "id": "14108321",
      "title": "Can You Double Your Money in Real Estate by 2027? Niranjan Hiranandani & Anuj Puri",
@@ -5022,5 +5040,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T11:31:49.343Z"
+ "generatedAt": "2026-12-21T11:51:34.760Z"
 }
