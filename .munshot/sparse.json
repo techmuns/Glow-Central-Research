@@ -1,5 +1,5 @@
 {
-  "about": "What each Munshot job needs from main. The launcher (branch munshot-launcher) checks out .munshot/, each job's scripts and every module they import (it reads the imports itself), and the data listed here, then fails the step if the job reads, lists or tests any other file of main. A path the job SAVES must be listed whole. A folder ends with '/'. Measured by running every job's steps with the read guard recording, 19 December 2026.",
+  "about": "What each Munshot job needs from main. The launcher (munshot-launcher/launcher.mjs, run by Munshot from techmuns/glow-central-munshot) checks out .munshot/, each job's scripts and every module they import (it reads the imports itself), and the data listed here, then fails the step if the job reads, lists or tests any other file of main. A path the job SAVES must be listed whole. A folder ends with '/'. Measured by running every job's steps with the read guard recording, 19 December 2026 (batch 1) and 21 December 2026 (batch 2). A data path may be a pattern (\"*\" and \"?\" stop at \"/\"), for files whose names roll over.",
   "jobs": {
     "rss-news-refresh": {
       "scripts": ["scripts/scrape-rss-news.mjs", "scripts/partition-news-data.mjs"],
@@ -52,6 +52,30 @@
     "theme-tracker": {
       "scripts": ["scripts/sync-custom-themes.mjs", "scripts/build-theme-tracker.mjs", "scripts/scrape-theme-market.mjs"],
       "data": ["public/data/themes/", "public/data/announcements-archive/", "public/data/market-news.json", "public/data/market-news/", "public/data/nse-announcements.json", "public/data/nse-filings/", "public/data/funnel-fundamentals.json", "public/data/portfolio-companies.json", "public/data/private-company-profiles.json", "public/data/private-deals.json", "public/data/private-market-news.json", "public/data/sector-kpis.json", "public/data/technicals.json", "scripts/fixtures/theme-private-facts.json"]
+    },
+    "technicals-refresh": {
+      "scripts": ["scripts/scrape-technicals.mjs", "scripts/scrape-earnings.mjs", "scripts/scrape-result-returns.mjs", "scripts/scrape-calendar.mjs", "scripts/scrape-concalls.mjs", "scripts/scrape-super-investors.mjs"],
+      "data": ["public/data/technicals.json", "public/data/company-quotes.json", "public/data/price-move-checks.json", "public/data/atr-history.json", "public/data/earnings-live.json", "public/data/mc-ticker-map.json", "public/data/result-returns.json", "public/data/earnings-calendar.json", "public/data/concall-scans.json", "public/data/super-investors.json", "public/data/universe.json", "public/data/portfolio-companies.json"]
+    },
+    "price-move-verify": {
+      "scripts": ["scripts/verify-price-moves.mjs"],
+      "data": ["public/data/technicals.json", "public/data/price-move-checks.json", "public/data/company-quotes.json"]
+    },
+    "private-company-sectors": {
+      "scripts": ["scripts/fill-private-company-sectors.mjs", "scripts/verify-private-company-research.mjs"],
+      "data": ["public/data/private-company-sectors.json", "public/data/private-deals.json", "public/data/private-market-news.json"]
+    },
+    "framework-answers-refresh": {
+      "scripts": ["scripts/answer-framework.mjs"],
+      "data": ["public/data/framework-answers.json", "public/data/framework.json", "public/data/funnel-fundamentals.json", "public/data/portfolio-companies.json", "public/data/screener-announcements.json", "public/data/concall-scans.json", "public/data/broker-reports.json", "public/data/broker-reports-older.json", "public/data/company-news/20??-??.json"]
+    },
+    "metric-history-refresh": {
+      "scripts": ["scripts/scrape-metric-history.mjs", "scripts/verify-metric-history.mjs"],
+      "data": ["public/data/metric-history/", "public/data/framework.json", "public/data/funnel-fundamentals.json", "public/data/portfolio-companies.json"]
+    },
+    "funnel-universe-refresh": {
+      "scripts": ["scripts/scrape-screener-universe.mjs", "scripts/import-tracked-universe.mjs", "scripts/build-funnel-fundamentals.mjs", "scripts/scrape-funnel-universe.mjs"],
+      "data": ["public/data/funnel-fundamentals.json", "scripts/fixtures/funnel-universe-rich.json", "scripts/fixtures/tracked-universe.csv", "public/data/tracked-universe.json", "public/data/fundamentals.json"]
     }
   }
 }

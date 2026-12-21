@@ -1,11 +1,26 @@
-# Glow jobs on Munshot Actions — batch 1
+# Glow jobs on Munshot Actions — batches 1 and 2
 
-Thirteen data jobs that run on GitHub Actions today also have a Munshot Actions job. **They are
-scheduled on the small branch `munshot-launcher`, never on `main`**: Munshot downloads the full history
-of the branch a job is scheduled on, and `main`'s history is about 72 GB. That branch holds only
-`launcher.mjs`, its `README.md` and the thirteen job files (`.munshot/workflows/`), with no data and no
-history from `main`. They are kept here in `munshot-launcher/` and copied to the branch by
-`.github/workflows/munshot-launcher-publish.yml` whenever that folder changes on `main`.
+Nineteen data jobs that run on GitHub Actions today also have a Munshot Actions job: thirteen in
+batch 1 and six in batch 2 (see *Batch 2* below).
+
+**Nothing may be started on Munshot from this repository, on any branch** — not `main`, not
+`munshot-launcher`. Munshot downloads **every branch** of the repository a job is started on, not
+only the chosen one, and this repository has 1,600+ branches (about 79 GB). The jobs are started
+from a small private repository, **`techmuns/glow-central-munshot`, branch `main`**, which holds only
+an exact copy of `munshot-launcher/launcher.mjs` and a README. From there, the launcher copies only
+what each job needs from this repository's `main`, one commit deep.
+
+The reviewed source stays here: the `munshot-launcher/` folder on `main` (`launcher.mjs`, its
+`README.md` and the job files, `.munshot/workflows/`), copied to the branch `munshot-launcher` by
+`.github/workflows/munshot-launcher-publish.yml` whenever that folder changes on `main`. That branch
+is kept as the reviewed record; nothing is started from it. **Whenever `launcher.mjs` changes, it must
+be copied to `techmuns/glow-central-munshot` by hand** (nothing here holds a key that can write there);
+the pull request that changes it says so.
+
+**Status (21 December 2026).** All thirteen were run by hand on Munshot on 20 December 2026, from
+`techmuns/glow-central-munshot`, and all thirteen passed and saved correctly. Their Munshot timers are
+not on yet: Munshot's server returns an error when a schedule is created, and its team is fixing it.
+Every GitHub timer stays on.
 
 Each job runs **the same scripts on the same timer** as its GitHub copy in `.github/workflows/`, plus
 a manual start. **Munshot reads a timer in Indian time (IST), GitHub in UTC** (checked on live Munshot
@@ -15,7 +30,7 @@ hour. The GitHub copies are unchanged and **their timers stay on until the owner
 
 ## The launcher
 
-Each job is four steps of `node launcher.mjs` on the launcher branch:
+Each job is four steps of `node launcher.mjs`, run in Munshot's checkout of `techmuns/glow-central-munshot`:
 
 | Step | What it does |
 | --- | --- |
@@ -24,9 +39,10 @@ Each job is four steps of `node launcher.mjs` on the launcher branch:
 | `save <job> …` | The only step given `GCR_GITHUB_TOKEN`: `.munshot/job.mjs save`, unchanged (below), after checking every saved path was checked out whole. Then the copy is deleted. A copy of any branch but `main` (a trial) is never saved. |
 | `cleanup <job>` | The last step, whatever happened: deletes the copy if a failed step left it. A later start also removes this job's leftover and any copy older than six hours. |
 
-The launcher never runs git in Munshot's own checkout and writes nothing into it.
+The launcher never runs git in Munshot's own checkout of `techmuns/glow-central-munshot` and writes
+nothing into it.
 
-Measured on 19 December 2026 with a copy of this branch (start and collecting steps, no save):
+Measured on 19 December 2026 with a copy of the launcher (start and collecting steps, no save):
 
 | Job | Time | Downloaded | Largest process |
 | --- | --- | --- | --- |
@@ -80,16 +96,16 @@ variable. If it is missing, the save step stops with a message naming it and sav
 3. An empty or unreadable `.json` / `.json.gz`, or a listed file that disappeared, is refused: the
    committed copy is kept. Files inside a listed folder may be pruned (old days, old parts).
 4. A listed folder the capture left with no files at all is refused too.
-5. **Munshot's stored copy is never changed.** Munshot's checkout is a git worktree of one stored copy
-   of the repository, shared by every run on the machine; a `git fetch --depth=1` into it would make
+5. **Munshot's stored copy is never changed.** Munshot's checkout (of `techmuns/glow-central-munshot`)
+   is a git worktree of one stored copy of that repository, shared by every run on the machine; a `git fetch --depth=1` into it would make
    that copy shallow, and Munshot's next fetch would become a forced update that may be refused. So
    save only *reads* the checkout (where the run started, and the files the capture wrote) and does
    the fetch, the commit and the push in a **temporary clone** of `main`: one commit deep, with
    folder listings but no file contents (`--depth=1 --filter=blob:none`, about a second and well
    under a megabyte), deleted when save ends, whether it saved or not. The push sends whole files
    (`--no-thin`), because that clone does not hold main's older copies to send differences against.
-6. The change is put on top of the **newest** `main` (the history is ~72 GB and is never fetched in
-   full). If `main` changed any of this job's files since the run began, another run saved newer data
+6. The change is put on top of the **newest** `main` (the repository is about 79 GB and its history
+   is never fetched in full). If `main` changed any of this job's files since the run began, another run saved newer data
    first: **nothing is saved**, nothing is overwritten, and the next run starts from the newer copy.
    That is what the GitHub copies' `git rebase || abort` does too.
 7. The commit says which job made it (`Munshot-Job: <name>`).
@@ -165,11 +181,106 @@ would rather Munshot add curl to the runner image, do that and the step does not
 Memory: each job has a 4 GB limit. The heaviest process measured (the RSS capture) peaked at about
 600 MB; with the launcher the news split works on the checked-out news files only.
 
+## Batch 2 (21 December 2026)
+
+Six more jobs, made the same way as batch 1: the same scripts, the same launcher, the same save rules
+and the same follow-ups as the GitHub copies, with timers in Indian time at the same moments. Their
+files are in `munshot-launcher/.munshot/workflows/` beside batch 1. **launcher.mjs did not change**, so
+nothing new has to be copied to `techmuns/glow-central-munshot` for them.
+
+| Job | Munshot timer (IST) | GitHub timer (UTC) | Keys it needs | Notes |
+| --- | --- | --- | --- | --- |
+| technicals-refresh | `0 7 * * 1-5` | `30 1 * * 1-5` | `GCR_MUNS_TOKEN`, `GCR_GITHUB_TOKEN` | the scrape only; its market-caps job stays on GitHub (below) |
+| price-move-verify | `30 8-20 * * 1-5` | `0 3-15 * * 1-5` | `GCR_MUNS_TOKEN`, `GCR_GITHUB_TOKEN` | moves with technicals-refresh |
+| private-company-sectors | `41 * * * *` (hourly) | `41 * * * *` (hourly) | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
+| framework-answers-refresh | `53 9 * * *` | `23 4 * * *` | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
+| metric-history-refresh | `5 1-3 * * *` (3 runs a day) | `53 0 * * *` (1 run) | `GCR_SCREENER_USERNAME`, `GCR_SCREENER_PASSWORD`, `GCR_GITHUB_TOKEN` | browser; split |
+| funnel-universe-refresh | `35 3-5 * * 0` (3 runs on Sunday) | `23 1 * * 0` (1 run) | `GCR_SCREENER_USERNAME`, `GCR_SCREENER_PASSWORD`, `GCR_GITHUB_TOKEN` | browser; split |
+
+**Keys.** Munshot's saved keys are shared by every project there, so these jobs use only the `GCR_`
+names: `GCR_GITHUB_TOKEN` (the save step only), `GCR_MUNS_TOKEN`, `GCR_SCREENER_USERNAME`,
+`GCR_SCREENER_PASSWORD` and `GCR_CLAUDE_KEY`. Each is given, under the name its script reads
+(`MUNS_TOKEN`, `SCREENER_USERNAME`, `SCREENER_PASSWORD`, `CLAUDE_KEY`), only to the step that needs it,
+and that step names it with `--keys`. The launcher removes every other key from that step, never prints
+one, and **stops the step with a message naming the missing key** if it is not saved; the job then
+saves nothing. Both AI jobs run on `CLAUDE_KEY` on GitHub today (their logs show `CLAUDE_KEY` set and
+`AWS_BEARER_TOKEN_BEDROCK` empty), so the Munshot copies use `GCR_CLAUDE_KEY`.
+
+**The browser jobs** (metric-history-refresh, funnel-universe-refresh) start with
+`start <job> --needs playwright`: the launcher, as root, installs the GitHub copy's pinned Playwright
+(1.62.1) and its Chromium **beside the temporary copy, outside the checkout**, and `cleanup` deletes
+it with the copy. `--with-deps` adds the system libraries Chromium needs through Debian's `apt` once;
+those stay on the machine.
+
+**Long walks split into shorter runs.** Munshot has two machines, shared with other projects, and these
+two walks take 40 to 47 minutes on GitHub. Both resume where the last run stopped, so each Munshot run
+is limited to 13 to 15 minutes of walking (a 30-minute time limit) and runs three times at quiet hours
+in India, so the total work is the same:
+
+- metric-history-refresh: 01:05, 02:05 and 03:05 IST every day, `MH_BUDGET_MIN` 15 each (GitHub: one
+  run at 06:23 IST with 45).
+- funnel-universe-refresh: 03:35, 04:35 and 05:35 IST every Sunday, `FUNIV_BUDGET_MS` 760000 each
+  (GitHub: one run at 06:53 IST with 2280000). Its first step (the Screener universe export) runs in
+  each of the three runs, so Screener is asked for that export three times on Sunday instead of once.
+  Its one save carries the four paths both GitHub commits carry; two of them are fixtures under
+  `scripts/fixtures/`, which `verify.yml` ignores on push, as it does `public/data/`.
+
+**market-caps stays on GitHub.** technicals-refresh has a second GitHub job, market-caps, on the same
+timer. It is not copied: `public/data/market-caps.json` is in `announcement-index-refresh.yml`'s push
+filter, so a Munshot save (made with `GCR_GITHUB_TOKEN`, a person's token) would start Announcement
+index refresh one extra time; GitHub's own token never starts a job. `scripts/verify-munshot-jobs.mjs`
+checks that this reason still holds. **Keep technicals-refresh's GitHub timer on** until market caps
+has another home (for example a small change so that job ignores the save account's pushes, which
+needs the owner's yes).
+
+**Racing for the same files.** technicals-refresh and price-move-verify share one group
+(`data-refresh`) on each side and both write `technicals.json`, `company-quotes.json` and
+`price-move-checks.json`; series-refresh on GitHub writes `technicals.json` and `company-quotes.json`
+too. These files are one-line JSON, so two different edits always conflict: a GitHub writer's
+`git rebase origin/main` stops and the push fails, and a Munshot save refuses when main has changed one
+of its files since the copy was made. A lost race is one red run; newer data is never overwritten.
+Turn the two jobs' GitHub timers off **together**, as for the two news jobs.
+
+**Paid AI on both sides.** While both timers are on, each AI job can run twice:
+
+- private-company-sectors: the cap of 60 lookups a day is counted from the saved file, so it is shared
+  by both copies (the two timers are 30 minutes apart: :41 IST on Munshot, :11 IST on GitHub).
+- framework-answers-refresh: both copies fire at 09:53 IST, read the same saved file and answer the
+  same up to 120 companies; one save loses the race, so those answers are bought twice and one copy is
+  thrown away. **Turn its GitHub timer off the day its Munshot timer goes on.**
+
+**Follow-ups.** technicals-refresh starts alert-pool-refresh, announcement-index-refresh and
+theme-tracker after its save; price-move-verify starts alert-pool-refresh. Newsletter processing also
+follows the data refresh on GitHub; it is reached without a dispatch, because its own timer checks every
+five minutes whether a brief is due.
+
+Munshot ignores `upload-artifact`; the short diagnostics the GitHub copies upload are in the step logs.
+
+**Measured** (21 December 2026, through the real launcher from a pushed branch, on a 16 GB cloud
+machine, with no keys given, so nothing was saved). Download is the copy of main; files are what it
+checked out; memory is the whole process tree's peak.
+
+| Job | Download / files | Time for one run | Peak memory |
+| --- | --- | --- | --- |
+| technicals-refresh | 3.8 MB / 8.5 MB | 29 min (prices 24 min, con-calls 5 min) | 257 MB |
+| price-move-verify | 3.0 MB / 3.6 MB | 25 min with no key (every check refused, so it used its whole budget) | 196 MB |
+| private-company-sectors | 3.1 MB / 4.9 MB | stopped at the missing key, as it should | 83 MB |
+| framework-answers-refresh | 6.1 MB / 22.8 MB | stopped at the missing key, as it should | 83 MB |
+| metric-history-refresh | 18.5 MB / 73.9 MB, plus the browser (671 MB on disk, installed in 12–17 s) | 16 min (15 min walk) | 459 MB; Chromium with five pages open: 851 MB |
+| funnel-universe-refresh | 5.1 MB / 24.5 MB, plus the browser | 13 min (12.7 min walk) | 418 MB (the browser install); the walk 244 MB |
+
+Without the Screener login neither walk opens Chromium; with it, add about 850 MB (measured
+separately), well inside the 4 GB limit. Moneycontrol refused this test machine, so the earnings and
+calendar steps failed and the job went on, as the GitHub copy does when they fail; on GitHub they
+succeed. Whether Munshot's machine can read Moneycontrol shows on its first run.
+
 ## Switching a job on
 
 1. Make sure `GCR_GITHUB_TOKEN` is saved in Munshot.
-2. In Munshot, schedule the job from the branch **`munshot-launcher`** (never `main`), then start it by
-   hand once. A good run's save step ends with `Saved <commit> to main` and, where
+2. In Munshot, create the job from the repository **`techmuns/glow-central-munshot`, branch `main`**
+   (never from `techmuns/Glow-Central-Research`, on any branch: Munshot would download all its
+   branches), using its job file in `munshot-launcher/.munshot/workflows/` on `main`, then start it
+   by hand once. A good run's save step ends with `Saved <commit> to main` and, where
    it has follow-ups, `Follow-up <name>: started on GitHub` for each.
 3. Leave its timer on. While both copies run, either one can lose a race and show one red run saying
    `main changed … of this job's files`; nothing is lost. **The GitHub timer stays on until the owner
@@ -199,6 +310,9 @@ Two extra steps for the jobs other jobs start:
   on Munshot and the other on GitHub they would race for those files, and every lost race is a red
   run (nothing is overwritten, but the alarms are noise).
 - **private-market-funding-copy** stays on GitHub: never turn its GitHub timer off.
+- **technicals-refresh and price-move-verify** write the same files: turn their GitHub timers off
+  together, and keep technicals-refresh's until market caps has another home (see *Batch 2*).
+- **framework-answers-refresh**: turn its GitHub timer off the day its Munshot timer goes on.
 
 ## Note
 

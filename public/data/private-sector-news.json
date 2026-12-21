@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T04:43:26.404Z",
+ "newsCapturedAt": "2026-12-21T06:10:52.341Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 82,
+   "count": 81,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/news/fintechs-keep-tech-teams-on-standby-for-year-end-holidays-amid-cyber-risks-126122000846_1.html",
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 418,
+   "count": 415,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/ai-tools-chatgpt-gemini-for-personal-finance-11797754922081.html",
@@ -3741,7 +3741,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 57,
+   "count": 56,
    "items": [
     {
      "id": "mint:www.livemint.com/market/mark-to-market/samvardhana-motherson-imi-akebono-acquisitions-11797822732678.html",
@@ -4016,7 +4016,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 54,
+   "count": 55,
    "items": [
     {
      "id": "14107742",
@@ -4026,6 +4026,15 @@
      "at": "2026-12-21T01:59:26.000Z",
      "firstSeenAt": "2026-12-21T02:46:07.668Z",
      "term": "Crude oil"
+    },
+    {
+     "id": "investing:in.investing.com/news/commodities-news/natural-gas-falls-on-nearrecord-output-ample-storage-and-milder-weather-views-5767328",
+     "title": "Natural Gas Falls On Near-Record Output, Ample Storage And Milder Weather Views",
+     "url": "https://in.investing.com/news/commodities-news/natural-gas-falls-on-nearrecord-output-ample-storage-and-milder-weather-views-5767328",
+     "publisher": "Investing.com",
+     "at": "2026-12-20T23:17:20.000Z",
+     "firstSeenAt": "2026-12-21T06:10:52.341Z",
+     "term": "Natural Gas"
     },
     {
      "id": "investing:in.investing.com/news/stock-market-news/iraq-clears-preliminary-chevron-exxon-oilfield-deals-tied-to-oil-prices--report-5766493",
@@ -4278,15 +4287,6 @@
      "at": "2026-12-13T12:04:09.000Z",
      "firstSeenAt": "2026-12-14T00:20:23.499Z",
      "term": "LNG"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/cpi-wpi-inflation-crude-oil-prices-fii-flows-to-guide-markets-this-week-126121300399_1.html",
-     "title": "CPI, WPI inflation, crude oil prices, FII flows to guide markets this week",
-     "url": "https://www.business-standard.com/markets/news/cpi-wpi-inflation-crude-oil-prices-fii-flows-to-guide-markets-this-week-126121300399_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-13T09:18:40.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "crude oil"
     }
    ]
   },
@@ -5004,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T04:46:16.638Z"
+ "generatedAt": "2026-12-21T06:22:15.345Z"
 }
