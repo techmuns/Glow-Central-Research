@@ -30,6 +30,8 @@ await context.route('**/*', async (route) => {
     if (url.pathname === '/api/export/screen/') {
       if (mode === 'export-rate') return route.fulfill({ status: 429, headers: { 'retry-after': '43200' }, body: 'Unavailable' });
       if (mode === 'export-page') return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: '<p>Please try again later</p>' });
+      if (mode === 'export-redirect') return route.fulfill({ status: 302, headers: { location: '/premium/?next=/watchlist/10850427/' }, body: '' });
+      if (mode === 'export-inline') return route.fulfill({ headers: { 'content-type': 'text/csv' }, body: 'Name,ISIN Code,NSE Code,BSE Code\nTest Export Display,INE000000001,TEST,\nDelisted Export,INE000000002,,\n' });
       return route.fulfill({ headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="watchlist.csv"' }, body: `Name,ISIN Code,NSE Code,BSE Code\nTest Export Display,INE000000001,TEST,\n${mode === 'unmatched-codeless' ? 'Unknown codeless name' : 'Delisted'},INE000000002,,\n` });
     }
     if (url.pathname === '/user/stocks/10850427/') return route.fulfill({ contentType: 'text/html', body: `<h1>Add companies to S Screen</h1><ul><li><span class="shrink-text">Test Ltd</span><button onclick="window.Watchlist.removeCompany('1')" type="button"><i class="icon-trash"></i></button></li>${mode === 'short-inventory' ? '' : '<li><span class="shrink-text">Delisted Ltd</span><button onclick="window.Watchlist.removeCompany(\'1234\')" type="button"><i class="icon-trash"></i></button></li>'}</ul><script>window.removalCalls=0;window.Watchlist={removeCompany:()=>window.removalCalls++};</script>` });
@@ -61,6 +63,19 @@ try {
   await assert.rejects(exportPortfolioTargets(page), /answered HTTP 200 text\/html instead of a file/,
     'an export that answers with a page is named at once, not left to the download timeout');
   assert(Date.now() - pageStarted < 15_000, 'and it does not wait for the 60-second download timeout');
+  // A redirect (to a login, limit or upgrade page) is named with where it pointed, at once, instead
+  // of a 60-second wait for a file that never comes (the 19-21 Dec 2026 failures).
+  mode = 'export-redirect';
+  const redirectStarted = Date.now();
+  await assert.rejects(exportPortfolioTargets(page), /answered HTTP 302 .*redirected to \/premium\/ instead of a file/,
+    'a redirected export names the page it pointed to');
+  assert(Date.now() - redirectStarted < 15_000, 'and it does not wait for the download timeout');
+  // A CSV sent without "attachment" is read from the answer itself.
+  mode = 'export-inline';
+  const inlineStarted = Date.now();
+  const inlineExport = await exportPortfolioTargets(page);
+  assert.deepEqual(inlineExport.records.map(row => row.isin).sort(), ['INE000000001', 'INE000000002'], 'an inline CSV export is read, not waited on');
+  assert(Date.now() - inlineStarted < 15_000, 'without waiting for a download event');
   mode = 'ok';
   const { records, manageRows } = await exportPortfolioTargets(page);
   assert.deepEqual(manageRows, [{ companyId: '1', href: '', name: 'Test Ltd' }, { companyId: '1234', href: '', name: 'Delisted Ltd' }], 'production span-only markup yields names and public IDs, not fabricated links');

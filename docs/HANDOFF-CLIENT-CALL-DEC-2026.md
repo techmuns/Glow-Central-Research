@@ -1000,6 +1000,17 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   same way the Upstox times read. Same fix for a retained quote's "attempted" time. Test:
   `verify-company-market.mjs` (no raw timestamp in either label); `verify-company-market-ui.mjs` passes.
 
+- **21 Dec 2026 — Screener insights: the 60-second wait was not the fix** — the user asked whether the
+  Part 0 fixes made the next timed runs pass. The Private MF Scanner's timed run passed (06:28 UTC, 165
+  pages saved, the other 21 not at the source). Screener insights' timed run (09:05 UTC, with the #1713
+  fix) still failed the same way: Screener answered the watchlist export, but no file ever arrived, and
+  the job waited out the full 60 seconds. The universe export, which uses the same Screener export route,
+  passed on 20 Dec. So the watchlist export stopped sending a file. A test proves that an export answered
+  with a redirect reproduces the live error word for word on the old code. The script now names what
+  Screener answered at once (status, file type, whether it was sent as a file, and where a redirect pointed,
+  never the body), and reads a file Screener shows in the page instead of downloading. The next timed run
+  will either pass or say exactly what Screener answered. Test: `verify-screener-insights-ui.mjs`.
+
 ## Full transcript (as shared by the user, unedited)
 
 ```

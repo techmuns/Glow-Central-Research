@@ -86,19 +86,40 @@ export async function exportPortfolioTargets(page) {
   const [exported] = await Promise.all([responsePromise, form.locator('button[type="submit"], input[type="submit"]').first().click()]);
   checkResponse(exported);
   const headers = exported.headers(), type = headers['content-type'] || 'no content type';
-  if (exported.status() < 300 && !/attachment/i.test(headers['content-disposition'] || '') && /text\/html/i.test(type))
-    throw Error(`Watchlist export answered HTTP ${exported.status()} ${type.split(';')[0]} instead of a file`);
-  const download = await downloadPromise;
-  if (await download.failure()) throw Error('Watchlist export download failed');
+  const attachment = /attachment/i.test(headers['content-disposition'] || '');
+  // What the export answered, for the log: status, content type, whether it was sent as a file, and
+  // where a redirect pointed (the path only). Never the body, which can name holdings.
+  const answered = () => {
+    let to = '';
+    try { if (headers.location) to = `, redirected to ${new URL(headers.location, ORIGIN).pathname}`; } catch {}
+    return `HTTP ${exported.status()} ${type.split(';')[0]}, ${attachment ? 'sent as a file' : 'not sent as a file'}${to}`;
+  };
+  if (exported.status() >= 300) throw Error(`Watchlist export answered ${answered()} instead of a file`);
+  if (!attachment && /text\/html/i.test(type)) throw Error(`Watchlist export answered HTTP ${exported.status()} ${type.split(';')[0]} instead of a file`);
+  // A file Screener sends without "attachment" may be shown in the page rather than downloaded, so
+  // no download event fires: read it from the answer itself. A real download has no readable body.
+  let inline = attachment ? null : await exported.body().catch(() => null);
+  if (inline && !inline.length) inline = null;
+  let download = null;
+  if (!inline) {
+    download = await downloadPromise.catch(() => null);
+    if (!download) throw Error(`Watchlist export answered ${answered()} but no file arrived within ${EXPORT_DOWNLOAD_TIMEOUT_MS / 1000} s (${new URL(page.url()).pathname})`);
+    if (await download.failure()) throw Error('Watchlist export download failed');
+  } else console.log(JSON.stringify({ stage: 'watchlist export', note: `read from the answer itself (${answered()})` }));
   const chunks = [];
-  const stream = await download.createReadStream();
   let bytes = 0;
-  for await (const chunk of stream) {
-    bytes += chunk.length;
-    if (bytes > MAX_PAGE_BYTES) throw Error('Watchlist export exceeds its limit');
-    chunks.push(chunk);
+  if (inline) {
+    if (inline.length > MAX_PAGE_BYTES) throw Error('Watchlist export exceeds its limit');
+    chunks.push(inline);
+  } else {
+    const stream = await download.createReadStream();
+    for await (const chunk of stream) {
+      bytes += chunk.length;
+      if (bytes > MAX_PAGE_BYTES) throw Error('Watchlist export exceeds its limit');
+      chunks.push(chunk);
+    }
+    await download.delete().catch(() => {});
   }
-  await download.delete().catch(() => {});
   stage = 'watchlist export parsing';
   const records = parseWatchlistExport(Buffer.concat(chunks));
   // The full export determines membership. The verified management page supplies URLs for
