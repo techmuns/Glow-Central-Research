@@ -1235,8 +1235,10 @@ weights ≈100%, valid ISINs, no unexplained fund drop, share-count jumps explai
 otherwise it stays at its last good month with the reason on the Coverage row. Reviewed exceptions:
 `scripts/fixtures/mf-holdings/exceptions.json`. A month the store already holds is never re-sent. A
 site that forbids programs (Jio BlackRock, Bandhan's terms) is never read directly: a person drops its
-file into the `mf-holdings-drops` release. Never commit raw files. See *Our own holdings collector* in
-`docs/MUTUAL-FUNDS.md`; `verify-mf-holdings.mjs` is the test. The All Schemes / Category Performance
+file into the `mf-holdings-drops` release, as the house's own `.xlsx` unchanged
+(`scripts/lib/mf-amc-workbook.mjs`, 21 Dec 2026) or the open data's CSV. No gap house's site clearly
+allows a program (see the MF doc), so no direct reader exists. Never commit raw files. See *Our own holdings collector* in
+`docs/MUTUAL-FUNDS.md`; `verify-mf-holdings.mjs` and `verify-mf-amc-workbook.mjs` are the tests. The All Schemes / Category Performance
 returns API (`fund-returns.js`) still reads AmfiBeas's returns and stopped at 25 Nov 2026.
 
 ### The macro series store — two tabs that measure nothing (GLOW-OWNED)

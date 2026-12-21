@@ -936,6 +936,18 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   "refused" after it became readable — a good read now clears it; (4) a page a site's robots file forbids
   is remembered for a week instead of re-asking every 2 hours; (5) a robots file that broke off mid-read
   crashed the whole news walk — it is now "unknown, try next run".
+- **21 Dec 2026 — Mutual Funds PR 2: fund houses' own Excel files, dropped by a person** — the user
+  asked for direct readers for the remaining gaps, only from sites that allow it. Checked each site's
+  robots.txt and terms (quoted in the PR): Carnelian's robots.txt blocks the file path; Choice, Franklin,
+  Lakshya, Marcellus and Nuvama forbid robots or automated access; Sundaram and Unifi forbid copying.
+  Motilal, Groww and Tata allow the path but allow copies only for "own needs" / "personal,
+  non-commercial use" — the owner's call, so no direct reader is built for any house. Marcellus and
+  Nuvama publish no monthly portfolio yet. What PR 2 does: a person can now drop a house's own `.xlsx`
+  unchanged into the `mf-holdings-drops` release (before, only a hand-made CSV). Tested on three real
+  November files (read once, not committed): Motilal 97/97 funds identical to the open data; Groww
+  61/62, and the 62nd — the fund whose header sits a column off, which is why Groww is held at October
+  — now reads 100%, so a Groww drop publishes November; Tata 63/68 identical and the other 5 add to the
+  file's own 100%. Shown to the user before merging. Test: `verify-mf-amc-workbook.mjs`.
 
 ## Full transcript (as shared by the user, unedited)
 

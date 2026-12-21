@@ -216,15 +216,43 @@ crosswalk of AmfiBeas's names). A fund-month the store already holds is not sent
 keeps every month it holds and adds the new ones. A fund house only AmfiBeas carried (Choice,
 Marcellus, Nuvama) keeps its last stored month, named "not in the open data".
 
-**A file a person drops.** For a fund house whose site forbids programs (Jio BlackRock) or is not in
-the open data, a person attaches its monthly file, converted to the open data's 15 columns
-(`amc, period, as_on, scheme, sheet, section, subsection, name, isin, industry_rating, quantity,
-market_value_lakh, pct_nav, ytm, source`), to this repository's release **`mf-holdings-drops`**,
-named `<slug>--<YYYY-MM>--<name>.csv` (for example `jio-blackrock--2026-11--portfolio.csv`). The next
-run reads it, applies the same checks, and uses it for the months it carries, in place of the open
-data's copy of those months. Drop the house's whole month, not part of it. Locally,
-the same file goes in `data-drops/mutual-funds/<slug>/<YYYY-MM>/` (ignored by git). Excel files are
-not read yet (PR 2).
+**A file a person drops.** For a fund house whose site forbids programs or is not in the open data,
+a person attaches the house's own monthly portfolio workbook **exactly as the house publishes it**
+(`.xlsx`) to this repository's release **`mf-holdings-drops`**, named `<slug>--<YYYY-MM>--<name>.xlsx`
+(for example `sundaram--2026-11--portfolio.xlsx`). A CSV in the open data's 15 columns (`amc, period,
+as_on, scheme, sheet, section, subsection, name, isin, industry_rating, quantity, market_value_lakh,
+pct_nav, ytm, source`) still works, named `.csv`. The next run reads it, applies the same five
+checks, and uses it for the months it carries, in place of the open data's copy of those months.
+Drop the house's whole month, not part of it. Locally, the same file goes in
+`data-drops/mutual-funds/<slug>/<YYYY-MM>/` (ignored by git). Never commit a dropped file.
+
+`scripts/lib/mf-amc-workbook.mjs` reads the workbook (21 Dec 2026): one sheet per scheme, found by a
+header row naming ISIN, instrument name, market value and % to net assets; the scheme name from the
+sheet's title lines or the workbook's index sheet; the date from its "Portfolio as on" line. Holdings
+are reproduced as printed; cash and receivable lines are kept for the weight check; totals and the
+notes under the grand total are not holdings. Three readings are stated, not guessed: a % column
+stored as a fraction is read as one only when the fund's weights add to about 1; an interest-rate
+swap's notional and a short futures leg listed among the holdings keep their quantity and value but
+carry no share of net assets (the file's own portfolio total leaves them out); and a header printed
+one column away from its rows is read where the ISINs pass the check digit, and the run's log names
+the sheet. A value whose unit (lakh or crore) the header does not state, or a scheme sheet with no
+name, is refused and holds that month back. An old-format `.xls` is named in the log: save it as
+`.xlsx` and drop it again.
+
+Checked on 21 Dec 2026 against three houses' own November files (read once by hand, not committed):
+Motilal Oswal 97 of 97 funds identical to the open data; Groww 61 of 62 identical, and the 62nd (the
+Nifty Smallcap 250 Index Fund, whose header sits one column off) now adds to 100% where the open data
+reads 0%, so a Groww drop publishes November; Tata 63 of 68 identical, and the other 5 add to exactly
+the file's own 100% where the open data falls short. Motilal stays held at October with a drop too: its
+own November file lacks the Asset Allocation Passive FoF - Conservative.
+
+**Which fund house sites may be read by a program (21 Dec 2026).** None of the gap houses' sites
+clearly allows it, so no direct reader is built. Carnelian's robots.txt disallows the file path;
+Choice, Franklin Templeton, Lakshya, Marcellus and Nuvama forbid robots or automated access in their
+terms; Sundaram and Unifi forbid copying. Motilal Oswal, Groww and Tata allow the path and have no
+anti-robot clause, but allow copies only for "own needs" or "non-commercial and/or personal use", so
+reading them is the owner's decision. Marcellus and Nuvama publish no monthly portfolio at all yet.
+Lakshya and Franklin publish `.xls`, which must be saved as `.xlsx` before dropping.
 
 **Shares outstanding.** AmfiBeas's last share-count estimates are kept, with their date, in
 `scripts/fixtures/mf-holdings/shares-outstanding-2026-10-15.json`; direct NSE/BSE counts still come
@@ -235,7 +263,7 @@ per fund, but its website terms forbid "aggregating, copying or duplicating in a
 content", so it is not read directly. It stays marked partial until the owner decides (a dropped file
 works today).
 
-`node scripts/verify-mf-holdings.mjs` is the offline test.
+`node scripts/verify-mf-holdings.mjs` and `node scripts/verify-mf-amc-workbook.mjs` are the offline tests.
 
 ## Initial evidence and limits (20 September 2026)
 

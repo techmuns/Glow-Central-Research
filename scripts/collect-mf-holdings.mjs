@@ -16,9 +16,11 @@
 //                      refresh company share counts (the 1st of the month)
 //   MF_HOLDINGS_ASSETS_DIR / MF_HOLDINGS_MANIFEST_DIR  read local copies instead (offline runs)
 //   MF_HOLDINGS_DROPS  a folder where a person drops a fund house's own file (default
-//                      data-drops/mutual-funds): <slug>/<YYYY-MM>/<file>.csv, in the open data's
-//                      15-column layout — for houses whose terms forbid programs (Jio BlackRock,
-//                      Bandhan)
+//                      data-drops/mutual-funds): <slug>/<YYYY-MM>/<file>.xlsx, the house's monthly
+//                      portfolio workbook exactly as it publishes it (scripts/lib/mf-amc-workbook.mjs
+//                      reads it), or <file>.csv in the open data's 15-column layout — for houses whose
+//                      terms forbid programs (Jio BlackRock, Bandhan, and every gap house checked on
+//                      21 Dec 2026). An old-format .xls is named as unread: save it as .xlsx first.
 //
 // Rules (owner, 20 Dec 2026): nothing stored is deleted or replaced; a house whose newest month
 // fails a check is held at its last good month with the date and the reason; raw files are never
@@ -31,6 +33,7 @@ import { pipeline } from 'node:stream/promises';
 import { Readable } from 'node:stream';
 import { buildAmc, feedFiles, OPEN_DATA, RESOLVE_FROM, slugOf, csvParser, holdingsCollector } from './lib/mf-open-holdings.mjs';
 import { readAsset, readJson, writeJsonAtomic } from './lib/mf-open-holdings-io.mjs';
+import { workbookRows, rowsCsv } from './lib/mf-amc-workbook.mjs';
 import { targetMonth } from '../worker/mutual-funds-model.mjs';
 
 const RELEASE_API = `https://api.github.com/repos/${OPEN_DATA.repository}/releases/tags/${OPEN_DATA.release}`;
@@ -118,31 +121,50 @@ export function maturedBy(name, month) {
   return false;
 }
 
-// A dropped file, in the open data's 15-column layout, for one house and month. Rows the reader
-// cannot parse are counted against the folder's month (Codex review on #1711), so a dropped month
-// with a lost row is held back rather than published as complete without it.
+// A dropped file for one house and month: the house's own workbook (.xlsx), or a CSV in the open
+// data's 15-column layout. Rows the reader cannot parse are counted against the folder's month
+// (Codex review on #1711), and so is a scheme sheet the workbook reader refuses, so a dropped month
+// with a lost row or fund is held back rather than published as complete without it. A file no
+// reader can open is named in `files`, so a drop that changed nothing says why.
 export async function readDrops(dir) {
-  const out = new Map(), unread = new Map();
-  if (!dir || !fs.existsSync(dir)) return { drops: out, unread };
+  const out = new Map(), unread = new Map(), files = [];
+  if (!dir || !fs.existsSync(dir)) return { drops: out, unread, files };
+  const lose = (slug, month, n) => { const u = unread.get(slug) || unread.set(slug, new Map()).get(slug); u.set(month, (u.get(month) || 0) + n); };
   for (const slug of fs.readdirSync(dir).filter(s => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s))) {
     if (!fs.statSync(path.join(dir, slug)).isDirectory()) continue;
     for (const month of fs.readdirSync(path.join(dir, slug)).filter(m => /^20\d\d-\d\d$/.test(m)).sort()) {
-      for (const f of fs.readdirSync(path.join(dir, slug, month)).filter(f => f.endsWith('.csv')).sort()) {
+      for (const f of fs.readdirSync(path.join(dir, slug, month)).sort()) {
+        const file = path.join(dir, slug, month, f), note = { slug, month, file: f };
+        let text = null, refused = [];
+        if (/\.csv$/i.test(f)) text = fs.readFileSync(file, 'utf8');
+        else if (/\.xlsx$/i.test(f)) {
+          try {
+            const read = workbookRows(fs.readFileSync(file), { amc: slug, month, file: f });
+            text = rowsCsv(read.rows); refused = read.refused;
+            Object.assign(note, { schemes: read.schemes.length, refused, shifted: read.schemes.filter(x => x.columnShift).map(x => `${x.sheet} (${x.columnShift > 0 ? '+' : ''}${x.columnShift})`) });
+            if (!read.schemes.length) refused = [{ reason: 'no scheme sheet found (a sheet needs ISIN, name, market value and % to net assets columns)' }];
+          } catch (error) { refused = [{ reason: `the workbook could not be read: ${error.message}` }]; }
+        } else if (/\.xls$/i.test(f)) refused = [{ reason: 'an old-format .xls: open it and save it as .xlsx, then drop it again' }];
+        else continue;
+        if (refused.length) { note.refused = refused; lose(slug, month, refused.length); }
+        files.push(note);
+        if (text === null) continue;
         // Each dropped file carries its own header and only its own month is taken from it.
         const one = holdingsCollector({ from: RESOLVE_FROM });
-        one.push(fs.readFileSync(path.join(dir, slug, month, f), 'utf8'));
+        one.push(text);
         const read = one.end(), schemes = read.months.get(month);
         if (schemes) out.set(slug, merge(out.get(slug), month, schemes));
         // A row whose month cannot be read, in a file filed under one month, is that month's.
         const lost = (read.badByMonth.get(month) || 0) + read.unplacedRows;
-        if (lost) { const u = unread.get(slug) || unread.set(slug, new Map()).get(slug); u.set(month, (u.get(month) || 0) + lost); }
+        if (lost) lose(slug, month, lost);
       }
     }
   }
-  return { drops: out, unread };
+  return { drops: out, unread, files };
 }
 // On GitHub the drop folder is a release of this repository (MF_HOLDINGS_DROPS_RELEASE,
-// "<owner>/<repo>@<tag>"): a person attaches "<slug>--<YYYY-MM>--<name>.csv" to it in the browser.
+// "<owner>/<repo>@<tag>"): a person attaches "<slug>--<YYYY-MM>--<name>.xlsx" (or .csv) to it in the
+// browser.
 // Nothing dropped is committed.
 export async function fetchDrops({ release, dir, fetcher = fetch, token = null }) {
   const m = /^([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)@([A-Za-z0-9_.-]+)$/.exec(release || '');
@@ -152,7 +174,7 @@ export async function fetchDrops({ release, dir, fetcher = fetch, token = null }
   catch (error) { return { files: 0, reason: error.status === 404 ? 'no-drops' : 'unavailable' }; }
   let files = 0;
   for (const a of body.assets || []) {
-    const n = /^([a-z0-9]+(?:-[a-z0-9]+)*)--(20\d\d-\d\d)--([A-Za-z0-9_.-]+\.csv)$/.exec(a.name || '');
+    const n = /^([a-z0-9]+(?:-[a-z0-9]+)*)--(20\d\d-\d\d)--([A-Za-z0-9_.-]+\.(?:csv|xlsx|xls))$/i.exec(a.name || '');
     if (!n || !(a.size > 0 && a.size <= 64 * 1024 * 1024)) continue;
     const target = path.join(dir, n[1], n[2], n[3]);
     fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -278,7 +300,8 @@ export async function collect({ env = process.env, fetcher = fetch, now = Date.n
   // November the open data holds (Codex review on #1711).
   const dropDir = path.resolve(env.MF_HOLDINGS_DROPS || 'data-drops/mutual-funds');
   if (env.MF_HOLDINGS_DROPS_RELEASE) report.drops = await fetchDrops({ release: env.MF_HOLDINGS_DROPS_RELEASE, dir: dropDir, fetcher, token: env.GITHUB_TOKEN || null });
-  const { drops, unread: dropUnread } = await readDrops(dropDir);
+  const { drops, unread: dropUnread, files: dropFiles } = await readDrops(dropDir);
+  report.dropFiles = dropFiles;
   for (const [slug, months] of drops) {
     // Every dropped month is merged and checked, whether or not it is newer than the open data's
     // newest: a complete dropped November must replace a half-read open-data November (Codex
@@ -338,5 +361,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (feed.coverage.directory.status !== 'ok') console.warn(`${process.env.GITHUB_ACTIONS === 'true' ? '::warning::' : ''}Open-data release list unavailable (${feed.coverage.directory.reason}); built from cached files.`);
   // Not a failure of this step: the feed is still written from the cached copies, and the
   // workflow's last step fails the run so recovery tries the download again.
+  for (const d of report.dropFiles || []) {
+    if (d.refused?.length) console.warn(`${process.env.GITHUB_ACTIONS === 'true' ? '::warning::' : ''}Dropped file ${d.slug}/${d.month}/${d.file}: ${d.refused.map(r => (r.sheet ? `${r.sheet}: ` : '') + r.reason).join('; ')}; that month is held back.`);
+    else console.log(`Dropped file ${d.slug}/${d.month}/${d.file} read${d.schemes ? ` (${d.schemes} schemes)` : ''}.${d.shifted?.length ? ` Read a column over, where its ISINs are: ${d.shifted.join(', ')}.` : ''}`);
+  }
   if (report.downloadFailures.length) console.warn(`${process.env.GITHUB_ACTIONS === 'true' ? '::warning::' : ''}Could not download: ${report.downloadFailures.join(', ')}; their cached copies are shown and named on their rows.`);
 }
