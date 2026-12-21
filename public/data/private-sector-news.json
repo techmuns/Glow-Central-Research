@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-20T23:40:37.787Z",
+ "newsCapturedAt": "2026-12-21T02:20:25.193Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/microsofts-nadella-urges-cheaper-ai-access-for-cybersecurity-defenders-5767273",
+     "title": "Microsoft’s Nadella urges cheaper AI access for cybersecurity defenders",
+     "url": "https://in.investing.com/news/stock-market-news/microsofts-nadella-urges-cheaper-ai-access-for-cybersecurity-defenders-5767273",
+     "publisher": "Investing.com",
+     "at": "2026-12-20T20:16:11.000Z",
+     "firstSeenAt": "2026-12-21T02:06:25.515Z",
+     "term": "cybersecurity"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/brazil-risks-losing-10-billion-in-data-centre-projects-over-tax-delays-126122000095_1.html",
      "title": "Brazil risks losing $10 billion in data centre projects over tax delays",
@@ -818,15 +827,6 @@
      "at": "2026-12-10T03:18:02.000Z",
      "firstSeenAt": "2026-12-10T04:36:44.461Z",
      "term": "data centre"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/india-it-stocks-ai-bubble-cybersecurity-quantum-computing-cryptography-11796633137436.html",
-     "title": "India's IT services firms sniff Y2K redux amid cybersecurity worries",
-     "url": "https://www.livemint.com/market/stock-market-news/india-it-stocks-ai-bubble-cybersecurity-quantum-computing-cryptography-11796633137436.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T00:00:12.000Z",
-     "firstSeenAt": "2026-12-08T02:14:06.258Z",
-     "term": "cybersecurity"
     }
    ]
   },
@@ -1282,8 +1282,53 @@
    ]
   },
   "AI": {
-   "count": 413,
+   "count": 417,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ceo-satya-nadella-calls-for-ai-industry-reset-to-strengthen-cyber-defence/articleshow/136907942.cms",
+     "title": "Nadella wants AI to fight AI cyberattacks",
+     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ceo-satya-nadella-calls-for-ai-industry-reset-to-strengthen-cyber-defence/articleshow/136907942.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-21T01:46:29.000Z",
+     "firstSeenAt": "2026-12-21T02:20:25.193Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/companies-start-ups-jungle-ventures-atomberg-ipo-india-ai-deeptech-investment-strategy-126122000289_1.html",
+     "title": "Jungle Ventures sees Atomberg's $1 billion IPO as blueprint for AI startups",
+     "url": "https://www.business-standard.com/companies/news/companies-start-ups-jungle-ventures-atomberg-ipo-india-ai-deeptech-investment-strategy-126122000289_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T00:30:15.000Z",
+     "firstSeenAt": "2026-12-21T02:06:25.515Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense-11797811721607.html",
+     "title": "Microsoft CEO Satya Nadella takes aim at AI labs pricing for cyber defense",
+     "url": "https://www.livemint.com/companies/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense-11797811721607.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T00:08:41.000Z",
+     "firstSeenAt": "2026-12-21T02:06:25.515Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/microsofts-nadella-urges-cheaper-ai-access-for-cybersecurity-defenders-5767273",
+     "title": "Microsoft’s Nadella urges cheaper AI access for cybersecurity defenders",
+     "url": "https://in.investing.com/news/stock-market-news/microsofts-nadella-urges-cheaper-ai-access-for-cybersecurity-defenders-5767273",
+     "publisher": "Investing.com",
+     "at": "2026-12-20T20:16:11.000Z",
+     "firstSeenAt": "2026-12-21T02:06:25.515Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/wall-st-futures-steady-as-investors-weigh-ai-concerns-fed-outlook-5767236",
+     "title": "Wall St futures steady as investors weigh AI concerns, Fed outlook",
+     "url": "https://in.investing.com/news/stock-market-news/wall-st-futures-steady-as-investors-weigh-ai-concerns-fed-outlook-5767236",
+     "publisher": "Investing.com",
+     "at": "2026-12-20T19:00:13.000Z",
+     "firstSeenAt": "2026-12-21T02:06:25.515Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/india-stays-plugged-into-us-ai-chip-trust-network-126122000705_1.html",
      "title": "India stays plugged into US AI chip trust network amid fresh export curbs",
@@ -1507,51 +1552,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-19T03:36:54.000Z",
      "firstSeenAt": "2026-12-19T06:11:15.097Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/business/second-google-engineer-neel-nanda-resigns-publicly-amid-ai-concerns/articleshow/136867084.cms",
-     "title": "'AI is going too fast': Google's Neel Nanda quits",
-     "url": "https://economictimes.indiatimes.com/news/international/business/second-google-engineer-neel-nanda-resigns-publicly-amid-ai-concerns/articleshow/136867084.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-19T02:18:58.000Z",
-     "firstSeenAt": "2026-12-19T06:11:15.097Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/second-google-engineer-resigns-publicly-amid-ai-concerns-11797645453062.html",
-     "title": "Second Google engineer resigns publicly amid AI concerns",
-     "url": "https://www.livemint.com/companies/second-google-engineer-resigns-publicly-amid-ai-concerns-11797645453062.html",
-     "publisher": "Mint",
-     "at": "2026-12-19T01:57:32.000Z",
-     "firstSeenAt": "2026-12-19T02:19:36.004Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/company-news/anthropic-tightens-claude-safeguards-to-curb-rapid-ai-development-5766204",
-     "title": "Anthropic tightens Claude safeguards to curb rapid AI development",
-     "url": "https://in.investing.com/news/company-news/anthropic-tightens-claude-safeguards-to-curb-rapid-ai-development-5766204",
-     "publisher": "Investing.com",
-     "at": "2026-12-18T22:52:11.000Z",
-     "firstSeenAt": "2026-12-19T13:21:40.717Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-says-two-japan-chip-materials-companies-committed-to-investing-in-india-govt-to-call-meta-on-restri",
-     "title": "Govt to call Meta on AI 'restrictive' policy",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-says-two-japan-chip-materials-companies-committed-to-investing-in-india-govt-to-call-meta-on-restrictive-policy/articleshow/136862453.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-18T19:34:38.000Z",
-     "firstSeenAt": "2026-12-18T21:09:56.561Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/micron-shares-fall-over-10-as-sales-outlook-raises-concerns-over-ai-demand/articleshow/136861284.cms",
-     "title": "Micron slides over 10% as sales outlook raises concerns over AI demand",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/micron-shares-fall-over-10-as-sales-outlook-raises-concerns-over-ai-demand/articleshow/136861284.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-18T18:19:17.000Z",
-     "firstSeenAt": "2026-12-18T19:00:43.401Z",
      "term": "AI"
     }
    ]
@@ -2058,8 +2058,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/media/entertainment/box-office-collections-soar-but-sentiments-are-not-high/articleshow/136903759.cms",
+     "title": "Box office hits highs, but sentiment stays low",
+     "url": "https://economictimes.indiatimes.com/industry/media/entertainment/box-office-collections-soar-but-sentiments-are-not-high/articleshow/136903759.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-20T18:51:47.000Z",
+     "firstSeenAt": "2026-12-21T02:20:25.193Z",
+     "term": "Box office"
+    },
     {
      "id": "investing:in.investing.com/news/general-news/dunesday-powers-to-biggest-weekend-in-north-american-box-office-history-5767147",
      "title": "‘Dunesday’ powers to biggest weekend in North American box office history",
@@ -4995,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-20T23:52:12.725Z"
+ "generatedAt": "2026-12-21T02:21:39.854Z"
 }
