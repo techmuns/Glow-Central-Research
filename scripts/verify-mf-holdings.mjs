@@ -170,6 +170,34 @@ assert.equal(behind.check.month, '2026-10'); assert.equal(behind.check.reason, '
 // A second fund count: a house read in part is never complete.
 const half = await house([...three('2026-10'), ...three('2026-11')], { expected: { count: 5, months: ['2026-10'], source: 'fixture' } });
 assert.equal(half.check.status, 'partial'); assert.equal(half.check.reason, 'fewer-funds-than-second-source'); assert.equal(half.check.secondSource.published, 2);
+// A reviewed house (Tata) whose own file adds each fund to 100%: a fund that adds to less in the
+// open data makes the house partial, named with its total. The month still publishes; arbitrage
+// funds stay excused; the same file under a house with no such entry stays complete.
+{
+  const baf = m => book('fx', m, 'Fixture Balanced Advantage Fund', 'BAF', { lastPct: 28.58 });
+  const arb = m => book('fx', m, 'Fixture Arbitrage Fund', 'ARB', { lastPct: 2 });
+  const lines = [...three('2026-10'), ...baf('2026-10'), ...arb('2026-10'), ...three('2026-11'), ...baf('2026-11'), ...arb('2026-11')];
+  const excused = { all: { weightNamePatterns: ['arbitrage'] } };
+  const reviewed = await house(lines, { exceptions: { ...excused, fx: { shortFundsMakePartial: true } } });
+  assert.equal(reviewed.check.status, 'partial'); assert.equal(reviewed.check.reason, 'funds-read-short');
+  assert.deepEqual(reviewed.check.shortFunds.map(f => [f.name.toUpperCase(), f.total]), [['BALANCED ADVANTAGE FUND', 98.58]], 'only the short fund is named, with its total');
+  assert.equal(reviewed.check.month, '2026-11'); assert.equal(reviewed.snapshot.asOfMonth, '2026-11', 'the month is still published, only shown as partial');
+  assert.equal(reviewed.check.checkedAt, null); assert(reviewed.check.partialCheckedAt, 'a partial read has its own clock');
+  const plain = await house(lines, { exceptions: excused });
+  assert.equal(plain.check.status, 'ok'); assert.equal(plain.check.shortFunds, undefined, 'a house with no reviewed entry is unchanged');
+  const whole = await house([...three('2026-10'), ...three('2026-11')], { exceptions: { fx: { shortFundsMakePartial: true } } });
+  assert.equal(whole.check.status, 'ok', 'every fund at 100%: the reviewed house is complete again');
+  const behindStore = await house([...three('2026-09'), ...baf('2026-09')], { exceptions: { fx: { shortFundsMakePartial: true } }, legacy: legacyAt('2026-10') });
+  assert.equal(behindStore.check.reason, 'not-newer-than-stored', 'open data behind the store is still reported as behind');
+  const { coverageNote } = await import('../public/js/data/mutual-funds-coverage.js');
+  assert.equal(coverageNote({ ...reviewed.check, shortFunds: [{ name: 'TATA MID CAP FUND', total: 99.05 }, { name: 'TATA MULTI ASSET ALLOCATION FUND', total: 95.28 }] }),
+    '2 funds in Nov 2026 add up to less than 100% in the open data: Tata Mid Cap Fund 99.05%, Tata Multi Asset Allocation Fund 95.28%. Shown as partial.');
+  const { reconcileSourceChecks } = await import('./lib/mutual-funds-checks.mjs');
+  const stored = { ...reviewed.check, resumeUrl: 'https://example.invalid/september.xlsx', fileFailures: [{ month: '2026-09' }], failure: { kind: 'validation-error' }, expectedFiles: 1, failedFiles: 1, byMonth: {} };
+  const kept = reconcileSourceChecks([stored], [reviewed.check])[0];
+  for (const k of ['resumeUrl', 'fileFailures', 'failure', 'expectedFiles', 'failedFiles', 'byMonth']) assert(!(k in kept), `the retired reader's ${k} is not carried onto an open-data row`);
+  assert.equal(kept.reason, 'funds-read-short'); assert.deepEqual(kept.shortFunds, reviewed.check.shortFunds);
+}
 // Not yet published: the open data is at October.
 const october = await house([...three('2026-09'), ...three('2026-10')]);
 assert.equal(october.check.reason, 'source-not-yet-published'); assert.equal(october.check.status, 'ok');

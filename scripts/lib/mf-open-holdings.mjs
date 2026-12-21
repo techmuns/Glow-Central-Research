@@ -261,6 +261,8 @@ export function monthEndDate(asOn, month) {
 const num = v => { const n = Number(String(v ?? '').replace(/,/g, '')); return v === '' || v === null || v === undefined || !Number.isFinite(n) ? null : n; };
 const matches = (patterns = [], text = '') => patterns.some(p => new RegExp(p, 'i').test(text));
 export const weightTotal = scheme => scheme.rows.reduce((s, r) => s + (num(r.pct) || 0), 0);
+// A fund's weights add to 100% within rounding: the source prints two decimals.
+const FULL_WEIGHT = 99.95;
 const quarterEnd = month => ['03', '06', '09', '12'].includes(month.slice(5));
 
 export function checkMonth({ slug, month, schemes, previous = null, history = [], exceptions = {}, matured = () => false, actions = () => false }) {
@@ -420,6 +422,14 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
   // A second count of the house's funds: a house read only in part (Bandhan's debt file) never
   // reads as complete.
   const short = expected && expected.count > 0 && schemeCount < Math.ceil(expected.count * 0.85);
+  // Reviewed per house (exceptions.json): where the house's own file is known to add each fund to
+  // 100%, a fund that adds to less in the open data makes the house partial, and is named with its
+  // total. It only ever marks a house partial; it never passes a month the checks failed.
+  const weightOk = [...(exceptions.all?.weightNamePatterns || []), ...(exceptions[slug]?.weightNamePatterns || [])];
+  const shortFunds = exceptions[slug]?.shortFundsMakePartial && latest
+    ? latest.kept.filter(s => weightTotal(s) < FULL_WEIGHT && !matches(weightOk, s.name) && !matches(weightOk, s.scheme))
+      .map(s => ({ name: s.name, total: Math.round(weightTotal(s) * 100) / 100 })).sort((a, b) => a.total - b.total || a.name.localeCompare(b.name))
+    : [];
   const findings = [...resolved.findings, ...(heldBack ? heldBack.findings.map(f => ({ ...f, month: heldBack.month })) : [])];
   let status = latest ? 'ok' : 'unavailable', reason = null;
   // The open data is behind what the store already holds: the house shows the stored month.
@@ -428,6 +438,7 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
   else if (behind) reason = 'not-newer-than-stored';
   else if (short) { status = 'partial'; reason = 'fewer-funds-than-second-source'; }
   else if (unread?.unplaced) { status = 'partial'; reason = 'unread-rows'; }
+  else if (shortFunds.length) { status = 'partial'; reason = 'funds-read-short'; }
   else if (heldBack) reason = 'held-at-last-good-month';
   else if (downloadFailed) reason = 'download-failed';
   else if (latest.month < target) reason = 'source-not-yet-published';
@@ -441,6 +452,7 @@ export function buildAmc({ asset, slug = slugOf(asset), amcName, months, legacy 
     schemeCount, reason, source: 'open-data', asset, ...(disclosureUrl ? { monthlyDisclosureUrl: disclosureUrl } : {}),
     ...(expected ? { secondSource: { ...expected, published: schemeCount } } : {}),
     ...(heldBack ? { heldBack: { month: heldBack.month, findings: heldBack.findings } } : {}),
+    ...(reason === 'funds-read-short' ? { shortFunds } : {}),
     ...(skipped.length ? { skippedMonths: skipped } : {}),
     excludedSheets: latest ? latest.excluded.length : 0,
     validationFindings: findings.length };

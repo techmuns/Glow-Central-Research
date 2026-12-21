@@ -1,5 +1,5 @@
 {
-  "note": "Reviewed exceptions to the open-data holdings checks in scripts/lib/mf-open-holdings.mjs. Each entry says why it is not an error. Add one only with its reason. None of these codes is an equity line that is counted: ownership counts only valid INE…10… share ISINs.",
+  "note": "Reviewed exceptions to the open-data holdings checks in scripts/lib/mf-open-holdings.mjs. Each entry says why it is not an error, or (shortFundsMakePartial) why a house is shown as partial rather than complete. Add one only with its reason. None of these codes is an equity line that is counted: ownership counts only valid INE…10… share ISINs.",
   "all": {
     "codeSections": [
       "deriv",
@@ -80,5 +80,9 @@
       "INE000A00005"
     ],
     "why": "Placeholder for partly paid Adani Enterprises shares."
+  },
+  "tata": {
+    "shortFundsMakePartial": true,
+    "shortFundsMakePartialWhy": "Reviewed 21 Dec 2026 by hand against Tata's own November 2026 file, which adds each of these funds to 100%: in the open data five Tata funds add to 95.28% to 99.74% (in three of them, short futures hedges sit inside the fund at negative weight). So a Tata fund that adds to less than 100% makes the house partial, named with its total, until the open data adds up."
   }
 }

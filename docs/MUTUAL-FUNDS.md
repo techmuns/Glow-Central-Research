@@ -211,6 +211,18 @@ count is compared with the most funds AmfiBeas read in its last three months
 ("Only 23 of about 78 funds read"). Some large index funds publish only every three months; that is
 not an error.
 
+**Funds that add to less than 100% (Tata, reviewed 21 Dec 2026).** Tata's own monthly file adds each
+fund to 100%, but in the open data five of its November 2026 funds add to 95.28% to 99.74% (in three,
+short futures hedges sit inside the fund at negative weight). These pass the 95–105% check, so on their
+own the house would read complete. The reviewed entry `shortFundsMakePartial` for `tata` in
+`exceptions.json` marks the house **partial** whenever a fund adds to less than 99.95%, and the
+Coverage row names each fund with its total ("5 funds in Nov 2026 add up to less than 100% in the open
+data: Tata Multi Asset Allocation Fund 95.28%, … Shown as partial."). The month still publishes, and
+arbitrage, equity-savings and segregated funds stay excused. The entry only ever marks a house partial:
+when the open data adds up again, Tata reads complete with no change here. A row built by this
+collector no longer carries the retired AmfiBeas reader's file failures (Tata showed a September 2026
+file failure under its November row).
+
 **Nothing stored is replaced.** Each fund keeps the name the retained store files it under (the
 crosswalk of AmfiBeas's names). A fund-month the store already holds is not sent again; the store
 keeps every month it holds and adds the new ones. A fund house only AmfiBeas carried (Choice,
