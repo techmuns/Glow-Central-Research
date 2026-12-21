@@ -1221,6 +1221,19 @@
    "quote": "Founded in 2021 by Manas Pathak and Palash Panja, EarthEn develops thermal energy storage solutions that help industries recover and reuse waste heat.",
    "confidence": "high"
   },
+  "epicurerobotics": {
+   "name": "Epicure Robotics",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Robotics",
+   "businessModel": "B2C",
+   "what": "Builds robotic kiosks that automatically prepare fresh smoothies and food/beverages for consumers",
+   "url": "https://epicurerobotics.com/",
+   "publisher": "epicurerobotics.com",
+   "quote": "India’s first smart automated kiosk for fresh, personalized fruit smoothies and protein shakes, blended in 99 seconds",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-21T06:15:07.685Z"
+  },
   "exmyb": {
    "name": "ExMyB",
    "sector": "Enterprise Tech",
@@ -2212,6 +2225,19 @@
    "quote": "Lurny, an innovative AI-powered knowledge content creation and sharing platform with the world’s largest 2-minute micro lessons collection has recently raised an undisclosed amount as part of its $100k pledge fundraising strategy.",
    "confidence": "high"
   },
+  "lymph": {
+   "name": "Lymph Labs",
+   "sector": "AI",
+   "subsector": "Application Layer (Health Tech)",
+   "businessModel": "B2B",
+   "what": "Builds an AI-powered medical evidence/knowledge platform that helps doctors search, summarise and cite medical information",
+   "url": "https://www.business-standard.com/companies/news/upgrad-makes-first-venture-investment-with-38-crore-bet-on-lymph-labs-126122100204_1.html",
+   "publisher": "business-standard.com",
+   "quote": "a deep-tech AI startup building a medical evidence platform for Indian doctors",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-21T06:15:07.685Z"
+  },
   "magic": {
    "name": "Magic",
    "subsector": "Application Layer",
@@ -2461,6 +2487,19 @@
    "quote": "Founded in 2022, Style Union sells apparels for men, women and kids through its own website as well as offline stores.",
    "confidence": "high",
    "note": "Name is the parent entity Nexon Omniverse Ltd; the brand is Style Union."
+  },
+  "nootie": {
+   "name": "Nootie",
+   "sector": "Consumer Services",
+   "subsector": "Pet Care Services",
+   "businessModel": "D2C",
+   "what": "A pet care brand selling pet food, treats, grooming products and accessories for dogs and cats",
+   "url": "https://www.nootie.in/",
+   "publisher": "nootie.in",
+   "quote": "Nootie is a science-backed pet care brand offering human-grade meals, functional supplements, treats, grooming essentials, and wellness products for dogs & cats in India",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-21T06:15:07.685Z"
   },
   "odoc": {
    "name": "oDoc",
@@ -4662,8 +4701,23 @@
     "name": "Wholly-Owned Subsidiary",
     "at": "2026-12-20T16:18:59.664Z",
     "result": "not-a-startup-deal"
+   },
+   "lymph": {
+    "name": "Lymph Labs",
+    "at": "2026-12-21T06:15:07.685Z",
+    "result": "found"
+   },
+   "nootie": {
+    "name": "Nootie",
+    "at": "2026-12-21T06:15:07.685Z",
+    "result": "found"
+   },
+   "epicurerobotics": {
+    "name": "Epicure Robotics",
+    "at": "2026-12-21T06:15:07.685Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-20T16:18:59.664Z"
+  "lastRunAt": "2026-12-21T06:15:07.685Z"
  }
 }
