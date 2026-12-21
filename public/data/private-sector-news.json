@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T09:16:38.523Z",
+ "newsCapturedAt": "2026-12-21T09:30:33.432Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4309,7 +4309,7 @@
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 118,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/nse-jio-platforms-lg-electronics-could-enter-large-cap-club-in-amfi-rejig-2027-check-full-list-11797841936552.html",
@@ -4697,7 +4697,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 40,
+   "count": 39,
    "items": [
     {
      "id": "mint:www.livemint.com/money/couple-pays-5-2-lakh-for-a-26-lakh-bungalow-in-2018-finds-no-construction-after-4-years-wins-refund-with-interest-11797618706535.html",
@@ -5022,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T09:17:45.976Z"
+ "generatedAt": "2026-12-21T09:31:48.989Z"
 }
