@@ -61,6 +61,14 @@ assert.match(retained.rows.find(row => row.ticker === 'ALPHA').error, /source un
 const reopened = companyMarketLookup({ quotes: retained });
 assert.equal(reopened.read({ ticker: 'ALPHA' }, priceInfo).cmp, 120, 'a new session retains the last good quote after a per-company failure');
 assert.match(reopened.read({ ticker: 'ALPHA' }, priceInfo).quoteLabel, /Retained.*2026-10-19/);
+// The CMP cell prints its label under the price, so a check time reads as a time, never a raw timestamp.
+const iso = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+const saved = lookup.read({ isin: bseIsin }, priceInfo);
+assert.equal(saved.cmp, 23, 'a BSE-only company shows the Screener saved price');
+assert.match(saved.quoteLabel, /checked 21 Oct, 03:30 pm IST/, 'the saved price\'s check time is shown in IST');
+assert.doesNotMatch(saved.quoteLabel, iso, 'no raw timestamp in the saved-price label');
+const retainedLabel = reopened.read({ ticker: 'ALPHA' }, priceInfo).quoteLabel;
+if (/attempted/.test(retainedLabel)) assert.doesNotMatch(retainedLabel, iso, 'no raw timestamp in the retained-quote label');
 
 const screen = `<html><p>1 results found: Showing page 1 of 1</p><textarea name="query">Market Capitalization &gt;1</textarea>
 <table class="data-table"><tr><th>S.No.</th><th>Company</th><th data-tooltip="Current Price">CMP Rs.</th><th data-tooltip="Market Capitalization">Market cap Rs.Cr.</th></tr>
