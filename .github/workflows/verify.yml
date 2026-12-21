@@ -10,8 +10,12 @@ on:
     # repository key, whose pushes do, and at a capture every half hour that would be ~100 full
     # suites a day on the org's 20 shared job slots. A pull request that changes data still runs
     # Verify as a pull request, and a push that changes any code file runs it as before.
+    # The funnel universe job also saves its two walk checkpoints under scripts/fixtures/ (21 December
+    # 2026); they are data too, and only that job writes them.
     paths-ignore:
       - "public/data/**"
+      - "scripts/fixtures/funnel-universe-rich.json"
+      - "scripts/fixtures/tracked-universe.csv"
 
 # Only the current revision of a development branch needs this full suite.
 # Main verification retains its runs; this does not cancel source collectors.

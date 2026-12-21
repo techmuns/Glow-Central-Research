@@ -281,6 +281,11 @@ export const failedSteps = (job, { cwd = process.cwd() } = {}) => {
   const file = path.join(stateDir(cwd, job), 'failed-steps');
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];
 };
+// After a save: a run with a --keep-going step that failed ends failed, naming it, once its data is saved.
+export function finishSave(job, { cwd = process.cwd() } = {}) {
+  const failed = failedSteps(job, { cwd });
+  if (failed.length) fail(`What was read is saved, but ${failed.length} step(s) failed this run: ${failed.join('; ')}.`);
+}
 
 // ---------------------------------------------------------------------------------------------
 // save
@@ -446,8 +451,7 @@ async function main(argv) {
   if (command === 'save') {
     const o = options(rest, ['message', 'paths', 'follow-ups']);
     await save(job, { message: (o.message || []).join(' '), paths: o.paths || [], followUps: o['follow-ups'] || [] });
-    const failed = failedSteps(job);
-    if (failed.length) fail(`What was read is saved, but ${failed.length} step(s) failed this run: ${failed.join('; ')}.`);
+    finishSave(job);
     return 0;
   }
   fail('Usage: node .munshot/job.mjs prepare|run|save <job> …');

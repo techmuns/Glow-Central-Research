@@ -1,6 +1,7 @@
-# Glow jobs on Munshot Actions — batch 1
+# Glow jobs on Munshot Actions — batches 1 and 2
 
-Thirteen data jobs that run on GitHub Actions today also have a Munshot Actions job.
+Nineteen data jobs that run on GitHub Actions today also have a Munshot Actions job: thirteen in
+batch 1 and six in batch 2 (see *Batch 2* below).
 
 **Nothing may be started on Munshot from this repository, on any branch** — not `main`, not
 `munshot-launcher`. Munshot downloads **every branch** of the repository a job is started on, not
@@ -180,6 +181,81 @@ would rather Munshot add curl to the runner image, do that and the step does not
 Memory: each job has a 4 GB limit. The heaviest process measured (the RSS capture) peaked at about
 600 MB; with the launcher the news split works on the checked-out news files only.
 
+## Batch 2 (21 December 2026)
+
+Six more jobs, made the same way as batch 1: the same scripts, the same launcher, the same save rules
+and the same follow-ups as the GitHub copies, with timers in Indian time at the same moments. Their
+files are in `munshot-launcher/.munshot/workflows/` beside batch 1. **launcher.mjs did not change**, so
+nothing new has to be copied to `techmuns/glow-central-munshot` for them.
+
+| Job | Munshot timer (IST) | GitHub timer (UTC) | Keys it needs | Notes |
+| --- | --- | --- | --- | --- |
+| technicals-refresh | `0 7 * * 1-5` | `30 1 * * 1-5` | `GCR_MUNS_TOKEN`, `GCR_GITHUB_TOKEN` | the scrape only; its market-caps job stays on GitHub (below) |
+| price-move-verify | `30 8-20 * * 1-5` | `0 3-15 * * 1-5` | `GCR_MUNS_TOKEN`, `GCR_GITHUB_TOKEN` | moves with technicals-refresh |
+| private-company-sectors | `41 * * * *` (hourly) | `41 * * * *` (hourly) | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
+| framework-answers-refresh | `53 9 * * *` | `23 4 * * *` | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
+| metric-history-refresh | `5 1-3 * * *` (3 runs a day) | `53 0 * * *` (1 run) | `GCR_SCREENER_USERNAME`, `GCR_SCREENER_PASSWORD`, `GCR_GITHUB_TOKEN` | browser; split |
+| funnel-universe-refresh | `35 3-5 * * 0` (3 runs on Sunday) | `23 1 * * 0` (1 run) | `GCR_SCREENER_USERNAME`, `GCR_SCREENER_PASSWORD`, `GCR_GITHUB_TOKEN` | browser; split |
+
+**Keys.** Munshot's saved keys are shared by every project there, so these jobs use only the `GCR_`
+names: `GCR_GITHUB_TOKEN` (the save step only), `GCR_MUNS_TOKEN`, `GCR_SCREENER_USERNAME`,
+`GCR_SCREENER_PASSWORD` and `GCR_CLAUDE_KEY`. Each is given, under the name its script reads
+(`MUNS_TOKEN`, `SCREENER_USERNAME`, `SCREENER_PASSWORD`, `CLAUDE_KEY`), only to the step that needs it,
+and that step names it with `--keys`. The launcher removes every other key from that step, never prints
+one, and **stops the step with a message naming the missing key** if it is not saved; the job then
+saves nothing. Both AI jobs run on `CLAUDE_KEY` on GitHub today (their logs show `CLAUDE_KEY` set and
+`AWS_BEARER_TOKEN_BEDROCK` empty), so the Munshot copies use `GCR_CLAUDE_KEY`.
+
+**The browser jobs** (metric-history-refresh, funnel-universe-refresh) start with
+`start <job> --needs playwright`: the launcher, as root, installs the GitHub copy's pinned Playwright
+(1.62.1) and its Chromium **beside the temporary copy, outside the checkout**, and `cleanup` deletes
+it with the copy. `--with-deps` adds the system libraries Chromium needs through Debian's `apt` once;
+those stay on the machine.
+
+**Long walks split into shorter runs.** Munshot has two machines, shared with other projects, and these
+two walks take 40 to 47 minutes on GitHub. Both resume where the last run stopped, so each Munshot run
+is limited to 13 to 15 minutes of walking (a 30-minute time limit) and runs three times at quiet hours
+in India, so the total work is the same:
+
+- metric-history-refresh: 01:05, 02:05 and 03:05 IST every day, `MH_BUDGET_MIN` 15 each (GitHub: one
+  run at 06:23 IST with 45).
+- funnel-universe-refresh: 03:35, 04:35 and 05:35 IST every Sunday, `FUNIV_BUDGET_MS` 760000 each
+  (GitHub: one run at 06:53 IST with 2280000). Its first step (the Screener universe export) runs in
+  each of the three runs, so Screener is asked for that export three times on Sunday instead of once.
+  Its one save carries the four paths both GitHub commits carry; two of them are fixtures under
+  `scripts/fixtures/`, which `verify.yml` ignores on push, as it does `public/data/`.
+
+**market-caps stays on GitHub.** technicals-refresh has a second GitHub job, market-caps, on the same
+timer. It is not copied: `public/data/market-caps.json` is in `announcement-index-refresh.yml`'s push
+filter, so a Munshot save (made with `GCR_GITHUB_TOKEN`, a person's token) would start Announcement
+index refresh one extra time; GitHub's own token never starts a job. `scripts/verify-munshot-jobs.mjs`
+checks that this reason still holds. **Keep technicals-refresh's GitHub timer on** until market caps
+has another home (for example a small change so that job ignores the save account's pushes, which
+needs the owner's yes).
+
+**Racing for the same files.** technicals-refresh and price-move-verify share one group
+(`data-refresh`) on each side and both write `technicals.json`, `company-quotes.json` and
+`price-move-checks.json`; series-refresh on GitHub writes `technicals.json` and `company-quotes.json`
+too. These files are one-line JSON, so two different edits always conflict: a GitHub writer's
+`git rebase origin/main` stops and the push fails, and a Munshot save refuses when main has changed one
+of its files since the copy was made. A lost race is one red run; newer data is never overwritten.
+Turn the two jobs' GitHub timers off **together**, as for the two news jobs.
+
+**Paid AI on both sides.** While both timers are on, each AI job can run twice:
+
+- private-company-sectors: the cap of 60 lookups a day is counted from the saved file, so it is shared
+  by both copies (the two timers are 30 minutes apart: :41 IST on Munshot, :11 IST on GitHub).
+- framework-answers-refresh: both copies fire at 09:53 IST, read the same saved file and answer the
+  same up to 120 companies; one save loses the race, so those answers are bought twice and one copy is
+  thrown away. **Turn its GitHub timer off the day its Munshot timer goes on.**
+
+**Follow-ups.** technicals-refresh starts alert-pool-refresh, announcement-index-refresh and
+theme-tracker after its save; price-move-verify starts alert-pool-refresh. Newsletter processing also
+follows the data refresh on GitHub; it is reached without a dispatch, because its own timer checks every
+five minutes whether a brief is due.
+
+Munshot ignores `upload-artifact`; the short diagnostics the GitHub copies upload are in the step logs.
+
 ## Switching a job on
 
 1. Make sure `GCR_GITHUB_TOKEN` is saved in Munshot.
@@ -216,6 +292,9 @@ Two extra steps for the jobs other jobs start:
   on Munshot and the other on GitHub they would race for those files, and every lost race is a red
   run (nothing is overwritten, but the alarms are noise).
 - **private-market-funding-copy** stays on GitHub: never turn its GitHub timer off.
+- **technicals-refresh and price-move-verify** write the same files: turn their GitHub timers off
+  together, and keep technicals-refresh's until market caps has another home (see *Batch 2*).
+- **framework-answers-refresh**: turn its GitHub timer off the day its Munshot timer goes on.
 
 ## Note
 

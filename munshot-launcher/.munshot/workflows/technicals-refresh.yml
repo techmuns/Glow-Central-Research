@@ -8,9 +8,13 @@
 # GCR_GITHUB_TOKEN; never over newer data), then deletes the copy. The timer is the GitHub one
 # written in Indian time (Munshot reads IST, GitHub UTC). The GitHub copy stays on, timer included,
 # until the owner switches it off; see .munshot/README.md on main.
-# Keys: GCR_MUNS_TOKEN (the capture step, as MUNS_TOKEN) and GCR_GITHUB_TOKEN (the save steps only).
+# Keys: GCR_MUNS_TOKEN (the capture step, as MUNS_TOKEN) and GCR_GITHUB_TOKEN (the save step only).
 # It moves with price-move-verify: both write technicals.json, company-quotes.json and
 # price-move-checks.json (series-refresh on GitHub writes them too). A save never overwrites newer data.
+# Only the GitHub copy's first job (the scrape) is copied here. Its second job, the market caps, stays
+# on GitHub: public/data/market-caps.json is in announcement-index-refresh.yml's push filter, so a save
+# with GCR_GITHUB_TOKEN (a person's token) would start that job one extra time, which GitHub's own
+# token never does. See .munshot/README.md on main.
 name: "Data refresh (Munshot)"
 
 env:
@@ -58,25 +62,3 @@ jobs:
       - name: "Delete the temporary copy of main"
         if: always()
         run: node launcher.mjs cleanup technicals-refresh
-
-  # The GitHub copy's second job, on its own copy of main, as there: a ~27-minute directory walk that
-  # must not hold up the scrape's save.
-  market-caps:
-    runs-on: [self-hosted, linux, muns]
-    timeout-minutes: 35
-    steps:
-      - name: Setup Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: "22"
-      - name: "Start: a temporary copy of main with only what this job needs; Node 22"
-        run: node launcher.mjs start technicals-market-caps
-      - name: "Capture public company market caps"
-        run: node launcher.mjs run technicals-market-caps -- node scripts/collect-market-caps.mjs
-      - name: "Save to main"
-        env:
-          GCR_GITHUB_TOKEN: ${{ secrets.GCR_GITHUB_TOKEN }}
-        run: node launcher.mjs save technicals-market-caps --message "Company market caps" --paths public/data/market-caps.json
-      - name: "Delete the temporary copy of main"
-        if: always()
-        run: node launcher.mjs cleanup technicals-market-caps
