@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T02:20:25.193Z",
+ "newsCapturedAt": "2026-12-21T04:37:20.201Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 417,
+   "count": 414,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ceo-satya-nadella-calls-for-ai-industry-reset-to-strengthen-cyber-defence/articleshow/136907942.cms",
@@ -1598,7 +1598,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 34,
+   "count": 33,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/us-blacklists-51-entities-linked-to-semiconductor-cloud-computing-sectors-126121901004_1.html",
@@ -4016,8 +4016,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "14107742",
+     "title": "Commodity Corner: Crude oil rises, gold steadies ahead of key US inflation data",
+     "url": "https://www.moneycontrol.com/news/business/commodities/commodity-corner-crude-oil-rises-gold-steadies-ahead-of-key-us-inflation-data-14107742.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-21T01:59:26.000Z",
+     "firstSeenAt": "2026-12-21T02:46:07.668Z",
+     "term": "Crude oil"
+    },
     {
      "id": "investing:in.investing.com/news/stock-market-news/iraq-clears-preliminary-chevron-exxon-oilfield-deals-tied-to-oil-prices--report-5766493",
      "title": "Iraq clears preliminary Chevron, Exxon oilfield deals tied to oil prices - report",
@@ -4278,15 +4287,6 @@
      "at": "2026-12-13T09:18:40.000Z",
      "firstSeenAt": "2026-12-13T14:28:48.610Z",
      "term": "crude oil"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articlesh",
-     "title": "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articleshow/136696056.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-13T07:13:36.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "ONGC"
     }
    ]
   },
@@ -5004,5 +5004,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T02:21:39.854Z"
+ "generatedAt": "2026-12-21T04:38:31.986Z"
 }
