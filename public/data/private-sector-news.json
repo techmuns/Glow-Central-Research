@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-21T07:10:06.501Z",
+ "newsCapturedAt": "2026-12-21T07:23:41.680Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,26 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 54,
+   "count": 56,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/black-box-may-hire-1-000-people-as-data-centre-orders-grow-beyond-us-126122100334_1.html",
+     "title": "Black Box may hire 1,000 people as data centre orders grow beyond US",
+     "url": "https://www.business-standard.com/companies/news/black-box-may-hire-1-000-people-as-data-centre-orders-grow-beyond-us-126122100334_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T07:05:00.000Z",
+     "firstSeenAt": "2026-12-21T07:23:41.680Z",
+     "term": "data centre"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/private-equity-s-zombie-crisis-now-threatens-cybersecurity-industry-126122100243_1.html",
+     "title": "Private equity's zombie crisis now threatens cybersecurity industry",
+     "url": "https://www.business-standard.com/world-news/private-equity-s-zombie-crisis-now-threatens-cybersecurity-industry-126122100243_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T06:02:45.000Z",
+     "firstSeenAt": "2026-12-21T07:23:41.680Z",
+     "term": "cybersecurity"
+    },
     {
      "id": "investing:in.investing.com/news/stock-market-news/microsofts-nadella-urges-cheaper-ai-access-for-cybersecurity-defenders-5767273",
      "title": "Microsoft’s Nadella urges cheaper AI access for cybersecurity defenders",
@@ -809,30 +827,21 @@
      "at": "2026-12-10T17:22:53.000Z",
      "firstSeenAt": "2026-12-11T00:22:11.518Z",
      "term": "data centre"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/cybersecurity-must-be-foundational-to-digital-operations-meity-secretary-126121001286_1.html",
-     "title": "Cybersecurity must be foundational to digital operations: MeitY secretary",
-     "url": "https://www.business-standard.com/technology/tech-news/cybersecurity-must-be-foundational-to-digital-operations-meity-secretary-126121001286_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T14:41:03.000Z",
-     "firstSeenAt": "2026-12-10T15:26:20.193Z",
-     "term": "Cybersecurity"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/india/maharashtra-to-approve-data-centres-only-after-addressing-public-environmental-concerns-minister/articleshow/136609804.cms",
-     "title": "Maharashtra sets conditions for data centre push",
-     "url": "https://economictimes.indiatimes.com/news/india/maharashtra-to-approve-data-centres-only-after-addressing-public-environmental-concerns-minister/articleshow/136609804.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T03:18:02.000Z",
-     "firstSeenAt": "2026-12-10T04:36:44.461Z",
-     "term": "data centre"
     }
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 80,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/battery-smart-ipo-ev-battery-swapping-network-files-drhp-with-sebi-for-1-650-crore-public-offering-11797835031390.html",
+     "title": "Battery Smart IPO: EV battery-swapping network files DRHP with SEBI for  ₹1,650 crore public offering",
+     "url": "https://www.livemint.com/market/battery-smart-ipo-ev-battery-swapping-network-files-drhp-with-sebi-for-1-650-crore-public-offering-11797835031390.html",
+     "publisher": "Mint",
+     "at": "2026-12-21T06:52:49.000Z",
+     "firstSeenAt": "2026-12-21T07:23:41.680Z",
+     "term": "EV"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/auto/statsguru-india-s-electric-vehicle-growth-story-has-a-charging-problem-126122000764_1.html",
      "title": "Statsguru: India's electric vehicle growth story has a charging problem",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-10T13:13:06.000Z",
      "firstSeenAt": "2026-12-10T15:26:20.193Z",
      "term": "EV"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/honda-replaces-ceo-after-2-6-bn-loss-on-evs-mahito-shikama-to-take-over-126121000121_1.html",
-     "title": "Honda replaces CEO after $2.6 bn loss on EVs, Mahito Shikama to take over",
-     "url": "https://www.business-standard.com/world-news/honda-replaces-ceo-after-2-6-bn-loss-on-evs-mahito-shikama-to-take-over-126121000121_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T03:22:03.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "EVs"
     }
    ]
   },
@@ -1282,8 +1282,26 @@
    ]
   },
   "AI": {
-   "count": 415,
+   "count": 417,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/indigos-vc-arm-partners-with-an-agentic-ai-company-to-enhance-operational-efficiency/articleshow/136911975.",
+     "title": "IndiGo's VC arm invests in an agentic AI company",
+     "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/indigos-vc-arm-partners-with-an-agentic-ai-company-to-enhance-operational-efficiency/articleshow/136911975.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-21T06:03:55.000Z",
+     "firstSeenAt": "2026-12-21T07:23:41.680Z",
+     "term": "agentic"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/eugene-kaspersky-ai-regulation-isaac-asimov-three-laws-of-robotics-cybersecurity/articleshow/136911352.cms",
+     "title": "Can an 84-year-old sci-fi story help govern AI?",
+     "url": "https://economictimes.indiatimes.com/ai/ai-insights/eugene-kaspersky-ai-regulation-isaac-asimov-three-laws-of-robotics-cybersecurity/articleshow/136911352.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-21T05:47:18.000Z",
+     "firstSeenAt": "2026-12-21T07:23:41.680Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/ai-tools-chatgpt-gemini-for-personal-finance-11797754922081.html",
      "title": "Using AI for your finances? Tread with care",
@@ -1534,24 +1552,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-19T08:46:48.000Z",
      "firstSeenAt": "2026-12-19T10:10:04.450Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/jobs/hr-policies-trends/ai-threatens-the-entry-level-jobs-that-built-indias-it-middle-class/articleshow/136871413.cms",
-     "title": "India's IT dream is losing its entry-level jobs to AI",
-     "url": "https://economictimes.indiatimes.com/jobs/hr-policies-trends/ai-threatens-the-entry-level-jobs-that-built-indias-it-middle-class/articleshow/136871413.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-19T07:27:41.000Z",
-     "firstSeenAt": "2026-12-19T08:11:28.929Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/ai-encryption-threat-microsoft-wants-to-make-windows-and-office-quantum-safe-by-2027-11797653482425.html",
-     "title": "AI encryption threat: Microsoft wants to make Windows and Office quantum-safe by 2027",
-     "url": "https://www.livemint.com/companies/news/ai-encryption-threat-microsoft-wants-to-make-windows-and-office-quantum-safe-by-2027-11797653482425.html",
-     "publisher": "Mint",
-     "at": "2026-12-19T04:33:56.000Z",
-     "firstSeenAt": "2026-12-19T06:11:15.097Z",
      "term": "AI"
     }
    ]
@@ -2852,7 +2852,7 @@
    ]
   },
   "Proptech": {
-   "count": 27,
+   "count": 28,
    "items": [
     {
      "id": "14108321",
@@ -2862,6 +2862,15 @@
      "at": "2026-12-21T07:08:32.000Z",
      "firstSeenAt": "2026-12-21T07:10:06.501Z",
      "term": "Real Estate"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/institutional-funding-in-real-estate-other-assets-fall-29-in-2026-jll-126122100292_1.html",
+     "title": "Institutional funding in real estate, other assets fall 29% in 2026: JLL",
+     "url": "https://www.business-standard.com/industry/news/institutional-funding-in-real-estate-other-assets-fall-29-in-2026-jll-126122100292_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T06:55:17.000Z",
+     "firstSeenAt": "2026-12-21T07:23:41.680Z",
+     "term": "real estate"
     },
     {
      "id": "mint:www.livemint.com/money/ai-job-cuts-slow-bengaluru-property-sales-how-it-workforce-tech-layoffs-impact-housing-market-salary-20-year-home-loans-11797738044671.html",
@@ -3750,8 +3759,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 56,
+   "count": 57,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/shyam-metalics-rs-1800-crore-investment-pipe-steel-facilities-126122100298_1.html",
+     "title": "Shyam Metalics to invest ₹1,800 cr in pipe, steel manufacturing facilities",
+     "url": "https://www.business-standard.com/companies/news/shyam-metalics-rs-1800-crore-investment-pipe-steel-facilities-126122100298_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-21T06:43:13.000Z",
+     "firstSeenAt": "2026-12-21T07:23:41.680Z",
+     "term": "manufacturing"
+    },
     {
      "id": "mint:www.livemint.com/market/mark-to-market/samvardhana-motherson-imi-akebono-acquisitions-11797822732678.html",
      "title": "Samvardhana Motherson’s twin buys could power growth beyond auto components",
@@ -4011,15 +4029,6 @@
      "publisher": "Moneycontrol",
      "at": "2026-12-08T04:56:57.000Z",
      "firstSeenAt": "2026-12-08T05:28:13.900Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "mint:www.livemint.com/money/gold-adulteration-concerns-bis-move-add-rhenium-tungsten-ban-list-prohibit-alloy-elements-jewellery-artefact-manufacture-11796541452762.html",
-     "title": "Gold adulteration concerns: BIS moves to add Rhenium, Tungsten to list of banned alloys in gold jewellery manufacturing",
-     "url": "https://www.livemint.com/money/gold-adulteration-concerns-bis-move-add-rhenium-tungsten-ban-list-prohibit-alloy-elements-jewellery-artefact-manufacture-11796541452762.html",
-     "publisher": "Mint",
-     "at": "2026-12-06T07:44:03.000Z",
-     "firstSeenAt": "2026-12-06T10:56:04.699Z",
      "term": "manufacturing"
     }
    ]
@@ -5013,5 +5022,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-21T07:18:37.273Z"
+ "generatedAt": "2026-12-21T07:29:25.635Z"
 }
