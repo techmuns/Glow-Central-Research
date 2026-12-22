@@ -2314,6 +2314,19 @@
    "confidence": "high",
    "note": "US company (a subsidiary of listed Intuit being divested), not an Indian private company."
   },
+  "mainrose": {
+   "name": "Mainrose",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "A fragrance-first body care brand making body mists and perfumes focused on everyday body care.",
+   "url": "https://entrepreneur.economictimes.indiatimes.com/news/funding/mainrose-raises-15-cr-seed-funding-led-by-unilever-ventures/136947733",
+   "publisher": "entrepreneur.economictimes.indiatimes.com",
+   "quote": "Fragrance-first body care brand Mainrose has raised ₹15 crore from Unilever Ventures in a seed funding round.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-22T16:11:19.659Z"
+  },
   "makershive": {
    "name": "Makers Hive",
    "sector": "Healthtech",
@@ -4922,8 +4935,13 @@
     "name": "Luberr",
     "at": "2026-12-22T15:11:18.940Z",
     "result": "found"
+   },
+   "mainrose": {
+    "name": "Mainrose",
+    "at": "2026-12-22T16:11:19.659Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-22T15:11:18.940Z"
+  "lastRunAt": "2026-12-22T16:11:19.659Z"
  }
 }
