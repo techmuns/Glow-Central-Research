@@ -178,6 +178,74 @@ test('H2: the latest announcement is weighed against the thesis, under the buy b
   assert.ok(prompt.includes('## Latest announcement vs thesis') && /Strengthens the thesis/.test(prompt), 'the writer is asked for it');
 });
 
+// Client call, Dec 2026 (Pratik): "Business numbers is secondary. It's an outcome. The first thing is
+// basically whether you like the business or not"; "valuation commentary should only be there in
+// valuation, not in what we like, what you don't like"; and the order book: "how many years of
+// revenues will this cover". The note now opens on The business and carries a Valuation box of its own.
+const businessFirst = fixture('business-first.md');
+
+test('business first: "The business" and "Valuation" are their own sections, in reading order', () => {
+  assert.equal(sectionKind('The business'), 'business');
+  assert.equal(sectionKind('## Valuation'), 'valuation');
+  assert.equal(sectionKind('Valuation risk from rich multiples'), null, 'a theme that merely mentions valuation stays a theme');
+  const p = parseIdeaReport(businessFirst);
+  assert.equal(p.ok, true);
+  const kinds = p.sections.map((s) => s.kind);
+  assert.deepEqual(kinds, ['summary', 'business', 'thesis', 'thesisChange', 'like', 'dislike', 'valuation', 'figures', 'watch']);
+  const like = p.sections.find((s) => s.kind === 'like');
+  assert.ok(!like.themes.some((t) => /valuation|p\/e|\b\d+x\b/i.test(`${t.title} ${t.points.join(' ')}`)), 'no valuation talk inside What we like');
+  const html = toHtml(buildReportSheet(p));
+  const at = (needle) => { const i = html.indexOf(needle); assert.ok(i >= 0, `missing: ${needle}`); return i; };
+  assert.ok(at('Executive summary') < at('>The business<') && at('>The business<') < at('What would make us buy'), 'The business sits right under the summary');
+  assert.ok(at('fwi-cols') < at('fwi-valuation') && at('fwi-valuation') < at('fwi-figs'), 'Valuation sits after the two columns, before the figures');
+  assert.ok(textOf(html).includes('Trades at 55x earnings'), 'the valuation bullet is drawn, in its own box');
+});
+
+test('[Background] sentences are labelled as the AI’s general knowledge, listed once, never linked', () => {
+  const asked = [];
+  const resolve = ({ name }) => { asked.push(name); return name === 'Screener' ? { href: 'https://www.screener.in/company/KFINTECH/' } : null; };
+  const html = toHtml(buildReportSheet(parseIdeaReport(businessFirst), { resolve }));
+  const text = textOf(html);
+  assert.ok(!/\[Background\]|\[Dashboard:/.test(text), 'no bracket leaks into the prose');
+  assert.equal(count(html, /data-fwi-background="true"/g), 1, 'background is listed once in the sources, however often it is cited');
+  assert.ok(text.includes('Background knowledge — the AI’s general understanding of the business, not dashboard data'), 'the source says what it is');
+  assert.ok(!asked.some((n) => /background/i.test(n)), 'the resolver is never asked to link background knowledge');
+  assert.ok(/clients rarely switch<sup class="fwi-ref">/.test(html), 'the marker sits on the sentence it labels');
+  const seg = inlineSegments('Moving records is costly [Background]. Margins near 40% [Dashboard: Screener].').segments.filter((s) => s.type === 'cite');
+  assert.deepEqual(seg.map((s) => !!s.background), [true, false]);
+  const general = inlineSegments('It runs registries [General knowledge: industry].').segments.find((s) => s.type === 'cite');
+  assert.equal(general.background, true, 'the "General knowledge" spelling is read the same way');
+});
+
+test('a half-written [Background tag is held back while streaming', () => {
+  for (const tail of ['[B', '[Backgro', '[Background', '[General kno']) {
+    const md = `VERDICT: Watch — reason.\n\n## What we like\n### Sticky clients\n- Clients rarely switch ${tail}`;
+    const parsed = parseIdeaReport(md.replace(/\[[BG][A-Za-z ]{0,17}(?:\s*[:\-–][^\]\n]*)?$/, ''));
+    assert.ok(!textOf(toHtml(buildReportSheet(parsed, { streaming: true }))).includes('['), `"${tail}" does not flash on screen`);
+  }
+  const src = readFileSync(new URL('../public/js/ui/framework-idea-view.js', import.meta.url), 'utf8');
+  assert.ok(src.includes(".replace(/\\[[BG][A-Za-z ]{0,17}(?:\\s*[:\\-–][^\\]\\n]*)?$/, '')"), 'renderIdeaReport strips the same partial tag');
+});
+
+test('the writer is asked to judge the business first, not to lead with a figure', () => {
+  const src = readFileSync(new URL('../public/js/data/ai-insights-live.js', import.meta.url), 'utf8');
+  const a = src.indexOf('const question = `') + 'const question = `'.length;
+  const prompt = src.slice(a, src.indexOf('${brief ?', a));
+  assert.ok(!/Lead with the SPECIFIC figure/i.test(prompt), 'the old "lead with the figure" rule is gone');
+  assert.ok(!/Trades at 17x earnings/.test(prompt), 'no valuation line is offered as a model "what we like" point');
+  assert.match(prompt, /Judge the BUSINESS first and the numbers second/);
+  assert.match(prompt, /Look forward\. For every strength or concern say what it means for the next three to five years/);
+  assert.match(prompt, /No arithmetic for its own sake\. "Profit grew faster than sales"/);
+  assert.match(prompt, /divide it by the last full year's revenue and state the cover in years, labelled "derived"/);
+  assert.match(prompt, /one to two years gives strong visibility and belongs under What we like; one that takes four to five years or more/);
+  assert.match(prompt, /Keep valuation OUT of What we like and What we don't like/);
+  for (const h of ['## Executive summary', '## The business', '## Investment thesis', '## Latest announcement vs thesis', '## What we like', '## What we don\'t like', '## Valuation', '## Key financials', '## What to watch']) assert.ok(prompt.includes(h), `asks for ${h}`);
+  assert.ok(prompt.indexOf('## What we don\'t like') < prompt.indexOf('## Valuation'), 'valuation comes after the two columns');
+  assert.match(prompt, /end every sentence that rests on it with \[Background\]\. Never use background knowledge for a number, a date, an order, guidance or a recent event/);
+  assert.ok(!/\b(my|our)\b/i.test(prompt) && !/we hold|do we have|i own|we own/i.test(prompt), 'nothing in it trips the private-portfolio gate');
+  assert.ok(prompt.length < 9_000, `the template stays well inside the 20,000-character deep-dive question bound (${prompt.length})`);
+});
+
 test('dates print readably', () => {
   assert.equal(prettyDate('2026-11-13'), '13 Nov 2026');
   assert.equal(prettyDate('soon'), 'soon');

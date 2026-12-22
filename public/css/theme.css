@@ -1842,6 +1842,15 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwi-thesis-box .fwi-box-head h4 { color: var(--brand-600, #4f46e5); }
 .fwi-thesis-box .fwi-box-icon { background: var(--brand-600, #4f46e5); color: #fff; }
 .fwi-thesis-box .fwi-points li { color: rgb(var(--text-slate-700, 61 58 82)); }
+/* Client call, Dec 2026: "The business" (what it does, its edge, its runway) opens the note, and valuation
+   has a box of its own below the two columns — it no longer belongs in what we like / don't like. */
+.fwi-business .fwi-para, .fwi-valuation .fwi-para { font-size: 13.5px; line-height: 1.6; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwi-business .fwi-para + .fwi-para, .fwi-valuation .fwi-para + .fwi-para { margin-top: 7px; }
+.fwi-business .fwi-box-icon, .fwi-valuation .fwi-box-icon { color: rgb(var(--surface-white, 255 255 255)); background: rgb(var(--text-slate-500, 107 104 128)); }
+.fwi-business { background: color-mix(in srgb, var(--brand-500, #6366f1) 4%, rgb(var(--surface-white, 255 255 255))); }
+.fwi-business .fwi-box-head h4 { color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwi-valuation .fwi-box-head h4 { color: rgb(var(--text-slate-600, 85 81 107)); }
+.fwi-valuation .fwi-points li { color: rgb(var(--text-slate-700, 61 58 82)); }
 .fwi-like { --fwi-ink: rgb(var(--text-emerald-700, 4 95 69)); --fwi-wash: rgb(var(--surface-emerald-50, 232 243 238)); --fwi-edge: rgb(var(--edge-emerald-200, 169 211 192) / .6); }
 .fwi-dislike { --fwi-ink: rgb(var(--text-rose-700, 153 27 27)); --fwi-wash: rgb(var(--surface-rose-50, 253 236 236)); --fwi-edge: rgb(var(--edge-rose-200, 244 180 180) / .65); }
 .fwi-box-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }

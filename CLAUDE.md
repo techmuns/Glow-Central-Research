@@ -4472,6 +4472,16 @@ limit output; detailed is fine, just no filler"):** it runs on `DEEP_DIVE_LIMITS
 tokens (the model's ceiling), adaptive thinking, five minutes to first words, thirty in all, no
 250-word rule in either the system text or the output contract — and the idea store holds a report
 up to 1 MB with a 35-minute claim. Ask Research keeps `QA_LIMITS`. `verify-research-claude.mjs` asserts both.
+**The full report judges the BUSINESS first (22 Dec 2026, client call: "Business numbers is secondary.
+It's an outcome. The first thing is basically whether you like the business or not"; "valuation commentary
+should only be there in valuation").** The template in `data/ai-insights-live.js` opens on *The business*,
+keeps valuation out of What we like / don't like and in its own *Valuation* section, states an order book's
+cover in years of revenue (labelled derived), and asks every point what it means for the next 3–5 years.
+For the report only (`DEEP_DIVE_BACKGROUND_RULE` in `worker/research.mjs`), the writer may use background
+knowledge of what the company does and how its industry works — every such sentence tagged `[Background]`,
+listed in the sources as the AI's general knowledge, never used for a figure, date, order, guidance or
+recent event. Ask Research keeps the stricter rule. The report question's bound is 20,000 characters.
+`verify-framework-idea-view.mjs`, `verify-research-claude.mjs` and `verify-deep-dive-question.mjs` assert it.
 Only the shared system instructions have a five-minute prompt-cache breakpoint; customer
 holdings, source readings and conversation history are sent fresh and not marked for caching.
 The entire canonical provider-facing evidence packet is preserved. The key goes only to the

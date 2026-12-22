@@ -48,6 +48,10 @@ const SECTION_KINDS = [
   // H2 (client call, Dec 2026): "will this announcement change the thesis which I already have?"
   ['thesisChange', /^(latest announcement (?:vs\.?|versus|and|against) (?:the )?thesis|does (?:the|this) (?:latest )?announcement change (?:the|my|our) thesis\??|announcement (?:vs\.?|versus) thesis|thesis check)$/],
   ['figures', /^(key (?:financials?|numbers|figures|metrics)|financials|the numbers|numbers|key data)$/],
+  // Client call, Dec 2026: the business before the numbers, and valuation in a section of its own
+  // ("valuation commentary should only be there in valuation"). GLOW-OWNED.
+  ['business', /^(the business|about the business|business in brief|the business in brief|what the business does|business overview|the company)$/],
+  ['valuation', /^(valuation|the valuation|valuation view|valuation check|price and valuation|valuation and price)$/],
   ['watch', /^(what to watch(?: for)?|things to watch|watch ?list|watch|key monitorables|monitorables|catalysts|what to track)$/],
 ];
 
@@ -93,7 +97,7 @@ const newSection = (kind, title) => ({ kind, title, themes: [], items: [], paras
 
 /**
  * Read a 5-Minute Idea report's markdown into sections.
- * Returns { verdict, thesis, sections: [{ kind: 'like'|'dislike'|'figures'|'watch'|'other', title,
+ * Returns { verdict, thesis, sections: [{ kind: 'like'|'dislike'|'summary'|'business'|'thesis'|'thesisChange'|'valuation'|'figures'|'watch'|'other', title,
  * themes: [{ title, points }], items, paras, tables: [{ headers, rows }] }], ok } — `ok` is true when
  * the report carries a "What we like" or "What we don't like" section with content, i.e. when it can
  * be drawn as a one-pager. Pure: no DOM, nothing escaped or rewritten here.
@@ -196,7 +200,13 @@ export function parseIdeaReport(text) {
 // ---- Inline text: citations, KPI tags, figures -------------------------------------------------
 
 const CITE = /\[Dashboard:\s*([^\]\n]{1,80}?)\s*\]/;
-const INLINE = /(\[Dashboard:\s*[^\]\n]{1,80}\]|\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\*[^*\s][^*\n]*\*)/g;
+// "[Background]" — a sentence the writer drew from its general knowledge of the business (what the
+// company does, how its industry works), not from a dashboard source. The full report may use such
+// background only labelled, and never for a figure, date, order or guidance (worker/research.mjs).
+// It is listed with the sources so the reader can always tell it from the dashboard's data.
+const BACKGROUND = /^\[(?:Background|General knowledge)(?:\s*[:\-–][^\]\n]{0,60})?\]$/i;
+export const BACKGROUND_SOURCE = 'Background knowledge — the AI’s general understanding of the business, not dashboard data';
+const INLINE = /(\[Dashboard:\s*[^\]\n]{1,80}\]|\[(?:Background|General knowledge)(?:\s*[:\-–][^\]\n]{0,60})?\]|\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\*[^*\s][^*\n]*\*)/g;
 const KPI = /\s*\[KPI:\s*([^\]\n]{1,80}?)\s*\]/gi;
 const DATED_AFTER = /^\s*,?\s*\(?\s*(?:dated|on)\s+(\d{4}-\d{2}-\d{2})(?:\s*\))?/i;
 const PAREN_AFTER = /^\s*\(\s*(\d{4}-\d{2}-\d{2})\s*\)/;
@@ -242,7 +252,12 @@ export function inlineSegments(text) {
     let before = s.slice(at, m.index);
     let end = m.index + token.length;
     const cite = token.match(CITE);
-    if (cite) {
+    if (!cite && BACKGROUND.test(token)) {
+      pushText(before.replace(/\s+$/, ''));
+      segments.push({ type: 'cite', name: BACKGROUND_SOURCE, date: null, background: true });
+      const gap = s.slice(end).match(/^\s+(?=[.,;:)!?])/);
+      if (gap) end += gap[0].length;
+    } else if (cite) {
       let date = null;
       const after = s.slice(end);
       const da = after.match(DATED_AFTER) || after.match(PAREN_AFTER);
@@ -336,12 +351,12 @@ function patch(parent, nodes) {
 function sourceBook(resolve) {
   const byKey = new Map();
   return {
-    add(name, date) {
-      const key = `${name.toLowerCase()}|${date || ''}`;
+    add(name, date, background = false) {
+      const key = `${background ? 'background:' : ''}${name.toLowerCase()}|${date || ''}`;
       if (!byKey.has(key)) {
         let target = null;
-        try { target = resolve ? resolve({ name, date }) : null; } catch { target = null; }
-        byKey.set(key, { n: byKey.size + 1, name, date, href: target?.href ? safeHref(target.href) : null, title: target?.title || null });
+        try { target = resolve && !background ? resolve({ name, date }) : null; } catch { target = null; }
+        byKey.set(key, { n: byKey.size + 1, name, date, background, href: target?.href ? safeHref(target.href) : null, title: target?.title || null });
       }
       return byKey.get(key);
     },
@@ -369,7 +384,7 @@ function inlineNodes(segments, book, { figures = true } = {}) {
     } else if (seg.type === 'strong') out.push(h('strong', {}, inlineNodes(seg.children, book, { figures: false })));
     else if (seg.type === 'em') out.push(h('em', {}, inlineNodes(seg.children, book, { figures })));
     else if (seg.type === 'code') out.push(h('code', {}, seg.text));
-    else if (seg.type === 'cite') out.push(book ? refMarker(book.add(seg.name, seg.date)) : '');
+    else if (seg.type === 'cite') out.push(book ? refMarker(book.add(seg.name, seg.date, seg.background === true)) : '');
   }
   return out;
 }
@@ -486,7 +501,7 @@ function sourcesNode(book) {
     h('ol', {}, list.map((s) => h('li', {},
       s.href
         ? h('a', { href: s.href, target: /^https?:/i.test(s.href) ? '_blank' : null, rel: /^https?:/i.test(s.href) ? 'noopener noreferrer' : null, title: s.title || `Open ${sourceText(s)}` }, h('span', { class: 'fwi-src-n' }, String(s.n)), h('span', { class: 'fwi-src-t' }, sourceText(s)))
-        : h('span', { title: 'Cited from the dashboard; this source carries no link' }, h('span', { class: 'fwi-src-n' }, String(s.n)), h('span', { class: 'fwi-src-t' }, sourceText(s)))))));
+        : h('span', { title: s.background ? 'Written from the AI’s general knowledge of what the company does and how its industry works — never used for a figure, date, order or guidance' : 'Cited from the dashboard; this source carries no link', 'data-fwi-background': s.background ? 'true' : null }, h('span', { class: 'fwi-src-n' }, String(s.n)), h('span', { class: 'fwi-src-t' }, sourceText(s)))))));
 }
 
 // G10/G11 — the IC-note's Executive summary and the "what would make us buy" Investment thesis, each a
@@ -521,6 +536,8 @@ export function buildReportSheet(parsed, { streaming = false, resolve = null } =
   const v = parsed.verdict;
   const mast = (v?.word || parsed.thesis) ? mastNode({ call: v?.call, word: v?.word, thesis: parsed.thesis, eyebrow: 'The verdict' }, book) : null;
   const summaryNode = proseBox(merged('summary'), book, { title: 'Executive summary', cls: 'fwi-summary' });
+  const businessNode = proseBox(merged('business'), book, { title: 'The business', cls: 'fwi-business', icon: '◆' });
+  const valuationNode = proseBox(merged('valuation'), book, { title: 'Valuation', cls: 'fwi-valuation', icon: '₹' });
   const thesisNode = proseBox(merged('thesis'), book, { title: 'What would make us buy', cls: 'fwi-thesis-box', icon: '★' });
   // H2: one line — the latest material announcement and whether it moves the thesis above. The word the
   // model chose (Strengthens / Weakens / Does not change) tones the box; nothing is reworded.
@@ -535,7 +552,7 @@ export function buildReportSheet(parsed, { streaming = false, resolve = null } =
   const watchBox = watch ? boxNode('watch', watch, book) : null;
   const others = parsed.sections.filter((s) => s.kind === 'other' && !isSourcesHeading(s.title)).map((s) => otherNode(s, book)).filter(Boolean);
   return h('div', { class: 'fwi-sheet', 'data-fwi-kind': 'report' },
-    mast, summaryNode, thesisNode, changeNode, cols, figs, watchBox, others, sourcesNode(book));
+    mast, summaryNode, businessNode, thesisNode, changeNode, cols, valuationNode, figs, watchBox, others, sourcesNode(book));
 }
 
 /**
@@ -577,7 +594,7 @@ function enter(sheet) {
 export function renderIdeaReport(out, text, { streaming = false, resolve = null } = {}) {
   if (!out) return 'fallback';
   let src = String(text || '');
-  if (streaming) src = src.replace(/\[(?:Dashboard|KPI):[^\]\n]*$/i, '');
+  if (streaming) src = src.replace(/\[(?:Dashboard|KPI):[^\]\n]*$/i, '').replace(/\[[BG][A-Za-z ]{0,17}(?:\s*[:\-–][^\]\n]*)?$/, '');
   const parsed = parseIdeaReport(src);
   // While a report streams in, draw the one-pager as soon as it looks like one (a verdict, or the
   // first few hundred characters) so the layout does not jump from prose to boxes mid-read.

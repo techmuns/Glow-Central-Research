@@ -1062,6 +1062,22 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   `.munshot/README.md` now lists the one timer line Munshot uses for the two batch 1 jobs with
   several lines: fpi-activity-refresh `0 20,23 * * 1-5` (the same moments) and market-news-refresh
   `*/30 * * * *` (12 more night runs). The job files are unchanged.
+- **22 Dec 2026 — client call (Pratik, Gaurav): the 5-Minute Idea judges the business first** — Pratik:
+  "Business numbers is secondary. It's an outcome. The first thing is basically whether you like the
+  business or not"; "number heavy and backward looking. It's not forward looking"; "valuation commentary
+  should only be there in valuation"; and on the order book, "how many years of revenues will this cover".
+  The writer's template had told it to "lead with the SPECIFIC figure" (with a P/E line as its model point)
+  and the server forbade any background knowledge, so likes and dislikes read as ratios. Now: a new *The
+  business* box under the summary; likes/dislikes lead with the business judgement and what it means for
+  the next 3–5 years, numbers only as proof, no bare arithmetic ("profit grew faster than sales"); an order
+  book is stated as years of revenue cover (derived) — about 1–2 years under What we like, 4–5+ years
+  neutral or a concern; valuation lives only in a new *Valuation* box after the two columns. The report may
+  say what the business does from background knowledge, tagged **[Background]** and listed as such in the
+  sources, never for a figure, date, order or guidance (Ask Research unchanged). Report question bound
+  12,000 → 20,000 characters (the KPI table alone can be 4,000). **Not done in this change:** management
+  guidance from Screener's AI summary (G24) — Glow's Screener summary collection is switched off
+  (`SCREENER_SUMMARIES_ENABLED`), and the repository is public, so the paid text cannot be committed or
+  archived; waiting on the owner's decision. Saved reports keep their old shape until regenerated.
 
 ## Full transcript (as shared by the user, unedited)
 
