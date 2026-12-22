@@ -3,10 +3,10 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-22T17:58:49.342Z",
-  "oldestDataAt": "2026-12-22T17:58:49.342Z",
-  "from": "2025-12-22",
-  "to": "2026-12-22",
+  "capturedAt": "2026-12-22T19:01:32.232Z",
+  "oldestDataAt": "2026-12-22T19:01:32.232Z",
+  "from": "2025-12-23",
+  "to": "2026-12-23",
   "windowDays": 365,
   "coverageFrom": "2026-09-08",
   "scope": "exchange",
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-22T17:58:49.342Z",
+      "capturedAt": "2026-12-22T19:01:32.232Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-22T17:58:49.342Z",
+      "capturedAt": "2026-12-22T19:01:32.232Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-22T17:58:49.342Z",
+      "capturedAt": "2026-12-22T19:01:32.232Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,15 +67,15 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-22T17:58:49.342Z",
+      "capturedAt": "2026-12-22T19:01:32.232Z",
       "coverageFrom": "2026-08-18"
     }
   ],
   "asked": 4,
   "covered": 4,
-  "withRows": 2608,
+  "withRows": 2606,
   "emptyCount": 0,
-  "rowCount": 32537,
+  "rowCount": 32482,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -123181,50 +123181,6 @@
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "ECLERX",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "ECLERX",
-          "Insider": "Eclerx Employee Welfare Trust",
-          "Category": "Trust",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "7401",
-          "Trade %": "0.02",
-          "Trade Value": "33450458",
-          "Post Holding Shares": "836519",
-          "Post Holding %": "1.75",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ECLERX",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "ECLERX",
-          "Insider": "Eclerx Employee Welfare Trust",
-          "Category": "Trust",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "324",
-          "Trade %": "0",
-          "Trade Value": "1443181",
-          "Post Holding Shares": "829118",
-          "Post Holding %": "1.74",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "ESTER": [
@@ -128266,688 +128222,6 @@
           "From Date": "2025-12-24",
           "To Date": "2025-12-24",
           "Broadcast Date": "2025-12-27",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "ANAND JAYASWAL",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "3063360",
-          "Trade %": "0.32",
-          "Trade Value": "216181315",
-          "Post Holding Shares": "3063360",
-          "Post Holding %": "0.32",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "ANURAG SALES AND SERVICES PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "41622820",
-          "Trade %": "4.29",
-          "Trade Value": "2937322407",
-          "Post Holding Shares": "41622820",
-          "Post Holding %": "4.29",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "APEX SPINNING MILLS PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "40769198",
-          "Trade %": "4.2",
-          "Trade Value": "2877082303",
-          "Post Holding Shares": "40769198",
-          "Post Holding %": "4.2",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "ARCHIT JAYASWAL",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "1844705",
-          "Trade %": "0.19",
-          "Trade Value": "130180832",
-          "Post Holding Shares": "1844705",
-          "Post Holding %": "0.19",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "ARVIND JAYASWAL",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "5089740",
-          "Trade %": "0.52",
-          "Trade Value": "359182952",
-          "Post Holding Shares": "5089740",
-          "Post Holding %": "0.52",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "AVNEESH JAYASWAL",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "3569155",
-          "Trade %": "0.37",
-          "Trade Value": "251875268",
-          "Post Holding Shares": "3569155",
-          "Post Holding %": "0.37",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "AVON SALES AND SERVICES PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "41786820",
-          "Trade %": "4.3",
-          "Trade Value": "2948895887",
-          "Post Holding Shares": "41786820",
-          "Post Holding %": "4.3",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "BASANT LALL SHAW",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "13022266",
-          "Trade %": "1.34",
-          "Trade Value": "918981312",
-          "Post Holding Shares": "13022266",
-          "Post Holding %": "1.34",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "HARGUNN BEDI JAYASWAL",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "2137447",
-          "Trade %": "0.22",
-          "Trade Value": "150839635",
-          "Post Holding Shares": "2137447",
-          "Post Holding %": "0.22",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "JAYASWAL HOLDINGS PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "55790771",
-          "Trade %": "5.75",
-          "Trade Value": "3937154709",
-          "Post Holding Shares": "55790771",
-          "Post Holding %": "5.75",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "JAYASWAL NECO ENERGY PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "47111320",
-          "Trade %": "4.85",
-          "Trade Value": "3324645852",
-          "Post Holding Shares": "47111320",
-          "Post Holding %": "4.85",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "JAYASWAL NECO INFRASTRUCTURES PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "41938431",
-          "Trade %": "4.32",
-          "Trade Value": "2959595076",
-          "Post Holding Shares": "41938431",
-          "Post Holding %": "4.32",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "JAYASWAL NECO METALLICS PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "47542885",
-          "Trade %": "4.9",
-          "Trade Value": "3355101394",
-          "Post Holding Shares": "47542885",
-          "Post Holding %": "4.9",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "JAYASWAL NECO POWER PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "40087987",
-          "Trade %": "4.13",
-          "Trade Value": "2829009243",
-          "Post Holding Shares": "40087987",
-          "Post Holding %": "4.13",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "JAYASWAL NECO STEEL AND MINING LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "22018209",
-          "Trade %": "2.27",
-          "Trade Value": "1553825009",
-          "Post Holding Shares": "22018209",
-          "Post Holding %": "2.27",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "JYOTIKANT INVESTMENTS PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "482370",
-          "Trade %": "0.05",
-          "Trade Value": "34040851",
-          "Post Holding Shares": "482370",
-          "Post Holding %": "0.05",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "KARAMVEER IMPEX PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "49920820",
-          "Trade %": "5.14",
-          "Trade Value": "3522912267",
-          "Post Holding Shares": "49920820",
-          "Post Holding %": "5.14",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "KARISHMA JAYASWAL",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "4488348",
-          "Trade %": "0.46",
-          "Trade Value": "316742718",
-          "Post Holding Shares": "4488348",
-          "Post Holding %": "0.46",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "NAGPUR AGRO AND FOOD PROCESSORS LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "1690430",
-          "Trade %": "0.17",
-          "Trade Value": "119293645",
-          "Post Holding Shares": "1690430",
-          "Post Holding %": "0.17",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "NAGPUR SCRAP SUPPLIERS PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "605770",
-          "Trade %": "0.06",
-          "Trade Value": "42749189",
-          "Post Holding Shares": "605770",
-          "Post Holding %": "0.06",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "NECO HOLDING PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "449190",
-          "Trade %": "0.05",
-          "Trade Value": "31699338",
-          "Post Holding Shares": "449190",
-          "Post Holding %": "0.05",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "NECO LEASING AND FINANCE PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "3591320",
-          "Trade %": "0.37",
-          "Trade Value": "253439452",
-          "Post Holding Shares": "3591320",
-          "Post Holding %": "0.37",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "NECO VALVES AND PUMPS PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "3555820",
-          "Trade %": "0.37",
-          "Trade Value": "250934217",
-          "Post Holding Shares": "3555820",
-          "Post Holding %": "0.37",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "NINE STAR PLASTIC PACKAGING SERVICES PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "50632253",
-          "Trade %": "5.21",
-          "Trade Value": "3573118094",
-          "Post Holding Shares": "50632253",
-          "Post Holding %": "5.21",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "NISHA JAYASWAL",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "2716820",
-          "Trade %": "0.28",
-          "Trade Value": "191725987",
-          "Post Holding Shares": "2716820",
-          "Post Holding %": "0.28",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "PARIVAR FOOD INDUSTRIES PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "622944",
-          "Trade %": "0.06",
-          "Trade Value": "43961158",
-          "Post Holding Shares": "622944",
-          "Post Holding %": "0.06",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "POOJAA AGRAWAL",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "187700",
-          "Trade %": "0.02",
-          "Trade Value": "13245989",
-          "Post Holding Shares": "727176",
-          "Post Holding %": "0.07",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "RAMESH JAYASWAL",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "5090140",
-          "Trade %": "0.52",
-          "Trade Value": "359211180",
-          "Post Holding Shares": "5090140",
-          "Post Holding %": "0.52",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "RITA JAYASWAL",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "2716820",
-          "Trade %": "0.28",
-          "Trade Value": "191725987",
-          "Post Holding Shares": "2716820",
-          "Post Holding %": "0.28",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "RITIKA JAYASWAL",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "175200",
-          "Trade %": "0.02",
-          "Trade Value": "12363864",
-          "Post Holding Shares": "175200",
-          "Post Holding %": "0.02",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "VIBRANT ELECTRONICS PRIVATE LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Revoke",
-          "Trade Shares": "658831",
-          "Trade %": "0.07",
-          "Trade Value": "46493704",
-          "Post Holding Shares": "658831",
-          "Post Holding %": "0.07",
-          "Mode": "Pledge Released",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
@@ -142242,28 +141516,6 @@
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "TCI",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Transport Corporation of India Ltd",
-          "Insider": "BHORUKA SUPPLY CHAIN SOLUTIONS HOLDINGS LIMITED",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "3390",
-          "Trade %": "0",
-          "Trade Value": "3491531",
-          "Post Holding Shares": "33848102",
-          "Post Holding %": "44.11",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-17",
-          "To Date": "2025-12-17",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "TENNIND": [
@@ -147294,50 +146546,6 @@
           "From Date": "2025-12-22",
           "To Date": "2025-12-22",
           "Broadcast Date": "2025-12-26",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ZENSARTECH",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "ZENSARTECH",
-          "Insider": "Zensar Employees Welfare Trust",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "23407",
-          "Trade %": "0.01",
-          "Trade Value": "17066961",
-          "Post Holding Shares": "776077",
-          "Post Holding %": "0.34",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ZENSARTECH",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "ZENSARTECH",
-          "Insider": "Zensar Employees Welfare Trust",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "5160",
-          "Trade %": "0",
-          "Trade Value": "3811215",
-          "Post Holding Shares": "781237",
-          "Post Holding %": "0.34",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-22",
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
@@ -160419,72 +159627,6 @@
           "From Date": "2026-01-22",
           "To Date": "2026-01-22",
           "Broadcast Date": "2026-01-27",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "INFY",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "INFY",
-          "Insider": "Gavin Sheldon",
-          "Category": "Designated Person",
-          "Security Type": "Any other instrument",
-          "Transaction": "Acquisition",
-          "Trade Shares": "2700",
-          "Trade %": "0",
-          "Trade Value": "4443650",
-          "Post Holding Shares": "4100",
-          "Post Holding %": "0",
-          "Mode": "ESOP",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "INFY",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "INFY",
-          "Insider": "Gavin Sheldon",
-          "Category": "Designated Person",
-          "Security Type": "Any other instrument",
-          "Transaction": "Disposal",
-          "Trade Shares": "1200",
-          "Trade %": "0",
-          "Trade Value": "1974955",
-          "Post Holding Shares": "2900",
-          "Post Holding %": "0",
-          "Mode": "ESOP",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-22",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "INFY",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "INFY",
-          "Insider": "Infosys Employee Benefits Trust",
-          "Category": "Trust",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "1520",
-          "Trade %": "0",
-          "Trade Value": "2472736",
-          "Post Holding Shares": "8984436",
-          "Post Holding %": "0.22",
-          "Mode": "Off Market",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
@@ -174548,30 +173690,6 @@
         }
       }
     ],
-    "TATACAP": [
-      {
-        "ticker": "TATACAP",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Tata Capital Ltd",
-          "Insider": "Tata Motors Passenger Vehicles Limited (Formerly Tata Motors Limited)",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "4326651",
-          "Trade %": "0.1",
-          "Trade Value": null,
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Scheme of Amalgamation/Merger/Demerger/Arrangement",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      }
-    ],
     "SIEMENS": [
       {
         "ticker": "SIEMENS",
@@ -183515,28 +182633,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "BERGEPAINT",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Berger Paints India Ltd",
-          "Insider": "Satyam Jaiswal",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "327",
-          "Trade %": "0",
-          "Trade Value": "176318",
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-22",
-          "To Date": "2025-12-22",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "HDBFS": [
@@ -192393,72 +191489,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "IKS",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Inventurus Knowledge Solutions Ltd",
-          "Insider": "Abhay Kumar Srivastava",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "5278",
-          "Trade %": "0",
-          "Trade Value": "8912598",
-          "Post Holding Shares": "85425",
-          "Post Holding %": "0.05",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-17",
-          "To Date": "2025-12-17",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "IKS",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Inventurus Knowledge Solutions Ltd",
-          "Insider": "Mundra",
-          "Category": "Other",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "200",
-          "Trade %": "0",
-          "Trade Value": "336663",
-          "Post Holding Shares": "18922",
-          "Post Holding %": "0.01",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-16",
-          "To Date": "2025-12-16",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "IKS",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Inventurus Knowledge Solutions Ltd",
-          "Insider": "Saransh Mundra",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "1500",
-          "Trade %": "0",
-          "Trade Value": "2509140",
-          "Post Holding Shares": "6000",
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-16",
-          "To Date": "2025-12-16",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "KIRLOSENG": [
@@ -197669,28 +196699,6 @@
           "From Date": "2026-01-23",
           "To Date": "2026-01-23",
           "Broadcast Date": "2026-01-27",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "CHALET",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Chalet Hotels Ltd",
-          "Insider": "Sanjay Sethi",
-          "Category": "Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "32000",
-          "Trade %": "0.02",
-          "Trade Value": "28806400",
-          "Post Holding Shares": "264504",
-          "Post Holding %": "0.12",
-          "Mode": "Inter-se Transfer",
-          "From Date": "2025-12-17",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -224645,30 +223653,6 @@
         }
       }
     ],
-    "GOKULAGRO": [
-      {
-        "ticker": "GOKULAGRO",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Gokul Agro Resources Ltd",
-          "Insider": "Ritika Infracon Private Limited",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "1683800",
-          "Trade %": "0.57",
-          "Trade Value": null,
-          "Post Holding Shares": "4948200",
-          "Post Holding %": "1.68",
-          "Mode": "Scheme of Amalgamation/Merger/Demerger/Arrangement",
-          "From Date": "2025-12-20",
-          "To Date": "2025-12-20",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      }
-    ],
     "LEAPIND": [
       {
         "ticker": "LEAPIND",
@@ -236460,50 +235444,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "RPTECH",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Rashi Peripherals Ltd",
-          "Insider": "Keshav Choudhary",
-          "Category": "Promoter & Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "7392000",
-          "Trade %": "11.22",
-          "Trade Value": null,
-          "Post Holding Shares": null,
-          "Post Holding %": "0",
-          "Mode": "Inter-se Transfer",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "RPTECH",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Rashi Peripherals Ltd",
-          "Insider": "MKC Family Trust",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "7392000",
-          "Trade %": "11.22",
-          "Trade Value": null,
-          "Post Holding Shares": "7392000",
-          "Post Holding %": "11.22",
-          "Mode": "Inter-se Transfer",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "PNCINFRA": [
@@ -243441,28 +242381,6 @@
           "From Date": "2026-05-04",
           "To Date": "2026-05-05",
           "Broadcast Date": "2026-05-05",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "AVANTEL",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Avantel Ltd",
-          "Insider": "P Bala Bhaskar Rao",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "14500",
-          "Trade %": "0.01",
-          "Trade Value": "2172363",
-          "Post Holding Shares": "67965",
-          "Post Holding %": "0.03",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-22",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -277681,94 +276599,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "JINDRILL",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Jindal Drilling & Industries Ltd",
-          "Insider": "SUDHA APPARELS LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "110000",
-          "Trade %": "0.38",
-          "Trade Value": "55646148",
-          "Post Holding Shares": "3767837",
-          "Post Holding %": "13",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JINDRILL",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Jindal Drilling & Industries Ltd",
-          "Insider": "SUDHA APPARELS LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "130000",
-          "Trade %": "0.45",
-          "Trade Value": "64444740",
-          "Post Holding Shares": "3622837",
-          "Post Holding %": "12.5",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JINDRILL",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Jindal Drilling & Industries Ltd",
-          "Insider": "SUDHA APPARELS LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "25000",
-          "Trade %": "0.09",
-          "Trade Value": "12646852",
-          "Post Holding Shares": "3792837",
-          "Post Holding %": "13.09",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "JINDRILL",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Jindal Drilling & Industries Ltd",
-          "Insider": "SUDHA APPARELS LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "35000",
-          "Trade %": "0.12",
-          "Trade Value": "17350507",
-          "Post Holding Shares": "3657837",
-          "Post Holding %": "12.62",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-18",
-          "To Date": "2025-12-18",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "TINNARUBR": [
@@ -294365,28 +293195,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "ASIANTILES",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Asian Granito India Ltd",
-          "Insider": "Kamleshkumar Bhagubhai Patel",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "300000",
-          "Trade %": "0.13",
-          "Trade Value": "22153600",
-          "Post Holding Shares": "12517172",
-          "Post Holding %": "5.4",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-22",
-          "To Date": "2025-12-22",
-          "Broadcast Date": "2025-12-22",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "STEELXIND": [
@@ -307527,28 +306335,6 @@
           "From Date": "2026-06-01",
           "To Date": "2026-06-01",
           "Broadcast Date": "2026-06-01",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "BIL",
-        "date": "2025-12-22",
-        "cells": {
-          "Company": "Bhartiya International Ltd",
-          "Insider": "Snehdeep Aggarwal",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "50000",
-          "Trade %": "0.37",
-          "Trade Value": null,
-          "Post Holding Shares": "1193362",
-          "Post Holding %": "8.9",
-          "Mode": "Off Market",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-22",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
