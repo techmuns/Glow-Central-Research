@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T17:30:40.469Z",
+ "newsCapturedAt": "2026-12-22T17:50:33.534Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 86,
+   "count": 87,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/ipo/fintech-funding-finds-a-new-route-the-public-markets-gain-traction-126122201262_1.html",
+     "title": "Fintech funding finds a new route: The public markets gain traction",
+     "url": "https://www.business-standard.com/markets/ipo/fintech-funding-finds-a-new-route-the-public-markets-gain-traction-126122201262_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T17:31:42.000Z",
+     "firstSeenAt": "2026-12-22T17:50:33.534Z",
+     "term": "Fintech"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/upi-s-top-two-lose-8-5-percentage-points-in-two-years-stay-above-30-cap-126122201081_1.html",
      "title": "UPI's top two lose 8.5 percentage points in two years, stay above 30% cap",
@@ -268,15 +277,6 @@
      "at": "2026-12-12T08:56:52.000Z",
      "firstSeenAt": "2026-12-12T15:19:51.816Z",
      "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
-     "title": "Foreign holiday expenses: Avoid this credit card payment mistake that could make your overseas shopping costlier",
-     "url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
-     "publisher": "Mint",
-     "at": "2026-12-12T08:16:47.000Z",
-     "firstSeenAt": "2026-12-12T08:51:30.108Z",
-     "term": "credit card"
     }
    ]
   },
@@ -1291,8 +1291,26 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 439,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/trump-ai-task-force-says-it-already-has-tools-to-protect-americans-126122201567_1.html",
+     "title": "Trump AI task force says it already has tools to protect Americans",
+     "url": "https://www.business-standard.com/world-news/trump-ai-task-force-says-it-already-has-tools-to-protect-americans-126122201567_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T17:16:24.000Z",
+     "firstSeenAt": "2026-12-22T17:50:33.534Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/us-house-passes-bill-to-restrict-china-s-access-to-advanced-ai-chips-126122201377_1.html",
+     "title": "US House passes bill to restrict China's access to advanced AI chips",
+     "url": "https://www.business-standard.com/world-news/us-house-passes-bill-to-restrict-china-s-access-to-advanced-ai-chips-126122201377_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T16:55:13.000Z",
+     "firstSeenAt": "2026-12-22T17:50:33.534Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/book/thomas-frank-s-book-challenges-the-innovation-hype-shaping-debates-about-ai-126122201308_1.html",
      "title": "Thomas Frank's book challenges the innovation hype shaping debates about AI",
@@ -1540,24 +1558,6 @@
      "id": "economic-times:economictimes.indiatimes.com/tech/information-tech/ai-squeeze-and-frozen-client-tech-budgets-dim-indian-its-q3-hopes/articleshow/136931822.cms",
      "title": "AI squeeze, frozen tech budgets dim IT’s Q3 hopes",
      "url": "https://economictimes.indiatimes.com/tech/information-tech/ai-squeeze-and-frozen-client-tech-budgets-dim-indian-its-q3-hopes/articleshow/136931822.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T00:30:00.000Z",
-     "firstSeenAt": "2026-12-22T02:50:23.192Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/information-tech/it-deal-closures-taking-longer-due-to-ai-macro-uncertainties-experts/articleshow/136926580.cms",
-     "title": "IT deal closures taking longer due to AI: experts",
-     "url": "https://economictimes.indiatimes.com/tech/information-tech/it-deal-closures-taking-longer-due-to-ai-macro-uncertainties-experts/articleshow/136926580.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T00:30:00.000Z",
-     "firstSeenAt": "2026-12-22T02:50:23.192Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/ais-huge-appetite-for-fintech-data-tests-banking-confidentiality-rules/articleshow/136931758.cms",
-     "title": "AI’s appetite for fintech data tests privacy rules",
-     "url": "https://economictimes.indiatimes.com/tech/technology/ais-huge-appetite-for-fintech-data-tests-banking-confidentiality-rules/articleshow/136931758.cms",
      "publisher": "Economic Times",
      "at": "2026-12-22T00:30:00.000Z",
      "firstSeenAt": "2026-12-22T02:50:23.192Z",
@@ -4399,8 +4399,17 @@
    ]
   },
   "Financial Services": {
-   "count": 120,
+   "count": 121,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/sebi-examining-mutual-fund-managers-investments-in-sagar-defence-ipo-126122201254_1.html",
+     "title": "Sebi examining mutual fund managers' investments in Sagar Defence IPO",
+     "url": "https://www.business-standard.com/markets/news/sebi-examining-mutual-fund-managers-investments-in-sagar-defence-ipo-126122201254_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T17:36:35.000Z",
+     "firstSeenAt": "2026-12-22T17:50:33.534Z",
+     "term": "mutual fund"
+    },
     {
      "id": "mint:www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html",
      "title": "Sebi to examine fund managers' compliance with mutual fund rules in Sagar Defence IPO",
@@ -4661,15 +4670,6 @@
      "at": "2026-12-16T06:11:14.000Z",
      "firstSeenAt": "2026-12-16T07:21:24.460Z",
      "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/multiasset-allocation-mutual-funds-how-gold-debt-and-equity-shape-returns-amid-interest-rate-volatility-top-schemes-11797385482926.html",
-     "title": "Multi-asset allocation mutual funds: How gold, debt and equity shape returns amid interest rate volatility; top schemes",
-     "url": "https://www.livemint.com/money/personal-finance/multiasset-allocation-mutual-funds-how-gold-debt-and-equity-shape-returns-amid-interest-rate-volatility-top-schemes-11797385482926.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T02:58:13.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -5139,5 +5139,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T17:31:48.673Z"
+ "generatedAt": "2026-12-22T17:51:41.239Z"
 }
