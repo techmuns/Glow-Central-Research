@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T07:30:17.390Z",
+ "newsCapturedAt": "2026-12-22T07:50:27.422Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,8 +1291,26 @@
    ]
   },
   "AI": {
-   "count": 428,
+   "count": 430,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/bengaluru-woman-who-won-international-gold-in-powerlifting-worked-on-google-assistant-and-gemini-now-leads-search-ai-team/articleshow/",
+     "title": "Bengaluru woman who won gold now leads Google AI",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/bengaluru-woman-who-won-international-gold-in-powerlifting-worked-on-google-assistant-and-gemini-now-leads-search-ai-team/articleshow/136942008.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T07:12:59.000Z",
+     "firstSeenAt": "2026-12-22T07:50:27.422Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/apple-plans-siri-led-ai-agents-that-can-run-on-devices-hints-job-listing-126122200415_1.html",
+     "title": "Apple plans Siri-led AI agents that can run on devices, hints job listing",
+     "url": "https://www.business-standard.com/technology/tech-news/apple-plans-siri-led-ai-agents-that-can-run-on-devices-hints-job-listing-126122200415_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T07:06:02.000Z",
+     "firstSeenAt": "2026-12-22T07:50:27.422Z",
+     "term": "AI agents"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-expects-self-improving-ai-to-emerge-by-mid-2027-raising-concerns-126122200365_1.html",
      "title": "Anthropic expects self-improving AI to emerge by mid-2027, raising concerns",
@@ -1544,24 +1562,6 @@
      "at": "2026-12-21T02:16:53.000Z",
      "firstSeenAt": "2026-12-21T04:40:36.480Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ceo-satya-nadella-calls-for-ai-industry-reset-to-strengthen-cyber-defence/articleshow/136907942.cms",
-     "title": "Nadella wants AI to fight AI cyberattacks",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/microsoft-ceo-satya-nadella-calls-for-ai-industry-reset-to-strengthen-cyber-defence/articleshow/136907942.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-21T01:46:29.000Z",
-     "firstSeenAt": "2026-12-21T02:20:25.193Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/companies-start-ups-jungle-ventures-atomberg-ipo-india-ai-deeptech-investment-strategy-126122000289_1.html",
-     "title": "Jungle Ventures sees Atomberg's $1 billion IPO as blueprint for AI startups",
-     "url": "https://www.business-standard.com/companies/news/companies-start-ups-jungle-ventures-atomberg-ipo-india-ai-deeptech-investment-strategy-126122000289_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T00:30:15.000Z",
-     "firstSeenAt": "2026-12-21T02:06:25.515Z",
-     "term": "AI"
     }
    ]
   },
@@ -1607,7 +1607,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 33,
+   "count": 32,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/gujarat-launches-semiconductor-policy-2-0-targets-end-to-end-chip-manufacturing-ecosystem/articleshow/136918357.cms",
@@ -1882,8 +1882,17 @@
    ]
   },
   "Deeptech": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/chinese-satellite-weapon-test-marks-sputnik-moment-in-new-space-race-126122200398_1.html",
+     "title": "Chinese satellite weapon test marks 'Sputnik moment' in new space race",
+     "url": "https://www.business-standard.com/world-news/chinese-satellite-weapon-test-marks-sputnik-moment-in-new-space-race-126122200398_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T06:51:24.000Z",
+     "firstSeenAt": "2026-12-22T07:50:27.422Z",
+     "term": "satellite"
+    },
     {
      "id": "mint:www.livemint.com/companies/start-ups/seed-funding-gets-bigger-as-deeptech-startups-demand-more-capital-11796829110290.html",
      "title": "Seed funding gets bigger as deeptech startups demand more capital",
@@ -5085,5 +5094,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T07:31:44.674Z"
+ "generatedAt": "2026-12-22T07:51:33.276Z"
 }
