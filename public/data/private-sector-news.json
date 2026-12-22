@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T15:51:23.385Z",
+ "newsCapturedAt": "2026-12-22T16:00:24.565Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4399,8 +4399,17 @@
    ]
   },
   "Financial Services": {
-   "count": 117,
+   "count": 118,
    "items": [
+    {
+     "id": "14109573",
+     "title": "SBI Mutual Fund acquires 2.28% stake in Syrma SGS Technology",
+     "url": "https://www.moneycontrol.com/news/business/markets/sbi-mutual-fund-acquires-2-28-stake-in-syrma-sgs-technology-14109573.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-22T15:28:06.000Z",
+     "firstSeenAt": "2026-12-22T16:00:24.565Z",
+     "term": "Mutual Fund"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/mutual-funds-in-2026-which-category-emerged-as-the-biggest-winner-for-investors-this-year-check-top-performing-funds-11797874143737.html",
      "title": "Mutual funds in 2026: Which category emerged as the biggest winner for investors this year? Check top-performing funds",
@@ -4661,15 +4670,6 @@
      "at": "2026-12-16T01:04:23.000Z",
      "firstSeenAt": "2026-12-16T04:20:28.553Z",
      "term": "Mutual fund"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/personal-finance/explained-your-1-cr-aif-investment-could-take-8-yrs-or-more-to-come-back-126121500484_1.html",
-     "title": "Explained: Your ₹1 cr AIF investment could take 8 yrs or more to come back",
-     "url": "https://www.business-standard.com/finance/personal-finance/explained-your-1-cr-aif-investment-could-take-8-yrs-or-more-to-come-back-126121500484_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T07:02:16.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "AIF"
     }
    ]
   },
@@ -5139,5 +5139,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T15:52:56.855Z"
+ "generatedAt": "2026-12-22T16:01:37.600Z"
 }
