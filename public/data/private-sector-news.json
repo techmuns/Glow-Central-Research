@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T13:30:57.913Z",
+ "newsCapturedAt": "2026-12-22T13:50:29.641Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 85,
+   "count": 86,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/upi-s-top-two-lose-8-5-percentage-points-in-two-years-stay-above-30-cap-126122201081_1.html",
+     "title": "UPI's top two lose 8.5 percentage points in two years, stay above 30% cap",
+     "url": "https://www.business-standard.com/finance/news/upi-s-top-two-lose-8-5-percentage-points-in-two-years-stay-above-30-cap-126122201081_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T13:00:38.000Z",
+     "firstSeenAt": "2026-12-22T13:50:29.641Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/paying-up-to-500-through-upi-you-may-not-get-debit-sms-alerts-from-your-bank-here-are-new-rbi-rules-from-january-2027-11797923172472.html",
      "title": "Paying up to  ₹500 through UPI? You may not get debit SMS alerts from your bank: Here are new RBI rules from January 2027",
@@ -268,15 +277,6 @@
      "at": "2026-12-12T08:16:47.000Z",
      "firstSeenAt": "2026-12-12T08:51:30.108Z",
      "term": "credit card"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/tata-trusts-tata-sons-assess-impact-of-rbi-s-proposed-nbfc-rules-report-126121200284_1.html",
-     "title": "Tata Trusts, Tata Sons assess impact of RBI's proposed NBFC rules: Report",
-     "url": "https://www.business-standard.com/companies/news/tata-trusts-tata-sons-assess-impact-of-rbi-s-proposed-nbfc-rules-report-126121200284_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-12T06:06:12.000Z",
-     "firstSeenAt": "2026-12-12T08:00:11.516Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -2094,8 +2094,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 27,
+   "count": 28,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/cricket/news/india-vs-sri-lanka-live-streaming-where-to-watch-1st-t20i-match-today-126122200666_1.html",
+     "title": "India vs Sri Lanka live streaming: Where to watch 1st T20I match today?",
+     "url": "https://www.business-standard.com/cricket/news/india-vs-sri-lanka-live-streaming-where-to-watch-1st-t20i-match-today-126122200666_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T13:04:18.000Z",
+     "firstSeenAt": "2026-12-22T13:50:29.641Z",
+     "term": "streaming"
+    },
     {
      "id": "business-standard:www.business-standard.com/entertainment/avengers-doomsday-box-office-day-6-robert-downey-jr-s-film-crosses-460-cr-nc-126122200835_1.html",
      "title": "Avengers: Doomsday box office Day 6: Robert Downey Jr's film crosses 460 cr",
@@ -4656,8 +4665,17 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 14,
+   "count": 15,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/icra-raises-fy27-power-demand-growth-forecast-to-10-11-amid-el-nino-risk-126122201082_1.html",
+     "title": "Icra raises FY27 power demand growth forecast to 10-11% amid El Nino risk",
+     "url": "https://www.business-standard.com/economy/news/icra-raises-fy27-power-demand-growth-forecast-to-10-11-amid-el-nino-risk-126122201082_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T13:01:21.000Z",
+     "firstSeenAt": "2026-12-22T13:50:29.641Z",
+     "term": "power demand"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/india-and-bhutan-discuss-joint-power-transmission-plan-extending-to-2040-126122200978_1.html",
      "title": "India and Bhutan discuss joint power transmission plan extending to 2040",
@@ -5112,5 +5130,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T13:32:02.532Z"
+ "generatedAt": "2026-12-22T13:51:37.412Z"
 }
