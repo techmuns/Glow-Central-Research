@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T09:50:40.928Z",
+ "newsCapturedAt": "2026-12-22T10:15:17.687Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 78,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/ndmc-to-assess-low-emission-zones-in-markets-prepare-ev-transition-roadmap/articleshow/136945344.cms",
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 434,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/us-chip-restrictions-threaten-the-economics-of-the-ai-investment-boom-200641977",
@@ -2888,7 +2888,7 @@
    ]
   },
   "Proptech": {
-   "count": 29,
+   "count": 28,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/marubeni-mt-k-kapital-450-million-india-real-estate-fund-11797912368223.html",
@@ -3141,15 +3141,6 @@
      "at": "2026-11-24T00:30:32.000Z",
      "firstSeenAt": "2026-11-24T00:34:57.612Z",
      "term": "real estate"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/aditya-birla-real-estate-aims-15-000-crore-annual-pre-sales-in-3-years-126112200341_1.html",
-     "title": "Aditya Birla Real Estate aims ₹15,000 crore annual pre-sales in 3 years",
-     "url": "https://www.business-standard.com/industry/news/aditya-birla-real-estate-aims-15-000-crore-annual-pre-sales-in-3-years-126112200341_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-22T10:03:41.000Z",
-     "firstSeenAt": "2026-11-22T10:39:57.995Z",
-     "term": "Real Estate"
     }
    ]
   },
@@ -5085,5 +5076,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T09:52:09.874Z"
+ "generatedAt": "2026-12-22T10:16:24.919Z"
 }
