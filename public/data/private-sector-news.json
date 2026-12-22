@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T18:59:23.767Z",
+ "newsCapturedAt": "2026-12-22T19:55:40.953Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,8 +1291,17 @@
    ]
   },
   "AI": {
-   "count": 438,
+   "count": 439,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says-11797966118090.html",
+     "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+     "url": "https://www.livemint.com/companies/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says-11797966118090.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T19:01:57.000Z",
+     "firstSeenAt": "2026-12-22T19:55:40.953Z",
+     "term": "AI agents"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/trump-ai-task-force-says-it-already-has-tools-to-protect-americans-126122201567_1.html",
      "title": "Trump AI task force says it already has tools to protect Americans",
@@ -1551,15 +1560,6 @@
      "url": "https://www.livemint.com/market/centuryold-private-debt-market-doubles-in-three-years-on-ai-11797905566434.html",
      "publisher": "Mint",
      "at": "2026-12-22T02:12:45.000Z",
-     "firstSeenAt": "2026-12-22T02:50:23.192Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/information-tech/ai-squeeze-and-frozen-client-tech-budgets-dim-indian-its-q3-hopes/articleshow/136931822.cms",
-     "title": "AI squeeze, frozen tech budgets dim IT’s Q3 hopes",
-     "url": "https://economictimes.indiatimes.com/tech/information-tech/ai-squeeze-and-frozen-client-tech-budgets-dim-indian-its-q3-hopes/articleshow/136931822.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T00:30:00.000Z",
      "firstSeenAt": "2026-12-22T02:50:23.192Z",
      "term": "AI"
     }
@@ -5130,5 +5130,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T19:00:34.281Z"
+ "generatedAt": "2026-12-22T19:56:52.566Z"
 }
