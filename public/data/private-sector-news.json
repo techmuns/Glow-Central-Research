@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T11:30:30.650Z",
+ "newsCapturedAt": "2026-12-22T11:50:27.678Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 55,
+   "count": 56,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/cybersecurity-in-2026-how-ai-scams-and-cyberattacks-eroded-digital-trust-126122200829_1.html",
+     "title": "Cybersecurity in 2026: How AI, scams and cyberattacks eroded digital trust",
+     "url": "https://www.business-standard.com/technology/tech-news/cybersecurity-in-2026-how-ai-scams-and-cyberattacks-eroded-digital-trust-126122200829_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T11:09:19.000Z",
+     "firstSeenAt": "2026-12-22T11:50:27.678Z",
+     "term": "Cybersecurity"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/data-centre-policies-financial-stress-power-discoms-csep-report-126122100439_1.html",
      "title": "Data centre policies creating financial stress for power discoms: Report",
@@ -818,15 +827,6 @@
      "at": "2026-12-11T02:49:33.000Z",
      "firstSeenAt": "2026-12-11T03:19:32.476Z",
      "term": "data centre"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/data-centre-boom-fuels-demand-for-specialised-talent/articleshow/136633006.cms",
-     "title": "Data centre boom fuels demand for specialised talent",
-     "url": "https://economictimes.indiatimes.com/tech/technology/data-centre-boom-fuels-demand-for-specialised-talent/articleshow/136633006.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T00:30:00.000Z",
-     "firstSeenAt": "2026-12-11T03:19:32.476Z",
-     "term": "Data centre"
     }
    ]
   },
@@ -1291,8 +1291,26 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 439,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/ai-frontier-model-access-openai-voyager-anthropic-gatekeeping-126122200845_1.html",
+     "title": "AI companies are limiting model access: Is frontier AI becoming exclusive?",
+     "url": "https://www.business-standard.com/technology/tech-news/ai-frontier-model-access-openai-voyager-anthropic-gatekeeping-126122200845_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T11:19:38.000Z",
+     "firstSeenAt": "2026-12-22T11:50:27.678Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/cybersecurity-in-2026-how-ai-scams-and-cyberattacks-eroded-digital-trust-126122200829_1.html",
+     "title": "Cybersecurity in 2026: How AI, scams and cyberattacks eroded digital trust",
+     "url": "https://www.business-standard.com/technology/tech-news/cybersecurity-in-2026-how-ai-scams-and-cyberattacks-eroded-digital-trust-126122200829_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T11:09:19.000Z",
+     "firstSeenAt": "2026-12-22T11:50:27.678Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/scaler-rs-3000-crore-investment-ai-education-ecosystem-bengaluru-campus-126122200731_1.html",
      "title": "Scaler plans ₹3,000 crore investment to build AI education ecosystem",
@@ -1543,24 +1561,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-21T18:57:22.000Z",
      "firstSeenAt": "2026-12-21T19:13:54.502Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/wall-street-higher-as-investors-eye-ai-inflation-risks-11797879079746.html",
-     "title": "Wall Street higher as investors eye AI, inflation risks",
-     "url": "https://www.livemint.com/market/wall-street-higher-as-investors-eye-ai-inflation-risks-11797879079746.html",
-     "publisher": "Mint",
-     "at": "2026-12-21T18:51:19.000Z",
-     "firstSeenAt": "2026-12-21T18:59:47.460Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/openai-offers-select-firms-access-to-powerful-internal-ai-models-days-after-agents-go-off-script/articleshow/136925976.cms",
-     "title": "OpenAI opens powerful AI models to select cos",
-     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-offers-select-firms-access-to-powerful-internal-ai-models-days-after-agents-go-off-script/articleshow/136925976.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-21T14:42:00.000Z",
-     "firstSeenAt": "2026-12-21T15:50:30.087Z",
      "term": "AI"
     }
    ]
@@ -2094,8 +2094,26 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 25,
+   "count": 27,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/entertainment/avengers-doomsday-box-office-day-6-robert-downey-jr-s-film-crosses-460-cr-nc-126122200835_1.html",
+     "title": "Avengers: Doomsday box office Day 6: Robert Downey Jr's film crosses 460 cr",
+     "url": "https://www.business-standard.com/entertainment/avengers-doomsday-box-office-day-6-robert-downey-jr-s-film-crosses-460-cr-nc-126122200835_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T11:11:17.000Z",
+     "firstSeenAt": "2026-12-22T11:50:27.678Z",
+     "term": "box office"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/south-africa-women-vs-india-women-live-streaming-when-and-where-to-watch-3rd-odi-live-in-india-check-playing-11-weather-forecast-and-p",
+     "title": "South Africa Women vs India Women: Live streaming",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/south-africa-women-vs-india-women-live-streaming-when-and-where-to-watch-3rd-odi-live-in-india-check-playing-11-weather-forecast-and-pitch-report/articleshow/136947749.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T10:32:50.000Z",
+     "firstSeenAt": "2026-12-22T11:50:27.678Z",
+     "term": "streaming"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/politics-and-nation/red-carpet-for-entry-closed-door-for-exit-raghav-chadha-flags-ott-subscription-traps-calls-for-optional-auto-debits/articlesho",
      "title": "Raghav Chadha flags OTT 'subscription traps'",
@@ -2622,8 +2640,17 @@
    ]
   },
   "Agritech": {
-   "count": 39,
+   "count": 40,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/after-20-000-for-women-poll-bound-uttar-pradesh-s-bjp-govt-plans-5-000-aid-for-farmers-check-eligibility-and-details-11797935637090.html",
+     "title": "After  ₹20,000 for women, poll-bound Uttar Pradesh’s BJP govt plans  ₹5,000 aid for farmers; check eligibility and details",
+     "url": "https://www.livemint.com/money/after-20-000-for-women-poll-bound-uttar-pradesh-s-bjp-govt-plans-5-000-aid-for-farmers-check-eligibility-and-details-11797935637090.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T10:49:46.000Z",
+     "firstSeenAt": "2026-12-22T11:50:27.678Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/columns/india-needs-a-broader-domestic-feedstock-strategy-to-cut-fertiliser-imports-126122101358_1.html",
      "title": "India needs a broader domestic feedstock strategy to cut fertiliser imports",
@@ -2884,15 +2911,6 @@
      "at": "2026-11-26T05:27:10.000Z",
      "firstSeenAt": "2026-11-26T06:28:53.610Z",
      "term": "Crop"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/farmers-sell-paddy-stubble-to-biomass-firms-cut-farm-fires-in-punjab-126112600043_1.html",
-     "title": "Farmers sell paddy stubble to biomass firms, cut farm fires in Punjab",
-     "url": "https://www.business-standard.com/industry/agriculture/farmers-sell-paddy-stubble-to-biomass-firms-cut-farm-fires-in-punjab-126112600043_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T02:42:31.000Z",
-     "firstSeenAt": "2026-11-26T02:55:26.435Z",
-     "term": "Farmers"
     }
    ]
   },
@@ -5085,5 +5103,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T11:31:37.453Z"
+ "generatedAt": "2026-12-22T11:51:39.078Z"
 }
