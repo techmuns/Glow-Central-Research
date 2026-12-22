@@ -6009,6 +6009,15 @@ entry to `THEMES`. `verify-themes.mjs` and `verify-themes-ui.mjs` are the tests.
 programmes named in India filings/headlines) and **Stated order value** (first rupee amount, BSE+NSE copy
 counted once, other currencies never converted). **Theses → Found in the news** (C1): headlines naming an
 investor/analyst house with the theme's words, rebuilt after each capture.
+**22 Dec 2026 (client call G1/G2/G4/G5):** a theme can be made from its NAME alone — the name and its stem
+("manufactur*" = any ending; "*" only at the end of 4+ letters) and, where the name is a Private Market sector,
+that sector's reviewed words (`SECTOR_TERMS`) plus every round filed under it (`sectors`). The 24 sectors are offered
+in the dropdown as "Ready-made sectors", created on the shared store and built only when picked (so the hourly
+build is not 24 files bigger; at most 60 themes). A desk theme's Report is GENERAL: no defence wording, segments are
+the deals' own subsectors, the listed industry is name/industry matches. A year's bar (or its button) opens the deals
+behind it (`roundsBehind`) with an Excel download. Remove (two clicks) takes a company out of any theme — the built-in
+one too — for the whole desk (`exclusions` on `custom-themes:v1`, applied by the builder and at once in the browser);
+Restore undoes it, deleting a theme clears them. `verify-themes.mjs` and `verify-themes-ui.mjs` cover it.
 
 **Private Market: many publishers, one row per deal (GLOW-OWNED, 12 November 2026).** Universe tracks
 funding and M&A of Indian private companies from Inc42's table plus Entrackr, ET, Mint, Business

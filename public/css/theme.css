@@ -2161,6 +2161,16 @@ html[data-theme="dark"] .pcp-chip { background: rgb(15 23 42 / .6); }
 .tr-pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: rgb(var(--text-slate-700, 51 65 85)); background: rgb(var(--surface-amber-50, 255 251 235)); box-shadow: inset 0 0 0 1px rgb(var(--edge-slate-200, 226 232 240)); }
 .tr-pill.is-good { background: rgb(var(--surface-emerald-50, 236 253 245)); color: #047857; }
 .tr-pill.is-bad { background: rgb(var(--surface-rose-50, 255 241 242)); color: #be123c; }
+/* G5: take a wrongly matched company out of a theme. Quiet until the row is pointed at or focused. */
+.tr-remove { margin-left: 6px; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 600; color: rgb(var(--text-slate-500, 100 116 139)); background: transparent; opacity: .45; transition: opacity .15s, color .15s, background-color .15s; }
+tr:hover .tr-remove, .tr-remove:focus-visible, .tr-remove.is-confirm { opacity: 1; }
+.tr-remove:hover, .tr-remove.is-confirm { color: #be123c; background: rgb(var(--surface-rose-50, 255 241 242)); }
+.tr-removed { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 12px; }
+/* G4: a year's bar opens the deals behind it. */
+.tr-mark.is-clickable { cursor: pointer; }
+.tr-years { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; }
+.tr-deals-modal .tr-business { min-width: 220px; max-width: 360px; white-space: normal; }
+@media print { .tr-remove, [data-tr-restore] { display: none !important; } }
 .tr-pill.is-muted { background: rgb(var(--surface-slate-50, 248 250 252)); color: rgb(var(--text-slate-500, 100 116 139)); font-weight: 600; }
 .tr-why { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
 .tr-ai-tag { display: inline-block; padding: 0 5px; border-radius: 6px; font-size: 10px; font-weight: 800; color: #1a1830; background: linear-gradient(135deg, #c3a962, #d9c48f); vertical-align: 1px; }

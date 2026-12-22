@@ -6127,6 +6127,24 @@ company is a word in its own reproduced description, never a guess. `bucket` is 
 not a verdict. Theses (C1) live in `themes.js`, each a real published link with our one-line, labelled
 summary. `verify-themes.mjs` and `verify-themes-ui.mjs` are the tests.
 
+**The desk's themes and removals — `themes/custom-themes.json` (22 December 2026, G1/G2/G5).** Copied from the
+shared store (`custom-themes:v1`, `GET /api/custom-themes`) by `scripts/sync-custom-themes.mjs` before each build:
+
+```jsonc
+{ "version": 1, "revision": 3, "updatedAt": "ISO",
+  "themes": [ { "id": "my-manufacturing", "label": "Manufacturing",
+                "words": ["manufacturing", "capital goods", "…", "manufactur*"],   // "*" = any ending
+                "sectors": ["Manufacturing"],     // Private Market sectors whose rounds join the theme
+                "excludeWords": [], "include": "", "exclude": "", "createdBy": "Ready-made sector", "createdAt": "ISO" } ],
+  "exclusions": { "defence-components": [ { "key": "listed:TCS", "name": "Tata Consultancy Services", "by": null, "at": "ISO" } ],
+                  "my-manufacturing":   [ { "key": "private:frido", "name": "Frido", "by": null, "at": "ISO" } ] } }
+```
+
+A theme created with no words takes them from its name (`wordsForName`); `sectors` defaults to the name's own
+Private Market sector. An exclusion key is `listed:<row key>` or `private:<name key>`; the builder writes the
+theme file without them (plus `removed: [{ key, name }]`), and the browser applies the same list at once.
+Intents: `create`, `delete`, `exclude { themeId, key, name, by }`, `restore { themeId, key }`.
+
 ## Private Market sector news — `private-sector-news.json` (GLOW-OWNED, B5, 7 December 2026)
 
 Built by `scripts/build-private-sector-news.mjs` (in `private-company-news.yml`, after each news capture)

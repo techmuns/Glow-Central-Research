@@ -7,7 +7,8 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { THEMES, themeById, isThemeText, customerOf, isOrderText, bucketOf, readingOf, READING_LABEL, ORDER_OF, isDefenceOnlyBuyer, orderValueOf, programmesOf, themeFromDefinition } from '../public/js/data/themes.js';
-import { customThemeIntents, validCustomThemes, themeIdOf, wordList } from '../public/js/data/custom-themes-shared.js';
+import { customThemeIntents, validCustomThemes, themeIdOf, wordList, wordsForName, customThemeDefinition, validExclusions, withoutExcluded, READY_MADE_SECTORS, readyMadeLabel, MAX_CUSTOM_THEMES } from '../public/js/data/custom-themes-shared.js';
+import { roundsBehind, themeReport } from '../public/js/data/theme-report.js';
 
 const t = themeById('defence-components');
 assert(t && THEMES[0] === t, 'the client’s case study is the first theme');
@@ -175,3 +176,74 @@ assert.equal(orderValueOf('order of Rs 5 lakh').crore, 0.05);
 // A headline naming a programme but no other theme word still counts under Programmes (and only there).
 for (const p of fresh.programmes) for (const x of p.latest) assert(t.programmes.find((q) => q.id === p.id).re.test(x.title), x.title);
 console.log(`PASS themes C9/C1/C4: order values (rupees in crore, another currency kept apart), programmes (no person or namesake), theses found in the news, custom-theme contract/store/route (server-made id, one name one theme, same-origin, build on create, failure never empty); ${fresh.programmes.filter((p) => p.count).length} programmes named, ${fresh.thesesFoundCount} theses found, ${fresh.public.filter((r) => r.orderValueCr != null).length} companies with stated order values`);
+
+// ---- G1 / G2 / G4 / G5 (client call, Dec 2026) -------------------------------------------------------------
+{
+  // G2: a theme made from its name alone. "Manufacturing" is a Private Market sector, so it brings the
+  // sector's reviewed words, the name's stem with any ending, and every round filed under the sector.
+  const m = customThemeDefinition({ label: 'Manufacturing' });
+  assert.equal(m.id, 'my-manufacturing');
+  assert.deepEqual(m.sectors, ['Manufacturing'], 'a sector name ties the theme to the sector');
+  assert(m.words.includes('manufactur*') && m.words.includes('capital goods'), m.words.join(', '));
+  const mt = themeFromDefinition(m);
+  for (const h of ['Acme Manufacturers wins order', 'Manufacturing PMI at a 3-month high', 'Manufactured exports rise', 'The manufacture of steel'])
+    assert(isThemeText(mt, h), `"${h}" is in a name-only Manufacturing theme`);
+  assert(!isThemeText(mt, 'Bank Q3 results'), 'an unrelated headline stays out');
+  assert(mt.privateSectors.has('Manufacturing') && /every funding round filed under Manufacturing/.test(mt.include), 'the rule says so in words');
+  // A name that is no sector: the name and its stem, nothing borrowed.
+  assert.deepEqual(wordsForName('Hotels'), { words: ['Hotels', 'hotel*'], sectors: [] });
+  assert.deepEqual(wordsForName('Electric vehicles').words, ['Electric vehicles', 'Electric vehicle'], 'a plural phrase also finds its singular');
+  assert.deepEqual(customThemeDefinition({ label: 'Health Tech' }).sectors, ['Healthtech'], 'a sector name is read in its canonical spelling');
+  // Words the desk typed always win over the name's.
+  assert.deepEqual(customThemeDefinition({ label: 'Manufacturing', words: 'PLI scheme' }).words, ['PLI scheme']);
+  // A stem needs four letters before "*", and "*" only at the end — "AI*" cannot match half the language.
+  assert.throws(() => wordList('AI*'), /\*/); assert.throws(() => wordList('man*ufacture'), /\*/);
+  assert.throws(() => customThemeDefinition({ label: 'Okay theme', sectors: 'Fintech' }), /sectors/, 'sectors must be a list');
+  assert.throws(() => customThemeDefinition({ label: 'Okay theme', sectors: ['', 'Fintech'] }), /sectors/);
+  // G1: every Private Market sector is offered ready-made, and the store has room for them and the desk's own.
+  assert.equal(READY_MADE_SECTORS.length, 24); assert(MAX_CUSTOM_THEMES >= READY_MADE_SECTORS.length + 25);
+  for (const sector of READY_MADE_SECTORS) { const def = customThemeDefinition({ label: readyMadeLabel(sector) }); assert.deepEqual(def.sectors, [sector], sector); assert(def.words.length >= 1 && def.words.length <= 25, sector); }
+
+  // G5: a company the desk took out of a theme leaves every row, count and signal; nothing else moves.
+  const d = { themeId: 'my-x', public: [{ key: 'ACME', ticker: 'ACME', name: 'Acme Ltd' }, { key: 'name:other', ticker: null, name: 'Other Co' }],
+    private: [{ key: 'wrongco', name: 'WrongCo', rounds: [{ date: '2026-03-01', kind: 'funding', round: 'Seed', stage: 'Seed', amount: '$2 Mn', currency: 'USD', amountValue: 2 }] },
+      { key: 'rightco', name: 'RightCo', about: { text: 'Makes drones.' }, rounds: [{ date: '2026-05-01', kind: 'funding', round: 'Series A', stage: 'Series A', amount: '$10 Mn', currency: 'USD', amountValue: 10, investors: 'Accel', url: 'https://example.com/a', publisher: 'Entrackr' }, { date: '2025-05-01', kind: 'funding', status: 'talks', round: 'Series B', stage: 'Series B', amount: '$40 Mn', currency: 'USD', amountValue: 40 }] }],
+    signals: [{ company: 'Acme Ltd', ticker: 'ACME' }, { company: 'WrongCo' }, { company: 'RightCo' }] };
+  const removed = validExclusions({ exclusions: { 'my-x': [{ key: 'listed:ACME', name: 'Acme Ltd' }, { key: 'private:wrongco', name: 'WrongCo', at: '2026-12-22T10:00:00Z' }, { key: 'bad key', name: 'x' }], '../x': [{ key: 'listed:A' }] } });
+  assert.deepEqual(Object.keys(removed), ['my-x']); assert.equal(removed['my-x'].length, 2, 'a malformed entry is dropped');
+  const kept = withoutExcluded(d, removed['my-x']);
+  assert.deepEqual(kept.public.map((r) => r.key), ['name:other']); assert.deepEqual(kept.private.map((p) => p.key), ['rightco']);
+  assert.deepEqual(kept.signals.map((x) => x.company), ['RightCo'], 'its updates leave too');
+  assert.equal(d.private.length, 2, 'the file itself is not changed');
+  assert.equal(themeReport(kept).totals.rounds, 1, 'the report counts what is left (talks are not a round)');
+  // G4: the deals behind a year's total are exactly the rounds the chart counts.
+  const r26 = roundsBehind(kept, { year: '2026' });
+  assert.equal(r26.length, themeReport(kept).byYear.find((y) => y.year === '2026').rounds);
+  assert.deepEqual(r26.map((x) => [x.company, x.business, x.amount, x.investors, x.publisher]), [['RightCo', 'Makes drones.', '$10 Mn', 'Accel', 'Entrackr']]);
+  assert.equal(roundsBehind(kept, { year: '2025' }).length, 0, 'a round still in talks is not a deal');
+  assert.equal(roundsBehind(d).length, 2, 'every year, newest first');
+  assert.deepEqual(roundsBehind(d).map((x) => x.company), ['RightCo', 'WrongCo']);
+  // The shipped tracker: each year's button opens exactly that year's count.
+  const ship = JSON.parse(readFileSync(new URL('../public/data/themes/defence-components.json', import.meta.url), 'utf8'));
+  const rep = themeReport(ship);
+  for (const y of rep.byYear) assert.equal(roundsBehind(ship, { year: y.year }).length, y.rounds, `deals behind ${y.year}`);
+
+  // G5 on the store: exclude, list, restore; a deleted theme takes its removals with it.
+  const { CustomThemesStore } = await import('../worker/custom-themes-store.mjs');
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(':memory:');
+  const store = new CustomThemesStore({ sql: { exec: (sql, ...args) => { const rows = db.prepare(sql).all(...args); return { toArray: () => rows }; } },
+    transactionSync: (fn) => { db.exec('BEGIN'); try { const out = fn(); db.exec('COMMIT'); return out; } catch (e) { db.exec('ROLLBACK'); throw e; } } }, { now: () => Date.parse('2026-12-22T10:00:00Z') });
+  let out = store.apply([{ op: 'create', theme: { label: 'Manufacturing' } }]);
+  assert.equal(out.outcomes[0].outcome, 'created'); assert.deepEqual(out.snapshot.themes[0].sectors, ['Manufacturing'], 'a name-only theme is stored with its derived words and sector');
+  out = store.apply([{ op: 'exclude', themeId: 'defence-components', key: 'listed:TCS', name: 'Tata Consultancy Services', by: 'Vipul' }, { op: 'exclude', themeId: 'my-manufacturing', key: 'private:frido', name: 'Frido' }]);
+  assert.deepEqual(out.outcomes.map((o) => o.outcome), ['excluded', 'excluded']);
+  assert.deepEqual(out.snapshot.exclusions['defence-components'], [{ key: 'listed:TCS', name: 'Tata Consultancy Services', by: 'Vipul', at: '2026-12-22T10:00:00.000Z' }], 'the built-in theme takes removals too');
+  assert.equal(store.apply([{ op: 'exclude', themeId: 'defence-components', key: 'listed:TCS', name: 'TCS' }]).outcomes[0].outcome, 'unchanged', 'a second removal changes nothing');
+  assert.throws(() => store.apply([{ op: 'exclude', themeId: 'defence-components', key: 'TCS', name: 'TCS' }]), /intent/, 'a key names its kind');
+  out = store.apply([{ op: 'restore', themeId: 'defence-components', key: 'listed:TCS' }]);
+  assert.equal(out.outcomes[0].outcome, 'restored'); assert.equal(out.snapshot.exclusions['defence-components'], undefined);
+  out = store.apply([{ op: 'delete', id: 'my-manufacturing' }]);
+  assert.deepEqual(out.snapshot.exclusions, {}, 'a deleted theme takes its removals with it');
+  console.log('PASS themes G1/G2/G4/G5: ready-made sector themes, a theme from its name alone (stem, sector words, sector rounds), the deals behind each year, a company taken out and put back');
+}

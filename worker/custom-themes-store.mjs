@@ -1,4 +1,4 @@
-import { customThemeIntents, MAX_CUSTOM_THEMES } from '../public/js/data/custom-themes-shared.js';
+import { customThemeIntents, MAX_CUSTOM_THEMES, MAX_EXCLUSIONS } from '../public/js/data/custom-themes-shared.js';
 
 // THE DESK'S OWN THEMES (C4, client call Dec 2026), AS ONE DURABLE RECORD. GLOW-OWNED.
 //
@@ -21,6 +21,8 @@ export class CustomThemesStore {
     if (this.initialised) return;
     this.storage.sql.exec('CREATE TABLE IF NOT EXISTS ct_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
     this.storage.sql.exec('CREATE TABLE IF NOT EXISTS ct_items (id TEXT PRIMARY KEY, body TEXT NOT NULL, created_at TEXT NOT NULL, seq INTEGER NOT NULL)');
+    // G5: companies the desk took out of a theme (any theme, the built-in one included). Restore deletes the row.
+    this.storage.sql.exec('CREATE TABLE IF NOT EXISTS ct_excluded (theme_id TEXT NOT NULL, key TEXT NOT NULL, name TEXT NOT NULL, by TEXT, at TEXT NOT NULL, PRIMARY KEY (theme_id, key))');
     this.initialised = true;
   }
 
@@ -39,7 +41,9 @@ export class CustomThemesStore {
     if (this.cached) return this.cached;
     const m = this.meta();
     const themes = this.rows('SELECT body, created_at FROM ct_items ORDER BY seq ASC').map((r) => ({ ...JSON.parse(r.body), createdAt: r.created_at }));
-    this.cached = Object.freeze({ themes, revision: m.revision, updatedAt: m.updatedAt });
+    const exclusions = {};
+    for (const r of this.rows('SELECT theme_id, key, name, by, at FROM ct_excluded ORDER BY theme_id ASC, at ASC, key ASC')) (exclusions[r.theme_id] ||= []).push({ key: r.key, name: r.name, by: r.by || null, at: r.at });
+    this.cached = Object.freeze({ themes, exclusions, revision: m.revision, updatedAt: m.updatedAt });
     return this.cached;
   }
 
@@ -53,8 +57,23 @@ export class CustomThemesStore {
       for (const i of intents) {
         if (i.op === 'delete') {
           const held = this.rows('SELECT id FROM ct_items WHERE id = ?', i.id)[0];
-          if (held) { this.rows('DELETE FROM ct_items WHERE id = ?', i.id); changed = true; outcomes.push({ id: i.id, outcome: 'deleted' }); }
+          // A deleted theme takes its removals with it: a theme made again under the name starts clean.
+          if (held) { this.rows('DELETE FROM ct_items WHERE id = ?', i.id); this.rows('DELETE FROM ct_excluded WHERE theme_id = ?', i.id); changed = true; outcomes.push({ id: i.id, outcome: 'deleted' }); }
           else outcomes.push({ id: i.id, outcome: 'unchanged' });
+          continue;
+        }
+        if (i.op === 'exclude') {
+          if (this.rows('SELECT key FROM ct_excluded WHERE theme_id = ? AND key = ?', i.themeId, i.key)[0]) { outcomes.push({ id: i.themeId, key: i.key, outcome: 'unchanged' }); continue; }
+          const n = this.rows('SELECT COUNT(*) AS n FROM ct_excluded WHERE theme_id = ?', i.themeId)[0]?.n || 0;
+          if (n >= MAX_EXCLUSIONS) { outcomes.push({ id: i.themeId, key: i.key, outcome: 'limit' }); continue; }
+          this.rows('INSERT INTO ct_excluded(theme_id, key, name, by, at) VALUES (?,?,?,?,?)', i.themeId, i.key, i.name || i.key, i.by, at);
+          changed = true; outcomes.push({ id: i.themeId, key: i.key, outcome: 'excluded' });
+          continue;
+        }
+        if (i.op === 'restore') {
+          const held = this.rows('SELECT key FROM ct_excluded WHERE theme_id = ? AND key = ?', i.themeId, i.key)[0];
+          if (held) { this.rows('DELETE FROM ct_excluded WHERE theme_id = ? AND key = ?', i.themeId, i.key); changed = true; outcomes.push({ id: i.themeId, key: i.key, outcome: 'restored' }); }
+          else outcomes.push({ id: i.themeId, key: i.key, outcome: 'unchanged' });
           continue;
         }
         const t = i.theme;

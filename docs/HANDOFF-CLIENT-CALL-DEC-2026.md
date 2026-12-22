@@ -1089,6 +1089,15 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   in `SCREENER_SUMMARY_READER_EMAILS`. Until then the box stays hidden. The reader was built on constructed
   summaries; check it against the first real saved summary (`verify-management-guidance.mjs`).
 
+- **22 Dec 2026 — Themes: ready-made sectors, a theme from its name, deals behind a total, remove a company
+  (G1, G2, G4, G5)** — client: "add all the standard sector classification… in the drop-down we can select any
+  theme"; "can we just simply say manufacturing"; "if I want to look at that total 35 deals in 2026… some kind
+  of simple summary table"; Vipul: "we can also give you an option to remove anything from this theme". The 24
+  Private Market sectors sit in the Themes dropdown and are built when first picked; "+ New theme" needs only a
+  name; a year's bar or button opens its deals (company, business, round, amount, investors, source) with an
+  Excel download; Remove/Restore on every company row, shared by the whole desk. A desk theme's report no longer
+  uses defence wording.
+
 ## Full transcript (as shared by the user, unedited)
 
 ```

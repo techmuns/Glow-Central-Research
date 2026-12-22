@@ -17,7 +17,7 @@ import { resolve, join } from 'node:path';
 import { readNewsJson } from './lib/news-json-storage.mjs';
 import { loadEverything } from './lib/news-store.mjs';
 import { THEMES, isThemeText, isDefenceOnlyBuyer, customerOf, isOrderText, bucketOf, readingOf, orderValueOf, programmesOf, themeFromDefinition } from '../public/js/data/themes.js';
-import { validCustomThemes, CUSTOM_THEMES_FILE } from '../public/js/data/custom-themes-shared.js';
+import { validCustomThemes, validExclusions, withoutExcluded, CUSTOM_THEMES_FILE } from '../public/js/data/custom-themes-shared.js';
 import { MARKET_CHATTER } from '../public/js/data/private-sector-terms.js';
 import { consolidateDeals, fromInc42Row } from '../public/js/data/private-deals-shared.js';
 import { readPrivateCompanies, privateCompanyMatcher, nameKey } from '../public/js/data/private-companies.js';
@@ -217,7 +217,8 @@ function build(theme) {
     // A weekly round-up's title names many companies, so only a per-deal headline counts as the deal's text.
     if (!d.company || /[:?!]/.test(d.company) || /^\d/.test(d.company) || d.company.split(/\s+/).length > 6) continue;
     const text = [d.company, ...(d.sources || []).filter((src) => !/Funding Galore/i.test(src.publisher || '')).map((src) => src.title)].filter(Boolean).join(' ');
-    const why = theme.privateSubsectors.test(sub) ? `filed under ${sub}` : isThemeText(theme, text) || theme.nameWords.test(d.company || '') ? (theme.custom ? 'its funding report carries the theme’s words' : 'its funding report mentions defence or aerospace') : '';
+    // G1/G2: a theme tied to a Private Market sector takes every round the sources file under it.
+    const why = theme.privateSectors?.has(d.sector) ? `filed under ${d.sector}` : theme.privateSubsectors.test(sub) ? `filed under ${sub}` : isThemeText(theme, text) || theme.nameWords.test(d.company || '') ? (theme.custom ? 'its funding report carries the theme’s words' : 'its funding report mentions defence or aerospace') : '';
     if (!why) continue;
     const key = nameKey(d.company); if (!key) continue;
     // Inc42 marks some names with a footnote asterisk ("Enercomp**"); the name is the name without it.
@@ -326,7 +327,7 @@ function build(theme) {
   thesesFound.sort((a, b) => b.date.localeCompare(a.date) || (b.at || '').localeCompare(a.at || ''));
   return {
     _provenance: 'Built by scripts/build-theme-tracker.mjs from the committed captures (exchange filings, market news, private funding rounds) under the rules in public/js/data/themes.js. Every reading travels with the record it came from; nothing is fetched or generated.',
-    version: 1, themeId: theme.id, custom: theme.custom ? { label: theme.label, words: theme.wordList, excludeWords: theme.excludeWordList, include: theme.include, exclude: theme.exclude, createdBy: theme.createdBy, createdAt: theme.createdAt } : undefined,
+    version: 1, themeId: theme.id, custom: theme.custom ? { label: theme.label, words: theme.wordList, sectors: theme.sectors || [], excludeWords: theme.excludeWordList, include: theme.include, exclude: theme.exclude, createdBy: theme.createdBy, createdAt: theme.createdAt } : undefined,
     inputs: { filingsFrom: filingSpan.from, filingsTo: filingSpan.to, filingDays: FILING_DAYS, filings: filings.length, newsCapturedAt: newsHead.capturedAt || null, newsDays: NEWS_DAYS,
       fundingDeals: deals.length, pricesAsOf: techMeta.price_date || null, bookAsOf: book.asOf || null, thesisDays: THESIS_DAYS, fundamentalsAt: fundaFile.capturedAt || null, marketExtraAt: marketExtra?.generatedAt || null },
     programmes, thesesFound: thesesFound.slice(0, 60), thesesFoundCount: thesesFound.length,
@@ -339,11 +340,18 @@ const content = (v) => JSON.stringify({ ...v, generatedAt: undefined });
 // C4: the desk's own themes, created on the dashboard. The workflow copies them from the shared store into
 // public/data/themes/custom-themes.json before this runs; a missing or invalid file builds none of them.
 const customFile = join(OUT_DIR, CUSTOM_THEMES_FILE);
-const customDefs = existsSync(customFile) ? validCustomThemes(readJson(customFile)) : [];
+const customDoc = existsSync(customFile) ? readJson(customFile) : null;
+const customDefs = customDoc ? validCustomThemes(customDoc) : [];
+// G5: the desk's removals, per theme (the built-in one included) — left out of every row, count and signal.
+const exclusions = customDoc ? validExclusions(customDoc) : {};
 const builtIn = new Set(THEMES.map((t) => t.id));
 const allThemes = [...THEMES, ...customDefs.filter((d) => !builtIn.has(d.id)).map(themeFromDefinition)];
 for (const theme of allThemes) {
-  const out = build(theme), file = join(OUT_DIR, `${theme.id}.json`);
+  const removed = exclusions[theme.id] || [];
+  const built = build(theme);
+  const kept = withoutExcluded(built, removed);
+  const out = removed.length ? { ...kept, signalCount: Math.max(kept.signals.length, built.signalCount - (built.signals.length - kept.signals.length)), removed: removed.map(({ key, name }) => ({ key, name })) } : built;
+  const file = join(OUT_DIR, `${theme.id}.json`);
   const prev = existsSync(file) ? readJson(file) : null;
   const summary = `${out.public.length} listed (${out.public.filter((r) => r.reading === 'b2b2g').length} B2B2G, ${out.public.filter((r) => r.reading === 'direct').length} direct to government), ${out.private.length} private, ${out.signalCount} signals`;
   if (prev && content(prev) === content(out)) { console.log(`${theme.id}: unchanged — ${summary}`); continue; }

@@ -52,7 +52,7 @@ let dispatched = 0;
 for (let i = 0; i < 200; i++) fixture.signals.push({ kind: 'funding', date: '2025-12-01', title: `Overseas drone round ${i}`, url: `https://example.com/f${i}`, source: 'Inc42', company: `Foreign Drone ${i}`, ticker: null, portfolio: false, bucket: null, india: false });
 fixture.signalCount = fixture.signals.length;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/json' };
-let fail = false, storeFail = false;
+let fail = false, storeFail = false, mfgFile = null;
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://x').pathname;
   if (path === '/api/custom-themes') {
@@ -62,7 +62,8 @@ const server = createServer(async (req, res) => {
     const out = await handleCustomThemes(request, themeEnv, { onCreated: async () => { dispatched += 1; return { dispatched: true }; } });
     res.writeHead(out.status, Object.fromEntries(out.headers)); res.end(Buffer.from(await out.arrayBuffer())); return;
   }
-  if (path === '/data/themes/custom-themes.json') { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ version: 1, themes: customBuilt ? themeStore.snapshot().themes : [] })); return; }
+  if (path === '/data/themes/custom-themes.json') { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ version: 1, themes: customBuilt || mfgFile ? themeStore.snapshot().themes : [], exclusions: themeStore.snapshot().exclusions })); return; }
+  if (path === '/data/themes/my-manufacturing.json') { if (!mfgFile) { res.writeHead(404); res.end(); return; } res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(mfgFile)); return; }
   if (path === '/data/themes/my-electric-vehicles.json') { if (!customBuilt) { res.writeHead(404); res.end(); return; } res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(customFixture)); return; }
   if (path === '/data/themes/defence-components.json') { if (fail) { res.writeHead(503); res.end('{}'); return; } res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(fixture)); return; }
   const file = resolve(root, `.${path === '/' ? '/index.html' : path}`);
@@ -220,6 +221,82 @@ try {
   await page.locator('[data-theme-notice]', { hasText: 'Theme deleted.' }).waitFor({ timeout: 10000 });
   assert.equal(await page.locator('[data-theme-pick]').inputValue(), 'defence-components');
   assert.deepEqual(themeStore.snapshot().themes, []);
+  // G1/G2/G4/G5 (client call, Dec 2026), on the Report alone as the live dashboard shows it.
+  {
+    const gctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
+    const g = await gctx.newPage(); const gErrors = [];
+    g.on('pageerror', (e) => gErrors.push(String(e))); g.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) gErrors.push(m.text()); });
+    await g.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+    await g.goto(`${origin}/#/research/themes`);
+    await g.locator('[data-theme-pick] optgroup[label^="Ready-made sectors"] option[value="ready:Manufacturing"]').waitFor({ state: 'attached', timeout: 30000 });
+    assert.equal(await g.locator('[data-theme-pick] optgroup[label^="Ready-made sectors"] option').count(), 24, 'every Private Market sector is offered');
+    assert.equal(await g.locator('[data-theme-pick] option[value="ready:Artificial intelligence"]').count(), 1, 'a two-letter sector is offered under its full name');
+    // G1: picking a ready-made sector creates it on the shared store and starts its build.
+    const before = dispatched;
+    await g.locator('[data-theme-pick]').selectOption('ready:Manufacturing');
+    await g.locator('[data-theme-notice]', { hasText: /Manufacturing: its tracker is being built now/ }).waitFor({ timeout: 15000 });
+    const mfg = themeStore.snapshot().themes.find((x) => x.id === 'my-manufacturing');
+    assert(mfg && mfg.sectors[0] === 'Manufacturing' && mfg.words.includes('manufactur*'), 'stored with the sector and its words');
+    assert.equal(dispatched, before + 1, 'its build starts once');
+    assert.equal(await g.locator('[data-theme-pick] option[value="ready:Manufacturing"]').count(), 0, 'a sector already made is no longer offered as new');
+    // Its tracker arrives: a general theme's report, the deals behind a year, a company taken out and put back.
+    const yr = today.slice(0, 4);
+    mfgFile = { version: 1, themeId: 'my-manufacturing', generatedAt: new Date().toISOString(), custom: mfg, inputs: fixture.inputs,
+      public: [{ key: 'ACMEMFG', ticker: 'ACMEMFG', name: 'Acme Manufacturing Ltd', reading: 'unknown', why: ['its name carries the theme’s words', 'its filings carry the theme’s words'], themeFilings: 4, orders: 0, primeOrders: 0, govOrders: 0, customers: [], lastFilingAt: today, evidence: [], marketCapCr: 1200, industry: 'Industrial Manufacturing' },
+        { key: 'TCS', ticker: 'TCS', name: 'Tata Consultancy Services', reading: 'unknown', why: ['its filings carry the theme’s words'], themeFilings: 2, orders: 0, primeOrders: 0, govOrders: 0, customers: [], lastFilingAt: today, evidence: [], marketCapCr: 1200000, industry: 'IT Services' }],
+      private: [
+        { key: 'capgrid', name: 'CapGrid', sector: 'Manufacturing', subsector: 'Manufacturing Solutions', deals: 2, about: { text: 'Contract manufacturing platform for engineered parts.', kind: 'website', url: 'https://capgrid.example' },
+          rounds: [{ date: `${yr}-03-02`, kind: 'funding', round: 'Series B', stage: 'Series B', amount: '$40 Mn', currency: 'USD', amountValue: 40, investors: 'Accel, Elevation', title: 'CapGrid raises $40 Mn', url: 'https://example.com/capgrid', publisher: 'Entrackr' },
+            { date: '2025-06-01', kind: 'funding', round: 'Series A', stage: 'Series A', amount: '₹80 Cr', currency: 'INR', amountValue: 80, investors: 'Elevation', title: 'CapGrid raises Rs 80 Cr', url: 'https://example.com/capgrid-a', publisher: 'Inc42' }] },
+        { key: 'wrongco', name: 'WrongCo', sector: 'Fintech', subsector: 'Lending', deals: 1, about: null,
+          rounds: [{ date: `${yr}-05-10`, kind: 'funding', round: 'Seed', stage: 'Seed', amount: '$1 Mn', currency: 'USD', amountValue: 1, investors: '', title: 'WrongCo raises $1 Mn', url: 'https://example.com/wrong', publisher: 'Inc42' }] }],
+      signals: [{ kind: 'news', date: today, title: 'Manufacturing PMI rises in India', url: 'https://example.com/pmi', source: 'Mint', company: null, ticker: null, portfolio: false, bucket: null, india: true }], signalCount: 1 };
+    await g.reload();
+    await g.locator('[data-theme-report]').waitFor({ timeout: 30000 });
+    const reportText = await g.locator('[data-theme-report]').innerText();
+    assert(!/defence|B2B2G|sell to government/i.test(reportText), `a general theme says nothing about defence: ${(reportText.match(/.{0,60}(?:defence|B2B2G|sell to government).{0,40}/i) || [''])[0]}`);
+    assert(/Why in the theme/i.test(reportText) && /Theme filings/i.test(reportText), 'the listed table reads for a general theme');
+    // G4: a year's bar opens exactly the deals the chart counts for that year.
+    await g.locator(`g[data-tr-year="${yr}"]`).click();
+    const modal = g.locator('[data-tr-deals]');
+    await modal.waitFor({ timeout: 10000 });
+    assert.equal(await modal.locator('tbody tr').count(), 2, 'two rounds this year');
+    const m = await modal.innerText();
+    assert(/CapGrid/.test(m) && /Contract manufacturing platform/.test(m) && /\$40 Mn/.test(m) && /Accel/.test(m) && /Entrackr/.test(m), 'company, business, amount, investors and source');
+    assert(/2 rounds · 2 companies · \$41\.0 Mn in dollar rounds/.test(m), m.slice(0, 200));
+    await g.keyboard.press('Escape');
+    await modal.waitFor({ state: 'detached', timeout: 5000 });
+    await g.locator('[data-tr="deal-years"] [data-tr-year="all"]').click();
+    await g.locator('[data-tr-deals] tbody tr').nth(2).waitFor({ timeout: 10000 });
+    assert.equal(await g.locator('[data-tr-deals] tbody tr').count(), 3, 'All years lists every round');
+    await g.keyboard.press('Escape');
+    // G5: two clicks take a company out for the whole desk; Restore puts it back.
+    const remove = g.locator('[data-tr-remove="private:wrongco"]');
+    await remove.click();
+    assert.equal(await remove.innerText(), 'Remove for the whole desk?');
+    await remove.click();
+    await g.locator('[data-theme-notice]', { hasText: /WrongCo was taken out of Manufacturing/ }).waitFor({ timeout: 10000 });
+    assert.deepEqual(themeStore.snapshot().exclusions['my-manufacturing'].map((x) => x.key), ['private:wrongco']);
+    assert.equal(await g.locator('[data-tr-company="WrongCo"]').count(), 0, 'it leaves every table and chart at once');
+    await g.locator('[data-tr-restore="private:wrongco"]').waitFor({ timeout: 5000 });
+    await g.locator(`g[data-tr-year="${yr}"]`).click();
+    await g.locator('[data-tr-deals]').waitFor({ timeout: 10000 });
+    assert.equal(await g.locator('[data-tr-deals] tbody tr').count(), 1, 'and from the deals behind the total');
+    await g.keyboard.press('Escape');
+    await g.locator('[data-tr-restore="private:wrongco"]').click();
+    await g.locator('[data-theme-notice]', { hasText: /WrongCo is back in Manufacturing/ }).waitFor({ timeout: 10000 });
+    assert.equal(themeStore.snapshot().exclusions['my-manufacturing'], undefined);
+    assert(await g.locator('[data-tr-company="WrongCo"]').count() > 0, 'back in the report');
+    // G2: a theme made with its name alone.
+    await g.locator('[data-theme-new-open]').click();
+    await g.locator('[data-theme-new-label]').fill('Hotels');
+    await g.locator('[data-theme-new-save]').click();
+    await g.locator('[data-theme-notice]', { hasText: /Theme created/ }).waitFor({ timeout: 10000 });
+    assert.deepEqual(themeStore.snapshot().themes.find((x) => x.id === 'my-hotels')?.words, ['Hotels', 'hotel*'], 'the name gives the words');
+    assert.deepEqual(gErrors, []);
+    await gctx.close();
+    themeStore.apply([{ op: 'delete', id: 'my-manufacturing' }, { op: 'delete', id: 'my-hotels' }]); mfgFile = null;
+  }
   // A failed re-check of the shared theme list is said, and the page keeps working.
   storeFail = true;
   const p3 = await ctx.newPage();
