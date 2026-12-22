@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T02:30:49.821Z",
+ "newsCapturedAt": "2026-12-22T02:50:23.192Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 83,
+   "count": 84,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/ais-huge-appetite-for-fintech-data-tests-banking-confidentiality-rules/articleshow/136931758.cms",
+     "title": "AI’s appetite for fintech data tests privacy rules",
+     "url": "https://economictimes.indiatimes.com/tech/technology/ais-huge-appetite-for-fintech-data-tests-banking-confidentiality-rules/articleshow/136931758.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T00:30:00.000Z",
+     "firstSeenAt": "2026-12-22T02:50:23.192Z",
+     "term": "fintech"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/upi-frauds-touch-1-701-crore-in-first-eight-months-of-fy27-govt-data-126122100852_1.html",
      "title": "UPI frauds touch ₹1,701 crore in first eight months of FY27: Govt data",
@@ -268,15 +277,6 @@
      "at": "2026-12-12T02:14:58.000Z",
      "firstSeenAt": "2026-12-12T08:00:11.516Z",
      "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html",
-     "title": "RBI cancels registration of 36 NBFCs on December 11 — check full list of affected firms",
-     "url": "https://www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html",
-     "publisher": "Mint",
-     "at": "2026-12-11T15:05:39.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "NBFCs"
     }
    ]
   },
@@ -1282,8 +1282,44 @@
    ]
   },
   "AI": {
-   "count": 419,
+   "count": 423,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/centuryold-private-debt-market-doubles-in-three-years-on-ai-11797905566434.html",
+     "title": "Century-Old Private Debt Market Doubles in Three Years on AI",
+     "url": "https://www.livemint.com/market/centuryold-private-debt-market-doubles-in-three-years-on-ai-11797905566434.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T02:12:45.000Z",
+     "firstSeenAt": "2026-12-22T02:50:23.192Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/information-tech/ai-squeeze-and-frozen-client-tech-budgets-dim-indian-its-q3-hopes/articleshow/136931822.cms",
+     "title": "AI squeeze, frozen tech budgets dim IT’s Q3 hopes",
+     "url": "https://economictimes.indiatimes.com/tech/information-tech/ai-squeeze-and-frozen-client-tech-budgets-dim-indian-its-q3-hopes/articleshow/136931822.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T00:30:00.000Z",
+     "firstSeenAt": "2026-12-22T02:50:23.192Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/information-tech/it-deal-closures-taking-longer-due-to-ai-macro-uncertainties-experts/articleshow/136926580.cms",
+     "title": "IT deal closures taking longer due to AI: experts",
+     "url": "https://economictimes.indiatimes.com/tech/information-tech/it-deal-closures-taking-longer-due-to-ai-macro-uncertainties-experts/articleshow/136926580.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T00:30:00.000Z",
+     "firstSeenAt": "2026-12-22T02:50:23.192Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/ais-huge-appetite-for-fintech-data-tests-banking-confidentiality-rules/articleshow/136931758.cms",
+     "title": "AI’s appetite for fintech data tests privacy rules",
+     "url": "https://economictimes.indiatimes.com/tech/technology/ais-huge-appetite-for-fintech-data-tests-banking-confidentiality-rules/articleshow/136931758.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T00:30:00.000Z",
+     "firstSeenAt": "2026-12-22T02:50:23.192Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/ai-chip-financing-is-key-credit-challenge-of-2027-jpmorgan-says-11797889832101.html",
      "title": "AI Chip Financing Is Key Credit Challenge of 2027, JPMorgan Says",
@@ -1516,42 +1552,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-20T08:51:52.000Z",
      "firstSeenAt": "2026-12-20T10:56:40.679Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/blackrock-sees-opportunities-beyond-ai-buildout-as-electrification-gains-momentum/articleshow/136891529.cms",
-     "title": "BlackRock sees opportunities beyond AI buildout as electrification gains momentum",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/blackrock-sees-opportunities-beyond-ai-buildout-as-electrification-gains-momentum/articleshow/136891529.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-20T07:25:11.000Z",
-     "firstSeenAt": "2026-12-20T07:47:36.839Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/former-infosys-ceo-vishal-sikka-warns-ai-could-hurt-it-bpo-sectors-reduce-demand-for-software-developers-heres-why-11797747893300.html",
-     "title": "Former Infosys CEO Vishal Sikka warns AI could hurt IT, BPO sectors, reduce demand for software developers: Here's why",
-     "url": "https://www.livemint.com/companies/news/former-infosys-ceo-vishal-sikka-warns-ai-could-hurt-it-bpo-sectors-reduce-demand-for-software-developers-heres-why-11797747893300.html",
-     "publisher": "Mint",
-     "at": "2026-12-20T06:31:52.000Z",
-     "firstSeenAt": "2026-12-20T06:36:32.769Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/us-faa-officials-push-for-ai-to-take-some-air-traffic-control-duties-126122000200_1.html",
-     "title": "US FAA officials push for AI to take some air traffic control duties",
-     "url": "https://www.business-standard.com/world-news/us-faa-officials-push-for-ai-to-take-some-air-traffic-control-duties-126122000200_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-20T06:16:51.000Z",
-     "firstSeenAt": "2026-12-20T06:36:32.769Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/openai-says-researchers-often-can-t-track-key-decisions-made-by-ai-tools-126122000108_1.html",
-     "title": "OpenAI says researchers often can't track key decisions made by AI tools",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/openai-says-researchers-often-can-t-track-key-decisions-made-by-ai-tools-126122000108_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-20T04:19:25.000Z",
-     "firstSeenAt": "2026-12-20T05:14:42.850Z",
      "term": "AI"
     }
    ]
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T02:31:55.593Z"
+ "generatedAt": "2026-12-22T02:51:29.557Z"
 }
