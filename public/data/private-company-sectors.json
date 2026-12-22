@@ -3757,6 +3757,19 @@
    "quote": "Zomato has raised $250 Mn (over INR 1,800 Cr) in fresh funding from existing investors Tiger Global, Kora and others, which brings the valuation of the food delivery unicorn to over $5.4 Bn .",
    "confidence": "high",
    "note": "Private at the time (February 2021); it listed in July 2021."
+  },
+  "zoomedo": {
+   "name": "Zoomedo",
+   "sector": "Healthtech",
+   "subsector": "Healthcare Services",
+   "businessModel": "B2C",
+   "what": "A platform that helps patients compare hospitals, surgeons and priced packages for planned/elective surgery with coordinator support.",
+   "url": "https://www.zoomedo.com/",
+   "publisher": "zoomedo.com",
+   "quote": "Compare hospitals, surgeons and clearly priced packages for planned surgery, with a coordinator at every step.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-22T04:10:20.144Z"
   }
  },
  "notStartup": {
@@ -4784,8 +4797,13 @@
     "name": "1 lakh shares",
     "at": "2026-12-21T23:15:04.789Z",
     "result": "not-a-startup-deal"
+   },
+   "zoomedo": {
+    "name": "Zoomedo",
+    "at": "2026-12-22T04:10:20.144Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-21T23:15:04.789Z"
+  "lastRunAt": "2026-12-22T04:10:20.144Z"
  }
 }
