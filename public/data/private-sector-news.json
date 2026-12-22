@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T02:02:55.587Z",
+ "newsCapturedAt": "2026-12-22T02:30:49.821Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 420,
+   "count": 419,
    "items": [
     {
      "id": "mint:www.livemint.com/market/ai-chip-financing-is-key-credit-challenge-of-2027-jpmorgan-says-11797889832101.html",
@@ -5049,5 +5049,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T02:17:24.204Z"
+ "generatedAt": "2026-12-22T02:31:55.593Z"
 }
