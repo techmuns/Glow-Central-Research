@@ -76,6 +76,19 @@
    "confidence": "high",
    "note": "Duplicate of row adyaranandabhavan (same Bodhi Tree deal)."
   },
+  "acko": {
+   "name": "Acko",
+   "sector": "Fintech",
+   "subsector": "Insurtech",
+   "businessModel": "B2C",
+   "what": "Acko is a digital-first insurance company offering car, bike, health, term and travel insurance online.",
+   "url": "https://www.acko.com/about-us/",
+   "publisher": "acko.com",
+   "quote": "ACKO is India's top-rated digital insurer, redefining insurance with transparent pricing and super-fast claim settlements.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-22T12:11:18.020Z"
+  },
   "actisownedblupine": {
    "name": "Actis-owned BluPine",
    "sector": "Cleantech",
@@ -634,6 +647,19 @@
    "quote": "Founded by Watwani in 2023, Basilisk focused on perception technologies, which help machines interpret their surroundings.",
    "confidence": "medium",
    "note": "Acqui-hire by US-based Provision Labs; Robotics would be the alternative subsector."
+  },
+  "bergner": {
+   "name": "Bergner India",
+   "sector": "Consumer Products",
+   "subsector": "Kitchenware",
+   "businessModel": "B2C",
+   "what": "Makes and sells premium cookware and kitchenware products",
+   "url": "https://entrepreneur.economictimes.indiatimes.com/news/funding/a91-partners-invests-250-crore-in-bergner-india/136945086",
+   "publisher": "entrepreneur.economictimes.indiatimes.com",
+   "quote": "Bergner India operates in the premium cookware and kitchenware segment",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-22T12:11:18.020Z"
   },
   "bhagva": {
    "name": "Bhagva",
@@ -4220,6 +4246,24 @@
    "why": "This is a promoter stake acquisition disclosure for a listed company under SEBI regulations, not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-21T23:15:04.789Z"
+  },
+  "aieducation": {
+   "name": "AI education",
+   "why": "This is Scaler's own investment announcement, not a funding round raised by a startup named 'AI education'",
+   "method": "auto",
+   "checkedAt": "2026-12-22T12:11:18.020Z"
+  },
+  "a5econsulting": {
+   "name": "A5E Consulting",
+   "why": "This is an acquisition by a listed/established IT services company, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-22T12:11:18.020Z"
+  },
+  "fullownershipofecoremarketing": {
+   "name": "Full Ownership of Eco Remarketing",
+   "why": "This is a listed company (Eco Recycling) acquisition announcement, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-22T12:11:18.020Z"
   }
  },
  "notFound": {
@@ -4802,8 +4846,33 @@
     "name": "Zoomedo",
     "at": "2026-12-22T04:10:20.144Z",
     "result": "found"
+   },
+   "aieducation": {
+    "name": "AI education",
+    "at": "2026-12-22T12:11:18.020Z",
+    "result": "not-a-startup-deal"
+   },
+   "bergner": {
+    "name": "Bergner India",
+    "at": "2026-12-22T12:11:18.020Z",
+    "result": "found"
+   },
+   "acko": {
+    "name": "Acko",
+    "at": "2026-12-22T12:11:18.020Z",
+    "result": "found"
+   },
+   "a5econsulting": {
+    "name": "A5E Consulting",
+    "at": "2026-12-22T12:11:18.020Z",
+    "result": "not-a-startup-deal"
+   },
+   "fullownershipofecoremarketing": {
+    "name": "Full Ownership of Eco Remarketing",
+    "at": "2026-12-22T12:11:18.020Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-22T04:10:20.144Z"
+  "lastRunAt": "2026-12-22T12:11:18.020Z"
  }
 }
