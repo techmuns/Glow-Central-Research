@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T09:00:25.441Z",
+ "newsCapturedAt": "2026-12-22T09:10:03.835Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 78,
+   "count": 79,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/ndmc-to-assess-low-emission-zones-in-markets-prepare-ev-transition-roadmap/articleshow/136945344.cms",
+     "title": "NDMC to assess low-emission zones in markets, prepare EV transition roadmap",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/ndmc-to-assess-low-emission-zones-in-markets-prepare-ev-transition-roadmap/articleshow/136945344.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T08:55:05.000Z",
+     "firstSeenAt": "2026-12-22T09:10:03.835Z",
+     "term": "EV"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-consumer-trends-2026-online-shopping-evs-4g-smartphones-126122200519_1.html",
      "title": "From online shopping to EVs: Consumer trends that shaped India in 2026",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-11T11:03:52.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "electric two-wheelers"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/indias-battery-storage-ambitions-face-execution-hurdles-despite-13-fold-pipeline-expansion-report/articleshow/136647867.cms",
-     "title": "India's battery storage ambitions face execution hurdles despite 13-fold pipeline expansion: Report",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/indias-battery-storage-ambitions-face-execution-hurdles-despite-13-fold-pipeline-expansion-report/articleshow/136647867.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T08:06:02.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "battery storage"
     }
    ]
   },
@@ -1291,8 +1291,17 @@
    ]
   },
   "AI": {
-   "count": 432,
+   "count": 433,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/buying-a-house-amid-ai-uncertainty-stress-test-your-finances-first-126122200533_1.html",
+     "title": "Buying a house amid AI uncertainty? Stress-test your finances first",
+     "url": "https://www.business-standard.com/markets/news/buying-a-house-amid-ai-uncertainty-stress-test-your-finances-first-126122200533_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T08:39:37.000Z",
+     "firstSeenAt": "2026-12-22T09:10:03.835Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/meta-s-muse-network-lets-ai-agents-coordinate-plans-and-tasks-for-users-126122200514_1.html",
      "title": "Meta's Muse Network lets AI agents coordinate plans and tasks for users",
@@ -1552,15 +1561,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-21T05:47:18.000Z",
      "firstSeenAt": "2026-12-21T07:23:41.680Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/ai-tools-chatgpt-gemini-for-personal-finance-11797754922081.html",
-     "title": "Using AI for your finances? Tread with care",
-     "url": "https://www.livemint.com/money/personal-finance/ai-tools-chatgpt-gemini-for-personal-finance-11797754922081.html",
-     "publisher": "Mint",
-     "at": "2026-12-21T04:10:34.000Z",
-     "firstSeenAt": "2026-12-21T04:40:36.480Z",
      "term": "AI"
     }
    ]
@@ -2897,7 +2897,7 @@
    ]
   },
   "Proptech": {
-   "count": 30,
+   "count": 29,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/marubeni-mt-k-kapital-450-million-india-real-estate-fund-11797912368223.html",
@@ -3157,15 +3157,6 @@
      "url": "https://www.business-standard.com/industry/news/aditya-birla-real-estate-aims-15-000-crore-annual-pre-sales-in-3-years-126112200341_1.html",
      "publisher": "Business Standard",
      "at": "2026-11-22T10:03:41.000Z",
-     "firstSeenAt": "2026-11-22T10:39:57.995Z",
-     "term": "Real Estate"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/aditya-birla-real-estate-aims-rs-15000-crore-annual-pre-sales-in-three-years/articleshow/136070818.cms",
-     "title": "Aditya Birla Real Estate aims Rs 15,000 crore annual pre-sales in three years",
-     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/aditya-birla-real-estate-aims-rs-15000-crore-annual-pre-sales-in-three-years/articleshow/136070818.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-22T09:02:48.000Z",
      "firstSeenAt": "2026-11-22T10:39:57.995Z",
      "term": "Real Estate"
     }
@@ -5112,5 +5103,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T09:01:38.486Z"
+ "generatedAt": "2026-12-22T09:11:28.491Z"
 }
