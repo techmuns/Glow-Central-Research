@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T16:00:24.565Z",
+ "newsCapturedAt": "2026-12-22T16:30:28.153Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 56,
+   "count": 55,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/cybersecurity-in-2026-how-ai-scams-and-cyberattacks-eroded-digital-trust-126122200829_1.html",
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 436,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/sp-500-nasdaq-open-lower-as-chip-export-control-bill-hits-ai-trade/articleshow/136955047.cms",
@@ -5139,5 +5139,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T16:01:37.600Z"
+ "generatedAt": "2026-12-22T16:31:39.183Z"
 }
