@@ -1,11 +1,16 @@
 {
-  "capturedAt": "2026-12-21T12:44:31.874Z",
-  "from": "2026-12-18",
-  "to": "2027-01-11",
+  "capturedAt": "2026-12-22T02:03:17.453Z",
+  "from": "2026-12-19",
+  "to": "2027-01-12",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2027-01-12",
+      "displayDate": "12 Jan",
+      "count": 0
+    },
     {
       "date": "2027-01-11",
       "displayDate": "11 Jan",
@@ -125,11 +130,6 @@
       "date": "2026-12-19",
       "displayDate": "19 Dec",
       "count": 1
-    },
-    {
-      "date": "2026-12-18",
-      "displayDate": "18 Dec",
-      "count": 1
     }
   ],
   "byDate": {
@@ -159,7 +159,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "21/12/2026"
+      "asOnDate": "22/12/2026"
     },
     "2026-12-23": {
       "rows": [
@@ -187,7 +187,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "21/12/2026"
+      "asOnDate": "22/12/2026"
     },
     "2026-12-22": {
       "rows": [
@@ -215,7 +215,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "21/12/2026"
+      "asOnDate": "22/12/2026"
     },
     "2026-12-21": {
       "rows": [
@@ -262,7 +262,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "21/12/2026"
+      "asOnDate": "22/12/2026"
     },
     "2026-12-19": {
       "rows": [
@@ -290,30 +290,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "21/12/2026"
-    },
-    "2026-12-18": {
-      "rows": [
-        {
-          "scId": "SER",
-          "name": "SER Industries",
-          "shortName": null,
-          "resultDate": "2026-12-18",
-          "displayDate": "18 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 677.5,
-          "changePct": null,
-          "marketCap": 67.04,
-          "exchange": "B",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/transport-logistics/serindustries/SER"
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "21/12/2026"
+      "asOnDate": "22/12/2026"
     }
   }
 }
