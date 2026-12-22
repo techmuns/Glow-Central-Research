@@ -2242,6 +2242,19 @@
    "method": "auto",
    "checkedAt": "2026-12-12T04:30:10.498Z"
   },
+  "luberr": {
+   "name": "Luberr",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Internet of Things (IoT) & Hardware",
+   "businessModel": "B2B",
+   "what": "Manufacturer of automatic and centralised lubrication systems for industrial, mining, wind energy and railway sectors",
+   "url": "https://tracxn.com/d/companies/luberr/__7FAhLec_-xv9tzWVYFW8A4SvzOdavNr3RgXdVNeLTU4",
+   "publisher": "tracxn.com",
+   "quote": "It operates as a Manufacturer of automatic and centralised lubrication systems.",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-22T15:11:18.940Z"
+  },
   "lumov": {
    "name": "Lumov",
    "sector": "Healthtech",
@@ -4276,6 +4289,12 @@
    "why": "This is a listed NBFC raising capital via QIP, not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-22T13:25:48.259Z"
+  },
+  "pigment": {
+   "name": "Pigment",
+   "why": "Pigment is a French company being acquired by SAP, not an Indian private company funding deal",
+   "method": "auto",
+   "checkedAt": "2026-12-22T15:11:18.940Z"
   }
  },
  "notFound": {
@@ -4893,8 +4912,18 @@
     "name": "Capri Global Capital",
     "at": "2026-12-22T13:25:48.259Z",
     "result": "not-a-startup-deal"
+   },
+   "pigment": {
+    "name": "Pigment",
+    "at": "2026-12-22T15:11:18.940Z",
+    "result": "not-a-startup-deal"
+   },
+   "luberr": {
+    "name": "Luberr",
+    "at": "2026-12-22T15:11:18.940Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-22T13:25:48.259Z"
+  "lastRunAt": "2026-12-22T15:11:18.940Z"
  }
 }
