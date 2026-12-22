@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T18:00:28.114Z",
+ "newsCapturedAt": "2026-12-22T18:59:23.767Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3411,7 +3411,7 @@
    ]
   },
   "Enterprise Services": {
-   "count": 15,
+   "count": 14,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/gccs-to-sustain-india-s-office-demand-at-75-85-mn-sq-ft-in-2027-colliers-126121900309_1.html",
@@ -3538,15 +3538,6 @@
      "at": "2026-11-23T11:45:51.000Z",
      "firstSeenAt": "2026-11-23T13:25:23.140Z",
      "term": "GCCs"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/india/next-gen-capability-centres-kolkata-emerges-as-a-new-gcc-hotspot-as-global-firms-diversify/articleshow/136082330.cms",
-     "title": "Kolkata emerges as a new GCC hotspot",
-     "url": "https://economictimes.indiatimes.com/news/india/next-gen-capability-centres-kolkata-emerges-as-a-new-gcc-hotspot-as-global-firms-diversify/articleshow/136082330.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-22T18:56:40.000Z",
-     "firstSeenAt": "2026-11-22T21:47:31.470Z",
-     "term": "GCC"
     }
    ]
   },
@@ -5139,5 +5130,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T18:17:30.293Z"
+ "generatedAt": "2026-12-22T19:00:34.281Z"
 }
