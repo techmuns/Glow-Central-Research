@@ -4264,6 +4264,18 @@
    "why": "This is a listed company (Eco Recycling) acquisition announcement, not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-22T12:11:18.020Z"
+  },
+  "bcplrailwayinfra": {
+   "name": "BCPL Railway Infra",
+   "why": "This is a listed company's contract win, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-22T13:25:48.259Z"
+  },
+  "capriglobalcapital": {
+   "name": "Capri Global Capital",
+   "why": "This is a listed NBFC raising capital via QIP, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-22T13:25:48.259Z"
   }
  },
  "notFound": {
@@ -4454,9 +4466,9 @@
    },
    "theseveranceshortfallskillmatics": {
     "name": "The Severance Shortfall, Skillmatics",
-    "at": "2026-12-15T12:59:26.861Z",
+    "at": "2026-12-22T13:25:48.259Z",
     "result": "not-found",
-    "why": "Sources do not describe what Skillmatics builds or does; the ₹600 Cr figure relates to Coverfox, a different company"
+    "why": "Sources describe an insurtech company (Coverfox) unrelated to the headline's named companies, no clear info on The Severance Shortfall or Skillmatics' business"
    },
    "aiinfra": {
     "name": "AI infra venture",
@@ -4871,8 +4883,18 @@
     "name": "Full Ownership of Eco Remarketing",
     "at": "2026-12-22T12:11:18.020Z",
     "result": "not-a-startup-deal"
+   },
+   "bcplrailwayinfra": {
+    "name": "BCPL Railway Infra",
+    "at": "2026-12-22T13:25:48.259Z",
+    "result": "not-a-startup-deal"
+   },
+   "capriglobalcapital": {
+    "name": "Capri Global Capital",
+    "at": "2026-12-22T13:25:48.259Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-22T12:11:18.020Z"
+  "lastRunAt": "2026-12-22T13:25:48.259Z"
  }
 }
