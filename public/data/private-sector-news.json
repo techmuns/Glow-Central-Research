@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T06:50:34.432Z",
+ "newsCapturedAt": "2026-12-22T07:15:19.961Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 429,
+   "count": 428,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-expects-self-improving-ai-to-emerge-by-mid-2027-raising-concerns-126122200365_1.html",
@@ -4363,7 +4363,7 @@
    ]
   },
   "Financial Services": {
-   "count": 120,
+   "count": 119,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/mutual-funds-in-2026-which-category-emerged-as-the-biggest-winner-for-investors-this-year-check-top-performing-funds-11797874143737.html",
@@ -5085,5 +5085,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T06:52:02.082Z"
+ "generatedAt": "2026-12-22T07:16:22.678Z"
 }
