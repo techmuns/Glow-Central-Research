@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T09:47:57.053Z",
+ "newsCapturedAt": "2026-12-22T09:50:40.928Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,8 +1291,35 @@
    ]
   },
   "AI": {
-   "count": 433,
+   "count": 436,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/us-chip-restrictions-threaten-the-economics-of-the-ai-investment-boom-200641977",
+     "title": "US Chip Restrictions Threaten the Economics of the AI Investment Boom",
+     "url": "https://in.investing.com/analysis/us-chip-restrictions-threaten-the-economics-of-the-ai-investment-boom-200641977",
+     "publisher": "Investing.com",
+     "at": "2026-12-22T09:20:00.000Z",
+     "firstSeenAt": "2026-12-22T09:50:40.928Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/intel-secures-major-ai-chip-commitments-in-china-as-nvidia-falters-126122200619_1.html",
+     "title": "Intel secures major AI chip commitments in China as Nvidia falters",
+     "url": "https://www.business-standard.com/world-news/intel-secures-major-ai-chip-commitments-in-china-as-nvidia-falters-126122200619_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T09:18:20.000Z",
+     "firstSeenAt": "2026-12-22T09:50:40.928Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/hiring-trends-2026-india-ai-manufacturing-services-sector-jobs-126122200540_1.html",
+     "title": "India's hiring trends in 2026: AI, manufacturing and services lead the way",
+     "url": "https://www.business-standard.com/industry/news/hiring-trends-2026-india-ai-manufacturing-services-sector-jobs-126122200540_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T08:58:46.000Z",
+     "firstSeenAt": "2026-12-22T09:50:40.928Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/buying-a-house-amid-ai-uncertainty-stress-test-your-finances-first-126122200533_1.html",
      "title": "Buying a house amid AI uncertainty? Stress-test your finances first",
@@ -1534,33 +1561,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-21T08:31:45.000Z",
      "firstSeenAt": "2026-12-21T08:50:33.248Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/indigo-ventures-invests-in-enterprise-agentic-ai-company-nuplay-ai-126122100354_1.html",
-     "title": "IndiGo Ventures invests in enterprise agentic AI company NuPlay AI",
-     "url": "https://www.business-standard.com/companies/news/indigo-ventures-invests-in-enterprise-agentic-ai-company-nuplay-ai-126122100354_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T08:07:55.000Z",
-     "firstSeenAt": "2026-12-21T08:50:33.248Z",
-     "term": "agentic"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/indigos-vc-arm-partners-with-an-agentic-ai-company-to-enhance-operational-efficiency/articleshow/136911975.",
-     "title": "IndiGo's VC arm invests in an agentic AI company",
-     "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/indigos-vc-arm-partners-with-an-agentic-ai-company-to-enhance-operational-efficiency/articleshow/136911975.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-21T06:03:55.000Z",
-     "firstSeenAt": "2026-12-21T07:23:41.680Z",
-     "term": "agentic"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/eugene-kaspersky-ai-regulation-isaac-asimov-three-laws-of-robotics-cybersecurity/articleshow/136911352.cms",
-     "title": "Can an 84-year-old sci-fi story help govern AI?",
-     "url": "https://economictimes.indiatimes.com/ai/ai-insights/eugene-kaspersky-ai-regulation-isaac-asimov-three-laws-of-robotics-cybersecurity/articleshow/136911352.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-21T05:47:18.000Z",
-     "firstSeenAt": "2026-12-21T07:23:41.680Z",
      "term": "AI"
     }
    ]
@@ -3524,7 +3524,7 @@
    ]
   },
   "Foodtech": {
-   "count": 9,
+   "count": 8,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/ownly-to-pass-delivery-costs-to-customers-while-keeping-restaurant-commissions-at-zero-rapido-cofounder-11797780828621.html",
@@ -3597,15 +3597,6 @@
      "at": "2026-11-26T00:30:00.000Z",
      "firstSeenAt": "2026-11-26T02:55:26.435Z",
      "term": "food delivery"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/restaurant-groups-step-up-new-format-launches-to-chase-growth-11795168715594.html",
-     "title": "Restaurants rethink expansion beyond casual dining",
-     "url": "https://www.livemint.com/companies/news/restaurant-groups-step-up-new-format-launches-to-chase-growth-11795168715594.html",
-     "publisher": "Mint",
-     "at": "2026-11-22T09:51:03.000Z",
-     "firstSeenAt": "2026-11-22T10:39:57.995Z",
-     "term": "Restaurants"
     }
    ]
   },
@@ -3822,8 +3813,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 61,
+   "count": 62,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/hiring-trends-2026-india-ai-manufacturing-services-sector-jobs-126122200540_1.html",
+     "title": "India's hiring trends in 2026: AI, manufacturing and services lead the way",
+     "url": "https://www.business-standard.com/industry/news/hiring-trends-2026-india-ai-manufacturing-services-sector-jobs-126122200540_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T08:58:46.000Z",
+     "firstSeenAt": "2026-12-22T09:50:40.928Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/columns/trade-deals-can-help-india-build-manufacturing-and-create-productive-jobs-126122101374_1.html",
      "title": "Trade deals can help India build manufacturing and create productive jobs",
@@ -4083,15 +4083,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-12T05:57:27.000Z",
      "firstSeenAt": "2026-12-12T08:00:11.516Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-shows-what-india-has-mastered-making-intricate-smartphone-parts-even-foxconns-chairman-called-most-",
-     "title": "Vaishnaw showcases India's manufacturing muscle",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/ashwini-vaishnaw-shows-what-india-has-mastered-making-intricate-smartphone-parts-even-foxconns-chairman-called-most-difficult-to-manufacture/articleshow/136632289.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T17:25:13.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
      "term": "manufacturing"
     }
    ]
@@ -5094,5 +5085,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T09:49:16.571Z"
+ "generatedAt": "2026-12-22T09:52:09.874Z"
 }
