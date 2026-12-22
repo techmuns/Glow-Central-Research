@@ -40,6 +40,10 @@ const SPLIT = { 'metric-history-refresh': { budget: 'MH_BUDGET_MIN', perMinute: 
 // that job commits is in another job's push filter, so a save with GCR_GITHUB_TOKEN (a person's token)
 // would start that job one extra time, which GitHub's own token never does.
 const STAYS_ON_GITHUB = { 'technicals-refresh': 'market-caps' };
+// A job whose GitHub timer the owner has turned off (21 December 2026: the two paid AI jobs, which ran
+// on both sides and would pay for their Claude calls twice). The GitHub copy keeps only its manual
+// start, and the Munshot timer is still held to the moments the GitHub timer fired at, recorded here.
+const GITHUB_TIMER_OFF = { 'private-company-sectors': ['41 * * * *'], 'framework-answers-refresh': ['23 4 * * *'] };
 // The jobs' reviewed source is the munshot-launcher/ folder; Munshot starts them from techmuns/glow-central-munshot.
 const JOBS = 'munshot-launcher/.munshot/workflows';
 const SPARSE = JSON.parse(fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), '.munshot/sparse.json'), 'utf8')).jobs;
@@ -260,7 +264,10 @@ for (const id of BATCH2) {
   assert.match(mu, /^# Started on Munshot from the small private repository techmuns\/glow-central-munshot \(branch main\),$/m, `${id}: says Munshot starts it from techmuns/glow-central-munshot`);
   assert.match(mu, /^\s{2}workflow_dispatch:\s*$/m, `${id}: can be started by hand`);
   assert.match(gh, /^\s{2}workflow_dispatch:/m, `${id}: the GitHub copy keeps its manual start as the backup`);
-  assert(crons(ghFile).size, `${id}: the GitHub timer stays on in this change`);
+  const off = GITHUB_TIMER_OFF[id];
+  if (off) assert.equal(crons(ghFile).size, 0, `${id}: its GitHub timer is off (the owner's request), so the GitHub copy has no schedule`);
+  else assert(crons(ghFile).size, `${id}: the GitHub timer stays on in this change`);
+  const ghTimer = off ? new Set(off) : crons(gh);
   assert.equal(nameOf(mu), `${nameOf(gh)} (Munshot)`);
   assert.equal(groupOf2(mu), groupOf2(gh).replace('${{ github.ref_name }}', 'main'), `${id}: the same one-at-a-time group (the GitHub copy runs on main)`);
   assert(!/github\.token|CLOUDFLARE|bseindia|upload-artifact/i.test(code), `${id}: no runner token, no Cloudflare key, no BSE, no artifact (Munshot ignores them; diagnostics go to the log)`);
@@ -268,11 +275,11 @@ for (const id of BATCH2) {
   // Timers. An hourly one keeps its minute; a split run fires `runs` times on each day the GitHub copy
   // fires, between 00:00 and 06:00 IST, each run's time limit apart; any other fires at the GitHub moments.
   const split = SPLIT[id];
-  if ([...crons(gh)].every((c) => c.trim().split(/\s+/)[1] === '*')) {
-    same(crons(mu), crons(gh), `${id}: hourly, at the same minute past each hour as the GitHub copy`);
+  if ([...ghTimer].every((c) => c.trim().split(/\s+/)[1] === '*')) {
+    same(crons(mu), ghTimer, `${id}: hourly, at the same minute past each hour as the GitHub copy`);
     assert.match(mu, /^\s+# Hourly, at the same minute past each hour/m, `${id}: says how its timer is read`);
   } else if (split) {
-    const ghIst = istWeek(crons(gh)).length ? [...utcMoments(crons(gh))].map((t) => (t + IST_OFFSET) % WEEK) : [];
+    const ghIst = istWeek(ghTimer).length ? [...utcMoments(ghTimer)].map((t) => (t + IST_OFFSET) % WEEK) : [];
     const mine = istWeek(crons(mu)), limit = Number(jobsOf(mu)[0].text.match(/timeout-minutes:\s*(\d+)/)[1]);
     assert.equal(mine.length, split.runs * ghIst.length, `${id}: ${split.runs} Munshot runs for each GitHub run`);
     for (const g of ghIst) {
@@ -284,7 +291,7 @@ for (const id of BATCH2) {
     assert(limit <= 30, `${id}: a run holds a shared machine for at most 30 minutes`);
     assert.match(mu, /^\s+# Indian time \(IST\)/m, `${id}: says its timer is Indian time`);
   } else {
-    same(istAsUtc(crons(mu)), utcMoments(crons(gh)), `${id}: fires at the same moments as the GitHub timer (Munshot reads IST, GitHub UTC)`);
+    same(istAsUtc(crons(mu)), utcMoments(ghTimer), `${id}: fires at the same moments as the GitHub timer (Munshot reads IST, GitHub UTC)`);
     assert.match(mu, /^\s+# Indian time \(IST\)/m, `${id}: says its timer is Indian time`);
   }
   // Settings: as the GitHub copy's, a manual-run input or a repository variable blank as on a timer
