@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T14:30:47.104Z",
+ "newsCapturedAt": "2026-12-22T14:50:28.741Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 80,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/the-wheel-comes-full-circle-in-singur-with-jsw-s-ev-plans-11797944033084.html",
+     "title": "The wheel comes full circle in Singur with JSW’s EV plans",
+     "url": "https://www.livemint.com/companies/news/the-wheel-comes-full-circle-in-singur-with-jsw-s-ev-plans-11797944033084.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T13:57:45.000Z",
+     "firstSeenAt": "2026-12-22T14:50:28.741Z",
+     "term": "EV"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/auto/jsw-group-ev-plant-singur-rs-45000-crore-investment-tata-nano-west-bengal-126122200684_1.html",
      "title": "JSW eyes Singur for EV plant 18 years after Tata Motors' Nano pullout",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-12T18:26:36.000Z",
      "firstSeenAt": "2026-12-13T01:19:32.360Z",
      "term": "solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/auto/gujarat-startup-eneg-mobility-bets-on-6-5-lakh-ev-to-take-on-cng-taxis-126121100908_1.html",
-     "title": "Gujarat startup eNeg Mobility bets on ₹6.5 lakh EV to take on CNG taxis",
-     "url": "https://www.business-standard.com/industry/auto/gujarat-startup-eneg-mobility-bets-on-6-5-lakh-ev-to-take-on-cng-taxis-126121100908_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-11T12:13:20.000Z",
-     "firstSeenAt": "2026-12-11T16:04:47.956Z",
-     "term": "EV"
     }
    ]
   },
@@ -1291,8 +1291,17 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 438,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/sp-500-nasdaq-open-lower-as-chip-export-control-bill-hits-ai-trade/articleshow/136955047.cms",
+     "title": "S&P 500, Nasdaq open lower as chip export-control bill hits AI trade",
+     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/sp-500-nasdaq-open-lower-as-chip-export-control-bill-hits-ai-trade/articleshow/136955047.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T14:36:47.000Z",
+     "firstSeenAt": "2026-12-22T14:50:28.741Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/ai-frontier-model-access-openai-voyager-anthropic-gatekeeping-126122200845_1.html",
      "title": "AI companies are limiting model access: Is frontier AI becoming exclusive?",
@@ -1552,15 +1561,6 @@
      "publisher": "Mint",
      "at": "2026-12-21T19:52:35.000Z",
      "firstSeenAt": "2026-12-21T19:55:45.490Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/ai-deflation-made-a-tough-year-even-worse-for-indian-it-services-firms-126122200019_1.html",
-     "title": "AI deflation made a tough year even worse for Indian IT services firms",
-     "url": "https://www.business-standard.com/technology/tech-news/ai-deflation-made-a-tough-year-even-worse-for-indian-it-services-firms-126122200019_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T18:57:22.000Z",
-     "firstSeenAt": "2026-12-21T19:13:54.502Z",
      "term": "AI"
     }
    ]
@@ -5130,5 +5130,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T14:31:52.095Z"
+ "generatedAt": "2026-12-22T14:51:32.579Z"
 }
