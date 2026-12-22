@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T17:00:27.876Z",
+ "newsCapturedAt": "2026-12-22T17:30:40.469Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2649,7 +2649,7 @@
    ]
   },
   "Agritech": {
-   "count": 40,
+   "count": 39,
    "items": [
     {
      "id": "mint:www.livemint.com/money/after-20-000-for-women-poll-bound-uttar-pradesh-s-bjp-govt-plans-5-000-aid-for-farmers-check-eligibility-and-details-11797935637090.html",
@@ -5139,5 +5139,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T17:17:24.662Z"
+ "generatedAt": "2026-12-22T17:31:48.673Z"
 }
