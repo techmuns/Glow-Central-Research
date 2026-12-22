@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T12:30:30.417Z",
+ "newsCapturedAt": "2026-12-22T12:50:34.683Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 439,
+   "count": 437,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/ai-frontier-model-access-openai-voyager-anthropic-gatekeeping-126122200845_1.html",
@@ -1607,7 +1607,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 33,
+   "count": 32,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/iran-blames-us-for-iraq-drone-strike-that-killed-3-iranians-one-iraqi-126122200686_1.html",
@@ -4656,8 +4656,17 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 13,
+   "count": 14,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/india-and-bhutan-discuss-joint-power-transmission-plan-extending-to-2040-126122200978_1.html",
+     "title": "India and Bhutan discuss joint power transmission plan extending to 2040",
+     "url": "https://www.business-standard.com/economy/news/india-and-bhutan-discuss-joint-power-transmission-plan-extending-to-2040-126122200978_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T12:17:51.000Z",
+     "firstSeenAt": "2026-12-22T12:50:34.683Z",
+     "term": "power transmission"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/rajasthan-s-neemrana-kotputli-project-to-boost-green-power-transmission-126122101026_1.html",
      "title": "Rajasthan's Neemrana-Kotputli project to boost green power transmission",
@@ -5103,5 +5112,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T12:31:40.842Z"
+ "generatedAt": "2026-12-22T12:51:46.784Z"
 }
