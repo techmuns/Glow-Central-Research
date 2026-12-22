@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T06:30:33.827Z",
+ "newsCapturedAt": "2026-12-22T06:50:34.432Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,8 +1291,35 @@
    ]
   },
   "AI": {
-   "count": 426,
+   "count": 429,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-expects-self-improving-ai-to-emerge-by-mid-2027-raising-concerns-126122200365_1.html",
+     "title": "Anthropic expects self-improving AI to emerge by mid-2027, raising concerns",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-expects-self-improving-ai-to-emerge-by-mid-2027-raising-concerns-126122200365_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T06:30:10.000Z",
+     "firstSeenAt": "2026-12-22T06:50:34.432Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/oracle-263-billion-ai-investment-debt-execution-risks-larry-ellison-126122200307_1.html",
+     "title": "Oracle's $263 billion AI bet raises debt, execution risks for Larry Ellison",
+     "url": "https://www.business-standard.com/world-news/oracle-263-billion-ai-investment-debt-execution-risks-larry-ellison-126122200307_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T05:58:50.000Z",
+     "firstSeenAt": "2026-12-22T06:50:34.432Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/how-a-new-us-bill-aims-to-limit-chip-access-for-china-s-ai-giants-126122200299_1.html",
+     "title": "How a new US Bill aims to limit chip access for China's AI giants",
+     "url": "https://www.business-standard.com/world-news/how-a-new-us-bill-aims-to-limit-chip-access-for-china-s-ai-giants-126122200299_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T05:54:28.000Z",
+     "firstSeenAt": "2026-12-22T06:50:34.432Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/here-s-how-china-can-hit-back-at-us-over-new-ai-chip-restrictions-126122200245_1.html",
      "title": "Here's how China can hit back at US over new AI chip restrictions",
@@ -1533,33 +1560,6 @@
      "url": "https://www.business-standard.com/companies/news/companies-start-ups-jungle-ventures-atomberg-ipo-india-ai-deeptech-investment-strategy-126122000289_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-21T00:30:15.000Z",
-     "firstSeenAt": "2026-12-21T02:06:25.515Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/ai-push-by-banks-threatens-up-to-2-2-billion-in-indian-it-services-revenue/articleshow/136898415.cms",
-     "title": "AI push threatens $2.2 billion in IT revenue",
-     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-push-by-banks-threatens-up-to-2-2-billion-in-indian-it-services-revenue/articleshow/136898415.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-21T00:30:00.000Z",
-     "firstSeenAt": "2026-12-21T04:40:36.480Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense-11797811721607.html",
-     "title": "Microsoft CEO Satya Nadella takes aim at AI labs pricing for cyber defense",
-     "url": "https://www.livemint.com/companies/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense-11797811721607.html",
-     "publisher": "Mint",
-     "at": "2026-12-21T00:08:41.000Z",
-     "firstSeenAt": "2026-12-21T02:06:25.515Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/microsofts-nadella-urges-cheaper-ai-access-for-cybersecurity-defenders-5767273",
-     "title": "Microsoft’s Nadella urges cheaper AI access for cybersecurity defenders",
-     "url": "https://in.investing.com/news/stock-market-news/microsofts-nadella-urges-cheaper-ai-access-for-cybersecurity-defenders-5767273",
-     "publisher": "Investing.com",
-     "at": "2026-12-20T20:16:11.000Z",
      "firstSeenAt": "2026-12-21T02:06:25.515Z",
      "term": "AI"
     }
@@ -2338,7 +2338,7 @@
    ]
   },
   "Traveltech": {
-   "count": 46,
+   "count": 44,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/motilal-oswal-bullish-on-hospitality-prefers-indian-hotels-lemon-tree-126122200101_1.html",
@@ -3601,8 +3601,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/liquor-companies-fssai-whisky-rum-labelling-extension-2027-11797856323336.html",
+     "title": "Liquor makers likely to get until March end to meet FSSAI's flavour labelling norms",
+     "url": "https://www.livemint.com/companies/news/liquor-companies-fssai-whisky-rum-labelling-extension-2027-11797856323336.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T06:15:23.000Z",
+     "firstSeenAt": "2026-12-22T06:50:34.432Z",
+     "term": "Liquor"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/man-travels-on-vande-bharat-with-96-bottles-of-liquor-rs-14000-worth-of-alcohol-taped-to-his-body-and-hidden-in-two-bags-leaves-railwa",
      "title": "Man travels on Vande Bharat with 96 liquor bottles",
@@ -4751,8 +4760,26 @@
    ]
   },
   "Infrastructure": {
-   "count": 39,
+   "count": 41,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/sbi-to-tap-infrastructure-bonds-after-2-year-hiatus-eyes-1-1-billion-126122200239_1.html",
+     "title": "SBI to tap infrastructure bonds after 2-year hiatus, eyes $1.1 billion",
+     "url": "https://www.business-standard.com/companies/news/sbi-to-tap-infrastructure-bonds-after-2-year-hiatus-eyes-1-1-billion-126122200239_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T06:11:59.000Z",
+     "firstSeenAt": "2026-12-22T06:50:34.432Z",
+     "term": "infrastructure"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/highway-developers-seek-govt-intervention-over-ham-project-payment-delays-126122200298_1.html",
+     "title": "Highway developers seek govt intervention over HAM project payment delays",
+     "url": "https://www.business-standard.com/industry/news/highway-developers-seek-govt-intervention-over-ham-project-payment-delays-126122200298_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T05:53:57.000Z",
+     "firstSeenAt": "2026-12-22T06:50:34.432Z",
+     "term": "Highway"
+    },
     {
      "id": "mint:www.livemint.com/money/couple-pays-5-2-lakh-for-a-26-lakh-bungalow-in-2018-finds-no-construction-after-4-years-wins-refund-with-interest-11797618706535.html",
      "title": "Couple pays  ₹5.2 lakh for a  ₹26 lakh bungalow in 2018, finds no construction after 4 years, wins refund with interest",
@@ -5004,24 +5031,6 @@
      "at": "2026-11-30T14:50:53.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Highway"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/lodha-developers-to-invest-over-rs-6000-crore-in-fy27-to-boost-construction-and-strengthen-execution-capabiliti",
-     "title": "Lodha Developers to invest over Rs 6,000 cr in FY27 on construction works",
-     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/lodha-developers-to-invest-over-rs-6000-crore-in-fy27-to-boost-construction-and-strengthen-execution-capabilities/articleshow/136264427.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-29T10:24:01.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "construction"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/indl-goods/svs/cement/indian-cement-industry-anticipates-7-8-growth-in-h2-fy27-driven-by-infrastructure-and-housing-demand/articleshow/1362639",
-     "title": "Indian cement industry anticipates 7-8% growth in H2 FY27 driven by infrastructure and housing demand",
-     "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/cement/indian-cement-industry-anticipates-7-8-growth-in-h2-fy27-driven-by-infrastructure-and-housing-demand/articleshow/136263917.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-29T09:49:59.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -5076,5 +5085,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T06:31:39.518Z"
+ "generatedAt": "2026-12-22T06:52:02.082Z"
 }
