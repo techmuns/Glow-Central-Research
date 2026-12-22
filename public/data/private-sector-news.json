@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T08:30:17.346Z",
+ "newsCapturedAt": "2026-12-22T08:50:33.238Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 85,
+   "count": 86,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/paying-up-to-500-through-upi-you-may-not-get-debit-sms-alerts-from-your-bank-here-are-new-rbi-rules-from-january-2027-11797923172472.html",
+     "title": "Paying up to  ₹500 through UPI? You may not get debit SMS alerts from your bank: Here are new RBI rules from January 2027",
+     "url": "https://www.livemint.com/money/personal-finance/paying-up-to-500-through-upi-you-may-not-get-debit-sms-alerts-from-your-bank-here-are-new-rbi-rules-from-january-2027-11797923172472.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T08:14:42.000Z",
+     "firstSeenAt": "2026-12-22T08:50:33.238Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/companies/start-ups/in-2027-india-s-fintech-hopefuls-must-prove-they-re-worth-backing-11796925188670.html",
      "title": "In 2027, India’s fintech hopefuls must prove they’re worth backing",
@@ -268,21 +277,21 @@
      "at": "2026-12-12T06:06:12.000Z",
      "firstSeenAt": "2026-12-12T08:00:11.516Z",
      "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/credit-score-explained-10-common-myths-about-loans-and-credit-cards-that-borrowers-should-stop-believing-11797049945331.html",
-     "title": "Credit score explained: 10 common myths about loans and credit cards that borrowers should stop believing",
-     "url": "https://www.livemint.com/money/personal-finance/credit-score-explained-10-common-myths-about-loans-and-credit-cards-that-borrowers-should-stop-believing-11797049945331.html",
-     "publisher": "Mint",
-     "at": "2026-12-12T05:27:12.000Z",
-     "firstSeenAt": "2026-12-12T08:00:11.516Z",
-     "term": "credit cards"
     }
    ]
   },
   "Ecommerce": {
-   "count": 58,
+   "count": 59,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-consumer-trends-2026-online-shopping-evs-4g-smartphones-126122200519_1.html",
+     "title": "From online shopping to EVs: Consumer trends that shaped India in 2026",
+     "url": "https://www.business-standard.com/industry/news/india-consumer-trends-2026-online-shopping-evs-4g-smartphones-126122200519_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T08:32:35.000Z",
+     "firstSeenAt": "2026-12-22T08:50:33.238Z",
+     "term": "online shopping"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/meta-outage-exposes-d2c-brands-dependence-on-digital-platforms/articleshow/136899106.cms",
      "title": "Meta outage exposes D2C brands’ dependence",
@@ -542,15 +551,6 @@
      "publisher": "Mint",
      "at": "2026-12-04T00:00:15.000Z",
      "firstSeenAt": "2026-12-04T02:01:21.689Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/who-is-rohit-bhagat-flipkart-names-new-ceo-to-succeed-kalyan-krishnamurthy-enormous-opportunity-ahead-11796275707103.html",
-     "title": "Who is Rohit Bhagat? Flipkart names new CEO to succeed Kalyan Krishnamurthy, ‘Enormous opportunity ahead’",
-     "url": "https://www.livemint.com/companies/people/who-is-rohit-bhagat-flipkart-names-new-ceo-to-succeed-kalyan-krishnamurthy-enormous-opportunity-ahead-11796275707103.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T05:33:46.000Z",
-     "firstSeenAt": "2026-12-03T07:16:48.384Z",
      "term": "Flipkart"
     }
    ]
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 77,
+   "count": 78,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-consumer-trends-2026-online-shopping-evs-4g-smartphones-126122200519_1.html",
+     "title": "From online shopping to EVs: Consumer trends that shaped India in 2026",
+     "url": "https://www.business-standard.com/industry/news/india-consumer-trends-2026-online-shopping-evs-4g-smartphones-126122200519_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T08:32:35.000Z",
+     "firstSeenAt": "2026-12-22T08:50:33.238Z",
+     "term": "EVs"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/domestic-solar-cell-mandate-from-january-to-raise-costs-for-smaller-firms-126122101306_1.html",
      "title": "Domestic solar cell mandate from January to raise costs for smaller firms",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-11T08:06:02.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "battery storage"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/opinion/et-commentary/the-next-clean-energy-challenge-isnt-generation-its-transmission/articleshow/136633075.cms",
-     "title": "The next clean energy challenge isn't generation!",
-     "url": "https://economictimes.indiatimes.com/opinion/et-commentary/the-next-clean-energy-challenge-isnt-generation-its-transmission/articleshow/136633075.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T17:42:37.000Z",
-     "firstSeenAt": "2026-12-11T03:19:32.476Z",
-     "term": "clean energy"
     }
    ]
   },
@@ -1291,8 +1291,35 @@
    ]
   },
   "AI": {
-   "count": 429,
+   "count": 432,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/meta-s-muse-network-lets-ai-agents-coordinate-plans-and-tasks-for-users-126122200514_1.html",
+     "title": "Meta's Muse Network lets AI agents coordinate plans and tasks for users",
+     "url": "https://www.business-standard.com/technology/tech-news/meta-s-muse-network-lets-ai-agents-coordinate-plans-and-tasks-for-users-126122200514_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T08:26:47.000Z",
+     "firstSeenAt": "2026-12-22T08:50:33.238Z",
+     "term": "AI agents"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/asml-warns-new-us-ai-chip-export-curbs-may-worsen-global-chip-shortages-126122200513_1.html",
+     "title": "ASML warns new US AI chip export curbs may worsen global chip shortages",
+     "url": "https://www.business-standard.com/world-news/asml-warns-new-us-ai-chip-export-curbs-may-worsen-global-chip-shortages-126122200513_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T08:25:56.000Z",
+     "firstSeenAt": "2026-12-22T08:50:33.238Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/nvidia-chip-heist-worth-200-mn-exposes-weak-link-in-ai-supply-chain-126122200243_1.html",
+     "title": "Nvidia chip heist worth $200 mn exposes weak link in AI supply chain",
+     "url": "https://www.business-standard.com/world-news/nvidia-chip-heist-worth-200-mn-exposes-weak-link-in-ai-supply-chain-126122200243_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T07:39:39.000Z",
+     "firstSeenAt": "2026-12-22T08:50:33.238Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/bengaluru-woman-who-won-international-gold-in-powerlifting-worked-on-google-assistant-and-gemini-now-leads-search-ai-team/articleshow/",
      "title": "Bengaluru woman who won gold now leads Google AI",
@@ -1533,33 +1560,6 @@
      "url": "https://www.livemint.com/money/personal-finance/ai-tools-chatgpt-gemini-for-personal-finance-11797754922081.html",
      "publisher": "Mint",
      "at": "2026-12-21T04:10:34.000Z",
-     "firstSeenAt": "2026-12-21T04:40:36.480Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/economy-news/senate-passes-ai-chip-export-controls-openai-halts-model--whats-moving-markets-5767522",
-     "title": "Senate passes AI chip export controls; OpenAI halts model - what’s moving markets",
-     "url": "https://in.investing.com/news/economy-news/senate-passes-ai-chip-export-controls-openai-halts-model--whats-moving-markets-5767522",
-     "publisher": "Investing.com",
-     "at": "2026-12-21T03:38:09.000Z",
-     "firstSeenAt": "2026-12-21T09:16:38.523Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/openai-halts-internal-ai-experiment-after-agents-begin-pursuing-own-goals-126122100060_1.html",
-     "title": "OpenAI halts internal AI experiment after agents begin pursuing own goals",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/openai-halts-internal-ai-experiment-after-agents-begin-pursuing-own-goals-126122100060_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T02:29:41.000Z",
-     "firstSeenAt": "2026-12-21T04:40:36.480Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defence-126122100045_1.html",
-     "title": "Microsoft CEO Satya Nadella takes aim at AI labs' pricing for cyber defence",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defence-126122100045_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T02:16:53.000Z",
      "firstSeenAt": "2026-12-21T04:40:36.480Z",
      "term": "AI"
     }
@@ -3172,8 +3172,26 @@
    ]
   },
   "Logistics": {
-   "count": 23,
+   "count": 25,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/dividend-distribution-record-date-last-chance-to-buy-bambino-digital-fibre-intelligent-supply-chain-trust-for-payout-11797924060505.html",
+     "title": "Dividend, distribution record date: Last chance to buy Bambino, Digital Fibre, Intelligent Supply Chain Trust for payout",
+     "url": "https://www.livemint.com/market/stock-market-news/dividend-distribution-record-date-last-chance-to-buy-bambino-digital-fibre-intelligent-supply-chain-trust-for-payout-11797924060505.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T07:59:17.000Z",
+     "firstSeenAt": "2026-12-22T08:50:33.238Z",
+     "term": "Supply Chain"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/nvidia-chip-heist-worth-200-mn-exposes-weak-link-in-ai-supply-chain-126122200243_1.html",
+     "title": "Nvidia chip heist worth $200 mn exposes weak link in AI supply chain",
+     "url": "https://www.business-standard.com/world-news/nvidia-chip-heist-worth-200-mn-exposes-weak-link-in-ai-supply-chain-126122200243_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T07:39:39.000Z",
+     "firstSeenAt": "2026-12-22T08:50:33.238Z",
+     "term": "supply chain"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/gm-enters-tomahawk-missile-supply-chain-as-raytheon-awards-new-manufacturing-deal-to-defence-arm-11797780411377.html",
      "title": "GM enters Tomahawk missile supply chain as Raytheon awards new manufacturing deal to defence arm",
@@ -5094,5 +5112,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T08:31:32.359Z"
+ "generatedAt": "2026-12-22T08:51:54.780Z"
 }
