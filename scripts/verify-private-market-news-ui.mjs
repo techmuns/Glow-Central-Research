@@ -48,7 +48,7 @@ window.fixtureReady=true;</script>`;
 // The AI company lookup (/api/private-company-ai) answered by a stub: a saved copy per company, and a
 // generated answer after a short delay — the popup must show the captured data first, then the AI reading.
 const aiSaved=new Map(),aiPosts=[];let aiDelayMs=400;
-const aiEntry=name=>({name,generatedAt:new Date().toISOString(),model:'global.anthropic.claude-sonnet-5',
+const aiEntry=name=>({name,generatedAt:new Date().toISOString(),promptVersion:2,model:'global.anthropic.claude-sonnet-5',
   profile:{description:`${name} runs an <b>online</b> clinic network for small Indian towns.`,businessModel:'B2C: patients pay per consultation.',customers:'Families in tier-2 towns',sector:'Healthtech',subsector:null,founded:'2021',headquarters:'Pune',founders:[],
     highlights:[{text:'Raised a seed round to add 40 clinics.',sources:[2]}],
     peers:[{name:'Practo',kind:'private',country:'India',whatTheyDo:'Doctor booking app',whySimilar:'Online consultations'},{name:'Apollo Hospitals',kind:'listed',country:'India',whatTheyDo:'Hospital chain with tele-health',whySimilar:'Same patients'},{name:'Teladoc',kind:'global',country:'US',whatTheyDo:'Virtual care',whySimilar:'Same model abroad'}],
@@ -184,8 +184,19 @@ try{
   await pickSector('Healthtech');
   assert.equal(await page.locator('[data-sector-news] [data-sector-news-item]').count(),2);
   assert.match(await page.locator('[data-sector-news-select] summary').innerText(),/Sector: Healthtech/);
-  assert.match(await page.locator('[data-sector-news] thead').innerText(),/Date\s+Headline\s+Sector\s+Source/i,'the headlines are a table');
+  assert.match(await page.locator('[data-sector-news] thead').first().innerText(),/Date\s+Headline\s+Sector\s+Source/i,'the headlines are a table');
   assert.equal(await page.locator('[data-sector-news] [data-sector-news-item] b').count(),0,'escaped headline');
+  // G12: the companies whose deals are filed under the chosen sector, newest first, each opening its card.
+  const comp=page.locator('[data-sector-news-companies]');
+  assert(await comp.evaluate(e=>e.open),'open when a sector is chosen');
+  assert.match(await comp.locator('summary').innerText(),/Companies in Healthtech \(250\)/);
+  assert.equal(await comp.locator('[data-sector-company]:visible').count(),24,'the first 24, then Show all');
+  await comp.locator('[data-sector-company-more]').click();
+  assert.equal(await comp.locator('[data-sector-company]:visible').count(),250,'Show all lists the rest');
+  await comp.locator('[data-sector-company="Fixture Company 0"]').click();
+  await page.locator('#modal-content [data-pcp]').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#modal-content [data-pcp]').waitFor({state:'detached'});
   // A newer sector-news capture reaches an open page on return to it (and on the 5-minute tick and
   // Refresh), not only on the first read.
   sectorNewsFile.newsCapturedAt='2026-12-07T11:00:00Z';sectorNewsFile.generatedAt='2026-12-07T11:01:00Z';
@@ -255,6 +266,10 @@ try{
   assert(await aiNode.isVisible(),'AI stays for a matching sub-sector');
   assert(!(await page.locator('[data-sector-menu] [data-sector-node="Healthtech"]').isVisible()),'a sector with no match hides');
   assert(!(await aiNode.locator('[data-sub-box][value="AI › Application Layer"]').isVisible()),'a non-matching sub-sector really hides');
+  // G10: a sector's own reviewed words find it ("telemedicine" is a Healthtech word).
+  await page.locator('[data-sector-find]').fill('telemedicine');
+  assert(await page.locator('[data-sector-menu] [data-sector-node="Healthtech"]').isVisible(),'a sector word finds its sector');
+  assert(!(await aiNode.isVisible()),'and nothing else');
   // Healthtech's deals with no sub-sector are their own child, so its children add up to the sector.
   await page.locator('[data-sector-find]').fill('');
   const htNode=page.locator('[data-sector-menu] [data-sector-node="Healthtech"]');

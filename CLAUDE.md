@@ -6098,7 +6098,7 @@ the popup's own page reader, then Claude on Bedrock files the company under an e
 quote words found verbatim in a linked page, or nothing is written (`method: 'auto'`, at most 12 a run, 60 a
 day, a company re-asked only after 7 days). A headline's backer prefix is not part of a company's name
 (`stripAttribution`: "Sachin Bansal-backed Navi" is Navi). `verify-private-company-research.mjs` is the test.
-**Inc42 fallback:** when the copied Inc42 capture's last source check is over 36 hours old (Sattva's job
+**Inc42 fallback:** when the copied Inc42 capture's last source check is over 8 hours old (36 until 22 Dec 2026, which left the page "Source check overdue" most of the day; Sattva's job
 stalled on 26 Nov 2026), `private-market-funding-copy.yml` walks Inc42 itself with the same polite collector.
 
 **Private company popup (GLOW-OWNED, 9 December 2026; the founder: "no description found" must never

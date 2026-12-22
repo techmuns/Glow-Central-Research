@@ -1098,6 +1098,18 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   Excel download; Remove/Restore on every company row, shared by the whole desk. A desk theme's report no longer
   uses defence wording.
 
+- **22 Dec 2026 — Private Market: hotels, companies per sector, more competitors, "Source check overdue"
+  (G10, G12, G14, G8)** — G10 ("where's hotels covered… it is showing only three"): hotel deals are filed under
+  Traveltech › Accommodation (12 deals), five of them spelt "Accomodation", which split the sub-sector; the
+  spellings now fold into one, and the Sectors find box matches "hotels", "hospitality", "homestays" and each
+  sector's reviewed words. G12 ("look at the name of the companies in that sector"): Sector news lists, under
+  each chosen sector, every company with a captured deal there, newest first, each opening its card. G14 ("more
+  than four… more on the private side"): the company AI now asks for 8–12 peers, Indian private startups first,
+  keeps up to 12, and refreshes a reading made under the old prompt on its next open (within the daily limit).
+  G8: the funding list was refreshed only every 36–48 hours because Sattva's copy has stalled and Glow's own
+  Inc42 read waited 36 hours; it now starts after 8 hours, so the page's 12-hour "Source check overdue" should
+  clear. The client's wider question (are deals fully covered, any paid source?) is still with Vipul and Chira.
+
 ## Full transcript (as shared by the user, unedited)
 
 ```

@@ -6,7 +6,7 @@
 // and the request reaching the model carries the captured rounds and the fetched sources.
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { companyAiKey, validateAiRequest, validateAiProfile, parseModelJson, PCAI_DAILY_LIMIT, PCAI_STALE_MS, PCAI_REFRESH_COOLDOWN_MS } from '../public/js/data/private-company-ai-shared.js';
+import { companyAiKey, validateAiRequest, validateAiProfile, parseModelJson, PCAI_DAILY_LIMIT, PCAI_STALE_MS, PCAI_REFRESH_COOLDOWN_MS, PCAI_PROMPT_VERSION, PCAI_MAX_PEERS, PCAI_INSTRUCTIONS } from '../public/js/data/private-company-ai-shared.js';
 import { PrivateCompanyAiStore } from '../worker/private-company-ai-store.mjs';
 import { handlePrivateCompanyAi, gatherSources } from '../worker/private-company-ai.mjs';
 
@@ -43,9 +43,17 @@ assert.deepEqual(parseModelJson('Here you go:\n```json\n{"a":1}\n```'), { a: 1 }
   assert.ok(a.token, 'the first click may run a lookup');
   const b = store.reserve(key, 'Bezel');
   assert.equal(b.generating, true, 'a second click while one runs makes no second call');
-  const entry = { name: 'Bezel', generatedAt: new Date(now).toISOString(), profile: { description: 'x'.repeat(30) }, sources: [] };
+  const entry = { name: 'Bezel', generatedAt: new Date(now).toISOString(), promptVersion: PCAI_PROMPT_VERSION, profile: { description: 'x'.repeat(30) }, sources: [] };
   store.complete(key, a.token, { entry });
   assert.equal(store.reserve(key, 'Bezel').fresh, true, 'a fresh saved answer is served, not regenerated');
+  // G14: a reading made under the earlier prompt (four to eight peers) is due on its next open, whatever its age.
+  {
+    const k2 = companyAiKey('Oldprompt'), t = store.reserve(k2, 'Oldprompt');
+    store.complete(k2, t.token, { entry: { name: 'Oldprompt', generatedAt: new Date(now).toISOString(), profile: { description: 'y'.repeat(30) }, sources: [] } });
+    const again = store.reserve(k2, 'Oldprompt');
+    assert.ok(again.token && !again.fresh, 'an answer from the earlier prompt is regenerated');
+    store.complete(k2, again.token, { entry: { name: 'Oldprompt', generatedAt: new Date(now).toISOString(), promptVersion: PCAI_PROMPT_VERSION, profile: { description: 'y'.repeat(30) }, sources: [] } });
+  }
   assert.ok(store.reserve(key, 'Bezel', { force: true }).cooldownMs > 0, 'Refresh inside the cooldown serves the saved answer');
   now += PCAI_REFRESH_COOLDOWN_MS + 1000;
   const c = store.reserve(key, 'Bezel', { force: true });
@@ -152,5 +160,12 @@ const modelOk = () => Response.json({ stop_reason: 'end_turn', content: [{ type:
   const { companyPopupHtml } = await import('../public/js/ui/private-company-popup.js');
   const html = companyPopupHtml({ name: 'Basil', chips: ['Ecommerce', 'D2C', 'd2c ', 'B2C', ''], ai: null });
   assert.equal((html.match(/class="pcp-chip"/g) || []).length, 3, 'duplicate or empty chips are dropped');
+}
+// G14: up to twelve peers are kept, and the prompt asks for Indian private startups first.
+{
+  assert.equal(PCAI_MAX_PEERS, 12);
+  assert.match(PCAI_INSTRUCTIONS, /8-12 peers/); assert.match(PCAI_INSTRUCTIONS, /Indian private startups first/); assert.match(PCAI_INSTRUCTIONS, /never pad the list/);
+  const many = validateAiProfile({ description: 'A company that makes hotel software for chains.', peers: Array.from({ length: 15 }, (_, i) => ({ name: `Peer ${i}`, kind: 'private' })) }, 0);
+  assert.equal(many.peers.length, 12, 'twelve kept, the rest dropped');
 }
 console.log('verify-private-company-ai: all checks passed');

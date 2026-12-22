@@ -16,6 +16,7 @@
 import { boundedJson } from '../public/js/data/family-book-contract.js';
 import {
   PCAI_OBJECT, PCAI_REQUEST_BYTES, PCAI_INSTRUCTIONS, companyAiKey, validateAiRequest, validateAiProfile, parseModelJson,
+  PCAI_PROMPT_VERSION,
 } from '../public/js/data/private-company-ai-shared.js';
 import { readHomepage, titleIsCompany, namesCompany, candidateDomains, cleanText, usableDescription, safeHttpUrl, hostOf } from '../public/js/data/private-company-profiles-shared.js';
 import { fetchGoogleNews } from './free-news.mjs';
@@ -193,7 +194,7 @@ export async function handlePrivateCompanyAi(request, env, { fetcher = fetch } =
     const sources = await gatherSources(input.name, input.context, { fetcher });
     const { profile, model } = await askClaude(env, input.name, input.context, sources, { fetcher });
     entry = {
-      name: input.name, profile, model, generatedAt: new Date().toISOString(),
+      name: input.name, profile, model, generatedAt: new Date().toISOString(), promptVersion: PCAI_PROMPT_VERSION,
       sources: sources.map(({ n, kind, title, url: u, publisher, date }) => ({ n, kind, title: String(title || '').slice(0, 220), url: safeHttpUrl(u) || '', publisher, date })),
       grounding: ['news', 'web', 'wikipedia', 'website', 'round'].reduce((o, k) => ({ ...o, [k]: sources.filter((s) => s.kind === k).length }), {}),
     };

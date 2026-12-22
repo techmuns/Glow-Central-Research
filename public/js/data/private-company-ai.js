@@ -5,7 +5,7 @@
 // States per company: idle → loading (reading the saved answer) → generating (a lookup is running,
 // here or for another reader) → ready | failed. A failure keeps any saved answer on screen; a static
 // origin with no Worker is `no-worker`, never an empty answer.
-import { companyAiKey, validSavedEntry, PCAI_STALE_MS } from './private-company-ai-shared.js';
+import { companyAiKey, validSavedEntry, PCAI_STALE_MS, olderPrompt } from './private-company-ai-shared.js';
 
 const ROUTE = '/api/private-company-ai';
 const POLL_MS = 5000;
@@ -20,7 +20,7 @@ const set = (key, patch) => { state.set(key, { ...(state.get(key) || { state: 'i
 
 export const keyOf = (name) => companyAiKey(name);
 export const stateFor = (name) => state.get(companyAiKey(name)) || { state: 'idle' };
-const isStale = (entry) => !entry || !Number.isFinite(Date.parse(entry.generatedAt)) || Date.now() - Date.parse(entry.generatedAt) > PCAI_STALE_MS;
+const isStale = (entry) => !entry || olderPrompt(entry) || !Number.isFinite(Date.parse(entry.generatedAt)) || Date.now() - Date.parse(entry.generatedAt) > PCAI_STALE_MS;
 
 async function readJson(res) {
   if ([404, 405, 501].includes(res.status)) return { noWorker: true };
