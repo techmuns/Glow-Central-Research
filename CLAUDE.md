@@ -4482,6 +4482,13 @@ knowledge of what the company does and how its industry works — every such sen
 listed in the sources as the AI's general knowledge, never used for a figure, date, order, guidance or
 recent event. Ask Research keeps the stricter rule. The report question's bound is 20,000 characters.
 `verify-framework-idea-view.mjs`, `verify-research-claude.mjs` and `verify-deep-dive-question.mjs` assert it.
+**Management guidance on the 5-Minute Idea popup (22 Dec 2026, G24, GLOW-OWNED; client: "copy that part
+from Screener summary … you don't have to recreate").** A box at the end of the popup
+(`ui/management-guidance.js`, `data/management-guidance.js`) copies the guidance section — quantitative,
+qualitative, or "No guidance given" — word for word from Screener's AI summary of the company's newest call
+that the PRIVATE summary collector has saved. It is paid text, so it is ON SCREEN ONLY: drawn with textContent
+for a signed-in reader the private route authorises, never in the AI report, idea store, archive or PDF, and
+hidden until collection (`SCREENER_SUMMARIES_ENABLED`, off in Glow) has saved a summary. `verify-management-guidance.mjs`.
 Only the shared system instructions have a five-minute prompt-cache breakpoint; customer
 holdings, source readings and conversation history are sent fresh and not marked for caching.
 The entire canonical provider-facing evidence packet is preserved. The key goes only to the

@@ -11,6 +11,7 @@
 
 import { escapeHtml } from '../core/dom.js';
 import { kpiSectionHtml, kpiBodyHtml } from './screener-kpi-table.js';
+import { guidanceSectionHtml, wireGuidance } from './management-guidance.js';
 import { load as kpisLoad, loaded as kpisLoaded } from '../data/screener-kpis.js';
 import { openModal } from './screener.js';
 import { fmtMetric } from '../data/funnel-metrics.js';
@@ -507,6 +508,7 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
     ${numbersSection(fund)}
     ${streetView(company.ticker, company.name)}
     ${kpiSectionHtml(company.ticker, company.name)}
+    ${guidanceSectionHtml(company.ticker)}
     ${hasFull ? '<button type="button" class="fwd-full" data-fwd-full>Open the hand-written research one-pager →</button>' : ''}
     <div class="fwd-sources-end" data-fwd-sources-end></div>
   </div>`;
@@ -677,8 +679,8 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
     </div>
   </div>`;
   // The history panels' chart listeners are released with the popup (ui/metric-history.js).
-  let disposeHistory = null, disposeThumb = null;
-  openModal(html, { size: 'wide', onClose: () => { disposeHistory?.(); disposeHistory = null; disposeThumb?.(); disposeThumb = null; } });
+  let disposeHistory = null, disposeThumb = null, disposeGuidance = null;
+  openModal(html, { size: 'wide', onClose: () => { disposeHistory?.(); disposeHistory = null; disposeThumb?.(); disposeThumb = null; disposeGuidance?.(); disposeGuidance = null; } });
   const root = document.getElementById('modal-content') || document;
   wireFullScreen(root);
   const panels = [...root.querySelectorAll('[data-fwd-panel]')];
@@ -720,6 +722,9 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
       if (el?.isConnected) el.innerHTML = kpiBodyHtml(company.ticker, company.name);
     }).catch(() => {});
   }
+  // G24 (client call, Dec 2026): management guidance copied from Screener's own AI con-call summary —
+  // on screen only, for an authorised signed-in reader, hidden until a summary is saved.
+  disposeGuidance = wireGuidance(root, company);
   // H5: the shared 👍 "idea found via the system" mark in the header.
   disposeThumb = wireThumbs(root.querySelector('.fwd-hero') || root);
   // A con-call citation drawn before the con-call feed was held becomes its link once it is.

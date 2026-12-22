@@ -1074,10 +1074,20 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   neutral or a concern; valuation lives only in a new *Valuation* box after the two columns. The report may
   say what the business does from background knowledge, tagged **[Background]** and listed as such in the
   sources, never for a figure, date, order or guidance (Ask Research unchanged). Report question bound
-  12,000 → 20,000 characters (the KPI table alone can be 4,000). **Not done in this change:** management
-  guidance from Screener's AI summary (G24) — Glow's Screener summary collection is switched off
-  (`SCREENER_SUMMARIES_ENABLED`), and the repository is public, so the paid text cannot be committed or
-  archived; waiting on the owner's decision. Saved reports keep their old shape until regenerated.
+  12,000 → 20,000 characters (the KPI table alone can be 4,000). Saved reports keep their old shape until
+  regenerated.
+- **22 Dec 2026 — G24 management guidance, on screen only (the user's choice)** — client: "In AI summary,
+  there is one specific section on management guidance … quantitative … qualitative … If there is no guidance
+  just mention no guidance given … just copy that part from Screener summary". A *Management guidance* box at
+  the end of the 5-Minute Idea popup copies that section word for word from Screener's AI summary of the
+  company's newest call that the private collector has saved, with the call date and a link to Screener. It
+  is paid text and this repository is public, so it is never put in the AI report, the shared idea store, the
+  committed archive or the PDF, and it shows only to a signed-in reader the private summary route authorises.
+  **Waiting on the owner:** Glow's summary collection is off. To switch it on: a Screener account with
+  Premium in `SCREENER_USERNAME` / `SCREENER_PASSWORD` (that account most likely lost Premium around 19 Dec),
+  `SCREENER_SUMMARIES_ENABLED=true` as both the Actions variable and a Worker setting, and the readers' emails
+  in `SCREENER_SUMMARY_READER_EMAILS`. Until then the box stays hidden. The reader was built on constructed
+  summaries; check it against the first real saved summary (`verify-management-guidance.mjs`).
 
 ## Full transcript (as shared by the user, unedited)
 
