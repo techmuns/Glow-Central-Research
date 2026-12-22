@@ -209,7 +209,7 @@ try{
   assert.equal(await page.locator('tbody tr[data-row-key]').count(),1,'Search reaches retained history beyond mounted rows');
   await search.fill('');
   // From–To on the deal's own funding date: rows, the count and the export follow one value.
-  assert.deepEqual(await period.locator('option').evaluateAll(o=>o.map(x=>x.value)),['latest','1m','3m','6m','12m','all'],'Quick picks replace the roundup-year list');
+  assert.deepEqual(await period.locator('option').evaluateAll(o=>o.map(x=>x.value)),['latest','ytd','1m','3m','6m','12m','all'],'Quick picks replace the roundup-year list');
   const from=page.getByLabel('Funding from',{exact:true}),to=page.getByLabel('Funding to',{exact:true});
   await from.fill('2019-12-01');await to.fill('2020-02-01');
   assert.equal(await period.inputValue(),'range:2019-12-01:2020-02-01','A typed range becomes the period');
@@ -222,6 +222,9 @@ try{
   await to.fill('2026-10-01');await from.fill('2026-10-20');
   assert.equal(await period.inputValue(),'range:2026-10-01:2026-10-20','Reversed ends are swapped');assert.equal(await from.inputValue(),'2026-10-01');
   assert.match(await page.locator('main').innerText(),/499 of 500/);
+  // G9 (client call, Dec 2026): Year to date fills 1 January of today's year in India, to today.
+  await period.selectOption('ytd');{const year=new Date(Date.now()+330*60000).toISOString().slice(0,4);assert.equal(await from.inputValue(),`${year}-01-01`,'Year to date starts on 1 January');
+    assert.match(await period.locator('option[value="ytd"]').innerText(),new RegExp(`Year to date \\(from 1 Jan ${year}\\)`),'and says so in the dropdown');}
   await period.selectOption('12m');assert(await from.inputValue(),'A quick pick shows its own From date');assert.match(await page.locator('main').innerText(),/499 of 500/);
   await period.selectOption('all');assert.equal(await from.inputValue(),'');
   await period.selectOption('latest');

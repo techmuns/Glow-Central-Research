@@ -4,7 +4,12 @@ import assert from 'node:assert/strict';
 import { PERIOD_PICKS, istToday, monthsBefore, fundingDay, parseRange, rangeValue, normalizePeriod,
   periodBounds, periodMatcher, rangeLabel, isIsoDay, latestWeekEnd } from '../public/js/data/funding-period.js';
 
-assert.deepEqual(PERIOD_PICKS.map(p => p.value), ['latest', '1m', '3m', '6m', '12m', 'all']);
+assert.deepEqual(PERIOD_PICKS.map(p => p.value), ['latest', 'ytd', '1m', '3m', '6m', '12m', 'all']);
+// G9 (client call, Dec 2026): Year to date runs from 1 January of today's year in India, to today.
+assert.equal(PERIOD_PICKS.find(p => p.value === 'ytd').label, 'Year to date');
+assert.deepEqual(periodBounds('ytd', '2026-12-17'), { from: '2026-01-01', to: '2026-12-17' });
+assert.deepEqual(periodBounds('ytd', '2027-01-01'), { from: '2027-01-01', to: '2027-01-01' }, 'on 1 January it is that one day');
+assert.equal(normalizePeriod('ytd'), 'ytd', 'a saved Year to date reading is kept');
 // IST, not UTC: 20:00 UTC on 11 Nov is already 12 Nov in India.
 assert.equal(istToday(Date.parse('2026-11-11T20:00:00Z')), '2026-11-12');
 assert.equal(monthsBefore('2026-11-12', 1), '2026-10-12');

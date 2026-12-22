@@ -5,11 +5,15 @@
 // every bounded range; a row with neither is reachable only under All captured history.
 //
 // A filter value is one string, so a saved reading, the URL-free view memory and a repaint all carry
-// it unchanged: 'latest' | '1m' | '3m' | '6m' | '12m' | 'all' | 'range:<from>:<to>' (either side may
-// be empty, both inclusive, ISO dates).
+// it unchanged: 'latest' | 'ytd' | '1m' | '3m' | '6m' | '12m' | 'all' | 'range:<from>:<to>' (either side
+// may be empty, both inclusive, ISO dates).
+//
+// 'ytd' (client call, Dec 2026: "change that date latest week to let's say YTD", then set by hand to
+// "1 January 26"): from 1 January of the current calendar year, in India, to today.
 
 export const PERIOD_PICKS = [
   { value: 'latest', label: 'Latest week' },
+  { value: 'ytd', label: 'Year to date' },
   { value: '1m', label: 'Last 1 month', months: 1 },
   { value: '3m', label: 'Last 3 months', months: 3 },
   { value: '6m', label: 'Last 6 months', months: 6 },
@@ -87,6 +91,7 @@ function daysBefore(day, n) {
 /** Inclusive { from, to } bounds a value selects, or null for All. */
 export function periodBounds(value, today = istToday(), weekEnd = today) {
   if (value === 'latest') return { from: daysBefore(weekEnd, 6), to: weekEnd };
+  if (value === 'ytd') return { from: `${today.slice(0, 4)}-01-01`, to: today };
   if (MONTHS[value]) return { from: monthsBefore(today, MONTHS[value]), to: today };
   return parseRange(value);
 }

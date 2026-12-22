@@ -35,7 +35,7 @@ const SECTION_TITLE = { rounds: 'Funding rounds', sectors: 'Funding by sector', 
 // B2: the funding-by-sector chart above the table — open or closed, dollars or deal count, one or two years.
 // A display preference, remembered on this device; nothing about the data.
 const CHART_KEY = 'glow:private-market:sector-chart:v1';
-let chart = (() => { try { const v = JSON.parse(localStorage.getItem(CHART_KEY) || 'null'); if (v && typeof v === 'object') return { open: v.open === true, measure: v.measure === 'count' ? 'count' : 'usd', quarters: v.quarters === 4 ? 4 : 8 }; } catch {} return { open: false, measure: 'usd', quarters: 8 }; })();
+let chart = (() => { try { const v = JSON.parse(localStorage.getItem(CHART_KEY) || 'null'); if (v && typeof v === 'object') return { open: v.open === true, measure: v.measure === 'count' ? 'count' : 'usd', quarters: [4, 8, 12].includes(v.quarters) ? v.quarters : 8 }; } catch {} return { open: false, measure: 'usd', quarters: 8 }; })();
 const saveChart = () => { try { localStorage.setItem(CHART_KEY, JSON.stringify(chart)); } catch {} };
 let offChart = null;
 // GLOW-OWNED SCOPE. Universe is every funding record Inc42 reported; Portfolio narrows to the family's
@@ -487,6 +487,9 @@ function headline(data) {
   return `<p class="sfc-head"><b>${esc(formatUsdMn(usd))}</b> raised in <b>${deals.toLocaleString('en-IN')}</b> rounds · ${esc(data.quarters[0]?.label || '')} – ${esc(data.quarters.at(-1)?.label || '')}</p>`;
 }
 const webSectors = rows => rows.filter(r => r.filledFields?.sector === 'web').length;
+// G6 (client call, Dec 2026: "maybe we could extend the timeline"): 1, 2 or 3 years. Not further: the
+// captured deals thin out before 2024 (339 in 2023 against 967 in 2024), so a fourth year would read as
+// a funding slump when it is thinner coverage.
 function chartCard(all) {
   if (section !== 'sectors') return { btn: '', html: '' };
   const data = sectorFunding(all, { today: istToday(), quarters: chart.quarters, measure: chart.measure });
@@ -499,7 +502,7 @@ function chartCard(all) {
         ${headline(data)}</div>
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-measure', 'usd', 'Amount ($)', chart.measure === 'usd')}${seg('data-fund-measure', 'count', 'Number of deals', chart.measure === 'count')}</div>
-        <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-quarters', '4', '1 year', chart.quarters === 4)}${seg('data-fund-quarters', '8', '2 years', chart.quarters === 8)}</div>
+        <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-quarters', '4', '1 year', chart.quarters === 4)}${seg('data-fund-quarters', '8', '2 years', chart.quarters === 8)}${seg('data-fund-quarters', '12', '3 years', chart.quarters === 12)}</div>
       </div>
     </div>
     <div class="mt-3">${sectorFundingChartHtml(data)}</div>
@@ -672,7 +675,7 @@ function paint() {
   // Funding period: quick picks plus a From–To range, on each deal's own funding date (funding-period.js).
   const today = istToday(), days = rows.map(fundingDay).filter(Boolean).sort();
   const periodFilter = { label:'Funding period', value:PERIOD_DEFAULT[scope],
-    options:PERIOD_PICKS.map(({ value, label }) => ({ value, label:value === 'latest' ? `Latest week (to ${weekEnd})` : label })),
+    options:PERIOD_PICKS.map(({ value, label }) => ({ value, label:value === 'latest' ? `Latest week (to ${weekEnd})` : value === 'ytd' ? `Year to date (from 1 Jan ${today.slice(0, 4)})` : label })),
     normalizeValue:normalizePeriod, accepts:isRangeValue, optionFor:value => ({ value, label:rangeLabel(value) }),
     match:periodMatcher({ today, weekEnd }) };
   const periodRange = rangeControl({ today, weekEnd, min:days[0] || '', max:[days.at(-1) || '', today].sort().at(-1) });
