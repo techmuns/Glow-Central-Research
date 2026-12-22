@@ -2,14 +2,14 @@
  "_provenance": "NSE four-level industry classification as printed by Screener: the NSE-500 export for index members, each company's public page for the rest. Read by scripts/build-sector-kpis.mjs; see docs/DATA-CONTRACTS.md → Sector KPIs.",
  "source": "Screener (NSE industry classification)",
  "generator": "scripts/classify-companies.mjs",
- "capturedAt": "2026-12-17T07:42:57.913Z",
+ "capturedAt": "2026-12-22T08:00:33.647Z",
  "scope": "book",
  "counts": {
   "companies": 648,
   "fromExport": 534,
   "fromPages": 114,
   "failed": 0,
-  "pagesReadThisRun": 0
+  "pagesReadThisRun": 89
  },
  "companies": {
   "504375": {
@@ -61,7 +61,7 @@
    "industry": "Pharmaceuticals",
    "code": "IN060101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:29.244Z"
+   "checkedAt": "2026-12-22T07:54:55.969Z"
   },
   "AARTIIND": {
    "broadSector": "Commodities",
@@ -280,7 +280,7 @@
    "industry": "Pharmaceuticals",
    "code": "IN060101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:31.715Z"
+   "checkedAt": "2026-12-22T07:55:00.798Z"
   },
   "ANANDRATHI": {
    "broadSector": "Financial Services",
@@ -317,7 +317,7 @@
    "industry": "Industrial Products",
    "code": "IN070204008",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:34.228Z"
+   "checkedAt": "2026-12-22T07:55:03.389Z"
   },
   "ANURAS": {
    "broadSector": "Commodities",
@@ -405,7 +405,7 @@
    "industry": "Speciality Retail",
    "code": "IN020603001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:37.013Z"
+   "checkedAt": "2026-12-22T07:55:08.129Z"
   },
   "ASAHIINDIA": {
    "broadSector": "Consumer Discretionary",
@@ -589,7 +589,7 @@
    "industry": "Auto Components & Equipments",
    "code": "IN020102001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:39.701Z"
+   "checkedAt": "2026-12-22T07:55:12.827Z"
   },
   "BANDHANBNK": {
    "broadSector": "Financial Services",
@@ -647,7 +647,7 @@
    "industry": "Packaged Foods",
    "code": "IN040104004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:42.183Z"
+   "checkedAt": "2026-12-22T07:55:17.584Z"
   },
   "BEL": {
    "broadSector": "Industrials",
@@ -758,7 +758,7 @@
    "industry": "Tour, Travel Related Services",
    "code": "IN020601005",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:47.194Z"
+   "checkedAt": "2026-12-22T07:55:22.317Z"
   },
   "BLUEJET": {
    "broadSector": "Healthcare",
@@ -767,7 +767,7 @@
    "industry": "Pharmaceuticals",
    "code": "IN060101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:49.663Z"
+   "checkedAt": "2026-12-22T07:55:27.079Z"
   },
   "BLUESTARCO": {
    "broadSector": "Consumer Discretionary",
@@ -783,7 +783,7 @@
    "industry": "Glass - Industrial",
    "code": "IN070205013",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:52.200Z"
+   "checkedAt": "2026-12-22T07:55:29.637Z"
   },
   "BOSCHLTD": {
    "broadSector": "Consumer Discretionary",
@@ -836,7 +836,7 @@
    "industry": "Computers - Software & Consulting",
    "code": "IN080101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:57.236Z"
+   "checkedAt": "2026-12-22T07:55:34.460Z"
   },
   "BUILDPRO": {
    "broadSector": "Consumer Discretionary",
@@ -845,7 +845,7 @@
    "industry": "Speciality Retail",
    "code": "IN020603001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:23:59.845Z"
+   "checkedAt": "2026-12-22T07:55:39.173Z"
   },
   "CAMS": {
    "broadSector": "Financial Services",
@@ -868,7 +868,7 @@
    "industry": "Housing Finance Company",
    "code": "IN050101002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:02.326Z"
+   "checkedAt": "2026-12-22T07:55:41.641Z"
   },
   "CANHLIFE": {
    "broadSector": "Financial Services",
@@ -989,7 +989,7 @@
    "industry": "Commodity Chemicals",
    "code": "IN010101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:04.795Z"
+   "checkedAt": "2026-12-22T07:55:46.394Z"
   },
   "CHENNPETRO": {
    "broadSector": "Energy",
@@ -1047,7 +1047,7 @@
    "industry": "Coal",
    "code": "IN030104001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:07.264Z"
+   "checkedAt": "2026-12-22T07:55:51.025Z"
   },
   "CMPDI": {
    "broadSector": "Industrials",
@@ -1063,7 +1063,7 @@
    "industry": "Trading & Distributors",
    "code": "IN090104001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:09.788Z"
+   "checkedAt": "2026-12-22T07:55:55.861Z"
   },
   "COALINDIA": {
    "broadSector": "Energy",
@@ -1135,7 +1135,7 @@
    "industry": "Packaging",
    "code": "IN070205008",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:20.762Z"
+   "checkedAt": "2026-12-22T07:56:00.550Z"
   },
   "CPPLUS": {
    "broadSector": "Industrials",
@@ -1237,7 +1237,7 @@
    "industry": "Civil Construction",
    "code": "IN070101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:12.492Z"
+   "checkedAt": "2026-12-22T07:56:05.299Z"
   },
   "DCMSHRIRAM": {
    "broadSector": "Diversified",
@@ -1253,7 +1253,7 @@
    "industry": "Petrochemicals",
    "code": "IN010101006",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:15.006Z"
+   "checkedAt": "2026-12-22T07:56:10.084Z"
   },
   "DEEPAKFERT": {
    "broadSector": "Commodities",
@@ -1276,7 +1276,7 @@
    "industry": "Oil Equipment & Services",
    "code": "IN030102004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:17.510Z"
+   "checkedAt": "2026-12-22T07:56:14.845Z"
   },
   "DELHIVERY": {
    "broadSector": "Services",
@@ -1355,7 +1355,7 @@
    "industry": "Holding Company",
    "code": "IN050101006",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:19.985Z"
+   "checkedAt": "2026-12-22T07:56:19.505Z"
   },
   "EICHERMOT": {
    "broadSector": "Consumer Discretionary",
@@ -1417,7 +1417,7 @@
    "industry": "Diversified Commercial Services",
    "code": "IN090104004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:22.457Z"
+   "checkedAt": "2026-12-22T07:56:24.297Z"
   },
   "EMBASSY": {
    "broadSector": "Consumer Discretionary",
@@ -1440,7 +1440,7 @@
    "industry": "Diversified Retail",
    "code": "IN020603003",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:25.274Z"
+   "checkedAt": "2026-12-22T07:56:29.097Z"
   },
   "EMMVEE": {
    "broadSector": "Industrials",
@@ -1500,7 +1500,7 @@
    "industry": "Packaging",
    "code": "IN070205008",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:27.967Z"
+   "checkedAt": "2026-12-22T07:56:33.844Z"
   },
   "ETERNAL": {
    "broadSector": "Consumer Discretionary",
@@ -1516,7 +1516,7 @@
    "industry": "Household Appliances",
    "code": "IN020201007",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:30.569Z"
+   "checkedAt": "2026-12-22T07:56:36.289Z"
   },
   "EXIDEIND": {
    "broadSector": "Consumer Discretionary",
@@ -1602,7 +1602,7 @@
    "industry": "Microfinance Institutions",
    "code": "IN050101007",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:33.251Z"
+   "checkedAt": "2026-12-22T07:56:40.987Z"
   },
   "GABRIEL": {
    "broadSector": "Consumer Discretionary",
@@ -1618,7 +1618,7 @@
    "industry": "Other Agricultural Products",
    "code": "IN040101004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:35.777Z"
+   "checkedAt": "2026-12-22T07:56:45.696Z"
   },
   "GAIL": {
    "broadSector": "Energy",
@@ -1641,7 +1641,7 @@
    "industry": "Logistics Solution Provider",
    "code": "IN090102002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:38.281Z"
+   "checkedAt": "2026-12-22T07:56:50.402Z"
   },
   "GCHOTELS": {
    "broadSector": "Consumer Discretionary",
@@ -1650,7 +1650,7 @@
    "industry": "Hotels & Resorts",
    "code": "IN020601001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:40.800Z"
+   "checkedAt": "2026-12-22T07:56:55.198Z"
   },
   "GESHIP": {
    "broadSector": "Services",
@@ -1666,7 +1666,7 @@
    "industry": "Commodity Chemicals",
    "code": "IN010101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:43.317Z"
+   "checkedAt": "2026-12-22T07:56:59.873Z"
   },
   "GHCLTEXTIL": {
    "broadSector": "Consumer Discretionary",
@@ -1675,7 +1675,7 @@
    "industry": "Other Textile Products",
    "code": "IN020301002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:45.808Z"
+   "checkedAt": "2026-12-22T07:57:02.429Z"
   },
   "GICRE": {
    "broadSector": "Financial Services",
@@ -1726,7 +1726,7 @@
    "industry": "Industrial Products",
    "code": "IN070204008",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:48.284Z"
+   "checkedAt": "2026-12-22T07:57:07.210Z"
   },
   "GMRAIRPORT": {
    "broadSector": "Services",
@@ -1812,7 +1812,7 @@
    "industry": "Compressors, Pumps & Diesel Engines",
    "code": "IN070205017",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:51.043Z"
+   "checkedAt": "2026-12-22T07:57:09.747Z"
   },
   "GRINDWELL": {
    "broadSector": "Industrials",
@@ -2068,7 +2068,7 @@
    "industry": "Other Textile Products",
    "code": "IN020301002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:53.549Z"
+   "checkedAt": "2026-12-22T07:57:14.502Z"
   },
   "IDBI": {
    "broadSector": "Financial Services",
@@ -2098,7 +2098,7 @@
    "industry": "Exchange and Data Platform",
    "code": "IN050103005",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:56.061Z"
+   "checkedAt": "2026-12-22T07:57:17.105Z"
   },
   "IFBIND": {
    "broadSector": "Consumer Discretionary",
@@ -2107,7 +2107,7 @@
    "industry": "Household Appliances",
    "code": "IN020201007",
    "source": "page",
-   "checkedAt": "2026-09-23T06:24:58.899Z"
+   "checkedAt": "2026-12-22T07:57:21.944Z"
   },
   "IFCI": {
    "broadSector": "Financial Services",
@@ -2151,7 +2151,7 @@
    "industry": "Ferro & Silica Manganese",
    "code": "IN010301001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:01.512Z"
+   "checkedAt": "2026-12-22T07:57:24.471Z"
   },
   "INA": {
    "broadSector": "Utilities",
@@ -2160,7 +2160,7 @@
    "industry": "Power Generation",
    "code": "IN110101004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:04.053Z"
+   "checkedAt": "2026-12-22T07:57:29.228Z"
   },
   "INDGN": {
    "broadSector": "Healthcare",
@@ -2211,7 +2211,7 @@
    "industry": "Hospital",
    "code": "IN060103001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:06.847Z"
+   "checkedAt": "2026-12-22T07:57:33.998Z"
   },
   "INDUSINDBK": {
    "broadSector": "Financial Services",
@@ -2271,7 +2271,7 @@
    "industry": "Computers - Software & Consulting",
    "code": "IN080101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:12.082Z"
+   "checkedAt": "2026-12-22T07:57:38.886Z"
   },
   "IOB": {
    "broadSector": "Financial Services",
@@ -2329,7 +2329,7 @@
    "industry": "Civil Construction",
    "code": "IN070101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:14.800Z"
+   "checkedAt": "2026-12-22T07:57:41.350Z"
   },
   "ITC": {
    "broadSector": "Fast Moving Consumer Goods",
@@ -2366,7 +2366,7 @@
    "industry": "Auto Components & Equipments",
    "code": "IN020102001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:17.287Z"
+   "checkedAt": "2026-12-22T07:57:43.817Z"
   },
   "JARO": {
    "broadSector": "Consumer Discretionary",
@@ -2375,7 +2375,7 @@
    "industry": "E-Learning",
    "code": "IN020602002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:20.020Z"
+   "checkedAt": "2026-12-22T07:57:46.238Z"
   },
   "JAYNECOIND": {
    "broadSector": "Industrials",
@@ -2384,7 +2384,7 @@
    "industry": "Iron & Steel Products",
    "code": "IN070205015",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:22.559Z"
+   "checkedAt": "2026-12-22T07:57:50.904Z"
   },
   "JBCHEPHARM": {
    "broadSector": "Healthcare",
@@ -2442,7 +2442,7 @@
    "industry": "Power Generation",
    "code": "IN110101004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:24.999Z"
+   "checkedAt": "2026-12-22T07:57:55.690Z"
   },
   "JSL": {
    "broadSector": "Commodities",
@@ -2514,7 +2514,7 @@
    "industry": "Household Products",
    "code": "IN040106001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:27.486Z"
+   "checkedAt": "2026-12-22T07:57:58.257Z"
   },
   "JYOTICNC": {
    "broadSector": "Industrials",
@@ -2609,7 +2609,7 @@
    "industry": "Pig Iron",
    "code": "IN010301002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:30.005Z"
+   "checkedAt": "2026-12-22T07:58:02.983Z"
   },
   "KIRLOSBROS": {
    "broadSector": "Industrials",
@@ -2639,7 +2639,7 @@
    "industry": "Hospital",
    "code": "IN060103001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:32.822Z"
+   "checkedAt": "2026-12-22T07:58:07.780Z"
   },
   "KPIL": {
    "broadSector": "Industrials",
@@ -2669,7 +2669,7 @@
    "industry": "Iron & Steel Products",
    "code": "IN070205015",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:23.468Z"
+   "checkedAt": "2026-12-22T08:00:23.707Z"
   },
   "KRT": {
    "broadSector": "Consumer Discretionary",
@@ -2692,7 +2692,7 @@
    "industry": "Other Agricultural Products",
    "code": "IN040101004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:35.345Z"
+   "checkedAt": "2026-12-22T07:58:10.367Z"
   },
   "LALPATHLAB": {
    "broadSector": "Healthcare",
@@ -2827,7 +2827,7 @@
    "industry": "Specialty Chemicals",
    "code": "IN010101002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:37.874Z"
+   "checkedAt": "2026-12-22T07:58:12.823Z"
   },
   "M&M": {
    "broadSector": "Consumer Discretionary",
@@ -2864,7 +2864,7 @@
    "industry": "Petrochemicals",
    "code": "IN010101006",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:25.961Z"
+   "checkedAt": "2026-12-22T08:00:26.168Z"
   },
   "MANAPPURAM": {
    "broadSector": "Financial Services",
@@ -2933,7 +2933,7 @@
    "industry": "Computers - Software & Consulting",
    "code": "IN080101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:40.608Z"
+   "checkedAt": "2026-12-22T07:58:17.513Z"
   },
   "MAXHEALTH": {
    "broadSector": "Healthcare",
@@ -2991,7 +2991,7 @@
    "industry": "Aerospace & Defense",
    "code": "IN070201001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:43.095Z"
+   "checkedAt": "2026-12-22T07:58:20.045Z"
   },
   "MINDACORP": {
    "broadSector": "Consumer Discretionary",
@@ -3035,7 +3035,7 @@
    "industry": "Printing & Publication",
    "code": "IN020403001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:45.577Z"
+   "checkedAt": "2026-12-22T07:58:24.840Z"
   },
   "MRF": {
    "broadSector": "Consumer Discretionary",
@@ -3121,7 +3121,7 @@
    "industry": "Stationary",
    "code": "IN040106004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:48.347Z"
+   "checkedAt": "2026-12-22T07:58:29.580Z"
   },
   "NAZARA": {
    "broadSector": "Consumer Discretionary",
@@ -3193,7 +3193,7 @@
    "industry": "Other Textile Products",
    "code": "IN020301002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:50.835Z"
+   "checkedAt": "2026-12-22T07:58:34.315Z"
   },
   "NIVABUPA": {
    "broadSector": "Financial Services",
@@ -3314,7 +3314,7 @@
    "industry": "Pharmaceuticals",
    "code": "IN060101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:53.347Z"
+   "checkedAt": "2026-12-22T07:58:36.776Z"
   },
   "PARACABLES": {
    "broadSector": "Industrials",
@@ -3339,7 +3339,7 @@
    "industry": "Aerospace & Defense",
    "code": "IN070201001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:55.885Z"
+   "checkedAt": "2026-12-22T07:58:39.339Z"
   },
   "PARKHOSPS": {
    "broadSector": "Healthcare",
@@ -3355,7 +3355,7 @@
    "industry": "Other Electrical Equipment",
    "code": "IN070203002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:25:58.350Z"
+   "checkedAt": "2026-12-22T07:58:41.864Z"
   },
   "PATANJALI": {
    "broadSector": "Fast Moving Consumer Goods",
@@ -3483,7 +3483,7 @@
    "industry": "Granites & Marbles",
    "code": "IN020201020",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:00.944Z"
+   "checkedAt": "2026-12-22T07:58:46.529Z"
   },
   "POLICYBZR": {
    "broadSector": "Financial Services",
@@ -3513,7 +3513,7 @@
    "industry": "Packaging",
    "code": "IN070205008",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:03.604Z"
+   "checkedAt": "2026-12-22T07:58:51.261Z"
   },
   "POONAWALLA": {
    "broadSector": "Financial Services",
@@ -3550,7 +3550,7 @@
    "industry": "Industrial Products",
    "code": "IN070204008",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:06.079Z"
+   "checkedAt": "2026-12-22T07:58:53.713Z"
   },
   "PREMIERENE": {
    "broadSector": "Industrials",
@@ -3573,7 +3573,7 @@
    "industry": "Auto Components & Equipments",
    "code": "IN020102001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:08.595Z"
+   "checkedAt": "2026-12-22T07:58:56.198Z"
   },
   "PRIVISCL": {
    "broadSector": "Commodities",
@@ -3610,7 +3610,7 @@
    "industry": "Pesticides & Agrochemicals",
    "code": "IN010102002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:28.793Z"
+   "checkedAt": "2026-12-22T08:00:28.633Z"
   },
   "PURVA": {
    "broadSector": "Consumer Discretionary",
@@ -3619,7 +3619,7 @@
    "industry": "Residential, Commercial Projects",
    "code": "IN020501001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:11.117Z"
+   "checkedAt": "2026-12-22T07:58:58.704Z"
   },
   "PVRINOX": {
    "broadSector": "Consumer Discretionary",
@@ -3628,7 +3628,7 @@
    "industry": "Film Production, Distribution & Exhibition",
    "code": "IN020402001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:13.805Z"
+   "checkedAt": "2026-12-22T07:59:03.441Z"
   },
   "PWL": {
    "broadSector": "Consumer Discretionary",
@@ -3779,7 +3779,7 @@
    "industry": "IT Enabled Services",
    "code": "IN080102001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:31.309Z"
+   "checkedAt": "2026-12-22T08:00:31.190Z"
   },
   "SBFC": {
    "broadSector": "Financial Services",
@@ -3788,7 +3788,7 @@
    "industry": "Non Banking Financial Company (NBFC)",
    "code": "IN050101004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:16.554Z"
+   "checkedAt": "2026-12-22T07:59:08.239Z"
   },
   "SBICARD": {
    "broadSector": "Financial Services",
@@ -3846,7 +3846,7 @@
    "industry": "Trading - Metals",
    "code": "IN010305001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:19.045Z"
+   "checkedAt": "2026-12-22T07:59:12.982Z"
   },
   "SHADOWFAX": {
    "broadSector": "Services",
@@ -3869,7 +3869,7 @@
    "industry": "Compressors, Pumps & Diesel Engines",
    "code": "IN070205017",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:21.559Z"
+   "checkedAt": "2026-12-22T07:59:17.781Z"
   },
   "SHANKARA": {
    "broadSector": "Consumer Discretionary",
@@ -3887,7 +3887,7 @@
    "industry": "Pesticides & Agrochemicals",
    "code": "IN010102002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:26.744Z"
+   "checkedAt": "2026-12-22T07:59:20.241Z"
   },
   "SHARDAMOTR": {
    "broadSector": "Consumer Discretionary",
@@ -3896,7 +3896,7 @@
    "industry": "Auto Components & Equipments",
    "code": "IN020102001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:29.255Z"
+   "checkedAt": "2026-12-22T07:59:24.945Z"
   },
   "SHILPAMED": {
    "broadSector": "Healthcare",
@@ -3912,7 +3912,7 @@
    "industry": "Diversified Retail",
    "code": "IN020603003",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:31.794Z"
+   "checkedAt": "2026-12-22T07:59:27.496Z"
   },
   "SHREDIGCEM": {
    "broadSector": "Commodities",
@@ -3921,7 +3921,7 @@
    "industry": "Cement & Cement Products",
    "code": "IN010203001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:34.438Z"
+   "checkedAt": "2026-12-22T07:59:30.084Z"
   },
   "SHREECEM": {
    "broadSector": "Commodities",
@@ -3986,7 +3986,7 @@
    "industry": "Diversified Commercial Services",
    "code": "IN090104004",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:36.956Z"
+   "checkedAt": "2026-12-22T07:59:34.847Z"
   },
   "SOBHA": {
    "broadSector": "Consumer Discretionary",
@@ -4016,7 +4016,7 @@
    "industry": "Computers - Software & Consulting",
    "code": "IN080101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:39.437Z"
+   "checkedAt": "2026-12-22T07:59:37.390Z"
   },
   "SPLPETRO": {
    "broadSector": "Commodities",
@@ -4062,7 +4062,7 @@
    "industry": "Household Appliances",
    "code": "IN020201007",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:42.132Z"
+   "checkedAt": "2026-12-22T07:59:39.955Z"
   },
   "SUMICHEM": {
    "broadSector": "Commodities",
@@ -4106,7 +4106,7 @@
    "industry": "Auto Components & Equipments",
    "code": "IN020102001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:44.897Z"
+   "checkedAt": "2026-12-22T07:59:42.442Z"
   },
   "SUPREMEIND": {
    "broadSector": "Industrials",
@@ -4245,7 +4245,7 @@
    "industry": "Logistics Solution Provider",
    "code": "IN090102002",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:49.877Z"
+   "checkedAt": "2026-12-22T07:59:44.908Z"
   },
   "TCS": {
    "broadSector": "Information Technology",
@@ -4275,7 +4275,7 @@
    "industry": "Telecom - Equipment & Accessories",
    "code": "IN100102001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:52.347Z"
+   "checkedAt": "2026-12-22T07:59:47.451Z"
   },
   "TENNIND": {
    "broadSector": "Consumer Discretionary",
@@ -4319,7 +4319,7 @@
    "industry": "Plastic Products - Industrial",
    "code": "IN070205009",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:55.125Z"
+   "checkedAt": "2026-12-22T07:59:52.133Z"
   },
   "TIMKEN": {
    "broadSector": "Industrials",
@@ -4377,7 +4377,7 @@
    "industry": "Heavy Electrical Equipment",
    "code": "IN070203001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:26:57.708Z"
+   "checkedAt": "2026-12-22T07:59:56.929Z"
   },
   "TRAVELFOOD": {
    "broadSector": "Consumer Discretionary",
@@ -4507,7 +4507,7 @@
    "industry": "Speciality Retail",
    "code": "IN020603001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:00.229Z"
+   "checkedAt": "2026-12-22T08:00:01.695Z"
   },
   "VADILALIND": {
    "broadSector": "Fast Moving Consumer Goods",
@@ -4525,7 +4525,7 @@
    "industry": "Gems, Jewellery And Watches",
    "code": "IN020201005",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:02.748Z"
+   "checkedAt": "2026-12-22T08:00:04.203Z"
   },
   "VAML": {
    "broadSector": "Commodities",
@@ -4541,7 +4541,7 @@
    "industry": "Auto Components & Equipments",
    "code": "IN020102001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:05.349Z"
+   "checkedAt": "2026-12-22T08:00:08.865Z"
   },
   "VBL": {
    "broadSector": "Fast Moving Consumer Goods",
@@ -4615,7 +4615,7 @@
    "industry": "Plastic Products - Consumer",
    "code": "IN020201011",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:08.082Z"
+   "checkedAt": "2026-12-22T08:00:11.338Z"
   },
   "VISHNU": {
    "broadSector": "Commodities",
@@ -4640,7 +4640,7 @@
    "industry": "Pharmaceuticals",
    "code": "IN060101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:10.815Z"
+   "checkedAt": "2026-12-22T08:00:16.169Z"
   },
   "VMART": {
    "broadSector": "Consumer Discretionary",
@@ -4721,7 +4721,7 @@
    "industry": "Industrial Products",
    "code": "IN070204008",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:13.295Z"
+   "checkedAt": "2026-12-22T08:00:18.603Z"
   },
   "YESBANK": {
    "broadSector": "Financial Services",
@@ -4746,7 +4746,7 @@
    "industry": "Computers - Software & Consulting",
    "code": "IN080101001",
    "source": "page",
-   "checkedAt": "2026-09-23T06:27:18.284Z"
+   "checkedAt": "2026-12-22T08:00:21.143Z"
   },
   "ZENTEC": {
    "broadSector": "Industrials",
