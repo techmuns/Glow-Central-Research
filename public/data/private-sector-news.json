@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T16:30:28.153Z",
+ "newsCapturedAt": "2026-12-22T16:50:38.018Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,8 +1291,17 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 437,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/editorial/banks-need-stronger-cyber-safeguards-as-ai-and-quantum-risks-grow-126122201485_1.html",
+     "title": "Banks need stronger cyber safeguards as AI and quantum risks grow",
+     "url": "https://www.business-standard.com/opinion/editorial/banks-need-stronger-cyber-safeguards-as-ai-and-quantum-risks-grow-126122201485_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T16:28:43.000Z",
+     "firstSeenAt": "2026-12-22T16:50:38.018Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/sp-500-nasdaq-open-lower-as-chip-export-control-bill-hits-ai-trade/articleshow/136955047.cms",
      "title": "S&P 500, Nasdaq open lower as chip export-control bill hits AI trade",
@@ -1552,15 +1561,6 @@
      "publisher": "Mint",
      "at": "2026-12-21T21:50:31.000Z",
      "firstSeenAt": "2026-12-21T22:51:10.428Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/ais-1-trillion-debt-binge-will-force-rates-to-climb-higher-11797882756089.html",
-     "title": "AI’s $1 Trillion Debt Binge Will Force Rates to Climb Higher",
-     "url": "https://www.livemint.com/market/ais-1-trillion-debt-binge-will-force-rates-to-climb-higher-11797882756089.html",
-     "publisher": "Mint",
-     "at": "2026-12-21T19:52:35.000Z",
-     "firstSeenAt": "2026-12-21T19:55:45.490Z",
      "term": "AI"
     }
    ]
@@ -4399,8 +4399,26 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 120,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html",
+     "title": "Sebi to examine fund managers' compliance with mutual fund rules in Sagar Defence IPO",
+     "url": "https://www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T16:27:40.000Z",
+     "firstSeenAt": "2026-12-22T16:50:38.018Z",
+     "term": "mutual fund"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/where-did-mutual-fund-sip-investors-invest-in-2026-how-flexi-small-and-mid-cap-funds-attracted-equity-inflows-11797955976041.html",
+     "title": "Where did mutual fund, SIP investors invest in 2026? How flexi, small and mid-cap funds attracted equity inflows",
+     "url": "https://www.livemint.com/money/personal-finance/where-did-mutual-fund-sip-investors-invest-in-2026-how-flexi-small-and-mid-cap-funds-attracted-equity-inflows-11797955976041.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T16:24:33.000Z",
+     "firstSeenAt": "2026-12-22T16:50:38.018Z",
+     "term": "mutual fund"
+    },
     {
      "id": "14109573",
      "title": "SBI Mutual Fund acquires 2.28% stake in Syrma SGS Technology",
@@ -4652,24 +4670,6 @@
      "at": "2026-12-16T02:58:13.000Z",
      "firstSeenAt": "2026-12-16T04:20:28.553Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/aif-investment-of-1-crore-why-your-investment-horizon-matters-more-than-wealth-finds-1-finance-study-11797385707827.html",
-     "title": "AIF investment of  ₹1 crore: Why your investment horizon matters more than wealth, finds 1 Finance study",
-     "url": "https://www.livemint.com/money/personal-finance/aif-investment-of-1-crore-why-your-investment-horizon-matters-more-than-wealth-finds-1-finance-study-11797385707827.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T02:35:26.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "AIF"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-sip-after-investor-s-death-what-happens-to-future-instalments-and-existing-investments-expert-explains-11797345699767.html",
-     "title": "Mutual fund SIP after investor’s death: What happens to future instalments and existing investments? Expert explains",
-     "url": "https://www.livemint.com/money/personal-finance/mutual-fund-sip-after-investor-s-death-what-happens-to-future-instalments-and-existing-investments-expert-explains-11797345699767.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T01:04:23.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
-     "term": "Mutual fund"
     }
    ]
   },
@@ -5139,5 +5139,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T16:31:39.183Z"
+ "generatedAt": "2026-12-22T16:51:55.777Z"
 }
