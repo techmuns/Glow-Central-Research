@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T05:30:31.943Z",
+ "newsCapturedAt": "2026-12-22T05:50:30.442Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 84,
+   "count": 85,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/start-ups/in-2027-india-s-fintech-hopefuls-must-prove-they-re-worth-backing-11796925188670.html",
+     "title": "In 2027, India’s fintech hopefuls must prove they’re worth backing",
+     "url": "https://www.livemint.com/companies/start-ups/in-2027-india-s-fintech-hopefuls-must-prove-they-re-worth-backing-11796925188670.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T05:00:13.000Z",
+     "firstSeenAt": "2026-12-22T05:50:30.442Z",
+     "term": "fintech"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/ais-huge-appetite-for-fintech-data-tests-banking-confidentiality-rules/articleshow/136931758.cms",
      "title": "AI’s appetite for fintech data tests privacy rules",
@@ -268,15 +277,6 @@
      "at": "2026-12-12T05:27:12.000Z",
      "firstSeenAt": "2026-12-12T08:00:11.516Z",
      "term": "credit cards"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/india/pm-modi-cites-upi-smartphone-growth-as-examples-of-indias-we-dream-we-deliver-vision-during-toronto-address/articleshow/136670859.cms",
-     "title": "PM cites UPI, smartphone growth in Toronto address",
-     "url": "https://economictimes.indiatimes.com/news/india/pm-modi-cites-upi-smartphone-growth-as-examples-of-indias-we-dream-we-deliver-vision-during-toronto-address/articleshow/136670859.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-12T02:14:58.000Z",
-     "firstSeenAt": "2026-12-12T08:00:11.516Z",
-     "term": "UPI"
     }
    ]
   },
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 78,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/domestic-solar-cell-mandate-from-january-to-raise-costs-for-smaller-firms-126122101306_1.html",
@@ -1291,8 +1291,26 @@
    ]
   },
   "AI": {
-   "count": 424,
+   "count": 426,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/here-s-how-china-can-hit-back-at-us-over-new-ai-chip-restrictions-126122200245_1.html",
+     "title": "Here's how China can hit back at US over new AI chip restrictions",
+     "url": "https://www.business-standard.com/world-news/here-s-how-china-can-hit-back-at-us-over-new-ai-chip-restrictions-126122200245_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T05:18:10.000Z",
+     "firstSeenAt": "2026-12-22T05:50:30.442Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/world-news/uk-faces-growing-calls-to-tax-ai-before-profits-shift-from-workers-to-bots-126122200200_1.html",
+     "title": "UK faces growing calls to tax AI before profits shift from workers to bots",
+     "url": "https://www.business-standard.com/world-news/uk-faces-growing-calls-to-tax-ai-before-profits-shift-from-workers-to-bots-126122200200_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T04:35:35.000Z",
+     "firstSeenAt": "2026-12-22T05:50:30.442Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-unveils-new-safeguards-to-curb-ai-autonomy-self-improvement-126122200152_1.html",
      "title": "Anthropic unveils new safeguards to curb AI autonomy, self-improvement",
@@ -1543,24 +1561,6 @@
      "publisher": "Investing.com",
      "at": "2026-12-20T20:16:11.000Z",
      "firstSeenAt": "2026-12-21T02:06:25.515Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/wall-st-futures-steady-as-investors-weigh-ai-concerns-fed-outlook-5767236",
-     "title": "Wall St futures steady as investors weigh AI concerns, Fed outlook",
-     "url": "https://in.investing.com/news/stock-market-news/wall-st-futures-steady-as-investors-weigh-ai-concerns-fed-outlook-5767236",
-     "publisher": "Investing.com",
-     "at": "2026-12-20T19:00:13.000Z",
-     "firstSeenAt": "2026-12-21T02:06:25.515Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/india-stays-plugged-into-us-ai-chip-trust-network-126122000705_1.html",
-     "title": "India stays plugged into US AI chip trust network amid fresh export curbs",
-     "url": "https://www.business-standard.com/economy/news/india-stays-plugged-into-us-ai-chip-trust-network-126122000705_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-20T15:51:42.000Z",
-     "firstSeenAt": "2026-12-20T18:10:57.199Z",
      "term": "AI"
     }
    ]
@@ -2888,8 +2888,17 @@
    ]
   },
   "Proptech": {
-   "count": 29,
+   "count": 30,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/marubeni-mt-k-kapital-450-million-india-real-estate-fund-11797912368223.html",
+     "title": "Japan’s Marubeni, Mt K Kapital launch $450 million India real estate fund",
+     "url": "https://www.livemint.com/companies/marubeni-mt-k-kapital-450-million-india-real-estate-fund-11797912368223.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T04:58:09.000Z",
+     "firstSeenAt": "2026-12-22T05:50:30.442Z",
+     "term": "real estate"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/sebi-warns-investors-against-unregulated-fractional-real-estate-platforms-126122100727_1.html",
      "title": "Sebi warns investors against unregulated fractional real estate platforms",
@@ -5067,5 +5076,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T05:31:36.126Z"
+ "generatedAt": "2026-12-22T05:51:43.375Z"
 }
