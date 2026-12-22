@@ -13,8 +13,6 @@ name: Metric history refresh
 # unchanged shard is not rewritten. Commits straight to main, like every other capture.
 
 on:
-  schedule:
-    - cron: '53 0 * * *'          # daily ~06:23 IST, clear of the 06:11 IST burst (Breakout pre-open, Company news); ~500 companies a run covers the universe weekly
   workflow_dispatch:
     inputs:
       only:

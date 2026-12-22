@@ -118,9 +118,11 @@ assert.equal(newsRecoveryDecision(deals, { generatedAt: iso(now - 75 * 60000), c
 assert.equal(newsRecoveryDecision(deals, { capturedAt: iso(now) }, [], { now }).due, true, 'only the deals capture clock is authoritative');
 assert.equal(newsRecoveryDecision(deals, {}, [{ status: 'in_progress' }], { now }).reason, 'already-running');
 const dealsWorkflow = readFileSync(new URL('../.github/workflows/private-deals-refresh.yml', import.meta.url), 'utf8');
-assert.match(dealsWorkflow, /cron: "23 \* \* \* \*"/);
+// Its hourly timer runs on Munshot since 22 December 2026 (scripts/verify-munshot-jobs.mjs holds it at
+// :23 past each hour); the GitHub copy keeps only its manual start, which recovery and the dashboard use.
+assert(!/^\s+schedule:/m.test(dealsWorkflow), 'the hourly timer is on Munshot, not GitHub');
 assert(dealsWorkflow.includes("if: github.event_name == 'workflow_dispatch' && (inputs.source == 'auto' || inputs.source == 'recovery')"),
-  'the serialized stale check only gates fallback requests, never the hourly cron');
+  'the serialized stale check only gates fallback requests, never the hourly timed run');
 assert(!dealsWorkflow.includes('workflow_run:'), 'no per-article or per-news-run wake');
 const scratch = mkdtempSync(join(tmpdir(), 'news-recovery-fixture-'));
 try {

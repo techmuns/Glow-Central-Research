@@ -10,8 +10,6 @@ name: Sector KPIs refresh
 # when a holding could not be classified, and the run then FAILS naming it: a card that silently
 # lacks its KPI line looks exactly like one whose evidence names no KPI.
 on:
-  schedule:
-    - cron: "37 1 * * *"
   workflow_dispatch:
 
 run-name: Sector KPIs refresh (${{ github.event_name == 'schedule' && 'github-cron' || 'manual' }})

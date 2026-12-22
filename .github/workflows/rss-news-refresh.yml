@@ -26,13 +26,6 @@ name: RSS news refresh
 # about us or the network rather than about a publisher.
 
 on:
-  schedule:
-    # Hourly, deliberately not denser. GitHub's scheduler is best-effort and sheds the densest crons
-    # first — measured on the market-news job at 12 fired runs against 124 scheduled — so asking for
-    # more here would mean getting less of everything. These publishers also do NOT refuse the
-    # runner outside Indian hours the way the Moneycontrol listing page does, so there is no window
-    # to work around and one schedule covers the day.
-    - cron: "20 * * * *"
   workflow_dispatch:
     inputs:
       only:

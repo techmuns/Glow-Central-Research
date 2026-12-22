@@ -22,11 +22,6 @@ env:
 # still fails loudly.
 
 on:
-  schedule:
-    # Hourly across Indian market and filing hours (04:00-15:00 UTC = 09:30-20:30 IST), weekdays.
-    # GitHub schedules are best-effort. This preserves what was captured, not a complete exchange
-    # archive; the live route also retains observed rows in each reader's device cache.
-    - cron: "0 4-15 * * 1-5"
   workflow_dispatch:
 
 concurrency:

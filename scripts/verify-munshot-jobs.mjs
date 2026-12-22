@@ -40,10 +40,18 @@ const SPLIT = { 'metric-history-refresh': { budget: 'MH_BUDGET_MIN', perMinute: 
 // that job commits is in another job's push filter, so a save with GCR_GITHUB_TOKEN (a person's token)
 // would start that job one extra time, which GitHub's own token never does.
 const STAYS_ON_GITHUB = { 'technicals-refresh': 'market-caps' };
-// A job whose GitHub timer the owner has turned off (21 December 2026: the two paid AI jobs, which ran
-// on both sides and would pay for their Claude calls twice). The GitHub copy keeps only its manual
-// start, and the Munshot timer is still held to the moments the GitHub timer fired at, recorded here.
-const GITHUB_TIMER_OFF = { 'private-company-sectors': ['41 * * * *'], 'framework-answers-refresh': ['23 4 * * *'] };
+// A job whose GitHub timer the owner has turned off. The GitHub copy keeps only its manual start, and
+// the Munshot timer is still held to the moments the GitHub timer fired at, recorded here (UTC).
+// 21 December 2026: the two paid AI jobs, which ran on both sides and would pay for their Claude calls
+// twice. 22 December 2026: eleven jobs whose Munshot timers ran a full day, all saved.
+const GITHUB_TIMER_OFF = {
+  'private-company-sectors': ['41 * * * *'], 'framework-answers-refresh': ['23 4 * * *'],
+  'rss-news-refresh': ['20 * * * *'], 'market-news-refresh': ['*/30 3-14 * * *', '0 15-23,0-2 * * *'],
+  'nse-announcements-refresh': ['0 4-15 * * 1-5'], 'private-deals-refresh': ['23 * * * *'],
+  'private-company-profiles': ['23 1,13 * * *'], 'sector-kpis-refresh': ['37 1 * * *'],
+  'fpi-activity-refresh': ['30 14 * * 1-5', '30 17 * * 1-5'], 'sheet-history-refresh': ['43 2 * * 1-5'],
+  'framework-ideas-archive': ['23 */6 * * *'], 'dcf-dash-sync': ['37 3 * * *'], 'metric-history-refresh': ['53 0 * * *'],
+};
 // The jobs' reviewed source is the munshot-launcher/ folder; Munshot starts them from techmuns/glow-central-munshot.
 const JOBS = 'munshot-launcher/.munshot/workflows';
 const SPARSE = JSON.parse(fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), '.munshot/sparse.json'), 'utf8')).jobs;
@@ -157,12 +165,15 @@ for (const id of BATCH) {
   assert(!/scheduled on the small branch|history is about 72 GB/i.test(mu), `${id}: no longer says it is scheduled on the launcher branch`);
   assert.match(mu, /^\s{2}workflow_dispatch:\s*$/m, `${id}: can be started by hand`);
   assert.match(gh, /^\s{2}workflow_dispatch:/m, `${id}: the GitHub copy keeps its manual start as the backup`);
-  assert(crons(gh).size, `${id}: the GitHub timer stays on in this change`);
-  if ([...crons(gh)].every((c) => c.trim().split(/\s+/)[1] === '*')) {
-    same(crons(mu), crons(gh), `${id}: hourly, at the same minute past each hour as the GitHub copy`);
+  const off = GITHUB_TIMER_OFF[id];
+  if (off) assert.equal(crons(gh).size, 0, `${id}: its GitHub timer is off (the owner's request), so the GitHub copy has no schedule`);
+  else assert(crons(gh).size, `${id}: the GitHub timer stays on in this change`);
+  const ghTimer = off ? new Set(off) : crons(gh);
+  if ([...ghTimer].every((c) => c.trim().split(/\s+/)[1] === '*')) {
+    same(crons(mu), ghTimer, `${id}: hourly, at the same minute past each hour as the GitHub copy`);
     assert.match(mu, /^\s+# Hourly, at the same minute past each hour/m, `${id}: says how its timer is read`);
   } else {
-    same(istAsUtc(crons(mu)), utcMoments(crons(gh)), `${id}: fires at the same moments as the GitHub timer (Munshot reads IST, GitHub UTC)`);
+    same(istAsUtc(crons(mu)), utcMoments(ghTimer), `${id}: fires at the same moments as the GitHub timer (Munshot reads IST, GitHub UTC)`);
     assert.match(mu, /^\s+# Indian time \(IST\)/m, `${id}: says its timer is Indian time`);
   }
   same(scriptsRun(mu), scriptsRun(gh), `${id}: the same scripts as the GitHub copy`);
@@ -381,6 +392,23 @@ for (const id of BATCH2) {
 console.log(`PASS Munshot batch 2: ${BATCH2.length} jobs match their GitHub copies (scripts, settings, saved paths, follow-ups, timers in IST, ${Object.keys(SPLIT).length} long walks split into shorter runs at quiet hours); each key reaches only the step that reads it, under its GCR_ name`);
 for (const f of followed) assert.match(read(`.github/workflows/${f}`), /^\s{2}workflow_dispatch:/m, `${f} can be started by a dispatch`);
 assert(!FOLLOW_UPS.includes('newsletter-refresh.yml'), 'newsletter processing is woken through its workflow_run check, never dispatched');
+// The README's rules for turning a GitHub timer off (*Turning a GitHub timer off*), held here so a later
+// change to GITHUB_TIMER_OFF cannot break one of them quietly.
+for (const [id, was] of Object.entries(GITHUB_TIMER_OFF)) {
+  const gh = read(`.github/workflows/${id}.yml`);
+  assert([...BATCH, ...BATCH2].includes(id), `${id}: only a job with a Munshot copy has its GitHub timer off`);
+  assert(was.length, `${id}: the moments its GitHub timer fired at are recorded`);
+  assert.match(gh, /^\s{2}workflow_dispatch:/m, `${id}: keeps its manual start as the backup (never "Disable workflow")`);
+  // A job other jobs start (theme-tracker, private-company-news) goes off only together with its
+  // workflow_run block and the Munshot follow-ups that start it, so its Munshot timer alone carries it.
+  assert(!/^\s{2}workflow_run:/m.test(gh), `${id}: its GitHub timer is off, so no other GitHub job starts it either`);
+  assert(!followed.has(`${id}.yml`), `${id}: its GitHub timer is off, so no Munshot save starts it on GitHub`);
+}
+assert.equal(Boolean(GITHUB_TIMER_OFF['rss-news-refresh']), Boolean(GITHUB_TIMER_OFF['market-news-refresh']), 'rss-news-refresh and market-news-refresh write the same news files: their GitHub timers go off together');
+assert.equal(Boolean(GITHUB_TIMER_OFF['technicals-refresh']), Boolean(GITHUB_TIMER_OFF['price-move-verify']), 'technicals-refresh and price-move-verify write the same files: their GitHub timers go off together');
+assert(!GITHUB_TIMER_OFF['technicals-refresh'] || !STAYS_ON_GITHUB['technicals-refresh'], 'technicals-refresh keeps its GitHub timer while market caps has no other home');
+for (const id of KEPT_ON_GITHUB) assert(!GITHUB_TIMER_OFF[id] && crons(read(`.github/workflows/${id}.yml`)).size, `${id}: stays on GitHub, so its GitHub timer is never turned off`);
+console.log(`PASS GitHub timers off at the owner's request: ${Object.keys(GITHUB_TIMER_OFF).length} jobs, each keeping its manual start, started by no other job and held to its old moments on Munshot; rss and market news off together; technicals and price moves still on.`);
 // A dispatched follow-up runs as it would after a GitHub capture: each input it is sent is one the
 // workflow declares, and publication health keeps its browser probe off for it.
 for (const [file, inputs] of Object.entries(FOLLOW_UP_INPUTS)) {

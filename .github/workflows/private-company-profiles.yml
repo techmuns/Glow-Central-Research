@@ -8,8 +8,6 @@ name: Private company descriptions
 # first), then the oldest answers. A description already held is never replaced by "not found".
 
 on:
-  schedule:
-    - cron: "23 1,13 * * *"
   workflow_dispatch:
     inputs:
       limit:

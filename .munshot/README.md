@@ -150,19 +150,26 @@ is missing, so a new follower on GitHub cannot be forgotten here.
 
 | Job | Munshot timer (IST) | GitHub timer (UTC), the same moments | Needs | Ready? |
 | --- | --- | --- | --- | --- |
-| rss-news-refresh | `20 * * * *` (hourly) | `20 * * * *` (hourly) | curl | yes, switch on first |
-| nse-announcements-refresh | `30 9-20 * * 1-5` | `0 4-15 * * 1-5` | — | yes, switch on first |
-| private-company-news | `47 * * * *` (hourly) | `47 * * * *` (hourly) | — | yes, switch on first |
-| market-news-refresh | `*/30 9-19 * * *`, `0 20 * * *`, `30 0-8,20-23 * * *` | `*/30 3-14 * * *`, `0 15-23,0-2 * * *` | curl | yes |
-| private-deals-refresh | `23 * * * *` (hourly) | `23 * * * *` (hourly) | curl | yes |
-| private-company-profiles | `53 6,18 * * *` | `23 1,13 * * *` | — | yes (reads the committed funding file, its own fallback, because the step has no GitHub read key) |
-| sector-kpis-refresh | `7 7 * * *` | `37 1 * * *` | curl | yes |
+| rss-news-refresh | `20 * * * *` (hourly) | off (was `20 * * * *`, hourly) | curl | yes, switch on first |
+| nse-announcements-refresh | `30 9-20 * * 1-5` | off (was `0 4-15 * * 1-5`) | — | yes, switch on first |
+| private-company-news | `47 * * * *` (hourly) | `47 * * * *` (hourly), stays on (see below) | — | yes, switch on first |
+| market-news-refresh | `*/30 9-19 * * *`, `0 20 * * *`, `30 0-8,20-23 * * *` | off (was `*/30 3-14 * * *`, `0 15-23,0-2 * * *`) | curl | yes |
+| private-deals-refresh | `23 * * * *` (hourly) | off (was `23 * * * *`, hourly) | curl | yes |
+| private-company-profiles | `53 6,18 * * *` | off (was `23 1,13 * * *`) | — | yes (reads the committed funding file, its own fallback, because the step has no GitHub read key) |
+| sector-kpis-refresh | `7 7 * * *` | off (was `37 1 * * *`) | curl | yes |
 | fundamentals-refresh | `49 7 * * 0` | `19 2 * * 0` | — | yes |
-| fpi-activity-refresh | `0 20 * * 1-5`, `0 23 * * 1-5` | `30 14 * * 1-5`, `30 17 * * 1-5` | — | yes (no run artifact: Munshot ignores `upload-artifact`) |
-| sheet-history-refresh | `13 8 * * 1-5` | `43 2 * * 1-5` | — | yes |
-| framework-ideas-archive | `53 5,11,17,23 * * *` | `23 */6 * * *` | — | yes |
-| dcf-dash-sync | `7 9 * * *` | `37 3 * * *` | — | yes |
-| theme-tracker | `53 * * * *` (hourly) | `53 * * * *` (hourly) | curl | yes |
+| fpi-activity-refresh | `0 20 * * 1-5`, `0 23 * * 1-5` | off (was `30 14 * * 1-5`, `30 17 * * 1-5`) | — | yes (no run artifact: Munshot ignores `upload-artifact`) |
+| sheet-history-refresh | `13 8 * * 1-5` | off (was `43 2 * * 1-5`) | — | yes |
+| framework-ideas-archive | `53 5,11,17,23 * * *` | off (was `23 */6 * * *`) | — | yes |
+| dcf-dash-sync | `7 9 * * *` | off (was `37 3 * * *`) | — | yes |
+| theme-tracker | `53 * * * *` (hourly) | `53 * * * *` (hourly), stays on (see below) | curl | yes |
+
+**GitHub timers off (22 December 2026, the owner's request):** eleven of the jobs above, after a
+full day of Munshot timed runs that all saved. Each keeps its manual start on GitHub as the backup.
+**theme-tracker and private-company-news keep their GitHub timers**: turning them off also needs the two
+extra steps under *Turning a GitHub timer off* (below), and the second one changes the Munshot job
+files of rss, market news, NSE announcements and private deals. **fundamentals-refresh** keeps its
+GitHub timer until its first timed Munshot run (Sunday 27 December 2026).
 
 **private-market-funding-copy stays on GitHub** and has no Munshot job: its copy step reads Sattva's
 release through GitHub's GraphQL API, which needs a key, and a collecting step may not have
@@ -203,7 +210,7 @@ nothing new has to be copied to `techmuns/glow-central-munshot` for them.
 | price-move-verify | `30 8-20 * * 1-5` | `0 3-15 * * 1-5` | `GCR_MUNS_TOKEN`, `GCR_GITHUB_TOKEN` | moves with technicals-refresh |
 | private-company-sectors | `41 * * * *` (hourly) | off (was `41 * * * *`, hourly) | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
 | framework-answers-refresh | `53 9 * * *` | off (was `23 4 * * *`) | `GCR_CLAUDE_KEY`, `GCR_GITHUB_TOKEN` | paid AI |
-| metric-history-refresh | `5 1-3 * * *` (3 runs a day) | `53 0 * * *` (1 run) | `GCR_SCREENER_USERNAME`, `GCR_SCREENER_PASSWORD`, `GCR_GITHUB_TOKEN` | browser; split |
+| metric-history-refresh | `5 1-3 * * *` (3 runs a day) | off (was `53 0 * * *`, 1 run) | `GCR_SCREENER_USERNAME`, `GCR_SCREENER_PASSWORD`, `GCR_GITHUB_TOKEN` | browser; split |
 | funnel-universe-refresh | `35 3-5 * * 0` (3 runs on Sunday) | `23 1 * * 0` (1 run) | `GCR_SCREENER_USERNAME`, `GCR_SCREENER_PASSWORD`, `GCR_GITHUB_TOKEN` | browser; split |
 
 **Keys.** Munshot's saved keys are shared by every project there, so these jobs use only the `GCR_`
@@ -311,13 +318,15 @@ Two extra steps for the jobs other jobs start:
 
 - **theme-tracker** and **private-company-news**: also delete their `workflow_run:` block on GitHub,
   and remove them from the `--follow-ups` of the Munshot jobs that start them (rss, market news,
-  NSE announcements, private deals). Their Munshot timers then carry them.
+  NSE announcements, private deals). Their Munshot timers then carry them. Until both steps are made, their GitHub
+  timers stay on; `scripts/verify-munshot-jobs.mjs` fails if one goes off while a workflow_run or a
+  Munshot follow-up still starts it.
 - **rss-news-refresh and market-news-refresh write the same news files**, so their GitHub timers are
   turned off **together, in one pull request, and only after both Munshot copies are proven** (each
   started by hand and seen to save, then a few of its timed runs saved). They share one group
   (`market-news-capture`) on each side, but the two runners cannot see each other's group: with one
   on Munshot and the other on GitHub they would race for those files, and every lost race is a red
-  run (nothing is overwritten, but the alarms are noise).
+  run (nothing is overwritten, but the alarms are noise). Both went off together on 22 December 2026.
 - **private-market-funding-copy** stays on GitHub: never turn its GitHub timer off.
 - **technicals-refresh and price-move-verify** write the same files: turn their GitHub timers off
   together, and keep technicals-refresh's until market caps has another home (see *Batch 2*).

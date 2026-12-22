@@ -14,8 +14,6 @@ name: Private deals refresh
 # can request a catch-up after 75 minutes, even with every dashboard closed.
 # An open Private Market tab can also request a catch-up and polls the published file.
 on:
-  schedule:
-    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       source:
