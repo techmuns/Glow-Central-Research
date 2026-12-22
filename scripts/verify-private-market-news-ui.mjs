@@ -16,6 +16,8 @@ const privateCompanies=[{id:'private:fixturecompany3',name:'Fixture Company 3',l
   {id:'private:unfunded',name:'Unfunded Holding',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['unfunded'],bookNames:['Unfunded Holding']},
   // B3: no captured round, but its sector is on the reviewed list.
   {id:'private:integrismedtech',name:'Integris Medtech',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['integris-medtech'],bookNames:['Integris Medtech']}];
+// A slow read (a busy runner): a later request made while it is in flight must still see a newer file.
+let sectorNewsDelay=0;
 // B5: sector news, as scripts/build-private-sector-news.mjs writes it.
 const sectorNewsFile={version:1,newsCapturedAt:'2026-12-07T10:00:00Z',windowDays:30,keepPerSector:30,sectors:{Healthtech:{count:2,items:[{id:'h1',title:'Hospitals add <b>beds</b> as diagnostics demand grows',url:'https://example.com/h1',publisher:'Mint',at:'2026-12-06T08:00:00Z',term:'diagnostics'},{id:'h2',title:'Medtech exports rise',url:'https://example.com/h2',publisher:'Economic Times',at:'2026-12-05T08:00:00Z',term:'Medtech'}]},AI:{count:0,items:[]}}};
 capture.generatedAt=new Date().toISOString();capture.sourceCheckedAt=capture.generatedAt;capture.archive.complete=true;
@@ -66,7 +68,7 @@ const server=createServer((req,res)=>{
     if(req.method==='GET'){const name=new URL(req.url,'http://localhost').searchParams.get('name');const entry=aiSaved.get(name.toLowerCase())||null;res.end(JSON.stringify({ok:true,configured:true,entry,generating:false}));return;}
     let body='';req.on('data',c=>body+=c);req.on('end',()=>{const input=JSON.parse(body||'{}');aiPosts.push(input);const entry=aiEntry(input.name);setTimeout(()=>{aiSaved.set(input.name.toLowerCase(),entry);res.end(JSON.stringify({ok:true,generated:true,entry}));},aiDelayMs);});return;}
   if(pathname==='/api/private-deals/refresh'&&req.method==='POST'){dealDispatches++;res.setHeader('content-type','application/json');res.end(JSON.stringify({ok:true,dispatched:true,reason:'dispatched'}));return;}
-  if(pathname==='/data/private-sector-news.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(sectorNewsFile));return;}
+  if(pathname==='/data/private-sector-news.json'){const body=JSON.stringify(sectorNewsFile);res.setHeader('content-type','application/json');setTimeout(()=>res.end(body),sectorNewsDelay);return;}
   if(pathname==='/data/private-deals.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(newsDeals));return;}
   if(pathname==='/data/private-market-news.json'){reads++;res.setHeader('content-type','application/json');if(unavailable){res.writeHead(503);res.end('{}');}else res.end(JSON.stringify(capture));return;}
   const path=resolve(root,`.${pathname}`);if(!path.startsWith(root+sep)){res.writeHead(404);res.end();return;}
@@ -193,6 +195,7 @@ try{
   assert.equal(await comp.locator('[data-sector-company]:visible').count(),24,'the first 24, then Show all');
   await comp.locator('[data-sector-company-more]').click();
   assert.equal(await comp.locator('[data-sector-company]:visible').count(),250,'Show all lists the rest');
+  sectorNewsDelay=1500;
   await comp.locator('[data-sector-company="Fixture Company 0"]').click();
   await page.locator('#modal-content [data-pcp]').waitFor();
   await page.keyboard.press('Escape');
@@ -204,6 +207,7 @@ try{
   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
   await page.waitForFunction(()=>document.querySelectorAll('[data-sector-news] [data-sector-news-item]').length===3,null,{timeout:10000});
   assert.match(await page.locator('[data-sector-news]').innerText(),/Diagnostics chain opens new labs/,'the newer capture is shown without a reload');
+  sectorNewsDelay=0;
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'universe'});});
   assert.equal(await page.locator('[data-sector-news]').count(),0,'Funding rounds shows the deals, not the news');
   // A company the daily collection found no description for still gets one: the AI lookup (never
