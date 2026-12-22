@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 86,
+   "count": 85,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/paying-up-to-500-through-upi-you-may-not-get-debit-sms-alerts-from-your-bank-here-are-new-rbi-rules-from-january-2027-11797923172472.html",
@@ -4381,7 +4381,7 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 117,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/mutual-funds-in-2026-which-category-emerged-as-the-biggest-winner-for-investors-this-year-check-top-performing-funds-11797874143737.html",
@@ -5112,5 +5112,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T13:01:38.004Z"
+ "generatedAt": "2026-12-22T13:26:38.327Z"
 }
