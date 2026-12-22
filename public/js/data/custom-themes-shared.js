@@ -35,7 +35,7 @@ const text = (v, max) => {
 };
 // A word ending in "*" matches any ending ("manufactur*" → manufacturer, manufacturing). The stem before
 // it is at least four letters, so "AI*" or "in*" cannot match half the language.
-const STEM = /^[A-Za-z][A-Za-z0-9]{3,}\*$/;
+const STEM = /^[A-Za-z](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){3,}\*$/;
 /** A word list from an array or a comma/newline-separated string: trimmed, de-duplicated, bounded. */
 export function wordList(v, { min = 0 } = {}) {
   const raw = Array.isArray(v) ? v : typeof v === 'string' ? v.split(/[,\n;]+/) : v == null ? [] : null;
@@ -72,7 +72,8 @@ export function stemOfName(label) {
   if (!/^[A-Za-z][A-Za-z-]{4,}$/.test(t)) return null;
   const cut = t.replace(ENDINGS, '');
   const stem = cut.length >= 5 ? cut : t;
-  return `${stem.toLowerCase()}*`;
+  const out = `${stem.toLowerCase()}*`;
+  return STEM.test(out) ? out : null;   // never a stem the word check would refuse ("abc-*")
 }
 /** G2: the words a theme created with a name alone is given — the sector's reviewed words, the name, its stem. */
 export function wordsForName(label) {
@@ -104,7 +105,8 @@ export function customThemeDefinition(v) {
   // Words are optional (G2): none given means the name's own words.
   let words = wordList(v.words);
   const fromName = wordsForName(label);
-  if (!words.length) words = fromName.words;
+  // The name's words pass the same check as typed ones, so a theme stored now is never refused on read.
+  if (!words.length) words = wordList(fromName.words, { min: 1 });
   // Private Market sectors whose funding rounds join the theme: as sent, else the name's own sector.
   if (v.sectors != null && !Array.isArray(v.sectors)) throw Error('Invalid custom theme sectors');
   const sectors = (Array.isArray(v.sectors) ? v.sectors : fromName.sectors).map((x) => {

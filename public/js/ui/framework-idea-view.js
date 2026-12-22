@@ -461,16 +461,20 @@ function figuresNode(sec, book) {
     h('header', { class: 'fwi-sec-head' }, h('h4', {}, 'Key financials')), body);
 }
 
+// A markdown table in a report section, cell by cell, citations kept.
+function tableNode(t, label, book) {
+  return h('div', { class: 'fwi-table-wrap', role: 'region', tabindex: '0', 'aria-label': label || 'Table' },
+    h('table', { class: 'fwi-table' },
+      h('thead', {}, h('tr', {}, t.headers.map((c) => h('th', { scope: 'col' }, inlineNodes(inlineSegments(c).segments, book, { figures: false }))))),
+      h('tbody', {}, t.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, inlineNodes(inlineSegments(c).segments, book))))))));
+}
 function otherNode(sec, book) {
   const body = [];
   for (const p of sec.paras) body.push(h('p', { class: 'fwi-para' }, inlineNodes(inlineSegments(p).segments, book)));
   if (sec.items.length) body.push(h('ul', { class: 'fwi-points' }, sec.items.map((p) => pointNode(p, book))));
   for (const t of sec.tables) {
     if (t.headers.length === 2 && !sec.title) { body.push(figuresNode({ ...sec, title: '', items: [], paras: [], tables: [t] }, book)); continue; }
-    body.push(h('div', { class: 'fwi-table-wrap', role: 'region', tabindex: '0', 'aria-label': sec.title || 'Table' },
-      h('table', { class: 'fwi-table' },
-        h('thead', {}, h('tr', {}, t.headers.map((c) => h('th', { scope: 'col' }, inlineNodes(inlineSegments(c).segments, book, { figures: false }))))),
-        h('tbody', {}, t.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, inlineNodes(inlineSegments(c).segments, book)))))))));
+    body.push(tableNode(t, sec.title, book));
   }
   if (!body.length && !sec.title) return null;
   return h('section', { class: 'fwi-box fwi-other', 'aria-label': plainHeading(sec.title) || 'More' },
@@ -512,6 +516,8 @@ function proseBox(sec, book, { title, cls, icon = null }) {
   const body = [];
   for (const p of sec.paras) body.push(h('p', { class: 'fwi-para' }, inlineNodes(inlineSegments(p).segments, book)));
   if (sec.items.length) body.push(h('ul', { class: 'fwi-points' }, sec.items.map((p) => pointNode(p, book))));
+  // A table under the section (a valuation comparison, a segment split) is kept, never dropped.
+  for (const t of sec.tables || []) body.push(tableNode(t, title, book));
   if (!body.length) return null;
   return h('section', { class: `fwi-box ${cls}`, 'aria-label': title },
     h('header', { class: 'fwi-box-head' }, icon ? h('span', { class: 'fwi-box-icon', 'aria-hidden': 'true' }, icon) : null, h('h4', {}, title)),

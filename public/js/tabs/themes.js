@@ -475,7 +475,16 @@ function wire(root) {
   root.querySelectorAll('[data-tr-restore]').forEach((b) => b.addEventListener('click', async (e) => {
     const btn = e.currentTarget, theme = themeOf(state.theme); if (!theme) return;
     btn.disabled = true;
-    try { await customThemes.restore(theme.id, btn.dataset.trRestore); notice = `${btn.dataset.trRestoreName || 'The company'} is back in ${theme.label}.`; }
+    try {
+      const out = await customThemes.restore(theme.id, btn.dataset.trRestore);
+      // A tracker built after the removal no longer carries the company: it returns with the rebuild
+      // the restore starts, so say that rather than "it is back" over a page that does not show it yet.
+      const dropped = (tracker.data(theme.id)?.removed || []).some((x) => x.key === btn.dataset.trRestore);
+      const name = btn.dataset.trRestoreName || 'The company';
+      notice = !dropped ? `${name} is back in ${theme.label}.`
+        : out?.build?.dispatched ? `${name} is back in ${theme.label}. Its rows return when the tracker is rebuilt — usually a few minutes; reopen Themes then.`
+        : `${name} is back in ${theme.label}. Its rows return at the next tracker build (within the hour).`;
+    }
     catch (error) { notice = `It could not be put back: ${String(error?.message || error)}`; }
     paint();
   }));

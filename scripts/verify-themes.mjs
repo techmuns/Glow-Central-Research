@@ -245,5 +245,23 @@ console.log(`PASS themes C9/C1/C4: order values (rupees in crore, another curren
   assert.equal(out.outcomes[0].outcome, 'restored'); assert.equal(out.snapshot.exclusions['defence-components'], undefined);
   out = store.apply([{ op: 'delete', id: 'my-manufacturing' }]);
   assert.deepEqual(out.snapshot.exclusions, {}, 'a deleted theme takes its removals with it');
+  // A hyphenated name makes a stem the word check accepts, so the stored theme is read back, not dropped.
+  out = store.apply([{ op: 'create', theme: { label: 'E-commerce' } }]);
+  assert.equal(out.outcomes[0].outcome, 'created');
+  const ec = validCustomThemes(out.snapshot).find((x) => x.id === 'my-e-commerce');
+  assert(ec && ec.words.includes('e-commerce*') && ec.sectors[0] === 'Ecommerce', 'stored and read back with its stem and sector');
+  assert(isThemeText(themeFromDefinition(ec), 'E-commerce platforms see festive surge'), 'and the stem matches');
+  // A restore starts a rebuild: the tracker published since the removal no longer carries the company.
+  {
+    const { handleCustomThemes } = await import('../worker/custom-themes.mjs');
+    const env = { CAPTURE_REGISTRY: { getByName: () => ({ customThemesSnapshot: () => store.snapshot(), customThemesApply: (i) => store.apply(i) }) }, SHARED_WATCHLIST_LIMITER: { limit: async () => ({ success: true }) } };
+    const post = (intents) => new Request('https://glow.test/api/custom-themes', { method: 'POST', headers: { origin: 'https://glow.test', 'content-type': 'application/json' }, body: JSON.stringify({ intents }) });
+    let builds = 0; const onCreated = async () => { builds += 1; return { dispatched: true }; };
+    let res = await (await handleCustomThemes(post([{ op: 'exclude', themeId: 'my-e-commerce', key: 'private:frido', name: 'Frido' }]), env, { onCreated })).json();
+    assert.equal(res.outcomes[0].outcome, 'excluded'); assert.equal(builds, 0, 'a removal is applied by the page at once; no build is needed');
+    res = await (await handleCustomThemes(post([{ op: 'restore', themeId: 'my-e-commerce', key: 'private:frido' }]), env, { onCreated })).json();
+    assert.equal(res.outcomes[0].outcome, 'restored'); assert.equal(builds, 1, 'a restore starts one rebuild'); assert.equal(res.build.dispatched, true);
+  }
+  store.apply([{ op: 'delete', id: 'my-e-commerce' }]);
   console.log('PASS themes G1/G2/G4/G5: ready-made sector themes, a theme from its name alone (stem, sector words, sector rounds), the deals behind each year, a company taken out and put back');
 }

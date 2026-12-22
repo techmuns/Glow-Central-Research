@@ -147,7 +147,17 @@ export function wireGuidance(root, company) {
       if (current()) hide();
     }
   };
-  const off = summaries.onChange(() => { if (!summaries.available()) hide(); });
-  void paint();
-  return () => { disposed = true; off(); };
+  // The box follows the reader: a summary saved while the popup is open (or a newer call's) is shown
+  // without closing it. `start()` keeps the private reader's own minute checks running while it is open;
+  // a repaint happens only when what the reader reports has changed.
+  const sigOf = () => { const s = summaries.status(); return s ? JSON.stringify([s.enabled, s.reason || null, s.ready ?? null, s.readyIds?.length ?? null, s.discoveryStatus || null]) : ''; };
+  let sig = null;
+  const off = summaries.onChange(() => {
+    if (!summaries.available()) { hide(); return; }
+    const next = sigOf(); if (next === sig) return;
+    sig = next; void paint();
+  });
+  const stop = typeof document !== 'undefined' ? summaries.start() : () => {};
+  void paint().then(() => { sig = sigOf(); });
+  return () => { disposed = true; off(); stop(); };
 }

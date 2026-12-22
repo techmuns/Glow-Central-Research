@@ -252,5 +252,16 @@ test('dates print readably', () => {
   assert.equal(inlineSegments('Board met (2026-08-14) [Dashboard: Corp Announcements] (2026-08-14).').segments.find((s) => s.type === 'cite').date, '2026-08-14');
 });
 
+test('a table under The business or Valuation is kept, with its figures and citations', () => {
+  const md = ['VERDICT: WATCH — Good franchise.', '## Executive summary', 'A summary line.', '## The business', 'It runs registry services.',
+    '| Segment | Share |', '| --- | --- |', '| Mutual funds | 70% |', '| Corporates | 30% |',
+    '## Valuation', '| Measure | KFin | Peer |', '| --- | --- | --- |', '| P/E | 52x [Dashboard: Framework] | 40x |', '## What to watch', '- A watch item.'].join('\n');
+  const html = toHtml(buildReportSheet(parseIdeaReport(md)));
+  assert.match(textOf(html), /Mutual funds\s*70%/, 'the business table survives');
+  assert.match(textOf(html), /P\/E\s*52x/, 'the valuation table survives');
+  assert.equal(count(html, /class="fwi-table"/g), 2);
+  assert.match(html, /fwi-valuation[\s\S]*fwi-table/, 'inside the Valuation box');
+});
+
 console.log(failures ? `\nverify-framework-idea-view: ${failures} FAILED` : '\nverify-framework-idea-view: OK');
 process.exit(failures ? 1 : 0);

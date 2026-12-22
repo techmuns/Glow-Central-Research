@@ -76,9 +76,12 @@ export function guidanceFromSummary(body) {
     out[part].push(itemOf(b));
   }
   const all = [...out.quantitative, ...out.qualitative, ...out.general];
-  const words = all.map((it) => it.text || (it.items || it.rows?.flat() || []).join(' ')).join(' ').trim();
+  // Each line on its own: a list entry, a table row, a paragraph. A list holding "No quantitative guidance
+  // given" beside a real outlook is guidance, so every line has to deny it, not just one of them.
+  const lines = (it) => (it.text != null ? [it.text] : it.items ? [...it.items] : (it.rows || []).map((r) => r.join(' '))).map((x) => String(x || '').trim()).filter(Boolean);
+  const each = all.flatMap(lines);
   // "No guidance given" only where every line of the section is that statement (or it is empty).
-  out.noneGiven = !words || all.every((it) => NO_GUIDANCE.test(it.text || (it.items || it.rows?.flat() || []).join(' ')));
+  out.noneGiven = !each.length || each.every((l) => NO_GUIDANCE.test(l));
   return out;
 }
 

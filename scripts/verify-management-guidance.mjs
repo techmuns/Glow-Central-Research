@@ -123,5 +123,19 @@ test('on screen only: never in the report, the idea store, the archive or the PD
   assert.match(drill, /disposeGuidance\?\.\(\); disposeGuidance = null;/, 'and is disposed with the popup');
 });
 
+test('a list with "No quantitative guidance given" beside a real outlook is guidance, not "No guidance given"', () => {
+  const g = guidanceFromSummary({ title: 't', blocks: [H('Management Guidance'), L('No quantitative guidance given.', 'Management expects demand to recover in H2.'), H('Risks')] });
+  assert.equal(g.found, true); assert.equal(g.noneGiven, false);
+  const none = guidanceFromSummary({ title: 't', blocks: [H('Management Guidance'), L('No quantitative guidance given.', 'No qualitative guidance given.'), H('Risks')] });
+  assert.equal(none.noneGiven, true, 'every line denying guidance still reads as none given');
+});
+
+test('the open popup follows the private reader: a newly saved summary repaints the box without reopening it', () => {
+  const ui = readFileSync(new URL('../public/js/ui/management-guidance.js', import.meta.url), 'utf8');
+  assert.match(ui, /summaries\.start\(\)/, 'the box keeps the reader\'s own checks running while it is open');
+  assert.match(ui, /if \(next === sig\) return;\s*sig = next; void paint\(\);/, 'a changed reader state repaints the box');
+  assert.match(ui, /return \(\) => \{ disposed = true; off\(\); stop\(\); \};/, 'and both are released on close');
+});
+
 console.log(failures ? `\nverify-management-guidance: ${failures} FAILED` : '\nverify-management-guidance: OK');
 process.exit(failures ? 1 : 0);
