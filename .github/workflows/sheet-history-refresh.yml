@@ -9,8 +9,6 @@ name: Portfolio sheet history refresh
 # cannot read the index and holds no earlier copy refuses to write. The tab prints this file's own
 # run time, so a dropped schedule shows as an older date rather than as current data.
 on:
-  schedule:
-    - cron: "43 2 * * 1-5"
   workflow_dispatch:
 
 run-name: Portfolio sheet history refresh (${{ github.event_name == 'schedule' && 'github-cron' || 'manual' }})

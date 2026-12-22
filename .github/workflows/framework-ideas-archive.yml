@@ -23,8 +23,6 @@ on:
         default: button
         type: choice
         options: [auto, cron, button]
-  schedule:
-    - cron: "23 */6 * * *"
 
 run-name: Framework ideas archive (${{ inputs.source || github.event_name }})
 

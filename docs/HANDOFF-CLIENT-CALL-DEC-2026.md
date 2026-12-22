@@ -1063,6 +1063,24 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   several lines: fpi-activity-refresh `0 20,23 * * 1-5` (the same moments) and market-news-refresh
   `*/30 * * * *` (12 more night runs). The job files are unchanged.
 
+- **22 Dec 2026 — GitHub timers off for 13 jobs that now run on Munshot** — Munshot ran a full day on
+  its timers (21 Dec 12:33 IST to 22 Dec 13:30 IST: 206 runs, all saved). #1722 (merged) removed the
+  GitHub timers of the two paid AI jobs, private-company-sectors and framework-answers-refresh, so
+  their Claude calls are paid once; the owner switches on their Munshot timers the same day. The next
+  pull request removes the `schedule:` block from eleven more: rss-news-refresh and
+  market-news-refresh (together, as the README requires), nse-announcements-refresh,
+  private-deals-refresh, private-company-profiles, sector-kpis-refresh, fpi-activity-refresh,
+  sheet-history-refresh, framework-ideas-archive, dcf-dash-sync and metric-history-refresh. Every one
+  keeps `workflow_dispatch`, so a person, News capture recovery or the dashboard can still start it
+  on GitHub. theme-tracker and private-company-news keep their GitHub timers: the README says turning
+  them off also removes their `workflow_run` and the Munshot follow-ups that start them, which changes
+  four Munshot job files, and those stay unchanged. Also still on GitHub's timer: fundamentals-refresh
+  and funnel-universe-refresh (first timed Munshot run 27 December), technicals-refresh and
+  price-move-verify (after market caps has another home), private-market-funding-copy and every job not
+  copied to Munshot. `scripts/verify-munshot-jobs.mjs` keeps each moved job's old GitHub moments and
+  holds its Munshot timer to them, and now also checks the README's rules (rss and market news
+  together, technicals and price moves together, no job off while something else starts it on GitHub).
+
 ## Full transcript (as shared by the user, unedited)
 
 ```

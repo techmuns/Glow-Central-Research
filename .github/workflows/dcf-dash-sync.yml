@@ -5,8 +5,6 @@ name: DCF dashboard sync
 # fair value and upside (scripts/sync-dcf-dash.mjs). Daily, so a weekly rebuild arrives within a day;
 # an unchanged index writes nothing. A failed read keeps the committed copy and turns the run red.
 on:
-  schedule:
-    - cron: "37 3 * * *"
   workflow_dispatch:
 
 run-name: DCF dashboard sync (${{ github.event_name == 'schedule' && 'github-cron' || 'manual' }})

@@ -15,10 +15,6 @@ name: FPI activity refresh
 # cannot fail the way a session-token feed fails.
 
 on:
-  schedule:
-    # 14:30 UTC = 20:00 IST, and 17:30 UTC = 23:00 IST, Monday to Friday.
-    - cron: "30 14 * * 1-5"
-    - cron: "30 17 * * 1-5"
   workflow_dispatch:
     inputs:
       levels:
