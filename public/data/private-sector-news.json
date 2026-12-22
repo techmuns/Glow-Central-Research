@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 80,
+   "count": 79,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/domestic-solar-cell-mandate-from-january-to-raise-costs-for-smaller-firms-126122101306_1.html",
@@ -4345,7 +4345,7 @@
    ]
   },
   "Financial Services": {
-   "count": 121,
+   "count": 120,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/mutual-funds-in-2026-which-category-emerged-as-the-biggest-winner-for-investors-this-year-check-top-performing-funds-11797874143737.html",
@@ -5067,5 +5067,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T05:01:29.351Z"
+ "generatedAt": "2026-12-22T05:24:21.158Z"
 }
