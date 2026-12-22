@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T04:30:20.908Z",
+ "newsCapturedAt": "2026-12-22T04:50:27.958Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1294,6 +1294,15 @@
    "count": 424,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-unveils-new-safeguards-to-curb-ai-autonomy-self-improvement-126122200152_1.html",
+     "title": "Anthropic unveils new safeguards to curb AI autonomy, self-improvement",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-unveils-new-safeguards-to-curb-ai-autonomy-self-improvement-126122200152_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-22T03:54:47.000Z",
+     "firstSeenAt": "2026-12-22T04:50:27.958Z",
+     "term": "AI"
+    },
+    {
      "id": "business-standard:www.business-standard.com/world-news/an-insane-gamble-google-researcher-quits-citing-danger-of-ai-race-126122200124_1.html",
      "title": "'An insane gamble': Google researcher quits, citing danger of AI race",
      "url": "https://www.business-standard.com/world-news/an-insane-gamble-google-researcher-quits-citing-danger-of-ai-race-126122200124_1.html",
@@ -1551,15 +1560,6 @@
      "url": "https://www.business-standard.com/economy/news/india-stays-plugged-into-us-ai-chip-trust-network-126122000705_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-20T15:51:42.000Z",
-     "firstSeenAt": "2026-12-20T18:10:57.199Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/funds-flow-in-but-indian-voice-ai-startups-face-a-reliability-test-126122000657_1.html",
-     "title": "Funds flow in, but Indian voice AI startups face a reliability test",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/funds-flow-in-but-indian-voice-ai-startups-face-a-reliability-test-126122000657_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-20T15:20:31.000Z",
      "firstSeenAt": "2026-12-20T18:10:57.199Z",
      "term": "AI"
     }
@@ -1882,8 +1882,17 @@
    ]
   },
   "Deeptech": {
-   "count": 20,
+   "count": 21,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/start-ups/seed-funding-gets-bigger-as-deeptech-startups-demand-more-capital-11796829110290.html",
+     "title": "Seed funding gets bigger as deeptech startups demand more capital",
+     "url": "https://www.livemint.com/companies/start-ups/seed-funding-gets-bigger-as-deeptech-startups-demand-more-capital-11796829110290.html",
+     "publisher": "Mint",
+     "at": "2026-12-22T04:30:12.000Z",
+     "firstSeenAt": "2026-12-22T04:50:27.958Z",
+     "term": "deeptech"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/mh370-mystery-solved-researchers-claim-to-have-found-satellite-images-pointing-to-exact-crash-location-explain-why-malaysian-plane-has",
      "title": "MH370 mystery solved? New satellite images found",
@@ -5058,5 +5067,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T04:31:44.768Z"
+ "generatedAt": "2026-12-22T04:51:47.348Z"
 }
