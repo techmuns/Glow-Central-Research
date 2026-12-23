@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T04:00:24.981Z",
+ "newsCapturedAt": "2026-12-23T04:43:51.087Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 55,
+   "count": 54,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/cybersecurity-in-2026-how-ai-scams-and-cyberattacks-eroded-digital-trust-126122200829_1.html",
@@ -5157,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T04:01:37.850Z"
+ "generatedAt": "2026-12-23T04:45:01.095Z"
 }
