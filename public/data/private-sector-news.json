@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T15:30:48.352Z",
+ "newsCapturedAt": "2026-12-23T15:50:27.533Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 83,
+   "count": 84,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/start-ups/mintoak-raman-khanduja-fintech-bank-merchant-payments-apps-global-expansion-ipo-126122301242_1.html",
+     "title": "How Mintoak turned a shopkeeper's notebook into a global fintech business",
+     "url": "https://www.business-standard.com/companies/start-ups/mintoak-raman-khanduja-fintech-bank-merchant-payments-apps-global-expansion-ipo-126122301242_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T14:47:23.000Z",
+     "firstSeenAt": "2026-12-23T15:50:27.533Z",
+     "term": "fintech"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/upi-mdr-rollout-date-finance-ministry-updates-rajya-sabha-on-proposed-merchant-charges-heres-what-to-know-11798008746491.html",
      "title": "UPI MDR rollout date: Finance Ministry updates Rajya Sabha on proposed merchant charges – here's what to know",
@@ -268,15 +277,6 @@
      "at": "2026-12-13T12:25:32.000Z",
      "firstSeenAt": "2026-12-13T14:28:48.610Z",
      "term": "Credit card"
-    },
-    {
-     "id": "mint:www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
-     "title": "Consumer commission orders Keralam Gramin Bank to pay  ₹75,000 compensation for failed UPI transaction — Details",
-     "url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
-     "publisher": "Mint",
-     "at": "2026-12-12T09:34:55.000Z",
-     "firstSeenAt": "2026-12-12T15:19:51.816Z",
-     "term": "UPI"
     }
    ]
   },
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 77,
+   "count": 78,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/cabs-seized-refunds-stuck-ev-startup-shoffr-reportedly-halts-bengaluru-delhi-rides-amid-fund-crunch-11798035140612.html",
+     "title": "Cabs seized, refunds stuck: EV startup Shoffr reportedly halts Bengaluru, Delhi rides amid fund crunch",
+     "url": "https://www.livemint.com/companies/news/cabs-seized-refunds-stuck-ev-startup-shoffr-reportedly-halts-bengaluru-delhi-rides-amid-fund-crunch-11798035140612.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T14:53:52.000Z",
+     "firstSeenAt": "2026-12-23T15:50:27.533Z",
+     "term": "EV"
+    },
     {
      "id": "mint:www.livemint.com/market/stock-market-news/indias-rooftop-solar-sector-could-subsidy-and-billing-changes-trigger-a-slowdown-after-march-2027-bernstein-explains-11798033824073.html",
      "title": "India's rooftop solar sector: Could subsidy and billing changes trigger a slowdown after March 2027? Bernstein explains",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-14T07:03:57.000Z",
      "firstSeenAt": "2026-12-14T09:41:25.470Z",
      "term": "BESS"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
-     "title": "Lanxess, Adnoc Distribution partner to expand Voyager lubricants into aviation, EVs, data centres",
-     "url": "https://www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
-     "publisher": "Mint",
-     "at": "2026-12-13T15:51:33.000Z",
-     "firstSeenAt": "2026-12-14T00:20:23.499Z",
-     "term": "EVs"
     }
    ]
   },
@@ -4390,8 +4390,17 @@
    ]
   },
   "Financial Services": {
-   "count": 120,
+   "count": 121,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/top-10-mfs-this-pharma-mutual-fund-tops-20-year-sip-returns-chart-with-18-42-annualised-gains-11798034519162.html",
+     "title": "Top 10 MFs: This pharma mutual fund tops 20-year SIP returns chart with 18.42% annualised gains",
+     "url": "https://www.livemint.com/money/personal-finance/top-10-mfs-this-pharma-mutual-fund-tops-20-year-sip-returns-chart-with-18-42-annualised-gains-11798034519162.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T15:46:39.000Z",
+     "firstSeenAt": "2026-12-23T15:50:27.533Z",
+     "term": "mutual fund"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/only-3-mutual-fund-categories-delivered-double-digit-returns-in-2026-check-where-investors-made-money-top-schemes-11798016744612.html",
      "title": "Only 3 mutual fund categories delivered double-digit returns in 2026: Check where investors made money; top schemes",
@@ -4652,15 +4661,6 @@
      "at": "2026-12-16T10:07:34.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
      "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/indiaus-trade-deal-which-equity-and-sectoral-mutual-fund-categories-could-deliver-big-money-gains-experts-weigh-in-11797409025614.html",
-     "title": "India-US trade deal: Which equity and sectoral mutual fund categories could deliver big money gains? Experts weigh in",
-     "url": "https://www.livemint.com/money/personal-finance/indiaus-trade-deal-which-equity-and-sectoral-mutual-fund-categories-could-deliver-big-money-gains-experts-weigh-in-11797409025614.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T09:21:04.000Z",
-     "firstSeenAt": "2026-12-16T09:53:53.659Z",
-     "term": "mutual fund"
     }
    ]
   },
@@ -5148,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T15:31:59.336Z"
+ "generatedAt": "2026-12-23T15:51:38.840Z"
 }
