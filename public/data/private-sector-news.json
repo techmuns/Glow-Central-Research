@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T16:50:26.147Z",
+ "newsCapturedAt": "2026-12-23T17:00:27.968Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1607,7 +1607,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 29,
+   "count": 28,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/iran-blames-us-for-iraq-drone-strike-that-killed-3-iranians-one-iraqi-126122200686_1.html",
@@ -1860,15 +1860,6 @@
      "at": "2026-11-24T03:28:30.000Z",
      "firstSeenAt": "2026-11-24T05:51:48.238Z",
      "term": "drone"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/zelenskyy-confirms-ukrainian-drones-hit-russian-warship-at-libya-naval-base-126112301398_1.html",
-     "title": "Zelenskyy confirms Ukrainian drones hit Russian warship at Libya naval base",
-     "url": "https://www.business-standard.com/world-news/zelenskyy-confirms-ukrainian-drones-hit-russian-warship-at-libya-naval-base-126112301398_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T16:58:41.000Z",
-     "firstSeenAt": "2026-11-23T17:44:47.798Z",
-     "term": "drones"
     }
    ]
   },
@@ -2649,7 +2640,7 @@
    ]
   },
   "Agritech": {
-   "count": 38,
+   "count": 37,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/politics/pm-modi-cites-trade-agreements-benefits-to-woo-uttar-pradesh-farmers-126122301261_1.html",
@@ -5157,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T16:51:43.054Z"
+ "generatedAt": "2026-12-23T17:01:47.068Z"
 }
