@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T05:31:30.098Z",
+ "newsCapturedAt": "2026-12-23T05:50:20.556Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,8 +1291,17 @@
    ]
   },
   "AI": {
-   "count": 440,
+   "count": 441,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/we-ll-see-trump-on-bill-seeking-curbs-on-ai-chip-exports-to-china-126122300235_1.html",
+     "title": "'We'll see': Trump on bill seeking curbs on AI chip exports to China",
+     "url": "https://www.business-standard.com/world-news/we-ll-see-trump-on-bill-seeking-curbs-on-ai-chip-exports-to-china-126122300235_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T05:07:35.000Z",
+     "firstSeenAt": "2026-12-23T05:50:20.556Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-internal-safety-controls-fail-detect-rogue-ai-agents-metr-study-126122300154_1.html",
      "title": "Anthropic's AI safety controls may fail to detect rogue agents, study finds",
@@ -1551,15 +1560,6 @@
      "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-expects-self-improving-ai-to-emerge-by-mid-2027-raising-concerns-126122200365_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-22T06:30:10.000Z",
-     "firstSeenAt": "2026-12-22T06:50:34.432Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/oracle-263-billion-ai-investment-debt-execution-risks-larry-ellison-126122200307_1.html",
-     "title": "Oracle's $263 billion AI bet raises debt, execution risks for Larry Ellison",
-     "url": "https://www.business-standard.com/world-news/oracle-263-billion-ai-investment-debt-execution-risks-larry-ellison-126122200307_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T05:58:50.000Z",
      "firstSeenAt": "2026-12-22T06:50:34.432Z",
      "term": "AI"
     }
@@ -2676,8 +2676,17 @@
    ]
   },
   "Agritech": {
-   "count": 38,
+   "count": 39,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/national-farmers-day-2026-date-history-importance-significance-and-more-nc-126122300224_1.html",
+     "title": "National Farmers' Day 2026: Date, history, importance and significance",
+     "url": "https://www.business-standard.com/india-news/national-farmers-day-2026-date-history-importance-significance-and-more-nc-126122300224_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T05:32:12.000Z",
+     "firstSeenAt": "2026-12-23T05:50:20.556Z",
+     "term": "Farmers"
+    },
     {
      "id": "mint:www.livemint.com/money/after-20-000-for-women-poll-bound-uttar-pradesh-s-bjp-govt-plans-5-000-aid-for-farmers-check-eligibility-and-details-11797935637090.html",
      "title": "After  ₹20,000 for women, poll-bound Uttar Pradesh’s BJP govt plans  ₹5,000 aid for farmers; check eligibility and details",
@@ -2938,15 +2947,6 @@
      "at": "2026-11-26T09:12:11.000Z",
      "firstSeenAt": "2026-11-26T09:55:02.407Z",
      "term": "Kharif"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/crystal-crop-protection-lists-at-3-premium-after-17-times-ipo-subscription-126112600232_1.html",
-     "title": "Crystal Crop Protection lists at 3% premium after 17-times IPO subscription",
-     "url": "https://www.business-standard.com/markets/news/crystal-crop-protection-lists-at-3-premium-after-17-times-ipo-subscription-126112600232_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T05:27:10.000Z",
-     "firstSeenAt": "2026-11-26T06:28:53.610Z",
-     "term": "Crop"
     }
    ]
   },
@@ -3217,7 +3217,7 @@
    ]
   },
   "Logistics": {
-   "count": 24,
+   "count": 23,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/dividend-distribution-record-date-last-chance-to-buy-bambino-digital-fibre-intelligent-supply-chain-trust-for-payout-11797924060505.html",
@@ -3425,15 +3425,6 @@
      "at": "2026-11-23T10:23:02.000Z",
      "firstSeenAt": "2026-11-23T11:42:00.070Z",
      "term": "last-mile"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/gujarat-trader-receives-rs-40-lakh-business-payment-through-courier-finds-packages-full-of-childrens-toy-currency-instead-of-real-cash",
-     "title": "₹40L sent through courier becomes children's toy notes",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/gujarat-trader-receives-rs-40-lakh-business-payment-through-courier-finds-packages-full-of-childrens-toy-currency-instead-of-real-cash-two-middlemen-arrested/articleshow/136090408.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-23T05:36:32.000Z",
-     "firstSeenAt": "2026-11-23T07:06:41.202Z",
-     "term": "courier"
     }
    ]
   },
@@ -5166,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T05:32:34.903Z"
+ "generatedAt": "2026-12-23T05:51:31.221Z"
 }
