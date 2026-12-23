@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T07:50:29.626Z",
+ "newsCapturedAt": "2026-12-23T08:00:46.813Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 86,
+   "count": 85,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/ipo/fintech-funding-finds-a-new-route-the-public-markets-gain-traction-126122201262_1.html",
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T07:51:37.679Z"
+ "generatedAt": "2026-12-23T08:01:59.915Z"
 }
