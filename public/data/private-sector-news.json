@@ -1282,7 +1282,7 @@
    ]
   },
   "AI": {
-   "count": 439,
+   "count": 438,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/oracle-weighs-cutting-over-41-000-jobs-to-shrink-workforce-below-100-000-amid-95-billion-ai-bet-report-11798032082725.html",
@@ -4390,7 +4390,7 @@
    ]
   },
   "Financial Services": {
-   "count": 121,
+   "count": 120,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/top-10-mfs-this-pharma-mutual-fund-tops-20-year-sip-returns-chart-with-18-42-annualised-gains-11798034519162.html",
@@ -5148,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T16:01:59.142Z"
+ "generatedAt": "2026-12-23T16:17:23.928Z"
 }
