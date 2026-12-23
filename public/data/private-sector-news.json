@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T08:30:34.651Z",
+ "newsCapturedAt": "2026-12-23T08:50:32.670Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 85,
+   "count": 86,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/upi-mdr-rollout-date-finance-ministry-updates-rajya-sabha-on-proposed-merchant-charges-heres-what-to-know-11798008746491.html",
+     "title": "UPI MDR rollout date: Finance Ministry updates Rajya Sabha on proposed merchant charges – here's what to know",
+     "url": "https://www.livemint.com/money/personal-finance/upi-mdr-rollout-date-finance-ministry-updates-rajya-sabha-on-proposed-merchant-charges-heres-what-to-know-11798008746491.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T07:58:09.000Z",
+     "firstSeenAt": "2026-12-23T08:50:32.670Z",
+     "term": "UPI"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/ipo/fintech-funding-finds-a-new-route-the-public-markets-gain-traction-126122201262_1.html",
      "title": "Fintech funding finds a new route: The public markets gain traction",
@@ -268,15 +277,6 @@
      "at": "2026-12-12T09:34:55.000Z",
      "firstSeenAt": "2026-12-12T15:19:51.816Z",
      "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/rbi-s-draft-nbfc-ownership-rules-what-they-mean-for-investors-and-trusts-126121200454_1.html",
-     "title": "RBI's draft NBFC ownership rules: What they mean for investors and trusts",
-     "url": "https://www.business-standard.com/industry/news/rbi-s-draft-nbfc-ownership-rules-what-they-mean-for-investors-and-trusts-126121200454_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-12T08:56:52.000Z",
-     "firstSeenAt": "2026-12-12T15:19:51.816Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 77,
+   "count": 78,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/citi-commits-400-million-to-nabfid-for-solar-and-battery-storage-financing-126122300285_1.html",
+     "title": "Citi commits $400 million to NaBFID for solar and battery storage financing",
+     "url": "https://www.business-standard.com/industry/news/citi-commits-400-million-to-nabfid-for-solar-and-battery-storage-financing-126122300285_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T07:39:00.000Z",
+     "firstSeenAt": "2026-12-23T08:50:32.670Z",
+     "term": "solar"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/the-wheel-comes-full-circle-in-singur-with-jsw-s-ev-plans-11797944033084.html",
      "title": "The wheel comes full circle in Singur with JSW’s EV plans",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-13T05:57:20.000Z",
      "firstSeenAt": "2026-12-13T14:28:48.610Z",
      "term": "EV"
-    },
-    {
-     "id": "mint:www.livemint.com/money/pm-surya-ghar-yojana-how-households-can-get-up-to-rs-78-000-in-solar-subsidy-and-apply-for-the-money-11797099146146.html",
-     "title": "PM Surya Ghar Yojana: How households can get up to  ₹78,000 in solar subsidy and apply for the money",
-     "url": "https://www.livemint.com/money/pm-surya-ghar-yojana-how-households-can-get-up-to-rs-78-000-in-solar-subsidy-and-apply-for-the-money-11797099146146.html",
-     "publisher": "Mint",
-     "at": "2026-12-12T18:26:36.000Z",
-     "firstSeenAt": "2026-12-13T01:19:32.360Z",
-     "term": "solar"
     }
    ]
   },
@@ -1291,8 +1291,17 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 437,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/nasdaq-100-faces-fresh-pressure-as-chip-export-curbs-hit-the-ai-trade-200641994",
+     "title": "Nasdaq 100 Faces Fresh Pressure as Chip Export Curbs Hit the AI Trade",
+     "url": "https://in.investing.com/analysis/nasdaq-100-faces-fresh-pressure-as-chip-export-curbs-hit-the-ai-trade-200641994",
+     "publisher": "Investing.com",
+     "at": "2026-12-23T08:12:00.000Z",
+     "firstSeenAt": "2026-12-23T08:50:32.670Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/people/nvidia-to-rent-ai-chips-instead-of-selling-them-where-export-concerns-arise-what-jensen-huang-said-11798007361360.html",
      "title": "Nvidia to rent AI chips instead of selling them where export concerns arise: What Jensen Huang said",
@@ -1553,15 +1562,6 @@
      "at": "2026-12-22T07:12:59.000Z",
      "firstSeenAt": "2026-12-22T07:50:27.422Z",
      "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/apple-plans-siri-led-ai-agents-that-can-run-on-devices-hints-job-listing-126122200415_1.html",
-     "title": "Apple plans Siri-led AI agents that can run on devices, hints job listing",
-     "url": "https://www.business-standard.com/technology/tech-news/apple-plans-siri-led-ai-agents-that-can-run-on-devices-hints-job-listing-126122200415_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T07:06:02.000Z",
-     "firstSeenAt": "2026-12-22T07:50:27.422Z",
-     "term": "AI agents"
     }
    ]
   },
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T08:31:42.744Z"
+ "generatedAt": "2026-12-23T08:51:41.631Z"
 }
