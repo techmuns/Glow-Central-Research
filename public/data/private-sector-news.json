@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T09:30:25.826Z",
+ "newsCapturedAt": "2026-12-23T09:50:36.528Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4417,8 +4417,17 @@
    ]
   },
   "Financial Services": {
-   "count": 121,
+   "count": 122,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/growth-or-capital-protection-where-should-mutual-fund-investors-focus-amid-inflation-rates-trade-deals-and-2027-polls-11798011996656.html",
+     "title": "Growth or capital protection? Where should mutual fund investors focus amid inflation, rates, trade deals and 2027 polls",
+     "url": "https://www.livemint.com/money/personal-finance/growth-or-capital-protection-where-should-mutual-fund-investors-focus-amid-inflation-rates-trade-deals-and-2027-polls-11798011996656.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T09:01:00.000Z",
+     "firstSeenAt": "2026-12-23T09:50:36.528Z",
+     "term": "mutual fund"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/sebi-examining-mutual-fund-managers-investments-in-sagar-defence-ipo-126122201254_1.html",
      "title": "Sebi examining mutual fund managers' investments in Sagar Defence IPO",
@@ -4678,15 +4687,6 @@
      "publisher": "Mint",
      "at": "2026-12-16T08:12:03.000Z",
      "firstSeenAt": "2026-12-16T08:23:21.174Z",
-     "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/you-can-now-seek-mutual-fund-managers-salary-details-from-amcs-what-sebis-revised-remuneration-disclosure-rules-say-11797394471034.html",
-     "title": "You can now seek mutual fund managers' salary details from AMCs: What SEBI's revised remuneration disclosure rules say",
-     "url": "https://www.livemint.com/money/personal-finance/you-can-now-seek-mutual-fund-managers-salary-details-from-amcs-what-sebis-revised-remuneration-disclosure-rules-say-11797394471034.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T06:11:14.000Z",
-     "firstSeenAt": "2026-12-16T07:21:24.460Z",
      "term": "mutual fund"
     }
    ]
@@ -5175,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T09:31:36.386Z"
+ "generatedAt": "2026-12-23T09:51:54.732Z"
 }
