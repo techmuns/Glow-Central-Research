@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-22T23:50:25.821Z",
+ "newsCapturedAt": "2026-12-23T00:50:30.082Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 80,
+   "count": 79,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/the-wheel-comes-full-circle-in-singur-with-jsw-s-ev-plans-11797944033084.html",
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 435,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says-11797966118090.html",
@@ -1607,7 +1607,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 32,
+   "count": 31,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/iran-blames-us-for-iraq-drone-strike-that-killed-3-iranians-one-iraqi-126122200686_1.html",
@@ -5130,5 +5130,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-22T23:51:41.355Z"
+ "generatedAt": "2026-12-23T00:51:39.261Z"
 }
