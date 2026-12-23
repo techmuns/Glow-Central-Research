@@ -11,16 +11,18 @@
 // Above them, the sector map (C5): drivers, blockers, winners and losers, top public and private — every
 // one of them a count or a list of records, never a judgement written here.
 import { TAB_META } from './catalog.js';
-import { THEMES, themeById, READING_LABEL, ORDER_OF, themeFromDefinition } from '../data/themes.js';
+import { THEMES, themeById, READING_LABEL, ORDER_OF, themeFromDefinition, wordLabel } from '../data/themes.js';
 import * as tracker from '../data/theme-tracker.js';
 import * as customThemes from '../data/custom-themes.js';
-import { isCustomThemeId, MAX_WORDS } from '../data/custom-themes-shared.js';
+import { isCustomThemeId, MAX_WORDS, MAX_CUSTOM_THEMES, READY_MADE_SECTORS, readyMadeLabel, themeIdOf, withoutExcluded } from '../data/custom-themes-shared.js';
+// G5: a theme's file less the companies the desk took out of it — shown at once, before the next build drops them.
+const themeData = (id) => withoutExcluded(tracker.data(id), customThemes.exclusionsFor(id));
 import * as refreshRegistry from '../core/refresh.js';
 import { sectionHead, scoreTable, openDrill, openModal, closeModal } from '../ui/screener.js';
 import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
-import { themeReport } from '../data/theme-report.js';
-import { themeReportHtml } from '../ui/theme-report.js';
+import { themeReport, roundsBehind, stageLabel } from '../data/theme-report.js';
+import { themeReportHtml, dealsTableHtml } from '../ui/theme-report.js';
 import { DEFENCE_INDIA_CONTEXT } from '../data/defence-india-context.js';
 import { DEFENCE_INDIA_EXITS } from '../data/defence-india-exits.js';
 import * as companyAi from '../data/private-company-ai.js';
@@ -261,7 +263,7 @@ function newThemeForm() {
     <h2 class="font-display text-lg font-bold text-slate-900">New theme</h2>
     <p class="text-xs text-slate-500">Your own label, not a GICS sector. The tracker reads every exchange filing, headline and funding round for the words you give, and keeps one page for the theme: listed companies, private companies, updates and analyst views. It is built in a few minutes and then after every capture. Shared with the whole desk.</p>
     ${field('label', 'Name', 'For example: Electric vehicles (India)', 'input', 'required maxlength="60" minlength="3" data-theme-new-label')}
-    ${field('words', 'Words that put a filing or headline in the theme', `Separate with commas — e.g. electric vehicle, EV, battery cells, charging station (up to ${MAX_WORDS}). Short capital words like EV must be written in capitals in the source too.`, 'textarea', 'required data-theme-new-words')}
+    ${field('words', 'Words that put a filing or headline in the theme (optional)', `Leave empty and the name alone is used — “Manufacturing” also finds manufacturer, manufacturers, manufactured; a Private Market sector name (Healthtech, Fintech, …) also brings in every funding round filed under it. Or separate your own words with commas — e.g. electric vehicle, EV, battery cells (up to ${MAX_WORDS}); a word ending in * matches any ending. Short capital words like EV must be written in capitals in the source too.`, 'textarea', 'data-theme-new-words')}
     ${field('excludeWords', 'Words that keep a headline out (optional)', 'e.g. EV stocks, share price', 'textarea')}
     ${field('include', 'What is in the theme (optional)', 'One sentence the desk will see above the tracker.', 'textarea', 'maxlength="400"')}
     ${field('exclude', 'What is kept aside (optional)', '', 'textarea', 'maxlength="400"')}
@@ -281,7 +283,7 @@ function openNewTheme() {
     try {
       const out = await customThemes.create({ label: f.get('label'), words: f.get('words'), excludeWords: f.get('excludeWords'), include: f.get('include'), exclude: f.get('exclude'), createdBy: f.get('createdBy') });
       if (out.outcome === 'exists') throw Error('A theme with this name already exists — pick it from the list.');
-      if (out.outcome === 'limit') throw Error('The desk already has the most themes allowed (25). Delete one first.');
+      if (out.outcome === 'limit') throw Error(`The desk already has the most themes allowed (${MAX_CUSTOM_THEMES}). Delete one first.`);
       state = { ...state, theme: out.id, view: 'public' }; save();
       notice = out.build?.dispatched ? 'Theme created. Its tracker is being built now — it usually takes a few minutes.' : 'Theme created. Its tracker is built at the next hourly run.';
       closeModal(); void customThemes.load(); paint();
@@ -290,6 +292,40 @@ function openNewTheme() {
       btn.disabled = false; btn.textContent = 'Create theme';
     }
   });
+}
+
+// G4: the deals behind a year's total (or every year's), in one simple table the desk can also download.
+function openDeals(yearValue) {
+  const theme = themeOf(state.theme), d = theme && themeData(theme.id); if (!d) return;
+  const year = yearValue === 'all' ? null : yearValue;
+  const rows = roundsBehind(d, { year });
+  openModal(dealsTableHtml(theme, rows, { year }), { size: 'wide' });
+  const box = document.querySelector('[data-tr-deals]'); if (!box) return;
+  box.querySelectorAll('[data-tr-company]').forEach((b) => b.addEventListener('click', () => { void import('./private-market-news.js').then((m) => m.openPrivateCompany(b.dataset.trCompany)); }));
+  box.querySelector('[data-tr-deals-export]')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Preparing…';
+    const ok = await exportRows({ filename: `${theme.label} deals ${year || 'all years'}`.replace(/[^A-Za-z0-9 _-]+/g, ''), sheetName: 'Deals',
+      columns: [{ header: 'Date', key: 'date', width: 12 }, { header: 'Company', key: 'company', width: 26 }, { header: 'Business', key: 'business', width: 60 }, { header: 'Round', key: 'round', width: 14 },
+        { header: 'Amount raised', key: 'amount', width: 16 }, { header: 'Currency', key: 'currency', width: 10 }, { header: 'Investors', key: 'investors', width: 40 }, { header: 'Source', key: 'publisher', width: 16 }, { header: 'Link', key: 'url', width: 50 }],
+      rows: rows.map((x) => ({ ...x, round: x.round && x.round !== '–' ? x.round : stageLabel(x.stage), amount: x.amount || 'Not disclosed', business: x.business || '' })) });
+    btn.disabled = false; btn.textContent = ok ? 'Downloaded' : 'Download failed — try again';
+  });
+}
+
+// G1: a ready-made sector theme is created the moment it is picked — the sector's name alone, so its words
+// and its funding rounds come from the sector (data/custom-themes-shared.js, wordsForName).
+async function pickReadyMade(sector, select) {
+  select.disabled = true;
+  try {
+    const out = await customThemes.create({ label: sector, createdBy: 'Ready-made sector' });
+    if (out.outcome === 'limit') throw Error(`the desk already has the most themes allowed (${MAX_CUSTOM_THEMES}) — delete one first`);
+    state = { ...state, theme: out.id || themeIdOf(sector), view: 'report' }; save();
+    notice = out.outcome === 'exists' ? null : out.build?.dispatched ? `${sector}: its tracker is being built now — it usually takes a few minutes. This page checks again on its own.` : `${sector}: its tracker is built at the next hourly run.`;
+    void customThemes.load(); void tracker.load(state.theme);
+  } catch (error) {
+    notice = `${sector} could not be set up: ${String(error?.message || error)}`;
+  }
+  paint();
 }
 
 // ---- Page ------------------------------------------------------------------------------------------------
@@ -301,12 +337,19 @@ function paint() {
   const VIEWS = viewsFor(theme);
   if (!VIEWS.some(([id]) => id === state.view)) state = { ...state, view: 'report' };
   if (table) { tableView[tableOwner] = table.view; }
-  const st = tracker.status(theme.id), d = tracker.data(theme.id);
+  const st = tracker.status(theme.id), d = themeData(theme.id);
   const all = themesAll();
   const opt = (t) => `<option value="${esc(t.id)}" ${t.id === theme.id ? 'selected' : ''}>${esc(t.label)}${t.status === 'building' ? ' (building…)' : ''}</option>`;
   const customs = all.filter((t) => t.custom);
   const canCreate = customThemes.storeStatus() === 'ready';
-  const picker = `<div class="flex flex-wrap items-center gap-2"><select data-theme-pick aria-label="Theme" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm"><optgroup label="Built in">${THEMES.map(opt).join('')}</optgroup>${customs.length ? `<optgroup label="The desk’s own">${customs.map(opt).join('')}</optgroup>` : ''}</select>
+  // G1 (client call, Dec 2026: "add all the standard sector classification… in the drop-down we can select
+  // any theme"): every Private Market sector, ready to pick. Picking one not yet made creates it on the
+  // shared store, as a name-only theme tied to the sector, and its tracker is built a few minutes later —
+  // so only the sectors somebody looks at are built, not all of them every hour.
+  const made = new Set(customs.map((t) => t.id));
+  const ready = canCreate ? READY_MADE_SECTORS.map(readyMadeLabel).filter((label) => !made.has(themeIdOf(label))) : [];
+  const readyOpt = (label) => `<option value="ready:${esc(label)}">${esc(label)}</option>`;
+  const picker = `<div class="flex flex-wrap items-center gap-2"><select data-theme-pick aria-label="Theme" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm"><optgroup label="Built in">${THEMES.map(opt).join('')}</optgroup>${customs.length ? `<optgroup label="The desk’s own">${customs.map(opt).join('')}</optgroup>` : ''}${ready.length ? `<optgroup label="Ready-made sectors (built when picked)">${ready.map(readyOpt).join('')}</optgroup>` : ''}</select>
     <button type="button" data-theme-new-open ${canCreate ? '' : 'disabled title="Themes are created on the shared store, which this copy of the dashboard cannot reach right now."'} class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:text-slate-400">+ New theme</button>
     ${theme.custom && canCreate ? `<button type="button" data-theme-delete="${esc(theme.id)}" class="rounded-lg px-2 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">Delete theme</button>` : ''}</div>`;
   // A failed re-check of the desk's themes keeps the themes on hand and says so (C4): a theme another reader
@@ -339,7 +382,7 @@ function paint() {
   if (state.view === 'report' && aiRead.theme !== theme.id) void readAi(theme, d);
   const body = table ? table.html : state.view === 'report' ? reportHtml(theme, d) : state.view === 'updates' ? `<p class="theme-view-note">Every new filing, headline and funding round in this theme, newest first — NEW marks what arrived since you last opened this view. The tracker itself is rebuilt after each capture (last ${esc(day(d.generatedAt))}).</p>${updatesHtml(d, seenBefore)}` : state.view === 'programmes' ? `<p class="theme-view-note">Named Indian defence programmes (drones, fighter jets, submarines, missiles…) and the filings and headlines that mention each — which companies are tied to which programme.</p>${programmesHtml(d)}` : thesesHtml(theme, d);
   const howRead = d.custom
-    ? `A company is in the theme when its name or its own exchange filings carry the theme’s words (${esc(d.custom.words.join(', '))}); a headline or funding round when its title does${d.custom.excludeWords?.length ? `, unless it carries ${esc(d.custom.excludeWords.join(', '))}` : ''}. A word, not a verified event.`
+    ? `A company is in the theme when its name or its own exchange filings carry the theme’s words (${esc(d.custom.words.map(wordLabel).join(', '))}); a headline or funding round when its title does${d.custom.excludeWords?.length ? `, unless it carries ${esc(d.custom.excludeWords.join(', '))}` : ''}. A word, not a verified event.`
     : 'A listed company’s reading comes from the buyer its own filings name: an order from HAL, BEL, Mazagon Dock or another defence business means it supplies them (B2B2G); an order from the Ministry of Defence, DRDO or the forces means it sells to government directly.';
   root.innerHTML = `${head}${rule}${state.view === 'report' ? '' : sectorMap(d)}${tabs}${body}
     <p class="mt-3 text-xs text-slate-500">Tracker built ${esc(day(d.generatedAt))} from ${d.inputs.filings.toLocaleString('en-IN')} exchange filings (${esc(day(d.inputs.filingsFrom))} – ${esc(day(d.inputs.filingsTo))}), the news capture and ${d.inputs.fundingDeals.toLocaleString('en-IN')} private funding reports; rebuilt after each capture. ${howRead} An order’s value is the first rupee amount its own filing states; the same order filed on BSE and NSE on one day counts once, and an amount in another currency is counted, never converted.</p>`;
@@ -351,6 +394,7 @@ function paint() {
 function reportHtml(theme, d) {
   const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null });
   return themeReportHtml(theme, d, r, { ctx: CONTEXT[theme.id] || null, exits: EXITS[theme.id] || null, measure: report.measure, stage: report.stage, open: new Set(report.open),
+    removable: customThemes.storeStatus() === 'ready', removed: customThemes.exclusionsFor(theme.id),
     ai: { available: aiRead.ok && aiRead.configured, unread: aiRead.ok ? r.unplaced.filter((c) => !c.city?.note && !aiEntries[companyAi.keyOf(c.name)]).length : 0, running: aiFill.running, progress: aiFill.progress, message: aiFill.message || (aiRead.ok ? '' : aiRead.reason === 'no-worker' ? '' : aiRead.reason ? 'The saved AI readings could not be read right now; cities from them will show once they can.' : '') } });
 }
 // The desk's saved AI readings of the theme's private companies — one free read, never a model call.
@@ -366,7 +410,7 @@ async function readAi(theme, d) {
 // is the same saved, cited reading the company popup shows, so it is bought once for the whole desk.
 async function fillCities() {
   if (aiFill.running) return;
-  const theme = themeOf(state.theme), d = theme && tracker.data(theme.id); if (!d) return;
+  const theme = themeOf(state.theme), d = theme && themeData(theme.id); if (!d) return;
   const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null });
   const todo = r.unplaced.filter((c) => !c.city?.note && !aiEntries[companyAi.keyOf(c.name)]).map((c) => d.private.find((p) => p.key === c.key)).filter(Boolean);
   if (!todo.length) { aiFill = { running: false, progress: '', message: '' }; paint(); return; }
@@ -394,7 +438,11 @@ function wire(root) {
     updatesShown += UPDATES_PAGE; paint();
     const next = ctxRef?.root.querySelector('[data-theme-updates] ol'); if (next && top != null) next.scrollTop = top;
   });
-  root.querySelector('[data-theme-pick]')?.addEventListener('change', (e) => { state = { ...state, theme: e.target.value }; notice = null; save(); void tracker.load(state.theme); paint(); });
+  root.querySelector('[data-theme-pick]')?.addEventListener('change', (e) => {
+    const value = e.target.value;
+    if (value.startsWith('ready:')) { void pickReadyMade(value.slice(6), e.target); return; }
+    state = { ...state, theme: value }; notice = null; save(); void tracker.load(state.theme); paint();
+  });
   root.querySelector('[data-theme-new-open]')?.addEventListener('click', openNewTheme);
   root.querySelector('[data-theme-delete]')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget, id = btn.dataset.themeDelete;
@@ -409,6 +457,37 @@ function wire(root) {
   root.querySelectorAll('[data-tr-stage]').forEach((b) => b.addEventListener('click', () => { report = { ...report, stage: b.dataset.trStage }; paint(); }));
   root.querySelectorAll('[data-tr-company]').forEach((b) => b.addEventListener('click', () => { void import('./private-market-news.js').then((m) => m.openPrivateCompany(b.dataset.trCompany)); }));
   root.querySelector('[data-tr-ai-fill]')?.addEventListener('click', () => { void fillCities(); });
+  // G4: a year's bar, or its button under the chart, opens the deals behind that year's total.
+  root.querySelectorAll('[data-tr-year]').forEach((b) => {
+    b.addEventListener('click', () => openDeals(b.dataset.trYear));
+    b.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && b.tagName !== 'BUTTON') { e.preventDefault(); openDeals(b.dataset.trYear); } });
+  });
+  // G5: take a wrongly matched company out of the theme for the whole desk (two clicks), or put it back.
+  root.querySelectorAll('[data-tr-remove]').forEach((b) => b.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const btn = e.currentTarget, theme = themeOf(state.theme); if (!theme) return;
+    if (btn.dataset.confirm !== 'yes') { btn.dataset.confirm = 'yes'; btn.textContent = 'Remove for the whole desk?'; btn.classList.add('is-confirm'); return; }
+    btn.disabled = true;
+    try { await customThemes.exclude(theme.id, btn.dataset.trRemove, btn.dataset.trRemoveName || ''); notice = `${btn.dataset.trRemoveName || 'The company'} was taken out of ${theme.label}. Undo it under “Removed from this theme”.`; }
+    catch (error) { notice = `It could not be removed: ${String(error?.message || error)}`; }
+    paint();
+  }));
+  root.querySelectorAll('[data-tr-restore]').forEach((b) => b.addEventListener('click', async (e) => {
+    const btn = e.currentTarget, theme = themeOf(state.theme); if (!theme) return;
+    btn.disabled = true;
+    try {
+      const out = await customThemes.restore(theme.id, btn.dataset.trRestore);
+      // A tracker built after the removal no longer carries the company: it returns with the rebuild
+      // the restore starts, so say that rather than "it is back" over a page that does not show it yet.
+      const dropped = (tracker.data(theme.id)?.removed || []).some((x) => x.key === btn.dataset.trRestore);
+      const name = btn.dataset.trRestoreName || 'The company';
+      notice = !dropped ? `${name} is back in ${theme.label}.`
+        : out?.build?.dispatched ? `${name} is back in ${theme.label}. Its rows return when the tracker is rebuilt — usually a few minutes; reopen Themes then.`
+        : `${name} is back in ${theme.label}. Its rows return at the next tracker build (within the hour).`;
+    }
+    catch (error) { notice = `It could not be put back: ${String(error?.message || error)}`; }
+    paint();
+  }));
   offTips?.(); offTips = installChartTips(root.querySelector('[data-theme-report]'));
   root.querySelectorAll('[data-tr-more]').forEach((b) => b.addEventListener('click', () => {
     const id = b.dataset.trMore, on = report.open.includes(id);

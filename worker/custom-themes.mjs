@@ -48,7 +48,9 @@ export async function handleCustomThemes(request, env, { onCreated } = {}) {
     return fail('custom-themes-unavailable', 503);
   }
   let build = null;
-  if (result.outcomes.some((o) => o.outcome === 'created') && onCreated) {
+  // A created theme needs its tracker built; a restored company needs it rebuilt, because the file
+  // published since its removal no longer carries its rows (G5).
+  if (result.outcomes.some((o) => o.outcome === 'created' || o.outcome === 'restored') && onCreated) {
     try { build = await onCreated(); } catch (error) { build = { ok: false, reason: String(error?.message || 'dispatch-failed').slice(0, 80) }; }
   }
   return Response.json(

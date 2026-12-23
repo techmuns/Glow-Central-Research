@@ -1062,6 +1062,53 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   `.munshot/README.md` now lists the one timer line Munshot uses for the two batch 1 jobs with
   several lines: fpi-activity-refresh `0 20,23 * * 1-5` (the same moments) and market-news-refresh
   `*/30 * * * *` (12 more night runs). The job files are unchanged.
+- **22 Dec 2026 — client call (Pratik, Gaurav): the 5-Minute Idea judges the business first** — Pratik:
+  "Business numbers is secondary. It's an outcome. The first thing is basically whether you like the
+  business or not"; "number heavy and backward looking. It's not forward looking"; "valuation commentary
+  should only be there in valuation"; and on the order book, "how many years of revenues will this cover".
+  The writer's template had told it to "lead with the SPECIFIC figure" (with a P/E line as its model point)
+  and the server forbade any background knowledge, so likes and dislikes read as ratios. Now: a new *The
+  business* box under the summary; likes/dislikes lead with the business judgement and what it means for
+  the next 3–5 years, numbers only as proof, no bare arithmetic ("profit grew faster than sales"); an order
+  book is stated as years of revenue cover (derived) — about 1–2 years under What we like, 4–5+ years
+  neutral or a concern; valuation lives only in a new *Valuation* box after the two columns. The report may
+  say what the business does from background knowledge, tagged **[Background]** and listed as such in the
+  sources, never for a figure, date, order or guidance (Ask Research unchanged). Report question bound
+  12,000 → 20,000 characters (the KPI table alone can be 4,000). Saved reports keep their old shape until
+  regenerated.
+- **22 Dec 2026 — G24 management guidance, on screen only (the user's choice)** — client: "In AI summary,
+  there is one specific section on management guidance … quantitative … qualitative … If there is no guidance
+  just mention no guidance given … just copy that part from Screener summary". A *Management guidance* box at
+  the end of the 5-Minute Idea popup copies that section word for word from Screener's AI summary of the
+  company's newest call that the private collector has saved, with the call date and a link to Screener. It
+  is paid text and this repository is public, so it is never put in the AI report, the shared idea store, the
+  committed archive or the PDF, and it shows only to a signed-in reader the private summary route authorises.
+  **Waiting on the owner:** Glow's summary collection is off. To switch it on: a Screener account with
+  Premium in `SCREENER_USERNAME` / `SCREENER_PASSWORD` (that account most likely lost Premium around 19 Dec),
+  `SCREENER_SUMMARIES_ENABLED=true` as both the Actions variable and a Worker setting, and the readers' emails
+  in `SCREENER_SUMMARY_READER_EMAILS`. Until then the box stays hidden. The reader was built on constructed
+  summaries; check it against the first real saved summary (`verify-management-guidance.mjs`).
+
+- **22 Dec 2026 — Themes: ready-made sectors, a theme from its name, deals behind a total, remove a company
+  (G1, G2, G4, G5)** — client: "add all the standard sector classification… in the drop-down we can select any
+  theme"; "can we just simply say manufacturing"; "if I want to look at that total 35 deals in 2026… some kind
+  of simple summary table"; Vipul: "we can also give you an option to remove anything from this theme". The 24
+  Private Market sectors sit in the Themes dropdown and are built when first picked; "+ New theme" needs only a
+  name; a year's bar or button opens its deals (company, business, round, amount, investors, source) with an
+  Excel download; Remove/Restore on every company row, shared by the whole desk. A desk theme's report no longer
+  uses defence wording.
+
+- **22 Dec 2026 — Private Market: hotels, companies per sector, more competitors, "Source check overdue"
+  (G10, G12, G14, G8)** — G10 ("where's hotels covered… it is showing only three"): hotel deals are filed under
+  Traveltech › Accommodation (12 deals), five of them spelt "Accomodation", which split the sub-sector; the
+  spellings now fold into one, and the Sectors find box matches "hotels", "hospitality", "homestays" and each
+  sector's reviewed words. G12 ("look at the name of the companies in that sector"): Sector news lists, under
+  each chosen sector, every company with a captured deal there, newest first, each opening its card. G14 ("more
+  than four… more on the private side"): the company AI now asks for 8–12 peers, Indian private startups first,
+  keeps up to 12, and refreshes a reading made under the old prompt on its next open (within the daily limit).
+  G8: the funding list was refreshed only every 36–48 hours because Sattva's copy has stalled and Glow's own
+  Inc42 read waited 36 hours; it now starts after 8 hours, so the page's 12-hour "Source check overdue" should
+  clear. The client's wider question (are deals fully covered, any paid source?) is still with Vipul and Chira.
 
 - **22 Dec 2026 — GitHub timers off for 13 jobs that now run on Munshot** — Munshot ran a full day on
   its timers (21 Dec 12:33 IST to 22 Dec 13:30 IST: 206 runs, all saved). #1722 (merged) removed the

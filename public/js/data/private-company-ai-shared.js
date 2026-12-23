@@ -20,7 +20,13 @@ export const PCAI_STALE_MS = 3 * 86_400_000;
 export const PCAI_REFRESH_COOLDOWN_MS = 10 * 60_000;
 /** The desk-wide daily allowance of model calls. A saved answer costs nothing to read. */
 export const PCAI_DAILY_LIMIT = 400;
-export const PCAI_MAX_PEERS = 8;
+// G14 (client call, Dec 2026: "I'm sure we have more than four companies in this… more on the private side"):
+// up to twelve peers, Indian private startups first. A reading made under an earlier prompt is treated as
+// due for a refresh the next time its popup opens (`PCAI_PROMPT_VERSION`), still within the daily limit.
+export const PCAI_MAX_PEERS = 12;
+export const PCAI_PROMPT_VERSION = 2;
+/** A saved reading made under an earlier prompt (no version, or a lower one). */
+export const olderPrompt = (entry) => !(Number(entry?.promptVersion) >= PCAI_PROMPT_VERSION);
 const MAX_DEALS = 12;
 
 const str = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -74,7 +80,7 @@ Answer with ONE JSON object and nothing else:
  "basis": {"description": [source numbers or empty if from your own knowledge], "businessModel": [...], "peers": [...]},
  "confidence": "high|medium|low"
 }
-Rules: up to 3 highlights; 4-8 peers, closest first (Indian startups first, then listed Indian companies, then global names); peers are real companies you are confident compete in the same market; plain words, no jargon, no marketing language.`;
+Rules: up to 3 highlights; 8-12 peers where the market has that many, closest first: Indian private startups first (at least 5 where they exist — the colleague asked for more private competitors), then listed Indian companies, then global names; never pad the list — peers are real companies you are confident compete in the same market; plain words, no jargon, no marketing language.`;
 
 const KINDS = new Set(['private', 'listed', 'global']);
 const CONF = new Set(['high', 'medium', 'low']);

@@ -167,7 +167,27 @@ const SUB_FIX = {
   'Solar Tech': ['SolarTech'],
   'Medtech': ['MedTech'],
   'Ride Hailing': ['Ride-Hailing'],
+  // G10 (client call, Dec 2026: "where's hotels covered"): hotel deals are filed under Traveltech as
+  // "Accommodation" — and five of the twelve as "Accomodation", which split the sub-sector in two.
+  Accommodation: ['Accomodation', 'Accommodations', 'Hotels & Accommodation'],
+  'Transport Tech': ['Transpor Tech', 'Transportech', 'Transport-tech'],
+  'Online Travel Agency': ['OTA', 'Online Travel Agencies'],
 };
+
+// G10: the words a reader types for a sub-sector the source names differently. The Sectors picker's find box
+// matches these as well as the name, so "hotels" or "hospitality" finds Traveltech › Accommodation. A search
+// aid only: no deal changes sector or sub-sector because of it.
+const FIND_WORDS = {
+  Accommodation: 'hotels hotel hospitality stays homestays resorts hostels lodging',
+  Hospitality: 'hotels hotel accommodation stays resorts restaurants',
+  'Online Travel Agency': 'ota travel booking hotels flights',
+  'Booking Services': 'booking travel hotels flights tickets',
+  'Travel Planning & Activities': 'tourism trips holidays experiences tours',
+  'Transport Tech': 'mobility transport travel',
+  'Ride Hailing': 'cabs taxis mobility',
+};
+/** The extra words the Sectors picker's find box matches for a sub-sector ('' when none). */
+export const subFindWords = (sub) => FIND_WORDS[SUB_ALIAS.get(subNorm(sub)) || sub] || '';
 // Letters only, lower case, one trailing plural "s" dropped: "Climate tech" = "Climate Tech",
 // "Electric Vehicle" = "Electric Vehicles".
 const subNorm = (raw) => String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/s$/, '');

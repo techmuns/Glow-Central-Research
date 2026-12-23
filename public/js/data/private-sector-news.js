@@ -3,7 +3,7 @@
 // never on a page load. A failed read is a stated failure, never an empty sector.
 import { revalidatedJson } from '../core/store.js';
 
-let data = null, state = 'idle', error = null, pending = null;
+let data = null, state = 'idle', error = null, pending = null, queued = null;
 const listeners = new Set();
 export const onChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 const emit = () => listeners.forEach((fn) => { try { fn(); } catch {} });
@@ -12,7 +12,9 @@ const emit = () => listeners.forEach((fn) => { try { fn(); } catch {} });
 // sees each new capture. Listeners hear only a change: a new file, or a read starting, failing or recovering.
 const stamp = (v) => (v ? `${v.generatedAt || ''}|${v.newsCapturedAt || ''}` : '');
 export function load() {
-  if (pending) return pending;
+  // A read asked for while one is in flight gets its own follow-up read, once: the file may have moved
+  // after the first read was sent (a page shown again, Refresh, a popup opened mid-read).
+  if (pending) return (queued ||= pending.then(() => { queued = null; return load(); }));
   const before = `${state}|${error || ''}|${stamp(data)}`;
   if (state === 'idle' || state === 'failed') { state = 'loading'; emit(); }
   pending = revalidatedJson('data/private-sector-news.json').then((value) => {

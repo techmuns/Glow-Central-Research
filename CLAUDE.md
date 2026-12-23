@@ -4472,6 +4472,23 @@ limit output; detailed is fine, just no filler"):** it runs on `DEEP_DIVE_LIMITS
 tokens (the model's ceiling), adaptive thinking, five minutes to first words, thirty in all, no
 250-word rule in either the system text or the output contract — and the idea store holds a report
 up to 1 MB with a 35-minute claim. Ask Research keeps `QA_LIMITS`. `verify-research-claude.mjs` asserts both.
+**The full report judges the BUSINESS first (22 Dec 2026, client call: "Business numbers is secondary.
+It's an outcome. The first thing is basically whether you like the business or not"; "valuation commentary
+should only be there in valuation").** The template in `data/ai-insights-live.js` opens on *The business*,
+keeps valuation out of What we like / don't like and in its own *Valuation* section, states an order book's
+cover in years of revenue (labelled derived), and asks every point what it means for the next 3–5 years.
+For the report only (`DEEP_DIVE_BACKGROUND_RULE` in `worker/research.mjs`), the writer may use background
+knowledge of what the company does and how its industry works — every such sentence tagged `[Background]`,
+listed in the sources as the AI's general knowledge, never used for a figure, date, order, guidance or
+recent event. Ask Research keeps the stricter rule. The report question's bound is 20,000 characters.
+`verify-framework-idea-view.mjs`, `verify-research-claude.mjs` and `verify-deep-dive-question.mjs` assert it.
+**Management guidance on the 5-Minute Idea popup (22 Dec 2026, G24, GLOW-OWNED; client: "copy that part
+from Screener summary … you don't have to recreate").** A box at the end of the popup
+(`ui/management-guidance.js`, `data/management-guidance.js`) copies the guidance section — quantitative,
+qualitative, or "No guidance given" — word for word from Screener's AI summary of the company's newest call
+that the PRIVATE summary collector has saved. It is paid text, so it is ON SCREEN ONLY: drawn with textContent
+for a signed-in reader the private route authorises, never in the AI report, idea store, archive or PDF, and
+hidden until collection (`SCREENER_SUMMARIES_ENABLED`, off in Glow) has saved a summary. `verify-management-guidance.mjs`.
 Only the shared system instructions have a five-minute prompt-cache breakpoint; customer
 holdings, source readings and conversation history are sent fresh and not marked for caching.
 The entire canonical provider-facing evidence packet is preserved. The key goes only to the
@@ -5992,6 +6009,15 @@ entry to `THEMES`. `verify-themes.mjs` and `verify-themes-ui.mjs` are the tests.
 programmes named in India filings/headlines) and **Stated order value** (first rupee amount, BSE+NSE copy
 counted once, other currencies never converted). **Theses → Found in the news** (C1): headlines naming an
 investor/analyst house with the theme's words, rebuilt after each capture.
+**22 Dec 2026 (client call G1/G2/G4/G5):** a theme can be made from its NAME alone — the name and its stem
+("manufactur*" = any ending; "*" only at the end of 4+ letters) and, where the name is a Private Market sector,
+that sector's reviewed words (`SECTOR_TERMS`) plus every round filed under it (`sectors`). The 24 sectors are offered
+in the dropdown as "Ready-made sectors", created on the shared store and built only when picked (so the hourly
+build is not 24 files bigger; at most 60 themes). A desk theme's Report is GENERAL: no defence wording, segments are
+the deals' own subsectors, the listed industry is name/industry matches. A year's bar (or its button) opens the deals
+behind it (`roundsBehind`) with an Excel download. Remove (two clicks) takes a company out of any theme — the built-in
+one too — for the whole desk (`exclusions` on `custom-themes:v1`, applied by the builder and at once in the browser);
+Restore undoes it, deleting a theme clears them. `verify-themes.mjs` and `verify-themes-ui.mjs` cover it.
 
 **Private Market: many publishers, one row per deal (GLOW-OWNED, 12 November 2026).** Universe tracks
 funding and M&A of Indian private companies from Inc42's table plus Entrackr, ET, Mint, Business
@@ -6072,7 +6098,7 @@ the popup's own page reader, then Claude on Bedrock files the company under an e
 quote words found verbatim in a linked page, or nothing is written (`method: 'auto'`, at most 12 a run, 60 a
 day, a company re-asked only after 7 days). A headline's backer prefix is not part of a company's name
 (`stripAttribution`: "Sachin Bansal-backed Navi" is Navi). `verify-private-company-research.mjs` is the test.
-**Inc42 fallback:** when the copied Inc42 capture's last source check is over 36 hours old (Sattva's job
+**Inc42 fallback:** when the copied Inc42 capture's last source check is over 8 hours old (36 until 22 Dec 2026, which left the page "Source check overdue" most of the day; Sattva's job
 stalled on 26 Nov 2026), `private-market-funding-copy.yml` walks Inc42 itself with the same polite collector.
 
 **Private company popup (GLOW-OWNED, 9 December 2026; the founder: "no description found" must never

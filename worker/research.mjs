@@ -33,7 +33,10 @@ const MAX_QUESTION_CHARS = 6_000;
 // up to twelve broker notes. Measured on 7 Dec 2026 across RELIANCE, HDFCBANK, TCS, LT, INFY, BEL and
 // HAL: 5,700–7,800 characters — LT and HAL were already over 6,000 and so could never be generated.
 // The deep-dive flag raises only this ceiling; MAX_BODY_BYTES still bounds the whole request.
-const MAX_DEEP_DIVE_QUESTION_CHARS = 12_000;
+// 22 Dec 2026: 20,000. The business-first template is ~8,000 characters and the brief it carries can
+// reach ~8,000 more (fundamentals ~1,500, up to twelve broker notes ~2,500, the Screener KPI table up
+// to kpiBrief's own 4,000 cap) — past 12,000 a report would be refused as "question_too_long".
+const MAX_DEEP_DIVE_QUESTION_CHARS = 20_000;
 const MAX_UPSTREAM_ERROR_BYTES = 8_000;
 const REQUEST_TIMEOUT_MS = 45_000;
 
@@ -237,10 +240,21 @@ export function validateResearchBody(body) {
   };
 }
 
-// A deep-dive report keeps every Q&A rule except the word count: its template sets its own length.
-const DEEP_DIVE_INSTRUCTIONS = SYSTEM_INSTRUCTIONS.replace(' Complete the answer within 250 words.',
-  ' This request is a complete single-company report: write it in full, in the format and depth QUESTION sets, and never shorten it to fit a word count.');
-if (DEEP_DIVE_INSTRUCTIONS === SYSTEM_INSTRUCTIONS) throw new Error('research.mjs: the Q&A word-count sentence moved; update DEEP_DIVE_INSTRUCTIONS');
+// A deep-dive report keeps every Q&A rule except two: the word count (its template sets its own
+// length) and the ban on background knowledge. The client (call of Dec 2026): "Business numbers is
+// secondary. It's an outcome. The first thing is basically whether you like the business or not" —
+// and "if you put the same thing on Claude, Claude will give you a much better answer". Plain Claude
+// is better there because it may say what the business does and how its industry works; ours could
+// not. So the report may use that background too, but only labelled [Background] and never for a
+// figure, date, order, guidance or recent event. GLOW-OWNED. Ask Research keeps the stricter rule.
+const QA_WORD_COUNT = ' Complete the answer within 250 words.';
+const QA_NO_BACKGROUND = 'Do not use general or remembered company facts as a substitute for missing dashboard data.';
+export const DEEP_DIVE_BACKGROUND_RULE = 'Every figure, date, order, guidance statement, ownership fact and recent event must come from the dashboard data. For what the company does, who its customers are, how it makes money and how its industry and competitors work, the report may also use well-established background knowledge of the business: every sentence that rests on it ends with [Background], so the reader can tell it from the dashboard data. Never use background knowledge for a number, a date, an order, guidance or a recent event, and never to fill a gap in the data.';
+const DEEP_DIVE_INSTRUCTIONS = SYSTEM_INSTRUCTIONS
+  .replace(QA_WORD_COUNT, ' This request is a complete single-company report: write it in full, in the format and depth QUESTION sets, and never shorten it to fit a word count.')
+  .replace(QA_NO_BACKGROUND, DEEP_DIVE_BACKGROUND_RULE);
+if (!SYSTEM_INSTRUCTIONS.includes(QA_WORD_COUNT)) throw new Error('research.mjs: the Q&A word-count sentence moved; update DEEP_DIVE_INSTRUCTIONS');
+if (!SYSTEM_INSTRUCTIONS.includes(QA_NO_BACKGROUND)) throw new Error('research.mjs: the background-knowledge sentence moved; update DEEP_DIVE_INSTRUCTIONS');
 
 function researchInstructions(input) {
   if (input.deepDive === true) return DEEP_DIVE_INSTRUCTIONS;

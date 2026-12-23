@@ -1704,6 +1704,19 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 /* G4 — Screener's sector-KPI (Insights) table in the 5-Minute Idea: metric rows, period columns, the
    metric name pinned while the periods scroll sideways. Token-based, so it follows light/dark. */
 .fwd-kpis { margin-top: 14px; }
+/* G24: management guidance copied from Screener's AI con-call summary — on screen only, never printed. */
+.fwd-guidance { margin-top: 14px; }
+.fwd-guidance-source a { font-weight: 700; color: var(--brand-600, #8a6a1c); text-decoration: underline; text-underline-offset: 2px; }
+.fwd-guidance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.fwd-guidance-part { border-radius: 12px; padding: 10px 12px; background: rgb(var(--surface-white, 255 255 255)); box-shadow: inset 0 0 0 1px rgb(var(--edge-slate-200, 228 221 205)); }
+.fwd-guidance-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(var(--text-slate-500, 107 104 128)); margin-bottom: 6px; }
+.fwd-guidance-points { margin: 0; padding-left: 18px; list-style: disc; font-size: 13px; line-height: 1.55; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwd-guidance-points li + li { margin-top: 4px; }
+.fwd-guidance-none { margin: 0; font-size: 12.5px; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-guidance-verdict { margin: 4px 0 6px; font-size: 13.5px; font-weight: 800; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwd-guidance-table { border-collapse: collapse; font-size: 12.5px; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.fwd-guidance-table td { padding: 4px 8px; border-bottom: 1px solid rgb(var(--edge-slate-200, 228 221 205)); color: rgb(var(--text-slate-700, 61 58 82)); }
+@media print { .fwd-guidance { display: none !important; } }
 .fwk-meta { font-size: 12px; line-height: 1.5; color: rgb(var(--text-slate-500, 107 104 128)); margin: 0 0 8px; }
 .fwk-meta a { color: rgb(var(--text-indigo-700, 67 56 202)); font-weight: 600; text-decoration: none; }
 .fwk-meta a:hover { text-decoration: underline; }
@@ -1842,6 +1855,15 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwi-thesis-box .fwi-box-head h4 { color: var(--brand-600, #4f46e5); }
 .fwi-thesis-box .fwi-box-icon { background: var(--brand-600, #4f46e5); color: #fff; }
 .fwi-thesis-box .fwi-points li { color: rgb(var(--text-slate-700, 61 58 82)); }
+/* Client call, Dec 2026: "The business" (what it does, its edge, its runway) opens the note, and valuation
+   has a box of its own below the two columns — it no longer belongs in what we like / don't like. */
+.fwi-business .fwi-para, .fwi-valuation .fwi-para { font-size: 13.5px; line-height: 1.6; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwi-business .fwi-para + .fwi-para, .fwi-valuation .fwi-para + .fwi-para { margin-top: 7px; }
+.fwi-business .fwi-box-icon, .fwi-valuation .fwi-box-icon { color: rgb(var(--surface-white, 255 255 255)); background: rgb(var(--text-slate-500, 107 104 128)); }
+.fwi-business { background: color-mix(in srgb, var(--brand-500, #6366f1) 4%, rgb(var(--surface-white, 255 255 255))); }
+.fwi-business .fwi-box-head h4 { color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwi-valuation .fwi-box-head h4 { color: rgb(var(--text-slate-600, 85 81 107)); }
+.fwi-valuation .fwi-points li { color: rgb(var(--text-slate-700, 61 58 82)); }
 .fwi-like { --fwi-ink: rgb(var(--text-emerald-700, 4 95 69)); --fwi-wash: rgb(var(--surface-emerald-50, 232 243 238)); --fwi-edge: rgb(var(--edge-emerald-200, 169 211 192) / .6); }
 .fwi-dislike { --fwi-ink: rgb(var(--text-rose-700, 153 27 27)); --fwi-wash: rgb(var(--surface-rose-50, 253 236 236)); --fwi-edge: rgb(var(--edge-rose-200, 244 180 180) / .65); }
 .fwi-box-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
@@ -2139,6 +2161,16 @@ html[data-theme="dark"] .pcp-chip { background: rgb(15 23 42 / .6); }
 .tr-pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: rgb(var(--text-slate-700, 51 65 85)); background: rgb(var(--surface-amber-50, 255 251 235)); box-shadow: inset 0 0 0 1px rgb(var(--edge-slate-200, 226 232 240)); }
 .tr-pill.is-good { background: rgb(var(--surface-emerald-50, 236 253 245)); color: #047857; }
 .tr-pill.is-bad { background: rgb(var(--surface-rose-50, 255 241 242)); color: #be123c; }
+/* G5: take a wrongly matched company out of a theme. Quiet until the row is pointed at or focused. */
+.tr-remove { margin-left: 6px; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 600; color: rgb(var(--text-slate-500, 100 116 139)); background: transparent; opacity: .45; transition: opacity .15s, color .15s, background-color .15s; }
+tr:hover .tr-remove, .tr-remove:focus-visible, .tr-remove.is-confirm { opacity: 1; }
+.tr-remove:hover, .tr-remove.is-confirm { color: #be123c; background: rgb(var(--surface-rose-50, 255 241 242)); }
+.tr-removed { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 12px; }
+/* G4: a year's bar opens the deals behind it. */
+.tr-mark.is-clickable { cursor: pointer; }
+.tr-years { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; }
+.tr-deals-modal .tr-business { min-width: 220px; max-width: 360px; white-space: normal; }
+@media print { .tr-remove, [data-tr-restore] { display: none !important; } }
 .tr-pill.is-muted { background: rgb(var(--surface-slate-50, 248 250 252)); color: rgb(var(--text-slate-500, 100 116 139)); font-weight: 600; }
 .tr-why { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
 .tr-ai-tag { display: inline-block; padding: 0 5px; border-radius: 6px; font-size: 10px; font-weight: 800; color: #1a1830; background: linear-gradient(135deg, #c3a962, #d9c48f); vertical-align: 1px; }

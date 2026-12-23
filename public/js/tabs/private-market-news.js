@@ -10,7 +10,7 @@ import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
 import * as refreshRegistry from '../core/refresh.js';
 import { revalidatedJson } from '../core/store.js';
-import { withCanonicalSectors, isSectorSet, isSubValue, sectorSetValue, sectorSetOf, sectorValueLabel, sectorValueMatches, sectorTree, subValue, sameSubItem, canonicalSectorValue } from '../data/private-sectors.js';
+import { withCanonicalSectors, isSectorSet, isSubValue, sectorSetValue, sectorSetOf, sectorValueLabel, sectorValueMatches, sectorTree, subValue, sameSubItem, canonicalSectorValue, subFindWords } from '../data/private-sectors.js';
 import * as watchlist from '../core/watchlist.js';
 import { sectorFunding, quarterRange, isFundingRound, formatUsdMn, OTHER as OTHER_SECTORS } from '../data/sector-funding.js';
 import { installChartTips } from '../ui/chart-tip.js';
@@ -21,6 +21,7 @@ import * as profiles from '../data/private-company-profiles.js';
 import { profileKey, roundsFor, safeHttpUrl } from '../data/private-company-profiles-shared.js';
 import { peersFor } from '../data/private-peers.js';
 import * as sectorNews from '../data/private-sector-news.js';
+import { SECTOR_TERMS } from '../data/private-sector-terms.js';
 import { familySectors, unplacedWhy } from '../data/family-private-sectors.js';
 import * as companyAi from '../data/private-company-ai.js';
 import * as research from '../data/private-company-research.js';
@@ -35,7 +36,7 @@ const SECTION_TITLE = { rounds: 'Funding rounds', sectors: 'Funding by sector', 
 // B2: the funding-by-sector chart above the table — open or closed, dollars or deal count, one or two years.
 // A display preference, remembered on this device; nothing about the data.
 const CHART_KEY = 'glow:private-market:sector-chart:v1';
-let chart = (() => { try { const v = JSON.parse(localStorage.getItem(CHART_KEY) || 'null'); if (v && typeof v === 'object') return { open: v.open === true, measure: v.measure === 'count' ? 'count' : 'usd', quarters: v.quarters === 4 ? 4 : 8 }; } catch {} return { open: false, measure: 'usd', quarters: 8 }; })();
+let chart = (() => { try { const v = JSON.parse(localStorage.getItem(CHART_KEY) || 'null'); if (v && typeof v === 'object') return { open: v.open === true, measure: v.measure === 'count' ? 'count' : 'usd', quarters: [4, 8, 12].includes(v.quarters) ? v.quarters : 8 }; } catch {} return { open: false, measure: 'usd', quarters: 8 }; })();
 const saveChart = () => { try { localStorage.setItem(CHART_KEY, JSON.stringify(chart)); } catch {} };
 let offChart = null;
 // GLOW-OWNED SCOPE. Universe is every funding record Inc42 reported; Portfolio narrows to the family's
@@ -410,13 +411,14 @@ function sectorPicker(rows) {
       const isChosen = (sector, sub) => [...chosen].some(item => sameSubItem(item, sector, sub));
       const node = n => {
         const whole = chosen.has(n.sector), some = n.subs.some(s => isChosen(n.sector, s.name));
-        return `<div data-sector-node="${esc(n.sector)}">
+        // G10: the find box also reads a sector's reviewed words and a sub-sector's search words.
+        return `<div data-sector-node="${esc(n.sector)}" data-find="${esc([n.sector, ...(SECTOR_TERMS[canonicalSectorValue(n.sector)] || SECTOR_TERMS[n.sector] || [])].join(' ').toLowerCase())}">
           <div class="flex items-center gap-2 rounded-md px-2 py-1 text-sm text-slate-700 hover:bg-slate-50">
             <label class="flex min-w-0 flex-1 items-center gap-2"><input type="checkbox" class="accent-indigo-600" data-sector-box value="${esc(n.sector)}"${whole ? ' checked' : ''}><span class="truncate">${esc(n.sector)}</span></label>
             <span class="text-xs tabular-nums text-slate-400">${n.count}</span>
             ${n.subs.length ? `<button type="button" data-sector-expand aria-expanded="${some ? 'true' : 'false'}" title="Show its sub-sectors" class="rounded px-1 text-xs font-semibold text-indigo-600 hover:bg-indigo-50">${some ? '▾' : '▸'} ${n.subs.length}</button>` : ''}
           </div>
-          <div data-sector-subs class="ml-6 border-l border-slate-100 pl-2"${some ? '' : ' hidden'}>${n.subs.map(s => `<label data-sub-row class="flex items-center gap-2 rounded-md px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-50">
+          <div data-sector-subs class="ml-6 border-l border-slate-100 pl-2"${some ? '' : ' hidden'}>${n.subs.map(s => `<label data-sub-row data-find="${esc(`${s.name} ${subFindWords(s.name)}`.toLowerCase())}" class="flex items-center gap-2 rounded-md px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-50">
             <input type="checkbox" class="accent-indigo-600" data-sub-box value="${esc(subValue(n.sector, s.name))}"${whole || isChosen(n.sector, s.name) ? ' checked' : ''}><span class="truncate">${esc(s.name)}</span><span class="ml-auto tabular-nums text-slate-400">${s.count}</span></label>`).join('')}</div></div>`;
       };
       menu.innerHTML = `<p class="text-xs font-semibold text-slate-700">Choose sectors, or open one to pick its sub-sectors</p>
@@ -455,10 +457,14 @@ function sectorPicker(rows) {
         const q = e.target.value.trim().toLowerCase();
         menu.querySelectorAll('[data-sector-node]').forEach(n => {
           const hit = n.dataset.sectorNode.toLowerCase().includes(q);
-          let subHit = false;
+          // A sector's own reviewed words ("hotels" in Traveltech) show it; a sub-sector they name is opened.
+          const termHit = !!q && !hit && (n.dataset.find || '').includes(q);
+          const rows = [...n.querySelectorAll('[data-sub-row]')];
+          const rowHit = (row) => !!q && (row.dataset.find || row.textContent.toLowerCase()).includes(q);
+          const subHit = !hit && rows.some(rowHit);
           // The `hidden` utility, not the attribute: a row's own `flex` class would win over [hidden].
-          n.querySelectorAll('[data-sub-row]').forEach(row => { const m = !q || hit || row.textContent.toLowerCase().includes(q); row.classList.toggle('hidden', !m); subHit ||= !!q && !hit && m; });
-          n.classList.toggle('hidden', !!q && !hit && !subHit);
+          rows.forEach(row => row.classList.toggle('hidden', !(!q || hit || rowHit(row) || (termHit && !subHit))));
+          n.classList.toggle('hidden', !!q && !hit && !subHit && !termHit);
           if (subHit) n.querySelector('[data-sector-subs]').hidden = false;
         });
       });
@@ -487,6 +493,9 @@ function headline(data) {
   return `<p class="sfc-head"><b>${esc(formatUsdMn(usd))}</b> raised in <b>${deals.toLocaleString('en-IN')}</b> rounds · ${esc(data.quarters[0]?.label || '')} – ${esc(data.quarters.at(-1)?.label || '')}</p>`;
 }
 const webSectors = rows => rows.filter(r => r.filledFields?.sector === 'web').length;
+// G6 (client call, Dec 2026: "maybe we could extend the timeline"): 1, 2 or 3 years. Not further: the
+// captured deals thin out before 2024 (339 in 2023 against 967 in 2024), so a fourth year would read as
+// a funding slump when it is thinner coverage.
 function chartCard(all) {
   if (section !== 'sectors') return { btn: '', html: '' };
   const data = sectorFunding(all, { today: istToday(), quarters: chart.quarters, measure: chart.measure });
@@ -499,7 +508,7 @@ function chartCard(all) {
         ${headline(data)}</div>
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-measure', 'usd', 'Amount ($)', chart.measure === 'usd')}${seg('data-fund-measure', 'count', 'Number of deals', chart.measure === 'count')}</div>
-        <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-quarters', '4', '1 year', chart.quarters === 4)}${seg('data-fund-quarters', '8', '2 years', chart.quarters === 8)}</div>
+        <div class="inline-flex rounded-lg bg-slate-50 p-0.5 ring-1 ring-slate-200">${seg('data-fund-quarters', '4', '1 year', chart.quarters === 4)}${seg('data-fund-quarters', '8', '2 years', chart.quarters === 8)}${seg('data-fund-quarters', '12', '3 years', chart.quarters === 12)}</div>
       </div>
     </div>
     <div class="mt-3">${sectorFundingChartHtml(data)}</div>
@@ -580,14 +589,37 @@ function sectorNewsPanel(scope, rows, holdingOf = () => null) {
       ${shown.map(x => `<tr class="border-t border-slate-100"><td class="${td} whitespace-nowrap text-xs font-semibold text-slate-700">${esc(x)}</td><td class="${td} text-xs text-slate-700">${(family.bySector.get(x) || []).map(c => { const why = c.from === 'deal' ? 'Sector from its own captured funding round' : `Sector from the reviewed list: ${c.basis || ''}`; const url = c.source && safeUrl(c.source); return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="underline decoration-dotted underline-offset-2 hover:text-indigo-700" title="${esc(`${why} — source`)}">${esc(c.name)}</a>` : `<span title="${esc(why)}">${esc(c.name)}</span>`; }).join(', ')}</td></tr>`).join('')}
       ${family.unknown.length ? `<tr class="border-t border-slate-100" data-sector-news-unknown><td class="${td} whitespace-nowrap text-xs font-semibold text-slate-500">Not known</td><td class="${td} text-xs text-slate-500">${family.unknown.map(n => { const why = unplacedWhy(n); return why ? `<span title="${esc(why)}" class="underline decoration-dotted underline-offset-2">${esc(n)}</span>` : esc(n); }).join(', ')}</td></tr>` : ''}
     </tbody></table></div>` : '';
+  // G12 (client call, Dec 2026: "look at the name of the companies in that sector"): under Watchlist and
+  // Universe, the companies whose captured deals are filed under each chosen sector — newest deal first,
+  // each opening its company card. Open when a sector is chosen; folded under "All sectors".
+  const sectorCompanies = family ? '' : (() => {
+    const by = new Map();
+    for (const r of rows) {
+      if (!shown.includes(r.sector) || !r.company) continue;
+      const k = profileKey(r.company), m = by.get(r.sector) || new Map(), hit = m.get(k);
+      const when = r.dateISO || '';
+      if (!hit) m.set(k, { name: r.company, deals: 1, latest: when }); else { hit.deals += 1; if (when > hit.latest) hit.latest = when; }
+      by.set(r.sector, m);
+    }
+    const list = shown.map(x => [x, [...(by.get(x)?.values() || [])].sort((a, b) => b.latest.localeCompare(a.latest) || a.name.localeCompare(b.name))]).filter(([, cs]) => cs.length);
+    if (!list.length) return '';
+    const n = list.reduce((a, [, cs]) => a + cs.length, 0), SHOW = 24;
+    const names = (x, cs) => cs.map((c, i) => `<button type="button" data-sector-company="${esc(c.name)}" class="${i >= SHOW ? 'hidden ' : ''}mr-1 mb-1 inline-block rounded-md bg-slate-50 px-1.5 py-0.5 text-xs text-slate-700 ring-1 ring-slate-100 hover:bg-indigo-50 hover:text-indigo-700" title="${esc(`${c.deals} deal${c.deals === 1 ? '' : 's'} · latest ${day(c.latest) || 'undated'}`)}">${esc(c.name)}</button>`).join('')
+      + (cs.length > SHOW ? `<button type="button" data-sector-company-more class="mb-1 inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">Show all ${cs.length}</button>` : '');
+    return `<details data-sector-news-companies class="mt-3 rounded-xl ring-1 ring-slate-100"${chosen.length ? ' open' : ''}><summary class="cursor-pointer select-none px-3 py-2 text-xs font-semibold text-slate-700">Companies in ${chosen.length === 1 ? esc(chosen[0]) : 'these sectors'} (${n})</summary>
+      <table class="w-full text-left"><thead class="bg-slate-50"><tr><th scope="col" class="${th}">Sector</th><th scope="col" class="${th}">Companies with a captured deal</th></tr></thead><tbody>${list.map(([x, cs]) => `<tr class="border-t border-slate-100"><td class="${td} whitespace-nowrap text-xs font-semibold text-slate-700">${esc(x)} <span class="font-normal text-slate-400">${cs.length}</span></td><td class="${td}">${names(x, cs)}</td></tr>`).join('')}</tbody></table></details>`;
+  })();
   const html = card(`<div class="mt-2 flex flex-wrap items-center gap-3">${picker}<span class="text-xs text-slate-500" title="${esc(`News read ${time(m.newsCapturedAt)}${scopeNote ? ` · ${scopeNote}` : ''}${unread.length ? ` · No word list yet for: ${unread.join(', ')}` : ''}`)}">${items.length < total ? `Newest ${items.length} of ${total} headlines` : `${items.length} headlines`} · last ${m.windowDays} days</span></div>
     ${table}
-    ${companyTable}
+    ${companyTable}${sectorCompanies}
     `);
   return { btn, html };
 }
 function wireNewsPanel(root) {
   offNewsPanel?.(); offNewsPanel = null;
+  // G12: a company in the sector list opens its card; "Show all" lists the rest of that sector.
+  root.querySelectorAll('[data-sector-company]').forEach(b => b.addEventListener('click', () => { void openPrivateCompany(b.dataset.sectorCompany); }));
+  root.querySelectorAll('[data-sector-company-more]').forEach(b => b.addEventListener('click', () => { b.parentElement.querySelectorAll('[data-sector-company].hidden').forEach(x => x.classList.remove('hidden')); b.remove(); }));
   const box = root.querySelector('[data-sector-news-select]');
   if (box) {
     // Keep the dropdown open across the repaint a tick causes, so several sectors can be ticked in a row.
@@ -672,7 +704,7 @@ function paint() {
   // Funding period: quick picks plus a From–To range, on each deal's own funding date (funding-period.js).
   const today = istToday(), days = rows.map(fundingDay).filter(Boolean).sort();
   const periodFilter = { label:'Funding period', value:PERIOD_DEFAULT[scope],
-    options:PERIOD_PICKS.map(({ value, label }) => ({ value, label:value === 'latest' ? `Latest week (to ${weekEnd})` : label })),
+    options:PERIOD_PICKS.map(({ value, label }) => ({ value, label:value === 'latest' ? `Latest week (to ${weekEnd})` : value === 'ytd' ? `Year to date (from 1 Jan ${today.slice(0, 4)})` : label })),
     normalizeValue:normalizePeriod, accepts:isRangeValue, optionFor:value => ({ value, label:rangeLabel(value) }),
     match:periodMatcher({ today, weekEnd }) };
   const periodRange = rangeControl({ today, weekEnd, min:days[0] || '', max:[days.at(-1) || '', today].sort().at(-1) });

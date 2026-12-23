@@ -101,3 +101,20 @@ console.log('PASS private sectors: one name per sector, unknown kept, different 
   assert.equal(n('Social Ecommerce'), 'Social Commerce');
   assert.notEqual(n('Robotics'), n('Robotics Process Automation'), 'robotics is not folded into RPA');
 }
+
+// G10 (client call, Dec 2026: "where's hotels covered"): hotel deals are Traveltech › Accommodation, and the
+// source's "Accomodation" spelling is the same sub-sector; "hotels" and "hospitality" find it in the picker.
+{
+  const { subsectorNamer, subIdentity, subFindWords } = await import('../public/js/data/private-sectors.js');
+  const n = subsectorNamer([{ subsector: 'Accomodation' }, { subsector: 'Accomodation' }, { subsector: 'Accommodation' }]);
+  assert.equal(n('Accomodation'), 'Accommodation'); assert.equal(subIdentity('Accomodation'), subIdentity('Accommodation'));
+  assert.equal(n('Transpor Tech'), 'Transport Tech'); assert.equal(n('OTA'), 'Online Travel Agency');
+  for (const q of ['hotels', 'hospitality', 'homestays']) assert(subFindWords('Accomodation').includes(q), q);
+  assert.equal(subFindWords('Lending'), '', 'no words are made up for other sub-sectors');
+  // The shipped capture: every hotel deal reaches one Accommodation sub-sector.
+  const cap = JSON.parse(readFileSync(new URL('../public/data/private-market-news.json', import.meta.url), 'utf8'));
+  const { withCanonicalSectors } = await import('../public/js/data/private-sectors.js');
+  const subs = new Set(withCanonicalSectors(cap.deals).filter((r) => /^accom+odation$/i.test(String(r.subsectorAsPublished || r.subsector || ''))).map((r) => r.subsector));
+  assert(subs.size <= 1 && (!subs.size || subs.has('Accommodation')), [...subs].join(', '));
+  console.log('PASS private sectors G10: "Accomodation" folds into Accommodation, and hotels/hospitality find it');
+}

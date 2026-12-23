@@ -2,7 +2,7 @@
 // Provider transport fixtures only. No real credentials, paid calls or accuracy claims.
 import assert from 'node:assert/strict';
 import { buildClaudeRequest, CLAUDE_MODEL, BEDROCK_REGION, bedrockConfig, bedrockConfigured, claudeCredential, consumeClaudeStream, QA_LIMITS, DEEP_DIVE_LIMITS } from '../worker/research-claude.mjs';
-import { handleResearch, researchConfigured, providerEvidence } from '../worker/research.mjs';
+import { handleResearch, researchConfigured, providerEvidence, DEEP_DIVE_BACKGROUND_RULE } from '../worker/research.mjs';
 import { modelScenarios, scenarioBody } from './lib/research-model-scenarios.mjs';
 import { checkClaudeAccess, claudeKeyFormat } from './check-research-claude-access.mjs';
 
@@ -292,6 +292,23 @@ try {
   assert(!/250 words|220/.test(deepContract), 'the report contract sets no word count');
   assert(!/within 250 words/.test(sent.system[0].text), 'the report instructions set no word count');
   assert.match(sent.system[0].text, /never shorten it to fit a word count/);
+  // Client call, Dec 2026: the report judges the business first and may say what the business does from
+  // background knowledge — only labelled [Background], never for a figure, date, order or guidance.
+  assert(sent.system[0].text.includes(DEEP_DIVE_BACKGROUND_RULE), 'the report may use labelled background knowledge');
+  assert(!/Do not use general or remembered company facts/.test(sent.system[0].text), 'the Q&A ban on background is lifted for the report only');
+  assert.match(deepContract, /Judge the business first and the numbers second/);
+  assert.match(deepContract, /\[Background\]; never use it for a number, a date, an order, guidance or a recent event/);
+  assert(!/every bullet carries a figure/.test(deepContract), 'no rule forces a figure into every bullet');
+  // The business-first template plus its brief can pass 12,000 characters; the report's own bound is 20,000.
+  globalThis.fetch = async () => response(full);
+  const longQuestion = 'Write the report. '.repeat(900);
+  assert(longQuestion.length > 12_000 && longQuestion.length < 20_000);
+  const longDeep = await handleResearch(request({ ...body, question: longQuestion, deepDive: true }), env);
+  assert.notEqual(longDeep.status, 400, 'a long report question is accepted');
+  const tooLong = await handleResearch(request({ ...body, question: 'x'.repeat(20_001), deepDive: true }), env);
+  assert.equal(tooLong.status, 400, 'the report question stays bounded');
+  const longQa = await handleResearch(request({ ...body, question: longQuestion }), env);
+  assert.equal(longQa.status, 400, 'a Q&A question keeps its own, smaller bound');
   globalThis.fetch = async (_url, options) => { sent = JSON.parse(options.body); return response(reportFrames); };
   const qa = await events(await handleResearch(request(), env));
   assert.equal(qa.at(-1).type, 'error', 'a Q&A answer keeps its display limit');
@@ -299,6 +316,8 @@ try {
   assert.deepEqual(sent.thinking, { type: 'disabled' }, 'a Q&A answer writes at once');
   assert.match(JSON.parse(sent.messages[0].content).OUTPUT_CONTRACT, /within 250 words/);
   assert.match(sent.system[0].text, /within 250 words/);
+  assert.match(sent.system[0].text, /Do not use general or remembered company facts/, 'Ask Research keeps the stricter rule');
+  assert(!sent.system[0].text.includes('[Background]'), 'Ask Research is never told it may use background knowledge');
   // The report waits longer for its first words (a 90,000-character evidence packet), the Q&A does not.
   const waits = [];
   const realSetTimeout = globalThis.setTimeout;

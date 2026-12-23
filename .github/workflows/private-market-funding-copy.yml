@@ -41,13 +41,16 @@ jobs:
 
       # Fallback (10 Dec 2026): Sattva's capture stopped on 26 Nov and nothing here noticed, so the table
       # stood still for two weeks while every run reported "unchanged". When the file's own last source
-      # check is older than 36 hours (Sattva walks every six), Glow reads Inc42 itself with the same
+      # check is older than 8 hours (Sattva walks every six), Glow reads Inc42 itself with the same
       # polite collector: at most 32 requests a walk, one walk per six hours, a 24-hour cooldown on any
       # refusal. A newer Sattva capture still replaces the file on a later run.
+      # 22 Dec 2026 (client call G8): 36 hours left the page reading "Source check overdue" (its bar is 12
+      # hours) for most of every day — the file moved every 36–48 hours. At 8 hours a stalled copy is
+      # walked about three times a day, still within the collector's own six-hour spacing.
       - name: Read Inc42 directly when the copy has stalled
         run: |
-          if node -e "const d=require('./public/data/private-market-news.json');process.exit(Date.now()-Date.parse(d.sourceCheckedAt||0)>36*3600e3?0:1)"; then
-            echo "The copied capture is over 36 hours old; walking Inc42 directly."
+          if node -e "const d=require('./public/data/private-market-news.json');process.exit(Date.now()-Date.parse(d.sourceCheckedAt||0)>8*3600e3?0:1)"; then
+            echo "The copied capture is over 8 hours old; walking Inc42 directly."
             node scripts/collect-private-market-news.mjs
           else
             echo "The copied capture is current; no direct walk."

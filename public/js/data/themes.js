@@ -219,7 +219,11 @@ export const programmesOf = (theme, text) => (theme.programmes || []).filter((p)
 // built by the same tracker. A custom theme has no buyer rule (that is the defence theme's B2B2G screen),
 // so its companies are read from the words in their own filings and in headlines — said on the screen.
 const escRe = (v) => String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const anyOf = (list, flags) => new RegExp(`(?<![\\w-])(?:${list.map(escRe).join('|')})(?![\\w-])`, flags);
+// "manufactur*" (G2: a theme made from its name alone) matches the stem with any ending.
+const wordRe = (w) => (w.endsWith('*') ? `${escRe(w.slice(0, -1))}[\\w-]*` : escRe(w));
+const anyOf = (list, flags) => new RegExp(`(?<![\\w-])(?:${list.map(wordRe).join('|')})(?![\\w-])`, flags);
+/** A word as a reader sees it: "manufactur*" reads "manufactur… (any ending)". */
+export const wordLabel = (w) => (String(w).endsWith('*') ? `${String(w).slice(0, -1)}… (any ending)` : String(w));
 // A short word typed in capitals ("IT", "EV", "GCC") is an acronym and counts only in capitals — "it" is not
 // IT, exactly as the form says; every other word or phrase matches in any case. Both halves answer .test().
 const SHORT_CAPS = /^[A-Z0-9&]{2,5}$/;
@@ -237,12 +241,14 @@ export function themeFromDefinition(def) {
   return {
     id: def.id, label: def.label, short: def.label, custom: true, createdBy: def.createdBy || null, createdAt: def.createdAt || null,
     askedBy: `Created on the dashboard${def.createdBy ? ` by ${def.createdBy}` : ''}${def.createdAt ? ` on ${String(def.createdAt).slice(0, 10)}` : ''}.`,
-    include: def.include || `Companies and news that carry the words: ${def.words.join(', ')}.`,
+    include: def.include || `Companies and news that carry the words: ${def.words.map(wordLabel).join(', ')}${def.sectors?.length ? `; and every funding round filed under ${def.sectors.join(', ')} in Private Market` : ''}.`,
     exclude: def.exclude || (def.excludeWords?.length ? `Headlines that carry: ${def.excludeWords.join(', ')}.` : 'Nothing is kept aside.'),
     words: wordsRe(def.words), wordList: [...def.words], excludeWordList: [...(def.excludeWords || [])],
     noise: def.excludeWords?.length ? wordsRe(def.excludeWords) : NEVER,
     india: rx('\\b(?:India|Indian|Bharat|crore|Rs\\.?|₹|SEBI|RBI|NSE|BSE|Mumbai|Delhi|Bengaluru|Bangalore|Hyderabad|Chennai|Pune|Gujarat|Maharashtra)\\b'),
     nameWords: wordsRe(def.words), kpiGroups: [], privateSubsectors: NEVER,
+    // G1/G2: Private Market sectors whose funding rounds are in the theme by their own filing.
+    privateSectors: def.sectors?.length ? new Set(def.sectors) : null, sectors: [...(def.sectors || [])],
     governmentBuyers: NEVER, defencePrimes: NEVER, defenceOnlyBuyers: NEVER,
     driverWords: rx(`\\b(?:${GENERIC_DRIVERS})\\b`), blockerWords: rx(`\\b(?:${GENERIC_BLOCKERS})\\b`),
     programmes: [], thesisHouses: THEMES[0].thesisHouses, theses: [],

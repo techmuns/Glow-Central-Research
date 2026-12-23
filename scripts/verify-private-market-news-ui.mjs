@@ -16,6 +16,8 @@ const privateCompanies=[{id:'private:fixturecompany3',name:'Fixture Company 3',l
   {id:'private:unfunded',name:'Unfunded Holding',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['unfunded'],bookNames:['Unfunded Holding']},
   // B3: no captured round, but its sector is on the reviewed list.
   {id:'private:integrismedtech',name:'Integris Medtech',legalName:null,aliases:[],categories:['private-investment'],isins:[],securityKeys:['integris-medtech'],bookNames:['Integris Medtech']}];
+// A slow read (a busy runner): a later request made while it is in flight must still see a newer file.
+let sectorNewsDelay=0;
 // B5: sector news, as scripts/build-private-sector-news.mjs writes it.
 const sectorNewsFile={version:1,newsCapturedAt:'2026-12-07T10:00:00Z',windowDays:30,keepPerSector:30,sectors:{Healthtech:{count:2,items:[{id:'h1',title:'Hospitals add <b>beds</b> as diagnostics demand grows',url:'https://example.com/h1',publisher:'Mint',at:'2026-12-06T08:00:00Z',term:'diagnostics'},{id:'h2',title:'Medtech exports rise',url:'https://example.com/h2',publisher:'Economic Times',at:'2026-12-05T08:00:00Z',term:'Medtech'}]},AI:{count:0,items:[]}}};
 capture.generatedAt=new Date().toISOString();capture.sourceCheckedAt=capture.generatedAt;capture.archive.complete=true;
@@ -48,7 +50,7 @@ window.fixtureReady=true;</script>`;
 // The AI company lookup (/api/private-company-ai) answered by a stub: a saved copy per company, and a
 // generated answer after a short delay — the popup must show the captured data first, then the AI reading.
 const aiSaved=new Map(),aiPosts=[];let aiDelayMs=400;
-const aiEntry=name=>({name,generatedAt:new Date().toISOString(),model:'global.anthropic.claude-sonnet-5',
+const aiEntry=name=>({name,generatedAt:new Date().toISOString(),promptVersion:2,model:'global.anthropic.claude-sonnet-5',
   profile:{description:`${name} runs an <b>online</b> clinic network for small Indian towns.`,businessModel:'B2C: patients pay per consultation.',customers:'Families in tier-2 towns',sector:'Healthtech',subsector:null,founded:'2021',headquarters:'Pune',founders:[],
     highlights:[{text:'Raised a seed round to add 40 clinics.',sources:[2]}],
     peers:[{name:'Practo',kind:'private',country:'India',whatTheyDo:'Doctor booking app',whySimilar:'Online consultations'},{name:'Apollo Hospitals',kind:'listed',country:'India',whatTheyDo:'Hospital chain with tele-health',whySimilar:'Same patients'},{name:'Teladoc',kind:'global',country:'US',whatTheyDo:'Virtual care',whySimilar:'Same model abroad'}],
@@ -66,7 +68,7 @@ const server=createServer((req,res)=>{
     if(req.method==='GET'){const name=new URL(req.url,'http://localhost').searchParams.get('name');const entry=aiSaved.get(name.toLowerCase())||null;res.end(JSON.stringify({ok:true,configured:true,entry,generating:false}));return;}
     let body='';req.on('data',c=>body+=c);req.on('end',()=>{const input=JSON.parse(body||'{}');aiPosts.push(input);const entry=aiEntry(input.name);setTimeout(()=>{aiSaved.set(input.name.toLowerCase(),entry);res.end(JSON.stringify({ok:true,generated:true,entry}));},aiDelayMs);});return;}
   if(pathname==='/api/private-deals/refresh'&&req.method==='POST'){dealDispatches++;res.setHeader('content-type','application/json');res.end(JSON.stringify({ok:true,dispatched:true,reason:'dispatched'}));return;}
-  if(pathname==='/data/private-sector-news.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(sectorNewsFile));return;}
+  if(pathname==='/data/private-sector-news.json'){const body=JSON.stringify(sectorNewsFile);res.setHeader('content-type','application/json');setTimeout(()=>res.end(body),sectorNewsDelay);return;}
   if(pathname==='/data/private-deals.json'){res.setHeader('content-type','application/json');res.end(JSON.stringify(newsDeals));return;}
   if(pathname==='/data/private-market-news.json'){reads++;res.setHeader('content-type','application/json');if(unavailable){res.writeHead(503);res.end('{}');}else res.end(JSON.stringify(capture));return;}
   const path=resolve(root,`.${pathname}`);if(!path.startsWith(root+sep)){res.writeHead(404);res.end();return;}
@@ -184,8 +186,20 @@ try{
   await pickSector('Healthtech');
   assert.equal(await page.locator('[data-sector-news] [data-sector-news-item]').count(),2);
   assert.match(await page.locator('[data-sector-news-select] summary').innerText(),/Sector: Healthtech/);
-  assert.match(await page.locator('[data-sector-news] thead').innerText(),/Date\s+Headline\s+Sector\s+Source/i,'the headlines are a table');
+  assert.match(await page.locator('[data-sector-news] thead').first().innerText(),/Date\s+Headline\s+Sector\s+Source/i,'the headlines are a table');
   assert.equal(await page.locator('[data-sector-news] [data-sector-news-item] b').count(),0,'escaped headline');
+  // G12: the companies whose deals are filed under the chosen sector, newest first, each opening its card.
+  const comp=page.locator('[data-sector-news-companies]');
+  assert(await comp.evaluate(e=>e.open),'open when a sector is chosen');
+  assert.match(await comp.locator('summary').innerText(),/Companies in Healthtech \(250\)/);
+  assert.equal(await comp.locator('[data-sector-company]:visible').count(),24,'the first 24, then Show all');
+  await comp.locator('[data-sector-company-more]').click();
+  assert.equal(await comp.locator('[data-sector-company]:visible').count(),250,'Show all lists the rest');
+  sectorNewsDelay=1500;
+  await comp.locator('[data-sector-company="Fixture Company 0"]').click();
+  await page.locator('#modal-content [data-pcp]').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#modal-content [data-pcp]').waitFor({state:'detached'});
   // A newer sector-news capture reaches an open page on return to it (and on the 5-minute tick and
   // Refresh), not only on the first read.
   sectorNewsFile.newsCapturedAt='2026-12-07T11:00:00Z';sectorNewsFile.generatedAt='2026-12-07T11:01:00Z';
@@ -193,6 +207,7 @@ try{
   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
   await page.waitForFunction(()=>document.querySelectorAll('[data-sector-news] [data-sector-news-item]').length===3,null,{timeout:10000});
   assert.match(await page.locator('[data-sector-news]').innerText(),/Diagnostics chain opens new labs/,'the newer capture is shown without a reload');
+  sectorNewsDelay=0;
   await page.evaluate(()=>{window.fixture.tab.destroy();window.fixture.tab.render({root:document.querySelector('#root'),scope:'universe'});});
   assert.equal(await page.locator('[data-sector-news]').count(),0,'Funding rounds shows the deals, not the news');
   // A company the daily collection found no description for still gets one: the AI lookup (never
@@ -209,7 +224,7 @@ try{
   assert.equal(await page.locator('tbody tr[data-row-key]').count(),1,'Search reaches retained history beyond mounted rows');
   await search.fill('');
   // From–To on the deal's own funding date: rows, the count and the export follow one value.
-  assert.deepEqual(await period.locator('option').evaluateAll(o=>o.map(x=>x.value)),['latest','1m','3m','6m','12m','all'],'Quick picks replace the roundup-year list');
+  assert.deepEqual(await period.locator('option').evaluateAll(o=>o.map(x=>x.value)),['latest','ytd','1m','3m','6m','12m','all'],'Quick picks replace the roundup-year list');
   const from=page.getByLabel('Funding from',{exact:true}),to=page.getByLabel('Funding to',{exact:true});
   await from.fill('2019-12-01');await to.fill('2020-02-01');
   assert.equal(await period.inputValue(),'range:2019-12-01:2020-02-01','A typed range becomes the period');
@@ -222,6 +237,9 @@ try{
   await to.fill('2026-10-01');await from.fill('2026-10-20');
   assert.equal(await period.inputValue(),'range:2026-10-01:2026-10-20','Reversed ends are swapped');assert.equal(await from.inputValue(),'2026-10-01');
   assert.match(await page.locator('main').innerText(),/499 of 500/);
+  // G9 (client call, Dec 2026): Year to date fills 1 January of today's year in India, to today.
+  await period.selectOption('ytd');{const year=new Date(Date.now()+330*60000).toISOString().slice(0,4);assert.equal(await from.inputValue(),`${year}-01-01`,'Year to date starts on 1 January');
+    assert.match(await period.locator('option[value="ytd"]').innerText(),new RegExp(`Year to date \\(from 1 Jan ${year}\\)`),'and says so in the dropdown');}
   await period.selectOption('12m');assert(await from.inputValue(),'A quick pick shows its own From date');assert.match(await page.locator('main').innerText(),/499 of 500/);
   await period.selectOption('all');assert.equal(await from.inputValue(),'');
   await period.selectOption('latest');
@@ -252,6 +270,10 @@ try{
   assert(await aiNode.isVisible(),'AI stays for a matching sub-sector');
   assert(!(await page.locator('[data-sector-menu] [data-sector-node="Healthtech"]').isVisible()),'a sector with no match hides');
   assert(!(await aiNode.locator('[data-sub-box][value="AI › Application Layer"]').isVisible()),'a non-matching sub-sector really hides');
+  // G10: a sector's own reviewed words find it ("telemedicine" is a Healthtech word).
+  await page.locator('[data-sector-find]').fill('telemedicine');
+  assert(await page.locator('[data-sector-menu] [data-sector-node="Healthtech"]').isVisible(),'a sector word finds its sector');
+  assert(!(await aiNode.isVisible()),'and nothing else');
   // Healthtech's deals with no sub-sector are their own child, so its children add up to the sector.
   await page.locator('[data-sector-find]').fill('');
   const htNode=page.locator('[data-sector-menu] [data-sector-node="Healthtech"]');

@@ -4,7 +4,7 @@
 // keeps the committed file as it is — never an empty list, which would drop every theme's tracker.
 import { readFileSync, writeFileSync, existsSync, renameSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { validCustomThemes, CUSTOM_THEMES_FILE } from '../public/js/data/custom-themes-shared.js';
+import { validCustomThemes, validExclusions, CUSTOM_THEMES_FILE } from '../public/js/data/custom-themes-shared.js';
 
 const base = process.env.CUSTOM_THEMES_BASE;
 const out = resolve(import.meta.dirname, '..', 'public/data/themes', CUSTOM_THEMES_FILE);
@@ -19,7 +19,9 @@ try {
   process.exit(0);
 }
 const themes = validCustomThemes(body);
-const doc = { _provenance: 'The desk’s own themes, created on the dashboard (News · Themes · New theme) and copied from the shared store by scripts/sync-custom-themes.mjs before each tracker build.', version: 1, revision: body.revision ?? null, updatedAt: body.updatedAt ?? null, themes };
+const doc = { _provenance: 'The desk’s own themes, created on the dashboard (News · Themes · New theme) and copied from the shared store by scripts/sync-custom-themes.mjs before each tracker build.', version: 1, revision: body.revision ?? null, updatedAt: body.updatedAt ?? null, themes,
+  // G5: companies the desk took out of a theme — the tracker leaves them out of every count.
+  exclusions: validExclusions(body) };
 const next = `${JSON.stringify(doc, null, 1)}\n`;
 if (existsSync(out) && readFileSync(out, 'utf8') === next) { console.log(`custom-themes.json unchanged: ${themes.length} theme(s)`); process.exit(0); }
 writeFileSync(`${out}.tmp`, next); renameSync(`${out}.tmp`, out);

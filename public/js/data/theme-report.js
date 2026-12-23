@@ -11,6 +11,7 @@
 //     research (a reviewed fixture with the page and the words it was read from), or from the desk's saved
 //     AI reading of the company — each labelled with where it came from. Unknown stays unknown.
 import { cityByName, cityInText } from './india-cities.js';
+import { themeFromDefinition } from './themes.js';
 
 // Display stages, earliest first. Several round types fold into one stage; the round type stays on the row.
 export const STAGES = Object.freeze([
@@ -75,7 +76,35 @@ export function companyCity(p, ai) {
 }
 
 /** Everything the report draws, from one tracker file and the desk's saved AI readings (by key). */
+/**
+ * G4 (client call, Dec 2026: "if I want to look at that total 35 deals in 2026… which are 35 companies, what
+ * name, business, how much they have raised, some kind of simple summary table"): the funding rounds behind a
+ * year's total — exactly the rounds the chart counts (funding, not talks), newest first. `year` null is every
+ * year. The business line is the company's own words as captured (what it makes, its site's description),
+ * else the sector its deals report; nothing is written here.
+ */
+export function roundsBehind(d, { year = null, stage = null } = {}) {
+  const out = [];
+  for (const p of d?.private || []) {
+    const business = p.facts?.what?.text || p.about?.text || [p.sector, p.subsector].filter(Boolean).join(' · ') || null;
+    for (const r of p.rounds || []) {
+      if ((r.kind || 'funding') !== 'funding' || r.status === 'talks') continue;
+      const st = stageOf(r.stage);
+      if (year && yearOf(r.date) !== String(year)) continue;
+      if (stage && st !== stage) continue;
+      out.push({ date: r.date || null, company: p.name, companyKey: p.key, business, round: r.round || r.stage || null, stage: st, amount: r.amount || null,
+        currency: r.currency || null, amountValue: Number.isFinite(r.amountValue) ? r.amountValue : null, investors: r.investors || '', title: r.title || '', url: r.url || null, publisher: r.publisher || null });
+    }
+  }
+  return out.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || a.company.localeCompare(b.company));
+}
+
 export function themeReport(d, { aiByName = () => null } = {}) {
+  // A theme the desk made (G1/G2: a ready-made sector, or a name) has no buyer rule and no defence segments:
+  // it is GENERAL. Its segments are the subsectors its funding reports file each company under, and its
+  // listed industry is the companies whose name or exchange industry carries the theme's words.
+  const general = !!d?.custom;
+  const themeWords = general && Array.isArray(d.custom.words) && d.custom.words.length ? themeFromDefinition(d.custom).nameWords : null;
   const priv = d.private || [], pub = d.public || [];
   const rounds = priv.flatMap((p) => (p.rounds || []).map((r) => ({ ...r, company: p.name, companyKey: p.key, stage: stageOf(r.stage) })));
   const funding = rounds.filter((r) => (r.kind || 'funding') === 'funding' && r.status !== 'talks');
@@ -114,15 +143,21 @@ export function themeReport(d, { aiByName = () => null } = {}) {
   const companies = priv.map((p) => {
     const ai = aiByName(p.name);
     const latest = (p.rounds || []).find((r) => (r.kind || 'funding') === 'funding') || null;
-    const seg = segmentOf([p.name, p.about?.text, p.facts?.what?.text, ai?.profile?.description, ai?.profile?.businessModel, ...(p.rounds || []).map((r) => r.title)]);
+    const seg = general ? null : segmentOf([p.name, p.about?.text, p.facts?.what?.text, ai?.profile?.description, ai?.profile?.businessModel, ...(p.rounds || []).map((r) => r.title)]);
+    // The desk's defence research (a company's "fit") is about the Defence theme; it says nothing in another.
+    const fit = general ? null : p.facts?.fit || null;
     return { key: p.key, name: p.name, family: p.family, stage: latest ? stageOf(latest.stage) : 'unspecified', latest, rounds: (p.rounds || []).length,
-      city: companyCity(p, ai), segment: seg ? seg.id : null, ai: !!ai,
-      about: (p.facts?.fit?.replacesAbout ? p.facts.what?.text : null) || ai?.profile?.description || p.about?.text || p.facts?.what?.text || null, fit: p.facts?.fit || null };
+      city: companyCity(p, ai), segment: general ? (p.subsector || p.sector || null) : seg ? seg.id : null, ai: !!ai,
+      about: (fit?.replacesAbout ? p.facts.what?.text : null) || ai?.profile?.description || p.about?.text || p.facts?.what?.text || null, fit };
   });
   const cities = new Map();
   for (const c of companies) if (c.city?.city) { const k = c.city.city.name; const e = cities.get(k) || { city: c.city.city, companies: [] }; e.companies.push(c); cities.set(k, e); }
   const topCities = [...cities.values()].sort((a, b) => b.companies.length - a.companies.length || a.city.name.localeCompare(b.city.name));
-  const segments = [...SEGMENTS, { id: null, label: 'Not stated' }].map((s) => {
+  const generalSegments = () => {
+    const n = new Map(); for (const c of companies) if (c.segment) n.set(c.segment, (n.get(c.segment) || 0) + 1);
+    return [...[...n.keys()].sort((a, b) => n.get(b) - n.get(a) || a.localeCompare(b)).map((label) => ({ id: label, label })), { id: null, label: 'Not stated' }];
+  };
+  const segments = (general ? generalSegments() : [...SEGMENTS, { id: null, label: 'Not stated' }]).map((s) => {
     const cs = companies.filter((c) => c.segment === s.id);
     const rs = funding.filter((r) => cs.some((c) => c.key === r.companyKey));
     return { id: s.id, label: s.label, companies: cs.length, rounds: rs.length, usdRounds: rs.filter((r) => r.currency === 'USD' && Number.isFinite(r.amountValue)).length, usdMn: rs.reduce((a, r) => a + (r.currency === 'USD' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0), inrCr: rs.reduce((a, r) => a + (r.currency === 'INR' && Number.isFinite(r.amountValue) ? r.amountValue : 0), 0), names: cs.map((c) => c.name) };
@@ -142,7 +177,9 @@ export function themeReport(d, { aiByName = () => null } = {}) {
   // Every public row is a listed company — an SME or BSE-only listing carries no NSE symbol but is still
   // listed (Innomet, a B2B2G supplier, was left out of the table for want of one).
   const allListed = pub.filter((r) => r.ticker || r.key || r.name);
-  const isCore = (r) => r.reading !== 'unknown' || /aerospace|defen[cs]e/i.test(r.industry || '');
+  const isCore = general
+    ? (r) => (r.why || []).some((w) => /name carries/.test(w)) || !!(themeWords && r.industry && themeWords.test(r.industry))
+    : (r) => r.reading !== 'unknown' || /aerospace|defen[cs]e/i.test(r.industry || '');
   const listed = allListed.filter(isCore), mentions = allListed.filter((r) => !isCore(r));
   const caps = listed.filter((r) => Number.isFinite(r.marketCapCr));
   const industry = {
@@ -156,7 +193,7 @@ export function themeReport(d, { aiByName = () => null } = {}) {
   // A file built before the Report's fields existed carries no round list and no market figures: those
   // are "not built yet", never zero rounds or a ₹0 industry.
   const built = { rounds: (d.private || []).some((p) => Array.isArray(p.rounds)), listed: (d.public || []).some((p) => 'marketCapCr' in p || 'pe' in p) };
-  return { built, years, byYear, totals, biggestUsd: biggest('USD'), biggestInr: biggest('INR'), valuations, companies, topCities, unplaced: companies.filter((c) => !c.city?.city), segments,
+  return { general, built, years, byYear, totals, biggestUsd: biggest('USD'), biggestInr: biggest('INR'), valuations, companies, topCities, unplaced: companies.filter((c) => !c.city?.city), segments,
     investorsByYear, topInvestors, investorCount: invRounds.size, exits, industry, listed: [...listed].sort((a, b) => (b.marketCapCr ?? -1) - (a.marketCapCr ?? -1)),
     mentions: [...mentions].sort((a, b) => (b.marketCapCr ?? -1) - (a.marketCapCr ?? -1)) };
 }

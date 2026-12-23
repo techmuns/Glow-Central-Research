@@ -5,7 +5,7 @@
 // everyone for free. A claim is taken in a transaction BEFORE any network I/O, so two readers clicking
 // the same company at once make one model call, and a daily allowance bounds what clicks can spend.
 // A failed refresh never deletes the answer already saved; it is recorded beside it.
-import { PCAI_DAILY_LIMIT, PCAI_REFRESH_COOLDOWN_MS, PCAI_STALE_MS } from '../public/js/data/private-company-ai-shared.js';
+import { PCAI_DAILY_LIMIT, PCAI_REFRESH_COOLDOWN_MS, PCAI_STALE_MS, olderPrompt } from '../public/js/data/private-company-ai-shared.js';
 
 const DAY = 86_400_000;
 const CLAIM_MS = 75_000;
@@ -52,7 +52,8 @@ export class PrivateCompanyAiStore {
       const claim = this.rows('SELECT until_ms FROM pcai_claims WHERE key = ?', key)[0];
       if (claim) return { entry, generating: true, retryAfterMs: claim.until_ms - now };
       const age = row?.generated_ms ? now - row.generated_ms : Infinity;
-      if (entry && !force && age < PCAI_STALE_MS) return { entry, fresh: true };
+      // A reading made under an earlier prompt is due now (G14), whatever its age.
+      if (entry && !force && age < PCAI_STALE_MS && !olderPrompt(entry)) return { entry, fresh: true };
       if (entry && force && age < PCAI_REFRESH_COOLDOWN_MS) return { entry, fresh: true, cooldownMs: PCAI_REFRESH_COOLDOWN_MS - age };
       const used = this.rows('SELECT COUNT(*) AS n, MIN(at_ms) AS oldest FROM pcai_requests')[0];
       if (used.n >= PCAI_DAILY_LIMIT) return { entry, budget: true, retryAfterMs: used.oldest + DAY - now };
