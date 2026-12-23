@@ -744,6 +744,19 @@
    "confidence": "high",
    "note": "Same company and round as key 'blur'."
   },
+  "bounce": {
+   "name": "Bounce",
+   "sector": "Cleantech",
+   "subsector": "Electric Vehicles",
+   "businessModel": "B2B-B2C",
+   "what": "Bengaluru-based electric scooter and EV mobility company offering swappable battery scooters for fleets and consumers",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcmZhbHd5cVJRN19zRHE4aGFFYVQ4aWY0ampZUzlqa2NreXFrcy1acDF2R0dpVnI5a09MNW95U0hUV25HbjZ5QUdZZmo0Nmk4WlBxM21qWW1FbzlIQ3ZxREh5NlM3bWZGYXI0Qmt1aHg1WC1MemVPRUstaVI2NklWRWlHQUc1a2VlcVBTdi1ka04yYjNFNGNLSVRnSzBOdW8?oc=5",
+   "publisher": "Dealroom",
+   "quote": "Royal Enfield parent joins Bounce's $27M round, backs EV gig fleet",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-23T13:21:31.169Z"
+  },
   "braid": {
    "name": "Braid",
    "sector": "Enterprise Tech",
@@ -4969,8 +4982,13 @@
     "name": "BlackSoil Capital",
     "at": "2026-12-23T08:11:22.344Z",
     "result": "not-a-startup-deal"
+   },
+   "bounce": {
+    "name": "Bounce",
+    "at": "2026-12-23T13:21:31.169Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-23T08:11:22.344Z"
+  "lastRunAt": "2026-12-23T13:21:31.169Z"
  }
 }
