@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 85,
+   "count": 84,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/upi-mdr-rollout-date-finance-ministry-updates-rajya-sabha-on-proposed-merchant-charges-heres-what-to-know-11798008746491.html",
@@ -2085,7 +2085,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 29,
+   "count": 28,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/hollywood-box-office-crosses-10-billion-for-first-time-since-2019-126122300103_1.html",
@@ -2338,15 +2338,6 @@
      "at": "2026-11-24T11:42:12.000Z",
      "firstSeenAt": "2026-11-24T12:38:28.478Z",
      "term": "streaming"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/entertainment/om-box-office-collection-day-3-crossed-rs-50-cr-mark-in-first-weekend-nc-126112300833_1.html",
-     "title": "OM box office collection Day 3: Dhanush film crosses 50 cr in first weekend",
-     "url": "https://www.business-standard.com/entertainment/om-box-office-collection-day-3-crossed-rs-50-cr-mark-in-first-weekend-nc-126112300833_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T13:03:53.000Z",
-     "firstSeenAt": "2026-11-23T13:25:23.140Z",
-     "term": "box office"
     }
    ]
   },
@@ -4390,7 +4381,7 @@
    ]
   },
   "Financial Services": {
-   "count": 122,
+   "count": 121,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/only-3-mutual-fund-categories-delivered-double-digit-returns-in-2026-check-where-investors-made-money-top-schemes-11798016744612.html",
@@ -5148,5 +5139,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T13:02:12.883Z"
+ "generatedAt": "2026-12-23T13:28:40.033Z"
 }
