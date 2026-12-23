@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T12:30:57.036Z",
+ "newsCapturedAt": "2026-12-23T12:50:32.550Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 76,
+   "count": 77,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/royal-enfield-parent-eicher-backs-ev-startup-bounce-in-27-million-round-126122300914_1.html",
+     "title": "Royal Enfield parent Eicher backs EV startup Bounce in $27 million round",
+     "url": "https://www.business-standard.com/companies/news/royal-enfield-parent-eicher-backs-ev-startup-bounce-in-27-million-round-126122300914_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T12:02:11.000Z",
+     "firstSeenAt": "2026-12-23T12:50:32.550Z",
+     "term": "EV"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/7-5-mn-households-install-rooftop-solar-panels-under-pm-surya-ghar-joshi-126122300697_1.html",
      "title": "7.5 mn households install rooftop solar panels under PM Surya Ghar: Joshi",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-13T13:27:44.000Z",
      "firstSeenAt": "2026-12-13T14:28:48.610Z",
      "term": "EV"
-    },
-    {
-     "id": "mint:www.livemint.com/money/investing-in-rooftop-solar-noida-couples-case-shows-why-you-must-check-power-generation-and-warranties-11797142874105.html",
-     "title": "Investing in rooftop solar? Noida couple's case shows why you must check power generation and warranties",
-     "url": "https://www.livemint.com/money/investing-in-rooftop-solar-noida-couples-case-shows-why-you-must-check-power-generation-and-warranties-11797142874105.html",
-     "publisher": "Mint",
-     "at": "2026-12-13T06:29:46.000Z",
-     "firstSeenAt": "2026-12-13T06:57:58.462Z",
-     "term": "solar"
     }
    ]
   },
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 439,
+   "count": 440,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/microsoft-president-brad-smith-compares-ai-risks-to-1937-tragedy-that-killed-over-100-warns-ai-cyberattack-could-hit-powe",
+     "title": "Microsoft warns AI attack could hit grids in 60 days",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/microsoft-president-brad-smith-compares-ai-risks-to-1937-tragedy-that-killed-over-100-warns-ai-cyberattack-could-hit-power-grids-water-supplies-within-60-days/articleshow/136982788.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T12:24:56.000Z",
+     "firstSeenAt": "2026-12-23T12:50:32.550Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/content/specials/intakly-sales-and-service-training-platform-introduces-outcome-based-training-powered-by-agentic-ai-126122200977_1.html",
      "title": "Intakly Sales and Service Training Platform Introduces Outcome-Based Training Powered by Agentic AI",
@@ -1543,15 +1552,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-22T08:39:37.000Z",
      "firstSeenAt": "2026-12-22T09:10:03.835Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/india/ai-2026-cybersecurity-sees-a-new-heavyweight-enter-the-ring/articleshow/136943670.cms",
-     "title": "AI fuels a new era of faster, smarter cyberattacks",
-     "url": "https://economictimes.indiatimes.com/news/india/ai-2026-cybersecurity-sees-a-new-heavyweight-enter-the-ring/articleshow/136943670.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T08:30:29.000Z",
-     "firstSeenAt": "2026-12-23T02:04:23.401Z",
      "term": "AI"
     }
    ]
@@ -5148,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T12:32:07.816Z"
+ "generatedAt": "2026-12-23T12:51:43.192Z"
 }
