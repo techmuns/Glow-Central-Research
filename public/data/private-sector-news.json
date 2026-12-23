@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T04:43:51.087Z",
+ "newsCapturedAt": "2026-12-23T05:09:35.358Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 78,
+   "count": 77,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/the-wheel-comes-full-circle-in-singur-with-jsw-s-ev-plans-11797944033084.html",
@@ -1291,8 +1291,26 @@
    ]
   },
   "AI": {
-   "count": 440,
+   "count": 441,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-internal-safety-controls-fail-detect-rogue-ai-agents-metr-study-126122300154_1.html",
+     "title": "Anthropic's AI safety controls may fail to detect rogue agents, study finds",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-internal-safety-controls-fail-detect-rogue-ai-agents-metr-study-126122300154_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T04:35:06.000Z",
+     "firstSeenAt": "2026-12-23T05:09:35.358Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-ai-can-t-be-fully-monitored-by-humans-alone-says-evaluator-126122300121_1.html",
+     "title": "Anthropic AI can't be fully monitored by humans alone, says evaluator",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-ai-can-t-be-fully-monitored-by-humans-alone-says-evaluator-126122300121_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T03:43:31.000Z",
+     "firstSeenAt": "2026-12-23T05:09:35.358Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips-126122300105_1.html",
      "title": "China's scrappy AI industry rewires for a world without Nvidia chips",
@@ -1543,24 +1561,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-22T05:58:50.000Z",
      "firstSeenAt": "2026-12-22T06:50:34.432Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/how-a-new-us-bill-aims-to-limit-chip-access-for-china-s-ai-giants-126122200299_1.html",
-     "title": "How a new US Bill aims to limit chip access for China's AI giants",
-     "url": "https://www.business-standard.com/world-news/how-a-new-us-bill-aims-to-limit-chip-access-for-china-s-ai-giants-126122200299_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T05:54:28.000Z",
-     "firstSeenAt": "2026-12-22T06:50:34.432Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/here-s-how-china-can-hit-back-at-us-over-new-ai-chip-restrictions-126122200245_1.html",
-     "title": "Here's how China can hit back at US over new AI chip restrictions",
-     "url": "https://www.business-standard.com/world-news/here-s-how-china-can-hit-back-at-us-over-new-ai-chip-restrictions-126122200245_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T05:18:10.000Z",
-     "firstSeenAt": "2026-12-22T05:50:30.442Z",
      "term": "AI"
     }
    ]
@@ -3438,8 +3438,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 14,
+   "count": 15,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-office-leasing-2026-grade-a-office-space-demand-colliers-126122300160_1.html",
+     "title": "India's office leasing hits 75 msf in 2026 as GCCs, flex operators expand",
+     "url": "https://www.business-standard.com/industry/news/india-office-leasing-2026-grade-a-office-space-demand-colliers-126122300160_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T04:37:04.000Z",
+     "firstSeenAt": "2026-12-23T05:09:35.358Z",
+     "term": "GCCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/gccs-to-sustain-india-s-office-demand-at-75-85-mn-sq-ft-in-2027-colliers-126121900309_1.html",
      "title": "GCCs to sustain India's office demand at 75-85 mn sq ft in 2027: Colliers",
@@ -3867,7 +3876,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 62,
+   "count": 61,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/hiring-trends-2026-india-ai-manufacturing-services-sector-jobs-126122200540_1.html",
@@ -4142,8 +4151,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/nayara-energy-slashes-petrol-prices-by-rs-5-a-litre-diesel-by-rs-3-across-7-000-outlets-as-crude-oil-rates-ease-11798000881016.html",
+     "title": "Nayara Energy slashes petrol prices by  ₹5 a litre, diesel by  ₹3 across 7,000 outlets as crude oil rates ease",
+     "url": "https://www.livemint.com/companies/news/nayara-energy-slashes-petrol-prices-by-rs-5-a-litre-diesel-by-rs-3-across-7-000-outlets-as-crude-oil-rates-ease-11798000881016.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T04:47:15.000Z",
+     "firstSeenAt": "2026-12-23T05:09:35.358Z",
+     "term": "crude oil"
+    },
     {
      "id": "14108665",
      "title": "MCX launches 500 MMBtu Natural Gas Lite futures contract to widen hedging options",
@@ -4404,15 +4422,6 @@
      "at": "2026-12-14T03:33:23.000Z",
      "firstSeenAt": "2026-12-14T05:32:34.526Z",
      "term": "crude oil"
-    },
-    {
-     "id": "mint:www.livemint.com/market/european-gas-set-for-fourth-weekly-drop-as-lng-flows-near-record-11797197999684.html",
-     "title": "European Gas Set for Fourth Weekly Drop as LNG Flows Near Record",
-     "url": "https://www.livemint.com/market/european-gas-set-for-fourth-weekly-drop-as-lng-flows-near-record-11797197999684.html",
-     "publisher": "Mint",
-     "at": "2026-12-13T21:39:59.000Z",
-     "firstSeenAt": "2026-12-14T00:20:23.499Z",
-     "term": "LNG"
     }
    ]
   },
@@ -5157,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T04:45:01.095Z"
+ "generatedAt": "2026-12-23T05:10:43.912Z"
 }
