@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T13:50:32.941Z",
+ "newsCapturedAt": "2026-12-23T14:01:19.754Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 77,
+   "count": 76,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/royal-enfield-parent-eicher-backs-ev-startup-bounce-in-27-million-round-126122300914_1.html",
@@ -2640,7 +2640,7 @@
    ]
   },
   "Agritech": {
-   "count": 37,
+   "count": 36,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/economy/news/women-farmers-bank-accounts-farm-subsidies-dbt-agristack-feed-report-2026-126122300720_1.html",
@@ -5139,5 +5139,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T13:51:46.765Z"
+ "generatedAt": "2026-12-23T14:02:36.688Z"
 }
