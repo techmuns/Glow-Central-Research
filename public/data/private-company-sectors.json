@@ -4622,9 +4622,9 @@
    },
    "exmahindraexecutiveshumanizetech": {
     "name": "Ex-Tech Mahindra Executives’ humanizetech.ai",
-    "at": "2026-12-16T06:47:17.920Z",
+    "at": "2026-12-23T07:27:14.051Z",
     "result": "not-found",
-    "why": "Sources only confirm funding and name but not enough detail on what the product automates"
+    "why": "Sources only mention funding and that it automates something overseas, but do not describe the actual product/service in enough detail"
    },
    "imgears": {
     "name": "IM Gears",
@@ -4960,6 +4960,6 @@
     "result": "found"
    }
   },
-  "lastRunAt": "2026-12-23T04:11:16.236Z"
+  "lastRunAt": "2026-12-23T07:27:14.051Z"
  }
 }
