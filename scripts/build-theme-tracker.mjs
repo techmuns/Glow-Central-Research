@@ -84,15 +84,28 @@ const marketExtra = readJson(P('themes', 'market-extra.json'), null);
 // The desk's cited web research on the theme's private companies (scripts/fixtures/theme-private-facts.json):
 // where each is based, what it makes, a round's stage and a stated valuation — every fact with the page and
 // the words it was read from. A headline's own reading always wins; research fills only what no headline says.
-const privateFacts = readJson(resolve(ROOT, 'scripts/fixtures/theme-private-facts.json'), { companies: {} }).companies || {};
+const FACTS = resolve(ROOT, 'scripts/fixtures');
+const factsFile = (name) => readJson(resolve(FACTS, name), { companies: {} }).companies || {};
+const factsByTheme = { 'defence-components': factsFile('theme-private-facts.json') };
+for (const f of readdirSync(FACTS)) { const m = /^theme-private-facts-([a-z0-9-]+)\.json$/.exec(f); if (m) factsByTheme[m[1]] = factsFile(f); }
+// A theme reads its own research; any theme may use another's plain facts (a city, what it makes), never
+// another theme's judgement of whether the company fits, its segment, or a name folded into another.
+const plainFacts = Object.assign({}, ...Object.values(factsByTheme).map((file) => Object.fromEntries(Object.entries(file).filter(([, v]) => !v.aliasOf && !v.leaveOut).map(([k, { fit, segment, ...v }]) => [k, fit?.replacesAbout ? { ...v, fit: { replacesAbout: true } } : v]))));
+/** The runs of months the funding capture holds, e.g. [['2021-02','2021-02'],['2023-08','2026-12']] — a year outside them is not a quiet year. */
+function spansOf(months) {
+  const list = [...new Set(months.filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort(), at = (m) => +m.slice(0, 4) * 12 + +m.slice(5), out = [];
+  for (const m of list) { const last = out.at(-1); if (last && at(m) - at(last[1]) <= 2) last[1] = m; else out.push([m, m]); }
+  return out;
+}
 const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return null; } };
 const daysApart = (a, b) => Math.abs(Date.parse(String(a).slice(0, 10)) - Date.parse(String(b).slice(0, 10))) / 86400000;
 /** A captured round, with the stage and valuation the research found for it — only where no headline said. */
 function withResearch(round, facts) {
   if (!facts || !round.date) return round;
   const out = { ...round };
-  if (out.stage === 'Unspecified') {
-    const f = (facts.rounds || []).find((x) => x.date && daysApart(x.date, round.date) <= 7 && fundingRoundType(x.stage) !== 'Unspecified');
+  const wrong = (facts.rounds || []).find((x) => x.corrects && x.date && x.corrects === round.round && daysApart(x.date, round.date) <= 7);
+  if (out.stage === 'Unspecified' || wrong) {
+    const f = wrong || (facts.rounds || []).find((x) => x.date && daysApart(x.date, round.date) <= 7 && fundingRoundType(x.stage) !== 'Unspecified');
     if (f) { out.roundAsPrinted = round.round; out.round = f.stage; out.stage = fundingRoundType(f.stage); out.stageFrom = { url: f.url, quote: f.quote, publisher: hostOf(f.url) }; }
   }
   if (!out.valuation) {
@@ -115,8 +128,21 @@ const deals = withCanonicalSectors(consolidateDeals([...inc42.map(fromInc42Row),
 const profiles = readJson(P('private-company-profiles.json'))?.profiles || {};
 const { head: newsHead, all: news } = loadEverything();
 
+/** Deals of one company with a repeat (same kind, within ten days, the same amount — or an acquisition at all) folded into the first. */
+function sameDealOnce(deals) {
+  const out = [];
+  for (const d of [...deals].sort((a, b) => (b.sources?.length || 0) - (a.sources?.length || 0))) {
+    const kind = d.kind || 'funding', on = d.dateISO || d.date;
+    const same = out.find((x) => (x.kind || 'funding') === kind && on && (x.dateISO || x.date) && daysApart(x.dateISO || x.date, on) <= 10 && (kind !== 'funding' || (x.currency === d.currency && Number.isFinite(x.amountValue) && Number.isFinite(d.amountValue) && Math.abs(x.amountValue - d.amountValue) <= x.amountValue * 0.05)));
+    if (same) same.sources = [...(same.sources || []), ...(d.sources || [])]; else out.push({ ...d });
+  }
+  return out;
+}
+
 // ---- One theme --------------------------------------------------------------------------------------
 function build(theme) {
+  const own = factsByTheme[theme.id] || {};
+  const factsOf = (key) => own[key] || plainFacts[key] || null;
   const since = cutoff(FILING_DAYS);
   const recent = filings.filter((r) => r.date >= since);
   // Which listed companies are in the theme, and why (each reason is printed).
@@ -126,8 +152,9 @@ function build(theme) {
   for (const r of filings) if (r.ticker && r.company && !/^BSE:/.test(r.ticker)) tickerOfName.set(nameKey(r.company), r.ticker);
   for (const t of tech.values()) if (t.name && !tickerOfName.has(nameKey(t.name))) tickerOfName.set(nameKey(t.name), t.ticker);
   const FUND = /\b(?:mutual fund|ETF|index fund)\b/i;
+  const listedCode = new Map(Object.entries(theme.listedNames || {}).map(([code, name]) => [nameKey(name), code]));
   const member = (rawTicker, company) => {
-    const ticker = rawTicker && !/^BSE:/.test(rawTicker) ? rawTicker : tickerOfName.get(nameKey(company)) || null;
+    const ticker = listedCode.get(nameKey(company)) || (rawTicker && !/^BSE:/.test(rawTicker) ? rawTicker : tickerOfName.get(nameKey(company)) || null);
     const key = ticker || `name:${nameKey(company)}`;
     if (!members.has(key)) members.set(key, { key, ticker: ticker || null, name: company || ticker, why: new Set(), filings: [], themeFilings: 0, orders: 0, primeOrders: 0, govOrders: 0, customers: new Map(), values: new Map(), foreignOrders: 0 });
     const m = members.get(key); if (company && (!m.name || m.name === m.ticker)) m.name = company; return m;
@@ -136,8 +163,14 @@ function build(theme) {
   const named = (m, company) => { if (company && (!m.filingName || company.length > String(m.name).length)) { m.name = company; m.filingName = true; }
   };
   for (const [ticker, v] of Object.entries(kpis.companies || {})) if (theme.kpiGroups.includes(v.group)) member(ticker, tech.get(ticker)?.name).why.add('classified aerospace & defence');
-  const nameWhy = theme.custom ? 'its name carries the theme’s words' : 'its name says aerospace or defence';
-  const textWhy = theme.custom ? 'its filings carry the theme’s words' : 'its filings mention defence';
+  // A sector theme (Healthtech): the exchange's own industry puts a listed company in, with its segment.
+  if (theme.listedSegmentOf) for (const c of fundaFile.companies || []) {
+    const segment = theme.listedSegmentOf({ codes: [c.ticker, c.nseCode, c.bseCode].filter(Boolean), industry: c.industry });
+    if (!segment || /^ISIN:/.test(c.ticker || '')) continue;
+    const code = c.nseCode || c.ticker, m = member(code, theme.listedNames?.[code] || c.name); m.segment = segment; m.why.add(c.industry ? `its exchange industry is ${c.industry}` : 'its own description says so');
+  }
+  const nameWhy = theme.general ? 'its name carries the theme’s words' : 'its name says aerospace or defence';
+  const textWhy = theme.general ? 'its filings carry the theme’s words' : 'its filings mention defence';
   for (const r of recent) {
     if (FUND.test(r.company || '')) continue;
     const byName = theme.nameWords.test(r.company || '');
@@ -146,7 +179,7 @@ function build(theme) {
     const nameWords = String(r.company || '').split(/[^A-Za-z0-9]+/).filter((w) => w.length > 2);
     const text = nameWords.length ? r.text.replace(new RegExp(`\\b(?:${nameWords.join('|')})\\b`, 'gi'), ' ') : r.text;
     const themed = isThemeText(theme, text);
-    const resolved = (r.ticker && !/^BSE:/.test(r.ticker) ? r.ticker : tickerOfName.get(nameKey(r.company))) || null;
+    const resolved = listedCode.get(nameKey(r.company)) || (r.ticker && !/^BSE:/.test(r.ticker) ? r.ticker : tickerOfName.get(nameKey(r.company))) || null;
     const known = members.has(resolved || `name:${nameKey(r.company)}`);
     // The buyer an order names is read BEFORE the theme gate: an order from HAL or GRSE admits the
     // company on the buyer-based rule even when the filing uses none of the theme's words (Investment &
@@ -198,9 +231,9 @@ function build(theme) {
     const isPrime = [m.name, t?.name, m.ticker].some((v) => v && theme.defencePrimes.test(v));
     const reading = isPrime && !m.primeOrders ? 'prime' : readingOf(m);
     if (isPrime) m.why.add('a defence business that sells to the forces (others supply it)');
-    return { key: m.key, ticker: m.ticker, name: m.name, reading, why: [...m.why], themeFilings: m.themeFilings, orders: m.orders, primeOrders: m.primeOrders, govOrders: m.govOrders,
+    return { key: m.key, ticker: m.ticker, name: theme.listedNames?.[m.ticker] || m.name, reading, why: [...m.why], themeFilings: m.themeFilings, orders: m.orders, primeOrders: m.primeOrders, govOrders: m.govOrders,
       customers: [...m.customers.values()].sort((a, b) => b.count - a.count), lastFilingAt: m.filings[0]?.date || null, evidence,
-      marketCap: t?.marketCap || null, industry: t?.industry || null, return6m: Number.isFinite(t?.return_6m) ? Math.round(t.return_6m * 1000) / 10 : null,
+      marketCap: t?.marketCap || null, industry: t?.industry || (theme.listedSegmentOf ? funda.get(m.ticker)?.industry : null) || null, segment: m.segment || theme.listedSegmentOf?.({ codes: [m.ticker] }) || undefined, return6m: Number.isFinite(t?.return_6m) ? Math.round(t.return_6m * 1000) / 10 : null,
       cmp: Number.isFinite(t?.cmp) ? Math.round(t.cmp * 100) / 100 : num(funda.get(m.ticker)?.cmp), inBook: !!(m.ticker && bookTickers.has(m.ticker)),
       marketCapCr: num(funda.get(m.ticker)?.marketCapCr) ?? capCrore(t?.marketCap), pe: num(funda.get(m.ticker)?.pe), pb: num(funda.get(m.ticker)?.pb),
       change1d: num(t?.pct_change_today), change1m: monthChange(t), priceDate: t?.bar_date || null,
@@ -211,25 +244,30 @@ function build(theme) {
   }).map((row) => fillFromMarketExtra(row, marketExtra, now)).sort((a, b) => (b.primeOrders - a.primeOrders) || (b.orders - a.orders) || (b.themeFilings - a.themeFilings) || String(a.name).localeCompare(String(b.name)));
 
   // Private companies: funding rounds filed under the theme's sub-sectors, or carrying its words.
-  const priv = new Map();
+  const priv = new Map(), leftOut = [], folded = new Set();
   for (const d of deals) {
     const sub = String(d.subsectorAsPublished || d.subsector || '').trim();
     // A weekly round-up's title names many companies, so only a per-deal headline counts as the deal's text.
     if (!d.company || /[:?!]/.test(d.company) || /^\d/.test(d.company) || d.company.split(/\s+/).length > 6) continue;
     const text = [d.company, ...(d.sources || []).filter((src) => !/Funding Galore/i.test(src.publisher || '')).map((src) => src.title)].filter(Boolean).join(' ');
     // G1/G2: a theme tied to a Private Market sector takes every round the sources file under it.
-    const why = theme.privateSectors?.has(d.sector) ? `filed under ${d.sector}` : theme.privateSubsectors.test(sub) ? `filed under ${sub}` : isThemeText(theme, text) || theme.nameWords.test(d.company || '') ? (theme.custom ? 'its funding report carries the theme’s words' : 'its funding report mentions defence or aerospace') : '';
+    const why = theme.privateSectors?.has(d.sector) ? `filed under ${d.sector}` : theme.privateSubsectors.test(sub) ? `filed under ${sub}` : isThemeText(theme, text) || theme.nameWords.test(d.company || '') ? (theme.general ? 'its funding report carries the theme’s words' : 'its funding report mentions defence or aerospace') : '';
     if (!why) continue;
-    const key = nameKey(d.company); if (!key) continue;
+    let key = nameKey(d.company); if (!key) continue;
+    // The research may say a captured name is another spelling of a company, or not in this theme at all.
+    const alias = own[key]?.aliasOf; if (alias) { key = nameKey(alias); folded.add(key); }
+    if (own[key]?.leaveOut) { if (!leftOut.some((x) => x.key === key)) leftOut.push({ key, name: own[key].name || d.company, reason: own[key].leaveOut.reason, url: own[key].leaveOut.url || null }); continue; }
     // Inc42 marks some names with a footnote asterisk ("Enercomp**"); the name is the name without it.
-    const p = priv.get(key) || { name: String(d.company).replace(/\s*[*†‡]+\s*$/, ''), key, deals: [], why: new Set() };
+    const p = priv.get(key) || { name: String((theme.general && own[key]?.name) || d.company).replace(/\s*[*†‡]+\s*$/, ''), key, deals: [], why: new Set() };
     p.deals.push(d); p.why.add(why); priv.set(key, p);
   }
+  // Two spellings of one company folded together bring the same deal twice: one kept, every source link with it.
+  for (const key of folded) { const p = priv.get(key); if (p) p.deals = sameDealOnce(p.deals); }
   const privateRows = [...priv.values()].map((p) => {
     p.deals.sort((a, b) => String(b.dateISO || b.date || '').localeCompare(String(a.dateISO || a.date || '')));
     const d = p.deals[0], src = d.sources?.[0] || {};
     const profile = profiles[p.key] || Object.values(profiles).find((x) => nameKey(x.name) === p.key) || null;
-    const facts = privateFacts[p.key] || null;
+    const facts = factsOf(p.key);
     // A captured description of a different company with the same name (research says so) is not shown.
     const about = profile?.status === 'found' && !facts?.fit?.replacesAbout ? profile.sources?.[0] : null;
     // What the company's own description says about its customers — read, never guessed.
@@ -248,10 +286,10 @@ function build(theme) {
       // and a valuation only where a headline states one — each with the headline it was read from.
       city: (() => { for (const x of p.deals) for (const src of x.sources || []) { const c = cityFromHeadline(src.title); if (c) return { name: c.name, from: 'headline', title: clip(src.title, 200), url: src.url || null, publisher: src.publisher || null }; }
         const f = facts?.city; return f?.name && f.url ? { name: f.name, from: 'research', title: clip(f.quote || '', 200), url: f.url, publisher: hostOf(f.url) } : null; })(),
-      facts: facts ? { what: facts.what || null, founded: facts.founded || null, website: facts.website || null, fit: facts.fit || null, cityNote: facts.cityNote || null } : null,
+      facts: facts ? { what: facts.what || null, founded: facts.founded || null, website: facts.website || null, fit: facts.fit || null, cityNote: facts.cityNote || null, segment: facts.segment || undefined, abroad: facts.abroad || undefined } : null,
       rounds: p.deals.slice(0, 30).map((x) => { const src = x.sources?.[0] || {}; const v = (x.sources || []).map((s) => valuationIn(s.title)).find(Boolean);
         return { date: x.dateISO || x.date || null, kind: x.kind || 'funding', status: x.status || 'announced', round: x.round || null, stage: fundingRoundType(x.round),
-          amount: x.amount || null, currency: x.currency || null, amountValue: Number.isFinite(x.amountValue) ? x.amountValue : null, investors: x.investors || '', lead: x.leadInvestor || '',
+          amount: x.amount ? String(x.amount).replace(/\s*[*†‡]+\s*$/, '') : null, currency: x.currency || null, amountValue: Number.isFinite(x.amountValue) ? x.amountValue : null, investors: x.investors || '', lead: x.leadInvestor || '',
           acquirer: x.acquirer || '', valuation: v ? v[1].trim() : null, title: clip(src.title || x.title || '', 200), url: src.url || x.sourceUrl || x.url || null, publisher: src.publisher || x.publisher || 'Inc42 Funding Galore' }; }).map((r) => withResearch(r, facts)) };
   }).sort((a, b) => String(b.latest.date || '').localeCompare(String(a.latest.date || '')) || a.name.localeCompare(b.name));
 
@@ -260,7 +298,7 @@ function build(theme) {
   for (const m of publicRows) for (const f of members.get(m.key)?.filings || []) {
     signals.push({ kind: 'filing', date: f.date, title: f.text, url: f.url, company: m.name, ticker: m.ticker, customerKind: f.customerKind, source: f.source, portfolio: m.inBook, bucket: bucketOf(theme, f.text), india: true });
   }
-  const tagNames = [...publicRows.map((m) => ({ name: m.name, ticker: m.ticker, inBook: m.inBook, private: false })), ...privateRows.map((p) => ({ name: p.name, ticker: null, inBook: !!p.family, private: true }))]
+  const tagNames = [...publicRows.map((m) => ({ name: m.name, ticker: m.ticker, inBook: m.inBook, private: false, outside: !!theme.listedSegmentOf && !m.segment })), ...privateRows.map((p) => ({ name: p.name, ticker: null, inBook: !!p.family, private: true }))]
     .map((x) => {
       // A listed company is named in a headline by its full short name, its first two words ("Paras
       // Defence", "Bharat Forge") or its ticker in capitals (HAL, BEL); a private one by its full name only.
@@ -288,6 +326,7 @@ function build(theme) {
     }
     const k = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); if (seenTitles.has(k)) continue; seenTitles.add(k);
     const named = tagNames.filter((x) => x.re.test(title)).slice(0, 3);
+    if (named.length && named.every((x) => x.outside)) continue; // a drug maker or an IT firm with the sector's word in its name
     signals.push({ kind: 'news', date: dayOf(a.publishedAt || a.firstSeenAt), at: a.publishedAt || null, title: clip(title, 260), url: a.url || null, source: a.publisher || a.source || null,
       company: named.map((x) => x.name).join(', ') || null, ticker: named.find((x) => x.ticker)?.ticker || null, portfolio: named.some((x) => x.inBook), bucket: bucketOf(theme, title),
       india: named.length > 0 || theme.india.test(title) });
@@ -327,9 +366,9 @@ function build(theme) {
   thesesFound.sort((a, b) => b.date.localeCompare(a.date) || (b.at || '').localeCompare(a.at || ''));
   return {
     _provenance: 'Built by scripts/build-theme-tracker.mjs from the committed captures (exchange filings, market news, private funding rounds) under the rules in public/js/data/themes.js. Every reading travels with the record it came from; nothing is fetched or generated.',
-    version: 1, themeId: theme.id, custom: theme.custom ? { label: theme.label, words: theme.wordList, sectors: theme.sectors || [], excludeWords: theme.excludeWordList, include: theme.include, exclude: theme.exclude, createdBy: theme.createdBy, createdAt: theme.createdAt } : undefined,
+    version: 1, themeId: theme.id, custom: theme.general ? { label: theme.label, builtIn: !theme.custom || undefined, leftOut: leftOut.length ? leftOut : undefined, words: theme.wordList, sectors: theme.sectors || [], excludeWords: theme.excludeWordList, include: theme.include, exclude: theme.exclude, createdBy: theme.createdBy, createdAt: theme.createdAt } : undefined,
     inputs: { filingsFrom: filingSpan.from, filingsTo: filingSpan.to, filingDays: FILING_DAYS, filings: filings.length, newsCapturedAt: newsHead.capturedAt || null, newsDays: NEWS_DAYS,
-      fundingDeals: deals.length, pricesAsOf: techMeta.price_date || null, bookAsOf: book.asOf || null, thesisDays: THESIS_DAYS, fundamentalsAt: fundaFile.capturedAt || null, marketExtraAt: marketExtra?.generatedAt || null },
+      fundingDeals: deals.length, fundingSpans: spansOf(deals.map((x) => String(x.dateISO || x.date || '').slice(0, 7))), pricesAsOf: techMeta.price_date || null, bookAsOf: book.asOf || null, thesisDays: THESIS_DAYS, fundamentalsAt: fundaFile.capturedAt || null, marketExtraAt: marketExtra?.generatedAt || null },
     programmes, thesesFound: thesesFound.slice(0, 60), thesesFoundCount: thesesFound.length,
     public: publicRows, private: privateRows, signals: signals.slice(0, SIGNALS_KEEP), signalCount: signals.length,
   };

@@ -18,6 +18,8 @@
 //     → sells directly to government ("1st order" — kept aside as a separate vertical);
 //   • both → both, shown with the counts; none named → not known yet, and said so.
 
+import { HEALTHTECH_DEFINITION, HEALTHTECH_NOISE, HEALTHTECH_REPORT, HEALTH_SEGMENTS, LISTED_SEGMENTS, LISTED_NAMES, listedHealthSegment } from './theme-healthtech.js';
+
 const rx = (src, flags = 'i') => new RegExp(src, flags);
 
 /** Buyers that ARE the government (the client's "selling directly to government"). */
@@ -239,7 +241,7 @@ const GENERIC_BLOCKERS = 'delays?|delayed|cancel(?:s|led|lation)?|scrap(?:s|ped)
 const NEVER = /(?!)/;
 export function themeFromDefinition(def) {
   return {
-    id: def.id, label: def.label, short: def.label, custom: true, createdBy: def.createdBy || null, createdAt: def.createdAt || null,
+    id: def.id, label: def.label, short: def.label, custom: true, general: true, createdBy: def.createdBy || null, createdAt: def.createdAt || null,
     askedBy: `Created on the dashboard${def.createdBy ? ` by ${def.createdBy}` : ''}${def.createdAt ? ` on ${String(def.createdAt).slice(0, 10)}` : ''}.`,
     include: def.include || `Companies and news that carry the words: ${def.words.map(wordLabel).join(', ')}${def.sectors?.length ? `; and every funding round filed under ${def.sectors.join(', ')} in Private Market` : ''}.`,
     exclude: def.exclude || (def.excludeWords?.length ? `Headlines that carry: ${def.excludeWords.join(', ')}.` : 'Nothing is kept aside.'),
@@ -254,3 +256,14 @@ export function themeFromDefinition(def) {
     programmes: [], thesisHouses: THEMES[0].thesisHouses, theses: [],
   };
 }
+
+// ---- The built-in sector themes ------------------------------------------------------------------------
+// A built-in theme that is a SECTOR, not a supply chain (Healthtech, 24 Dec 2026): general like a theme the
+// desk makes — no buyer rule — but permanent, built every time, with reviewed segments and cited research.
+// It is not `custom`: nobody can delete it, and it needs nothing from the shared store.
+const sectorTheme = (def, extra) => ({ ...themeFromDefinition(def), custom: false, askedBy: null, ...extra });
+THEMES.push(sectorTheme(HEALTHTECH_DEFINITION, {
+  noise: rx(HEALTHTECH_NOISE), segments: HEALTH_SEGMENTS, listedSegments: LISTED_SEGMENTS, listedSegmentOf: listedHealthSegment, listedNames: LISTED_NAMES, report: HEALTHTECH_REPORT,
+}));
+/** Private Market sectors a built-in theme already covers: not offered again as a ready-made sector. */
+export const builtInSectors = () => new Set(THEMES.flatMap((t) => (t.sectors || [])));
