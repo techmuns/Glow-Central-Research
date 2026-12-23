@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 58,
+   "count": 57,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 77,
+   "count": 76,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/7-5-mn-households-install-rooftop-solar-panels-under-pm-surya-ghar-joshi-126122300697_1.html",
@@ -2658,7 +2658,7 @@
    ]
   },
   "Agritech": {
-   "count": 39,
+   "count": 38,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/economy/news/women-farmers-bank-accounts-farm-subsidies-dbt-agristack-feed-report-2026-126122300720_1.html",
@@ -5157,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T12:01:36.897Z"
+ "generatedAt": "2026-12-23T12:17:25.924Z"
 }
