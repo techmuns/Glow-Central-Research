@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T06:30:31.343Z",
+ "newsCapturedAt": "2026-12-23T06:50:35.226Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1294,6 +1294,15 @@
    "count": 440,
    "items": [
     {
+     "id": "mint:www.livemint.com/companies/people/nvidia-to-rent-ai-chips-instead-of-selling-them-where-export-concerns-arise-what-jensen-huang-said-11798007361360.html",
+     "title": "Nvidia to rent AI chips instead of selling them where export concerns arise: What Jensen Huang said",
+     "url": "https://www.livemint.com/companies/people/nvidia-to-rent-ai-chips-instead-of-selling-them-where-export-concerns-arise-what-jensen-huang-said-11798007361360.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T06:40:33.000Z",
+     "firstSeenAt": "2026-12-23T06:50:35.226Z",
+     "term": "AI"
+    },
+    {
      "id": "business-standard:www.business-standard.com/world-news/we-ll-see-trump-on-bill-seeking-curbs-on-ai-chip-exports-to-china-126122300235_1.html",
      "title": "'We'll see': Trump on bill seeking curbs on AI chip exports to China",
      "url": "https://www.business-standard.com/world-news/we-ll-see-trump-on-bill-seeking-curbs-on-ai-chip-exports-to-china-126122300235_1.html",
@@ -1553,15 +1562,6 @@
      "at": "2026-12-22T07:06:02.000Z",
      "firstSeenAt": "2026-12-22T07:50:27.422Z",
      "term": "AI agents"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-expects-self-improving-ai-to-emerge-by-mid-2027-raising-concerns-126122200365_1.html",
-     "title": "Anthropic expects self-improving AI to emerge by mid-2027, raising concerns",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-expects-self-improving-ai-to-emerge-by-mid-2027-raising-concerns-126122200365_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T06:30:10.000Z",
-     "firstSeenAt": "2026-12-22T06:50:34.432Z",
-     "term": "AI"
     }
    ]
   },
@@ -3646,8 +3646,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 24,
+   "count": 25,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/japan-takes-beer-brewing-to-space-with-experiment-aboard-the-iss-126122300323_1.html",
+     "title": "Japan takes beer brewing to space with experiment aboard the ISS",
+     "url": "https://www.business-standard.com/world-news/japan-takes-beer-brewing-to-space-with-experiment-aboard-the-iss-126122300323_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T06:05:42.000Z",
+     "firstSeenAt": "2026-12-23T06:50:35.226Z",
+     "term": "beer"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/liquor-companies-fssai-whisky-rum-labelling-extension-2027-11797856323336.html",
      "title": "Liquor makers likely to get until March end to meet FSSAI's flavour labelling norms",
@@ -4142,8 +4151,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 54,
+   "count": 55,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/ongc-to-appeal-against-7-60-crore-gst-demand-from-tamil-nadu-for-fy23-126122300338_1.html",
+     "title": "ONGC to appeal against ₹7.60 crore GST demand from Tamil Nadu for FY23",
+     "url": "https://www.business-standard.com/india-news/ongc-to-appeal-against-7-60-crore-gst-demand-from-tamil-nadu-for-fy23-126122300338_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T06:24:54.000Z",
+     "firstSeenAt": "2026-12-23T06:50:35.226Z",
+     "term": "ONGC"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/nayara-energy-slashes-petrol-prices-by-rs-5-a-litre-diesel-by-rs-3-across-7-000-outlets-as-crude-oil-rates-ease-11798000881016.html",
      "title": "Nayara Energy slashes petrol prices by  ₹5 a litre, diesel by  ₹3 across 7,000 outlets as crude oil rates ease",
@@ -4404,15 +4422,6 @@
      "at": "2026-12-14T10:02:00.000Z",
      "firstSeenAt": "2026-12-14T15:11:19.385Z",
      "term": "Oil and Gas"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/ai-crude-oil-debt-and-war-eight-risks-for-the-global-economy-in-2027-126121400133_1.html",
-     "title": "AI, crude oil, debt, and war: Eight risks for the global economy in 2027",
-     "url": "https://www.business-standard.com/world-news/ai-crude-oil-debt-and-war-eight-risks-for-the-global-economy-in-2027-126121400133_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T03:33:23.000Z",
-     "firstSeenAt": "2026-12-14T05:32:34.526Z",
-     "term": "crude oil"
     }
    ]
   },
@@ -4692,8 +4701,17 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 15,
+   "count": 16,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/power/india-targets-24x7-affordable-power-in-2027-but-rs-7-lakh-cr-discoms-losses-pose-hurdle/articleshow/136972169.cms",
+     "title": "India targets 24x7 affordable power in 2027, but Rs 7 lakh cr discoms' losses pose hurdle",
+     "url": "https://economictimes.indiatimes.com/industry/energy/power/india-targets-24x7-affordable-power-in-2027-but-rs-7-lakh-cr-discoms-losses-pose-hurdle/articleshow/136972169.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T06:26:23.000Z",
+     "firstSeenAt": "2026-12-23T06:50:35.226Z",
+     "term": "discoms"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/icra-raises-fy27-power-demand-growth-forecast-to-10-11-amid-el-nino-risk-126122201082_1.html",
      "title": "Icra raises FY27 power demand growth forecast to 10-11% amid El Nino risk",
@@ -5157,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T06:31:37.743Z"
+ "generatedAt": "2026-12-23T06:51:44.265Z"
 }
