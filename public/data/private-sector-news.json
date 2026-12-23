@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T10:30:29.968Z",
+ "newsCapturedAt": "2026-12-23T10:50:25.854Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 77,
+   "count": 78,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/7-5-mn-households-install-rooftop-solar-panels-under-pm-surya-ghar-joshi-126122300697_1.html",
+     "title": "7.5 mn households install rooftop solar panels under PM Surya Ghar: Joshi",
+     "url": "https://www.business-standard.com/industry/news/7-5-mn-households-install-rooftop-solar-panels-under-pm-surya-ghar-joshi-126122300697_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T10:02:15.000Z",
+     "firstSeenAt": "2026-12-23T10:50:25.854Z",
+     "term": "solar"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/citi-commits-400-million-to-nabfid-for-solar-and-battery-storage-financing-126122300285_1.html",
      "title": "Citi commits $400 million to NaBFID for solar and battery storage financing",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-13T06:29:46.000Z",
      "firstSeenAt": "2026-12-13T06:57:58.462Z",
      "term": "solar"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/auto/cars-uvs/volkswagen-weighs-cng-entry-in-india-before-ev-push-plans-new-compact-suv-for-2027/articleshow/136694908.cms",
-     "title": "Volkswagen's next big India bet may not be an EV",
-     "url": "https://economictimes.indiatimes.com/industry/auto/cars-uvs/volkswagen-weighs-cng-entry-in-india-before-ev-push-plans-new-compact-suv-for-2027/articleshow/136694908.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-13T05:57:20.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "EV"
     }
    ]
   },
@@ -1291,8 +1291,26 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 438,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/as-ai-answers-take-over-search-results-what-happens-to-website-traffic-126122300749_1.html",
+     "title": "As AI answers take over search results, what happens to website traffic",
+     "url": "https://www.business-standard.com/technology/tech-news/as-ai-answers-take-over-search-results-what-happens-to-website-traffic-126122300749_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T10:32:28.000Z",
+     "firstSeenAt": "2026-12-23T10:50:25.854Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/ai-investor-discovery-indian-startups-venture-capital-visibility-report-2026-126122300718_1.html",
+     "title": "Just 10 investors account for 39% of AI mentions in Indian startup funding",
+     "url": "https://www.business-standard.com/industry/news/ai-investor-discovery-indian-startups-venture-capital-visibility-report-2026-126122300718_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T10:11:58.000Z",
+     "firstSeenAt": "2026-12-23T10:50:25.854Z",
+     "term": "AI"
+    },
     {
      "id": "investing:in.investing.com/analysis/nasdaq-100-faces-fresh-pressure-as-chip-export-curbs-hit-the-ai-trade-200641994",
      "title": "Nasdaq 100 Faces Fresh Pressure as Chip Export Curbs Hit the AI Trade",
@@ -1543,24 +1561,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-22T08:25:56.000Z",
      "firstSeenAt": "2026-12-22T08:50:33.238Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/nvidia-chip-heist-worth-200-mn-exposes-weak-link-in-ai-supply-chain-126122200243_1.html",
-     "title": "Nvidia chip heist worth $200 mn exposes weak link in AI supply chain",
-     "url": "https://www.business-standard.com/world-news/nvidia-chip-heist-worth-200-mn-exposes-weak-link-in-ai-supply-chain-126122200243_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T07:39:39.000Z",
-     "firstSeenAt": "2026-12-22T08:50:33.238Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/bengaluru-woman-who-won-international-gold-in-powerlifting-worked-on-google-assistant-and-gemini-now-leads-search-ai-team/articleshow/",
-     "title": "Bengaluru woman who won gold now leads Google AI",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/bengaluru-woman-who-won-international-gold-in-powerlifting-worked-on-google-assistant-and-gemini-now-leads-search-ai-team/articleshow/136942008.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T07:12:59.000Z",
-     "firstSeenAt": "2026-12-22T07:50:27.422Z",
      "term": "AI"
     }
    ]
@@ -2667,8 +2667,17 @@
    ]
   },
   "Agritech": {
-   "count": 38,
+   "count": 39,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/women-farmers-bank-accounts-farm-subsidies-dbt-agristack-feed-report-2026-126122300720_1.html",
+     "title": "Just 28% women farmers receive DBT in their own bank accounts: Study",
+     "url": "https://www.business-standard.com/economy/news/women-farmers-bank-accounts-farm-subsidies-dbt-agristack-feed-report-2026-126122300720_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T10:11:19.000Z",
+     "firstSeenAt": "2026-12-23T10:50:25.854Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/national-farmers-day-2026-date-history-importance-significance-and-more-nc-126122300224_1.html",
      "title": "National Farmers' Day 2026: Date, history, importance and significance",
@@ -2929,15 +2938,6 @@
      "at": "2026-12-01T03:47:52.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "farmers"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/india-kharif-output-2026-27-rice-maize-oilseeds-el-nino-126112600684_1.html",
-     "title": "Kharif production dips from last year, but better than 5-year average",
-     "url": "https://www.business-standard.com/industry/agriculture/india-kharif-output-2026-27-rice-maize-oilseeds-el-nino-126112600684_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T09:12:11.000Z",
-     "firstSeenAt": "2026-11-26T09:55:02.407Z",
-     "term": "Kharif"
     }
    ]
   },
@@ -3628,8 +3628,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 25,
+   "count": 26,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/why-global-liquor-giants-are-doubling-down-on-india-126122300692_1.html",
+     "title": "Beyond the bottle: Why global liquor giants are doubling down on India",
+     "url": "https://www.business-standard.com/industry/news/why-global-liquor-giants-are-doubling-down-on-india-126122300692_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T09:50:37.000Z",
+     "firstSeenAt": "2026-12-23T10:50:25.854Z",
+     "term": "liquor"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/japan-takes-beer-brewing-to-space-with-experiment-aboard-the-iss-126122300323_1.html",
      "title": "Japan takes beer brewing to space with experiment aboard the ISS",
@@ -4408,8 +4417,17 @@
    ]
   },
   "Financial Services": {
-   "count": 122,
+   "count": 123,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/only-3-mutual-fund-categories-delivered-double-digit-returns-in-2026-check-where-investors-made-money-top-schemes-11798016744612.html",
+     "title": "Only 3 mutual fund categories delivered double-digit returns in 2026: Check where investors made money; top schemes",
+     "url": "https://www.livemint.com/money/personal-finance/only-3-mutual-fund-categories-delivered-double-digit-returns-in-2026-check-where-investors-made-money-top-schemes-11798016744612.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T10:25:55.000Z",
+     "firstSeenAt": "2026-12-23T10:50:25.854Z",
+     "term": "mutual fund"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/growth-or-capital-protection-where-should-mutual-fund-investors-focus-amid-inflation-rates-trade-deals-and-2027-polls-11798011996656.html",
      "title": "Growth or capital protection? Where should mutual fund investors focus amid inflation, rates, trade deals and 2027 polls",
@@ -4669,15 +4687,6 @@
      "publisher": "Mint",
      "at": "2026-12-16T09:21:04.000Z",
      "firstSeenAt": "2026-12-16T09:53:53.659Z",
-     "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/5000-sip-in-equity-mutual-fund-for-10-years-how-much-ltcg-tax-could-you-save-if-it-is-scrapped-in-union-budget-2027-11797404707948.html",
-     "title": "₹5,000 SIP in equity mutual fund for 10 years: How much LTCG tax could you save if it is scrapped in Union Budget 2027?",
-     "url": "https://www.livemint.com/money/personal-finance/5000-sip-in-equity-mutual-fund-for-10-years-how-much-ltcg-tax-could-you-save-if-it-is-scrapped-in-union-budget-2027-11797404707948.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T08:12:03.000Z",
-     "firstSeenAt": "2026-12-16T08:23:21.174Z",
      "term": "mutual fund"
     }
    ]
@@ -5166,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T10:31:55.744Z"
+ "generatedAt": "2026-12-23T10:51:36.658Z"
 }
