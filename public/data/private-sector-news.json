@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T06:50:35.226Z",
+ "newsCapturedAt": "2026-12-23T07:00:54.654Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 87,
+   "count": 86,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/ipo/fintech-funding-finds-a-new-route-the-public-markets-gain-traction-126122201262_1.html",
@@ -2401,7 +2401,7 @@
    ]
   },
   "Traveltech": {
-   "count": 40,
+   "count": 39,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/news/motilal-oswal-bullish-on-hospitality-prefers-indian-hotels-lemon-tree-126122200101_1.html",
@@ -5175,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T06:51:44.265Z"
+ "generatedAt": "2026-12-23T07:02:28.443Z"
 }
