@@ -11,7 +11,7 @@
 //     so it outlives both the 30-day artifact and the subscription;
 //   • the daily collector's capture (/api/screener-insights), ~550 companies.
 // Nothing is computed: every value is the string Screener printed, with the document it cited.
-import { validateScreenerInsightCompanies, screenerInsightIdentity } from './screener-insights-shared.js';
+import { validateScreenerInsightCompanies, screenerInsightIdentity, withoutMisdatedProjections } from './screener-insights-shared.js';
 
 export const KPI_FOCUS_PATH = 'data/screener-kpi-focus.json';
 export const KPI_FOCUS_ID = 'screener-kpi-focus';
@@ -53,7 +53,8 @@ export const kpiKey = (ticker) => norm(ticker);
  * columns do not reach), never drawn as a row of dashes.
  */
 export function periodTable(rows, periodicity, maxCols) {
-  const list = (rows || []).filter((r) => r && r.periodicity === periodicity && Array.isArray(r.values) && r.values.length);
+  const list = (rows || []).filter((r) => r && r.periodicity === periodicity && Array.isArray(r.values))
+    .map((r) => ({ ...r, values: withoutMisdatedProjections(r.values) })).filter((r) => r.values.length);
   const periods = new Map();
   for (const r of list) for (const v of r.values) if (v?.period && !periods.has(v.period)) periods.set(v.period, v.label || v.period);
   const cols = [...periods.keys()].sort().slice(-maxCols).map((period) => ({ period, label: periods.get(period) }));
@@ -95,7 +96,8 @@ export function kpiBrief(company, label, { perMetric = 6, maxMetrics = 24, maxCh
   const add = (table, kind) => {
     for (const r of table.rows) {
       if (lines.length >= maxMetrics) return;
-      const pts = table.periods.map((p, i) => (r.cells[i] ? `${p.label} ${r.cells[i].value}` : null)).filter(Boolean).slice(-perMetric);
+      // A kept "(P)" column is the company's own projection or target: say so in words to the writer.
+      const pts = table.periods.map((p, i) => (r.cells[i] ? `${String(p.label).replace(/\s*\(P\)/, ' (company projection)')} ${r.cells[i].value}` : null)).filter(Boolean).slice(-perMetric);
       if (pts.length) lines.push(`- ${r.metric}${r.unit ? ` (${r.unit})` : ''}, ${kind}: ${pts.join('; ')}`);
     }
   };

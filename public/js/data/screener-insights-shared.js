@@ -71,6 +71,31 @@ function validPoint(point) {
     ));
 }
 
+// A "(P)" column is Screener's projection. A projection whose OWN source quote names an earlier,
+// already-reported quarter or year is a reported figure printed under a future date — KFin, Dec 2026:
+// "AAUM Market share … Q3FY26: 32.4%" filed as "Dec 2026 (P)", the Dec 2025 actual a year late. Such a
+// point is dropped wherever the values are read; a real target ("FY27 ~50%" under Mar 2027 (P)) is kept.
+// Indian fiscal years end in March: Q1 = June of the year before, Q4 = March of the year named.
+const FISCAL_PERIOD = /\bQ\s?([1-4])\s?FY\s?'?(\d{2})\b|\bFY\s?'?(\d{2})\b/gi;
+const QUARTER_END = { 1: '06-30', 2: '09-30', 3: '12-31', 4: '03-31' };
+/** The latest period end (YYYY-MM-DD) a quote names as Q?FYyy or FYyy; null when it names none. */
+export function quotedPeriodEnd(quote) {
+  let latest = null;
+  for (const m of String(quote || '').matchAll(FISCAL_PERIOD)) {
+    const end = m[1]
+      ? `${2000 + Number(m[2]) - (m[1] === '4' ? 0 : 1)}-${QUARTER_END[m[1]]}`
+      : `${2000 + Number(m[3])}-03-31`;
+    if (!latest || end > latest) latest = end;
+  }
+  return latest;
+}
+export function isMisdatedProjection(point) {
+  if (!/\(P\)/.test(String(point?.label || ''))) return false;
+  const end = quotedPeriodEnd(point?.source?.quote);
+  return !!end && end < String(point?.period || '').slice(0, 10);
+}
+export const withoutMisdatedProjections = (values) => (Array.isArray(values) ? values.filter((p) => !isMisdatedProjection(p)) : []);
+
 export function validateScreenerInsightRows(rows) {
   if (!Array.isArray(rows) || rows.length > SCREENER_INSIGHTS_MAX_METRICS) throw Error('Invalid Screener insight rows');
   const ids = new Set();

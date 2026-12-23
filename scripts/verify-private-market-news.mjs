@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { discover, parseArticle, sourceDay, mergeArticle, emptyCapture, validateCapture, SOURCE } from './lib/private-market-news.mjs';
 import { collect } from './collect-private-market-news.mjs';
-import { privateMarketRelease } from './lib/private-market-release.mjs';
+import { privateMarketRelease, keepCommittedCapture } from './lib/private-market-release.mjs';
 import { runPrivateMarketJob } from './private-market-job.mjs';
 import { health, bindLifecycle } from '../public/js/data/private-market-news.js';
 import { fundingRoundType, fundingRoundFilter } from '../public/js/data/funding-round-types.js';
@@ -157,4 +157,16 @@ assert.equal((await paged.latest()).asset.name,name);assert.equal(pages,2,'A bou
 const doc=new EventTarget(),win=new EventTarget();doc.visibilityState='hidden';let callback,cancelled=0;
 const stop=bindLifecycle({doc,win,schedule:fn=>{callback=fn;return 1;},cancel:()=>cancelled++});stop();await callback();assert.equal(cancelled,1);
 const publication=readFileSync('scripts/lib/github-background-deployment.mjs','utf8');assert.match(publication,/privateMarketRelease/);assert.match(publication,/installPrivateMarket/);
+// A deployment keeps a NEWER committed capture rather than installing a stalled shared release over it
+// (the live table stood at 26 Nov 2026 while main held Glow's own 22 Dec walk).
+{
+  const shipped=JSON.parse(readFileSync('public/data/private-market-news.json','utf8'));
+  const older={...shipped,sourceCheckedAt:'2026-11-26T22:36:14.610Z',generatedAt:'2026-11-26T22:38:39.201Z'};
+  const newer={...shipped,sourceCheckedAt:'2026-12-22T03:54:17.798Z',generatedAt:'2026-12-22T03:57:07.376Z'};
+  assert.equal(keepCommittedCapture(newer,older),true,'a newer committed capture stays');
+  assert.equal(keepCommittedCapture(older,newer),false,'a newer release replaces an older committed file');
+  assert.equal(keepCommittedCapture(null,older),false,'no committed file: the release is installed');
+  assert.equal(keepCommittedCapture({version:99},older),false,'an invalid committed file never wins');
+  assert.match(readFileSync('scripts/lib/private-market-release.mjs','utf8'),/if \(keepCommittedCapture\(committed, value\)\) return/);
+}
 console.log('PASS private funding: source table fidelity, dates, repeat rounds, corrections, removals, archive resume, pacing, durable gates, refusals, retained failures, public release integrity, provenance and lifecycle cleanup.');

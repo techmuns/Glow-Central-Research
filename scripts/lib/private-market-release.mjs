@@ -88,8 +88,21 @@ export function privateMarketRelease({ env = process.env, fetcher = fetch, head 
   }
   return { latest, download, publish };
 }
+// The committed file wins when it is the NEWER read. A deployment that reads its own source when the
+// shared capture stalls (Glow's private-market-funding-copy.yml) commits a newer file; installing the
+// stalled release over it on every deployment kept the live table at 26 Nov 2026 while main held 22 Dec.
+const sourceChecked = (capture) => { const t = Date.parse(capture?.sourceCheckedAt || ''); return Number.isFinite(t) ? t : -Infinity; };
+export function keepCommittedCapture(committed, released) {
+  if (!committed) return false;
+  try { validateCapture(committed); } catch { return false; }
+  return sourceChecked(committed) > sourceChecked(released);
+}
 export async function installPrivateMarket(entry, { env = process.env, fetcher = fetch, publicRoot = path.resolve('public') } = {}) {
   const value = await privateMarketRelease({ env,fetcher }).download(entry);
   const target = path.join(publicRoot, 'data/private-market-news.json');
+  let committed = null;
+  try { committed = JSON.parse(fs.readFileSync(target, 'utf8')); } catch { committed = null; }
+  if (keepCommittedCapture(committed, value)) return { kept: 'committed' };
   fs.mkdirSync(path.dirname(target), { recursive:true }); fs.writeFileSync(target + '.tmp', JSON.stringify(value)); fs.renameSync(target + '.tmp', target);
+  return { kept: 'release' };
 }
