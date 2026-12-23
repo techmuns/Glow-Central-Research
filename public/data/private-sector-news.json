@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T12:00:28.250Z",
+ "newsCapturedAt": "2026-12-23T12:30:57.036Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 86,
+   "count": 85,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/upi-mdr-rollout-date-finance-ministry-updates-rajya-sabha-on-proposed-merchant-charges-heres-what-to-know-11798008746491.html",
@@ -1598,7 +1598,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 30,
+   "count": 29,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/iran-blames-us-for-iraq-drone-strike-that-killed-3-iranians-one-iraqi-126122200686_1.html",
@@ -1860,15 +1860,6 @@
      "at": "2026-11-23T16:58:41.000Z",
      "firstSeenAt": "2026-11-23T17:44:47.798Z",
      "term": "drones"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/drdo-taps-pune-startup-olee-space-to-develop-jam-proof-drone-laser-links-126112300967_1.html",
-     "title": "DRDO taps Pune startup olee.space to develop jam-proof drone laser links",
-     "url": "https://www.business-standard.com/companies/start-ups/drdo-taps-pune-startup-olee-space-to-develop-jam-proof-drone-laser-links-126112300967_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T12:30:33.000Z",
-     "firstSeenAt": "2026-11-23T13:25:23.140Z",
-     "term": "drone"
     }
    ]
   },
@@ -2658,7 +2649,7 @@
    ]
   },
   "Agritech": {
-   "count": 38,
+   "count": 37,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/economy/news/women-farmers-bank-accounts-farm-subsidies-dbt-agristack-feed-report-2026-126122300720_1.html",
@@ -4399,7 +4390,7 @@
    ]
   },
   "Financial Services": {
-   "count": 123,
+   "count": 122,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/only-3-mutual-fund-categories-delivered-double-digit-returns-in-2026-check-where-investors-made-money-top-schemes-11798016744612.html",
@@ -5157,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T12:17:25.924Z"
+ "generatedAt": "2026-12-23T12:32:07.816Z"
 }
