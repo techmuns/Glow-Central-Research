@@ -229,8 +229,22 @@ try {
     await g.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
     await g.goto(`${origin}/#/research/themes`);
     await g.locator('[data-theme-pick] optgroup[label^="Ready-made sectors"] option[value="ready:Manufacturing"]').waitFor({ state: 'attached', timeout: 30000 });
-    assert.equal(await g.locator('[data-theme-pick] optgroup[label^="Ready-made sectors"] option').count(), 24, 'every Private Market sector is offered');
+    assert.equal(await g.locator('[data-theme-pick] optgroup[label^="Ready-made sectors"] option').count(), 23, 'every Private Market sector is offered, except Healthtech, which is built in');
+    assert.equal(await g.locator('[data-theme-pick] optgroup[label="Built in"] option[value="healthtech"]').count(), 1);
     assert.equal(await g.locator('[data-theme-pick] option[value="ready:Artificial intelligence"]').count(), 1, 'a two-letter sector is offered under its full name');
+    // Healthtech (24 Dec 2026): a built-in sector report, as deep as Defence, from its own shipped file.
+    await g.locator('[data-theme-pick]').selectOption('healthtech');
+    await g.locator('[data-tr="market-abha"] svg.tr-svg').waitFor({ timeout: 30000 });
+    for (const id of ['by-year', 'biggest', 'valuation', 'exits', 'map', 'segments', 'investors', 'companies', 'industry', 'market-venture', 'market-devices', 'market-facts']) assert.equal(await g.locator(`[data-tr="${id}"]`).count(), 1, `Healthtech draws ${id}`);
+    const health = await g.locator('[data-theme-report]').innerText();
+    assert.match(health, /SECTOR REPORT\s+Healthtech \(India\)/i);
+    assert(!/defence orders|B2B2G/i.test(health) && !/undefined|NaN/.test(health), 'and says nothing about defence');
+    assert.equal(await g.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'no sideways scroll');
+    const point = g.locator('[data-tr="market-abha"] .tr-mark').last(); await point.hover();
+    assert.match(await g.locator('.tr-tip').innerText(), /Aug 2026[\s\S]*96\.43 crore/, 'a point on a timeline says its date and figure');
+    assert.equal(await g.locator('[data-theme-delete]').count(), 0, 'a built-in theme cannot be deleted');
+    await g.locator('[data-theme-pick]').selectOption('defence-components');
+    await g.locator('[data-tr="spend"]').waitFor({ timeout: 30000 });
     // G1: picking a ready-made sector creates it on the shared store and starts its build.
     const before = dispatched;
     await g.locator('[data-theme-pick]').selectOption('ready:Manufacturing');

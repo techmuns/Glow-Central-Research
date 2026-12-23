@@ -6082,6 +6082,18 @@ with its page and the page's words, the funds that sold named from the offer doc
 the founders), draft prospectuses listed apart; minority stakes, rounds, joint ventures and government
 disinvestment listings are not exits. Add a row only with its url and quote.
 
+**A sector theme as deep as Defence (GLOW-OWNED, 24 December 2026; the user: "same formatting, same detailed and
+very deep dive").** Healthtech (India) is the second BUILT-IN theme and the pattern for the next ones. Three files
+and no drawing code: a definition (`data/theme-healthtech.js` — words, noise, private and listed segments, the words the
+report prints; `themes.js` turns it into a `general` theme that is not `custom`), its research
+(`healthtech-india-context.js` with `charts`, and `healthtech-india-exits.js`, registered in `theme-research.js`), and its
+private-company facts (`scripts/fixtures/theme-private-facts-<theme id>.json`: city, what, founded, a missing stage, a
+stated valuation, segment, `aliasOf` for another spelling of one company, `leaveOut` with a reason). A listed company is in
+by the exchange industry Screener prints and a reviewed segment, never by "healthcare" in its name (most of those are drug
+makers); the rest are listed apart. The build's `custom` block carries `builtIn` and `leftOut`. A built-in sector is not
+offered again as a ready-made one. Defence's own report is unchanged. `verify-theme-healthtech.mjs` is the test; see
+`docs/DATA-CONTRACTS.md` → *A built-in sector theme*.
+
 **No explanation text on the page; blank sectors filled from cited research (GLOW-OWNED, 10 December 2026; the
 founder: "i dont want explanations like this writen anywhere", "fill the sector / subsector gaps").** A method
 note is never printed: the Theme Report's `card()` moves each `<p class="tr-method">` behind an (i) beside the

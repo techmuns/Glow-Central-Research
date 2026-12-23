@@ -2186,6 +2186,10 @@ tr:hover .tr-remove, .tr-remove:focus-visible, .tr-remove.is-confirm { opacity: 
 .tr-stat p:first-child { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: rgb(var(--text-slate-500, 100 116 139)); }
 .tr-stat-v { margin-top: 2px; font-size: 19px; font-weight: 800; color: rgb(var(--text-slate-900, 15 23 42)); font-variant-numeric: tabular-nums; }
 .tr-stat-s { font-size: 11.5px; color: rgb(var(--text-slate-500, 100 116 139)); }
+@media (max-width: 640px) { .tr-card, .tr-chart { overflow-x: auto; } .tr-chart svg[viewBox^="0 0 1100"] { min-width: 620px; } }
+.tr-tl-dot { stroke: rgb(var(--surface-white, 255 255 255)); stroke-width: 2; }
+.tr-facts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px 28px; font-size: 14px; line-height: 1.5; }
+.tr-facts li { padding-left: 12px; border-left: 3px solid var(--tr-c-main, #b8892b); }
 .tr-news { display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
 .tr-news-a { color: rgb(var(--text-slate-800, 30 41 59)); font-weight: 600; }
 .tr-news-a:hover { color: rgb(var(--surface-indigo-600, 138 106 28)); text-decoration: underline; }

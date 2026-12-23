@@ -6212,6 +6212,29 @@ only — nobody sold", "No fund named as a seller"), fit?: "partly" (a diversifi
 company, date, label (filed | SEBI approved | withdrawn | approval lapsed), url, quote }] }`. The Report's
 Exits card merges these with the captured acquisitions (`themeReport(d).exits`), newest first.
 
+### A built-in sector theme (GLOW-OWNED, 24 December 2026)
+
+`public/data/themes/healthtech.json` is the same tracker file with these differences from Defence's.
+
+- `custom` is written with `builtIn: true` (the general report reads it; nobody can delete the theme) and `leftOut: [{ key,
+  name, reason, url }]` — captured companies the research found are not in the sector at all.
+- `public[].segment` — from `theme-healthtech.js`: the reviewed exchange code first, else the exchange industry Screener
+  prints (`funnel-fundamentals.json`). A row without one only mentions the sector and is outside every total.
+- `private[].facts` gains `segment` and `abroad { name, url, quote }` (based outside India: named, linked, not on the map).
+- **Facts** — `scripts/fixtures/theme-private-facts-<theme id>.json`, the shape above plus `segment`, `abroad`,
+  `aliasOf: "<canonical name>"` (its deals fold into that company; the same deal under two spellings is kept once with both
+  source links) and `leaveOut: { reason, url }`. A round with `corrects: "Series A"` replaces that captured label where the
+  headline was misread (the page it was corrected from is its `url`). A theme reads its own file; another theme may use its plain facts (city,
+  what, founded, website), never its segment, alias or `fit`.
+- **Market** — `healthtech-india-context.js`: `{ asOf, series, facts, notFound, charts, keyFacts }`. `charts: [{ id, title,
+  type?: 'ranked' | 'timeline', series: [ids], labels?, facts?: [ids], method?, wide? }]` — one series is columns, two are side-by-side columns
+  (never stacked), `ranked` is a list with India highlighted, `timeline` is running totals placed
+  by their real dates ("Dec 2020"), never as equal steps; every series in a chart has one unit. `keyFacts` print as one
+  linked line each.
+- **Exits** — `healthtech-india-exits.js`, the Defence shape.
+- Every tracker file's `inputs.fundingSpans` is the runs of months the funding capture holds; a general report says so under
+  its year chart, because a year outside them is missing from our records, not quiet.
+
 ## The AI company reading — `/api/private-company-ai` (GLOW-OWNED, 9 December 2026)
 
 What Private Market's company popup shows under *What it does* and *Competitors*. Contract:

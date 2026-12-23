@@ -1,6 +1,6 @@
 // Display groups only. Original funding rows, amounts and source wording stay intact.
 const stages = ['Angel', 'Pre-Seed', 'Seed', ...Array.from({ length:26 }, (_, i) => String.fromCharCode(65 + i)).flatMap(letter => [`Pre-Series ${letter}`, `Series ${letter}`]),
-  'Bridge', 'Pre-IPO', 'Equity', 'Debt', 'Equity & Debt', 'Secondary', 'Growth', 'Strategic', 'Unspecified'];
+  'Bridge', 'Pre-IPO', 'Equity', 'Debt', 'Equity & Debt', 'Secondary', 'Growth', 'Strategic', 'Grant', 'Unspecified'];
 export function fundingRoundType(value) {
   const text = String(value ?? '').normalize('NFKC').trim().replace(/\s*[*†‡]+\s*$/, '').toLowerCase()
     .replace(/[‐‑‒–—−_-]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -17,6 +17,7 @@ export function fundingRoundType(value) {
   if (/^secondary(?:\s+round|\s+sale)?$/.test(text)) return 'Secondary';
   if (/^growth(?:\s+round|\s+funding)?$/.test(text)) return 'Growth';
   if (/^strategic(?:\s+round|\s+funding|\s+investment)?$/.test(text)) return 'Strategic';
+  if (/^grant(?:\s+funding)?$/.test(text)) return 'Grant';
   // Missing values, misplaced currency amounts and unrecognised text do not
   // establish a round stage. They remain available through this group and All.
   return 'Unspecified';

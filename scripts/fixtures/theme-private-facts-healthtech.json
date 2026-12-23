@@ -1,0 +1,4217 @@
+{
+ "note": "Healthtech (India): private companies checked one by one on the web by the desk's research, December 2026. Every fact carries the page it was read from and that page's own words. Nothing is guessed: what no page states is left out; where pages disagree on a city, cityNote says so. aliasOf folds another spelling of the same company; leaveOut names a company that is not in the sector; corrects replaces a round label the captured headline was misread for.",
+ "reviewedAt": "2026-12-23",
+ "companies": {
+  "abhayhealthtech": {
+   "name": "Abhay HealthTech",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://laffaz.com/abhay-healthtech-welcomes-vindu-dara-singh-as-investor-and-partner",
+    "quote": "invested in Gurgaon, Haryana-based Abhay HealthTech Pvt. Ltd."
+   },
+   "what": {
+    "text": "Sells over-the-counter medicines, home diagnostic and rapid test kits and ayurvedic wellness products, and provides hospital management software and consultancy.",
+    "url": "https://indianstartupnews.com/funding/bollywood-icon-vindu-dara-singh-invests-in-abhay-healthtech-6501407"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://indianstartupnews.com/funding/bollywood-icon-vindu-dara-singh-invests-in-abhay-healthtech-6501407"
+   },
+   "website": "https://abhayhealth.com/",
+   "rounds": [
+    {
+     "date": "2024-07-19",
+     "stage": "Angel",
+     "url": "https://www.cbinsights.com/company/abhay-healthtech",
+     "quote": "Abhay HealthTech's latest funding round is Angel."
+    }
+   ]
+  },
+  "acculilabs": {
+   "name": "Acculi Labs",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/acculi-labs/",
+    "quote": "Acculi Labs is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes Lyfas, a mobile app that captures body signals without needles and gives a health report within minutes for early screening and monitoring.",
+    "url": "https://entrackr.com/2024/08/deeptech-startup-acculi-labs-raises-1-5-mn"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://inc42.com/company/acculi-labs/"
+   },
+   "valuations": [
+    {
+     "date": "2024-08-01",
+     "text": "$25 million",
+     "url": "https://entrackr.com/2024/08/deeptech-startup-acculi-labs-raises-1-5-mn",
+     "quote": "has raised $1.5 million in a new investment round at a valuation of $25 million led by Sabi Holding India Ltd",
+     "source": "press"
+    }
+   ]
+  },
+  "agecarelabs": {
+   "name": "Age Care Labs",
+   "segment": "home",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://business-standard.com/markets/news/nikhil-kamath-s-fund-others-back-elder-care-platform-age-care-labs-123101201265_1.html",
+    "quote": "The funding round for the Gurgaon-based platform counts several industry leaders"
+   },
+   "what": {
+    "text": "Runs Emoha, which provides home-based elder care, emergency help and health monitoring, and Epoch Elder Care, which runs assisted-living and dementia-care homes.",
+    "url": "https://yourstory.com/2026/07/age-care-labs-raises-85-crore-to-expand-elder-care-platform"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/buzz/age-care-labs-bags-funding-from-security-firm-sis-to-offer-geriatric-care"
+   },
+   "website": "https://emoha.com/",
+   "valuations": [
+    {
+     "date": "2024-04-11",
+     "text": "₹254 crore",
+     "url": "https://inc42.com/buzz/age-care-labs-bags-funding-from-security-firm-sis-to-offer-geriatric-care",
+     "quote": "This translates into an approximate valuation of INR 254 Cr for the elder care platform",
+     "source": "press"
+    }
+   ]
+  },
+  "ahammunebiosciences": {
+   "name": "Ahammune Biosciences",
+   "segment": "biotech",
+   "city": {
+    "name": "Pune",
+    "url": "https://inc42.com/company/ahammune-biosciences/",
+    "quote": "Ahammune Biosciences is headquartered in Pune, India."
+   },
+   "what": {
+    "text": "Develops treatments for vitiligo and other skin conditions.",
+    "url": "https://inc42.com/company/ahammune-biosciences/"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://inc42.com/company/ahammune-biosciences/"
+   },
+   "website": "https://www.ahammune.com/",
+   "valuations": [
+    {
+     "date": "2024-09-25",
+     "text": "$25.23 million",
+     "url": "https://inc42.com/company/ahammune-biosciences/funding/",
+     "quote": "Ahammune Biosciences's last known valuation was $25.23 million as of 25 September 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "aignosis": {
+   "name": "Aignosis",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Jaipur",
+    "url": "https://inc42.com/company/aignosis/",
+    "quote": "Aignosis is headquartered in Jaipur, India."
+   },
+   "what": {
+    "text": "Makes AI-based tools for early screening of autism.",
+    "url": "https://inc42.com/company/aignosis/"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/aignosis/"
+   },
+   "website": "https://aignosis.in/"
+  },
+  "aihealthhighway": {
+   "name": "Ai Health Highway",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/ai-health-highway/",
+    "quote": "Ai Health Highway is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes AiSteth, an AI-enabled stethoscope, and other screening tools for early detection of heart and other non-communicable diseases.",
+    "url": "https://entrackr.com/2024/10/ai-health-highway-bags-1-mn-led-by-turbostart"
+   },
+   "founded": {
+    "year": 2018,
+    "url": "https://inc42.com/company/ai-health-highway/"
+   }
+  },
+  "algorithmicbiologics": {
+   "name": "Algorithmic Biologics",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/algorithmic-biologics/",
+    "quote": "Algorithmic Biologics is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Develops AI and DNA-computing-inspired molecular tests, including a PCR test for drug-resistant tuberculosis.",
+    "url": "https://biopharmaapac.com/news/39/8784/algorithmic-biologics-receives-us499651-gates-foundation-grant-to-develop-tb-drug-resistance-test.html"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/algorithmic-biologics/"
+   },
+   "rounds": [
+    {
+     "date": "2026-12-07",
+     "stage": "Grant",
+     "url": "https://www.gatesfoundation.org/about/committed-grants/2026/08/inv-100279",
+     "quote": "Committed amount $499,651"
+    }
+   ]
+  },
+  "allohealth": {
+   "name": "Allo Health",
+   "segment": "online-care",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/allo-health/",
+    "quote": "Allo Health is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Runs sexual health clinics and combines them with trained medical staff and AI-based treatment protocols.",
+    "url": "https://entrackr.com/snippets/allo-health-raises-rs-16-cr-in-pre-series-a-round-8846048"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/allo-health/"
+   },
+   "website": "https://www.allohealth.com/"
+  },
+  "alltrak": {
+   "name": "AllTrak",
+   "segment": "software",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/alltrak/",
+    "quote": "AllTrak is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Makes lab management software for pathology labs, covering home sample collection, logistics, billing, inventory and connection to lab machines.",
+    "url": "https://alltrak.co/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/alltrak/"
+   },
+   "website": "https://alltrak.co/",
+   "valuations": [
+    {
+     "date": "2023-12-07",
+     "text": "$2.23 million",
+     "url": "https://inc42.com/company/alltrak/funding/",
+     "quote": "AllTrak's last known valuation was $2.23 million as of 07 December 2023.",
+     "source": "database"
+    }
+   ]
+  },
+  "alyvehealth": {
+   "name": "Alyve Health",
+   "segment": "insurance",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/alyve-health/",
+    "quote": "Alyve Health is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Provides health plans that cover doctor consultations, diagnostics, medicines, dental procedures and gym memberships.",
+    "url": "https://inc42.com/buzz/alyve-health-bags-45-cr-from-axilor-ventures-others-to-expand-healthcare-offerings/"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/alyve-health/"
+   }
+  },
+  "amaha": {
+   "name": "Amaha",
+   "segment": "mental",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/amaha/",
+    "quote": "Amaha is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Offers mental health care through digital self-care, outpatient consultations, inpatient hospital treatment and community support.",
+    "url": "https://indianstartupnews.com/funding/rainmatter-fireside-and-lightbox-back-amaha-in-rs-100-crore-to-expand-mental-health-hospitals-12745234"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://inc42.com/company/amaha/"
+   },
+   "website": "https://www.amahahealth.com/",
+   "rounds": [
+    {
+     "date": "2024-01-11",
+     "stage": "Series A",
+     "url": "https://entrackr.com/2024/01/exclusive-mental-health-startup-amaha-raises-4-4-mn-in-series-a/",
+     "quote": "has raised $4.4 million in funding from Fireside Ventures in an extended Series A round"
+    },
+    {
+     "date": "2021-02-06",
+     "stage": "Series A",
+     "url": "https://yourstory.com/2021/02/mental-health-startup-innerhour-series-a-funding-lightbox-ventures",
+     "quote": "Mental health startup InnerHour raises $5.2M Series A investment led by Lightbox"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2024-01-09",
+     "text": "₹177.2 crore",
+     "url": "https://entrackr.com/2024/01/exclusive-mental-health-startup-amaha-raises-4-4-mn-in-series-a/",
+     "quote": "Amaha has been valued at around Rs 177.2 crore or $21.35 million",
+     "source": "press"
+    }
+   ]
+  },
+  "amahahealth": {
+   "name": "Amaha Health",
+   "aliasOf": "Amaha"
+  },
+  "answergenomics": {
+   "name": "Answer Genomics",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/answer-genomics/",
+    "quote": "Answer Genomics is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Uses genome analysis from a blood sample to give people and company employees personalised health advice.",
+    "url": "https://biospectrumindia.com/news/20/23670/answer-genomics-raises-500k-in-pre-series-a-round.html"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://biospectrumindia.com/news/20/23670/answer-genomics-raises-500k-in-pre-series-a-round.html"
+   }
+  },
+  "arogyatech": {
+   "name": "Aarogya Tech",
+   "segment": "home",
+   "abroad": {
+    "name": "United States",
+    "url": "https://biospectrumindia.com/news/20/24190/aarogya-tech-raises-1-8-m-to-advance-personalised-health-management.html",
+    "quote": "headquartered in US with operations in Bengaluru"
+   },
+   "what": {
+    "text": "Provides clinician-led, data-based health management at home to help prevent disease and find it early.",
+    "url": "https://inc42.com/buzz/aarogya-tech-raises-capital-to-build-digital-healthtech-platform/"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://entrackr.com/2024/02/aarogya-tech-raises-1-8-mn-in-seed-round"
+   }
+  },
+  "articulussurgical": {
+   "name": "Articulus Surgical",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/articulus-surgical/",
+    "quote": "Articulus Surgical is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes a portable surgical robot for minimally invasive surgery.",
+    "url": "https://inc42.com/company/articulus-surgical/"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/articulus-surgical/"
+   },
+   "website": "https://articulussurgical.com/"
+  },
+  "arvahealth": {
+   "name": "Arva Health",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/arva-health/",
+    "quote": "Arva Health is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Runs fertility clinics and offers at-home fertility tests, consultations, egg freezing and IVF.",
+    "url": "https://biospectrumindia.com/news/104/25778/arva-health-raises-1m-in-pre-seed-round-to-build-indias-next-gen-fertility-clinics.html"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/arva-health/"
+   }
+  },
+  "augustai": {
+   "name": "August AI",
+   "segment": "online-care",
+   "cityNote": "Inc42 says Bengaluru; the company's own site says San Francisco, USA",
+   "what": {
+    "text": "Makes an AI health assistant that explains symptoms, prescriptions and medical reports, and books appointments and follows up on insurance claims for US users.",
+    "url": "https://inc42.com/buzz/august-ai-raises-12-mn-to-expand-ai-healthcare-assistant-in-the-us/"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/august-ai/"
+   },
+   "website": "https://www.meetaugust.ai/"
+  },
+  "avammunetherapeutics": {
+   "name": "Avammune Therapeutics",
+   "segment": "biotech",
+   "cityNote": "Entrepreneur India says Bengaluru; Inc42 says Philadelphia; Venture Intelligence names both Bengaluru and Philadelphia, USA",
+   "what": {
+    "text": "Develops small-molecule medicines that act on the immune system to treat cancer and autoimmune disorders.",
+    "url": "https://india.entrepreneur.com/news-and-trends/avammune-therapeutics-raises-inr-100-crore-in-series-a/491445"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/avammune-therapeutics/"
+   },
+   "website": "https://www.avammune.com/"
+  },
+  "avniwellness": {
+   "name": "Avni Wellness",
+   "segment": "fitness",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://www.digitalhealthnews.com/avni-wellness-raises-inr-4-cr-to-expand-digital-women-s-health-platform",
+    "quote": "Mumbai-based women's health startup Avni Wellness has raised INR 4 crore"
+   },
+   "what": {
+    "text": "Sells women's health products, including reusable pads, iron supplements and products for PCOS and vaginal health.",
+    "url": "https://entrackr.com/snippets/womens-health-brand-avni-wellness-raises-seed-round-12143541"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://entrackr.com/snippets/womens-health-brand-avni-wellness-raises-seed-round-12143541"
+   },
+   "website": "https://www.myavni.com/",
+   "rounds": [
+    {
+     "date": "2026-07-08",
+     "stage": "Seed",
+     "url": "https://entrackr.com/snippets/womens-health-brand-avni-wellness-raises-seed-round-12143541",
+     "quote": "has raised Rs 4 crore in a seed funding round led by Proteus Partners"
+    }
+   ]
+  },
+  "ayatidevices": {
+   "name": "Ayati Devices",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/ayati-devices/",
+    "quote": "Ayati Devices is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes devices that check nerve function, blood flow and foot pressure so clinics and hospitals can screen diabetic patients for foot problems.",
+    "url": "https://www.ayatidevices.com/"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/company/ayati-devices/"
+   },
+   "website": "https://www.ayatidevices.com/"
+  },
+  "babynama": {
+   "name": "Babynama",
+   "segment": "online-care",
+   "cityNote": "Inc42 says New Delhi; BioSpectrum says Gurugram",
+   "what": {
+    "text": "Gives parents access to pediatricians over WhatsApp and video calls, along with nutritionists and lactation experts.",
+    "url": "https://inc42.com/company/babynama/"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/babynama/"
+   },
+   "website": "https://babynama.com/"
+  },
+  "bacaltbiosciences": {
+   "name": "BacAlt Biosciences",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/bacalt-biosciences/",
+    "quote": "BacAlt Biosciences is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes biopolymers from post-harvest crop waste for use in skincare, wound care, textiles and agriculture.",
+    "url": "https://inc42.com/company/bacalt-biosciences/"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/bacalt-biosciences/"
+   },
+   "valuations": [
+    {
+     "date": "2025-09-11",
+     "text": "$8 million",
+     "url": "https://entrackr.com/snippets/bacalt-biosciences-raises-2-mn-in-pre-seed-round-led-by-avaana-capital-10229378",
+     "quote": "The company is currently valued at $8 million",
+     "source": "press"
+    }
+   ]
+  },
+  "biodimension": {
+   "name": "Biodimension",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://entrackr.com/snippets/biodimension-secures-rs-8-cr-from-ian-angel-fund-others-12026979",
+    "quote": "Bengaluru-based life sciences startup Biodimension has raised Rs 8 crore"
+   },
+   "what": {
+    "text": "Makes lab-grown human tissue and organoid models that pharma, biotech and cosmetic companies use instead of animal testing.",
+    "url": "https://entrackr.com/snippets/biodimension-secures-rs-8-cr-from-ian-angel-fund-others-12026979"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/biodimension-technology/funding/"
+   },
+   "website": "https://biodimension.in/"
+  },
+  "biopeak": {
+   "name": "Biopeak",
+   "segment": "fitness",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/biopeak/",
+    "quote": "Biopeak is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Runs longevity clinics that use molecular diagnostics, imaging and AI to give personalised advice on nutrition, sleep and stress.",
+    "url": "https://entrackr.com/snippets/health-tech-startup-biopeak-raises-27-mn-led-by-nikhil-kamaths-nksquared-11039707"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/biopeak/"
+   },
+   "website": "https://biopeak.com/",
+   "valuations": [
+    {
+     "date": "2025-06-06",
+     "text": "$23.53 million",
+     "url": "https://inc42.com/company/biopeak/funding/",
+     "quote": "Biopeak's last known valuation was $23.53 million as of 06 June 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "bioscanresearch": {
+   "name": "Bioscan Research",
+   "segment": "devices",
+   "city": {
+    "name": "Ahmedabad",
+    "url": "https://inc42.com/company/bioscan-research/",
+    "quote": "Bioscan Research is headquartered in Ahmedabad, India."
+   },
+   "what": {
+    "text": "Makes CEREBO, a near-infrared device that helps detect traumatic brain injury early.",
+    "url": "https://inc42.com/company/bioscan-research/"
+   },
+   "founded": {
+    "year": 2013,
+    "url": "https://inc42.com/company/bioscan-research/"
+   }
+  },
+  "biostack": {
+   "name": "BioStack",
+   "segment": "software",
+   "abroad": {
+    "name": "San Francisco",
+    "url": "https://indianstartupnews.com/funding/yc-backed-biostack-raises-95-million-to-turn-messy-hospital-records-into-training-data-for-medical-ai-12753919",
+    "quote": "a San Francisco-based healthcare data startup"
+   },
+   "what": {
+    "text": "Turns scattered hospital records into datasets for training medical AI.",
+    "url": "https://indianstartupnews.com/funding/yc-backed-biostack-raises-95-million-to-turn-messy-hospital-records-into-training-data-for-medical-ai-12753919"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/biostack/"
+   },
+   "website": "https://www.getbiostack.com/"
+  },
+  "brainsinghtai": {
+   "name": "BrainSightAI",
+   "segment": "software",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/buzz/brainsightai-bags-5-mn-led-by-ian-alpha-fund/",
+    "quote": "The Bengaluru-based company also plans to pursue FDA certification"
+   },
+   "what": {
+    "text": "Makes brain-imaging software for clinicians, including VoxelBox for processing fMRI scans, and a patient care app.",
+    "url": "https://yourstory.com/2025/01/deep-tech-neuroscience-startup-brainsightai-bags-pre-series-a-funding-ian-alpha-fund"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/buzz/brainsightai-bags-5-mn-led-by-ian-alpha-fund/"
+   }
+  },
+  "butterflylearnings": {
+   "name": "Butterfly Learnings",
+   "segment": "mental",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/butterfly-learnings/",
+    "quote": "Butterfly Learnings is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Provides therapy and developmental care for children, including those with autism, ADHD and learning disabilities.",
+    "url": "https://indianstartupnews.com/funding/paediatric-behavioural-health-startup-butterfly-learnings-raises-rs-65-crore-from-inflexor-ventures-12396130"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/butterfly-learnings/"
+   },
+   "website": "https://www.butterflylearnings.com/"
+  },
+  "c3medtech": {
+   "name": "C3 Med-Tech",
+   "segment": "devices",
+   "city": {
+    "name": "Ahmedabad",
+    "url": "https://www.digitalhealthnews.com/ahmedabad-based-c3-medtech-secures-funding-for-ai-enabled-eye-screening-devices",
+    "quote": "Ahmedabad-based healthtech startup C3 MedTech has raised an undisclosed amount of funding"
+   },
+   "what": {
+    "text": "Makes portable eye-screening devices that use telemedicine and AI to detect eye diseases.",
+    "url": "https://www.digitalhealthnews.com/ahmedabad-based-c3-medtech-secures-funding-for-ai-enabled-eye-screening-devices"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://www.digitalhealthnews.com/ahmedabad-based-c3-medtech-secures-funding-for-ai-enabled-eye-screening-devices"
+   }
+  },
+  "cambrianbioworks": {
+   "name": "Cambrian Bioworks",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/cambrian-bioworks/",
+    "quote": "Cambrian Bioworks is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes automated molecular diagnostic platforms used in oncology, genomics and rare disease testing.",
+    "url": "https://entrackr.com/2024/08/cambrian-bioworks-raises-1-45-mn-in-seed-round"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/cambrian-bioworks/"
+   },
+   "website": "https://www.cambrianbioworks.com/",
+   "valuations": [
+    {
+     "date": "2024-08-28",
+     "text": "$4.25 million",
+     "url": "https://inc42.com/company/cambrian-bioworks/funding/",
+     "quote": "Cambrian Bioworks's last known valuation was $4.25 million as of 28 August 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "cardiotrack": {
+   "name": "Cardiotrack",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/cardiotrack/",
+    "quote": "Cardiotrack is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Provides health screening technology and services, telemedicine kits and data analytics to health and life insurers.",
+    "url": "https://inc42.com/buzz/cardiotrack-bags-pre-series-a-funding-to-expand-offerings-to-health-life-insurance-providers"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://inc42.com/buzz/cardiotrack-bags-pre-series-a-funding-to-expand-offerings-to-health-life-insurance-providers/"
+   },
+   "website": "https://www.cardiotrack.io/",
+   "valuations": [
+    {
+     "date": "2024-03-04",
+     "text": "$3.57 million",
+     "url": "https://inc42.com/company/cardiotrack/funding/",
+     "quote": "Cardiotrack's last known valuation was $3.57 million as of 04 March 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "carefi": {
+   "name": "Care.fi",
+   "segment": "insurance",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/care-fi/",
+    "quote": "Care.fi is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "A non-bank lender that finances hospitals, doctors and healthcare service providers.",
+    "url": "https://inc42.com/buzz/healthcare-focussed-fintech-startup-care-fi-bags-debt-funding-from-wint-wealth-caspian-debt/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/care-fi/"
+   }
+  },
+  "cautio": {
+   "name": "Cautio",
+   "leaveOut": {
+    "reason": "Makes AI dashcams for commercial vehicle fleets; not a healthcare company",
+    "url": "https://www.cautio.com/"
+   }
+  },
+  "cellogentherapeutics": {
+   "name": "Cellogen Therapeutics",
+   "segment": "biotech",
+   "cityNote": "Inc42 and Venture Intelligence say Noida; BioSpectrum and the company's own site say Delhi",
+   "what": {
+    "text": "Develops CAR-T cell and gene therapies for blood cancers and genetic blood disorders.",
+    "url": "https://www.biospectrumindia.com/news/20/27829/kotak-alts-invests-rs-20-cr-in-cellogen-therapeutics.html"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/cellogen-therapeutics/"
+   },
+   "website": "https://cellogentherapeutics.com/"
+  },
+  "cent": {
+   "name": "Cent",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/cent/",
+    "quote": "Cent is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Provides preventive whole-body scans and AI-based health checks to find diseases early.",
+    "url": "https://inc42.com/buzz/cent-raises-15-mn-to-scale-ai-led-preventive-healthcare-platform/"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/cent/"
+   }
+  },
+  "clinicsoncloud": {
+   "name": "Clinics On Cloud",
+   "segment": "devices",
+   "city": {
+    "name": "Pune",
+    "url": "https://inc42.com/company/clinics-on-cloud/",
+    "quote": "Clinics On Cloud is headquartered in Pune, India."
+   },
+   "what": {
+    "text": "Makes Health ATMs, compact screening stations that run health checks and give digital reports in hospitals, workplaces and housing societies.",
+    "url": "https://yourstory.com/2026/11/clinics-on-cloud-raises-125m-expand-microclinic-network"
+   },
+   "founded": {
+    "year": 2018,
+    "url": "https://medicaldialogues.in/news/industry/health-investments/clinics-on-cloud-raises-rs-120-crore-in-series-a-funding-at-rs-600-crore-valuation-182157"
+   },
+   "website": "https://clinicsoncloud.com/",
+   "valuations": [
+    {
+     "date": "2026-10-28",
+     "text": "₹600 crore",
+     "url": "https://medicaldialogues.in/news/industry/health-investments/clinics-on-cloud-raises-rs-120-crore-in-series-a-funding-at-rs-600-crore-valuation-182157",
+     "quote": "valuing the company at Rs 600 crore",
+     "source": "press"
+    }
+   ]
+  },
+  "cloudphysician": {
+   "name": "Cloudphysician",
+   "segment": "software",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/cloudphysician/",
+    "quote": "Cloudphysician is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Uses AI and its own care centre to help hospitals manage patients in intensive care and emergency departments.",
+    "url": "https://yourstory.com/2024/06/health-tech-startup-cloudphysician-raises-series-a-round-peak-xv-partners"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://inc42.com/company/cloudphysician/"
+   },
+   "website": "https://www.cloudphysician.ai/"
+  },
+  "comofimedtech": {
+   "name": "Comofi Medtech",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/comofi-medtech/",
+    "quote": "Comofi Medtech is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes robotic guidance technology that helps surgeons see the target area and operate with higher precision.",
+    "url": "https://india.entrepreneur.com/finance/comofi-medtech-raises-inr-215-cr-from-jito-angel-network/370454"
+   },
+   "founded": {
+    "year": 2018,
+    "url": "https://inc42.com/company/comofi-medtech/"
+   },
+   "website": "https://www.comofimedtech.com/",
+   "rounds": [
+    {
+     "date": "2021-02-27",
+     "stage": "Seed",
+     "url": "https://india.entrepreneur.com/finance/comofi-medtech-raises-inr-215-cr-from-jito-angel-network/370454",
+     "quote": "has raised INR 2.15 crore in a Seed funding round from JITO Angel Network"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2021-02-25",
+     "text": "$2.03 million",
+     "url": "https://inc42.com/company/comofi-medtech/funding/",
+     "quote": "Comofi Medtech's last known valuation was $2.03 million as of 25 February 2021.",
+     "source": "database"
+    }
+   ]
+  },
+  "complement1": {
+   "name": "Complement1",
+   "segment": "online-care",
+   "abroad": {
+    "name": "Dover",
+    "url": "https://inc42.com/company/complement1/",
+    "quote": "Complement1 is headquartered in Dover, India."
+   },
+   "what": {
+    "text": "Runs a platform where coaches guide cancer patients one-to-one on nutrition, physical activity and stress management.",
+    "url": "https://yourstory.com/2025/05/whitehat-jr-founder-karan-bajaj-launches-cancer-health-startup-funding"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/complement1/"
+   },
+   "website": "https://www.complement1.com/"
+  },
+  "confido": {
+   "name": "Confido",
+   "aliasOf": "Confido Health"
+  },
+  "confidohealth": {
+   "name": "Confido Health",
+   "segment": "software",
+   "abroad": {
+    "name": "New York",
+    "url": "https://inc42.com/company/confido-health/",
+    "quote": "Confido Health is headquartered in New York, India."
+   },
+   "what": {
+    "text": "Makes AI agents that handle patient calls, appointment scheduling, insurance checks, prescription refills and payment collection for healthcare providers.",
+    "url": "https://inc42.com/buzz/confido-health-raises-12-5-mn-to-automate-healthcare-administration-with-ai/"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/confido-health/"
+   },
+   "website": "https://confidohealth.ai/"
+  },
+  "crisprbits": {
+   "name": "CrisprBits",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://entrackr.com/snippets/crisprbits-raises-3-mn-led-by-spectrum-impact-10810189",
+    "quote": "Bengaluru-based biotechnology startup CrisprBits has raised $3 million"
+   },
+   "what": {
+    "text": "Makes CRISPR-based molecular diagnostic tests and gene-editing tools.",
+    "url": "https://entrackr.com/snippets/crisprbits-raises-3-mn-led-by-spectrum-impact-10810189"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/crisprbits/"
+   },
+   "website": "https://crisprbits.com/",
+   "valuations": [
+    {
+     "date": "2025-11-25",
+     "text": "$12 million",
+     "url": "https://entrackr.com/snippets/crisprbits-raises-3-mn-led-by-spectrum-impact-10810189",
+     "quote": "taking its valuation to $12 million",
+     "source": "press"
+    }
+   ]
+  },
+  "cultfit": {
+   "name": "Cult.fit",
+   "segment": "fitness",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/buzz/curefit-raises-2-mn-eyes-ebitda-profitability-in-ongoing-fiscal-year",
+    "quote": "CureFit is a health and fitness startup headquartered in Bengaluru"
+   },
+   "what": {
+    "text": "Runs gyms and fitness centres across India and sells subscriptions to gyms, group classes and online workouts.",
+    "url": "https://entrackr.com/exclusive/exclusive-temasek-increases-stake-in-cultfit-to-12-after-rs-440-cr-investment-11251120"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://inc42.com/buzz/curefit-raises-2-mn-eyes-ebitda-profitability-in-ongoing-fiscal-year"
+   },
+   "website": "https://www.cult.fit/",
+   "valuations": [
+    {
+     "date": "2024-02-26",
+     "text": "₹12,400 crore",
+     "url": "https://entrackr.com/2024/02/exclusive-tata-digital-backed-cult-fit-tops-up-series-f-with-10-m-n-funding/",
+     "quote": "Cult.fit has been valued at Rs 12,400 crore (post-money)",
+     "source": "press"
+    },
+    {
+     "date": "2025-07-18",
+     "text": "$1.6 billion",
+     "url": "https://inc42.com/buzz/curefit-raises-2-mn-eyes-ebitda-profitability-in-ongoing-fiscal-year",
+     "quote": "at a flat valuation of $1.6 Bn",
+     "source": "press"
+    },
+    {
+     "date": "2026-03-24",
+     "text": "₹13,668 crore",
+     "url": "https://entrackr.com/exclusive/exclusive-temasek-increases-stake-in-cultfit-to-12-after-rs-440-cr-investment-11251120",
+     "quote": "valuation remained flat in this round at Rs 13,668 crore or $1.45 billion post-money",
+     "source": "press"
+    }
+   ],
+   "rounds": []
+  },
+  "curacare": {
+   "name": "Cura Care",
+   "segment": "home",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/cura-care/",
+    "quote": "Cura Care is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Provides dental services at home, including teeth cleaning, scaling, polishing and whitening.",
+    "url": "https://indianstartupnews.com/funding/cura-care-a-startup-focused-on-delivering-at-home-dental-services-raises-rs-5-crore-in-funding-8961722"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://entrackr.com/snippets/cura-care-raises-rs-5-cr-in-pre-seed-round-led-by-zeropearl-vc-8960594"
+   }
+  },
+  "curapod": {
+   "name": "Curapod",
+   "segment": "devices",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://curapod.com/pages/contact",
+    "quote": "Corporate office 7th Floor, Vaishnavi Cymbol, 4B, Financial District, Nanakramguda, Hyderabad, Telangana 500032"
+   },
+   "what": {
+    "text": "Makes a wearable, drug-free pain-relief device that uses light therapy for muscle and joint pain.",
+    "url": "https://entrackr.com/snippets/healthtech-startup-curapod-raises-rs-20-cr-in-pre-series-a-round-11092535"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/curapod/"
+   },
+   "website": "https://curapod.com/",
+   "valuations": [
+    {
+     "date": "2026-02-10",
+     "text": "$12.60 million",
+     "url": "https://inc42.com/company/curapod/funding/",
+     "quote": "Curapod's last known valuation was $12.60 million as of 10 February 2026.",
+     "source": "database"
+    }
+   ]
+  },
+  "curebay": {
+   "name": "CureBay",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bhubaneswar",
+    "url": "https://inc42.com/company/curebay/",
+    "quote": "CureBay is headquartered in Bhubaneswar, India."
+   },
+   "what": {
+    "text": "Runs clinics in underserved areas that offer doctor consultations, medicines, diagnostic tests and help with surgery.",
+    "url": "https://entrackr.com/news/rural-healthcare-startup-curebay-raises-rs-100-cr-in-pre-series-c-led-by-ivycap-12705651"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/curebay/"
+   },
+   "website": "https://curebay.com/",
+   "valuations": [
+    {
+     "date": "2025-05-20",
+     "text": "$75 million",
+     "url": "https://entrackr.com/news/curebay-raises-21-mn-in-series-b-round-led-by-bertelsmann-india-9085603",
+     "quote": "CureBay will be valued at around $75 million post-allotment",
+     "source": "press"
+    }
+   ]
+  },
+  "curefit": {
+   "name": "CureFit",
+   "aliasOf": "Cult.fit"
+  },
+  "curelo": {
+   "name": "Curelo",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/curelo/",
+    "quote": "Curelo is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Runs a platform that connects patients with diagnostic labs for test bookings and home sample collection.",
+    "url": "https://www.biospectrumindia.com/public/features/124/28683/curelo-betting-on-ai-to-transform-diagnostic-care.html"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/curelo/"
+   },
+   "website": "https://curelohealth.com/",
+   "rounds": [
+    {
+     "date": "2024-04-04",
+     "stage": "Seed",
+     "url": "https://www.cbinsights.com/company/curelo/financials",
+     "quote": "Seed VC - II $1.5M IIMA Ventures , Shreyas Iyer , Tarun Katial"
+    },
+    {
+     "date": "2023-10-11",
+     "stage": "Seed",
+     "url": "https://www.cbinsights.com/company/curelo/financials",
+     "quote": "10/11/2023 Seed VC"
+    }
+   ]
+  },
+  "curemeabroad": {
+   "name": "CureMeAbroad",
+   "segment": "online-care",
+   "city": {
+    "name": "Pune",
+    "url": "https://inc42.com/company/curemeabroad/",
+    "quote": "CureMeAbroad is headquartered in Pune, India."
+   },
+   "what": {
+    "text": "Runs a platform that helps patients find, compare and book treatment at checked hospitals abroad.",
+    "url": "https://entrackr.com/snippets/medical-tourism-startup-curemeabroad-raises-11-mn-in-pre-seed-funding-12628366"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/curemeabroad/"
+   },
+   "website": "https://curemeabroad.com/"
+  },
+  "cureskin": {
+   "name": "Cureskin",
+   "segment": "online-care",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/cureskin/",
+    "quote": "CureSkin is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Runs an app that uses AI to analyse skin and hair problems and offers treatment plans prescribed by dermatologists.",
+    "url": "https://cureskin.com/"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://inc42.com/company/cureskin/"
+   },
+   "website": "https://cureskin.com/",
+   "valuations": [
+    {
+     "date": "2024-03-13",
+     "text": "$43.62 million",
+     "url": "https://inc42.com/company/cureskin/funding/",
+     "quote": "CureSkin's last known valuation was $43.62 million as of 13 March 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "decodeage": {
+   "name": "Decode Age",
+   "segment": "fitness",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/decode-age/",
+    "quote": "Decode Age is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Sells healthy-ageing supplements along with gut microbiome and biological age tests.",
+    "url": "https://decodeage.com/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/decode-age/"
+   },
+   "website": "https://decodeage.com/"
+  },
+  "dectrocel": {
+   "name": "Dectrocel",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Lucknow",
+    "url": "https://inc42.com/company/dectrocel/",
+    "quote": "Dectrocel is headquartered in Lucknow, India."
+   },
+   "what": {
+    "text": "Makes AI tools that read chest X-rays and CT scans to help diagnose respiratory diseases.",
+    "url": "https://entrackr.com/snippets/health-tech-startup-dectrocel-raises-4-cr-led-by-ian-group-backed-boiangels-9999600"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/dectrocel/"
+   }
+  },
+  "dezy": {
+   "name": "Dezy",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://surge.peakxv.com/companies/dezy-formerly-smiles-ai",
+    "quote": "Headquartered in Bengaluru, Dezy was founded by Hitesh Kakrani and Jatin Kakrani"
+   },
+   "what": {
+    "text": "Runs dental clinics and offers online dental consultations and at-home dentist visits.",
+    "url": "https://inc42.com/buzz/dezy-nets-additional-6-mn-to-expand-its-dental-care-play/"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/buzz/dezy-nets-additional-6-mn-to-expand-its-dental-care-play/"
+   },
+   "website": "https://www.dezy.com/"
+  },
+  "dial4242": {
+   "name": "DIAL4242",
+   "segment": "home",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/dial4242/",
+    "quote": "DIAL4242 is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Provides ambulance services across India.",
+    "url": "https://biospectrumindia.com/news/20/24289/ambulance-service-provider-dial4242-secures-rs-1-cr-worth-funding.html"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://inc42.com/company/dial4242/"
+   },
+   "website": "https://dial4242.com/",
+   "rounds": [
+    {
+     "date": "2024-02-29",
+     "stage": "Seed",
+     "url": "https://biospectrumindia.com/news/20/24289/ambulance-service-provider-dial4242-secures-rs-1-cr-worth-funding.html",
+     "quote": "has announced the successful closure of its seed funding round, securing a total of Rs 1 crore from investor Raj Neravati"
+    }
+   ]
+  },
+  "docpharma": {
+   "name": "DocPharma",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/docpharma/",
+    "quote": "DocPharma is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Medicine supply network that delivers prescription medicines in under 30 minutes, with a pharmacist checking each order.",
+    "url": "https://www.docpharma.in/"
+   },
+   "website": "https://www.docpharma.in/"
+  },
+  "docplix": {
+   "name": "DocPlix",
+   "segment": "software",
+   "city": {
+    "name": "Lucknow",
+    "url": "https://inc42.com/company/docplix/",
+    "quote": "DocPlix is headquartered in Lucknow, India."
+   },
+   "what": {
+    "text": "Electronic health record software for clinics and hospitals, with tools that support doctors' decisions.",
+    "url": "https://www.digitalhealthnews.com/docplix-secures-bridge-funding-led-by-inflection-point-ventures"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/docplix/"
+   },
+   "website": "https://docplix.com/",
+   "rounds": [
+    {
+     "date": "2024-06-06",
+     "stage": "Bridge",
+     "url": "https://entrackr.com/2024/06/healthtech-startup-docplix-raises-rs-1-2-cr-in-bridge-round",
+     "quote": "Healthtech startup Docplix has raised Rs 1.2 crore in its bridge round led by Inflection Point Ventures"
+    }
+   ]
+  },
+  "dozee": {
+   "name": "Dozee",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/dozee/",
+    "quote": "Dozee is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Contactless sensors and AI early-warning alerts that monitor patients' vital signs in hospital beds and at home.",
+    "url": "https://www.dozeehealth.ai/"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://inc42.com/company/dozee/"
+   },
+   "website": "https://www.dozeehealth.ai/",
+   "rounds": [
+    {
+     "date": "2025-03-25",
+     "stage": "Series A",
+     "url": "https://www.temasektrust.org.sg/newsroom/c3h-invests-in-dozee-to-drive-healthcare-innovation-and-expand-access-to-contactless-remote-patient-monitoring",
+     "quote": "Participation of C3H, Temasek Trust’s impact-first vehicle, in Dozee’s Series A5 round"
+    }
+   ]
+  },
+  "drivefitt": {
+   "name": "Drive FITT",
+   "segment": "fitness",
+   "cityNote": "Inc42 says Noida; the company's own site gives Sector 65, Gurugram for its flagship club",
+   "what": {
+    "text": "Membership sports club that combines cricket training, gym fitness and recovery.",
+    "url": "https://indianstartupnews.com/news/australian-cricketer-glenn-maxwell-invests-in-indian-startup-drive-fitt-8948321"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/drive-fitt/"
+   },
+   "website": "https://www.drivefitt.club/"
+  },
+  "dusq": {
+   "name": "DUSQ",
+   "segment": "devices",
+   "cityNote": "Inc42's company page says Mumbai; Entrepreneur India says New Delhi",
+   "what": {
+    "text": "Wearable devices that aim to regulate sleep rather than only track it.",
+    "url": "https://inc42.com/buzz/sleeptech-startup-dusq-bags-%e2%82%b924-cr-to-enter-us-market/"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://india.antler.co/blog/dusq"
+   },
+   "rounds": []
+  },
+  "elevatenow": {
+   "name": "Elevate Now",
+   "segment": "online-care",
+   "cityNote": "Inc42's company page says New Delhi; Entrackr says Bengaluru",
+   "what": {
+    "text": "Online, doctor-led weight-loss programmes with blood tests, glucose monitoring, a health coach and medicines where needed.",
+    "url": "https://entrackr.com/snippets/elevate-now-raises-rs-18-cr-in-seed-round-led-by-physis-capital-11089490"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/elevate-now/"
+   }
+  },
+  "elmedlifesciences": {
+   "name": "Elmed Life Sciences",
+   "segment": "biotech",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://inc42.com/company/elmed-life-sciences/",
+    "quote": "ELMED Life Sciences is headquartered in Hyderabad, India."
+   },
+   "what": {
+    "text": "Makes bulk probiotic powders and premixes for animal health, aquaculture and agriculture companies.",
+    "url": "https://www.elmedlifesciences.in/"
+   },
+   "founded": {
+    "year": 2018,
+    "url": "https://inc42.com/company/elmed-life-sciences/"
+   },
+   "website": "https://www.elmedlifesciences.in/"
+  },
+  "endimensiontechnology": {
+   "name": "Endimension Technology",
+   "segment": "software",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://endimension.com/",
+    "quote": "Kresit Building, IIT Bombay, Mumbai - 400076"
+   },
+   "what": {
+    "text": "AI that reads chest X-rays and brain CT scans, plus radiology reporting software and on-demand radiologists for hospitals and diagnostic chains.",
+    "url": "https://endimension.com/"
+   },
+   "website": "https://endimension.com/"
+  },
+  "entvinai": {
+   "name": "Entvin AI",
+   "segment": "software",
+   "abroad": {
+    "name": "San Francisco",
+    "url": "https://inc42.com/company/entvin-ai/",
+    "quote": "Entvin AI is a company based in San Francisco, California, United States"
+   },
+   "what": {
+    "text": "AI software that helps drug companies prepare and check the paperwork for US FDA drug approvals.",
+    "url": "https://entrackr.com/snippets/entvin-ai-raises-500k-from-y-combinator-8912889"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/entvin-ai/"
+   }
+  },
+  "erlysign": {
+   "name": "ErlySign",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Nagpur",
+    "url": "https://inc42.com/company/erlysign/",
+    "quote": "ErlySign is headquartered in Nagpur, India."
+   },
+   "what": {
+    "text": "Saliva-based test kit for finding oral cancer early.",
+    "url": "https://erlysign.com/"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/company/erlysign/"
+   },
+   "website": "https://erlysign.com/"
+  },
+  "evenhealth": {
+   "name": "Even Health",
+   "aliasOf": "Even Healthcare"
+  },
+  "evenhealthcare": {
+   "name": "Even Healthcare",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://entrackr.com/news/even-healthcare-raises-20-mn-led-by-lachy-groom-and-alpha-wave-10972963",
+    "quote": "Bengaluru-based managed care provider Even Healthcare has raised $20 million in a fresh funding round"
+   },
+   "what": {
+    "text": "Healthcare membership that combines primary care, tests and hospital care, and runs its own hospital in Bengaluru.",
+    "url": "https://entrackr.com/news/even-healthcare-raises-20-mn-led-by-lachy-groom-and-alpha-wave-10972963"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://entrackr.com/news/even-healthcare-raises-20-mn-led-by-lachy-groom-and-alpha-wave-10972963"
+   },
+   "website": "https://www.even.in/",
+   "valuations": [
+    {
+     "date": "2026-10-19",
+     "text": "$300 million",
+     "url": "https://techcrunch.com/2026/10/19/khosla-ventures-doubles-down-on-even-healthcare-to-challenge-indias-hospital-economics/",
+     "quote": "valued it at $300 million, triple its valuation 18 months ago, according to Even",
+     "source": "press"
+    }
+   ],
+   "rounds": [
+    {
+     "date": "2026-10-19",
+     "stage": "Series B",
+     "corrects": "Series A",
+     "url": "https://techcrunch.com/2026/10/19/khosla-ventures-doubles-down-on-even-healthcare-to-challenge-indias-hospital-economics/",
+     "quote": "The all-equity Series B round also saw participation from Alpha Wave and valued it at $300 million, triple its valuation 18 months ago, according to Even."
+    }
+   ]
+  },
+  "exsure": {
+   "name": "Exsure",
+   "segment": "biotech",
+   "city": {
+    "name": "Bhubaneswar",
+    "url": "https://inc42.com/company/exsure/",
+    "quote": "Exsure is headquartered in Bhubaneswar, India."
+   },
+   "what": {
+    "text": "Develops a drug-delivery platform that uses exosomes to carry cancer medicines, and sells reagents for isolating exosomes.",
+    "url": "https://exsure.in/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/exsure/"
+   },
+   "website": "https://exsure.in/",
+   "valuations": [
+    {
+     "date": "2025-01-22",
+     "text": "$1.36 million",
+     "url": "https://inc42.com/company/exsure/funding/",
+     "quote": "Exsure's last known valuation was $1.36 million as of 22 January 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "fibroheal": {
+   "name": "Fibroheal",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/fibroheal/",
+    "quote": "Fibroheal is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes wound dressings and wound-care products from silk protein.",
+    "url": "https://fibroheal.com/"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://inc42.com/company/fibroheal/"
+   },
+   "website": "https://fibroheal.com/",
+   "valuations": [
+    {
+     "date": "2024-12-15",
+     "text": "$6.57 million",
+     "url": "https://inc42.com/company/fibroheal/funding/",
+     "quote": "Fibroheal's last known valuation was $6.57 million as of 15 December 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "figtreepharmacy": {
+   "name": "Figtree Pharmacy",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/figtree-pharmacy/",
+    "quote": "Figtree Pharmacy is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Runs small neighbourhood pharmacies in Mumbai and Delhi.",
+    "url": "https://entrackr.com/snippets/figtree-pharmacy-raises-seed-funding-from-ajvc-fund-11812221"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/figtree-pharmacy/"
+   },
+   "website": "https://figtreepharmacy.in/"
+  },
+  "fittr": {
+   "name": "Fittr",
+   "segment": "fitness",
+   "city": {
+    "name": "Pune",
+    "url": "https://inc42.com/company/fittr/",
+    "quote": "Fittr is headquartered in Pune, India."
+   },
+   "what": {
+    "text": "Online fitness and nutrition coaching, plus a smart ring and body scales.",
+    "url": "https://www.fittr.com/"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://inc42.com/company/fittr/"
+   },
+   "website": "https://www.fittr.com/"
+  },
+  "flexifyme": {
+   "name": "FlexifyMe",
+   "segment": "online-care",
+   "city": {
+    "name": "Pune",
+    "url": "https://inc42.com/company/flexifyme/",
+    "quote": "FlexifyMe is headquartered in Pune, India."
+   },
+   "what": {
+    "text": "Online and in-clinic physiotherapy for back, neck, shoulder and knee pain, with AI analysis of posture and movement.",
+    "url": "https://www.flexifyme.com/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/flexifyme/"
+   },
+   "website": "https://www.flexifyme.com/"
+  },
+  "fluidanalytics": {
+   "name": "Fluid Analytics",
+   "leaveOut": {
+    "reason": "Clean-tech: data analytics for urban water pollution and sewer networks, not healthcare",
+    "url": "https://india.entrepreneur.com/news-and-trends/cleantech-startup-fluid-analytics-raises-usd-16-mn-led-by/471241"
+   }
+  },
+  "freefly": {
+   "name": "FreeFly",
+   "segment": "fitness",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/freefly/",
+    "quote": "FreeFly is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Neighbourhood fitness studios with guided cardio, strength and mobility sessions booked one at a time.",
+    "url": "https://entrackr.com/snippets/freefly-raises-22-mn-in-pre-seed-round-led-by-otp-ventures-centre-court-capital-12907180"
+   },
+   "founded": {
+    "year": 2026,
+    "url": "https://inc42.com/company/freefly/"
+   }
+  },
+  "frido": {
+   "name": "Frido",
+   "segment": "devices",
+   "city": {
+    "name": "Pune",
+    "url": "https://yourstory.com/2026/12/consumer-health-brand-frido-raises-rs-250-crore-claypond-capital-orbimed",
+    "quote": "Pune-headquartered consumer health brand Frido has raised Rs 250 crore"
+   },
+   "what": {
+    "text": "Sells orthotics, ergonomic body supports, footwear and mobility aids to consumers.",
+    "url": "https://yourstory.com/2026/12/consumer-health-brand-frido-raises-rs-250-crore-claypond-capital-orbimed"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://yourstory.com/2026/12/consumer-health-brand-frido-raises-rs-250-crore-claypond-capital-orbimed"
+   },
+   "website": "https://myfrido.com/"
+  },
+  "fullifehealthcare": {
+   "name": "Fullife Healthcare",
+   "segment": "fitness",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/fullife-healthcare/",
+    "quote": "Fullife Healthcare is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Sells nutrition products under the Fast&Up (active nutrition) and Chicnutrix (women's wellness) brands.",
+    "url": "https://entrackr.com/news/fastup-parent-fullife-healthcare-raises-rs-300-cr-led-by-elev8-11261510"
+   }
+  },
+  "gabify": {
+   "name": "Gabify",
+   "segment": "mental",
+   "city": {
+    "name": "Noida",
+    "url": "https://inc42.com/company/gabify/",
+    "quote": "Gabify is headquartered in Noida, India."
+   },
+   "what": {
+    "text": "AI screening, therapy management and therapist matching for children with autism, ADHD and speech disorders.",
+    "url": "https://www.gabify.life/"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/gabify/"
+   },
+   "website": "https://www.gabify.life/"
+  },
+  "genexisbiotech": {
+   "name": "Genexis Biotech",
+   "segment": "biotech",
+   "city": {
+    "name": "Vadodara",
+    "url": "https://inc42.com/company/genexis-biotech/",
+    "quote": "Genexis Biotech is headquartered in Vadodara, India."
+   },
+   "what": {
+    "text": "Makes animal-free proteins, growth factors and cell-culture media for drug makers and cell-based food makers.",
+    "url": "https://genexisbiotech.com/"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/company/genexis-biotech/"
+   },
+   "website": "https://genexisbiotech.com/",
+   "valuations": [
+    {
+     "date": "2025-07-29",
+     "text": "$2.49 million",
+     "url": "https://inc42.com/company/genexis-biotech/funding/",
+     "quote": "Genexis Biotech's last known valuation was $2.49 million as of 29 July 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "genworkshealth": {
+   "name": "GenWorks Health",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://entrackr.com/snippets/genworks-health-raises-rs-65-cr-from-existing-investors-and-wipro-ge-healthcare-12914853",
+    "quote": "Bengaluru-based healthcare technology platform GenWorks Health has raised Rs 65 crore in a fresh equity funding round"
+   },
+   "what": {
+    "text": "Distributes Wipro GE Healthcare's ultrasound and other medical imaging equipment across Indian cities and smaller towns.",
+    "url": "https://yourstory.com/2026/12/genworks-health-raises-rs-65-cr-somerset-indus-capital-partners-evolvence-equity"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://inc42.com/company/genworks/"
+   },
+   "website": "https://genworkshealth.com/"
+  },
+  "gleneagleshealthcareindia": {
+   "name": "Gleneagles Healthcare India",
+   "segment": "hospitals",
+   "what": {
+    "text": "Runs six hospitals: one in Mumbai, two in Bengaluru, two in Hyderabad and one in Chennai.",
+    "url": "https://business-news-today.com/fortis-healthcares-rs-4182cr-gleneagles-deal-can-it-reshape-indias-hospital-market/"
+   },
+   "website": "https://www.gleneagleshospitals.co.in/",
+   "valuations": [
+    {
+     "date": "2026-12-07",
+     "text": "₹2,200 crore",
+     "url": "https://www.indianpharmapost.com/hospitals/fortis-healthcare-to-acquire-992-stake-in-gleneagles-healthcare-india-in-rs-2333-crore-deal-22580",
+     "quote": "The proposed acquisition values Gleneagles Healthcare India at an enterprise value of approximately Rs. 2,333 crore and an equity value of Rs. 2,200 crore",
+     "source": "press"
+    }
+   ],
+   "rounds": []
+  },
+  "gleneaglesindia": {
+   "name": "Gleneagles India",
+   "aliasOf": "Gleneagles Healthcare India"
+  },
+  "gleneaglesindiaininr2": {
+   "name": "Gleneagles India in INR 2",
+   "aliasOf": "Gleneagles Healthcare India"
+  },
+  "gleneaglesindiainrs2": {
+   "name": "Gleneagles India in Rs.2",
+   "aliasOf": "Gleneagles Healthcare India"
+  },
+  "globalcare": {
+   "name": "Global Care",
+   "segment": "hospitals",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/global-care/",
+    "quote": "Global Care is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Medical-tourism company that arranges treatment, travel and stay for patients who need care outside their home country.",
+    "url": "https://inc42.com/buzz/medical-tourism-startup-global-care-nets-3-mn-to-bridge-healthcare-gaps"
+   }
+  },
+  "goapptiv": {
+   "name": "GoApptiv",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Thane",
+    "url": "https://www.goapptiv.com/",
+    "quote": "Registered Address: 2416 Solus Building, Hiranandani Estate, Ghodbunder Road, Thane West 400607"
+   },
+   "what": {
+    "text": "Helps healthcare companies sell and distribute medicines through retailers, stockists and doctors, including in small towns and villages.",
+    "url": "https://www.goapptiv.com/"
+   },
+   "website": "https://www.goapptiv.com/"
+  },
+  "goodlives": {
+   "name": "GoodLives",
+   "segment": "mental",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/goodlives/",
+    "quote": "GoodLives is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Mental-health service offering therapy sessions and self-help wellness tools.",
+    "url": "https://inc42.com/company/goodlives/"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/goodlives/"
+   }
+  },
+  "healspan": {
+   "name": "Healspan",
+   "segment": "insurance",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/healspan/",
+    "quote": "Healspan is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Software that handles cashless health-insurance claims for hospitals.",
+    "url": "https://www.healspan.com/"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/healspan/"
+   },
+   "website": "https://www.healspan.com/",
+   "rounds": [
+    {
+     "date": "2024-01-22",
+     "stage": "Pre-Seed",
+     "url": "https://entrackr.com/2024/01/pedalstart-leads-pre-seed-round-in-insurtech-startup-healspan",
+     "quote": "Healspan has secured Rs 1.2 crore in its pre-seed funding round led by PedalStart"
+    }
+   ]
+  },
+  "healthify": {
+   "name": "Healthify",
+   "segment": "fitness",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/buzz/healthify-raises-20-mn-for-us-expansion",
+    "quote": "Bengaluru-based healthtech startup Healthify (formerly HealthifyMe"
+   },
+   "what": {
+    "text": "Health and fitness app that uses AI and human coaches for food tracking, diet and workout plans.",
+    "url": "https://inc42.com/buzz/healthify-raises-20-mn-for-us-expansion"
+   },
+   "founded": {
+    "year": 2012,
+    "url": "https://inc42.com/buzz/healthify-raises-20-mn-for-us-expansion"
+   },
+   "website": "https://www.healthifyme.com/"
+  },
+  "heatronics": {
+   "name": "Heatronics",
+   "segment": "devices",
+   "city": {
+    "name": "Noida",
+    "url": "https://news.ventureintelligence.com/private-equity/heat-therapy-player-heatronics-raises-rs1.8-cr-led-by-ipv",
+    "quote": "Noida-based Heatronics has raised INR 1.8 crore in a seed funding round"
+   },
+   "what": {
+    "text": "Makes medical-grade heat-therapy and recovery devices, sold under the hCore brand.",
+    "url": "https://news.ventureintelligence.com/private-equity/heat-therapy-player-heatronics-raises-rs1.8-cr-led-by-ipv"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/heatronics/"
+   }
+  },
+  "helex": {
+   "name": "Helex",
+   "segment": "biotech",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://inc42.com/company/helex/",
+    "quote": "Helex is headquartered in Hyderabad, India."
+   },
+   "what": {
+    "text": "Develops genetic medicines for kidney diseases using its own targeted delivery technology.",
+    "url": "https://inc42.com/company/helex/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/helex/"
+   }
+  },
+  "helohealth": {
+   "name": "Helo Health",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Thane",
+    "url": "https://biospectrumindia.com/news/20/23979/medtech-startup-helo-health-raises-seed-round-from-ah-ventures-angel-platform.html",
+    "quote": "Thane-based Helo Health (Adarsa Pvt Ltd), a medtech company founded by industry veterans, has raised seed round"
+   },
+   "what": {
+    "text": "Portable device that runs many blood tests from a finger prick, used for health camps and primary health centres.",
+    "url": "https://helohealth.in/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/helo-health/"
+   },
+   "website": "https://helohealth.in/"
+  },
+  "hemphorizons": {
+   "name": "Hemp Horizons",
+   "segment": "fitness",
+   "city": {
+    "name": "Noida",
+    "url": "https://inc42.com/company/hemp-horizons/",
+    "quote": "Hemp Horizons is headquartered in Noida, India."
+   },
+   "what": {
+    "text": "Makes food, protein and wellness products from hemp.",
+    "url": "https://inc42.com/company/hemp-horizons/"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://inc42.com/company/hemp-horizons/"
+   },
+   "rounds": [
+    {
+     "date": "2021-02-06",
+     "stage": "Seed",
+     "url": "https://yourstory.com/2021/02/funding-alert-cannabis-startup-hemp-horizons-mumbai-angels-angellist",
+     "quote": "has raised Rs 2 crore as part of its seed funding round led by Mumbai Angels Network"
+    }
+   ]
+  },
+  "hempstreet": {
+   "name": "HempStreet",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Delhi",
+    "url": "https://inc42.com/company/hempstreet/",
+    "quote": "HempStreet is headquartered in New Delhi, India."
+   },
+   "what": {
+    "text": "Sells cannabis-based Ayurvedic medicines, with doctor consultations for patients.",
+    "url": "https://hempstreet.in/"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/company/hempstreet/"
+   },
+   "website": "https://hempstreet.in/"
+  },
+  "hexahealth": {
+   "name": "HexaHealth",
+   "segment": "hospitals",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/hexahealth/",
+    "quote": "HexaHealth is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Online platform that helps patients find a surgeon and hospital and supports them through surgery.",
+    "url": "https://www.hexahealth.com/about-us"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/hexahealth/"
+   },
+   "website": "https://www.hexahealth.com/",
+   "valuations": [
+    {
+     "date": "2025-04-30",
+     "text": "₹314 crore",
+     "url": "https://entrackr.com/exclusive/exclusive-hexahealth-secures-fresh-funds-led-by-orios-vp-9009389",
+     "quote": "the company is expected to be valued at Rs 314 crore (approximately $37 million) post-allotment of this round",
+     "source": "press"
+    }
+   ]
+  },
+  "hoolahealth": {
+   "name": "Hoola Health",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2026/06/hoola-health-5-million-funding-peak-xv-surge",
+    "quote": "Hoola Health, a Bengaluru-based paediatric healthcare startup formerly known as BabyMD"
+   },
+   "what": {
+    "text": "Children's clinics offering doctor visits, vaccinations, developmental therapy and diagnostics.",
+    "url": "https://yourstory.com/2026/06/hoola-health-5-million-funding-peak-xv-surge"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://yourstory.com/2026/06/hoola-health-5-million-funding-peak-xv-surge"
+   },
+   "website": "https://hoolahealth.in/"
+  },
+  "hrsnavigation": {
+   "name": "HRS Navigation",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2025/11/surgical-navigation-tech-startup-hrs-navigation-raises-5-m-in-pre-series-a",
+    "quote": "Bengaluru-based medtech company HRS Navigation"
+   },
+   "what": {
+    "text": "Makes image-guided navigation systems used in brain, spine and ENT surgery.",
+    "url": "https://yourstory.com/2025/11/surgical-navigation-tech-startup-hrs-navigation-raises-5-m-in-pre-series-a"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://inc42.com/buzz/hrs-navigation-bags-5-mn-to-scale-surgical-navigation-tech/"
+   },
+   "website": "https://hrsnavigation.com/"
+  },
+  "immuneeltherapeutics": {
+   "name": "Immuneel Therapeutics",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/immuneel-therapeutics/",
+    "quote": "Immuneel Therapeutics is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Develops cell and gene therapies, including CAR-T treatment for blood cancers.",
+    "url": "https://inc42.com/?p=560652"
+   },
+   "founded": {
+    "year": 2018,
+    "url": "https://inc42.com/company/immuneel-therapeutics/"
+   },
+   "website": "https://www.immuneel.com/",
+   "valuations": [
+    {
+     "date": "2024-07-10",
+     "text": "₹587 crore",
+     "url": "https://entrackr.com/news/immuneel-therapeutics-raises-over-rs-100-cr-in-series-b-12012724",
+     "quote": "the company was valued at around Rs 587 crore ($71 million) post-money",
+     "source": "press"
+    }
+   ],
+   "rounds": []
+  },
+  "immuneeltheraputics": {
+   "name": "Immuneel Theraputics",
+   "aliasOf": "Immuneel Therapeutics"
+  },
+  "immunitoai": {
+   "name": "immunitoAI",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/buzz/immunitoai-bags-6-1-mn-from-pi-ventures-others-to-build-antibodies",
+    "quote": "Bengaluru-based AI startup immunitoAI has raised $6.1 Mn in its Series A round"
+   },
+   "what": {
+    "text": "Designs antibody drugs with AI and tests them in its own laboratory.",
+    "url": "https://yourstory.com/2026/10/tech30-immunitoai-bengaluru-startup-antibody-drugs"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/buzz/immunitoai-bags-6-1-mn-from-pi-ventures-others-to-build-antibodies"
+   },
+   "website": "https://www.immunitoai.com/"
+  },
+  "indiaivf": {
+   "name": "India IVF",
+   "segment": "hospitals",
+   "cityNote": "Inc42 says Noida; Venture Intelligence says New Delhi",
+   "what": {
+    "text": "Runs IVF and fertility clinics in Delhi, Noida and Gurugram.",
+    "url": "https://indiaivf.co.in/"
+   },
+   "founded": {
+    "year": 2014,
+    "url": "https://inc42.com/company/india-ivf/"
+   },
+   "website": "https://indiaivf.co.in/",
+   "valuations": [
+    {
+     "date": "2024-11-12",
+     "text": "$3.87 million",
+     "url": "https://inc42.com/company/india-ivf/funding/",
+     "quote": "India IVF's last known valuation was $3.87 million as of 12 November 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "infinx": {
+   "name": "Infinx",
+   "segment": "software",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://india.entrepreneur.com/news-and-trends/kkr-invests-in-healthcare-revenue-solutions-provider-infinx/474813",
+    "quote": "Mumbai-based Infinx Services"
+   },
+   "what": {
+    "text": "Software and services that handle insurance approvals, coding and billing for US healthcare providers.",
+    "url": "https://www.infinx.com/about-infinx-healthcare/"
+   },
+   "founded": {
+    "year": 2012,
+    "url": "https://www.infinx.com/about-infinx-healthcare/"
+   },
+   "website": "https://www.infinx.com/"
+  },
+  "inito": {
+   "name": "Inito",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/inito/",
+    "quote": "Inito is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "At-home monitor that measures fertility hormones from test strips.",
+    "url": "https://www.inito.com/"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://inc42.com/company/inito/"
+   },
+   "website": "https://www.inito.com/"
+  },
+  "innergize": {
+   "name": "InnerGize",
+   "aliasOf": "DUSQ"
+  },
+  "innerhour": {
+   "name": "InnerHour",
+   "aliasOf": "Amaha"
+  },
+  "innovaccer": {
+   "name": "Innovaccer",
+   "segment": "software",
+   "abroad": {
+    "name": "San Francisco",
+    "url": "https://innovaccer.com/contact-us",
+    "quote": "San Francisco (HQ) 201 Mission Street"
+   },
+   "what": {
+    "text": "Software that brings patient records together and runs AI agents for hospitals, insurers and care teams.",
+    "url": "https://innovaccer.com/"
+   },
+   "founded": {
+    "year": 2014,
+    "url": "https://inc42.com/company/innovaccer/"
+   },
+   "website": "https://innovaccer.com/",
+   "rounds": [
+    {
+     "date": "2021-02-27",
+     "stage": "Series D",
+     "url": "https://www.fiercehealthcare.com/tech/innovaccer-jumps-to-unicorn-status-heels-latest-funding-round",
+     "quote": "secured $105 million in a series D funding round, bringing its valuation to $1.3 billion"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2021-02-27",
+     "text": "$1.3 billion",
+     "url": "https://www.fiercehealthcare.com/tech/innovaccer-jumps-to-unicorn-status-heels-latest-funding-round",
+     "quote": "secured $105 million in a series D funding round, bringing its valuation to $1.3 billion",
+     "source": "press"
+    },
+    {
+     "date": "2025-01-09",
+     "text": "$3.45 billion",
+     "url": "https://inc42.com/company/innovaccer/funding/",
+     "quote": "Innovaccer's last known valuation was $3.45 billion as of 09 January 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "innovodigm": {
+   "name": "Innovodigm",
+   "segment": "biotech",
+   "city": {
+    "name": "Kolkata",
+    "url": "https://inc42.com/company/innovodigm/",
+    "quote": "Innovodigm is headquartered in Kolkata, India."
+   },
+   "what": {
+    "text": "Develops dissolving microneedle patches that deliver vaccines through the skin.",
+    "url": "https://innovodigm.com/"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/innovodigm/"
+   },
+   "website": "https://innovodigm.com/",
+   "valuations": [
+    {
+     "date": "2025-06-24",
+     "text": "$4.09 million",
+     "url": "https://inc42.com/company/innovodigm/funding/",
+     "quote": "Innovodigm's last known valuation was $4.09 million as of 24 June 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "ivory": {
+   "name": "Ivory",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://entrackr.com/snippets/brain-health-platform-ivory-raises-1-mn-in-seed-round-11727938",
+    "quote": "The Mumbai-based startup had earlier raised $1 million in a funding round"
+   },
+   "what": {
+    "text": "App-based screening tests that look for early decline in memory and thinking.",
+    "url": "https://entrackr.com/snippets/ivory-raises-1-mn-led-by-iim-a-ventures-and-capital-a-8984497"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://entrackr.com/snippets/ivory-raises-1-mn-led-by-iim-a-ventures-and-capital-a-8984497"
+   },
+   "valuations": [
+    {
+     "date": "2026-04-15",
+     "text": "$6.27 million",
+     "url": "https://inc42.com/company/ivory/funding/",
+     "quote": "Ivory's last known valuation was $6.27 million as of 15 April 2026.",
+     "source": "database"
+    }
+   ]
+  },
+  "iwill": {
+   "name": "IWill",
+   "segment": "mental",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://news.ventureintelligence.com/private-equity/mental-health-startup-iwill-raises-addl-funding-from-microsoft%E2%80%99s-ai4a-program",
+    "quote": "Gurugram-based artificial intelligence (AI)-powered mental health startup IWill"
+   },
+   "what": {
+    "text": "Online therapy and self-help tools for companies and individuals, and an AI mental-health programme in Hindi.",
+    "url": "https://www.prnewswire.com/in/news-releases/microsoft-supports-iwill-with-ai-for-accessibility-grant-to-develop-ai-cbt-mental-health-program-for-615-million-hindi-users-827053231.html"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://news.ventureintelligence.com/private-equity/mental-health-startup-iwill-raises-addl-funding-from-microsoft%E2%80%99s-ai4a-program"
+   }
+  },
+  "jiviai": {
+   "name": "Jivi AI",
+   "segment": "software",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/jivi-ai/",
+    "quote": "Jivi AI is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "AI tool that gives patients personalised health reports covering symptoms, possible diseases and treatment options.",
+    "url": "https://inc42.com/buzz/andrew-ngs-ai-fund-marks-maiden-india-bet-with-ai-healthcare-startup-jivi"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/jivi-ai/"
+   }
+  },
+  "karmaprimaryhealthcare": {
+   "name": "Karma Primary Healthcare",
+   "segment": "online-care",
+   "city": {
+    "name": "Udaipur",
+    "url": "https://www.digitalhealthnews.com/udaipur-s-karma-primary-healthcare-secures-series-a-funding-to-enhance-rural-healthcare",
+    "quote": "Udaipur-based digital healthcare startup Karma Primary Healthcare has secured Series A funding from UBS Optimus Foundation"
+   },
+   "what": {
+    "text": "Runs paramedic-assisted telemedicine centres that give primary healthcare to underserved communities.",
+    "url": "https://www.karmaprimaryhealthcare.in/"
+   },
+   "founded": {
+    "year": 2014,
+    "url": "https://entrackr.com/2024/08/karma-primary-healthcare-raises-1-3-mn-in-series-a"
+   },
+   "website": "https://www.karmaprimaryhealthcare.in/"
+  },
+  "kineticage": {
+   "name": "Kinetic Age",
+   "segment": "home",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/kinetic-age/",
+    "quote": "Kinetic Age is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Doctor-led physiotherapy, strength training, nutrition and mental-wellness programmes for older adults, delivered at home.",
+    "url": "https://www.kinetic-age.in/"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/kinetic-age/"
+   },
+   "website": "https://www.kinetic-age.in/",
+   "rounds": [
+    {
+     "date": "2026-10-06",
+     "stage": "Seed",
+     "url": "https://dealroom.co/news/160116-kinetic-age-raises-250k-seed-to-scale-over-40-care-model/",
+     "quote": "Bengaluru-based healthtech startup Kinetic Age has raised $250,000 in a seed round led by AJVC and Agrasar Ventures."
+    }
+   ]
+  },
+  "lamarkbiotech": {
+   "name": "Lamark Biotech",
+   "segment": "biotech",
+   "cityNote": "Inc42 says Bengaluru; Entrackr and BioSpectrum say Ahmedabad",
+   "what": {
+    "text": "Develops protein drugs, such as insulin, that stay stable in heat for places with limited cold storage.",
+    "url": "https://biospectrumindia.com/news/16/26319/lamark-biotech-raises-rs-6-5-cr-to-accelerate-development-of-thermostable-insulin-.html"
+   },
+   "founded": {
+    "year": 2018,
+    "url": "https://inc42.com/company/lamark-biotech/"
+   }
+  },
+  "lifetimehealth": {
+   "name": "Lifetime Health",
+   "segment": "home",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/buzz/lifetime-health-nets-seed-funding-to-boost-its-home-healthcare-play/",
+    "quote": "The Bengaluru-based startup plans to use the fresh capital to further scale up its platform and expand into newer cities"
+   },
+   "what": {
+    "text": "App for care at home: nursing, physiotherapy, post-operative care, medical devices and blood sample collection.",
+    "url": "https://entrackr.com/2024/07/lifetime-health-raises-1-5-mn-in-seed-round-2"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/buzz/lifetime-health-nets-seed-funding-to-boost-its-home-healthcare-play/"
+   },
+   "website": "https://lifetimehealth.in/"
+  },
+  "lissun": {
+   "name": "LISSUN",
+   "segment": "mental",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/lissun/",
+    "quote": "LISSUN is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Runs therapy centres (Sunshine by LISSUN) for children with special needs and developmental delays.",
+    "url": "https://viestories.com/funding-alert/lissun-raises-rs-48-crore-in-series-a-round-led-by-colossa-ventures-12392073"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/lissun/"
+   }
+  },
+  "loopworm": {
+   "name": "Loopworm",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/loopworm/",
+    "quote": "Loopworm is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Uses farmed silkworms to make recombinant proteins for diagnostics and vaccines, and protein ingredients for animal feed.",
+    "url": "https://loopworm.in/"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/company/loopworm/"
+   },
+   "website": "https://loopworm.in/",
+   "valuations": [
+    {
+     "date": "2025-07-02",
+     "text": "$20.07 million",
+     "url": "https://inc42.com/company/loopworm/funding/",
+     "quote": "Loopworm's last known valuation was $20.07 million as of 02 July 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "lumafertility": {
+   "name": "Luma Fertility",
+   "segment": "hospitals",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/luma-fertility/",
+    "quote": "Luma Fertility is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Runs a fertility clinic in Mumbai offering IVF, egg freezing and fertility testing.",
+    "url": "https://lumafertility.com/"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/luma-fertility/"
+   },
+   "website": "https://lumafertility.com/"
+  },
+  "lumovhealth": {
+   "name": "Lumov Health",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/lumov-health/",
+    "quote": "Lumov Health is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Designs and makes orthopaedic recovery and rehabilitation products for post-surgery care, pain and mobility support.",
+    "url": "https://entrackr.com/snippets/orthopedic-recovery-startup-lumov-raises-12-mn-led-by-incubate-fund-10891182"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/lumov-health/"
+   }
+  },
+  "lymphlabs": {
+   "name": "Lymph Labs",
+   "segment": "software",
+   "city": {
+    "name": "Delhi",
+    "url": "https://inc42.com/company/lymph-labs/",
+    "quote": "Lymph Labs is headquartered in New Delhi, India."
+   },
+   "what": {
+    "text": "AI search tool that lets doctors ask clinical questions and get answers from research papers, trials and Indian treatment guidelines.",
+    "url": "https://yourstory.com/2026/12/upgrad-invests-rs-38-cr-in-medical-ai-startup-lymph-labs"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/lymph-labs/"
+   },
+   "website": "https://lymphlabs.ai/"
+  },
+  "makeo": {
+   "name": "makeO",
+   "segment": "hospitals",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/makeo/",
+    "quote": "makeO is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Makes Toothsi clear aligners for teeth and offers dental, skin and hair treatments through clinics and partner dentists.",
+    "url": "https://entrackr.com/news/toothsi-parent-makeo-raises-rs-90-cr-led-by-singularity-amc-12673336"
+   },
+   "founded": {
+    "year": 2018,
+    "url": "https://entrackr.com/news/toothsi-parent-makeo-raises-rs-90-cr-led-by-singularity-amc-12673336"
+   },
+   "rounds": [
+    {
+     "date": "2024-01-09",
+     "stage": "Bridge",
+     "url": "https://yourstory.com/2024/01/makeo-funding-bridge-round-ashish-kacholia-360-one-asset-toothsi",
+     "quote": "has raised $16 million in a bridge round led by 360 ONE Asset and the investment office of public markets investor Ashish Kacholia"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2024-01-09",
+     "text": "$265 million",
+     "url": "https://entrackr.com/exclusive/exclusive-toothsi-parent-makeo-set-to-raise-funds-at-50-valuation-cut-9048004",
+     "quote": "its previous $16 million funding round in January 2024 led by 360 One, which valued the company at around Rs 2,231 crore or $ 265 million",
+     "source": "press"
+    }
+   ]
+  },
+  "mandrakebio": {
+   "name": "Mandrake Bio",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/mandrake-bio/",
+    "quote": "Mandrake Bio is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Uses AI to design new proteins for gene editing.",
+    "url": "https://www.mandrake.bio/"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/mandrake-bio/"
+   },
+   "website": "https://www.mandrake.bio/"
+  },
+  "mavehealth": {
+   "name": "Mave Health",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/mave-health/",
+    "quote": "Mave Health is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes Arc, a wearable that uses non-invasive brain stimulation to treat depression.",
+    "url": "https://www.biospectrumindia.com/public/news/86/24455/bengaluru-based-startup-mave-health-raises-rs-6-cr-in-pre-seed-round.html"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/mave-health/"
+   },
+   "rounds": [
+    {
+     "date": "2024-04-03",
+     "stage": "Pre-Seed",
+     "url": "https://www.biospectrumindia.com/public/news/86/24455/bengaluru-based-startup-mave-health-raises-rs-6-cr-in-pre-seed-round.html",
+     "quote": "Mave Health, a mental health-tech startup based in Bengaluru, has raised Rs 6 crore in pre-seed funding round."
+    }
+   ]
+  },
+  "medibuddy": {
+   "name": "MediBuddy",
+   "segment": "online-care",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/medibuddy/",
+    "quote": "MediBuddy is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "App to consult specialist doctors by chat, video or call, order medicines and book lab tests.",
+    "url": "https://entrackr.com/2023/08/medibuddy-secures-18-mn-for-acquisitions-and-expansion/"
+   },
+   "founded": {
+    "year": 2013,
+    "url": "https://inc42.com/company/medibuddy/"
+   },
+   "rounds": [
+    {
+     "date": "2021-02-06",
+     "stage": "Series B",
+     "url": "https://yourstory.com/2021/02/funding-digital-healthcare-startup-medibuddy-docsapp-seriesb-round",
+     "quote": "announced the closure of its $40 million Series B funding round."
+    }
+   ]
+  },
+  "medielaj": {
+   "name": "MediElaj",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Faridabad",
+    "url": "https://medielaj.com/contact",
+    "quote": "3rd Floor, DLF Center Point, 301, Sector 11C, Faridabad, Haryana 121006"
+   },
+   "what": {
+    "text": "Makes health-screening kiosks and an app that run 50+ non-invasive health tests and give AI-based reports.",
+    "url": "https://medielaj.com/"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/medielaj/"
+   },
+   "website": "https://medielaj.com/",
+   "rounds": [
+    {
+     "date": "2026-06-01",
+     "stage": "Pre-Seed",
+     "url": "https://entrackr.com/snippets/healthcare-startup-medelaj-raises-angel-round-11896174",
+     "quote": "Healthcare startup MediElaj raises pre-seed round"
+    }
+   ]
+  },
+  "medmitraai": {
+   "name": "MedMitra AI",
+   "segment": "software",
+   "city": {
+    "name": "Jaipur",
+    "url": "https://inc42.com/company/medmitra-ai/",
+    "quote": "MedMitra AI is headquartered in Jaipur, India."
+   },
+   "what": {
+    "text": "Builds AI agents that help doctors with diagnosis, treatment and prognosis.",
+    "url": "https://viestories.com/funding-alert/healthtech-platform-medmitra-ai-raises-rs-3-cr-in-pre-seed-funding-round-8663124"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/medmitra-ai/"
+   }
+  },
+  "medulance": {
+   "name": "Medulance",
+   "segment": "hospitals",
+   "city": {
+    "name": "Delhi",
+    "url": "https://inc42.com/company/medulance/",
+    "quote": "Medulance is headquartered in New Delhi, India."
+   },
+   "what": {
+    "text": "Emergency response service with a network of ambulances across Indian cities.",
+    "url": "https://www.biospectrumindia.com/public/news/16/28433/medulance-raises-rs-24-cr-to-scale-tech-enabled-emergency-healthcare-network-across-india.html"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://inc42.com/company/medulance/"
+   }
+  },
+  "medvital": {
+   "name": "MedVital",
+   "segment": "devices",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/medvital-2/",
+    "quote": "Medvital is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Makes wound-care products for hospitals, including a negative-pressure wound therapy device and a liquid bandage.",
+    "url": "https://www.indianpharmapost.com/medical-device/medvital-raises-rs-18-crore-to-scale-medical-technologies-in-advanced-wound-care-20098"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://entrackr.com/snippets/medvital-raises-rs-18-cr-led-by-alkemi-growth-capital-11804997"
+   },
+   "rounds": [
+    {
+     "date": "2026-05-06",
+     "stage": "Growth",
+     "url": "https://entrackr.com/snippets/medvital-raises-rs-18-cr-led-by-alkemi-growth-capital-11804997",
+     "quote": "has raised Rs 18 crore ($1.89 million) in a growth funding round led by Alkemi Growth Capital"
+    }
+   ]
+  },
+  "medyseva": {
+   "name": "MedySeva",
+   "segment": "online-care",
+   "city": {
+    "name": "Indore",
+    "url": "https://inc42.com/company/medyseva/",
+    "quote": "Medyseva is headquartered in Indore, India."
+   },
+   "what": {
+    "text": "Teleconsultation and in-person doctor services for rural and semi-urban patients, through a telemedicine platform and clinics.",
+    "url": "https://entrackr.com/snippets/medyseva-raises-rs-4-cr-led-by-unicorn-india-ventures-10623932"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://entrackr.com/snippets/medyseva-raises-rs-4-cr-led-by-unicorn-india-ventures-10623932"
+   },
+   "valuations": [
+    {
+     "date": "2025-11-05",
+     "text": "$2.01 million",
+     "url": "https://inc42.com/company/medyseva/funding/",
+     "quote": "Medyseva's last known valuation was $2.01 million as of 05 November 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "mitsu": {
+   "name": "Mitsu",
+   "segment": "mental",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/mitsu/",
+    "quote": "Mitsu is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Online self-therapy programme of eight weeks, plus a clinic in Mumbai offering psychiatry and therapy.",
+    "url": "https://inc42.com/company/mitsu/"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/mitsu/"
+   }
+  },
+  "morphlelabs": {
+   "name": "Morphle Labs",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/buzz/morphle-labs-raises-5-mn-to-automate-tissue-blood-diagnostics/",
+    "quote": "The Bengaluru-based company, which also has operations in the US"
+   },
+   "what": {
+    "text": "Makes robotic slide scanners and tissue-cutting machines that automate biopsy work in pathology labs.",
+    "url": "https://india.entrepreneur.com/news-and-trends/inflexor-ventures-leads-usd-5-mn-funding-in-healthtech/500036"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://inc42.com/buzz/morphle-labs-raises-5-mn-to-automate-tissue-blood-diagnostics/"
+   }
+  },
+  "mrmed": {
+   "name": "MrMed",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Chennai",
+    "url": "https://inc42.com/company/mrmed/",
+    "quote": "MrMed is headquartered in Chennai, India."
+   },
+   "what": {
+    "text": "Online pharmacy for specialty medicines for conditions such as cancer, kidney disease and heart disorders.",
+    "url": "https://entrackr.com/2023/08/online-pharmacy-mrmed-raises-500k-in-seed-round/"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/mrmed/"
+   },
+   "rounds": [
+    {
+     "date": "2023-08-30",
+     "stage": "Seed",
+     "url": "https://entrackr.com/2023/08/online-pharmacy-mrmed-raises-500k-in-seed-round/",
+     "quote": "Online pharmacy MrMed raises $500K in seed round"
+    }
+   ]
+  },
+  "myrx": {
+   "name": "MyRx",
+   "segment": "online-care",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://inc42.com/company/myrx/",
+    "quote": "MyRx is headquartered in Hyderabad, India."
+   },
+   "what": {
+    "text": "Network of doctors combined with teleconsultation, electronic prescriptions and clinic software for primary care.",
+    "url": "https://entrackr.com/snippets/myrx-raises-seed-round-led-by-steerx-vc-to-expand-primary-healthcare-infrastructure-12571606"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://entrackr.com/snippets/myrx-raises-seed-round-led-by-steerx-vc-to-expand-primary-healthcare-infrastructure-12571606"
+   },
+   "website": "https://myrx.in/"
+  },
+  "neodocs": {
+   "name": "Neodocs",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/neodocs/",
+    "quote": "NeoDocs is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Makes home test kits, such as urine tests, that are read with a smartphone.",
+    "url": "https://yourstory.com/2024/02/neodocs-secures-2m-seed-funding-from-omidyar-yc"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/neodocs/"
+   }
+  },
+  "neuranics": {
+   "name": "Neuranics",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Delhi",
+    "url": "https://inc42.com/company/neuranics/",
+    "quote": "Neuranics is headquartered in New Delhi, India."
+   },
+   "what": {
+    "text": "Developing a small analyser that gives a complete blood count from a finger prick in under 10 minutes.",
+    "url": "https://entrackr.com/snippets/healthcare-diagnostics-startup-neuranics-raises-700k-in-seed-round-7776699"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/neuranics/"
+   }
+  },
+  "neurasim": {
+   "name": "NeuraSim",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://www.biospectrumindia.com/public/news/93/25674/neurasim-qwr-revolutionise-amblyopia-with-indias-first-ai-powered-immersive-vr-therapy.html",
+    "quote": "Bengaluru-based heath-tech startup NeuraSim Health, in collaboration with QWR"
+   },
+   "what": {
+    "text": "Makes BeeVee, a virtual-reality headset therapy for amblyopia (lazy eye).",
+    "url": "https://www.biospectrumindia.com/public/news/93/25674/neurasim-qwr-revolutionise-amblyopia-with-indias-first-ai-powered-immersive-vr-therapy.html"
+   }
+  },
+  "neuro42": {
+   "name": "neuro42",
+   "segment": "devices",
+   "abroad": {
+    "name": "San Francisco, US",
+    "url": "https://www.cbinsights.com/company/neuro42",
+    "quote": "neuro42's headquarters is located at 2 Bryant Street, San Francisco."
+   },
+   "what": {
+    "text": "Makes a portable MRI scanner and robotic tools for brain imaging and neurosurgery.",
+    "url": "https://www.neuro42.ai/"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://www.cbinsights.com/company/neuro42"
+   },
+   "website": "https://www.neuro42.ai/",
+   "rounds": [
+    {
+     "date": "2024-05-01",
+     "stage": "Seed",
+     "url": "https://indianstartupnews.com/funding/medtech-startup-neuro42-raises-funding-from-angel-investor-karna-d-shinde-4529425",
+     "quote": "has raised an undisclosed amount in a seed funding round from serial strategic angel investor Karna D Shinde"
+    }
+   ]
+  },
+  "newmicare": {
+   "name": "Newmi Care",
+   "segment": "hospitals",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/newmi-care/",
+    "quote": "Newmi Care is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Runs women's health clinics and an outpatient care platform covering hormonal, sexual, fertility and maternity care.",
+    "url": "https://entrackr.com/2024/09/women-health-platform-newmi-care-raises-1-5-mn-in-seed-round"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/newmi-care/"
+   }
+  },
+  "nivaancare": {
+   "name": "Nivaan Care",
+   "segment": "hospitals",
+   "city": {
+    "name": "Delhi",
+    "url": "https://inc42.com/company/nivaan-care/",
+    "quote": "Nivaan Care is headquartered in New Delhi, India."
+   },
+   "what": {
+    "text": "Runs clinics for chronic back, knee and neck pain, staffed by pain physicians and physiotherapists.",
+    "url": "https://entrackr.com/snippets/nivaan-care-raises-7-mn-in-series-a-round-led-by-sorin-investments-11032479"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/nivaan-care/"
+   },
+   "website": "https://nivaancare.com/",
+   "valuations": [
+    {
+     "date": "2026-01-27",
+     "text": "$19.17 million",
+     "url": "https://inc42.com/company/nivaan-care/funding/",
+     "quote": "Nivaan Care's last known valuation was $19.17 million as of 27 January 2026.",
+     "source": "database"
+    }
+   ]
+  },
+  "obsess": {
+   "name": "OBSESS",
+   "segment": "fitness",
+   "city": {
+    "name": "Noida",
+    "url": "https://inc42.com/company/obsess/",
+    "quote": "OBSESS is headquartered in Noida, India."
+   },
+   "what": {
+    "text": "App that connects users with gyms, sports facilities, trainers, nutrition and fitness products.",
+    "url": "https://entrackr.com/snippets/fitness-platform-obsess-raises-rs-3-cr-in-angel-round-12775998"
+   },
+   "founded": {
+    "year": 2026,
+    "url": "https://inc42.com/company/obsess/"
+   },
+   "rounds": [
+    {
+     "date": "2026-11-02",
+     "stage": "Angel",
+     "url": "https://entrackr.com/snippets/fitness-platform-obsess-raises-rs-3-cr-in-angel-round-12775998",
+     "quote": "has raised approximately Rs 3 crore in an angel funding round"
+    }
+   ]
+  },
+  "odoc": {
+   "name": "oDoc",
+   "segment": "online-care",
+   "abroad": {
+    "name": "Colombo, Sri Lanka",
+    "url": "https://inc42.com/company/odoc/",
+    "quote": "oDoc is a company based in Colombo, Western, Sri Lanka, operating in the health tech sector."
+   },
+   "what": {
+    "text": "App for video consultations with doctors, with medicine delivery and lab tests at home.",
+    "url": "https://yourstory.com/2021/02/funding-odoc-raises-1million-pre-series-round"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://yourstory.com/2021/02/funding-odoc-raises-1million-pre-series-round"
+   },
+   "rounds": [
+    {
+     "date": "2021-02-27",
+     "stage": "Pre-Series A",
+     "url": "https://yourstory.com/2021/02/funding-odoc-raises-1million-pre-series-round",
+     "quote": "announced it has raised $1 million in Pre-series A funding."
+    }
+   ]
+  },
+  "oncare": {
+   "name": "Oncare",
+   "segment": "hospitals",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/oncare/",
+    "quote": "Oncare is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Runs cancer care units inside partner hospitals of 50 to 100 beds.",
+    "url": "https://entrackr.com/2024/10/oncare-bags-1-mn-in-seed-round-led-by-huddle-ventures"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/oncare/"
+   }
+  },
+  "oppam": {
+   "name": "Oppam",
+   "segment": "mental",
+   "city": {
+    "name": "Kozhikode",
+    "url": "https://oppam.com/",
+    "quote": "3rd Floor, Multi Arcade, Mini Bypass Road, Karaparamba, Kozhikode, Kerala"
+   },
+   "what": {
+    "text": "Online counselling and therapy with psychologists.",
+    "url": "https://oppam.com/"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/oppam/"
+   },
+   "website": "https://oppam.com/"
+  },
+  "orangehealth": {
+   "name": "Orange Health",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/orange-health/",
+    "quote": "Orange Health is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Diagnostic lab chain offering lab tests with sample collection at home.",
+    "url": "https://news.ventureintelligence.com/private-equity/diagnostics-chain-orange-health-labs-raises-$12-m-from-amazon-smbhav"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/orange-health/"
+   },
+   "website": "https://www.orangehealth.in/"
+  },
+  "osso": {
+   "name": "OSSO",
+   "segment": "hospitals",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://entrackr.com/snippets/orthopaedic-healthcare-startup-osso-raises-rs-25-cr-in-extended-seed-round-12840772",
+    "quote": "Gurugram-based orthopaedic healthcare startup OSSO has raised Rs 2.5 crore as part of its extended seed funding round."
+   },
+   "what": {
+    "text": "Runs an orthopaedic and rehabilitation centre with physiotherapy and sports-injury care.",
+    "url": "https://entrackr.com/snippets/orthopaedic-healthcare-startup-osso-raises-rs-25-cr-in-extended-seed-round-12840772"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://entrackr.com/snippets/orthopaedic-healthcare-startup-osso-raises-rs-25-cr-in-extended-seed-round-12840772"
+   }
+  },
+  "pandorumtechnologies": {
+   "name": "Pandorum Technologies",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/pandorum-technologies/",
+    "quote": "Pandorum Technologies is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Develops tissue-engineering and regenerative therapies, including one for corneal blindness.",
+    "url": "https://www.digitalhealthnews.com/pandorum-technologies-bags-11-mn-pre-series-b-funding"
+   },
+   "founded": {
+    "year": 2011,
+    "url": "https://inc42.com/company/pandorum-technologies/"
+   },
+   "website": "https://pandorum.com/"
+  },
+  "pathnsitubiotechnologies": {
+   "name": "PathnSitu Biotechnologies",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://inc42.com/company/pathnsitu-biotechnologies/",
+    "quote": "PathnSitu Biotechnologies is headquartered in Hyderabad, India."
+   },
+   "what": {
+    "text": "Makes antibodies, reagents and staining machines that labs use to diagnose cancer from tissue samples.",
+    "url": "https://entrackr.com/news/cancer-diagnostics-startup-pathnsitu-raises-rs-105-cr-from-healthquad-12872580"
+   },
+   "founded": {
+    "year": 2013,
+    "url": "https://inc42.com/company/pathnsitu-biotechnologies/"
+   }
+  },
+  "pbhealth": {
+   "name": "PB Health",
+   "segment": "hospitals",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://www.biospectrumindia.com/public/news/16/26094/pb-healthcare-services-announces-first-tranche-of-seed-funding-round-of-218-m.html",
+    "quote": "Gurugram-based startup PB Healthcare Services has announced that global investment and transformation company, General Catalyst, was the lead investor in the first tranche of its seed funding round of $218 million."
+   },
+   "what": {
+    "text": "Building a hospital network, starting in Delhi NCR, that combines care with health insurance.",
+    "url": "https://www.biospectrumindia.com/public/news/16/26094/pb-healthcare-services-announces-first-tranche-of-seed-funding-round-of-218-m.html"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://entrackr.com/decoding/decoding-pb-healthcares-218-mn-seed-round-shareholding-pattern-and-valuation-9782051"
+   },
+   "website": "https://www.pbhealth.com/",
+   "valuations": [
+    {
+     "date": "2025-05-08",
+     "text": "$246 million",
+     "url": "https://entrackr.com/decoding/decoding-pb-healthcares-218-mn-seed-round-shareholding-pattern-and-valuation-9782051",
+     "quote": "its current valuation stands at Rs 2114.6 crore or around $246 million post-allotment.",
+     "source": "press"
+    }
+   ]
+  },
+  "peping": {
+   "name": "Peping",
+   "segment": "online-care",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/peping/",
+    "quote": "Peping is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Building a digital clinic that gives diet and lifestyle care for gut conditions such as IBS and GERD.",
+    "url": "https://entrackr.com/2023/09/healthtech-startup-peping-raises-400k-led-by-better-capital"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://entrackr.com/2023/09/healthtech-startup-peping-raises-400k-led-by-better-capital"
+   }
+  },
+  "peptris": {
+   "name": "Peptris",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://yourstory.com/2026/02/peptris-raises-rs-70-crore-in-series-a-co-led-by-ian-alpha-fund-and-speciale-invest",
+    "quote": "Peptris, a Bengaluru-based drug discovery company, has raised Rs 70 crore in a Series A funding round co-led by IAN Alpha Fund and Speciale Invest."
+   },
+   "what": {
+    "text": "Uses AI to discover new drug molecules and find new uses for existing drugs.",
+    "url": "https://yourstory.com/2026/02/peptris-raises-rs-70-crore-in-series-a-co-led-by-ian-alpha-fund-and-speciale-invest"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://yourstory.com/2026/02/peptris-raises-rs-70-crore-in-series-a-co-led-by-ian-alpha-fund-and-speciale-invest"
+   }
+  },
+  "perkanttech": {
+   "name": "Perkant Tech",
+   "segment": "devices",
+   "city": {
+    "name": "Indore",
+    "url": "https://inc42.com/company/perkant-tech/",
+    "quote": "Perkant Tech is headquartered in Indore, India."
+   },
+   "what": {
+    "text": "Makes an AI-based medical device that scans a person's health in under 60 seconds.",
+    "url": "https://entrackr.com/snippets/perkant-tech-raises-rs-66-cr-in-seed-round-8920452"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/perkant-tech/"
+   },
+   "valuations": [
+    {
+     "date": "2025-04-03",
+     "text": "$4.02 million",
+     "url": "https://inc42.com/company/perkant-tech/funding/",
+     "quote": "Perkant Tech's last known valuation was $4.02 million as of 03 April 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "phablecare": {
+   "name": "Phable Care",
+   "segment": "online-care",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/buzz/phable-care-raises-12-mn-series-a-funding-from-manipal-hospitals/",
+    "quote": "Bengaluru-based disease management platform Phable Care"
+   },
+   "what": {
+    "text": "App that helps patients with chronic diseases manage their condition with their doctors.",
+    "url": "https://inc42.com/buzz/phable-care-raises-12-mn-series-a-funding-from-manipal-hospitals/"
+   },
+   "founded": {
+    "year": 2018,
+    "url": "https://yourstory.com/2021/02/funding-alert-healthtech-startup-phable-seriesa-round"
+   },
+   "rounds": [
+    {
+     "date": "2021-02-13",
+     "stage": "Series A",
+     "url": "https://inc42.com/buzz/phable-care-raises-12-mn-series-a-funding-from-manipal-hospitals/",
+     "quote": "announced that it has raised $12 Mn in Series A funding from multi-speciality healthcare provider Manipal Hospitals"
+    }
+   ]
+  },
+  "pharmeasy": {
+   "name": "PharmEasy",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/pharmeasy/",
+    "quote": "PharmEasy is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Online pharmacy that delivers medicines and also offers lab tests and online doctor consultations.",
+    "url": "https://inc42.com/company/pharmeasy/"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://inc42.com/company/pharmeasy/"
+   },
+   "website": "https://pharmeasy.in/",
+   "valuations": [
+    {
+     "date": "2024-04-30",
+     "text": "$710 million",
+     "url": "https://entrackr.com/2024/04/exclusive-pharmeasy-raises-216-mn-led-by-memg-at-710-mn-valuation",
+     "quote": "the company has been valued at around Rs 5,904 crore or $710 million (post-allotment).",
+     "source": "press"
+    }
+   ]
+  },
+  "pisciumpockets": {
+   "name": "Piscium",
+   "segment": "devices",
+   "what": {
+    "text": "Makes dental products for dentists, such as nano-diamond burs (drill bits) and alginates.",
+    "url": "https://entrackr.com/2024/02/piscium-raises-series-a-round-led-by-unicorn-india-ventures/"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://entrackr.com/2024/02/piscium-raises-series-a-round-led-by-unicorn-india-ventures/"
+   }
+  },
+  "platinumrx": {
+   "name": "PlatinumRx",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/platinumrx/",
+    "quote": "PlatinumRx is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Online pharmacy that offers substitutes with the same salt and strength as branded medicines, plus teleconsultation.",
+    "url": "https://entrackr.com/snippets/online-pharmacy-platinumrx-raises-6-mn-led-by-stellaris-9780418"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/platinumrx/"
+   }
+  },
+  "plurofertility": {
+   "name": "Pluro Fertility",
+   "segment": "hospitals",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/pluro-fertility/",
+    "quote": "Pluro Fertility is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Runs fertility centres in partnership with independent IVF specialists and handles their non-clinical work.",
+    "url": "https://entrackr.com/news/pluro-fertility-raises-rs-125-cr-at-rs-1000-cr-valuation-10609211"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/pluro-fertility/"
+   },
+   "valuations": [
+    {
+     "date": "2025-10-31",
+     "text": "₹1,000 crore",
+     "url": "https://entrackr.com/news/pluro-fertility-raises-rs-125-cr-at-rs-1000-cr-valuation-10609211",
+     "quote": "valuing the company at Rs 1,000 crore ($112 million)",
+     "source": "press"
+    }
+   ]
+  },
+  "porteamedical": {
+   "name": "Portea Medical",
+   "segment": "home",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/portea-medical/",
+    "quote": "Portea Medical is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Home healthcare: nursing, physiotherapy, doctor visits, elder care, lab tests and medical equipment on hire.",
+    "url": "https://entrackr.com/2024/04/exclusive-ipo-bound-portea-medical-raises-20-mn-via-right-issue"
+   },
+   "founded": {
+    "year": 2013,
+    "url": "https://inc42.com/company/portea-medical/"
+   }
+  },
+  "portl": {
+   "name": "Portl",
+   "segment": "fitness",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://inc42.com/company/portl/",
+    "quote": "Portl is headquartered in Hyderabad, India."
+   },
+   "what": {
+    "text": "Makes AI fitness mirrors and compact digital-weight gyms for home workouts.",
+    "url": "https://portl.co/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://knnindia.co.in/news/newsdetails/sectors/start-up/digital-fitness-start-up-portl-secures-usd-3-mn-in-pre-series-a-funding"
+   },
+   "website": "https://portl.co/",
+   "rounds": [
+    {
+     "date": "2024-05-23",
+     "stage": "Pre-Series A",
+     "url": "https://knnindia.co.in/news/newsdetails/sectors/start-up/digital-fitness-start-up-portl-secures-usd-3-mn-in-pre-series-a-funding",
+     "quote": "has raised approximately Rs 25 crore (USD 3 million) in a pre-Series A funding round."
+    }
+   ]
+  },
+  "praanhealth": {
+   "name": "Praan Health",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/praan-health/",
+    "quote": "Praan Health is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Chronic-care programmes for people aged 50 and above, combining doctor supervision, nutrition and strength training.",
+    "url": "https://entrackr.com/snippets/praan-health-raises-85-cr-in-seed-round-led-by-rainmatter-investments-10646601"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/praan-health/"
+   },
+   "valuations": [
+    {
+     "date": "2025-11-11",
+     "text": "$3.00 million",
+     "url": "https://inc42.com/company/praan-health/funding/",
+     "quote": "Praan Health's last known valuation was $3.00 million as of 11 November 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "prantaesolutions": {
+   "name": "Prantae Solutions",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Bhubaneswar",
+    "url": "https://inc42.com/company/prantae-solutions/",
+    "quote": "Prantae Solutions is headquartered in Bhubaneswar, India."
+   },
+   "what": {
+    "text": "Makes point-of-care tests, including Proflo-U, a device that checks kidney health.",
+    "url": "https://yourstory.com/2025/01/prantae-solutions-raises-rs-5-crores-in-seed-round-ian-group"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://inc42.com/company/prantae-solutions/"
+   }
+  },
+  "preventify": {
+   "name": "Preventify",
+   "segment": "hospitals",
+   "cityNote": "Inc42 says Palakkad; CB Insights says Malappuram",
+   "what": {
+    "text": "Runs clinics in Kerala for long-term care of diabetes, hypertension and respiratory disease.",
+    "url": "https://www.biospectrumindia.com/features/124/28858/preventify-building-a-preventive-healthcare-network-for-indias-smaller-cities.html"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/preventify/"
+   }
+  },
+  "primerry": {
+   "name": "Primerry",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/primerry/",
+    "quote": "Primerry is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Children's healthcare brand making everyday healthcare products that are easier for children to take.",
+    "url": "https://www.biospectrumindia.com/public/news/16/28562/paediatric-health-tech-startup-primerry-secures-rs-7-1-cr-in-pre-seed-round-.html"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/primerry/"
+   }
+  },
+  "qureai": {
+   "name": "Qure.ai",
+   "segment": "software",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://yourstory.com/2024/09/funding-global-healthcare-ai-startup-qureai-65-m-seriesd-round",
+    "quote": "Headquartered in Mumbai, Qure.ai has regional offices in New York, London, and Dubai"
+   },
+   "what": {
+    "text": "AI software that reads medical images such as X-rays to help detect disease.",
+    "url": "https://inc42.com/company/qure-ai/"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://inc42.com/company/qure-ai/"
+   },
+   "valuations": [
+    {
+     "date": "2024-09-24",
+     "text": "$262.77 million",
+     "url": "https://inc42.com/company/qure-ai/funding/",
+     "quote": "Qure AI's last known valuation was $262.77 million as of 24 September 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "raaz": {
+   "name": "Raaz",
+   "segment": "online-care",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/raaz/",
+    "quote": "Raaz is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "App offering men's reproductive-health consultations and treatment plans.",
+    "url": "https://entrackr.com/snippets/healthcare-platform-raaz-app-raises-1-mn-led-by-fireside-ventures-8643414"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/raaz/"
+   }
+  },
+  "redcliffelabs": {
+   "name": "Redcliffe Labs",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Noida",
+    "url": "https://inc42.com/company/redcliffe-labs/",
+    "quote": "Redcliffe Labs is headquartered in Noida, India."
+   },
+   "what": {
+    "text": "Runs diagnostic labs, sample collection centres and home blood-test collection in more than 220 Indian cities.",
+    "url": "https://entrackr.com/2024/09/redcliffe-labs-raises-42-mn-in-series-c-round"
+   },
+   "founded": {
+    "year": 2018,
+    "url": "https://inc42.com/company/redcliffe-labs/"
+   },
+   "website": "https://redcliffelabs.com",
+   "valuations": [
+    {
+     "date": "2024-09-18",
+     "text": "$269.94 million",
+     "url": "https://inc42.com/company/redcliffe-labs/funding/",
+     "quote": "Redcliffe Labs's last known valuation was $269.94 million as of 18 September 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "redhealth": {
+   "name": "RED.Health",
+   "segment": "hospitals",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://yourstory.com/2024/05/redhealth-raises-usd-20m-in-series-b-funding-led-by-jungle-ventures",
+    "quote": "Hyderabad-based medical emergency response startup has raised $20 million in a Series B funding round led by Jungle Ventures."
+   },
+   "what": {
+    "text": "Medical emergency response service with road and air ambulances.",
+    "url": "https://yourstory.com/2024/05/redhealth-raises-usd-20m-in-series-b-funding-led-by-jungle-ventures"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://yourstory.com/2024/05/redhealth-raises-usd-20m-in-series-b-funding-led-by-jungle-ventures"
+   }
+  },
+  "remedico": {
+   "name": "Remedico",
+   "segment": "online-care",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/remedico/",
+    "quote": "Remedico is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Online skin clinic: gives patients in India dermatology consultations and treatment by mobile phone.",
+    "url": "https://yourstory.com/2021/02/funding-alert-digital-health-startup-remedico-awe-funds"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://inc42.com/company/remedico/"
+   },
+   "rounds": [
+    {
+     "date": "2021-02-06",
+     "stage": "Bridge",
+     "url": "https://yourstory.com/2021/02/funding-alert-digital-health-startup-remedico-awe-funds",
+     "quote": "has raised a Rs 4 crore bridge round investment led by AWE (Achieving Women Equity) Funds"
+    }
+   ]
+  },
+  "renalproject": {
+   "name": "RenalProject",
+   "segment": "hospitals",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://indianstartupnews.com/funding/renalproject-revolutionizing-the-availability-of-dialysis-therapy-raises-funding-from-jito-angel-network-2389183",
+    "quote": "Mumbai-based healthcare startup RenalProject"
+   },
+   "what": {
+    "text": "Sets up small dialysis centres, starting from two beds, inside existing medical facilities, mainly in smaller Indian cities.",
+    "url": "https://indianstartupnews.com/funding/renalproject-revolutionizing-the-availability-of-dialysis-therapy-raises-funding-from-jito-angel-network-2389183"
+   }
+  },
+  "revealhealthtech": {
+   "name": "Reveal HealthTech",
+   "segment": "software",
+   "cityNote": "Inc42 says New York; Digital Health News says Bengaluru",
+   "what": {
+    "text": "Builds AI and engineering services for US hospitals, life-sciences companies and medical device makers.",
+    "url": "https://india.entrepreneur.com/news-and-trends/reveal-healthtech-raises-usd-72-mn-to-expand-ai-driven/496706"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://hlth.com/insights/news/indian-ai-startup-nets-7m-for-us-expansion-2025-09-09"
+   },
+   "website": "https://www.revealhealthtech.com"
+  },
+  "rxmen": {
+   "name": "RxMen",
+   "segment": "online-care",
+   "city": {
+    "name": "Delhi",
+    "url": "https://entrackr.com/snippets/mens-health-startup-rxmen-raises-rs-5-cr-in-seed-round-led-by-ipv-9888031",
+    "quote": "RxMen, a Delhi-based men’s health tech startup"
+   },
+   "what": {
+    "text": "Men's health platform offering doctor consultations and treatment for sexual health, hormones, skin, stress and sleep.",
+    "url": "https://entrackr.com/snippets/mens-health-startup-rxmen-raises-rs-5-cr-in-seed-round-led-by-ipv-9888031"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://entrackr.com/snippets/mens-health-startup-rxmen-raises-rs-5-cr-in-seed-round-led-by-ipv-9888031"
+   },
+   "website": "https://rxmen.com"
+  },
+  "rymotechnologies": {
+   "name": "Rymo Technologies",
+   "segment": "devices",
+   "city": {
+    "name": "Navi Mumbai",
+    "url": "https://www.biospectrumindia.com/features/124/29000/rymo-making-advanced-robotic-rehabilitation-more-accessible.html",
+    "quote": "Navi Mumbai-based Rymo Technologies is addressing this gap"
+   },
+   "what": {
+    "text": "Makes portable robotic systems that help patients regain movement after a stroke, injury or nerve disorder, for hospitals and physiotherapy clinics.",
+    "url": "https://www.biospectrumindia.com/features/124/29000/rymo-making-advanced-robotic-rehabilitation-more-accessible.html"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/rymo/"
+   }
+  },
+  "savein": {
+   "name": "SaveIN",
+   "segment": "insurance",
+   "cityNote": "Inc42 says New Delhi; Entrackr says Gurugram",
+   "what": {
+    "text": "Lets patients pay for outpatient care such as dental, skin and fertility treatment in no-cost instalments, at over 7,000 centres.",
+    "url": "https://entrackr.com/snippets/healthcare-focused-fintech-startup-savein-raises-rs-37-cr-8992782"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://entrackr.com/snippets/healthcare-focused-fintech-startup-savein-raises-rs-37-cr-8992782"
+   }
+  },
+  "scentials": {
+   "name": "Scentials",
+   "leaveOut": {
+    "reason": "Beauty and personal-care products brand, not healthcare",
+    "url": "https://india.entrepreneur.com/finance/mahesh-bhupathis-personal-care-company-scentials-raises/365139"
+   }
+  },
+  "sigtuple": {
+   "name": "SigTuple",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/sigtuple/",
+    "quote": "SigTuple is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes AI-driven robotic microscopes that automate manual sample review in clinical laboratories.",
+    "url": "https://entrackr.com/2024/08/sigtuple-raises-4-mn-in-extended-series-c-led-by-sidbi-venture"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://inc42.com/company/sigtuple/"
+   },
+   "website": "https://sigtuple.com",
+   "valuations": [
+    {
+     "date": "2024-08-06",
+     "text": "$29.37 million",
+     "url": "https://inc42.com/company/sigtuple/funding/",
+     "quote": "SigTuple's last known valuation was $29.37 million as of 06 August 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "sprytherapeutics": {
+   "name": "SPRY Therapeutics",
+   "segment": "software",
+   "cityNote": "Inc42 says New Jersey, US; YourStory says Pune and Delaware",
+   "what": {
+    "text": "Software for physical-therapy clinics in the US that handles scheduling, patient records, insurance claims and billing.",
+    "url": "https://www.sprypt.com/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/spry/"
+   },
+   "website": "https://www.sprypt.com",
+   "rounds": [
+    {
+     "date": "2024-10-09",
+     "stage": "Series A",
+     "url": "https://eightroads.com/en/news/spry-therapeutics-raises-15m-series-a",
+     "quote": "has raised $15 million in Series A funding"
+    }
+   ]
+  },
+  "stancehealth": {
+   "name": "Stance Health",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/stance-health/",
+    "quote": "Stance Health is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Runs physiotherapy and rehabilitation centres in Bengaluru for muscle, bone and joint problems and sports injuries.",
+    "url": "https://india.entrepreneur.com/news-and-trends/stance-health-argos-watches-and-yatrikart-secure-fresh/489430"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/stance-health/"
+   },
+   "website": "https://stance.health",
+   "valuations": [
+    {
+     "date": "2025-04-02",
+     "text": "$4.26 million",
+     "url": "https://inc42.com/company/stance-health/funding/",
+     "quote": "Stance Health's last known valuation was $4.26 million as of 02 April 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "strainxbioworks": {
+   "name": "StrainX Bioworks",
+   "segment": "biotech",
+   "city": {
+    "name": "Bhopal",
+    "url": "https://inc42.com/company/strainx-bioworks/",
+    "quote": "StrainX Bioworks is headquartered in Bhopal, India."
+   },
+   "what": {
+    "text": "Uses engineered microbes and fermentation to make proteins, enzymes and metabolites for food, healthcare and agriculture companies.",
+    "url": "https://entrackr.com/snippets/strainx-bioworks-raises-13-mn-led-by-prime-venture-partners-and-leo-capital-11870790"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/strainx-bioworks/"
+   },
+   "rounds": [
+    {
+     "date": "2026-05-25",
+     "stage": "Series A",
+     "url": "https://www.preqin.com/data/profile/asset/strainx-bioworks/802017",
+     "quote": "StrainX Bioworks raised USD 13 million in Series A Venture funding"
+    }
+   ]
+  },
+  "sugarfit": {
+   "name": "Sugar.fit",
+   "segment": "online-care",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/sugar-fit/",
+    "quote": "Sugar.fit is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Diabetes and obesity care programmes that combine glucose monitoring, diet plans, fitness and doctors.",
+    "url": "https://entrackr.com/news/sugarfit-raises-17-mn-in-series-b-round-led-by-bertelsmann-india-12920433/"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/sugar-fit/"
+   },
+   "website": "https://www.sugarfit.com",
+   "rounds": [
+    {
+     "date": "2024-03-13",
+     "stage": "Series A",
+     "url": "https://india.entrepreneur.com/news-and-trends/healthtech-startup-sugarfit-secures-an-additional-usd-5-mn/471085",
+     "quote": "USD 5 million in Series A round led by B Capital"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2024-03-13",
+     "text": "$65.77 million",
+     "url": "https://inc42.com/company/sugar-fit/funding/",
+     "quote": "Sugar.fit's last known valuation was $65.77 million as of 13 March 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "sukino": {
+   "name": "Sukino",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/sukino/",
+    "quote": "Sukino is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Runs rehabilitation centres in Bengaluru, Kochi and Coimbatore for patients recovering from stroke, nerve or bone problems, or cancer.",
+    "url": "https://entrackr.com/snippets/healthcare-startup-sukino-raises-31-mn-in-series-b-led-by-bessemer-10993518"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://entrackr.com/snippets/healthcare-startup-sukino-raises-31-mn-in-series-b-led-by-bessemer-10993518"
+   },
+   "website": "https://sukino.com"
+  },
+  "sunfoxtechnologies": {
+   "name": "Sunfox Technologies",
+   "segment": "devices",
+   "city": {
+    "name": "Dehradun",
+    "url": "https://inc42.com/company/sunfox-technologies/",
+    "quote": "Sunfox Technologies is headquartered in Dehradun, India."
+   },
+   "what": {
+    "text": "Makes Spandan, a portable ECG device that works with a smartphone to check the heart.",
+    "url": "https://entrackr.com/2024/08/sunfox-technologies-raises-rs-15-cr-led-by-venture-catalysts"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://inc42.com/company/sunfox-technologies/"
+   },
+   "rounds": [
+    {
+     "date": "2024-08-28",
+     "stage": "Pre-Series A",
+     "url": "https://entrackr.com/2024/08/sunfox-technologies-raises-rs-15-cr-led-by-venture-catalysts",
+     "quote": "has secured Rs 15 crore in a pre-Series A funding round led by Venture Catalysts"
+    }
+   ]
+  },
+  "superdial": {
+   "name": "SuperDial",
+   "segment": "software",
+   "abroad": {
+    "name": "San Francisco, US",
+    "url": "https://hackernoon.com/superdial-raises-$385m-from-n47-to-run-ai-agents-in-healthcares-$1-trillion-back-office",
+    "quote": "SuperDial, a San Francisco company whose AI agents handle that payer communication for revenue cycle teams"
+   },
+   "what": {
+    "text": "AI phone agents that call US health insurers for hospitals and clinics to check cover, approvals and unpaid claims.",
+    "url": "https://thenextweb.com/news/superdial-38-5m-series-b-ai-healthcare-revenue-cycle"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://hackernoon.com/superdial-raises-$385m-from-n47-to-run-ai-agents-in-healthcares-$1-trillion-back-office"
+   },
+   "website": "https://www.superdial.com"
+  },
+  "superhealth": {
+   "name": "Superhealth",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/superhealth/",
+    "quote": "Superhealth is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Runs a hospital in Koramangala, Bengaluru, with outpatient and inpatient care, and plans a network of 100 hospitals.",
+    "url": "https://startuptalky.com/news/ms-dhoni-invests-in-superhealth-to-bring-ai-driven-zero-wait-time-care-to-bengaluru-marks-the-start-of-a-100-hospital-national-network"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/superhealth/"
+   },
+   "website": "https://www.superhealth.co.in"
+  },
+  "superliving": {
+   "name": "SuperLiving",
+   "segment": "fitness",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://www.digitalhealthnews.com/healthtech-startup-superliving-bags-2-mn-to-scale-ai-based-preventive-health-services",
+    "quote": "Bengaluru-based healthtech startup SuperLiving"
+   },
+   "what": {
+    "text": "App with short courses in Indian languages and an AI companion for diet, movement, sleep, stress and daily habits.",
+    "url": "https://entrackr.com/snippets/health-tech-startup-superliving-raises-2-mn-led-by-kae-capital-11012485"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://entrackr.com/snippets/health-tech-startup-superliving-raises-2-mn-led-by-kae-capital-11012485"
+   }
+  },
+  "svastek": {
+   "name": "SVASTEK",
+   "segment": "devices",
+   "city": {
+    "name": "Delhi",
+    "url": "https://entrackr.com/snippets/ian-group-leads-seed-round-in-medtech-startup-svastek-8647043",
+    "quote": "According to the Delhi-based company"
+   },
+   "what": {
+    "text": "Makes a breathing-support mask for hospital patients that lets them be fed while they stay on ventilation.",
+    "url": "https://entrackr.com/snippets/ian-group-leads-seed-round-in-medtech-startup-svastek-8647043"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://entrackr.com/snippets/ian-group-leads-seed-round-in-medtech-startup-svastek-8647043"
+   },
+   "valuations": [
+    {
+     "date": "2025-01-23",
+     "text": "$1.22 million",
+     "url": "https://inc42.com/company/svastek/funding/",
+     "quote": "SVASTEK's last known valuation was $1.22 million as of 23 January 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "swajal": {
+   "name": "Swajal",
+   "leaveOut": {
+    "reason": "Drinking-water purification company, not healthcare",
+    "url": "https://indianstartupnews.com/news/watertech-startup-swajal-raises-1-6-million-to-accelerate-ai-adoption"
+   }
+  },
+  "sychedelic": {
+   "name": "Sychedelic",
+   "segment": "devices",
+   "city": {
+    "name": "Delhi",
+    "url": "https://news.ventureintelligence.com/private-equity/stress-reducing-wearables-seller-sychedelic-raises-%243.5-m-to-build-mental-wellness-headphones",
+    "quote": "Delhi-based wearable startup Sychedelic"
+   },
+   "what": {
+    "text": "Makes headphones that use mild electrical brain stimulation and body signals to help with focus, stress and sleep.",
+    "url": "https://pulse2.com/sychedelic-3-5-million-funding/"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://indianstartupnews.com/funding/sychedelic-raises-35-million-to-build-ai-powered-mental-wellness-headphones-11855218"
+   },
+   "website": "https://sychedelic.com"
+  },
+  "tagdaraho": {
+   "name": "Tagda Raho",
+   "segment": "fitness",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/tagda-raho/",
+    "quote": "Tagda Raho is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Sells traditional Indian strength-training equipment such as clubs and maces, and runs training centres and programmes.",
+    "url": "https://india.entrepreneur.com/news-and-trends/ms-dhoni-invests-in-bangalore-based-fitness-start-up-tagda/465911"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/tagda-raho/"
+   },
+   "website": "https://shop.tagdaraho.in",
+   "rounds": [
+    {
+     "date": "2023-11-24",
+     "stage": "Angel",
+     "url": "https://inc42.com/company/tagda-raho/funding/",
+     "quote": "Angel Round - Tagda Raho"
+    }
+   ]
+  },
+  "transcellbiologics": {
+   "name": "Transcell Biologics",
+   "segment": "biotech",
+   "city": {
+    "name": "Hyderabad",
+    "url": "https://inc42.com/company/transcell-biologics/",
+    "quote": "Transcell Biologics is headquartered in Hyderabad, India."
+   },
+   "what": {
+    "text": "Stem-cell company that tests the safety of drugs and vaccines for pharma companies without using animals.",
+    "url": "https://entrackr.com/2024/09/transcell-biologics-secures-funding-from-ian-quantiphi"
+   },
+   "founded": {
+    "year": 2009,
+    "url": "https://inc42.com/company/transcell-biologics/"
+   }
+  },
+  "traya": {
+   "name": "Traya",
+   "segment": "online-care",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/traya-health/",
+    "quote": "Traya Health is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Gives personalised hair-loss treatment plans that combine dermatology, nutrition and Ayurveda, online and at 42 centres.",
+    "url": "https://entrackr.com/news/traya-raises-54-mn-from-verlinvest-in-series-c-round-12936072"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/company/traya-health/"
+   },
+   "website": "https://traya.health",
+   "rounds": [
+    {
+     "date": "2024-04-02",
+     "stage": "Series A",
+     "url": "https://inc42.com/company/traya-health/funding/",
+     "quote": "Series A - Traya Health"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2026-12-22",
+     "text": "₹3,200 crore",
+     "url": "https://www.indianstartuptimes.com/news/traya-raises-%e2%82%b9500-crore-in-series-c-funding-from-verlinvest-at-%e2%82%b93200-crore-valuation/",
+     "quote": "Traya Raises ₹500 Crore in Series C Funding from Verlinvest at ₹3,200 Crore Valuation",
+     "source": "press"
+    },
+    {
+     "date": "2024-04-02",
+     "text": "$134.94 million",
+     "url": "https://inc42.com/company/traya-health/funding/",
+     "quote": "Traya Health's last known valuation was $134.94 million as of 02 April 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "trueartis": {
+   "name": "TRUE ARTIS",
+   "segment": "hospitals",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/true-artis/",
+    "quote": "TRUE ARTIS is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Runs plastic and cosmetic surgery centres in Gurugram and Delhi.",
+    "url": "https://trueartis.com/"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/true-artis/"
+   },
+   "website": "https://trueartis.com"
+  },
+  "truemeds": {
+   "name": "Truemeds",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/truemeds/",
+    "quote": "Truemeds is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Online pharmacy that suggests lower-cost generic versions of branded medicines, mainly for patients with long-term illness.",
+    "url": "https://techcrunch.com/2025/08/10/truemeds-challenged-how-indians-buy-medicine-and-saw-a-3-6x-jump-in-valuation"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://inc42.com/company/truemeds/"
+   },
+   "valuations": [
+    {
+     "date": "2025-08-11",
+     "text": "over $400 million",
+     "url": "https://techcrunch.com/2025/08/10/truemeds-challenged-how-indians-buy-medicine-and-saw-a-3-6x-jump-in-valuation",
+     "quote": "The fresh round has boosted Truemeds’ valuation to over $400 million",
+     "source": "press"
+    }
+   ]
+  },
+  "tvastergenkalp": {
+   "name": "Tvaster Genkalp",
+   "segment": "diagnostics",
+   "city": {
+    "name": "Chennai",
+    "url": "https://inc42.com/company/tvaster-genkalp/",
+    "quote": "Tvaster Genkalp is headquartered in Chennai, India."
+   },
+   "what": {
+    "text": "Makes blood tests for finding cancer early, starting with a liver cancer test called Episcreen Liver.",
+    "url": "https://inc42.com/startups/can-this-chennai-startup-solve-indias-silent-liver-cancer-crisis"
+   },
+   "founded": {
+    "year": 2021,
+    "url": "https://inc42.com/company/tvaster-genkalp/"
+   }
+  },
+  "ultrahuman": {
+   "name": "Ultrahuman",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/ultrahuman/",
+    "quote": "Ultrahuman is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes smart rings that track sleep, movement and heart rate.",
+    "url": "https://techcrunch.com/2026/09/03/qualcomm-backs-ultrahuman-in-70m-round-on-bet-to-turn-smart-rings-into-computers/"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://inc42.com/company/ultrahuman/"
+   },
+   "website": "https://www.ultrahuman.com",
+   "valuations": [
+    {
+     "date": "2026-09-03",
+     "text": "$365 million",
+     "url": "https://techcrunch.com/2026/09/03/qualcomm-backs-ultrahuman-in-70m-round-on-bet-to-turn-smart-rings-into-computers/",
+     "quote": "The round values Bengaluru-based Ultrahuman at $365 million",
+     "source": "press"
+    }
+   ]
+  },
+  "varcolegcare": {
+   "name": "Varco Leg Care",
+   "segment": "devices",
+   "city": {
+    "name": "Delhi",
+    "url": "https://indianstartupnews.com/funding/varco-leg-care-specializing-in-leg-disorders-raises-rs-2cr-in-a-bridge-round-1686773",
+    "quote": "Delhi-based healthtech startup Varco Leg Care"
+   },
+   "what": {
+    "text": "Sells plant-based topical products and capsules for leg problems such as varicose veins, spider veins and diabetic foot.",
+    "url": "https://entrackr.com/2023/11/healthtech-company-varco-leg-care-raises-rs-2-cr/"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://entrackr.com/2023/11/healthtech-company-varco-leg-care-raises-rs-2-cr/"
+   },
+   "website": "https://www.varcolegcare.com",
+   "rounds": [
+    {
+     "date": "2023-11-06",
+     "stage": "Bridge",
+     "url": "https://entrackr.com/2023/11/healthtech-company-varco-leg-care-raises-rs-2-cr/",
+     "quote": "has raised a bridge funding round of Rs 2 crore led by Neeraj Garg"
+    }
+   ]
+  },
+  "venomicsai": {
+   "name": "Venomics AI",
+   "segment": "biotech",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/venomics-ai/",
+    "quote": "Venomics AI is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Uses AI and lab tests to find possible new medicines in animal venoms.",
+    "url": "https://inc42.com/buzz/venomics-ai-raises-2-7-mn-to-turn-venom-into-medicine/"
+   },
+   "founded": {
+    "year": 2026,
+    "url": "https://inc42.com/company/venomics-ai/"
+   },
+   "website": "https://www.venomicsai.com"
+  },
+  "vetic": {
+   "name": "Vetic",
+   "segment": "hospitals",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/vetic/",
+    "quote": "Vetic is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Runs over 65 pet clinics in 11 Indian cities, with emergency care, tests, surgery, vets at home and a pharmacy.",
+    "url": "https://entrackr.com/news/pet-healthcare-startup-vetic-raises-40-mn-led-by-bessemer-12049404"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/vetic/"
+   },
+   "valuations": [
+    {
+     "date": "2026-06-18",
+     "text": "$130-140 million",
+     "url": "https://www.inkl.com/news/pet-care-firm-vetic-raises-40-million-led-by-bessemer-venture-partners",
+     "quote": "The Gurugram-based company is valued at $130-140 million post-money",
+     "source": "press"
+    }
+   ]
+  },
+  "vgenomics": {
+   "name": "Vgenomics",
+   "segment": "diagnostics",
+   "cityNote": "Inc42 says Noida; YourStory says New Delhi",
+   "what": {
+    "text": "AI platform that helps diagnose rare genetic diseases and supports work on new treatments, for hospitals and drug companies.",
+    "url": "https://yourstory.com/2025/11/new-delhi-biotech-startup-vgenomics-ai-diagnose-rare-genetic-diseases"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://yourstory.com/2025/11/new-delhi-biotech-startup-vgenomics-ai-diagnose-rare-genetic-diseases"
+   },
+   "rounds": [
+    {
+     "date": "2024-01-19",
+     "stage": "Seed",
+     "url": "https://thestorywatch.com/vgenomics-secures-seed-funding-from-mumbai-angels",
+     "quote": "Mumbai Angels and O2 Angel Network led the seed investment round with other investors"
+    }
+   ]
+  },
+  "viraacare": {
+   "name": "Viraa Care",
+   "segment": "online-care",
+   "city": {
+    "name": "Chandigarh",
+    "url": "https://inc42.com/company/viraa-care/",
+    "quote": "Viraa Care is headquartered in Chandigarh, India."
+   },
+   "what": {
+    "text": "Gives parents online courses and one-to-one advice on breastfeeding, first foods and child nutrition.",
+    "url": "https://indianstartupnews.com/funding/healthtech-startup-viraa-care-raises-usd-108000-in-a-pre-seed-funding-round-7384379"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/viraa-care/"
+   },
+   "website": "https://www.viraacare.com"
+  },
+  "visithealth": {
+   "name": "Visit Health",
+   "segment": "insurance",
+   "cityNote": "Inc42 says Noida; Entrackr says New Delhi",
+   "what": {
+    "text": "Provides wellness programmes and cashless outpatient (OPD) benefits that companies offer to their employees and families.",
+    "url": "https://getvisitapp.com/"
+   },
+   "founded": {
+    "year": 2016,
+    "url": "https://inc42.com/company/visit/"
+   },
+   "website": "https://getvisitapp.com"
+  },
+  "vituscare": {
+   "name": "VitusCare",
+   "segment": "hospitals",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/vituscare/",
+    "quote": "Vituscare is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Runs more than 60 dialysis centres across nine Indian states.",
+    "url": "https://entrackr.com/snippets/dialysis-care-provider-vituscare-raises-3-mn-in-series-b-round-12822578"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://inc42.com/company/vituscare/"
+   }
+  },
+  "vytalyou": {
+   "name": "Vytalyou",
+   "segment": "hospitals",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/vytalyou/",
+    "quote": "Vytalyou is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Runs doctor-led clinics in Mumbai offering health check-ups, IV drips and therapies for healthy ageing.",
+    "url": "https://vytalyou.com/"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/vytalyou/"
+   },
+   "website": "https://vytalyou.com",
+   "valuations": [
+    {
+     "date": "2026-09-30",
+     "text": "₹33 crore",
+     "url": "https://indianstartupnews.com/funding/doctor-led-longevity-startup-vytalyou-raises-rs-9-crore-in-funding-at-rs-33-crore-valuation-12613027",
+     "quote": "has raised Rs 9 crore in a pre-series A funding round from Chetan Jain of Pharma Dose and Ratan Jain of Venus Industries at a valuation of approximately Rs 33 crore",
+     "source": "press"
+    }
+   ]
+  },
+  "watchyourhealth": {
+   "name": "Watch Your Health",
+   "segment": "software",
+   "cityNote": "Entrackr says Mumbai; Indian Startup News says Thane",
+   "what": {
+    "text": "Health platform that insurers and drug companies use to give their customers advice on diet, exercise and lifestyle.",
+    "url": "https://entrackr.com/2024/07/watch-your-health-raises-5-mn-in-series-a-round"
+   },
+   "founded": {
+    "year": 2015,
+    "url": "https://entrackr.com/2024/07/watch-your-health-raises-5-mn-in-series-a-round"
+   }
+  },
+  "wecare": {
+   "name": "WeCare",
+   "segment": "diagnostics"
+  },
+  "welcomecure": {
+   "name": "Welcome Cure",
+   "segment": "online-care",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://inc42.com/company/welcome-cure/",
+    "quote": "Welcome Cure is headquartered in Mumbai, India."
+   },
+   "what": {
+    "text": "Homeopathy company that offers AI-assisted treatment to patients wherever they live, and software for doctors.",
+    "url": "https://entrackr.com/2023/10/welcome-cure-raises-500k-in-pre-series-a-round"
+   },
+   "founded": {
+    "year": 2014,
+    "url": "https://inc42.com/company/welcome-cure/"
+   },
+   "website": "https://welcomecure.com"
+  },
+  "wundrsight": {
+   "name": "Wundrsight",
+   "segment": "mental",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/wundrsight/",
+    "quote": "Wundrsight is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Makes virtual-reality therapy products that hospitals and clinics use to treat anxiety, phobias, addiction and OCD.",
+    "url": "https://entrackr.com/2024/09/wundrsight-raises-400k-in-seed-round-led-by-ipv"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/wundrsight/"
+   },
+   "valuations": [
+    {
+     "date": "2024-09-12",
+     "text": "$2.22 million",
+     "url": "https://inc42.com/company/wundrsight/funding/",
+     "quote": "Wundrsight's last known valuation was $2.22 million as of 12 September 2024.",
+     "source": "database"
+    }
+   ]
+  },
+  "xstep": {
+   "name": "xStep",
+   "segment": "devices",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/xstep/",
+    "quote": "xStep is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Therapy device that sends mild electrical signals through the skin over the spine to help people move after spinal injury, stroke or cerebral palsy.",
+    "url": "https://startuptalky.com/news/titan-capital-backs-xstep-the-shark-tank-india-featured-neurotech-startup/"
+   },
+   "founded": {
+    "year": 2025,
+    "url": "https://inc42.com/company/xstep/"
+   }
+  },
+  "yourphysio": {
+   "name": "YourPhysio",
+   "segment": "online-care",
+   "city": {
+    "name": "Nagpur",
+    "url": "https://yourstory.com/2021/02/funding-alert-online-physiotherapy-startup-yourphysio-better-capital-titan-capital",
+    "quote": "Nagpur-based online physiotherapy and pain relief startup YourPhysio"
+   },
+   "what": {
+    "text": "Online physiotherapy for back, joint and other pain; now runs under the name Fix Health.",
+    "url": "https://fixhealth.com/"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://yourstory.com/2021/02/funding-alert-online-physiotherapy-startup-yourphysio-better-capital-titan-capital"
+   },
+   "website": "https://fixhealth.com",
+   "rounds": [
+    {
+     "date": "2021-02-06",
+     "stage": "Pre-Seed",
+     "url": "https://yourstory.com/2021/02/funding-alert-online-physiotherapy-startup-yourphysio-better-capital-titan-capital",
+     "quote": "has raised a $350,000 pre-seed round of funding led by Better Capital"
+    }
+   ]
+  },
+  "yuvritayurveda": {
+   "name": "Yuvrit Ayurveda",
+   "segment": "hospitals",
+   "city": {
+    "name": "Bengaluru",
+    "url": "https://inc42.com/company/yuvrit-ayurveda/",
+    "quote": "Yuvrit Ayurveda is headquartered in Bengaluru, India."
+   },
+   "what": {
+    "text": "Runs Ayurveda clinics in Bengaluru for long-term lifestyle illnesses.",
+    "url": "https://entrackr.com/snippets/yuvrit-ayurveda-raises-800k-in-seed-round-led-by-incubate-fund-asia-10816883"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://inc42.com/company/yuvrit-ayurveda/"
+   }
+  },
+  "zealopiatechnologies": {
+   "name": "Zealopia Technologies",
+   "segment": "mental",
+   "city": {
+    "name": "Jalgaon",
+    "url": "https://news.ventureintelligence.com/private-equity/emotional-wellness-platform-zealopia-raises-funding-from-ah%21-ventures",
+    "quote": "Jalgaon, Maharashtra-headquartered emotional wellness startup Zealopia Technologies"
+   },
+   "what": {
+    "text": "App that uses AI to read how a person feels and suggests activities such as dance and art, and support groups.",
+    "url": "https://india.entrepreneur.com/news-and-trends/ah-ventures-invests-in-zealopia-technologies-to/489084"
+   },
+   "founded": {
+    "year": 2023,
+    "url": "https://inc42.com/company/zealopia-technologies/"
+   }
+  },
+  "zeelabpharmacy": {
+   "name": "Zeelab Pharmacy",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Delhi",
+    "url": "https://yourstory.com/2025/01/zeelab-pharmacy-raises-24m-otp-ventures-maiden-funding-round",
+    "quote": "the then 22-year-old Mukul started the Delhi-based startup to provide medicines"
+   },
+   "what": {
+    "text": "Sells low-cost generic medicines online and through more than 225 stores.",
+    "url": "https://yourstory.com/2025/01/zeelab-pharmacy-raises-24m-otp-ventures-maiden-funding-round"
+   },
+   "founded": {
+    "year": 2019,
+    "url": "https://yourstory.com/2025/01/zeelab-pharmacy-raises-24m-otp-ventures-maiden-funding-round"
+   },
+   "website": "https://zeelabpharmacy.com",
+   "rounds": [
+    {
+     "date": "2025-01-22",
+     "stage": "Seed",
+     "url": "https://inc42.com/company/zeelab-pharmacy/funding/",
+     "quote": "Seed - Zeelab Pharmacy"
+    }
+   ],
+   "valuations": [
+    {
+     "date": "2025-01-22",
+     "text": "$31.31 million",
+     "url": "https://inc42.com/company/zeelab-pharmacy/funding/",
+     "quote": "Zeelab Pharmacy's last known valuation was $31.31 million as of 22 January 2025.",
+     "source": "database"
+    }
+   ]
+  },
+  "zenohealth": {
+   "name": "Zeno Health",
+   "segment": "pharmacy",
+   "city": {
+    "name": "Mumbai",
+    "url": "https://yourstory.com/2024/02/zeno-health-funding-news-series-c-round-stic-investments-lightbox",
+    "quote": "Mumbai-headquartered omnichannel medicine delivery platform"
+   },
+   "what": {
+    "text": "Sells generic and branded medicines online and through 180 stores and 200 small franchise outlets.",
+    "url": "https://yourstory.com/2024/02/zeno-health-funding-news-series-c-round-stic-investments-lightbox"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://yourstory.com/2024/02/zeno-health-funding-news-series-c-round-stic-investments-lightbox"
+   }
+  },
+  "zingavita": {
+   "name": "Zingavita",
+   "segment": "fitness",
+   "city": {
+    "name": "Chandigarh",
+    "url": "https://inc42.com/company/zingavita/",
+    "quote": "Zingavita is headquartered in Chandigarh, India."
+   },
+   "what": {
+    "text": "Sells natural health supplements made without added sugar, preservatives or artificial colours and flavours.",
+    "url": "https://entrackr.com/2024/01/anicut-capital-leads-rs-10-cr-round-in-zingavita"
+   },
+   "founded": {
+    "year": 2020,
+    "url": "https://entrackr.com/2024/01/anicut-capital-leads-rs-10-cr-round-in-zingavita"
+   }
+  },
+  "zoomedo": {
+   "name": "Zoomedo",
+   "segment": "hospitals",
+   "city": {
+    "name": "Jaipur",
+    "url": "https://entrackr.com/snippets/healthcare-startup-zoomedo-raises-pre-seed-round-led-by-utkarsh-classes-founders-12934429",
+    "quote": "Jaipur-based healthcare startup Zoomedo"
+   },
+   "what": {
+    "text": "Helps patients compare and book planned surgeries at fixed prices with partner hospitals and surgeons.",
+    "url": "https://entrackr.com/snippets/healthcare-startup-zoomedo-raises-pre-seed-round-led-by-utkarsh-classes-founders-12934429"
+   },
+   "founded": {
+    "year": 2024,
+    "url": "https://entrackr.com/snippets/healthcare-startup-zoomedo-raises-pre-seed-round-led-by-utkarsh-classes-founders-12934429"
+   },
+   "website": "https://www.zoomedo.com"
+  },
+  "zoplar": {
+   "name": "Zoplar",
+   "segment": "devices",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/zoplar/",
+    "quote": "Zoplar is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Platform where small and mid-sized Indian hospitals buy medical equipment.",
+    "url": "https://entrepreneur.com/en-in/news-and-trends/blume-ventures-leads-usd-34-mn-funding-for-gurugram-based/485205"
+   },
+   "founded": {
+    "year": 2022,
+    "url": "https://inc42.com/company/zoplar/"
+   }
+  },
+  "zumutorbiologics": {
+   "name": "Zumutor Biologics",
+   "segment": "biotech",
+   "cityNote": "Inc42 says US headquarters with a lab in Bengaluru; Entrackr says Bengaluru",
+   "what": {
+    "text": "Develops cancer medicines that switch on the body's own natural killer cells; its lead drug ZM008 is in early US trials.",
+    "url": "https://entrackr.com/snippets/zumutor-biologics-raises-73-mn-in-pre-series-b-round-12039421"
+   },
+   "founded": {
+    "year": 2013,
+    "url": "https://india.entrepreneur.com/business-news/zumutor-biologics-lumikai-backed-autovrse-raise-fresh-funds"
+   }
+  },
+  "zylahealth": {
+   "name": "Zyla Health",
+   "segment": "online-care",
+   "city": {
+    "name": "Gurugram",
+    "url": "https://inc42.com/company/zyla-health/",
+    "quote": "Zyla Health is headquartered in Gurugram, India."
+   },
+   "what": {
+    "text": "Personal care programmes for people with long-term illness, sold through insurers, employers and drug companies.",
+    "url": "https://inc42.com/buzz/zyla-health-bags-4-mn-to-boost-personalised-offerings-for-chronic-patients"
+   },
+   "founded": {
+    "year": 2017,
+    "url": "https://inc42.com/company/zyla-health/"
+   }
+  }
+ }
+}

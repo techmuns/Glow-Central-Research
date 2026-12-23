@@ -822,7 +822,13 @@ export function sourceGroups() {
     feeds:'News · Themes: the sector map, Public, Private, Updates and Theses.',
     details:['Built from the captured exchange filings, market news and private funding reports under the rules in public/js/data/themes.js. Nothing is fetched or generated.',
       'A listed company’s B2B2G reading comes only from the buyer its own filings name (a defence business, or the government). A filing that names no buyer decides nothing.'],
-    file:'data/themes/defence-components.json · build-theme-tracker.mjs' }] });
+    file:'data/themes/defence-components.json · build-theme-tracker.mjs' }, {
+    id:'theme-healthtech', name:'Theme — Healthtech (India)', url:'https://nhsrcindia.org/national-health-accounts-records', status:'live', readState:'unchecked',
+    cadence:'Rebuilt after each filings, news or funding capture (theme-tracker.yml), hourly fallback. The cited research carries its own date.',
+    feeds:'Private Market · Themes: Healthtech (India).',
+    details:['Funding rounds, listed companies and news come from the same captures as every theme. A listed company is in by the exchange industry Screener prints for it, not by a word in its name.',
+      'India’s health-market figures, the exits and each private company’s city, business and stated valuation are the desk’s web research: every one links to the page it was read from, and what no page states stays unknown.'],
+    file:'data/themes/healthtech.json · public/js/data/healthtech-india-context.js · healthtech-india-exits.js' }] });
   groups.find(g => g.title === 'Earnings & filings').items.push(screenerInsightsSource());
   const x = twitterNews.meta();
   groups.find(g => g.id === 'twitter').items.unshift({ id: 'x-portfolio-search', name: 'X — portfolio-wide company searches',

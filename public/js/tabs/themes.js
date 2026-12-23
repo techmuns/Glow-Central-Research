@@ -11,7 +11,7 @@
 // Above them, the sector map (C5): drivers, blockers, winners and losers, top public and private — every
 // one of them a count or a list of records, never a judgement written here.
 import { TAB_META } from './catalog.js';
-import { THEMES, themeById, READING_LABEL, ORDER_OF, themeFromDefinition, wordLabel } from '../data/themes.js';
+import { THEMES, themeById, builtInSectors, READING_LABEL, ORDER_OF, themeFromDefinition, wordLabel } from '../data/themes.js';
 import * as tracker from '../data/theme-tracker.js';
 import * as customThemes from '../data/custom-themes.js';
 import { isCustomThemeId, MAX_WORDS, MAX_CUSTOM_THEMES, READY_MADE_SECTORS, readyMadeLabel, themeIdOf, withoutExcluded } from '../data/custom-themes-shared.js';
@@ -23,8 +23,7 @@ import { escapeHtml as esc } from '../core/dom.js';
 import { exportRows } from '../ui/export.js';
 import { themeReport, roundsBehind, stageLabel } from '../data/theme-report.js';
 import { themeReportHtml, dealsTableHtml } from '../ui/theme-report.js';
-import { DEFENCE_INDIA_CONTEXT } from '../data/defence-india-context.js';
-import { DEFENCE_INDIA_EXITS } from '../data/defence-india-exits.js';
+import { researchFor } from '../data/theme-research.js';
 import * as companyAi from '../data/private-company-ai.js';
 import { installChartTips } from '../ui/chart-tip.js';
 
@@ -32,9 +31,8 @@ export const meta = TAB_META.themes;
 // The Report opens first (founder, 9 Dec 2026): a sector report read like Dealroom's, private companies first.
 // "Updates" was read as "is the data updating?", so it is "What's new"; Programmes says what it is.
 const ALL_VIEWS = [['report', 'Report'], ['private', 'Private'], ['public', 'Public'], ['programmes', 'Defence programmes'], ['updates', 'What’s new'], ['theses', 'Theses']];
-// The market context exists for the built-in Defence theme only; a custom theme's report has none.
-const CONTEXT = { 'defence-components': DEFENCE_INDIA_CONTEXT };
-const EXITS = { 'defence-components': DEFENCE_INDIA_EXITS }; // cited exits research, built-in theme only
+// The published market figures and the cited exits of a built-in theme are data/theme-research.js; a theme
+// the desk makes has neither.
 // The report's own controls and the desk's saved AI readings of the theme's private companies.
 let report = { measure: 'count', stage: 'all', open: [] }; // open: the long lists shown in full
 let aiEntries = {}, aiRead = { theme: null, ok: false, configured: false, reason: null }, aiFill = { running: false, progress: '', message: '' };
@@ -347,7 +345,8 @@ function paint() {
   // shared store, as a name-only theme tied to the sector, and its tracker is built a few minutes later —
   // so only the sectors somebody looks at are built, not all of them every hour.
   const made = new Set(customs.map((t) => t.id));
-  const ready = canCreate ? READY_MADE_SECTORS.map(readyMadeLabel).filter((label) => !made.has(themeIdOf(label))) : [];
+  const covered = builtInSectors(); // Healthtech is built in, so it is not offered twice
+  const ready = canCreate ? READY_MADE_SECTORS.filter((x) => !covered.has(x)).map(readyMadeLabel).filter((label) => !made.has(themeIdOf(label))) : [];
   const readyOpt = (label) => `<option value="ready:${esc(label)}">${esc(label)}</option>`;
   const picker = `<div class="flex flex-wrap items-center gap-2"><select data-theme-pick aria-label="Theme" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm"><optgroup label="Built in">${THEMES.map(opt).join('')}</optgroup>${customs.length ? `<optgroup label="The desk’s own">${customs.map(opt).join('')}</optgroup>` : ''}${ready.length ? `<optgroup label="Ready-made sectors (built when picked)">${ready.map(readyOpt).join('')}</optgroup>` : ''}</select>
     <button type="button" data-theme-new-open ${canCreate ? '' : 'disabled title="Themes are created on the shared store, which this copy of the dashboard cannot reach right now."'} class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:text-slate-400">+ New theme</button>
@@ -381,19 +380,21 @@ function paint() {
   tableOwner = table ? state.view : null;
   if (state.view === 'report' && aiRead.theme !== theme.id) void readAi(theme, d);
   const body = table ? table.html : state.view === 'report' ? reportHtml(theme, d) : state.view === 'updates' ? `<p class="theme-view-note">Every new filing, headline and funding round in this theme, newest first — NEW marks what arrived since you last opened this view. The tracker itself is rebuilt after each capture (last ${esc(day(d.generatedAt))}).</p>${updatesHtml(d, seenBefore)}` : state.view === 'programmes' ? `<p class="theme-view-note">Named Indian defence programmes (drones, fighter jets, submarines, missiles…) and the filings and headlines that mention each — which companies are tied to which programme.</p>${programmesHtml(d)}` : thesesHtml(theme, d);
-  const howRead = d.custom
+  const howRead = d.custom?.builtIn
+    ? 'A private company is in when its funding report files it under Healthtech or a health sub-sector; a listed one by the industry Screener prints for it and what its own description says it does. News is matched by words in the headline — a word, not a verified event. City, business and stated valuations come from cited web pages: hover or open the link.'
+    : d.custom
     ? `A company is in the theme when its name or its own exchange filings carry the theme’s words (${esc(d.custom.words.map(wordLabel).join(', '))}); a headline or funding round when its title does${d.custom.excludeWords?.length ? `, unless it carries ${esc(d.custom.excludeWords.join(', '))}` : ''}. A word, not a verified event.`
     : 'A listed company’s reading comes from the buyer its own filings name: an order from HAL, BEL, Mazagon Dock or another defence business means it supplies them (B2B2G); an order from the Ministry of Defence, DRDO or the forces means it sells to government directly.';
   root.innerHTML = `${head}${rule}${state.view === 'report' ? '' : sectorMap(d)}${tabs}${body}
-    <p class="mt-3 text-xs text-slate-500">Tracker built ${esc(day(d.generatedAt))} from ${d.inputs.filings.toLocaleString('en-IN')} exchange filings (${esc(day(d.inputs.filingsFrom))} – ${esc(day(d.inputs.filingsTo))}), the news capture and ${d.inputs.fundingDeals.toLocaleString('en-IN')} private funding reports; rebuilt after each capture. ${howRead} An order’s value is the first rupee amount its own filing states; the same order filed on BSE and NSE on one day counts once, and an amount in another currency is counted, never converted.</p>`;
+    <p class="mt-3 text-xs text-slate-500">Tracker built ${esc(day(d.generatedAt))} from ${d.inputs.filings.toLocaleString('en-IN')} exchange filings (${esc(day(d.inputs.filingsFrom))} – ${esc(day(d.inputs.filingsTo))}), the news capture and ${d.inputs.fundingDeals.toLocaleString('en-IN')} private funding reports; rebuilt after each capture. ${howRead}${d.custom?.builtIn ? '' : ` An order’s value is the first rupee amount its own filing states; the same order filed on BSE and NSE on one day counts once, and an amount in another currency is counted, never converted.`}</p>`;
   if (table) table.wire(root);
   wire(root);
   if (state.view === 'updates') tracker.markSeen(theme.id, d.signals[0]?.date);
 }
 // ---- The Report (founder, 9 Dec 2026) ---------------------------------------------------------------------
 function reportHtml(theme, d) {
-  const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null });
-  return themeReportHtml(theme, d, r, { ctx: CONTEXT[theme.id] || null, exits: EXITS[theme.id] || null, measure: report.measure, stage: report.stage, open: new Set(report.open),
+  const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null, theme });
+  return themeReportHtml(theme, d, r, { ctx: researchFor(theme.id).context, exits: researchFor(theme.id).exits, measure: report.measure, stage: report.stage, open: new Set(report.open),
     removable: customThemes.storeStatus() === 'ready', removed: customThemes.exclusionsFor(theme.id),
     ai: { available: aiRead.ok && aiRead.configured, unread: aiRead.ok ? r.unplaced.filter((c) => !c.city?.note && !aiEntries[companyAi.keyOf(c.name)]).length : 0, running: aiFill.running, progress: aiFill.progress, message: aiFill.message || (aiRead.ok ? '' : aiRead.reason === 'no-worker' ? '' : aiRead.reason ? 'The saved AI readings could not be read right now; cities from them will show once they can.' : '') } });
 }
@@ -411,7 +412,7 @@ async function readAi(theme, d) {
 async function fillCities() {
   if (aiFill.running) return;
   const theme = themeOf(state.theme), d = theme && themeData(theme.id); if (!d) return;
-  const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null });
+  const r = themeReport(d, { aiByName: (name) => aiEntries[companyAi.keyOf(name)] || null, theme });
   const todo = r.unplaced.filter((c) => !c.city?.note && !aiEntries[companyAi.keyOf(c.name)]).map((c) => d.private.find((p) => p.key === c.key)).filter(Boolean);
   if (!todo.length) { aiFill = { running: false, progress: '', message: '' }; paint(); return; }
   let done = 0, failed = 0, budget = false;

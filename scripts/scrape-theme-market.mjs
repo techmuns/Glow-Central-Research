@@ -20,6 +20,7 @@
  *  - A failed read keeps the last good entry with its own read time. Nothing is deleted on a failure.
  *
  * Env: THEME_MARKET_FRESH_HOURS (default 6) — an entry read more recently is not read again;
+ *      THEME_MARKET_BUDGET_MS (default 6 minutes) — then stop; oldest entries are read first;
  *      THEME_MARKET_FORCE=1 reads every wanted company; THEME_MARKET_LIMIT=n reads at most n.
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync, renameSync } from 'node:fs';
@@ -38,6 +39,8 @@ const FRESH_MS = Number(process.env.THEME_MARKET_FRESH_HOURS || 6) * 3600e3;
 const FORCE = process.env.THEME_MARKET_FORCE === '1';
 const LIMIT = Number(process.env.THEME_MARKET_LIMIT || 0) || Infinity;
 const PAUSE_MS = 1200;
+// A run reads the oldest entries first and stops here; the hourly job's next run reads the rest.
+const BUDGET_MS = Number(process.env.THEME_MARKET_BUDGET_MS || 6 * 60e3);
 const execFileP = promisify(execFile);
 const readJson = (path, fallback = null) => { try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -116,6 +119,9 @@ export function pickSearchResult(results, name) {
 export function wantedRows(themeFiles) {
   const wanted = new Map();
   for (const d of themeFiles) for (const r of d?.public || []) {
+    // A sector theme prices the companies in its segments; one that only mentions the sector (a drug maker,
+    // an IT firm) is listed apart, and is not worth a read.
+    if (d.custom?.builtIn && !r.segment) continue;
     // A field filled from this file last time is still one the daily captures lack: it is read again.
     const missing = FIELDS.filter((f) => !Number.isFinite(r[f]) || r.filled?.fields?.includes(f));
     if (!missing.length) continue;
@@ -211,10 +217,12 @@ async function main() {
   const companies = Object.fromEntries(Object.entries(prev.companies || {}).filter(([k]) => wantedKeys.has(k)));
   const failed = [];
   let read = 0, skipped = 0, stopped = null;
-  for (const w of wanted) {
+  const began = Date.now(), age = (w) => Date.parse(companies[w.key]?.readAt || '') || 0;
+  for (const w of [...wanted].sort((a, b) => age(a) - age(b))) {
     const held = companies[w.key];
     if (!FORCE && held?.readAt && Date.now() - Date.parse(held.readAt) < FRESH_MS) { skipped += 1; continue; }
     if (read >= LIMIT) break;
+    if (Date.now() - began > BUDGET_MS) { stopped = 'This run used its time; the next one reads the rest'; break; }
     read += 1;
     let out;
     try { out = await readCompany(w); }
