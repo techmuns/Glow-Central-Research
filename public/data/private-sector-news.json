@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T10:00:30.538Z",
+ "newsCapturedAt": "2026-12-23T10:30:29.968Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 59,
+   "count": 58,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
@@ -2667,7 +2667,7 @@
    ]
   },
   "Agritech": {
-   "count": 39,
+   "count": 38,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/national-farmers-day-2026-date-history-importance-significance-and-more-nc-126122300224_1.html",
@@ -3208,7 +3208,7 @@
    ]
   },
   "Logistics": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/dividend-distribution-record-date-last-chance-to-buy-bambino-digital-fibre-intelligent-supply-chain-trust-for-payout-11797924060505.html",
@@ -3407,15 +3407,6 @@
      "at": "2026-11-24T16:13:12.000Z",
      "firstSeenAt": "2026-11-25T08:01:46.327Z",
      "term": "logistics"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/flipkart-doubles-last-mile-electric-fleet-to-42-000-during-festive-season-126112300682_1.html",
-     "title": "Flipkart doubles last-mile electric fleet to 42,000 during festive season",
-     "url": "https://www.business-standard.com/industry/news/flipkart-doubles-last-mile-electric-fleet-to-42-000-during-festive-season-126112300682_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-23T10:23:02.000Z",
-     "firstSeenAt": "2026-11-23T11:42:00.070Z",
-     "term": "last-mile"
     }
    ]
   },
@@ -5175,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T10:02:04.078Z"
+ "generatedAt": "2026-12-23T10:31:55.744Z"
 }
