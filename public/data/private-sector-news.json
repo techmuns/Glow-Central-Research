@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 84,
+   "count": 83,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/upi-mdr-rollout-date-finance-ministry-updates-rajya-sabha-on-proposed-merchant-charges-heres-what-to-know-11798008746491.html",
@@ -4390,7 +4390,7 @@
    ]
   },
   "Financial Services": {
-   "count": 121,
+   "count": 120,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/only-3-mutual-fund-categories-delivered-double-digit-returns-in-2026-check-where-investors-made-money-top-schemes-11798016744612.html",
@@ -5148,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T15:02:24.681Z"
+ "generatedAt": "2026-12-23T15:21:07.210Z"
 }
