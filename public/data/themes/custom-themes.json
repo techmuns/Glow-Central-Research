@@ -3,5 +3,6 @@
  "version": 1,
  "revision": 0,
  "updatedAt": null,
- "themes": []
+ "themes": [],
+ "exclusions": {}
 }
