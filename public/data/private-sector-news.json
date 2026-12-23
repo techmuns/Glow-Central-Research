@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T00:50:30.082Z",
+ "newsCapturedAt": "2026-12-23T02:02:36.487Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 78,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/the-wheel-comes-full-circle-in-singur-with-jsw-s-ev-plans-11797944033084.html",
@@ -4115,7 +4115,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "14108665",
@@ -5130,5 +5130,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T01:17:43.725Z"
+ "generatedAt": "2026-12-23T02:04:17.454Z"
 }
