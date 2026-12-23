@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T13:38:37.210Z",
+ "newsCapturedAt": "2026-12-23T13:50:32.941Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,17 @@
    ]
   },
   "AI": {
-   "count": 440,
+   "count": 441,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/oracle-weighs-cutting-over-41-000-jobs-to-shrink-workforce-below-100-000-amid-95-billion-ai-bet-report-11798032082725.html",
+     "title": "Oracle weighs cutting over 41,000 jobs to shrink workforce below 100,000 amid $95 billion AI bet: Report",
+     "url": "https://www.livemint.com/companies/news/oracle-weighs-cutting-over-41-000-jobs-to-shrink-workforce-below-100-000-amid-95-billion-ai-bet-report-11798032082725.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T13:42:13.000Z",
+     "firstSeenAt": "2026-12-23T13:50:32.941Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/microsoft-president-brad-smith-compares-ai-risks-to-1937-tragedy-that-killed-over-100-warns-ai-cyberattack-could-hit-powe",
      "title": "Microsoft warns AI attack could hit grids in 60 days",
@@ -1543,15 +1552,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-22T08:58:46.000Z",
      "firstSeenAt": "2026-12-22T09:50:40.928Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/buying-a-house-amid-ai-uncertainty-stress-test-your-finances-first-126122200533_1.html",
-     "title": "Buying a house amid AI uncertainty? Stress-test your finances first",
-     "url": "https://www.business-standard.com/markets/news/buying-a-house-amid-ai-uncertainty-stress-test-your-finances-first-126122200533_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T08:39:37.000Z",
-     "firstSeenAt": "2026-12-22T09:10:03.835Z",
      "term": "AI"
     }
    ]
@@ -5139,5 +5139,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T13:39:44.928Z"
+ "generatedAt": "2026-12-23T13:51:46.765Z"
 }
