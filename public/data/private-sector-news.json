@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T02:02:36.487Z",
+ "newsCapturedAt": "2026-12-23T02:04:23.401Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 58,
+   "count": 59,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
+     "title": "Deeptech bets get bolder; quick commerce fees climb",
+     "url": "https://economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T01:46:19.000Z",
+     "firstSeenAt": "2026-12-23T02:04:23.401Z",
+     "term": "quick commerce"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-consumer-trends-2026-online-shopping-evs-4g-smartphones-126122200519_1.html",
      "title": "From online shopping to EVs: Consumer trends that shaped India in 2026",
@@ -542,15 +551,6 @@
      "publisher": "Mint",
      "at": "2026-12-04T07:43:20.000Z",
      "firstSeenAt": "2026-12-04T08:03:10.207Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/at-flipkart-new-ceo-rohit-bhagat-inherits-a-business-in-transition-11796294908483.html",
-     "title": "At Flipkart, new CEO Rohit Bhagat inherits a business in transition",
-     "url": "https://www.livemint.com/companies/at-flipkart-new-ceo-rohit-bhagat-inherits-a-business-in-transition-11796294908483.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T00:00:15.000Z",
-     "firstSeenAt": "2026-12-04T02:01:21.689Z",
      "term": "Flipkart"
     }
    ]
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 435,
+   "count": 437,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says-11797966118090.html",
@@ -1336,6 +1336,15 @@
      "publisher": "Business Standard",
      "at": "2026-12-22T16:28:43.000Z",
      "firstSeenAt": "2026-12-22T16:50:38.018Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/nvidia-to-retain-ownership-of-ai-chips-where-export-questions-arise-jensen-huang/articleshow/136957499.cms",
+     "title": "Nvidia to keep AI chip ownership amid scrutiny",
+     "url": "https://economictimes.indiatimes.com/tech/technology/nvidia-to-retain-ownership-of-ai-chips-where-export-questions-arise-jensen-huang/articleshow/136957499.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T16:25:01.000Z",
+     "firstSeenAt": "2026-12-23T02:04:23.401Z",
      "term": "AI"
     },
     {
@@ -1426,6 +1435,15 @@
      "publisher": "Business Standard",
      "at": "2026-12-22T08:39:37.000Z",
      "firstSeenAt": "2026-12-22T09:10:03.835Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/india/ai-2026-cybersecurity-sees-a-new-heavyweight-enter-the-ring/articleshow/136943670.cms",
+     "title": "AI fuels a new era of faster, smarter cyberattacks",
+     "url": "https://economictimes.indiatimes.com/news/india/ai-2026-cybersecurity-sees-a-new-heavyweight-enter-the-ring/articleshow/136943670.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-22T08:30:29.000Z",
+     "firstSeenAt": "2026-12-23T02:04:23.401Z",
      "term": "AI"
     },
     {
@@ -1543,24 +1561,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-22T03:28:13.000Z",
      "firstSeenAt": "2026-12-22T03:50:31.001Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/indigo-ventures-makes-undisclosed-investment-in-nuplay-ai-to-develop-ai-led-solutions-for-customer-service-11797909385650.html",
-     "title": "IndiGo Ventures makes undisclosed investment in NuPlay AI, to develop AI-led solutions for customer service",
-     "url": "https://www.livemint.com/companies/news/indigo-ventures-makes-undisclosed-investment-in-nuplay-ai-to-develop-ai-led-solutions-for-customer-service-11797909385650.html",
-     "publisher": "Mint",
-     "at": "2026-12-22T03:26:49.000Z",
-     "firstSeenAt": "2026-12-22T03:50:31.001Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/centuryold-private-debt-market-doubles-in-three-years-on-ai-11797905566434.html",
-     "title": "Century-Old Private Debt Market Doubles in Three Years on AI",
-     "url": "https://www.livemint.com/market/centuryold-private-debt-market-doubles-in-three-years-on-ai-11797905566434.html",
-     "publisher": "Mint",
-     "at": "2026-12-22T02:12:45.000Z",
-     "firstSeenAt": "2026-12-22T02:50:23.192Z",
      "term": "AI"
     }
    ]
@@ -1882,8 +1882,17 @@
    ]
   },
   "Deeptech": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
+     "title": "Deeptech bets get bolder; quick commerce fees climb",
+     "url": "https://economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T01:46:19.000Z",
+     "firstSeenAt": "2026-12-23T02:04:23.401Z",
+     "term": "Deeptech"
+    },
     {
      "id": "14109335",
      "title": "From sailor to deep-tech entrepreneur: How Sagar Defence is betting on autonomous maritime systems",
@@ -5130,5 +5139,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T02:04:17.454Z"
+ "generatedAt": "2026-12-23T02:05:38.055Z"
 }
