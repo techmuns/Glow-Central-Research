@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T11:31:31.197Z",
+ "newsCapturedAt": "2026-12-23T11:50:31.090Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1282,8 +1282,26 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 439,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/content/specials/intakly-sales-and-service-training-platform-introduces-outcome-based-training-powered-by-agentic-ai-126122200977_1.html",
+     "title": "Intakly Sales and Service Training Platform Introduces Outcome-Based Training Powered by Agentic AI",
+     "url": "https://www.business-standard.com/content/specials/intakly-sales-and-service-training-platform-introduces-outcome-based-training-powered-by-agentic-ai-126122200977_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T11:45:01.000Z",
+     "firstSeenAt": "2026-12-23T11:50:31.090Z",
+     "term": "Agentic"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/how-ai-is-changing-game-development-and-why-gamers-are-pushing-back-126122300812_1.html",
+     "title": "How AI is changing game development, and why gamers are pushing back",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/how-ai-is-changing-game-development-and-why-gamers-are-pushing-back-126122300812_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T11:09:30.000Z",
+     "firstSeenAt": "2026-12-23T11:50:31.090Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/as-ai-answers-take-over-search-results-what-happens-to-website-traffic-126122300749_1.html",
      "title": "As AI answers take over search results, what happens to website traffic",
@@ -1534,24 +1552,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-22T08:30:29.000Z",
      "firstSeenAt": "2026-12-23T02:04:23.401Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/meta-s-muse-network-lets-ai-agents-coordinate-plans-and-tasks-for-users-126122200514_1.html",
-     "title": "Meta's Muse Network lets AI agents coordinate plans and tasks for users",
-     "url": "https://www.business-standard.com/technology/tech-news/meta-s-muse-network-lets-ai-agents-coordinate-plans-and-tasks-for-users-126122200514_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T08:26:47.000Z",
-     "firstSeenAt": "2026-12-22T08:50:33.238Z",
-     "term": "AI agents"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/asml-warns-new-us-ai-chip-export-curbs-may-worsen-global-chip-shortages-126122200513_1.html",
-     "title": "ASML warns new US AI chip export curbs may worsen global chip shortages",
-     "url": "https://www.business-standard.com/world-news/asml-warns-new-us-ai-chip-export-curbs-may-worsen-global-chip-shortages-126122200513_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T08:25:56.000Z",
-     "firstSeenAt": "2026-12-22T08:50:33.238Z",
      "term": "AI"
     }
    ]
@@ -3402,7 +3402,7 @@
    ]
   },
   "Enterprise Services": {
-   "count": 15,
+   "count": 14,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-office-leasing-2026-grade-a-office-space-demand-colliers-126122300160_1.html",
@@ -3528,15 +3528,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-03T02:40:44.000Z",
      "firstSeenAt": "2026-12-03T04:09:02.487Z",
-     "term": "GCCs"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/indias-pharma-gccs-generate-usd-10-5-billion-in-gva-employ-120000-report/articleshow/136101086.cms",
-     "title": "India's pharma GCCs generate USD 10.5 billion in GVA, employ 120,000: Report",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/indias-pharma-gccs-generate-usd-10-5-billion-in-gva-employ-120000-report/articleshow/136101086.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-23T11:45:51.000Z",
-     "firstSeenAt": "2026-11-23T13:25:23.140Z",
      "term": "GCCs"
     }
    ]
@@ -5166,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T11:32:40.379Z"
+ "generatedAt": "2026-12-23T11:51:36.385Z"
 }
