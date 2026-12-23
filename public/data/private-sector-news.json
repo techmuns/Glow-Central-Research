@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T05:50:20.556Z",
+ "newsCapturedAt": "2026-12-23T06:00:54.079Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1607,7 +1607,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 31,
+   "count": 30,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/iran-blames-us-for-iraq-drone-strike-that-killed-3-iranians-one-iraqi-126122200686_1.html",
@@ -5157,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T05:51:31.221Z"
+ "generatedAt": "2026-12-23T06:02:37.568Z"
 }
