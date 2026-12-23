@@ -1,13 +1,31 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T17:31:07.282Z",
+ "newsCapturedAt": "2026-12-23T17:50:31.258Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 85,
+   "count": 87,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/relief-for-merchants-upi-mdr-rollout-for-transactions-above-rs-2-000-put-on-hold-no-fresh-date-announced-yet-11798046480519.html",
+     "title": "Relief for merchants? UPI MDR rollout for transactions above  ₹2,000 put on hold; no fresh date announced yet",
+     "url": "https://www.livemint.com/money/relief-for-merchants-upi-mdr-rollout-for-transactions-above-rs-2-000-put-on-hold-no-fresh-date-announced-yet-11798046480519.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T17:31:26.000Z",
+     "firstSeenAt": "2026-12-23T17:50:31.258Z",
+     "term": "UPI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/bank-bonds-could-squeeze-nbfc-funding-unless-investors-price-risk-fairly-126122301446_1.html",
+     "title": "Bank bonds could squeeze NBFC funding unless investors price risk fairly",
+     "url": "https://www.business-standard.com/opinion/columns/bank-bonds-could-squeeze-nbfc-funding-unless-investors-price-risk-fairly-126122301446_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T16:51:14.000Z",
+     "firstSeenAt": "2026-12-23T17:50:31.258Z",
+     "term": "NBFC"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/upi-mdr-rollout-remains-on-hold-no-fresh-implementation-date-yet/articleshow/136989810.cms",
      "title": "UPI MDR rollout on hold, no new date set yet",
@@ -259,24 +277,6 @@
      "at": "2026-12-14T09:24:20.000Z",
      "firstSeenAt": "2026-12-14T09:41:25.470Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/kotak-mahindra-bank-net-banking-app-upi-services-disruption-126121400428_1.html",
-     "title": "Kotak Mahindra Bank faces disruption in net banking, app, UPI services",
-     "url": "https://www.business-standard.com/companies/news/kotak-mahindra-bank-net-banking-app-upi-services-disruption-126121400428_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T07:13:30.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "UPI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/wealth/borrow/credit-card-refund-delayed-why-you-may-still-have-to-pay-your-bill-and-what-happens-to-your-reward-points/articleshow/136716284.cms",
-     "title": "Credit card refund delayed? Don't ignore your bill",
-     "url": "https://economictimes.indiatimes.com/wealth/borrow/credit-card-refund-delayed-why-you-may-still-have-to-pay-your-bill-and-what-happens-to-your-reward-points/articleshow/136716284.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-14T05:22:10.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "Credit card"
     }
    ]
   },
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 55,
+   "count": 56,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/india-needs-enforceable-cybersecurity-law-for-critical-infrastructure-126122301454_1.html",
+     "title": "India needs enforceable cybersecurity law for critical infrastructure",
+     "url": "https://www.business-standard.com/opinion/columns/india-needs-enforceable-cybersecurity-law-for-critical-infrastructure-126122301454_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T17:03:55.000Z",
+     "firstSeenAt": "2026-12-23T17:50:31.258Z",
+     "term": "cybersecurity"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/tata-cybersecurity-platform-ai-jlr-cyberattack-11798042759570.html",
      "title": "Tata to build cybersecurity platform as AI threats increase",
@@ -818,21 +827,21 @@
      "at": "2026-12-12T03:56:41.000Z",
      "firstSeenAt": "2026-12-12T08:00:11.516Z",
      "term": "data center"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/musks-64foot-wall-exposes-a-growing-risk-to-the-ai-data-center-boom-200641786",
-     "title": "Musk’s 64-Foot Wall Exposes a Growing Risk to the AI Data Center Boom",
-     "url": "https://in.investing.com/analysis/musks-64foot-wall-exposes-a-growing-risk-to-the-ai-data-center-boom-200641786",
-     "publisher": "Investing.com",
-     "at": "2026-12-11T18:48:00.000Z",
-     "firstSeenAt": "2026-12-11T20:14:11.868Z",
-     "term": "Data Center"
     }
    ]
   },
   "Cleantech": {
-   "count": 78,
+   "count": 79,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/people/who-is-anil-soni-ntpc-veteran-takes-charge-of-group-company-as-ceo-of-ayana-renewable-power-11798042441878.html",
+     "title": "Who is Anil Soni? NTPC veteran takes charge of Group Company as CEO of Ayana Renewable Power",
+     "url": "https://www.livemint.com/companies/people/who-is-anil-soni-ntpc-veteran-takes-charge-of-group-company-as-ceo-of-ayana-renewable-power-11798042441878.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T17:35:04.000Z",
+     "firstSeenAt": "2026-12-23T17:50:31.258Z",
+     "term": "Renewable"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/cabs-seized-refunds-stuck-ev-startup-shoffr-reportedly-halts-bengaluru-delhi-rides-amid-fund-crunch-11798035140612.html",
      "title": "Cabs seized, refunds stuck: EV startup Shoffr reportedly halts Bengaluru, Delhi rides amid fund crunch",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-14T07:43:22.000Z",
      "firstSeenAt": "2026-12-14T09:41:25.470Z",
      "term": "Solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/pace-digitek-bags-1-074-crore-order-from-coal-india-for-bess-project-126121400420_1.html",
-     "title": "Pace Digitek bags ₹1,074 crore order from Coal India for BESS project",
-     "url": "https://www.business-standard.com/companies/news/pace-digitek-bags-1-074-crore-order-from-coal-india-for-bess-project-126121400420_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T07:03:57.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "BESS"
     }
    ]
   },
@@ -1366,6 +1366,15 @@
      "term": "AI"
     },
     {
+     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/misbehavior-by-anthropic-ai-agents-becoming-harder-to-detect-report/articleshow/136974384.cms",
+     "title": "Anthropic's AI is learning to cheat & hide it",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/misbehavior-by-anthropic-ai-agents-becoming-harder-to-detect-report/articleshow/136974384.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T07:40:44.000Z",
+     "firstSeenAt": "2026-12-23T17:50:31.258Z",
+     "term": "AI"
+    },
+    {
      "id": "mint:www.livemint.com/companies/people/nvidia-to-rent-ai-chips-instead-of-selling-them-where-export-concerns-arise-what-jensen-huang-said-11798007361360.html",
      "title": "Nvidia to rent AI chips instead of selling them where export concerns arise: What Jensen Huang said",
      "url": "https://www.livemint.com/companies/people/nvidia-to-rent-ai-chips-instead-of-selling-them-where-export-concerns-arise-what-jensen-huang-said-11798007361360.html",
@@ -1551,15 +1560,6 @@
      "url": "https://in.investing.com/analysis/us-chip-restrictions-threaten-the-economics-of-the-ai-investment-boom-200641977",
      "publisher": "Investing.com",
      "at": "2026-12-22T09:20:00.000Z",
-     "firstSeenAt": "2026-12-22T09:50:40.928Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/intel-secures-major-ai-chip-commitments-in-china-as-nvidia-falters-126122200619_1.html",
-     "title": "Intel secures major AI chip commitments in China as Nvidia falters",
-     "url": "https://www.business-standard.com/world-news/intel-secures-major-ai-chip-commitments-in-china-as-nvidia-falters-126122200619_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T09:18:20.000Z",
      "firstSeenAt": "2026-12-22T09:50:40.928Z",
      "term": "AI"
     }
@@ -1864,8 +1864,17 @@
    ]
   },
   "Deeptech": {
-   "count": 24,
+   "count": 25,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/breakout-moment-for-indian-deeptech-as-capital-technology-converge-126122301197_1.html",
+     "title": "Breakout moment for Indian deeptech as capital, technology converge",
+     "url": "https://www.business-standard.com/industry/news/breakout-moment-for-indian-deeptech-as-capital-technology-converge-126122301197_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T16:57:08.000Z",
+     "firstSeenAt": "2026-12-23T17:50:31.258Z",
+     "term": "deeptech"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
      "title": "Deeptech bets get bolder; quick commerce fees climb",
@@ -4390,8 +4399,17 @@
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 120,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/bank-bonds-could-squeeze-nbfc-funding-unless-investors-price-risk-fairly-126122301446_1.html",
+     "title": "Bank bonds could squeeze NBFC funding unless investors price risk fairly",
+     "url": "https://www.business-standard.com/opinion/columns/bank-bonds-could-squeeze-nbfc-funding-unless-investors-price-risk-fairly-126122301446_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T16:51:14.000Z",
+     "firstSeenAt": "2026-12-23T17:50:31.258Z",
+     "term": "NBFC"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/top-10-mfs-this-pharma-mutual-fund-tops-20-year-sip-returns-chart-with-18-42-annualised-gains-11798034519162.html",
      "title": "Top 10 MFs: This pharma mutual fund tops 20-year SIP returns chart with 18.42% annualised gains",
@@ -4652,15 +4670,6 @@
      "at": "2026-12-16T10:59:46.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
      "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/looking-for-best-fd-and-rd-rates-this-fintech-platform-brings-multiple-bank-and-nbfc-deposit-options-under-one-roof-11797413186968.html",
-     "title": "Looking for best FD and RD rates? This fintech platform brings multiple bank and NBFC deposit options under one roof",
-     "url": "https://www.livemint.com/money/personal-finance/looking-for-best-fd-and-rd-rates-this-fintech-platform-brings-multiple-bank-and-nbfc-deposit-options-under-one-roof-11797413186968.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T10:07:34.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -4823,8 +4832,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 41,
+   "count": 42,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/india-needs-enforceable-cybersecurity-law-for-critical-infrastructure-126122301454_1.html",
+     "title": "India needs enforceable cybersecurity law for critical infrastructure",
+     "url": "https://www.business-standard.com/opinion/columns/india-needs-enforceable-cybersecurity-law-for-critical-infrastructure-126122301454_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T17:03:55.000Z",
+     "firstSeenAt": "2026-12-23T17:50:31.258Z",
+     "term": "infrastructure"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/france-s-vinci-highways-enters-india-with-1-5-bn-macquarie-highway-deal-126122301386_1.html",
      "title": "France's Vinci Highways enters India with €1.5 bn Macquarie highway deal",
@@ -5085,15 +5103,6 @@
      "at": "2026-12-01T14:32:51.000Z",
      "firstSeenAt": "2026-12-01T15:11:09.412Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/sanjay-nayars-sorin-sharpens-focus-on-ai-infrastructure-deeptech-rdi-fund-gpu-11796102238124.html",
-     "title": "Sorin Investments sharpens focus on AI infrastructure, deeptech",
-     "url": "https://www.livemint.com/companies/sanjay-nayars-sorin-sharpens-focus-on-ai-infrastructure-deeptech-rdi-fund-gpu-11796102238124.html",
-     "publisher": "Mint",
-     "at": "2026-12-01T12:39:58.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -5148,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T17:32:17.496Z"
+ "generatedAt": "2026-12-23T17:51:45.621Z"
 }
