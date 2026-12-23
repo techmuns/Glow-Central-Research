@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T17:00:27.968Z",
+ "newsCapturedAt": "2026-12-23T17:31:07.282Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4390,7 +4390,7 @@
    ]
   },
   "Financial Services": {
-   "count": 120,
+   "count": 119,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/top-10-mfs-this-pharma-mutual-fund-tops-20-year-sip-returns-chart-with-18-42-annualised-gains-11798034519162.html",
@@ -5148,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T17:01:47.068Z"
+ "generatedAt": "2026-12-23T17:32:17.496Z"
 }
