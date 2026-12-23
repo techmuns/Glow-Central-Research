@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T07:37:18.708Z",
+ "newsCapturedAt": "2026-12-23T07:50:29.626Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4701,8 +4701,17 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 16,
+   "count": 17,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-targets-24x7-affordable-power-but-7-trn-discoms-losses-pose-hurdle-126122300271_1.html",
+     "title": "India targets 24x7 affordable power but ₹7 trn discoms' losses pose hurdle",
+     "url": "https://www.business-standard.com/industry/news/india-targets-24x7-affordable-power-but-7-trn-discoms-losses-pose-hurdle-126122300271_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T06:47:35.000Z",
+     "firstSeenAt": "2026-12-23T07:50:29.626Z",
+     "term": "discoms"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/power/india-targets-24x7-affordable-power-in-2027-but-rs-7-lakh-cr-discoms-losses-pose-hurdle/articleshow/136972169.cms",
      "title": "India targets 24x7 affordable power in 2027, but Rs 7 lakh cr discoms' losses pose hurdle",
@@ -5175,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T07:38:29.505Z"
+ "generatedAt": "2026-12-23T07:51:37.679Z"
 }
