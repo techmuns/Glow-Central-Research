@@ -4321,6 +4321,12 @@
    "why": "Pigment is a French company being acquired by SAP, not an Indian private company funding deal",
    "method": "auto",
    "checkedAt": "2026-12-22T15:11:18.940Z"
+  },
+  "blacksoilcapital": {
+   "name": "BlackSoil Capital",
+   "why": "This is the NBFC raising debt capital for its own lending business, not a startup equity/funding deal",
+   "method": "auto",
+   "checkedAt": "2026-12-23T08:11:22.344Z"
   }
  },
  "notFound": {
@@ -4958,8 +4964,13 @@
     "name": "Gravity Check, Traya",
     "at": "2026-12-23T04:11:16.236Z",
     "result": "found"
+   },
+   "blacksoilcapital": {
+    "name": "BlackSoil Capital",
+    "at": "2026-12-23T08:11:22.344Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-23T07:27:14.051Z"
+  "lastRunAt": "2026-12-23T08:11:22.344Z"
  }
 }
