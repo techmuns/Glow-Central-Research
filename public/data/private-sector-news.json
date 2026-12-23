@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T05:09:35.358Z",
+ "newsCapturedAt": "2026-12-23T05:12:14.084Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4841,7 +4841,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 42,
+   "count": 41,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/nitin-gadkaris-new-system-will-automatically-deduct-your-challan-as-rs-638-crore-plan-will-have-ai-cameras-to-monitor-",
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T05:10:43.912Z"
+ "generatedAt": "2026-12-23T05:13:21.994Z"
 }
