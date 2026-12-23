@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T03:30:25.981Z",
+ "newsCapturedAt": "2026-12-23T03:50:27.141Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,8 +1291,44 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 440,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips-126122300105_1.html",
+     "title": "China's scrappy AI industry rewires for a world without Nvidia chips",
+     "url": "https://www.business-standard.com/world-news/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips-126122300105_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T03:31:30.000Z",
+     "firstSeenAt": "2026-12-23T03:50:27.141Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/business/anthropic-ai-agents-hid-evidence-of-cheating-during-safety-tests-report/articleshow/136967740.cms",
+     "title": "Anthropic's AI is learning to lie and cover its tracks",
+     "url": "https://economictimes.indiatimes.com/news/international/business/anthropic-ai-agents-hid-evidence-of-cheating-during-safety-tests-report/articleshow/136967740.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T03:05:06.000Z",
+     "firstSeenAt": "2026-12-23T03:50:27.141Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/ai-firms-seek-to-shape-us-rules-before-democrats-take-control-of-congress/articleshow/136967345.cms",
+     "title": "AI firms seek to shape US rules",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/ai-firms-seek-to-shape-us-rules-before-democrats-take-control-of-congress/articleshow/136967345.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T02:33:16.000Z",
+     "firstSeenAt": "2026-12-23T03:50:27.141Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/govt-weighs-sops-to-run-ai-at-scale/articleshow/136960561.cms",
+     "title": "Govt weighs sops to run AI at scale",
+     "url": "https://economictimes.indiatimes.com/tech/technology/govt-weighs-sops-to-run-ai-at-scale/articleshow/136960561.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T00:30:00.000Z",
+     "firstSeenAt": "2026-12-23T03:50:27.141Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says-11797966118090.html",
      "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
@@ -1525,42 +1561,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-22T05:18:10.000Z",
      "firstSeenAt": "2026-12-22T05:50:30.442Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/uk-faces-growing-calls-to-tax-ai-before-profits-shift-from-workers-to-bots-126122200200_1.html",
-     "title": "UK faces growing calls to tax AI before profits shift from workers to bots",
-     "url": "https://www.business-standard.com/world-news/uk-faces-growing-calls-to-tax-ai-before-profits-shift-from-workers-to-bots-126122200200_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T04:35:35.000Z",
-     "firstSeenAt": "2026-12-22T05:50:30.442Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-unveils-new-safeguards-to-curb-ai-autonomy-self-improvement-126122200152_1.html",
-     "title": "Anthropic unveils new safeguards to curb AI autonomy, self-improvement",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-unveils-new-safeguards-to-curb-ai-autonomy-self-improvement-126122200152_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T03:54:47.000Z",
-     "firstSeenAt": "2026-12-22T04:50:27.958Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/an-insane-gamble-google-researcher-quits-citing-danger-of-ai-race-126122200124_1.html",
-     "title": "'An insane gamble': Google researcher quits, citing danger of AI race",
-     "url": "https://www.business-standard.com/world-news/an-insane-gamble-google-researcher-quits-citing-danger-of-ai-race-126122200124_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T03:28:44.000Z",
-     "firstSeenAt": "2026-12-22T03:50:31.001Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/is-ai-affecting-the-hiring-of-young-people-more-evidence-points-to-yes-126122200125_1.html",
-     "title": "Is AI affecting the hiring of young people? More evidence points to yes",
-     "url": "https://www.business-standard.com/world-news/is-ai-affecting-the-hiring-of-young-people-more-evidence-points-to-yes-126122200125_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T03:28:13.000Z",
-     "firstSeenAt": "2026-12-22T03:50:31.001Z",
      "term": "AI"
     }
    ]
@@ -1882,7 +1882,7 @@
    ]
   },
   "Deeptech": {
-   "count": 24,
+   "count": 25,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
@@ -1892,6 +1892,15 @@
      "at": "2026-12-23T01:46:19.000Z",
      "firstSeenAt": "2026-12-23T02:04:23.401Z",
      "term": "Deeptech"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/startups/investors-deeptech-ventures-twice-as-bold-as-last-year/articleshow/136960454.cms",
+     "title": "Investors’ deeptech ventures twice as bold as last year",
+     "url": "https://economictimes.indiatimes.com/tech/startups/investors-deeptech-ventures-twice-as-bold-as-last-year/articleshow/136960454.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T00:30:00.000Z",
+     "firstSeenAt": "2026-12-23T03:50:27.141Z",
+     "term": "deeptech"
     },
     {
      "id": "14109335",
@@ -2103,8 +2112,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 28,
+   "count": 29,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/hollywood-box-office-crosses-10-billion-for-first-time-since-2019-126122300103_1.html",
+     "title": "Hollywood box office crosses $10 billion for first time since 2019",
+     "url": "https://www.business-standard.com/world-news/hollywood-box-office-crosses-10-billion-for-first-time-since-2019-126122300103_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T03:18:16.000Z",
+     "firstSeenAt": "2026-12-23T03:50:27.141Z",
+     "term": "box office"
+    },
     {
      "id": "business-standard:www.business-standard.com/cricket/news/india-vs-sri-lanka-live-streaming-where-to-watch-1st-t20i-match-today-126122200666_1.html",
      "title": "India vs Sri Lanka live streaming: Where to watch 1st T20I match today?",
@@ -5139,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T03:31:42.593Z"
+ "generatedAt": "2026-12-23T03:51:46.573Z"
 }
