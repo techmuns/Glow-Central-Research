@@ -600,6 +600,19 @@
    "confidence": "high",
    "note": "The $6.3 Mn Series A was reported in September 2021; a 2026-12-09 row for it is probably an old story resurfacing in Google News."
   },
+  "b2bengineeringarm": {
+   "name": "B2B engineering arm",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Internet of Things (IoT) & Hardware",
+   "businessModel": "B2B",
+   "what": "B2B engineering subsidiary of consumer appliances maker Atomberg Technologies",
+   "url": "https://economictimes.indiatimes.com/tech/startups/atombergs-b2b-engineering-arm-raises-rs-82-crore-from-mirae-asset-jungle-ventures/articleshow/136988563.cms",
+   "publisher": "economictimes.indiatimes.com",
+   "quote": "business-to-business ( B2B ) engineering subsidiary of consumer appliances maker Atomberg Technologies",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-23T16:11:22.817Z"
+  },
   "baaz": {
    "name": "Baaz",
    "sector": "Cleantech",
@@ -4987,8 +5000,13 @@
     "name": "Bounce",
     "at": "2026-12-23T13:21:31.169Z",
     "result": "found"
+   },
+   "b2bengineeringarm": {
+    "name": "B2B engineering arm",
+    "at": "2026-12-23T16:11:22.817Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-23T13:21:31.169Z"
+  "lastRunAt": "2026-12-23T16:11:22.817Z"
  }
 }
