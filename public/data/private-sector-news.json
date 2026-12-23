@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T14:30:42.495Z",
+ "newsCapturedAt": "2026-12-23T14:50:33.582Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 76,
+   "count": 77,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/indias-rooftop-solar-sector-could-subsidy-and-billing-changes-trigger-a-slowdown-after-march-2027-bernstein-explains-11798033824073.html",
+     "title": "India's rooftop solar sector: Could subsidy and billing changes trigger a slowdown after March 2027? Bernstein explains",
+     "url": "https://www.livemint.com/market/stock-market-news/indias-rooftop-solar-sector-could-subsidy-and-billing-changes-trigger-a-slowdown-after-march-2027-bernstein-explains-11798033824073.html",
+     "publisher": "Mint",
+     "at": "2026-12-23T14:42:11.000Z",
+     "firstSeenAt": "2026-12-23T14:50:33.582Z",
+     "term": "solar"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/royal-enfield-parent-eicher-backs-ev-startup-bounce-in-27-million-round-126122300914_1.html",
      "title": "Royal Enfield parent Eicher backs EV startup Bounce in $27 million round",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-13T15:51:33.000Z",
      "firstSeenAt": "2026-12-14T00:20:23.499Z",
      "term": "EVs"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/morth-proposes-ev-battery-aadhaar-rollout-in-2028-despite-siam-opposition-126121300664_1.html",
-     "title": "MoRTH proposes EV battery Aadhaar rollout in 2028 despite Siam opposition",
-     "url": "https://www.business-standard.com/industry/news/morth-proposes-ev-battery-aadhaar-rollout-in-2028-despite-siam-opposition-126121300664_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-13T13:27:44.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "EV"
     }
    ]
   },
@@ -2640,8 +2640,17 @@
    ]
   },
   "Agritech": {
-   "count": 36,
+   "count": 37,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/budget/news/fertiliser-subsidy-spending-tops-fy27-be-as-parliament-approves-extra-funds-126122301181_1.html",
+     "title": "Fertiliser subsidy spending tops FY27 BE as Parliament approves extra funds",
+     "url": "https://www.business-standard.com/budget/news/fertiliser-subsidy-spending-tops-fy27-be-as-parliament-approves-extra-funds-126122301181_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T14:21:56.000Z",
+     "firstSeenAt": "2026-12-23T14:50:33.582Z",
+     "term": "Fertiliser"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/women-farmers-bank-accounts-farm-subsidies-dbt-agristack-feed-report-2026-126122300720_1.html",
      "title": "Just 28% women farmers receive DBT in their own bank accounts: Study",
@@ -2901,15 +2910,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-01T08:02:33.000Z",
      "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "farmers"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/chhattisgarhs-200-year-old-chhuikhadan-betel-leaf-farming-is-turning-into-goldmine-for-farmers-how-it-is-generating-rs-5-7-lakh-in-pro",
-     "title": "How Chhuikhadan's paan is making farmers rich",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/chhattisgarhs-200-year-old-chhuikhadan-betel-leaf-farming-is-turning-into-goldmine-for-farmers-how-it-is-generating-rs-5-7-lakh-in-profit-from-just-50-decimals-of-land/articleshow/136312491.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T03:47:52.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "farmers"
     }
    ]
@@ -3384,8 +3384,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 14,
+   "count": 15,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/india-adds-135-greenfield-gccs-in-2026-up-from-100-in-2025-unearthiq-data-126122301168_1.html",
+     "title": "India adds 135 greenfield GCCs in 2026, up from 100 in 2025: UnearthIQ data",
+     "url": "https://www.business-standard.com/companies/news/india-adds-135-greenfield-gccs-in-2026-up-from-100-in-2025-unearthiq-data-126122301168_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-23T14:14:31.000Z",
+     "firstSeenAt": "2026-12-23T14:50:33.582Z",
+     "term": "GCCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-office-leasing-2026-grade-a-office-space-demand-colliers-126122300160_1.html",
      "title": "India's office leasing hits 75 msf in 2026 as GCCs, flex operators expand",
@@ -5139,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T14:31:59.809Z"
+ "generatedAt": "2026-12-23T14:51:54.283Z"
 }
