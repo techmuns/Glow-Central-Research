@@ -88,6 +88,31 @@ ok('a read target carries the identity the collector checks', () => {
   assert.equal(t.inPortfolio, false);
 });
 
+ok('a "(P)" column whose own quote names an earlier reported quarter is dropped; a real company target is kept', () => {
+  const q = (period, label, value, quote) => ({ period, label, value: String(value), numeric: Number(value), source: { title: 'Presentation - 29 Apr 2026', quote, url: 'https://www.bseindia.com/x.pdf#page=33' } });
+  // KFin, as the shipped file has it: the Dec 2025 / Mar 2026 actuals filed again under Dec 2026 (P) / Mar 2027 (P).
+  const kfin = [{ id: 'K|quarterly|share', periodicity: 'quarterly', metric: 'Domestic MF AAUM Market Share', unit: '%', values: [
+    q('2025-12-31', 'Dec 2025', '32.40', 'AAUM Market share Q3FY26: 32.4%'), q('2026-09-30', 'Sep 2026', '33.10', 'AAUM Market share 33.1%'),
+    q('2026-12-31', 'Dec 2026 (P)', '32.40', 'AAUM Market share (last quarter of the period) Q3FY26: 32.4%'),
+    q('2027-03-31', 'Mar 2027 (P)', '32.40', 'AAUM Market share (last quarter of the period) Q4FY26: 32.4%; FY26: 32.4%')] }];
+  const t = periodTable(kfin, 'quarterly', KPI_QUARTERS);
+  assert.deepEqual(t.periods.map((p) => p.label), ['Dec 2025', 'Sep 2026'], 'no wrongly dated projection columns');
+  assert.doesNotMatch(kpiBrief(company('KFINTECH', '2026-12-08T00:00:00Z', kfin), 'KFin'), /\(P\)|projection/);
+  // KRN: the company's own targets, dated to the year they name, stay — labelled as projections for the writer.
+  const krn = [{ id: 'R|yearly|util', periodicity: 'yearly', metric: 'Plant II utilisation', unit: '%', values: [
+    q('2026-03-31', 'Mar 2026', '20', 'FY26 ~20%'), q('2027-03-31', 'Mar 2027 (P)', '50', 'FY27 ~50% Scale + Incentives Kick In'), q('2028-03-31', 'Mar 2028 (P)', '80', 'FY28 ~80% Near-full Utilization')] }];
+  assert.equal(periodTable(krn, 'yearly', 6).periods.length, 3);
+  const brief = kpiBrief(company('KRN', '2026-12-08T00:00:00Z', krn), 'KRN');
+  assert.match(brief, /Mar 2027 \(company projection\) 50; Mar 2028 \(company projection\) 80/);
+});
+ok('the shipped KFin table no longer carries a projection that is really last year\'s figure', () => {
+  const doc = JSON.parse(readFileSync(new URL('../public/data/screener-kpi-focus.json', import.meta.url), 'utf8'));
+  const k = doc.companies.find((c) => c.companyKey === 'KFINTECH');
+  if (!k) return;
+  const t = kpiTables(k);
+  for (const table of [t.quarterly, t.yearly]) assert.ok(!table.periods.some((p) => /\(P\)/.test(p.label)), table.periods.map((p) => p.label).join(', '));
+});
+
 const shipped = new URL('../public/data/screener-kpi-focus.json', import.meta.url);
 if (existsSync(shipped)) {
   const doc = JSON.parse(readFileSync(shipped, 'utf8'));

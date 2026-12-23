@@ -33,7 +33,7 @@ import { filterByScope, scopeAllowsTicker, watchScopeCompanies, isPreviousScope 
 import * as alerts from '../data/daily-alerts.js';
 import * as aiAlerts from '../data/ai-alerts.js';
 import * as screenerInsights from '../data/screener-insights.js';
-import { screenerInsightHealth } from '../data/screener-insights-shared.js';
+import { screenerInsightHealth, withoutMisdatedProjections } from '../data/screener-insights-shared.js';
 import * as earningsLive from '../data/earnings-live.js';
 import { domesticFilingsEvidence, loadCapturedDomesticFilings } from '../data/domestic-filings.js';
 import * as earningsCalendar from '../data/earnings-calendar.js';
@@ -774,7 +774,7 @@ export function insightCompaniesForScope(companies, scope, holdings = []) {
 }
 
 export function screenerInsightRow(company, row, plan = { tokens: [] }) {
-  const points = row.values || [];
+  const points = withoutMisdatedProjections(row.values);
   const latest = points.at(-1);
   const years = new Set(plan.tokens.filter((token) => /^(?:19|20)\d{2}$/.test(token)));
   const historical = plan.tokens.some((token) => /^(?:history|historical|trend|trends)$/.test(token));
