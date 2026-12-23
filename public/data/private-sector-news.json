@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T10:50:25.854Z",
+ "newsCapturedAt": "2026-12-23T11:01:09.704Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 20,
+   "count": 19,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/j2k-series-why-diagnostic-healthcares-future-runs-on-digital-connectivity-200641966",
@@ -1278,20 +1278,11 @@
      "at": "2026-11-26T14:44:28.000Z",
      "firstSeenAt": "2026-11-26T15:31:15.744Z",
      "term": "medtech"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/max-healthcare-cmc-dubai-ink-pact-to-strengthen-access-to-specialist-care-in-uae/articleshow/136099127.cms",
-     "title": "Max Healthcare, CMC Dubai ink pact to strengthen access to specialist care in UAE",
-     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/max-healthcare-cmc-dubai-ink-pact-to-strengthen-access-to-specialist-care-in-uae/articleshow/136099127.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-23T10:58:18.000Z",
-     "firstSeenAt": "2026-11-23T11:42:00.070Z",
-     "term": "Healthcare"
     }
    ]
   },
   "AI": {
-   "count": 438,
+   "count": 437,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/as-ai-answers-take-over-search-results-what-happens-to-website-traffic-126122300749_1.html",
@@ -5175,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T10:51:36.658Z"
+ "generatedAt": "2026-12-23T11:02:45.608Z"
 }
