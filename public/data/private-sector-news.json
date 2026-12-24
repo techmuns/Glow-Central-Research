@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T10:02:26.363Z",
+ "newsCapturedAt": "2026-12-24T10:30:50.983Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 57,
+   "count": 56,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T10:17:19.965Z"
+ "generatedAt": "2026-12-24T10:31:59.608Z"
 }
