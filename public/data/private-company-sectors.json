@@ -2392,6 +2392,19 @@
    "method": "auto",
    "checkedAt": "2026-12-22T16:11:19.659Z"
   },
+  "mainrse": {
+   "name": "Mainrōse",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "A fragrance-led body care brand selling water-based body mists and bath/body products direct to consumers in India",
+   "url": "https://recentraise.com/company/mainr-se",
+   "publisher": "recentraise.com",
+   "quote": "Gurugram-based fragrance-led bath and body care brand offering water-based Eau De Mist body mists and layering sets direct to consumers in India",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-24T09:19:47.635Z"
+  },
   "makershive": {
    "name": "Makers Hive",
    "sector": "Healthtech",
@@ -5059,8 +5072,13 @@
     "name": "Five Lasercut",
     "at": "2026-12-24T07:15:55.131Z",
     "result": "found"
+   },
+   "mainrse": {
+    "name": "Mainrōse",
+    "at": "2026-12-24T09:19:47.635Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-24T07:15:55.131Z"
+  "lastRunAt": "2026-12-24T09:19:47.635Z"
  }
 }
