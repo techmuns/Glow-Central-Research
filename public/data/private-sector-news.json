@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T18:00:26.002Z",
+ "newsCapturedAt": "2026-12-24T18:56:52.987Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,7 +1309,7 @@
    ]
   },
   "AI": {
-   "count": 447,
+   "count": 446,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/oracle-layoffs-what-co-ceo-mike-sicilia-said-about-ai-retraining-and-hiring-as-reports-of-40-000-job-cuts-go-viral-11798130241151.html",
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T18:01:35.292Z"
+ "generatedAt": "2026-12-24T18:57:55.904Z"
 }
