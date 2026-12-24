@@ -64,6 +64,19 @@ export function parseDeckReading(text, { pages = null } = {}) {
   return { ok: true, reading: { period: clean(parsed.period, 40) || null, segments, position, wins, tension, plans, dropped: drops.n } };
 }
 
+/**
+ * A point with the figure it rests on. A reading often says only which way something moved ("debt increased") and
+ * leaves the number in its quote, which the writer never saw: CEAT's report of 24 Dec 2026 gave June's debt of 1.58x
+ * earnings although the October slides print 1.93x. The printed words travel with such a point, cut on a word.
+ */
+export function withFigure(i) {
+  const quote = clean(i?.quote, 400), point = i?.point || '';
+  const figures = quote.match(/\d[\d,.]*\d|\d/g) || [];
+  if (!figures.length || figures.some((n) => point.includes(n))) return point;
+  const cut = quote.length <= 170 ? quote : `${quote.slice(0, 170).replace(/\s+\S*$/, '')} …`;
+  return `${point} (printed: ${cut})`;
+}
+
 /** The reading as the 5-Minute Idea's writer receives it. '' when there is none. */
 export function deckBrief(reading, { company = '', filedOn = null, cite = '[Dashboard: Filings]', since = false, max = DECK_BRIEF_MAX } = {}) {
   if (!reading) return '';
@@ -71,9 +84,9 @@ export function deckBrief(reading, { company = '', filedOn = null, cite = '[Dash
     ? `A PRESENTATION THE COMPANY FILED SINCE ITS RESULTS (${[company, filedOn].filter(Boolean).join(', ')}) — read from the file it sent the exchange. Cite as ${cite}. It is newer than the results and the con-call: say what it changes.`
     : `THE COMPANY'S OWN RESULTS PRESENTATION (${[company, reading.period, filedOn].filter(Boolean).join(', ')}) — read from the file it sent the exchange. Cite as ${cite}. These are the facts that make this company different from its rivals: build the note on them.`];
   const list = (title, items, line) => { if (items.length) { L.push(title); for (const i of items) L.push(`- ${line(i)}`); } };
-  list('What the presentation shows that sits badly with its headline (the company does not point these out):', reading.tension, (i) => i.point);
+  list('What the presentation shows that sits badly with its headline (the company does not point these out):', reading.tension, withFigure);
   list('Parts of the business:', reading.segments, (i) => `${i.name}: ${i.what}${i.size ? ` Size: ${i.size}.` : ''}${i.trend ? ` Trend: ${i.trend}.` : ''}`);
-  list('Where it stands against rivals:', reading.position, (i) => i.point);
+  list('Where it stands against rivals:', reading.position, withFigure);
   list('Named wins, products and places:', reading.wins, (i) => `${i.who}: ${i.what}`);
   list('Plans it printed:', reading.plans, (i) => `${i.plan}${i.when ? ` (timing: ${i.when})` : ''}`);
   while (L.length > 1 && L.join('\n').length > max) L.pop();

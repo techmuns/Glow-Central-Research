@@ -12,7 +12,7 @@ import * as RC from './research-company.mjs';
 import { validateResearchBody } from '../worker/research.mjs';
 import { handleCompanyResearch, runTitle, RESEARCH_AT_ONCE, RUNS_PER_DAY } from '../worker/company-research.mjs';
 import { ensureResearch, researchReason, resetResearch, savedResearch } from '../public/js/data/company-research.js';
-import { parseDeckReading } from '../public/js/data/deck-reading-shared.js';
+import { deckBrief, parseDeckReading, withFigure } from '../public/js/data/deck-reading-shared.js';
 import { ideaQuestion } from '../public/js/data/idea-question.js';
 import { priceNeeds, rivalsBrief, pageValued } from '../public/js/data/idea-context.js';
 import { callBrief, parseCallReading } from '../public/js/data/call-reading-shared.js';
@@ -172,6 +172,18 @@ await test('a label opens one article: two on one day are told apart, and a wron
   assert.match(link('[Web: Moneycontrol, 1 Dec 2026 (2)]'), /\(https:\/\/m\.in\/sebi\)/); assert.match(link('[Web: Moneycontrol, 1 Dec 2026]'), /\(https:\/\/m\.in\/cfo\)/);
   assert.equal(link('[Web: Moneycontrol]'), '[Background]', 'two articles, no telling which');
   assert.match(link('[Web: CNBC TV18, October 2026]'), /c\.in\/p/); assert.equal(link('[Web: CNBC TV18, 14 Mar 2025]'), '[Background]');
+});
+
+await test('a point reaches the writer with the figure it rests on', () => {
+  const debt = { point: 'Debt and leverage increased sequentially.', quote: 'Debt Rs. 3,846 Cr, D/E 0.77x, Debt/EBITDA 1.93x', page: 9 };
+  assert.equal(withFigure(debt), 'Debt and leverage increased sequentially. (printed: Debt Rs. 3,846 Cr, D/E 0.77x, Debt/EBITDA 1.93x)', 'CEAT, 24 Dec 2026');
+  assert.equal(withFigure({ point: 'Debt/EBITDA rose to 1.93x.', quote: debt.quote }), 'Debt/EBITDA rose to 1.93x.', 'said once');
+  assert.equal(withFigure({ point: 'Few customers.', quote: 'a few customers carry the segment' }), 'Few customers.');
+  assert.ok(withFigure({ point: 'x', quote: `Margin 9.5% ${'and more words '.repeat(30)}` }).length < 200);
+  const reading = { period: 'Q2 FY27', tension: [debt], segments: [], position: [], wins: [], plans: [] };
+  assert.match(deckBrief(reading, { company: 'Acme' }), /1\.93x/);
+  assert.match(R.researchBrief({ deck: { reading, filedOn: '2026-07-20', url: 'https://a.in/1', since: { reading, filedOn: '2026-10-16', url: 'https://a.in/2' } } }, { company: 'Acme' }), /1\.93x[\s\S]*1\.93x/, 'the newer deck too');
+  assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /USE THE NEWEST FIGURE/);
 });
 
 await test('a promise the latest call leaves out is not called dropped to the writer', () => {

@@ -19,7 +19,7 @@
 // item that fails is dropped and counted. What is kept is our own one-line statement plus a short quote
 // and its address: never a document's or an article's body.
 import { clean, figuresAreQuoted } from './call-reading-shared.js';
-import { deckBrief } from './deck-reading-shared.js';
+import { deckBrief, withFigure } from './deck-reading-shared.js';
 
 export const RESEARCH_VERSION = 1;
 export const RESEARCH_PARTS = Object.freeze(['annual', 'deck', 'promises', 'web']);
@@ -320,16 +320,16 @@ export function researchBrief(research, { company = '' } = {}) {
     return { list: (title, items, line) => { if (items?.length) { L.push(title); for (const i of items) L.push(`- ${line(i)}`); } }, done: () => { while (L.length > 1 && L.join('\n').length > max) L.pop(); if (L.length > 1) blocks.push(L.join('\n')); } };
   };
   if (research.deck?.reading) blocks.push(deckBrief(research.deck.reading, { company, filedOn: research.deck.filedOn, cite: filingCite('Presentation', research.deck) }));
-  if (research.deck?.since?.reading) blocks.push(deckBrief(research.deck.since.reading, { company, filedOn: research.deck.since.filedOn, cite: filingCite('Presentation', research.deck.since), since: true, max: 4_000 }));
+  if (research.deck?.since?.reading) blocks.push(deckBrief(research.deck.since.reading, { company, filedOn: research.deck.since.filedOn, cite: filingCite('Presentation', research.deck.since), since: true, max: 5_500 }));
   const a = research.annual?.reading;
   if (a) {
     const b = block(`THE COMPANY'S OWN ANNUAL REPORT (${[company, a.year].filter(Boolean).join(', ')}) — management's discussion and analysis, the letters and the notes, read from the report itself. Cite as ${filingCite('Annual report', research.annual)}. Most readers never open it: use it for how the business is paid, what is owed and what management admits.`, 9_000);
-    b.list('What the report concedes, or shows going the wrong way:', a.admits, (i) => i.point);
+    b.list('What the report concedes, or shows going the wrong way:', a.admits, withFigure);
     b.list('Owed later, and claims against the company:', a.owed, (i) => i.point);
     b.list('How each part of the business is paid:', a.earns, (i) => `${i.line}: ${i.how}`);
     b.list('Why customers choose it, stay or leave:', a.edge, (i) => i.point);
     b.list('What it says it will do over the next years:', a.aims, (i) => `${i.aim}${i.by ? ` (by: ${i.by})` : ''}`);
-    b.list('What the business leans on:', a.depends, (i) => i.point);
+    b.list('What the business leans on:', a.depends, withFigure);
     b.list("The auditor's and regulators' points:", a.flags, (i) => i.point);
     b.done();
   }
