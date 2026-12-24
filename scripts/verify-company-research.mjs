@@ -213,8 +213,8 @@ await test('a promise the latest call leaves out is not called dropped to the wr
   // Ajax, 24 Dec 2026: "the fifth facility simply disappeared from the narrative", while its November deck dated the new plant H2 FY27.
   const brief = R.researchBrief({ promises: { readAt: '2026-12-24', calls: 3, reading: { promises: [{ promise: 'The fifth plant would be commissioned.', by: 'Q1 of FY27', saidOn: '2026-02', outcome: 'dropped', now: 'The latest call does not mention it.' }], shifts: [] } } }, { company: 'Acme' });
   assert.match(brief, /→ not mentioned on the latest call/); assert.ok(!/→ dropped/.test(brief));
-  assert.match(brief, /look for it in the plans of the newest presentation first/);
-  assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /dropped only when the newest presentation is silent/);
+  assert.match(brief, /look for it in the newest presentation and in the news below first/);
+  assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /dropped only when the newest presentation and the news are silent/);
 });
 
 await test('"dropped" needs the whole of the latest call, and an invented date is left out', () => {
