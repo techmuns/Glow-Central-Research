@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T10:01:11.997Z",
+ "newsCapturedAt": "2026-12-24T10:02:26.363Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3619,7 +3619,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 27,
+   "count": 26,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/ipo/carlsberg-india-set-for-debut-as-liquor-makers-prepare-to-tap-ipo-market-126122400112_1.html",
@@ -3853,15 +3853,6 @@
      "publisher": "Economic Times",
      "at": "2026-11-25T12:17:27.000Z",
      "firstSeenAt": "2026-11-25T13:21:56.068Z",
-     "term": "whisky"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/india-and-uk-implement-trade-agreement-resolving-scotch-whisky-import-duties-under-ceta/articleshow/136126634.cms",
-     "title": "India and UK implement trade agreement, resolving Scotch whisky import duties under CETA",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/liquor/india-and-uk-implement-trade-agreement-resolving-scotch-whisky-import-duties-under-ceta/articleshow/136126634.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-24T10:17:04.000Z",
-     "firstSeenAt": "2026-11-24T10:45:57.512Z",
      "term": "whisky"
     }
    ]
@@ -5175,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T10:02:23.423Z"
+ "generatedAt": "2026-12-24T10:17:19.965Z"
 }
