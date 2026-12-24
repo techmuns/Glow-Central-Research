@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T16:50:41.557Z",
+ "newsCapturedAt": "2026-12-24T17:00:25.942Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 80,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/royal-enfield-maker-eicher-motors-invests-43-crore-in-bounce-as-ev-startup-raises-225-crore-what-the-deal-means-11798113314181.html",
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T16:52:05.873Z"
+ "generatedAt": "2026-12-24T17:01:31.812Z"
 }
