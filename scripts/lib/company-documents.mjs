@@ -232,7 +232,8 @@ export async function resolveNewsLink(link, { get = curl } = {}) {
 }
 
 /** Brokers' notes a newsroom has published whole: `[{ broker, call, target, title, publisher, date, link }]`, newest per broker. */
-export async function brokerNotes(name, { get = curl, now = Date.now(), days = 200, max = 3 } = {}) {
+export async function brokerNotes(company, { get = curl, now = Date.now(), days = 200, max = 3 } = {}) {
+  const name = String(company).replace(/\s*\([^)]*\)/g, '').trim();   // a headline says "Dixon Technologies", never "(India)"
   const from = new Date(now - days * 86_400_000).toISOString().slice(0, 10), words = nameWords(name).map((w) => w.toLowerCase());
   const res = await get(googleNewsUrl({ query: `"${name}" "target of" site:moneycontrol.com`, country: 'IN', fromDate: from }), { seconds: 25 });
   if (res.status !== 200) return [];

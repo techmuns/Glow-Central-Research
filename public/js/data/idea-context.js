@@ -32,8 +32,23 @@ export function rivalsBrief(sym, rows, industryOf) {
 /** Profit growth a year needed over `years` for `ret`% a year at an exit P/E, ignoring dividends and new shares. */
 export const growthNeeded = (pe, exitPe, ret, years = 5) => (((1 + ret / 100) * ((pe / exitPe) ** (1 / years))) - 1) * 100;
 
-export function priceNeeds({ pe, price = null } = {}) {
-  const today = fin(price) && price > 0 ? `SHARE PRICE IN THE DATA: ₹${price} [Dashboard: Screener]. A broker's target or upside belongs to the day of its note: compare a printed target with this price, and never repeat an old upside as today's.` : '';
+/** The newest dated price of `[{ price, at, source }]`, or null; an undated one is never called today's. */
+export const newestPrice = (list) => (list || []).filter((q) => fin(q?.price) && q.price > 0 && fin(Date.parse(q.at))).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] || null;
+const istDay = (at) => new Date(at).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' });
+
+/**
+ * `pe` and `price` are the screen file's, read together on one day; `quotes` are the prices this dashboard
+ * holds elsewhere. Ajax's screen price was ₹652 while the market was at ₹749, three days after a deal: every
+ * sentence about today's price, and the P/E itself, has to use the newer one. A gap no few days explain is a
+ * split or a bonus not yet in one of the two, so then neither is called today's price.
+ */
+export function priceNeeds({ pe: savedPe, price = null, quotes = [] } = {}) {
+  const now = newestPrice(quotes), saved = fin(price) && price > 0 ? price : null;
+  const ratio = now && saved ? now.price / saved : 1, split = ratio > 1.7 || ratio < 0.6;
+  if (split) return 'SHARE PRICE: two prices in the data are too far apart to be the same share (a split or bonus is likely). Say nothing about today\'s price, a target\'s upside or the P/E.';
+  const shown = now ? Math.round(now.price * 100) / 100 : saved, moved = now && saved && Math.abs(ratio - 1) >= 0.01;
+  const pe = fin(savedPe) && moved ? Math.round(savedPe * ratio * 10) / 10 : savedPe;
+  const today = shown ? `SHARE PRICE TODAY: ₹${shown} [Dashboard: ${now ? `${now.source}], ${istDay(now.at)}` : 'Screener]'}.${moved ? ` Screener's page was saved at ₹${saved}, so use this price, and ${fin(pe) ? `a P/E of ${pe}x (derived)` : 'no P/E'}, wherever the note speaks of today; its market cap is as of that older price.` : ''} A broker's target or upside belongs to the day of its note: compare a printed target with this price, and never repeat an old upside as today's.` : '';
   if (!fin(pe) || pe <= 0 || pe > 200) return today;
   const exits = [...new Set([1, 0.75, 0.5].map((k) => Math.round(pe * k)))].filter((x) => x >= 5);
   const line = (ret) => `for ${ret}% a year: ${exits.map((x) => `${Math.round(growthNeeded(pe, x, ret))}% a year if the P/E is ${x}x then`).join('; ')}`;
