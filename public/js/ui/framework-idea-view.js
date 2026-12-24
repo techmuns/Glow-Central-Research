@@ -110,8 +110,46 @@ const newSection = (kind, title) => ({ kind, title, themes: [], items: [], paras
  * the report carries a "What we like" or "What we don't like" section with content, i.e. when it can
  * be drawn as a one-pager. Pure: no DOM, nothing escaped or rewritten here.
  */
+/**
+ * A list that a sentence introduces stays with that sentence. The page draws a section's paragraphs first and
+ * its points after them, so "…quietly lets numbers lapse:", its three points and the next paragraph came out
+ * with the points last, and a point's own sub-points were drawn as separate points with the lead-in left hanging
+ * (KFin, 24 Dec 2026). Nothing is reworded: sub-points under a line ending in a colon are read on as that line,
+ * and so is a paragraph's list when another paragraph follows it. Any other list is left as it is.
+ */
+export function keepListsWithTheirLeadIn(text) {
+  const lines = String(text || '').split('\n'), out = [];
+  const leads = (s) => /:\**\s*$/.test(String(s).replace(/\s*\[(?:[^\]]*)\](?:\([^)]*\))?/g, (m) => (/:\s*$/.test(m) ? ':' : '')));
+  const bullet = (s) => /^(\s*)[-*•]\s+(.*)$/.exec(s), plain = (s) => s.trim() && !/^\s*(?:[-*•]\s|#|\||\d+[.)]\s|>)/.test(s);
+  let parent = -1, joining = false, para = -1;
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i], b = bullet(line);
+    if (/^\s*#/.test(line) || /^\s*\|/.test(line)) { parent = -1; para = -1; joining = false; out.push(line); continue; }
+    if (b && b[1].length >= 2 && parent >= 0) {
+      if (joining || leads(out[parent])) { out[parent] += ` ${b[2].trim()}`; joining = true; } else out.push(line);
+      continue;
+    }
+    if (b && !b[1].length) {
+      if (para >= 0) { out[para] += ` ${b[2].trim()}`; continue; }
+      parent = out.push(line) - 1; joining = false; continue;
+    }
+    if (/^\s{2,}\S/.test(line) && parent >= 0) { out[parent] += ` ${line.trim()}`; continue; }
+    if (plain(line)) {
+      parent = -1; joining = false; para = -1; out.push(line);
+      if (leads(line)) {   // join its list only when a paragraph comes after the list in this section
+        let k = i + 1; while (k < lines.length && !lines[k].trim()) k += 1;
+        let seen = false; while (k < lines.length && (!lines[k].trim() || bullet(lines[k]) || /^\s{2,}\S/.test(lines[k]))) { if (bullet(lines[k])) seen = true; k += 1; }
+        if (seen && k < lines.length && plain(lines[k])) para = out.length - 1;
+      }
+      continue;
+    }
+    out.push(line);
+  }
+  return out.join('\n');
+}
+
 export function parseIdeaReport(text) {
-  const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  const lines = keepListsWithTheirLeadIn(String(text || '').replace(/\r\n?/g, '\n')).split('\n');
   const sections = [];
   const preamble = [];
   let verdict = null;

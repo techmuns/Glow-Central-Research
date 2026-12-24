@@ -174,6 +174,14 @@ await test('a label opens one article: two on one day are told apart, and a wron
   assert.match(link('[Web: CNBC TV18, October 2026]'), /c\.in\/p/); assert.equal(link('[Web: CNBC TV18, 14 Mar 2025]'), '[Background]');
 });
 
+await test('a promise the latest call leaves out is not called dropped to the writer', () => {
+  // Ajax, 24 Dec 2026: "the fifth facility simply disappeared from the narrative", while its November deck dated the new plant H2 FY27.
+  const brief = R.researchBrief({ promises: { readAt: '2026-12-24', calls: 3, reading: { promises: [{ promise: 'The fifth plant would be commissioned.', by: 'Q1 of FY27', saidOn: '2026-02', outcome: 'dropped', now: 'The latest call does not mention it.' }], shifts: [] } } }, { company: 'Acme' });
+  assert.match(brief, /→ not mentioned on the latest call/); assert.ok(!/→ dropped/.test(brief));
+  assert.match(brief, /look for it in the plans of the newest presentation first/);
+  assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /dropped only when the newest presentation is silent/);
+});
+
 await test('"dropped" needs the whole of the latest call, and an invented date is left out', () => {
   const early = 'We will commission the Pune plant by the end of this year, that is our plan for the business.', late = 'Demand was strong in the quarter and we are pleased with how the team delivered it.';
   const docs = (cut) => [{ id: 'A', date: '2026-07', url: 'https://b.in/a', pages: [{ page: 3, text: early }] }, { id: 'L', date: '2026-11', url: 'https://b.in/l', latest: true, cut, pages: [{ page: 2, text: late }] }];
