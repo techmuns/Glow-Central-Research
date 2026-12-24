@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 90,
+   "count": 89,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/upi-fraud-losses-rising-common-upi-scams-prevention-rbi-rules-compensation-126122401351_1.html",
@@ -1309,7 +1309,7 @@
    ]
   },
   "AI": {
-   "count": 446,
+   "count": 445,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/oracle-layoffs-what-co-ceo-mike-sicilia-said-about-ai-retraining-and-hiring-as-reports-of-40-000-job-cuts-go-viral-11798130241151.html",
@@ -4435,7 +4435,7 @@
    ]
   },
   "Financial Services": {
-   "count": 121,
+   "count": 120,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/best-mid-cap-mutual-funds-quant-delivers-23-96-five-year-returns-while-nippon-india-leads-benchmark-outperformance-11798129547594.html",
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T18:57:55.904Z"
+ "generatedAt": "2026-12-24T19:28:55.785Z"
 }
