@@ -4405,6 +4405,12 @@
    "why": "This is the NBFC raising debt capital for its own lending business, not a startup equity/funding deal",
    "method": "auto",
    "checkedAt": "2026-12-23T08:11:22.344Z"
+  },
+  "sixsensesvanaindehradun": {
+   "name": "Six Senses Vana in Dehradun",
+   "why": "This is a property/asset acquisition by a listed company (Chalet Hotels), not a startup funding deal.",
+   "method": "auto",
+   "checkedAt": "2026-12-24T10:16:25.171Z"
   }
  },
  "notFound": {
@@ -5077,8 +5083,13 @@
     "name": "Mainrōse",
     "at": "2026-12-24T09:19:47.635Z",
     "result": "found"
+   },
+   "sixsensesvanaindehradun": {
+    "name": "Six Senses Vana in Dehradun",
+    "at": "2026-12-24T10:16:25.171Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-24T09:19:47.635Z"
+  "lastRunAt": "2026-12-24T10:16:25.171Z"
  }
 }
