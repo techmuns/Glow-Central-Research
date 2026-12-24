@@ -1,0 +1,739 @@
+{
+ "schema": 1,
+ "ticker": "KARURVYSYA",
+ "name": "Karur Vysya Bank",
+ "updatedAt": "2026-12-24T03:30:00.000Z",
+ "annual": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "filed": "https://nsearchives.nseindia.com/annual_reports/AR_29772_KARURVYSYA_2025_2026_A_17472285_13072026221658.pdf",
+  "url": "https://nsearchives.nseindia.com/annual_reports/AR_29772_KARURVYSYA_2025_2026_A_17472285_13072026221658.pdf",
+  "year": 2026,
+  "pagesInReport": 484,
+  "pagesRead": 41,
+  "searches": [],
+  "reading": {
+   "year": "FY26",
+   "earns": [
+    {
+     "line": "Gold loans and Loan Against Property",
+     "how": "Interest on secured loans at higher yields, which the bank uses to hold up portfolio yields.",
+     "quote": "Your Bank will continue to focus on high-yielding products such as Gold Loans and Loan Against Property (LAP), while simultaneously increasing penetration in Affordable Housing and Micro LAP segments to sustain portfolio yields.",
+     "page": 247
+    },
+    {
+     "line": "Corporate lending",
+     "how": "Interest on corporate loans; the bank raised the yield by leaving low-yield loans.",
+     "quote": "Improvement in yield achieved through calibrated exit from low-yield advances.",
+     "page": 251
+    },
+    {
+     "line": "NBFC lending",
+     "how": "Higher-yield interest plus cross-selling cash management services.",
+     "quote": "Focus on the NBFC segment offering higher yields along with CMS cross-sell opportunities.",
+     "page": 251
+    },
+    {
+     "line": "FASTag",
+     "how": "Revenue from toll tags plus money held in tag wallets.",
+     "quote": "the Bank has issued 5,83,671 FASTags. The business generated revenue of over ₹4.5 Crore and recorded wallet float balances in excess of Rs. 23 Crore",
+     "page": 249
+    }
+   ],
+   "edge": [
+    {
+     "point": "It serves more than ten million customers through its branches and cash machines.",
+     "quote": "As of 31st March 2026, KVB served more than ten million customers through an extensive network of 901 branches and 2,213 ATMs",
+     "page": 241
+    },
+    {
+     "point": "Its own mobile app has a large active user base.",
+     "quote": "recorded 7 Mn downloads, 2.5 Mn average monthly transactions, and 1 Mn MAUs as of March 2026",
+     "page": 255
+    }
+   ],
+   "aims": [
+    {
+     "aim": "Launch a fully digital loan against mutual funds.",
+     "by": null,
+     "quote": "Poised to launch a comprehensive Loan Against Mutual Funds solution featuring a fully digital end-to-end process.",
+     "page": 247
+    },
+    {
+     "aim": "Add more co-lending partners across affordable housing, business and personal loans.",
+     "by": null,
+     "quote": "Co-lending partnerships are being further expanded across Affordable Housing, Business Loans (BL), Personal Loans (PL), and other emerging segments",
+     "page": 247
+    },
+    {
+     "aim": "Enter used car financing through co-lending.",
+     "by": null,
+     "quote": "Your Bank is also entering newer segments through co-lending arrangements in the used car financing space",
+     "page": 247
+    },
+    {
+     "aim": "Add industry-first credit card features aimed at wealthy customers.",
+     "by": null,
+     "quote": "Your Bank aims to introduce industry-first features in its credit card offerings, with a strategic focus on High-NetWorth Individuals (HNI) and affluent customer segments.",
+     "page": 247
+    },
+    {
+     "aim": "Launch a GenZ savings app with a fintech partner.",
+     "by": null,
+     "quote": "GenZ Mobile App: To be launched in partnership with a fintech to offer savings account opening and basic banking services for GenZ customers",
+     "page": 255
+    },
+    {
+     "aim": "Grow market share in the South and West.",
+     "by": null,
+     "quote": "Focus on South and Western Markets to enhance the Bank's market reach and market share",
+     "page": 245
+    }
+   ],
+   "owed": [],
+   "admits": [
+    {
+     "point": "The bank says its share of low-cost current and savings deposits is only moderate.",
+     "quote": "Granular retail deposit franchise CASA ratio remains moderate",
+     "page": 241
+    },
+    {
+     "point": "The business is still concentrated in its home regions.",
+     "quote": "Trusted legacy brand in core markets Continued regional concentration despite pan-India presence",
+     "page": 241
+    },
+    {
+     "point": "Fee income and wealthy-customer deposits are smaller than at large banks.",
+     "quote": "Fee-income and affluent/liability ecosystem are still less scaled than larger universal banks",
+     "page": 241
+    },
+    {
+     "point": "Yield on loans fell during the year.",
+     "quote": "Cost of Deposits (%) 5.61 5.56 (0.89) Yield on Advances (%) 10.15 9.86",
+     "page": 243
+    },
+    {
+     "point": "Deposit growth came mainly from costlier term deposits.",
+     "quote": "This growth was primarily driven by a 14% increase in Term Deposits to `84,544 Crore.",
+     "page": 243
+    }
+   ],
+   "depends": [
+    {
+     "point": "Profit was helped by gold and retail loans and by recoveries from written-off accounts.",
+     "quote": "Higher contribution from retail and gold loans, lower funding costs, controlled operating expenses, and strong recovery from written-off accounts further supported profitability",
+     "page": 243
+    }
+   ],
+   "flags": [
+    {
+     "point": "Key audit matter: spotting bad loans and setting provisions rests on management judgement.",
+     "quote": "our audit focused on identification of NPAs and provision on assets as a key audit matter because of the level of management estimates and judgment",
+     "page": 339
+    },
+    {
+     "point": "Key audit matter: tax provisions involve uncertain positions and ongoing disputes.",
+     "quote": "identified as a key audit matter due to the significant level of management judgment required in the estimation of provision for taxes including any write back of provisions",
+     "page": 340
+    },
+    {
+     "point": "Key audit matter: the IT systems and controls behind the financial records.",
+     "quote": "IT systems and controls significantly impact the financial recording and reporting of transactions, it is a key audit matter",
+     "page": 340
+    }
+   ],
+   "dropped": 0
+  }
+ },
+ "deck": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=85CB5430-7689-4AAB-A8EA-38BBF08D97B7-164609.pdf",
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/85CB5430-7689-4AAB-A8EA-38BBF08D97B7-164609.pdf",
+  "filedOn": "2026-10",
+  "reading": {
+   "period": "Q2 FY27",
+   "segments": [
+    {
+     "name": "Commercial",
+     "what": "Business borrowers pay interest on commercial banking loans.",
+     "size": "₹39,407 crore advances",
+     "trend": "up 19% YoY, 8% QoQ",
+     "quote": "Commercial 39,407 33,209 19 36,459 8",
+     "page": 16
+    },
+    {
+     "name": "Jewel loans",
+     "what": "Farm and non-farm borrowers pay interest on loans against gold.",
+     "size": "₹32,153 crore",
+     "trend": null,
+     "quote": "Agri Gold loan 24,887 13 10 7 67 Non-Agri Gold Loan 7,266 13 7 10 59 Total 32,153 26 17 17 65",
+     "page": 19
+    },
+    {
+     "name": "Retail (Personal Banking)",
+     "what": "Individuals pay interest on mortgage, housing, gold and other personal loans.",
+     "size": "₹29,024 crore",
+     "trend": "up 21% YoY",
+     "quote": "Retail Advances grew by 21 % YoY to ₹ 29,024 Cr",
+     "page": 17
+    },
+    {
+     "name": "Agriculture",
+     "what": "Farm borrowers pay interest on agricultural loans.",
+     "size": "₹27,145 crore",
+     "trend": "up 20% YoY, 4% QoQ",
+     "quote": "Agriculture 27,145 22,614 20 26,095 4",
+     "page": 16
+    },
+    {
+     "name": "Corporate",
+     "what": "Companies pay interest on corporate loans.",
+     "size": "₹16,013 crore advances",
+     "trend": "up 24% YoY, 12% QoQ",
+     "quote": "Corporate 16,013 12,878 24 14,356 12",
+     "page": 16
+    }
+   ],
+   "position": [
+    {
+     "point": "Its provision cover of 96.13% compares with a market PCR of 73.72%, which the document's chart marks as excluding technical write-offs.",
+     "quote": "PCR Market PCR SMA 30+ Stress Book Ratio 0.22 % 0.40 % 96.13 % 73.72 %",
+     "page": 24
+    },
+    {
+     "point": "The branch network is growing, to 921 in September from 903 in June and 901 in March.",
+     "quote": "Category Sep-26 Jun-26 Mar-26 Branches 921 903 901",
+     "page": 38
+    },
+    {
+     "point": "Most term deposits are small: 78% of the measured term deposits are below Rs.5 crore.",
+     "quote": "78 % of Total Term Deposits* are < Rs.5 Cr",
+     "page": 15
+    },
+    {
+     "point": "Business Today has named it Best Small Indian Bank for a third year running.",
+     "quote": "Best Small Indian Bank by Business Today 3rd consecutive year",
+     "page": 40
+    }
+   ],
+   "wins": [
+    {
+     "who": "KVB Corp",
+     "what": "Launched a separate mobile banking app for corporate customers.",
+     "quote": "Launch of “KVB Corp”, a dedicated mobile banking application developed exclusively for the Corporate customers",
+     "page": 35
+    },
+    {
+     "who": "Business Today",
+     "what": "Named Best Small Indian Bank for the third year in a row.",
+     "quote": "Best Small Indian Bank by Business Today 3rd consecutive year",
+     "page": 40
+    },
+    {
+     "who": "KVB Central Office",
+     "what": "Awarded IGBC Platinum certification for its green building.",
+     "quote": "KVB Central Office awarded the prestigious Platinum Certification",
+     "page": 41
+    }
+   ],
+   "tension": [
+    {
+     "point": "The headline margin and return ratios strip out one-off interest recoveries from written-off accounts: Rs.28.35 crore this quarter and Rs. 139 crore in the year-earlier quarter.",
+     "quote": "After excluding one-off item of Rs. 139 Cr interest recovery from technically written off accounts during Q2 FY 2025-26 ^ After excluding one-off item of Rs.28.35 Cr",
+     "page": 6
+    },
+    {
+     "point": "Net profit grew 37% while operating profit grew only 14%, because provisions fell 57%; figures are in ₹ crore.",
+     "quote": "Operating Profit 1,162 1,017 14 2,258 1,823 24 Provisions 118 274 (57) 209 393 (47) Profit Before Tax 1,044 743 41 2,049 1,430 43 Tax (net of DTA/DTL) 256 169 51 506 335 51 Net Profit 788 574 37",
+     "page": 9
+    },
+    {
+     "point": "Other income fell 15% from a year earlier, with the non-fee part down 44%.",
+     "quote": "Other Income 435 512 (15) 877 959 (9) - Fee income 290 253 15 561 504 11 - Others 145 259 (44)",
+     "page": 9
+    },
+    {
+     "point": "Loans grew 20% while deposits grew 16%.",
+     "quote": "Deposits 1,28,123 1,10,492 16 1,22,587 5 Gross Advances 1,11,589 92,724 20 1,04,680 7",
+     "page": 14
+    },
+    {
+     "point": "Several retail lines shrank from a year earlier: housing down 2%, vehicle down 22% and buy-now-pay-later down 13%.",
+     "quote": "Housing loan 8,123 8,289 (2) 8,120 - Retail-Jewel loans 6,193 4,800 29 6,252 (1) Mortgage (LAP) loans 11,264 7,413 52 10,041 12 Vehicle loans 728 929 (22) 775 (6) Consumer Credit - BNPL 783 904 (13)",
+     "page": 17
+    },
+    {
+     "point": "Net bad loans in rupees rose to ₹199 crore from ₹176 crore a year earlier, even as the ratio fell.",
+     "quote": "Net NPAs 199 176 196",
+     "page": 26
+    },
+    {
+     "point": "The capital ratio fell to 17.97% from 18.61% in June.",
+     "quote": "CRAR (%) 17.97 16.58 18.61",
+     "page": 12
+    },
+    {
+     "point": "Provision cover including written-off accounts has slipped across the periods shown, from 96.81% to 96.13%.",
+     "quote": "96.81 96.45 96.13",
+     "page": 24
+    }
+   ],
+   "plans": [
+    {
+     "plan": "A digital initiative is extending CRM to the Corporate and Institutional Business Group.",
+     "when": null,
+     "quote": "Digital Initiatives DLite-UPI transaction based CRM Extending to Corporate & on Authentication Institutional Business Group",
+     "page": 36
+    }
+   ],
+   "dropped": 0
+  }
+ },
+ "promises": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3C68947C-2C10-40EF-9CC6-3368A760F8CE-082649.pdf",
+  "latest": "2026-10",
+  "calls": 2,
+  "reading": {
+   "promises": [
+    {
+     "promise": "Open 50 branches this year, with 25 of them by the end of the September quarter.",
+     "by": "25 by end of Q2 FY27, the rest before year-end",
+     "outcome": null,
+     "now": null,
+     "nowQuote": "We opened 20 branches, including 2 branches in the first quarter during the half year ended September 2026.",
+     "nowPage": 7,
+     "quote": "So though we have planned for opening 50 branches during the first half of the year, so we will be completing 25 branches before the end of this quarter",
+     "page": 8,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/540E6A3D-71D2-4B9C-B386-86F383AA654F-155555.pdf"
+    },
+    {
+     "promise": "Launch the loan against mutual funds product by the end of the September quarter.",
+     "by": "end of Q2 FY27",
+     "outcome": "dropped",
+     "now": "The latest call does not mention the product, although it was due.",
+     "quote": "Loan against mutual funds product is expected to be launched by the end of second quarter, and the integration with the IT has been more or less completed.",
+     "page": 4,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/540E6A3D-71D2-4B9C-B386-86F383AA654F-155555.pdf"
+    },
+    {
+     "promise": "Offer the relaunched credit card to new-to-bank customers in the second half of the year.",
+     "by": "second half of FY27",
+     "outcome": "too early",
+     "now": "The latest call does not mention it.",
+     "quote": "We have relaunched our credit card offering to our existing customers and plan to extend it to the new-to-bank customers in the second half of this year.",
+     "page": 4,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/540E6A3D-71D2-4B9C-B386-86F383AA654F-155555.pdf"
+    },
+    {
+     "promise": "Keep the full-year net interest margin at 3.7% to 3.8%.",
+     "by": "FY27",
+     "outcome": "on track",
+     "now": "Management raised the full-year margin outlook to 4% or more.",
+     "nowQuote": "NIM for the full year will be in the range of 4% plus. ROA for the full year will be about 2%.",
+     "nowPage": 8,
+     "quote": "NIMs for the full year will be in the range of 3.7% to 3.8%.",
+     "page": 8,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/540E6A3D-71D2-4B9C-B386-86F383AA654F-155555.pdf"
+    },
+    {
+     "promise": "Grow loans 1% to 2% faster than the industry.",
+     "by": "FY27",
+     "outcome": null,
+     "now": null,
+     "nowQuote": "Our YTD growth is 13% in advances.",
+     "nowPage": 5,
+     "quote": "our guidance for credit growth of 1% or 2% over the industry growth will continue for the rest of the quarters.",
+     "page": 8,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/540E6A3D-71D2-4B9C-B386-86F383AA654F-155555.pdf"
+    },
+    {
+     "promise": "Lift the yield on the investment book to around 7% by the last quarter of the year.",
+     "by": "Q4 FY27",
+     "outcome": "too early",
+     "now": "The investment yield slipped to 6.79% in the quarter.",
+     "nowQuote": "yield on investments dropped marginally by 4 basis points during the quarter at 6.79% from 6.83% in the previous quarter.",
+     "nowPage": 6,
+     "quote": "Our aspiration is to improve the portfolio yield to around 7% by the exit quarter of '26, '27.",
+     "page": 6,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/540E6A3D-71D2-4B9C-B386-86F383AA654F-155555.pdf"
+    },
+    {
+     "promise": "Double or triple foreign-currency NRI deposits from a base of about USD130 million.",
+     "by": null,
+     "outcome": "too early",
+     "now": "The bank raised about INR680 crores of new FCNR deposits in the quarter.",
+     "nowQuote": "enabled the bank to source incremental FCNRB deposits of around INR680 crores during this quarter",
+     "nowPage": 5,
+     "quote": "our current base before this launch of the scheme is around USD130 million under FCNR. So we will try to either double it or triple it",
+     "page": 19,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/540E6A3D-71D2-4B9C-B386-86F383AA654F-155555.pdf"
+    },
+    {
+     "promise": "Recover INR500 crores to INR600 crores from written-off loans this year.",
+     "by": "FY27",
+     "outcome": "too early",
+     "now": "Recovery in the quarter was INR82 crores, and management stresses it now relies less on this income.",
+     "nowQuote": "with this INR82 crores also, we are able to show an ROA of 2.1%.",
+     "nowPage": 13,
+     "quote": "We are aiming to have a recovery of 500 crores to 600 crores is what I have mentioned.",
+     "page": 7,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/540E6A3D-71D2-4B9C-B386-86F383AA654F-155555.pdf"
+    },
+    {
+     "promise": "Keep letting the vehicle loan book shrink.",
+     "by": "next year",
+     "outcome": "on track",
+     "now": "Management is still staying away from new vehicle loans because of low rates and competition.",
+     "nowQuote": "So for the time being, we wanted to be aside when such a huge and the competition is there.",
+     "nowPage": 15,
+     "quote": "I can give a guidance to you for the next year also. Okay. It will de-grow subsequently also.",
+     "page": 13,
+     "saidOn": "2026-01",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/FDC126A1-8CF7-48A8-A394-6E7AC87939C0-120702.pdf"
+    }
+   ],
+   "shifts": [
+    {
+     "point": "The growth aim moved from a margin over industry growth to a stated range of 18% to 20%, with a warning to stay cautious as industry credit spurts.",
+     "quote": "With the spurt in credit growth scenario in the industry, we would tread cautiously and look for calibrated growth of 18% to 20% for this financial year.",
+     "page": 5,
+     "saidOn": "2026-10",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/3C68947C-2C10-40EF-9CC6-3368A760F8CE-082649.pdf"
+    },
+    {
+     "point": "In July the bank expected loan yields to fall; in October they had risen.",
+     "quote": "The yield on advances increased by 8 basis points during this quarter and remained at 10.09%.",
+     "page": 6,
+     "saidOn": "2026-10",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/3C68947C-2C10-40EF-9CC6-3368A760F8CE-082649.pdf"
+    },
+    {
+     "point": "The one-time gain from moving gold loans to higher fixed rates is now said to be over.",
+     "quote": "by end of September or first week of October, that entire repricing is over now. They have moved to higher rates as well as fixed also.",
+     "page": 15,
+     "saidOn": "2026-10",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/3C68947C-2C10-40EF-9CC6-3368A760F8CE-082649.pdf"
+    },
+    {
+     "point": "Retail gold loans, a growth driver in earlier calls, shrank as the bank refused to cut price.",
+     "quote": "We did not reduce the pricing in retail jewel loan segment to have a calibrated growth and hence, declined sequentially.",
+     "page": 4,
+     "saidOn": "2026-10",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/3C68947C-2C10-40EF-9CC6-3368A760F8CE-082649.pdf"
+    },
+    {
+     "point": "A new risk to fee income has entered the story: proposed insurance commission rules would cut bancassurance income.",
+     "quote": "We worked out based on of '25, '26, how much it can come down. So we thought -- so it will come down.",
+     "page": 9,
+     "saidOn": "2026-10",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/3C68947C-2C10-40EF-9CC6-3368A760F8CE-082649.pdf"
+    }
+   ],
+   "dropped": 0
+  }
+ },
+ "web": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "searched": 8,
+  "unanswered": 0,
+  "headlines": 130,
+  "opened": 16,
+  "documents": [
+   "Emkay Global Financial note",
+   "Prabhudas Lilladher note",
+   "ICICI Securities note",
+   "CARE rating note",
+   "City Union Bank presentation",
+   "City Union Bank con-call"
+  ],
+  "reading": {
+   "facts": [
+    {
+     "what": "In an October interview, CEO B Ramesh Babu said the bank changed gold lending to be purpose-based and need-based, and may have lost some business by doing so.",
+     "so": "Tighter gold underwriting trades some growth for lower risk if gold prices fall.",
+     "kind": "strategy",
+     "quote": "we have changed our lending to be purpose-based and need-based. In the whole process, we may have lost some business, but what we thought is, it is better to be prudent now",
+     "publisher": "Moneycontrol.com",
+     "date": "2026-10-22",
+     "url": "https://www.moneycontrol.com/news/business/banks/karur-vysya-bank-to-tighten-grip-on-gold-loan-portfolio-md-ceo-b-ramesh-babu-14057474.html",
+     "title": "Karur Vysya Bank to tighten grip on gold loan portfolio: MD & CEO B Ramesh Babu"
+    },
+    {
+     "what": "The bank's MD succession is open: a search committee is looking at internal and external candidates, and no second executive director is being considered.",
+     "so": "The bank's recent turnaround must be handed to a new leader, with no second executive director in place.",
+     "kind": "people",
+     "quote": "Board has constituted a search committee to appoint the MD's successor, considering both internal and external candidates. Management expects sufficient overlap for a smooth …",
+     "publisher": "Prabhudas Lilladher note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016034010_Karur-Vysya-Bank-1610026-prabhu.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 380: Prabhudas Lilladher"
+    },
+    {
+     "what": "Karur Vysya's management said in October that proposed insurance regulator rules would cut life insurance commissions by 60-70%.",
+     "so": "Fee income from selling insurance is at risk unless the bank sells far more policies.",
+     "kind": "regulation",
+     "quote": "Management expects the proposed IRDAI guidelines to impact bancassurance income, with life insurance commissions declining by 60-70%.",
+     "publisher": "Prabhudas Lilladher note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016034010_Karur-Vysya-Bank-1610026-prabhu.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 380: Prabhudas Lilladher"
+    },
+    {
+     "what": "Babu warned in October that the bank may have to give up some customers if other banks offer lower rates.",
+     "so": "Rivals with surplus money can force the bank to choose between margin and keeping borrowers.",
+     "kind": "competition",
+     "quote": "So, if the other banks offer lower rates, we may have to concede few of our customers",
+     "publisher": "Moneycontrol.com",
+     "date": "2026-10-22",
+     "url": "https://www.moneycontrol.com/news/business/banks/karur-vysya-bank-to-tighten-grip-on-gold-loan-portfolio-md-ceo-b-ramesh-babu-14057474.html",
+     "title": "Karur Vysya Bank to tighten grip on gold loan portfolio: MD & CEO B Ramesh Babu"
+    },
+    {
+     "what": "ICICI Securities' account of the October call says raising gold loan yields further could be difficult.",
+     "so": "A large fixed-rate gold book limits how much more the bank can earn from it.",
+     "kind": "pricing",
+     "quote": "While the average tenure of a gold loan is 6-9 months, increasing yields further could be difficult.",
+     "publisher": "ICICI Securities note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016071737_Karur-Vysya-Bank-1610026-icici.pdf",
+     "title": "Buy Karur Vysya Bank: target of Rs 450: ICICI Securities"
+    },
+    {
+     "what": "Retail gold loans shrank ~1% over the September quarter because the bank would not cut its price, according to Prabhudas Lilladher.",
+     "so": "Household gold borrowers are price-sensitive and move when the bank holds its rate.",
+     "kind": "customers",
+     "quote": "Retail jewel loans declined by ~1% QoQ as the bank did not reduce the pricing in retail jewel loan segment to have a more calibrated growth.",
+     "publisher": "Prabhudas Lilladher note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016034010_Karur-Vysya-Bank-1610026-prabhu.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 380: Prabhudas Lilladher"
+    },
+    {
+     "what": "Home loan growth stays weak because the bank is unwilling to match rivals' aggressive pricing, according to Prabhudas Lilladher in October.",
+     "so": "The bank is ceding a core household product to competitors, which narrows its relationship with borrowers.",
+     "kind": "competition",
+     "quote": "Housing loan growth remains subdued as the bank is unwilling to match aggressive competitor pricing that could compress yields.",
+     "publisher": "Prabhudas Lilladher note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016034010_Karur-Vysya-Bank-1610026-prabhu.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 380: Prabhudas Lilladher"
+    },
+    {
+     "what": "The bank is deliberately cutting vehicle finance because of low yields, high dealer commissions, delinquencies and heavy risk weights.",
+     "so": "It is leaving a lending line where it cannot earn enough for the risk.",
+     "kind": "strategy",
+     "quote": "KVB is deliberately reducing vehicle finance exposure due to low yields, high dealer commissions, elevated delinquencies and 150% risk weights.",
+     "publisher": "Prabhudas Lilladher note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016034010_Karur-Vysya-Bank-1610026-prabhu.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 380: Prabhudas Lilladher"
+    },
+    {
+     "what": "Babu said in May the bank chose to accept lower yields in some loans rather than lose customers it could not win back.",
+     "so": "The bank is re-entering price-fought lending to protect customer relationships, at a cost to margin.",
+     "kind": "pricing",
+     "quote": "if we lose customers now on account of the pricing, getting them back will be difficult. That is the reason we wanted to take a call on compromising yields to some extent",
+     "publisher": "The Economic Times",
+     "date": "2026-05-29",
+     "url": "https://m.economictimes.com/industry/banking/finance/banking/karur-vysya-has-a-four-pronged-plan-to-move-up-to-the-next-level-b-ramesh-babu-md-ceo/articleshow/131377357.cms",
+     "title": "Karur Vysya has a four-pronged plan to move up to the next level: B Ramesh Babu, MD & CEO"
+    },
+    {
+     "what": "CARE Ratings noted in December that Tamil Nadu held 41.2% of the bank's advances and south India 75.7% as of March.",
+     "so": "A regional shock in the home market would hit much of the loan book at once.",
+     "kind": "operations",
+     "quote": "Tamil Nadu accounted for 41.2% of the total advances (41.2% as on September 30, 2026), whereas south India accounted for 75.7% of the advances",
+     "publisher": "CARE rating note",
+     "date": "2026-12-17",
+     "url": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192305_The%20Karur%20Vysya%20Bank%20Limited.pdf",
+     "title": "CARE rating note"
+    },
+    {
+     "what": "CARE Ratings said in December that the bank's share of low-cost current and savings deposits remains moderate against peers.",
+     "so": "A weaker low-cost deposit base leaves funding more exposed to rate competition.",
+     "kind": "competition",
+     "quote": "The proportion of CASA deposits remains moderate compared to peer banks.",
+     "publisher": "CARE rating note",
+     "date": "2026-12-17",
+     "url": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192305_The%20Karur%20Vysya%20Bank%20Limited.pdf",
+     "title": "CARE rating note"
+    },
+    {
+     "what": "CARE Ratings listed gold loan quality after the price correction and the weak monsoon as things to watch in the second half.",
+     "so": "The two borrower groups that matter most to the bank face near-term stress tests.",
+     "kind": "demand",
+     "quote": "Asset quality of gold loan segment in H2FY27 amidst recent correction in prices and impact of weaker monsoon on retail segment would remain key monitorables in the near term.",
+     "publisher": "CARE rating note",
+     "date": "2026-12-17",
+     "url": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192305_The%20Karur%20Vysya%20Bank%20Limited.pdf",
+     "title": "CARE rating note"
+    },
+    {
+     "what": "Recoveries from written-off loans may slow, but management expects an INR25bn recovery pool to keep supporting returns.",
+     "so": "Part of the bank's return rests on collecting old bad loans, a source that eventually runs down.",
+     "kind": "operations",
+     "quote": "Despite potential moderation in recoveries, the bank expects support from its INR25bn recovery pool which will support ~2% ROA.",
+     "publisher": "Prabhudas Lilladher note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016034010_Karur-Vysya-Bank-1610026-prabhu.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 380: Prabhudas Lilladher"
+    },
+    {
+     "what": "In May the bank said it would reverse a decade of shrinking wholesale lending and raise the corporate loan share to 20% from 14% within two years.",
+     "so": "Moving back into corporate loans returns the bank to the area that caused its earlier stress.",
+     "kind": "strategy",
+     "quote": "After a decade of downsizing the wholesale business, the bank now plans to reverse it by raising the corporate loan share to 20% in the next two years from 14% at present",
+     "publisher": "The Economic Times",
+     "date": "2026-05-29",
+     "url": "https://m.economictimes.com/industry/banking/finance/banking/karur-vysya-has-a-four-pronged-plan-to-move-up-to-the-next-level-b-ramesh-babu-md-ceo/articleshow/131377357.cms",
+     "title": "Karur Vysya has a four-pronged plan to move up to the next level: B Ramesh Babu, MD & CEO"
+    },
+    {
+     "what": "The bank's lending to non-bank finance companies has fallen to around 4 per cent of loans from over 8 per cent, PTI reported in October.",
+     "so": "The bank depends less on other lenders' health than before.",
+     "kind": "strategy",
+     "quote": "Its NBFC exposure has declined to around 4 per cent of the loan book from over 8 per cent earlier.",
+     "publisher": "The Economic Times",
+     "date": "2026-10-16",
+     "url": "https://m.economictimes.com/industry/banking/finance/banking/karur-vysya-bank-targets-18-20-credit-growth-in-fy27-corporate-lending-capped-at-20/articleshow/134998944.cms",
+     "title": "Karur Vysya Bank targets 18-20% credit growth in FY27, corporate lending capped at 20%"
+    },
+    {
+     "what": "Babu said in May the bank has about 80 lakh buy-now-pay-later customers through Amazon and plans credit cards for a few of them.",
+     "so": "The partner-sourced customer base is a ready pool for cross-selling unsecured credit.",
+     "kind": "customers",
+     "quote": "We have about 80 lakh BNPL (buy now pay later) customers through a partnership with Amazon. And we have a vintage of four years with them.",
+     "publisher": "The Economic Times",
+     "date": "2026-05-29",
+     "url": "https://m.economictimes.com/industry/banking/finance/banking/karur-vysya-has-a-four-pronged-plan-to-move-up-to-the-next-level-b-ramesh-babu-md-ceo/articleshow/131377357.cms",
+     "title": "Karur Vysya has a four-pronged plan to move up to the next level: B Ramesh Babu, MD & CEO"
+    },
+    {
+     "what": "Rival City Union Bank's chief said in its recent results call that it will not raise gold loan rates this quarter.",
+     "so": "A rival holding its gold loan price limits how far Karur Vysya can raise its own without losing borrowers.",
+     "kind": "competition",
+     "quote": "But this quarter, I don't think we'll be raising; maybe even we -- I think we don't -- we will not raise this quarter.",
+     "publisher": "City Union Bank con-call",
+     "date": "2026-11",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/8c792284-50bd-4689-850d-aea134b4804d.pdf",
+     "title": "City Union Bank earnings call"
+    },
+    {
+     "what": "In December the bank secured a $125 million foreign currency borrowing, $100 million from IFC and $25 million from Commerzbank, for farm and small business lending.",
+     "so": "It adds a funding source beyond domestic deposits for the bank's core borrowers.",
+     "kind": "deal",
+     "quote": "it has secured commitment of $125 million under the overseas foreign currency borrowing (OFCB) programme. This includes $100 million from International Finance Corporation (IFC) …",
+     "publisher": "BusinessLine",
+     "date": "2026-12-17",
+     "url": "https://www.thehindubusinessline.com/money-and-banking/karur-vysya-bank-secures-commitment-of-125-million-under-ofcb-programme/article71822178.ece",
+     "title": "Karur Vysya Bank raises $125 mn in maiden OFCB programme: What to Know"
+    }
+   ],
+   "brokers": [
+    {
+     "who": "Emkay Global Financial",
+     "view": "Buy with a target of Rs420, set at a share price of Rs331.",
+     "quote": "December 20, 2026 CMP (Rs): 331 | TP (Rs): 420",
+     "publisher": "Emkay Global Financial note",
+     "date": "2026-12-21",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/12/20261221043328_Karur-Vysya-Bank-2112026-emkay.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 420: Emkay Global Financial"
+    },
+    {
+     "who": "Emkay Global Financial",
+     "view": "Expects the margin lift to fade as deposit repricing, competition and funding costs catch up, with NIM settling at 3.9-4.0%.",
+     "quote": "we expect a near-term margin lift that fades as deposit repricing, deposit competition, and elevated funding costs catch up, with NIM settling at 3.9-4.0% over",
+     "publisher": "Emkay Global Financial note",
+     "date": "2026-12-21",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/12/20261221043328_Karur-Vysya-Bank-2112026-emkay.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 420: Emkay Global Financial"
+    },
+    {
+     "who": "Emkay Global Financial",
+     "view": "Sees this year's ROA of 2.1% as above normal and expects it to ease to 1.8-1.9%.",
+     "quote": "estimates and expect ROA of 2.1% in FY27E before it normalizes to 1.8-1.9% over",
+     "publisher": "Emkay Global Financial note",
+     "date": "2026-12-21",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/12/20261221043328_Karur-Vysya-Bank-2112026-emkay.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 420: Emkay Global Financial"
+    },
+    {
+     "who": "Emkay Global Financial",
+     "view": "Treats succession as the main issue to manage, expecting the incumbent's extension to overlap with the successor.",
+     "quote": "The incumbent's 2Y extension allows time for succession planning, with a possible overlap between the incumbent and the incoming MD and CEO",
+     "publisher": "Emkay Global Financial note",
+     "date": "2026-12-21",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/12/20261221043328_Karur-Vysya-Bank-2112026-emkay.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 420: Emkay Global Financial"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Raised its target to INR 450 from INR 400 on a higher book multiple and names a sharp fall in gold prices as the key risk.",
+     "quote": "We raise our TP to INR 450 (vs INR 400 earlier) basis 2.2x (~2x) FY28E ABV. Maintain BUY. Key risk is a sharp decline in gold prices impacting growth.",
+     "publisher": "ICICI Securities note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016071737_Karur-Vysya-Bank-1610026-icici.pdf",
+     "title": "Buy Karur Vysya Bank: target of Rs 450: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Thinks the raised margin and return guidance is still conservative.",
+     "quote": "The bank has raised its FY27 NIM/RoA guidance sharply to >4%/ >2%, both of which still appear conservative, in our view.",
+     "publisher": "ICICI Securities note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016071737_Karur-Vysya-Bank-1610026-icici.pdf",
+     "title": "Buy Karur Vysya Bank: target of Rs 450: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Raised earnings estimates by 6-7% and expects the bank to be little hurt by the new expected-loss provisioning rules because slippages and early stress are very low.",
+     "quote": "We raise our FY27-28E EPS by 6-7% each and estimate RoA of ~2.1/2.0% along with RoE of 19-21%. Thanks to one of the lowest slippages/SMA, KVB appears to be one of the few banks to …",
+     "publisher": "ICICI Securities note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016071737_Karur-Vysya-Bank-1610026-icici.pdf",
+     "title": "Buy Karur Vysya Bank: target of Rs 450: ICICI Securities"
+    },
+    {
+     "who": "Prabhudas Lilladher",
+     "view": "Buy with a target of INR 380, set at a share price of INR 346.",
+     "quote": "R A T I N G BUY | C M P INR 346 | T P INR 380",
+     "publisher": "Prabhudas Lilladher note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016034010_Karur-Vysya-Bank-1610026-prabhu.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 380: Prabhudas Lilladher"
+    },
+    {
+     "who": "Prabhudas Lilladher",
+     "view": "Says recoveries are shrinking but the bigger gold share has lowered risk, so smaller recoveries should be offset by lower credit costs.",
+     "quote": "TWO recoveries are reducing, the bank has de-risked its business model given the increased share of gold over the last 2 years. This would imply lower recoveries that would be …",
+     "publisher": "Prabhudas Lilladher note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016034010_Karur-Vysya-Bank-1610026-prabhu.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 380: Prabhudas Lilladher"
+    },
+    {
+     "who": "Prabhudas Lilladher",
+     "view": "Expects loan growth of 22%, above the bank's own guidance of 18-20%.",
+     "quote": "KVB guided a loan growth of 18-20%; it could be higher (we see 22%).",
+     "publisher": "Prabhudas Lilladher note",
+     "date": "2026-10-16",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016034010_Karur-Vysya-Bank-1610026-prabhu.pdf",
+     "title": "Buy Karur Vysya Bank; target of Rs 380: Prabhudas Lilladher"
+    }
+   ],
+   "dropped": 0
+  }
+ }
+}

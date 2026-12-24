@@ -765,7 +765,9 @@ async function startRun(ticker, name, sector) {
     const [prof, ideaRes] = await Promise.all([
       withTimeout(live.sectorProfileFor(ticker), 12000, null),
       cached ? Promise.resolve(cached)
-        : withTimeout(live.writeIdea({ ticker, name, isCurrent: () => true }), 75000, { status: 'error' }),
+        : // The report thinks before it writes, which takes minutes; the run is in the background and
+          // announces itself, so it is given the time. It uses what the desk has already read.
+          withTimeout(live.writeIdea({ ticker, name, isCurrent: () => true, startReading: false }), 8 * 60_000, { status: 'error' }),
     ]);
     if (ideaRes?.status === 'ok' && !cached) aiIdeaData.set(ticker, ideaRes);
     rec.built = {
@@ -2434,7 +2436,8 @@ function bullets(body) {
     .slice(0, 6);
 }
 
-function cleanInline(s) { return String(s || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim(); }
+// A linked source keeps its name here and loses its address: these cells are plain text.
+function cleanInline(s) { return String(s || '').replace(/(\[(?:Web|Filing):[^\]]*\])\(https:[^)\s]*\)/g, '$1').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim(); }
 
 // #431 — the latest reported quarter's headline P&L, led at the top of the one-pager (Yamini: "put
 // the latest results near the top"). Figures are the curated company's own, from Screener and dated;

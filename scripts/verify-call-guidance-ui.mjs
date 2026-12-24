@@ -3,7 +3,9 @@
 // and the report writer are stubbed at their routes, so it boots offline and spends nothing. Asserts:
 //   - opening the popup only LOOKS for a saved reading (no POST) and offers one button;
 //   - pressing it shows guidance with and without numbers, for which year, with the page and the words;
-//   - writing the 5-Minute Idea reads the transcript first and hands management's guidance to the writer;
+//   - writing the 5-Minute Idea reads the transcript, and starts and waits for the company research (annual
+//     report, presentation, earlier calls, news), then hands all of it to the writer; every filing and
+//     article the report cites opens the document it came from;
 //   - "No guidance given" and a failed read are different sentences, and a static origin shows no box;
 //   - the new report draws its growth engines and debate, in light, dark and on a phone.
 import assert from 'node:assert/strict';
@@ -20,7 +22,9 @@ const root = resolve('public');
 const SHOTS = process.env.SHOTS_DIR || null;
 const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const read = (p) => readFileSync(new URL(`./fixtures/five-minute-idea/${p}`, import.meta.url), 'utf8');
-const REPORT = read('forward-looking.md');
+// A real report: written from the prompt this dashboard sends, with the saved research for KFin beside it.
+const REPORT = read('kfin-researched.md');
+const RESEARCH = JSON.parse(readFileSync(resolve('public/data/company-research/KFINTECH.json'), 'utf8'));
 const READING = parseCallReading(read('kfin-call-answer.json')).reading;
 const TRANSCRIPT = 'https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=c4d03bf1-11d1-4073-98e0-33eff7d6300d.pdf';
 const row = (date, documents) => ({ companyKey: 'screener:KFINTECH', companyId: 'NSE:KFINTECH', ticker: 'KFINTECH', exchange: 'NSE', name: 'KFin Technolog.', industry: null, when: `${date}T00:00:00+05:30`, date, publishedDate: date,
@@ -31,6 +35,7 @@ const CONCALLS = { ok: true, degraded: false, upcoming: [], portfolioUpcoming: [
 // 'saved' | 'unread' | 'none-given' | 'failed' | 'no-worker'
 let mode = 'unread', saved = null, gets = 0;
 const order = [], questions = [];
+let research = 'saved', looks = 0;   // 'none' -> POST -> 'running' -> 'saved'
 const ideaStore = () => {
   const db = new DatabaseSync(':memory:');
   const store = new FrameworkIdeaStore({ sql: { exec: (sql, ...args) => { const rows = db.prepare(sql).all(...args); return { toArray: () => rows }; } } });
@@ -59,6 +64,11 @@ const server = createServer(async (req, res) => {
     if (result.state === 'ready') saved = result;
     res.end(`${JSON.stringify({ type: 'result', ...result })}\n`);
     return undefined;
+  }
+  if (url.pathname === '/api/company-research') {
+    if (req.method === 'POST') { assert.deepEqual(JSON.parse((await body()).toString('utf8')), { ticker: 'KFINTECH', filedSince: '2026-11-03' }); order.push('research'); research = 'running'; looks = 0; return json({ ok: true, state: 'running', research: null }); }
+    if (research === 'running' && (looks += 1) >= 3) { research = 'saved'; order.push('researched'); }
+    return json(research === 'saved' ? { ok: true, state: 'ready', research: { ...RESEARCH, updatedAt: new Date().toISOString() } } : { ok: true, state: research, research: null });
   }
   if (url.pathname === '/api/research') {
     if (req.method === 'GET') return json({ configured: true });
@@ -95,6 +105,8 @@ async function openKfin(options = {}) {
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route((u) => u.origin !== origin, (r) => r.abort());
+  // The research is looked for every 12 seconds; the test does not need to wait that long.
+  await page.addInitScript(() => { const real = window.setTimeout; window.setTimeout = (fn, ms, ...rest) => real(fn, ms === 12000 ? 500 : ms, ...rest); });
   await page.goto(`${origin}/#/research/funnel?scope=universe`);
   const box = page.locator('[data-table-scroll]').first();
   await box.waitFor({ timeout: 30000 });
@@ -136,26 +148,57 @@ try {
   await context.close();
 
   // 3) Writing the report reads the call first and hands it over.
-  saved = null; order.length = 0;
+  saved = null; research = 'none'; order.length = 0;
   ({ page, context, call } = await openKfin());
   await until(call, 'unread');
+  assert.deepEqual(order, [], 'looking at the popup starts no research');
   await page.locator('[data-fwd-run]').click();
+  await page.getByText(/Reading first: con-calls, presentation, annual report and news/).first().waitFor({ timeout: 10000 });
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/reading.png` });
   await page.locator('[data-fwd-report][data-state="saved"]').waitFor({ timeout: 60000 });
-  assert.deepEqual(order, ['call', 'report'], 'the transcript is read before the report is written');
+  assert.deepEqual([...order].sort(), ['call', 'report', 'research', 'researched'], 'everything is read once');
+  assert.equal(order.at(-1), 'report', 'and all of it before the report is written');
   const q = questions.at(-1);
   assert.equal(q.deepDive, true);
   assert.match(q.question, /MANAGEMENT ON THE LATEST CON-CALL \(KFin[^)]*Q2 FY27, 2026-10-27\)/);
   assert.match(q.question, /Guidance with numbers:\n- Revenue growth: 18% to 20%/);
-  assert.ok(q.question.length < 32000, `inside the request bound (${q.question.length})`);
+  assert.match(q.question, /THE COMPANY'S OWN ANNUAL REPORT \(KFin[^)]*FY26\)/);
+  assert.match(q.question, /THE COMPANY'S OWN RESULTS PRESENTATION \(KFin/);
+  assert.match(q.question, /WHAT MANAGEMENT PROMISED ON EARLIER CON-CALLS, AND WHAT HAPPENED/);
+  assert.match(q.question, /\[Web: Livemint, 8 May 2026\]/);
+  assert.match(q.question, /RIVALS \(Screener, same listed industry/);
+  assert.ok(!/Compounded|Annual by year|, yearly:/.test(q.question.slice(q.question.indexOf('Before you finish'))), 'past growth is not handed over');
+  assert.ok(q.question.length < 84000, `inside the request bound (${q.question.length})`);
   await until(call, 'ready');
-  pass('the 5-Minute Idea is written from management’s guidance, and the box fills by itself');
+  pass('the 5-Minute Idea waits for the annual report, presentation, earlier calls and news, and is written from them');
 
   const sheet = page.locator('.fwi-sheet').first();
-  assert.deepEqual(await sheet.locator('.fwi-growth .fwi-stage').allTextContents(), ['proven', 'proven', 'early', 'early', 'hope']);
+  assert.deepEqual(await sheet.locator('.fwi-growth .fwi-stage').allTextContents(), [...REPORT.matchAll(/^- \*\*(Proven|Early|Hope)\b/gm)].map((m) => m[1].toLowerCase()));
+  assert.deepEqual((await sheet.locator('.fwi-promises [data-fwi-belief]').allTextContents()).map((t) => t.toLowerCase()), REPORT.split('\n').map((l) => l.match(/^\|.*\|\s*\**(Yes|Partly|Doubtful)\b[^|]*\|\s*$/)?.[1].toLowerCase()).filter(Boolean));
+  assert.ok(await sheet.locator('.fwi-promises [data-fwi-belief]').count() >= 3 && await sheet.locator('.fwi-growth .fwi-stage').count() >= 3);
+  const prose = await sheet.innerText();
+  assert.ok(!/\[(?:Web|Filing|Dashboard|Background)|\]\(|https:\/\//.test(prose), 'no bracket or address is left in the text');
+  const mint = RESEARCH.web.reading.facts.find((f) => f.publisher === 'Livemint').url;
+  for (const [name, href] of [['Livemint, 8 May 2026', mint], ['Annual report FY26', RESEARCH.annual.url], ['Presentation Nov 2026', RESEARCH.deck.url]]) {
+    const link = page.locator('.fwi-sources a:visible', { hasText: name });
+    assert.equal(await link.count(), 1, `${name} is listed once`);
+    assert.equal(await link.getAttribute('href'), href, `${name} opens the document it was read from`);
+    assert.equal(await link.getAttribute('target'), '_blank');
+  }
+  // The AI Insights one-pager and Ask Research draw model text through one small renderer: it knows these links too.
+  const drawn = await page.evaluate(async () => {
+    const { renderResearchAnswer } = await import('/js/research/renderer.js');
+    const div = document.createElement('div');
+    renderResearchAnswer(div, 'KFin cut fees [Web: Livemint, 8 May 2026](https://m.in/a). Bad one [Web: X](javascript:alert(1)).', { cite: null });
+    return [div.textContent.trim(), [...div.querySelectorAll('a')].map((n) => [n.textContent, n.getAttribute('href'), n.rel])];
+  });
+  assert.deepEqual(drawn[1], [['Livemint, 8 May 2026', 'https://m.in/a', 'noopener noreferrer']]);
+  assert.ok(!drawn[0].includes('https://m.in'), drawn[0]);
+  pass('every filing and article in the report opens the document it came from');
   assert.match(await sheet.locator('.fwi-debate').innerText(), /Bull case:[\s\S]*Bear case:[\s\S]*What the market may be missing:/);
   const y = async (sel) => (await sheet.locator(sel).first().boundingBox()).y;
-  assert.ok(await y('.fwi-business') < await y('.fwi-growth') && await y('.fwi-growth') < await y('.fwi-debate') && await y('.fwi-debate') < await y('.fwi-cols'));
-  if (SHOTS) await sheet.screenshot({ path: `${SHOTS}/report.png` });
+  assert.ok(await y('.fwi-business') < await y('.fwi-rivals') && await y('.fwi-rivals') < await y('.fwi-growth') && await y('.fwi-growth') < await y('.fwi-promises') && await y('.fwi-promises') < await y('.fwi-debate') && await y('.fwi-debate') < await y('.fwi-cols'));
+  if (SHOTS) { await page.setViewportSize({ width: 1440, height: 7600 }); await page.waitForTimeout(300); await sheet.screenshot({ path: `${SHOTS}/report.png` }); await page.setViewportSize({ width: 1440, height: 950 }); }
   // The PDF carries the public reading (never the paid copy, which prints nothing).
   await page.evaluate(() => { window.print = () => {}; });
   await page.locator('[data-fwd-pdf]').click();
@@ -169,7 +212,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(400);
   const over = await page.evaluate(() => ({ body: document.documentElement.scrollWidth - innerWidth, box: (() => { const n = document.querySelector('[data-fwd-call]'); return n.scrollWidth - n.clientWidth; })() }));
   assert.ok(over.body <= 0 && over.box <= 1, `nothing runs off a phone (${JSON.stringify(over)})`);
-  if (SHOTS) { await call.scrollIntoViewIfNeeded(); await call.screenshot({ path: `${SHOTS}/guidance-phone-dark.png` }); await page.locator('.fwi-growth').first().screenshot({ path: `${SHOTS}/growth-phone-dark.png` }); }
+  if (SHOTS) { await call.scrollIntoViewIfNeeded(); await call.screenshot({ path: `${SHOTS}/guidance-phone-dark.png` }); for (const c of ['growth', 'promises', 'business']) await page.locator(`.fwi-${c}`).first().screenshot({ path: `${SHOTS}/${c}-phone-dark.png` }); }
   pass('it holds on a phone and in dark');
   await context.close();
 

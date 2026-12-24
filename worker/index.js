@@ -26,6 +26,7 @@ import { handleMutualFunds } from './mutual-funds.mjs';
 //   POST /api/announcement-index/query         ->  one ranked, filtered page of Corporate Announcements
 //   GET  /api/announcement-index/event?id=     ->  every filing stitched into one event
 //   POST /api/announcement-read                ->  AI Read of one filing, on request, cached
+//   GET/POST /api/company-research             ->  annual report, presentations, earlier calls and news, read for one company
 //   GET/POST /api/call-reading                 ->  management's guidance, read from the con-call transcript
 //   GET|POST /api/private-company-ai           ->  AI lookup of one private company (saved, shared)
 //   GET  /api/relevance/model                  ->  the desk's one shared relevance preference
@@ -95,6 +96,7 @@ import { handleAlertStories } from './alert-stories.mjs';
 import { handleAnnouncementIndex } from './announcement-index.mjs';
 import { handleAnnouncementRead } from './announcement-read.mjs';
 import { handleCallReading } from './call-reading.mjs';
+import { handleCompanyResearch } from './company-research.mjs';
 import { handlePrivateCompanyAi } from './private-company-ai.mjs';
 import { handleRelevanceFeedback } from './relevance-feedback.mjs';
 import { handleWatchlist } from './watchlist.mjs';
@@ -186,6 +188,7 @@ export default {
     if (url.pathname === '/api/alert-notes') return handleAlertNotes(request, env);
     if (url.pathname === '/api/alert-stories') return handleAlertStories(request, env);
     if (url.pathname.startsWith('/api/announcement-index/')) return handleAnnouncementIndex(request, env);
+    if (url.pathname === '/api/company-research') return handleCompanyResearch(request, env);
     if (url.pathname === '/api/call-reading' || url.pathname === '/api/call-reading/status') return handleCallReading(request, env);
     if (url.pathname === '/api/announcement-read' || url.pathname === '/api/announcement-read/status') return handleAnnouncementRead(request, env);
     if (url.pathname === '/api/private-company-ai') return handlePrivateCompanyAi(request, env);

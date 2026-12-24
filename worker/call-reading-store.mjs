@@ -13,7 +13,7 @@ export const CALL_READING_DAILY_LIMIT = 60;
 export const CALL_READING_SPEC = Object.freeze({
   version: `call-${CALL_READING_VERSION}`, instructions: CALL_READING_INSTRUCTIONS, request: callRequest, context: callContext, parse: parseCallReading, progress: null,
   // A 20-page transcript and a full answer take far longer than one filing (AI Read allows 75 s / 1,800 tokens).
-  dailyLimit: CALL_READING_DAILY_LIMIT, maxTokens: 8000, timeoutMs: 170_000, heartbeatMs: 10_000, maxTextChars: 60_000,
+  dailyLimit: CALL_READING_DAILY_LIMIT, maxTokens: 10_000, timeoutMs: 170_000, heartbeatMs: 10_000, maxTextChars: 60_000,
 });
 
 export class CallReadingStore extends AnnouncementReadStore {

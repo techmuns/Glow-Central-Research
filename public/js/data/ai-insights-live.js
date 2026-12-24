@@ -316,6 +316,7 @@ function brokerBrief(sym) {
       L.push(`- ${bits.join(' — ')}${r.publishedAt ? ` (${String(r.publishedAt).slice(0, 10)})` : ''}`);
     }
     L.push(`Coverage: ${latest.length} broker${latest.length > 1 ? 's' : ''} with a recent note, ${pos} positive / ${neg} cautious.`);
+    L.push('An upside here was measured on the note\'s own date, at that day\'s price: never present it as today\'s.');
     L.push('NOTE: the desk captures each broker report\'s call, headline and the figures parsed from it — NOT the full PDF body, so detailed headwinds/tailwinds, sector-average tables and full KPI breakdowns are not available here. Do not state any that are not printed above.');
     return L.join('\n');
   } catch { return ''; }
@@ -333,7 +334,7 @@ function brokerBrief(sym) {
  * The prompt deliberately avoids "my/our portfolio/holdings" wording, so it never trips the private
  * portfolio-connection gate.
  */
-export async function writeIdea({ ticker, name, isCurrent = () => true, onText = null, onStage = null } = {}) {
+export async function writeIdea({ ticker, name, isCurrent = () => true, onText = null, onStage = null, startReading = true } = {}) {
   if (!(await researchConfigured())) return { status: 'unconfigured' };
   if (!isCurrent()) return { status: 'stale' };
   const sym = currentSymbol(ticker) || String(ticker || '').toUpperCase();
@@ -353,22 +354,44 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
   const brief = fundamentalsBrief(sym, label) || screenBrief(sym, label);
   const brokerText = brokerBrief(sym);
 
-  // What management said on the latest con-call, read from the company's own transcript: the report's
-  // forward-looking evidence (data/call-reading-shared.js). A saved reading is free; a new one is read
-  // once for the whole desk. The report is still written without it, and says so.
-  let callText = '', callNote = '';
-  try {
-    const [{ readCall }, { callBrief, callReadingReason }] = await Promise.all([import('./call-reading.js'), import('./call-reading-shared.js')]);
-    if (onStage) { try { onStage('call'); } catch { /* the caller's painter */ } }
-    const call = await readCall({ ticker: sym, name: label });
-    if (call.state === 'ready') callText = callBrief(call.reading, { company: label, filedOn: call.transcript?.date });
-    else callNote = callReadingReason(call.reason);
-  } catch { callNote = 'The transcript could not be read just now'; }
+  // What was read about the company, side by side: management on the latest con-call (its own transcript,
+  // data/call-reading-shared.js), and its annual report, presentations, earlier promises and news
+  // (data/company-research-shared.js). Both are saved for the whole desk, so a second report reads them for
+  // free. The report is still written without either, and says so.
+  let callText = '', callNote = '', researchText = '', researchNote = '', research = null, rivalsText = '', priceText = '';
+  if (onStage) { try { onStage('reading'); } catch { /* the caller's painter */ } }
+  await Promise.all([(async () => {
+    try {
+      const [{ readCall }, { callBrief, callReadingReason }] = await Promise.all([import('./call-reading.js'), import('./call-reading-shared.js')]);
+      const call = await readCall({ ticker: sym, name: label });
+      if (call.state === 'ready') callText = callBrief(call.reading, { company: label, filedOn: call.transcript?.date });
+      else callNote = callReadingReason(call.reason);
+    } catch { callNote = 'The transcript could not be read just now'; }
+  })(), (async () => {
+    try {
+      const [{ ensureResearch, researchReason }, { researchBrief }, { latestTranscript }, concalls] = await Promise.all([import('./company-research.js'), import('./company-research-shared.js'), import('./call-reading-shared.js'), import('./concall-scans.js')]);
+      const { savedResearch } = await import('./company-research.js');
+      let filedSince = null;
+      try { if (!concalls.isLoaded()) await concalls.load(); filedSince = latestTranscript(sym, concalls.all())?.date || null; } catch { /* the saved research decides by its age alone */ }
+      // `startReading: false` writes from what is already saved: nothing is started and nothing is waited for.
+      const got = startReading ? await ensureResearch(sym, { filedSince }) : { research: await savedResearch(sym), reason: 'not-read' };
+      research = got.research;
+      researchText = researchBrief(research, { company: label });
+      if (!researchText) researchNote = researchReason(got.reason);
+    } catch { researchNote = 'the research reader did not answer'; }
+  })(), (async () => {
+    try {
+      const { rivalsBrief, priceNeeds } = await import('./idea-context.js');
+      const classified = await fetch('data/company-classification.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      rivalsText = rivalsBrief(sym, screen.all(), (t) => classified?.companies?.[t]?.industry || null);
+      priceText = priceNeeds({ pe: screen.byTicker(sym)?.pe, price: screen.byTicker(sym)?.cmp });
+    } catch { /* no rivals or price block: the report is written without it */ }
+  })()]);
   if (!isCurrent()) return { status: 'stale' };
   if (onStage) { try { onStage('writing'); } catch { /* the caller's painter */ } }
 
   // The instructions live in idea-question.js, pure and tested (verify-framework-idea-view.mjs).
-  const question = ideaQuestion({ label, sym, brief, brokerText, kpiText, callText, callNote });
+  const question = ideaQuestion({ label, sym, brief, brokerText, kpiText, callText, callNote, researchText, researchNote, rivalsText, priceText });
 
   let evidence;
   try {
@@ -416,6 +439,8 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
       }
     }
     text = text.trim();
+    // Each filing and article the report cites carries its own address, so the saved copy stays checkable.
+    if (text) { const { linkSources } = await import('./company-research-shared.js'); text = linkSources(text, research); }
     return text ? { status: 'ok', text } : { status: 'error', message: 'The AI step returned nothing.' };
   } catch { return { status: 'error', message: 'The AI step could not be reached.' }; }
 }

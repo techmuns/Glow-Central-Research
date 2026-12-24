@@ -1,0 +1,851 @@
+{
+ "schema": 1,
+ "ticker": "KFINTECH",
+ "name": "KFin Technologies",
+ "updatedAt": "2026-12-24T03:30:00.000Z",
+ "annual": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "filed": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/68232f64-9007-48de-a073-97b65083e365.pdf",
+  "url": "https://investor.kfintech.com/wp-content/uploads/2026/07/KFin-Technologies_AR_2025-26-1.pdf",
+  "year": 2026,
+  "pagesInReport": 220,
+  "pagesRead": 21,
+  "searches": [],
+  "reading": {
+   "year": "FY26",
+   "earns": [
+    {
+     "line": "Domestic mutual fund and international investor solutions",
+     "how": "A share of assets under management, plus platform fees for licensed sales and fees for value-added services.",
+     "quote": "Domestic Mutual Fund Investor Solutions and International Investor Solutions % of AUM; Platform fee for licensed sales; Fee for value-added services",
+     "page": 66
+    },
+    {
+     "line": "Issuer solutions",
+     "how": "By the number of shareholder folios, plus fees for processing corporate actions and for value-added services.",
+     "quote": "Issuer Solutions Number of folios; Fee for processing corporate actions; Fee for valueadded services",
+     "page": 66
+    },
+    {
+     "line": "AIF, PMS and private wealth",
+     "how": "A share of assets under management, plus platform fees for licensed sales and fees for value-added services.",
+     "quote": "AIF, PMS, and PWM % of AUM; Platform fee for licensed sales; Fee for value-added services",
+     "page": 66
+    },
+    {
+     "line": "Pension services",
+     "how": "A fixed charge to open an account, an annual maintenance fee, a fee per transaction and platform fees.",
+     "quote": "Global Pension Services Fixed account opening charges; Annual maintenance fees; Fee per transaction; Platform fee for licensed sales",
+     "page": 66
+    }
+   ],
+   "edge": [
+    {
+     "point": "It has won 23 of the last 41 new mutual fund houses, including six of the last nine.",
+     "quote": "winning 23 of the last 41 new AMC entrants, including six of the last nine new entrants.",
+     "page": 66
+    },
+    {
+     "point": "Its mutual fund clients hold a bigger share of monthly SIP inflows (36.4%) than of industry assets (32.4%).",
+     "quote": "Our clients command a 32.4% share of the overall industry AAUM and 32.1% in equity AAUM, with equities accounting for 56.7% of their overall assets. Notably, they hold 36.4% share in monthly SIP inflows",
+     "page": 66
+    },
+    {
+     "point": "Its mPower platform is used by seven of India's 10 pension fund managers and by five mutual fund houses where KFin is not the registrar.",
+     "quote": "including seven of the 10 pension fund managers in India and eight AMCs, including five AMCs where KFintech is not the RTA.",
+     "page": 66
+    },
+    {
+     "point": "The mPowerWealth wealth platform serves six clients, including several who moved from rival providers.",
+     "quote": "our platform “mPowerWealth” services six marquee clients, including multiple transitions from competing providers",
+     "page": 66
+    },
+    {
+     "point": "In FY26 it handled 44 mainboard IPOs, a 38.3% share by number and 41.2% by issue size.",
+     "quote": "managing 44 mainboard IPOs, translating to a 38.3% market share by volume and 41.2% by issue size.",
+     "page": 66
+    },
+    {
+     "point": "It is adding new pension (NPS) subscribers at about three times the industry pace.",
+     "quote": "Notably, we are onboarding new subscribers at ~3x the industry pace, steadily expanding our market share",
+     "page": 67
+    },
+    {
+     "point": "It services 741 alternative investment funds, an estimated 38.1% market share.",
+     "quote": "we service 741 AIF funds across 431 asset managers, representing an estimated 38.1% market share",
+     "page": 66
+    }
+   ],
+   "aims": [
+    {
+     "aim": "Grow international investor solutions to 25–30% of total revenue, at a 25–30% yearly growth rate.",
+     "by": "next 4–5 years",
+     "quote": "international investor solutions to scale to 25–30% of total revenue over the next 4–5 years, delivering 25–30% CAGR",
+     "page": 68
+    },
+    {
+     "aim": "Grow the core Indian businesses at 15–17% a year.",
+     "by": null,
+     "quote": "Our core businesses are well positioned to deliver 15– 17% CAGR, while high-growth segments",
+     "page": 68
+    },
+    {
+     "aim": "Grow revenue 18–20% a year, with margins expanding.",
+     "by": "five-year basis",
+     "quote": "to deliver 18–20% revenue CAGR on a five-year basis, alongside margin expansion",
+     "page": 68
+    },
+    {
+     "aim": "Buy the rest of Ascent over time, moving from a 51% stake to full ownership.",
+     "by": "next five years",
+     "quote": "the acquisition of a 51% controlling stake in Ascent Fund Services (Singapore) for US$34.68 million, with a clear pathway to full ownership over the next five years.",
+     "page": 66
+    }
+   ],
+   "owed": [
+    {
+     "point": "The remaining 49% of Ascent is to be bought in three equal parts after the years ending July 2028, 2029 and 2030, through call and put options tied to adjusted EBITDA milestones.",
+     "quote": "the remaining 49% stake to be acquired in three equal tranches following the twelve months ending July 2028, 2029, and 2030 respectively through simultaneous call and put options, based on defined adjusted EBITDA milestones achievement.",
+     "page": 68
+    },
+    {
+     "point": "Deferred and contingent payment of ₹6,187.57 million for Ascent is booked as a liability.",
+     "quote": "recognition of deferred and contingent consideration of ₹6,187.57 million, using the anticipated acquisition method.",
+     "page": 68
+    },
+    {
+     "point": "Changes in the value of that deferred payment will be adjusted against equity, not shown in profit.",
+     "quote": "Any subsequent change in fair value of the deferred and contingent consideration will be adjusted against the Other Equity.",
+     "page": 68
+    },
+    {
+     "point": "₹90.09 million is set aside for possible claims by a former client over shares moved out of its IPO escrow account without its authorisation.",
+     "quote": "the Holding Company has recognised a provision of INR 90.09 million in the consolidated financial statements towards potential claims by the Client",
+     "page": 153
+    }
+   ],
+   "admits": [
+    {
+     "point": "EBITDA margin fell 322 basis points because of the Ascent consolidation, weaker market gains and a changing asset mix in mutual funds.",
+     "quote": "margins declined by 322 basis points, primarily due to the consolidation impact of Ascent, softer MTM gains, and an evolving asset mix in the domestic mutual fund business.",
+     "page": 67
+    },
+    {
+     "point": "Profit after tax grew only 3.33%, held back by higher depreciation, asset mix changes and a one-time labour code cost.",
+     "quote": "Profit after tax increased 3.33% year-on-year, with margins moderating by 409 basis points to 26.41%, impacted by higher depreciation, asset mix changes, and a one-time exceptional cost",
+     "page": 68
+    },
+    {
+     "point": "Investor folios in issuer solutions unwound in the second half, leaving year-end growth at barely 1.60%.",
+     "quote": "unwinding during the second half led to barely 1.60% year-on-year growth as on March 31, 2026, on a point-to-point basis.",
+     "page": 67
+    },
+    {
+     "point": "Value-added digital deals slowed in the second half amid market volatility.",
+     "quote": "reflecting increasing client adoption, although digital deal momentum moderated in the latter half amid market volatility.",
+     "page": 67
+    },
+    {
+     "point": "The digital solutions unit WebileApp grew only 7.07% because large deals closed late.",
+     "quote": "revenue grew 7.07% year-on-year to ₹133.28 million. While growth was tempered by delayed closures of large-ticket deals",
+     "page": 67
+    },
+    {
+     "point": "Operating cash flow fell 7.35%, which the company links to the asset mix and lower market gains in mutual funds.",
+     "quote": "declined by 7.35% year-on-year on account of moderate growth in operating margins, impacted by change in assetmix and lower MTM gains",
+     "page": 68
+    },
+    {
+     "point": "Money owed by customers took 65 days to collect against 58, mainly because of the Ascent consolidation.",
+     "quote": "Days Sales Outstanding (DSO) increased to 65 days as of 31 March 2026 compared to 58 days as of 31 March 2025",
+     "page": 68
+    }
+   ],
+   "depends": [
+    {
+     "point": "Fees charged on mutual fund assets were 59.96% of operating revenue, so market values and fund flows matter a lot.",
+     "quote": "AAUM-linked fee income, representing 59.96% of our revenue from operations, grew 10.19% year-on-year to ₹7,804.16 million",
+     "page": 67
+    },
+    {
+     "point": "Its mutual fund clients are mainly equity focused, with equities making up 56.7% of their assets.",
+     "quote": "32.1% in equity AAUM, with equities accounting for 56.7% of their overall assets.",
+     "page": 66
+    },
+    {
+     "point": "Issuer revenue leans on new share issues and corporate actions, which slowed in the second half.",
+     "quote": "moderated by market volatility and a slowdown in primary issuances in the second half, which impacted folio additions and corporate action volumes.",
+     "page": 67
+    },
+    {
+     "point": "The overseas growth plan rests on the Ascent acquisition.",
+     "quote": "this acquisition has significantly accelerated our international revenue mix, with its contribution increasing from 4.4% in the FY 2024-25 to ~18% in the FY 2025-26 (annualised)",
+     "page": 66
+    }
+   ],
+   "flags": [
+    {
+     "point": "Auditor's emphasis of matter: 1,294,489 shares were moved by a depository participant out of a former client's IPO escrow account without authorisation, and the company returned them without admitting fault.",
+     "quote": "the Board of Directors of the Holding Company approved the transfer of 1,294,489 shares back to the Client’s escrow account, without admission of fault.",
+     "page": 153
+    },
+    {
+     "point": "Settlement with that client is not final, and the company intends to pursue the parties concerned, including certain minority shareholders, to recover the money.",
+     "quote": "the Holding Company intends to initiate proceedings against the concerned parties, including certain minority shareholders, to recover amounts paid or payable in connection with this matter.",
+     "page": 153
+    },
+    {
+     "point": "Key audit matter: much of the Ascent price is booked as intangibles and goodwill, whose value rests on judgemental cash flow forecasts.",
+     "quote": "A significant portion of the purchase price for the business • combination has been attributed to identified intangible assets and goodwill.",
+     "page": 154
+    },
+    {
+     "point": "The Ascent purchase created goodwill of ₹7,248.37 million against net identifiable assets of ₹1,620.01 million.",
+     "quote": "net identifiable assets of ₹1,620.01 million were recognised, while the excess purchase consideration over the fair value of net assets acquired resulted in goodwill of ₹7,248.37 million.",
+     "page": 68
+    }
+   ],
+   "dropped": 0
+  }
+ },
+ "deck": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=4d766a2e-e508-429e-9b63-cfe86c32c866.pdf",
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4d766a2e-e508-429e-9b63-cfe86c32c866.pdf",
+  "filedOn": "2026-11",
+  "reading": {
+   "period": "Q2 FY27",
+   "segments": [
+    {
+     "name": "Domestic Mutual Fund investor solutions",
+     "what": "Indian mutual fund houses pay KFin to keep investor records and process their transactions.",
+     "size": "57.9% of revenue",
+     "trend": "Share of revenue down from 70.0% a year earlier",
+     "quote": "Domestic Mutual Fund 2,324.7 57.9% 2,152.0 60.4% 2,164.2 70.0%",
+     "page": 25
+    },
+    {
+     "name": "International Investor Solutions",
+     "what": "Fund managers outside India pay for fund administration and transfer agency through Ascent and KFintech South-East Asia.",
+     "size": "19.8% of revenue",
+     "trend": "Up from 4.6% of revenue a year earlier, with Ascent added",
+     "quote": "International Investor Solutions 796.7 19.8% 729.8 20.5% 141.8 4.6%",
+     "page": 25
+    },
+    {
+     "name": "Issuer Solutions",
+     "what": "Companies pay KFin to manage their shareholder registry and handle their IPOs and corporate actions.",
+     "size": "12.7% of revenue",
+     "trend": "9.0% the previous quarter and 13.5% a year earlier",
+     "quote": "Issuer Solution 508.9 12.7% 319.3 9.0% 416.9 13.5%",
+     "page": 25
+    },
+    {
+     "name": "Alternates, Private Wealth and PMS",
+     "what": "Alternative funds, wealth managers and portfolio managers pay for fund servicing and platforms.",
+     "size": "5.6% of revenue",
+     "trend": "5.7% the previous quarter and 6.4% a year earlier",
+     "quote": "Alternates, Private Wealth and PMS 226.1 5.6% 201.7 5.7% 197.6 6.4%",
+     "page": 25
+    },
+    {
+     "name": "NPS",
+     "what": "KFin keeps records for National Pension System subscribers and corporate clients.",
+     "size": "1.0% of revenue",
+     "trend": "Revenue 40.5 against 53.8 the previous quarter and 32.2 a year earlier",
+     "quote": "NPS 40.5 1.0% 53.8 1.5% 32.2 1.0%",
+     "page": 25
+    }
+   ],
+   "position": [
+    {
+     "point": "Its share of all mutual fund assets serviced rose year on year, with assets growing faster than the industry.",
+     "quote": "KFintech’s AAUM growth at 15.1% y-o-y vs. 13.1% for the industry; Overall AAUM market share at 33.1%",
+     "page": 2
+    },
+    {
+     "point": "In equity mutual fund assets, which it stresses as its focus, it grew slower than the industry.",
+     "quote": "Equity AAUM1 growth at 14.3% y-o-y vs. 15.0% for the industry; Equity AAUM market share at 32.8%",
+     "page": 2
+    },
+    {
+     "point": "Its share of large listed companies by market value has inched up, while its share by number of clients is lower at 38.1%.",
+     "quote": "No of clients2 37.7% 37.7% 38.1% No of folios2 41.9% 42.1% 43.3% Market capitalization2 49.6% 50.0% 50.2%",
+     "page": 17
+    },
+    {
+     "point": "Its share of alternative funds, by number of funds, is slipping.",
+     "quote": "Market share – based on no of funds 37.2% 37.3% 38.6% 37.2% 38.6%",
+     "page": 36
+    },
+    {
+     "point": "Its share of pension subscribers is rising.",
+     "quote": "Market share in overall subscribers’ base at 12.8% as on September 30, 2026, up from 10.3% as on June 30, 2025",
+     "page": 2
+    },
+    {
+     "point": "Its share of newly added pension subscribers slipped from a year earlier.",
+     "quote": "Market share in new subscriber addition at 26.3% vs 27.9% in Q2FY26",
+     "page": 18
+    },
+    {
+     "point": "Its share of main board IPOs by issue size fell sharply from the previous quarter, though it is above a year earlier.",
+     "quote": "Main Board IPOs – market share 49.7% 79.2% 43.8% 51.3% 33.7% (basis the issue size)",
+     "page": 35
+    }
+   ],
+   "wins": [
+    {
+     "who": "Ashika Group",
+     "what": "New registrar and transfer agent mandate for its mutual fund.",
+     "quote": "Won a new RTA deal from Ashika Group",
+     "page": 10
+    },
+    {
+     "who": "Piramal Finance",
+     "what": "Appointed registrar for this corporate client.",
+     "quote": "Appointed as an RTA for Piramal Finance",
+     "page": 10
+    },
+    {
+     "who": "Mahanadi Coalfields, Abakkus Asset Manager, JSW One, Goldi Solar, Muthoot FinCorp",
+     "what": "New IPO mandates.",
+     "quote": "New IPO mandates won during the quarter includes Abakkus Asset Manager, Mahanadi Coalfields, JSW One platform, Goldi Solar, Muthoot FinCorp etc",
+     "page": 2
+    },
+    {
+     "who": "JM Financial Asset Management, 360 One WAM, Godrej Asset Management, Onterra Capital Advisor",
+     "what": "New alternative funds won.",
+     "quote": "Won 25 new AIF funds including from JM Financial Asset Management, 360 One WAM, Godrej Asset Management, Onterra Capital Advisor",
+     "page": 2
+    },
+    {
+     "who": "A pension fund (not named)",
+     "what": "Mandate for the end-to-end mPower platform.",
+     "quote": "Won a new mandate from a pension fund for end-to-end mPower platform solution",
+     "page": 2
+    },
+    {
+     "who": "GIFT City",
+     "what": "Four new fund administration mandates.",
+     "quote": "Won four new mandates for fund administration in GIFT city",
+     "page": 15
+    },
+    {
+     "who": "Singapore, US and Middle East (Ascent)",
+     "what": "New funds added in Ascent's fastest-growing markets.",
+     "quote": "with 24 new funds added in Singapore, 10 in the US, and 7 in the Middle East",
+     "page": 15
+    }
+   ],
+   "tension": [
+    {
+     "point": "In Q2 FY27, without Ascent revenue was 3,429.1, operating profit 1,568.9 and net profit 1045.2; with it they were 4,018.0, 1,610.3 and 1,003.4 (₹ million), so Ascent added sales but lowered net profit.",
+     "quote": "Revenue from Operations 3,429.1 4,018.0 EBITDA 1,568.9 1,610.3 PAT 1045.2 1,003.4 All figures are in ₹ million",
+     "page": 20
+    },
+    {
+     "point": "First-half net profit grew only 2.9% against much faster revenue growth, with the margin at 28.7% excluding Ascent but 23.2% including it.",
+     "quote": "PAT at ₹ 1,755.6 million, grew by 2.9% y-o-y, PAT margin excl. Ascent at 28.7% and incl. Ascent at 23.2%",
+     "page": 2
+    },
+    {
+     "point": "Operating profit in the international and other investor solutions segment fell from 100.91 to 48.54 (₹ million) year on year, even though Ascent added revenue.",
+     "quote": "International and other investor solutions 48.54 31.92 100.91",
+     "page": 44
+    },
+    {
+     "point": "Domestic mutual fund revenue, the largest line, grew only 7.4% year on year, far slower than total reported revenue.",
+     "quote": "Domestic Mutual Fund Investor Solutions 2,324.7 2,152.0 8.0% 2,164.2 7.4%",
+     "page": 23
+    },
+    {
+     "point": "The equity mutual fund market share has fallen over the years shown, from 34.9% to 32.6%.",
+     "quote": "34.9% 33.8% 33.3% 32.7% 32.6%",
+     "page": 14
+    },
+    {
+     "point": "Value-added services fell as a share of revenue from 9.3% a year earlier to 7.5%, although up from 5.4% the previous quarter.",
+     "quote": "Value-added-services 7.5% 5.4% 9.3% 6.5% 8.2% (as % of overall revenue)",
+     "page": 37
+    },
+    {
+     "point": "Employee costs rose 43.0% year on year against revenue growth of 29.9%, in the figures that include Ascent.",
+     "quote": "Revenue from operations* 4,018.0 3,565.4 12.7% 3,092.3 29.9% 7,583.3 5,832.9 30.0% 13,014.9 Employee benefits expense** 1,630.0 1,607.7 1.4% 1,139.9 43.0%",
+     "page": 24
+    },
+    {
+     "point": "The company has set aside ₹ 93.02 million for claims by a former client over shares moved out of its escrow account without authorisation, and the settlement is not final.",
+     "quote": "the Parent Company has made a provision of ₹ 93.02 million as at September 30, 2026. Pending the final settlement of terms to be agreed with the Client",
+     "page": 45
+    }
+   ],
+   "plans": [
+    {
+     "plan": "KFin has a path to own all of Ascent, having bought 51% so far.",
+     "when": "over the next 5 years",
+     "quote": "Acquired 51% stake on 13th Oct’25 with a path to 100% ownership over the next 5 years",
+     "page": 31
+    },
+    {
+     "plan": "It plans to merge its WebileApps and Hexagram subsidiaries into the parent, subject to approvals including the company law tribunal.",
+     "when": "Application filed October 15, 2026",
+     "quote": "On October 15, 2026, the Company has filed necessary applications in respect of the aforementioned Composite Scheme with the Hon’ble National Company Law Tribunal",
+     "page": 52
+    },
+    {
+     "plan": "It says it will keep investing in AI-led platforms and scaling the international business.",
+     "when": "second half of fiscal 2027",
+     "quote": "As we move into the second half of fiscal 2027, we remain focused on disciplined execution, scaling our international business, and investing in Al-led platforms",
+     "page": 2
+    }
+   ],
+   "dropped": 0
+  }
+ },
+ "promises": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=c4d03bf1-11d1-4073-98e0-33eff7d6300d.pdf",
+  "latest": "2026-11",
+  "calls": 3,
+  "reading": {
+   "promises": [
+    {
+     "promise": "The company's EBITDA margin, including the acquired Ascent business, would be held at 40% by the end of the year.",
+     "by": "by the end of this year",
+     "outcome": "on track",
+     "now": "Management still targets ending the year at a consolidated margin of 40% including Ascent.",
+     "nowQuote": "That is the aim that we are targeting that we will end the year including Ascent with a consolidated EBITDA margin of 40%.",
+     "nowPage": 7,
+     "quote": "We will maintain 40% threshold including Ascent by the end of this year.",
+     "page": 12,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/41a3ca96-1c84-46c9-a004-8a384facdd01.pdf"
+    },
+    {
+     "promise": "Ascent's EBITDA margin would reach double digits.",
+     "by": "in the next 12 months",
+     "outcome": "on track",
+     "now": "Management hopes to reach a double-digit EBITDA margin at Ascent in the next couple of quarters.",
+     "nowQuote": "We hope to hit double-digit EBITDA numbers in the next couple of quarters or so.",
+     "nowPage": 4,
+     "quote": "I think we said double digits we will accomplish in the next 12 months.",
+     "page": 18,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/41a3ca96-1c84-46c9-a004-8a384facdd01.pdf"
+    },
+    {
+     "promise": "Dependence on domestic mutual funds would fall below 50% of revenue, sooner than the original 5-year plan.",
+     "by": "sooner than a 5-year period",
+     "outcome": "on track",
+     "now": "Market-linked mutual fund revenue is just under 52%, and management expects 50% in the next two to three quarters.",
+     "nowQuote": "mutual funds share of revenue purely from the standpoint of AUM driven revenue is just under 52%. I expect this number to get to 50% into the next two to three quarters",
+     "nowPage": 7,
+     "quote": "And we said that we'll get to under 50% over a 5-year period. We believe that we'll be able to beat that sooner than we had anticipated",
+     "page": 11,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/38914efd-3b3b-4483-887c-9fe060df7ff7.pdf"
+    },
+    {
+     "promise": "International revenue would grow a little over 60% without Ascent and a little over 70% with it.",
+     "by": "into this year",
+     "outcome": "dropped",
+     "now": "The latest call does not repeat these international growth targets.",
+     "quote": "organic revenue to grow a little over 60% plus into this year, and the overall international revenue to be a little over 70%, including that of Ascent",
+     "page": 7,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/38914efd-3b3b-4483-887c-9fe060df7ff7.pdf"
+    },
+    {
+     "promise": "EBITDA would grow 17% to 20% and profit after tax 12% to 15% this year.",
+     "by": "this year",
+     "outcome": "on track",
+     "now": "Management says it does not need to change its estimates unless the market downturn continues for long.",
+     "nowQuote": "despite the headwinds, I am still confident that we do not have to change any of the estimates at this point in time",
+     "nowPage": 7,
+     "quote": "we have visibility for EBITDA growth closer to 20%, anywhere between 17% to 20%, and our PAT numbers anywhere between 12% to 15%.",
+     "page": 20,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/41a3ca96-1c84-46c9-a004-8a384facdd01.pdf"
+    },
+    {
+     "promise": "Cost-saving steps would lift margins sizably from Q2 onwards.",
+     "by": "Q2 onwards",
+     "outcome": "delivered",
+     "now": "The EBITDA margin moved from about 34% to about 40%, helped by international scale and automation.",
+     "nowQuote": "the overall margin moving from about 34% to 40% thereabout on EBITDA profile",
+     "nowPage": 5,
+     "quote": "we expect Q2 onwards there should be sizable expansion on the margins.",
+     "page": 11,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/41a3ca96-1c84-46c9-a004-8a384facdd01.pdf"
+    },
+    {
+     "promise": "The next big rebuild of the mutual fund platform, FinEx, would automate at least three large processes.",
+     "by": "by the end of this calendar year",
+     "outcome": "on track",
+     "now": "About 30% to 35% is deployed and nearly all the new platforms are due by the end of Q4, with no restatement of the calendar-year milestone.",
+     "nowQuote": "we have already deployed about 30% to 35% of the total use case and have seen some benefits associated with that. Again, by end of Q4 this fiscal year, we would have rolled out nearly all",
+     "nowPage": 6,
+     "quote": "as a part of FinEx will happen by the end of this calendar, where we would have substantively automated at least three large processes",
+     "page": 14,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/41a3ca96-1c84-46c9-a004-8a384facdd01.pdf"
+    },
+    {
+     "promise": "The part of the mutual fund fee rate that depends on pricing would stabilise.",
+     "by": "rather soon",
+     "outcome": "delivered",
+     "now": "The client contracts have been negotiated and pricing is now consistent.",
+     "nowQuote": "those contracts have been closed and negotiated, and hence, there is a consistency on the pricing.",
+     "nowPage": 8,
+     "quote": "So, yield stabilization pertaining to the price, I do believe we will achieve rather soon.",
+     "page": 13,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/41a3ca96-1c84-46c9-a004-8a384facdd01.pdf"
+    },
+    {
+     "promise": "Work on connecting the company's fund accounting platform with BlackRock's Aladdin system, and winning business from it, would start.",
+     "by": "in a couple of quarters",
+     "outcome": "dropped",
+     "now": "The latest call does not mention Aladdin.",
+     "quote": "integration as well as into the business development activity should start in a couple of quarters soon.",
+     "page": 23,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/38914efd-3b3b-4483-887c-9fe060df7ff7.pdf"
+    }
+   ],
+   "shifts": [
+    {
+     "point": "The revenue growth figure of 23% to 24% given for the year in April is no longer quoted; the latest call speaks of a lower long-running range.",
+     "quote": "we have a reasonable line of visibility to get to about 23% to 24% top line growth into the coming year.",
+     "page": 10,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/38914efd-3b3b-4483-887c-9fe060df7ff7.pdf"
+    },
+    {
+     "point": "The profit outlook has been raised since April, when management expected slower EBITDA and profit growth than it now stands by.",
+     "quote": "EBITDA, we expect it to be around 16% to 17% and a PAT little around 10% growth is what we expect to see into the coming year.",
+     "page": 10,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/38914efd-3b3b-4483-887c-9fe060df7ff7.pdf"
+    },
+    {
+     "point": "Ascent catching up with the company's own margins was called a 3-year plan in February; it was later stretched, and the latest call places it further out.",
+     "quote": "you do not see Ascent numbers kind of meeting KFintech's into immediate future, but it is definitely a 3-year plan",
+     "page": 12,
+     "saidOn": "2026-02",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/25ea58b9-bbe5-41d6-b047-2b372bb6792b.pdf"
+    },
+    {
+     "point": "In February management expected technology costs to rise as payroll fell; it now says sharply higher cloud and computing costs are cancelling out a good part of the productivity gains.",
+     "quote": "I expect the payroll cost to probably come down, but that will have a compensatory cost escalation in the form of technology.",
+     "page": 11,
+     "saidOn": "2026-02",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/25ea58b9-bbe5-41d6-b047-2b372bb6792b.pdf"
+    },
+    {
+     "point": "For the international business without Ascent, the very high growth figure given in April gave way in July to a much lower pace.",
+     "quote": "our confidence to continue to grow these businesses over a 30% clip.",
+     "page": 5,
+     "saidOn": "2026-07",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/41a3ca96-1c84-46c9-a004-8a384facdd01.pdf"
+    }
+   ],
+   "dropped": 0
+  }
+ },
+ "web": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "searched": 8,
+  "unanswered": 0,
+  "headlines": 70,
+  "opened": 21,
+  "documents": [
+   "Motilal Oswal note",
+   "Computer Age Management Services presentation",
+   "Computer Age Management Services con-call"
+  ],
+  "reading": {
+   "facts": [
+    {
+     "what": "Mint reported in May, citing people familiar, that KFin has been offering select new mutual fund houses discounted or zero fees in their first years to win them.",
+     "so": "KFin is giving up price to win new clients in a market where clients rarely switch once signed.",
+     "kind": "pricing",
+     "quote": "KFin Technologies has been offering select new asset management companies (AMCs) a discounted or zero-fee pricing structure in their initial years",
+     "publisher": "Livemint",
+     "date": "2026-05-08",
+     "url": "https://www.livemint.com/industry/kfin-technologies-zero-fee-strategy-amcs-rta-market-11778125785189.html",
+     "title": "KFin’s zero-fee push meets the limits of India’s sticky RTA market"
+    },
+    {
+     "what": "Between FY24 and FY26, KFin net added two operating mutual fund houses while its rival CAMS added five.",
+     "so": "The cheaper pricing has not yet shown up in client wins against the larger rival.",
+     "kind": "competition",
+     "quote": "Between FY24 and FY26, KFin net added two new AMCs which are operational, while rival Computer Age Management Services Ltd (CAMS) added five",
+     "publisher": "Livemint",
+     "date": "2026-05-08",
+     "url": "https://www.livemint.com/industry/kfin-technologies-zero-fee-strategy-amcs-rta-market-11778125785189.html",
+     "title": "KFin’s zero-fee push meets the limits of India’s sticky RTA market"
+    },
+    {
+     "what": "Mint reported in May that four of the five largest fund houses use CAMS and only Nippon India Mutual Fund among them uses KFin.",
+     "so": "KFin gets less of the growth of the biggest fund houses and leans on one large client among them.",
+     "kind": "customers",
+     "quote": "Four of the five largest AMCs by assets are associated with CAMS. Only Nippon India Mutual Fund is associated with KFin Technologies.",
+     "publisher": "Livemint",
+     "date": "2026-05-08",
+     "url": "https://www.livemint.com/industry/kfin-technologies-zero-fee-strategy-amcs-rta-market-11778125785189.html",
+     "title": "KFin’s zero-fee push meets the limits of India’s sticky RTA market"
+    },
+    {
+     "what": "Motilal Oswal wrote in July that part of KFin's fall in mutual fund fee rate came from money set aside for an upcoming fund house contract renewal.",
+     "so": "A coming renewal is already expected to lower what KFin earns from a client.",
+     "kind": "pricing",
+     "quote": "with the balance reflecting provisions for an upcoming AMC contract renewal, partly offset by a favorable equity mix.",
+     "publisher": "Motilal Oswal note",
+     "date": "2026-07-28",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/07/20260728160837_KFin-Technologies_28072026_Motilal-Oswal.pdf",
+     "title": "Buy KFin Technologies; target of Rs 1150: Motilal Oswal"
+    },
+    {
+     "what": "According to Motilal Oswal's July note, KFin has set money aside for possible price concessions to clients as its infrastructure costs rise.",
+     "so": "Clients are in a position to ask for lower prices just as costs are going up.",
+     "kind": "pricing",
+     "quote": "Pricing discussions with clients will be balanced against rising infrastructure costs. The company has conservatively provided for potential pricing concessions, with any unused …",
+     "publisher": "Motilal Oswal note",
+     "date": "2026-07-28",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/07/20260728160837_KFin-Technologies_28072026_Motilal-Oswal.pdf",
+     "title": "Buy KFin Technologies; target of Rs 1150: Motilal Oswal"
+    },
+    {
+     "what": "Rival CAMS said in October that a couple of its large fund house customers come up for renewal next year and it would not comment on the outcome.",
+     "so": "Large contract renewals in this two-player market could reset the price level that KFin also faces.",
+     "kind": "pricing",
+     "quote": "next year, there is obviously a renewal that is going to happen with a couple of these large customers.",
+     "publisher": "Computer Age Management Services con-call",
+     "date": "2026-11",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f55105f6-561d-4b8a-8ca2-bbe8d1ec3853.pdf",
+     "title": "Computer Age Management Services earnings call"
+    },
+    {
+     "what": "Rival CAMS said in October that fund houses still push for lower fee rates by pointing to how much their assets have grown.",
+     "so": "Asset growth does not pass fully into registrar revenue because clients bargain for a share of it.",
+     "kind": "pricing",
+     "quote": "the price question has always been, the first vector has been that, look, market has grown 19%, we've grown 23%, we should get something extra.",
+     "publisher": "Computer Age Management Services con-call",
+     "date": "2026-11",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f55105f6-561d-4b8a-8ca2-bbe8d1ec3853.pdf",
+     "title": "Computer Age Management Services earnings call"
+    },
+    {
+     "what": "Rival CAMS reported in October that it was appointed by InCred Money AMC, taking its roster to 32 of 64 licensed fund houses.",
+     "so": "CAMS is still winning new fund houses that KFin also competes for.",
+     "kind": "competition",
+     "quote": "InCred Money AMC appointed CAMS as its MFRTA, expanding CAMS’ client roster to 32 out of 64 licensed AMCs",
+     "publisher": "Computer Age Management Services presentation",
+     "date": "2026-11",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ae29c181-f576-49a7-ada1-5e1da3832ae0.pdf",
+     "title": "Computer Age Management Services investor presentation"
+    },
+    {
+     "what": "Rival CAMS reported in October that its alternative fund business won 54 new mandates.",
+     "so": "The rival is pushing hard in alternative funds, one of the areas KFin is counting on to diversify.",
+     "kind": "competition",
+     "quote": "With AuM exceeding ₹3.3 lakh crore, the business secured 54 new mandates, including 15 marquee client relationships",
+     "publisher": "Computer Age Management Services presentation",
+     "date": "2026-11",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ae29c181-f576-49a7-ada1-5e1da3832ae0.pdf",
+     "title": "Computer Age Management Services investor presentation"
+    },
+    {
+     "what": "KFin's finance chief said in October that Ascent, its acquired fund administrator, earns an EBITDA margin of about 8% and should reach 10% by the fourth quarter of FY27.",
+     "so": "The acquired overseas business earns far less per rupee of sales than the core and holds down group margins.",
+     "kind": "operations",
+     "quote": "Its EBITDA margin stands at about 8%, and KFin Technologies expects this to improve to 10% by the fourth quarter of FY27.",
+     "publisher": "CNBC TV18",
+     "date": "2026-10-27",
+     "url": "https://www.cnbctv18.com/market/earnings/kfin-technologies-q2-results-fy27-revenue-growth-outlook-international-business-20020284.htm",
+     "title": "KFin Technologies expects 18-20% revenue growth in FY27, targets 30% international growth"
+    },
+    {
+     "what": "KFin has bought a majority of Singapore's Ascent Fund Services and is to buy the remaining 49% in three phases between FY28 and FY30, depending on Ascent's profits.",
+     "so": "KFin has further payments ahead for this overseas expansion.",
+     "kind": "deal",
+     "quote": "The remaining 49% stake will be bought in three phases between FY28 and FY30, depending on Ascent’s profit performance.",
+     "publisher": "Kotak Neo",
+     "date": "2026-05-22",
+     "url": "https://www.kotakneo.com/news/market-news/kfintech-ascent-acquisition-global-expansion/",
+     "title": "KFintech Acquires Ascent to Boost Global Expansion"
+    },
+    {
+     "what": "CNBC reported in August that promoter General Atlantic sold an 8.75% stake in KFin through a ₹1,400 crore block deal.",
+     "so": "The controlling shareholder has been reducing its holding and has no lock-in on the rest.",
+     "kind": "deal",
+     "quote": "sold an 8.75% stake through a ₹1,400 crore block deal.",
+     "publisher": "CNBC TV18",
+     "date": "2026-08-21",
+     "url": "https://www.cnbctv18.com/business/companies/kfin-tech-general-atlantic-block-deal-stake-reduction-guidance-earnings-ipos-bfsi-sip-19974337.htm",
+     "title": "KFin Tech: General Atlantic cuts stake after ₹1,400 crore block deal; CFO reaffirms guidance"
+    },
+    {
+     "what": "KFin's finance chief said in August that domestic mutual fund revenue should grow 11-12% and issuer services 12-15% in FY27, below past rates, partly because of fewer corporate actions.",
+     "so": "Both established Indian businesses are slowing, so growth depends more on overseas and newer lines.",
+     "kind": "demand",
+     "quote": "expects domestic mutual fund revenue to grow 11-12% and issue solutions revenue to grow 12-15% in the financial year 2026-27 , below past growth rates, partly because fewer …",
+     "publisher": "CNBC TV18",
+     "date": "2026-08-21",
+     "url": "https://www.cnbctv18.com/business/companies/kfin-tech-general-atlantic-block-deal-stake-reduction-guidance-earnings-ipos-bfsi-sip-19974337.htm",
+     "title": "KFin Tech: General Atlantic cuts stake after ₹1,400 crore block deal; CFO reaffirms guidance"
+    },
+    {
+     "what": "SEBI ordered a penalty of Rs 10,00,000 on KFin in November over a share transmission and demat request it processed as registrar.",
+     "so": "A processing lapse in registrar work brings regulatory action, and KFin is still weighing a legal challenge.",
+     "kind": "regulation",
+     "quote": "SEBI has passed an adjudication order in the matter of Vanita Krishnakant Gandhi, imposing a monetary penalty of Rs 10,00,000 on the company",
+     "publisher": "Kalkine India",
+     "date": "2026-11-25",
+     "url": "https://www.kalkine.co.in/article/announcements/kfin-technologies-nsekfintech-what-does-the-sebi-penalty-order-mean-for-shareholders",
+     "title": "KFin Technologies SEBI Penalty Order: Key Facts for Investors"
+    },
+    {
+     "what": "Motilal Oswal reported in July that KFin's share of listed company issuers fell to about 50% from about 54% because of client market-value movements, not lost clients.",
+     "so": "The headline share in issuer services can move with client share prices rather than with wins or losses.",
+     "kind": "competition",
+     "quote": "The temporary decline in issuer market share (to ~50% from ~54%) was due to client market-cap movements rather than client losses.",
+     "publisher": "Motilal Oswal note",
+     "date": "2026-07-28",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/07/20260728160837_KFin-Technologies_28072026_Motilal-Oswal.pdf",
+     "title": "Buy KFin Technologies; target of Rs 1150: Motilal Oswal"
+    },
+    {
+     "what": "Motilal Oswal reported in July that KFin won a big-data analytics mandate of INR250m to be delivered over 18 months.",
+     "so": "It adds technology income that does not depend on market levels.",
+     "kind": "customers",
+     "quote": "Secured a large INR250m big-data analytics mandate (to be executed over the next 18 months)",
+     "publisher": "Motilal Oswal note",
+     "date": "2026-07-28",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/07/20260728160837_KFin-Technologies_28072026_Motilal-Oswal.pdf",
+     "title": "Buy KFin Technologies; target of Rs 1150: Motilal Oswal"
+    },
+    {
+     "what": "KFin's finance chief said in August that it would join a larger round of international tenders between January and March 2027.",
+     "so": "Overseas contract wins from these tenders would decide how fast the non-India business grows.",
+     "kind": "strategy",
+     "quote": "The company plans to participate in a larger round of international requests for proposals between January and March 2027, which Mathur said could lead to bigger contract wins.",
+     "publisher": "CNBC TV18",
+     "date": "2026-08-21",
+     "url": "https://www.cnbctv18.com/business/companies/kfin-tech-general-atlantic-block-deal-stake-reduction-guidance-earnings-ipos-bfsi-sip-19974337.htm",
+     "title": "KFin Tech: General Atlantic cuts stake after ₹1,400 crore block deal; CFO reaffirms guidance"
+    },
+    {
+     "what": "In December KFin widened Praveen Shankaran's role as COO to cover alternative funds, global fund services, wealth, pension and GIFT City operations.",
+     "so": "Most of the newer growth businesses now sit under one operating head alongside domestic fund services.",
+     "kind": "people",
+     "quote": "he assumes additional responsibility for heading Alternative Investment Funds, Global Fund Services, Wealth Solutions, National Pension System, and GIFT City operations.",
+     "publisher": "scanx.trade",
+     "date": "2026-12-11",
+     "url": "https://scanx.trade/stock-market-news/companies/kfin-technologies-appoints-shankaran-roche-coos/58546650",
+     "title": "KFin Technologies appoints Shankaran and Roche as COOs"
+    }
+   ],
+   "brokers": [
+    {
+     "who": "Motilal Oswal",
+     "view": "Upgraded to Buy with a one-year target of INR 1,150, valuing the share at 39 times its FY28 earnings per share estimate.",
+     "quote": "Our one-year TP of INR 1,150 is based on a 39x FY28 EPS multiple.",
+     "publisher": "Motilal Oswal note",
+     "date": "2026-07-28",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/07/20260728160837_KFin-Technologies_28072026_Motilal-Oswal.pdf",
+     "title": "Buy KFin Technologies; target of Rs 1150: Motilal Oswal"
+    },
+    {
+     "who": "Motilal Oswal",
+     "view": "The note of 27 July was written with the share at INR949.",
+     "quote": "1QFY27 Results Update | Sector: Financials KFin Technologies CMP: INR949",
+     "publisher": "Motilal Oswal note",
+     "date": "2026-07-28",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/07/20260728160837_KFin-Technologies_28072026_Motilal-Oswal.pdf",
+     "title": "Buy KFin Technologies; target of Rs 1150: Motilal Oswal"
+    },
+    {
+     "who": "Motilal Oswal",
+     "view": "Kept its estimates and expects revenue, EBITDA and profit to compound at 22%, 22% and 18% over FY26-28, so profit grows more slowly than sales.",
+     "quote": "we project the company to deliver a revenue/EBITDA/PAT CAGR of 22%/22%/18% over FY26–28E.",
+     "publisher": "Motilal Oswal note",
+     "date": "2026-07-28",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/07/20260728160837_KFin-Technologies_28072026_Motilal-Oswal.pdf",
+     "title": "Buy KFin Technologies; target of Rs 1150: Motilal Oswal"
+    },
+    {
+     "who": "Motilal Oswal",
+     "view": "The upgrade rests on domestic mutual fund momentum, an issuer services pipeline and international margins slowly improving enough to lift group margins.",
+     "quote": "continued momentum in the domestic MF business, 2) a robust pipeline for the issuer solutions business, and 3) gradually improving margins of the international business",
+     "publisher": "Motilal Oswal note",
+     "date": "2026-07-28",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/07/20260728160837_KFin-Technologies_28072026_Motilal-Oswal.pdf",
+     "title": "Buy KFin Technologies; target of Rs 1150: Motilal Oswal"
+    },
+    {
+     "who": "Jefferies",
+     "view": "Buy; it expects little harm from the reset of investor identity check (KRA) charges because KFin's business there is new and small.",
+     "quote": "For KFin Technologies, the impact is expected to be minimal because its KYC business is relatively new and small.",
+     "publisher": "The Financial Express",
+     "date": "2026-03-03",
+     "url": "https://www.financialexpress.com/market/cams-vs-kfin-tech-vs-cdsl-jefferies-sees-up-to-41-upside-in-two-stocks-but-cautious-on-one-do-you-own-it-4160276/",
+     "title": "CAMS vs KFin Tech vs CDSL: Jefferies sees up to 41% upside in two stocks but cautious on one – do you own it?"
+    },
+    {
+     "who": "Jefferies",
+     "view": "In July it read the first quarter as better than it had expected, led by issuer services and international revenue.",
+     "quote": "the company's EBITDA came in 6% above the brokerage's estimates and was led by better-than-expected topline in issuer registrar and transfer agent and international segments.",
+     "publisher": "CNBC TV18",
+     "date": "2026-07-27",
+     "url": "https://www.cnbctv18.com/market/kfin-tech-share-price-q1-result-reaction-ascent-acquisition-impact-jefferies-sees-31-percent-upside-19954275.htm",
+     "title": "Kfin Technologies shares gain nearly 5% as high costs drag Q1 profitability, Ascent acquisition weighs"
+    },
+    {
+     "who": "Jefferies",
+     "view": "It said the mutual fund fee rate was in line with its estimate but lower than the quarter before because exchange-traded funds were a bigger share of assets.",
+     "quote": "Its mutual fund RTA yield of 3.19 bps was in-line with Jefferies' estimates, but was sequentially lower due to higher share of ETF AUM",
+     "publisher": "CNBC TV18",
+     "date": "2026-07-27",
+     "url": "https://www.cnbctv18.com/market/kfin-tech-share-price-q1-result-reaction-ascent-acquisition-impact-jefferies-sees-31-percent-upside-19954275.htm",
+     "title": "Kfin Technologies shares gain nearly 5% as high costs drag Q1 profitability, Ascent acquisition weighs"
+    },
+    {
+     "who": "Axis Capital",
+     "view": "Buy; expects KFin to grow faster than peers because of overseas expansion and a favourable client mix.",
+     "quote": "KFin Technologies is expected to see faster growth driven by international expansion and a favourable client mix",
+     "publisher": "The Financial Express",
+     "date": "2026-04-16",
+     "url": "https://www.financialexpress.com/market/cams-kfin-tech-vs-nsdl-cdsl-axis-capital-sees-up-to-26-upside-in-2-stocks-but-limited-gains-in-2-market-backbone-4208895/",
+     "title": "CAMS, KFin Tech Vs NSDL, CDSL: Axis Capital sees up to 26% upside in 2 stocks but limited gains in 2 market ‘backbone’"
+    },
+    {
+     "who": "Citi",
+     "view": "After upgrading to Buy last October, it argued KFin faces less fee pressure than CAMS because mutual funds are a smaller part of its revenue.",
+     "quote": "KFintech faces less pricing pressure than its rival CAMS, since mutual fund-linked revenues form only about half of its total compared with roughly 75% for CAMS.",
+     "publisher": "Kotak Neo",
+     "date": "2026-05-22",
+     "url": "https://www.kotakneo.com/news/market-news/kfintech-ascent-acquisition-global-expansion/",
+     "title": "KFintech Acquires Ascent to Boost Global Expansion"
+    },
+    {
+     "who": "Bonanza (Khushi Mistry)",
+     "view": "Says the discounts to new fund houses are not large enough to hurt the numbers, as margin growth stays within guidance.",
+     "quote": "The discount being given is not a very large amount right now. If it were large, we would see a clear impact in the numbers.",
+     "publisher": "Livemint",
+     "date": "2026-05-08",
+     "url": "https://www.livemint.com/industry/kfin-technologies-zero-fee-strategy-amcs-rta-market-11778125785189.html",
+     "title": "KFin’s zero-fee push meets the limits of India’s sticky RTA market"
+    }
+   ],
+   "dropped": 0
+  }
+ }
+}

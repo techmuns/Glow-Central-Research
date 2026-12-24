@@ -421,7 +421,7 @@ const oversized = await handleResearch(
   new Request('https://dashboard.example/api/research', {
     method: 'POST',
     headers: { origin: 'https://dashboard.example', 'content-type': 'application/json' },
-    body: 'x'.repeat(180_001),
+    body: 'x'.repeat(260_001),
   }),
   { MUNS_TOKEN: 'muns-session-token-value' }
 );

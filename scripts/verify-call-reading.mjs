@@ -73,6 +73,14 @@ await test('the report’s block names its source, keeps management’s words an
 });
 
 const doc = (type, url) => ({ type, url });
+await test('the hard questions analysts asked are kept with how well they were answered', () => {
+  const { reading } = parseCallReading(ANSWER);
+  assert.ok(reading.pressed.length >= 5 && reading.pressed.every((i) => ['yes', 'partly', 'no'].includes(i.settled) && i.quote.length > 12));
+  assert.match(callBrief(reading), /Ascent's employee costs/);
+  const old = answer(); delete old.pressed;
+  assert.deepEqual(parseCallReading(JSON.stringify(old)).reading.pressed, [], 'an answer without them is still a reading');
+});
+
 await test('the newest transcript is chosen, and a later call without one is named', () => {
   const rows = [
     { ticker: 'KFINTECH', date: '2026-08-01', documents: [doc('Transcript', 'https://www.bseindia.com/a.pdf')] },
@@ -121,7 +129,7 @@ await test('one transcript is read once for the whole desk; looking is free', as
   assert.equal(seen.model.length, 1, 'two readers at once pay once');
   const body = seen.model[0];
   assert.match(JSON.stringify(body.system), /reading ONE earnings-call transcript/, 'its own instructions, not AI Read’s');
-  assert.equal(body.max_tokens, 8000);
+  assert.equal(body.max_tokens, 10_000);
   assert.match(JSON.stringify(body.messages), /"type":"document"/, 'the PDF itself is sent, whole');
   assert.equal((await store.read(KFIN)).stored, true);
   const saved = await store.peek(KFIN);

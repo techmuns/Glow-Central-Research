@@ -4480,7 +4480,7 @@ cover in years of revenue (labelled derived), and asks every point what it means
 For the report only (`DEEP_DIVE_BACKGROUND_RULE` in `worker/research.mjs`), the writer may use background
 knowledge of what the company does and how its industry works — every such sentence tagged `[Background]`,
 listed in the sources as the AI's general knowledge, never used for a figure, date, order, guidance or
-recent event. Ask Research keeps the stricter rule. The report question's bound is 32,000 characters.
+recent event. Ask Research keeps the stricter rule. The report question's bound is 84,000 characters.
 `verify-framework-idea-view.mjs`, `verify-research-claude.mjs` and `verify-deep-dive-question.mjs` assert it.
 **Forward-looking, not number-heavy (24 Dec 2026, client: "too number heavy and backward looking").** Compared on
 KFin (`docs/kfin-comparison/`), the old note carried 89 figures before its key-financials table and no word of
@@ -4494,6 +4494,25 @@ management's words and page. An item whose figure is not in its own quote is dro
 "No guidance given" needs a whole reading that found none. The popup's *Management guidance* box
 (`ui/call-guidance.js`) shows it for any company with a transcript; writing the report reads it first. It is
 public text, so it may be saved and printed, unlike Screener's summary below. `verify-call-reading.mjs` and
+`verify-call-guidance-ui.mjs` are the tests.
+**Company research (24 Dec 2026, GLOW-OWNED; the owner: "see presentations, broker reports, web search with and
+without keywords … don't limit it just to concall … MD&A … we don't wanna show back history calculations").** Before
+the 5-Minute Idea is written, `data/company-research.js` asks `/api/company-research` for what the desk has read
+about the company and, if it is due, starts `company-research.yml` and waits (~5 minutes the first time, then saved
+for everyone in `public/data/company-research/<TICKER>.json`). `scripts/research-company.mjs` reads the annual report
+(MD&A, letters, commitments, the auditor's points), the results deck AND any deck filed since, what management
+promised on earlier calls against the latest one, and the news with and without keywords beside brokers' notes a
+newsroom published whole, the newest rating note and the main rival's own deck and call. Rules
+(`company-research-shared.js`): a point whose quote is not word for word in its document (a presentation's
+tables: whose figures and most words are not on the page), or whose figure is not in that quote, is dropped and counted; a promise's outcome needs the latest call's own words ("dropped" needs that call
+read whole); only our one-line points
+with a short quote and the address are kept, never a document's or article's body (this repository is public). GET is
+free (looks past the deployed file are rate-limited); only POST (Generate) starts a reading, only for a company in the dashboard's own lists, at most 4 at once, 40 companies a day; an unchanged document is not read
+again; news after 21 days. The writer cites `[Filing: …]` / `[Web: publisher, date]`; `linkSources` puts each address
+in the finished report, and a label it was never given becomes `[Background]`. The question joins the sources up,
+applies a swap test, tests the view rather than defending it, reads a target's small print, judges an acquisition by
+itself, and carries no CAGR, multi-year growth or old-accounts ratio (`withoutHistory` also strips them from the data
+it is handed). `docs/kfin-comparison/` has the side-by-side with ChatGPT; `verify-company-research.mjs` and
 `verify-call-guidance-ui.mjs` are the tests.
 **Screener's own guidance summary on the popup (22 Dec 2026, G24, GLOW-OWNED; client: "copy that part
 from Screener summary … you don't have to recreate").** A box at the end of the popup

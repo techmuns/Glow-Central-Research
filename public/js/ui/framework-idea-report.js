@@ -334,7 +334,7 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
       }
       if (j.status === 'writing') {
         if (j.text) show(j.text, true);
-        else if (!shown) loading(true, j.stage === 'call' ? 'Reading the latest con-call transcript first — about a minute.' : 'Writing the report — saved for the desk even if you close this.');
+        else if (!shown) loading(true, j.stage === 'reading' ? 'Reading first: con-calls, presentation, annual report and news. About 5 minutes the first time for a company, seconds after that.' : 'Writing the report — saved for the desk even if you close this.');
         if (changed) {
           state('writing');
           say('busy', 'Writing the full report — usually 3 to 5 minutes. It’s saved for everyone when it finishes, even if you close this.');

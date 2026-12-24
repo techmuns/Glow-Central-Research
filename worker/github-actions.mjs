@@ -63,6 +63,8 @@ export const DATA_WORKFLOW = 'technicals-refresh.yml';
 export const TWITTER_WORKFLOW = 'twitter-refresh.yml';
 export const TELEGRAM_WORKFLOW = 'telegram-refresh.yml';
 export const DEPLOY_WORKFLOW = 'deploy.yml';
+// GLOW-OWNED. The documents and news behind one company's 5-Minute Idea (scripts/research-company.mjs).
+export const COMPANY_RESEARCH_WORKFLOW = 'company-research.yml';
 
 // Six seconds is generous for api.github.com, which answers in well under one when healthy. Two
 // attempts under an absolute deadline, exactly as finology.mjs does: the deadline is the promise
@@ -271,6 +273,25 @@ export async function dispatchWorkflow(fetchImpl, cfg, workflow, ref, inputs = n
   const body = inputs ? { ref, inputs } : { ref };
   await call(fetchImpl, { token, url, method: 'POST', body, deadlineAt: now() + DEADLINE_MS, now, sleepImpl });
   return { dispatched: true, run: null, ...(recoveredQueuedRunIds.length ? { recoveredQueuedRunIds } : {}) };
+}
+
+/**
+ * Start a run of a workflow whose runs are for DIFFERENT subjects, so one in flight does not make another
+ * unnecessary. The caller has already read the run list and decided (worker/company-research.mjs); the
+ * workflow's own concurrency group is the last guard.
+ */
+export async function startRun(fetchImpl, { token, owner, repo, base = API, now = Date.now, sleepImpl }, workflow, ref, inputs) {
+  const url = `${base}/repos/${owner}/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
+  await call(fetchImpl, { token, url, method: 'POST', body: { ref, inputs }, deadlineAt: now() + DEADLINE_MS, now, sleepImpl });
+}
+
+/** One committed JSON file as it is on the branch now, before any deploy has carried it; null when absent. */
+export async function committedJson(fetchImpl, { token, owner, repo, base = API, now = Date.now, ref = 'main', sleepImpl }, path) {
+  const url = `${base}/repos/${owner}/${repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}`;
+  let body;
+  try { ({ body } = await call(fetchImpl, { token, url, deadlineAt: now() + DEADLINE_MS, now, sleepImpl })); } catch (error) { if (error.code === 'not-found') return null; throw error; }
+  if (body?.encoding !== 'base64' || typeof body.content !== 'string') throw fail('GitHub did not return the file.', 'invalid-response', { url });
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(body.content.replace(/\s+/g, '')), (c) => c.charCodeAt(0))));
 }
 
 // GitHub can retain an unmaterialized request as queued after newer collections finish.

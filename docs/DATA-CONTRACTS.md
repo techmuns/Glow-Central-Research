@@ -6337,6 +6337,38 @@ company filed with the exchange. Object `call-reading:v1` on `CaptureRegistry` (
   quote. Empty guidance arrays mean the whole transcript was read and none was given.
 - Saved per document and prompt version, permanently: a company files about four transcripts a year.
 
+## Company research (GLOW-OWNED)
+
+`public/data/company-research/<TICKER>.json` ('&' is written `_AND_`) — what was read about one company for its
+5-Minute Idea. Written by `scripts/research-company.mjs` on a runner (`company-research.yml`, `workflow_dispatch` with
+`ticker`; no schedule). Rules and shapes: `public/js/data/company-research-shared.js`.
+
+- `{ schema, ticker, name, updatedAt, annual, deck, promises, web }`. Each part carries `{ version, readAt, filed,
+  url, reading }`; a part that could not be read carries `{ failedAt, reason }` beside its last good `reading`, or
+  alone when there never was one. A failure is never an empty reading.
+- `annual.reading`: `{ year, earns: [{ line, how }], edge, aims: [{ aim, by }], owed, admits, depends, flags, dropped }`;
+  `deck.reading`: `{ period, segments, position, wins, tension, plans, dropped }`, with `deck.since` for a
+  presentation filed on its own after the results; `promises.reading`: `{ promises: [{ promise, by, outcome: delivered |
+  on track | slipped | missed | dropped | too early | null, now, nowQuote, nowPage, saidOn }], shifts }`; `web.reading`:
+  `{ facts: [{ what, so, kind }], brokers: [{ who, view }] }`, each with `publisher, date, url, title`.
+- Every item has `quote` (word for word from the document; in a presentation, whose tables read out of order, its
+  figures and most of its words must be on the page; at most ~180 characters of an article or a broker's note)
+  and a page or an address. `dropped` counts items refused because their words or figures were not found. No document
+  or article body is kept: the repository is public.
+- Documents: the links on Screener's PUBLIC company page to exchange filings and rating agencies, Google News, and
+  brokers' PDFs published by Moneycontrol. Screener's paid AI summaries are never opened.
+
+| Request | Answer |
+| --- | --- |
+| `GET /api/company-research?ticker=X` | `{ ok, state: 'ready' \| 'none', research }` — the deployed file, else the branch's. Free |
+| `GET …&watch=1` | the same, or `state: 'running'` with `since`; `lastRun: { conclusion, at }` once a run has ended |
+| `POST { ticker, filedSince? }` | starts a reading when `researchDue()` (none, over 21 days, a newer rule version, or a newer filing on `filedSince`): `state: 'running'`; `reason: 'tried-recently'` for 30 minutes after a run that left nothing; `busy` past 4 at once; `day-limit` past 60 runs a day. Same-origin, rate-limited |
+
+Limits: 40 companies a day (counted on the runner), one run per company at a time, and only a company in
+`funnel-fundamentals.json` or `company-classification.json`. A second article of the same publisher and day is labelled
+`(2)`, so a label opens one article. Needs `CLAUDE_KEY` as a repository
+secret and `GH_DISPATCH_TOKEN` on the Worker; without either the report is written without it and says so.
+
 ## The shared 5-Minute Idea reports (GLOW-OWNED)
 
 One AI-written "5-minute idea" per company, generated once by any reader and read free by everyone.

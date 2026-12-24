@@ -10,10 +10,12 @@ import { el, empty } from '../core/dom.js';
 // into that tab — deep-linked to the company where the tab can seed its search. An unrecognised
 // name stays as the model wrote it: a link that went nowhere would be worse than none.
 const CITATION = /^\[Dashboard:\s*([^\]\n]+?)\s*\]$/;
+// A 5-Minute Idea also cites the documents read for it, each with its own https address (linkSources()).
+const DOCUMENT = /^\[(?:Web|Filing):\s*([^\]\n]+?)\s*\]\((https:\/\/[^)\s]+)\)$/;
 
 function appendInline(parent, text, cite = null) {
   const source = String(text || '');
-  const pattern = /(\[Dashboard:\s*[^\]\n]+\]|\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\n]+\*)/g;
+  const pattern = /(\[(?:Web|Filing):\s*[^\]\n]+\]\(https:\/\/[^)\s]+\)|\[Dashboard:\s*[^\]\n]+\]|\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\n]+\*)/g;
   let cursor = 0;
   for (const match of source.matchAll(pattern)) {
     const token = match[0];
@@ -29,7 +31,10 @@ function appendInline(parent, text, cite = null) {
         parent.appendChild(citationParent);
       } else parent.appendChild(document.createTextNode(between));
     }
-    if (citation) {
+    const doc = token.match(DOCUMENT);
+    if (doc) {
+      parent.appendChild(el('a', { class: 'research-cite', href: doc[2], title: `Open ${doc[1]}`, target: '_blank', rel: 'noopener noreferrer' }, doc[1]));
+    } else if (citation) {
       if (target?.href) {
         citationParent.appendChild(el('a', {
           class: `research-cite${target.number ? ' research-cite-number' : ''}`,
