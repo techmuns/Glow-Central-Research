@@ -2556,6 +2556,19 @@
    "quote": "NeuralGarage develops proprietary AI models for the media and entertainment industry.",
    "confidence": "high"
   },
+  "newselectricpeexpandshocco": {
+   "name": "News: ElectricPe Expands, Hocco",
+   "sector": "Ecommerce",
+   "subsector": "Recommerce",
+   "businessModel": "B2C",
+   "what": "Hocco is a used two-wheeler/vehicle buying-selling platform (recommerce)",
+   "url": "https://panasiabiz.com/121313/india-startup-news-electricpe-hocco-robocraze-2026/",
+   "publisher": "panasiabiz.com",
+   "quote": "Hocco raises ₹460 crore, and Robocraze opens a rural robotics lab in Karnataka",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-24T03:11:22.240Z"
+  },
   "newsvyomic": {
    "name": "News: VyomIC",
    "sector": "Deeptech",
@@ -5005,8 +5018,13 @@
     "name": "B2B engineering arm",
     "at": "2026-12-23T16:11:22.817Z",
     "result": "found"
+   },
+   "newselectricpeexpandshocco": {
+    "name": "News: ElectricPe Expands, Hocco",
+    "at": "2026-12-24T03:11:22.240Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-23T16:11:22.817Z"
+  "lastRunAt": "2026-12-24T03:11:22.240Z"
  }
 }
