@@ -219,32 +219,32 @@ test('[Background] sentences are labelled as the AI’s general knowledge, liste
 });
 
 test('a half-written [Background tag is held back while streaming', () => {
-  for (const tail of ['[B', '[Backgro', '[Background', '[General kno']) {
+  for (const tail of ['[B', '[Backgro', '[Background', '[General kno', '[W', '[Web: Livem', '[Fil', '[Filing: Annual rep']) {
     const md = `VERDICT: Watch — reason.\n\n## What we like\n### Sticky clients\n- Clients rarely switch ${tail}`;
-    const parsed = parseIdeaReport(md.replace(/\[[BG][A-Za-z ]{0,17}(?:\s*[:\-–][^\]\n]*)?$/, ''));
+    const parsed = parseIdeaReport(md.replace(/\[[BGFW][A-Za-z ]{0,17}(?:\s*[:\-–][^\]\n]*)?$/, ''));
     assert.ok(!textOf(toHtml(buildReportSheet(parsed, { streaming: true }))).includes('['), `"${tail}" does not flash on screen`);
   }
   const src = readFileSync(new URL('../public/js/ui/framework-idea-view.js', import.meta.url), 'utf8');
-  assert.ok(src.includes(".replace(/\\[[BG][A-Za-z ]{0,17}(?:\\s*[:\\-–][^\\]\\n]*)?$/, '')"), 'renderIdeaReport strips the same partial tag');
+  assert.ok(src.includes(".replace(/\\[[BGFW][A-Za-z ]{0,17}(?:\\s*[:\\-–][^\\]\\n]*)?$/, '')"), 'renderIdeaReport strips the same partial tag');
 });
 
 test('the writer is asked to judge the business first, not to lead with a figure', () => {
   const src = readFileSync(new URL('../public/js/data/ai-insights-live.js', import.meta.url), 'utf8');
-  assert.match(src, /const question = ideaQuestion\(\{ label, sym, brief, brokerText, kpiText, callText, callNote \}\);/, 'the writer sends this prompt');
+  assert.match(src, /const question = ideaQuestion\(\{ label, sym, brief, brokerText, kpiText, callText, callNote, researchText, researchNote, rivalsText, priceText \}\);/, 'the writer sends this prompt');
   const prompt = ideaQuestion({ label: 'Acme', sym: 'ACME' });
   assert.ok(!/Lead with the SPECIFIC figure/i.test(prompt), 'the old "lead with the figure" rule is gone');
   assert.ok(!/Trades at 17x earnings/.test(prompt), 'no valuation line is offered as a model "what we like" point');
-  assert.match(prompt, /Judgement first, then proof\. Open every point with a plain-English view about the business/);
-  assert.match(prompt, /Look forward\. Every point must tell the reader what it means for the next three to five years/);
-  assert.match(prompt, /No arithmetic for its own sake\. "Profit grew faster than sales"/);
+  assert.match(prompt, /Judgement first, then proof\. Open each point with the view, then the evidence/);
+  assert.match(prompt, /Look forward\. Every point must say what it means from here on/);
+  assert.match(prompt, /NO BACK-HISTORY MATHS\. .* Never state a CAGR, a multi-year growth rate/);
   assert.match(prompt, /divide it by the last full year's revenue and state the cover in years, labelled "derived"/);
   assert.match(prompt, /one to two years gives strong visibility and is a strength; an order book that takes four to five years or more/);
   assert.match(prompt, /Valuation belongs in the Valuation section ONLY/);
-  for (const h of ['## Executive summary', '## The business', '## Where growth comes from', '## The big debate', '## Investment thesis', '## Latest announcement vs thesis', '## What we like', '## What we don\'t like', '## Valuation', '## Key financials', '## What to watch']) assert.ok(prompt.includes(h), `asks for ${h}`);
+  for (const h of ['## Executive summary', '## The business', '## Against its rivals', '## Where growth comes from', '## Management\'s promises', '## The big debate', '## Investment thesis', '## Latest announcement vs thesis', '## What we like', '## What we don\'t like', '## Valuation', '## Key financials', '## What to watch']) assert.ok(prompt.includes(h), `asks for ${h}`);
   assert.ok(prompt.indexOf('## What we don\'t like') < prompt.indexOf('## Valuation'), 'valuation comes after the two columns');
   assert.match(prompt, /end every sentence that rests on it with \[Background\]\. Never use background knowledge for a number, a date, an order, guidance or a recent event/);
   assert.ok(!/\b(my|our)\b/i.test(prompt) && !/we hold|do we have|i own|we own/i.test(prompt), 'nothing in it trips the private-portfolio gate');
-  assert.ok(prompt.length < 9_000, `the template stays well inside the 32,000-character deep-dive question bound (${prompt.length})`);
+  assert.ok(prompt.length < 18_500, `the template leaves room for what was read inside the 84,000-character deep-dive question bound (${prompt.length})`);
 });
 
 // 24 Dec 2026 (client: "too number heavy and backward looking. It's not forward looking"). The fixture is the
@@ -272,13 +272,41 @@ test('forward-looking: growth engines and the debate are boxes of their own, eac
 
 test('the writer has a figure budget, uses management’s guidance as a claim, and may not make up a price', () => {
   const prompt = ideaQuestion({ label: 'Acme', sym: 'ACME', callNote: 'No con-call transcript is on record for this company.' });
-  assert.match(prompt, /FIGURE BUDGET\. At most one figure in a bullet, most bullets with none/);
-  assert.match(prompt, /Never write a history \("rose from X in one year to Y in another"\)/);
+  assert.match(prompt, /FIGURES\. In sentences, at most two in any one bullet or paragraph/);
   assert.match(prompt, /Weigh management, do not repeat it/);
   assert.match(prompt, /Never make up a price/);
   assert.match(prompt, /MANAGEMENT ON THE LATEST CON-CALL: not available for this report \(No con-call transcript is on record for this company\)/);
   const withCall = ideaQuestion({ label: 'Acme', sym: 'ACME', callText: 'MANAGEMENT ON THE LATEST CON-CALL (Acme, Q2 FY27)', brief: 'FUNDAMENTALS x' });
   assert.ok(withCall.includes('MANAGEMENT ON THE LATEST CON-CALL (Acme, Q2 FY27)') && !withCall.includes('not available for this report') && withCall.includes('FUNDAMENTALS x'));
+});
+
+// 24 Dec 2026, later: "don't limit it just to concall … MD&A … web search … we don't wanna show back history
+// calculations, for example revenue CAGR … the client can see that on Screener as well".
+test('the writer is told to join the sources up, and is not handed past growth to repeat', () => {
+  const prompt = ideaQuestion({ label: 'Acme', sym: 'ACME', researchNote: 'the documents were still being read.' });
+  assert.match(prompt, /JOIN THE SOURCES UP/);
+  assert.match(prompt, /THE SWAP TEST\. Put a rival's name in place of Acme/);
+  assert.match(prompt, /ANNUAL REPORT, PRESENTATIONS, EARLIER CALLS AND NEWS: not read for this report \(the documents were still being read\)/);
+  const read = ideaQuestion({ label: 'Acme', sym: 'ACME', researchText: "THE COMPANY'S OWN ANNUAL REPORT (Acme, FY26)", brief: 'FUNDAMENTALS (Screener)\nRatios: P/E 48\nCompounded growth: sales 3y 20%\nAnnual by year (FY25 / FY26):\n  Sales ₹cr: 1 / 2\n  OPM %: 4 / 5\nScreener pros: Almost debt free; Good profit growth of 28.6% CAGR over last 5 years\nCash: free cash flow last year ₹3 cr', kpiText: 'SECTOR KPIs\n- Folios, quarterly: Jun 2026 4\n- Folios, yearly: FY24 1; FY25 2' });
+  assert.ok(read.includes("THE COMPANY'S OWN ANNUAL REPORT (Acme, FY26)") && !read.includes('not read for this report'));
+  for (const gone of ['Compounded', 'Annual by year', 'Sales ₹cr', 'OPM %', 'CAGR over last', 'yearly:']) assert.ok(!read.slice(read.indexOf('Before you finish')).includes(gone), `${gone} is on the screen beside the note, not in the note`);
+  for (const kept of ['P/E 48', 'Almost debt free', 'free cash flow last year', 'Folios, quarterly']) assert.ok(read.includes(kept), kept);
+});
+
+test('a filing or an article opens the document it was read from; rivals and promises have boxes of their own', () => {
+  const url = 'https://www.livemint.com/a%28b%29.html';
+  const md = `VERDICT: Watch — reason [Filing: Annual report FY26](https://x.in/ar.pdf).\n\n## The business\nIt runs registries.\n\n## Against its rivals\n- **CAMS:** Offers lower fees [Web: Livemint, 8 May 2026](${url}).\n\n## Management’s promises\nThe record is mixed.\n\n| What management promised | By when | What the record says | Believe it? |\n| --- | --- | --- | --- |\n| 40% margin | FY27 | Reached once [Dashboard: Con-call] | Partly: needs markets |\n| Ascent at 20% | FY28 | Moved twice | Doubtful, slipped |\n\n## What we like\n### Sticky clients\n- Clients stay [Web: Livemint, 8 May 2026](${url}) and [Web: Unlinked, 1 May 2026].\n`;
+  const p = parseIdeaReport(md);
+  assert.deepEqual(p.sections.map((s) => s.kind), ['business', 'rivals', 'promises', 'like']);
+  const html = toHtml(buildReportSheet(p, { resolve: ({ name }) => (/con-call/i.test(name) ? { href: '#/research/concall?company=ACME' } : null) }));
+  const text = textOf(html);
+  assert.ok(!/\[(?:Web|Filing)|\]\(|https:/.test(text), `no bracket or address leaks into the prose: ${text}`);
+  assert.equal(count(html, new RegExp(`class="fwi-src-n"`, 'g')), 4, 'each document is listed once');
+  assert.ok(html.includes(`href="${url}" target="_blank" rel="noopener noreferrer"`), 'the article opens in a new tab');
+  assert.ok(text.includes('Livemint, 8 May 2026') && text.includes('Annual report FY26'));
+  assert.deepEqual([...html.matchAll(/data-fwi-belief="(\w+)">(\w+)/g)].map((m) => m[2]), ['Partly', 'Doubtful']);
+  assert.ok(html.indexOf('fwi-business') < html.indexOf('fwi-rivals') && html.indexOf('fwi-rivals') < html.indexOf('fwi-promises') && html.indexOf('fwi-promises') < html.indexOf('fwi-cols'));
+  assert.ok(html.indexOf('fwi-table') < html.indexOf('The record is mixed'), 'the promises table comes before the comment on it');
 });
 
 test('dates print readably', () => {

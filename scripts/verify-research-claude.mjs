@@ -301,13 +301,14 @@ try {
   assert(!/every bullet carries a figure/.test(deepContract), 'no rule forces a figure into every bullet');
   assert.match(deepContract, /never with more figures than QUESTION allows/, 'the report’s own figure budget is not overruled');
   // The business-first template plus its brief can pass 12,000 characters, and since 24 Dec 2026 it carries
-  // management's guidance from the con-call transcript too; the report's own bound is 32,000.
+  // management's guidance and what was read of its annual report, presentations and news too; the report's own
+  // bound is 84,000.
   globalThis.fetch = async () => response(full);
-  const longQuestion = 'Write the report. '.repeat(1_600);
-  assert(longQuestion.length > 20_000 && longQuestion.length < 32_000);
+  const longQuestion = 'Write the report. '.repeat(4_300);
+  assert(longQuestion.length > 72_000 && longQuestion.length < 84_000);
   const longDeep = await handleResearch(request({ ...body, question: longQuestion, deepDive: true }), env);
   assert.notEqual(longDeep.status, 400, 'a long report question is accepted');
-  const tooLong = await handleResearch(request({ ...body, question: 'x'.repeat(32_001), deepDive: true }), env);
+  const tooLong = await handleResearch(request({ ...body, question: 'x'.repeat(84_001), deepDive: true }), env);
   assert.equal(tooLong.status, 400, 'the report question stays bounded');
   const longQa = await handleResearch(request({ ...body, question: longQuestion }), env);
   assert.equal(longQa.status, 400, 'a Q&A question keeps its own, smaller bound');

@@ -1881,9 +1881,15 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwi-stage { padding: 1px 8px; border-radius: 999px; font-family: "Inter", sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: rgb(var(--text-slate-600, 85 81 107)); background: rgb(var(--surface-slate-100, 241 237 227)); }
 .fwi-stage[data-fwi-stage="proven"] { color: rgb(var(--text-emerald-800, 4 74 55)); background: rgb(var(--surface-emerald-100, 211 232 222)); }
 .fwi-stage[data-fwi-stage="early"] { color: rgb(var(--text-amber-800, 122 71 8)); background: rgb(var(--surface-amber-100, 251 232 200)); }
-.fwi-growth .fwi-box-icon, .fwi-debate .fwi-box-icon { color: rgb(var(--surface-white, 255 255 255)); background: var(--brand-600, #4f46e5); }
-.fwi-growth .fwi-box-head h4, .fwi-debate .fwi-box-head h4 { color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwi-stage[data-fwi-belief="yes"] { color: rgb(var(--text-emerald-800, 4 74 55)); background: rgb(var(--surface-emerald-100, 211 232 222)); }
+.fwi-stage[data-fwi-belief="partly"] { color: rgb(var(--text-amber-800, 122 71 8)); background: rgb(var(--surface-amber-100, 251 232 200)); }
+.fwi-stage[data-fwi-belief="doubtful"] { color: rgb(var(--text-rose-800, 136 19 55)); background: rgb(var(--surface-rose-100, 252 224 228)); }
+.fwi-rivals .fwi-box-icon, .fwi-promises .fwi-box-icon, .fwi-growth .fwi-box-icon, .fwi-debate .fwi-box-icon { color: rgb(var(--surface-white, 255 255 255)); background: var(--brand-600, #4f46e5); }
+.fwi-rivals .fwi-box-head h4, .fwi-promises .fwi-box-head h4, .fwi-growth .fwi-box-head h4, .fwi-debate .fwi-box-head h4 { color: rgb(var(--text-slate-700, 61 58 82)); }
 .fwi-business .fwi-para, .fwi-valuation .fwi-para { font-size: 13.5px; line-height: 1.6; color: rgb(var(--text-slate-700, 61 58 82)); }
+.fwi-para + .fwi-table-wrap, .fwi-table-wrap + .fwi-para { margin-top: 10px; }
+.fwi-business .fwi-table td:first-child, .fwi-promises .fwi-table td:first-child { font-weight: 600; min-width: 150px; }
+.fwi-business .fwi-table td, .fwi-promises .fwi-table td { min-width: 110px; vertical-align: top; }
 .fwi-business .fwi-para + .fwi-para, .fwi-valuation .fwi-para + .fwi-para { margin-top: 7px; }
 .fwi-business .fwi-box-icon, .fwi-valuation .fwi-box-icon { color: rgb(var(--surface-white, 255 255 255)); background: rgb(var(--text-slate-500, 107 104 128)); }
 .fwi-business { background: color-mix(in srgb, var(--brand-500, #6366f1) 4%, rgb(var(--surface-white, 255 255 255))); }

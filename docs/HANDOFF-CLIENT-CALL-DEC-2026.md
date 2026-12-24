@@ -1089,6 +1089,15 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   in `SCREENER_SUMMARY_READER_EMAILS`. Until then the box stays hidden. The reader was built on constructed
   summaries; check it against the first real saved summary (`verify-management-guidance.mjs`).
 
+- **24 Dec 2026, later — the 5-Minute Idea reads what an analyst reads (G23)** — the owner: "it still feels little
+  generic, it needs to be more good and detailed"; "see presentations, broker reports, web search with and without
+  keywords … MD&A … we don't wanna show back history calculations". One reading per company on a GitHub runner: annual
+  report, presentations, promises on earlier calls against the latest, news, brokers' whole notes, the newest rating
+  note and the main rival's own papers. New sections: Against its rivals, Management's promises (Yes / Partly /
+  Doubtful), Where brokers differ, What could not be established. Every filing and article is linked. ChatGPT's note on
+  KFin arrived and is compared in `docs/kfin-comparison/`. A company's first report takes about five minutes longer and
+  costs roughly half a US dollar in model calls; after that it is saved for everyone.
+
 - **24 Dec 2026 — guidance from the transcript itself, and a forward-looking 5-Minute Idea (G22, G23, G24, G28)**
   — client: "too number heavy and backward looking. It's not forward looking"; take one company and compare. The
   two Screener switches above would not have been enough: Screener refused the account again on 23 Dec, and its
@@ -1096,7 +1105,7 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   company's own public transcript (about 1,470 companies have one): quantitative and qualitative, for which year,
   with the page and management's words, or "No guidance given". The 5-Minute Idea is written from the same
   reading, with a figure budget, growth engines marked Proven / Early / Hope and a bull/bear debate. Compared on
-  KFin in `docs/kfin-comparison/`: 89 figures before, 13 now. ChatGPT's version is still to come from the user.
+  KFin in `docs/kfin-comparison/`: 89 figures before, 13 now. ChatGPT's version came later the same day.
   Saved reports keep their old shape until regenerated. G15 and G26 stay as they are (the user's decision).
 
 - **22 Dec 2026 — Themes: ready-made sectors, a theme from its name, deals behind a total, remove a company

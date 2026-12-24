@@ -1,0 +1,78 @@
+name: Company research
+
+# GLOW-OWNED (24 December 2026; the owner: "see presentations, broker reports, web search with and without
+# keywords … in annual reports there is a section called MD&A that is very important"). Reads what a good
+# analyst reads before writing about ONE company, for the 5-Minute Idea: its annual report (MD&A, letters,
+# commitments, the auditor), its presentations, what management promised on earlier calls against the latest
+# one, and the news with published broker views (scripts/research-company.mjs). Started by the dashboard
+# (/api/company-research) when somebody generates a report for a company not read yet; there is no schedule,
+# so nothing is spent on companies nobody opened. A part whose document has not changed is not read again,
+# and at most 40 companies are read in a day. Without CLAUDE_KEY it warns and does nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: 'NSE symbol, or several separated by commas'
+        required: true
+
+run-name: "Company research: ${{ inputs.ticker }}"
+
+concurrency:
+  group: company-research-${{ inputs.ticker }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CLAUDE_KEY: ${{ secrets.CLAUDE_KEY }}
+      AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
+      BEDROCK_REGION: ap-south-1
+      BEDROCK_MODEL_ID: global.anthropic.claude-sonnet-5
+      RESEARCH_TICKERS: ${{ inputs.ticker }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          # A reader is waiting: only the code and the research files, not the whole data history.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /worker/
+            /public/js/
+            /public/data/company-research/
+            /public/data/funnel-fundamentals.json
+            /public/data/company-classification.json
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install the PDF text reader
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+
+      - name: Read the documents and the news
+        run: node scripts/research-company.mjs
+
+      - name: Commit to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/company-research
+          if git diff --cached --quiet; then
+            echo "Nothing new was read."
+            exit 0
+          fi
+          git commit -m "Company research ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+          for attempt in 1 2 3 4 5 6; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rejected (attempt $attempt) — rebasing onto fresh main..."
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep $((attempt * 2))
+          done
+          exit 1

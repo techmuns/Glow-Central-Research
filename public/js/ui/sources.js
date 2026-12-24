@@ -524,6 +524,14 @@ export function sourceGroups() {
           file: 'worker/call-reading.mjs → /api/call-reading · public/js/data/call-reading.js',
         },
         {
+          name: 'Company research — annual report, presentations, earlier promises and news',
+          feeds:
+            'What the 5-Minute Idea is written from, beside the latest con-call: the <strong>annual report</strong> (management’s discussion and analysis, the letters, money still owed, the auditor’s points), the company’s <strong>presentations</strong>, what management <strong>promised on earlier calls</strong> and what became of it, and <strong>news</strong> searched with and without keywords, beside brokers’ notes published whole, the newest credit-rating note and the main rival’s own papers. AI reads them; every point must rest on words found in the document, or it is left out. The report links each one.',
+          cadence: 'On demand — writing a 5-Minute Idea for a company not read yet starts one reading of about five minutes, saved for everyone. A document is read again only when a newer one is filed; news after three weeks.',
+          status: 'ondemand',
+          file: 'scripts/research-company.mjs → public/data/company-research/ · worker/company-research.mjs → /api/company-research',
+        },
+        {
           name: 'Concall Deep Dive — per-company report',
           feeds:
             'The <strong>Deep Dive</strong> button on every named call row, including companies whose Screener document has no resolved exchange ticker. The click itself starts a separate LLM pipeline and immediately shows its progress; there is no connection/setup screen and no service URL in the panel. <strong>The whole report is theirs</strong>; this page lays it out and computes nothing on top. The free finished-report index is read once per visit. A transcript-backed report with a confirmed quarter fills a document-only row\'s result, view and headline only when that ticker has one unambiguous call date in the quarter; otherwise the cells remain blank. <strong>No score or sentiment tier is inferred.</strong> A report you have seen is kept against the exact call row on this device, so even a tickerless row can reopen it without another run or request.',

@@ -1,0 +1,912 @@
+{
+ "schema": 1,
+ "ticker": "AJAXENGG",
+ "name": "Ajax Engineering",
+ "updatedAt": "2026-12-24T03:30:00.000Z",
+ "annual": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "filed": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/650cf0c3-fa4f-4109-91e4-f0af09bd69e0.pdf",
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/650cf0c3-fa4f-4109-91e4-f0af09bd69e0.pdf",
+  "year": 2026,
+  "pagesInReport": 104,
+  "pagesRead": 15,
+  "searches": [],
+  "reading": {
+   "year": "FY26",
+   "earns": [
+    {
+     "line": "Concrete machines, mainly self-loading concrete mixers",
+     "how": "Customers buy the machine. The sale is booked when control of it passes to the end customer.",
+     "quote": "Sale of products (machines) forms a significant component of the total revenue where the revenue is recognized on transfer of control of the products to the end customer.",
+     "page": 60
+    },
+    {
+     "line": "Batching plants, transit mixers and concrete pumps",
+     "how": "Sold as equipment, separate from the self-loading mixers.",
+     "quote": "comprising batching plants, transit mixers and concrete pumps, continued to strengthen its contribution to the revenue mix.",
+     "page": 28
+    },
+    {
+     "line": "Spares and services",
+     "how": "Customers pay for spare parts and servicing of machines already in use.",
+     "quote": "The spares and services business delivered steady growth during the year, supported by the continued expansion of the Company’s service network.",
+     "page": 28
+    }
+   ],
+   "edge": [
+    {
+     "point": "Its market share in self-loading mixers fell early in the year, then recovered to 73.5%.",
+     "quote": "Market share recovered steadily through the second and third quarters and closed the year at 73.5%.",
+     "page": 13
+    },
+    {
+     "point": "It raised prices by about 2% in the fourth quarter. It says no competitor had matched this, and it kept its share.",
+     "quote": "we implemented a price increase of about 2%, an action no competitor has yet matched, and retained our share as well.",
+     "page": 13
+    },
+    {
+     "point": "It says its machines sell at a 5% to 6% higher price, backed by resale value and 132 customer touchpoints.",
+     "quote": "Strong brand equity, a 5% to 6% price premium, superior resale value and an extensive aftersales network of 132 customer touchpoints",
+     "page": 31
+    },
+    {
+     "point": "Its self-loading mixers fetch the highest resale value in the industry, according to the company.",
+     "quote": "enabled the Company’s Self-Loading Concrete Mixers to command the highest resale value in the industry",
+     "page": 29
+    },
+    {
+     "point": "Its new emission-norm machines were launched a full quarter before the legal deadline.",
+     "quote": "Our CEV-V range was launched a full quarter ahead of the regulatory deadline",
+     "page": 13
+    },
+    {
+     "point": "More than 35,000 of its machines are in the field, which feeds spares and service sales.",
+     "quote": "This reflects the scale and loyalty of an installed base that now exceeds 35,000 machines.",
+     "page": 13
+    }
+   ],
+   "aims": [
+    {
+     "aim": "Start the new Adinarayanahosahalli plant, which can make several kinds of concrete equipment.",
+     "by": "H1 2026-27",
+     "quote": "Transit Mixers: 480 *Expected to commence operations in H1 2026-27.",
+     "page": 29
+    },
+    {
+     "aim": "Keep exports as a key part of long-term growth.",
+     "by": null,
+     "quote": "exports are expected to remain a key pillar of the Company’s long-term growth",
+     "page": 29
+    },
+    {
+     "aim": "Keep looking at acquisitions that fit its design, engineering and supply chain skills.",
+     "by": null,
+     "quote": "Supported by a debt-free balance sheet and a strong cash position, the Company continues to evaluate opportunities that complement its capabilities",
+     "page": 30
+    },
+    {
+     "aim": "Use the resale value of its machines to build trade-in programmes.",
+     "by": null,
+     "quote": "The superior resale value of Ajax machines supports the development of structured trade-in programs",
+     "page": 30
+    }
+   ],
+   "owed": [
+    {
+     "point": "Income tax authorities have demanded money for FY 2023-24, mainly by disallowing the warranty provision. The company has appealed.",
+     "quote": "ncome Tax authorities have issued a demand notice in respect to FY 2023-24, primarily due to disallowance of the provision for warranty expenses",
+     "page": 89
+    },
+    {
+     "point": "Capital contracts still to be carried out were 61.79, down from 139.99.",
+     "quote": "Estimated amount of contracts remaining to be executed on capital account (net of advances) 61.79 139.99",
+     "page": 89
+    },
+    {
+     "point": "A price revision has been demanded on leasehold land from KIADB, listed among claims against the company.",
+     "quote": "KIADB price revision demanded for leasehold land (refer note 31(b)) Others (refer note (ii) below)",
+     "page": 89
+    }
+   ],
+   "admits": [
+    {
+     "point": "Profit margin and profit fell because new emission-norm machines cost more to make and volumes were softer.",
+     "quote": "with a margin of 12.6%, while profit after tax was ₹ 2,251 Million. Both were lower year-on-year, reflecting the higher cost of producing CEV-V machines and the impact of reduced operating leverage",
+     "page": 13
+    },
+    {
+     "point": "Retail market share slipped to about 70% in the first quarter while some rivals cleared old stock at low prices.",
+     "quote": "as some competitors cleared older-emission inventory through pricing we considered unsustainable, our retail market share eased to roughly 70%.",
+     "page": 13
+    },
+    {
+     "point": "The new emission rules raised direct material cost by over 400 basis points.",
+     "quote": "a blended direct material cost (DMC) increase of over 400 basis points.",
+     "page": 29
+    },
+    {
+     "point": "Weak demand stopped the company raising prices for most of the year.",
+     "quote": "softer incremental demand across the construction sector impacted equipment demand and constrained the ability to implement price increases for most part of the year",
+     "page": 31
+    },
+    {
+     "point": "Self-loading mixer volumes fell about 4%, while it estimates the wider industry fell 11%.",
+     "quote": "While the construction equipment industry contracted by an estimated 11%, our SLCM volumes declined by only about 4%.",
+     "page": 13
+    },
+    {
+     "point": "Contractors put off buying machines because slow projects and late payments squeezed their cash.",
+     "quote": "Slower execution of infrastructure projects and delayed payments have strained contractor cash flows, leading to deferment of equipment purchases",
+     "page": 31
+    },
+    {
+     "point": "The allowance for doubtful customer dues rose to 114.52 from 63.82.",
+     "quote": "Less: Impairment Allowance (allowance for bad and doubtful debts) (refer note 10) (114.52) (63.82)",
+     "page": 94
+    }
+   ],
+   "depends": [
+    {
+     "point": "Most of the business is one product, the self-loading concrete mixer.",
+     "quote": "Segment revenue stood at ` 17,575 Million, broadly stable against ` 17,532 Million in 2024-25.",
+     "page": 28
+    },
+    {
+     "point": "Demand depends on state government payments reaching contractors, especially in Maharashtra, Karnataka and Uttar Pradesh.",
+     "quote": "Maharashtra, Karnataka, Uttar Pradesh and others, saw delayed disbursements that rippled through to contractor cash flows and, in turn, to equipment demand.",
+     "page": 11
+    },
+    {
+     "point": "Steel is the main raw material across all products.",
+     "quote": "Steel remains the primary raw material across the product portfolio.",
+     "page": 29
+    },
+    {
+     "point": "Its factories and many of its suppliers are clustered around Bengaluru.",
+     "quote": "Supported by over 450 suppliers, with nearly two-thirds located within 100-150 kilometres of its manufacturing facilities around Bengaluru",
+     "page": 29
+    }
+   ],
+   "flags": [
+    {
+     "point": "The auditor's key audit matter is whether sales are booked in the right period, since delivery is tracked by hand.",
+     "quote": "revenue recognition being subject to the manual exercise of tracking delivery for determining transfer of control",
+     "page": 61
+    },
+    {
+     "point": "One dealing with a director's relative, for ` 40,00,000, lacked prior Audit Committee approval and was ratified later.",
+     "quote": "Prior approval of the Audit Committee was obtained except for one transaction with a relative of Director for ` 40,00,000/-",
+     "page": 36
+    }
+   ],
+   "dropped": 1
+  }
+ },
+ "deck": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=4df7a236-827c-4bfb-9c6a-e014fa1fc522.pdf",
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4df7a236-827c-4bfb-9c6a-e014fa1fc522.pdf",
+  "filedOn": "2026-11",
+  "reading": {
+   "period": "Q2 FY27",
+   "segments": [
+    {
+     "name": "SLCM",
+     "what": "Contractors and rental companies buy self-loading concrete mixers that make concrete on site.",
+     "size": "₹ 7,835 mn revenue in H1",
+     "trend": "Revenue up 3.3% and volumes up 2.5% on the year",
+     "quote": "SLCM Volumes SLCM Revenue SLCM Market Share Non-SLCM Revenue 2,370 ₹ 7,835 mn 75.5% ₹ 1,035 mn 2.5% Y-o-Y 3.3% Y-o-Y vs. 70.7% Y-o-Y 31.5% Y-o-Y",
+     "page": 7
+    },
+    {
+     "name": "Non-SLCM",
+     "what": "Customers buy other concrete equipment, mainly batching plants and pumps.",
+     "size": "₹ 1,035 mn revenue in H1",
+     "trend": "Up 31.5% on the year",
+     "quote": "SLCM Volumes SLCM Revenue SLCM Market Share Non-SLCM Revenue 2,370 ₹ 7,835 mn 75.5% ₹ 1,035 mn 2.5% Y-o-Y 3.3% Y-o-Y vs. 70.7% Y-o-Y 31.5% Y-o-Y",
+     "page": 7
+    },
+    {
+     "name": "Spares & Services",
+     "what": "Owners of Ajax machines pay for spare parts, maintenance and service.",
+     "size": "₹ 746 mn revenue in H1",
+     "trend": "Down 4.7% in Q2 and up 0.7% in H1",
+     "quote": "- Spares & Services Revenue 354 371 -4.7% 746 740 0.7%",
+     "page": 11
+    },
+    {
+     "name": "Exports",
+     "what": "Overseas buyers purchase Ajax equipment, with interest from Africa and Southeast Asia.",
+     "size": "A small portion of overall revenue",
+     "trend": "Up 48% on the year in H1 FY27",
+     "quote": "Export revenue grew 48% on a Y-o-Y basis in H1 FY27. While exports currently contributes a small portion of our overall revenue, we see good headroom for growth.",
+     "page": 10
+    }
+   ],
+   "position": [
+    {
+     "point": "Its retail share in self-loading concrete mixers rose from a year earlier.",
+     "quote": "Our SLCM retail market share increased to 75.5% in H1 FY27, representing an expansion of approximately 480 bps over 70.7% in H1 FY26.",
+     "page": 10
+    },
+    {
+     "point": "It says it has the widest dealer network in the industry, with all dealers exclusive to it for concrete equipment.",
+     "quote": "Widest Pan-India Dealer Network in the Industry All Dealers are Exclusive to Ajax in the Concrete Equipment Market",
+     "page": 24
+    },
+    {
+     "point": "It describes itself as the only Indian company to develop a slip-form paver entirely in-house.",
+     "quote": "Only Indian company to develop a Self-Loading Concrete Mixer Udaan (Entry-level SLCM) Slip-Form Paver entirely in-house",
+     "page": 20
+    },
+    {
+     "point": "Its customer base has grown over the years shown, and it reports no customer concentration risk.",
+     "quote": "Customer Base grew at 20% CAGR (in ‘000s) ✓ No customer concentration risk 23 +20% 21 ✓ Long-standing relationships with most customers 16 12 11",
+     "page": 25
+    }
+   ],
+   "wins": [
+    {
+     "who": "Slip-Form Paver exports",
+     "what": "Exported two pavers in FY25 and one in Q1 FY27.",
+     "quote": "Transport 6 to 10 cubic metres of Exported two Pavers in FY25 and one concrete Paver in Q1 FY27",
+     "page": 18
+    },
+    {
+     "who": "Boom Pumps",
+     "what": "Volumes grew strongly over FY22-26.",
+     "quote": "of concrete per 20 mins over FY22-26 45% Volume CAGR over FY22-26",
+     "page": 18
+    },
+    {
+     "who": "Concrete Pumps",
+     "what": "Volumes grew over FY22-26.",
+     "quote": "Produce 20 to 120 cubic metres Volumes have grown at 16% CAGR Place concrete up to height of 44 mts. of concrete per 20 mins over FY22-26",
+     "page": 18
+    },
+    {
+     "who": "Public Works Department, Irrigation Department and Border Roads Organization",
+     "what": "Use the load cell technology in Ajax mixers.",
+     "quote": "departments such as the Public quick ROI. Works Department, Irrigation Department and Border Roads Organization.",
+     "page": 20
+    },
+    {
+     "who": "3D Concrete Printing Machine",
+     "what": "Developed in-house and commercialised in 2023.",
+     "quote": "First to commercialize 3D Concrete Printing Machine developed in- house in 2023.",
+     "page": 20
+    }
+   ],
+   "tension": [
+    {
+     "point": "In H1 profit before tax grew much faster than operating profit because other income jumped, while operating margin slipped; the company cites a one-time SAP implementation cost.",
+     "quote": "EBITDA 515 453 13.7% 1,106 1,066 3.7% EBITDA Margin (%) 10.6% 10.2% 40 bps 11.5% 11.7% -20 bps Other Income 198 101 380 227",
+     "page": 11
+    },
+    {
+     "point": "Other expenses rose in both the quarter and the half from a year earlier (₹ mn).",
+     "quote": "Employee Cost 273 285 569 571 Other Expenses 392 331 748 635",
+     "page": 11
+    },
+    {
+     "point": "Operating cash flow fell sharply in H1 as more money went into working capital (₹ mn, H1 FY27 against H1 FY26).",
+     "quote": "Changes in Working Capital -889 -661 Cash generated from Operations 404 557 Income Tax (Paid) / Refunded -349 -385 Net Cash Flow from Operating Activities (A) 55 173",
+     "page": 13
+    },
+    {
+     "point": "In FY26 the main self-loading mixer line was almost flat (₹ mn, FY26 then FY25).",
+     "quote": "Profit & Loss Statement (₹ mn) FY26 FY25 FY24 FY23 FY22 CAGR (FY22-26) Revenue from Operations - SLCM 17,575 17,532 14,825 9,562 5,911 31%",
+     "page": 35
+    },
+    {
+     "point": "FY26 EBITDA fell and its margin dropped even though revenue edged up (₹ mn).",
+     "quote": "EBITDA 2,658 3,181 2,755 1,707 905 31% EBITDA Margin (%) 12.6% 15.3% 15.8% 14.8% 11.9%",
+     "page": 35
+    },
+    {
+     "point": "Gross margin has declined over the years shown, from FY22 to FY26.",
+     "quote": "Gross Margin (%) 25.3% 27.1% 26.7% 28.1% 28.2%",
+     "page": 35
+    },
+    {
+     "point": "Spares and services, which the company calls higher margin, shrank in Q2 (₹ mn).",
+     "quote": "- Spares & Services Revenue 354 371 -4.7% 746 740 0.7%",
+     "page": 11
+    },
+    {
+     "point": "Demand stayed soft, with low state government capex use and delayed contractor payments hurting equipment demand.",
+     "quote": "near-term challenges, including lower-than-budgeted state infrastructure spending and delayed contractor payments, have impacted project execution and equipment demand.",
+     "page": 10
+    }
+   ],
+   "plans": [
+    {
+     "plan": "Launch the ARGO 4000 to fill a gap in the product range.",
+     "when": null,
+     "quote": "preparing to launch the ARGO 4000 to address a key gap in our product portfolio",
+     "page": 10
+    },
+    {
+     "plan": "Start the new Adinarayanahosahalli plant, which can assemble a variety of concrete equipment.",
+     "when": "H2 FY27",
+     "quote": "Upcoming facility Products (Capacity in #*): Fungible capacity to Batching Plant (216) assemble a variety of concrete equipment. Transit Mixers (480) Expected to be operational in H2 FY27",
+     "page": 23
+    },
+    {
+     "plan": "Speed up adoption of the entry-level UDAAN mixer through focused market activation and dealers.",
+     "when": null,
+     "quote": "accelerating UDAAN adoption through focused market activation and stronger dealership execution",
+     "page": 10
+    },
+    {
+     "plan": "Consider further calibrated price increases after the one taken in September.",
+     "when": "H2 FY27",
+     "quote": "Price hike taken in Sep-26 and further • Working with suppliers to • Strong balance sheet gives price hikes to be considered in negotiate better pricing terms flexibility to capitalise on growth calibrated manner in H2 FY27",
+     "page": 6
+    },
+    {
+     "plan": "Push non-SLCM growth, led by batching plants and pumps.",
+     "when": null,
+     "quote": "• Driving Non-SLCM growth, led SLCMs to democratise by a push on Batching Plants mechanisation in India and Pumps",
+     "page": 6
+    },
+    {
+     "plan": "Explore acquisitions under strict financial and operational limits.",
+     "when": null,
+     "quote": "Explore inorganic opportunities dealer model for better ROCE and with strict financial and working capital management operational guardrails",
+     "page": 26
+    }
+   ],
+   "dropped": 0
+  },
+  "since": {
+   "version": 1,
+   "readAt": "2026-12-24T03:30:00.000Z",
+   "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=4461fba5-e235-4ec8-bd7a-3f76150d7ef8.pdf",
+   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4461fba5-e235-4ec8-bd7a-3f76150d7ef8.pdf",
+   "filedOn": "2026-12",
+   "reading": {
+    "period": "December 2026",
+    "segments": [
+     {
+      "name": "Heavy structures (Veerya Unit 3)",
+      "what": "Heavy fabricated structures, including for OEM programmes.",
+      "size": "9,000 MTPA",
+      "trend": null,
+      "quote": "Unit 3 | Heavy structures 15,600 MTPA 1,200 MTPA 9,000 MTPA",
+      "page": 7
+     },
+     {
+      "name": "Precision machining (Veerya Unit 2)",
+      "what": "Machined shafts, bushing pins, hydraulic cylinders and flanges.",
+      "size": "1,200 MTPA",
+      "trend": null,
+      "quote": "Unit 2 | Precision machining Unit 3 | Heavy structures 15,600 MTPA 1,200 MTPA",
+      "page": 7
+     }
+    ],
+    "position": [
+     {
+      "point": "Veerya had about 41% of India's manufactured unit exports in FY26 under one tariff code; no earlier share is shown.",
+      "quote": "~41% 140+ 31 ISO 9001 | ISO 14001 | AWS D1.1, CE | CSWIP Manufacturing share of India's Customers countries served units exports in FY261",
+      "page": 6
+     },
+     {
+      "point": "It serves 140+ customers across 31 countries.",
+      "quote": "140+ customers across 31 countries",
+      "page": 9
+     }
+    ],
+    "wins": [
+     {
+      "who": "Veerya Attachments Private Limited",
+      "what": "Ajax proposes to buy 100% in two tranches.",
+      "quote": "Ajax proposes to acquire 100% of Veerya Attachments, India’s leading exporter of excavator attachments, in two tranches.",
+      "page": 4
+     },
+     {
+      "who": "USA, Europe, UK and Australia",
+      "what": "Gains export customers: attachment brands and OEM distributors.",
+      "quote": "supplying attachment brands and OEM distributors in the USA, Europe, Australia and UK",
+      "page": 6
+     }
+    ],
+    "tension": [
+     {
+      "point": "The headline margin is an adjusted figure that removes one-off items.",
+      "quote": "*Adjusted EBITDA is calculated taking into consideration normalization, one-off, non-recurring items",
+      "page": 4
+     },
+     {
+      "point": "The current-year figures are unaudited, partly based on management estimates and prepared under the old accounting principles.",
+      "quote": "YTD Nov-26 = Apr–Nov 2026 (8 months, unaudited and prepared as per erstwhile Accounting principles followed & Management Estimates)",
+      "page": 8
+     },
+     {
+      "point": "The earlier year combines two group companies, so growth from FY25 is not on a single-entity basis.",
+      "quote": "For FY25, Revenue and EBITDA figures pertain to two group companies on consolidated basis. From FY26 onwards, the entire revenue is reflected in Veerya.",
+      "page": 8
+     },
+     {
+      "point": "The business depends almost wholly on exports, about 95% of revenue.",
+      "quote": "~95% ~34% of revenue from exports",
+      "page": 4
+     },
+     {
+      "point": "Customer concentration is not disclosed, though the deck highlights long relationships with the top 10 customers.",
+      "quote": "~10+ Years 50+% (85%) to be acquired post From surplus Average ROCE Tranche-1 Equity FY27 Audit (Tranche-2) funds Average Customer Relationship (Return on capital employed) Value for Top 10 customers",
+      "page": 4
+     }
+    ],
+    "plans": [
+     {
+      "plan": "Buy the first 85% in cash from surplus funds, at an equity value of INR 9,130 Mn as printed.",
+      "when": null,
+      "quote": "INR 9,130 Mn 15% stake All-Cash Deal ~10+ Years 50+% (85%) to be acquired post From surplus",
+      "page": 4
+     },
+     {
+      "plan": "Acquire the remaining 15% stake.",
+      "when": "post FY27 Audit",
+      "quote": "15% stake All-Cash Deal ~10+ Years 50+% (85%) to be acquired post From surplus Average ROCE Tranche-1 Equity FY27 Audit",
+      "page": 4
+     },
+     {
+      "plan": "Move Veerya from a mainly aftermarket business to OEM plus aftermarket.",
+      "when": null,
+      "quote": "Transitioning from a predominantly aftermarket-led model",
+      "page": 9
+     },
+     {
+      "plan": "Explore backward integration into machined and turned components and a broader product range.",
+      "when": "over time",
+      "quote": "backward integration into machined and turned components, alongside potential",
+      "page": 9
+     }
+    ],
+    "dropped": 1
+   }
+  }
+ },
+ "promises": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=11c03b9e-3332-4895-a084-76f004c342ae.pdf",
+  "latest": "2026-11",
+  "calls": 3,
+  "reading": {
+   "promises": [
+    {
+     "promise": "The fifth manufacturing facility would be commissioned in the first quarter of FY27.",
+     "by": "Q1 of FY27",
+     "outcome": "dropped",
+     "now": "The latest call does not mention the fifth facility or say whether it has been commissioned.",
+     "quote": "In line with that, we believe it is prudent to commission our fifth manufacturing facility in Q1 of FY ‘27.",
+     "page": 5,
+     "saidOn": "2026-02",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/cf4ce1c9-f6d4-4ddd-9892-5adc02e29971.pdf"
+    },
+    {
+     "promise": "Price increases would recover as much of the higher production cost as possible around the first quarter of FY27.",
+     "by": "first quarter of FY27",
+     "outcome": "slipped",
+     "now": "The further price increases came later, 1% in September and another 1% in November.",
+     "nowQuote": "Obviously, it required a certain redressal, which we've done with a 1% price increase coming in in the month of September, and another 1% that has been taken in the month of November.",
+     "nowPage": 12,
+     "quote": "I wouldn't use the term whether it will be exactly commensurate with the overall cost increase, but as close as we can get to that sometime in the first quarter of FY ‘27.",
+     "page": 11,
+     "saidOn": "2026-02",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/cf4ce1c9-f6d4-4ddd-9892-5adc02e29971.pdf"
+    },
+    {
+     "promise": "The new ARGO 4000 machine would be launched in the second quarter of FY27.",
+     "by": "Q2 FY27",
+     "outcome": "delivered",
+     "now": "Management says the ARGO 4000 has been launched.",
+     "nowQuote": "We are also nearing the launch of our ARGO 4000. In fact, it has already been launched.",
+     "nowPage": 4,
+     "quote": "We are planning to launch the new ARGO 4000 in Q2 FY27, which fills an important gap in our portfolio and further strengthens our product offering and value proposition.",
+     "page": 5,
+     "saidOn": "2026-08",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/665bcf32-e295-4a65-bab7-023055e28917.pdf"
+    },
+    {
+     "promise": "Sales volume would grow by around early to mid double digits in FY27.",
+     "by": "FY27",
+     "outcome": "too early",
+     "now": "Management now hopes to end the year at close to double digits, with the second half still to come.",
+     "nowQuote": "we would definitely like to see ourselves in a strong position at the end of the year with close to about double digits.",
+     "nowPage": 7,
+     "quote": "I would anticipate at this point in time a mid and early double-digit growth would be a good number to look at",
+     "page": 7,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6ba52bf2-2f42-4c03-beef-227673986d01.pdf"
+    },
+    {
+     "promise": "UDAAN, the small self-loading mixer, would sell two to three times the previous year's volume in FY27.",
+     "by": "FY27",
+     "outcome": "on track",
+     "now": "First-half UDAAN volume rose from about 49 units to about 216 units.",
+     "nowQuote": "Last year, I think we had a base volume in H1 of only about 49 units. That in H1 has gone to about 216 units.",
+     "nowPage": 8,
+     "quote": "If we can manage to do two times to three times that number, I think I'd be delighted given the current demand conditions in the country.",
+     "page": 9,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6ba52bf2-2f42-4c03-beef-227673986d01.pdf"
+    },
+    {
+     "promise": "The business outside self-loading mixers would grow about 10%-15% over the previous year.",
+     "by": "full year FY27",
+     "outcome": "on track",
+     "now": "This business grew 31.5% in the first half.",
+     "nowQuote": "The non-SLCM revenue for H1 FY27 stood at INR103.5 crores, reflecting a robust growth of 31.5% over H1 FY26.",
+     "nowPage": 6,
+     "quote": "we would be happy if we are able to drive the non-SLCM business on a lower base to a decent number of about 10%-15% growth over the previous year.",
+     "page": 11,
+     "saidOn": "2026-08",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/665bcf32-e295-4a65-bab7-023055e28917.pdf"
+    },
+    {
+     "promise": "Export revenue would grow about 20% to 25%.",
+     "by": "FY27",
+     "outcome": "on track",
+     "now": "Export revenue grew 47% year on year in the first half.",
+     "nowQuote": "Export revenue grew by 47% on a year-over-year basis in H1 FY27.",
+     "nowPage": 5,
+     "quote": "I think a growth of about 20% to 25% should be a good number to look at given how the world order is.",
+     "page": 8,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6ba52bf2-2f42-4c03-beef-227673986d01.pdf"
+    },
+    {
+     "promise": "The EBITDA margin would get back to about 12.5% as volumes improve from the third quarter.",
+     "by": "third quarter",
+     "outcome": "too early",
+     "now": "Asked whether second-half margins can match the first half, management called it a challenging task because commodity costs are uncertain.",
+     "nowQuote": "It will be a challenging task, Vaibhav. I am only saying this because we do not know the trajectory of how the commodity cycle and up move happens, particularly in the area of steel",
+     "nowPage": 7,
+     "quote": "As we move into the third quarter and hopefully as the volumes see some improvement, I think some of that will start playing out and we'll get back to the corridors of about 12.5%.",
+     "page": 14,
+     "saidOn": "2026-08",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/665bcf32-e295-4a65-bab7-023055e28917.pdf"
+    },
+    {
+     "promise": "The company hoped to put its cash to use through an opportunity such as an acquisition in the latter half of the year.",
+     "by": "latter half of the year",
+     "outcome": "too early",
+     "now": "No deal is announced, and the company still speaks of cash being available for inorganic opportunities.",
+     "nowQuote": "providing significant financial flexibility to capitalize on future growth opportunities, including strategic inorganic opportunities.",
+     "nowPage": 5,
+     "quote": "get our cash to be utilized better through some kind of an opportunity that comes along. I'm hopeful that we should be in a position to do something somewhere in the latter half of the year.",
+     "page": 12,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6ba52bf2-2f42-4c03-beef-227673986d01.pdf"
+    }
+   ],
+   "shifts": [
+    {
+     "point": "Management had said no cost surprises were left unless steel prices changed very significantly. The latest call reports a sharp rise in raw material costs from steel and crude-linked inputs, with further price increases needed.",
+     "quote": "There are no surprises left on that until and unless there is very significant change in steel prices, which is very difficult for me to comment at this stage",
+     "page": 11,
+     "saidOn": "2026-02",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/cf4ce1c9-f6d4-4ddd-9892-5adc02e29971.pdf"
+    },
+    {
+     "point": "Earlier, the self-loading mixer's use was described as largely in infrastructure. Management now says it is increasingly targeting private sector building and urban projects as road work has fallen.",
+     "quote": "it is used in certain markets. But on a very broad basis, the utility is largely in infrastructure.",
+     "page": 17,
+     "saidOn": "2026-02",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/cf4ce1c9-f6d4-4ddd-9892-5adc02e29971.pdf"
+    },
+    {
+     "point": "Management earlier expected some turnaround in Maharashtra in the second half. The latest call still names Maharashtra as a problem state because of large unpaid contractor bills.",
+     "quote": "We believe that there could be some amount of turnaround happening in Maharashtra in the second half.",
+     "page": 7,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6ba52bf2-2f42-4c03-beef-227673986d01.pdf"
+    },
+    {
+     "point": "A plan to add about 15 dealerships was stated earlier. The latest call does not mention it and talks instead about getting existing dealers to sell pumps and batching plants.",
+     "quote": "overall, we're looking to increase in the range of about 15 dealerships, additional dealerships as we progress.",
+     "page": 13,
+     "saidOn": "2026-02",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/cf4ce1c9-f6d4-4ddd-9892-5adc02e29971.pdf"
+    }
+   ],
+   "dropped": 0
+  }
+ },
+ "web": {
+  "version": 1,
+  "readAt": "2026-12-24T03:30:00.000Z",
+  "searched": 8,
+  "unanswered": 0,
+  "headlines": 51,
+  "opened": 17,
+  "documents": [
+   "ICICI Securities note",
+   "ICRA rating note",
+   "Action Construction Equipment presentation",
+   "Action Construction Equipment con-call"
+  ],
+  "reading": {
+   "facts": [
+    {
+     "what": "Ajax announced it will buy 85% of excavator-attachment maker Veerya first, at an equity value of INR 9,130 million, according to Autocar Professional.",
+     "so": "It is a large cash purchase that takes Ajax into a different product line beyond concrete equipment.",
+     "kind": "deal",
+     "quote": "On the first closing date, Ajax will acquire 85% of Veerya on a fully diluted basis, at an equity value of INR 9,130 million.",
+     "publisher": "Autocar Professional",
+     "date": "2026-12-19",
+     "url": "https://www.autocarpro.in/news/ajax-engineering-enters-global-excavator-attachments-market-with-veerya-acquisition-136688",
+     "title": "Ajax Engineering Enters Global Excavator Attachments Market with Veerya Acquisition"
+    },
+    {
+     "what": "Veerya earns about 95 percent of its revenue outside India, including the United States, Europe, the United Kingdom and Australia.",
+     "so": "The acquisition ties part of Ajax's future to overseas customers, trade rules and currencies.",
+     "kind": "strategy",
+     "quote": "Approximately 95 percent of its revenue comes from international markets, including the United States, Europe, the United Kingdom, and Australia.",
+     "publisher": "FlipItMoney",
+     "date": "2026-12-22",
+     "url": "https://flipit.money/flips/ajax-engineering-buys-veerya-marking-entry-into-global-excavator-attachments-market",
+     "title": "Ajax Engineering Buys Veerya, Marking Entry into Global Excavator Attachments Market"
+    },
+    {
+     "what": "Veerya's April-November 2026 figures shown by Ajax are unaudited, use the previous accounting principles and include management estimates.",
+     "so": "The recent performance used to support the deal has not been audited.",
+     "kind": "deal",
+     "quote": "The April-November 2026 figures are unaudited, prepared under the previous accounting principles, and include management estimates.",
+     "publisher": "Autocar Professional",
+     "date": "2026-12-19",
+     "url": "https://www.autocarpro.in/news/ajax-engineering-enters-global-excavator-attachments-market-with-veerya-acquisition-136688",
+     "title": "Ajax Engineering Enters Global Excavator Attachments Market with Veerya Acquisition"
+    },
+    {
+     "what": "Roads fell to about 40% of Ajax's application mix in FY27 so far, from 67% in FY26 and 70% in FY25, according to Multibagg AI.",
+     "so": "The company's traditional demand base has shrunk, so it must win more building and urban work.",
+     "kind": "demand",
+     "quote": "roads fell to about 40% of Ajax’s FY27 year-to-date application mix, from 67% in FY26 and 70% in FY25.",
+     "publisher": "Multibagg AI",
+     "date": "2026-11-14",
+     "url": "https://www.multibagg.ai/market-pulse/articles/ajax-udaan-volumes-quadruple-h1-concall-cmwg3jokn000p2rp48x60oak8",
+     "title": "Ajax UDAAN volumes more than quadruple to 216 in H1 FY27"
+    },
+    {
+     "what": "Ajax management said contractor-payment problems remained significant in Maharashtra and Madhya Pradesh, two important markets.",
+     "so": "Buyers who are not being paid tend to delay buying machines.",
+     "kind": "customers",
+     "quote": "Management also said contractor-payment issues remained significant in Maharashtra and Madhya Pradesh, two important markets in the top-10-state mix.",
+     "publisher": "Multibagg AI",
+     "date": "2026-11-14",
+     "url": "https://www.multibagg.ai/market-pulse/articles/ajax-udaan-volumes-quadruple-h1-concall-cmwg3jokn000p2rp48x60oak8",
+     "title": "Ajax UDAAN volumes more than quadruple to 216 in H1 FY27"
+    },
+    {
+     "what": "Ajax's self-loading mixer revenue, its largest line, rose only Rs 4.3 crore from Rs 1,753.2 crore in FY25.",
+     "so": "The core product stopped growing, which makes the company's reliance on it a clear weakness.",
+     "kind": "demand",
+     "quote": "but rose only Rs 4.3 crore from Rs 1,753.2 crore in FY25.",
+     "publisher": "Multibagg AI",
+     "date": "2026-11-06",
+     "url": "https://www.multibagg.ai/market-pulse/articles/ajax-revenue-growth-margin-decline-ppt-cmw4pttbn0015xk2rys4f6lbn",
+     "title": "Ajax revenue grew 29% CAGR as FY26 EBITDA margin fell to 12.6%"
+    },
+    {
+     "what": "Ajax's retail share in self-loading concrete mixers rose to 75.5% in H1 FY27 from 70.7% in H1 FY26, the company said.",
+     "so": "Its hold on the main product strengthened even though demand was soft.",
+     "kind": "competition",
+     "quote": "its retail market share in self-loading concrete mixers (SLCMs) increased to 75.5% in H1 FY27 from 70.7% in H1 FY26",
+     "publisher": "Livemint",
+     "date": "2026-12-14",
+     "url": "https://www.livemint.com/market/stock-market-news/ajax-engineering-share-price-jumps-10-stock-gains-17-in-6-months-what-s-driving-the-rally-details-for-shareholders-11797225153915.html",
+     "title": "AJAX Engineering share price jumps 10%; stock gains 17% in 6 months — What’s driving the rally? Details for shareholders"
+    },
+    {
+     "what": "In Q1FY27 Ajax was reported to be the only self-loading mixer maker to have raised prices, while its share reached 75.1%.",
+     "so": "It suggests customers accept Ajax's prices more readily than rivals can push their own.",
+     "kind": "pricing",
+     "quote": "Ajax expanded its market share in the Self-Loading Concrete Mixer (SLCM) segment to 75.1% in Q1FY27, remaining the only player to implement a price increase.",
+     "publisher": "scanx.trade",
+     "date": "2026-08-07",
+     "url": "https://scanx.trade/stock-market-news/companies/ajax-engineering-q1-results-net-profit-rises-5-yoy-to-556-crore/47491991",
+     "title": "Ajax Engineering posts 5.2% profit rise in Q1FY27 amid soft demand"
+    },
+    {
+     "what": "Ajax raised prices by 1% in September and will weigh further increases over coming quarters.",
+     "so": "Future margins depend on how much of the cost rise it can pass on to buyers.",
+     "kind": "pricing",
+     "quote": "The company has implemented a 1% price increase in September and will evaluate further calibrated hikes over the coming quarters.",
+     "publisher": "Livemint",
+     "date": "2026-12-14",
+     "url": "https://www.livemint.com/market/stock-market-news/ajax-engineering-share-price-jumps-10-stock-gains-17-in-6-months-what-s-driving-the-rally-details-for-shareholders-11797225153915.html",
+     "title": "AJAX Engineering share price jumps 10%; stock gains 17% in 6 months — What’s driving the rally? Details for shareholders"
+    },
+    {
+     "what": "Rival crane maker Action Construction Equipment said it realised about an 8% price increase last quarter, after taking up to 10%.",
+     "so": "Another equipment maker passed on much larger increases, showing how heavy input cost pressure is across the industry.",
+     "kind": "pricing",
+     "quote": "We had taken up to 10% in the last quarter. But finally, what we were able to realize was about an 8%",
+     "publisher": "Action Construction Equipment con-call",
+     "date": "2026-11",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/12306ffd-432b-4706-9ca7-e63079ecca61.pdf",
+     "title": "Action Construction Equipment earnings call"
+    },
+    {
+     "what": "Action Construction Equipment said steel prices have been climbing again since late September and early October.",
+     "so": "Steel is a key input for Ajax too, so its costs are likely to stay under pressure.",
+     "kind": "operations",
+     "quote": "from end of September, early October onwards have again been shooting up and from already",
+     "publisher": "Action Construction Equipment con-call",
+     "date": "2026-11",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/12306ffd-432b-4706-9ca7-e63079ecca61.pdf",
+     "title": "Action Construction Equipment earnings call"
+    },
+    {
+     "what": "Ajax has an interim chief financial officer from December 4 and no permanent one yet, after the previous one resigned in September.",
+     "so": "A gap at the top of finance comes just as the company takes on a large acquisition.",
+     "kind": "people",
+     "quote": "Ganesh B J, currently Financial Controller at Ajax Engineering, will serve as interim CFO from December 4 until the company appoints a permanent chief financial officer.",
+     "publisher": "Autocar Professional",
+     "date": "2026-12-04",
+     "url": "https://www.autocarpro.in/news/ajax-engineering-appoints-ganesh-b-j-as-interim-cfo-136362",
+     "title": "Ajax Engineering Appoints Ganesh B J as Interim CFO"
+    },
+    {
+     "what": "Ajax's new Adinarayanahosahalli assembly plant was earlier expected to run in H1FY27, and later company material shows a later date.",
+     "so": "The added assembly flexibility has slipped.",
+     "kind": "operations",
+     "quote": "The upcoming Adinarayanahosahalli facility is expected to be operational in H1FY27, adding fungible capacity for concrete equipment assembly.",
+     "publisher": "scanx.trade",
+     "date": "2026-08-07",
+     "url": "https://scanx.trade/stock-market-news/companies/ajax-engineering-q1-results-net-profit-rises-5-yoy-to-556-crore/47491991",
+     "title": "Ajax Engineering posts 5.2% profit rise in Q1FY27 amid soft demand"
+    },
+    {
+     "what": "Ajax sold about 216 units of its entry-level UDAAN mixer in H1 FY27, up from about 49 a year earlier, and now sells it in 20 states.",
+     "so": "A cheaper model for first-time buyers is opening a new customer group, though its profit is not disclosed.",
+     "kind": "demand",
+     "quote": "Ajax sold about 216 UDAAN units in H1 FY27, more than quadrupling from about 49 units in H1 FY26, while expanding the product’s sales footprint to 20 states.",
+     "publisher": "Multibagg AI",
+     "date": "2026-11-14",
+     "url": "https://www.multibagg.ai/market-pulse/articles/ajax-udaan-volumes-quadruple-h1-concall-cmwg3jokn000p2rp48x60oak8",
+     "title": "Ajax UDAAN volumes more than quadruple to 216 in H1 FY27"
+    },
+    {
+     "what": "Ajax said 62 of its 68 dealers had sold at least one concrete pump, but only about 12 to 15 had started selling a broader range.",
+     "so": "Growth outside mixers depends on getting more dealers to sell the wider equipment range.",
+     "kind": "strategy",
+     "quote": "Ajax said 62 of its 68 dealers had sold at least one concrete pump, and about 12 to 15 dealers had started selling a broader range",
+     "publisher": "Multibagg AI",
+     "date": "2026-11-14",
+     "url": "https://www.multibagg.ai/market-pulse/articles/ajax-udaan-volumes-quadruple-h1-concall-cmwg3jokn000p2rp48x60oak8",
+     "title": "Ajax UDAAN volumes more than quadruple to 216 in H1 FY27"
+    },
+    {
+     "what": "Management referred to potential concrete road contracts of up to Rs 2,000 crore in Uttar Pradesh that would involve batching plants and mixers.",
+     "so": "Such projects could bring demand for more than one Ajax product, but no order has been disclosed.",
+     "kind": "demand",
+     "quote": "It referred to potential contracts of up to Rs 2,000 crore for concrete roads in Uttar Pradesh, while noting that such contracts would involve both batching plants and SLCMs.",
+     "publisher": "Multibagg AI",
+     "date": "2026-11-14",
+     "url": "https://www.multibagg.ai/market-pulse/articles/ajax-udaan-volumes-quadruple-h1-concall-cmwg3jokn000p2rp48x60oak8",
+     "title": "Ajax UDAAN volumes more than quadruple to 216 in H1 FY27"
+    },
+    {
+     "what": "Ajax is preparing to launch the ARGO 4000 to fill a gap in its product range.",
+     "so": "The company admits its line-up has been missing a model that it now needs.",
+     "kind": "strategy",
+     "quote": "AJAX Engineering is also preparing to launch the ARGO 4000 to address a gap in its product portfolio.",
+     "publisher": "Livemint",
+     "date": "2026-12-14",
+     "url": "https://www.livemint.com/market/stock-market-news/ajax-engineering-share-price-jumps-10-stock-gains-17-in-6-months-what-s-driving-the-rally-details-for-shareholders-11797225153915.html",
+     "title": "AJAX Engineering share price jumps 10%; stock gains 17% in 6 months — What’s driving the rally? Details for shareholders"
+    },
+    {
+     "what": "Products other than self-loading mixers made up 35% of Ajax's export revenue, with mixers at 65%, according to Trade Brains.",
+     "so": "Exports are a route for the newer products as well as the core mixer.",
+     "kind": "strategy",
+     "quote": "non-SCLM products represent 35% of export revenues and self-loading concrete mixers 65%.",
+     "publisher": "Trade Brains",
+     "date": "2026-12-23",
+     "url": "https://tradebrains.in/indian-markets/ajax-engineering-why-have-diis-been-accumulating-this-stock-for-the-last-7-quarters-12932945",
+     "title": "Ajax Engineering: Why Have DIIs Been Accumulating This Stock for the Last 7 Quarters?"
+    }
+   ],
+   "brokers": [
+    {
+     "who": "ICICI Securities",
+     "view": "Keeps Buy with a target of INR 770, set with the share price at INR 555.",
+     "quote": "BUY (Maintain)  CMP: INR 555 Target Price: INR 770",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Values Ajax at 25x FY28E earnings and left the target unchanged.",
+     "quote": "We maintain BUY with an unchanged TP of INR 770 (at 25x FY28E earnings).",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Assumes self-loading mixers grow 15% a year in the medium term as more concrete is made by machine.",
+     "quote": "We expect SLCM to grow at a 15% CAGR in the medium term on rising share of mechanisation in concrete production.",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Thinks newer equipment such as pavers and boom pumps could grow faster because it starts from a small base.",
+     "quote": "Also, its new suite of concrete equipment—such as pavers and boom pumps—could grow at higher rates due to a low base effect.",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Expects earnings to grow at a 25% annual rate between FY25 and FY27E.",
+     "quote": "As a result, we expect its earnings to accelerate at a 25% CAGR between FY25–27E.",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Its estimates assume the EBITDA margin recovers from 12.6% to 14.6% and then 15.1%.",
+     "quote": "EBITDA 3,241 2,658 3,593 4,325 EBITDA Margin (%) 15.6 12.6 14.6 15.1",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Sees raw material cost, up 5% on the year, as a key drag on margin.",
+     "quote": "Raw materials (RM) cost rose 5% YoY, which remains a key margin headwind.",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Says price increases of 2% and then 1% largely made up for raw material inflation.",
+     "quote": "Ajax had taken a price hike of 2% in Q4FY26. It hiked price by another 1% in Sep’26, which largely offset the RM inflation.",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Notes that weak infrastructure work is pushing Ajax towards private-sector projects.",
+     "quote": "Management highlighted the weakness in the infrastructure sector and slower pace of execution. Amid this, Ajax is pivoting towards private-sector projects",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    },
+    {
+     "who": "ICICI Securities",
+     "view": "Worries about dependence on infrastructure and on self-loading mixers, material costs, regional risk, pollution rule changes and buyers' access to cash.",
+     "quote": "Risks: 1) Growth of construction equipment is tied heavily to infrastructure growth; 2) high dependency on SLCMs; 3) fluctuations in material costs; 4) regional risks; 5) changing …",
+     "publisher": "ICICI Securities note",
+     "date": "2026-11-11",
+     "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261111061336_Ajax-Engineering-1111026-icici.pdf",
+     "title": "Buy Ajax Engineering: target of Rs 770: ICICI Securities"
+    }
+   ],
+   "dropped": 0
+  }
+ }
+}
