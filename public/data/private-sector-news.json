@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T15:30:41.408Z",
+ "newsCapturedAt": "2026-12-24T15:50:22.623Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 59,
+   "count": 60,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/from-japani-balm-to-pickleball-what-india-shopped-for-on-flipkart-in-2026-126122401162_1.html",
+     "title": "From Japani balm to pickleball: What India shopped for on Flipkart in 2026",
+     "url": "https://www.business-standard.com/companies/news/from-japani-balm-to-pickleball-what-india-shopped-for-on-flipkart-in-2026-126122401162_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T14:35:17.000Z",
+     "firstSeenAt": "2026-12-24T15:50:22.623Z",
+     "term": "Flipkart"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/e-commerce-platforms-must-be-accountable-for-consumer-protection-joshi-126122401126_1.html",
      "title": "E-commerce platforms must be accountable for consumer protection: Joshi",
@@ -542,15 +551,6 @@
      "publisher": "Mint",
      "at": "2026-12-04T17:19:04.000Z",
      "firstSeenAt": "2026-12-04T18:20:48.916Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/flipkart-moves-to-hand-nbfc-licence-to-phonepe-duo-seek-rbi-nod-11796387071640.html",
-     "title": "Flipkart moves to transfer NBFC licence to PhonePe; duo seek RBI nod",
-     "url": "https://www.livemint.com/companies/news/flipkart-moves-to-hand-nbfc-licence-to-phonepe-duo-seek-rbi-nod-11796387071640.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T14:14:30.000Z",
-     "firstSeenAt": "2026-12-04T14:24:41.876Z",
      "term": "Flipkart"
     }
    ]
@@ -1616,8 +1616,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 27,
+   "count": 28,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/bonv-aero-s-heavy-lift-drone-delivers-30-kg-payload-at-tololing-peak-126122401252_1.html",
+     "title": "BonV Aero's heavy-lift drone delivers 30 kg payload at Tololing Peak",
+     "url": "https://www.business-standard.com/external-affairs-defence-security/news/bonv-aero-s-heavy-lift-drone-delivers-30-kg-payload-at-tololing-peak-126122401252_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T15:23:44.000Z",
+     "firstSeenAt": "2026-12-24T15:50:22.623Z",
+     "term": "drone"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/spacex-acknowledges-slowing-starlink-in-ukraine-over-use-in-drone-strikes-126122400106_1.html",
      "title": "SpaceX acknowledges slowing Starlink in Ukraine over use in drone strikes",
@@ -5157,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T15:31:58.146Z"
+ "generatedAt": "2026-12-24T15:51:29.658Z"
 }
