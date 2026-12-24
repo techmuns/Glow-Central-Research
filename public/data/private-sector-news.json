@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T02:01:53.031Z",
+ "newsCapturedAt": "2026-12-24T02:30:54.535Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 436,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/news/ai-valuations-volatility-pose-biggest-risks-for-investors-say-cios-126121101193_1.html",
@@ -5148,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T02:03:09.781Z"
+ "generatedAt": "2026-12-24T02:32:18.802Z"
 }
