@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T09:30:48.638Z",
+ "newsCapturedAt": "2026-12-24T09:50:23.495Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 88,
+   "count": 89,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html",
+     "title": "How IPO-bound PhonePe become a profitable fintech firm in H-1FY27? Check expected timeline, issue size, dividend policy",
+     "url": "https://www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html",
+     "publisher": "Mint",
+     "at": "2026-12-24T09:39:40.000Z",
+     "firstSeenAt": "2026-12-24T09:50:23.495Z",
+     "term": "fintech"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html",
      "title": "UPI payments above ₹2,000: Govt gives no date for merchant fee rollout",
@@ -268,15 +277,6 @@
      "at": "2026-12-15T06:42:35.000Z",
      "firstSeenAt": "2026-12-15T13:20:40.624Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/icici-bank-to-end-free-insurance-inox-movie-benefits-on-select-credit-cards-from-15-december-check-affected-cards-11797267529972.html",
-     "title": "ICICI Bank to end free insurance, INOX movie benefits on select credit cards from 15 December: Check affected cards",
-     "url": "https://www.livemint.com/money/personal-finance/icici-bank-to-end-free-insurance-inox-movie-benefits-on-select-credit-cards-from-15-december-check-affected-cards-11797267529972.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T17:12:00.000Z",
-     "firstSeenAt": "2026-12-14T18:28:50.123Z",
-     "term": "credit cards"
     }
    ]
   },
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 80,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/tata-power-battery-storage-mumbai-consumers-electricity-bills-11798090132589.html",
+     "title": "Don't have space for solar? Mumbaikars can now install batteries to cut their power bills",
+     "url": "https://www.livemint.com/companies/tata-power-battery-storage-mumbai-consumers-electricity-bills-11798090132589.html",
+     "publisher": "Mint",
+     "at": "2026-12-24T09:18:55.000Z",
+     "firstSeenAt": "2026-12-24T09:50:23.495Z",
+     "term": "solar"
+    },
     {
      "id": "mint:www.livemint.com/companies/people/who-is-anil-soni-ntpc-veteran-takes-charge-of-group-company-as-ceo-of-ayana-renewable-power-11798042441878.html",
      "title": "Who is Anil Soni? NTPC veteran takes charge of Group Company as CEO of Ayana Renewable Power",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-14T19:29:36.000Z",
      "firstSeenAt": "2026-12-15T02:10:56.445Z",
      "term": "EV"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/solar-panel-makers-seek-one-year-extension-for-importing-chinese-cells-126121400472_1.html",
-     "title": "Solar panel makers seek one-year extension for importing Chinese cells",
-     "url": "https://www.business-standard.com/industry/news/solar-panel-makers-seek-one-year-extension-for-importing-chinese-cells-126121400472_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T07:43:22.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "Solar"
     }
    ]
   },
@@ -1291,8 +1291,26 @@
    ]
   },
   "AI": {
-   "count": 440,
+   "count": 442,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/ai-wealth-management-investment-advice-apps-india-11798080931560.html",
+     "title": "Before you trust AI with your money advice, check these things",
+     "url": "https://www.livemint.com/money/personal-finance/ai-wealth-management-investment-advice-apps-india-11798080931560.html",
+     "publisher": "Mint",
+     "at": "2026-12-24T09:01:30.000Z",
+     "firstSeenAt": "2026-12-24T09:50:23.495Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/the-dark-side-of-the-ai-boom-the-hackers-have-discovered-productivity-gains-200642025",
+     "title": "The Dark Side of the AI Boom: The Hackers Have Discovered Productivity Gains",
+     "url": "https://in.investing.com/analysis/the-dark-side-of-the-ai-boom-the-hackers-have-discovered-productivity-gains-200642025",
+     "publisher": "Investing.com",
+     "at": "2026-12-24T08:50:00.000Z",
+     "firstSeenAt": "2026-12-24T09:50:23.495Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/in-2026-ai-went-from-doing-chores-to-draining-wallets-then-threw-a-wedding-126122400148_1.html",
      "title": "In 2026 AI went from doing chores to draining wallets, then threw a wedding",
@@ -1544,24 +1562,6 @@
      "at": "2026-12-23T02:33:16.000Z",
      "firstSeenAt": "2026-12-23T03:50:27.141Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/govt-weighs-sops-to-run-ai-at-scale/articleshow/136960561.cms",
-     "title": "Govt weighs sops to run AI at scale",
-     "url": "https://economictimes.indiatimes.com/tech/technology/govt-weighs-sops-to-run-ai-at-scale/articleshow/136960561.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-23T00:30:00.000Z",
-     "firstSeenAt": "2026-12-23T03:50:27.141Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says-11797966118090.html",
-     "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
-     "url": "https://www.livemint.com/companies/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says-11797966118090.html",
-     "publisher": "Mint",
-     "at": "2026-12-22T19:01:57.000Z",
-     "firstSeenAt": "2026-12-22T19:55:40.953Z",
-     "term": "AI agents"
     }
    ]
   },
@@ -2374,8 +2374,17 @@
    ]
   },
   "Traveltech": {
-   "count": 38,
+   "count": 39,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/chalet-hotels-six-senses-vana-dehradun-wellness-retreat-acquisition-rs-479-crore-126122400592_1.html",
+     "title": "Chalet Hotels to acquire Six Senses Vana in Dehradun for ₹479 crore",
+     "url": "https://www.business-standard.com/companies/news/chalet-hotels-six-senses-vana-dehradun-wellness-retreat-acquisition-rs-479-crore-126122400592_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T09:29:00.000Z",
+     "firstSeenAt": "2026-12-24T09:50:23.495Z",
+     "term": "Hotels"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/motilal-oswal-bullish-on-hospitality-prefers-indian-hotels-lemon-tree-126122200101_1.html",
      "title": "Motilal Oswal bullish on 'Hospitality'; prefers Indian Hotels, Lemon Tree",
@@ -2634,15 +2643,6 @@
      "url": "https://economictimes.indiatimes.com/markets/stocks/news/british-american-tobacco-exits-itc-hotels-offloads-6-3-stake-for-rs-2340-crore/articleshow/136302560.cms",
      "publisher": "Economic Times",
      "at": "2026-11-30T16:48:14.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Hotels"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/bat-exits-itc-hotels-with-2-367-crore-through-pre-market-block-deal-126113001343_1.html",
-     "title": "BAT exits ITC Hotels with ₹2,367 crore through pre-market block deal",
-     "url": "https://www.business-standard.com/companies/news/bat-exits-itc-hotels-with-2-367-crore-through-pre-market-block-deal-126113001343_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-30T15:43:25.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Hotels"
     }
@@ -5175,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T09:31:56.662Z"
+ "generatedAt": "2026-12-24T09:51:33.530Z"
 }
