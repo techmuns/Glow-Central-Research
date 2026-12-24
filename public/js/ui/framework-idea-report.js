@@ -173,6 +173,10 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
     // G4: the sector-KPI table drawn beside the report goes into the PDF too, when it holds a table.
     const kpis = out.closest('.fwd-idea')?.querySelector('[data-fwd-kpis]');
     if (kpis?.querySelector('table')) root.appendChild(kpis.cloneNode(true));
+    // What management said on the latest call, from the company's own filed transcript (public, unlike the
+    // paid copy, which stays on screen only).
+    const call = out.closest('.fwd-idea')?.querySelector('[data-fwd-call][data-state="ready"]');
+    if (call) root.appendChild(call.cloneNode(true));
     // The broker table ("What the Street says") goes into the PDF too, once its reports have loaded
     // (17 Dec 2026: the desk printed Astra's idea for a client and the brokers were missing). It is
     // the same table as on screen, every row of it; sources still close the document.
@@ -330,10 +334,10 @@ export function wireIdeaReport(root, company, { render = defaultRender } = {}) {
       }
       if (j.status === 'writing') {
         if (j.text) show(j.text, true);
-        else if (!shown) loading(true, 'Writing the report — saved for the desk even if you close this.');
+        else if (!shown) loading(true, j.stage === 'call' ? 'Reading the latest con-call transcript first — about a minute.' : 'Writing the report — saved for the desk even if you close this.');
         if (changed) {
           state('writing');
-          say('busy', 'Writing the full report — usually 2 to 4 minutes. It’s saved for everyone when it finishes, even if you close this.');
+          say('busy', 'Writing the full report — usually 3 to 5 minutes. It’s saved for everyone when it finishes, even if you close this.');
           setButtons(busyButton('Writing…'));
         }
         return;

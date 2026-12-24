@@ -46,12 +46,21 @@ const base64 = (bytes) => {
 const failure = (reason) => Object.assign(new Error(reason), { reason });
 const statusReason = (status) => (status === 401 || status === 403 ? 'refused' : status === 429 ? 'rate-limited' : status === 413 ? 'too-large' : 'upstream');
 
+// What one kind of reading is: its version, request, prompt, checks and allowance. The storage, spend and
+// failure rules above are the same for every kind, so the con-call transcript reader
+// (call-reading-store.mjs) runs on this class with its own spec, on its own fixed object.
+export const ANNOUNCEMENT_READ_SPEC = Object.freeze({
+  version: READ_VERSION, instructions: READ_INSTRUCTIONS, request: readRequest, context: readContext, parse: parseRead, progress: parseReadProgress,
+  dailyLimit: READ_DAILY_LIMIT, maxTokens: READ_MAX_TOKENS, timeoutMs: READ_TIMEOUT_MS, maxTextChars: 32_000,
+});
+
 export class AnnouncementReadStore {
-  constructor(storage, env = {}, { fetcher = (...args) => fetch(...args), now = Date.now } = {}) {
+  constructor(storage, env = {}, { fetcher = (...args) => fetch(...args), now = Date.now, spec = ANNOUNCEMENT_READ_SPEC } = {}) {
     this.storage = storage;
     this.env = env;
     this.fetcher = fetcher;
     this.now = now;
+    this.spec = spec;
     this.inflight = new Map();
   }
 
@@ -80,7 +89,29 @@ export class AnnouncementReadStore {
   status() {
     const stored = this.rows('SELECT COUNT(*) AS count FROM announcement_reads')[0]?.count || 0;
     const { day, used } = this.budget();
-    return { ok: true, stored, day, used, limit: READ_DAILY_LIMIT, transport: 'ndjson-v1', configured: bedrockConfigured(this.env), model: bedrockConfigured(this.env) ? bedrockConfig(this.env).model : null };
+    return { ok: true, stored, day, used, limit: this.spec.dailyLimit, transport: 'ndjson-v1', configured: bedrockConfigured(this.env), model: bedrockConfigured(this.env) ? bedrockConfig(this.env).model : null };
+  }
+
+  async identify(raw) {
+    const item = this.spec.request(raw);
+    // NSE's `.in` attachment host is read from its `.com` twin (see canonicalNseUrl); contentUrl is a
+    // shared newsletter module and keeps its own host list.
+    const url = item.urls.map((u) => contentUrl(canonicalNseUrl(u), 'filing')).find(Boolean);
+    if (!url) return { item, failed: { ok: true, state: 'failed', reason: item.urls.length ? 'unsupported-source' : 'no-document', retryAt: null } };
+    const document = announcementDocumentIdentity(url) || url;
+    return { item, url, key: await sha256(JSON.stringify([this.spec.version, document])) };
+  }
+
+  storedReading(key) {
+    const stored = this.rows('SELECT reading, source_url, format, model, created_at FROM announcement_reads WHERE key = ?', key)[0];
+    return stored ? { ok: true, state: 'ready', reading: JSON.parse(stored.reading), sourceUrl: stored.source_url, format: stored.format, model: stored.model, readAt: stored.created_at, stored: true } : null;
+  }
+
+  /** The saved reading or `{ state: 'none' }`. Free: it never fetches a document or calls a model. */
+  async peek(raw) {
+    const { key, failed } = await this.identify(raw);
+    if (failed) return failed;
+    return this.storedReading(key) || { ok: true, state: 'none', inProgress: this.inflight.has(key) };
   }
 
   /**
@@ -88,15 +119,10 @@ export class AnnouncementReadStore {
    * `{ ok, state: 'failed' | 'pending', reason, retryAt }`. Never an empty reading.
    */
   async read(raw, onProgress = null) {
-    const item = readRequest(raw);
-    // NSE's `.in` attachment host is read from its `.com` twin (see canonicalNseUrl); contentUrl is a
-    // shared newsletter module and keeps its own host list.
-    const url = item.urls.map((u) => contentUrl(canonicalNseUrl(u), 'filing')).find(Boolean);
-    if (!url) return { ok: true, state: 'failed', reason: item.urls.length ? 'unsupported-source' : 'no-document', retryAt: null };
-    const document = announcementDocumentIdentity(url) || url;
-    const key = await sha256(JSON.stringify([READ_VERSION, document]));
-    const stored = this.rows('SELECT reading, source_url, format, model, created_at FROM announcement_reads WHERE key = ?', key)[0];
-    if (stored) return { ok: true, state: 'ready', reading: JSON.parse(stored.reading), sourceUrl: stored.source_url, format: stored.format, model: stored.model, readAt: stored.created_at, stored: true };
+    const { item, url, key, failed } = await this.identify(raw);
+    if (failed) return failed;
+    const stored = this.storedReading(key);
+    if (stored) return stored;
     const attempt = this.rows('SELECT attempts, reason, retry_at FROM announcement_read_attempts WHERE key = ?', key)[0];
     if (!this.inflight.has(key) && attempt && (FINAL.has(attempt.reason) || attempt.attempts >= READ_MAX_ATTEMPTS || (attempt.retry_at && attempt.retry_at > this.now()))) {
       const exhausted = !FINAL.has(attempt.reason) && attempt.attempts >= READ_MAX_ATTEMPTS && !(attempt.retry_at && attempt.retry_at > this.now());
@@ -131,10 +157,13 @@ export class AnnouncementReadStore {
         if (!active) return;
         try { controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`)); } catch { active = false; }
       };
+      // A reader whose answer arrives only whole (spec.heartbeatMs) would otherwise hold a silent
+      // connection for a minute or more, which a proxy on the way may close.
+      const beat = this.spec.heartbeatMs ? setInterval(() => { if (active) send({ type: 'waiting' }); else clearInterval(beat); }, this.spec.heartbeatMs) : null;
       const work = this.read(raw, (progress) => send({ type: 'progress', ...progress }))
         .then((result) => send({ type: 'result', ...result }))
         .catch(() => send({ type: 'result', ok: false, state: 'failed', reason: 'read-unavailable' }))
-        .finally(() => { if (active) { active = false; controller.close(); } });
+        .finally(() => { if (beat) clearInterval(beat); if (active) { active = false; controller.close(); } });
       keepAlive(work);
     }, cancel: () => { active = false; } });
     return new Response(body, { headers: { 'content-type': 'application/x-ndjson', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
@@ -143,7 +172,7 @@ export class AnnouncementReadStore {
   async generate({ key, url, item, emit = () => {} }) {
     if (!bedrockConfigured(this.env)) return { ok: true, state: 'failed', reason: 'no-key', retryAt: null };
     const { used } = this.budget();
-    if (used >= READ_DAILY_LIMIT) return { ok: true, state: 'failed', reason: 'budget', retryAt: null };
+    if (used >= this.spec.dailyLimit) return { ok: true, state: 'failed', reason: 'budget', retryAt: null };
     // Reserve the day's allowance and this document's attempt before any I/O. A lost response or a
     // restart must not erase the charge; no network work happens inside the transaction.
     const attempts = (this.rows('SELECT attempts FROM announcement_read_attempts WHERE key = ?', key)[0]?.attempts || 0) + 1;
@@ -153,7 +182,7 @@ export class AnnouncementReadStore {
       this.rows("INSERT INTO announcement_read_meta(key,value) VALUES ('budget',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", JSON.stringify(value));
       this.rows(`INSERT INTO announcement_read_attempts(key, attempts, reason, retry_at) VALUES (?, ?, 'timeout', ?)
         ON CONFLICT(key) DO UPDATE SET attempts=excluded.attempts, reason=excluded.reason, retry_at=excluded.retry_at`,
-      key, attempts, this.now() + READ_TIMEOUT_MS + RETRY_MS.timeout * attempts);
+      key, attempts, this.now() + this.spec.timeoutMs + RETRY_MS.timeout * attempts);
     });
     const failed = (reason) => {
       const final = FINAL.has(reason);
@@ -167,29 +196,29 @@ export class AnnouncementReadStore {
       emit({ stage: 'document' });
       const source = await fetchContent({ url, kind: 'filing' }, this.fetcher);
       const content = this.documentContent(source, item);
-      content.push({ type: 'text', text: readContext(item) });
+      content.push({ type: 'text', text: this.spec.context(item) });
       const config = bedrockConfig(this.env);
       const documentMs = this.now() - started;
       emit({ stage: 'reading', format: source.format });
       const response = await this.fetcher(config.url, {
-        method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(READ_TIMEOUT_MS),
+        method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(this.spec.timeoutMs),
         headers: { 'x-api-key': claudeCredential(this.env), 'anthropic-version': '2023-06-01', accept: 'text/event-stream', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: config.model, max_tokens: READ_MAX_TOKENS, stream: true, thinking: { type: 'disabled' },
-          system: [{ type: 'text', text: READ_INSTRUCTIONS }], messages: [{ role: 'user', content }] }),
+        body: JSON.stringify({ model: config.model, max_tokens: this.spec.maxTokens, stream: true, thinking: { type: 'disabled' },
+          system: [{ type: 'text', text: this.spec.instructions }], messages: [{ role: 'user', content }] }),
       });
       if (!response.ok) { await response.body?.cancel(); return failed(statusReason(response.status)); }
       let text = '', firstSectionMs = null, lastProgress = '';
       if (/text\/event-stream/i.test(response.headers.get('content-type') || '')) {
         const completion = await consumeClaudeStream(response.body, (delta) => {
           text += delta;
-          const reading = parseReadProgress(text);
+          const reading = this.spec.progress?.(text);
           const fingerprint = reading && JSON.stringify(reading);
           if (fingerprint && fingerprint !== lastProgress) {
             lastProgress = fingerprint;
             firstSectionMs ??= this.now() - started;
             emit({ stage: 'reading', reading, format: source.format });
           }
-        }, { maxTextChars: 32_000 });
+        }, { maxTextChars: this.spec.maxTextChars });
         if (completion.providerStreamFailure) return failed('unreadable');
       } else {
         // Compatibility with gateways returning a complete Messages response.
@@ -197,7 +226,7 @@ export class AnnouncementReadStore {
         if (reply?.stop_reason !== 'end_turn') return failed('unreadable');
         text = (reply.content || []).filter((b) => b?.type === 'text').map((b) => b.text).join('\n');
       }
-      const parsed = parseRead(text);
+      const parsed = this.spec.parse(text);
       if (!parsed.ok) return failed(parsed.reason === 'issuer-mismatch' ? 'issuer-mismatch' : parsed.reason === 'unreadable' ? 'unreadable' : parsed.reason);
       const readAt = new Date(this.now()).toISOString();
       this.rows(`INSERT INTO announcement_reads(key, reading, source_url, format, hash, model, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)

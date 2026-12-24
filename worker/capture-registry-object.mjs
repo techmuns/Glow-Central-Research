@@ -35,6 +35,7 @@ import { AnnouncementIndexStore } from './announcement-index-store.mjs';
 import { RelevanceFeedbackStore } from './relevance-feedback-store.mjs';
 import { AnnouncementReadStore } from './announcement-read-store.mjs';
 import { PrivateCompanyAiStore } from './private-company-ai-store.mjs';
+import { CallReadingStore } from './call-reading-store.mjs';
 
 // An RPC error crosses the boundary with its message only, so the three announcement objects answer
 // a failure as a plain `{ ok: false, reason, message }` the route can act on.
@@ -92,6 +93,12 @@ export class CaptureRegistry extends DurableObject {
   announcementRead(input) { return settled(() => this.announcementReads.read(input)); }
   announcementReadStream(input) { return this.announcementReads.stream(input, (work) => this.ctx.waitUntil(work)); }
   announcementReadStatus() { return settled(() => this.announcementReads.status()); }
+  // Con-call transcripts (call-reading:v1, GLOW-OWNED 24 Dec 2026): one saved reading per transcript.
+  get callReadings() { return (this._callReadings ||= new CallReadingStore(this.ctx.storage, this.env)); }
+  callReading(input) { return settled(() => this.callReadings.read(input)); }
+  callReadingPeek(input) { return settled(() => this.callReadings.peek(input)); }
+  callReadingStream(input) { return this.callReadings.stream(input, (work) => this.ctx.waitUntil(work)); }
+  callReadingStatus() { return settled(() => this.callReadings.status()); }
   // The AI company lookup (private-company-ai:v1, GLOW-OWNED 9 Dec 2026): one saved answer per company.
   get privateCompanyAi() { return (this._privateCompanyAi ||= new PrivateCompanyAiStore(this.ctx.storage)); }
   privateCompanyAiGet(key) { return this.privateCompanyAi.get(key); }

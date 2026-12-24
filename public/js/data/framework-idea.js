@@ -234,7 +234,7 @@ export function generateIdea({ ticker, name, base = null, force = false }, { wri
   const listeners = new Set();
   const id = claimId();
   const job = {
-    ticker: t, status: 'starting', text: '', result: null, saved: null, startedAt: Date.now(),
+    ticker: t, status: 'starting', stage: null, text: '', result: null, saved: null, startedAt: Date.now(),
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };
   const notify = () => listeners.forEach((fn) => { try { fn(job); } catch { /* a closed popup's painter */ } });
@@ -260,7 +260,7 @@ export function generateIdea({ ticker, name, base = null, force = false }, { wri
     let res;
     try {
       const write = writer || (await import('./ai-insights-live.js')).writeIdea;
-      res = await write({ ticker: t, name, isCurrent: () => true, onText: (text) => { job.text = text; notify(); } });
+      res = await write({ ticker: t, name, isCurrent: () => true, onText: (text) => { job.text = text; notify(); }, onStage: (stage) => { job.stage = stage; notify(); } });
     } catch { res = { status: 'error', message: '' }; }
     job.result = res;
     if (res?.status !== 'ok' || !res.text) {

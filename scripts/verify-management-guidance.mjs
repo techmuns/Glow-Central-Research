@@ -119,7 +119,7 @@ test('on screen only: never in the report, the idea store, the archive or the PD
   assert.ok(!/management-guidance|guidanceFromSummary|concall-summaries/.test(writer), 'the AI report writer never receives it');
   const drill = readFileSync(new URL('../public/js/ui/framework-drill.js', import.meta.url), 'utf8');
   assert.ok(drill.indexOf('kpiSectionHtml(company.ticker, company.name)}') < drill.indexOf('guidanceSectionHtml(company.ticker)}'), 'the box sits at the end, after the KPI table');
-  assert.match(drill, /disposeGuidance = wireGuidance\(root, company\)/);
+  assert.match(drill, /const disposePrivate = wireGuidance\(root, company\);[\s\S]{0,400}disposeGuidance = \(\) => \{ disposePrivate\(\); disposeCall\(\); \};/);
   assert.match(drill, /disposeGuidance\?\.\(\); disposeGuidance = null;/, 'and is disposed with the popup');
 });
 
