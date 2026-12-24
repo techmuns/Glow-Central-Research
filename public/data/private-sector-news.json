@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-23T23:50:32.922Z",
+ "newsCapturedAt": "2026-12-24T00:50:30.362Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 55,
+   "count": 54,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/opinion/columns/india-needs-enforceable-cybersecurity-law-for-critical-infrastructure-126122301454_1.html",
@@ -1294,6 +1294,24 @@
    "count": 437,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/finance/news/ai-valuations-volatility-pose-biggest-risks-for-investors-say-cios-126121101193_1.html",
+     "title": "AI valuations, volatility pose biggest risks for investors, say CIOs",
+     "url": "https://www.business-standard.com/finance/news/ai-valuations-volatility-pose-biggest-risks-for-investors-say-cios-126121101193_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T00:45:56.000Z",
+     "firstSeenAt": "2026-12-24T00:50:30.362Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/indias-exports-of-ai-enabling-input-materials-parts-double-to-8-8-billion-in-apr-sept/articleshow/136995391.cms",
+     "title": "India's walking the tech talk on AI path",
+     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/indias-exports-of-ai-enabling-input-materials-parts-double-to-8-8-billion-in-apr-sept/articleshow/136995391.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T00:00:00.000Z",
+     "firstSeenAt": "2026-12-24T00:50:30.362Z",
+     "term": "AI"
+    },
+    {
      "id": "mint:www.livemint.com/companies/news/tata-cybersecurity-platform-ai-jlr-cyberattack-11798042759570.html",
      "title": "Tata to build cybersecurity platform as AI threats increase",
      "url": "https://www.livemint.com/companies/news/tata-cybersecurity-platform-ai-jlr-cyberattack-11798042759570.html",
@@ -1544,24 +1562,6 @@
      "at": "2026-12-22T10:00:55.000Z",
      "firstSeenAt": "2026-12-22T10:50:28.782Z",
      "term": "AI agents"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/nitin-gadkaris-new-system-will-automatically-deduct-your-challan-as-rs-638-crore-plan-will-have-ai-cameras-to-monitor-",
-     "title": "Gadkari's AI cameras to watch highways",
-     "url": "https://economictimes.indiatimes.com/industry/transportation/roadways/nitin-gadkaris-new-system-will-automatically-deduct-your-challan-as-rs-638-crore-plan-will-have-ai-cameras-to-monitor-traffic-across-2477-km-of-rajasthan-highways/articleshow/136946063.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T09:37:22.000Z",
-     "firstSeenAt": "2026-12-22T10:50:28.782Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/us-chip-restrictions-threaten-the-economics-of-the-ai-investment-boom-200641977",
-     "title": "US Chip Restrictions Threaten the Economics of the AI Investment Boom",
-     "url": "https://in.investing.com/analysis/us-chip-restrictions-threaten-the-economics-of-the-ai-investment-boom-200641977",
-     "publisher": "Investing.com",
-     "at": "2026-12-22T09:20:00.000Z",
-     "firstSeenAt": "2026-12-22T09:50:40.928Z",
-     "term": "AI"
     }
    ]
   },
@@ -2924,7 +2924,7 @@
    ]
   },
   "Proptech": {
-   "count": 29,
+   "count": 28,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/mt-k-kapital-marubeni-launch-450-million-fund-for-residential-real-estate-126122201291_1.html",
@@ -3176,15 +3176,6 @@
      "publisher": "Business Standard",
      "at": "2026-11-24T05:17:34.000Z",
      "firstSeenAt": "2026-11-24T05:51:48.238Z",
-     "term": "real estate"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/tata-steel-apl-apollo-acquisition-deal-sanjay-gupta-family-11795444515768.html",
-     "title": "Tata Steel's 5-million-tonne partner is an APL Apollo promoter family firm with a real estate tag",
-     "url": "https://www.livemint.com/companies/news/tata-steel-apl-apollo-acquisition-deal-sanjay-gupta-family-11795444515768.html",
-     "publisher": "Mint",
-     "at": "2026-11-24T00:30:32.000Z",
-     "firstSeenAt": "2026-11-24T00:34:57.612Z",
      "term": "real estate"
     }
    ]
@@ -5157,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-23T23:51:39.688Z"
+ "generatedAt": "2026-12-24T00:51:39.590Z"
 }
