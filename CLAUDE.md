@@ -4474,15 +4474,28 @@ tokens (the model's ceiling), adaptive thinking, five minutes to first words, th
 up to 1 MB with a 35-minute claim. Ask Research keeps `QA_LIMITS`. `verify-research-claude.mjs` asserts both.
 **The full report judges the BUSINESS first (22 Dec 2026, client call: "Business numbers is secondary.
 It's an outcome. The first thing is basically whether you like the business or not"; "valuation commentary
-should only be there in valuation").** The template in `data/ai-insights-live.js` opens on *The business*,
+should only be there in valuation").** The template (`data/idea-question.js` since 24 Dec) opens on *The business*,
 keeps valuation out of What we like / don't like and in its own *Valuation* section, states an order book's
 cover in years of revenue (labelled derived), and asks every point what it means for the next 3–5 years.
 For the report only (`DEEP_DIVE_BACKGROUND_RULE` in `worker/research.mjs`), the writer may use background
 knowledge of what the company does and how its industry works — every such sentence tagged `[Background]`,
 listed in the sources as the AI's general knowledge, never used for a figure, date, order, guidance or
-recent event. Ask Research keeps the stricter rule. The report question's bound is 20,000 characters.
+recent event. Ask Research keeps the stricter rule. The report question's bound is 32,000 characters.
 `verify-framework-idea-view.mjs`, `verify-research-claude.mjs` and `verify-deep-dive-question.mjs` assert it.
-**Management guidance on the 5-Minute Idea popup (22 Dec 2026, G24, GLOW-OWNED; client: "copy that part
+**Forward-looking, not number-heavy (24 Dec 2026, client: "too number heavy and backward looking").** Compared on
+KFin (`docs/kfin-comparison/`), the old note carried 89 figures before its key-financials table and no word of
+management's plans. `data/idea-question.js` (pure) now sets a figure budget, bans year-by-year histories, adds
+*Where growth comes from* (each engine Proven / Early / Hope) and *The big debate*, and forbids an entry price no
+fair-value band or broker target supports. Its new evidence is **the con-call transcript**: `/api/call-reading`
+(`worker/call-reading-store.mjs`, object `call-reading:v1`, AI Read's store run with its own spec) reads the
+company's own exchange-filed transcript once for the whole desk — GET only looks and is free, POST reads, 60 a
+day — into guidance (quantitative / qualitative, for which year), growth, business points and risks, each with
+management's words and page. An item whose figure is not in its own quote is dropped (`call-reading-shared.js`);
+"No guidance given" needs a whole reading that found none. The popup's *Management guidance* box
+(`ui/call-guidance.js`) shows it for any company with a transcript; writing the report reads it first. It is
+public text, so it may be saved and printed, unlike Screener's summary below. `verify-call-reading.mjs` and
+`verify-call-guidance-ui.mjs` are the tests.
+**Screener's own guidance summary on the popup (22 Dec 2026, G24, GLOW-OWNED; client: "copy that part
 from Screener summary … you don't have to recreate").** A box at the end of the popup
 (`ui/management-guidance.js`, `data/management-guidance.js`) copies the guidance section — quantitative,
 qualitative, or "No guidance given" — word for word from Screener's AI summary of the company's newest call

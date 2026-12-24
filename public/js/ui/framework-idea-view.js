@@ -43,6 +43,9 @@ const SECTION_KINDS = [
   ['dislike', /^(what we (?:don['’]?t|do not) like|what we dislike|what we don['’]?t love|concerns?|key concerns|risks?|key risks|negatives|bear case|what worries us|the bad)$/],
   ['like', /^(what we like|what we love|positives|strengths|bull case|the good|what works)$/],
   // G11 (IC-report opener) / G10 (the "what would make me buy this" box).
+  // 24 Dec 2026: the forward-looking half of the note — growth engines and the two-sided debate. GLOW-OWNED.
+  ['growth', /^(where (?:the )?(?:next )?growth (?:comes|will come) from(?: in the next 3[–-]5 years)?|growth engines|growth drivers|the growth runway)$/],
+  ['debate', /^(the big debate|the debate|bull (?:case )?(?:vs\.?|versus|and) bear(?: case)?)$/],
   ['summary', /^(executive summary|exec(?:utive)? summary|the (?:investment )?case|investment case|in brief|overview|snapshot)$/],
   ['thesis', /^(investment thesis|thesis|what (?:would|will) make (?:us|me|you) buy(?:\s+this(?:\s+company)?)?|why (?:we|i|you) (?:would |could |should )?buy|the buy case)$/],
   // H2 (client call, Dec 2026): "will this announcement change the thesis which I already have?"
@@ -93,11 +96,13 @@ function splitPipe(line) {
 }
 const isDivider = (line) => { const c = splitPipe(line); return c.length > 1 && c.every((x) => /^:?-{3,}:?$/.test(x)); };
 
+// Sections made of "### Theme" sub-headings with a few points under each.
+const THEMED = new Set(['like', 'dislike', 'growth']);
 const newSection = (kind, title) => ({ kind, title, themes: [], items: [], paras: [], tables: [] });
 
 /**
  * Read a 5-Minute Idea report's markdown into sections.
- * Returns { verdict, thesis, sections: [{ kind: 'like'|'dislike'|'summary'|'business'|'thesis'|'thesisChange'|'valuation'|'figures'|'watch'|'other', title,
+ * Returns { verdict, thesis, sections: [{ kind: 'like'|'dislike'|'growth'|'debate'|'summary'|'business'|'thesis'|'thesisChange'|'valuation'|'figures'|'watch'|'other', title,
  * themes: [{ title, points }], items, paras, tables: [{ headers, rows }] }], ok } — `ok` is true when
  * the report carries a "What we like" or "What we don't like" section with content, i.e. when it can
  * be drawn as a one-pager. Pure: no DOM, nothing escaped or rewritten here.
@@ -118,11 +123,11 @@ export function parseIdeaReport(text) {
     para = [];
     if (!p) return;
     if (!sec) { preamble.push(p); return; }
-    if (theme && (sec.kind === 'like' || sec.kind === 'dislike')) theme.points.push(p);
+    if (theme && THEMED.has(sec.kind)) theme.points.push(p);
     else sec.paras.push(p);
   };
   const openSection = (kind, title) => { flush(); sec = newSection(kind, title); sections.push(sec); theme = null; lastList = null; };
-  const boxy = () => sec && (sec.kind === 'like' || sec.kind === 'dislike');
+  const boxy = () => sec && THEMED.has(sec.kind);
 
   for (let i = 0; i < lines.length; i += 1) {
     const raw = lines[i];
@@ -401,6 +406,7 @@ function pointNode(text, book) {
 function themeNode(theme, book) {
   const { segments, kpis } = inlineSegments(theme.title || '');
   const title = theme.title ? h('h5', { class: 'fwi-theme-title' },
+    theme.stage ? h('span', { class: 'fwi-stage', 'data-fwi-stage': theme.stage, title: STAGE_NOTE[theme.stage] }, theme.stage) : null,
     theme.score !== undefined && theme.score !== null ? h('span', { class: 'fwi-dot', 'data-fwi-score': String(theme.score), title: `Framework score ${theme.score} of 2` }, String(theme.score)) : null,
     h('span', {}, inlineNodes(segments, book, { figures: false })), kpis.length ? ' ' : null, kpiTags(kpis)) : null;
   const points = theme.points.filter((p) => String(p).trim());
@@ -412,14 +418,24 @@ const BOX = {
   like: { cls: 'fwi-like', title: 'What we like', icon: '+' },
   dislike: { cls: 'fwi-dislike', title: 'What we don’t like', icon: '−' },
   watch: { cls: 'fwi-watch', title: 'What to watch', icon: '→' },
+  growth: { cls: 'fwi-growth', title: 'Where growth comes from', icon: '↗' },
 };
+
+// "- **Early.** …" under a growth engine: how far along it is, drawn as a label beside the engine's name.
+// The word is the writer's; anything else is left in the sentence untouched.
+const STAGE = /^\*\*\s*(proven|early|hope)\s*[.:]?\s*\*\*\s*[.:—–-]?\s*/i;
+const STAGE_NOTE = { proven: 'Already earns well and is growing', early: 'Started, but small or thinly profitable', hope: 'Little proof yet' };
+export function withStage(theme) {
+  const m = STAGE.exec(theme.points[0] || '');
+  return m && theme.title ? { ...theme, stage: m[1].toLowerCase(), points: [theme.points[0].slice(m[0].length), ...theme.points.slice(1)].filter(Boolean) } : theme;
+}
 
 function boxNode(kind, sec, book, { pending = false, empty = '' } = {}) {
   const meta = BOX[kind];
   const themes = sec ? sec.themes.filter((t) => t.title || t.points.length) : [];
   const paras = sec ? sec.paras : [];
   const body = [];
-  if (themes.length) body.push(h('div', { class: 'fwi-themes' }, themes.map((t) => themeNode(t, book))));
+  if (themes.length) body.push(h('div', { class: 'fwi-themes' }, themes.map((t) => themeNode(kind === 'growth' ? withStage(t) : t, book))));
   if (kind === 'watch' && sec?.items.length) body.push(h('ul', { class: 'fwi-points fwi-watch-list' }, sec.items.map((p) => pointNode(p, book))));
   for (const p of paras) { const { segments } = inlineSegments(p); body.push(h('p', { class: 'fwi-para' }, inlineNodes(segments, book))); }
   if (!body.length) body.push(pending
@@ -551,6 +567,9 @@ export function buildReportSheet(parsed, { streaming = false, resolve = null } =
   const changeText = change ? [...change.paras, ...change.items].join(' ') : '';
   const changeTone = /\bweakens?\b/i.test(changeText) ? 'neg' : /\bstrengthens?\b/i.test(changeText) ? 'pos' : null;
   const changeNode = proseBox(change, book, { title: 'Latest announcement — does it change the thesis?', cls: `fwi-thesis-change${changeTone ? ` fwi-thesis-change-${changeTone}` : ''}`, icon: '⟳' });
+  const growth = merged('growth');
+  const growthNode = growth ? boxNode('growth', growth, book) : null;
+  const debateNode = proseBox(merged('debate'), book, { title: 'The big debate', cls: 'fwi-debate', icon: '⇄' });
   const cols = h('div', { class: 'fwi-cols' },
     boxNode('like', like, book, { pending: streaming && !like, empty: 'The report names nothing it likes yet.' }),
     boxNode('dislike', dislike, book, { pending: streaming && !dislike, empty: 'The report names no concerns.' }));
@@ -558,7 +577,7 @@ export function buildReportSheet(parsed, { streaming = false, resolve = null } =
   const watchBox = watch ? boxNode('watch', watch, book) : null;
   const others = parsed.sections.filter((s) => s.kind === 'other' && !isSourcesHeading(s.title)).map((s) => otherNode(s, book)).filter(Boolean);
   return h('div', { class: 'fwi-sheet', 'data-fwi-kind': 'report' },
-    mast, summaryNode, businessNode, thesisNode, changeNode, cols, valuationNode, figs, watchBox, others, sourcesNode(book));
+    mast, summaryNode, businessNode, growthNode, debateNode, thesisNode, changeNode, cols, valuationNode, figs, watchBox, others, sourcesNode(book));
 }
 
 /**

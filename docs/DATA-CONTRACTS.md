@@ -6318,6 +6318,25 @@ opens. Shape rules live in `public/js/data/private-company-profiles-shared.js`.
 - The company list comes from the published Inc42 funding release (the deployment's own input),
   falling back to the committed capture. Inc42 is never fetched here.
 
+## Con-call transcript readings (GLOW-OWNED)
+
+`/api/call-reading` — what management said on a company's newest con-call, read by AI from the transcript the
+company filed with the exchange. Object `call-reading:v1` on `CaptureRegistry` (`worker/call-reading-store.mjs`).
+
+- `GET ?ticker=&company=&date=&url=` → `{ ok, state: 'ready', reading, readAt, model }` when saved, else
+  `{ state: 'none', inProgress }`. Free: it never fetches a document or calls the model.
+- `POST { ticker, company, date, url }` → the same `ready` shape, or `{ state: 'failed', reason, retryAt }`.
+  Same-origin, rate-limited, at most 60 new readings a day. With `accept: application/x-ndjson` it streams
+  `{type:'waiting'}` / `{type:'progress'}` lines and one `{type:'result'}`.
+- `url` comes from the con-call feed's `documents[]` (`type: 'Transcript'`). Only NSE and BSE document hosts are
+  fetched (8 MB); a transcript kept on the company's own website answers `unsupported-source`.
+- `reading`: `{ callDate, period, guidance: { quantitative: [{ metric, target, period, quote, page }],
+  qualitative: [{ topic, statement, period, quote, page }] }, business: [{ point, … }], growth: [{ engine,
+  statement, stage: proven|early|planned, when, … }], risks: [{ risk, statement, … }], dropped }`. `quote` is
+  management's words, `page` the PDF page. `dropped` counts items refused because a figure was not in their own
+  quote. Empty guidance arrays mean the whole transcript was read and none was given.
+- Saved per document and prompt version, permanently: a company files about four transcripts a year.
+
 ## The shared 5-Minute Idea reports (GLOW-OWNED)
 
 One AI-written "5-minute idea" per company, generated once by any reader and read free by everyone.

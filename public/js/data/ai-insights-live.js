@@ -16,6 +16,7 @@
 // "auto · from alerts", and the written score always stays visible beside it. "Nothing changed" and
 // "not checked yet" are kept apart — a cold cache is never reported as a calm fortnight.
 
+import { ideaQuestion } from './idea-question.js';
 import * as alerts from './ai-alerts.js';
 import * as kpi from './kpi-impact.js';
 import * as coverage from './coverage.js';
@@ -332,7 +333,7 @@ function brokerBrief(sym) {
  * The prompt deliberately avoids "my/our portfolio/holdings" wording, so it never trips the private
  * portfolio-connection gate.
  */
-export async function writeIdea({ ticker, name, isCurrent = () => true, onText = null } = {}) {
+export async function writeIdea({ ticker, name, isCurrent = () => true, onText = null, onStage = null } = {}) {
   if (!(await researchConfigured())) return { status: 'unconfigured' };
   if (!isCurrent()) return { status: 'stale' };
   const sym = currentSymbol(ticker) || String(ticker || '').toUpperCase();
@@ -352,77 +353,22 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
   const brief = fundamentalsBrief(sym, label) || screenBrief(sym, label);
   const brokerText = brokerBrief(sym);
 
-  // THE BUSINESS FIRST, THE NUMBERS SECOND (client call, Dec 2026; GLOW-OWNED). Pratik: "Business numbers
-  // is secondary. It's an outcome. The first thing is basically whether you like the business or not";
-  // "it is getting too number heavy and backward looking. It's not forward looking"; "valuation
-  // commentary should only be there in valuation, not in what we like, what you don't like"; and on the
-  // order book, "how many years of revenues will this cover". The old template told the writer to "lead
-  // with the SPECIFIC figure" and used a P/E as its model point, so every like and dislike opened on a
-  // ratio. Now the writer judges the business, uses the figures as proof, keeps valuation in its own
-  // section, and may say what the business does from background knowledge — tagged [Background], never
-  // for a number, date, order or guidance (the Worker's deep-dive rule says the same). No "my"/"our" and
-  // no "we hold" anywhere here: those trip questionNeedsPortfolio() and the write is refused.
-  const question = `You are a seasoned buy-side analyst writing a "5-minute stock idea" on ${label} (${sym}) for a professional investor who must decide in five minutes whether this business deserves deeper work. Judge the BUSINESS first and the numbers second. A good investor first asks whether this is a business worth owning — what it does, why customers choose it, how defensible that is, and how long and how fast it can grow — and only then uses the figures to check that judgement. Numbers are outcomes and evidence; they are never the point on their own.
+  // What management said on the latest con-call, read from the company's own transcript: the report's
+  // forward-looking evidence (data/call-reading-shared.js). A saved reading is free; a new one is read
+  // once for the whole desk. The report is still written without it, and says so.
+  let callText = '', callNote = '';
+  try {
+    const [{ readCall }, { callBrief, callReadingReason }] = await Promise.all([import('./call-reading.js'), import('./call-reading-shared.js')]);
+    if (onStage) { try { onStage('call'); } catch { /* the caller's painter */ } }
+    const call = await readCall({ ticker: sym, name: label });
+    if (call.state === 'ready') callText = callBrief(call.reading, { company: label, filedOn: call.transcript?.date });
+    else callNote = callReadingReason(call.reason);
+  } catch { callNote = 'The transcript could not be read just now'; }
+  if (!isCurrent()) return { status: 'stale' };
+  if (onStage) { try { onStage('writing'); } catch { /* the caller's painter */ } }
 
-DATA. Use the dashboard's own data and evidence (its con-calls, exchange filings, announcements, news and holdings) and the FUNDAMENTALS, BROKER NOTES and SECTOR KPIs blocks below. Every figure, date, order, guidance statement and recent event must come from them — never invent, estimate or guess one, but DO use the specific figures you are given as proof. Where a SECTOR KPIs block is given, use its operating metrics (stores, same-store growth, order book, volumes, market share and the like). Where the broker notes carry a rating or target, use it in the Valuation section; never invent a rating or price target. For what the company does, who its customers are, how it makes money and how its industry and competitors work, you may also use well-established background knowledge of the business: end every sentence that rests on it with [Background]. Never use background knowledge for a number, a date, an order, guidance or a recent event, and never to fill a gap in the data.
-
-SOURCES — SHOW EVERY ONE YOU USE. After a claim, name the dashboard source it rests on in square brackets, exactly like [Dashboard: Con-call], [Dashboard: Broker reports], [Dashboard: Announcements], [Dashboard: News], [Dashboard: Screener], [Dashboard: Earnings] or [Dashboard: Filings] — whichever you actually drew that figure or fact from. The FUNDAMENTALS block below is [Dashboard: Screener]; the BROKER NOTES block is [Dashboard: Broker reports]; con-call, filing, announcement and news facts carry their own names. A broker's rating, target, estimate or headline is ALWAYS [Dashboard: Broker reports], dated to that note — never [Dashboard: Con-call]. [Background] is the one tag that is not a dashboard source; use it only as allowed above. Never cite a source that is not in the data below or the evidence provided, and do NOT write a "Sources" section of your own — the reader is shown one complete sources list automatically.
-
-HOW TO JUDGE — this is what the reader cares about:
-- Lead every point with the business judgement, then the evidence. Write "Fund houses rarely switch registrars because moving records is costly and regulated, so revenue is sticky [Background]; that shows in operating margins holding near 40% for years [Dashboard: Screener]" — not "OPM is 39.8%".
-- Look forward. For every strength or concern say what it means for the next three to five years: is the growth durable, what drives it, what could stop it. History counts only as proof of a business quality, never as the conclusion. Even a backward-looking figure must tell the reader something about the quality of the business.
-- No arithmetic for its own sake. "Profit grew faster than sales", "the margin is 20%" or "the Street expects 20% growth" says nothing on its own: say WHY it happened and whether it can last, or leave it out.
-- Order book: where the data gives an order book, divide it by the last full year's revenue and state the cover in years, labelled "derived". State the execution period where the evidence gives one. An order book that turns into revenue within about one to two years gives strong visibility and belongs under What we like; one that takes four to five years or more to execute converts slowly — treat it as neutral or a concern and say why. Where the evidence allows, also weigh its quality: concentration in a few customers or one programme, its margins, and the company's record of delivering on time.
-- Keep valuation OUT of What we like and What we don't like: no P/E, multiples, fair value, upside, price targets, re-rating or "priced in" there. All valuation talk goes in the Valuation section only.
-- Group What we like and What we don't like into THEMES, like a sell-side one-pager: each theme a short sub-heading (3-6 words that make a claim about the business, e.g. "Sticky clients and few rivals", "Lumpy defence orders"), then 2-3 tight bullets that prove it. Each theme a DIFFERENT idea; no filler, no restating the headline. Keep each bullet to one or two short sentences.
-- End the LAST bullet of every theme with the ONE metric or sector KPI the theme rests on, in square brackets exactly like [KPI: Order book → sales] or [KPI: Client retention]. Keep the label 2-4 words.
-
-Write it like an INVESTMENT COMMITTEE (IC) note. Format EXACTLY like this, with these exact headings and nothing before the first line:
-
-VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most important reason, about the business>
-
-## Executive summary
-<2 to 4 sentences a partner could read in twenty seconds: what the business is, whether it is worth owning and why, and the call.>
-
-## The business
-<3 to 5 sentences: what the company sells and to whom, how it makes money, where its edge comes from (or why it has none), and how big its growth opportunity is over the next five to ten years and what drives it.>
-
-## Investment thesis
-- <what would make us buy this: a specific business condition, catalyst or proof point, tied to a figure or dated event where the data has one>
-- <a second such line>
-(3 to 4 short lines, each a different, concrete reason — this is the "what will make me buy this company" box)
-
-## Latest announcement vs thesis
-- <the most recent material announcement, filing or news item about ${label} in the evidence, with its date and source in brackets> — <then exactly one of "Strengthens the thesis", "Weakens the thesis" or "Does not change the thesis", and in one sentence why, measured against the Investment thesis lines above>
-(EXACTLY ONE bullet. Pick the item that matters most to the thesis, not merely the newest routine filing. If the evidence holds no announcement, filing or news about ${label} from the last 90 days, write exactly: "- No recent announcement in the data.")
-
-## What we like
-### <theme: a 3-6 word claim naming a strength of the business>
-- <the business point and what it means for the next 3-5 years, backed by evidence>
-- <a second point that backs the same theme> [KPI: <the one metric this theme rests on>]
-(four to six themes where the evidence supports them — business quality and edge, growth runway, management execution and capital allocation, earnings quality and visibility. Never pad with filler.)
-
-## What we don't like
-### <theme: a 3-6 word claim naming a concern about the business>
-- <the business risk and what it could mean for the next 3-5 years, backed by evidence>
-- <a second point that backs the same theme> [KPI: <the one metric this theme rests on>]
-(three to six themes on real business risks — competition, customer concentration, cyclicality, execution, capital intensity, governance. Do not soften, skip or merge real negatives.)
-
-## Valuation
-- <what the current valuation implies, against the company's own history, the fair-value band and the broker targets in the data, and at roughly what price the business would become attractive>
-(2 to 4 bullets. This is the ONLY section that discusses valuation.)
-
-## Key financials
-| Metric | Value |
-| --- | --- |
-| <only rows the data supports: revenue, net profit, a growth rate, OPM or another margin, ROE/ROCE, P/E, market cap> | <value> |
-
-## What to watch
-- <a specific, forward-looking item tied to a figure, a trend or a dated event>
-(2 to 4 bullets)
-
-If a section genuinely lacks data, say specifically what is missing rather than padding — but never leave a section blank or invent content.
-${brief ? `\n${brief}\n` : ''}${brokerText ? `\n${brokerText}\n` : ''}${kpiText ? `\n${kpiText}\n` : ''}`;
+  // The instructions live in idea-question.js, pure and tested (verify-framework-idea-view.mjs).
+  const question = ideaQuestion({ label, sym, brief, brokerText, kpiText, callText, callNote });
 
   let evidence;
   try {

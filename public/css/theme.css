@@ -1717,6 +1717,23 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwd-guidance-table { border-collapse: collapse; font-size: 12.5px; margin: 6px 0; font-variant-numeric: tabular-nums; }
 .fwd-guidance-table td { padding: 4px 8px; border-bottom: 1px solid rgb(var(--edge-slate-200, 228 221 205)); color: rgb(var(--text-slate-700, 61 58 82)); }
 @media print { .fwd-guidance { display: none !important; } }
+/* 24 Dec 2026: guidance read from the company's own transcript — public, so it prints with the report. */
+.fwd-call-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.fwd-call-scroll { overflow-x: auto; }
+.fwd-call .fwd-guidance-table { width: 100%; margin: 0; }
+.fwd-call .fwd-guidance-table th { padding: 0 8px 5px 0; text-align: left; font-size: 11px; font-weight: 700; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-call .fwd-guidance-table td { padding: 6px 8px 6px 0; vertical-align: top; line-height: 1.45; }
+.fwd-call .fwd-guidance-table tr:last-child td { border-bottom: 0; }
+.fwd-call .fwd-call-target { font-weight: 750; color: rgb(var(--text-slate-900, 26 24 48)); }
+.fwd-call-when { color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-call-page { font-size: 11px; font-weight: 700; color: var(--brand-600, #8a6a1c); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.fwd-call-words { display: none; margin-top: 3px; font-size: 12px; font-style: italic; line-height: 1.45; color: rgb(var(--text-slate-500, 107 104 128)); }
+.fwd-call-grid[data-words="on"] .fwd-call-words { display: block; }
+.fwd-call-toggle, .fwd-call-run { margin-top: 9px; }
+@media print {
+  #fwi-print .fwd-call { display: block !important; margin-top: 18px; break-inside: avoid; }
+  #fwi-print .fwd-call-toggle, #fwi-print .fwd-ai-tag { display: none !important; }
+}
 .fwk-meta { font-size: 12px; line-height: 1.5; color: rgb(var(--text-slate-500, 107 104 128)); margin: 0 0 8px; }
 .fwk-meta a { color: rgb(var(--text-indigo-700, 67 56 202)); font-weight: 600; text-decoration: none; }
 .fwk-meta a:hover { text-decoration: underline; }
@@ -1857,6 +1874,15 @@ a.fwd-brk-bname:hover { text-decoration: underline; }
 .fwi-thesis-box .fwi-points li { color: rgb(var(--text-slate-700, 61 58 82)); }
 /* Client call, Dec 2026: "The business" (what it does, its edge, its runway) opens the note, and valuation
    has a box of its own below the two columns — it no longer belongs in what we like / don't like. */
+/* 24 Dec 2026: the forward-looking half of the note — growth engines and the two-sided debate. */
+.fwi-growth .fwi-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; }
+.fwi-growth .fwi-theme + .fwi-theme { margin-top: 0; padding-top: 0; border-top: 0; }
+@container (max-width: 620px) { .fwi-growth .fwi-themes { grid-template-columns: minmax(0, 1fr); } }
+.fwi-stage { padding: 1px 8px; border-radius: 999px; font-family: "Inter", sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: rgb(var(--text-slate-600, 85 81 107)); background: rgb(var(--surface-slate-100, 241 237 227)); }
+.fwi-stage[data-fwi-stage="proven"] { color: rgb(var(--text-emerald-800, 4 74 55)); background: rgb(var(--surface-emerald-100, 211 232 222)); }
+.fwi-stage[data-fwi-stage="early"] { color: rgb(var(--text-amber-800, 122 71 8)); background: rgb(var(--surface-amber-100, 251 232 200)); }
+.fwi-growth .fwi-box-icon, .fwi-debate .fwi-box-icon { color: rgb(var(--surface-white, 255 255 255)); background: var(--brand-600, #4f46e5); }
+.fwi-growth .fwi-box-head h4, .fwi-debate .fwi-box-head h4 { color: rgb(var(--text-slate-700, 61 58 82)); }
 .fwi-business .fwi-para, .fwi-valuation .fwi-para { font-size: 13.5px; line-height: 1.6; color: rgb(var(--text-slate-700, 61 58 82)); }
 .fwi-business .fwi-para + .fwi-para, .fwi-valuation .fwi-para + .fwi-para { margin-top: 7px; }
 .fwi-business .fwi-box-icon, .fwi-valuation .fwi-box-icon { color: rgb(var(--surface-white, 255 255 255)); background: rgb(var(--text-slate-500, 107 104 128)); }

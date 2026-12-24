@@ -21,7 +21,7 @@ const MAX_IDS = 10;    // one private read (the route's own batch size)
 
 export function guidanceSectionHtml(ticker) {
   if (!ticker) return '';
-  return '<section class="fwd-guidance" data-fwd-guidance hidden><div class="fwd-sh">Management guidance</div><div data-fwd-guidance-body></div></section>';
+  return '<section class="fwd-guidance" data-fwd-guidance hidden><div class="fwd-sh">Management guidance · Screener’s summary</div><div data-fwd-guidance-body></div></section>';
 }
 
 const prettyDay = (iso) => {

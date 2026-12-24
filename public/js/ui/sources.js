@@ -516,6 +516,14 @@ export function sourceGroups() {
           file: 'worker/index.js → /api/concalls · public/data/concall-scans.json',
         },
         {
+          name: 'Management guidance — read from the con-call transcript',
+          feeds:
+            'In the 5-Minute Idea popup: what management guided, in two parts, <strong>quantitative</strong> and <strong>qualitative</strong>, and for which year, read by AI from the transcript the company filed with NSE or BSE. Every line carries management’s own words and the page; a figure that is not in those words is left out. “No guidance given” appears only when the whole transcript was read and holds none. A transcript kept only on the company’s own website is linked, not read.',
+          cadence: 'On demand — one press, or writing a 5-Minute Idea, reads a transcript once and saves it for everyone. Opening the popup never starts a reading.',
+          status: 'ondemand',
+          file: 'worker/call-reading.mjs → /api/call-reading · public/js/data/call-reading.js',
+        },
+        {
           name: 'Concall Deep Dive — per-company report',
           feeds:
             'The <strong>Deep Dive</strong> button on every named call row, including companies whose Screener document has no resolved exchange ticker. The click itself starts a separate LLM pipeline and immediately shows its progress; there is no connection/setup screen and no service URL in the panel. <strong>The whole report is theirs</strong>; this page lays it out and computes nothing on top. The free finished-report index is read once per visit. A transcript-backed report with a confirmed quarter fills a document-only row\'s result, view and headline only when that ticker has one unambiguous call date in the quarter; otherwise the cells remain blank. <strong>No score or sentiment tier is inferred.</strong> A report you have seen is kept against the exact call row on this device, so even a tickerless row can reopen it without another run or request.',

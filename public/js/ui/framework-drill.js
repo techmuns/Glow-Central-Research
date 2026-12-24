@@ -12,6 +12,7 @@
 import { escapeHtml } from '../core/dom.js';
 import { kpiSectionHtml, kpiBodyHtml } from './screener-kpi-table.js';
 import { guidanceSectionHtml, wireGuidance } from './management-guidance.js';
+import { callGuidanceHtml, wireCallGuidance } from './call-guidance.js';
 import { load as kpisLoad, loaded as kpisLoaded } from '../data/screener-kpis.js';
 import { openModal } from './screener.js';
 import { fmtMetric } from '../data/funnel-metrics.js';
@@ -505,6 +506,7 @@ function ideaBody({ company, criteria, row, fund, hasFull }) {
   return `<div class="fwd-idea">
     ${reportBlock}
     <div data-fwd-quick${reportBlock ? ' hidden' : ''}>${quick}</div>
+    ${callGuidanceHtml(company.ticker)}
     ${numbersSection(fund)}
     ${streetView(company.ticker, company.name)}
     ${kpiSectionHtml(company.ticker, company.name)}
@@ -724,7 +726,10 @@ export function openFrameworkDrill({ company, criteria, row, fund, onOpenFull })
   }
   // G24 (client call, Dec 2026): management guidance copied from Screener's own AI con-call summary —
   // on screen only, for an authorised signed-in reader, hidden until a summary is saved.
-  disposeGuidance = wireGuidance(root, company);
+  const disposePrivate = wireGuidance(root, company);
+  // 24 Dec 2026: the same two parts read from the company's own public transcript, for any company with one.
+  const disposeCall = wireCallGuidance(root, company);
+  disposeGuidance = () => { disposePrivate(); disposeCall(); };
   // H5: the shared 👍 "idea found via the system" mark in the header.
   disposeThumb = wireThumbs(root.querySelector('.fwd-hero') || root);
   // A con-call citation drawn before the con-call feed was held becomes its link once it is.

@@ -1089,6 +1089,16 @@ K1	Verify/implement private-portfolio layout from last month's email (+ reminder
   in `SCREENER_SUMMARY_READER_EMAILS`. Until then the box stays hidden. The reader was built on constructed
   summaries; check it against the first real saved summary (`verify-management-guidance.mjs`).
 
+- **24 Dec 2026 — guidance from the transcript itself, and a forward-looking 5-Minute Idea (G22, G23, G24, G28)**
+  — client: "too number heavy and backward looking. It's not forward looking"; take one company and compare. The
+  two Screener switches above would not have been enough: Screener refused the account again on 23 Dec, and its
+  summaries are collected only for the family's holdings. So the *Management guidance* box now reads the
+  company's own public transcript (about 1,470 companies have one): quantitative and qualitative, for which year,
+  with the page and management's words, or "No guidance given". The 5-Minute Idea is written from the same
+  reading, with a figure budget, growth engines marked Proven / Early / Hope and a bull/bear debate. Compared on
+  KFin in `docs/kfin-comparison/`: 89 figures before, 13 now. ChatGPT's version is still to come from the user.
+  Saved reports keep their old shape until regenerated. G15 and G26 stay as they are (the user's decision).
+
 - **22 Dec 2026 — Themes: ready-made sectors, a theme from its name, deals behind a total, remove a company
   (G1, G2, G4, G5)** — client: "add all the standard sector classification… in the drop-down we can select any
   theme"; "can we just simply say manufacturing"; "if I want to look at that total 35 deals in 2026… some kind

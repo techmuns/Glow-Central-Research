@@ -36,7 +36,9 @@ const MAX_QUESTION_CHARS = 6_000;
 // 22 Dec 2026: 20,000. The business-first template is ~8,000 characters and the brief it carries can
 // reach ~8,000 more (fundamentals ~1,500, up to twelve broker notes ~2,500, the Screener KPI table up
 // to kpiBrief's own 4,000 cap) — past 12,000 a report would be refused as "question_too_long".
-const MAX_DEEP_DIVE_QUESTION_CHARS = 20_000;
+// 24 Dec 2026: 32,000. The report now also carries management's guidance read from the con-call transcript
+// (callBrief, ~6,500 characters for KFin and capped at 12,000); KFin's whole request measured 18,961.
+const MAX_DEEP_DIVE_QUESTION_CHARS = 32_000;
 const MAX_UPSTREAM_ERROR_BYTES = 8_000;
 const REQUEST_TIMEOUT_MS = 45_000;
 
