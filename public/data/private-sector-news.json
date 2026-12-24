@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T13:31:29.296Z",
+ "newsCapturedAt": "2026-12-24T13:50:34.257Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 80,
+   "count": 81,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/royal-enfield-maker-eicher-motors-invests-43-crore-in-bounce-as-ev-startup-raises-225-crore-what-the-deal-means-11798113314181.html",
+     "title": "Royal Enfield maker Eicher Motors invests  ₹43 crore in Bounce as EV startup raises  ₹225 crore: What the deal means",
+     "url": "https://www.livemint.com/companies/news/royal-enfield-maker-eicher-motors-invests-43-crore-in-bounce-as-ev-startup-raises-225-crore-what-the-deal-means-11798113314181.html",
+     "publisher": "Mint",
+     "at": "2026-12-24T13:06:25.000Z",
+     "firstSeenAt": "2026-12-24T13:50:34.257Z",
+     "term": "EV"
+    },
     {
      "id": "mint:www.livemint.com/companies/tata-power-battery-storage-mumbai-consumers-electricity-bills-11798090132589.html",
      "title": "Don't have space for solar? Mumbaikars can now install batteries to cut their power bills",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-15T08:26:15.000Z",
      "firstSeenAt": "2026-12-15T13:20:40.624Z",
      "term": "solar"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/ev-hybrid-batteries-to-get-unique-aadhaar-number-from-april-2028/articleshow/136739602.cms",
-     "title": "EV, hybrid batteries to get Aadhaar IDs from '28",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/ev-hybrid-batteries-to-get-unique-aadhaar-number-from-april-2028/articleshow/136739602.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-14T19:29:36.000Z",
-     "firstSeenAt": "2026-12-15T02:10:56.445Z",
-     "term": "EV"
     }
    ]
   },
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T13:32:35.321Z"
+ "generatedAt": "2026-12-24T13:51:51.695Z"
 }
