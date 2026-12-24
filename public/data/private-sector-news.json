@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T18:56:52.987Z",
+ "newsCapturedAt": "2026-12-24T19:55:45.508Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,8 +1309,26 @@
    ]
   },
   "AI": {
-   "count": 445,
+   "count": 447,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/india-inc-finds-human-judgement-precious-as-ai-seeps-in/articleshow/137026257.cms",
+     "title": "As AI gets smarter, human judgement gets costlier",
+     "url": "https://economictimes.indiatimes.com/ai/ai-insights/india-inc-finds-human-judgement-precious-as-ai-seeps-in/articleshow/137026257.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T19:03:33.000Z",
+     "firstSeenAt": "2026-12-24T19:55:45.508Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/technology-2026-ai-breakthroughs-humanoid-robots-space-milestones-126122401319_1.html",
+     "title": "Technology@2026: AI breakthroughs, humanoid robots, space milestones",
+     "url": "https://www.business-standard.com/technology/tech-news/technology-2026-ai-breakthroughs-humanoid-robots-space-milestones-126122401319_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T18:49:38.000Z",
+     "firstSeenAt": "2026-12-24T19:55:45.508Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/oracle-layoffs-what-co-ceo-mike-sicilia-said-about-ai-retraining-and-hiring-as-reports-of-40-000-job-cuts-go-viral-11798130241151.html",
      "title": "Oracle layoffs: What co-CEO Mike Sicilia said about AI, retraining and hiring as reports of 40,000+ job cuts go viral",
@@ -1561,24 +1579,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-23T11:09:30.000Z",
      "firstSeenAt": "2026-12-23T11:50:31.090Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/as-ai-answers-take-over-search-results-what-happens-to-website-traffic-126122300749_1.html",
-     "title": "As AI answers take over search results, what happens to website traffic",
-     "url": "https://www.business-standard.com/technology/tech-news/as-ai-answers-take-over-search-results-what-happens-to-website-traffic-126122300749_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T10:32:28.000Z",
-     "firstSeenAt": "2026-12-23T10:50:25.854Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/ai-investor-discovery-indian-startups-venture-capital-visibility-report-2026-126122300718_1.html",
-     "title": "Just 10 investors account for 39% of AI mentions in Indian startup funding",
-     "url": "https://www.business-standard.com/industry/news/ai-investor-discovery-indian-startups-venture-capital-visibility-report-2026-126122300718_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T10:11:58.000Z",
-     "firstSeenAt": "2026-12-23T10:50:25.854Z",
      "term": "AI"
     }
    ]
@@ -2933,8 +2933,17 @@
    ]
   },
   "Proptech": {
-   "count": 29,
+   "count": 30,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/large-real-estate-projects-may-soon-transform-kolkata-s-city-skyline-126122500021_1.html",
+     "title": "Large real estate projects may soon transform Kolkata's city skyline",
+     "url": "https://www.business-standard.com/economy/news/large-real-estate-projects-may-soon-transform-kolkata-s-city-skyline-126122500021_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T19:07:03.000Z",
+     "firstSeenAt": "2026-12-24T19:55:45.508Z",
+     "term": "real estate"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/certus-capital-looks-beyond-real-estate-to-tap-india-corporate-credit-gap-11798086770823.html",
      "title": "Certus Capital looks beyond real estate to tap India’s corporate credit gap",
@@ -5184,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T19:28:55.785Z"
+ "generatedAt": "2026-12-24T19:56:59.127Z"
 }
