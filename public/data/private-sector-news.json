@@ -1864,7 +1864,7 @@
    ]
   },
   "Deeptech": {
-   "count": 25,
+   "count": 24,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/breakout-moment-for-indian-deeptech-as-capital-technology-converge-126122301197_1.html",
@@ -2081,15 +2081,6 @@
      "at": "2026-12-01T12:39:58.000Z",
      "firstSeenAt": "2026-12-01T15:14:06.216Z",
      "term": "deeptech"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/pixxels-big-bengaluru-bet-inside-the-startup-s-plan-to-build-2-5-lakh-sq-ft-satellite-factory-near-kempegowda-airport-11795530432336.html",
-     "title": "Pixxel’s big Bengaluru bet: Inside the startup’s plan to build 2.5 lakh sq ft satellite factory near Kempegowda airport",
-     "url": "https://www.livemint.com/companies/news/pixxels-big-bengaluru-bet-inside-the-startup-s-plan-to-build-2-5-lakh-sq-ft-satellite-factory-near-kempegowda-airport-11795530432336.html",
-     "publisher": "Mint",
-     "at": "2026-11-24T15:18:41.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "satellite"
     }
    ]
   },
@@ -5166,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T15:01:54.401Z"
+ "generatedAt": "2026-12-24T15:20:28.899Z"
 }
