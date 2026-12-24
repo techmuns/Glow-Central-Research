@@ -12,7 +12,8 @@ import { sqliteStorage } from './lib/announcement-test-server.mjs';
 import { CallReadingStore, CALL_READING_DAILY_LIMIT } from '../worker/call-reading-store.mjs';
 import { AnnouncementReadStore } from '../worker/announcement-read-store.mjs';
 import { handleCallReading } from '../worker/call-reading.mjs';
-import { parseCallReading, figuresAreQuoted, callBrief, callRequest, latestTranscript, noGuidance, callReadingReason, CALL_BRIEF_MAX } from '../public/js/data/call-reading-shared.js';
+import { parseCallReading, figuresAreQuoted, callBrief, callRequest, latestTranscript, noGuidance, callReadingReason, CALL_BRIEF_MAX, MEASURE_NOT_NAMED, namedMeasure } from '../public/js/data/call-reading-shared.js';
+import { REPORT_MODEL } from '../worker/research-claude.mjs';
 
 let failures = 0;
 const test = async (name, fn) => { try { await fn(); console.log('  PASS ', name); } catch (e) { failures++; console.log('  FAIL ', name, '\n       ', e.stack?.split('\n').slice(0, 3).join('\n        ')); } };
@@ -43,6 +44,19 @@ await test('a figure that is not in management’s own words is dropped and coun
   const { reading } = parseCallReading(JSON.stringify(a));
   assert.equal(reading.guidance.quantitative.length, 1);
   assert.equal(reading.dropped, 3);
+});
+
+await test('a target is never given a measure management did not name', () => {
+  // Ajax, 6 Nov 2026: asked for a second-half demand number; the margin question came afterwards.
+  const quote = 'we would definitely like to see ourselves in a strong position at the end of the year with close to about double digits';
+  const read = (over) => { const a = answer(); a.guidance.quantitative = [item({ metric: 'Full-year margin level', target: 'close to about double digits', quote, ...over })]; return parseCallReading(JSON.stringify(a)).reading; };
+  assert.equal(read({}).guidance.quantitative[0].metric, MEASURE_NOT_NAMED);
+  assert.equal(read({ asked: 'So sir, any number which we are targeting in the second half?' }).guidance.quantitative[0].metric, MEASURE_NOT_NAMED);
+  assert.match(callBrief(read({}), {}), /did not name \(say so if you use it; never call it a margin, sales or volume target/);
+  assert.equal(read({ asked: 'what EBITDA margin should we work with for the year?' }).guidance.quantitative[0].metric, 'Full-year margin level', 'the question it answers may name it');
+  assert.equal(namedMeasure('Revenue growth', 'we maintain our revenue growth guidance of 18% to 20%', null), 'Revenue growth');
+  assert.equal(namedMeasure('Mutual fund share of revenue', 'I expect this number to get to 50%', null), 'Mutual fund share of revenue');
+  assert.equal(namedMeasure('New branches', 'we will open 50 this year', null), 'New branches');
 });
 
 await test('"no guidance given" needs a whole reading that says so; anything less is a failure', () => {
@@ -129,7 +143,8 @@ await test('one transcript is read once for the whole desk; looking is free', as
   assert.equal(seen.model.length, 1, 'two readers at once pay once');
   const body = seen.model[0];
   assert.match(JSON.stringify(body.system), /reading ONE earnings-call transcript/, 'its own instructions, not AI Read’s');
-  assert.equal(body.max_tokens, 10_000);
+  assert.equal(body.max_tokens, 32_000);
+  assert.equal(body.model, REPORT_MODEL); assert.deepEqual(body.thinking, { type: 'adaptive' });
   assert.match(JSON.stringify(body.messages), /"type":"document"/, 'the PDF itself is sent, whole');
   assert.equal((await store.read(KFIN)).stored, true);
   const saved = await store.peek(KFIN);

@@ -4469,9 +4469,15 @@ threw, the packet was well-formed and under bound, and the suite asserted only i
 explicitly disabled thinking. Non-default sampling parameters are not supported by Sonnet 5.
 **The 5-Minute Idea's full report (`deepDive: true`) is the one exception (17 Dec 2026, the user: "don't
 limit output; detailed is fine, just no filler"):** it runs on `DEEP_DIVE_LIMITS` — 64,000 output
-tokens (the model's ceiling), adaptive thinking, five minutes to first words, thirty in all, no
+tokens (the model's ceiling), adaptive thinking, eight minutes to first words, thirty in all, no
 250-word rule in either the system text or the output contract — and the idea store holds a report
 up to 1 MB with a 35-minute claim. Ask Research keeps `QA_LIMITS`. `verify-research-claude.mjs` asserts both.
+**The report and the con-call it leans on are read and written by the STRONGER model (24 Dec 2026).** `reportConfigs()`
+asks `REPORT_MODEL` (`BEDROCK_REPORT_MODEL_ID` changes it) and falls back to `BEDROCK_MODEL_ID` when it is refused
+or fails before a word was written; the saved report's `model` says which one wrote it. Everything else keeps the
+everyday model. Reason: on the live site the everyday model filed Ajax's unnamed "close to about double digits" as a margin
+target and the verdict was built on it. `namedMeasure()` now refuses a measure that neither the quote nor the question it
+answers names. `company-research` calls hold 32,000 tokens at medium effort and are asked once more without thinking when cut.
 **The full report judges the BUSINESS first (22 Dec 2026, client call: "Business numbers is secondary.
 It's an outcome. The first thing is basically whether you like the business or not"; "valuation commentary
 should only be there in valuation").** The template (`data/idea-question.js` since 24 Dec) opens on *The business*,

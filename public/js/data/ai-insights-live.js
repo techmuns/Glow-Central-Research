@@ -429,7 +429,7 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
       const e = await res.json().catch(() => ({}));
       return { status: 'error', message: e.message || `The AI step is unavailable (HTTP ${res.status}).` };
     }
-    let text = '';
+    let text = '', model = null;
     let buf = '';
     const reader = res.body.getReader();
     const dec = new TextDecoder();
@@ -447,11 +447,12 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
         try { ev = JSON.parse(s); } catch { continue; }
         if (ev.type === 'text') { text += ev.text; if (onText) { try { onText(text); } catch { /* render guard is the caller's */ } } }
         else if (ev.type === 'error') return { status: 'error', message: ev.message || 'The AI step failed.' };
+        else if (ev.type === 'done' && typeof ev.model === 'string') model = ev.model;
       }
     }
     text = text.trim();
     // Each filing and article the report cites carries its own address, so the saved copy stays checkable.
     if (text) { const { linkSources } = await import('./company-research-shared.js'); text = linkSources(text, research); }
-    return text ? { status: 'ok', text } : { status: 'error', message: 'The AI step returned nothing.' };
+    return text ? { status: 'ok', text, model } : { status: 'error', message: 'The AI step returned nothing.' };
   } catch { return { status: 'error', message: 'The AI step could not be reached.' }; }
 }

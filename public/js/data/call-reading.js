@@ -8,7 +8,7 @@ import { latestTranscript } from './call-reading-shared.js';
 import * as concalls from './concall-scans.js';
 
 const ROUTE = 'api/call-reading';
-const READ_TIMEOUT_MS = 200_000;
+const READ_TIMEOUT_MS = 310_000;
 const held = new Map();       // transcript url -> a ready reading, or a final refusal
 const inflight = new Map();   // transcript url -> promise
 const listeners = new Set();
