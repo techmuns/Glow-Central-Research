@@ -320,7 +320,25 @@ await test('thinking that fills the room is asked for again without thinking, on
 
 // ------------------------------------------------------------------ when it is due, and the writer's block
 
-await test('research is read again for a new filing, a new three weeks, or a passing failure a day later', () => {
+await test('a report whose connection was cut is not a report, whole or half', async () => {
+  const { writeReport } = await import('../public/js/data/ai-insights-live.js');
+  const enc = new TextEncoder(), lines = (...events) => events.map((e) => J(e) + '\n');
+  const sent = (parts, { breaks = false } = {}) => async () => new Response(new ReadableStream({ start(c) { parts.forEach((x) => c.enqueue(enc.encode(x))); if (breaks) c.error(new Error('reset')); else c.close(); } }), { status: 200 });
+  const start = { type: 'start' }, half = { type: 'text', text: 'VERDICT: Watch' }, rest = { type: 'text', text: ' — x' }, done = { type: 'done', model: 'm' };
+  const got = async (...a) => writeReport({}, { fetchImpl: sent(...a) });
+  assert.deepEqual(await got(lines(start, half, rest, done)), { status: 'ok', text: 'VERDICT: Watch — x', model: 'm' });
+  assert.deepEqual(await got([lines(start, half, rest).join('') + J(done)]), { status: 'ok', text: 'VERDICT: Watch — x', model: 'm' }, 'an ending without its last line break still ends it');
+  assert.equal((await got(lines(start))).status, 'cut', 'Ajax, 24 Dec 2026: cut before a word');
+  assert.equal((await got(lines(start, half))).status, 'cut', 'half a report is never saved for the desk');
+  assert.equal((await got(lines(start, half), { breaks: true })).status, 'cut');
+  assert.equal((await got(lines(start, { type: 'error', reason: 'incomplete_stream', message: 'x' }))).status, 'cut');
+  assert.deepEqual(await got(lines(start, { type: 'error', reason: 'provider', message: 'busy' })), { status: 'error', message: 'busy' }, 'the provider\u2019s own answer is not asked twice');
+  assert.equal((await got(lines(start, done))).status, 'error');
+  assert.equal((await writeReport({}, { fetchImpl: sent(lines(start, half, done)), isCurrent: () => false })).status, 'stale');
+  assert.equal((await writeReport({}, { fetchImpl: async () => { throw new Error('offline'); } })).status, 'error');
+});
+
+await test('research is read again for a new filing, a new three weeks, or a passing failure half an hour later', () => {
   const made = { ...first, updatedAt: new Date(NOW).toISOString() }, day = 86_400_000;
   assert.equal(R.researchDue(null), true);
   assert.equal(R.researchDue(made, { now: NOW + 5 * day }), false);
@@ -328,7 +346,8 @@ await test('research is read again for a new filing, a new three weeks, or a pas
   assert.equal(R.researchDue(made, { now: NOW + 5 * day, filedSince: '2026-12-27' }), true, 'a transcript filed after it was made');
   assert.equal(R.researchDue(made, { now: NOW + 5 * day, filedSince: '2026-11-03' }), false);
   const part = (reason) => ({ ...made, annual: { reason } });
-  assert.equal(R.researchDue(part('model-busy'), { now: NOW + day / 2 }), false);
+  assert.equal(R.researchDue(part('model-busy'), { now: NOW + 20 * 60_000 }), false, 'not within half an hour');
+  assert.equal(R.researchDue(part('model-incomplete'), { now: NOW + 40 * 60_000 }), true, 'a failed part is read again with the next report');
   assert.equal(R.researchDue(part('model-busy'), { now: NOW + 2 * day }), true);
   assert.equal(R.researchDue(part('none-listed'), { now: NOW + 2 * day }), false, 'a company that files none is not asked every day');
   assert.equal(R.researchFile('M&M'), 'M_AND_M.json');

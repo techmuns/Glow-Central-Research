@@ -4483,6 +4483,8 @@ streams use `THINKING_EVENT_CHARS`, and the final event's `fellBack` says which 
 A promise the latest call leaves out is told to the writer as *not mentioned on the latest call*, never *dropped*: Ajax's report said its
 fifth plant had disappeared while the November deck dated it H2 FY27. A list a sentence introduces is drawn with that sentence
 (`keepListsWithTheirLeadIn` in `framework-idea-view.js`); no word is changed.
+A report stream that stops with no ending of its own is `cut` (`writeReport` in `ai-insights-live.js`): asked once more, then an error; half a
+report is never saved. A research part that failed in passing is read again with the next report after half an hour (`RETRY_FAILED_MS`).
 **One P/E in a report (24 Dec 2026).** `pageValued()` (`idea-context.js`) puts the P/E, price and market cap Screener prints on
 the company's own page (metric-history's `current`) on the company AND its rivals; the screen export's P/E was over 10% away for
 1,581 of 3,193 companies and stands only where the page was not captured. **The PDF is roomy**: `#fwi-print` in `theme.css` has

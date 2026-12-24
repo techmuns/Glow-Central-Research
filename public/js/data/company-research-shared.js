@@ -25,20 +25,23 @@ export const RESEARCH_VERSION = 1;
 export const RESEARCH_PARTS = Object.freeze(['annual', 'deck', 'promises', 'web']);
 /** Days after which a part is read again. A document is read again only when a newer one is filed. */
 export const RESEARCH_MAX_AGE_DAYS = Object.freeze({ web: 21 });
-// A part that failed for one of these reasons may be read tomorrow; "the company lists no presentation" may not.
+/** A part that failed in passing is read again with the next report, but not within half an hour. */
+export const RETRY_FAILED_MS = 30 * 60_000;
+// A part that failed for one of these reasons may be read again; "the company lists no presentation" may not.
 const PASSING = /^(?:model-|http-|news-unreachable|unreachable|articles-unreadable|latest-unreadable|earlier-unreadable|incomplete)/;
 export const PARTS = Object.freeze(['annual', 'deck', 'promises', 'web']);
 /**
  * Whether research is due: none yet, an older version of the rules, news older than its limit, a results
- * document filed (`filedSince`, YYYY-MM-DD) after it was made, or, a day later, a part that failed in
- * passing. A part whose document is unchanged is not read again, so a second run is cheap.
+ * document filed (`filedSince`, YYYY-MM-DD) after it was made, or, half an hour later, a part that failed
+ * in passing. A part whose document is unchanged is not read again, so a second run is cheap.
  */
 export function researchDue(research, { now = Date.now(), filedSince = null } = {}) {
   if (!research || research.schema !== RESEARCH_VERSION) return true;
   const made = Date.parse(research.updatedAt);
   if (!Number.isFinite(made) || now - made > RESEARCH_MAX_AGE_DAYS.web * 86_400_000) return true;
-  if (now - made < 86_400_000) return false;
-  return (!!filedSince && Date.parse(`${filedSince}T23:59:59+05:30`) > made) || PARTS.some((k) => PASSING.test(research[k]?.reason || ''));
+  // CEAT's annual report failed to be read at 04:35 on 24 Dec 2026 and a report asked for two hours later still went without it.
+  if (now - made >= RETRY_FAILED_MS && PARTS.some((k) => PASSING.test(research[k]?.reason || ''))) return true;
+  return now - made >= 86_400_000 && !!filedSince && Date.parse(`${filedSince}T23:59:59+05:30`) > made;
 }
 export const TICKER_RE = /^[A-Z0-9][A-Z0-9&._-]{0,39}$/;
 /** The committed file for one company. A symbol may hold '&'; a file name may not. */
