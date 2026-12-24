@@ -200,10 +200,10 @@ async function researchConfigured() {
 // handed to the AI writer so its "what we like / don't like" can be specific and explain WHY — rather
 // than generic ("revenue rose"). Every number here is Screener's own (reproduced) or our labelled
 // fair-value rule. Returns '' when we have no fundamentals captured for the company.
-function fundamentalsBrief(sym, name) {
+function fundamentalsBrief(sym, name, valued = null) {
   const f = fundamentals.byTicker(sym);
   if (!f) return '';
-  const r = f.ratios || {}; const g = f.growth || {}; const a = f.annual || {};
+  const r = { ...(f.ratios || {}), ...(valued ? { pe: valued.pe, marketCap: Math.round(valued.marketCapCr) } : {}) }; const g = f.growth || {}; const a = f.annual || {};
   const L = [`FUNDAMENTALS (Screener, reproduced; ${f.basis}) — cite as [Dashboard: Screener]; use these exact figures:`];
   const rat = [];
   if (Number.isFinite(r.marketCap)) rat.push(`Market cap ₹${r.marketCap} cr`);
@@ -248,8 +248,8 @@ function fundamentalsBrief(sym, name) {
 // because that capture covers 181 companies. Every figure is Screener's own; ROE by year is derived and
 // says so. Returns '' when the company is in neither file.
 const fin = (v) => Number.isFinite(v);
-function screenBrief(sym, name) {
-  const r = screen.byTicker(sym);
+function screenBrief(sym, name, valued = null) {
+  const r = valued || screen.byTicker(sym);
   if (!r) return '';
   const L = [`FUNDAMENTALS (Screener, reproduced; ${name}) — cite as [Dashboard: Screener]; use these exact figures:`];
   const rat = [];
@@ -361,7 +361,14 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
     const hit = kpiFor(sym);
     kpiText = hit ? kpiBrief(hit.company, label) : '';
   } catch { /* no KPI table: the report is written without it */ }
-  const brief = fundamentalsBrief(sym, label) || screenBrief(sym, label);
+  // One P/E for the whole report: the one on the company's own Screener page (idea-context.js pageValued).
+  const history = new Map(), row = screen.byTicker(sym);
+  const { pageValued } = await import('./idea-context.js');
+  const readHistory = async (t) => { try { const { loadHistory } = await import('./metric-history.js'); const got = await loadHistory(t); if (got.status === 'ok') history.set(t, got.record); } catch { /* the screen file's own figure stands */ } };
+  const valued = (r) => pageValued(r, history.get(String(r?.ticker || '').toUpperCase()));
+  await readHistory(sym);
+  const own = valued(row), changed = own && own !== row ? own : null;
+  const brief = fundamentalsBrief(sym, label, changed) || screenBrief(sym, label, changed);
   const brokerText = brokerBrief(sym);
 
   // What was read about the company, side by side: management on the latest con-call (its own transcript,
@@ -391,11 +398,13 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
     } catch { researchNote = 'the research reader did not answer'; }
   })(), (async () => {
     try {
-      const { rivalsBrief, priceNeeds } = await import('./idea-context.js');
+      const { rivalsBrief, rivalsOf, priceNeeds } = await import('./idea-context.js');
       const classified = await fetch('data/company-classification.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       // The classification covers ~650 companies; the screen file prints the same listed industry for ~2,000.
-      rivalsText = rivalsBrief(sym, screen.all(), (t) => classified?.companies?.[t]?.industry || screen.byTicker(t)?.industry || null);
-      priceText = priceNeeds({ pe: screen.byTicker(sym)?.pe, price: screen.byTicker(sym)?.cmp, quotes: await quotesFor(sym) });
+      const industryOf = (t) => classified?.companies?.[t]?.industry || screen.byTicker(t)?.industry || null;
+      const [quotes] = await Promise.all([quotesFor(sym), ...rivalsOf(sym, screen.all(), industryOf).slice(1).map((r) => readHistory(String(r.ticker || '').toUpperCase()))]);
+      rivalsText = rivalsBrief(sym, screen.all(), industryOf, valued);
+      priceText = priceNeeds({ pe: own?.pe, price: own?.cmp, quotes });
     } catch { /* no rivals or price block: the report is written without it */ }
   })()]);
   if (!isCurrent()) return { status: 'stale' };

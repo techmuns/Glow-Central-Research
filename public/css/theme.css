@@ -428,6 +428,12 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
   #fwi-print .fwd-kpis { margin-top: 18px; }
   #fwi-print .fwk-scroll { overflow: visible; }
   #fwi-print .fwk-table .fwk-metric { position: static; }
+  /* Eight quarters do not fit at the screen's size: the newest ones were cut off the right edge of the page. */
+  #fwi-print .fwk-table { table-layout: fixed; }
+  #fwi-print .fwk-table th, #fwi-print .fwk-table td { padding: 8px 4px; font-size: 9.6px; }
+  #fwi-print .fwk-table thead th { font-size: 8.4px; letter-spacing: 0; }
+  #fwi-print .fwk-table .fwk-metric { width: 23%; min-width: 0; padding-left: 9px; }
+  #fwi-print .fwk-table tbody .fwk-metric span { font-size: 10.6px; } #fwi-print .fwk-table tbody .fwk-metric small { font-size: 9px; }
   #fwi-print .fwk-block { break-inside: avoid; }
   #fwi-print .fwd-sh { font-size: 13px; font-weight: 800; margin: 0 0 6px; }
   /* The page itself prints white: with backgrounds on, the beige page colour filled every page below
@@ -444,7 +450,39 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
   #fwi-print .fwd-brk-tbl th:nth-child(4), #fwi-print .fwd-brk-tbl th:nth-child(5) { width: 9%; }
   #fwi-print .fwd-brk-tbl th:nth-child(6), #fwi-print .fwd-brk-tbl th:nth-child(7) { width: 13%; }
   #fwi-print .fwd-brk-tbl td:nth-child(2) { white-space: nowrap; }
-  @page { margin: 14mm 14mm 16mm; }
+  @page { margin: 17mm 17mm 18mm; }
+  /* ROOM (24 Dec 2026, the desk: "it looks so congested, how will I show it to the client"). On paper the report
+     is read, not scanned: larger type, one column, and each main part starting on its own page. */
+  #fwi-print .fwi-print-head { padding-bottom: 18px; margin-bottom: 26px; }
+  #fwi-print .fwi-print-logo { height: 34px; }
+  #fwi-print .fwi-print-id h1 { font-size: 25px; } #fwi-print .fwi-print-id p { font-size: 11.5px; margin-top: 5px; }
+  #fwi-print .fwi-sheet { display: block; container-type: normal; }
+  #fwi-print .fwi-sheet > * { margin-bottom: 24px; }
+  #fwi-print .fwi-mast { gap: 12px; } #fwi-print .fwi-eyebrow { font-size: 12.5px; }
+  #fwi-print .fwi-thesis { font-size: 18.5px; line-height: 1.55; }
+  #fwi-print .fwi-box { padding: 21px 26px 23px; border-radius: 18px; }
+  #fwi-print .fwi-box-head { margin-bottom: 14px; gap: 11px; } #fwi-print .fwi-box-head h4 { font-size: 14.5px; }
+  #fwi-print .fwi-box-icon { width: 24px; height: 24px; font-size: 15px; }
+  #fwi-print .fwi-para, #fwi-print .fwi-box-head + .fwi-para { font-size: 14.6px; line-height: 1.75; }
+  #fwi-print .fwi-sheet .fwi-points { gap: 10px; } #fwi-print .fwi-sheet .fwi-points li { font-size: 14.6px; line-height: 1.66; padding-left: 20px; break-inside: avoid; }
+  #fwi-print .fwi-sheet .fwi-watch-list li { padding-left: 26px; }
+  #fwi-print .fwi-points li::before { width: 6px; height: 6px; }
+  #fwi-print .fwi-theme-title { font-size: 16.5px; margin-bottom: 8px; break-after: avoid; }
+  #fwi-print .fwi-theme + .fwi-theme { margin-top: 16px; padding-top: 16px; }
+  #fwi-print .fwi-cols { display: block; margin: 0; }
+  #fwi-print .fwi-like, #fwi-print .fwi-dislike { break-inside: auto; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  #fwi-print .fwi-kpi { font-size: 12px; }
+  #fwi-print .fwi-tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; } #fwi-print .fwi-tile { padding: 14px 18px; gap: 8px; }
+  #fwi-print .fwi-tile-label { font-size: 13.5px; } #fwi-print .fwi-tile-value { font-size: 22px; }
+  #fwi-print .fwi-figs h4 { font-size: 14.5px; margin-bottom: 16px; }
+  #fwi-print .fwi-sources { font-size: 13px; line-height: 2; } #fwi-print .fwi-print-foot { font-size: 11.5px; margin-top: 30px; }
+  #fwi-print .fwi-thesis-box, #fwi-print .fwi-like, #fwi-print .fwi-dislike, #fwi-print .fwi-valuation, #fwi-print .fwi-watch { break-before: page; }
+  #fwi-print .fwi-growth .fwi-themes { display: flex; flex-direction: column; }
+  #fwi-print .fwi-growth { break-before: page; }
+  #fwi-print .fwi-table { font-size: 12.6px; }
+  #fwi-print .fwd-kpis, #fwi-print .fwd-street { break-before: page; }
+  #fwi-print .fwd-sh { font-size: 14.5px; margin: 0 0 14px; }
+  #fwi-print .fwd-brk-tbl { font-size: 12px; } #fwi-print .fwd-brk-tbl th, #fwi-print .fwd-brk-tbl td { padding-top: 8px; padding-bottom: 8px; }
 }
 
 /* Quiet header notifications: one unread dot, a reader-opened inbox, no arrival overlays. */

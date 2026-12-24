@@ -10,6 +10,18 @@
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
 const RIVALS = 5;
 
+/**
+ * A screen row carrying the valuation Screener prints on the company's OWN page (metric-history's `current`).
+ * The export the screen file comes from prints another P/E: measured on 24 Dec 2026, the two were more than
+ * 10% apart for 1,581 of 3,193 companies (Glenmark 22 against 45.8), and the page's agreed with price over
+ * trailing earnings. CEAT's report quoted both, 25.2x and 22.78x, as if either would do. One report, one P/E.
+ */
+export function pageValued(row, history) {
+  const now = history?.current;
+  if (!row || !fin(now?.pe) || now.pe <= 0 || !fin(now.price) || now.price <= 0) return row;
+  return { ...row, pe: now.pe, cmp: now.price, marketCapCr: fin(now.marketCapCr) ? now.marketCapCr : row.marketCapCr };
+}
+
 /** The company and its closest same-industry rivals by size, as rows of the screen file, or []. */
 export function rivalsOf(sym, rows = [], industryOf = () => null) {
   const t = String(sym || '').toUpperCase(), industry = industryOf(t);
@@ -21,8 +33,8 @@ export function rivalsOf(sym, rows = [], industryOf = () => null) {
   return others.length ? [self, ...others] : [];
 }
 
-export function rivalsBrief(sym, rows, industryOf) {
-  const list = rivalsOf(sym, rows, industryOf);
+export function rivalsBrief(sym, rows, industryOf, valued = (r) => r) {
+  const list = rivalsOf(sym, rows, industryOf).map(valued);
   if (!list.length) return '';
   const show = (v, unit = '%') => (fin(v) ? `${v}${unit}` : 'not available');
   return [`RIVALS (Screener, same listed industry: ${industryOf(String(sym).toUpperCase())}; the closest by size, not every competitor — private and foreign rivals are not here). Cite as [Dashboard: Screener]:`,
@@ -51,6 +63,6 @@ export function priceNeeds({ pe: savedPe, price = null, quotes = [] } = {}) {
   const today = shown ? `SHARE PRICE TODAY: ₹${shown} [Dashboard: ${now ? `${now.source}], ${istDay(now.at)}` : 'Screener]'}.${moved ? ` Screener's page was saved at ₹${saved}, so use this price, and ${fin(pe) ? `a P/E of ${pe}x (derived)` : 'no P/E'}, wherever the note speaks of today; its market cap is as of that older price.` : ''} A broker's target or upside belongs to the day of its note: compare a printed target with this price, and never repeat an old upside as today's.` : '';
   if (!fin(pe) || pe <= 0 || pe > 200) return today;
   const exits = [...new Set([1, 0.75, 0.5].map((k) => Math.round(pe * k)))].filter((x) => x >= 5);
-  const line = (ret) => `for ${ret}% a year: ${exits.map((x) => `${Math.round(growthNeeded(pe, x, ret))}% a year if the P/E is ${x}x then`).join('; ')}`;
-  return `${today ? `${today}\n` : ''}WHAT TODAY'S PRICE NEEDS (derived here by arithmetic from the P/E of ${pe}x; not a forecast; ignores dividends and new shares). Profit growth needed every year for five years — ${line(12)}. ${line(15).replace(/^f/, 'F')}. Use at most one of these, in the Valuation section, and say "derived".`;
+  const line = (ret) => `for ${ret}% a year: ${exits.map((x, i) => `${Math.round(growthNeeded(pe, x, ret))}% a year if the P/E ${i ? 'has FALLEN to' : 'is still about'} ${x}x by then`).join('; ')}`;
+  return `${today ? `${today}\n` : ''}WHAT TODAY'S PRICE NEEDS (derived here by arithmetic from the P/E of ${pe}x; not a forecast; ignores dividends and new shares). Profit growth needed every year for five years — ${line(12)}. ${line(15).replace(/^f/, 'F')}. Use at most one of these, in the Valuation section, and say "derived". A lower P/E later needs FASTER profit growth, never slower. When you set the growth beside a broker's forecast, check which number is higher before you write "above" or "below".`;
 }
