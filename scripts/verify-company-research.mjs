@@ -14,7 +14,7 @@ import { handleCompanyResearch, runTitle, RESEARCH_AT_ONCE, RUNS_PER_DAY } from 
 import { ensureResearch, researchReason, resetResearch, savedResearch } from '../public/js/data/company-research.js';
 import { parseDeckReading } from '../public/js/data/deck-reading-shared.js';
 import { ideaQuestion } from '../public/js/data/idea-question.js';
-import { priceNeeds, rivalsBrief } from '../public/js/data/idea-context.js';
+import { priceNeeds, rivalsBrief, pageValued } from '../public/js/data/idea-context.js';
 import { callBrief, parseCallReading } from '../public/js/data/call-reading-shared.js';
 
 const { readStream, reportBehindLetter, researchCompany } = RC;
@@ -174,6 +174,14 @@ await test('a label opens one article: two on one day are told apart, and a wron
   assert.match(link('[Web: CNBC TV18, October 2026]'), /c\.in\/p/); assert.equal(link('[Web: CNBC TV18, 14 Mar 2025]'), '[Background]');
 });
 
+await test('a promise the latest call leaves out is not called dropped to the writer', () => {
+  // Ajax, 24 Dec 2026: "the fifth facility simply disappeared from the narrative", while its November deck dated the new plant H2 FY27.
+  const brief = R.researchBrief({ promises: { readAt: '2026-12-24', calls: 3, reading: { promises: [{ promise: 'The fifth plant would be commissioned.', by: 'Q1 of FY27', saidOn: '2026-02', outcome: 'dropped', now: 'The latest call does not mention it.' }], shifts: [] } } }, { company: 'Acme' });
+  assert.match(brief, /→ not mentioned on the latest call/); assert.ok(!/→ dropped/.test(brief));
+  assert.match(brief, /look for it in the plans of the newest presentation first/);
+  assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /dropped only when the newest presentation is silent/);
+});
+
 await test('"dropped" needs the whole of the latest call, and an invented date is left out', () => {
   const early = 'We will commission the Pune plant by the end of this year, that is our plan for the business.', late = 'Demand was strong in the quarter and we are pleased with how the team delivered it.';
   const docs = (cut) => [{ id: 'A', date: '2026-07', url: 'https://b.in/a', pages: [{ page: 3, text: early }] }, { id: 'L', date: '2026-11', url: 'https://b.in/l', latest: true, cut, pages: [{ page: 2, text: late }] }];
@@ -195,6 +203,7 @@ await test('a long latest call is sent whole; only an earlier one may lose its e
 await test('a company outside the ~650 classified ones still gets its listed rivals', () => {
   const rows = JSON.parse(readFileSync(new URL('../public/data/funnel-fundamentals.json', import.meta.url), 'utf8')).companies;
   const own = new Map(rows.map((r) => [r.ticker, r.industry]));
+  assert.match(rivalsBrief('AJAXENGG', rows, (t) => own.get(t) || null, (r) => ({ ...r, pe: 77.7 })), /P\/E 77\.7x[\s\S]*P\/E 77\.7x/, 'rivals carry the same kind of P/E as the company');
   const brief = rivalsBrief('AJAXENGG', rows, (t) => own.get(t) || null);
   assert.match(brief, /Construction Vehicles[\s\S]*Ajax Engineering \(this company\)[\s\S]*Action Const/);
   assert.ok(rows.filter((r) => r.industry).length > 1500, 'the screen file still prints industries');
@@ -208,6 +217,11 @@ await test('today’s price is the newest one held, and the P/E moves with it', 
   assert.match(text, /from the P\/E of 33\.2x/);
   assert.match(priceNeeds({ pe: 48.18, price: 1004 }), /TODAY: ₹1004 \[Dashboard: Screener\]\.(?! Screener)[\s\S]*P\/E of 48\.18x/);
   assert.match(priceNeeds({ pe: 48.18, price: 1004, quotes: [{ price: 1006, at: quotes[1].at, source: 'Earnings Hub' }] }), /₹1006[\s\S]*P\/E of 48\.18x/, 'a day’s small move does not restate the P/E');
+  // CEAT, 24 Dec 2026: "if the multiple expands toward 17x, the bar eases" — from 23x that is a fall, and needs more.
+  assert.match(text, /is still about \d+x by then[\s\S]*has FALLEN to \d+x by then[\s\S]*needs FASTER profit growth/);
+  const page = pageValued({ ticker: 'CEATLTD', pe: 22.78, cmp: 3484.4, marketCapCr: 14094.43, opmPct: 12.9 }, { current: { pe: 24.7, price: 3491, marketCapCr: 14121 } });
+  assert.deepEqual([page.pe, page.cmp, page.marketCapCr, page.opmPct], [24.7, 3491, 14121, 12.9], 'the P/E on the company’s own page is the one the report uses');
+  const as = { pe: 22.78, cmp: 3484.4 }; assert.equal(pageValued(as, null), as); assert.equal(pageValued(as, { current: { pe: null, price: 3491 } }), as, 'no page figure: the screen file’s stands');
   const split = priceNeeds({ pe: 40, price: 56600, quotes: [{ price: 2736.75, at: quotes[1].at, source: 'Breakouts' }] });
   assert.match(split, /split or bonus/); assert.ok(!/PRICE NEEDS|₹/.test(split));
 });

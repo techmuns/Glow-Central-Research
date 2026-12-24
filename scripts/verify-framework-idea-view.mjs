@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ideaQuestion } from '../public/js/data/idea-question.js';
 import {
-  parseIdeaReport, buildReportSheet, quickSheetHtml, toHtml, inlineSegments, figureSegments, sectionKind, prettyDate, withStage,
+  parseIdeaReport, keepListsWithTheirLeadIn, buildReportSheet, quickSheetHtml, toHtml, inlineSegments, figureSegments, sectionKind, prettyDate, withStage,
 } from '../public/js/ui/framework-idea-view.js';
 
 let failures = 0;
@@ -56,6 +56,20 @@ test('the newer themed shape: ### themes with 2-3 bullets each', () => {
   assert.deepEqual(like.themes.map((t) => [t.title, t.points.length]), [['Deep technical moat and approvals', 2], ['Q1 FY27: a genuine execution jump', 3]]);
   const dislike = p.sections.find((s) => s.kind === 'dislike');
   assert.deepEqual(dislike.themes.map((t) => t.points.length), [2, 2]);
+});
+
+test('a list stays with the sentence that introduces it, and no word is changed', () => {
+  const t = ['## Management\'s promises', '| What management promised | By when |', '| --- | --- |', '| Margin | FY27 |', '',
+    'The earlier calls show numbers that lapse:', '- The 23% figure is gone.', '- The May target was dropped.', '', 'To its credit, the July promise was kept.', '',
+    '## The big debate', '- **Bear case:** The fee is falling in two ways:', '  - a passive mix;', '  - free offers.', '', '  Meanwhile, costs grew.', '- **What settles it:** The Q3 margin.', '',
+    '## Where growth comes from', '### Overseas', '- **Early.** It adds sales.', '  - The pipeline doubled.', '', '## The business', 'It earns three ways:', '- fees', '- folios'].join('\n');
+  const p = parseIdeaReport(t), by = (k) => p.sections.find((s) => s.kind === k);
+  assert.deepEqual(by('promises').paras, ['The earlier calls show numbers that lapse: The 23% figure is gone. The May target was dropped.', 'To its credit, the July promise was kept.']);
+  assert.deepEqual(by('debate').items, ['**Bear case:** The fee is falling in two ways: a passive mix; free offers. Meanwhile, costs grew.', '**What settles it:** The Q3 margin.']);
+  assert.equal(by('growth').themes[0].points.length, 2, 'points that no colon introduces stay points');
+  assert.deepEqual([by('business').paras.length, by('business').items.length], [1, 2], 'a list that ends its section stays a list');
+  const words = (s) => s.replace(/^\s*[-*•]\s+/gm, '').replace(/\s+/g, ' ');
+  assert.equal(words(keepListsWithTheirLeadIn(t)), words(t));
 });
 
 test('heading variants and nested bullets', () => {

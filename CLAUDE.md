@@ -4478,6 +4478,15 @@ or fails before a word was written; the saved report's `model` says which one wr
 everyday model. Reason: on the live site the everyday model filed Ajax's unnamed "close to about double digits" as a margin
 target and the verdict was built on it. `namedMeasure()` now refuses a measure that neither the quote nor the question it
 answers names. `company-research` calls hold 32,000 tokens at medium effort and are asked once more without thinking when cut.
+A long think arrives as ONE signature event far past the 64,000-character chat bound, and was thrown away as malformed: thinking
+streams use `THINKING_EVENT_CHARS`, and the final event's `fellBack` says which model was refused and why.
+A promise the latest call leaves out is told to the writer as *not mentioned on the latest call*, never *dropped*: Ajax's report said its
+fifth plant had disappeared while the November deck dated it H2 FY27. A list a sentence introduces is drawn with that sentence
+(`keepListsWithTheirLeadIn` in `framework-idea-view.js`); no word is changed.
+**One P/E in a report (24 Dec 2026).** `pageValued()` (`idea-context.js`) puts the P/E, price and market cap Screener prints on
+the company's own page (metric-history's `current`) on the company AND its rivals; the screen export's P/E was over 10% away for
+1,581 of 3,193 companies and stands only where the page was not captured. **The PDF is roomy**: `#fwi-print` in `theme.css` has
+one column, larger type and a page per main part, and the KPI table is fixed-width so the newest quarters are not cut off.
 **The full report judges the BUSINESS first (22 Dec 2026, client call: "Business numbers is secondary.
 It's an outcome. The first thing is basically whether you like the business or not"; "valuation commentary
 should only be there in valuation").** The template (`data/idea-question.js` since 24 Dec) opens on *The business*,

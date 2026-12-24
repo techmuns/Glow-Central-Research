@@ -37,7 +37,7 @@
 // and broker views. The note must join these sources up and say where they disagree, and it carries no
 // CAGR, no multi-year growth and no ratio worked out from old accounts.
 
-export const IDEA_QUESTION_VERSION = 6;
+export const IDEA_QUESTION_VERSION = 7;
 
 // Past growth is on the screen beside the report and on every screener: the writer is not handed it, so it
 // cannot fill a report with it. Today's level, the latest quarter and the cash figures stay.
@@ -107,7 +107,7 @@ VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most import
 | What management promised | By when | What the record says | Believe it? |
 | --- | --- | --- | --- |
 | <the 4 to 6 promises that matter most to the case, in a few words> | <timing as given> | <the evidence for or against, above all what earlier calls promised and what became of it, in a few words> | <exactly Yes, Partly or Doubtful, then why in a few words> |
-<then two or three sentences: what the earlier calls show about this management (targets that moved or were dropped), the hardest question analysts asked, and how well it was answered. If there is no con-call data, write only: "No management guidance in the data.">
+<then two or three sentences: what the earlier calls show about this management (targets that moved; call one dropped only when the newest presentation is silent on it too), the hardest question analysts asked, and how well it was answered. If there is no con-call data, write only: "No management guidance in the data.">
 
 ## The big debate
 - **Bull case:** <what an optimist believes and the evidence for it, in two or three sentences>

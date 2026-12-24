@@ -332,8 +332,8 @@ export function researchBrief(research, { company = '' } = {}) {
   }
   const m = research.promises?.reading;
   if (m) {
-    const b = block('WHAT MANAGEMENT PROMISED ON EARLIER CON-CALLS, AND WHAT HAPPENED — read from its own transcripts. Cite as [Dashboard: Con-call]. Use it to judge how far to believe the promises made now.', 6_000);
-    b.list('Promises:', m.promises, (i) => `Said ${short(i.saidOn)}: ${i.promise}${i.by ? ` (by: ${i.by})` : ''} → ${i.outcome || 'outcome not clear from the latest call'}${i.now ? `: ${i.now}` : ''}`);
+    const b = block('WHAT MANAGEMENT PROMISED ON EARLIER CON-CALLS, AND WHAT HAPPENED — read from its own transcripts. Cite as [Dashboard: Con-call]. Use it to judge how far to believe the promises made now. A promise the latest call does not mention is not a dropped promise: look for it in the plans of the newest presentation first, and give the new date where it has one.', 6_000);
+    b.list('Promises:', m.promises, (i) => `Said ${short(i.saidOn)}: ${i.promise}${i.by ? ` (by: ${i.by})` : ''} → ${i.outcome === 'dropped' ? 'not mentioned on the latest call' : i.outcome || 'outcome not clear from the latest call'}${i.now ? `: ${i.now}` : ''}`);
     b.list('How the story has changed:', m.shifts, (i) => `${i.point} (${short(i.saidOn)})`);
     b.done();
   }

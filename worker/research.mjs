@@ -439,7 +439,7 @@ function researchStream(request, env, input) {
           } finally { quiet(); }
           const usage = result.usage ? { usage: result.usage } : {};
           if (result.providerStreamFailure) finish({ type: 'error', reason: 'provider', message: result.providerStreamFailure, ...usage });
-          else finish({ type: 'done', ...usage, ...(input.deepDive === true ? { model: result.model } : {}) });
+          else finish({ type: 'done', ...usage, ...(input.deepDive === true ? { model: result.model, ...(result.fellBack ? { fellBack: result.fellBack } : {}) } : {}) });
           return;
         }
         const upstream = await streamMunsChat(request, env, buildMunsRequest(input, env), upstreamCancellation.signal);
