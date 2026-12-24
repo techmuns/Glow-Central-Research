@@ -21,7 +21,7 @@ import { announcementDocumentIdentity } from '../public/js/data/announcements-sh
 import { canonicalNseUrl, isXbrlFilingUrl, parseXbrlFiling } from '../public/js/data/nse-xbrl-shared.js';
 import { READ_VERSION, READ_INSTRUCTIONS, readRequest, readContext, parseRead, parseReadProgress } from '../public/js/data/announcement-read-shared.js';
 import { contentUrl, fetchContent, contentReason, articleText, CONTENT_TEXT_CHARS } from './newsletter-content.mjs';
-import { bedrockConfig, bedrockConfigured, claudeCredential, consumeClaudeStream, reportConfigs, thinkingFor } from './research-claude.mjs';
+import { bedrockConfig, bedrockConfigured, claudeCredential, consumeClaudeStream, reportConfigs, thinkingFor, DEEP_DIVE_LIMITS } from './research-claude.mjs';
 
 export const ANNOUNCEMENT_READ_OBJECT = 'announcement-read:v1';
 // Reads per IST day across every reader. A stored reading costs nothing and does not count.
@@ -225,7 +225,7 @@ export class AnnouncementReadStore {
             firstSectionMs ??= this.now() - started;
             emit({ stage: 'reading', reading, format: source.format });
           }
-        }, { maxTextChars: this.spec.maxTextChars });
+        }, { maxTextChars: this.spec.maxTextChars, ...(this.spec.strong ? { maxStreamBytes: DEEP_DIVE_LIMITS.maxStreamBytes, maxEventChars: DEEP_DIVE_LIMITS.maxEventChars } : {}) });
         if (completion.providerStreamFailure) return failed('unreadable');
       } else {
         // Compatibility with gateways returning a complete Messages response.

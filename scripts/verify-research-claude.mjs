@@ -375,6 +375,17 @@ try {
   assert.equal(both.last.type, 'error'); assert.equal(both.sent.length, 2);
   const begun = await askedOf([() => response(start + open + token('VERDICT') + close + ending('max_tokens')), () => response(full)], oneReport);
   assert.equal(begun.last.type, 'error'); assert.equal(begun.sent.length, 1, 'half a report is never continued by another model');
+  // A long think arrives as one signature event far over the size a chat event may have. It is not a broken answer.
+  const signed = (n) => start + frame({ type: 'content_block_start', index: 0, content_block: { type: 'thinking', thinking: '' } })
+    + frame({ type: 'content_block_delta', index: 0, delta: { type: 'signature_delta', signature: 'x'.repeat(n) } }) + frame({ type: 'content_block_stop', index: 0 })
+    + frame({ type: 'content_block_start', index: 1, content_block: { type: 'text', text: '' } }) + frame({ type: 'content_block_delta', index: 1, delta: { type: 'text_delta', text: 'VERDICT' } })
+    + frame({ type: 'content_block_stop', index: 1 }) + ending();
+  const long = await askedOf([() => response(signed(400_000)), () => response(full)], oneReport);
+  assert.equal(long.sent.length, 1, 'a report that thought for a long time is kept'); assert.equal(long.last.model, REPORT_MODEL); assert.equal(long.last.fellBack, undefined);
+  const why = await askedOf([refused(403), () => response(full)], oneReport);
+  assert.equal(why.last.fellBack.model, REPORT_MODEL); assert.match(why.last.fellBack.reason, /\w/);
+  const chatSigned = await askedOf([() => response(signed(400_000))], undefined);
+  assert.equal(chatSigned.last.type, 'error', 'a chat answer keeps the small bound');
   const chat = await askedOf([refused(503)], undefined);
   assert.deepEqual(chat.sent.map(b => b.model), [CLAUDE_MODEL], 'Ask Research keeps the everyday model');
   assert.deepEqual(reportConfigs({ BEDROCK_REPORT_MODEL_ID: CLAUDE_MODEL }).map(c => c.model), [CLAUDE_MODEL]);

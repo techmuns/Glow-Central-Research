@@ -5,6 +5,10 @@ import { providerEvidence } from '../public/js/research/evidence-shared.js';
 export const CLAUDE_MODEL = 'global.anthropic.claude-sonnet-5';
 export const BEDROCK_REGION = 'ap-south-1';
 const MAX_EVENT_CHARS = 64_000;
+// A model that thinks sends the whole of its (hidden) thinking as ONE signature event. A long think passes
+// 64,000 characters, so on 24 Dec 2026 CEAT's report from the stronger model was thrown away as malformed after
+// four minutes, and the everyday model wrote it instead. Where thinking is on, the stream's own size is the bound.
+export const THINKING_EVENT_CHARS = 8_000_000;
 
 // TWO KINDS OF ANSWER, TWO SETS OF LIMITS. Ask Research answers a question in under 250 words, so
 // 2,048 output tokens, 8,000 characters and 45 seconds are generous there. The 5-Minute Idea's full
@@ -16,7 +20,7 @@ const MAX_EVENT_CHARS = 64_000;
 // before writing, and stream, text and time bounds that sit above anything 64,000 tokens can need.
 // They are still bounds, because a hung connection must end and a runaway stream must stop.
 export const QA_LIMITS = Object.freeze({ maxTokens: 2048, firstTextMs: 20_000, totalMs: 45_000, maxTextChars: 8000, maxStreamBytes: 256_000, think: false });
-export const DEEP_DIVE_LIMITS = Object.freeze({ maxTokens: 64_000, firstTextMs: 8 * 60_000, totalMs: 30 * 60_000, maxTextChars: 400_000, maxStreamBytes: 32_000_000, think: true });
+export const DEEP_DIVE_LIMITS = Object.freeze({ maxTokens: 64_000, firstTextMs: 8 * 60_000, totalMs: 30 * 60_000, maxTextChars: 400_000, maxStreamBytes: 32_000_000, maxEventChars: THINKING_EVENT_CHARS, think: true });
 export const answerLimits = (input) => (input?.deepDive === true ? DEEP_DIVE_LIMITS : QA_LIMITS);
 
 // Cloudflare's runtime secret is CLAUDE_KEY. Keep the former dedicated name for
@@ -118,13 +122,15 @@ export async function streamClaudeChat(request, env, input, instructions, cancel
     return await consumeClaudeStream(response.body, text => {
       if (text.trim()) clearTimeout(deadline);
       emit(text);
-    }, { maxTextChars: limits.maxTextChars, maxStreamBytes: limits.maxStreamBytes });
+    }, { maxTextChars: limits.maxTextChars, maxStreamBytes: limits.maxStreamBytes, maxEventChars: limits.maxEventChars });
   };
   try {
     // The everyday model takes over only while the reader has seen nothing: half a report is never continued by another.
-    let result;
+    // `fellBack` says which model was refused and why, so a quiet fall back can be seen in the answer itself.
+    let result, fellBack;
     for (const config of input?.deepDive === true ? reportConfigs(env) : [bedrockConfig(env)]) {
-      result = { ...await ask(config), model: config.model };
+      if (result) fellBack = { model: result.model, reason: result.providerStreamFailure };
+      result = { ...await ask(config), model: config.model, ...(fellBack ? { fellBack } : {}) };
       if (!result.providerStreamFailure || result.wroteText) break;
     }
     return result;
@@ -133,7 +139,7 @@ export async function streamClaudeChat(request, env, input, instructions, cancel
   }
 }
 
-export async function consumeClaudeStream(stream, emit, { maxTextChars = QA_LIMITS.maxTextChars, maxStreamBytes = QA_LIMITS.maxStreamBytes } = {}) {
+export async function consumeClaudeStream(stream, emit, { maxTextChars = QA_LIMITS.maxTextChars, maxStreamBytes = QA_LIMITS.maxStreamBytes, maxEventChars = MAX_EVENT_CHARS } = {}) {
   const reader = stream.getReader();
   const decoder = new TextDecoder();
   let buffer = '', data = [], eventSize = 0, textChars = 0, bytes = 0;
@@ -194,7 +200,7 @@ export async function consumeClaudeStream(stream, emit, { maxTextChars = QA_LIMI
     if (value.startsWith('data:')) {
       const part = value.slice(5).replace(/^ /, '');
       eventSize += part.length;
-      if (eventSize > MAX_EVENT_CHARS) { malformed(); return; }
+      if (eventSize > maxEventChars) { malformed(); return; }
       data.push(part);
     }
   };
@@ -217,11 +223,11 @@ export async function consumeClaudeStream(stream, emit, { maxTextChars = QA_LIMI
         if (match[0] === '\r' && match.index === buffer.length - 1) break;
         const value = buffer.slice(0, match.index);
         buffer = buffer.slice(match.index + match[0].length);
-        if (value.length > MAX_EVENT_CHARS) { malformed(); break; }
+        if (value.length > maxEventChars) { malformed(); break; }
         line(value);
         if (stopped || providerStreamFailure) break;
       }
-      if (!stopped && !providerStreamFailure && buffer.length > MAX_EVENT_CHARS) malformed();
+      if (!stopped && !providerStreamFailure && buffer.length > maxEventChars) malformed();
     }
     // EOF does not stand in for a message_stop event or a complete SSE frame.
     if (!providerStreamFailure && (!stopped || !wroteText)) malformed();
