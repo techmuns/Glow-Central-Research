@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T16:30:26.073Z",
+ "newsCapturedAt": "2026-12-24T16:50:41.557Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 89,
+   "count": 90,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/upi-fraud-losses-rising-common-upi-scams-prevention-rbi-rules-compensation-126122401351_1.html",
+     "title": "UPI fraud losses surpass FY26 levels: How to keep your money safe online",
+     "url": "https://www.business-standard.com/finance/personal-finance/upi-fraud-losses-rising-common-upi-scams-prevention-rbi-rules-compensation-126122401351_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T16:30:09.000Z",
+     "firstSeenAt": "2026-12-24T16:50:41.557Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html",
      "title": "How IPO-bound PhonePe become a profitable fintech firm in H-1FY27? Check expected timeline, issue size, dividend policy",
@@ -268,15 +277,6 @@
      "at": "2026-12-16T00:35:39.000Z",
      "firstSeenAt": "2026-12-16T04:20:28.553Z",
      "term": "fintech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/personal-finance/fixed-deposit-rates-up-to-8-75-sbi-bob-dcb-bank-and-nbfcs-revise-rates-126121500462_1.html",
-     "title": "Fixed deposit rates up to 8.75%: SBI, BoB, DCB Bank and NBFCs revise rates",
-     "url": "https://www.business-standard.com/finance/personal-finance/fixed-deposit-rates-up-to-8-75-sbi-bob-dcb-bank-and-nbfcs-revise-rates-126121500462_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T06:42:35.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "NBFCs"
     }
    ]
   },
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/building-a-healthcare-innovation-hub-department-of-health-abu-dhabi-the-economic-times/videoshow/137021776.cms",
+     "title": "Building a Healthcare Innovation Hub | Department of Health, Abu Dhabi | The Economic Times",
+     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/building-a-healthcare-innovation-hub-department-of-health-abu-dhabi-the-economic-times/videoshow/137021776.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T16:18:22.000Z",
+     "firstSeenAt": "2026-12-24T16:50:41.557Z",
+     "term": "Healthcare"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/shukra-medtech-recommends-11-bonus-issue/articleshow/137015597.cms",
      "title": "Shukra Medtech recommends 1:1 bonus issue",
@@ -1302,6 +1311,15 @@
   "AI": {
    "count": 443,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/commodities/bis-denies-certifying-ai-gold-testing-device-goldsense-for-purity-checks-maker-issues-clarification-11798129503345.html",
+     "title": "BIS denies certifying AI gold-testing device GoldSense for purity checks; maker issues clarification",
+     "url": "https://www.livemint.com/market/commodities/bis-denies-certifying-ai-gold-testing-device-goldsense-for-purity-checks-maker-issues-clarification-11798129503345.html",
+     "publisher": "Mint",
+     "at": "2026-12-24T16:41:52.000Z",
+     "firstSeenAt": "2026-12-24T16:50:41.557Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/trust-not-code-will-be-the-real-infrastructure-in-the-age-of-ai/articleshow/137013433.cms",
      "title": "Trust, not code, will be the real infrastructure in the age of AI",
@@ -1561,15 +1579,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-23T05:07:35.000Z",
      "firstSeenAt": "2026-12-23T05:50:20.556Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-internal-safety-controls-fail-detect-rogue-ai-agents-metr-study-126122300154_1.html",
-     "title": "Anthropic's AI safety controls may fail to detect rogue agents, study finds",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-internal-safety-controls-fail-detect-rogue-ai-agents-metr-study-126122300154_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T04:35:06.000Z",
-     "firstSeenAt": "2026-12-23T05:09:35.358Z",
      "term": "AI"
     }
    ]
@@ -2374,8 +2383,17 @@
    ]
   },
   "Traveltech": {
-   "count": 39,
+   "count": 40,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/goa-s-tourism-pitch-runs-into-a-last-mile-problem-over-fares-infra-gaps-126122401353_1.html",
+     "title": "Goa's tourism pitch runs into a last-mile problem over fares, infra gaps",
+     "url": "https://www.business-standard.com/economy/news/goa-s-tourism-pitch-runs-into-a-last-mile-problem-over-fares-infra-gaps-126122401353_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T16:32:27.000Z",
+     "firstSeenAt": "2026-12-24T16:50:41.557Z",
+     "term": "tourism"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/chalet-hotels-six-senses-vana-dehradun-wellness-retreat-acquisition-rs-479-crore-126122400592_1.html",
      "title": "Chalet Hotels to acquire Six Senses Vana in Dehradun for ₹479 crore",
@@ -2636,15 +2654,6 @@
      "at": "2026-12-01T04:02:32.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "hotels"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/british-american-tobacco-exits-itc-hotels-offloads-6-3-stake-for-rs-2340-crore/articleshow/136302560.cms",
-     "title": "British American Tobacco exits ITC Hotels, offloads 6.3% stake for Rs 2,340 crore",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/british-american-tobacco-exits-itc-hotels-offloads-6-3-stake-for-rs-2340-crore/articleshow/136302560.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-30T16:48:14.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Hotels"
     }
    ]
   },
@@ -3190,8 +3199,17 @@
    ]
   },
   "Logistics": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/goa-s-tourism-pitch-runs-into-a-last-mile-problem-over-fares-infra-gaps-126122401353_1.html",
+     "title": "Goa's tourism pitch runs into a last-mile problem over fares, infra gaps",
+     "url": "https://www.business-standard.com/economy/news/goa-s-tourism-pitch-runs-into-a-last-mile-problem-over-fares-infra-gaps-126122401353_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T16:32:27.000Z",
+     "firstSeenAt": "2026-12-24T16:50:41.557Z",
+     "term": "last-mile"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/supply-chain-constraints-delay-some-chip-plans-startups-seek-taiwan-liaison-office/articleshow/136990328.cms",
      "title": "Supply chain constraints delay some chip plans",
@@ -3542,8 +3560,17 @@
    ]
   },
   "Foodtech": {
-   "count": 8,
+   "count": 9,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/murugan-idli-opens-its-first-delhi-outlet-what-is-restaurant-bringing-to-national-capital-from-madurai-check-location-11798124626124.html",
+     "title": "Murugan Idli opens its first Delhi outlet: What is restaurant bringing to national capital from Madurai? Check location",
+     "url": "https://www.livemint.com/companies/news/murugan-idli-opens-its-first-delhi-outlet-what-is-restaurant-bringing-to-national-capital-from-madurai-check-location-11798124626124.html",
+     "publisher": "Mint",
+     "at": "2026-12-24T16:03:08.000Z",
+     "firstSeenAt": "2026-12-24T16:50:41.557Z",
+     "term": "restaurant"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/ownly-to-pass-delivery-costs-to-customers-while-keeping-restaurant-commissions-at-zero-rapido-cofounder-11797780828621.html",
      "title": "Ownly to pass delivery costs to customers while keeping restaurant commissions at zero: Rapido co-founder",
@@ -4835,6 +4862,15 @@
    "count": 46,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/india-news/centre-okays-10-287-cr-hyderabad-vijayawada-highway-project-under-ppp-mode-126122401306_1.html",
+     "title": "Centre okays ₹10,287 cr Hyderabad-Vijayawada highway project under PPP mode",
+     "url": "https://www.business-standard.com/india-news/centre-okays-10-287-cr-hyderabad-vijayawada-highway-project-under-ppp-mode-126122401306_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T15:55:13.000Z",
+     "firstSeenAt": "2026-12-24T16:50:41.557Z",
+     "term": "highway"
+    },
+    {
      "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/trust-not-code-will-be-the-real-infrastructure-in-the-age-of-ai/articleshow/137013433.cms",
      "title": "Trust, not code, will be the real infrastructure in the age of AI",
      "url": "https://economictimes.indiatimes.com/industry/banking/finance/trust-not-code-will-be-the-real-infrastructure-in-the-age-of-ai/articleshow/137013433.cms",
@@ -5094,15 +5130,6 @@
      "at": "2026-12-04T08:18:31.000Z",
      "firstSeenAt": "2026-12-04T09:09:28.540Z",
      "term": "highway"
-    },
-    {
-     "id": "14094412",
-     "title": "ICICI Foundation commits ₹500 crore to IISc for cancer research, treatment infrastructure",
-     "url": "https://www.moneycontrol.com/news/business/icici-foundation-commits-500-crore-to-iisc-for-cancer-research-treatment-infrastructure-14094412.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-02T17:24:33.000Z",
-     "firstSeenAt": "2026-12-03T04:06:00.469Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -5157,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T16:31:46.572Z"
+ "generatedAt": "2026-12-24T16:52:05.873Z"
 }
