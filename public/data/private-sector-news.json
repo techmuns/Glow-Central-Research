@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T03:30:31.750Z",
+ "newsCapturedAt": "2026-12-24T03:50:26.918Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 437,
+   "count": 436,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/serena-williams-says-she-is-building-an-ai-agent-nvidia-reacts-says-new-technology-has-made-it-possible-for-her-to-build/articleshow/1",
@@ -1607,8 +1607,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 27,
+   "count": 28,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/spacex-acknowledges-slowing-starlink-in-ukraine-over-use-in-drone-strikes-126122400106_1.html",
+     "title": "SpaceX acknowledges slowing Starlink in Ukraine over use in drone strikes",
+     "url": "https://www.business-standard.com/world-news/spacex-acknowledges-slowing-starlink-in-ukraine-over-use-in-drone-strikes-126122400106_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T03:12:36.000Z",
+     "firstSeenAt": "2026-12-24T03:50:26.918Z",
+     "term": "drone"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/iran-blames-us-for-iraq-drone-strike-that-killed-3-iranians-one-iraqi-126122200686_1.html",
      "title": "Iran blames US for Iraq drone strike that killed 3 Iranians, one Iraqi",
@@ -3601,8 +3610,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 26,
+   "count": 27,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/ipo/carlsberg-india-set-for-debut-as-liquor-makers-prepare-to-tap-ipo-market-126122400112_1.html",
+     "title": "Carlsberg India set for debut as liquor makers prepare to tap IPO market",
+     "url": "https://www.business-standard.com/markets/ipo/carlsberg-india-set-for-debut-as-liquor-makers-prepare-to-tap-ipo-market-126122400112_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T03:20:20.000Z",
+     "firstSeenAt": "2026-12-24T03:50:26.918Z",
+     "term": "liquor"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/why-global-liquor-giants-are-doubling-down-on-india-126122300692_1.html",
      "title": "Beyond the bottle: Why global liquor giants are doubling down on India",
@@ -5148,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T03:31:43.429Z"
+ "generatedAt": "2026-12-24T03:51:42.641Z"
 }
