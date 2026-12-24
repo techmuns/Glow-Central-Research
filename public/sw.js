@@ -288,7 +288,7 @@ function sharedWorkspaceCacheKey() {
 
 // Version the tab dialog independently of concurrent table and navigation releases.
 function tabDialogCacheKey() {
-  return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-framework-funnel-ui-v1-funnel-declutter-v1-framework-scope-bar-v1-five-minute-idea-onepager-v1-framework-cites-v1-framework-drill-emphasis-v1-funnel-fold-colours-v1-framework-drill-readability-v1-steady-header-watch-v1-ai-alerts-top-anchor-v2-client-list-no-banner-v1-framework-quant-columns-d-v1-five-minute-idea-sources-ic-numbers-pdf-g-v1-street-eps-cagr-g6-v1-five-minute-idea-business-first-guidance-v1-pm-ytd-3y-v1-themes-name-sector-remove-v1-pm-hotels-peers-v1-review-fixes-v2-kpi-projection-v1-healthtech-theme-v1-call-guidance-v1-company-research-v1`;
+  return `${sharedWorkspaceCacheKey()}-tab-dialog-dismiss-v1-remove-all-tabs-dropdown-v1-draft-tab-autoscroll-v1-framework-funnel-ui-v1-funnel-declutter-v1-framework-scope-bar-v1-five-minute-idea-onepager-v1-framework-cites-v1-framework-drill-emphasis-v1-funnel-fold-colours-v1-framework-drill-readability-v1-steady-header-watch-v1-ai-alerts-top-anchor-v2-client-list-no-banner-v1-framework-quant-columns-d-v1-five-minute-idea-sources-ic-numbers-pdf-g-v1-street-eps-cagr-g6-v1-five-minute-idea-business-first-guidance-v1-pm-ytd-3y-v1-themes-name-sector-remove-v1-pm-hotels-peers-v1-review-fixes-v2-kpi-projection-v1-healthtech-theme-v1-call-guidance-v1-company-research-v1-idea-price-rivals-v1`;
 }
 
 function tableLayoutCacheKey() {

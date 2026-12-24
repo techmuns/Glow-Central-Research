@@ -14,6 +14,7 @@ import { handleCompanyResearch, runTitle, RESEARCH_AT_ONCE, RUNS_PER_DAY } from 
 import { ensureResearch, researchReason, resetResearch, savedResearch } from '../public/js/data/company-research.js';
 import { parseDeckReading } from '../public/js/data/deck-reading-shared.js';
 import { ideaQuestion } from '../public/js/data/idea-question.js';
+import { priceNeeds, rivalsBrief } from '../public/js/data/idea-context.js';
 import { callBrief, parseCallReading } from '../public/js/data/call-reading-shared.js';
 
 const { readStream, reportBehindLetter, researchCompany } = RC;
@@ -132,6 +133,9 @@ await test('brokers’ whole notes: the newest per broker, and only notes that n
     ['Buy Karur Vysya Bank; target of Rs 400: ICICI Securities', 'Moneycontrol.com', at('2026-07-21')], ['Buy HDFC Bank; target of Rs 1040: Prabhudas Lilladher', 'Moneycontrol.com', at('2026-12-22')]]).replace(/ - Moneycontrol\.com<\/title>/g, '</title>');
   const got = await brokerNotes('Karur Vysya Bank', { get: async () => ({ status: 200, body }), now: NOW });
   assert.deepEqual(got.map((n) => [n.broker, n.target, n.date, n.publisher]), [['Emkay Global Financial', '420', '2026-12-21', 'Emkay Global Financial note'], ['ICICI Securities', '450', '2026-10-16', 'ICICI Securities note']]);
+  let asked = '';
+  const dixon = await brokerNotes('Dixon Technologies (India)', { get: async (u) => { asked = decodeURIComponent(u); return { status: 200, body: rss([['Buy Dixon Technologies; target of Rs 16700: Motilal Oswal', 'Moneycontrol.com', at('2026-11-02')]]) }; }, now: NOW });
+  assert.equal(dixon.length, 1); assert.ok(!asked.includes('(India)'));
   const view = R.parseWeb(J({ facts: [], brokers: [{ who: 'Emkay', view: 'Keeps its Buy rating with a target of ₹420, set when the share was at ₹340.', n: 1, quote: 'We maintain BUY with a target price of Rs420; current price Rs340' }] }), { articles: [{ n: 1, title: 'x', publisher: 'Emkay note', date: '2026-12-21', url: 'https://i.in/a.pdf', text: 'We maintain BUY with a target price of Rs420; current price Rs340 as of 20 December.' }] });
   assert.equal(view.reading.brokers.length, 1, 'a broker’s own rating is its view, not advice from this dashboard');
 });
@@ -186,6 +190,26 @@ await test('a long latest call is sent whole; only an earlier one may lose its e
   const docs = { calls: [{ transcript: 'https://b.in/new.pdf', month: '2026-11' }, { transcript: 'https://b.in/old.pdf', month: '2026-07' }] };
   await RC.readPromises({ name: 'Acme', ticker: 'ACME' }, docs, null, { now: NOW, read: async (u) => ({ url: u, ...call(u.includes('new') ? 'NEWEST-END' : 'OLDER-END') }), ask: async (q) => { sent = q.user; return J({ readable: true, promises: [], shifts: [] }); } });
   assert.ok(sent.includes('NEWEST-END') && !sent.includes('OLDER-END')); assert.ok(!/last pages are not shown/.test(sent));
+});
+
+await test('a company outside the ~650 classified ones still gets its listed rivals', () => {
+  const rows = JSON.parse(readFileSync(new URL('../public/data/funnel-fundamentals.json', import.meta.url), 'utf8')).companies;
+  const own = new Map(rows.map((r) => [r.ticker, r.industry]));
+  const brief = rivalsBrief('AJAXENGG', rows, (t) => own.get(t) || null);
+  assert.match(brief, /Construction Vehicles[\s\S]*Ajax Engineering \(this company\)[\s\S]*Action Const/);
+  assert.ok(rows.filter((r) => r.industry).length > 1500, 'the screen file still prints industries');
+  assert.match(readFileSync(new URL('../public/js/data/ai-insights-live.js', import.meta.url), 'utf8'), /classified\?\.companies\?\.\[t\]\?\.industry \|\| screen\.byTicker\(t\)\?\.industry/);
+});
+
+await test('today’s price is the newest one held, and the P/E moves with it', () => {
+  const quotes = [{ price: 700, at: '2026-12-22T15:30:00+05:30', source: 'Breakouts' }, { price: 748.9, at: '2026-12-24T01:55:13Z', source: 'Earnings Hub' }, { price: 900, at: null, source: 'X' }, null];
+  const text = priceNeeds({ pe: 28.9, price: 652.05, quotes });
+  assert.match(text, /SHARE PRICE TODAY: ₹748\.9 \[Dashboard: Earnings Hub\], 24 Dec 2026\. Screener's page was saved at ₹652\.05[^\n]*P\/E of 33\.2x/);
+  assert.match(text, /from the P\/E of 33\.2x/);
+  assert.match(priceNeeds({ pe: 48.18, price: 1004 }), /TODAY: ₹1004 \[Dashboard: Screener\]\.(?! Screener)[\s\S]*P\/E of 48\.18x/);
+  assert.match(priceNeeds({ pe: 48.18, price: 1004, quotes: [{ price: 1006, at: quotes[1].at, source: 'Earnings Hub' }] }), /₹1006[\s\S]*P\/E of 48\.18x/, 'a day’s small move does not restate the P/E');
+  const split = priceNeeds({ pe: 40, price: 56600, quotes: [{ price: 2736.75, at: quotes[1].at, source: 'Breakouts' }] });
+  assert.match(split, /split or bonus/); assert.ok(!/PRICE NEEDS|₹/.test(split));
 });
 
 await test('only a company the dashboard lists is read, whatever symbol is asked for', () => {

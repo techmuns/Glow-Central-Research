@@ -334,6 +334,16 @@ function brokerBrief(sym) {
  * The prompt deliberately avoids "my/our portfolio/holdings" wording, so it never trips the private
  * portfolio-connection gate.
  */
+/** The prices this dashboard holds for a company beside the screen file's saved one, each with its own time. */
+async function quotesFor(sym) {
+  const read = (job) => job.catch(() => null);
+  return (await Promise.all([
+    read((async () => { const live = await import('./breakout-live.js'); await live.refresh(); const q = live.quote(sym); return q && { price: q.price, at: q.quoteAt, source: 'Breakouts' }; })()),
+    read((async () => { const e = await import('./earnings-live.js'); await e.load(); const r = e.byTicker(sym); return r && { price: r.ltp, at: e.meta()?.fetchedAt, source: 'Earnings Hub' }; })()),
+    read((async () => { const t = await import('./technicals.js'); await t.load(); const r = t.rowFor(sym); return r && { price: r.cmp, at: r.bar_date && `${r.bar_date}T15:30:00+05:30`, source: 'Breakouts' }; })()),
+  ])).filter(Boolean);
+}
+
 export async function writeIdea({ ticker, name, isCurrent = () => true, onText = null, onStage = null, startReading = true } = {}) {
   if (!(await researchConfigured())) return { status: 'unconfigured' };
   if (!isCurrent()) return { status: 'stale' };
@@ -383,8 +393,9 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
     try {
       const { rivalsBrief, priceNeeds } = await import('./idea-context.js');
       const classified = await fetch('data/company-classification.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-      rivalsText = rivalsBrief(sym, screen.all(), (t) => classified?.companies?.[t]?.industry || null);
-      priceText = priceNeeds({ pe: screen.byTicker(sym)?.pe, price: screen.byTicker(sym)?.cmp });
+      // The classification covers ~650 companies; the screen file prints the same listed industry for ~2,000.
+      rivalsText = rivalsBrief(sym, screen.all(), (t) => classified?.companies?.[t]?.industry || screen.byTicker(t)?.industry || null);
+      priceText = priceNeeds({ pe: screen.byTicker(sym)?.pe, price: screen.byTicker(sym)?.cmp, quotes: await quotesFor(sym) });
     } catch { /* no rivals or price block: the report is written without it */ }
   })()]);
   if (!isCurrent()) return { status: 'stale' };

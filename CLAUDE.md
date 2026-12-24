@@ -4510,7 +4510,8 @@ with a short quote and the address are kept, never a document's or article's bod
 free (looks past the deployed file are rate-limited); only POST (Generate) starts a reading, only for a company in the dashboard's own lists, at most 4 at once, 40 companies a day; an unchanged document is not read
 again; news after 21 days. The writer cites `[Filing: …]` / `[Web: publisher, date]`; `linkSources` puts each address
 in the finished report, and a label it was never given becomes `[Background]`. The question joins the sources up,
-applies a swap test, tests the view rather than defending it, reads a target's small print, judges an acquisition by
+applies a swap test, uses the newest price the dashboard holds (`newestPrice`; the screen file's can be days old, and
+a gap too big for days is a split, so no price is called today's), tests the view rather than defending it, reads a target's small print, judges an acquisition by
 itself, and carries no CAGR, multi-year growth or old-accounts ratio (`withoutHistory` also strips them from the data
 it is handed). `docs/kfin-comparison/` has the side-by-side with ChatGPT; `verify-company-research.mjs` and
 `verify-call-guidance-ui.mjs` are the tests.
@@ -5664,8 +5665,8 @@ deferred measurement re-anchoring on the estimate after a scroll; see *Performan
 tables*. `verify-windowed-list-ui.mjs` pins the reader's row deterministically through both. When
 a browser step fails on a data-only push to main, read the assertion before retrying: it is either
 a test reading live data (`verify-research-reasoning-ui.mjs` asserts a market-wrap co-mention
-against the shipped capture), a runner-speed budget (the All Alerts "visible stream completes
-quickly" clock measures a shared runner's repaint of a large pool, and prints its timings), or a
+against the shipped capture), a runner-speed budget (the All Alerts "visible
+stream completes quickly" clock was one until it counted plain timer steps under the same load instead), or a
 product defect the data happened to reach. **Or a wait for the whole network to go quiet.** The Direct
 Equity suite's `page.goto` waited for `networkidle`, which is decided by everything the page touches
 at boot — Google Fonts, the SDK bundle on S3 and the chatter API on workers.dev, the app-wide
