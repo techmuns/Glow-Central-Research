@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-24T02:01:40.931Z",
+ "generatedAt": "2026-12-24T02:07:45.435Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 122,
- "read": 0,
- "skipped": 122,
+ "read": 58,
+ "skipped": 64,
  "stopped": null,
  "failed": [],
  "companies": {
@@ -145,7 +145,7 @@
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-23T20:03:03.234Z"
+   "readAt": "2026-12-24T02:03:36.455Z"
   },
   "539428": {
    "key": "539428",
@@ -166,7 +166,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:07:08.962Z"
+   "readAt": "2026-12-24T02:07:33.087Z"
   },
   "540468": {
    "key": "540468",
@@ -211,7 +211,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:03:52.714Z"
+   "readAt": "2026-12-24T02:04:24.414Z"
   },
   "541299": {
    "key": "541299",
@@ -234,7 +234,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:04:18.820Z"
+   "readAt": "2026-12-24T02:04:49.215Z"
   },
   "542918": {
    "key": "542918",
@@ -257,7 +257,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:04:43.324Z"
+   "readAt": "2026-12-24T02:05:11.866Z"
   },
   "543346": {
    "key": "543346",
@@ -278,7 +278,7 @@
    "priceDate": "2026-12-22",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:03:33.335Z"
+   "readAt": "2026-12-24T02:04:05.734Z"
   },
   "543916": {
    "key": "543916",
@@ -299,7 +299,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:04.726Z"
+   "readAt": "2026-12-24T02:05:32.623Z"
   },
   "543943": {
    "key": "543943",
@@ -320,7 +320,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:03:48.446Z"
+   "readAt": "2026-12-24T02:04:20.188Z"
   },
   "544013": {
    "key": "544013",
@@ -344,7 +344,7 @@
     "change1d": "no close between 2026-12-10 and 2026-12-23",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:05:23.814Z"
+   "readAt": "2026-12-24T02:05:51.217Z"
   },
   "544143": {
    "key": "544143",
@@ -409,7 +409,7 @@
    "notes": {
     "change1d": "no close between 2026-12-14 and 2026-12-23"
    },
-   "readAt": "2026-12-23T20:04:05.787Z"
+   "readAt": "2026-12-24T02:04:36.765Z"
   },
   "544231": {
    "key": "544231",
@@ -433,7 +433,7 @@
     "change1d": "no close between 2026-12-08 and 2026-12-16",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:03:09.822Z"
+   "readAt": "2026-12-24T02:03:42.766Z"
   },
   "544353": {
    "key": "544353",
@@ -540,7 +540,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2026-01-07",
    "notes": {},
-   "readAt": "2026-12-23T20:06:04.847Z"
+   "readAt": "2026-12-24T02:06:30.795Z"
   },
   "THYROCARE": {
    "key": "THYROCARE",
@@ -561,7 +561,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:02:39.755Z"
+   "readAt": "2026-12-24T02:03:14.152Z"
   },
   "HANNAH": {
    "key": "HANNAH",
@@ -582,12 +582,12 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2026-02-02",
    "notes": {},
-   "readAt": "2026-12-23T20:02:52.373Z"
+   "readAt": "2026-12-24T02:03:26.233Z"
   },
   "QMSMEDI": {
    "key": "QMSMEDI",
    "ticker": "QMSMEDI",
-   "name": "QMS Medical Allied Services Limited",
+   "name": "QMS Medical Allied Services Ltd",
    "url": "https://www.screener.in/company/QMSMEDI/consolidated/",
    "basis": "consolidated",
    "marketCapCr": 273,
@@ -603,7 +603,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:02:56.627Z"
+   "readAt": "2026-12-24T02:03:30.298Z"
   },
   "KRSNAA": {
    "key": "KRSNAA",
@@ -624,7 +624,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:03:14.079Z"
+   "readAt": "2026-12-24T02:03:46.938Z"
   },
   "MANIPALHOS": {
    "key": "MANIPALHOS",
@@ -647,7 +647,7 @@
    "notes": {
     "return6m": "first close is 2026-08-05, under six months before 2026-12-23"
    },
-   "readAt": "2026-12-23T20:03:18.285Z"
+   "readAt": "2026-12-24T02:03:51.006Z"
   },
   "MOLBIO": {
    "key": "MOLBIO",
@@ -670,7 +670,7 @@
    "notes": {
     "return6m": "first close is 2026-08-17, under six months before 2026-12-23"
    },
-   "readAt": "2026-12-23T20:03:22.540Z"
+   "readAt": "2026-12-24T02:03:55.195Z"
   },
   "3BBLACKBIO": {
    "key": "3BBLACKBIO",
@@ -691,12 +691,12 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:03:26.828Z"
+   "readAt": "2026-12-24T02:03:59.417Z"
   },
   "AATMAJ": {
    "key": "AATMAJ",
    "ticker": "AATMAJ",
-   "name": "Aatmaj Healthcare Limited",
+   "name": "Aatmaj Healthcare Ltd",
    "url": "https://www.screener.in/company/AATMAJ/",
    "basis": "standalone",
    "marketCapCr": 57.5,
@@ -712,7 +712,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:03:39.850Z"
+   "readAt": "2026-12-24T02:04:11.955Z"
   },
   "ARTEMISMED": {
    "key": "ARTEMISMED",
@@ -733,12 +733,12 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:03:44.149Z"
+   "readAt": "2026-12-24T02:04:16.093Z"
   },
   "AVIENCE": {
    "key": "AVIENCE",
    "ticker": "AVIENCE",
-   "name": "Avience Biomedicals Limited",
+   "name": "Avience Biomedicals Ltd",
    "url": "https://www.screener.in/company/AVIENCE/consolidated/",
    "basis": "consolidated",
    "marketCapCr": 131,
@@ -756,7 +756,7 @@
    "notes": {
     "return6m": "first close is 2026-06-25, under six months before 2026-12-23"
    },
-   "readAt": "2026-12-23T20:03:57.008Z"
+   "readAt": "2026-12-24T02:04:28.487Z"
   },
   "CHANDAN": {
    "key": "CHANDAN",
@@ -777,12 +777,12 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:04:01.268Z"
+   "readAt": "2026-12-24T02:04:32.703Z"
   },
   "DRAGARWQ": {
    "key": "DRAGARWQ",
    "ticker": "DRAGARWQ",
-   "name": "Dr Agarwals Eye Hospital Ltd-$",
+   "name": "Dr. Agarwal's Eye Hospital Ltd",
    "url": "https://www.screener.in/company/DRAGARWQ/",
    "basis": "standalone",
    "marketCapCr": 2819,
@@ -798,7 +798,7 @@
    "priceDate": "2026-11-17",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:04:12.309Z"
+   "readAt": "2026-12-24T02:04:42.980Z"
   },
   "ENTERO": {
    "key": "ENTERO",
@@ -819,7 +819,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:04:23.070Z"
+   "readAt": "2026-12-24T02:04:53.258Z"
   },
   "FISCHER": {
    "key": "FISCHER",
@@ -840,12 +840,12 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:04:27.351Z"
+   "readAt": "2026-12-24T02:04:57.368Z"
   },
   "GML": {
    "key": "GML",
    "ticker": "GML",
-   "name": "Galaxy Medicare Limited",
+   "name": "Galaxy Medicare Ltd",
    "url": "https://www.screener.in/company/GML/",
    "basis": "standalone",
    "marketCapCr": 25.9,
@@ -861,7 +861,7 @@
    "priceDate": "2026-12-18",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:04:34.917Z"
+   "readAt": "2026-12-24T02:05:03.583Z"
   },
   "GAUDIUMIVF": {
    "key": "GAUDIUMIVF",
@@ -882,7 +882,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2026-02-27",
    "notes": {},
-   "readAt": "2026-12-23T20:04:39.139Z"
+   "readAt": "2026-12-24T02:05:07.727Z"
   },
   "GPTHEALTH": {
    "key": "GPTHEALTH",
@@ -905,7 +905,7 @@
    "notes": {
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-23T20:04:47.596Z"
+   "readAt": "2026-12-24T02:05:15.918Z"
   },
   "GKSL": {
    "key": "GKSL",
@@ -926,7 +926,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-30",
    "notes": {},
-   "readAt": "2026-12-23T20:04:51.812Z"
+   "readAt": "2026-12-24T02:05:20.074Z"
   },
   "HEALTHX": {
    "key": "HEALTHX",
@@ -949,7 +949,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:04:56.117Z"
+   "readAt": "2026-12-24T02:05:24.306Z"
   },
   "HCG": {
    "key": "HCG",
@@ -970,7 +970,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:00.380Z"
+   "readAt": "2026-12-24T02:05:28.442Z"
   },
   "INTEGRIS": {
    "key": "INTEGRIS",
@@ -980,7 +980,7 @@
    "basis": "consolidated",
    "marketCapCr": 6670,
    "cmp": 551,
-   "pe": 47.3,
+   "pe": 40,
    "peNote": null,
    "pbNote": "Screener prints no book value for this company yet",
    "bookValue": null,
@@ -995,12 +995,12 @@
     "return6m": "first close is 2026-12-11, under six months before 2026-12-23",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-23T20:05:08.910Z"
+   "readAt": "2026-12-24T02:05:36.699Z"
   },
   "INVICTA": {
    "key": "INVICTA",
    "ticker": "INVICTA",
-   "name": "Invicta Diagnostic Limited",
+   "name": "Invicta Diagnostic Ltd",
    "url": "https://www.screener.in/company/INVICTA/consolidated/",
    "basis": "consolidated",
    "marketCapCr": 109,
@@ -1016,7 +1016,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:13.130Z"
+   "readAt": "2026-12-24T02:05:40.784Z"
   },
   "JLHL": {
    "key": "JLHL",
@@ -1037,7 +1037,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:17.488Z"
+   "readAt": "2026-12-24T02:05:44.872Z"
   },
   "KMCSHIL": {
    "key": "KMCSHIL",
@@ -1058,7 +1058,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:30.268Z"
+   "readAt": "2026-12-24T02:05:57.525Z"
   },
   "LAXMIDENTL": {
    "key": "LAXMIDENTL",
@@ -1079,7 +1079,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:34.610Z"
+   "readAt": "2026-12-24T02:06:01.567Z"
   },
   "LOTUSEYE": {
    "key": "LOTUSEYE",
@@ -1100,12 +1100,12 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:41.173Z"
+   "readAt": "2026-12-24T02:06:07.903Z"
   },
   "MAITREYA": {
    "key": "MAITREYA",
    "ticker": "MAITREYA",
-   "name": "Maitreya Medicare Limited",
+   "name": "Maitreya Medicare Ltd",
    "url": "https://www.screener.in/company/MAITREYA/consolidated/",
    "basis": "consolidated",
    "marketCapCr": 73.9,
@@ -1123,7 +1123,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:05:45.486Z"
+   "readAt": "2026-12-24T02:06:12.048Z"
   },
   "MEDIASSIST": {
    "key": "MEDIASSIST",
@@ -1144,7 +1144,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:49.696Z"
+   "readAt": "2026-12-24T02:06:16.130Z"
   },
   "MEDPLUS": {
    "key": "MEDPLUS",
@@ -1165,7 +1165,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:53.910Z"
+   "readAt": "2026-12-24T02:06:20.278Z"
   },
   "METROPOLIS": {
    "key": "METROPOLIS",
@@ -1186,12 +1186,12 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:05:58.198Z"
+   "readAt": "2026-12-24T02:06:24.494Z"
   },
   "MHHL": {
    "key": "MHHL",
    "ticker": "MHHL",
-   "name": "Mohini Health & Hygiene Limited",
+   "name": "Mohini Health & Hygiene Ltd",
    "url": "https://www.screener.in/company/MHHL/consolidated/",
    "basis": "consolidated",
    "marketCapCr": 52.3,
@@ -1207,7 +1207,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:06:09.111Z"
+   "readAt": "2026-12-24T02:06:34.897Z"
   },
   "NEPHROPLUS": {
    "key": "NEPHROPLUS",
@@ -1228,12 +1228,12 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:06:13.323Z"
+   "readAt": "2026-12-24T02:06:39.105Z"
   },
   "NIDAN": {
    "key": "NIDAN",
    "ticker": "NIDAN",
-   "name": "Nidan Laboratories and Healthcare Limited",
+   "name": "Nidan Laboratories & Healthcare Ltd",
    "url": "https://www.screener.in/company/NIDAN/",
    "basis": "standalone",
    "marketCapCr": 17.6,
@@ -1249,7 +1249,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:06:19.888Z"
+   "readAt": "2026-12-24T02:06:45.548Z"
   },
   "ONEGLOBAL": {
    "key": "ONEGLOBAL",
@@ -1270,7 +1270,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:06:26.493Z"
+   "readAt": "2026-12-24T02:06:51.767Z"
   },
   "OSELDEVICE": {
    "key": "OSELDEVICE",
@@ -1291,7 +1291,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:06:30.762Z"
+   "readAt": "2026-12-24T02:06:55.810Z"
   },
   "PARASHLTH": {
    "key": "PARASHLTH",
@@ -1315,7 +1315,7 @@
     "return6m": "first close is 2026-10-28, under six months before 2026-12-23",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-23T20:06:34.987Z"
+   "readAt": "2026-12-24T02:07:00.006Z"
   },
   "PRAMODINI": {
    "key": "PRAMODINI",
@@ -1338,7 +1338,7 @@
    "notes": {
     "return6m": "first close is 2026-08-19, under six months before 2026-12-23"
    },
-   "readAt": "2026-12-23T20:06:39.156Z"
+   "readAt": "2026-12-24T02:07:04.186Z"
   },
   "QLINE": {
    "key": "QLINE",
@@ -1359,7 +1359,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2026-05-29",
    "notes": {},
-   "readAt": "2026-12-23T20:06:43.350Z"
+   "readAt": "2026-12-24T02:07:08.315Z"
   },
   "SMT": {
    "key": "SMT",
@@ -1383,12 +1383,12 @@
     "return6m": "first close is 2026-10-23, under six months before 2026-12-23",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-23T20:06:47.497Z"
+   "readAt": "2026-12-24T02:07:12.477Z"
   },
   "SANGANI": {
    "key": "SANGANI",
    "ticker": "SANGANI",
-   "name": "Sangani Hospitals Limited",
+   "name": "Sangani Hospitals Ltd",
    "url": "https://www.screener.in/company/SANGANI/consolidated/",
    "basis": "consolidated",
    "marketCapCr": 77.2,
@@ -1404,7 +1404,7 @@
    "priceDate": "2026-12-22",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:06:51.733Z"
+   "readAt": "2026-12-24T02:07:16.567Z"
   },
   "SHALBY": {
    "key": "SHALBY",
@@ -1425,7 +1425,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:06:56.146Z"
+   "readAt": "2026-12-24T02:07:20.677Z"
   },
   "SURAKSHA": {
    "key": "SURAKSHA",
@@ -1446,7 +1446,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:07:00.457Z"
+   "readAt": "2026-12-24T02:07:24.787Z"
   },
   "TARSONS": {
    "key": "TARSONS",
@@ -1467,12 +1467,12 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:07:04.674Z"
+   "readAt": "2026-12-24T02:07:28.941Z"
   },
   "UNIHEALTH": {
    "key": "UNIHEALTH",
    "ticker": "UNIHEALTH",
-   "name": "Unihealth Hospitals Limited",
+   "name": "Unihealth Hospitals Ltd",
    "url": "https://www.screener.in/company/UNIHEALTH/consolidated/",
    "basis": "consolidated",
    "marketCapCr": 958,
@@ -1488,7 +1488,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:07:13.559Z"
+   "readAt": "2026-12-24T02:07:37.250Z"
   },
   "DENTALKART": {
    "key": "DENTALKART",
@@ -1509,7 +1509,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:07:17.826Z"
+   "readAt": "2026-12-24T02:07:41.304Z"
   },
   "YATHARTH": {
    "key": "YATHARTH",
@@ -1530,7 +1530,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:07:22.042Z"
+   "readAt": "2026-12-24T02:07:45.435Z"
   },
   "AAKAAR": {
    "key": "AAKAAR",
