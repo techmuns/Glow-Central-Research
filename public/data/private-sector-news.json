@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T12:51:21.066Z",
+ "newsCapturedAt": "2026-12-24T13:00:46.440Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2094,7 +2094,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 29,
+   "count": 28,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/entertainment/king-box-office-collection-day-1-shah-rukh-khan-s-film-began-decent-in-opening-day-nc-126122400757_1.html",
@@ -2346,15 +2346,6 @@
      "publisher": "Economic Times",
      "at": "2026-11-26T07:05:31.000Z",
      "firstSeenAt": "2026-11-26T08:10:38.143Z",
-     "term": "streaming"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/spotify-outage-thousands-of-users-report-problems-music-streaming-platform-acknowledges-service-disruption-11795524675418.html",
-     "title": "Spotify outage: Thousands report problems, music streaming platform acknowledges disruption, says services are improving",
-     "url": "https://www.livemint.com/companies/news/spotify-outage-thousands-of-users-report-problems-music-streaming-platform-acknowledges-service-disruption-11795524675418.html",
-     "publisher": "Mint",
-     "at": "2026-11-24T12:55:54.000Z",
-     "firstSeenAt": "2026-11-24T13:58:12.691Z",
      "term": "streaming"
     }
    ]
@@ -4701,7 +4692,7 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 17,
+   "count": 16,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-targets-24x7-affordable-power-but-7-trn-discoms-losses-pose-hurdle-126122300271_1.html",
@@ -4846,15 +4837,6 @@
      "at": "2026-12-01T04:43:50.000Z",
      "firstSeenAt": "2026-12-01T05:48:03.199Z",
      "term": "Power Grid"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/new-market-rate-norms-for-power-transmission-projects-a-timely-reform-126112400857_1.html",
-     "title": "New market-rate norms for power transmission projects: A timely reform",
-     "url": "https://www.business-standard.com/industry/news/new-market-rate-norms-for-power-transmission-projects-a-timely-reform-126112400857_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-24T12:54:16.000Z",
-     "firstSeenAt": "2026-11-24T13:58:12.691Z",
-     "term": "power transmission"
     }
    ]
   },
@@ -5184,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T12:52:52.130Z"
+ "generatedAt": "2026-12-24T13:01:57.548Z"
 }
