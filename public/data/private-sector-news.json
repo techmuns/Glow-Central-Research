@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T07:30:21.805Z",
+ "newsCapturedAt": "2026-12-24T07:50:25.875Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,8 +1291,26 @@
    ]
   },
   "AI": {
-   "count": 440,
+   "count": 441,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/in-2026-ai-went-from-doing-chores-to-draining-wallets-then-threw-a-wedding-126122400148_1.html",
+     "title": "In 2026 AI went from doing chores to draining wallets, then threw a wedding",
+     "url": "https://www.business-standard.com/technology/tech-news/in-2026-ai-went-from-doing-chores-to-draining-wallets-then-threw-a-wedding-126122400148_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T06:55:54.000Z",
+     "firstSeenAt": "2026-12-24T07:50:25.875Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/where-is-ai-heading-in-2027-the-trends-that-may-shape-the-year-ahead-126122400361_1.html",
+     "title": "Where is AI heading in 2027? The trends that may shape the year ahead",
+     "url": "https://www.business-standard.com/technology/tech-news/where-is-ai-heading-in-2027-the-trends-that-may-shape-the-year-ahead-126122400361_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T06:54:50.000Z",
+     "firstSeenAt": "2026-12-24T07:50:25.875Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/banking/indian-banks-seek-to-enhance-cyber-insurance-coverage-as-ai-risks-mount-126122400320_1.html",
      "title": "Indian banks seek to enhance cyber insurance coverage as AI risks mount",
@@ -1544,24 +1562,6 @@
      "at": "2026-12-22T19:01:57.000Z",
      "firstSeenAt": "2026-12-22T19:55:40.953Z",
      "term": "AI agents"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/trump-ai-task-force-says-it-already-has-tools-to-protect-americans-126122201567_1.html",
-     "title": "Trump AI task force says it already has tools to protect Americans",
-     "url": "https://www.business-standard.com/world-news/trump-ai-task-force-says-it-already-has-tools-to-protect-americans-126122201567_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T17:16:24.000Z",
-     "firstSeenAt": "2026-12-22T17:50:33.534Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/us-house-passes-bill-to-restrict-china-s-access-to-advanced-ai-chips-126122201377_1.html",
-     "title": "US House passes bill to restrict China's access to advanced AI chips",
-     "url": "https://www.business-standard.com/world-news/us-house-passes-bill-to-restrict-china-s-access-to-advanced-ai-chips-126122201377_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T16:55:13.000Z",
-     "firstSeenAt": "2026-12-22T17:50:33.534Z",
-     "term": "AI"
     }
    ]
   },
@@ -4133,8 +4133,26 @@
    ]
   },
   "Oil & Gas": {
-   "count": 56,
+   "count": 58,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/320-billion-lng-investment-boom-revives-oversupply-fears-200642018",
+     "title": "$320 Billion LNG Investment Boom Revives Oversupply Fears",
+     "url": "https://in.investing.com/analysis/320-billion-lng-investment-boom-revives-oversupply-fears-200642018",
+     "publisher": "Investing.com",
+     "at": "2026-12-24T07:20:00.000Z",
+     "firstSeenAt": "2026-12-24T07:50:25.875Z",
+     "term": "LNG"
+    },
+    {
+     "id": "investing:in.investing.com/analysis/lng-glut-pushed-back-as-qatars-export-disruptions-drag-into-2027-200642017",
+     "title": "LNG Glut Pushed Back as Qatar’s Export Disruptions Drag Into 2027",
+     "url": "https://in.investing.com/analysis/lng-glut-pushed-back-as-qatars-export-disruptions-drag-into-2027-200642017",
+     "publisher": "Investing.com",
+     "at": "2026-12-24T07:18:00.000Z",
+     "firstSeenAt": "2026-12-24T07:50:25.875Z",
+     "term": "LNG"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/rupee-rises-8-paise-to-92-71-against-us-dollar-as-crude-oil-prices-fall-126122400186_1.html",
      "title": "Rupee rises 8 paise to 92.71 against US dollar as crude oil prices fall",
@@ -4386,24 +4404,6 @@
      "at": "2026-12-15T11:53:03.000Z",
      "firstSeenAt": "2026-12-15T13:20:40.624Z",
      "term": "ONGC"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/mcx-to-launch-natural-gas-lite-futures-on-dec-21-expand-energy-offerings-126121401060_1.html",
-     "title": "MCX to launch Natural Gas Lite futures on Dec 21, expand energy offerings",
-     "url": "https://www.business-standard.com/markets/news/mcx-to-launch-natural-gas-lite-futures-on-dec-21-expand-energy-offerings-126121401060_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T13:00:19.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "Natural Gas"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/petronet-lng-s-qatar-supply-contract-faces-33-volume-reduction-for-2027-126121400968_1.html",
-     "title": "Petronet LNG's Qatar supply contract faces 33% volume reduction for 2027",
-     "url": "https://www.business-standard.com/companies/news/petronet-lng-s-qatar-supply-contract-faces-33-volume-reduction-for-2027-126121400968_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T12:11:10.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "LNG"
     }
    ]
   },
@@ -4841,8 +4841,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 42,
+   "count": 43,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/vb-group-obtains-125-crore-construction-finance-from-au-small-finance-bank/articleshow/137005543.cms",
+     "title": "VB Group obtains ₹125 crore construction finance from AU Small Finance Bank",
+     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/vb-group-obtains-125-crore-construction-finance-from-au-small-finance-bank/articleshow/137005543.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T06:44:13.000Z",
+     "firstSeenAt": "2026-12-24T07:50:25.875Z",
+     "term": "construction"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/columns/india-needs-enforceable-cybersecurity-law-for-critical-infrastructure-126122301454_1.html",
      "title": "India needs enforceable cybersecurity law for critical infrastructure",
@@ -5103,15 +5112,6 @@
      "at": "2026-12-01T20:05:00.000Z",
      "firstSeenAt": "2026-12-02T05:04:09.163Z",
      "term": "Construction"
-    },
-    {
-     "id": "14093255",
-     "title": "SEBI extends IT, cybersecurity framework to subsidiaries of market infrastructure institutions",
-     "url": "https://www.moneycontrol.com/news/business/markets/sebi-extends-it-cybersecurity-framework-to-subsidiaries-of-market-infrastructure-institutions-14093255.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-01T14:32:51.000Z",
-     "firstSeenAt": "2026-12-01T15:11:09.412Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T07:31:28.706Z"
+ "generatedAt": "2026-12-24T07:51:53.074Z"
 }
