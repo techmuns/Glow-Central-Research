@@ -12,7 +12,7 @@ import * as RC from './research-company.mjs';
 import { validateResearchBody } from '../worker/research.mjs';
 import { handleCompanyResearch, runTitle, RESEARCH_AT_ONCE, RUNS_PER_DAY } from '../worker/company-research.mjs';
 import { ensureResearch, researchReason, resetResearch, savedResearch } from '../public/js/data/company-research.js';
-import { deckBrief, parseDeckReading, withFigure } from '../public/js/data/deck-reading-shared.js';
+import { DECK_READING_INSTRUCTIONS, DECK_READING_VERSION, deckBrief, parseDeckReading, withFigure } from '../public/js/data/deck-reading-shared.js';
 import { ideaQuestion } from '../public/js/data/idea-question.js';
 import { priceNeeds, rivalsBrief, pageValued } from '../public/js/data/idea-context.js';
 import { callBrief, parseCallReading } from '../public/js/data/call-reading-shared.js';
@@ -184,6 +184,29 @@ await test('a point reaches the writer with the figure it rests on', () => {
   assert.match(deckBrief(reading, { company: 'Acme' }), /1\.93x/);
   assert.match(R.researchBrief({ deck: { reading, filedOn: '2026-07-20', url: 'https://a.in/1', since: { reading, filedOn: '2026-10-16', url: 'https://a.in/2' } } }, { company: 'Acme' }), /1\.93x[\s\S]*1\.93x/, 'the newer deck too');
   assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /USE THE NEWEST FIGURE/);
+});
+
+await test('an article\u2019s own news and a bought business\u2019s own numbers reach the writer', () => {
+  // CEAT, 24 Dec 2026: "no date from management" for Camso, while the article it cited is headed "to break even by March 2027".
+  // Ajax, the same day: "Veerya's revenue is not in our data", while its own December slides print it.
+  assert.match(R.WEB_INSTRUCTIONS, /THE ARTICLE'S OWN NEWS FIRST[\s\S]*DATE or a NUMBER/);
+  assert.match(DECK_READING_INSTRUCTIONS, /NOT those of a business it is buying/); assert.match(DECK_READING_INSTRUCTIONS, /A BUSINESS BEING BOUGHT/);
+  const f = (what, url, title) => ({ what, so: 'It matters.', kind: 'deal', quote: 'q', publisher: 'BusinessLine', date: '2026-10-16', url, title });
+  const camso = 'CEAT expects Camso acquisition to break even by March 2027';
+  const web = { version: R.WEB_READING_VERSION, readAt: '2026-12-24T04:00:00Z', reading: { facts: [f('Truck owners may wait.', 'https://b.in/1', camso), f('Rubber rose.', 'https://b.in/1', camso), f('A plant opened.', 'https://b.in/2', 'x'.repeat(90) + ' ' + 'y '.repeat(60))], brokers: [] } };
+  const brief = R.researchBrief({ web }, { company: 'CEAT' });
+  assert.equal(brief.split(camso).length, 2, 'the headline is given once'); assert.match(brief, /never write that the data is silent on it/);
+  assert.ok(brief.split('\n').every((l) => !/y y y y y y y y y y y y y y y y y y y y/.test(l)), 'and a long one is cut');
+});
+
+await test('a reading made under older rules is made again, once it may be', () => {
+  const min = 60_000, base = { schema: R.RESEARCH_VERSION, updatedAt: new Date(NOW).toISOString() }, reading = { facts: [] };
+  const due = (x, after = 40 * min) => R.researchDue({ ...base, ...x }, { now: NOW + after });
+  assert.equal(due({ web: { version: R.WEB_READING_VERSION - 1, reading } }), true); assert.equal(due({ web: { version: R.WEB_READING_VERSION, reading } }), false);
+  assert.equal(due({ deck: { version: DECK_READING_VERSION, reading, since: { version: DECK_READING_VERSION - 1, reading } } }), true, 'the newer deck too');
+  assert.equal(due({ deck: { version: DECK_READING_VERSION, reading, since: null } }), false);
+  assert.equal(due({ web: { version: R.WEB_READING_VERSION - 1, reading } }, 10 * min), false, 'not straight after a try');
+  assert.equal(due({ web: { version: 1, reason: 'nothing-found' } }), false, 'a part that holds nothing is not an old reading');
 });
 
 await test('a promise the latest call leaves out is not called dropped to the writer', () => {
