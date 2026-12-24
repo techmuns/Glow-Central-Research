@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T03:01:42.338Z",
+ "newsCapturedAt": "2026-12-24T03:30:31.750Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 438,
+   "count": 437,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/serena-williams-says-she-is-building-an-ai-agent-nvidia-reacts-says-new-technology-has-made-it-possible-for-her-to-build/articleshow/1",
@@ -1607,7 +1607,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 28,
+   "count": 27,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/iran-blames-us-for-iraq-drone-strike-that-killed-3-iranians-one-iraqi-126122200686_1.html",
@@ -1849,15 +1849,6 @@
      "url": "https://economictimes.indiatimes.com/news/defence/india-malaysia-joint-military-exercise-harimau-shakti-2026-focuses-on-drone-warfare/articleshow/136119892.cms",
      "publisher": "Economic Times",
      "at": "2026-11-24T04:54:32.000Z",
-     "firstSeenAt": "2026-11-24T05:51:48.238Z",
-     "term": "drone"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/faa-launches-probe-after-amazon-delivery-drone-strikes-michigan-home-garage-fiber-optic-cable-11795490301460.html",
-     "title": "FAA launches probe after Amazon delivery drone strikes Michigan home garage, fiber-optic cable",
-     "url": "https://www.livemint.com/companies/news/faa-launches-probe-after-amazon-delivery-drone-strikes-michigan-home-garage-fiber-optic-cable-11795490301460.html",
-     "publisher": "Mint",
-     "at": "2026-11-24T03:28:30.000Z",
      "firstSeenAt": "2026-11-24T05:51:48.238Z",
      "term": "drone"
     }
@@ -5157,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T03:17:43.189Z"
+ "generatedAt": "2026-12-24T03:31:43.429Z"
 }
