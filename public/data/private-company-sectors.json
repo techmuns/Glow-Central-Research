@@ -529,6 +529,19 @@
    "quote": "AstroSure offers real-time, personalized astrology-based insights and tools to help users make better decisions in their daily lives.",
    "confidence": "high"
   },
+  "atomberginnovation": {
+   "name": "Atomberg Innovation",
+   "sector": "Ecommerce",
+   "subsector": "D2C (Consumer Electronics)",
+   "businessModel": "B2B-B2C",
+   "what": "Deep-tech company building next-generation consumer appliances and supplying proprietary motors and controllers to enterprise customers",
+   "url": "https://atomberg.com/pages/about-us",
+   "publisher": "atomberg.com",
+   "quote": "builds next-generation consumer appliances for Indian households. We also design, manufacture and supply proprietary and critical components such as motors and controllers",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-24T05:12:23.642Z"
+  },
   "atomcrest": {
    "name": "AtomCrest",
    "sector": "Deeptech",
@@ -5023,8 +5036,13 @@
     "name": "News: ElectricPe Expands, Hocco",
     "at": "2026-12-24T03:11:22.240Z",
     "result": "found"
+   },
+   "atomberginnovation": {
+    "name": "Atomberg Innovation",
+    "at": "2026-12-24T05:12:23.642Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-24T03:11:22.240Z"
+  "lastRunAt": "2026-12-24T05:12:23.642Z"
  }
 }
