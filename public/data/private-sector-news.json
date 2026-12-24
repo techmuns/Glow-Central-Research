@@ -2924,7 +2924,7 @@
    ]
   },
   "Proptech": {
-   "count": 30,
+   "count": 29,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/certus-capital-looks-beyond-real-estate-to-tap-india-corporate-credit-gap-11798086770823.html",
@@ -3186,15 +3186,6 @@
      "at": "2026-11-25T10:09:01.000Z",
      "firstSeenAt": "2026-11-25T11:04:37.482Z",
      "term": "Real estate"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/mumbai-ranks-last-in-top-10-preferred-real-estate-cross-border-investment-destinations-in-apac-colliers/article",
-     "title": "Mumbai ranks last in top 10 preferred real estate cross-border investment destinations in APAC: Colliers",
-     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/mumbai-ranks-last-in-top-10-preferred-real-estate-cross-border-investment-destinations-in-apac-colliers/articleshow/136128229.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-24T11:19:27.000Z",
-     "firstSeenAt": "2026-11-24T12:38:28.478Z",
-     "term": "real estate"
     }
    ]
   },
@@ -5184,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T11:01:47.600Z"
+ "generatedAt": "2026-12-24T11:20:45.961Z"
 }
