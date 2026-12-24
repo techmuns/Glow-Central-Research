@@ -1405,6 +1405,19 @@
    "method": "auto",
    "checkedAt": "2026-12-17T13:44:27.301Z"
   },
+  "fivelasercut": {
+   "name": "Five Lasercut",
+   "sector": "Advanced Hardware & Technology",
+   "subsector": "Internet of Things (IoT) & Hardware",
+   "businessModel": "B2B",
+   "what": "Manufactures trailers and lightweight truck/automotive ancillary components using laser cutting and fabrication",
+   "url": "https://in.linkedin.com/company/five-lasercut-metal-technology",
+   "publisher": "in.linkedin.com",
+   "quote": "Automotive ancillary part development along with development of light weight truck/ Trailor solution",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-24T07:15:55.131Z"
+  },
   "flockenergy": {
    "name": "Flock Energy",
    "sector": "Cleantech",
@@ -5041,8 +5054,13 @@
     "name": "Atomberg Innovation",
     "at": "2026-12-24T05:12:23.642Z",
     "result": "found"
+   },
+   "fivelasercut": {
+    "name": "Five Lasercut",
+    "at": "2026-12-24T07:15:55.131Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-24T05:12:23.642Z"
+  "lastRunAt": "2026-12-24T07:15:55.131Z"
  }
 }
