@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T03:50:26.918Z",
+ "newsCapturedAt": "2026-12-24T04:00:25.623Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2094,8 +2094,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 28,
+   "count": 29,
    "items": [
+    {
+     "id": "14110548",
+     "title": "PVR INOX: Beyond the box office recovery",
+     "url": "https://www.moneycontrol.com/news/business/moneycontrol-research/pvr-inox-beyond-the-box-office-recovery-14110548.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-24T03:29:53.000Z",
+     "firstSeenAt": "2026-12-24T04:00:25.623Z",
+     "term": "box office"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/hollywood-box-office-crosses-10-billion-for-first-time-since-2019-126122300103_1.html",
      "title": "Hollywood box office crosses $10 billion for first time since 2019",
@@ -5166,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T03:51:42.641Z"
+ "generatedAt": "2026-12-24T04:01:37.984Z"
 }
