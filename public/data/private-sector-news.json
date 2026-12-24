@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T11:00:23.606Z",
+ "newsCapturedAt": "2026-12-24T11:30:42.739Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 445,
+   "count": 444,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/uae-ruling-family-linked-investors-quit-trumps-crypto-firm-amid-potential-scrutiny-over-us-ai-chip-access-report-11798106779631.html",
@@ -5175,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T11:20:45.961Z"
+ "generatedAt": "2026-12-24T11:32:01.605Z"
 }
