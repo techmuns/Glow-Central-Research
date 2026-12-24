@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T11:30:42.739Z",
+ "newsCapturedAt": "2026-12-24T11:50:20.376Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 56,
+   "count": 57,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/retail/no-more-sneaky-discounts-new-e-commerce-rules-set-to-kick-in-from-january-1/articleshow/137012193.cms",
+     "title": "No more sneaky discounts? New e-commerce rules set to kick in from January 1",
+     "url": "https://economictimes.indiatimes.com/industry/services/retail/no-more-sneaky-discounts-new-e-commerce-rules-set-to-kick-in-from-january-1/articleshow/137012193.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T10:44:34.000Z",
+     "firstSeenAt": "2026-12-24T11:50:20.376Z",
+     "term": "e-commerce"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/newsletters/morning-dispatch/deeptech-bets-get-bolder-quick-commerce-fees-climb/articleshow/136966469.cms",
      "title": "Deeptech bets get bolder; quick commerce fees climb",
@@ -542,15 +551,6 @@
      "publisher": "Mint",
      "at": "2026-12-04T10:24:27.000Z",
      "firstSeenAt": "2026-12-04T12:18:05.091Z",
-     "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/walmart-flipkart-rohit-bhagat-kalyan-krishnamurthy-india-reset-11796357492454.html",
-     "title": "Inside the Flipkart reset: Can Rohit Bhagat finally get Flipkart to deliver for Walmart?",
-     "url": "https://www.livemint.com/companies/news/walmart-flipkart-rohit-bhagat-kalyan-krishnamurthy-india-reset-11796357492454.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T07:43:20.000Z",
-     "firstSeenAt": "2026-12-04T08:03:10.207Z",
      "term": "Flipkart"
     }
    ]
@@ -1291,7 +1291,7 @@
    ]
   },
   "AI": {
-   "count": 444,
+   "count": 443,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/uae-ruling-family-linked-investors-quit-trumps-crypto-firm-amid-potential-scrutiny-over-us-ai-chip-access-report-11798106779631.html",
@@ -2088,6 +2088,15 @@
    "count": 29,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/entertainment/king-box-office-collection-day-1-shah-rukh-khan-s-film-began-decent-in-opening-day-nc-126122400757_1.html",
+     "title": "King Box Office Day 1: Shah Rukh Khan's film opens strong, eyes ₹50 crore",
+     "url": "https://www.business-standard.com/entertainment/king-box-office-collection-day-1-shah-rukh-khan-s-film-began-decent-in-opening-day-nc-126122400757_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T11:12:06.000Z",
+     "firstSeenAt": "2026-12-24T11:50:20.376Z",
+     "term": "Box Office"
+    },
+    {
      "id": "14110548",
      "title": "PVR INOX: Beyond the box office recovery",
      "url": "https://www.moneycontrol.com/news/business/moneycontrol-research/pvr-inox-beyond-the-box-office-recovery-14110548.html",
@@ -2337,15 +2346,6 @@
      "publisher": "Mint",
      "at": "2026-11-24T12:55:54.000Z",
      "firstSeenAt": "2026-11-24T13:58:12.691Z",
-     "term": "streaming"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/sports/other-sports-news/gukesh-vs-sindarov-world-chess-championship-2026-timings-live-streaming-126112400509_1.html",
-     "title": "Gukesh vs Sindarov World Chess Championship 2026: Timings, live streaming",
-     "url": "https://www.business-standard.com/sports/other-sports-news/gukesh-vs-sindarov-world-chess-championship-2026-timings-live-streaming-126112400509_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-24T11:42:12.000Z",
-     "firstSeenAt": "2026-11-24T12:38:28.478Z",
      "term": "streaming"
     }
    ]
@@ -3867,7 +3867,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 62,
+   "count": 64,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
@@ -3876,6 +3876,24 @@
      "publisher": "Mint",
      "at": "2026-12-24T08:34:37.000Z",
      "firstSeenAt": "2026-12-24T08:50:24.256Z",
+     "term": "manufacturing"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/rs-5000-cr-telecom-test-for-gwalior-indias-hardware-bet-moves-beyond-metros-telecom-manufacturing-zone-tmz/articlesh",
+     "title": "India’s hardware manufacturing pick new direction",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/rs-5000-cr-telecom-test-for-gwalior-indias-hardware-bet-moves-beyond-metros-telecom-manufacturing-zone-tmz/articleshow/137003144.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T05:14:58.000Z",
+     "firstSeenAt": "2026-12-24T11:50:20.376Z",
+     "term": "manufacturing"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/samsung-sees-india-as-potential-export-base-amid-ftas/articleshow/136982856.cms",
+     "title": "Samsung weighs India manufacturing and exports",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/samsung-sees-india-as-potential-export-base-amid-ftas/articleshow/136982856.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-23T12:02:22.000Z",
+     "firstSeenAt": "2026-12-24T11:50:20.376Z",
      "term": "manufacturing"
     },
     {
@@ -4120,24 +4138,6 @@
      "at": "2026-12-14T10:05:49.000Z",
      "firstSeenAt": "2026-12-14T15:11:19.385Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/auto/india-canada-fta-zero-duty-auto-components-exports-cepa-126121300413_1.html",
-     "title": "India-Canada FTA opens new export opportunities for auto component makers",
-     "url": "https://www.business-standard.com/industry/auto/india-canada-fta-zero-duty-auto-components-exports-cepa-126121300413_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-13T09:13:34.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "auto component"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/massive-blaze-at-auto-parts-plant-in-imt-manesar-firefighting-ops-underway-126121200236_1.html",
-     "title": "Massive blaze at auto parts plant in IMT Manesar, firefighting ops underway",
-     "url": "https://www.business-standard.com/india-news/massive-blaze-at-auto-parts-plant-in-imt-manesar-firefighting-ops-underway-126121200236_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-12T06:02:58.000Z",
-     "firstSeenAt": "2026-12-12T08:00:11.516Z",
-     "term": "auto parts"
     }
    ]
   },
@@ -4850,8 +4850,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 44,
+   "count": 45,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/pac-asks-road-ministry-nhai-to-set-up-automated-toll-refund-mechanism-for-incomplete-highways/articleshow/137012510.cm",
+     "title": "PAC asks road ministry, NHAI to set up automated toll refund mechanism for incomplete highways",
+     "url": "https://economictimes.indiatimes.com/industry/transportation/roadways/pac-asks-road-ministry-nhai-to-set-up-automated-toll-refund-mechanism-for-incomplete-highways/articleshow/137012510.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T10:54:01.000Z",
+     "firstSeenAt": "2026-12-24T11:50:20.376Z",
+     "term": "highways"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/cabinet-clears-rs-10287-crore-six-laning-of-hyderabad-vijayawada-highway/articleshow/137010556.cms",
      "title": "Rs 10,287 cr boost for Hyderabad-Vijayawada highway",
@@ -5112,15 +5121,6 @@
      "at": "2026-12-02T15:58:09.000Z",
      "firstSeenAt": "2026-12-03T04:09:02.487Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/maharashtra-bans-drinking-water-construction-gardening-vehicle-wash-drought-126120200287_1.html",
-     "title": "Maharashtra bans drinking water for construction amid worsening drought",
-     "url": "https://www.business-standard.com/india-news/maharashtra-bans-drinking-water-construction-gardening-vehicle-wash-drought-126120200287_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T05:34:28.000Z",
-     "firstSeenAt": "2026-12-02T06:05:22.766Z",
-     "term": "construction"
     }
    ]
   },
@@ -5175,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T11:32:01.605Z"
+ "generatedAt": "2026-12-24T11:51:47.461Z"
 }
