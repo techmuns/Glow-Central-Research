@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T05:23:49.133Z",
+  "updatedAt": "2026-12-24T05:34:05.393Z",
   "ideas": {
     "544224": {
       "generatedAt": "2026-12-03T09:03:25.336Z",
@@ -23,8 +23,8 @@
       "model": null
     },
     "CEATLTD": {
-      "generatedAt": "2026-12-24T05:21:28.559Z",
-      "model": null
+      "generatedAt": "2026-12-24T05:33:43.206Z",
+      "model": "global.anthropic.claude-sonnet-5"
     },
     "CHALET": {
       "generatedAt": "2026-12-03T05:26:42.815Z",
