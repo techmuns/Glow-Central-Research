@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T05:34:05.393Z",
+  "updatedAt": "2026-12-24T05:35:32.604Z",
   "ideas": {
     "544224": {
       "generatedAt": "2026-12-03T09:03:25.336Z",
       "model": null
     },
     "AJAXENGG": {
-      "generatedAt": "2026-12-24T04:51:13.443Z",
-      "model": null
+      "generatedAt": "2026-12-24T05:34:47.866Z",
+      "model": "global.anthropic.claude-sonnet-5"
     },
     "ASTRAMICRO": {
       "generatedAt": "2026-12-17T06:46:16.681Z",
@@ -43,8 +43,8 @@
       "model": null
     },
     "KFINTECH": {
-      "generatedAt": "2026-12-24T05:23:27.883Z",
-      "model": null
+      "generatedAt": "2026-12-24T05:34:53.335Z",
+      "model": "global.anthropic.claude-opus-5-5"
     },
     "NEULANDLAB": {
       "generatedAt": "2026-11-26T06:19:36.410Z",
