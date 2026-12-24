@@ -21,7 +21,7 @@ import { announcementDocumentIdentity } from '../public/js/data/announcements-sh
 import { canonicalNseUrl, isXbrlFilingUrl, parseXbrlFiling } from '../public/js/data/nse-xbrl-shared.js';
 import { READ_VERSION, READ_INSTRUCTIONS, readRequest, readContext, parseRead, parseReadProgress } from '../public/js/data/announcement-read-shared.js';
 import { contentUrl, fetchContent, contentReason, articleText, CONTENT_TEXT_CHARS } from './newsletter-content.mjs';
-import { bedrockConfig, bedrockConfigured, claudeCredential, consumeClaudeStream } from './research-claude.mjs';
+import { bedrockConfig, bedrockConfigured, claudeCredential, consumeClaudeStream, reportConfigs, thinkingFor } from './research-claude.mjs';
 
 export const ANNOUNCEMENT_READ_OBJECT = 'announcement-read:v1';
 // Reads per IST day across every reader. A stored reading costs nothing and does not count.
@@ -197,15 +197,22 @@ export class AnnouncementReadStore {
       const source = await fetchContent({ url, kind: 'filing' }, this.fetcher);
       const content = this.documentContent(source, item);
       content.push({ type: 'text', text: this.spec.context(item) });
-      const config = bedrockConfig(this.env);
       const documentMs = this.now() - started;
       emit({ stage: 'reading', format: source.format });
-      const response = await this.fetcher(config.url, {
-        method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(this.spec.timeoutMs),
-        headers: { 'x-api-key': claudeCredential(this.env), 'anthropic-version': '2023-06-01', accept: 'text/event-stream', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: config.model, max_tokens: this.spec.maxTokens, stream: true, thinking: { type: 'disabled' },
-          system: [{ type: 'text', text: this.spec.instructions }], messages: [{ role: 'user', content }] }),
-      });
+      // `strong` (the con-call reader) asks the report's model first and the everyday one when that is refused.
+      const everyday = bedrockConfig(this.env), deadline = AbortSignal.timeout(this.spec.timeoutMs);
+      let config, response;
+      for (const choice of this.spec.strong ? reportConfigs(this.env) : [everyday]) {
+        await response?.body?.cancel().catch(() => {});
+        config = choice;
+        response = await this.fetcher(config.url, {
+          method: 'POST', redirect: 'manual', signal: deadline,
+          headers: { 'x-api-key': claudeCredential(this.env), 'anthropic-version': '2023-06-01', accept: 'text/event-stream', 'content-type': 'application/json' },
+          body: JSON.stringify({ model: config.model, max_tokens: this.spec.maxTokens, stream: true, ...thinkingFor(config, everyday, false),
+            system: [{ type: 'text', text: this.spec.instructions }], messages: [{ role: 'user', content }] }),
+        });
+        if (response.ok) break;
+      }
       if (!response.ok) { await response.body?.cancel(); return failed(statusReason(response.status)); }
       let text = '', firstSectionMs = null, lastProgress = '';
       if (/text\/event-stream/i.test(response.headers.get('content-type') || '')) {

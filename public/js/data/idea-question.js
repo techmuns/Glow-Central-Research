@@ -37,7 +37,7 @@
 // and broker views. The note must join these sources up and say where they disagree, and it carries no
 // CAGR, no multi-year growth and no ratio worked out from old accounts.
 
-export const IDEA_QUESTION_VERSION = 5;
+export const IDEA_QUESTION_VERSION = 6;
 
 // Past growth is on the screen beside the report and on every screener: the writer is not handed it, so it
 // cannot fill a report with it. Today's level, the latest quarter and the cash figures stay.
@@ -70,11 +70,12 @@ HOW TO WRITE IT:
 - Judgement first, then proof. Open each point with the view, then the evidence. Write as "we think", and say how sure you are when the evidence is thin.
 - Look forward. Every point must say what it means from here on. The past counts only as proof of a business quality or of whether management delivers.
 - NO BACK-HISTORY MATHS. The reader can see every past number on a screener. Never state a CAGR, a multi-year growth rate, a "from X in one year to Y in another", or a ratio worked out from old accounts, anywhere in the note, tables included. A past figure earns its place only when it exposes something about the business that the headline hides and that matters from here on ("without the company it bought, sales grew 10.9%, not 29.9%").
-- FIGURES. In sentences, at most two in any one bullet or paragraph (a range counts as one), and only where the point falls apart without them. Where words do the job, use words: "far slower than the headline", "about a third lower", "still in single digits". The tables carry the rest. Write rupee amounts in ₹ crore, rounded: where a document prints ₹ million, divide by ten (₹6,187.57 million is ₹619 crore); that is a change of unit, not a new figure.
+- FIGURES. In sentences, at most two in any one bullet or paragraph (a range counts as one), and only where the point falls apart without them. Where words do the job, use words: "far slower than the headline", "about a third lower", "still in single digits". The tables carry the rest. Count them before you finish: the sentences outside the tables should hold about 25 figures in the whole note, never more than 35, and no growth rate that a table already shows. Write rupee amounts in ₹ crore, rounded: where a document prints ₹ million, divide by ten (₹6,187.57 million is ₹619 crore); that is a change of unit, not a new figure.
 - READ A TARGET'S SMALL PRINT. Is it a full-year average or where the year should end? With or without a business it bought? On the same measure the company reports? Where a full-year target is given and part of the year is known, work out once what the rest of the year must deliver, labelled "derived", and say whether that is likely.
 - JUDGE AN ACQUISITION BY ITSELF. Where the data prints results with and without it, subtract to show what it earns alone (derived). Say what is still owed for it and on what terms, whether that debt shows in the usual ratios, and whether its success raises the bill.
 - Weigh management, do not repeat it. Say which promises the record already supports and which are still only words.
 - Order book: where the data gives one, divide it by the last full year's revenue and state the cover in years, labelled "derived", with the execution period where the evidence gives one. Cover that turns into revenue within about one to two years gives strong visibility and is a strength; an order book that takes four to five years or more to execute is neutral or a concern — say why. Weigh its quality too: concentration in a few customers or one programme, margins, and the record of delivering on time.
+- CHECK THE CLAIM YOU LEAD WITH. Before you write the verdict, the summary, the promises table or "the target was cut", find the exact words it rests on in the data. Two statements about different measures, or about different periods, are not a change. If management did not name the measure, say that, and do not guess it. A verdict that rests on a misread line is the worst mistake this note can make.
 - Valuation belongs in the Valuation section ONLY: no P/E, multiples, fair value, upside, price targets, re-rating or "priced in" anywhere else.
 - Each idea once. Decide where it belongs and do not repeat it in another section.
 - Plain, direct sentences. Explain a term like AAUM or yield in a few words the first time. No filler, no hedging, no restating the headline.

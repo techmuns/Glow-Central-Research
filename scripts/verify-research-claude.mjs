@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Provider transport fixtures only. No real credentials, paid calls or accuracy claims.
 import assert from 'node:assert/strict';
-import { buildClaudeRequest, CLAUDE_MODEL, BEDROCK_REGION, bedrockConfig, bedrockConfigured, claudeCredential, consumeClaudeStream, QA_LIMITS, DEEP_DIVE_LIMITS } from '../worker/research-claude.mjs';
+import { buildClaudeRequest, CLAUDE_MODEL, BEDROCK_REGION, bedrockConfig, bedrockConfigured, reportConfigs, REPORT_MODEL, claudeCredential, consumeClaudeStream, QA_LIMITS, DEEP_DIVE_LIMITS } from '../worker/research-claude.mjs';
 import { handleResearch, researchConfigured, providerEvidence, DEEP_DIVE_BACKGROUND_RULE } from '../worker/research.mjs';
 import { modelScenarios, scenarioBody } from './lib/research-model-scenarios.mjs';
 import { checkClaudeAccess, claudeKeyFormat } from './check-research-claude-access.mjs';
@@ -355,6 +355,32 @@ try {
   } finally { globalThis.setInterval = realSetInterval; }
   pass('a 5-Minute Idea report thinks first and streams in full to the model ceiling with no word count; a Q&A answer keeps 250 words and its limits');
 
+  // THE REPORT ASKS THE STRONGER MODEL FIRST. An account that cannot use it, or a run that fails before a word
+  // was written, falls back to the everyday model; a report the reader has begun to see is never continued by it.
+  const askedOf = async (answers, input) => {
+    const sent = [];
+    globalThis.fetch = async (url, options) => { sent.push(JSON.parse(options.body)); return answers.shift()(); };
+    return { sent, last: (await events(await handleResearch(request(input), env))).at(-1) };
+  };
+  const oneReport = { ...body, deepDive: true }, refused = (status) => () => new Response('{}', { status });
+  const strong = await askedOf([() => response(full)], oneReport);
+  assert.deepEqual(strong.sent.map(b => b.model), [REPORT_MODEL]); assert.equal(strong.last.model, REPORT_MODEL);
+  assert.deepEqual([strong.sent[0].thinking, strong.sent[0].output_config], [{ type: 'adaptive' }, { effort: 'high' }]);
+  for (const status of [400, 403, 404, 429, 503]) {
+    const fell = await askedOf([refused(status), () => response(full)], oneReport);
+    assert.deepEqual(fell.sent.map(b => b.model), [REPORT_MODEL, CLAUDE_MODEL]); assert.equal(fell.last.type, 'done'); assert.equal(fell.last.model, CLAUDE_MODEL);
+    assert.equal(fell.sent[1].output_config, undefined);
+  }
+  const both = await askedOf([refused(403), refused(503)], oneReport);
+  assert.equal(both.last.type, 'error'); assert.equal(both.sent.length, 2);
+  const begun = await askedOf([() => response(start + open + token('VERDICT') + close + ending('max_tokens')), () => response(full)], oneReport);
+  assert.equal(begun.last.type, 'error'); assert.equal(begun.sent.length, 1, 'half a report is never continued by another model');
+  const chat = await askedOf([refused(503)], undefined);
+  assert.deepEqual(chat.sent.map(b => b.model), [CLAUDE_MODEL], 'Ask Research keeps the everyday model');
+  assert.deepEqual(reportConfigs({ BEDROCK_REPORT_MODEL_ID: CLAUDE_MODEL }).map(c => c.model), [CLAUDE_MODEL]);
+  assert.deepEqual(reportConfigs({ BEDROCK_REPORT_MODEL_ID: 'https://attacker.invalid' }).map(c => c.model), [CLAUDE_MODEL]);
+  pass('a report asks the stronger model first, falls back before the first word only, and says which one wrote it');
+
   // WHAT A RUN COST IS THE PROVIDER'S OWN COUNT, carried on the final event: input (and cache) from
   // message_start, output — thinking included — from message_delta. A stream with no counts sends none.
   const billed = frame({ type: 'message_start', message: { role: 'assistant', usage: { input_tokens: 31_000, cache_read_input_tokens: 2_900, cache_creation_input_tokens: 0, output_tokens: 1 } } })
@@ -362,7 +388,7 @@ try {
     + frame({ type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 9_400 } }) + frame({ type: 'message_stop' });
   globalThis.fetch = async () => response(billed);
   const counted = await events(await handleResearch(request({ ...body, deepDive: true }), env));
-  assert.deepEqual(counted.at(-1), { type: 'done', usage: { inputTokens: 31_000, cacheReadTokens: 2_900, cacheWriteTokens: 0, outputTokens: 9_400 } });
+  assert.deepEqual(counted.at(-1), { type: 'done', model: REPORT_MODEL, usage: { inputTokens: 31_000, cacheReadTokens: 2_900, cacheWriteTokens: 0, outputTokens: 9_400 } });
   const cut = frame({ type: 'message_start', message: { role: 'assistant', usage: { input_tokens: 31_000 } } })
     + open + token('VERDICT') + close + frame({ type: 'message_delta', delta: { stop_reason: 'max_tokens' }, usage: { output_tokens: 64_000 } }) + frame({ type: 'message_stop' });
   globalThis.fetch = async () => response(cut);
