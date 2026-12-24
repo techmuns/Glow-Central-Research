@@ -2924,7 +2924,7 @@
    ]
   },
   "Proptech": {
-   "count": 28,
+   "count": 27,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/mt-k-kapital-marubeni-launch-450-million-fund-for-residential-real-estate-126122201291_1.html",
@@ -3167,15 +3167,6 @@
      "publisher": "Economic Times",
      "at": "2026-11-24T11:19:27.000Z",
      "firstSeenAt": "2026-11-24T12:38:28.478Z",
-     "term": "real estate"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/mumbai-apac-top-10-cross-border-real-estate-investment-colliers-2027-126112400255_1.html",
-     "title": "Mumbai among Apac's top 10 real estate investment destinations: Colliers",
-     "url": "https://www.business-standard.com/industry/news/mumbai-apac-top-10-cross-border-real-estate-investment-colliers-2027-126112400255_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-24T05:17:34.000Z",
-     "firstSeenAt": "2026-11-24T05:51:48.238Z",
      "term": "real estate"
     }
    ]
@@ -5175,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T05:12:20.054Z"
+ "generatedAt": "2026-12-24T05:25:13.412Z"
 }
