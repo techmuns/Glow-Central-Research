@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T12:30:23.758Z",
+ "newsCapturedAt": "2026-12-24T12:50:33.044Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 57,
+   "count": 58,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/govt-urges-balance-between-e-commerce-boom-and-consumer-protection-126122400802_1.html",
+     "title": "Govt urges balance between e-commerce boom and consumer protection",
+     "url": "https://www.business-standard.com/industry/news/govt-urges-balance-between-e-commerce-boom-and-consumer-protection-126122400802_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T12:10:25.000Z",
+     "firstSeenAt": "2026-12-24T12:50:33.044Z",
+     "term": "e-commerce"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/retail/no-more-sneaky-discounts-new-e-commerce-rules-set-to-kick-in-from-january-1/articleshow/137012193.cms",
      "title": "No more sneaky discounts? New e-commerce rules set to kick in from January 1",
@@ -543,15 +552,6 @@
      "at": "2026-12-04T10:36:46.000Z",
      "firstSeenAt": "2026-12-04T12:18:05.091Z",
      "term": "Zepto"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/walmart-offers-esops-buyback-to-flipkart-employees-as-ipo-delayed-11796379625000.html",
-     "title": "Walmart offers ESOPs buyback to Flipkart employees as IPO delayed",
-     "url": "https://www.livemint.com/companies/news/walmart-offers-esops-buyback-to-flipkart-employees-as-ipo-delayed-11796379625000.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T10:24:27.000Z",
-     "firstSeenAt": "2026-12-04T12:18:05.091Z",
-     "term": "Flipkart"
     }
    ]
   },
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 20,
+   "count": 21,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/shukra-medtech-recommends-11-bonus-issue/articleshow/137015597.cms",
+     "title": "Shukra Medtech recommends 1:1 bonus issue",
+     "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/shukra-medtech-recommends-11-bonus-issue/articleshow/137015597.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T12:26:40.000Z",
+     "firstSeenAt": "2026-12-24T12:50:33.044Z",
+     "term": "Medtech"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/a-new-picture-of-healthcare-in-punjab-mann-governments-1245-clinics-and-cashless-treatment-up-to-10-lakh-bring-r",
      "title": "A New Picture of Healthcare in Punjab: Mann Government's 1,245 Clinics and Cashless Treatment up to ₹10 Lakh Bring Relief to Ordinary Families",
@@ -1291,8 +1300,17 @@
    ]
   },
   "AI": {
-   "count": 442,
+   "count": 443,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/trust-not-code-will-be-the-real-infrastructure-in-the-age-of-ai/articleshow/137013433.cms",
+     "title": "Trust, not code, will be the real infrastructure in the age of AI",
+     "url": "https://economictimes.indiatimes.com/industry/banking/finance/trust-not-code-will-be-the-real-infrastructure-in-the-age-of-ai/articleshow/137013433.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T11:33:16.000Z",
+     "firstSeenAt": "2026-12-24T12:50:33.044Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/uae-ruling-family-linked-investors-quit-trumps-crypto-firm-amid-potential-scrutiny-over-us-ai-chip-access-report-11798106779631.html",
      "title": "UAE ruling family-linked investors quit Trump's crypto firm amid potential scrutiny over US AI chip access: Report",
@@ -1551,15 +1569,6 @@
      "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-internal-safety-controls-fail-detect-rogue-ai-agents-metr-study-126122300154_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-23T04:35:06.000Z",
-     "firstSeenAt": "2026-12-23T05:09:35.358Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/anthropic-ai-can-t-be-fully-monitored-by-humans-alone-says-evaluator-126122300121_1.html",
-     "title": "Anthropic AI can't be fully monitored by humans alone, says evaluator",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-ai-can-t-be-fully-monitored-by-humans-alone-says-evaluator-126122300121_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T03:43:31.000Z",
      "firstSeenAt": "2026-12-23T05:09:35.358Z",
      "term": "AI"
     }
@@ -2649,8 +2658,17 @@
    ]
   },
   "Agritech": {
-   "count": 36,
+   "count": 37,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-tops-farmer-registry-with-over-9-48-million-enrolled-farmers-126122400900_1.html",
+     "title": "Rajasthan tops farmer registry with over 9.48 million enrolled farmers",
+     "url": "https://www.business-standard.com/industry/agriculture/rajasthan-tops-farmer-registry-with-over-9-48-million-enrolled-farmers-126122400900_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T12:26:44.000Z",
+     "firstSeenAt": "2026-12-24T12:50:33.044Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/politics/pm-modi-cites-trade-agreements-benefits-to-woo-uttar-pradesh-farmers-126122301261_1.html",
      "title": "PM Modi cites trade agreements' benefits to woo Uttar Pradesh farmers",
@@ -2911,15 +2929,6 @@
      "at": "2026-12-02T13:43:09.000Z",
      "firstSeenAt": "2026-12-03T04:09:02.487Z",
      "term": "Crop"
-    },
-    {
-     "id": "mint:www.livemint.com/market/mark-to-market/dodla-dairy-share-price-margin-recovery-fy27-11796191357206.html",
-     "title": "Dodla Dairy banks on price hikes to restore margin",
-     "url": "https://www.livemint.com/market/mark-to-market/dodla-dairy-share-price-margin-recovery-fy27-11796191357206.html",
-     "publisher": "Mint",
-     "at": "2026-12-02T07:16:01.000Z",
-     "firstSeenAt": "2026-12-02T07:24:43.998Z",
-     "term": "Dairy"
     }
    ]
   },
@@ -4850,8 +4859,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 45,
+   "count": 46,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/trust-not-code-will-be-the-real-infrastructure-in-the-age-of-ai/articleshow/137013433.cms",
+     "title": "Trust, not code, will be the real infrastructure in the age of AI",
+     "url": "https://economictimes.indiatimes.com/industry/banking/finance/trust-not-code-will-be-the-real-infrastructure-in-the-age-of-ai/articleshow/137013433.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-24T11:33:16.000Z",
+     "firstSeenAt": "2026-12-24T12:50:33.044Z",
+     "term": "infrastructure"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/pac-asks-road-ministry-nhai-to-set-up-automated-toll-refund-mechanism-for-incomplete-highways/articleshow/137012510.cm",
      "title": "PAC asks road ministry, NHAI to set up automated toll refund mechanism for incomplete highways",
@@ -5112,15 +5130,6 @@
      "at": "2026-12-02T17:24:33.000Z",
      "firstSeenAt": "2026-12-03T04:06:00.469Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/realty-news/govt-clears-urban-infrastructure-projects-worth-rs-6100-crore-across-six-states/articleshow/136382715.cms",
-     "title": "Govt clears urban infrastructure projects worth Rs 6,100 crore across six states",
-     "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/govt-clears-urban-infrastructure-projects-worth-rs-6100-crore-across-six-states/articleshow/136382715.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-02T15:58:09.000Z",
-     "firstSeenAt": "2026-12-03T04:09:02.487Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -5175,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T12:31:30.074Z"
+ "generatedAt": "2026-12-24T12:51:49.316Z"
 }
