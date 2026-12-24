@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T14:30:56.761Z",
+ "newsCapturedAt": "2026-12-24T14:50:24.458Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 58,
+   "count": 59,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/e-commerce-platforms-must-be-accountable-for-consumer-protection-joshi-126122401126_1.html",
+     "title": "E-commerce platforms must be accountable for consumer protection: Joshi",
+     "url": "https://www.business-standard.com/industry/news/e-commerce-platforms-must-be-accountable-for-consumer-protection-joshi-126122401126_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T14:19:18.000Z",
+     "firstSeenAt": "2026-12-24T14:50:24.458Z",
+     "term": "E-commerce"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/govt-urges-balance-between-e-commerce-boom-and-consumer-protection-126122400802_1.html",
      "title": "Govt urges balance between e-commerce boom and consumer protection",
@@ -543,15 +552,6 @@
      "at": "2026-12-04T14:14:30.000Z",
      "firstSeenAt": "2026-12-04T14:24:41.876Z",
      "term": "Flipkart"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/zepto-delivery-partner-earning-rs-15000-a-month-rejects-rs-20000-office-job-says-i-love-riding-a-bike-cant-sit-in-one-place/articlesho",
-     "title": "Zepto rider chooses bike over ₹20,000 office job",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/zepto-delivery-partner-earning-rs-15000-a-month-rejects-rs-20000-office-job-says-i-love-riding-a-bike-cant-sit-in-one-place/articleshow/136449142.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T10:36:46.000Z",
-     "firstSeenAt": "2026-12-04T12:18:05.091Z",
-     "term": "Zepto"
     }
    ]
   },
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T14:32:06.420Z"
+ "generatedAt": "2026-12-24T14:51:37.380Z"
 }
