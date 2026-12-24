@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T04:51:37.173Z",
+  "updatedAt": "2026-12-24T05:17:52.809Z",
   "ideas": {
     "544224": {
       "generatedAt": "2026-12-03T09:03:25.336Z",
@@ -36,6 +36,10 @@
     },
     "HAL": {
       "generatedAt": "2026-11-26T05:10:00.000Z",
+      "model": null
+    },
+    "KFINTECH": {
+      "generatedAt": "2026-12-24T05:17:28.166Z",
       "model": null
     },
     "NEULANDLAB": {
