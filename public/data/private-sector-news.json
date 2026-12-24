@@ -1,13 +1,31 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T04:46:44.984Z",
+ "newsCapturedAt": "2026-12-24T05:09:40.984Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 87,
+   "count": 89,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html",
+     "title": "UPI payments above ₹2,000: Govt gives no date for merchant fee rollout",
+     "url": "https://www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T04:14:45.000Z",
+     "firstSeenAt": "2026-12-24T04:54:22.233Z",
+     "term": "UPI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/payment-stocks-fall-up-to-5-6-as-centre-confirms-upi-mdr-rollout-deferred-126122400155_1.html",
+     "title": "Paytm, Pine Labs fall up to 5% as Centre confirms UPI MDR rollout deferred",
+     "url": "https://www.business-standard.com/markets/news/payment-stocks-fall-up-to-5-6-as-centre-confirms-upi-mdr-rollout-deferred-126122400155_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T04:07:59.000Z",
+     "firstSeenAt": "2026-12-24T04:54:22.233Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/money/relief-for-merchants-upi-mdr-rollout-for-transactions-above-rs-2-000-put-on-hold-no-fresh-date-announced-yet-11798046480519.html",
      "title": "Relief for merchants? UPI MDR rollout for transactions above  ₹2,000 put on hold; no fresh date announced yet",
@@ -259,24 +277,6 @@
      "at": "2026-12-14T17:12:00.000Z",
      "firstSeenAt": "2026-12-14T18:28:50.123Z",
      "term": "credit cards"
-    },
-    {
-     "id": "mint:www.livemint.com/money/nbfcs-hike-fd-rates-after-rbi-repo-rate-increase-bajaj-finance-shriram-finance-offer-up-to-8-95-check-latest-offers-11797243825293.html",
-     "title": "NBFCs hike FD rates after RBI repo rate increase: Bajaj Finance, Shriram Finance offer up to 8.95%- Check latest offers",
-     "url": "https://www.livemint.com/money/nbfcs-hike-fd-rates-after-rbi-repo-rate-increase-bajaj-finance-shriram-finance-offer-up-to-8-95-check-latest-offers-11797243825293.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T11:20:47.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/credit-boom-under-pressure-axis-capital-expert-explain-pressure-small-borrower-nbfc-gold-loans-account-12-6-pc-portfolio-11797233038315.html",
-     "title": "Credit boom under pressure? Expert explains pressure on borrowers, NBFCs as gold loans account for 12.6% of portfolio",
-     "url": "https://www.livemint.com/money/credit-boom-under-pressure-axis-capital-expert-explain-pressure-small-borrower-nbfc-gold-loans-account-12-6-pc-portfolio-11797233038315.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T09:24:20.000Z",
-     "firstSeenAt": "2026-12-14T09:41:25.470Z",
-     "term": "NBFCs"
     }
    ]
   },
@@ -1291,8 +1291,26 @@
    ]
   },
   "AI": {
-   "count": 436,
+   "count": 438,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
+     "title": "'Models surpass humans': Sam Altman seeks federal agency to regulate AI",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T04:02:42.000Z",
+     "firstSeenAt": "2026-12-24T04:54:22.233Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/openai-resumes-use-of-experimental-ai-model-under-stronger-controls-126122400136_1.html",
+     "title": "OpenAI resumes use of experimental AI model under stronger controls",
+     "url": "https://www.business-standard.com/technology/tech-news/openai-resumes-use-of-experimental-ai-model-under-stronger-controls-126122400136_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T03:47:42.000Z",
+     "firstSeenAt": "2026-12-24T04:54:22.233Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/serena-williams-says-she-is-building-an-ai-agent-nvidia-reacts-says-new-technology-has-made-it-possible-for-her-to-build/articleshow/1",
      "title": "Serena Williams builds an AI agent, NVIDIA reacts",
@@ -1544,24 +1562,6 @@
      "at": "2026-12-22T16:28:43.000Z",
      "firstSeenAt": "2026-12-22T16:50:38.018Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/nvidia-to-retain-ownership-of-ai-chips-where-export-questions-arise-jensen-huang/articleshow/136957499.cms",
-     "title": "Nvidia to keep AI chip ownership amid scrutiny",
-     "url": "https://economictimes.indiatimes.com/tech/technology/nvidia-to-retain-ownership-of-ai-chips-where-export-questions-arise-jensen-huang/articleshow/136957499.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T16:25:01.000Z",
-     "firstSeenAt": "2026-12-23T02:04:23.401Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/sp-500-nasdaq-open-lower-as-chip-export-control-bill-hits-ai-trade/articleshow/136955047.cms",
-     "title": "S&P 500, Nasdaq open lower as chip export-control bill hits AI trade",
-     "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/sp-500-nasdaq-open-lower-as-chip-export-control-bill-hits-ai-trade/articleshow/136955047.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T14:36:47.000Z",
-     "firstSeenAt": "2026-12-22T14:50:28.741Z",
-     "term": "AI"
     }
    ]
   },
@@ -1607,7 +1607,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 28,
+   "count": 27,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/spacex-acknowledges-slowing-starlink-in-ukraine-over-use-in-drone-strikes-126122400106_1.html",
@@ -1851,15 +1851,6 @@
      "at": "2026-11-26T00:30:27.000Z",
      "firstSeenAt": "2026-11-26T02:55:26.435Z",
      "term": "drones"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/defence/india-malaysia-joint-military-exercise-harimau-shakti-2026-focuses-on-drone-warfare/articleshow/136119892.cms",
-     "title": "India-Malaysia military drill focuses on drone",
-     "url": "https://economictimes.indiatimes.com/news/defence/india-malaysia-joint-military-exercise-harimau-shakti-2026-focuses-on-drone-warfare/articleshow/136119892.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-24T04:54:32.000Z",
-     "firstSeenAt": "2026-11-24T05:51:48.238Z",
-     "term": "drone"
     }
    ]
   },
@@ -3402,8 +3393,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 15,
+   "count": 16,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/gccs-flex-operators-drive-office-leasing-to-record-75-mn-sq-ft-in-2026-126122301023_1.html",
+     "title": "GCCs, flex operators drive office leasing to record 75 mn sq ft in 2026",
+     "url": "https://www.business-standard.com/industry/news/gccs-flex-operators-drive-office-leasing-to-record-75-mn-sq-ft-in-2026-126122301023_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T04:38:45.000Z",
+     "firstSeenAt": "2026-12-24T05:09:40.984Z",
+     "term": "GCCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/india-adds-135-greenfield-gccs-in-2026-up-from-100-in-2025-unearthiq-data-126122301168_1.html",
      "title": "India adds 135 greenfield GCCs in 2026, up from 100 in 2025: UnearthIQ data",
@@ -4142,8 +4142,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 55,
+   "count": 56,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rupee-rises-8-paise-to-92-71-against-us-dollar-as-crude-oil-prices-fall-126122400186_1.html",
+     "title": "Rupee rises 8 paise to 92.71 against US dollar as crude oil prices fall",
+     "url": "https://www.business-standard.com/finance/news/rupee-rises-8-paise-to-92-71-against-us-dollar-as-crude-oil-prices-fall-126122400186_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-24T04:55:57.000Z",
+     "firstSeenAt": "2026-12-24T05:09:40.984Z",
+     "term": "crude oil"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/ongc-to-appeal-against-7-60-crore-gst-demand-from-tamil-nadu-for-fy23-126122300338_1.html",
      "title": "ONGC to appeal against ₹7.60 crore GST demand from Tamil Nadu for FY23",
@@ -4404,15 +4413,6 @@
      "at": "2026-12-14T12:11:10.000Z",
      "firstSeenAt": "2026-12-14T15:11:19.385Z",
      "term": "LNG"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/fossil-fuels-3-calls-as-oil-and-gas-prices-move-lower-200641813",
-     "title": "Fossil Fuels: 3 Calls as Oil and Gas Prices Move Lower",
-     "url": "https://in.investing.com/analysis/fossil-fuels-3-calls-as-oil-and-gas-prices-move-lower-200641813",
-     "publisher": "Investing.com",
-     "at": "2026-12-14T10:02:00.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "Oil and Gas"
     }
    ]
   },
@@ -5175,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T04:48:11.877Z"
+ "generatedAt": "2026-12-24T05:10:47.962Z"
 }
