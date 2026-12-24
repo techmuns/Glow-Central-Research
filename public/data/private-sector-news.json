@@ -3190,7 +3190,7 @@
    ]
   },
   "Logistics": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/supply-chain-constraints-delay-some-chip-plans-startups-seek-taiwan-liaison-office/articleshow/136990328.cms",
@@ -3389,15 +3389,6 @@
      "at": "2026-11-26T02:58:07.000Z",
      "firstSeenAt": "2026-11-26T04:03:57.406Z",
      "term": "supply chain"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/shadowfax-buys-wefast-enters-intracity-logistics-incrin-borzo-parcel-hyperlocal-deliveries-redseer-peakxv-11795534209210.html",
-     "title": "Shadowfax buys WeFast for  ₹23 crore to enter intra-city logistics",
-     "url": "https://www.livemint.com/companies/news/shadowfax-buys-wefast-enters-intracity-logistics-incrin-borzo-parcel-hyperlocal-deliveries-redseer-peakxv-11795534209210.html",
-     "publisher": "Mint",
-     "at": "2026-11-24T16:13:12.000Z",
-     "firstSeenAt": "2026-11-25T08:01:46.327Z",
-     "term": "logistics"
     }
    ]
   },
@@ -3867,7 +3858,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 63,
+   "count": 62,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
@@ -5166,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T16:01:27.362Z"
+ "generatedAt": "2026-12-24T16:17:22.493Z"
 }
