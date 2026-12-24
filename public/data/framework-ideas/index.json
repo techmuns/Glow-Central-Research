@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T06:49:04.281Z",
+  "updatedAt": "2026-12-24T06:50:49.249Z",
   "ideas": {
     "544224": {
       "generatedAt": "2026-12-03T09:03:25.336Z",
       "model": null
     },
     "AJAXENGG": {
-      "generatedAt": "2026-12-24T05:34:47.866Z",
-      "model": "global.anthropic.claude-sonnet-5"
+      "generatedAt": "2026-12-24T06:50:24.392Z",
+      "model": "global.anthropic.claude-opus-5-5"
     },
     "ASTRAMICRO": {
       "generatedAt": "2026-12-17T06:46:16.681Z",
