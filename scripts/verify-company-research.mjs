@@ -287,6 +287,23 @@ await test('a cut-off model answer is known to be cut off', async () => {
   assert.equal((await readStream(lines(body))).stop, null);
 });
 
+await test('thinking that fills the room is asked for again without thinking, once', async () => {
+  const answer = (stop, text) => new Response([{ type: 'message_start', message: { usage: { input_tokens: 5 } } }, ...(text ? [{ type: 'content_block_delta', delta: { type: 'text_delta', text } }] : []), { type: 'message_delta', delta: { stop_reason: stop }, usage: { output_tokens: 7 } }].map((e) => `data: ${J(e)}\n\n`).join(''));
+  const run = async (answers) => {
+    const sent = [], usage = { in: 0, out: 0 };
+    const fetchImpl = async (url, o) => { sent.push(JSON.parse(o.body)); return answers.shift(); };
+    const text = await RC.bedrockCall({ system: 's', user: 'u', env: { CLAUDE_KEY: `ABSK${'x'.repeat(80)}` }, usage, fetchImpl }).catch((e) => e.reason);
+    return { text, sent, usage };
+  };
+  const cut = await run([answer('max_tokens', ''), answer('end_turn', 'read')]);
+  assert.equal(cut.text, 'read'); assert.deepEqual(cut.sent.map((b) => b.thinking.type), ['adaptive', 'disabled']); assert.deepEqual(cut.usage, { in: 10, out: 14 });
+  assert.equal(cut.sent[0].output_config.effort, 'medium'); assert.equal(cut.sent[1].output_config, undefined); assert.ok(cut.sent[0].max_tokens >= 32_000);
+  assert.equal((await run([new Response('', { status: 400 }), answer('end_turn', 'read')])).text, 'read', 'a setting the model does not take is dropped, not fatal');
+  const never = await run([answer('max_tokens', 'half'), answer('max_tokens', 'half')]);
+  assert.equal(never.text, 'model-incomplete', 'a cut-off answer is never used'); assert.equal(never.sent.length, 2);
+  assert.equal((await run([answer('end_turn', 'read')])).sent.length, 1);
+});
+
 // ------------------------------------------------------------------ when it is due, and the writer's block
 
 await test('research is read again for a new filing, a new three weeks, or a passing failure a day later', () => {

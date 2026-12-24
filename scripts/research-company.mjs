@@ -38,17 +38,25 @@ const pagesText = (pages) => pages.map((p) => `[[page ${p.page}]]\n${p.text}`).j
 /**
  * One question to Claude on Bedrock. Throws with a `reason`; never returns a cut-off answer. The answer is
  * streamed: a reading of a whole annual report can take longer than an idle connection is kept open.
+ *
+ * `max_tokens` holds the thinking AND the answer. On CEAT the thinking alone filled 20,000 for the annual
+ * report and for the promises, so both were lost. The readings pick and quote, they do not need long thought:
+ * the effort is medium, the room is larger, and an answer that still runs out is asked for once more without
+ * thinking, because a plain reading is worth more than none.
  */
-export async function bedrockCall({ system, user, maxTokens = 20_000, think = true, env = process.env, usage = null, timeoutMs = 420_000 }) {
+export async function bedrockCall({ system, user, maxTokens = 32_000, think = true, env = process.env, usage = null, timeoutMs = 300_000, fetchImpl = fetch }) {
   const { bedrockConfig, claudeCredential } = await import('../worker/research-claude.mjs');
   const config = bedrockConfig(env);
-  const body = JSON.stringify({ model: config.model, max_tokens: maxTokens, stream: true, thinking: { type: think ? 'adaptive' : 'disabled' }, system, messages: [{ role: 'user', content: user }] });
+  const request = (thinking) => JSON.stringify({ model: config.model, max_tokens: maxTokens, stream: true, thinking: { type: thinking ? 'adaptive' : 'disabled' }, ...(thinking ? { output_config: { effort: 'medium' } } : {}), system, messages: [{ role: 'user', content: user }] });
+  let thinking = think;
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(config.url, { method: 'POST', redirect: 'manual', headers: { 'x-api-key': claudeCredential(env), 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(timeoutMs) });
+    const res = await fetchImpl(config.url, { method: 'POST', redirect: 'manual', headers: { 'x-api-key': claudeCredential(env), 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, body: request(thinking), signal: AbortSignal.timeout(timeoutMs) });
     if ((res.status === 429 || res.status >= 500) && attempt < 3) { await res.body?.cancel?.(); await new Promise((r) => setTimeout(r, attempt * 15_000)); continue; }
+    if (res.status === 400 && thinking) { await res.body?.cancel?.(); thinking = false; continue; }
     if (!res.ok) { await res.body?.cancel?.(); throw Object.assign(new Error(`model http ${res.status}`), { reason: res.status === 429 ? 'model-busy' : 'model-unavailable' }); }
     const got = await readStream(res.body);
     if (usage) { usage.in += got.in; usage.out += got.out; }
+    if (got.stop === 'max_tokens' && thinking) { thinking = false; continue; }
     if (got.stop !== 'end_turn') throw Object.assign(new Error(`stopped: ${got.stop}`), { reason: 'model-incomplete' });
     return got.text;
   }
