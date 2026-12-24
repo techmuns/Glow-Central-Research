@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-24T02:09:11.771Z",
+ "generatedAt": "2026-12-24T02:34:03.974Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 122,
- "read": 0,
- "skipped": 122,
+ "read": 22,
+ "skipped": 100,
  "stopped": null,
  "failed": [],
  "companies": {
@@ -29,7 +29,7 @@
    "notes": {
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-23T20:21:03.270Z"
+   "readAt": "2026-12-24T02:33:55.519Z"
   },
   "526504": {
    "key": "526504",
@@ -53,7 +53,7 @@
     "change1d": "no close between 2026-12-14 and 2026-12-21",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:20:05.295Z"
+   "readAt": "2026-12-24T02:32:59.095Z"
   },
   "531380": {
    "key": "531380",
@@ -76,7 +76,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:19:52.291Z"
+   "readAt": "2026-12-24T02:32:46.927Z"
   },
   "534422": {
    "key": "534422",
@@ -99,7 +99,7 @@
    "notes": {
     "change1d": "no close between 2026-12-14 and 2026-12-21"
    },
-   "readAt": "2026-12-23T20:20:26.823Z"
+   "readAt": "2026-12-24T02:33:19.951Z"
   },
   "538874": {
    "key": "538874",
@@ -120,7 +120,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:20:41.873Z"
+   "readAt": "2026-12-24T02:33:34.433Z"
   },
   "539378": {
    "key": "539378",
@@ -190,7 +190,7 @@
     "change1d": "no close between 2026-11-12 and 2026-11-19",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:20:15.991Z"
+   "readAt": "2026-12-24T02:33:09.434Z"
   },
   "540788": {
    "key": "540788",
@@ -365,7 +365,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:20:50.413Z"
+   "readAt": "2026-12-24T02:33:42.699Z"
   },
   "544169": {
    "key": "544169",
@@ -386,7 +386,7 @@
    "priceDate": "2026-12-21",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:19:34.951Z"
+   "readAt": "2026-12-24T02:32:30.239Z"
   },
   "544220": {
    "key": "544220",
@@ -454,7 +454,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:19:41.468Z"
+   "readAt": "2026-12-24T02:32:36.459Z"
   },
   "544365": {
    "key": "544365",
@@ -475,7 +475,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-23T20:20:56.795Z"
+   "readAt": "2026-12-24T02:33:49.097Z"
   },
   "544482": {
    "key": "544482",
@@ -496,7 +496,7 @@
    "priceDate": "2026-12-22",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:21:07.491Z"
+   "readAt": "2026-12-24T02:33:59.732Z"
   },
   "544549": {
    "key": "544549",
@@ -519,7 +519,7 @@
    "notes": {
     "change1d": "no close between 2026-12-16 and 2026-12-23"
    },
-   "readAt": "2026-12-23T20:20:09.528Z"
+   "readAt": "2026-12-24T02:33:03.209Z"
   },
   "544673": {
    "key": "544673",
@@ -1551,7 +1551,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:19:24.031Z"
+   "readAt": "2026-12-24T02:32:19.868Z"
   },
   "ABH": {
    "key": "ABH",
@@ -1574,7 +1574,7 @@
    "notes": {
     "return6m": "first close is 2026-09-01, under six months before 2026-12-23"
    },
-   "readAt": "2026-12-23T20:19:28.440Z"
+   "readAt": "2026-12-24T02:32:24.004Z"
   },
   "APRAMEYA": {
    "key": "APRAMEYA",
@@ -1597,7 +1597,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-23T20:19:45.722Z"
+   "readAt": "2026-12-24T02:32:40.622Z"
   },
   "CREDENT": {
    "key": "CREDENT",
@@ -1620,7 +1620,7 @@
    "notes": {
     "return6m": "first close is 2026-08-20, under six months before 2026-12-23"
    },
-   "readAt": "2026-12-23T20:19:56.542Z"
+   "readAt": "2026-12-24T02:32:51.005Z"
   },
   "DASRA": {
    "key": "DASRA",
@@ -1645,7 +1645,7 @@
     "return6m": "first close is 2026-12-22, under six months before 2026-12-23",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-23T20:20:00.805Z"
+   "readAt": "2026-12-24T02:32:55.010Z"
   },
   "KRMAYURVED": {
    "key": "KRMAYURVED",
@@ -1666,7 +1666,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2026-01-29",
    "notes": {},
-   "readAt": "2026-12-23T20:20:20.298Z"
+   "readAt": "2026-12-24T02:33:13.559Z"
   },
   "MONOPHARMA": {
    "key": "MONOPHARMA",
@@ -1687,7 +1687,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:20:31.113Z"
+   "readAt": "2026-12-24T02:33:24.058Z"
   },
   "NEPHROCARE": {
    "key": "NEPHROCARE",
@@ -1708,7 +1708,7 @@
    "priceDate": "2026-12-23",
    "firstCloseDate": "2025-12-24",
    "notes": {},
-   "readAt": "2026-12-23T20:20:35.363Z"
+   "readAt": "2026-12-24T02:33:28.166Z"
   },
   "MOMSBELIEF": {
    "key": "MOMSBELIEF",
@@ -1731,7 +1731,7 @@
    "notes": {
     "return6m": "first close is 2026-09-08, under six months before 2026-12-23"
    },
-   "readAt": "2026-12-23T20:20:46.069Z"
+   "readAt": "2026-12-24T02:33:38.509Z"
   },
   "VIJAYPD": {
    "key": "VIJAYPD",
@@ -1752,7 +1752,7 @@
    "priceDate": "2026-12-18",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-23T20:21:11.664Z"
+   "readAt": "2026-12-24T02:34:03.974Z"
   },
   "METSL": {
    "key": "METSL",
