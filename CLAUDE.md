@@ -5665,8 +5665,8 @@ deferred measurement re-anchoring on the estimate after a scroll; see *Performan
 tables*. `verify-windowed-list-ui.mjs` pins the reader's row deterministically through both. When
 a browser step fails on a data-only push to main, read the assertion before retrying: it is either
 a test reading live data (`verify-research-reasoning-ui.mjs` asserts a market-wrap co-mention
-against the shipped capture), a runner-speed budget (the All Alerts "visible stream completes
-quickly" clock measures a shared runner's repaint of a large pool, and prints its timings), or a
+against the shipped capture), a runner-speed budget (the All Alerts "visible
+stream completes quickly" clock was one until it counted plain timer steps under the same load instead), or a
 product defect the data happened to reach. **Or a wait for the whole network to go quiet.** The Direct
 Equity suite's `page.goto` waited for `networkidle`, which is decided by everything the page touches
 at boot — Google Fonts, the SDK bundle on S3 and the chatter API on workers.dev, the app-wide
