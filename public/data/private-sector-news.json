@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T12:30:31.337Z",
+ "newsCapturedAt": "2026-12-25T12:50:24.985Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 88,
+   "count": 89,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/gold-price-fall-raises-risks-for-nbfcs-with-exposure-to-gold-loans-126122500555_1.html",
+     "title": "Gold price fall raises risks for NBFCs with exposure to gold loans",
+     "url": "https://www.business-standard.com/finance/news/gold-price-fall-raises-risks-for-nbfcs-with-exposure-to-gold-loans-126122500555_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T12:33:39.000Z",
+     "firstSeenAt": "2026-12-25T12:50:24.985Z",
+     "term": "NBFCs"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/rbi-banking-rulebook-2026-8-key-updates-on-digital-fraud-upi-sms-alerts-atms-and-fds-whats-in-store-for-new-year-11798191232164.html",
      "title": "RBI banking rulebook 2026: 8 key updates on digital fraud, UPI, SMS alerts, ATMs and FDs; what's in store for New Year?",
@@ -268,15 +277,6 @@
      "at": "2026-12-18T14:59:36.000Z",
      "firstSeenAt": "2026-12-18T16:24:47.725Z",
      "term": "Credit card"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/banking/sa-dhan-seeks-statutory-definition-microfinance-rbi-regulation-unregulated-lenders-126121800986_1.html",
-     "title": "Sa-Dhan seeks statutory definition of microfinance to curb rogue lenders",
-     "url": "https://www.business-standard.com/industry/banking/sa-dhan-seeks-statutory-definition-microfinance-rbi-regulation-unregulated-lenders-126121800986_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-18T12:47:12.000Z",
-     "firstSeenAt": "2026-12-18T13:55:20.314Z",
-     "term": "microfinance"
     }
    ]
   },
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 82,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/india-s-re-capacity-addition-hits-52-gw-in-2026-solar-accounts-for-45-gw-126122500542_1.html",
+     "title": "India's RE capacity addition hits 52 GW in 2026, solar accounts for 45 GW",
+     "url": "https://www.business-standard.com/economy/news/india-s-re-capacity-addition-hits-52-gw-in-2026-solar-accounts-for-45-gw-126122500542_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T12:21:48.000Z",
+     "firstSeenAt": "2026-12-25T12:50:24.985Z",
+     "term": "solar"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
      "title": "‘IT services industry is not disappearing’: Anand Mahindra on AI, road-reading EVs in 2027 New Year letter",
@@ -1093,21 +1102,21 @@
      "at": "2026-12-17T13:37:27.000Z",
      "firstSeenAt": "2026-12-17T14:42:06.120Z",
      "term": "green hydrogen"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/renew-to-invest-13-000-crore-in-2-gw-renewable-energy-projects-in-gujarat-126121701086_1.html",
-     "title": "ReNew to invest ₹13,000 crore in 2 GW renewable energy projects in Gujarat",
-     "url": "https://www.business-standard.com/companies/news/renew-to-invest-13-000-crore-in-2-gw-renewable-energy-projects-in-gujarat-126121701086_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-17T13:27:38.000Z",
-     "firstSeenAt": "2026-12-17T14:42:06.120Z",
-     "term": "renewable"
     }
    ]
   },
   "Healthtech": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/pharma-mutual-funds-performance-sbi-healthcare-hdfc-pharma-nippon-india-pharma-and-more-returns-comparison-11798201658175.html",
+     "title": "Pharma mutual funds performance: SBI Healthcare, HDFC Pharma, Nippon India Pharma and more | Returns comparison",
+     "url": "https://www.livemint.com/money/personal-finance/pharma-mutual-funds-performance-sbi-healthcare-hdfc-pharma-nippon-india-pharma-and-more-returns-comparison-11798201658175.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T12:33:31.000Z",
+     "firstSeenAt": "2026-12-25T12:50:24.985Z",
+     "term": "Healthcare"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/building-a-healthcare-innovation-hub-department-of-health-abu-dhabi-the-economic-times/videoshow/137021776.cms",
      "title": "Building a Healthcare Innovation Hub | Department of Health, Abu Dhabi | The Economic Times",
@@ -1309,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 451,
+   "count": 452,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/ai-disruption-dents-shiv-nadar-azim-premji-narayana-murthy-s-fortunes-nandan-nilekani-off-forbes-india-rich-list-11798196793470.html",
+     "title": "AI disruption dents Shiv Nadar, Azim Premji, Narayana Murthy’s fortunes; Nandan Nilekani off Forbes India Rich List",
+     "url": "https://www.livemint.com/companies/news/ai-disruption-dents-shiv-nadar-azim-premji-narayana-murthy-s-fortunes-nandan-nilekani-off-forbes-india-rich-list-11798196793470.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T11:49:42.000Z",
+     "firstSeenAt": "2026-12-25T12:50:24.985Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-reviews/plaud-notepin-s-review-a-capable-ai-note-taker-but-with-some-caveats-126122500450_1.html",
      "title": "Plaud NotePin S review: A capable AI note-taker, but with some caveats",
@@ -1569,15 +1587,6 @@
      "url": "https://www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-24T04:02:42.000Z",
-     "firstSeenAt": "2026-12-24T04:54:22.233Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/openai-resumes-use-of-experimental-ai-model-under-stronger-controls-126122400136_1.html",
-     "title": "OpenAI resumes use of experimental AI model under stronger controls",
-     "url": "https://www.business-standard.com/technology/tech-news/openai-resumes-use-of-experimental-ai-model-under-stronger-controls-126122400136_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T03:47:42.000Z",
      "firstSeenAt": "2026-12-24T04:54:22.233Z",
      "term": "AI"
     }
@@ -4462,8 +4471,26 @@
    ]
   },
   "Financial Services": {
-   "count": 117,
+   "count": 119,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/gold-price-fall-raises-risks-for-nbfcs-with-exposure-to-gold-loans-126122500555_1.html",
+     "title": "Gold price fall raises risks for NBFCs with exposure to gold loans",
+     "url": "https://www.business-standard.com/finance/news/gold-price-fall-raises-risks-for-nbfcs-with-exposure-to-gold-loans-126122500555_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T12:33:39.000Z",
+     "firstSeenAt": "2026-12-25T12:50:24.985Z",
+     "term": "NBFCs"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/pharma-mutual-funds-performance-sbi-healthcare-hdfc-pharma-nippon-india-pharma-and-more-returns-comparison-11798201658175.html",
+     "title": "Pharma mutual funds performance: SBI Healthcare, HDFC Pharma, Nippon India Pharma and more | Returns comparison",
+     "url": "https://www.livemint.com/money/personal-finance/pharma-mutual-funds-performance-sbi-healthcare-hdfc-pharma-nippon-india-pharma-and-more-returns-comparison-11798201658175.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T12:33:31.000Z",
+     "firstSeenAt": "2026-12-25T12:50:24.985Z",
+     "term": "mutual funds"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/is-your-mutual-fund-portfolio-drifting-review-these-5-factors-before-2027-126122500231_1.html",
      "title": "Is your mutual fund portfolio drifting? Review these 5 factors before 2027",
@@ -4715,24 +4742,6 @@
      "at": "2026-12-17T11:52:01.000Z",
      "firstSeenAt": "2026-12-17T14:42:06.120Z",
      "term": "AIF"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/investing-in-equity-mutual-funds-5-vs-10-years-which-is-the-best-long-term-investment-horizon-for-better-returns-11797497838517.html",
-     "title": "Investing in equity mutual funds – 5 vs 10 years: Which is the best long-term investment horizon for better returns?",
-     "url": "https://www.livemint.com/money/personal-finance/investing-in-equity-mutual-funds-5-vs-10-years-which-is-the-best-long-term-investment-horizon-for-better-returns-11797497838517.html",
-     "publisher": "Mint",
-     "at": "2026-12-17T09:30:23.000Z",
-     "firstSeenAt": "2026-12-17T10:39:58.076Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/gold-etf-vs-gold-mutual-fund-vs-physical-gold-vs-digital-gold-which-is-best-investment-for-2027-what-experts-say-11797492806562.html",
-     "title": "Gold ETF vs Gold mutual fund vs Physical gold vs Digital gold: Which is best investment for 2027? What experts say",
-     "url": "https://www.livemint.com/money/personal-finance/gold-etf-vs-gold-mutual-fund-vs-physical-gold-vs-digital-gold-which-is-best-investment-for-2027-what-experts-say-11797492806562.html",
-     "publisher": "Mint",
-     "at": "2026-12-17T07:47:56.000Z",
-     "firstSeenAt": "2026-12-17T08:14:45.268Z",
-     "term": "mutual fund"
     }
    ]
   },
@@ -5220,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T12:31:40.998Z"
+ "generatedAt": "2026-12-25T12:51:47.556Z"
 }
