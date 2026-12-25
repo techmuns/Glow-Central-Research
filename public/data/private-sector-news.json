@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 82,
+   "count": 81,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
@@ -3921,7 +3921,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 60,
+   "count": 59,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
@@ -4895,7 +4895,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 45,
+   "count": 44,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/centre-okays-10-287-cr-hyderabad-vijayawada-highway-project-under-ppp-mode-126122401306_1.html",
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T11:01:28.066Z"
+ "generatedAt": "2026-12-25T11:17:23.727Z"
 }
