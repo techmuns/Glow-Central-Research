@@ -3,10 +3,10 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-25T18:02:37.550Z",
-  "oldestDataAt": "2026-12-25T18:02:37.550Z",
-  "from": "2025-12-25",
-  "to": "2026-12-25",
+  "capturedAt": "2026-12-25T20:14:06.728Z",
+  "oldestDataAt": "2026-12-25T20:14:06.728Z",
+  "from": "2025-12-26",
+  "to": "2026-12-26",
   "windowDays": 365,
   "coverageFrom": "2026-09-08",
   "scope": "exchange",
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-25T18:02:37.550Z",
+      "capturedAt": "2026-12-25T20:14:06.728Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-25T18:02:37.550Z",
+      "capturedAt": "2026-12-25T20:14:06.728Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-25T18:02:37.550Z",
+      "capturedAt": "2026-12-25T20:14:06.728Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,7 +67,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-25T18:02:37.550Z",
+      "capturedAt": "2026-12-25T20:14:06.728Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2637,
   "emptyCount": 0,
-  "rowCount": 33047,
+  "rowCount": 33019,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -136047,50 +136047,6 @@
           "Source": "TRENDLYNE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "KIRLFER",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "KIRLFER",
-          "Insider": "Srinivasa Kadaramandalagi",
-          "Category": "Employee",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "2000",
-          "Trade %": "0",
-          "Trade Value": "874375",
-          "Post Holding Shares": "2311",
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-24",
-          "To Date": "2025-12-24",
-          "Broadcast Date": "2025-12-25",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "KIRLFER",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "KIRLFER",
-          "Insider": "Srinivasa Kadaramandalagi",
-          "Category": "Employee",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "89",
-          "Trade %": "0",
-          "Trade Value": "38991",
-          "Post Holding Shares": "4311",
-          "Post Holding %": "0",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "KSCL": [
@@ -141518,50 +141474,6 @@
           "To Date": "2025-12-18",
           "Broadcast Date": "2026-01-22",
           "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHREDIGCEM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Shree Digvijay Cement Company Ltd-$",
-          "Insider": "Girish Mehta",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "17579",
-          "Trade %": "0.02",
-          "Trade Value": "1585274",
-          "Post Holding Shares": "50000",
-          "Post Holding %": "0.03",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-22",
-          "To Date": "2025-12-22",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SHREDIGCEM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Shree Digvijay Cement Company Ltd-$",
-          "Insider": "Ramanujan Krishnakumar",
-          "Category": "Director",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "50924",
-          "Trade %": "0.04",
-          "Trade Value": "4589919",
-          "Post Holding Shares": "48198",
-          "Post Holding %": "0.03",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-19",
-          "To Date": "2025-12-19",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
           "Trade Category": "Insider trade"
         }
       }
@@ -184545,28 +184457,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "KEI",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "KEI Industries Ltd",
-          "Insider": "Pawan Kumar Jain",
-          "Category": "Designated Person",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "1000",
-          "Trade %": "0",
-          "Trade Value": "4410245",
-          "Post Holding Shares": "80000",
-          "Post Holding %": "0.08",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-22",
-          "To Date": "2025-12-22",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "M&MFIN": [
@@ -186721,28 +186611,6 @@
           "Trade Shares": "317398",
           "Broadcast Date": "2026-09-04",
           "Source": "Screener.in"
-        }
-      },
-      {
-        "ticker": "SUPREMEIND",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Supreme Industries Ltd",
-          "Insider": "Boon Investment and Trading Company Private Limited",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "80000",
-          "Trade %": "0.06",
-          "Trade Value": "268637090",
-          "Post Holding Shares": "20538046",
-          "Post Holding %": "16.17",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-24",
-          "To Date": "2025-12-24",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
         }
       }
     ],
@@ -238661,28 +238529,6 @@
           "Broadcast Date": "2026-08-11",
           "Source": "Screener.in"
         }
-      },
-      {
-        "ticker": "ROLEXRINGS",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Rolex Rings Ltd",
-          "Insider": "Manesh Dayashankar Madeka",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Disposal",
-          "Trade Shares": "84500",
-          "Trade %": "0.03",
-          "Trade Value": "10877296",
-          "Post Holding Shares": "25989150",
-          "Post Holding %": "9.54",
-          "Mode": "Market Sale",
-          "From Date": "2025-12-22",
-          "To Date": "2025-12-22",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "KDDL": [
@@ -248086,28 +247932,6 @@
           "From Date": "2026-02-09",
           "To Date": "2026-02-09",
           "Broadcast Date": "2026-02-10",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "GREENPLY",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Greenply Industries Ltd",
-          "Insider": "Showan Investment Pvt. Ltd.",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "35300",
-          "Trade %": "0.03",
-          "Trade Value": "9155429",
-          "Post Holding Shares": "46675879",
-          "Post Holding %": "37.38",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-24",
-          "Broadcast Date": "2025-12-25",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -275903,358 +275727,6 @@
           "From Date": "2026-07-03",
           "To Date": "2026-07-03",
           "Broadcast Date": "2026-07-07",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "BHOOMA PARTHASARATHY FAMILY TRUST",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "11824",
-          "Trade %": "0.02",
-          "Trade Value": "3499904",
-          "Post Holding Shares": "2345774",
-          "Post Holding %": "1.95",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "BHOOMA PARTHASARATHY jointly held with PARTHASARATHY RANGASWAMY",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "64189",
-          "Trade %": "0.06",
-          "Trade Value": "18999944",
-          "Post Holding Shares": "103389",
-          "Post Holding %": "0.09",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "INDIRA SUNDARARAJAN jointly held with V S SUNDARARAJAN",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "10135",
-          "Trade %": "0.02",
-          "Trade Value": "2999960",
-          "Post Holding Shares": "1884345",
-          "Post Holding %": "1.56",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "MEERA PARTHASARATHY jointly held with TARA PARTHASARATHY",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "20270",
-          "Trade %": "0.02",
-          "Trade Value": "5999920",
-          "Post Holding Shares": "20270",
-          "Post Holding %": "0.02",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "PARTHASARATHY RANGASWAMY jointly held with BHOOMA PARTHASARATHY",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "121621",
-          "Trade %": "0.1",
-          "Trade Value": "35999816",
-          "Post Holding Shares": "213582",
-          "Post Holding %": "0.18",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "R PARTHASARATHY FAMILY TRUST",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "12162",
-          "Trade %": "0.02",
-          "Trade Value": "3599952",
-          "Post Holding Shares": "2410492",
-          "Post Holding %": "2",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "R SAMPATH jointly held with SUJATA SAMPATH",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "29054",
-          "Trade %": "0.02",
-          "Trade Value": "8599984",
-          "Post Holding Shares": "65054",
-          "Post Holding %": "0.05",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "RAMYA BHARATHRAM jointly held with R SAMPATH",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "16891",
-          "Trade %": "0.01",
-          "Trade Value": "4999736",
-          "Post Holding Shares": "395811",
-          "Post Holding %": "0.33",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "RANGASWAMY PARTHASARATHY HUF",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "21283",
-          "Trade %": "0.01",
-          "Trade Value": "6299768",
-          "Post Holding Shares": "26783",
-          "Post Holding %": "0.02",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "RANGASWAMY SAMPATH HUF",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "6418",
-          "Trade %": "0.01",
-          "Trade Value": "1899728",
-          "Post Holding Shares": "6418",
-          "Post Holding %": "0.01",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "S VIDYA jointly held with R SAMPATH",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "5067",
-          "Trade %": "0",
-          "Trade Value": "1499832",
-          "Post Holding Shares": "483197",
-          "Post Holding %": "0.4",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "SUJATA SAMPATH jointly held with R SAMPATH",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "15202",
-          "Trade %": "0.01",
-          "Trade Value": "4499792",
-          "Post Holding Shares": "25202",
-          "Post Holding %": "0.02",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "TARA PARTHASARATHY jointly held with MEERA PARTHASARATHY",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "20270",
-          "Trade %": "0.01",
-          "Trade Value": "5999920",
-          "Post Holding Shares": "28825",
-          "Post Holding %": "0.02",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "ULTRAMARINE AND PIGMENTS LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "1520270",
-          "Trade %": "0.99",
-          "Trade Value": "449999920",
-          "Post Holding Shares": "21972040",
-          "Post Holding %": "18.23",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "UTTARA AND MUKUND FAMILY TRUST",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "5067",
-          "Trade %": "0.01",
-          "Trade Value": "1499832",
-          "Post Holding Shares": "5067",
-          "Post Holding %": "0.01",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "TIRUMALCHM",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "Thirumalai Chemicals Ltd",
-          "Insider": "V BHARATH RAM",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "16891",
-          "Trade %": "0.01",
-          "Trade Value": "4999736",
-          "Post Holding Shares": "46891",
-          "Post Holding %": "0.04",
-          "Mode": "Preferential Offer",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-25",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -304454,94 +303926,6 @@
           "From Date": "2026-02-17",
           "To Date": "2026-02-17",
           "Broadcast Date": "2026-02-17",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ARIS",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "ArisInfra Solutions Ltd",
-          "Insider": "Mangesh Shridhar Jadhav",
-          "Category": "Employee",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "15870",
-          "Trade %": "0.02",
-          "Trade Value": "31740",
-          "Post Holding Shares": "15870",
-          "Post Holding %": "0.02",
-          "Mode": "ESOP",
-          "From Date": "2025-12-25",
-          "To Date": "2025-12-25",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ARIS",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "ArisInfra Solutions Ltd",
-          "Insider": "Rishit Jaysukh Parekh",
-          "Category": "Employee",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "31440",
-          "Trade %": "0.04",
-          "Trade Value": "62880",
-          "Post Holding Shares": "31440",
-          "Post Holding %": "0.04",
-          "Mode": "ESOP",
-          "From Date": "2025-12-25",
-          "To Date": "2025-12-25",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ARIS",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "ArisInfra Solutions Ltd",
-          "Insider": "Rohit Ramkrishna Rane",
-          "Category": "Employee",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "9960",
-          "Trade %": "0.01",
-          "Trade Value": "19920",
-          "Post Holding Shares": "9960",
-          "Post Holding %": "0.01",
-          "Mode": "ESOP",
-          "From Date": "2025-12-25",
-          "To Date": "2025-12-25",
-          "Broadcast Date": "2025-12-25",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "ARIS",
-        "date": "2025-12-25",
-        "cells": {
-          "Company": "ArisInfra Solutions Ltd",
-          "Insider": "Shashikant Shankar Bamane",
-          "Category": "Employee",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "9600",
-          "Trade %": "0.01",
-          "Trade Value": "19200",
-          "Post Holding Shares": "9600",
-          "Post Holding %": "0.01",
-          "Mode": "ESOP",
-          "From Date": "2025-12-25",
-          "To Date": "2025-12-25",
-          "Broadcast Date": "2025-12-25",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
