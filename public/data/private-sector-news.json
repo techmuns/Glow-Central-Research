@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T09:30:30.013Z",
+ "newsCapturedAt": "2026-12-25T09:50:25.434Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 452,
+   "count": 453,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/beyond-the-peak-mufg-warns-the-us-economy-may-have-too-many-eggs-in-the-ai-basket-200642038",
+     "title": "Beyond the Peak? MUFG Warns the US Economy May Have Too Many Eggs in the AI Basket",
+     "url": "https://in.investing.com/analysis/beyond-the-peak-mufg-warns-the-us-economy-may-have-too-many-eggs-in-the-ai-basket-200642038",
+     "publisher": "Investing.com",
+     "at": "2026-12-25T08:48:00.000Z",
+     "firstSeenAt": "2026-12-25T09:50:25.434Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/commodities/gold-silver-prices-ai-bubble-burst-where-are-mcx-gold-silver-rates-in-india-headed-in-2027-experts-views-targets-11798180393787.html",
      "title": "Gold, silver prices | AI bubble burst: Where are MCX gold, silver rates in India headed in 2027? Experts' views, targets",
@@ -1569,15 +1578,6 @@
      "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/tata-is-building-a-cyber-defense-platform-as-ai-threats-increase-says-n-chandrasekaran-cybersecurity-jlr/articleshow/136999823.cms",
      "publisher": "Economic Times",
      "at": "2026-12-24T02:05:00.000Z",
-     "firstSeenAt": "2026-12-24T02:50:34.767Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/newsletters/morning-dispatch/ai-hits-startup-jobs-in-2026-why-it-revenue-is-at-risk/articleshow/137000506.cms",
-     "title": "AI hits startup jobs in 2026; why IT revenue is at risk",
-     "url": "https://economictimes.indiatimes.com/tech/newsletters/morning-dispatch/ai-hits-startup-jobs-in-2026-why-it-revenue-is-at-risk/articleshow/137000506.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-24T01:52:10.000Z",
      "firstSeenAt": "2026-12-24T02:50:34.767Z",
      "term": "AI"
     }
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T09:31:46.406Z"
+ "generatedAt": "2026-12-25T09:51:39.962Z"
 }
