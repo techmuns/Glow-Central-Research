@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T13:30:27.137Z",
+ "newsCapturedAt": "2026-12-25T13:50:25.959Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 89,
+   "count": 90,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
+     "title": "RBI sounds out gold loan NBFCs on regulatory relief amid price correction",
+     "url": "https://www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T13:25:27.000Z",
+     "firstSeenAt": "2026-12-25T13:50:25.959Z",
+     "term": "NBFCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/gold-price-fall-raises-risks-for-nbfcs-with-exposure-to-gold-loans-126122500555_1.html",
      "title": "Gold price fall raises risks for NBFCs with exposure to gold loans",
@@ -268,15 +277,6 @@
      "at": "2026-12-19T06:32:58.000Z",
      "firstSeenAt": "2026-12-19T08:11:28.929Z",
      "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
-     "title": "Credit card alert: Check revised fees, user rewards and benefits across banks from January 2027; here's what changes",
-     "url": "https://www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
-     "publisher": "Mint",
-     "at": "2026-12-18T14:59:36.000Z",
-     "firstSeenAt": "2026-12-18T16:24:47.725Z",
-     "term": "Credit card"
     }
    ]
   },
@@ -1318,8 +1318,26 @@
    ]
   },
   "AI": {
-   "count": 452,
+   "count": 454,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/unacademy-co-founders-roman-saini-sumit-jain-launch-longshot-capital-rs-700-cr-fund-to-back-ai-and-deeptech-startups-11798203187162.html",
+     "title": "Unacademy co-founders Roman Saini, Sumit Jain launch Longshot Capital;  ₹700 cr fund to back AI and deeptech startups",
+     "url": "https://www.livemint.com/companies/news/unacademy-co-founders-roman-saini-sumit-jain-launch-longshot-capital-rs-700-cr-fund-to-back-ai-and-deeptech-startups-11798203187162.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T13:35:50.000Z",
+     "firstSeenAt": "2026-12-25T13:50:25.959Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/news/why-nvidia-s-70-billion-ai-spending-spree-could-slow-in-2027-after-s-p-downgrade-chip-probe-11798201874054.html",
+     "title": "Why Nvidia’s $70 billion AI spending spree could slow in 2027 after S&P downgrade, chip probe",
+     "url": "https://www.livemint.com/companies/news/why-nvidia-s-70-billion-ai-spending-spree-could-slow-in-2027-after-s-p-downgrade-chip-probe-11798201874054.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T13:17:38.000Z",
+     "firstSeenAt": "2026-12-25T13:50:25.959Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/ai-disruption-dents-shiv-nadar-azim-premji-narayana-murthy-s-fortunes-nandan-nilekani-off-forbes-india-rich-list-11798196793470.html",
      "title": "AI disruption dents Shiv Nadar, Azim Premji, Narayana Murthy’s fortunes; Nandan Nilekani off Forbes India Rich List",
@@ -1570,24 +1588,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-24T06:34:28.000Z",
      "firstSeenAt": "2026-12-24T06:50:27.742Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/sbi-bank-of-baroda-icici-bank-axis-bank-seek-to-expand-cyber-insurance-coverage-as-ai-risks-mount/articleshow/13700494",
-     "title": "Banks seek to expand cyber insurance as AI risks mount",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/sbi-bank-of-baroda-icici-bank-axis-bank-seek-to-expand-cyber-insurance-coverage-as-ai-risks-mount/articleshow/137004946.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-24T06:09:25.000Z",
-     "firstSeenAt": "2026-12-24T06:50:27.742Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
-     "title": "'Models surpass humans': Sam Altman seeks federal agency to regulate AI",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T04:02:42.000Z",
-     "firstSeenAt": "2026-12-24T04:54:22.233Z",
      "term": "AI"
     }
    ]
@@ -1891,8 +1891,17 @@
    ]
   },
   "Deeptech": {
-   "count": 24,
+   "count": 25,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/unacademy-co-founders-roman-saini-sumit-jain-launch-longshot-capital-rs-700-cr-fund-to-back-ai-and-deeptech-startups-11798203187162.html",
+     "title": "Unacademy co-founders Roman Saini, Sumit Jain launch Longshot Capital;  ₹700 cr fund to back AI and deeptech startups",
+     "url": "https://www.livemint.com/companies/news/unacademy-co-founders-roman-saini-sumit-jain-launch-longshot-capital-rs-700-cr-fund-to-back-ai-and-deeptech-startups-11798203187162.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T13:35:50.000Z",
+     "firstSeenAt": "2026-12-25T13:50:25.959Z",
+     "term": "deeptech"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/breakout-moment-for-indian-deeptech-as-capital-technology-converge-126122301197_1.html",
      "title": "Breakout moment for Indian deeptech as capital, technology converge",
@@ -4471,8 +4480,17 @@
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 120,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
+     "title": "RBI sounds out gold loan NBFCs on regulatory relief amid price correction",
+     "url": "https://www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T13:25:27.000Z",
+     "firstSeenAt": "2026-12-25T13:50:25.959Z",
+     "term": "NBFCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/gold-price-fall-raises-risks-for-nbfcs-with-exposure-to-gold-loans-126122500555_1.html",
      "title": "Gold price fall raises risks for NBFCs with exposure to gold loans",
@@ -4733,15 +4751,6 @@
      "at": "2026-12-18T03:46:59.000Z",
      "firstSeenAt": "2026-12-18T04:38:27.721Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/real-estate-leads-aif-investments-in-2026-as-domestic-foreign-bets-rise-126121700896_1.html",
-     "title": "Real estate leads AIF investments in 2026 as domestic, foreign bets rise",
-     "url": "https://www.business-standard.com/industry/news/real-estate-leads-aif-investments-in-2026-as-domestic-foreign-bets-rise-126121700896_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-17T11:52:01.000Z",
-     "firstSeenAt": "2026-12-17T14:42:06.120Z",
-     "term": "AIF"
     }
    ]
   },
@@ -5229,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T13:31:34.763Z"
+ "generatedAt": "2026-12-25T13:51:34.054Z"
 }
