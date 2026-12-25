@@ -65,10 +65,38 @@ export function companyDocuments(html) {
   return { annual, calls, ratings };
 }
 
+/**
+ * Which label each lone percentage on a slide belongs to, read from where they are printed.
+ *
+ * A mix slide draws its parts as pictures in two staggered rows: the names in one line, their shares lines below,
+ * and between them the names of the other row. Read as plain lines, CEAT's October 2026 slide gave two-wheelers the
+ * 23% of passenger cars, and its report then said the right source was the wrong one. Only a row of nothing but
+ * percentages is paired, each with the one name printed straight above it; anything less certain is left alone.
+ */
+export function figurePairs(raw) {
+  const rows = String(raw || '').split('\n').map((line) => [...line.matchAll(/\S+(?: \S+)*/g)].map((m) => ({ text: m[0], mid: m.index + m[0].length / 2, end: m.index + m[0].length })));
+  const share = /^\(?\d{1,3}(?:\.\d+)?%\)?(?: ?\(\d{1,3}(?:\.\d+)?%\))?$/;
+  const name = (c) => /[a-z]{2}|\d\/\d?[A-Z]|[A-Z]{2}/i.test(c.text) && c.text.length <= 32 && !/%/.test(c.text) && !/^[\d.,\s]+$/.test(c.text);
+  const period = (text) => /^(?:[QH][1-4]|9M|FY|CY|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b)/i.test(text);   // a chart over years is not a mix
+  const near = (y, step, mid) => { for (let k = 1; k <= 12; k++) { const hit = (rows[y + step * k] || []).filter((c) => name(c) && Math.abs(c.mid - mid) <= 4); if (hit.length) return { ...hit[0], away: k, key: `${y + step * k}:${hit[0].mid}` }; } return null; };
+  const out = [], used = new Set();
+  rows.forEach((row, y) => {
+    const shares = row.filter((c) => share.test(c.text));
+    if (shares.length < 2) return;
+    const first = shares[0], before = row.filter((c) => !share.test(c.text) && c.mid < first.mid).at(-1);
+    if (row.some((c) => !share.test(c.text) && c.mid > first.mid) || (before && first.mid - before.end < 30)) return;   // a table row, not a picture chart
+    const pairs = shares.map((c) => ({ c, up: near(y, -1, c.mid), down: near(y, 1, c.mid) }));
+    if (pairs.some(({ up, down }) => !up || (down && down.away <= up.away) || period(up.text) || used.has(up.key)) || new Set(pairs.map((p) => p.up.key)).size < pairs.length) return;
+    pairs.forEach((p) => used.add(p.up.key));
+    out.push(`[[by position on the slide: ${pairs.map((p) => `${p.up.text} ${p.c.text}`).join('; ')}]]`);
+  });
+  return out.slice(0, 8);
+}
+
 /** A PDF as pages of text. `layout` keeps tables in columns (decks); the default reads in sentence order. */
 export async function pdfPages(file, { layout = false } = {}) {
   const { stdout } = await run('pdftotext', ['-enc', 'UTF-8', ...(layout ? ['-layout'] : []), file, '-'], { maxBuffer: 60_000_000, encoding: 'utf8', timeout: 90_000 });
-  return stdout.split('\f').map((text, i) => ({ page: i + 1, text: text.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim() })).filter((p) => p.text);
+  return stdout.split('\f').map((text, i) => ({ page: i + 1, text: [text.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim(), ...(layout ? figurePairs(text) : [])].filter(Boolean).join('\n') })).filter((p) => p.text);
 }
 
 /** Download one PDF and read it. `{ pages, url }`, or a named failure. */
