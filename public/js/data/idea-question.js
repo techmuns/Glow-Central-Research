@@ -37,7 +37,7 @@
 // and broker views. The note must join these sources up and say where they disagree, and it carries no
 // CAGR, no multi-year growth and no ratio worked out from old accounts.
 
-export const IDEA_QUESTION_VERSION = 9;
+export const IDEA_QUESTION_VERSION = 10;
 
 // Past growth is on the screen beside the report and on every screener: the writer is not handed it, so it
 // cannot fill a report with it. Today's level, the latest quarter and the cash figures stay.
@@ -77,6 +77,9 @@ HOW TO WRITE IT:
 - Order book: where the data gives one, divide it by the last full year's revenue and state the cover in years, labelled "derived", with the execution period where the evidence gives one. Cover that turns into revenue within about one to two years gives strong visibility and is a strength; an order book that takes four to five years or more to execute is neutral or a concern — say why. Weigh its quality too: concentration in a few customers or one programme, margins, and the record of delivering on time.
 - CHECK THE CLAIM YOU LEAD WITH. Before you write the verdict, the summary, the promises table or "the target was cut", find the exact words it rests on in the data. Two statements about different measures, or about different periods, are not a change. If management did not name the measure, say that, and do not guess it. A verdict that rests on a misread line is the worst mistake this note can make.
 - USE THE NEWEST FIGURE. Where two dates or two documents print the same measure (debt, margin, share, mix), the newest one leads and carries its date; an older one appears only to show the change. A level you say to watch must not already have been crossed by the newest figure.
+- NOW, OR PLANNED? A studio count, a capacity, a share or a margin is written as fact only when the data gives it as today's; one that belongs to a target year is written as the target, beside where the company stands today.
+- THE REST OF THE YEAR. Where the data holds a full-year target and the year so far, say once what the remaining quarters must deliver, in one derived figure, and whether that is easy or hard given the season and the last quarter. Never write that a figure is not available before you have looked for it in the presentation, the call and the results blocks.
+- A WORRY NEEDS ITS SIZE. Before a one-off, a refund or a fine shapes the verdict, find how large it is against profit. If it is small, say so and move on.
 - WRITE ABOUT THE COMPANY, NOT ABOUT THE DATA. The reader cannot see these blocks. Never discuss how a source was read, which source was mislabelled, what a feed prints, what was "captured" or "extracted", or who the news quotes. Where two sources differ on a figure that matters, print both with their sources in one clause. What could not be established goes in What to watch, once.
 - Valuation belongs in the Valuation section ONLY: no P/E, multiples, fair value, upside, price targets, re-rating or "priced in" anywhere else.
 - Each idea once. Decide where it belongs and do not repeat it in another section.

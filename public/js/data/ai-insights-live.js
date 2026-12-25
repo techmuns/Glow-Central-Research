@@ -379,8 +379,8 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
   if (onStage) { try { onStage('reading'); } catch { /* the caller's painter */ } }
   await Promise.all([(async () => {
     try {
-      const [{ readCall }, { callBrief, callReadingReason }] = await Promise.all([import('./call-reading.js'), import('./call-reading-shared.js')]);
-      const call = await readCall({ ticker: sym, name: label });
+      const [{ readCallForReport }, { callBrief, callReadingReason }] = await Promise.all([import('./call-reading.js'), import('./call-reading-shared.js')]);
+      const call = await readCallForReport({ ticker: sym, name: label }, { isCurrent });
       if (call.state === 'ready') callText = callBrief(call.reading, { company: label, filedOn: call.transcript?.date });
       else callNote = callReadingReason(call.reason);
     } catch { callNote = 'The transcript could not be read just now'; }

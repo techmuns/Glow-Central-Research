@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import * as R from '../public/js/data/company-research-shared.js';
-import { annualPages, articleText, brokerNotes, companyDocuments, figurePairs, findNews, nameWords, newsQueries, rivalDocuments } from './lib/company-documents.mjs';
+import { annualPages, articleText, brokerNotes, asPrinted, companyDocuments, figurePairs, findNews, nameWords, newsQueries, rivalDocuments } from './lib/company-documents.mjs';
 import * as RC from './research-company.mjs';
 import { validateResearchBody } from '../worker/research.mjs';
 import { handleCompanyResearch, runTitle, RESEARCH_AT_ONCE, RUNS_PER_DAY } from '../worker/company-research.mjs';
@@ -230,6 +230,40 @@ await test('the growth today’s price needs always names the return it buys', (
   const said = priceNeeds({ pe: 25 });
   assert.match(said, /to earn a buyer 12% a year/); assert.match(said, /Never write that it is what "holds"/);
   assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /WRITE ABOUT THE COMPANY, NOT ABOUT THE DATA/);
+});
+
+// 25 Dec 2026, Garware read on the live site: 50 studios were reported open when 14 are (50 is the plan for FY27),
+// and half-year sales printed on its own slide were called "not available".
+await test('a slide keeps its columns, so a planned figure is not read as today’s', () => {
+  const at = (...parts) => parts.reduce((s, [col, words]) => s.padEnd(col) + words, '');
+  const raw = [at([8, 'Targets']), '', at([50, 'FY26'], [66, 'H1FY27'], [82, 'FY27E']), at([50, 'Actual'], [66, 'Actual'], [82, '(Updated)']), at([8, 'Home Solutions'], [50, '6 Studios'], [66, '14 Studios'], [82, '50 Studios']), ''].join('\n');
+  const lines = asPrinted(raw).split('\n');
+  assert.equal(lines.length, 4, 'empty lines go'); assert.equal(lines[0], 'Targets', 'and so does the margin');
+  assert.equal(lines[3].indexOf('14 Studios'), lines[1].indexOf('H1FY27')); assert.equal(lines[3].indexOf('50 Studios'), lines[1].indexOf('FY27E'));
+  for (const rule of [/NOW OR PLANNED/, /KEEPS EACH SLIDE'S COLUMNS/, /- latest: /]) assert.match(DECK_READING_INSTRUCTIONS, rule);
+  for (const rule of [/NOW, OR PLANNED\?/, /THE REST OF THE YEAR/, /A WORRY NEEDS ITS SIZE/]) assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), rule);
+});
+
+await test('the newest reported figures reach the writer, and only as printed', () => {
+  const pages = [{ page: 7, text: 'Revenue 1,065 1,329 Margins 24.1% 28.7% H1 FY27 Q2 FY27 studios Lubrizol platform' }];
+  const point = (p, quote) => ({ point: p, quote, page: 7 });
+  const deck = (latest) => parseDeckReading(J({ readable: true, issuerMatches: true, period: 'Q2 FY27', latest, segments: [], wins: [], plans: [], position: [point('Studios are growing.', 'studios Lubrizol platform')], tension: [point('Margins moved.', 'Margins 24.1% 28.7%'), point('Sales moved.', 'Revenue 1,065 1,329')] }), { pages });
+  const good = deck(point('First-half sales were ₹1,329 crore against 1,065, at a 28.7% margin.', 'Revenue 1,065 1,329 Margins 24.1% 28.7%'));
+  assert.match(deckBrief(good.reading, { company: 'X' }), /newest reported figures[^\n]*1,329 crore/);
+  assert.equal(deck(point('First-half sales were ₹1,400 crore.', 'Revenue 1,065 1,329')).reading.latest, null, 'a figure the slide does not print is refused');
+  const none = deck(null); assert.equal(none.reading.latest, null); assert.equal(none.reading.dropped, 0); assert.doesNotMatch(deckBrief(none.reading, { company: 'X' }), /newest reported/);
+});
+
+await test('a figure printed beside the quote is the source’s own; one printed elsewhere is not', () => {
+  const far = 'The company makes window film. '.repeat(20), text = `Till date we have received around 31 crores in refunds. Out of that, 20 crores went to customers and 11 crores is in our books. ${far} A new plant costs 191 crores.`;
+  const quote = 'Out of that, 20 crores went to customers and 11 crores is in our books';
+  const read = (what) => R.parseWeb(J({ facts: [{ what, so: 'It is small.', kind: 'operations', n: 1, quote }], brokers: [] }), { articles: [{ n: 1, title: 'T', publisher: 'P', date: '2026-10-23', url: 'https://p.in/1', text }] });
+  assert.equal(read('Of ₹31 crore refunded so far, ₹11 crore stayed with the company.').ok, true);
+  const lost = read('Of ₹191 crore refunded so far, ₹11 crore stayed with the company.');
+  assert.equal(lost.ok, false, 'a figure from another part of the article is not this fact’s');
+  const mixed = R.parseWeb(J({ facts: [{ what: 'It kept ₹11 crore.', so: 'Small.', kind: 'operations', n: 1, quote }, { what: 'It kept ₹99 crore.', so: 'Big.', kind: 'operations', n: 1, quote }], brokers: [] }), { articles: [{ n: 1, title: 'T', publisher: 'P', date: '2026-10-23', url: 'https://p.in/1', text }] });
+  assert.deepEqual(mixed.refusals, ['figure: It kept ₹99 crore. Big.']); assert.equal('near' in mixed.reading.facts[0], false, 'the words around a quote are never saved');
+  assert.equal(R.printedAround('', text), ''); assert.equal(R.printedAround('words that are not there at all', text), '');
 });
 
 await test('a reading made under older rules is made again, once it may be', () => {
