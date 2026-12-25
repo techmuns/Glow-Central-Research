@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T02:30:56.369Z",
+ "newsCapturedAt": "2026-12-25T02:50:28.829Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 446,
+   "count": 447,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/trump-says-he-ll-sign-bill-tightening-china-s-access-to-advanced-ai-chips-126122500053_1.html",
+     "title": "Trump says he'll sign Bill tightening China's access to advanced AI chips",
+     "url": "https://www.business-standard.com/world-news/trump-says-he-ll-sign-bill-tightening-china-s-access-to-advanced-ai-chips-126122500053_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T01:59:21.000Z",
+     "firstSeenAt": "2026-12-25T02:50:28.829Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/bonds-suddenly-look-like-good-protection-against-an-ai-selloff-11798160445943.html",
      "title": "Bonds suddenly look like good protection against an AI selloff",
@@ -1571,15 +1580,6 @@
      "at": "2026-12-23T12:24:56.000Z",
      "firstSeenAt": "2026-12-23T12:50:32.550Z",
      "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/content/specials/intakly-sales-and-service-training-platform-introduces-outcome-based-training-powered-by-agentic-ai-126122200977_1.html",
-     "title": "Intakly Sales and Service Training Platform Introduces Outcome-Based Training Powered by Agentic AI",
-     "url": "https://www.business-standard.com/content/specials/intakly-sales-and-service-training-platform-introduces-outcome-based-training-powered-by-agentic-ai-126122200977_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T11:45:01.000Z",
-     "firstSeenAt": "2026-12-23T11:50:31.090Z",
-     "term": "Agentic"
     }
    ]
   },
@@ -3420,8 +3420,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 16,
+   "count": 17,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/trump-orders-assessment-of-offshoring-of-american-jobs-through-gccs-126122500052_1.html",
+     "title": "Trump orders assessment of offshoring of American jobs through GCCs",
+     "url": "https://www.business-standard.com/world-news/trump-orders-assessment-of-offshoring-of-american-jobs-through-gccs-126122500052_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T01:59:43.000Z",
+     "firstSeenAt": "2026-12-25T02:50:28.829Z",
+     "term": "GCCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/gccs-flex-operators-drive-office-leasing-to-record-75-mn-sq-ft-in-2026-126122301023_1.html",
      "title": "GCCs, flex operators drive office leasing to record 75 mn sq ft in 2026",
@@ -5193,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T02:32:03.580Z"
+ "generatedAt": "2026-12-25T02:51:45.524Z"
 }
