@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T11:30:21.451Z",
+ "newsCapturedAt": "2026-12-25T11:50:22.928Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1312,6 +1312,15 @@
    "count": 451,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/technology/tech-reviews/plaud-notepin-s-review-a-capable-ai-note-taker-but-with-some-caveats-126122500450_1.html",
+     "title": "Plaud NotePin S review: A capable AI note-taker, but with some caveats",
+     "url": "https://www.business-standard.com/technology/tech-reviews/plaud-notepin-s-review-a-capable-ai-note-taker-but-with-some-caveats-126122500450_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T10:51:03.000Z",
+     "firstSeenAt": "2026-12-25T11:50:22.928Z",
+     "term": "AI"
+    },
+    {
      "id": "mint:www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
      "title": "‘IT services industry is not disappearing’: Anand Mahindra on AI, road-reading EVs in 2027 New Year letter",
      "url": "https://www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
@@ -1570,15 +1579,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-24T03:47:42.000Z",
      "firstSeenAt": "2026-12-24T04:54:22.233Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/serena-williams-says-she-is-building-an-ai-agent-nvidia-reacts-says-new-technology-has-made-it-possible-for-her-to-build/articleshow/1",
-     "title": "Serena Williams builds an AI agent, NVIDIA reacts",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/serena-williams-says-she-is-building-an-ai-agent-nvidia-reacts-says-new-technology-has-made-it-possible-for-her-to-build/articleshow/137000671.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-24T02:18:28.000Z",
-     "firstSeenAt": "2026-12-24T02:50:34.767Z",
      "term": "AI"
     }
    ]
@@ -3921,7 +3921,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 59,
+   "count": 58,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T11:31:29.129Z"
+ "generatedAt": "2026-12-25T11:51:37.337Z"
 }
