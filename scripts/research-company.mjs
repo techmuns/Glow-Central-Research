@@ -225,7 +225,7 @@ export async function researchCompany(ticker, previous, { ask, now = Date.now(),
   const name = one(page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')).replace(/\s+(?:Ltd|Limited)\.?$/i, '') || ticker;
   const company = { ticker, name }, docs = companyDocuments(page), ctx = { ask, now, get, read };
   const part = async (key, job) => {
-    try { const value = await job(); log(`  ${key}: ${value.reason ? `not read (${value.reason})` : 'ok'}`); return value; }
+    try { const value = await job(); log(`  ${key}: ${value.reason ? `not read (${value.reason})` : 'ok'}${value.reading?.dropped ? `, refused ${value.reading.dropped} ${JSON.stringify(value.reading.refused || {})}` : ''}`); return value; }
     catch (error) { log(`  ${key}: failed (${error.reason || error.message})`); return failed(previous?.[key], error.reason || 'unreachable', now); }
   };
   const [annual, deck, promises] = await Promise.all([

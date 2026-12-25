@@ -4490,6 +4490,12 @@ print 1.93x, because the point said only "debt increased". The newest figure lea
 The news reader takes an article's own news and any date or number management gives first, and the writer sees each headline: CEAT's report said
 Camso had no date although its source was headed "break even by March 2027". A business being bought is read with its own revenue and profit.
 Changing either rule bumps `WEB_READING_VERSION` / `DECK_READING_VERSION`, and older readings are made again with the next report.
+**Facts are not thrown away for a date, and a mix slide is read by position (25 Dec 2026, CEAT).** A news fact saying "by
+December 2026" where the article prints "by December" keeps the fact and loses the year (`withoutOwnYear`; the month must be in the
+article), and a "so what" with its own figure loses the remark only; 15 facts, among them the CFO's on Camso, had been dropped whole.
+`refused` on each reading and the run log say why items were refused. `figurePairs()` (`company-documents.mjs`) pairs the lone shares
+of a picture chart with the name printed straight above each before spacing is squeezed out; a table, a chart over years or an unsure
+pairing is left alone. The growth today's price needs always names the return it buys, never "holds today's price".
 **One P/E in a report (24 Dec 2026).** `pageValued()` (`idea-context.js`) puts the P/E, price and market cap Screener prints on
 the company's own page (metric-history's `current`) on the company AND its rivals; the screen export's P/E was over 10% away for
 1,581 of 3,193 companies and stands only where the page was not captured. **The PDF is roomy**: `#fwi-print` in `theme.css` has

@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import * as R from '../public/js/data/company-research-shared.js';
-import { annualPages, articleText, brokerNotes, companyDocuments, findNews, nameWords, newsQueries, rivalDocuments } from './lib/company-documents.mjs';
+import { annualPages, articleText, brokerNotes, companyDocuments, figurePairs, findNews, nameWords, newsQueries, rivalDocuments } from './lib/company-documents.mjs';
 import * as RC from './research-company.mjs';
 import { validateResearchBody } from '../worker/research.mjs';
 import { handleCompanyResearch, runTitle, RESEARCH_AT_ONCE, RUNS_PER_DAY } from '../worker/company-research.mjs';
@@ -197,6 +197,39 @@ await test('an article\u2019s own news and a bought business\u2019s own numbers 
   const brief = R.researchBrief({ web }, { company: 'CEAT' });
   assert.equal(brief.split(camso).length, 2, 'the headline is given once'); assert.match(brief, /never write that the data is silent on it/);
   assert.ok(brief.split('\n').every((l) => !/y y y y y y y y y y y y y y y y y y y y/.test(l)), 'and a long one is cut');
+});
+
+// 25 Dec 2026, CEAT read again: its finance chief's own figures on the bought business were thrown away for the year
+// the reader had added, the mix slide was paired wrongly, and 12% a year was called "what holds today's price".
+await test('a fact is not thrown away for a year the article leaves out; an invented figure still is', () => {
+  const text = 'Its negative operating margin narrowed from around 10 per cent to 2 per cent. With 85 per cent of customers now serviced directly and the remaining 15 per cent expected to transition by December, the unit recorded growth in the September quarter.';
+  const quote = 'With 85 per cent of customers now serviced directly and the remaining 15 per cent expected to transition by December';
+  const read = (what, q = quote, so = 'It matters.') => R.parseWeb(J({ facts: [{ what, so, kind: 'operations', n: 1, quote: q }], brokers: [] }), { articles: [{ n: 1, title: 'A bought unit turns', publisher: 'P', date: '2026-10-16', url: 'https://p.in/1', text }] });
+  assert.equal(read('It serves 85% of customers itself, and the other 15% move by December 2026.').reading.facts[0].what, 'It serves 85% of customers itself, and the other 15% move by December.', 'the year is left out, the fact stays');
+  assert.equal(read('The loss margin narrowed from 10% to 2% in the September 2026 quarter.', 'negative operating margin narrowed from around 10 per cent to 2 per cent').ok, true);
+  assert.equal(read('It serves 85% of customers itself, and 15% move by March 2027.').ok, false, 'a month the article never names is still an invention');
+  assert.equal(read('It serves 95% of customers itself.').ok, false);
+  const kept = read('It serves 85% of customers itself.', quote, 'That could add 4 points of margin.').reading.facts[0];
+  assert.equal(kept.so, null, 'a remark with its own figure goes; the fact stays');
+  const brief = R.researchBrief({ web: { readAt: '2026-12-25T00:00:00Z', reading: { facts: [kept], brokers: [] } } }, { company: 'X' });
+  assert.match(brief, /85% of customers itself\. \[Web: P, 16 Oct 2026\]/); assert.doesNotMatch(brief, /null/);
+  assert.match(R.WEB_INSTRUCTIONS, /AN INTERVIEW WITH MANAGEMENT/);
+});
+
+await test('a mix slide keeps each share with its own name, by where it is printed', () => {
+  const at = (...parts) => parts.reduce((s, [col, words]) => s.padEnd(col) + words, '');
+  const slide = [at([12, 'Truck & Bus'], [43, 'PC/UV'], [68, 'LCV/Others']), '', at([30, '2/3W'], [54, 'Off Highway']), at([13, '27% (29%)'], [42, '23% (21%)'], [69, '6% (7%)']), '', '', at([29, '28% (28%)'], [54, '16% (15%)'])].join('\n');
+  assert.deepEqual(figurePairs(slide), ['[[by position on the slide: Truck & Bus 27% (29%); PC/UV 23% (21%); LCV/Others 6% (7%)]]', '[[by position on the slide: 2/3W 28% (28%); Off Highway 16% (15%)]]']);
+  assert.deepEqual(figurePairs([at([40, 'Q2 FY27'], [60, 'Q1 FY27']), at([4, 'EBITDA margin'], [41, '9.5%'], [61, '8.6%'])].join('\n')), [], 'a table row is left as it is');
+  assert.deepEqual(figurePairs([at([40, 'FY24'], [60, 'FY25']), at([40, '9.5%'], [60, '8.6%'])].join('\n')), [], 'and so is a chart over years');
+  assert.deepEqual(figurePairs([at([10, 'Our mix'], [40, 'by market']), at([11, '60%'], [42, '40%']), at([9, 'Home'], [41, 'Abroad'])].join('\n')), [], 'names under the shares: not sure, so nothing is said');
+  assert.match(DECK_READING_INSTRUCTIONS, /by position on the slide/);
+});
+
+await test('the growth today’s price needs always names the return it buys', () => {
+  const said = priceNeeds({ pe: 25 });
+  assert.match(said, /to earn a buyer 12% a year/); assert.match(said, /Never write that it is what "holds"/);
+  assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /WRITE ABOUT THE COMPANY, NOT ABOUT THE DATA/);
 });
 
 await test('a reading made under older rules is made again, once it may be', () => {
