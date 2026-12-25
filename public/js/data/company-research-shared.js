@@ -19,26 +19,32 @@
 // item that fails is dropped and counted. What is kept is our own one-line statement plus a short quote
 // and its address: never a document's or an article's body.
 import { clean, figuresAreQuoted } from './call-reading-shared.js';
-import { deckBrief } from './deck-reading-shared.js';
+import { DECK_READING_VERSION, deckBrief, withFigure } from './deck-reading-shared.js';
 
 export const RESEARCH_VERSION = 1;
+/** The news part has its own number: 2 (24 Dec 2026) takes an article's own news and management's dated targets first. */
+export const WEB_READING_VERSION = 2;
 export const RESEARCH_PARTS = Object.freeze(['annual', 'deck', 'promises', 'web']);
 /** Days after which a part is read again. A document is read again only when a newer one is filed. */
 export const RESEARCH_MAX_AGE_DAYS = Object.freeze({ web: 21 });
-// A part that failed for one of these reasons may be read tomorrow; "the company lists no presentation" may not.
+/** A part that failed in passing is read again with the next report, but not within half an hour. */
+export const RETRY_FAILED_MS = 30 * 60_000;
+// A part that failed for one of these reasons may be read again; "the company lists no presentation" may not.
 const PASSING = /^(?:model-|http-|news-unreachable|unreachable|articles-unreadable|latest-unreadable|earlier-unreadable|incomplete)/;
 export const PARTS = Object.freeze(['annual', 'deck', 'promises', 'web']);
 /**
  * Whether research is due: none yet, an older version of the rules, news older than its limit, a results
- * document filed (`filedSince`, YYYY-MM-DD) after it was made, or, a day later, a part that failed in
- * passing. A part whose document is unchanged is not read again, so a second run is cheap.
+ * document filed (`filedSince`, YYYY-MM-DD) after it was made, or, half an hour later, a part that failed
+ * in passing. A part whose document is unchanged is not read again, so a second run is cheap.
  */
 export function researchDue(research, { now = Date.now(), filedSince = null } = {}) {
   if (!research || research.schema !== RESEARCH_VERSION) return true;
   const made = Date.parse(research.updatedAt);
+  const older = (research.web?.reading && research.web.version < WEB_READING_VERSION) || [research.deck, research.deck?.since].some((d) => d?.reading && d.version < DECK_READING_VERSION);
   if (!Number.isFinite(made) || now - made > RESEARCH_MAX_AGE_DAYS.web * 86_400_000) return true;
-  if (now - made < 86_400_000) return false;
-  return (!!filedSince && Date.parse(`${filedSince}T23:59:59+05:30`) > made) || PARTS.some((k) => PASSING.test(research[k]?.reason || ''));
+  // CEAT's annual report failed to be read at 04:35 on 24 Dec 2026 and a report asked for two hours later still went without it.
+  if (now - made >= RETRY_FAILED_MS && (older || PARTS.some((k) => PASSING.test(research[k]?.reason || '')))) return true;
+  return now - made >= 86_400_000 && !!filedSince && Date.parse(`${filedSince}T23:59:59+05:30`) > made;
 }
 export const TICKER_RE = /^[A-Z0-9][A-Z0-9&._-]{0,39}$/;
 /** The committed file for one company. A symbol may hold '&'; a file name may not. */
@@ -98,7 +104,8 @@ export const WEB_INSTRUCTIONS = `You are a buy-side equity analyst reading news 
 Return JSON only, exactly this shape:
 {"facts":[{"what":"the fact, one plain sentence naming who and when","so":"why it matters to this business over the next years, one plain sentence without figures","kind":"competition | pricing | customers | regulation | people | deal | dispute | operations | strategy | demand","n":0,"quote":""}],"brokers":[{"who":"broker or fund","view":"what it thinks and the reason it gives","n":0,"quote":""}]}
 
-- facts: up to 18, the most telling first, spread over different subjects. Prefer facts the company would rather not lead with, and facts about rivals that bear on it.
+- THE ARTICLE'S OWN NEWS FIRST. What an article's headline claims is a fact to take, unless it only repeats results or a share-price move. Where management puts a DATE or a NUMBER on something it is still building or fixing (when a bought business breaks even, what was paid for it, how far its loss has narrowed, how much of the work is done, when a plant opens), take that before any general remark in the same article. Take two or three facts from an article that holds them.
+- facts: up to 22, the most telling first, spread over different subjects. Prefer facts the company would rather not lead with, and facts about rivals that bear on it.
 - brokers: up to 10. Take the REASON, not only the rating: what the broker assumes, what worries it, where it disagrees with others. Name the broker as the article does.
 - Some entries are whole documents, and say so on their first line. From a BROKER'S NOTE take, as separate brokers items: the target with the share price it was set at; estimates it raised or cut and why; the assumptions its value rests on (growth, margin, exit multiple, terminal growth); its worries. From a RATING AGENCY'S NOTE take, as facts, what it says weakens the business and what would lower the rating. From a RIVAL'S OWN DOCUMENT take, as facts, only what bears on this company: the rival's market share, prices, clients won, and what it says is happening to fees, demand or competition. Name the rival; never describe its results for their own sake.
 
@@ -241,7 +248,7 @@ export function parseWeb(text, { articles = [] } = {}) {
     const a = by.get(Number(raw.n));
     return a && foundIn(quote, `${a.title}\n${a.text}`) ? { publisher: a.publisher, date: a.date, url: a.url, title: clean(a.title, 200) } : null;
   };
-  const facts = keep(p.facts, 18, (r) => { const what = clean(r.what, 380), so = clean(r.so, 300); return what && so ? { what, so, kind: KINDS.includes(r.kind) ? r.kind : 'strategy' } : null; }, (i, at) => withoutArticleDate(`${i.what} ${i.so}`, at?.date), locate, drops);
+  const facts = keep(p.facts, 22, (r) => { const what = clean(r.what, 380), so = clean(r.so, 300); return what && so ? { what, so, kind: KINDS.includes(r.kind) ? r.kind : 'strategy' } : null; }, (i, at) => withoutArticleDate(`${i.what} ${i.so}`, at?.date), locate, drops);
   const brokers = keep(p.brokers, 10, (r) => { const who = clean(r.who, 80), view = clean(r.view, 380); return who && view ? { who, view } : null; }, (i, at) => withoutArticleDate(`${i.who} ${i.view}`, at?.date), locate, drops, true);   // a broker's own rating is its view, not advice
   if (!facts.length && !brokers.length) return { ok: false, reason: 'nothing-found' };
   // The words are checked in full above; what is kept of an article is a short quote, never a passage.
@@ -308,6 +315,7 @@ export function linkSources(text, research) {
     return [...new Set(out)].join(' ');
   });
 }
+const short120 = (s) => (s.length <= 120 ? s : `${s.slice(0, 120).replace(/\s+\S*$/, '')} …`);
 /** Everything read about the company, as the report's writer receives it. '' when nothing was read. */
 export function researchBrief(research, { company = '' } = {}) {
   if (!research) return '';
@@ -317,31 +325,33 @@ export function researchBrief(research, { company = '' } = {}) {
     return { list: (title, items, line) => { if (items?.length) { L.push(title); for (const i of items) L.push(`- ${line(i)}`); } }, done: () => { while (L.length > 1 && L.join('\n').length > max) L.pop(); if (L.length > 1) blocks.push(L.join('\n')); } };
   };
   if (research.deck?.reading) blocks.push(deckBrief(research.deck.reading, { company, filedOn: research.deck.filedOn, cite: filingCite('Presentation', research.deck) }));
-  if (research.deck?.since?.reading) blocks.push(deckBrief(research.deck.since.reading, { company, filedOn: research.deck.since.filedOn, cite: filingCite('Presentation', research.deck.since), since: true, max: 4_000 }));
+  if (research.deck?.since?.reading) blocks.push(deckBrief(research.deck.since.reading, { company, filedOn: research.deck.since.filedOn, cite: filingCite('Presentation', research.deck.since), since: true, max: 5_500 }));
   const a = research.annual?.reading;
   if (a) {
     const b = block(`THE COMPANY'S OWN ANNUAL REPORT (${[company, a.year].filter(Boolean).join(', ')}) — management's discussion and analysis, the letters and the notes, read from the report itself. Cite as ${filingCite('Annual report', research.annual)}. Most readers never open it: use it for how the business is paid, what is owed and what management admits.`, 9_000);
-    b.list('What the report concedes, or shows going the wrong way:', a.admits, (i) => i.point);
+    b.list('What the report concedes, or shows going the wrong way:', a.admits, withFigure);
     b.list('Owed later, and claims against the company:', a.owed, (i) => i.point);
     b.list('How each part of the business is paid:', a.earns, (i) => `${i.line}: ${i.how}`);
     b.list('Why customers choose it, stay or leave:', a.edge, (i) => i.point);
     b.list('What it says it will do over the next years:', a.aims, (i) => `${i.aim}${i.by ? ` (by: ${i.by})` : ''}`);
-    b.list('What the business leans on:', a.depends, (i) => i.point);
+    b.list('What the business leans on:', a.depends, withFigure);
     b.list("The auditor's and regulators' points:", a.flags, (i) => i.point);
     b.done();
   }
   const m = research.promises?.reading;
   if (m) {
-    const b = block('WHAT MANAGEMENT PROMISED ON EARLIER CON-CALLS, AND WHAT HAPPENED — read from its own transcripts. Cite as [Dashboard: Con-call]. Use it to judge how far to believe the promises made now. A promise the latest call does not mention is not a dropped promise: look for it in the plans of the newest presentation first, and give the new date where it has one.', 6_000);
+    const b = block('WHAT MANAGEMENT PROMISED ON EARLIER CON-CALLS, AND WHAT HAPPENED — read from its own transcripts. Cite as [Dashboard: Con-call]. Use it to judge how far to believe the promises made now. A promise the latest call does not mention is not a dropped promise: look for it in the newest presentation and in the news below first, and where either gives a new date or a lower number, say it was changed and to what.', 6_000);
     b.list('Promises:', m.promises, (i) => `Said ${short(i.saidOn)}: ${i.promise}${i.by ? ` (by: ${i.by})` : ''} → ${i.outcome === 'dropped' ? 'not mentioned on the latest call' : i.outcome || 'outcome not clear from the latest call'}${i.now ? `: ${i.now}` : ''}`);
     b.list('How the story has changed:', m.shifts, (i) => `${i.point} (${short(i.saidOn)})`);
     b.done();
   }
   const w = research.web?.reading;
   if (w) {
-    const b = block(`NEWS AND PUBLISHED BROKER VIEWS (searched with and without keywords on ${short(research.web.readAt)}; each article opened and read). These are what the company does not print itself. Cite each with its own label, exactly as printed after it.`, 15_000);
-    b.list('Facts, the most telling first:', w.facts, (i) => `${i.what} So what: ${i.so} ${labels.get(i.url) || webCite(i)}`);
-    b.list('What brokers and analysts say, and why:', w.brokers, (i) => `${i.who}: ${i.view} ${labels.get(i.url) || webCite(i)}`);
+    const b = block(`NEWS AND PUBLISHED BROKER VIEWS (searched with and without keywords on ${short(research.web.readAt)}; each article opened and read). These are what the company does not print itself. Cite each with its own label, exactly as printed after it. A headline is the article's own words: where it claims something the facts under it do not cover, you may say that the article reports it, and never write that the data is silent on it.`, 18_000);
+    const told = new Set();   // each article's headline once, beside the first thing taken from it
+    const headline = (i) => { if (!i.title || told.has(i.url)) return ''; told.add(i.url); return ` (headline: “${short120(i.title)}”)`; };
+    b.list('Facts, the most telling first:', w.facts, (i) => `${i.what} So what: ${i.so} ${labels.get(i.url) || webCite(i)}${headline(i)}`);
+    b.list('What brokers and analysts say, and why:', w.brokers, (i) => `${i.who}: ${i.view} ${labels.get(i.url) || webCite(i)}${headline(i)}`);
     b.done();
   }
   let out = blocks.filter(Boolean);

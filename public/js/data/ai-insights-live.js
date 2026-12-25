@@ -428,40 +428,54 @@ export async function writeIdea({ ticker, name, isCurrent = () => true, onText =
   } catch { return { status: 'error', message: 'Could not gather the data to write from.' }; }
   if (!isCurrent()) return { status: 'stale' };
 
+  // A connection cut before the ending is not an answer. On 24 Dec 2026 Ajax's was cut 15 seconds in with nothing
+  // written, and a report cut half way would have been saved for the desk as a whole one. Asked once more, never twice.
+  const request = { question, scope: evidence.scope || scope, webResearch: false, deepDive: true, history: [], evidence };
+  let out = await writeReport(request, { onText, isCurrent });
+  if (out.status === 'cut' && isCurrent()) out = await writeReport(request, { onText, isCurrent });
+  if (out.status === 'cut') return { status: 'error', message: 'The connection to the AI was cut before the report was finished.' };
+  // Each filing and article the report cites carries its own address, so the saved copy stays checkable.
+  if (out.status === 'ok') { const { linkSources } = await import('./company-research-shared.js'); out.text = linkSources(out.text, research); }
+  return out;
+}
+
+/** One asking of the report writer: ok, error, stale, or `cut` when the stream stopped with no ending of its own. */
+export async function writeReport(request, { onText = null, isCurrent = () => true, fetchImpl = fetch } = {}) {
+  let res;
   try {
-    const res = await fetch('api/research', {
+    res = await fetchImpl('api/research', {
       method: 'POST',
       headers: { accept: 'application/x-ndjson', 'content-type': 'application/json', ...authHeaders('api/research') },
-      body: JSON.stringify({ question, scope: evidence.scope || scope, webResearch: false, deepDive: true, history: [], evidence }),
+      body: JSON.stringify(request),
     });
     if (!res.ok || !res.body) {
       const e = await res.json().catch(() => ({}));
       return { status: 'error', message: e.message || `The AI step is unavailable (HTTP ${res.status}).` };
     }
-    let text = '', model = null;
-    let buf = '';
+  } catch { return { status: 'error', message: 'The AI step could not be reached.' }; }
+  let text = '', model = null, ended = false, buf = '';
+  const read = (ln) => {
+    let ev;
+    try { ev = JSON.parse(ln); } catch { return null; }
+    if (ev?.type === 'text') { text += ev.text; if (onText) { try { onText(text); } catch { /* render guard is the caller's */ } } }
+    else if (ev?.type === 'error') return { status: ev.reason === 'incomplete_stream' ? 'cut' : 'error', message: ev.message || 'The AI step failed.' };
+    else if (ev?.type === 'done') { ended = true; if (typeof ev.model === 'string') model = ev.model; }
+    return null;
+  };
+  try {
     const reader = res.body.getReader();
     const dec = new TextDecoder();
     for (;;) {
       const { done, value } = await reader.read();
-      if (done) break;
       if (!isCurrent()) { try { await reader.cancel(); } catch { /* already closed */ } return { status: 'stale' }; }
-      buf += dec.decode(value, { stream: true });
+      buf += done ? dec.decode() : dec.decode(value, { stream: true });
       const lines = buf.split('\n');
-      buf = lines.pop() || '';
-      for (const ln of lines) {
-        const s = ln.trim();
-        if (!s) continue;
-        let ev;
-        try { ev = JSON.parse(s); } catch { continue; }
-        if (ev.type === 'text') { text += ev.text; if (onText) { try { onText(text); } catch { /* render guard is the caller's */ } } }
-        else if (ev.type === 'error') return { status: 'error', message: ev.message || 'The AI step failed.' };
-        else if (ev.type === 'done' && typeof ev.model === 'string') model = ev.model;
-      }
+      buf = done ? '' : lines.pop() || '';
+      for (const ln of lines) { const failed = ln.trim() && read(ln.trim()); if (failed) return failed; }
+      if (done) break;
     }
-    text = text.trim();
-    // Each filing and article the report cites carries its own address, so the saved copy stays checkable.
-    if (text) { const { linkSources } = await import('./company-research-shared.js'); text = linkSources(text, research); }
-    return text ? { status: 'ok', text, model } : { status: 'error', message: 'The AI step returned nothing.' };
-  } catch { return { status: 'error', message: 'The AI step could not be reached.' }; }
+  } catch { return { status: 'cut' }; }
+  text = text.trim();
+  if (!ended) return { status: 'cut' };
+  return text ? { status: 'ok', text, model } : { status: 'error', message: 'The AI step returned nothing.' };
 }

@@ -21,7 +21,7 @@ import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  RESEARCH_VERSION, RESEARCH_MAX_AGE_DAYS, TICKER_RE, researchFile, ANNUAL_INSTRUCTIONS, PROMISES_INSTRUCTIONS, PICK_INSTRUCTIONS, WEB_INSTRUCTIONS,
+  RESEARCH_VERSION, WEB_READING_VERSION, RESEARCH_MAX_AGE_DAYS, TICKER_RE, researchFile, ANNUAL_INSTRUCTIONS, PROMISES_INSTRUCTIONS, PICK_INSTRUCTIONS, WEB_INSTRUCTIONS,
   parseAnnual, parsePromises, parsePick, parseRivals, parseWeb,
 } from '../public/js/data/company-research-shared.js';
 import { DECK_READING_INSTRUCTIONS, DECK_READING_VERSION, parseDeckReading } from '../public/js/data/deck-reading-shared.js';
@@ -188,7 +188,7 @@ export async function documentsBeside(company, docs, rivals, { now, get = curl, 
 
 export async function readWeb(company, previous, { ask, now, searches = [], get = curl, read: readDoc = readPdf, docs = null }) {
   const age = previous?.reading ? (now - Date.parse(previous.readAt)) / DAY : Infinity;
-  if (previous?.version === RESEARCH_VERSION && age < RESEARCH_MAX_AGE_DAYS.web) return fresh(previous);
+  if (previous?.version === WEB_READING_VERSION && age < RESEARCH_MAX_AGE_DAYS.web) return fresh(previous);
   const found = await findNews(newsQueries(company.name, searches, now), company.name, { get });
   if (!found.rows.length) return failed(previous, found.failed ? 'news-unreachable' : 'nothing-found', now);
   const list = found.rows;
@@ -210,7 +210,7 @@ export async function readWeb(company, previous, { ask, now, searches = [], get 
   if (!read.length) return failed(previous, 'articles-unreadable', now);
   const answer = parseWeb(await ask({ system: WEB_INSTRUCTIONS, user: `COMPANY: ${company.name} (${company.ticker}). Today is ${new Date(now).toISOString().slice(0, 10)}.\n\n${read.map((a) => `[[article ${a.n}, ${a.publisher}, ${a.date || 'undated'}${a.kind ? `, ${a.kind}` : ''}]]\n${a.title}\n${a.text}`).join('\n\n')}`, label: 'web' }), { articles: read });
   if (!answer.ok) return failed(previous, answer.reason, now);
-  return { version: RESEARCH_VERSION, readAt: new Date(now).toISOString(), searched: found.asked, unanswered: found.failed, headlines: found.rows.length, opened: read.length, documents: documents.map((d) => d.publisher), reading: answer.reading };
+  return { version: WEB_READING_VERSION, readAt: new Date(now).toISOString(), searched: found.asked, unanswered: found.failed, headlines: found.rows.length, opened: read.length, documents: documents.map((d) => d.publisher), reading: answer.reading };
 }
 
 // ------------------------------------------------------------------ one company

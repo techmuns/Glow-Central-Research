@@ -470,6 +470,7 @@ html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
   #fwi-print .fwi-theme-title { font-size: 16.5px; margin-bottom: 8px; break-after: avoid; }
   #fwi-print .fwi-theme + .fwi-theme { margin-top: 16px; padding-top: 16px; }
   #fwi-print .fwi-cols { display: block; margin: 0; }
+  #fwi-print tr { break-inside: avoid; }   /* a row is never cut between two pages */
   #fwi-print .fwi-like, #fwi-print .fwi-dislike { break-inside: auto; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   #fwi-print .fwi-kpi { font-size: 12px; }
   #fwi-print .fwi-tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; } #fwi-print .fwi-tile { padding: 14px 18px; gap: 8px; }

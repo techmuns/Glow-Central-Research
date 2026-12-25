@@ -12,7 +12,7 @@ import * as RC from './research-company.mjs';
 import { validateResearchBody } from '../worker/research.mjs';
 import { handleCompanyResearch, runTitle, RESEARCH_AT_ONCE, RUNS_PER_DAY } from '../worker/company-research.mjs';
 import { ensureResearch, researchReason, resetResearch, savedResearch } from '../public/js/data/company-research.js';
-import { parseDeckReading } from '../public/js/data/deck-reading-shared.js';
+import { DECK_READING_INSTRUCTIONS, DECK_READING_VERSION, deckBrief, parseDeckReading, withFigure } from '../public/js/data/deck-reading-shared.js';
 import { ideaQuestion } from '../public/js/data/idea-question.js';
 import { priceNeeds, rivalsBrief, pageValued } from '../public/js/data/idea-context.js';
 import { callBrief, parseCallReading } from '../public/js/data/call-reading-shared.js';
@@ -174,12 +174,47 @@ await test('a label opens one article: two on one day are told apart, and a wron
   assert.match(link('[Web: CNBC TV18, October 2026]'), /c\.in\/p/); assert.equal(link('[Web: CNBC TV18, 14 Mar 2025]'), '[Background]');
 });
 
+await test('a point reaches the writer with the figure it rests on', () => {
+  const debt = { point: 'Debt and leverage increased sequentially.', quote: 'Debt Rs. 3,846 Cr, D/E 0.77x, Debt/EBITDA 1.93x', page: 9 };
+  assert.equal(withFigure(debt), 'Debt and leverage increased sequentially. (printed: Debt Rs. 3,846 Cr, D/E 0.77x, Debt/EBITDA 1.93x)', 'CEAT, 24 Dec 2026');
+  assert.equal(withFigure({ point: 'Debt/EBITDA rose to 1.93x.', quote: debt.quote }), 'Debt/EBITDA rose to 1.93x.', 'said once');
+  assert.equal(withFigure({ point: 'Few customers.', quote: 'a few customers carry the segment' }), 'Few customers.');
+  assert.ok(withFigure({ point: 'x', quote: `Margin 9.5% ${'and more words '.repeat(30)}` }).length < 200);
+  const reading = { period: 'Q2 FY27', tension: [debt], segments: [], position: [], wins: [], plans: [] };
+  assert.match(deckBrief(reading, { company: 'Acme' }), /1\.93x/);
+  assert.match(R.researchBrief({ deck: { reading, filedOn: '2026-07-20', url: 'https://a.in/1', since: { reading, filedOn: '2026-10-16', url: 'https://a.in/2' } } }, { company: 'Acme' }), /1\.93x[\s\S]*1\.93x/, 'the newer deck too');
+  assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /USE THE NEWEST FIGURE/);
+});
+
+await test('an article\u2019s own news and a bought business\u2019s own numbers reach the writer', () => {
+  // CEAT, 24 Dec 2026: "no date from management" for Camso, while the article it cited is headed "to break even by March 2027".
+  // Ajax, the same day: "Veerya's revenue is not in our data", while its own December slides print it.
+  assert.match(R.WEB_INSTRUCTIONS, /THE ARTICLE'S OWN NEWS FIRST[\s\S]*DATE or a NUMBER/);
+  assert.match(DECK_READING_INSTRUCTIONS, /NOT those of a business it is buying/); assert.match(DECK_READING_INSTRUCTIONS, /A BUSINESS BEING BOUGHT/);
+  const f = (what, url, title) => ({ what, so: 'It matters.', kind: 'deal', quote: 'q', publisher: 'BusinessLine', date: '2026-10-16', url, title });
+  const camso = 'CEAT expects Camso acquisition to break even by March 2027';
+  const web = { version: R.WEB_READING_VERSION, readAt: '2026-12-24T04:00:00Z', reading: { facts: [f('Truck owners may wait.', 'https://b.in/1', camso), f('Rubber rose.', 'https://b.in/1', camso), f('A plant opened.', 'https://b.in/2', 'x'.repeat(90) + ' ' + 'y '.repeat(60))], brokers: [] } };
+  const brief = R.researchBrief({ web }, { company: 'CEAT' });
+  assert.equal(brief.split(camso).length, 2, 'the headline is given once'); assert.match(brief, /never write that the data is silent on it/);
+  assert.ok(brief.split('\n').every((l) => !/y y y y y y y y y y y y y y y y y y y y/.test(l)), 'and a long one is cut');
+});
+
+await test('a reading made under older rules is made again, once it may be', () => {
+  const min = 60_000, base = { schema: R.RESEARCH_VERSION, updatedAt: new Date(NOW).toISOString() }, reading = { facts: [] };
+  const due = (x, after = 40 * min) => R.researchDue({ ...base, ...x }, { now: NOW + after });
+  assert.equal(due({ web: { version: R.WEB_READING_VERSION - 1, reading } }), true); assert.equal(due({ web: { version: R.WEB_READING_VERSION, reading } }), false);
+  assert.equal(due({ deck: { version: DECK_READING_VERSION, reading, since: { version: DECK_READING_VERSION - 1, reading } } }), true, 'the newer deck too');
+  assert.equal(due({ deck: { version: DECK_READING_VERSION, reading, since: null } }), false);
+  assert.equal(due({ web: { version: R.WEB_READING_VERSION - 1, reading } }, 10 * min), false, 'not straight after a try');
+  assert.equal(due({ web: { version: 1, reason: 'nothing-found' } }), false, 'a part that holds nothing is not an old reading');
+});
+
 await test('a promise the latest call leaves out is not called dropped to the writer', () => {
   // Ajax, 24 Dec 2026: "the fifth facility simply disappeared from the narrative", while its November deck dated the new plant H2 FY27.
   const brief = R.researchBrief({ promises: { readAt: '2026-12-24', calls: 3, reading: { promises: [{ promise: 'The fifth plant would be commissioned.', by: 'Q1 of FY27', saidOn: '2026-02', outcome: 'dropped', now: 'The latest call does not mention it.' }], shifts: [] } } }, { company: 'Acme' });
   assert.match(brief, /→ not mentioned on the latest call/); assert.ok(!/→ dropped/.test(brief));
-  assert.match(brief, /look for it in the plans of the newest presentation first/);
-  assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /dropped only when the newest presentation is silent/);
+  assert.match(brief, /look for it in the newest presentation and in the news below first/);
+  assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), /dropped only when the newest presentation and the news are silent/);
 });
 
 await test('"dropped" needs the whole of the latest call, and an invented date is left out', () => {
@@ -320,7 +355,25 @@ await test('thinking that fills the room is asked for again without thinking, on
 
 // ------------------------------------------------------------------ when it is due, and the writer's block
 
-await test('research is read again for a new filing, a new three weeks, or a passing failure a day later', () => {
+await test('a report whose connection was cut is not a report, whole or half', async () => {
+  const { writeReport } = await import('../public/js/data/ai-insights-live.js');
+  const enc = new TextEncoder(), lines = (...events) => events.map((e) => J(e) + '\n');
+  const sent = (parts, { breaks = false } = {}) => async () => new Response(new ReadableStream({ start(c) { parts.forEach((x) => c.enqueue(enc.encode(x))); if (breaks) c.error(new Error('reset')); else c.close(); } }), { status: 200 });
+  const start = { type: 'start' }, half = { type: 'text', text: 'VERDICT: Watch' }, rest = { type: 'text', text: ' — x' }, done = { type: 'done', model: 'm' };
+  const got = async (...a) => writeReport({}, { fetchImpl: sent(...a) });
+  assert.deepEqual(await got(lines(start, half, rest, done)), { status: 'ok', text: 'VERDICT: Watch — x', model: 'm' });
+  assert.deepEqual(await got([lines(start, half, rest).join('') + J(done)]), { status: 'ok', text: 'VERDICT: Watch — x', model: 'm' }, 'an ending without its last line break still ends it');
+  assert.equal((await got(lines(start))).status, 'cut', 'Ajax, 24 Dec 2026: cut before a word');
+  assert.equal((await got(lines(start, half))).status, 'cut', 'half a report is never saved for the desk');
+  assert.equal((await got(lines(start, half), { breaks: true })).status, 'cut');
+  assert.equal((await got(lines(start, { type: 'error', reason: 'incomplete_stream', message: 'x' }))).status, 'cut');
+  assert.deepEqual(await got(lines(start, { type: 'error', reason: 'provider', message: 'busy' })), { status: 'error', message: 'busy' }, 'the provider\u2019s own answer is not asked twice');
+  assert.equal((await got(lines(start, done))).status, 'error');
+  assert.equal((await writeReport({}, { fetchImpl: sent(lines(start, half, done)), isCurrent: () => false })).status, 'stale');
+  assert.equal((await writeReport({}, { fetchImpl: async () => { throw new Error('offline'); } })).status, 'error');
+});
+
+await test('research is read again for a new filing, a new three weeks, or a passing failure half an hour later', () => {
   const made = { ...first, updatedAt: new Date(NOW).toISOString() }, day = 86_400_000;
   assert.equal(R.researchDue(null), true);
   assert.equal(R.researchDue(made, { now: NOW + 5 * day }), false);
@@ -328,7 +381,8 @@ await test('research is read again for a new filing, a new three weeks, or a pas
   assert.equal(R.researchDue(made, { now: NOW + 5 * day, filedSince: '2026-12-27' }), true, 'a transcript filed after it was made');
   assert.equal(R.researchDue(made, { now: NOW + 5 * day, filedSince: '2026-11-03' }), false);
   const part = (reason) => ({ ...made, annual: { reason } });
-  assert.equal(R.researchDue(part('model-busy'), { now: NOW + day / 2 }), false);
+  assert.equal(R.researchDue(part('model-busy'), { now: NOW + 20 * 60_000 }), false, 'not within half an hour');
+  assert.equal(R.researchDue(part('model-incomplete'), { now: NOW + 40 * 60_000 }), true, 'a failed part is read again with the next report');
   assert.equal(R.researchDue(part('model-busy'), { now: NOW + 2 * day }), true);
   assert.equal(R.researchDue(part('none-listed'), { now: NOW + 2 * day }), false, 'a company that files none is not asked every day');
   assert.equal(R.researchFile('M&M'), 'M_AND_M.json');

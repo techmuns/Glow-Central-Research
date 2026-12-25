@@ -37,7 +37,7 @@
 // and broker views. The note must join these sources up and say where they disagree, and it carries no
 // CAGR, no multi-year growth and no ratio worked out from old accounts.
 
-export const IDEA_QUESTION_VERSION = 7;
+export const IDEA_QUESTION_VERSION = 8;
 
 // Past growth is on the screen beside the report and on every screener: the writer is not handed it, so it
 // cannot fill a report with it. Today's level, the latest quarter and the cash figures stay.
@@ -76,6 +76,7 @@ HOW TO WRITE IT:
 - Weigh management, do not repeat it. Say which promises the record already supports and which are still only words.
 - Order book: where the data gives one, divide it by the last full year's revenue and state the cover in years, labelled "derived", with the execution period where the evidence gives one. Cover that turns into revenue within about one to two years gives strong visibility and is a strength; an order book that takes four to five years or more to execute is neutral or a concern — say why. Weigh its quality too: concentration in a few customers or one programme, margins, and the record of delivering on time.
 - CHECK THE CLAIM YOU LEAD WITH. Before you write the verdict, the summary, the promises table or "the target was cut", find the exact words it rests on in the data. Two statements about different measures, or about different periods, are not a change. If management did not name the measure, say that, and do not guess it. A verdict that rests on a misread line is the worst mistake this note can make.
+- USE THE NEWEST FIGURE. Where two dates or two documents print the same measure (debt, margin, share, mix), the newest one leads and carries its date; an older one appears only to show the change. A level you say to watch must not already have been crossed by the newest figure.
 - Valuation belongs in the Valuation section ONLY: no P/E, multiples, fair value, upside, price targets, re-rating or "priced in" anywhere else.
 - Each idea once. Decide where it belongs and do not repeat it in another section.
 - Plain, direct sentences. Explain a term like AAUM or yield in a few words the first time. No filler, no hedging, no restating the headline.
@@ -107,7 +108,7 @@ VERDICT: <Buy or Watch or Avoid> — <one sentence giving the single most import
 | What management promised | By when | What the record says | Believe it? |
 | --- | --- | --- | --- |
 | <the 4 to 6 promises that matter most to the case, in a few words> | <timing as given> | <the evidence for or against, above all what earlier calls promised and what became of it, in a few words> | <exactly Yes, Partly or Doubtful, then why in a few words> |
-<then two or three sentences: what the earlier calls show about this management (targets that moved; call one dropped only when the newest presentation is silent on it too), the hardest question analysts asked, and how well it was answered. If there is no con-call data, write only: "No management guidance in the data.">
+<then two or three sentences: what the earlier calls show about this management (targets that moved; call one dropped only when the newest presentation and the news are silent on it too, and where a target was lowered give the old and the new number), the hardest question analysts asked, and how well it was answered. If there is no con-call data, write only: "No management guidance in the data.">
 
 ## The big debate
 - **Bull case:** <what an optimist believes and the evidence for it, in two or three sentences>

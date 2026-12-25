@@ -12,7 +12,7 @@
 // already being read. The runner reads only companies in the dashboard's own lists and holds the daily limit
 // (RESEARCH_PER_DAY); RUNS_PER_DAY here also counts the runs that failed. A failure always has a reason.
 import { boundedJson } from '../public/js/data/family-book-contract.js';
-import { TICKER_RE, researchFile, researchDue } from '../public/js/data/company-research-shared.js';
+import { TICKER_RE, researchFile, researchDue, RETRY_FAILED_MS } from '../public/js/data/company-research-shared.js';
 import { COMPANY_RESEARCH_WORKFLOW, committedJson, isInFlight, latestRun, parseRepo, startRun } from './github-actions.mjs';
 import { sameOrigin } from './relevance-feedback.mjs';
 
@@ -21,7 +21,7 @@ const fail = (reason, status) => json({ ok: false, reason }, status);
 /** At most this many companies are read at the same time; a fifth reader is told to come back. */
 export const RESEARCH_AT_ONCE = 4;
 /** A run that ended without research is not started again for this long: the same documents would fail again. */
-export const RESEARCH_RETRY_MS = 30 * 60_000;
+export const RESEARCH_RETRY_MS = RETRY_FAILED_MS;
 export const RUNS_PER_DAY = 60;
 export const runTitle = (ticker) => `Company research: ${ticker}`;
 

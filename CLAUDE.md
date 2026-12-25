@@ -4483,6 +4483,13 @@ streams use `THINKING_EVENT_CHARS`, and the final event's `fellBack` says which 
 A promise the latest call leaves out is told to the writer as *not mentioned on the latest call*, never *dropped*: Ajax's report said its
 fifth plant had disappeared while the November deck dated it H2 FY27. A list a sentence introduces is drawn with that sentence
 (`keepListsWithTheirLeadIn` in `framework-idea-view.js`); no word is changed.
+A report stream that stops with no ending of its own is `cut` (`writeReport` in `ai-insights-live.js`): asked once more, then an error; half a
+report is never saved. A research part that failed in passing is read again with the next report after half an hour (`RETRY_FAILED_MS`).
+A reading's point reaches the writer with its printed figure (`withFigure`): CEAT's report quoted June's 1.58x debt while the October slides
+print 1.93x, because the point said only "debt increased". The newest figure leads.
+The news reader takes an article's own news and any date or number management gives first, and the writer sees each headline: CEAT's report said
+Camso had no date although its source was headed "break even by March 2027". A business being bought is read with its own revenue and profit.
+Changing either rule bumps `WEB_READING_VERSION` / `DECK_READING_VERSION`, and older readings are made again with the next report.
 **One P/E in a report (24 Dec 2026).** `pageValued()` (`idea-context.js`) puts the P/E, price and market cap Screener prints on
 the company's own page (metric-history's `current`) on the company AND its rivals; the screen export's P/E was over 10% away for
 1,581 of 3,193 companies and stands only where the page was not captured. **The PDF is roomy**: `#fwi-print` in `theme.css` has
