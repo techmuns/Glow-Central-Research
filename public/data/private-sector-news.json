@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T07:50:26.451Z",
+ "newsCapturedAt": "2026-12-25T08:00:24.399Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 88,
+   "count": 87,
    "items": [
     {
      "id": "mint:www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
@@ -4480,7 +4480,7 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 117,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/is-your-mutual-fund-portfolio-drifting-review-these-5-factors-before-2027-126122500231_1.html",
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T07:51:31.190Z"
+ "generatedAt": "2026-12-25T08:01:44.615Z"
 }
