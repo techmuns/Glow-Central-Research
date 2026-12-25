@@ -2,14 +2,130 @@
  "schema": 1,
  "ticker": "CEATLTD",
  "name": "CEAT",
- "updatedAt": "2026-12-24T04:35:43.720Z",
+ "updatedAt": "2026-12-25T07:01:28.278Z",
  "annual": {
-  "failedAt": "2026-12-24T04:35:43.720Z",
-  "reason": "model-incomplete"
+  "version": 1,
+  "readAt": "2026-12-25T07:01:28.278Z",
+  "filed": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/0f1af1bc-e27b-4adb-aa5d-2560edd43ba6.pdf",
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/0f1af1bc-e27b-4adb-aa5d-2560edd43ba6.pdf",
+  "year": 2026,
+  "pagesInReport": 203,
+  "pagesRead": 25,
+  "searches": [
+   "CEAT CAMSO acquisition integration off-highway tyres",
+   "CEAT EV tyre market share India",
+   "CEAT premium tyre segment growth FY26",
+   "CEAT excise duty tyre set DGCEI case outcome",
+   "CEAT Lanka subsidiary loan OHT",
+   "CEAT S&P Global sustainability score 2025",
+   "CEAT Chennai Halol plant capex 2026",
+   "CEAT royalty income source agreement"
+  ],
+  "reading": {
+   "year": "FY26",
+   "earns": [
+    {
+     "line": "Loan to subsidiary interest",
+     "how": "interest charged on an intercompany loan balance",
+     "quote": "interest income of Rs. 3,599 Lakhs on loan given to subsidiary",
+     "page": 44
+    }
+   ],
+   "edge": [
+    {
+     "point": "Market share gains concentrated in EV and premium tyre segments, not across the board",
+     "quote": "Our focused efforts in the key strategic segments of electric vehicles and premium tyres drove strong growth and market share gains across both the categories during the year",
+     "page": 8
+    },
+    {
+     "point": "CAMSO brand IP acquisition is the single largest driver of intangible asset growth, underpinning off-highway expansion",
+     "quote": "The CAMSO business Intellectual Property (IP) constituted the most significant addition at approximately Rs. 23,600 Lakhs",
+     "page": 42
+    },
+    {
+     "point": "Sustainability rating places company in a narrow top tier globally, a differentiator versus peers",
+     "quote": "CEAT achieved a commendable score of 69 in the S&P Global 2025 Corporate Sustainability Assessment, which places the company among the top 4% in the auto component industry globally",
+     "page": 8
+    }
+   ],
+   "aims": [
+    {
+     "aim": "Complete integration of the CAMSO off-highway business",
+     "by": null,
+     "quote": "we will focus on completing the integration of the CAMSO business, expanding our global footprint, and continuing to drive premiumisation across categories",
+     "page": 9
+    },
+    {
+     "aim": "Achieve net-zero emissions",
+     "by": "2050",
+     "quote": "The Company is committed to achieving net-zero emissions by 2050 through energy efficiency, clean energy adoption and sustainable manufacturing practices",
+     "page": 41
+    }
+   ],
+   "owed": [
+    {
+     "point": "Binding commitment to pay for the CAMSO brand acquisition three years after closing",
+     "quote": "The Company has entered into a binding agreement for acquisition of “CAMSO” brand, with the capital commitment amounting to USD 44 million, payable after 3 years from the date of acquisition",
+     "page": 124
+    },
+    {
+     "point": "Outstanding loan extended to a wholly owned subsidiary",
+     "quote": "As at March 31, 2026, the Company has an outstanding loan of Rs. 75,868 Lakhs to CEAT OHT Lanka (Private) Limited, a wholly owned subsidiary",
+     "page": 43
+    },
+    {
+     "point": "Historic excise demand on tyre-set packaging classification still contested",
+     "quote": "the authorities worked out the differential duty amounting to ₹ 27,672 lakhs",
+     "page": 124
+    }
+   ],
+   "admits": [
+    {
+     "point": "Input costs are now a major pressure heading into next year",
+     "quote": "As we enter FY 2026-27, input cost inflation has emerged as a significant headwind",
+     "page": 8
+    },
+    {
+     "point": "CSR spending fell short of the statutory requirement because of execution delays",
+     "quote": "The unspent CSR amount during the year is primarily attributable to execution-related constraints encountered in certain identified projects, including delays in obtaining requisite approvals",
+     "page": 50
+    },
+    {
+     "point": "CAMSO business is still in transition and not yet fully delivering value",
+     "quote": "While the business remains in a transition phase, we are steadily building capabilities across manufacturing and customer engagement, which will enable us to unlock its full potential over time",
+     "page": 9
+    }
+   ],
+   "depends": [
+    {
+     "point": "Margins are exposed to raw material price swings and competitive pricing",
+     "quote": "Margin impact due to raw material price volatility and competitive pricing pressures",
+     "page": 41
+    },
+    {
+     "point": "Business is exposed to geopolitical shocks affecting supply chains",
+     "quote": "the Iran conflict, towards the end of the year, triggered unprecedented supply chain disruptions",
+     "page": 8
+    },
+    {
+     "point": "CAMSO integration risk is explicitly flagged as a standalone M&A risk category",
+     "quote": "M&A Risk – CAMSO business Integration",
+     "page": 41
+    }
+   ],
+   "flags": [
+    {
+     "point": "Auditor treats revenue recognition as a key audit matter due to fraud risk around timing of control transfer",
+     "quote": "there is a presumed fraud risk of revenue being overstated through manipulation of the timing of transfer of control due to pressures to achieve performance targets",
+     "page": 88
+    }
+   ],
+   "dropped": 5
+  }
  },
  "deck": {
-  "version": 1,
-  "readAt": "2026-12-24T04:35:43.720Z",
+  "version": 2,
+  "readAt": "2026-12-25T07:01:28.278Z",
   "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=71d4ae8e-3441-416f-8842-ad4d3b97f26e.pdf",
   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/71d4ae8e-3441-416f-8842-ad4d3b97f26e.pdf",
   "filedOn": "2026-07",
@@ -17,125 +133,87 @@
    "period": "Q1 FY27",
    "segments": [
     {
-     "name": "Truck & Bus",
-     "what": "Tyres sold to commercial truck and bus vehicle owners/OEMs",
-     "size": "29% of standalone revenue mix (FY26)",
-     "trend": "Up from 30% share in Q4 FY26 mix",
-     "quote": "Truck & Bus ... 29% (30%)",
+     "name": "Product mix (standalone)",
+     "what": "Tyre sales by vehicle category to OEMs, replacement buyers and exporters",
+     "size": "Truck & Bus 29%, PC/UV 27%, 2/3W 22%, LCV/Others 15%, Off Highway 7% (FY26)",
+     "trend": "Truck & Bus up from 30% in FY25; PC/UV flat; 2/3W down from 21%",
+     "quote": "Truck & Bus 29% (30%) PC/UV 27% (27%) 2/3W 22% (21%) LCV/Others 15% (15%) Off Highway 7% (7%)",
      "page": 8
     },
     {
-     "name": "PC/UV",
-     "what": "Tyres sold for passenger cars and utility vehicles",
-     "size": "27% of revenue mix",
-     "trend": "Flat vs 27% prior year",
-     "quote": "PC/UV ... 27% (27%)",
-     "page": 8
-    },
-    {
-     "name": "2/3W",
-     "what": "Tyres sold for two-wheelers and three-wheelers",
-     "size": "22% of revenue mix",
-     "trend": "Up slightly from 21%",
-     "quote": "2/3W ... 22% (21%)",
-     "page": 8
-    },
-    {
-     "name": "LCV/Others",
-     "what": "Tyres for light commercial vehicles and other categories",
-     "size": "15% of revenue mix",
-     "trend": "Flat vs 15%",
-     "quote": "LCV/Others ... 15% (15%)",
-     "page": 8
-    },
-    {
-     "name": "Off Highway",
-     "what": "Tyres for off-highway/industrial vehicle applications",
-     "size": "7% of revenue mix",
-     "trend": "Flat vs 7%",
-     "quote": "Off Highway ... 7% (7%)",
-     "page": 8
-    },
-    {
-     "name": "Replacement market",
-     "what": "Tyres sold in the aftermarket to end consumers/dealers, not to vehicle OEMs",
-     "size": "51% of revenue mix",
-     "trend": "Down from 53% share",
-     "quote": "Replacement ... 51% (53%)",
+     "name": "Market mix (standalone)",
+     "what": "Revenue split between domestic replacement buyers, OEM fitment and exports",
+     "size": "Replacement 51%, OEM 30%, Exports 19% (FY26)",
+     "trend": "Replacement down from 53% in FY25; OEM up from 28%; Exports flat",
+     "quote": "Replacement 51% (53%) OEM 30% (28%) Exports 19% (19%)",
      "page": 8
     }
    ],
    "position": [
     {
-     "point": "Replacement segment share of standalone revenue mix fell from 53% to 51% year on year, while OEM share rose from 28% to 30%.",
-     "quote": "Replacement OEM Exports 51% (53%) 30% (28%) 19% (19%)",
-     "page": 8
+     "point": "Ranked 4th among world's strongest tyre brands by Brand Finance, a ranking position rather than market share.",
+     "quote": "Ranked #4 among World's Strongest Tyre Brands in the 2026 Brand Finance Rankings",
+     "page": 10
+    },
+    {
+     "point": "Leverage has risen versus the prior quarter even as debt increased.",
+     "quote": "D/E ratio at 0.65x vs 0.60x as of Q4FY26",
+     "page": 9
     }
    ],
    "wins": [
     {
      "who": "EcoVadis",
-     "what": "Awarded Gold Medal placing CEAT among top 5% of companies globally assessed for sustainability performance",
+     "what": "Awarded Gold Medal, top 5% of companies globally for sustainability",
      "quote": "Awarded the EcoVadis Gold Medal, placing it among Top-5% of companies globally assessed for sustainability performance",
      "page": 10
     },
     {
      "who": "VaultCircle GC Summit and Awards 2026",
      "what": "Won Best Practices in Corporate Governance & Compliance award",
-     "quote": "\"Best Practices in Corporate Governance & Compliance\" award at the VaultCircle GC Summit and Awards 2026",
+     "quote": "Best Practices in Corporate Governance & Compliance\" award at the VaultCircle GC Summit and Awards 2026",
      "page": 10
     },
     {
-     "who": "World Economic Forum",
-     "what": "Factories certified as Light House facilities",
-     "quote": "Light House certified factories by World Economic Forum",
-     "page": 6
-    },
-    {
-     "who": "Deming Grand Prize",
-     "what": "First recipient in the tyre industry of the Deming Grand Prize",
-     "quote": "1st recipient in the Tyre industry Deming Grand Prize",
+     "who": "Deming Grand",
+     "what": "First recipient in the tyre industry",
+     "quote": "1st recipient Deming Grand in the Tyre industry",
      "page": 6
     }
    ],
    "tension": [
     {
-     "point": "Consolidated EBITDA margin fell sharply both sequentially and year on year, driven by rising raw material costs, even as revenue grew strongly YoY.",
-     "quote": "EBITDA margin 8.6%, -562 bps QoQ, -238 bps YoY ... RM basket cost increased by high-teens on sequential basis",
-     "page": 9
-    },
-    {
-     "point": "Finance costs rose much faster than revenue, up 71.9% QoQ and 77.4% YoY on a consolidated basis.",
-     "quote": "Finance Cost 146 85 82 71.9% 77.4%",
+     "point": "Revenue grew strongly year on year but EBITDA fell and margin contracted sharply, driven by raw material cost inflation.",
+     "quote": "Revenue Rs. 4,318 Cr, +2.4% QoQ, +22.3% YoY; EBITDA margin 8.6%, -562 bps QoQ, -238 bps YoY",
      "page": 11
     },
     {
-     "point": "Gross margin percentage contracted on both consolidated and standalone basis, with standalone contraction even steeper than consolidated.",
-     "quote": "Gross margin % 33.9% 39.7% 36.8% (575) bps (287) bps",
+     "point": "PAT collapsed far more than PBT or EBITDA, squeezed by sharply higher finance costs.",
+     "quote": "PAT 4; Finance Cost 146, 71.9% QoQ, 77.4% YoY",
      "page": 11
     },
     {
-     "point": "Debt and leverage ratios worsened versus the prior quarter: D/E rose from 0.60x to 0.65x and Debt/EBITDA rose from 1.46x to 1.58x.",
-     "quote": "D/E ratio at 0.65x vs 0.60x as of Q4FY26 ... D/EBITDA ratio at 1.58x vs 1.46x as of Q4FY26",
+     "point": "Gross margin contracted on both sequential and yearly basis as raw material basket costs rose steeply.",
+     "quote": "RM basket cost increased by high-teens on sequential basis; Gross margin contracted by 575 bps and 287 bps on QoQ and YoY basis, respectively",
      "page": 9
     },
     {
-     "point": "Net working capital increased during the quarter, adding to funding needs alongside capex outflow.",
+     "point": "Net working capital increased during the quarter alongside rising debt.",
      "quote": "Net working capital increased QoQ by ~Rs. 138 Cr",
      "page": 9
     },
     {
-     "point": "Standalone PAT fell 65.3% YoY while standalone revenue grew 18.3% YoY, showing profit declining even as sales expanded.",
-     "quote": "Revenue from operations 4,163 4,036 3,521 3.2% 18.3% ... PAT 98 284 135 -65.3% -27.3%",
-     "page": 12
+     "point": "Debt and leverage both rose versus the prior quarter.",
+     "quote": "Debt Rs. 3,243 Cr, D/E 0.65x, Debt/EBITDA 1.58x; D/EBITDA ratio at 1.58x vs 1.46x as of Q4FY26",
+     "page": 9
     }
    ],
    "plans": [],
-   "dropped": 3
+   "dropped": 1
   },
   "since": {
-   "version": 1,
-   "readAt": "2026-12-24T04:35:43.720Z",
+   "version": 2,
+   "readAt": "2026-12-25T07:01:28.278Z",
    "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=5030bfa8-95ca-43dc-a881-0fa944399f32.pdf",
    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/5030bfa8-95ca-43dc-a881-0fa944399f32.pdf",
    "filedOn": "2026-10",
@@ -143,54 +221,46 @@
     "period": "Q2 FY27",
     "segments": [
      {
-      "name": "Truck & Bus",
-      "what": "Tyres sold to commercial truck and bus fleet operators and OEMs",
-      "size": "27% of standalone revenue mix (H1 FY27)",
-      "trend": "down from 29% in H1 FY26",
-      "quote": "Truck & Bus ... 27% (29%)",
+      "name": "Truck & Bus, PC/UV, 2/3W, LCV/Others, Off Highway (product mix)",
+      "what": "Domestic tyre sales across vehicle categories, standalone revenue breakup.",
+      "size": "27% Truck & Bus, 28% PC/UV, 23% 2/3W, 16% LCV/Others, 6% Off Highway of H1 FY27 standalone revenue",
+      "trend": "Truck & Bus share up from 21% H1FY26 to 23%... mix shifting across categories as printed",
+      "quote": "Truck & Bus PC/UV LCV/Others 2/3W Off Highway 27% (29%) 23% (21%) 6% (7%) 28% (28%) 16% (15%)",
       "page": 8
      },
      {
-      "name": "PC/UV",
-      "what": "Tyres sold to passenger car and utility vehicle owners and OEMs",
-      "size": "28% of standalone revenue mix (H1 FY27)",
-      "trend": "flat versus 28% in H1 FY26",
-      "quote": "PC/UV ... 28% (28%)",
-      "page": 8
-     },
-     {
-      "name": "2/3 Wheeler",
-      "what": "Tyres sold to two- and three-wheeler riders and OEMs",
-      "size": "23% of standalone revenue mix (H1 FY27)",
-      "trend": "up from 21% in H1 FY26",
-      "quote": "2/3W ... 23% (21%)",
-      "page": 8
-     },
-     {
-      "name": "LCV/Others",
-      "what": "Tyres sold for light commercial vehicles and other categories",
-      "size": "16% of standalone revenue mix (H1 FY27)",
-      "trend": "up from 15% in H1 FY26",
-      "quote": "LCV/Others 16% (15%)",
-      "page": 8
-     },
-     {
-      "name": "Off Highway",
-      "what": "Tyres sold for off-highway/industrial equipment",
-      "size": "6% of standalone revenue mix (H1 FY27)",
-      "trend": "down from 7% in H1 FY26",
-      "quote": "Off Highway 6% (7%)",
-      "page": 8
-     }
-    ],
-    "position": [
-     {
-      "point": "Replacement market share of standalone revenue fell versus a year ago while OEM and Exports shares rose.",
+      "name": "Replacement, OEM, Exports (market mix)",
+      "what": "Revenue split by customer channel: replacement market, OEM supply and exports, standalone H1 FY27.",
+      "size": "Replacement 50% (52% H1FY26), OEM 30% (29%), Exports 20% (19%) of standalone revenue",
+      "trend": "Replacement share falling, OEM and Exports share rising YoY",
       "quote": "Replacement OEM Exports 50% (52%) 30% (29%) 20% (19%)",
       "page": 8
      },
      {
-      "point": "Company states it is the first recipient of the Deming Grand award in the tyre industry.",
+      "name": "International Business",
+      "what": "Overseas tyre sales booked as a separate reporting segment.",
+      "size": null,
+      "trend": "Growing well, registered robust growth on both QoQ and YoY basis",
+      "quote": "International Business continues to grow well, and registered robust growth on both QoQ and YoY basis",
+      "page": 8
+     },
+     {
+      "name": "Sri Lanka JV",
+      "what": "Joint venture tyre operation in Sri Lanka, now equity-accounted.",
+      "size": null,
+      "trend": "Accounting method changed from proportionate consolidation to equity method under IND AS",
+      "quote": "Company's investment in Sri Lanka JV is accounted using Equity method under IND AS which was earlier consolidated using proportionate consolidation method",
+      "page": 10
+     }
+    ],
+    "position": [
+     {
+      "point": "Debt and leverage ratios have risen over the last two quarters.",
+      "quote": "D/E ratio at 0.77x vs 0.65x as of Q1FY27; D/EBITDA ratio at 1.93x vs 1.58x as of Q1FY27",
+      "page": 9
+     },
+     {
+      "point": "Company claims status as first recipient of Deming Grand award in the tyre industry, a differentiator versus rivals.",
       "quote": "1st recipient Deming Grand in the Tyre industry",
       "page": 6
      }
@@ -198,41 +268,42 @@
     "wins": [
      {
       "who": "Circl 90 passenger car tyre",
-      "what": "Launched as CEAT's most sustainable passenger car tyre in India and won a Gold Award from the Indian Society for Quality",
-      "quote": "Gold Award from Indian Society for Quality – CEAT’s Highest Sustainable Passenger car tire launched in India - Circl 90",
+      "what": "Launched as CEAT's most sustainable passenger car tyre in India; won Gold Award from Indian Society for Quality.",
+      "quote": "Gold Award from Indian Society for Quality – CEAT's Highest Sustainable Passenger car tire launched in India - Circl 90",
       "page": 13
      },
      {
       "who": "CEAT Chennai Plant",
-      "what": "Received 40 MT of RSS4-G natural rubber via an LNG-powered truck as part of alternate-fuel logistics",
+      "what": "Received 40 MT of RSS4-G natural rubber via LNG-powered truck as part of alternate fuel logistics initiative.",
       "quote": "Dispatched 40 MT of RSS4-G (NR) to CEAT Chennai Plant using an LNG-powered truck",
+      "page": 13
+     },
+     {
+      "who": "CEAT CAMSO",
+      "what": "Celebrated World Environment Day 2026 by planting 500 trees.",
+      "quote": "CEAT CAMSO celebrated World Environment Day 2026 by planting 500 trees",
       "page": 13
      }
     ],
     "tension": [
      {
-      "point": "Consolidated EBITDA margin fell sharply year-on-year even as revenue grew strongly, driven by raw material cost pressure.",
-      "quote": "EBITDA margin 9.5%, +94 bps QoQ, -403 bps YoY ... RM basket cost increased by high single digit on sequential basis",
-      "page": 9
-     },
-     {
-      "point": "Consolidated PAT fell year-on-year despite 26.2% YoY revenue growth.",
-      "quote": "Revenue Rs. 4,762 Cr, +10.3% QoQ, +26.2% YoY ... PAT 112 ... -39.6%",
+      "point": "Revenue grew strongly YoY but EBITDA margin contracted sharply, and PAT grew far slower than revenue on a half-year basis, driven by raw material cost pressure.",
+      "quote": "Revenue from operations 4,762 ... 26.2%; EBITDA % 9.5% ... (403) bps; PAT 112 ... -39.6%",
       "page": 10
      },
      {
-      "point": "Gross margin percentage contracted year-on-year despite higher revenue, both consolidated and standalone.",
-      "quote": "Gross margin % 34.6% 33.9% 40.9% 66 bps (635) bps",
+      "point": "6M FY27 EBITDA and PBT declined year-on-year despite revenue growth of 24.3%, showing profit growth lagging well behind sales growth.",
+      "quote": "6M FY27 9,080 7,302 24.3%; EBITDA 822 897 -8.4%; PBT 201 408 -50.6%",
       "page": 10
      },
      {
-      "point": "Debt and leverage increased sequentially, with net working capital also rising, as capex continued.",
-      "quote": "Debt Rs. 3,846 Cr, D/E 0.77x, Debt/EBITDA 1.93x ... Capex outflow for the quarter was ~Rs. 493 Cr ... Net working capital increased QoQ by ~Rs. 258 Cr",
-      "page": 9
+      "point": "Standalone PAT fell 19% YoY in Q2 despite revenue growth of 22.9%, with gross margin percentage down 742 bps.",
+      "quote": "Revenue from operations 4,548 ... 22.9%; Gross margin % 33.6% ... (742) bps; PAT 164 202 -19.0%",
+      "page": 11
      },
      {
-      "point": "Consolidated and standalone results differ because the Sri Lanka JV is now equity-accounted instead of proportionately consolidated, affecting comparability of revenue and EBITDA.",
-      "quote": "Company’s investment in Sri Lanka JV is accounted using Equity method under IND AS which was earlier consolidated using proportionate consolidation method",
+      "point": "Finance cost rose sharply on a half-year basis (37.5% YoY consolidated) even as the company highlights a QoQ finance cost drop, masking rising debt cost over the year.",
+      "quote": "Finance Cost 87 146 87 -40.3% -0.2% 233 169 37.5%",
       "page": 10
      }
     ],
@@ -242,13 +313,109 @@
   }
  },
  "promises": {
-  "failedAt": "2026-12-24T04:35:43.720Z",
-  "reason": "model-incomplete"
+  "version": 1,
+  "readAt": "2026-12-25T07:01:28.278Z",
+  "filed": "https://www.ceat.com/content/dam/ceat/ceat-revemp/financial-performance/call-transcripts/2026-07-17-ceat-q1fy27-earnings-call-transcript-vff.pdf",
+  "latest": "2026-07",
+  "calls": 3,
+  "reading": {
+   "promises": [
+    {
+     "promise": "CAMSO's EBITDA margin would rise from mid-teens to around 20% once CEAT gains volume traction and full control of the business.",
+     "by": null,
+     "outcome": "missed",
+     "now": "In the latest quarter CAMSO's operating margin turned negative due to new warehouse, office and hiring costs without matching revenue.",
+     "nowQuote": "we are EBITDA negative because the volumes are low, scale is low.",
+     "nowPage": 13,
+     "quote": "When the volume traction comes, yes, it should move up from mid-teens to around 20%.",
+     "page": 13,
+     "saidOn": "2026-01",
+     "url": "https://www.ceat.com/content/dam/ceat/ceat-revemp/financial-performance/call-transcripts/2026-01-20-ceat-q3fy26-earnings-call-transcript.pdf"
+    },
+    {
+     "promise": "CAMSO's annualized revenue run rate would be around $120-125 million (down from an earlier $140 million figure).",
+     "by": null,
+     "outcome": "on track",
+     "now": "CAMSO's current run rate at customer prices is still around $120 million a year.",
+     "nowQuote": "Our current run rate at customer prices is about $10 million which is about $120-odd million.",
+     "nowPage": 9,
+     "quote": "Yes, we have been saying it is 120 million -- 125 million actually. It's slightly down from 140 million-odd.",
+     "page": 10,
+     "saidOn": "2026-01",
+     "url": "https://www.ceat.com/content/dam/ceat/ceat-revemp/financial-performance/call-transcripts/2026-01-20-ceat-q3fy26-earnings-call-transcript.pdf"
+    },
+    {
+     "promise": "CEAT would take an overall 10% price hike in replacement (plus smaller hikes in OEM and international) to offset the raw material cost spike entering FY'27.",
+     "by": null,
+     "outcome": null,
+     "now": null,
+     "nowQuote": "that 7%, 8% has moved up to 11% already.",
+     "nowPage": 9,
+     "quote": "So, we need to take overall 10% vis-a-vis March, in replacement.",
+     "page": 10,
+     "saidOn": "2026-04",
+     "url": "https://www.ceat.com/content/dam/ceat/ceat-revemp/financial-performance/call-transcripts/2026-04-29-ceat-q4fy26-earnings-call-transcript-vF.pdf"
+    },
+    {
+     "promise": "Replacement tyre demand would grow in high single digits through FY'27.",
+     "by": "through FY27",
+     "outcome": "slipped",
+     "now": "Management now expects replacement demand for MHCV and passenger tyres to grow only in mid-single digits.",
+     "nowQuote": "In the near term, we expect replacement demand for MHCV to be mid-single digit.",
+     "nowPage": 2,
+     "quote": "I think so. We can expect high single-digit growth in replacement through FY '27.",
+     "page": 10,
+     "saidOn": "2026-01",
+     "url": "https://www.ceat.com/content/dam/ceat/ceat-revemp/financial-performance/call-transcripts/2026-01-20-ceat-q3fy26-earnings-call-transcript.pdf"
+    },
+    {
+     "promise": "CEAT would keep peak leverage below a debt-to-EBITDA of 3x and debt-to-equity of 1x.",
+     "by": null,
+     "outcome": "on track",
+     "now": "Consolidated debt-to-EBITDA stood at 1.6x, well within the stated cap.",
+     "nowQuote": "Our debt to EBITDA on a consolidated basis stood at a comfortable level of about 1.6x",
+     "nowPage": 7,
+     "quote": "we would not like to go beyond 3 and debt-equity beyond 1.",
+     "page": 12,
+     "saidOn": "2025-10",
+     "url": "https://www.ceat.com/content/dam/ceat/pdf/ceat-earnings-call-transcript-q2fy26.pdf"
+    },
+    {
+     "promise": "Management expected clarity on the US tariff situation by Q3 or Q4 of FY'26.",
+     "by": "Q3/Q4 FY26",
+     "outcome": null,
+     "now": null,
+     "nowQuote": "the applicable duty on auto components remains at 25% in addition to the original 4%, so total 29% on-road tyres, including TBR and PCR, this 29% applies.",
+     "nowPage": 5,
+     "quote": "We also think that we will arrive at some kind of clarity on the US tariff situation sometime during Q3 or Q4.",
+     "page": 5,
+     "saidOn": "2025-10",
+     "url": "https://www.ceat.com/content/dam/ceat/pdf/ceat-earnings-call-transcript-q2fy26.pdf"
+    }
+   ],
+   "shifts": [
+    {
+     "point": "Management first described CAMSO as immediately margin-accretive right after acquisition, but later calls reveal transition costs are instead dragging margins negative, with full value-chain margin benefit now pushed to FY'28.",
+     "quote": "We reaffirm our outlook that in the medium term this margin is going to be -- this business is going to be marginaccretive.",
+     "page": 4,
+     "saidOn": "2025-10",
+     "url": "https://www.ceat.com/content/dam/ceat/pdf/ceat-earnings-call-transcript-q2fy26.pdf"
+    },
+    {
+     "point": "Management once framed GST-led demand tailwinds as a structural, multi-year growth driver through FY'31, but the latest call instead leads with near-term risks like El Niño and West Asia disruption moderating demand.",
+     "quote": "likely to position the tire industry for a healthy single-digit growth through FY '31, i.e. next 5 years.",
+     "page": 2,
+     "saidOn": "2026-01",
+     "url": "https://www.ceat.com/content/dam/ceat/ceat-revemp/financial-performance/call-transcripts/2026-01-20-ceat-q3fy26-earnings-call-transcript.pdf"
+    }
+   ],
+   "dropped": 5
+  }
  },
  "web": {
-  "version": 1,
-  "readAt": "2026-12-24T04:35:43.720Z",
-  "searched": 8,
+  "version": 2,
+  "readAt": "2026-12-25T07:01:28.278Z",
+  "searched": 16,
   "unanswered": 0,
   "headlines": 130,
   "opened": 18,
@@ -261,131 +428,141 @@
   "reading": {
    "facts": [
     {
-     "what": "As of November 2026, CEAT had passed on less than 20% of the cumulative rise in raw-material costs to customers, Banerjee said.",
-     "so": "A large unrecovered cost gap means more price increases are likely, which could hit volumes or keep margins depressed.",
-     "kind": "pricing",
-     "quote": "CEAT has so far passed on less than 20% of the cumulative increase in raw material costs.",
-     "publisher": "CNBC TV18",
-     "date": "2026-11-12",
-     "url": "https://www.cnbctv18.com/market/earnings/ceat-tyre-price-hikes-raw-material-costs-margin-recovery-next-fiscal-q2-earnings-results-boardroom-alpha-article-20032185.htm",
-     "title": "CEAT expects more tyre price hikes as raw material costs stay high; margin recovery seen next fiscal"
-    },
-    {
-     "what": "CEAT's CEO said the company intends to hold prices even if raw-material costs fall, until margins normalise, rather than cutting prices to defend volume.",
-     "so": "This pricing discipline protects margin recovery but risks losing volume share to competitors willing to discount.",
-     "kind": "pricing",
-     "quote": "intend to hold on to the price until we recover to a normal level of operation if we can, given the competitive situation.",
-     "publisher": "Boardroom CXO",
-     "date": "2026-11-25",
-     "url": "https://boardroomcxo.com/article-arnab-banerjee-ceat-tyres",
-     "title": "CEAT's Profit Fell 96% in One Quarter. Arnab Banerjee Refused to Cut Prices."
-    },
-    {
-     "what": "CEAT's CFO said in October 2026 that losses at its European and North American marketing subsidiaries are largely attributable to the Camso business as it builds distribution infrastructure ahead of revenue.",
-     "so": "The acquisition is creating real cash losses abroad before any offsetting revenue or margin benefit shows up.",
+     "what": "CEAT converted a $24.5 million inter-company loan into equity for its Sri Lankan Camso subsidiary in October 2026.",
+     "so": "This cuts currency and interest-rate risk on the Sri Lankan plant but shows the overseas off-highway business still needs balance-sheet support.",
      "kind": "operations",
-     "quote": "The entire loss from the subsidiary companies is largely attributable to the Camso business,",
+     "quote": "CEAT has converted a $24.5 million (~₹234 crore) inter-company loan into equity for its Sri Lankan subsidiary, CEAT OHT Lanka (Private) Limited",
      "publisher": "Autocar Professional",
      "date": "2026-10-14",
      "url": "https://www.autocarpro.in/news/ceat-converts-$245-million-loan-to-equity-as-camso-off-highway-integration-reaches-85-percent-customer-migration-threshold-135247",
      "title": "CEAT Converts $24.5 Million Loan to Equity as Camso Off-Highway Integration Reaches 85% Customer Migration Threshold"
     },
     {
-     "what": "CEAT converted a $24.5 million (~₹234 crore) inter-company loan into equity for its Sri Lankan subsidiary, CEAT OHT Lanka, in October 2026.",
-     "so": "The restructuring reduces interest and currency risk but shows the Camso acquisition still needs balance-sheet support more than a year after the deal.",
-     "kind": "deal",
-     "quote": "CEAT has converted a $24.5 million (~₹234 crore) inter-company loan into equity for its Sri Lankan subsidiary, CEAT OHT Lanka (Private) Limited.",
+     "what": "CEAT expects to finish setting up upstream rubber-compound manufacturing in Sri Lanka by Q1 FY28, ending reliance on Michelin for sourcing.",
+     "so": "Manufacturing independence is needed before the off-highway business can earn full margins.",
+     "kind": "operations",
+     "quote": "We are in the process of setting up that upstream... by quarter one of next year, of manufacturing will get integrated",
      "publisher": "Autocar Professional",
      "date": "2026-10-14",
      "url": "https://www.autocarpro.in/news/ceat-converts-$245-million-loan-to-equity-as-camso-off-highway-integration-reaches-85-percent-customer-migration-threshold-135247",
      "title": "CEAT Converts $24.5 Million Loan to Equity as Camso Off-Highway Integration Reaches 85% Customer Migration Threshold"
     },
     {
-     "what": "Banerjee said CEAT continues to lead India's two-wheeler replacement tyre segment with nearly 40% market share.",
-     "so": "This dominant share is the core profit engine that funds the Camso and international expansion.",
-     "kind": "competition",
-     "quote": "CEAT continues to lead India's two-wheeler replacement tyre segment with nearly 40% market share while maintaining its position in the passenger vehicle tyre market.",
-     "publisher": "CNBC TV18",
-     "date": "2026-11-12",
-     "url": "https://www.cnbctv18.com/market/earnings/ceat-tyre-price-hikes-raw-material-costs-margin-recovery-next-fiscal-q2-earnings-results-boardroom-alpha-article-20032185.htm",
-     "title": "CEAT expects more tyre price hikes as raw material costs stay high; margin recovery seen next fiscal"
+     "what": "CEAT plans to raise tyre prices 4-6% this quarter (October 2026), with commercial-category hikes around 6%, CEO Arnab Banerjee said.",
+     "so": "Repeated price hikes show the company still cannot fully cover raw-material inflation and risks further margin pressure or demand pushback.",
+     "kind": "pricing",
+     "quote": "We are expecting about 4-5 per cent. In the commercial category, it will be a little bit more, about 6 per cent",
+     "publisher": "The Economic Times",
+     "date": "2026-10-14",
+     "url": "https://m.economictimes.com/industry/auto/tyres/ceat-to-hike-tyre-prices-by-4-6-pc-this-quarter-amid-increased-raw-material-costs/articleshow/134947618.cms",
+     "title": "CEAT to hike tyre prices by 4-6 pc this quarter amid increased raw material costs"
     },
     {
-     "what": "Banerjee said the four-wheeler tyre market is highly competitive with new entrants, and CEAT is only holding its number two or three position with no gain or loss in the quarter.",
-     "so": "New competition in passenger cars limits CEAT's ability to raise prices or grow share in that segment.",
-     "kind": "competition",
-     "quote": "In four-wheelers, it's a highly competitive market with the entry of new players, and we are holding on to our share at the number two or number three level.",
-     "publisher": "CNBC TV18",
-     "date": "2026-11-12",
-     "url": "https://www.cnbctv18.com/market/earnings/ceat-tyre-price-hikes-raw-material-costs-margin-recovery-next-fiscal-q2-earnings-results-boardroom-alpha-article-20032185.htm",
-     "title": "CEAT expects more tyre price hikes as raw material costs stay high; margin recovery seen next fiscal"
+     "what": "CEAT's Q2 FY27 net profit fell to Rs 112 crore from Rs 186 crore a year earlier as operating margin fell 403 basis points to 9.5%, reported in October 2026.",
+     "so": "This shows raw-material inflation is still outpacing price hikes, pressuring profitability despite revenue growth.",
+     "kind": "operations",
+     "quote": "The company's net profit, however, fell to Rs 112 crore from Rs 186 crore in the year-ago period as its operating profit margin declined by 403 basis points to 9.5 per cent",
+     "publisher": "The Economic Times",
+     "date": "2026-10-14",
+     "url": "https://m.economictimes.com/industry/auto/tyres/ceat-to-hike-tyre-prices-by-4-6-pc-this-quarter-amid-increased-raw-material-costs/articleshow/134947618.cms",
+     "title": "CEAT to hike tyre prices by 4-6 pc this quarter amid increased raw material costs"
     },
     {
-     "what": "The CCI's Director General had concluded CEAT engaged in cartelisation in a Haryana Roadways tyre tender, though the CCI ultimately cleared CEAT of the charge in August 2026.",
-     "so": "The episode shows CEAT has been investigated for collusion in a public-sector tender even though no penalty resulted.",
-     "kind": "dispute",
-     "quote": "CCI consequently found no contravention by J. K. Tyre and CEAT and held that liability under Section 48 did not arise against Dr. Raghupati Singhania or Shri Anant Vardhan Goenka.",
-     "publisher": "TaxGuru",
-     "date": "2026-08-22",
-     "url": "https://taxguru.in/corporate-law/cci-penalises-tyre-agents-bid-rigging-clears-jk-tyre-ceat.html",
-     "title": "CCI Penalises Tyre Agents for Bid Rigging; Clears JK Tyre, CEAT"
-    },
-    {
-     "what": "Banerjee said in July 2026 that the West Asia market, about 12-13% of CEAT's international sales, remains disturbed and unpredictable due to the regional conflict.",
-     "so": "A meaningful slice of export revenue is exposed to geopolitical disruption outside the company's control.",
-     "kind": "demand",
-     "quote": "the West Asia market, which accounts for about 12-13 per cent of the company's international sales, is disturbed and \"it is on and off.\"",
-     "publisher": "Business Standard",
-     "date": "2026-07-19",
-     "url": "https://www.business-standard.com/companies/news/expect-strong-double-digit-growth-in-fy27-bullish-on-domestic-demand-ceat-md-ceo-arnab-banerjee-126071900166_1.html",
-     "title": "Ceat expects strong double-digit FY27 growth despite West Asia disruptions"
-    },
-    {
-     "what": "CEAT's CFO said in October 2026 that commercial-vehicle operators are price-sensitive and may postpone tyre replacements as repeated price hikes risk suppressing demand.",
-     "so": "The company's own pricing strategy carries a risk of eroding replacement volumes in its commercial tyre business.",
-     "kind": "demand",
-     "quote": "Commercial-vehicle operators are price-sensitive and may postpone replacements. Repeated increases risk suppressing demand.",
+     "what": "CEAT's CFO Kumar Subbiah expects the Camso off-highway business to reach EBITDA break-even or a slightly positive margin by March 2027.",
+     "so": "This is a concrete date management is setting for when the loss-making acquisition stops dragging consolidated earnings.",
+     "kind": "operations",
+     "quote": "Subbiah expects the business to reach EBITDA break-even or a marginally positive margin by March 2027",
      "publisher": "BusinessLine",
      "date": "2026-10-16",
      "url": "https://www.thehindubusinessline.com/companies/ceats-camso-acquisition-targets-ebitda-break-even-by-march-2027-ceat-cfo-ed-kumar-subbiah/article71585176.ece",
      "title": "CEAT expects Camso Acquisition to break even by march 2027: Kumar Subbiah"
     },
     {
-     "what": "CEAT's chief marketing officer said in December 2026 that Tyre-as-a-Service has limited near-term scalability because it requires sophisticated vehicle and tyre tracking infrastructure that India lacks.",
-     "so": "A potential new revenue model is not yet viable, limiting diversification away from traditional tyre sales in the near term.",
-     "kind": "strategy",
-     "quote": "You need a very sophisticated way to track the vehicle and track the tyre,",
-     "publisher": "BusinessLine",
-     "date": "2026-12-07",
-     "url": "https://www.thehindubusinessline.com/companies/ceat-bets-on-common-ice-ev-tyres-sees-hurdles-in-tyre-as-a-service/article71783381.ece",
-     "title": "CEAT bets on common ICE-EV tyres, sees hurdles in Tyre-as-a-Service"
-    },
-    {
-     "what": "CEAT's CMO said in December 2026 that every new tyre platform the company develops from now on will be EV-ready, merging ICE and EV tyre lines.",
-     "so": "This reduces the need for separate EV-specific product lines but means CEAT's product strategy is betting on common platforms rather than specialised EV tyres.",
-     "kind": "strategy",
-     "quote": "Every platform that we come up with from henceforth will all be EV-ready,",
-     "publisher": "BusinessLine",
-     "date": "2026-12-07",
-     "url": "https://www.thehindubusinessline.com/companies/ceat-bets-on-common-ice-ev-tyres-sees-hurdles-in-tyre-as-a-service/article71783381.ece",
-     "title": "CEAT bets on common ICE-EV tyres, sees hurdles in Tyre-as-a-Service"
-    },
-    {
-     "what": "CEAT's Sri Lankan Camso plant was operating at less than 50% capacity utilisation as of October 2026, per Motilal Oswal's note on management commentary.",
-     "so": "Significant spare capacity shows the Camso business has not yet reached the scale needed to justify the acquisition's cost.",
+     "what": "CEAT's FY27 capex guidance remains around Rs 1,400 crore despite margin pressure, and debt rose about Rs 400 crore in Q2 FY27.",
+     "so": "Continuing high capex while margins are squeezed raises CEAT's leverage and financial risk.",
      "kind": "operations",
-     "quote": "The Sri Lankan plant is currently operating at less than 50% capacity utilization, providing headroom to accommodate incremental demand.",
-     "publisher": "Motilal Oswal note",
+     "quote": "Our FY27 capex guidance remains around ₹1,400 crore because capacity utilisation is high. Debt increased approximately ₹400 crore during Q2",
+     "publisher": "BusinessLine",
      "date": "2026-10-16",
-     "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016065358_CEAT-1610026-moti.pdf",
-     "title": "Buy CEAT; target of Rs 3734: Motilal Oswal"
+     "url": "https://www.thehindubusinessline.com/companies/ceats-camso-acquisition-targets-ebitda-break-even-by-march-2027-ceat-cfo-ed-kumar-subbiah/article71585176.ece",
+     "title": "CEAT expects Camso Acquisition to break even by march 2027: Kumar Subbiah"
+    },
+    {
+     "what": "CEAT is developing common ICE-EV tyre platforms, with CMO Lakshmi Narayanan saying every future platform will be 'EV-ready', while seeing little near-term scalability for Tyre-as-a-Service due to lack of tracking infrastructure in India.",
+     "so": "This shapes CEAT's product-development costs and signals it is not yet pursuing usage-based revenue models that some global rivals offer.",
+     "kind": "strategy",
+     "quote": "You need a very sophisticated way to track the vehicle and track the tyre",
+     "publisher": "BusinessLine",
+     "date": "2026-12-07",
+     "url": "https://www.thehindubusinessline.com/companies/ceat-bets-on-common-ice-ev-tyres-sees-hurdles-in-tyre-as-a-service/article71783381.ece",
+     "title": "CEAT bets on common ICE-EV tyres, sees hurdles in Tyre-as-a-Service"
+    },
+    {
+     "what": "CEAT's Narayanan said the Camso integration priority is to stabilise operations first, with further strategic moves only 'post-2028'.",
+     "so": "This pushes out the timeline for CEAT to capture the full value of the Camso brand and categories.",
+     "kind": "strategy",
+     "quote": "The idea is to first stabilise the operations and look forward to maybe post-2028",
+     "publisher": "BusinessLine",
+     "date": "2026-12-07",
+     "url": "https://www.thehindubusinessline.com/companies/ceat-bets-on-common-ice-ev-tyres-sees-hurdles-in-tyre-as-a-service/article71783381.ece",
+     "title": "CEAT bets on common ICE-EV tyres, sees hurdles in Tyre-as-a-Service"
+    },
+    {
+     "what": "CEAT paid Rs 1,185.56 crore for the Camso business excluding brand and finished goods, with the Camso trademark valued separately at Rs 387.55 crore to transfer after three years.",
+     "so": "The staged payment structure means CEAT's reported acquisition cost understates total committed spending on Camso.",
+     "kind": "deal",
+     "quote": "Ceat paid ₹1,185.56 crore for the Camso business, excluding the brand and finished goods. The Camso trademark and usage rights, valued at another ₹387.55 crore, will be …",
+     "publisher": "Business Standard",
+     "date": "2026-07-27",
+     "url": "https://www.business-standard.com/companies/news/ceat-sees-camso-overseas-mkts-driving-fy27-growth-despite-cost-pressures-126072700781_1.html",
+     "title": "Camso, premium push put tyremaker Ceat on growth track; costs cloud FY27"
+    },
+    {
+     "what": "CEAT's consolidated gross debt rose 56% to Rs 3,010.79 crore in FY26 and gearing rose to 37% from 30%, driven by Camso investment and capex.",
+     "so": "Rising leverage from the acquisition raises financial risk if Camso's turnaround is delayed.",
+     "kind": "operations",
+     "quote": "consolidated gross debt rose 56 per cent to ₹3,010.79 crore in FY26. Net debt increased to ₹2,971.26 crore from ₹1,880.41 crore, and the gearing ratio rose to 37 per cent from 30 …",
+     "publisher": "Business Standard",
+     "date": "2026-07-27",
+     "url": "https://www.business-standard.com/companies/news/ceat-sees-camso-overseas-mkts-driving-fy27-growth-despite-cost-pressures-126072700781_1.html",
+     "title": "Camso, premium push put tyremaker Ceat on growth track; costs cloud FY27"
+    },
+    {
+     "what": "CEAT has not invoked force majeure on its international order book despite the West Asia conflict, as it did not during Covid either, risking order cancellations.",
+     "so": "This exposes CEAT to continuing to supply at old, unprofitable prices on existing contracts rather than repricing them.",
+     "kind": "operations",
+     "quote": "It may lead to some order cancellations. So we have not done it yet",
+     "publisher": "Forbes India",
+     "date": "2026-05-07",
+     "url": "https://www.forbesindia.com/article/news/war-may-shrink-tyre-demand-ceat-md/2993738/1",
+     "title": "War may shrink tyre demand: CEAT MD"
+    },
+    {
+     "what": "CEAT's CEO said the company would hold prices even if raw material costs fell later, rather than discount to defend volumes.",
+     "so": "This signals management will prioritize margin recovery over market share in the near term, a strategic bet that could cede volume to rivals if they discount.",
+     "kind": "strategy",
+     "quote": "Even if raw material prices fell later in the year, he said CEAT would \"intend to hold on to the price until we recover to a normal level of operation if we can, given the …",
+     "publisher": "Boardroom CXO",
+     "date": "2026-11-25",
+     "url": "https://boardroomcxo.com/article-arnab-banerjee-ceat-tyres",
+     "title": "CEAT's Profit Fell 96% in One Quarter. Arnab Banerjee Refused to Cut Prices."
+    },
+    {
+     "what": "Apollo Tyres said it has been the market leader in TBR price increases, taking 13-14% hikes in that category and leading the overall industry pricing cycle, per its November 2026 earnings call.",
+     "so": "If the largest rival leads pricing, CEAT's ability to raise prices independently without losing share is constrained.",
+     "kind": "competition",
+     "quote": "specifically on TBR, we have been the market leaders on price increases and the timing of it... Till now in TBR, we have taken around between 13% to 14% price increase",
+     "publisher": "Apollo Tyres con-call",
+     "date": "2026-11",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/23690c5f-ed4e-4335-8138-aa90cd4547d4.pdf",
+     "title": "Apollo Tyres earnings call"
     }
    ],
    "brokers": [
     {
      "who": "Motilal Oswal",
-     "view": "Raised FY27 earnings estimates by about 14% after CEAT's margin beat expectations, and expects control of the entire Camso value chain in FY28 plus its ramp-up to drive margin recovery, setting its target on 17x FY28E earnings.",
-     "quote": "Due to better-than-expected performance this quarter, we raise our FY27E earnings by ~14%. We reiterate our BUY rating on the stock with a TP of INR3,734 (based on ~17x FY28E EPS).",
+     "view": "Worries that CEAT's gross margin gap of 6-8% still needs to be bridged even after price hikes, given further raw material inflation expected in Q3.",
+     "quote": "Despite pricing actions, a gross margin gap of approximately 6-8% needs to be bridged, in addition to the further raw material inflation expected in 3Q",
      "publisher": "Motilal Oswal note",
      "date": "2026-10-16",
      "url": "https://images.moneycontrol.com/static-mcnews/2026/10/20261016065358_CEAT-1610026-moti.pdf",
@@ -393,33 +570,24 @@
     },
     {
      "who": "ICICI Securities",
-     "view": "Upgraded CEAT to Buy believing margins bottomed out in Q1 FY27, but flagged raw-material basket volatility as the key near-term risk to that thesis.",
-     "quote": "Upgrade to BUY, from Add, with a revised TP of INR 4,300 (vs. INR 4,200), based on 15x FY28E EPS. Volatility in RM basket remains a key near-term monitorable.",
+     "view": "Flags downside risks of continued raw material cost increases without adequate price hikes, and delay in CAMSO ramp-up continuing to drag performance.",
+     "quote": "Consistent increase in RM basket and inability to take adequate price hikes could have a higher-than-expected impact profitability. Delay in ramp-up of CAMSO could continue to …",
      "publisher": "ICICI Securities note",
      "date": "2026-07-20",
      "url": "https://images.moneycontrol.com/static-mcnews/2026/07/20260720065736_CEAT-2007026-icici.pdf",
      "title": "Buy CEAT; target of Rs 4300: ICICI Securities"
     },
     {
-     "who": "Emkay",
-     "view": "Expects Camso's financial benefits to be delayed because customer migration is still incomplete, with startup costs and underabsorption weighing on profit until FY28.",
-     "quote": "Camso's recovery is expected to be back-ended as customer migration progresses, 60% completed in 1Q; 90% by September, with startup costs and underabsorption weighing on FY27 …",
-     "publisher": "Livemint",
-     "date": "2026-09-11",
-     "url": "https://www.livemint.com/companies/news/ceat-tyres-dual-brand-strategy-camso-acquisition-arnab-banerjee-11789036742497.html",
-     "title": "Ceat bets on dual-brand strategy after acquiring Camso"
-    },
-    {
-     "who": "Emkay",
-     "view": "Assumes a healthy demand outlook across segments and margin improvement in the second half from tight industry demand-supply conditions to justify its multi-year growth forecasts for CEAT.",
-     "quote": "we build in ~14%/15%/17% revenue/earnings before interest, taxes, depreciation, and amortization/profit after tax CAGR over FY26-29E",
-     "publisher": "Livemint",
-     "date": "2026-09-11",
-     "url": "https://www.livemint.com/companies/news/ceat-tyres-dual-brand-strategy-camso-acquisition-arnab-banerjee-11789036742497.html",
-     "title": "Ceat bets on dual-brand strategy after acquiring Camso"
+     "who": "Equirus Securities",
+     "view": "Warns that FY27 margin pressure will re-emerge across Indian tyre makers including CEAT as natural rubber and crude prices rise and the rupee depreciates, even as capex commitments stay elevated for capacity expansion.",
+     "quote": "the depreciation of the Indian Rupee from around Rs 86 to Rs 94 per US Dollar is expected to increase imported raw material expenses for domestic manufacturers",
+     "publisher": "Autocar Professional",
+     "date": "2026-07-29",
+     "url": "https://www.autocarpro.in/news/indian-tyre-makers-face-fy27-margin-pressure-and-higher-capex-outlay-report-133783",
+     "title": "Indian Tyre Makers Face FY27 Margin Pressure and Higher Capex Outlay: Report"
     }
    ],
-   "dropped": 6
+   "dropped": 15
   }
  }
 }
