@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-24T23:50:29.601Z",
+ "newsCapturedAt": "2026-12-25T00:50:32.758Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,7 +1309,7 @@
    ]
   },
   "AI": {
-   "count": 446,
+   "count": 445,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/india-inc-finds-human-judgement-precious-as-ai-seeps-in/articleshow/137026257.cms",
@@ -2383,7 +2383,7 @@
    ]
   },
   "Traveltech": {
-   "count": 40,
+   "count": 39,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/economy/news/goa-s-tourism-pitch-runs-into-a-last-mile-problem-over-fares-infra-gaps-126122401353_1.html",
@@ -5193,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-24T23:51:37.822Z"
+ "generatedAt": "2026-12-25T00:51:41.596Z"
 }
