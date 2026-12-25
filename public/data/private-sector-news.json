@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T17:30:31.443Z",
+ "newsCapturedAt": "2026-12-25T17:50:23.381Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
    "count": 87,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/fraud-prevention-rbi-brings-10-digital-payment-circulars-under-one-regulatory-framework-fastag-upi-qr-codes-covered-11798213898650.html",
+     "title": "Fraud prevention: RBI brings 10 digital payment circulars under one regulatory framework; FASTag, UPI, QR codes covered",
+     "url": "https://www.livemint.com/money/personal-finance/fraud-prevention-rbi-brings-10-digital-payment-circulars-under-one-regulatory-framework-fastag-upi-qr-codes-covered-11798213898650.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T17:17:53.000Z",
+     "firstSeenAt": "2026-12-25T17:50:23.381Z",
+     "term": "UPI"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
      "title": "RBI sounds out gold loan NBFCs on regulatory relief amid price correction",
@@ -268,15 +277,6 @@
      "at": "2026-12-19T08:59:09.000Z",
      "firstSeenAt": "2026-12-19T10:10:04.450Z",
      "term": "Digital Lending"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/you-pay-3-gst-face-buy-sell-price-gap-and-have-no-sebi-protection-is-buying-digital-gold-via-upi-really-worth-it-11797660064203.html",
-     "title": "You pay 3% GST, face buy-sell price gap and have no SEBI protection | Is buying digital gold via UPI really worth it?",
-     "url": "https://www.livemint.com/money/personal-finance/you-pay-3-gst-face-buy-sell-price-gap-and-have-no-sebi-protection-is-buying-digital-gold-via-upi-really-worth-it-11797660064203.html",
-     "publisher": "Mint",
-     "at": "2026-12-19T06:32:58.000Z",
-     "firstSeenAt": "2026-12-19T08:11:28.929Z",
-     "term": "UPI"
     }
    ]
   },
@@ -1321,6 +1321,15 @@
    "count": 453,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/world-news/china-warns-of-chaos-if-trump-signs-ai-chip-export-control-bill-126122500814_1.html",
+     "title": "China warns of 'chaos' if Trump signs AI chip export control Bill",
+     "url": "https://www.business-standard.com/world-news/china-warns-of-chaos-if-trump-signs-ai-chip-export-control-bill-126122500814_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T16:58:51.000Z",
+     "firstSeenAt": "2026-12-25T17:50:23.381Z",
+     "term": "AI"
+    },
+    {
      "id": "business-standard:www.business-standard.com/world-news/pope-leo-xiv-flags-ai-challenges-in-christmas-appeal-for-human-dignity-126122500448_1.html",
      "title": "Pope Leo XIV flags AI challenges in Christmas appeal for human dignity",
      "url": "https://www.business-standard.com/world-news/pope-leo-xiv-flags-ai-challenges-in-christmas-appeal-for-human-dignity-126122500448_1.html",
@@ -1579,15 +1588,6 @@
      "publisher": "Investing.com",
      "at": "2026-12-24T08:50:00.000Z",
      "firstSeenAt": "2026-12-24T09:50:23.495Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/in-2026-ai-went-from-doing-chores-to-draining-wallets-then-threw-a-wedding-126122400148_1.html",
-     "title": "In 2026 AI went from doing chores to draining wallets, then threw a wedding",
-     "url": "https://www.business-standard.com/technology/tech-news/in-2026-ai-went-from-doing-chores-to-draining-wallets-then-threw-a-wedding-126122400148_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T06:55:54.000Z",
-     "firstSeenAt": "2026-12-24T07:50:25.875Z",
      "term": "AI"
     }
    ]
@@ -1891,8 +1891,17 @@
    ]
   },
   "Deeptech": {
-   "count": 25,
+   "count": 26,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/from-laboratories-to-markets-the-hard-road-ahead-for-indian-deeptech-126122500795_1.html",
+     "title": "From laboratories to markets: The hard road ahead for Indian deeptech",
+     "url": "https://www.business-standard.com/technology/tech-news/from-laboratories-to-markets-the-hard-road-ahead-for-indian-deeptech-126122500795_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T16:39:53.000Z",
+     "firstSeenAt": "2026-12-25T17:50:23.381Z",
+     "term": "deeptech"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/unacademy-co-founders-roman-saini-sumit-jain-launch-longshot-capital-rs-700-cr-fund-to-back-ai-and-deeptech-startups-11798203187162.html",
      "title": "Unacademy co-founders Roman Saini, Sumit Jain launch Longshot Capital;  ₹700 cr fund to back AI and deeptech startups",
@@ -5238,5 +5247,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T17:31:39.090Z"
+ "generatedAt": "2026-12-25T17:51:34.120Z"
 }
