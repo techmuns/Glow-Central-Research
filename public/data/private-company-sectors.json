@@ -4946,7 +4946,7 @@
    },
    "19yearold": {
     "name": "19-year-old",
-    "at": "2026-12-18T16:29:44.761Z",
+    "at": "2026-12-25T17:11:23.346Z",
     "result": "refused",
     "why": "the quote is not in the cited page"
    },
@@ -5154,6 +5154,6 @@
     "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-25T16:11:21.524Z"
+  "lastRunAt": "2026-12-25T17:11:23.346Z"
  }
 }
