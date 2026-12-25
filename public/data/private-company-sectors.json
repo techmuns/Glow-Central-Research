@@ -4443,6 +4443,12 @@
    "why": "This is a preferential warrant issue by a listed company (BSE:VEDAVAAG), not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-25T05:26:29.336Z"
+  },
+  "295acrecampusintirupati": {
+   "name": "295-acre campus in Tirupati",
+   "why": "The headline describes Skyroot investing in its own facility, not a funding deal into a startup named after the campus",
+   "method": "auto",
+   "checkedAt": "2026-12-25T16:11:21.524Z"
   }
  },
  "notFound": {
@@ -5141,8 +5147,13 @@
     "at": "2026-12-25T13:15:30.166Z",
     "result": "not-found",
     "why": "Sources only give the headline about a 19-year-old's AI startup funding, without describing what the company actually builds."
+   },
+   "295acrecampusintirupati": {
+    "name": "295-acre campus in Tirupati",
+    "at": "2026-12-25T16:11:21.524Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-25T13:15:30.166Z"
+  "lastRunAt": "2026-12-25T16:11:21.524Z"
  }
 }
