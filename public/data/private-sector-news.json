@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T20:52:18.966Z",
+ "newsCapturedAt": "2026-12-25T21:52:04.876Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 454,
+   "count": 453,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/criminal-mastermind-or-maths-whizz-how-ai-confounded-us-all-in-2026-126122600011_1.html",
@@ -5256,5 +5256,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T20:53:27.065Z"
+ "generatedAt": "2026-12-25T21:53:15.033Z"
 }
