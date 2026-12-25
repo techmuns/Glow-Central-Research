@@ -1,0 +1,532 @@
+{
+ "schema": 1,
+ "ticker": "GRWRHITECH",
+ "name": "Garware Hi Tech Films",
+ "updatedAt": "2026-12-25T10:21:07.050Z",
+ "annual": {
+  "version": 1,
+  "readAt": "2026-12-25T10:21:07.050Z",
+  "filed": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/a7d7cfd8-ea30-4854-bbf1-d7b82c56ef19.pdf",
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/a7d7cfd8-ea30-4854-bbf1-d7b82c56ef19.pdf",
+  "year": 2026,
+  "pagesInReport": 210,
+  "pagesRead": 22,
+  "searches": [
+   "Garware Hi-Tech Films Dubai subsidiary incorporation",
+   "Garware Hi-Tech Films PTA MEG raw material cost",
+   "Garware Hi-Tech Films exports Middle East Eastern Europe",
+   "Garware Hi-Tech Films income tax demand AY 2020-21",
+   "Garware Hi-Tech Films EPCG export obligation",
+   "Garware Hi-Tech Films CARE AA rating",
+   "Garware Hi-Tech Films Global Hi-Tech Films USA subsidiary",
+   "Garware Hi-Tech Films forward contracts currency hedging"
+  ],
+  "reading": {
+   "year": "FY26",
+   "earns": [],
+   "edge": [
+    {
+     "point": "Company says it kept growing exports even with geopolitical disruption in two regions",
+     "quote": "The Company has successfully improved its exports despite geopolitical challenges posed by the Middle East and Eastern Europe.",
+     "page": 52
+    }
+   ],
+   "aims": [
+    {
+     "aim": "Incorporate a wholly owned subsidiary in Dubai, UAE",
+     "by": null,
+     "quote": "The Board at its meeting held on January 22, 2026, considered and approved the incorporation of a wholly owned subsidiary in Dubai, UAE which is in process of incorporation.",
+     "page": 66
+    }
+   ],
+   "owed": [
+    {
+     "point": "Bank counter-guarantees outstanding to third parties",
+     "quote": "The Company has given counter-guarantees for ` 60.58 Crores (March 31, 2025: ` 60.24 Crores) to banks in respect of guarantees given by the banks to third parties for purchase of equipments, supply of goods, clearance of goods from customs, excise bonds, etc.",
+     "page": 143
+    },
+    {
+     "point": "Letters of credit open for material and equipment purchases",
+     "quote": "Letters of Credit opened on behalf of the Company by Banks for purchase of materials and equipment amount to ` 83.25 Crores (March 31, 2025: ` 42.76 Crores).",
+     "page": 143
+    },
+    {
+     "point": "Capital commitments on contracts not yet executed, partly advanced",
+     "quote": "Estimated amount of contracts remaining to be executed on capital account and not provided for ` 65.60 Crores (March 31, 2025: ` 119.52 Crores) against which an advance of ` 27.97 Crores (March 31, 2025: ` 25.69 crores) has been paid.",
+     "page": 143
+    },
+    {
+     "point": "Income tax department demands disputed for two assessment years",
+     "quote": "During the year Income Tax Department has raised demand in respect of AY 2019-20 & AY 2020-21 amounting to ` 0.25 Crores and ` 18.37 Crores respectively.",
+     "page": 143
+    }
+   ],
+   "admits": [
+    {
+     "point": "Company disputes the tax demand rather than accepting it, citing clerical mistakes",
+     "quote": "The Company has filed rectification application u/s 154 of the income tax Act 1961 as there are certain mistakes apparent from the record while raising demand by the department.",
+     "page": 143
+    }
+   ],
+   "depends": [
+    {
+     "point": "Key raw materials for films are derived from crude oil, exposing costs to oil price swings",
+     "quote": "The Company's major raw materials, PTA and MEG, are derived from crude oil.",
+     "page": 52
+    },
+    {
+     "point": "Significant reliance on export revenue creates currency exposure",
+     "quote": "Given the Company's significant export revenues, it is exposed to currency fluctuations.",
+     "page": 52
+    }
+   ],
+   "flags": [
+    {
+     "point": "Auditors flagged contingent liabilities from regulatory disputes as a key audit matter requiring judgment",
+     "quote": "The Company is involved in various disputes with regulatory authorities and others for which final outcomes cannot be easily predicted.",
+     "page": 108
+    },
+    {
+     "point": "Auditor composition changed from the prior year's joint auditors",
+     "quote": "The Standalone Financial Statements for the year ended 31st March 2025 was audited by the joint auditors of the Company, one of them were the predecessor audit firm",
+     "page": 109
+    }
+   ],
+   "dropped": 0,
+   "refused": {}
+  }
+ },
+ "deck": {
+  "version": 3,
+  "readAt": "2026-12-25T10:21:07.050Z",
+  "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3476bd5c-d717-461f-9d58-503c2d9b3ee2.pdf",
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/3476bd5c-d717-461f-9d58-503c2d9b3ee2.pdf",
+  "filedOn": "2026-10",
+  "reading": {
+   "period": "Q2 & H1 FY27",
+   "segments": [
+    {
+     "name": "Consumer Product Division (CPD)",
+     "what": "Sells value-added specialty films such as Sun Control Film, Paint Protection Film and Garware Home Solutions, largely export-oriented.",
+     "size": "73% of Revenue",
+     "trend": "Revenue CAGR 17% (FY21-FY26)",
+     "quote": "Consumer Product Division (CPD) 73%* of Revenue • Revenue CAGR 17%* (FY21-FY26)",
+     "page": 13
+    },
+    {
+     "name": "Industrial Product Division (IPD)",
+     "what": "Sells commodity/industrial films such as shrink film, electrical insulation film and release liners to industrial customers.",
+     "size": "27% of Revenue",
+     "trend": null,
+     "quote": "Industrial Product Division (IPD) 27%* of Revenue",
+     "page": 13
+    }
+   ],
+   "position": [
+    {
+     "point": "Shrink film market share in India has stayed flat at about 70%, not rising.",
+     "quote": "Leading player in India's shrink film market with ~70% market share with multiple products",
+     "page": 19
+    },
+    {
+     "point": "Export share of revenue has fallen from 77% in FY22 to 70% in FY26.",
+     "quote": "77% 75% 78% 73% 70%",
+     "page": 24
+    },
+    {
+     "point": "Global Application Studio (GAS) network is being expanded as current footprint (250+) is below its own target of 300.",
+     "quote": "GAS and PPF Distributors Current 250+ Target 300",
+     "page": 19
+    }
+   ],
+   "wins": [
+    {
+     "who": "Lubrizol",
+     "what": "Strategic technology partnership to build a TPU extrusion platform with ₹118 Cr investment, for backward integration into PPF.",
+     "quote": "GHFL × Lubrizol: Building India's Defining TPU Platform ... ₹118 Cr TPU extrusion platform investment",
+     "page": 9
+    },
+    {
+     "who": "PDLC Films",
+     "what": "New product entry into smart architecture glass films, retrofit-led, targeting glass manufacturers and commercial segments.",
+     "quote": "Entering a New Growth Vertical - PDLC Films for Smart Architecture",
+     "page": 10
+    },
+    {
+     "who": "Bajaj Finance",
+     "what": "First-in-class financing scheme tie-up to support automotive PPF sales.",
+     "quote": "First‐in‐Class initiatives of Bajaj Finance scheme, partnership with Insurance Dekho",
+     "page": 16
+    },
+    {
+     "who": "Garware Home Solutions",
+     "what": "First-in-class 100% D2C architectural film studio model launched in India, scaled from pilot to 50 studios.",
+     "quote": "Garware Home Solutions Pilot Launch 6 Studios 14 Studios 50 Studios >200 Studios (100% D2C Arch.)",
+     "page": 11
+    },
+    {
+     "who": "GARNEST",
+     "what": "Proprietary software launched to deliver pre-cut PPF patterns designed for Indian vehicles.",
+     "quote": "GARNEST a Proprietary software to deliver pre-cut PPF patterns designed for Indian vehicles",
+     "page": 16
+    }
+   ],
+   "tension": [
+    {
+     "point": "Organic sales growth collapsed to near-zero in FY26 due to tariffs, well below the FY25 and H1FY27 rates and the >20% medium-term target.",
+     "quote": "Organic sales growth 25.8% FY25 Actual, 0.5%* FY26 Actual, 25% H1FY27 Actual, >20% FY27E ... *Tariff related impact",
+     "page": 11
+    },
+    {
+     "point": "H1FY27 ROCE of 32% is annualised and adjusted for a large revaluation reserve, making it not directly comparable to prior full-year ROCE figures.",
+     "quote": "ROCE (%) 27% 23% 32%** >25% >25% ... ** Annualised ROCE Adjusted for Revaluation reserve of ₹ 764 Cr",
+     "page": 11
+    },
+    {
+     "point": "Current ratio has declined over the five years shown, from 4.4x in FY22 to 3.5x in FY26.",
+     "quote": "Current Ratio (x) 4.4 4.3 4.4 3.8 3.5",
+     "page": 24
+    }
+   ],
+   "plans": [
+    {
+     "plan": "TPU extrusion line to become operational, enabling backward integration for PPF and new specialty film applications.",
+     "when": "Q3 FY27",
+     "quote": "With the TPU line expected to become operational in Q3 FY27 and further capacity additions underway",
+     "page": 6
+    },
+    {
+     "plan": "Raise FY27 EBITDA margin guidance and reaffirm FY27 revenue target.",
+     "when": "FY27",
+     "quote": "Raises FY27 EBITDA Margin Guidance to 27% ±2% FY27 revenue target of ₹2,500 Cr+ reaffirmed",
+     "page": 11
+    },
+    {
+     "plan": "Debottlenecking of old SCF lines to add capacity, with estimated capex of ₹192 Cr.",
+     "when": "H1 FY28",
+     "quote": "2028: Estimated SCF Line Debottlenecking of old SCF lines (H1 FY28) Estimated Capex of 192Cr",
+     "page": 15
+    },
+    {
+     "plan": "Expand Garware Application Studios in India plus US and MENA regions from 250+ India +11 US&MENA to over 400 by FY28-31.",
+     "when": "FY28-31",
+     "quote": "Garware Application Studios (GAS) 250+ India +11 US & MENA ... >400 India +US+ MENA",
+     "page": 11
+    },
+    {
+     "plan": "Scale Garware Home Solutions studios from 50 to over 200.",
+     "when": "FY28-31 medium-term commitments",
+     "quote": "Garware Home Solutions 50 Studios >200 Studios",
+     "page": 11
+    }
+   ],
+   "dropped": 2
+  }
+ },
+ "promises": {
+  "version": 1,
+  "readAt": "2026-12-25T10:21:07.050Z",
+  "filed": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=b986e278-9f48-4d13-a0c3-f5e2025f8588.pdf",
+  "latest": "2026-10",
+  "calls": 3,
+  "reading": {
+   "promises": [
+    {
+     "promise": "TPU manufacturing line to be commissioned by October 2026",
+     "by": "October 2026",
+     "outcome": "on track",
+     "now": "Management says the TPU line remains on track for commissioning in Q3 FY27.",
+     "nowQuote": "Our thermoplastic polyurethane or TPU film line remains on track for commissioning in Q3 FY27.",
+     "nowPage": 4,
+     "quote": "The upcoming TPU manufacturing line, which will be commissioned by October 2026, will further strengthen our backward integration and innovation capabilities with 25% of the capacity earmarked for new generation products.",
+     "page": 4,
+     "saidOn": "2026-02",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/1450fc26-1446-4cd3-aceb-2f190946d0e5.pdf"
+    },
+    {
+     "promise": "Middle East sales to grow to $20-22 million this year via the new UAE subsidiary",
+     "by": "FY27",
+     "outcome": "slipped",
+     "now": "Management says performance was achieved despite a slowdown in the Middle East, without repeating the earlier dollar target.",
+     "nowQuote": "This performance was achieved despite geopolitical headwinds and a slowdown in the Middle East.",
+     "nowPage": 3,
+     "quote": "we are targeting $20 million to $22 million in -- during this year, right?",
+     "page": 8,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ee34c558-2648-4791-9b38-10dc6acdba8e.pdf"
+    },
+    {
+     "promise": "Garware Home Solutions to scale to 50 studios by the end of FY27",
+     "by": "end of FY27",
+     "outcome": "slipped",
+     "now": "The target date for reaching 50 studios has been pushed out.",
+     "nowQuote": "Our longer-term target is to reach 50 studios by December 2027.",
+     "nowPage": 4,
+     "quote": "We are confident of scaling this to 50 studios by the end of FY '27.",
+     "page": 4,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ee34c558-2648-4791-9b38-10dc6acdba8e.pdf"
+    },
+    {
+     "promise": "Architectural film business to reach around INR400 crores next financial year and INR500 crores after that",
+     "by": "FY27-FY28",
+     "outcome": null,
+     "now": null,
+     "nowQuote": "the numbers which we have a run rate of around INR400 crores, we expect this business to be as big as INR1,000 crores, right?",
+     "nowPage": 7,
+     "quote": "we will reach in next by next financial year to around INR400 crores and then INR500 crores out of it",
+     "page": 11,
+     "saidOn": "2026-02",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/1450fc26-1446-4cd3-aceb-2f190946d0e5.pdf"
+    },
+    {
+     "promise": "Anti-dumping duty on PPF imports from China expected to go through, helping level the playing field",
+     "by": null,
+     "outcome": "missed",
+     "now": "The anti-dumping duty was approved by the Ministry of Commerce but the Finance Ministry did not approve it.",
+     "nowQuote": "that was approved by Ministry of Commerce. However, Finance Ministry did not approve it.",
+     "nowPage": 10,
+     "quote": "DGTR's recommendation for antidumping duty on TPU-based paint protection film imports from China. We believe this represents an important step towards creating a more level playing field for domestic manufacturers",
+     "page": 5,
+     "saidOn": "2026-08",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f70cb6d0-f760-4e1d-9fed-1c323a633092.pdf"
+    },
+    {
+     "promise": "Revenue target of more than INR2,500 crore for FY27",
+     "by": "FY27",
+     "outcome": "on track",
+     "now": "Management reaffirmed the revenue target of more than INR2,500 crore for FY27.",
+     "nowQuote": "while reaffirming our revenue target of more than INR2,500 crores",
+     "nowPage": 5,
+     "quote": "we expect minimum INR2,500 crores revenue for FY '27",
+     "page": 6,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ee34c558-2648-4791-9b38-10dc6acdba8e.pdf"
+    },
+    {
+     "promise": "EBITDA margin guidance of 25% plus/minus 2% for FY27",
+     "by": "FY27",
+     "outcome": "delivered",
+     "now": "Management upgraded the FY27 EBITDA margin guidance to 27% plus/minus 2%.",
+     "nowQuote": "we have upgraded our FY27 EBITDA margin guidance by 200 basis points to 27% plus-minus 2%",
+     "nowPage": 5,
+     "quote": "we will maintain 25% plus/minus 2% of the guidance.",
+     "page": 6,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ee34c558-2648-4791-9b38-10dc6acdba8e.pdf"
+    },
+    {
+     "promise": "New sun control film line (INR191 crore capex, 1,200 lakh sq ft capacity) to start commercial production in H1 FY28",
+     "by": "H1 FY28",
+     "outcome": "on track",
+     "now": "The expansion is progressing with commercial production still expected in H1 FY28.",
+     "nowQuote": "our INR191 crores solar control film capacity expansion is progressing with a focus on robotics and automation. Commercial production is expected in H1 FY28, adding approximately 1,200 lakh square feet of fungible capacity.",
+     "nowPage": 4,
+     "quote": "We announced an additional INR191 crores investment in a new sun control film line, adding around 1,200 lakh square feet capacity, supported by advanced robotics and automation.",
+     "page": 4,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ee34c558-2648-4791-9b38-10dc6acdba8e.pdf"
+    }
+   ],
+   "shifts": [
+    {
+     "point": "Middle East went from being pitched as the biggest growth driver with a dedicated subsidiary and manufacturing ambitions to being described as a source of slowdown and supply-chain disruption due to war.",
+     "quote": "However, currently, our supply chain remains impacted due to war.",
+     "page": 4,
+     "saidOn": "2026-08",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f70cb6d0-f760-4e1d-9fed-1c323a633092.pdf"
+    },
+    {
+     "point": "The anti-dumping duty on Chinese PPF imports was earlier presented as a positive, near-certain step for the industry, but it was ultimately blocked by the Finance Ministry.",
+     "quote": "we expect a positive news pretty soon as fast as maybe this month or next month.",
+     "page": 7,
+     "saidOn": "2026-05",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ee34c558-2648-4791-9b38-10dc6acdba8e.pdf"
+    },
+    {
+     "point": "The tariff refund narrative shifted from an expectation of a full, one-time refund in Q2 to a smaller, staggered refund spread across Q2 and Q3.",
+     "quote": "we have received roughly 30% to 40% of what we are expecting in quarter 2... I think we hope like entire refund will be done in quarter 2 of this year.",
+     "page": 8,
+     "saidOn": "2026-08",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f70cb6d0-f760-4e1d-9fed-1c323a633092.pdf"
+    }
+   ],
+   "dropped": 3,
+   "refused": {
+    "figure": 3
+   }
+  }
+ },
+ "web": {
+  "version": 3,
+  "readAt": "2026-12-25T10:21:07.050Z",
+  "searched": 16,
+  "unanswered": 0,
+  "headlines": 52,
+  "opened": 14,
+  "documents": [
+   "CARE rating note",
+   "Uflex presentation",
+   "Uflex con-call"
+  ],
+  "reading": {
+   "facts": [
+    {
+     "what": "Garware Hi-Tech Films signed an MoU with Lubrizol in September 2026 to develop TPU-based film products in India and backward integrate into its PPF business.",
+     "so": "This reduces Garware's reliance on imported TPU and ties a new product platform to its premium paint protection film growth.",
+     "kind": "deal",
+     "quote": "Chhatrapati Sambhajinagar: Specialty films manufacturer Garware Hi-Tech Films Ltd (GHFL) and specialty chemicals company Lubrizol have a memorandum of understanding to collaborate …",
+     "publisher": "The Economic Times",
+     "date": "2026-09-23",
+     "url": "https://m.economictimes.com/industry/indl-goods/svs/chem-/-fertilisers/garware-hi-tech-films-partners-with-lubrizol-to-innovate-tpu-technology-in-india/articleshow/134441472.cms",
+     "title": "Garware Hi-Tech Films signs MoU with Lubrizol for developing TPU tech products in India"
+    },
+    {
+     "what": "Nearly 25% of GHFL's roughly ₹118 crore TPU platform investment is earmarked for new product development rather than pure capacity.",
+     "so": "This signals the company is prioritising innovation-led growth over simple volume expansion.",
+     "kind": "strategy",
+     "quote": "nearly 25 per cent of GHFL's approximately Rs 118 crore investment in the platform is expected to be allocated toward new product development and technology capabilities",
+     "publisher": "The Economic Times",
+     "date": "2026-09-23",
+     "url": "https://m.economictimes.com/industry/indl-goods/svs/chem-/-fertilisers/garware-hi-tech-films-partners-with-lubrizol-to-innovate-tpu-technology-in-india/articleshow/134441472.cms",
+     "title": "Garware Hi-Tech Films signs MoU with Lubrizol for developing TPU tech products in India"
+    },
+    {
+     "what": "FY27 guidance given alongside the FY26 results targets 15-20% revenue growth, EBITDA margins of 22-25%, and exports exceeding 70% of revenue.",
+     "so": "This sets the bar against which the company's near-term execution will be judged.",
+     "kind": "strategy",
+     "quote": "FY27 guidance targets 15-20% revenue growth, EBITDA margins of 22-25%, and exports exceeding 70% of revenue.",
+     "publisher": "scanx.trade",
+     "date": "2026-05-06",
+     "url": "https://scanx.trade/stock-market-news/companies/garware-hi-tech-films-approves-new-lamination-line-project-in-waluj-maharashtra-at-191-crores/39600558",
+     "title": "Garware Hi-Tech Films Approves ₹191 Crore Lamination Line Expansion in Maharashtra"
+    },
+    {
+     "what": "The new SCF line at Waluj is expected to begin commercial production in June 2027 (Q1FY28), and the company has cumulatively deployed about ₹700 crore in capex across six expansion projects.",
+     "so": "The timeline shows when the new capacity will actually start contributing to volumes and earnings.",
+     "kind": "operations",
+     "quote": "The project is valued at Rs. 191 crores plus applicable taxes, with expected commercial production in June 2027 (Q1FY28). Cumulatively, GHFL has deployed approximately ₹ 700 …",
+     "publisher": "scanx.trade",
+     "date": "2026-05-06",
+     "url": "https://scanx.trade/stock-market-news/companies/garware-hi-tech-films-approves-new-lamination-line-project-in-waluj-maharashtra-at-191-crores/39600558",
+     "title": "Garware Hi-Tech Films Approves ₹191 Crore Lamination Line Expansion in Maharashtra"
+    },
+    {
+     "what": "CARE Ratings upgraded Garware's long-term bank facility rating to CARE AA from CARE AA- on July 7, 2026, citing its net debt-free status.",
+     "so": "A rating upgrade can lower future borrowing costs and signals improving credit perception, but the company has almost no debt to begin with.",
+     "kind": "regulation",
+     "quote": "CARE Ratings upgraded the company's long-term bank facilities rating to CARE AA; Stable from CARE AA-; Stable on July 7, 2026, citing a robust financial profile and net debt-free …",
+     "publisher": "Sahi",
+     "date": "2026-08-06",
+     "url": "https://www.sahi.com/news/garware-hi-tech-films-q1-standalone-profit-hits-130-crore-tpu-expansion-on-schedule-103-PE1_CORP",
+     "title": "Garware Hi-Tech Films Q1 Standalone Profit Hits ₹130 Crore; TPU Expansion On Schedule"
+    },
+    {
+     "what": "Joint Managing Director Sarita Garware Ramsay died on July 11, 2026.",
+     "so": "The loss of a senior family executive adds to leadership transition risk already underway at the company.",
+     "kind": "people",
+     "quote": "The company also announced the sad demise of its Joint Managing Director, Ms. Sarita Garware Ramsay, on July 11, 2026.",
+     "publisher": "Sahi",
+     "date": "2026-08-06",
+     "url": "https://www.sahi.com/news/garware-hi-tech-films-q1-standalone-profit-hits-130-crore-tpu-expansion-on-schedule-103-PE1_CORP",
+     "title": "Garware Hi-Tech Films Q1 Standalone Profit Hits ₹130 Crore; TPU Expansion On Schedule"
+    },
+    {
+     "what": "Monika Garware's portfolio manager, Xponent Tribe LLP, executed non-compliant trades in the company's own shares, buying 19 shares on December 2, 2026 and selling the same quantity the next day, in violation of SEBI insider trading rules.",
+     "so": "This is a governance lapse involving the company's own new Chairman and Managing Director just after her appointment.",
+     "kind": "regulation",
+     "quote": "The specific transactions involved a purchase of 19 shares on December 2, 2026, and a subsequent sale of the same quantity on December 3, 2026.",
+     "publisher": "scanx.trade",
+     "date": "2026-12-05",
+     "url": "https://scanx.trade/stock-market-news/companies/garware-hi-tech-films-reports-pit-violation-md-monika-garware/58013258",
+     "title": "Garware Hi-Tech Films reports PIT violation by MD Monika Garware"
+    },
+    {
+     "what": "Dr Shashikant B. Garware resigned as Chairman and Managing Director on December 1, 2026 citing advanced age, and his daughter Monika Garware was named the new CMD.",
+     "so": "This marks a generational leadership transition at a family-run company that investors will watch for continuity of strategy.",
+     "kind": "people",
+     "quote": "Garware Hi-Tech Films announced that Dr. Shashikant B. Garware has resigned as Chairman and Managing Director (CMD) and Director, citing advanced age.",
+     "publisher": "scanx.trade",
+     "date": "2026-12-05",
+     "url": "https://scanx.trade/stock-market-news/companies/garware-hi-tech-films-reports-pit-violation-md-monika-garware/58013258",
+     "title": "Garware Hi-Tech Films reports PIT violation by MD Monika Garware"
+    },
+    {
+     "what": "The Bombay High Court, Aurangabad bench, passed an ad interim order on November 26, 2026 directing provisional assessment of imports pending an anti-dumping duty case, acknowledging a prima facie case for imposing such duty.",
+     "so": "If duties are eventually imposed on competing imports, it could improve pricing power and market share for Garware's domestic production.",
+     "kind": "regulation",
+     "quote": "The ad interim order acknowledges a prima facie case for the imposition of Anti-Dumping Duty.",
+     "publisher": "scanx.trade",
+     "date": "2026-11-30",
+     "url": "https://scanx.trade/stock-market-news/companies/garware-hi-tech-films-cmd-shashikant-garware-resigns-monika-takes/57657228",
+     "title": "Garware Hi-Tech Films CMD Shashikant Garware resigns; Monika takes over"
+    },
+    {
+     "what": "Garware appointed Anand H. Sharma as CFO effective November 26, 2026, replacing interim CFO Prashant L. Pai.",
+     "so": "A new CFO with experience in QIPs and cross-border M&A could signal future fundraising or acquisition activity.",
+     "kind": "people",
+     "quote": "Garware Hi-Tech Films has appointed Anand H. Sharma as its Chief Financial Officer (CFO) and Key Managerial Personnel (KMP) with effect from November 26, 2026.",
+     "publisher": "scanx.trade",
+     "date": "2026-11-28",
+     "url": "https://scanx.trade/stock-market-news/companies/garware-hi-tech-films-gets-ad-interim-order-anti-dumping-case/57415973",
+     "title": "Garware Hi-Tech Films gets ad interim order in anti-dumping case"
+    },
+    {
+     "what": "The Maharashtra Pollution Control Board forfeited a ₹25 lakh bank guarantee from Garware on October 19, 2026 over alleged non-compliance with consent conditions.",
+     "so": "Even a small environmental compliance dispute shows regulatory friction that could recur as capacity expands.",
+     "kind": "regulation",
+     "quote": "Garware Hi-Tech Films Limited received notice that the Maharashtra Pollution Control Board (MPCB) has forfeited its ₹ 25 lakh bank guarantee.",
+     "publisher": "scanx.trade",
+     "date": "2026-10-21",
+     "url": "https://scanx.trade/stock-market-news/companies/mpcb-forfeits-25-lakh-bank-guarantee-garware-hi-tech-films/54188914",
+     "title": "MPCB forfeits ₹25 lakh bank guarantee of Garware Hi-Tech Films"
+    },
+    {
+     "what": "CARE's note flags that Garware's profitability is exposed to crude-linked raw material prices (PTA, MEG, TPU) and that Brent crude rose sharply in Q1FY27 due to Middle East tensions before moderating.",
+     "so": "A sustained rise in crude-linked inputs could squeeze margins if cost increases cannot be fully passed through.",
+     "kind": "pricing",
+     "quote": "Brent crude oil prices witnessed a sharp increase in Q1FY27 due to geopolitical tensions in the Middle East before moderating recently.",
+     "publisher": "CARE rating note",
+     "date": "2026-07-07",
+     "url": "https://www.careratings.com/upload/CompanyFiles/PR/202607150743_Garware_Hi-Tech_Films_Limited.pdf",
+     "title": "CARE rating note"
+    },
+    {
+     "what": "CARE's negative rating triggers include operating profit margins falling below 15% on a sustained basis or Net Debt/PBILDT rising above 1x.",
+     "so": "These thresholds define the downside scenario that would prompt a credit rating cut.",
+     "kind": "regulation",
+     "quote": "Weak operating performance resulting in operating profit margins below 15% on a sustained basis. Net Debt/PBILDT above 1x on a sustained basis.",
+     "publisher": "CARE rating note",
+     "date": "2026-07-07",
+     "url": "https://www.careratings.com/upload/CompanyFiles/PR/202607150743_Garware_Hi-Tech_Films_Limited.pdf",
+     "title": "CARE rating note"
+    },
+    {
+     "what": "CARE's note shows export sales accounted for about 74% of consolidated revenue in FY26, exposing the company to foreign exchange fluctuations.",
+     "so": "Currency swings materially affect reported profitability given the heavy export dependence.",
+     "kind": "operations",
+     "quote": "Export sales continued to account for ~74% of consolidated revenue, supporting the company's diversified business profile.",
+     "publisher": "CARE rating note",
+     "date": "2026-07-07",
+     "url": "https://www.careratings.com/upload/CompanyFiles/PR/202607150743_Garware_Hi-Tech_Films_Limited.pdf",
+     "title": "CARE rating note"
+    }
+   ],
+   "brokers": [
+    {
+     "who": "CARE Ratings",
+     "view": "Upgraded Garware's long-term rating citing its net debt-free position, healthy cash accruals and increasing share of value-added products, but flagged exposure to crude-linked raw material costs and forex volatility as constraints.",
+     "quote": "Upgrade in ratings assigned to bank facilities of Garware Hi-Tech Films Limited (GHFL) factors in the company's robust financial risk profile and healthy liquidity position with …",
+     "publisher": "CARE rating note",
+     "date": "2026-07-07",
+     "url": "https://www.careratings.com/upload/CompanyFiles/PR/202607150743_Garware_Hi-Tech_Films_Limited.pdf",
+     "title": "CARE rating note"
+    }
+   ],
+   "dropped": 7,
+   "refused": {
+    "figure": 7
+   }
+  }
+ }
+}
