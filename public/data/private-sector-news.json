@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/flipkart-minutes-quick-commerce-growth-1300-fulfilment-centres-ai-strategy-2027-126122500319_1.html",
@@ -3682,7 +3682,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 26,
+   "count": 25,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/ipo/carlsberg-india-set-for-debut-as-liquor-makers-prepare-to-tap-ipo-market-126122400112_1.html",
@@ -3908,15 +3908,6 @@
      "at": "2026-11-26T11:19:00.000Z",
      "firstSeenAt": "2026-11-26T12:50:44.899Z",
      "term": "wine"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/gtri-urges-cbic-to-issue-guidelines-to-resolve-scotch-whisky-classification-issue/articleshow/136161239.cms",
-     "title": "GTRI urges CBIC to issue guidelines to resolve Scotch whisky classification issue",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/liquor/gtri-urges-cbic-to-issue-guidelines-to-resolve-scotch-whisky-classification-issue/articleshow/136161239.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-25T12:17:27.000Z",
-     "firstSeenAt": "2026-11-25T13:21:56.068Z",
-     "term": "whisky"
     }
    ]
   },
@@ -5229,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T12:01:40.633Z"
+ "generatedAt": "2026-12-25T12:17:28.190Z"
 }
