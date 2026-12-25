@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T08:30:30.472Z",
+ "newsCapturedAt": "2026-12-25T08:50:38.873Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 86,
+   "count": 87,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/are-credit-card-rewards-making-you-spend-more-than-you-should-126122500277_1.html",
+     "title": "Are credit card rewards making you spend more than you should?",
+     "url": "https://www.business-standard.com/finance/personal-finance/are-credit-card-rewards-making-you-spend-more-than-you-should-126122500277_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T07:42:01.000Z",
+     "firstSeenAt": "2026-12-25T08:50:38.873Z",
+     "term": "credit card"
+    },
     {
      "id": "mint:www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
      "title": "Failed UPI transactions to earn customers  ₹100 per day: RBI makes automatic compensation mandatory",
@@ -268,21 +277,21 @@
      "at": "2026-12-18T09:32:23.000Z",
      "firstSeenAt": "2026-12-18T10:46:12.211Z",
      "term": "Credit Cards"
-    },
-    {
-     "id": "14105927",
-     "title": "Maharashtra triggers fresh microfinance stress cycle, Kotak sees limited impact on credit costs",
-     "url": "https://www.moneycontrol.com/news/business/stocks/maharashtra-triggers-fresh-microfinance-stress-cycle-kotak-sees-limited-impact-on-credit-costs-14105927.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-17T05:28:52.000Z",
-     "firstSeenAt": "2026-12-17T06:02:15.966Z",
-     "term": "microfinance"
     }
    ]
   },
   "Ecommerce": {
-   "count": 56,
+   "count": 57,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/flipkart-minutes-quick-commerce-growth-1300-fulfilment-centres-ai-strategy-2027-126122500319_1.html",
+     "title": "Flipkart Minutes orders rise fourfold as quick commerce footprint expands",
+     "url": "https://www.business-standard.com/companies/news/flipkart-minutes-quick-commerce-growth-1300-fulfilment-centres-ai-strategy-2027-126122500319_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T08:33:49.000Z",
+     "firstSeenAt": "2026-12-25T08:50:38.873Z",
+     "term": "Flipkart"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/from-japani-balm-to-pickleball-what-india-shopped-for-on-flipkart-in-2026-126122401162_1.html",
      "title": "From Japani balm to pickleball: What India shopped for on Flipkart in 2026",
@@ -543,21 +552,21 @@
      "at": "2026-12-05T07:41:41.000Z",
      "firstSeenAt": "2026-12-05T08:02:29.911Z",
      "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/flipkart-esop-liquidity-walmart-allows-employees-to-cash-out-5-8-of-vested-options-at-rs-713-40-says-report-11796400007788.html",
-     "title": "Flipkart ESOP liquidity: Walmart allows employees to cash out 5-8% of vested options at  ₹713.40, says report",
-     "url": "https://www.livemint.com/market/stock-market-news/flipkart-esop-liquidity-walmart-allows-employees-to-cash-out-5-8-of-vested-options-at-rs-713-40-says-report-11796400007788.html",
-     "publisher": "Mint",
-     "at": "2026-12-04T17:19:04.000Z",
-     "firstSeenAt": "2026-12-04T18:20:48.916Z",
-     "term": "Flipkart"
     }
    ]
   },
   "Enterprise Tech": {
-   "count": 54,
+   "count": 55,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/tcs-tpg-step-up-ai-data-centre-investment-india-it-services-company-hcl-tech-11798173168872.html",
+     "title": "TCS, TPG step up data centre bet with fresh  ₹850 crore investment",
+     "url": "https://www.livemint.com/companies/news/tcs-tpg-step-up-ai-data-centre-investment-india-it-services-company-hcl-tech-11798173168872.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T08:10:04.000Z",
+     "firstSeenAt": "2026-12-25T08:50:38.873Z",
+     "term": "data centre"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/tech/technology/data-centre-capacity-tops-1800-mw-uses-just-under-1-power/articleshow/136993382.cms",
      "title": "Data centre capacity tops 1,800 MW",
@@ -818,15 +827,6 @@
      "at": "2026-12-12T12:26:20.000Z",
      "firstSeenAt": "2026-12-12T15:19:51.816Z",
      "term": "data centres"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/deloitte-reports-cybersecurity-breach-involving-us-employee-payroll-data-126121200241_1.html",
-     "title": "Deloitte reports cybersecurity breach involving US employee payroll data",
-     "url": "https://www.business-standard.com/world-news/deloitte-reports-cybersecurity-breach-involving-us-employee-payroll-data-126121200241_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-12T05:33:07.000Z",
-     "firstSeenAt": "2026-12-12T08:00:11.516Z",
-     "term": "cybersecurity"
     }
    ]
   },
@@ -1309,8 +1309,35 @@
    ]
   },
   "AI": {
-   "count": 449,
+   "count": 452,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/commodities/gold-silver-prices-ai-bubble-burst-where-are-mcx-gold-silver-rates-in-india-headed-in-2027-experts-views-targets-11798180393787.html",
+     "title": "Gold, silver prices | AI bubble burst: Where are MCX gold, silver rates in India headed in 2027? Experts' views, targets",
+     "url": "https://www.livemint.com/market/commodities/gold-silver-prices-ai-bubble-burst-where-are-mcx-gold-silver-rates-in-india-headed-in-2027-experts-views-targets-11798180393787.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T08:26:16.000Z",
+     "firstSeenAt": "2026-12-25T08:50:38.873Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/anand-mahindra-new-year-letter-2027-ai-it-services-electric-vehicles-126122500305_1.html",
+     "title": "AI will reshape IT services, not make them disappear: Anand Mahindra",
+     "url": "https://www.business-standard.com/companies/news/anand-mahindra-new-year-letter-2027-ai-it-services-electric-vehicles-126122500305_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T08:19:58.000Z",
+     "firstSeenAt": "2026-12-25T08:50:38.873Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-boom-could-raise-demand-for-skilled-mathematicians-researchers-say-126122500275_1.html",
+     "title": "AI boom could raise demand for skilled mathematicians, researchers say",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-boom-could-raise-demand-for-skilled-mathematicians-researchers-say-126122500275_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T08:07:41.000Z",
+     "firstSeenAt": "2026-12-25T08:50:38.873Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/eqt-backed-ai-services-firm-straive-files-for-3-000-crore-ipo-in-india-126122500181_1.html",
      "title": "EQT-backed AI services firm Straive files for ₹3,000 crore IPO in India",
@@ -1552,33 +1579,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-24T01:52:10.000Z",
      "firstSeenAt": "2026-12-24T02:50:34.767Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/ai-valuations-volatility-pose-biggest-risks-for-investors-say-cios-126121101193_1.html",
-     "title": "AI valuations, volatility pose biggest risks for investors, say CIOs",
-     "url": "https://www.business-standard.com/finance/news/ai-valuations-volatility-pose-biggest-risks-for-investors-say-cios-126121101193_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T00:45:56.000Z",
-     "firstSeenAt": "2026-12-24T00:50:30.362Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/information-tech/it-faces-10-billion-ai-threat-as-outsourcing-ops-shift-to-software/articleshow/136991160.cms",
-     "title": "IT's $10-billion AI threat as ops shift to software",
-     "url": "https://economictimes.indiatimes.com/tech/information-tech/it-faces-10-billion-ai-threat-as-outsourcing-ops-shift-to-software/articleshow/136991160.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-24T00:30:00.000Z",
-     "firstSeenAt": "2026-12-24T02:50:34.767Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/indias-exports-of-ai-enabling-input-materials-parts-double-to-8-8-billion-in-apr-sept/articleshow/136995391.cms",
-     "title": "India's walking the tech talk on AI path",
-     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/indias-exports-of-ai-enabling-input-materials-parts-double-to-8-8-billion-in-apr-sept/articleshow/136995391.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-24T00:00:00.000Z",
-     "firstSeenAt": "2026-12-24T00:50:30.362Z",
      "term": "AI"
     }
    ]
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T08:31:40.755Z"
+ "generatedAt": "2026-12-25T08:51:52.053Z"
 }
