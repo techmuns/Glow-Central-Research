@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T10:30:29.253Z",
+ "newsCapturedAt": "2026-12-25T10:50:37.885Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 87,
+   "count": 88,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/rbi-banking-rulebook-2026-8-key-updates-on-digital-fraud-upi-sms-alerts-atms-and-fds-whats-in-store-for-new-year-11798191232164.html",
+     "title": "RBI banking rulebook 2026: 8 key updates on digital fraud, UPI, SMS alerts, ATMs and FDs; what's in store for New Year?",
+     "url": "https://www.livemint.com/money/personal-finance/rbi-banking-rulebook-2026-8-key-updates-on-digital-fraud-upi-sms-alerts-atms-and-fds-whats-in-store-for-new-year-11798191232164.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T10:25:46.000Z",
+     "firstSeenAt": "2026-12-25T10:50:37.885Z",
+     "term": "UPI"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/are-credit-card-rewards-making-you-spend-more-than-you-should-126122500277_1.html",
      "title": "Are credit card rewards making you spend more than you should?",
@@ -268,15 +277,6 @@
      "at": "2026-12-18T12:47:12.000Z",
      "firstSeenAt": "2026-12-18T13:55:20.314Z",
      "term": "microfinance"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/content/specials/zero-forex-markup-credit-cards-for-international-payments-explained-126120300195_1.html",
-     "title": "Zero Forex Markup Credit Cards for International Payments: Explained",
-     "url": "https://www.business-standard.com/content/specials/zero-forex-markup-credit-cards-for-international-payments-explained-126120300195_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-18T09:32:23.000Z",
-     "firstSeenAt": "2026-12-18T10:46:12.211Z",
-     "term": "Credit Cards"
     }
    ]
   },
@@ -831,8 +831,35 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 82,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
+     "title": "‘IT services industry is not disappearing’: Anand Mahindra on AI, road-reading EVs in 2027 New Year letter",
+     "url": "https://www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T10:35:31.000Z",
+     "firstSeenAt": "2026-12-25T10:50:37.885Z",
+     "term": "EVs"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/energy-storage-may-feature-in-second-phase-of-pm-rooftop-solar-scheme-126122500374_1.html",
+     "title": "Energy storage may feature in second phase of PM rooftop solar scheme",
+     "url": "https://www.business-standard.com/industry/news/energy-storage-may-feature-in-second-phase-of-pm-rooftop-solar-scheme-126122500374_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T10:21:54.000Z",
+     "firstSeenAt": "2026-12-25T10:50:37.885Z",
+     "term": "solar"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/energy-storage-may-be-part-of-pm-rooftop-solar-scheme-if-rolled-out-in-second-phase/articleshow/137037216.cms",
+     "title": "Energy storage may be part of PM rooftop solar scheme if rolled out in second phase",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/energy-storage-may-be-part-of-pm-rooftop-solar-scheme-if-rolled-out-in-second-phase/articleshow/137037216.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-25T09:51:23.000Z",
+     "firstSeenAt": "2026-12-25T10:50:37.885Z",
+     "term": "solar"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/india-needs-rs-2-5-lakh-crore-annual-investment-in-renewables-from-2027-to-meet-500-gw-target/articleshow/137034083.cms",
      "title": "India needs Rs 2.5 lakh crore annual investment in renewables from 2027 to meet 500-GW target",
@@ -1075,33 +1102,6 @@
      "at": "2026-12-17T13:27:38.000Z",
      "firstSeenAt": "2026-12-17T14:42:06.120Z",
      "term": "renewable"
-    },
-    {
-     "id": "mint:www.livemint.com/money/saur-krushi-vahini-yojana-2-0-avaada-group-commissions-1k-mw-solar-capacity-in-maharashtra-how-farmers-will-benefit-11797418311920.html",
-     "title": "Saur Krushi Vahini Yojana 2.0: Avaada Group commissions 1K MW solar capacity in Maharashtra; how farmers will benefit",
-     "url": "https://www.livemint.com/money/saur-krushi-vahini-yojana-2-0-avaada-group-commissions-1k-mw-solar-capacity-in-maharashtra-how-farmers-will-benefit-11797418311920.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T13:23:23.000Z",
-     "firstSeenAt": "2026-12-16T13:58:36.525Z",
-     "term": "solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/aditya-birla-renewables-to-get-another-1-500-crore-from-blackrock-126121600267_1.html",
-     "title": "Aditya Birla Renewables to get another ₹1,500 crore from BlackRock",
-     "url": "https://www.business-standard.com/companies/news/aditya-birla-renewables-to-get-another-1-500-crore-from-blackrock-126121600267_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T05:14:24.000Z",
-     "firstSeenAt": "2026-12-16T07:21:24.460Z",
-     "term": "Renewables"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/rooftop-solar-economics-face-a-reset-as-india-proposes-new-storage-rules-126121501278_1.html",
-     "title": "Rooftop solar economics face a reset as India proposes new storage rules",
-     "url": "https://www.business-standard.com/industry/news/rooftop-solar-economics-face-a-reset-as-india-proposes-new-storage-rules-126121501278_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T13:57:25.000Z",
-     "firstSeenAt": "2026-12-15T20:22:38.485Z",
-     "term": "solar"
     }
    ]
   },
@@ -1311,6 +1311,15 @@
   "AI": {
    "count": 452,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
+     "title": "‘IT services industry is not disappearing’: Anand Mahindra on AI, road-reading EVs in 2027 New Year letter",
+     "url": "https://www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T10:35:31.000Z",
+     "firstSeenAt": "2026-12-25T10:50:37.885Z",
+     "term": "AI"
+    },
     {
      "id": "investing:in.investing.com/analysis/beyond-the-peak-mufg-warns-the-us-economy-may-have-too-many-eggs-in-the-ai-basket-200642038",
      "title": "Beyond the Peak? MUFG Warns the US Economy May Have Too Many Eggs in the AI Basket",
@@ -1569,15 +1578,6 @@
      "url": "https://economictimes.indiatimes.com/news/new-updates/serena-williams-says-she-is-building-an-ai-agent-nvidia-reacts-says-new-technology-has-made-it-possible-for-her-to-build/articleshow/137000671.cms",
      "publisher": "Economic Times",
      "at": "2026-12-24T02:18:28.000Z",
-     "firstSeenAt": "2026-12-24T02:50:34.767Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/tata-is-building-a-cyber-defense-platform-as-ai-threats-increase-says-n-chandrasekaran-cybersecurity-jlr/articleshow/1369",
-     "title": "Tata building a cyber shield as AI threats rise",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/tata-is-building-a-cyber-defense-platform-as-ai-threats-increase-says-n-chandrasekaran-cybersecurity-jlr/articleshow/136999823.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-24T02:05:00.000Z",
      "firstSeenAt": "2026-12-24T02:50:34.767Z",
      "term": "AI"
     }
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T10:31:45.173Z"
+ "generatedAt": "2026-12-25T10:51:48.840Z"
 }
