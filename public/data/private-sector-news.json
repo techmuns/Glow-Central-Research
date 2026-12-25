@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T07:14:45.143Z",
+ "newsCapturedAt": "2026-12-25T07:30:28.399Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 59,
+   "count": 58,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/from-japani-balm-to-pickleball-what-india-shopped-for-on-flipkart-in-2026-126122401162_1.html",
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T07:15:53.872Z"
+ "generatedAt": "2026-12-25T07:31:56.446Z"
 }
