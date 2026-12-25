@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 88,
+   "count": 87,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T16:51:39.857Z"
+ "generatedAt": "2026-12-25T16:52:38.543Z"
 }
