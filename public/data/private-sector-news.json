@@ -1,13 +1,31 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T05:30:31.141Z",
+ "newsCapturedAt": "2026-12-25T05:50:25.584Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 89,
+   "count": 91,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
+     "title": "Failed UPI transactions to earn customers  ₹100 per day: RBI makes automatic compensation mandatory",
+     "url": "https://www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T05:48:11.000Z",
+     "firstSeenAt": "2026-12-25T05:50:25.584Z",
+     "term": "UPI"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/5-money-things-to-do-at-right-time-buying-gold-term-insurance-health-insurance-sip-investment-credit-card-shopping-11798174140525.html",
+     "title": "5 money things to do at right time: Buying gold, term insurance, health insurance, SIP investment, credit card shopping",
+     "url": "https://www.livemint.com/money/personal-finance/5-money-things-to-do-at-right-time-buying-gold-term-insurance-health-insurance-sip-investment-credit-card-shopping-11798174140525.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T05:09:43.000Z",
+     "firstSeenAt": "2026-12-25T05:50:25.584Z",
+     "term": "credit card"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
      "title": "Failed UPI, card payments? RBI mandates ₹100 daily compensation for delays",
@@ -259,29 +277,11 @@
      "at": "2026-12-17T05:28:52.000Z",
      "firstSeenAt": "2026-12-17T06:02:15.966Z",
      "term": "microfinance"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
-     "title": "NBFC vehicle loan AUM to grow 13% annually to ₹12 trillion by FY28: Crisil",
-     "url": "https://www.business-standard.com/industry/auto/nbfc-vehicle-loan-aum-to-grow-13-annually-to-12-trillion-by-fy28-crisil-126121600900_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T11:24:11.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "NBFC"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/looking-for-best-fd-and-rd-rates-this-fintech-platform-brings-multiple-bank-and-nbfc-deposit-options-under-one-roof-11797413186968.html",
-     "title": "Looking for best FD and RD rates? This fintech platform brings multiple bank and NBFC deposit options under one roof",
-     "url": "https://www.livemint.com/money/personal-finance/looking-for-best-fd-and-rd-rates-this-fintech-platform-brings-multiple-bank-and-nbfc-deposit-options-under-one-roof-11797413186968.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T10:07:34.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "fintech"
     }
    ]
   },
   "Ecommerce": {
-   "count": 60,
+   "count": 59,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/news/from-japani-balm-to-pickleball-what-india-shopped-for-on-flipkart-in-2026-126122401162_1.html",
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T05:31:44.283Z"
+ "generatedAt": "2026-12-25T05:51:41.261Z"
 }
