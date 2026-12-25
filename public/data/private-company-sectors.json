@@ -2958,6 +2958,19 @@
    "quote": "Prowrrap, a Delhi-based B2B procurement platform for packaging materials, warehouse assets, and turnkey projects, has raised Rs 4 crore in a Seed round led by Calance Software Pvt Ltd and Amit Govil.",
    "confidence": "high"
   },
+  "puchkaman": {
+   "name": "Puchkaman",
+   "sector": "Foodtech",
+   "subsector": "QSR",
+   "businessModel": "B2C",
+   "what": "A QSR brand organizing and scaling hygienic, branded Indian street food (puchka) experiences across India.",
+   "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNcDFzcV9BMDhwRnpfazFnTklwcHpLc3V0OE54ZkZpRXRlaUxaOXR6dWNESTRkYndlZS1uNktmOHNrNVhxZUZlR3QzT2liTTQtUlEyWnJpd2J2UkpSR041ekRJXzZVWmpEcTFlUDFiaFpPRmFCUm9vQ29OekJ3OGZuTHVkV0lyNUxXSFhaai0xaW9heW1USjg5akJmeXVqOEx4bUN0QnlWRjFqczJCSFdDQlhZR0JCMzNTVEZUZHdYRUI4UzBBRXhEOHhranRkUUJoeHFETU8wS3kxUG9ZUDFUQnhoVXFqYlRPczlQVm5POUZpV0k1bkRXSkx4LXRsRlFIT2h1ZUNWTmJFM2ozVTdlTnIxNEoxdi1BY1VkLVRnSDRnczg1RHJZQ2ltdHNleDBPb2fSAbcCQVVfeXFMT3RuLUFWQjl4RnNnbkNfdlVRNm1WalNodHRGOS1sc3lXMU9wODR5UkVUbTRIRm1meEtyWjdiRFJwSHZSNDNsb1FwdVVpam1jWTgzSUpzOU5YUFliRnN2akVtZU16M3YtSFNWTVNCaVhNQXpEcWZDcGt0eHIzYVVUR1h2cU1hOXhxVXhmdDdJVV9SR0NqZFF5X2hyM19VcU1fdnNKQnB4WVRJTjNoQTFuUkd5My1aMUMzblJUbG5ldjJzN1FxZTM0eWp6dUdIekFyY1NXdkJGMkhEZTVpXzl3T3QwS1Jza0tVbEt5bDdGUU9GdVhydDlydjl3OFFHV0M4UFBId0k3LVItdFlLXzgzTmNUbTNZeURpbzN2MHZpa2ZRODNockNKQ2R1OHVtSHoxbG40V2phQ1E?oc=5",
+   "publisher": "ET Retail",
+   "quote": "Puchkaman raises Rs 1.85 crore in seed round led by BeyondSeed to expand street food QSR network",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-25T11:11:18.046Z"
+  },
   "qoohoo": {
    "name": "Qoohoo",
    "sector": "Media & Entertainment",
@@ -5117,8 +5130,13 @@
     "name": "Vedavaag Systems",
     "at": "2026-12-25T05:26:29.336Z",
     "result": "not-a-startup-deal"
+   },
+   "puchkaman": {
+    "name": "Puchkaman",
+    "at": "2026-12-25T11:11:18.046Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-25T05:26:29.336Z"
+  "lastRunAt": "2026-12-25T11:11:18.046Z"
  }
 }
