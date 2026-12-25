@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T15:30:27.160Z",
+ "newsCapturedAt": "2026-12-25T15:50:34.701Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 452,
+   "count": 453,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/cea-pitches-outcome-based-scheme-assessment-ai-safeguards-in-governance-126122500713_1.html",
+     "title": "CEA pitches outcome-based scheme assessment, AI safeguards in governance",
+     "url": "https://www.business-standard.com/economy/news/cea-pitches-outcome-based-scheme-assessment-ai-safeguards-in-governance-126122500713_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T14:58:44.000Z",
+     "firstSeenAt": "2026-12-25T15:50:34.701Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/unacademy-co-founders-roman-saini-sumit-jain-launch-longshot-capital-rs-700-cr-fund-to-back-ai-and-deeptech-startups-11798203187162.html",
      "title": "Unacademy co-founders Roman Saini, Sumit Jain launch Longshot Capital;  ₹700 cr fund to back AI and deeptech startups",
@@ -1579,15 +1588,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-24T06:54:50.000Z",
      "firstSeenAt": "2026-12-24T07:50:25.875Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/banking/indian-banks-seek-to-enhance-cyber-insurance-coverage-as-ai-risks-mount-126122400320_1.html",
-     "title": "Indian banks seek to enhance cyber insurance coverage as AI risks mount",
-     "url": "https://www.business-standard.com/industry/banking/indian-banks-seek-to-enhance-cyber-insurance-coverage-as-ai-risks-mount-126122400320_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T06:34:28.000Z",
-     "firstSeenAt": "2026-12-24T06:50:27.742Z",
      "term": "AI"
     }
    ]
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T15:31:33.945Z"
+ "generatedAt": "2026-12-25T15:51:45.223Z"
 }
