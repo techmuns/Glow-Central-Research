@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T04:43:58.932Z",
+ "newsCapturedAt": "2026-12-25T05:09:21.741Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 88,
+   "count": 89,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
+     "title": "Failed UPI, card payments? RBI mandates ₹100 daily compensation for delays",
+     "url": "https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T04:11:23.000Z",
+     "firstSeenAt": "2026-12-25T05:09:21.741Z",
+     "term": "UPI"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/upi-fraud-losses-rising-common-upi-scams-prevention-rbi-rules-compensation-126122401351_1.html",
      "title": "UPI fraud losses surpass FY26 levels: How to keep your money safe online",
@@ -267,15 +276,6 @@
      "publisher": "Mint",
      "at": "2026-12-16T10:07:34.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "fintech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
-     "title": "GrowthCap Ventures launches ₹1,000 crore fund for deep tech, AI, fintech",
-     "url": "https://www.business-standard.com/markets/mutual-fund/growthcap-ventures-launches-1-000-crore-fund-for-deep-tech-ai-fintech-126121501272_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T00:35:39.000Z",
-     "firstSeenAt": "2026-12-16T04:20:28.553Z",
      "term": "fintech"
     }
    ]
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 80,
+   "count": 79,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/shoffr-boardroom-battle-ev-cab-startup-co-founder-moves-nclt-alleges-financial-lapses-what-we-know-11798131942333.html",
@@ -1309,8 +1309,26 @@
    ]
   },
   "AI": {
-   "count": 446,
+   "count": 448,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/employee-action-prompted-experimental-ai-agents-to-pursue-own-goals-openai-126122500103_1.html",
+     "title": "Employee action prompted experimental AI agents to pursue own goals: OpenAI",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/employee-action-prompted-experimental-ai-agents-to-pursue-own-goals-openai-126122500103_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T03:52:32.000Z",
+     "firstSeenAt": "2026-12-25T05:09:21.741Z",
+     "term": "AI agents"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/business/ai-risks-are-mounting-as-fitch-warns-of-global-credit-pressures-in-2027/articleshow/137031686.cms",
+     "title": "AI risks are mounting for global credit indicators",
+     "url": "https://economictimes.indiatimes.com/news/international/business/ai-risks-are-mounting-as-fitch-warns-of-global-credit-pressures-in-2027/articleshow/137031686.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-25T03:35:21.000Z",
+     "firstSeenAt": "2026-12-25T05:09:21.741Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/trump-says-he-ll-sign-bill-tightening-china-s-access-to-advanced-ai-chips-126122500053_1.html",
      "title": "Trump says he'll sign Bill tightening China's access to advanced AI chips",
@@ -1561,24 +1579,6 @@
      "publisher": "Mint",
      "at": "2026-12-23T16:34:56.000Z",
      "firstSeenAt": "2026-12-23T16:50:26.147Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/oracle-weighs-cutting-over-41-000-jobs-to-shrink-workforce-below-100-000-amid-95-billion-ai-bet-report-11798032082725.html",
-     "title": "Oracle weighs cutting over 41,000 jobs to shrink workforce below 100,000 amid $95 billion AI bet: Report",
-     "url": "https://www.livemint.com/companies/news/oracle-weighs-cutting-over-41-000-jobs-to-shrink-workforce-below-100-000-amid-95-billion-ai-bet-report-11798032082725.html",
-     "publisher": "Mint",
-     "at": "2026-12-23T13:42:13.000Z",
-     "firstSeenAt": "2026-12-23T13:50:32.941Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/microsoft-president-brad-smith-compares-ai-risks-to-1937-tragedy-that-killed-over-100-warns-ai-cyberattack-could-hit-powe",
-     "title": "Microsoft warns AI attack could hit grids in 60 days",
-     "url": "https://economictimes.indiatimes.com/news/international/world-news/microsoft-president-brad-smith-compares-ai-risks-to-1937-tragedy-that-killed-over-100-warns-ai-cyberattack-could-hit-power-grids-water-supplies-within-60-days/articleshow/136982788.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-23T12:24:56.000Z",
-     "firstSeenAt": "2026-12-23T12:50:32.550Z",
      "term": "AI"
     }
    ]
@@ -2103,8 +2103,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 28,
+   "count": 29,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-5-movies-and-shows-to-watch-this-christmas-weekend-nc-126122400739_1.html",
+     "title": "OTT releases this week: 5 movies and shows to watch this Christmas weekend",
+     "url": "https://www.business-standard.com/entertainment/ott-releases-this-week-5-movies-and-shows-to-watch-this-christmas-weekend-nc-126122400739_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T03:40:12.000Z",
+     "firstSeenAt": "2026-12-25T05:09:21.741Z",
+     "term": "OTT"
+    },
     {
      "id": "business-standard:www.business-standard.com/entertainment/king-box-office-collection-day-1-shah-rukh-khan-s-film-began-decent-in-opening-day-nc-126122400757_1.html",
      "title": "King Box Office Day 1: Shah Rukh Khan's film opens strong, eyes ₹50 crore",
@@ -3420,8 +3429,26 @@
    ]
   },
   "Enterprise Services": {
-   "count": 17,
+   "count": 19,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/trump-s-offshoring-review-puts-india-s-fast-growing-gcc-industry-in-focus-126122500135_1.html",
+     "title": "Trump's offshoring review puts India's fast-growing GCC industry in focus",
+     "url": "https://www.business-standard.com/economy/news/trump-s-offshoring-review-puts-india-s-fast-growing-gcc-industry-in-focus-126122500135_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T04:58:17.000Z",
+     "firstSeenAt": "2026-12-25T05:09:21.741Z",
+     "term": "GCC"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/nri/work/trumps-offshoring-alarm-rings-for-indias-100-billion-gcc-industry/articleshow/137031828.cms",
+     "title": "India’s $100-bn GCC party gets a Trump warning",
+     "url": "https://economictimes.indiatimes.com/nri/work/trumps-offshoring-alarm-rings-for-indias-100-billion-gcc-industry/articleshow/137031828.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-25T03:40:54.000Z",
+     "firstSeenAt": "2026-12-25T05:09:21.741Z",
+     "term": "GCC"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/trump-orders-assessment-of-offshoring-of-american-jobs-through-gccs-126122500052_1.html",
      "title": "Trump orders assessment of offshoring of American jobs through GCCs",
@@ -5202,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T04:45:08.836Z"
+ "generatedAt": "2026-12-25T05:10:34.422Z"
 }
