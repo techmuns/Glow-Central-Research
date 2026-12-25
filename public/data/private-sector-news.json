@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T02:04:05.271Z",
+ "newsCapturedAt": "2026-12-25T02:30:56.369Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 80,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/shoffr-boardroom-battle-ev-cab-startup-co-founder-moves-nclt-alleges-financial-lapses-what-we-know-11798131942333.html",
@@ -5193,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T02:05:19.975Z"
+ "generatedAt": "2026-12-25T02:32:03.580Z"
 }
