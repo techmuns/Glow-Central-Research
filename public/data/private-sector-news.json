@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 89,
+   "count": 88,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/upi-fraud-losses-rising-common-upi-scams-prevention-rbi-rules-compensation-126122401351_1.html",
@@ -5193,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T00:51:41.596Z"
+ "generatedAt": "2026-12-25T01:52:16.813Z"
 }
