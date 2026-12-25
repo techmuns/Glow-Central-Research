@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T06:50:27.969Z",
+ "newsCapturedAt": "2026-12-25T07:14:45.143Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4205,7 +4205,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 57,
+   "count": 56,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/320-billion-lng-investment-boom-revives-oversupply-fears-200642018",
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T06:51:37.792Z"
+ "generatedAt": "2026-12-25T07:15:53.872Z"
 }
