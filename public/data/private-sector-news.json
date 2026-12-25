@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T10:50:37.885Z",
+ "newsCapturedAt": "2026-12-25T11:00:20.138Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,7 +1309,7 @@
    ]
   },
   "AI": {
-   "count": 452,
+   "count": 451,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T10:51:48.840Z"
+ "generatedAt": "2026-12-25T11:01:28.066Z"
 }
