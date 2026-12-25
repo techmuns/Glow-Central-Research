@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T06:30:23.119Z",
+ "newsCapturedAt": "2026-12-25T06:50:27.969Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 78,
+   "count": 79,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-needs-2-5-trn-annual-investment-in-renewables-to-meet-500-gw-target-126122500159_1.html",
+     "title": "India needs ₹2.5 trn annual investment in renewables to meet 500-GW target",
+     "url": "https://www.business-standard.com/industry/news/india-needs-2-5-trn-annual-investment-in-renewables-to-meet-500-gw-target-126122500159_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T06:00:59.000Z",
+     "firstSeenAt": "2026-12-25T06:50:27.969Z",
+     "term": "renewables"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/shoffr-boardroom-battle-ev-cab-startup-co-founder-moves-nclt-alleges-financial-lapses-what-we-know-11798131942333.html",
      "title": "Shoffr boardroom battle: EV cab startup co-founder moves NCLT, alleges financial lapses— what we know",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-15T13:19:23.000Z",
      "firstSeenAt": "2026-12-15T20:22:38.485Z",
      "term": "solar"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/blackrock-fund-to-invest-additional-162-7-million-in-indias-aditya-birla-renewables/articleshow/136759136.cms",
-     "title": "BlackRock fund to invest additional $162.7 million in India's Aditya Birla Renewables",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/blackrock-fund-to-invest-additional-162-7-million-in-indias-aditya-birla-renewables/articleshow/136759136.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-15T12:35:18.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "Renewables"
     }
    ]
   },
@@ -2392,8 +2392,17 @@
    ]
   },
   "Traveltech": {
-   "count": 39,
+   "count": 40,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/travel/india-to-host-world-travel-tourism-council-global-summit-in-2027-after-22-years/articleshow/137033677.cms",
+     "title": "India to host World Travel & Tourism Council Global Summit in 2027 after 22 years",
+     "url": "https://economictimes.indiatimes.com/industry/services/travel/india-to-host-world-travel-tourism-council-global-summit-in-2027-after-22-years/articleshow/137033677.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-25T06:09:01.000Z",
+     "firstSeenAt": "2026-12-25T06:50:27.969Z",
+     "term": "Tourism"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/goa-s-tourism-pitch-runs-into-a-last-mile-problem-over-fares-infra-gaps-126122401353_1.html",
      "title": "Goa's tourism pitch runs into a last-mile problem over fares, infra gaps",
@@ -2652,15 +2661,6 @@
      "url": "https://www.livemint.com/companies/news/adani-realty-accor-jaypee-hotels-management-deal-11796096009102.html",
      "publisher": "Mint",
      "at": "2026-12-01T05:03:28.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "hotels"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/accor-partners-with-adani-realty-to-manage-four-luxury-hotels-in-india-adding-695-rooms-to-portfolio/articlesho",
-     "title": "Accor and Adani Realty enter into strategic management agreement encompassing four hotels",
-     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/accor-partners-with-adani-realty-to-manage-four-luxury-hotels-in-india-adding-695-rooms-to-portfolio/articleshow/136313070.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T04:02:32.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "hotels"
     }
@@ -5179,8 +5179,17 @@
    ]
   },
   "Retail": {
-   "count": 5,
+   "count": 6,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/fuel-retailers-face-1-4-trillion-funding-needs-in-fy27-as-costs-rise-126122500161_1.html",
+     "title": "Fuel retailers face ₹1.4 trillion funding needs in FY27 as costs rise",
+     "url": "https://www.business-standard.com/industry/news/fuel-retailers-face-1-4-trillion-funding-needs-in-fy27-as-costs-rise-126122500161_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T06:12:51.000Z",
+     "firstSeenAt": "2026-12-25T06:50:27.969Z",
+     "term": "retailers"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/how-to/buying-grocery-packets-check-the-unit-price-printed-on-the-label-to-find-which-pack-is-actually-cheaper/articleshow/136897116.cms",
      "title": "Grocery Shopping: Check unit price before buying",
@@ -5229,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T06:31:30.536Z"
+ "generatedAt": "2026-12-25T06:51:37.792Z"
 }
