@@ -22,7 +22,7 @@ Return JSON only, exactly this shape:
 What goes where:
 - THE TEXT KEEPS EACH SLIDE'S COLUMNS: a figure belongs to the heading printed above it in the same position. Find that heading before you use the figure.
 - NOW OR PLANNED. A column or heading marked "E", expected, updated, target, guidance or commitment, or a year that has not finished, holds a PLAN. Never write its figure as something the company already has. What it has today is in the newest column marked actual, or the newest finished quarter; give the two together ("14 studios now, 50 planned for FY27").
-- latest: the newest finished quarter and the year so far in one sentence: revenue, operating profit margin and net profit as printed, each with its year-ago figure. It lets the reader judge what the rest of the year must deliver. null when none is printed.
+- latest: the newest finished quarter and the year so far in one sentence: revenue, operating profit margin and net profit as printed, each with its year-ago figure. Where a chart prints a run of quarters, add the margin and sales of the quarter that comes NEXT, as they were a year ago: it is the fair test for it. null when none is printed.
 - A line [[by position on the slide: …]] was worked out from where the words and figures are printed: it says which share belongs to which part. Use it for a mix, and quote it. Where a slide's names and shares stand on different lines and there is no such line, you cannot know which belongs to which: leave size and trend null.
 - A trend compares the SAME part with itself: "28% (28%)" is flat, "23% (21%)" is rising.
 - segments: each part of the business, biggest first, at most 7. Name them as the company does, and skip a line too small to matter unless the document itself makes something of it.

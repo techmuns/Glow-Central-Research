@@ -240,8 +240,8 @@ await test('a slide keeps its columns, so a planned figure is not read as todayâ
   const lines = asPrinted(raw).split('\n');
   assert.equal(lines.length, 4, 'empty lines go'); assert.equal(lines[0], 'Targets', 'and so does the margin');
   assert.equal(lines[3].indexOf('14 Studios'), lines[1].indexOf('H1FY27')); assert.equal(lines[3].indexOf('50 Studios'), lines[1].indexOf('FY27E'));
-  for (const rule of [/NOW OR PLANNED/, /KEEPS EACH SLIDE'S COLUMNS/, /- latest: /]) assert.match(DECK_READING_INSTRUCTIONS, rule);
-  for (const rule of [/NOW, OR PLANNED\?/, /THE REST OF THE YEAR/, /A WORRY NEEDS ITS SIZE/]) assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), rule);
+  for (const rule of [/NOW OR PLANNED/, /KEEPS EACH SLIDE'S COLUMNS/, /- latest: /, /quarter that comes NEXT/]) assert.match(DECK_READING_INSTRUCTIONS, rule);
+  for (const rule of [/NOW, OR PLANNED\?/, /THE REST OF THE YEAR/, /same quarter a year ago/, /A WORRY NEEDS ITS SIZE/]) assert.match(ideaQuestion({ company: 'Acme', ticker: 'ACME' }), rule);
 });
 
 await test('the newest reported figures reach the writer, and only as printed', () => {
