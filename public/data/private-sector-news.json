@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T02:02:02.905Z",
+ "newsCapturedAt": "2026-12-25T02:04:05.271Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 445,
+   "count": 446,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/bonds-suddenly-look-like-good-protection-against-an-ai-selloff-11798160445943.html",
+     "title": "Bonds suddenly look like good protection against an AI selloff",
+     "url": "https://www.livemint.com/market/bonds-suddenly-look-like-good-protection-against-an-ai-selloff-11798160445943.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T01:09:11.000Z",
+     "firstSeenAt": "2026-12-25T02:04:05.271Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/india-inc-finds-human-judgement-precious-as-ai-seeps-in/articleshow/137026257.cms",
      "title": "As AI gets smarter, human judgement gets costlier",
@@ -1571,15 +1580,6 @@
      "at": "2026-12-23T11:45:01.000Z",
      "firstSeenAt": "2026-12-23T11:50:31.090Z",
      "term": "Agentic"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/how-ai-is-changing-game-development-and-why-gamers-are-pushing-back-126122300812_1.html",
-     "title": "How AI is changing game development, and why gamers are pushing back",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/how-ai-is-changing-game-development-and-why-gamers-are-pushing-back-126122300812_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T11:09:30.000Z",
-     "firstSeenAt": "2026-12-23T11:50:31.090Z",
-     "term": "AI"
     }
    ]
   },
@@ -5193,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T02:03:15.333Z"
+ "generatedAt": "2026-12-25T02:05:19.975Z"
 }
