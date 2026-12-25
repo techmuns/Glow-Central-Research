@@ -8,7 +8,7 @@
     "financialYear": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=5"
   },
   "generator": "scripts/scrape-fpi-activity.mjs",
-  "capturedAt": "2026-12-25T14:30:17.850Z",
+  "capturedAt": "2026-12-25T17:30:44.860Z",
   "currency": "INR crore",
   "asOn": "2026-12-24",
   "flowsAsOn": "2026-12-24",
