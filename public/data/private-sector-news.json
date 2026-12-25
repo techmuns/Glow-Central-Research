@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T16:30:26.086Z",
+ "newsCapturedAt": "2026-12-25T16:50:29.131Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/new-e-commerce-rules-from-january-1-2027-online-platforms-face-tighter-checks-on-misleading-ads-and-discounts-11798208867104.html",
+     "title": "New e-commerce rules from January 1, 2027: Online platforms face tighter checks on misleading ads and discounts",
+     "url": "https://www.livemint.com/companies/news/new-e-commerce-rules-from-january-1-2027-online-platforms-face-tighter-checks-on-misleading-ads-and-discounts-11798208867104.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T15:57:33.000Z",
+     "firstSeenAt": "2026-12-25T16:50:29.131Z",
+     "term": "e-commerce"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/flipkart-minutes-quick-commerce-growth-1300-fulfilment-centres-ai-strategy-2027-126122500319_1.html",
      "title": "Flipkart Minutes orders rise fourfold as quick commerce footprint expands",
@@ -543,15 +552,6 @@
      "at": "2026-12-08T15:24:40.000Z",
      "firstSeenAt": "2026-12-08T16:53:22.587Z",
      "term": "Instamart"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/iit-delhi-graduate-co-founded-flipkart-with-rs-4-lakh-company-grew-from-rs-46-crore-to-rs-460-crore-but-its-sixth-year-in-particular-b",
-     "title": "Flipkart co-founder opens what went wrong in 6th yr",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/iit-delhi-graduate-co-founded-flipkart-with-rs-4-lakh-company-grew-from-rs-46-crore-to-rs-460-crore-but-its-sixth-year-in-particular-brought-a-new-challenge/articleshow/136473767.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-05T07:41:41.000Z",
-     "firstSeenAt": "2026-12-05T08:02:29.911Z",
-     "term": "Flipkart"
     }
    ]
   },
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 453,
+   "count": 454,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/pope-leo-xiv-flags-ai-challenges-in-christmas-appeal-for-human-dignity-126122500448_1.html",
+     "title": "Pope Leo XIV flags AI challenges in Christmas appeal for human dignity",
+     "url": "https://www.business-standard.com/world-news/pope-leo-xiv-flags-ai-challenges-in-christmas-appeal-for-human-dignity-126122500448_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T16:24:00.000Z",
+     "firstSeenAt": "2026-12-25T16:50:29.131Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/cea-pitches-outcome-based-scheme-assessment-ai-safeguards-in-governance-126122500713_1.html",
      "title": "CEA pitches outcome-based scheme assessment, AI safeguards in governance",
@@ -1578,15 +1587,6 @@
      "url": "https://www.business-standard.com/technology/tech-news/in-2026-ai-went-from-doing-chores-to-draining-wallets-then-threw-a-wedding-126122400148_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-24T06:55:54.000Z",
-     "firstSeenAt": "2026-12-24T07:50:25.875Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/where-is-ai-heading-in-2027-the-trends-that-may-shape-the-year-ahead-126122400361_1.html",
-     "title": "Where is AI heading in 2027? The trends that may shape the year ahead",
-     "url": "https://www.business-standard.com/technology/tech-news/where-is-ai-heading-in-2027-the-trends-that-may-shape-the-year-ahead-126122400361_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T06:54:50.000Z",
      "firstSeenAt": "2026-12-24T07:50:25.875Z",
      "term": "AI"
     }
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T16:31:35.819Z"
+ "generatedAt": "2026-12-25T16:51:39.857Z"
 }
