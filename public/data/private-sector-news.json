@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T18:00:31.117Z",
+ "newsCapturedAt": "2026-12-25T18:59:21.359Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 53,
+   "count": 52,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/dangerous-phase-ahead-for-cybersecurity-as-threats-multiply-vaishnaw-126122600002_1.html",
+     "title": "Dangerous phase ahead for cybersecurity as threats multiply: Vaishnaw",
+     "url": "https://www.business-standard.com/technology/tech-news/dangerous-phase-ahead-for-cybersecurity-as-threats-multiply-vaishnaw-126122600002_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T18:35:36.000Z",
+     "firstSeenAt": "2026-12-25T18:59:21.359Z",
+     "term": "cybersecurity"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/tcs-tpg-step-up-ai-data-centre-investment-india-it-services-company-hcl-tech-11798173168872.html",
      "title": "TCS, TPG step up data centre bet with fresh  ₹850 crore investment",
@@ -818,21 +827,21 @@
      "at": "2026-12-12T14:44:58.000Z",
      "firstSeenAt": "2026-12-12T15:19:51.816Z",
      "term": "data centre"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/openai-to-finalise-investment-roadmap-for-ai-data-centres-in-telangana-126121200676_1.html",
-     "title": "OpenAI to finalise investment roadmap for AI, data centres in Telangana",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/openai-to-finalise-investment-roadmap-for-ai-data-centres-in-telangana-126121200676_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-12T12:26:20.000Z",
-     "firstSeenAt": "2026-12-12T15:19:51.816Z",
-     "term": "data centres"
     }
    ]
   },
   "Cleantech": {
    "count": 82,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/bengaluru-shoffr-shutdown-what-is-karnatakas-ev-road-tax-policy-that-ceo-cites-as-trigger-in-cab-startup-s-collapse-11798222206836.html",
+     "title": "Bengaluru Shoffr shutdown: What is Karnataka's EV road tax policy that CEO cites as trigger in cab startup’s collapse?",
+     "url": "https://www.livemint.com/companies/news/bengaluru-shoffr-shutdown-what-is-karnatakas-ev-road-tax-policy-that-ceo-cites-as-trigger-in-cab-startup-s-collapse-11798222206836.html",
+     "publisher": "Mint",
+     "at": "2026-12-25T18:41:44.000Z",
+     "firstSeenAt": "2026-12-25T18:59:21.359Z",
+     "term": "EV"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/india-s-re-capacity-addition-hits-52-gw-in-2026-solar-accounts-for-45-gw-126122500542_1.html",
      "title": "India's RE capacity addition hits 52 GW in 2026, solar accounts for 45 GW",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-18T08:26:45.000Z",
      "firstSeenAt": "2026-12-18T09:04:26.628Z",
      "term": "renewable"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/mnre-to-roll-out-1-200-crore-scheme-to-boost-green-hydrogen-production-126121701106_1.html",
-     "title": "MNRE to roll out ₹1,200 crore scheme to boost green hydrogen production",
-     "url": "https://www.business-standard.com/india-news/mnre-to-roll-out-1-200-crore-scheme-to-boost-green-hydrogen-production-126121701106_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-17T13:37:27.000Z",
-     "firstSeenAt": "2026-12-17T14:42:06.120Z",
-     "term": "green hydrogen"
     }
    ]
   },
@@ -1320,6 +1320,15 @@
   "AI": {
    "count": 453,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/ai-s-growing-power-why-humanity-has-no-precedent-for-what-comes-next-126122500856_1.html",
+     "title": "AI's growing power: Why humanity has no precedent for what comes next",
+     "url": "https://www.business-standard.com/opinion/columns/ai-s-growing-power-why-humanity-has-no-precedent-for-what-comes-next-126122500856_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T17:37:26.000Z",
+     "firstSeenAt": "2026-12-25T18:59:21.359Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/china-warns-of-chaos-if-trump-signs-ai-chip-export-control-bill-126122500814_1.html",
      "title": "China warns of 'chaos' if Trump signs AI chip export control Bill",
@@ -1578,15 +1587,6 @@
      "url": "https://www.livemint.com/money/personal-finance/ai-wealth-management-investment-advice-apps-india-11798080931560.html",
      "publisher": "Mint",
      "at": "2026-12-24T09:01:30.000Z",
-     "firstSeenAt": "2026-12-24T09:50:23.495Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/the-dark-side-of-the-ai-boom-the-hackers-have-discovered-productivity-gains-200642025",
-     "title": "The Dark Side of the AI Boom: The Hackers Have Discovered Productivity Gains",
-     "url": "https://in.investing.com/analysis/the-dark-side-of-the-ai-boom-the-hackers-have-discovered-productivity-gains-200642025",
-     "publisher": "Investing.com",
-     "at": "2026-12-24T08:50:00.000Z",
      "firstSeenAt": "2026-12-24T09:50:23.495Z",
      "term": "AI"
     }
@@ -3447,8 +3447,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 19,
+   "count": 20,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/dont-get-involved-let-us-companies-defend-indian-gccs-gtri/articleshow/137047909.cms",
+     "title": "Let US companies defend Indian GCCs: GTRI",
+     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/dont-get-involved-let-us-companies-defend-indian-gccs-gtri/articleshow/137047909.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-25T18:23:16.000Z",
+     "firstSeenAt": "2026-12-25T18:59:21.359Z",
+     "term": "GCCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/trump-s-offshoring-review-puts-india-s-fast-growing-gcc-industry-in-focus-126122500135_1.html",
      "title": "Trump's offshoring review puts India's fast-growing GCC industry in focus",
@@ -5247,5 +5256,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T18:01:37.839Z"
+ "generatedAt": "2026-12-25T19:00:31.708Z"
 }
