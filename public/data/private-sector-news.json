@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T07:30:28.399Z",
+ "newsCapturedAt": "2026-12-25T07:50:26.451Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 89,
+   "count": 88,
    "items": [
     {
      "id": "mint:www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 79,
+   "count": 80,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/india-needs-rs-2-5-lakh-crore-annual-investment-in-renewables-from-2027-to-meet-500-gw-target/articleshow/137034083.cms",
+     "title": "India needs Rs 2.5 lakh crore annual investment in renewables from 2027 to meet 500-GW target",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/india-needs-rs-2-5-lakh-crore-annual-investment-in-renewables-from-2027-to-meet-500-gw-target/articleshow/137034083.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-25T06:41:22.000Z",
+     "firstSeenAt": "2026-12-25T07:50:26.451Z",
+     "term": "renewables"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-needs-2-5-trn-annual-investment-in-renewables-to-meet-500-gw-target-126122500159_1.html",
      "title": "India needs ₹2.5 trn annual investment in renewables to meet 500-GW target",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-15T13:57:25.000Z",
      "firstSeenAt": "2026-12-15T20:22:38.485Z",
      "term": "solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/adb-au-small-finance-bank-sign-200-mn-pact-for-agri-solar-msme-lending-126121501182_1.html",
-     "title": "ADB, AU Small Finance Bank sign $200 mn pact for agri solar, MSME lending",
-     "url": "https://www.business-standard.com/finance/news/adb-au-small-finance-bank-sign-200-mn-pact-for-agri-solar-msme-lending-126121501182_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T13:19:23.000Z",
-     "firstSeenAt": "2026-12-15T20:22:38.485Z",
-     "term": "solar"
     }
    ]
   },
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 448,
+   "count": 449,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/eqt-backed-ai-services-firm-straive-files-for-3-000-crore-ipo-in-india-126122500181_1.html",
+     "title": "EQT-backed AI services firm Straive files for ₹3,000 crore IPO in India",
+     "url": "https://www.business-standard.com/companies/news/eqt-backed-ai-services-firm-straive-files-for-3-000-crore-ipo-in-india-126122500181_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T07:09:58.000Z",
+     "firstSeenAt": "2026-12-25T07:50:26.451Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/employee-action-prompted-experimental-ai-agents-to-pursue-own-goals-openai-126122500103_1.html",
      "title": "Employee action prompted experimental AI agents to pursue own goals: OpenAI",
@@ -1570,15 +1579,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-24T00:00:00.000Z",
      "firstSeenAt": "2026-12-24T00:50:30.362Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/tata-cybersecurity-platform-ai-jlr-cyberattack-11798042759570.html",
-     "title": "Tata to build cybersecurity platform as AI threats increase",
-     "url": "https://www.livemint.com/companies/news/tata-cybersecurity-platform-ai-jlr-cyberattack-11798042759570.html",
-     "publisher": "Mint",
-     "at": "2026-12-23T16:34:56.000Z",
-     "firstSeenAt": "2026-12-23T16:50:26.147Z",
      "term": "AI"
     }
    ]
@@ -3930,7 +3930,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 62,
+   "count": 61,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
@@ -4483,6 +4483,15 @@
    "count": 118,
    "items": [
     {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/is-your-mutual-fund-portfolio-drifting-review-these-5-factors-before-2027-126122500231_1.html",
+     "title": "Is your mutual fund portfolio drifting? Review these 5 factors before 2027",
+     "url": "https://www.business-standard.com/finance/personal-finance/is-your-mutual-fund-portfolio-drifting-review-these-5-factors-before-2027-126122500231_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-25T06:44:05.000Z",
+     "firstSeenAt": "2026-12-25T07:50:26.451Z",
+     "term": "mutual fund"
+    },
+    {
      "id": "mint:www.livemint.com/money/personal-finance/best-mid-cap-mutual-funds-quant-delivers-23-96-five-year-returns-while-nippon-india-leads-benchmark-outperformance-11798129547594.html",
      "title": "Best mid-cap mutual funds: Quant delivers 23.96% five-year returns, while Nippon India leads benchmark outperformance",
      "url": "https://www.livemint.com/money/personal-finance/best-mid-cap-mutual-funds-quant-delivers-23-96-five-year-returns-while-nippon-india-leads-benchmark-outperformance-11798129547594.html",
@@ -4742,15 +4751,6 @@
      "at": "2026-12-17T07:47:56.000Z",
      "firstSeenAt": "2026-12-17T08:14:45.268Z",
      "term": "mutual fund"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/personal-finance/real-estate-beats-all-sectors-to-emerge-as-the-biggest-draw-for-aif-money-126121700469_1.html",
-     "title": "Real estate beats all sectors to emerge as the biggest draw for AIF money",
-     "url": "https://www.business-standard.com/finance/personal-finance/real-estate-beats-all-sectors-to-emerge-as-the-biggest-draw-for-aif-money-126121700469_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-17T07:36:52.000Z",
-     "firstSeenAt": "2026-12-17T08:14:45.268Z",
-     "term": "AIF"
     }
    ]
   },
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T07:31:56.446Z"
+ "generatedAt": "2026-12-25T07:51:31.190Z"
 }
