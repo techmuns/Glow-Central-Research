@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T17:00:24.826Z",
+ "newsCapturedAt": "2026-12-25T17:30:31.443Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 454,
+   "count": 453,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/pope-leo-xiv-flags-ai-challenges-in-christmas-appeal-for-human-dignity-126122500448_1.html",
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T17:01:36.874Z"
+ "generatedAt": "2026-12-25T17:31:39.090Z"
 }
