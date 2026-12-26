@@ -3547,6 +3547,19 @@
    "method": "auto",
    "checkedAt": "2026-12-10T21:19:00.239Z"
   },
+  "tradomate": {
+   "name": "Tradomate",
+   "sector": "Fintech",
+   "subsector": "Investment Tech",
+   "businessModel": "B2C",
+   "what": "AI-based trading platform offering stock screeners, backtesting and brokerage services for Indian traders",
+   "url": "https://pitchbook.com/profiles/company/608994-19",
+   "publisher": "pitchbook.com",
+   "quote": "Developer of an artificial intelligence-based trading intelligence platform intended to inform decision-making and market interaction for traders in India",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-26T10:11:24.353Z"
+  },
   "trefoilpackaging": {
    "name": "Trefoil Packaging",
    "sector": "Enterprise Services",
@@ -5163,8 +5176,13 @@
     "name": "Andhra",
     "at": "2026-12-26T09:11:21.130Z",
     "result": "not-a-startup-deal"
+   },
+   "tradomate": {
+    "name": "Tradomate",
+    "at": "2026-12-26T10:11:24.353Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-26T09:11:21.130Z"
+  "lastRunAt": "2026-12-26T10:11:24.353Z"
  }
 }
