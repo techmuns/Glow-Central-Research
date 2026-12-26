@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T02:30:46.446Z",
+ "newsCapturedAt": "2026-12-26T02:50:30.649Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 54,
+   "count": 55,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/bombay-hc-crackdown-on-100-entities-selling-fake-purplle-cosmetics-on-amazon-flipkart-meesho-whats-the-case-11798251516789.html",
+     "title": "Bombay HC crackdown on 100 entities selling fake Purplle cosmetics on Amazon, Flipkart, Meesho — what's the case?",
+     "url": "https://www.livemint.com/companies/news/bombay-hc-crackdown-on-100-entities-selling-fake-purplle-cosmetics-on-amazon-flipkart-meesho-whats-the-case-11798251516789.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T02:43:55.000Z",
+     "firstSeenAt": "2026-12-26T02:50:30.649Z",
+     "term": "Flipkart"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/new-e-commerce-rules-from-january-1-2027-online-platforms-face-tighter-checks-on-misleading-ads-and-discounts-11798208867104.html",
      "title": "New e-commerce rules from January 1, 2027: Online platforms face tighter checks on misleading ads and discounts",
@@ -543,20 +552,11 @@
      "at": "2026-12-08T17:35:30.000Z",
      "firstSeenAt": "2026-12-08T19:00:27.191Z",
      "term": "Meesho"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/instamart-to-scale-back-in-10-markets-amid-rising-competition-cost-pressures-11796740031399.html",
-     "title": "Instamart to scale back in 10 markets amid rising competition, cost pressures",
-     "url": "https://www.livemint.com/companies/news/instamart-to-scale-back-in-10-markets-amid-rising-competition-cost-pressures-11796740031399.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T15:24:40.000Z",
-     "firstSeenAt": "2026-12-08T16:53:22.587Z",
-     "term": "Instamart"
     }
    ]
   },
   "Enterprise Tech": {
-   "count": 51,
+   "count": 50,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/dangerous-phase-ahead-for-cybersecurity-as-threats-multiply-vaishnaw-126122600002_1.html",
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 452,
+   "count": 453,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/mid-and-smallcap-it-firms-outpace-top-tier-peers-as-ai-services-fuel-growth/articleshow/137051481.cms",
+     "title": "Mid- and smallcap IT firms outpace top-tier peers as AI services fuel growth",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/mid-and-smallcap-it-firms-outpace-top-tier-peers-as-ai-services-fuel-growth/articleshow/137051481.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-26T02:19:32.000Z",
+     "firstSeenAt": "2026-12-26T02:50:30.649Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/criminal-mastermind-or-maths-whizz-how-ai-confounded-us-all-in-2026-126122600011_1.html",
      "title": "Criminal mastermind or maths whizz? How AI confounded us all in 2026",
@@ -1578,15 +1587,6 @@
      "url": "https://www.business-standard.com/technology/tech-news/sarvam-ai-loss-widens-to-366-cr-in-fy26-gpu-infra-spend-at-340-cr-126122400655_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-24T10:28:48.000Z",
-     "firstSeenAt": "2026-12-24T10:50:22.105Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/ai-cyberattacks-driving-revival-paper-microfilm-companies-126122400677_1.html",
-     "title": "How AI cyberattacks are driving a revival in paper and microfilm companies",
-     "url": "https://www.business-standard.com/world-news/ai-cyberattacks-driving-revival-paper-microfilm-companies-126122400677_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T10:28:24.000Z",
      "firstSeenAt": "2026-12-24T10:50:22.105Z",
      "term": "AI"
     }
@@ -2676,7 +2676,7 @@
    ]
   },
   "Agritech": {
-   "count": 36,
+   "count": 35,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-tops-farmer-registry-with-over-9-48-million-enrolled-farmers-126122400900_1.html",
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T02:32:05.427Z"
+ "generatedAt": "2026-12-26T02:51:41.532Z"
 }
