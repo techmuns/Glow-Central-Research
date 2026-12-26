@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T11:50:27.517Z",
+ "newsCapturedAt": "2026-12-26T12:00:25.553Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 82,
+   "count": 81,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/world-news/the-good-climate-news-of-2026-emissions-dip-clean-energy-gains-momentum-126122600062_1.html",
@@ -5175,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T11:51:40.994Z"
+ "generatedAt": "2026-12-26T12:01:59.551Z"
 }
