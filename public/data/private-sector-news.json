@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T17:30:22.635Z",
+ "newsCapturedAt": "2026-12-26T17:50:31.270Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1584,8 +1584,17 @@
    ]
   },
   "Consumer Services": {
-   "count": 2,
+   "count": 3,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/swiggys-17-platform-fee-costs-it-1-3-lakh-why-odisha-consumer-court-penalised-food-delivery-giant-11798304830589.html",
+     "title": "Swiggy’s  ₹17 platform fee costs it  ₹1.3 lakh: Why Odisha consumer court penalised food delivery giant",
+     "url": "https://www.livemint.com/money/swiggys-17-platform-fee-costs-it-1-3-lakh-why-odisha-consumer-court-penalised-food-delivery-giant-11798304830589.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T17:22:59.000Z",
+     "firstSeenAt": "2026-12-26T17:50:31.270Z",
+     "term": "food delivery"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
      "title": "Skye Air to foray into food delivery from March 2027 in Gurugram",
@@ -2103,7 +2112,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 24,
+   "count": 23,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-5-movies-and-shows-to-watch-this-christmas-weekend-nc-126122400739_1.html",
@@ -2310,15 +2319,6 @@
      "publisher": "Mint",
      "at": "2026-12-09T18:22:09.000Z",
      "firstSeenAt": "2026-12-09T18:45:28.024Z",
-     "term": "streaming"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/jiostar-enters-us-streaming-market-with-7-indian-channels-on-fubo-here-s-how-much-it-costs-for-hindi-entertainment-11795712140816.html",
-     "title": "JioStar enters US streaming market with 7 Indian channels on Fubo; here’s how much it costs for Hindi entertainment",
-     "url": "https://www.livemint.com/companies/news/jiostar-enters-us-streaming-market-with-7-indian-channels-on-fubo-here-s-how-much-it-costs-for-hindi-entertainment-11795712140816.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T17:43:16.000Z",
-     "firstSeenAt": "2026-11-26T18:17:59.573Z",
      "term": "streaming"
     }
    ]
@@ -2622,8 +2622,17 @@
    ]
   },
   "Agritech": {
-   "count": 34,
+   "count": 35,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/bengal-govt-seeks-farmers-consent-for-land-purchase-for-jsw-project-126122600845_1.html",
+     "title": "Bengal govt seeks farmers' consent for land purchase for JSW project",
+     "url": "https://www.business-standard.com/india-news/bengal-govt-seeks-farmers-consent-for-land-purchase-for-jsw-project-126122600845_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-26T17:08:43.000Z",
+     "firstSeenAt": "2026-12-26T17:50:31.270Z",
+     "term": "farmers"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/tamil-nadu-farmer-spends-rs-1500-a-day-just-to-keep-his-paddy-fields-alive-uses-60-litres-of-diesel-daily-even-helps-15-other-farmers/",
      "title": "Water worries haunt Tamil Nadu farmers",
@@ -2884,15 +2893,6 @@
      "at": "2026-12-04T09:15:57.000Z",
      "firstSeenAt": "2026-12-04T12:18:05.091Z",
      "term": "kharif"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/agriculture/india-s-agritech-funding-falls-45-in-three-years-to-323-million-cii-126120201248_1.html",
-     "title": "India's agritech funding falls 45% in three years to $323 million: CII",
-     "url": "https://www.business-standard.com/industry/agriculture/india-s-agritech-funding-falls-45-in-three-years-to-323-million-cii-126120201248_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T15:06:15.000Z",
-     "firstSeenAt": "2026-12-03T04:09:02.487Z",
-     "term": "agritech"
     }
    ]
   },
@@ -3551,8 +3551,17 @@
    ]
   },
   "Foodtech": {
-   "count": 7,
+   "count": 8,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/swiggys-17-platform-fee-costs-it-1-3-lakh-why-odisha-consumer-court-penalised-food-delivery-giant-11798304830589.html",
+     "title": "Swiggy’s  ₹17 platform fee costs it  ₹1.3 lakh: Why Odisha consumer court penalised food delivery giant",
+     "url": "https://www.livemint.com/money/swiggys-17-platform-fee-costs-it-1-3-lakh-why-odisha-consumer-court-penalised-food-delivery-giant-11798304830589.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T17:22:59.000Z",
+     "firstSeenAt": "2026-12-26T17:50:31.270Z",
+     "term": "food delivery"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/murugan-idli-opens-its-first-delhi-outlet-what-is-restaurant-bringing-to-national-capital-from-madurai-check-location-11798124626124.html",
      "title": "Murugan Idli opens its first Delhi outlet: What is restaurant bringing to national capital from Madurai? Check location",
@@ -3840,7 +3849,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 55,
+   "count": 53,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
@@ -4814,8 +4823,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 41,
+   "count": 42,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/railways/mumbai-new-year-celebrations-aqua-and-line-1-metro-rail-services-to-run-till-early-hours-of-jan-1/articleshow/13706711",
+     "title": "Mumbai New Year celebrations: Aqua and Line 1 metro rail services to run till early hours of Jan 1",
+     "url": "https://economictimes.indiatimes.com/industry/transportation/railways/mumbai-new-year-celebrations-aqua-and-line-1-metro-rail-services-to-run-till-early-hours-of-jan-1/articleshow/137067113.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-26T16:38:24.000Z",
+     "firstSeenAt": "2026-12-26T17:50:31.270Z",
+     "term": "metro rail"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/2-dead-following-avalanche-in-ladakh-19-rescued-near-srinagar-leh-highway-126122600258_1.html",
      "title": "2 dead following avalanche in Ladakh, 19 rescued near Srinagar-Leh highway",
@@ -5076,15 +5094,6 @@
      "at": "2026-12-08T15:20:10.000Z",
      "firstSeenAt": "2026-12-08T16:53:22.587Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/oil-prices-slide-despite-escalating-attacks-on-gulf-energy-infrastructure-200641605",
-     "title": "Oil Prices Slide Despite Escalating Attacks on Gulf Energy Infrastructure",
-     "url": "https://in.investing.com/analysis/oil-prices-slide-despite-escalating-attacks-on-gulf-energy-infrastructure-200641605",
-     "publisher": "Investing.com",
-     "at": "2026-12-04T11:40:00.000Z",
-     "firstSeenAt": "2026-12-04T12:18:05.091Z",
-     "term": "Infrastructure"
     }
    ]
   },
@@ -5148,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T17:31:30.180Z"
+ "generatedAt": "2026-12-26T17:51:40.591Z"
 }
