@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T00:50:40.058Z",
+ "newsCapturedAt": "2026-12-26T01:36:40.706Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 52,
+   "count": 51,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/dangerous-phase-ahead-for-cybersecurity-as-threats-multiply-vaishnaw-126122600002_1.html",
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T00:51:53.928Z"
+ "generatedAt": "2026-12-26T01:37:48.288Z"
 }
