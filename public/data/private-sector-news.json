@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T09:30:25.320Z",
+ "newsCapturedAt": "2026-12-26T09:50:30.463Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/gwalior-consumer-court-flipkart-dealer-told-to-pay-10-000-over-wrong-colour-electric-scooter-booking-dispute-details-11798273154004.html",
+     "title": "Gwalior consumer court: Flipkart, dealer told to pay  ₹10,000 over wrong-colour electric scooter booking dispute: Details",
+     "url": "https://www.livemint.com/money/personal-finance/gwalior-consumer-court-flipkart-dealer-told-to-pay-10-000-over-wrong-colour-electric-scooter-booking-dispute-details-11798273154004.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T09:17:07.000Z",
+     "firstSeenAt": "2026-12-26T09:50:30.463Z",
+     "term": "Flipkart"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/bombay-hc-crackdown-on-100-entities-selling-fake-purplle-cosmetics-on-amazon-flipkart-meesho-whats-the-case-11798251516789.html",
      "title": "Bombay HC crackdown on 100 entities selling fake Purplle cosmetics on Amazon, Flipkart, Meesho — what's the case?",
@@ -543,15 +552,6 @@
      "at": "2026-12-08T18:29:49.000Z",
      "firstSeenAt": "2026-12-10T05:40:50.367Z",
      "term": "Instamart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/eternal-dmart-to-meesho-india-s-top-10-self-made-companies-and-their-valuations-in-2026-11796750034369.html",
-     "title": "Eternal, DMart to Meesho: India’s top 10 self-made companies and their valuations in 2026",
-     "url": "https://www.livemint.com/companies/news/eternal-dmart-to-meesho-india-s-top-10-self-made-companies-and-their-valuations-in-2026-11796750034369.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T17:35:30.000Z",
-     "firstSeenAt": "2026-12-08T19:00:27.191Z",
-     "term": "Meesho"
     }
    ]
   },
@@ -5202,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T09:31:35.146Z"
+ "generatedAt": "2026-12-26T09:51:38.143Z"
 }
