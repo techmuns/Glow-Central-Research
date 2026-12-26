@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T17:00:28.267Z",
+ "newsCapturedAt": "2026-12-26T17:30:22.635Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,7 +1309,7 @@
    ]
   },
   "AI": {
-   "count": 450,
+   "count": 449,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/639-crore-salary-hundreds-of-applicants-a-week-yet-ai-safety-jobs-still-can-t-find-enough-takers-here-s-why-11798300953643.html",
@@ -5148,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T17:17:27.665Z"
+ "generatedAt": "2026-12-26T17:31:30.180Z"
 }
