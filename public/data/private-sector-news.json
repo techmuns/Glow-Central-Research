@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T10:00:26.900Z",
+ "newsCapturedAt": "2026-12-26T10:30:26.590Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2112,7 +2112,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 27,
+   "count": 26,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-5-movies-and-shows-to-watch-this-christmas-weekend-nc-126122400739_1.html",
@@ -2345,15 +2345,6 @@
      "url": "https://www.business-standard.com/india-news/india-pakistan-film-ott-ban-netflix-movies-actors-uri-pahalgam-terror-attack-126112600851_1.html",
      "publisher": "Business Standard",
      "at": "2026-11-26T10:41:46.000Z",
-     "firstSeenAt": "2026-11-26T11:15:37.717Z",
-     "term": "OTT"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/entertainment/hanuman-ansh-ott-release-when-and-where-to-watch-spiritual-biopic-online-nc-126112600801_1.html",
-     "title": "Hanuman Ansh OTT release: When and where to watch spiritual biopic online?",
-     "url": "https://www.business-standard.com/entertainment/hanuman-ansh-ott-release-when-and-where-to-watch-spiritual-biopic-online-nc-126112600801_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T10:19:54.000Z",
      "firstSeenAt": "2026-11-26T11:15:37.717Z",
      "term": "OTT"
     }
@@ -5202,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T10:01:44.696Z"
+ "generatedAt": "2026-12-26T10:31:37.090Z"
 }
