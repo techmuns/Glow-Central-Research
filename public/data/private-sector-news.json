@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T07:50:33.283Z",
+ "newsCapturedAt": "2026-12-26T08:00:30.739Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 453,
+   "count": 452,
    "items": [
     {
      "id": "mint:www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
@@ -3894,7 +3894,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 56,
+   "count": 55,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
@@ -5202,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T07:51:48.124Z"
+ "generatedAt": "2026-12-26T08:01:40.017Z"
 }
