@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 86,
+   "count": 85,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/fraud-prevention-rbi-brings-10-digital-payment-circulars-under-one-regulatory-framework-fastag-upi-qr-codes-covered-11798213898650.html",
@@ -5202,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T06:01:41.216Z"
+ "generatedAt": "2026-12-26T06:17:26.403Z"
 }
