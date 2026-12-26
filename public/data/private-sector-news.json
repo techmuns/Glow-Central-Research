@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T03:50:28.558Z",
+ "newsCapturedAt": "2026-12-26T04:00:24.498Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 55,
+   "count": 54,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/bombay-hc-crackdown-on-100-entities-selling-fake-purplle-cosmetics-on-amazon-flipkart-meesho-whats-the-case-11798251516789.html",
@@ -5202,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T03:51:43.899Z"
+ "generatedAt": "2026-12-26T04:01:51.623Z"
 }
