@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-26T16:58:08.174Z",
+ "generatedAt": "2026-12-26T17:03:51.669Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 122,
- "read": 76,
- "skipped": 0,
- "stopped": "This run used its time; the next one reads the rest",
+ "read": 46,
+ "skipped": 76,
+ "stopped": null,
  "failed": [],
  "companies": {
   "524548": {
@@ -29,7 +29,7 @@
    "notes": {
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-26T10:32:01.769Z"
+   "readAt": "2026-12-26T16:59:31.618Z"
   },
   "526504": {
    "key": "526504",
@@ -473,7 +473,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:31:55.483Z"
+   "readAt": "2026-12-26T16:59:25.495Z"
   },
   "544482": {
    "key": "544482",
@@ -494,7 +494,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:32:05.712Z"
+   "readAt": "2026-12-26T16:59:35.841Z"
   },
   "544549": {
    "key": "544549",
@@ -1750,7 +1750,7 @@
    "notes": {
     "change1d": "no close between 2026-12-18 and 2026-12-24"
    },
-   "readAt": "2026-12-26T10:32:09.652Z"
+   "readAt": "2026-12-26T16:59:39.871Z"
   },
   "METSL": {
    "key": "METSL",
@@ -1771,7 +1771,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:32:19.291Z"
+   "readAt": "2026-12-26T16:59:49.302Z"
   },
   "OMNI": {
    "key": "OMNI",
@@ -1792,7 +1792,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2026-03-05",
    "notes": {},
-   "readAt": "2026-12-26T10:32:23.496Z"
+   "readAt": "2026-12-26T16:59:53.229Z"
   },
   "MILLWORKS": {
    "key": "MILLWORKS",
@@ -1815,7 +1815,7 @@
    "notes": {
     "return6m": "first close is 2026-07-21, under six months before 2026-12-24"
    },
-   "readAt": "2026-12-26T10:32:35.295Z"
+   "readAt": "2026-12-26T17:00:05.291Z"
   },
   "INVPRECQ": {
    "key": "INVPRECQ",
@@ -1836,7 +1836,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:32:39.352Z"
+   "readAt": "2026-12-26T17:00:09.453Z"
   },
   "SHREEREF": {
    "key": "SHREEREF",
@@ -1857,7 +1857,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:32:49.108Z"
+   "readAt": "2026-12-26T17:00:19.135Z"
   },
   "ITCONS": {
    "key": "ITCONS",
@@ -1878,7 +1878,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:33:00.711Z"
+   "readAt": "2026-12-26T17:00:30.894Z"
   },
   "DIGILOGIC": {
    "key": "DIGILOGIC",
@@ -1899,7 +1899,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2026-01-28",
    "notes": {},
-   "readAt": "2026-12-26T10:33:22.142Z"
+   "readAt": "2026-12-26T17:00:52.103Z"
   },
   "GOODLUCK": {
    "key": "GOODLUCK",
@@ -1920,7 +1920,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:33:26.222Z"
+   "readAt": "2026-12-26T17:00:56.314Z"
   },
   "RAYMOND": {
    "key": "RAYMOND",
@@ -1941,7 +1941,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:33:30.220Z"
+   "readAt": "2026-12-26T17:01:00.250Z"
   },
   "INNOVISION": {
    "key": "INNOVISION",
@@ -1962,7 +1962,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2026-03-23",
    "notes": {},
-   "readAt": "2026-12-26T10:33:38.323Z"
+   "readAt": "2026-12-26T17:01:08.299Z"
   },
   "name:jyotiglobalplast": {
    "key": "name:jyotiglobalplast",
@@ -1986,7 +1986,7 @@
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-26T10:33:44.302Z"
+   "readAt": "2026-12-26T17:01:14.197Z"
   },
   "AEQUS": {
    "key": "AEQUS",
@@ -2009,7 +2009,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-26T10:33:48.336Z"
+   "readAt": "2026-12-26T17:01:18.264Z"
   },
   "SUNITATOOL": {
    "key": "SUNITATOOL",
@@ -2030,7 +2030,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:33:57.764Z"
+   "readAt": "2026-12-26T17:01:28.072Z"
   },
   "JAYKAY": {
    "key": "JAYKAY",
@@ -2051,7 +2051,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:01.682Z"
+   "readAt": "2026-12-26T17:01:32.109Z"
   },
   "MCLOUD": {
    "key": "MCLOUD",
@@ -2072,7 +2072,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:17.787Z"
+   "readAt": "2026-12-26T17:01:48.501Z"
   },
   "TEMBO": {
    "key": "TEMBO",
@@ -2093,7 +2093,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:05.647Z"
+   "readAt": "2026-12-26T17:01:36.305Z"
   },
   "CENTUM": {
    "key": "CENTUM",
@@ -2114,7 +2114,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:22.028Z"
+   "readAt": "2026-12-26T17:01:52.604Z"
   },
   "IZMO": {
    "key": "IZMO",
@@ -2135,7 +2135,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:26.152Z"
+   "readAt": "2026-12-26T17:01:56.791Z"
   },
   "JTLIND": {
    "key": "JTLIND",
@@ -2156,7 +2156,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:13.784Z"
+   "readAt": "2026-12-26T17:01:44.513Z"
   },
   "TEXRAIL": {
    "key": "TEXRAIL",
@@ -2177,7 +2177,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:30.381Z"
+   "readAt": "2026-12-26T17:02:00.756Z"
   },
   "TITAGARH": {
    "key": "TITAGARH",
@@ -2198,7 +2198,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:09.642Z"
+   "readAt": "2026-12-26T17:01:40.315Z"
   },
   "BALUFORGE": {
    "key": "BALUFORGE",
@@ -2219,7 +2219,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:34.486Z"
+   "readAt": "2026-12-26T17:02:04.917Z"
   },
   "BILLWIN": {
    "key": "BILLWIN",
@@ -2240,7 +2240,7 @@
    "priceDate": "2026-12-16",
    "firstCloseDate": "2026-01-02",
    "notes": {},
-   "readAt": "2026-12-26T10:34:46.198Z"
+   "readAt": "2026-12-26T17:02:16.839Z"
   },
   "KOTIC": {
    "key": "KOTIC",
@@ -2263,7 +2263,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-26T10:34:54.485Z"
+   "readAt": "2026-12-26T17:02:24.984Z"
   },
   "MICEL": {
    "key": "MICEL",
@@ -2286,7 +2286,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-26T10:34:58.618Z"
+   "readAt": "2026-12-26T17:02:28.928Z"
   },
   "PRADPME": {
    "key": "PRADPME",
@@ -2307,7 +2307,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:35:02.734Z"
+   "readAt": "2026-12-26T17:02:33.110Z"
   },
   "RRPDEFENSE": {
    "key": "RRPDEFENSE",
@@ -2331,7 +2331,7 @@
     "change1d": "no close between 2026-12-14 and 2026-12-21",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-26T10:35:12.401Z"
+   "readAt": "2026-12-26T17:02:43.049Z"
   },
   "SKYWAYS": {
    "key": "SKYWAYS",
@@ -2354,7 +2354,7 @@
    "notes": {
     "return6m": "first close is 2026-09-01, under six months before 2026-12-24"
    },
-   "readAt": "2026-12-26T10:35:16.473Z"
+   "readAt": "2026-12-26T17:02:47.259Z"
   },
   "TIPCO": {
    "key": "TIPCO",
@@ -2375,7 +2375,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2026-04-01",
    "notes": {},
-   "readAt": "2026-12-26T10:35:28.687Z"
+   "readAt": "2026-12-26T17:02:59.524Z"
   },
   "UNIMECH": {
    "key": "UNIMECH",
@@ -2396,7 +2396,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:35:36.711Z"
+   "readAt": "2026-12-26T17:03:07.619Z"
   },
   "GDIL": {
    "key": "GDIL",
@@ -2420,7 +2420,7 @@
     "return6m": "first close is 2026-02-18, under six months before 2026-04-06",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-26T10:35:54.349Z"
+   "readAt": "2026-12-26T17:03:25.557Z"
   },
   "JTLDEFENCE": {
    "key": "JTLDEFENCE",
@@ -2443,7 +2443,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-26T10:36:04.198Z"
+   "readAt": "2026-12-26T17:03:35.456Z"
   },
   "KAVDEFENCE": {
    "key": "KAVDEFENCE",
@@ -2466,7 +2466,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-26T10:36:08.396Z"
+   "readAt": "2026-12-26T17:03:39.690Z"
   },
   "KRISHNADEF": {
    "key": "KRISHNADEF",
@@ -2487,7 +2487,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:36:12.520Z"
+   "readAt": "2026-12-26T17:03:43.593Z"
   },
   "TANAA": {
    "key": "TANAA",
@@ -2508,7 +2508,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:36:16.556Z"
+   "readAt": "2026-12-26T17:03:47.537Z"
   },
   "URAVIDEF": {
    "key": "URAVIDEF",
@@ -2529,7 +2529,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:36:20.489Z"
+   "readAt": "2026-12-26T17:03:51.669Z"
   },
   "TONBO": {
    "key": "TONBO",
@@ -2553,7 +2553,7 @@
     "return6m": "first close is 2026-10-23, under six months before 2026-12-24",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-26T10:35:32.775Z"
+   "readAt": "2026-12-26T17:03:03.403Z"
   },
   "BHARATIDIL": {
    "key": "BHARATIDIL",
@@ -2578,7 +2578,7 @@
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-26T10:35:44.695Z"
+   "readAt": "2026-12-26T17:03:15.757Z"
   },
   "EASTINDIA": {
    "key": "EASTINDIA",
@@ -2599,7 +2599,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-29",
    "notes": {},
-   "readAt": "2026-12-26T10:33:12.620Z"
+   "readAt": "2026-12-26T17:00:42.605Z"
   },
   "AARTECH": {
    "key": "AARTECH",
@@ -2620,7 +2620,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:33:34.278Z"
+   "readAt": "2026-12-26T17:01:04.359Z"
   },
   "MAPMYINDIA": {
    "key": "MAPMYINDIA",
@@ -2641,7 +2641,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-26",
    "notes": {},
-   "readAt": "2026-12-26T10:34:50.196Z"
+   "readAt": "2026-12-26T17:02:20.956Z"
   },
   "ZETWERK": {
    "key": "ZETWERK",
@@ -2666,7 +2666,7 @@
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-26T10:35:40.811Z"
+   "readAt": "2026-12-26T17:03:11.601Z"
   }
  }
 }
