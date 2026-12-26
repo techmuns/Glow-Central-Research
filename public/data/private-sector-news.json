@@ -2112,7 +2112,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 29,
+   "count": 27,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-5-movies-and-shows-to-watch-this-christmas-weekend-nc-126122400739_1.html",
@@ -2356,24 +2356,6 @@
      "at": "2026-11-26T10:19:54.000Z",
      "firstSeenAt": "2026-11-26T11:15:37.717Z",
      "term": "OTT"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/centre-asks-netflix-to-block-streaming-of-pakistani-content-in-india-126112600493_1.html",
-     "title": "Centre asks Netflix to block streaming of Pakistani content in India",
-     "url": "https://www.business-standard.com/india-news/centre-asks-netflix-to-block-streaming-of-pakistani-content-in-india-126112600493_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T07:15:03.000Z",
-     "firstSeenAt": "2026-11-26T08:10:38.143Z",
-     "term": "streaming"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/media/entertainment/centre-asks-netflix-to-ensure-that-content-originating-in-pakistan-is-not-streamed-in-india-jo-bachay-hain-sang-samait-lo/",
-     "title": "No streaming of Pakistani content: India to Netflix",
-     "url": "https://economictimes.indiatimes.com/industry/media/entertainment/centre-asks-netflix-to-ensure-that-content-originating-in-pakistan-is-not-streamed-in-india-jo-bachay-hain-sang-samait-lo/articleshow/136182184.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T07:05:31.000Z",
-     "firstSeenAt": "2026-11-26T08:10:38.143Z",
-     "term": "streaming"
     }
    ]
   },
@@ -4877,7 +4859,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 44,
+   "count": 43,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/centre-okays-10-287-cr-hyderabad-vijayawada-highway-project-under-ppp-mode-126122401306_1.html",
@@ -5211,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T07:01:38.873Z"
+ "generatedAt": "2026-12-26T07:17:26.485Z"
 }
