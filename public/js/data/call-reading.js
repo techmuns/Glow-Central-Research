@@ -98,3 +98,20 @@ export async function readCall(company) {
   }
   return { ...await inflight.get(transcript.url), transcript };
 }
+
+// Reasons a second try cannot change: the document itself, the day's allowance, or no reader at all.
+const SETTLED = new Set(['no-transcript', 'no-document', 'unsupported-source', 'too-large', 'issuer-mismatch', 'no-key', 'budget', 'retry-exhausted', 'missing-link', 'unsupported-format', 'empty']);
+const SECOND_TRY_WAIT_MS = 130_000;
+
+/**
+ * The newest transcript, for a report about to be written. A passing failure is tried once more first: Garware's
+ * report of 25 Dec 2026 was written without its October call, and blamed its margin on tariff refunds that the
+ * finance head had put at ₹11 crore of ₹381 crore on that very call. The same reading worked minutes later.
+ */
+export async function readCallForReport(company, { read = readCall, wait = (ms) => new Promise((r) => setTimeout(r, ms)), now = Date.now, isCurrent = () => true } = {}) {
+  const first = await read(company);
+  if (first.state !== 'failed' || !first.transcript || SETTLED.has(first.reason)) return first;
+  const due = Number(first.retryAt) - now();
+  await wait(Math.min(SECOND_TRY_WAIT_MS, Math.max(3_000, Number.isFinite(due) ? due + 1_000 : 0)));
+  return isCurrent() ? read(company) : first;
+}
