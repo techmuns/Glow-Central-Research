@@ -4449,6 +4449,12 @@
    "why": "The headline describes Skyroot investing in its own facility, not a funding deal into a startup named after the campus",
    "method": "auto",
    "checkedAt": "2026-12-25T16:11:21.524Z"
+  },
+  "andhra": {
+   "name": "Andhra",
+   "why": "This is a government initiative seeking budget allocation, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-26T09:11:21.130Z"
   }
  },
  "notFound": {
@@ -5152,8 +5158,13 @@
     "name": "295-acre campus in Tirupati",
     "at": "2026-12-25T16:11:21.524Z",
     "result": "not-a-startup-deal"
+   },
+   "andhra": {
+    "name": "Andhra",
+    "at": "2026-12-26T09:11:21.130Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-26T07:15:46.508Z"
+  "lastRunAt": "2026-12-26T09:11:21.130Z"
  }
 }
