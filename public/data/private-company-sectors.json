@@ -2755,6 +2755,19 @@
    "confidence": "medium",
    "note": "Subsector is a judgement: it sells multiple beverage brands online with its own delivery."
   },
+  "panipuristartup": {
+   "name": "Pani Puri Startup",
+   "sector": "Foodtech",
+   "subsector": "QSR",
+   "businessModel": "B2C",
+   "what": "A Kolkata-based QSR chain selling pani puri/golgappa that raised seed funding to expand across states and automate kitchens",
+   "url": "https://trak.in/stories/puchkaman-raises-rs-1-85-crore-seed-funding-street-food-qsr/",
+   "publisher": "trak.in",
+   "quote": "Kolkata QSR chain Puchkaman raises Rs 1.85 crore in seed funding led by BeyondSeed to expand across eight states",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-26T13:15:57.021Z"
+  },
   "pathnsitu": {
    "name": "PathnSitu",
    "sector": "Healthtech",
@@ -3689,6 +3702,19 @@
    "quote": "It works towards building a phygital healthcare platform that brings together clinics, home care and digital support.",
    "confidence": "high",
    "note": "Operates as VedaNova Care; first clinic in Ghatkopar East, Mumbai (Oct 2026)."
+  },
+  "vegan": {
+   "name": "Vegan",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "Makes and sells vegan (non-leather) bags, expanding stores and entering overseas markets",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNSDJBUnhTYnVCRW5KTXo2M242WUJub0ZNNk5mQ096STVQcmwxSXhVbU9lUGRFekFURUxuVlQtYnVFR29XWU82ejNMM201eGYyWjVmZU5EeDRmTG5MN2ZPTUNwOFJLd0xUTFlYbGVSMVB2M2dOcVFCQ0wtT2lmY05EeXhlaG8tWjZQV0pmQ1JEQjJGLXRQZmt0b2puUmd0S1lNZlNtLTh1SmM5bDFpeTc5UWZSUVpxR2ZXc2VqNk84WnluNFRKdzdlNElNRi1OcUhZSjRUYTNfN05EVEJmNVpIMWJrSdIB6AFBVV95cUxNM0czNmdvdzkyZEU4UmRfdWdhT1dXNTdfLXZCLXVzQzRUX3h5bldjekZndEpVRjlKa2Jsamcxd0NnanpfWDRKMThQZURRUmtBX18wQlpuQ1g2VUdGb3liRi1vcDRjUFAyWXRNWXdhRXZSVC1LQTNHQVVfY2pHRlFGWWxDczRlT2RmQXQ5bjc0UjdOUWNESjJhdTZSdVZQRFE4M1JvZEE4ZW15MnJkb0x0alRubUhLa2MzWjgxTVBwUlgyMTJhVEtxdWdqR2xwcU02UURmZlIyVmMwb2Vod2JXNS1zdU1oVF9w?oc=5",
+   "publisher": "CNBC TV18",
+   "quote": "Vegan bags brand Zouk raises ₹135 crore in Tata Capital-led round to expand stores, enter overseas markets",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-26T13:15:57.021Z"
   },
   "vestedfinance": {
    "name": "Vested Finance",
@@ -5181,8 +5207,18 @@
     "name": "Tradomate",
     "at": "2026-12-26T10:11:24.353Z",
     "result": "found"
+   },
+   "vegan": {
+    "name": "Vegan",
+    "at": "2026-12-26T13:15:57.021Z",
+    "result": "found"
+   },
+   "panipuristartup": {
+    "name": "Pani Puri Startup",
+    "at": "2026-12-26T13:15:57.021Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-26T10:11:24.353Z"
+  "lastRunAt": "2026-12-26T13:15:57.021Z"
  }
 }
