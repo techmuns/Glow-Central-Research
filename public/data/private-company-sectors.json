@@ -4494,6 +4494,12 @@
    "why": "This is a government initiative seeking budget allocation, not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-26T09:11:21.130Z"
+  },
+  "325acresincoimbatore": {
+   "name": "3.25 acres in Coimbatore",
+   "why": "This is a real estate/land acquisition transaction by a publicly listed hospital chain, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-26T20:33:15.141Z"
   }
  },
  "notFound": {
@@ -5217,8 +5223,13 @@
     "name": "Pani Puri Startup",
     "at": "2026-12-26T13:15:57.021Z",
     "result": "found"
+   },
+   "325acresincoimbatore": {
+    "name": "3.25 acres in Coimbatore",
+    "at": "2026-12-26T20:33:15.141Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-26T13:15:57.021Z"
+  "lastRunAt": "2026-12-26T20:33:15.141Z"
  }
 }
