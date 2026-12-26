@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T07:30:49.844Z",
+ "newsCapturedAt": "2026-12-26T07:50:33.283Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 454,
+   "count": 453,
    "items": [
     {
      "id": "mint:www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
@@ -2933,8 +2933,17 @@
    ]
   },
   "Proptech": {
-   "count": 29,
+   "count": 30,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/listed-reits-vs-real-estate-mutual-funds-explained-key-differences-2026-returns-and-which-investment-came-out-on-top-11798263815808.html",
+     "title": "Listed REITs vs real estate mutual funds explained: Key differences, 2026 returns and which investment came out on top",
+     "url": "https://www.livemint.com/money/personal-finance/listed-reits-vs-real-estate-mutual-funds-explained-key-differences-2026-returns-and-which-investment-came-out-on-top-11798263815808.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T07:29:20.000Z",
+     "firstSeenAt": "2026-12-26T07:50:33.283Z",
+     "term": "real estate"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/large-real-estate-projects-may-soon-transform-kolkata-s-city-skyline-126122500021_1.html",
      "title": "Large real estate projects may soon transform Kolkata's city skyline",
@@ -4438,6 +4447,15 @@
    "count": 117,
    "items": [
     {
+     "id": "mint:www.livemint.com/money/personal-finance/listed-reits-vs-real-estate-mutual-funds-explained-key-differences-2026-returns-and-which-investment-came-out-on-top-11798263815808.html",
+     "title": "Listed REITs vs real estate mutual funds explained: Key differences, 2026 returns and which investment came out on top",
+     "url": "https://www.livemint.com/money/personal-finance/listed-reits-vs-real-estate-mutual-funds-explained-key-differences-2026-returns-and-which-investment-came-out-on-top-11798263815808.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T07:29:20.000Z",
+     "firstSeenAt": "2026-12-26T07:50:33.283Z",
+     "term": "mutual funds"
+    },
+    {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
      "title": "RBI sounds out gold loan NBFCs on regulatory relief amid price correction",
      "url": "https://www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
@@ -4696,15 +4714,6 @@
      "publisher": "Mint",
      "at": "2026-12-18T10:24:26.000Z",
      "firstSeenAt": "2026-12-18T10:46:12.211Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/large-mid-and-small-cap-mutual-funds-debt-gold-silver-etfs-global-funds-how-to-position-your-portfolio-for-2027-11797559742471.html",
-     "title": "Large-, mid- and small-cap mutual funds, debt, gold, silver ETFs, global funds: How to position your portfolio for 2027?",
-     "url": "https://www.livemint.com/money/personal-finance/large-mid-and-small-cap-mutual-funds-debt-gold-silver-etfs-global-funds-how-to-position-your-portfolio-for-2027-11797559742471.html",
-     "publisher": "Mint",
-     "at": "2026-12-18T03:46:59.000Z",
-     "firstSeenAt": "2026-12-18T04:38:27.721Z",
      "term": "mutual funds"
     }
    ]
@@ -5193,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T07:32:08.687Z"
+ "generatedAt": "2026-12-26T07:51:48.124Z"
 }
