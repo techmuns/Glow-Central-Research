@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T10:30:26.590Z",
+ "newsCapturedAt": "2026-12-26T10:50:27.043Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
    "count": 85,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/wealth/save/rbis-new-digital-payment-rules-get-rs-100-per-day-if-your-upi-imps-and-atm-transaction-refund-is-delayed/articleshow/137058368.cms",
+     "title": "RBI rules: Get Rs 100/day for delayed UPI refunds",
+     "url": "https://economictimes.indiatimes.com/wealth/save/rbis-new-digital-payment-rules-get-rs-100-per-day-if-your-upi-imps-and-atm-transaction-refund-is-delayed/articleshow/137058368.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-26T09:31:13.000Z",
+     "firstSeenAt": "2026-12-26T10:50:27.043Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/fraud-prevention-rbi-brings-10-digital-payment-circulars-under-one-regulatory-framework-fastag-upi-qr-codes-covered-11798213898650.html",
      "title": "Fraud prevention: RBI brings 10 digital payment circulars under one regulatory framework; FASTag, UPI, QR codes covered",
@@ -268,15 +277,6 @@
      "at": "2026-12-20T08:24:28.000Z",
      "firstSeenAt": "2026-12-20T09:00:29.678Z",
      "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/content/specials/newgen-enables-intelligent-digital-lending-through-ai-powered-loan-origination-and-workflow-automation-126121900207_1.html",
-     "title": "Newgen Enables Intelligent Digital Lending Through AI-Powered Loan Origination and Workflow Automation",
-     "url": "https://www.business-standard.com/content/specials/newgen-enables-intelligent-digital-lending-through-ai-powered-loan-origination-and-workflow-automation-126121900207_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-19T08:59:09.000Z",
-     "firstSeenAt": "2026-12-19T10:10:04.450Z",
-     "term": "Digital Lending"
     }
    ]
   },
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 451,
+   "count": 450,
    "items": [
     {
      "id": "mint:www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
@@ -2112,7 +2112,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 26,
+   "count": 25,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-5-movies-and-shows-to-watch-this-christmas-weekend-nc-126122400739_1.html",
@@ -2338,15 +2338,6 @@
      "at": "2026-11-26T16:36:34.000Z",
      "firstSeenAt": "2026-11-26T18:17:59.573Z",
      "term": "online gaming"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/india-pakistan-film-ott-ban-netflix-movies-actors-uri-pahalgam-terror-attack-126112600851_1.html",
-     "title": "From film boycotts to OTT: A timeline of India's curbs on Pakistani content",
-     "url": "https://www.business-standard.com/india-news/india-pakistan-film-ott-ban-netflix-movies-actors-uri-pahalgam-terror-attack-126112600851_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T10:41:46.000Z",
-     "firstSeenAt": "2026-11-26T11:15:37.717Z",
-     "term": "OTT"
     }
    ]
   },
@@ -2924,8 +2915,17 @@
    ]
   },
   "Proptech": {
-   "count": 30,
+   "count": 31,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/coworking-firms-lease-record-17-9-mn-sq-ft-office-space-in-2026-colliers-126122600417_1.html",
+     "title": "Coworking firms lease record 17.9 mn sq ft office space in 2026: Colliers",
+     "url": "https://www.business-standard.com/industry/news/coworking-firms-lease-record-17-9-mn-sq-ft-office-space-in-2026-colliers-126122600417_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-26T10:24:07.000Z",
+     "firstSeenAt": "2026-12-26T10:50:27.043Z",
+     "term": "Coworking"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/listed-reits-vs-real-estate-mutual-funds-explained-key-differences-2026-returns-and-which-investment-came-out-on-top-11798263815808.html",
      "title": "Listed REITs vs real estate mutual funds explained: Key differences, 2026 returns and which investment came out on top",
@@ -3185,15 +3185,6 @@
      "publisher": "Mint",
      "at": "2026-12-02T05:43:59.000Z",
      "firstSeenAt": "2026-12-02T06:05:22.766Z",
-     "term": "real estate"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/5-bold-predictions-on-ai-gold-prices-anthropic-nvidia-and-real-estate-interesting-forecast-by-ex-openai-researcher-11796041340275.html",
-     "title": "5 bold predictions on AI, gold prices, Anthropic, Nvidia and real estate - Interesting forecast by ex-OpenAI Researcher",
-     "url": "https://www.livemint.com/market/stock-market-news/5-bold-predictions-on-ai-gold-prices-anthropic-nvidia-and-real-estate-interesting-forecast-by-ex-openai-researcher-11796041340275.html",
-     "publisher": "Mint",
-     "at": "2026-11-30T13:07:15.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "real estate"
     }
    ]
@@ -5193,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T10:31:37.090Z"
+ "generatedAt": "2026-12-26T10:51:36.382Z"
 }
