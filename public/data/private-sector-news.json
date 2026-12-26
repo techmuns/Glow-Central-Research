@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T03:30:27.857Z",
+ "newsCapturedAt": "2026-12-26T03:50:28.558Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 49,
+   "count": 50,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer-11798256147161.html",
+     "title": "Japan residents sue GLP to halt data centre project, first suit against developer",
+     "url": "https://www.livemint.com/companies/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer-11798256147161.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T03:35:46.000Z",
+     "firstSeenAt": "2026-12-26T03:50:28.558Z",
+     "term": "data centre"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/dangerous-phase-ahead-for-cybersecurity-as-threats-multiply-vaishnaw-126122600002_1.html",
      "title": "Dangerous phase ahead for cybersecurity as threats multiply: Vaishnaw",
@@ -818,21 +827,21 @@
      "at": "2026-12-13T04:18:41.000Z",
      "firstSeenAt": "2026-12-13T04:57:14.515Z",
      "term": "SaaS"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/up-cabinet-approves-cm-kamal-scheme-6-88-mw-data-centre-in-lucknow-126121200839_1.html",
-     "title": "UP Cabinet approves CM Kamal scheme; 6.88 MW data centre in Lucknow",
-     "url": "https://www.business-standard.com/india-news/up-cabinet-approves-cm-kamal-scheme-6-88-mw-data-centre-in-lucknow-126121200839_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-12T14:44:58.000Z",
-     "firstSeenAt": "2026-12-12T15:19:51.816Z",
-     "term": "data centre"
     }
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 82,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/the-good-climate-news-of-2026-emissions-dip-clean-energy-gains-momentum-126122600062_1.html",
+     "title": "The good climate news of 2026: Emissions dip, clean energy gains momentum",
+     "url": "https://www.business-standard.com/world-news/the-good-climate-news-of-2026-emissions-dip-clean-energy-gains-momentum-126122600062_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-26T02:57:57.000Z",
+     "firstSeenAt": "2026-12-26T03:50:28.558Z",
+     "term": "clean energy"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/bengaluru-shoffr-shutdown-what-is-karnatakas-ev-road-tax-policy-that-ceo-cites-as-trigger-in-cab-startup-s-collapse-11798222206836.html",
      "title": "Bengaluru Shoffr shutdown: What is Karnataka's EV road tax policy that CEO cites as trigger in cab startup’s collapse?",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-19T10:28:38.000Z",
      "firstSeenAt": "2026-12-19T13:21:40.717Z",
      "term": "EV"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/india-news/west-bengal-discom-signs-pact-with-adani-group-firm-to-buy-renewable-energy-126121800438_1.html",
-     "title": "West Bengal discom signs pact with Adani Group firm to buy renewable energy",
-     "url": "https://www.business-standard.com/india-news/west-bengal-discom-signs-pact-with-adani-group-firm-to-buy-renewable-energy-126121800438_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-18T08:26:45.000Z",
-     "firstSeenAt": "2026-12-18T09:04:26.628Z",
-     "term": "renewable"
     }
    ]
   },
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 452,
+   "count": 453,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/us-markets-could-slowing-down-ai-make-anthropic-billions-why-its-2027-safety-bet-could-be-a-major-business-opportunity-11798251440932.html",
+     "title": "US Markets: Could slowing down AI make Anthropic billions? Why its 2027 safety bet could be a major business opportunity",
+     "url": "https://www.livemint.com/market/stock-market-news/us-markets-could-slowing-down-ai-make-anthropic-billions-why-its-2027-safety-bet-could-be-a-major-business-opportunity-11798251440932.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T03:11:16.000Z",
+     "firstSeenAt": "2026-12-26T03:50:28.558Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/mid-and-smallcap-it-firms-outpace-top-tier-peers-as-ai-services-fuel-growth/articleshow/137051481.cms",
      "title": "Mid- and smallcap IT firms outpace top-tier peers as AI services fuel growth",
@@ -1580,20 +1589,11 @@
      "at": "2026-12-24T10:30:03.000Z",
      "firstSeenAt": "2026-12-24T10:50:22.105Z",
      "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/sarvam-ai-loss-widens-to-366-cr-in-fy26-gpu-infra-spend-at-340-cr-126122400655_1.html",
-     "title": "Sarvam AI loss widens to ₹366 cr in FY26; GPU, infra spend at ₹340 cr",
-     "url": "https://www.business-standard.com/technology/tech-news/sarvam-ai-loss-widens-to-366-cr-in-fy26-gpu-infra-spend-at-340-cr-126122400655_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T10:28:48.000Z",
-     "firstSeenAt": "2026-12-24T10:50:22.105Z",
-     "term": "AI"
     }
    ]
   },
   "Consumer Services": {
-   "count": 3,
+   "count": 2,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
@@ -1612,15 +1612,6 @@
      "at": "2026-12-11T04:52:39.000Z",
      "firstSeenAt": "2026-12-11T06:28:53.815Z",
      "term": "Ride-hailing"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/who-is-rakesh-ranjan-uber-appoints-ex-zomato-food-delivery-ceo-to-lead-india-and-south-asia-11795663512666.html",
-     "title": "Who is Rakesh Ranjan? Uber appoints ex-Zomato food delivery CEO to lead India and South Asia",
-     "url": "https://www.livemint.com/companies/people/who-is-rakesh-ranjan-uber-appoints-ex-zomato-food-delivery-ceo-to-lead-india-and-south-asia-11795663512666.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T03:40:00.000Z",
-     "firstSeenAt": "2026-11-26T04:03:57.406Z",
-     "term": "food delivery"
     }
    ]
   },
@@ -3605,7 +3596,7 @@
    ]
   },
   "Foodtech": {
-   "count": 8,
+   "count": 7,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/murugan-idli-opens-its-first-delhi-outlet-what-is-restaurant-bringing-to-national-capital-from-madurai-check-location-11798124626124.html",
@@ -3669,15 +3660,6 @@
      "at": "2026-12-01T09:34:21.000Z",
      "firstSeenAt": "2026-12-01T09:54:04.354Z",
      "term": "restaurant"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/who-is-rakesh-ranjan-uber-appoints-ex-zomato-food-delivery-ceo-to-lead-india-and-south-asia-11795663512666.html",
-     "title": "Who is Rakesh Ranjan? Uber appoints ex-Zomato food delivery CEO to lead India and South Asia",
-     "url": "https://www.livemint.com/companies/people/who-is-rakesh-ranjan-uber-appoints-ex-zomato-food-delivery-ceo-to-lead-india-and-south-asia-11795663512666.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T03:40:00.000Z",
-     "firstSeenAt": "2026-11-26T04:03:57.406Z",
-     "term": "food delivery"
     }
    ]
   },
@@ -5220,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T03:31:38.468Z"
+ "generatedAt": "2026-12-26T03:51:43.899Z"
 }
