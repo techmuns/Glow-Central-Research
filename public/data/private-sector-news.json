@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T03:00:34.125Z",
+ "newsCapturedAt": "2026-12-26T03:30:27.857Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 82,
+   "count": 81,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/bengaluru-shoffr-shutdown-what-is-karnatakas-ev-road-tax-policy-that-ceo-cites-as-trigger-in-cab-startup-s-collapse-11798222206836.html",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 453,
+   "count": 452,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/mid-and-smallcap-it-firms-outpace-top-tier-peers-as-ai-services-fuel-growth/articleshow/137051481.cms",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T03:01:41.913Z"
+ "generatedAt": "2026-12-26T03:31:38.468Z"
 }
