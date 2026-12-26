@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/gwalior-consumer-court-flipkart-dealer-told-to-pay-10-000-over-wrong-colour-electric-scooter-booking-dispute-details-11798273154004.html",
@@ -3190,7 +3190,7 @@
    ]
   },
   "Logistics": {
-   "count": 22,
+   "count": 21,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/economy/news/goa-s-tourism-pitch-runs-into-a-last-mile-problem-over-fares-infra-gaps-126122401353_1.html",
@@ -3379,15 +3379,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-01T17:30:24.000Z",
      "firstSeenAt": "2026-12-01T19:08:27.311Z",
-     "term": "logistics"
-    },
-    {
-     "id": "mint:www.livemint.com/money/india-post-gets-1-141-crore-boost-how-centre-plans-to-modernise-postal-network-expand-e-commerce-logistics-11795696169578.html",
-     "title": "India Post gets  ₹1,141 crore boost: How Centre plans to modernise postal network, expand e-commerce logistics",
-     "url": "https://www.livemint.com/money/india-post-gets-1-141-crore-boost-how-centre-plans-to-modernise-postal-network-expand-e-commerce-logistics-11795696169578.html",
-     "publisher": "Mint",
-     "at": "2026-11-26T13:02:53.000Z",
-     "firstSeenAt": "2026-11-26T14:22:15.445Z",
      "term": "logistics"
     }
    ]
@@ -5175,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T13:01:47.406Z"
+ "generatedAt": "2026-12-26T13:17:27.506Z"
 }
