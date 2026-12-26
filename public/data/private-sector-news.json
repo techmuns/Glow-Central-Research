@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-25T23:50:23.676Z",
+ "newsCapturedAt": "2026-12-26T00:50:40.058Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1593,7 +1593,7 @@
    ]
   },
   "Consumer Services": {
-   "count": 4,
+   "count": 3,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/companies/start-ups/skye-air-to-foray-into-food-delivery-from-march-2027-in-gurugram-126121501213_1.html",
@@ -1621,20 +1621,11 @@
      "at": "2026-11-26T03:40:00.000Z",
      "firstSeenAt": "2026-11-26T04:03:57.406Z",
      "term": "food delivery"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/ex-zomato-food-delivery-ceo-rakesh-ranjan-to-join-uber-as-india-south-asia-head/articleshow/136168484.cms",
-     "title": "Ex-Zomato food delivery CEO to join Uber",
-     "url": "https://economictimes.indiatimes.com/tech/technology/ex-zomato-food-delivery-ceo-rakesh-ranjan-to-join-uber-as-india-south-asia-head/articleshow/136168484.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T00:30:00.000Z",
-     "firstSeenAt": "2026-11-26T02:55:26.435Z",
-     "term": "food delivery"
     }
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 28,
+   "count": 27,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/bonv-aero-s-heavy-lift-drone-delivers-30-kg-payload-at-tololing-peak-126122401252_1.html",
@@ -1878,15 +1869,6 @@
      "at": "2026-11-26T16:20:19.000Z",
      "firstSeenAt": "2026-11-26T16:48:04.239Z",
      "term": "Semiconductors"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/green-aero-raises-14-million-to-develop-jet-engines-and-combat-drones-126112501253_1.html",
-     "title": "Green Aero raises $14 million to develop jet engines and combat drones",
-     "url": "https://www.business-standard.com/companies/news/green-aero-raises-14-million-to-develop-jet-engines-and-combat-drones-126112501253_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T00:30:27.000Z",
-     "firstSeenAt": "2026-11-26T02:55:26.435Z",
-     "term": "drones"
     }
    ]
   },
@@ -3632,7 +3614,7 @@
    ]
   },
   "Foodtech": {
-   "count": 9,
+   "count": 8,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/murugan-idli-opens-its-first-delhi-outlet-what-is-restaurant-bringing-to-national-capital-from-madurai-check-location-11798124626124.html",
@@ -3704,15 +3686,6 @@
      "publisher": "Mint",
      "at": "2026-11-26T03:40:00.000Z",
      "firstSeenAt": "2026-11-26T04:03:57.406Z",
-     "term": "food delivery"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/ex-zomato-food-delivery-ceo-rakesh-ranjan-to-join-uber-as-india-south-asia-head/articleshow/136168484.cms",
-     "title": "Ex-Zomato food delivery CEO to join Uber",
-     "url": "https://economictimes.indiatimes.com/tech/technology/ex-zomato-food-delivery-ceo-rakesh-ranjan-to-join-uber-as-india-south-asia-head/articleshow/136168484.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T00:30:00.000Z",
-     "firstSeenAt": "2026-11-26T02:55:26.435Z",
      "term": "food delivery"
     }
    ]
@@ -5256,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-25T23:51:33.111Z"
+ "generatedAt": "2026-12-26T00:51:53.928Z"
 }
