@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T12:30:23.384Z",
+ "newsCapturedAt": "2026-12-26T12:50:29.534Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 450,
+   "count": 451,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/why-masayoshi-sons-500-billion-data-center-bet-is-getting-tested-by-unit-ipo-pause-11798280842896.html",
@@ -1363,6 +1363,15 @@
      "publisher": "Economic Times",
      "at": "2026-12-26T02:19:32.000Z",
      "firstSeenAt": "2026-12-26T02:50:30.649Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/economy-news/china-to-speed-up-ai-data-rules-and-build-national-data-market-5773172",
+     "title": "China to speed up AI data rules and build national data market",
+     "url": "https://in.investing.com/news/economy-news/china-to-speed-up-ai-data-rules-and-build-national-data-market-5773172",
+     "publisher": "Investing.com",
+     "at": "2026-12-25T22:42:11.000Z",
+     "firstSeenAt": "2026-12-26T12:50:29.534Z",
      "term": "AI"
     },
     {
@@ -1579,15 +1588,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-24T16:48:21.000Z",
      "firstSeenAt": "2026-12-24T17:50:26.926Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/commodities/bis-denies-certifying-ai-gold-testing-device-goldsense-for-purity-checks-maker-issues-clarification-11798129503345.html",
-     "title": "BIS denies certifying AI gold-testing device GoldSense for purity checks; maker issues clarification",
-     "url": "https://www.livemint.com/market/commodities/bis-denies-certifying-ai-gold-testing-device-goldsense-for-purity-checks-maker-issues-clarification-11798129503345.html",
-     "publisher": "Mint",
-     "at": "2026-12-24T16:41:52.000Z",
-     "firstSeenAt": "2026-12-24T16:50:41.557Z",
      "term": "AI"
     }
    ]
@@ -5175,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T12:31:31.729Z"
+ "generatedAt": "2026-12-26T12:51:43.149Z"
 }
