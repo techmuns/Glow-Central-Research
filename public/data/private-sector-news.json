@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T14:30:22.083Z",
+ "newsCapturedAt": "2026-12-26T14:50:27.354Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/pharma-mutual-funds-performance-sbi-healthcare-hdfc-pharma-nippon-india-pharma-and-more-returns-comparison-11798201658175.html",
@@ -1305,15 +1305,6 @@
      "at": "2026-11-30T17:38:41.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Healthcare"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/us-tariff-plan-puts-smaller-indian-medtech-exporters-under-margin-pressure-126112601352_1.html",
-     "title": "US tariff plan puts smaller Indian medtech exporters under margin pressure",
-     "url": "https://www.business-standard.com/economy/news/us-tariff-plan-puts-smaller-indian-medtech-exporters-under-margin-pressure-126112601352_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T14:44:28.000Z",
-     "firstSeenAt": "2026-11-26T15:31:15.744Z",
-     "term": "medtech"
     }
    ]
   },
@@ -5166,5 +5157,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T14:31:26.733Z"
+ "generatedAt": "2026-12-26T14:51:50.196Z"
 }
