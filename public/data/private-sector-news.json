@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T06:30:24.570Z",
+ "newsCapturedAt": "2026-12-26T06:50:31.547Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 453,
+   "count": 454,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
+     "title": "Transline Technologies IPO opens soon: Key dates, price band, review, other news as AI company cash flow turns positive",
+     "url": "https://www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T05:51:55.000Z",
+     "firstSeenAt": "2026-12-26T06:50:31.547Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/money/ai-girlfriends-vs-sophie-rain-after-earning-121m-onlyfans-creator-blames-artificial-intelligence-for-losing-revenue-11798260000144.html",
      "title": "AI girlfriends vs Sophie Rain: After earning $121m, OnlyFans creator blames artificial intelligence for losing revenue",
@@ -1580,15 +1589,6 @@
      "at": "2026-12-24T16:35:52.000Z",
      "firstSeenAt": "2026-12-24T17:50:26.926Z",
      "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/trust-not-code-will-be-the-real-infrastructure-in-the-age-of-ai/articleshow/137013433.cms",
-     "title": "Trust, not code, will be the real infrastructure in the age of AI",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/trust-not-code-will-be-the-real-infrastructure-in-the-age-of-ai/articleshow/137013433.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-24T11:33:16.000Z",
-     "firstSeenAt": "2026-12-24T12:50:33.044Z",
-     "term": "AI"
     }
    ]
   },
@@ -1616,8 +1616,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 27,
+   "count": 28,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/iit-nit-campus-placements-semiconductor-hiring-chip-design-vlsi-engineering-jobs-india-126122600193_1.html",
+     "title": "IITs, NITs emerge as chip talent hubs as semiconductor hiring gains pace",
+     "url": "https://www.business-standard.com/industry/news/iit-nit-campus-placements-semiconductor-hiring-chip-design-vlsi-engineering-jobs-india-126122600193_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-26T06:24:45.000Z",
+     "firstSeenAt": "2026-12-26T06:50:31.547Z",
+     "term": "semiconductor"
+    },
     {
      "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/bonv-aero-s-heavy-lift-drone-delivers-30-kg-payload-at-tololing-peak-126122401252_1.html",
      "title": "BonV Aero's heavy-lift drone delivers 30 kg payload at Tololing Peak",
@@ -5202,5 +5211,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T06:31:38.919Z"
+ "generatedAt": "2026-12-26T06:51:40.519Z"
 }
