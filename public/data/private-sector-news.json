@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 87,
+   "count": 86,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/fraud-prevention-rbi-brings-10-digital-payment-circulars-under-one-regulatory-framework-fastag-upi-qr-codes-covered-11798213898650.html",
@@ -4196,7 +4196,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 55,
+   "count": 54,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/320-billion-lng-investment-boom-revives-oversupply-fears-200642018",
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T02:01:41.662Z"
+ "generatedAt": "2026-12-26T02:17:30.484Z"
 }
