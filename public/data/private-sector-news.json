@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T15:52:42.805Z",
+ "newsCapturedAt": "2026-12-26T16:50:37.120Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 50,
+   "count": 49,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer-11798256147161.html",
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 80,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/cyberattack-disrupts-bescom-s-solar-rooftop-services-fir-registered-126122600719_1.html",
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 450,
+   "count": 451,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/639-crore-salary-hundreds-of-applicants-a-week-yet-ai-safety-jobs-still-can-t-find-enough-takers-here-s-why-11798300953643.html",
+     "title": "₹6.39 crore salary, hundreds of applicants a week; yet these AI jobs still can’t find enough takers — Here’s why",
+     "url": "https://www.livemint.com/companies/news/639-crore-salary-hundreds-of-applicants-a-week-yet-ai-safety-jobs-still-can-t-find-enough-takers-here-s-why-11798300953643.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T16:42:34.000Z",
+     "firstSeenAt": "2026-12-26T16:50:37.120Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/why-masayoshi-sons-500-billion-data-center-bet-is-getting-tested-by-unit-ipo-pause-11798280842896.html",
      "title": "SoftBank hits pause on SB Energy IPO as Masayoshi Son’s $500 billion AI dream runs into a funding hurdle",
@@ -1571,15 +1580,6 @@
      "at": "2026-12-24T17:06:00.000Z",
      "firstSeenAt": "2026-12-24T17:50:26.926Z",
      "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/editorial/india-s-access-to-us-ai-chips-must-spur-domestic-chip-development-126122401378_1.html",
-     "title": "India's access to US AI chips must spur domestic chip development",
-     "url": "https://www.business-standard.com/opinion/editorial/india-s-access-to-us-ai-chips-must-spur-domestic-chip-development-126122401378_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T16:48:21.000Z",
-     "firstSeenAt": "2026-12-24T17:50:26.926Z",
-     "term": "AI"
     }
    ]
   },
@@ -1607,7 +1607,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 29,
+   "count": 28,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/defence/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/articleshow/137065238.cms",
@@ -1860,15 +1860,6 @@
      "at": "2026-11-29T23:34:41.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "robotics"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/people/agnit-semiconductors-expects-2-3-gan-chip-projects-to-scale-up-soon-126112601500_1.html",
-     "title": "Agnit Semiconductors expects 2-3 GaN chip projects to scale up soon",
-     "url": "https://www.business-standard.com/companies/people/agnit-semiconductors-expects-2-3-gan-chip-projects-to-scale-up-soon-126112601500_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T16:20:19.000Z",
-     "firstSeenAt": "2026-11-26T16:48:04.239Z",
-     "term": "Semiconductors"
     }
    ]
   },
@@ -2112,7 +2103,7 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 25,
+   "count": 24,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-5-movies-and-shows-to-watch-this-christmas-weekend-nc-126122400739_1.html",
@@ -2329,15 +2320,6 @@
      "at": "2026-11-26T17:43:16.000Z",
      "firstSeenAt": "2026-11-26T18:17:59.573Z",
      "term": "streaming"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/datanomics-india-s-online-gamer-base-nearly-triples-to-517-mn-since-2017-126112600853_1.html",
-     "title": "Datanomics: RMG ban weighs on India's online gaming revenue growth",
-     "url": "https://www.business-standard.com/technology/tech-news/datanomics-india-s-online-gamer-base-nearly-triples-to-517-mn-since-2017-126112600853_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-26T16:36:34.000Z",
-     "firstSeenAt": "2026-11-26T18:17:59.573Z",
-     "term": "online gaming"
     }
    ]
   },
@@ -2640,8 +2622,17 @@
    ]
   },
   "Agritech": {
-   "count": 33,
+   "count": 34,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/tamil-nadu-farmer-spends-rs-1500-a-day-just-to-keep-his-paddy-fields-alive-uses-60-litres-of-diesel-daily-even-helps-15-other-farmers/",
+     "title": "Water worries haunt Tamil Nadu farmers",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/tamil-nadu-farmer-spends-rs-1500-a-day-just-to-keep-his-paddy-fields-alive-uses-60-litres-of-diesel-daily-even-helps-15-other-farmers/articleshow/137066148.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-26T16:05:53.000Z",
+     "firstSeenAt": "2026-12-26T16:50:37.120Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/rajasthan-tops-farmer-registry-with-over-9-48-million-enrolled-farmers-126122400900_1.html",
      "title": "Rajasthan tops farmer registry with over 9.48 million enrolled farmers",
@@ -2902,15 +2893,6 @@
      "at": "2026-12-02T15:06:15.000Z",
      "firstSeenAt": "2026-12-03T04:09:02.487Z",
      "term": "agritech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/insurance/crop-insurance-claims-set-for-multi-year-high-in-2026-as-crop-losses-mount-126120201095_1.html",
-     "title": "Crop insurance claims set for multi-year high in 2026 as crop losses mount",
-     "url": "https://www.business-standard.com/finance/insurance/crop-insurance-claims-set-for-multi-year-high-in-2026-as-crop-losses-mount-126120201095_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T13:43:09.000Z",
-     "firstSeenAt": "2026-12-03T04:09:02.487Z",
-     "term": "Crop"
     }
    ]
   },
@@ -4133,8 +4115,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 54,
+   "count": 55,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/commodities-news/russian-lng-tankers-race-to-reach-eu-ports-ahead-of-jan-1-ban-bloomberg-reports-5773187",
+     "title": "Russian LNG tankers race to reach EU ports ahead of Jan. 1 ban, Bloomberg reports",
+     "url": "https://in.investing.com/news/commodities-news/russian-lng-tankers-race-to-reach-eu-ports-ahead-of-jan-1-ban-bloomberg-reports-5773187",
+     "publisher": "Investing.com",
+     "at": "2026-12-26T10:36:09.000Z",
+     "firstSeenAt": "2026-12-26T16:50:37.120Z",
+     "term": "LNG"
+    },
     {
      "id": "investing:in.investing.com/analysis/320-billion-lng-investment-boom-revives-oversupply-fears-200642018",
      "title": "$320 Billion LNG Investment Boom Revives Oversupply Fears",
@@ -4395,15 +4386,6 @@
      "at": "2026-12-16T07:26:00.000Z",
      "firstSeenAt": "2026-12-16T08:23:21.174Z",
      "term": "Crude Oil"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/psu-dividend-king-ongc-bpcl-indian-oil-or-chennai-petro-which-oil-gas-psu-pays-most-keeps-raising-dividend-11797335261081.html",
-     "title": "PSU dividend king: ONGC, BPCL, Indian Oil or Chennai Petro: Who pays more and raises dividends consistently?",
-     "url": "https://www.livemint.com/market/stock-market-news/psu-dividend-king-ongc-bpcl-indian-oil-or-chennai-petro-which-oil-gas-psu-pays-most-keeps-raising-dividend-11797335261081.html",
-     "publisher": "Mint",
-     "at": "2026-12-15T11:53:03.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "ONGC"
     }
    ]
   },
@@ -5166,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T15:55:19.293Z"
+ "generatedAt": "2026-12-26T16:52:07.067Z"
 }
