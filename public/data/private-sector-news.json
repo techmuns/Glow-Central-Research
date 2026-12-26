@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T08:30:26.977Z",
+ "newsCapturedAt": "2026-12-26T08:50:25.789Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2383,8 +2383,17 @@
    ]
   },
   "Traveltech": {
-   "count": 40,
+   "count": 41,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/nri/visit/dubai-hotels-see-festive-revival-but-full-recovery-remains-elusive/articleshow/137057074.cms",
+     "title": "Dubai hotels check in for a comeback",
+     "url": "https://economictimes.indiatimes.com/nri/visit/dubai-hotels-see-festive-revival-but-full-recovery-remains-elusive/articleshow/137057074.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-26T08:11:26.000Z",
+     "firstSeenAt": "2026-12-26T08:50:25.789Z",
+     "term": "hotels"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/travel/india-to-host-world-travel-tourism-council-global-summit-in-2027-after-22-years/articleshow/137033677.cms",
      "title": "India to host World Travel & Tourism Council Global Summit in 2027 after 22 years",
@@ -2644,15 +2653,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-01T08:48:15.000Z",
      "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "hotels"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/adani-realty-accor-jaypee-hotels-management-deal-11796096009102.html",
-     "title": "Latest Accor deal takes up to 4,200 rooms in 17 hotels under Adani hospitality belt",
-     "url": "https://www.livemint.com/companies/news/adani-realty-accor-jaypee-hotels-management-deal-11796096009102.html",
-     "publisher": "Mint",
-     "at": "2026-12-01T05:03:28.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "hotels"
     }
    ]
@@ -4868,8 +4868,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 43,
+   "count": 44,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/2-dead-following-avalanche-in-ladakh-19-rescued-near-srinagar-leh-highway-126122600258_1.html",
+     "title": "2 dead following avalanche in Ladakh, 19 rescued near Srinagar-Leh highway",
+     "url": "https://www.business-standard.com/india-news/2-dead-following-avalanche-in-ladakh-19-rescued-near-srinagar-leh-highway-126122600258_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-26T08:30:05.000Z",
+     "firstSeenAt": "2026-12-26T08:50:25.789Z",
+     "term": "highway"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/centre-okays-10-287-cr-hyderabad-vijayawada-highway-project-under-ppp-mode-126122401306_1.html",
      "title": "Centre okays ₹10,287 cr Hyderabad-Vijayawada highway project under PPP mode",
@@ -5130,15 +5139,6 @@
      "at": "2026-12-04T11:40:00.000Z",
      "firstSeenAt": "2026-12-04T12:18:05.091Z",
      "term": "Infrastructure"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/indias-road-to-heaven-has-a-red-carpet-but-not-for-humans-mp-highway-through-tiger-reserve-looks-as-if-the-sky-earth-have-merged-into-",
-     "title": "MP's heavenly highway through tiger territory",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/indias-road-to-heaven-has-a-red-carpet-but-not-for-humans-mp-highway-through-tiger-reserve-looks-as-if-the-sky-earth-have-merged-into-one/articleshow/136444492.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T08:18:31.000Z",
-     "firstSeenAt": "2026-12-04T09:09:28.540Z",
-     "term": "highway"
     }
    ]
   },
@@ -5202,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T08:31:35.682Z"
+ "generatedAt": "2026-12-26T08:51:34.430Z"
 }
