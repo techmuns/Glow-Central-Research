@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T16:50:37.120Z",
+ "newsCapturedAt": "2026-12-26T17:00:28.267Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2347,7 +2347,7 @@
    ]
   },
   "Traveltech": {
-   "count": 41,
+   "count": 40,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/nri/visit/dubai-hotels-see-festive-revival-but-full-recovery-remains-elusive/articleshow/137057074.cms",
@@ -5148,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T16:52:07.067Z"
+ "generatedAt": "2026-12-26T17:01:39.698Z"
 }
