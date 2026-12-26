@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T11:30:24.484Z",
+ "newsCapturedAt": "2026-12-26T11:50:27.517Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 450,
+   "count": 451,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/why-masayoshi-sons-500-billion-data-center-bet-is-getting-tested-by-unit-ipo-pause-11798280842896.html",
+     "title": "SoftBank hits pause on SB Energy IPO as Masayoshi Son’s $500 billion AI dream runs into a funding hurdle",
+     "url": "https://www.livemint.com/companies/news/why-masayoshi-sons-500-billion-data-center-bet-is-getting-tested-by-unit-ipo-pause-11798280842896.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T11:36:50.000Z",
+     "firstSeenAt": "2026-12-26T11:50:27.517Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
      "title": "Transline Technologies IPO opens soon: Key dates, price band, review, other news as AI company cash flow turns positive",
@@ -1579,15 +1588,6 @@
      "publisher": "Mint",
      "at": "2026-12-24T16:41:52.000Z",
      "firstSeenAt": "2026-12-24T16:50:41.557Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/meity-proposes-ai-framework-to-extend-accountability-across-lifecycle-126122401360_1.html",
-     "title": "MeitY proposes AI framework to extend accountability across lifecycle",
-     "url": "https://www.business-standard.com/industry/news/meity-proposes-ai-framework-to-extend-accountability-across-lifecycle-126122401360_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T16:35:52.000Z",
-     "firstSeenAt": "2026-12-24T17:50:26.926Z",
      "term": "AI"
     }
    ]
@@ -2915,8 +2915,17 @@
    ]
   },
   "Proptech": {
-   "count": 31,
+   "count": 32,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/housing-sales-fall-8-to-103-000-units-across-9-cities-in-oct-dec-report-126122600464_1.html",
+     "title": "Housing sales fall 8% to 103,000 units across 9 cities in Oct-Dec: Report",
+     "url": "https://www.business-standard.com/industry/news/housing-sales-fall-8-to-103-000-units-across-9-cities-in-oct-dec-report-126122600464_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-26T11:10:03.000Z",
+     "firstSeenAt": "2026-12-26T11:50:27.517Z",
+     "term": "Housing sales"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/coworking-firms-lease-record-17-9-mn-sq-ft-office-space-in-2026-colliers-126122600417_1.html",
      "title": "Coworking firms lease record 17.9 mn sq ft office space in 2026: Colliers",
@@ -3176,15 +3185,6 @@
      "publisher": "Mint",
      "at": "2026-12-03T06:34:00.000Z",
      "firstSeenAt": "2026-12-03T07:16:48.384Z",
-     "term": "real estate"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/real-estate-tokenization-india-how-to-invest-in-property-11796125800323.html",
-     "title": "Can tokenization change the way you invest in real estate?",
-     "url": "https://www.livemint.com/money/personal-finance/real-estate-tokenization-india-how-to-invest-in-property-11796125800323.html",
-     "publisher": "Mint",
-     "at": "2026-12-02T05:43:59.000Z",
-     "firstSeenAt": "2026-12-02T06:05:22.766Z",
      "term": "real estate"
     }
    ]
@@ -4841,7 +4841,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 44,
+   "count": 43,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/2-dead-following-avalanche-in-ladakh-19-rescued-near-srinagar-leh-highway-126122600258_1.html",
@@ -5175,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T11:31:32.971Z"
+ "generatedAt": "2026-12-26T11:51:40.994Z"
 }
