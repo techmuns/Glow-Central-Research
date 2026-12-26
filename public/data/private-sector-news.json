@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T05:30:24.409Z",
+ "newsCapturedAt": "2026-12-26T05:50:27.862Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 452,
+   "count": 453,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/ai-girlfriends-vs-sophie-rain-after-earning-121m-onlyfans-creator-blames-artificial-intelligence-for-losing-revenue-11798260000144.html",
+     "title": "AI girlfriends vs Sophie Rain: After earning $121m, OnlyFans creator blames artificial intelligence for losing revenue",
+     "url": "https://www.livemint.com/money/ai-girlfriends-vs-sophie-rain-after-earning-121m-onlyfans-creator-blames-artificial-intelligence-for-losing-revenue-11798260000144.html",
+     "publisher": "Mint",
+     "at": "2026-12-26T04:49:54.000Z",
+     "firstSeenAt": "2026-12-26T05:50:27.862Z",
+     "term": "artificial intelligence"
+    },
     {
      "id": "mint:www.livemint.com/market/stock-market-news/us-markets-could-slowing-down-ai-make-anthropic-billions-why-its-2027-safety-bet-could-be-a-major-business-opportunity-11798251440932.html",
      "title": "US Markets: Could slowing down AI make Anthropic billions? Why its 2027 safety bet could be a major business opportunity",
@@ -1579,15 +1588,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-24T11:33:16.000Z",
      "firstSeenAt": "2026-12-24T12:50:33.044Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/uae-ruling-family-linked-investors-quit-trumps-crypto-firm-amid-potential-scrutiny-over-us-ai-chip-access-report-11798106779631.html",
-     "title": "UAE ruling family-linked investors quit Trump's crypto firm amid potential scrutiny over US AI chip access: Report",
-     "url": "https://www.livemint.com/companies/news/uae-ruling-family-linked-investors-quit-trumps-crypto-firm-amid-potential-scrutiny-over-us-ai-chip-access-report-11798106779631.html",
-     "publisher": "Mint",
-     "at": "2026-12-24T10:30:03.000Z",
-     "firstSeenAt": "2026-12-24T10:50:22.105Z",
      "term": "AI"
     }
    ]
@@ -5202,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T05:31:58.557Z"
+ "generatedAt": "2026-12-26T05:52:02.253Z"
 }
