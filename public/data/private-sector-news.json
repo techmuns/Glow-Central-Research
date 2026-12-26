@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-26T11:00:26.338Z",
+ "newsCapturedAt": "2026-12-26T11:30:24.484Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3646,7 +3646,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 25,
+   "count": 24,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/markets/ipo/carlsberg-india-set-for-debut-as-liquor-makers-prepare-to-tap-ipo-market-126122400112_1.html",
@@ -3863,15 +3863,6 @@
      "at": "2026-12-01T03:29:01.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "Liquor"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/allahabadi-guava-to-become-wine-fuel-for-cars-how-prayagraj-is-preparing-for-a-new-tourism-attraction/articleshow/136188995.cms",
-     "title": "Allahabadi Guava to become wine, fuel for cars",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/allahabadi-guava-to-become-wine-fuel-for-cars-how-prayagraj-is-preparing-for-a-new-tourism-attraction/articleshow/136188995.cms",
-     "publisher": "Economic Times",
-     "at": "2026-11-26T11:19:00.000Z",
-     "firstSeenAt": "2026-11-26T12:50:44.899Z",
-     "term": "wine"
     }
    ]
   },
@@ -5184,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-26T11:01:49.628Z"
+ "generatedAt": "2026-12-26T11:31:32.971Z"
 }
