@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T11:31:25.126Z",
+ "newsCapturedAt": "2026-12-27T11:50:27.943Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4399,8 +4399,17 @@
    ]
   },
   "Financial Services": {
-   "count": 118,
+   "count": 119,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/mf/analysis/international-mutual-funds-emerge-as-top-weekly-gainers-and-losers-check-5-best-and-worst-performers/slideshow/137075100.cms",
+     "title": "International mutual funds emerge as top weekly gainers and losers. Check 5 best and worst performers",
+     "url": "https://economictimes.indiatimes.com/mf/analysis/international-mutual-funds-emerge-as-top-weekly-gainers-and-losers-check-5-best-and-worst-performers/slideshow/137075100.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-27T04:37:43.000Z",
+     "firstSeenAt": "2026-12-27T11:50:27.943Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/cred-gets-rbi-approval-to-acquire-100-stake-in-nbfc-newtap-finance-heres-what-it-means-11798338211842.html",
      "title": "Cred gets RBI approval to acquire 100% stake in NBFC Newtap Finance; here's what it means",
@@ -4661,15 +4670,6 @@
      "at": "2026-12-19T05:43:06.000Z",
      "firstSeenAt": "2026-12-19T06:11:15.097Z",
      "term": "Mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/8th-pay-commission-ripple-effect-which-sectoral-mutual-funds-could-benefit-from-higher-salaries-and-pension-payouts-11797641080734.html",
-     "title": "8th Pay Commission ripple effect: Which sectoral mutual funds could benefit from higher salaries and pension payouts?",
-     "url": "https://www.livemint.com/money/personal-finance/8th-pay-commission-ripple-effect-which-sectoral-mutual-funds-could-benefit-from-higher-salaries-and-pension-payouts-11797641080734.html",
-     "publisher": "Mint",
-     "at": "2026-12-19T02:09:52.000Z",
-     "firstSeenAt": "2026-12-19T02:19:36.004Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T11:32:37.687Z"
+ "generatedAt": "2026-12-27T11:51:36.223Z"
 }
