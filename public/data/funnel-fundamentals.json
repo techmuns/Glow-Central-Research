@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T00:19:01.277Z",
-  "capturedAt": "2026-12-27T00:01:07+00:00",
+  "generatedAt": "2026-12-27T07:25:58.506Z",
+  "capturedAt": "2026-12-27T07:13:43Z",
   "source": "Screener.in tracked-universe export (universe + clean metrics) merged with the per-company feeds (3-year growth and series). Every figure is Screener's own, reproduced; OPM is EBIDT ÷ Sales. A company with no rich per-company read yet carries null for the 3-year fields — never 0 — and the funnel drops it at the quantitative stage for missing data, not on a faked number.",
   "note": "5687 companies (1325 in the ₹1,000–25,000 Cr band). 5084 carry 3-year growth from a per-company read; the rest await the scheduled authenticated walk.",
   "count": 5687,
