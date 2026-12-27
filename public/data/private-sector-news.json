@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T05:30:31.650Z",
+ "newsCapturedAt": "2026-12-27T05:50:32.527Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2897,8 +2897,17 @@
    ]
   },
   "Proptech": {
-   "count": 32,
+   "count": 33,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/young-voice-on-eldercare-why-indias-silver-generation-could-be-real-estates-next-big-opportunity/articleshow/13",
+     "title": "Young voice on eldercare: Why India’s silver generation could be real estate’s next big opportunity",
+     "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/young-voice-on-eldercare-why-indias-silver-generation-could-be-real-estates-next-big-opportunity/articleshow/137075294.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-27T05:10:34.000Z",
+     "firstSeenAt": "2026-12-27T05:50:32.527Z",
+     "term": "real estate"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/housing-sales-fall-8-to-103-000-units-across-9-cities-in-oct-dec-report-126122600464_1.html",
      "title": "Housing sales fall 8% to 103,000 units across 9 cities in Oct-Dec: Report",
@@ -3159,15 +3168,6 @@
      "at": "2026-12-07T17:37:57.000Z",
      "firstSeenAt": "2026-12-07T23:55:06.514Z",
      "term": "Real Estate"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/reits-simpler-way-invest-commercial-real-estate-11796273551522.html",
-     "title": "Reits: A simpler way to invest in commercial real estate",
-     "url": "https://www.livemint.com/money/personal-finance/reits-simpler-way-invest-commercial-real-estate-11796273551522.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T06:34:00.000Z",
-     "firstSeenAt": "2026-12-03T07:16:48.384Z",
-     "term": "real estate"
     }
    ]
   },
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T05:31:40.214Z"
+ "generatedAt": "2026-12-27T05:51:38.100Z"
 }
