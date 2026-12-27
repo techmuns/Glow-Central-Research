@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T12:30:25.112Z",
+ "newsCapturedAt": "2026-12-27T12:50:23.530Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-s-healthcare-paradox-strong-vital-signs-weak-affordability-pulse-126122700454_1.html",
+     "title": "India's healthcare paradox: Strong vital signs, weak affordability pulse",
+     "url": "https://www.business-standard.com/industry/news/india-s-healthcare-paradox-strong-vital-signs-weak-affordability-pulse-126122700454_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-27T11:48:50.000Z",
+     "firstSeenAt": "2026-12-27T12:50:23.530Z",
+     "term": "healthcare"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/pharma-mutual-funds-performance-sbi-healthcare-hdfc-pharma-nippon-india-pharma-and-more-returns-comparison-11798201658175.html",
      "title": "Pharma mutual funds performance: SBI Healthcare, HDFC Pharma, Nippon India Pharma and more | Returns comparison",
@@ -1309,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 450,
+   "count": 451,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/ai-memory-race-heats-up-as-sk-hynix-starts-hbm4e-output-early-11798373791743.html",
+     "title": "AI Memory Race Heats Up as SK Hynix Starts HBM4E Output Early",
+     "url": "https://www.livemint.com/companies/ai-memory-race-heats-up-as-sk-hynix-starts-hbm4e-output-early-11798373791743.html",
+     "publisher": "Mint",
+     "at": "2026-12-27T12:16:31.000Z",
+     "firstSeenAt": "2026-12-27T12:50:23.530Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
      "title": "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?",
@@ -1570,15 +1588,6 @@
      "publisher": "Mint",
      "at": "2026-12-25T01:09:11.000Z",
      "firstSeenAt": "2026-12-25T02:04:05.271Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/india-inc-finds-human-judgement-precious-as-ai-seeps-in/articleshow/137026257.cms",
-     "title": "As AI gets smarter, human judgement gets costlier",
-     "url": "https://economictimes.indiatimes.com/ai/ai-insights/india-inc-finds-human-judgement-precious-as-ai-seeps-in/articleshow/137026257.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-24T19:03:33.000Z",
-     "firstSeenAt": "2026-12-24T19:55:45.508Z",
      "term": "AI"
     }
    ]
@@ -2112,8 +2121,17 @@
    ]
   },
   "Media & Entertainment": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-3rd-t20i-2026-live-streaming-ind-vs-sl-live-score-playing-xi-squads-match-time-and-where-to-watch/articleshow/13708",
+     "title": "India vs Sri Lanka T20I live streaming",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/india-vs-sri-lanka-3rd-t20i-2026-live-streaming-ind-vs-sl-live-score-playing-xi-squads-match-time-and-where-to-watch/articleshow/137081249.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-27T11:57:51.000Z",
+     "firstSeenAt": "2026-12-27T12:50:23.530Z",
+     "term": "streaming"
+    },
     {
      "id": "business-standard:www.business-standard.com/entertainment/ott-releases-this-week-5-movies-and-shows-to-watch-this-christmas-weekend-nc-126122400739_1.html",
      "title": "OTT releases this week: 5 movies and shows to watch this Christmas weekend",
@@ -5166,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T12:31:35.350Z"
+ "generatedAt": "2026-12-27T12:51:43.159Z"
 }
