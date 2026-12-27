@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T14:30:29.148Z",
+ "newsCapturedAt": "2026-12-27T14:50:24.941Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2640,8 +2640,17 @@
    ]
   },
   "Agritech": {
-   "count": 35,
+   "count": 36,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/cm-kisan-kalyan-yojana-to-transfer-1-700-cr-to-mp-farmers-who-is-eligible-for-6-000-eligibility-how-to-apply-more-11798381421569.html",
+     "title": "CM Kisan Kalyan Yojana to transfer  ₹1,700 cr to MP farmers: Who is eligible for  ₹6,000? Eligibility, how to apply, more",
+     "url": "https://www.livemint.com/money/personal-finance/cm-kisan-kalyan-yojana-to-transfer-1-700-cr-to-mp-farmers-who-is-eligible-for-6-000-eligibility-how-to-apply-more-11798381421569.html",
+     "publisher": "Mint",
+     "at": "2026-12-27T14:48:14.000Z",
+     "firstSeenAt": "2026-12-27T14:50:24.941Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/bengal-govt-seeks-farmers-consent-for-land-purchase-for-jsw-project-126122600845_1.html",
      "title": "Bengal govt seeks farmers' consent for land purchase for JSW project",
@@ -2902,15 +2911,6 @@
      "at": "2026-12-05T07:42:47.000Z",
      "firstSeenAt": "2026-12-05T08:02:29.911Z",
      "term": "farmers"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/economy/agriculture/onion-prices-fall-41-in-a-month-as-fresh-kharif-arrivals-boost-supply/articleshow/136447336.cms",
-     "title": "Onion prices fall 41% as fresh kharif crop arrives",
-     "url": "https://economictimes.indiatimes.com/news/economy/agriculture/onion-prices-fall-41-in-a-month-as-fresh-kharif-arrivals-boost-supply/articleshow/136447336.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T09:15:57.000Z",
-     "firstSeenAt": "2026-12-04T12:18:05.091Z",
-     "term": "kharif"
     }
    ]
   },
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T14:31:39.174Z"
+ "generatedAt": "2026-12-27T14:51:40.342Z"
 }
