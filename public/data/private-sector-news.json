@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T04:44:38.265Z",
+ "newsCapturedAt": "2026-12-27T05:09:41.073Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1309,8 +1309,26 @@
    ]
   },
   "AI": {
-   "count": 449,
+   "count": 451,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
+     "title": "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?",
+     "url": "https://www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
+     "publisher": "Mint",
+     "at": "2026-12-27T05:04:29.000Z",
+     "firstSeenAt": "2026-12-27T05:09:41.073Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/people/spacexs-ai-expansion-faces-a-1-trillion-hurdle-can-elon-musk-pull-it-off-key-challenges-and-potential-payoffs-11798341102814.html",
+     "title": "SpaceX's AI expansion faces a $1 trillion hurdle | Can Elon Musk pull it off? Key challenges and potential payoffs",
+     "url": "https://www.livemint.com/companies/people/spacexs-ai-expansion-faces-a-1-trillion-hurdle-can-elon-musk-pull-it-off-key-challenges-and-potential-payoffs-11798341102814.html",
+     "publisher": "Mint",
+     "at": "2026-12-27T03:50:47.000Z",
+     "firstSeenAt": "2026-12-27T05:04:42.762Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/know-when-to-say-no-to-your-ai-agent-artificial-intelligence-in-2027-ai-personal-assistants-and-privacy-risks-jaspreet-bindra-aibeyond/a",
      "title": "Know when to say no to your AI agent",
@@ -1561,24 +1579,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-24T19:03:33.000Z",
      "firstSeenAt": "2026-12-24T19:55:45.508Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/technology-2026-ai-breakthroughs-humanoid-robots-space-milestones-126122401319_1.html",
-     "title": "Technology@2026: AI breakthroughs, humanoid robots, space milestones",
-     "url": "https://www.business-standard.com/technology/tech-news/technology-2026-ai-breakthroughs-humanoid-robots-space-milestones-126122401319_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T18:49:38.000Z",
-     "firstSeenAt": "2026-12-24T19:55:45.508Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/oracle-layoffs-what-co-ceo-mike-sicilia-said-about-ai-retraining-and-hiring-as-reports-of-40-000-job-cuts-go-viral-11798130241151.html",
-     "title": "Oracle layoffs: What co-CEO Mike Sicilia said about AI, retraining and hiring as reports of 40,000+ job cuts go viral",
-     "url": "https://www.livemint.com/companies/news/oracle-layoffs-what-co-ceo-mike-sicilia-said-about-ai-retraining-and-hiring-as-reports-of-40-000-job-cuts-go-viral-11798130241151.html",
-     "publisher": "Mint",
-     "at": "2026-12-24T17:20:59.000Z",
-     "firstSeenAt": "2026-12-24T17:50:26.926Z",
      "term": "AI"
     }
    ]
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T04:45:48.129Z"
+ "generatedAt": "2026-12-27T05:11:02.599Z"
 }
