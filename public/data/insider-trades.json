@@ -3,10 +3,10 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-27T17:05:00.154Z",
-  "oldestDataAt": "2026-12-27T17:05:00.154Z",
-  "from": "2025-12-27",
-  "to": "2026-12-27",
+  "capturedAt": "2026-12-27T19:01:50.976Z",
+  "oldestDataAt": "2026-12-27T19:01:50.976Z",
+  "from": "2025-12-28",
+  "to": "2026-12-28",
   "windowDays": 365,
   "coverageFrom": "2026-09-08",
   "scope": "exchange",
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-27T17:05:00.154Z",
+      "capturedAt": "2026-12-27T19:01:50.976Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-27T17:05:00.154Z",
+      "capturedAt": "2026-12-27T19:01:50.976Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-27T17:05:00.154Z",
+      "capturedAt": "2026-12-27T19:01:50.976Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -67,7 +67,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-27T17:05:00.154Z",
+      "capturedAt": "2026-12-27T19:01:50.976Z",
       "coverageFrom": "2026-08-18"
     }
   ],
@@ -75,7 +75,7 @@
   "covered": 4,
   "withRows": 2637,
   "emptyCount": 0,
-  "rowCount": 32991,
+  "rowCount": 32988,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -130494,28 +130494,6 @@
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
-      },
-      {
-        "ticker": "JAYNECOIND",
-        "date": "2025-12-27",
-        "cells": {
-          "Company": "JAYNECOIND",
-          "Insider": "NECO VALVES AND PUMPS PVT LTD",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "605770",
-          "Trade %": "0.06",
-          "Trade Value": null,
-          "Post Holding Shares": "4161590",
-          "Post Holding %": "0.43",
-          "Mode": "Scheme of Amalgamation/Merger/Demerger/Arrangement",
-          "From Date": "2025-12-24",
-          "To Date": "2025-12-24",
-          "Broadcast Date": "2025-12-27",
-          "Source": "TRENDLYNE",
-          "Trade Category": "Insider trade"
-        }
       }
     ],
     "JPPOWER": [
@@ -142895,28 +142873,6 @@
           "From Date": "2025-12-30",
           "To Date": "2025-12-30",
           "Broadcast Date": "2026-01-01",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SURYAROSNI",
-        "date": "2025-12-27",
-        "cells": {
-          "Company": "Surya Roshni Ltd",
-          "Insider": "Goel Die Cast Limited",
-          "Category": "Promoter Group",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "34500",
-          "Trade %": "0.01",
-          "Trade Value": "9382809",
-          "Post Holding Shares": "7837348",
-          "Post Holding %": "3.6",
-          "Mode": "Market Purchase",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-24",
-          "Broadcast Date": "2025-12-27",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
@@ -265844,28 +265800,6 @@
           "From Date": "2026-06-04",
           "To Date": "2026-06-04",
           "Broadcast Date": "2026-06-05",
-          "Source": "BSE",
-          "Trade Category": "Insider trade"
-        }
-      },
-      {
-        "ticker": "SUNDROP",
-        "date": "2025-12-27",
-        "cells": {
-          "Company": "Sundrop Brands Ltd",
-          "Insider": "CAG-TECH (MAURITIUS) LIMITED",
-          "Category": "Promoter",
-          "Security Type": "Equity Shares",
-          "Transaction": "Acquisition",
-          "Trade Shares": "1881073",
-          "Trade %": "4.99",
-          "Trade Value": "1344967195",
-          "Post Holding Shares": "14666522",
-          "Post Holding %": "38.91",
-          "Mode": "Off Market",
-          "From Date": "2025-12-23",
-          "To Date": "2025-12-23",
-          "Broadcast Date": "2025-12-27",
           "Source": "BSE",
           "Trade Category": "Insider trade"
         }
