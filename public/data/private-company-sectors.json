@@ -4506,6 +4506,12 @@
    "why": "This is an acquisition of an NBFC by Cred, not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-27T03:11:21.627Z"
+  },
+  "10percentownership": {
+   "name": "10 percent ownership",
+   "why": "This is an investment into Reliance Jio, a listed/large conglomerate subsidiary, not a startup funding round.",
+   "method": "auto",
+   "checkedAt": "2026-12-27T10:11:17.532Z"
   }
  },
  "notFound": {
@@ -5239,8 +5245,13 @@
     "name": "Newtap Finance",
     "at": "2026-12-27T03:11:21.627Z",
     "result": "not-a-startup-deal"
+   },
+   "10percentownership": {
+    "name": "10 percent ownership",
+    "at": "2026-12-27T10:11:17.532Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-27T03:11:21.627Z"
+  "lastRunAt": "2026-12-27T10:11:17.532Z"
  }
 }
