@@ -2118,6 +2118,19 @@
    "quote": "Founded in August 2023 by Utkarsh Yadav, KhiladiPro (or KPro) is one of the few startups in India combining mobile-based visual AI with global athletic training frameworks to deliver expert-grade sports assessments at scale.",
    "confidence": "high"
   },
+  "kleenest": {
+   "name": "Kleenest",
+   "sector": "Ecommerce",
+   "subsector": "D2C",
+   "businessModel": "D2C",
+   "what": "D2C home care startup making plant-based cleaning and appliance maintenance products",
+   "url": "https://www.caplight.com/company/kleenest",
+   "publisher": "caplight.com",
+   "quote": "a household products company that manufactures and retails plant-based, eco-friendly home cleaning and appliance maintenance solutions",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-27T13:14:44.349Z"
+  },
   "koinearth": {
    "name": "KoineArth",
    "sector": "Deeptech",
@@ -5250,8 +5263,13 @@
     "name": "10 percent ownership",
     "at": "2026-12-27T10:11:17.532Z",
     "result": "not-a-startup-deal"
+   },
+   "kleenest": {
+    "name": "Kleenest",
+    "at": "2026-12-27T13:14:44.349Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-27T10:11:17.532Z"
+  "lastRunAt": "2026-12-27T13:14:44.349Z"
  }
 }
