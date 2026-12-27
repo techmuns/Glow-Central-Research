@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T07:30:24.769Z",
+ "newsCapturedAt": "2026-12-27T07:50:30.641Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,26 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 83,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/andhra-pradesh-plans-18-solar-power-plants-in-markapuram-dist-at-283-86-cr-126122700151_1.html",
+     "title": "Andhra Pradesh plans 18 solar power plants in Markapuram dist at ₹283.86 cr",
+     "url": "https://www.business-standard.com/industry/news/andhra-pradesh-plans-18-solar-power-plants-in-markapuram-dist-at-283-86-cr-126122700151_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-27T06:59:13.000Z",
+     "firstSeenAt": "2026-12-27T07:50:30.641Z",
+     "term": "solar"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/govt-begins-phased-assessment-of-25-gw-legacy-wind-energy-projects-126122700197_1.html",
+     "title": "Govt begins phased assessment of 25 GW legacy wind energy projects",
+     "url": "https://www.business-standard.com/industry/news/govt-begins-phased-assessment-of-25-gw-legacy-wind-energy-projects-126122700197_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-27T06:44:47.000Z",
+     "firstSeenAt": "2026-12-27T07:50:30.641Z",
+     "term": "wind energy"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/renault-issues-global-recall-of-2-200-alpine-evs-over-overheating-risk-126122600897_1.html",
      "title": "Renault issues global recall of 2,200 Alpine EVs over overheating risk",
@@ -1084,24 +1102,6 @@
      "at": "2026-12-20T11:00:29.000Z",
      "firstSeenAt": "2026-12-20T11:41:56.673Z",
      "term": "solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/ownership-concerns-remains-major-hurdle-for-faster-ev-adoption-honda-126122000330_1.html",
-     "title": "Ownership concerns remains major hurdle for faster EV adoption: Honda",
-     "url": "https://www.business-standard.com/companies/news/ownership-concerns-remains-major-hurdle-for-faster-ev-adoption-honda-126122000330_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-20T09:43:43.000Z",
-     "firstSeenAt": "2026-12-20T10:56:40.679Z",
-     "term": "EV"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/ownership-concerns-major-hurdle-for-faster-ev-adoption-honda-cars-india/articleshow/136893093.cms",
-     "title": "Ownership concerns major hurdle for faster EV adoption: Honda Cars India",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/ownership-concerns-major-hurdle-for-faster-ev-adoption-honda-cars-india/articleshow/136893093.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-20T09:34:19.000Z",
-     "firstSeenAt": "2026-12-20T10:56:40.679Z",
-     "term": "EV"
     }
    ]
   },
@@ -4124,8 +4124,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 55,
+   "count": 56,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/indias-oil-and-gas-sector-2027-outlook-from-crisis-management-to-strategic-resilience/articleshow/137076604.cms",
+     "title": "India's oil & gas sector in 2027: The big risks that haven't gone away",
+     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/indias-oil-and-gas-sector-2027-outlook-from-crisis-management-to-strategic-resilience/articleshow/137076604.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-27T06:36:56.000Z",
+     "firstSeenAt": "2026-12-27T07:50:30.641Z",
+     "term": "oil & gas"
+    },
     {
      "id": "investing:in.investing.com/news/commodities-news/russian-lng-tankers-race-to-reach-eu-ports-ahead-of-jan-1-ban-bloomberg-reports-5773187",
      "title": "Russian LNG tankers race to reach EU ports ahead of Jan. 1 ban, Bloomberg reports",
@@ -4386,15 +4395,6 @@
      "at": "2026-12-16T07:39:10.000Z",
      "firstSeenAt": "2026-12-16T08:23:21.174Z",
      "term": "LNG"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/us-crude-oil-inventories-drop-despite-expected-build-200641857",
-     "title": "US Crude Oil Inventories Drop Despite Expected Build",
-     "url": "https://in.investing.com/analysis/us-crude-oil-inventories-drop-despite-expected-build-200641857",
-     "publisher": "Investing.com",
-     "at": "2026-12-16T07:26:00.000Z",
-     "firstSeenAt": "2026-12-16T08:23:21.174Z",
-     "term": "Crude Oil"
     }
    ]
   },
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T07:31:31.004Z"
+ "generatedAt": "2026-12-27T07:51:49.642Z"
 }
