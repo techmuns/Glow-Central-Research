@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-27T11:39:02.529Z",
+ "generatedAt": "2026-12-27T11:51:56.544Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 122,
- "read": 75,
- "skipped": 0,
- "stopped": "This run used its time; the next one reads the rest",
+ "read": 2,
+ "skipped": 120,
+ "stopped": null,
  "failed": [],
  "companies": {
   "524548": {
@@ -365,7 +365,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-29",
    "notes": {},
-   "readAt": "2026-12-27T05:16:54.449Z"
+   "readAt": "2026-12-27T11:51:50.217Z"
   },
   "544169": {
    "key": "544169",
@@ -473,7 +473,7 @@
    "priceDate": "2026-12-24",
    "firstCloseDate": "2025-12-29",
    "notes": {},
-   "readAt": "2026-12-27T05:18:10.571Z"
+   "readAt": "2026-12-27T11:51:56.544Z"
   },
   "544482": {
    "key": "544482",
