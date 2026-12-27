@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T13:30:30.121Z",
+ "newsCapturedAt": "2026-12-27T13:50:26.222Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 451,
+   "count": 452,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html",
+     "title": "Anthropic spooked Indian IT's investors. Now it and OpenAI are part of the fix as AI eats into core business",
+     "url": "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html",
+     "publisher": "Mint",
+     "at": "2026-12-27T13:17:45.000Z",
+     "firstSeenAt": "2026-12-27T13:50:26.222Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/ai-memory-race-heats-up-as-sk-hynix-starts-hbm4e-output-early-11798373791743.html",
      "title": "AI Memory Race Heats Up as SK Hynix Starts HBM4E Output Early",
@@ -1579,15 +1588,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-25T01:59:21.000Z",
      "firstSeenAt": "2026-12-25T02:50:28.829Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/bonds-suddenly-look-like-good-protection-against-an-ai-selloff-11798160445943.html",
-     "title": "Bonds suddenly look like good protection against an AI selloff",
-     "url": "https://www.livemint.com/market/bonds-suddenly-look-like-good-protection-against-an-ai-selloff-11798160445943.html",
-     "publisher": "Mint",
-     "at": "2026-12-25T01:09:11.000Z",
-     "firstSeenAt": "2026-12-25T02:04:05.271Z",
      "term": "AI"
     }
    ]
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T13:31:52.314Z"
+ "generatedAt": "2026-12-27T13:51:31.226Z"
 }
