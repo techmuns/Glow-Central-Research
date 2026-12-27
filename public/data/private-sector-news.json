@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T02:30:49.973Z",
+ "newsCapturedAt": "2026-12-27T02:50:28.271Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 85,
+   "count": 86,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/cred-gets-rbi-approval-to-acquire-100-stake-in-nbfc-newtap-finance-heres-what-it-means-11798338211842.html",
+     "title": "Cred gets RBI approval to acquire 100% stake in NBFC Newtap Finance; here's what it means",
+     "url": "https://www.livemint.com/companies/news/cred-gets-rbi-approval-to-acquire-100-stake-in-nbfc-newtap-finance-heres-what-it-means-11798338211842.html",
+     "publisher": "Mint",
+     "at": "2026-12-27T02:41:22.000Z",
+     "firstSeenAt": "2026-12-27T02:50:28.271Z",
+     "term": "NBFC"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/wealth/save/rbis-new-digital-payment-rules-get-rs-100-per-day-if-your-upi-imps-and-atm-transaction-refund-is-delayed/articleshow/137058368.cms",
      "title": "RBI rules: Get Rs 100/day for delayed UPI refunds",
@@ -268,15 +277,6 @@
      "at": "2026-12-20T08:33:40.000Z",
      "firstSeenAt": "2026-12-20T09:00:29.678Z",
      "term": "digital lending"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/upi-alert-rules-change-from-january-why-bank-customers-must-update-these-4-settings-to-track-transactions-11797754608183.html",
-     "title": "UPI alert rules change from January: Why bank customers must update these 4 settings to track transactions",
-     "url": "https://www.livemint.com/money/personal-finance/upi-alert-rules-change-from-january-why-bank-customers-must-update-these-4-settings-to-track-transactions-11797754608183.html",
-     "publisher": "Mint",
-     "at": "2026-12-20T08:24:28.000Z",
-     "firstSeenAt": "2026-12-20T09:00:29.678Z",
-     "term": "UPI"
     }
    ]
   },
@@ -1309,8 +1309,17 @@
    ]
   },
   "AI": {
-   "count": 448,
+   "count": 449,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/know-when-to-say-no-to-your-ai-agent-artificial-intelligence-in-2027-ai-personal-assistants-and-privacy-risks-jaspreet-bindra-aibeyond/a",
+     "title": "Know when to say no to your AI agent",
+     "url": "https://economictimes.indiatimes.com/ai/ai-insights/know-when-to-say-no-to-your-ai-agent-artificial-intelligence-in-2027-ai-personal-assistants-and-privacy-risks-jaspreet-bindra-aibeyond/articleshow/137073717.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-27T02:15:46.000Z",
+     "firstSeenAt": "2026-12-27T02:50:28.271Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/639-crore-salary-hundreds-of-applicants-a-week-yet-ai-safety-jobs-still-can-t-find-enough-takers-here-s-why-11798300953643.html",
      "title": "₹6.39 crore salary, hundreds of applicants a week; yet these AI jobs still can’t find enough takers — Here’s why",
@@ -1569,15 +1578,6 @@
      "url": "https://www.livemint.com/companies/news/oracle-layoffs-what-co-ceo-mike-sicilia-said-about-ai-retraining-and-hiring-as-reports-of-40-000-job-cuts-go-viral-11798130241151.html",
      "publisher": "Mint",
      "at": "2026-12-24T17:20:59.000Z",
-     "firstSeenAt": "2026-12-24T17:50:26.926Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/trump-accounts-offer-a-lesson-for-investors-riding-out-the-ai-selloff-200642032",
-     "title": "Trump Accounts Offer a Lesson for Investors Riding Out the AI Selloff",
-     "url": "https://in.investing.com/analysis/trump-accounts-offer-a-lesson-for-investors-riding-out-the-ai-selloff-200642032",
-     "publisher": "Investing.com",
-     "at": "2026-12-24T17:06:00.000Z",
      "firstSeenAt": "2026-12-24T17:50:26.926Z",
      "term": "AI"
     }
@@ -4399,8 +4399,17 @@
    ]
   },
   "Financial Services": {
-   "count": 117,
+   "count": 118,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/cred-gets-rbi-approval-to-acquire-100-stake-in-nbfc-newtap-finance-heres-what-it-means-11798338211842.html",
+     "title": "Cred gets RBI approval to acquire 100% stake in NBFC Newtap Finance; here's what it means",
+     "url": "https://www.livemint.com/companies/news/cred-gets-rbi-approval-to-acquire-100-stake-in-nbfc-newtap-finance-heres-what-it-means-11798338211842.html",
+     "publisher": "Mint",
+     "at": "2026-12-27T02:41:22.000Z",
+     "firstSeenAt": "2026-12-27T02:50:28.271Z",
+     "term": "NBFC"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/listed-reits-vs-real-estate-mutual-funds-explained-key-differences-2026-returns-and-which-investment-came-out-on-top-11798263815808.html",
      "title": "Listed REITs vs real estate mutual funds explained: Key differences, 2026 returns and which investment came out on top",
@@ -4660,15 +4669,6 @@
      "publisher": "Mint",
      "at": "2026-12-19T02:09:52.000Z",
      "firstSeenAt": "2026-12-19T02:19:36.004Z",
-     "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/short-vs-long-duration-debt-mutual-funds-which-attracted-more-money-in-2026-amid-interest-rate-hikes-check-top-schemes-11797570305607.html",
-     "title": "Short vs long-duration debt mutual funds: Which attracted more money in 2026 amid interest rate hikes? Check top schemes",
-     "url": "https://www.livemint.com/money/personal-finance/short-vs-long-duration-debt-mutual-funds-which-attracted-more-money-in-2026-amid-interest-rate-hikes-check-top-schemes-11797570305607.html",
-     "publisher": "Mint",
-     "at": "2026-12-18T10:24:26.000Z",
-     "firstSeenAt": "2026-12-18T10:46:12.211Z",
      "term": "mutual funds"
     }
    ]
@@ -5166,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T02:31:58.494Z"
+ "generatedAt": "2026-12-27T02:51:41.378Z"
 }
