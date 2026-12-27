@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T18:00:26.440Z",
+ "newsCapturedAt": "2026-12-27T18:59:34.363Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 87,
+   "count": 88,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/banking-on-basics-fintechs-return-to-old-school-payouts-amid-cyber-risks-126122700628_1.html",
+     "title": "Banking on basics: Fintechs return to old-school payouts amid cyber risks",
+     "url": "https://www.business-standard.com/finance/news/banking-on-basics-fintechs-return-to-old-school-payouts-amid-cyber-risks-126122700628_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-27T18:02:37.000Z",
+     "firstSeenAt": "2026-12-27T18:59:34.363Z",
+     "term": "Fintechs"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/new-upi-rules-from-january-1-2027-changes-in-sms-alerts-email-notifications-and-more-customers-should-know-11798379436189.html",
      "title": "New UPI rules from January 1, 2027: Changes in SMS alerts, email notifications and more customers should know",
@@ -268,15 +277,6 @@
      "at": "2026-12-20T18:15:19.000Z",
      "firstSeenAt": "2026-12-20T18:36:13.201Z",
      "term": "Fintechs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/india-digital-personal-loans-lending-may-triple-rs-7-3-lakh-crore-fy31-insurance-premiums-top-rs-6-lk-cr-28-pc-razorpay-11797759652651.html",
-     "title": "India's digital lending, insurance markets set to grow 27-28% by FY31, as per Razorpay estimates",
-     "url": "https://www.livemint.com/money/india-digital-personal-loans-lending-may-triple-rs-7-3-lakh-crore-fy31-insurance-premiums-top-rs-6-lk-cr-28-pc-razorpay-11797759652651.html",
-     "publisher": "Mint",
-     "at": "2026-12-20T10:06:53.000Z",
-     "firstSeenAt": "2026-12-20T10:56:40.679Z",
-     "term": "digital lending"
     }
    ]
   },
@@ -2640,8 +2640,17 @@
    ]
   },
   "Agritech": {
-   "count": 36,
+   "count": 37,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/agriculture/india-s-agriculture-sector-weathers-one-of-its-gravest-crises-in-2026-126122700786_1.html",
+     "title": "India's agriculture sector weathers one of its gravest crises in 2026",
+     "url": "https://www.business-standard.com/industry/agriculture/india-s-agriculture-sector-weathers-one-of-its-gravest-crises-in-2026-126122700786_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-27T17:38:14.000Z",
+     "firstSeenAt": "2026-12-27T18:59:34.363Z",
+     "term": "agriculture"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/cm-kisan-kalyan-yojana-to-transfer-1-700-cr-to-mp-farmers-who-is-eligible-for-6-000-eligibility-how-to-apply-more-11798381421569.html",
      "title": "CM Kisan Kalyan Yojana to transfer  ₹1,700 cr to MP farmers: Who is eligible for  ₹6,000? Eligibility, how to apply, more",
@@ -2902,15 +2911,6 @@
      "at": "2026-12-07T07:06:30.000Z",
      "firstSeenAt": "2026-12-07T09:55:38.837Z",
      "term": "kharif"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/pm-kisan-25th-instalment-2027-when-will-farmers-receive-the-next-2-000-payment-check-the-expected-date-and-status-11796450036452.html",
-     "title": "PM Kisan 25th Instalment 2027: When will farmers receive the next  ₹2,000 payment? Check the expected date and status",
-     "url": "https://www.livemint.com/money/personal-finance/pm-kisan-25th-instalment-2027-when-will-farmers-receive-the-next-2-000-payment-check-the-expected-date-and-status-11796450036452.html",
-     "publisher": "Mint",
-     "at": "2026-12-05T07:42:47.000Z",
-     "firstSeenAt": "2026-12-05T08:02:29.911Z",
-     "term": "farmers"
     }
    ]
   },
@@ -3867,8 +3867,26 @@
    ]
   },
   "Manufacturing": {
-   "count": 53,
+   "count": 55,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/columns/india-s-manufacturing-dream-needs-more-than-just-free-trade-agreements-126122700744_1.html",
+     "title": "India's manufacturing dream needs more than just free-trade agreements",
+     "url": "https://www.business-standard.com/opinion/columns/india-s-manufacturing-dream-needs-more-than-just-free-trade-agreements-126122700744_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-27T17:57:50.000Z",
+     "firstSeenAt": "2026-12-27T18:59:34.363Z",
+     "term": "manufacturing"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/manufacturing-wages-vis-a-vis-production-in-fy26-lower-than-fy19-126122700791_1.html",
+     "title": "Manufacturing wages vis-a-vis production in FY26 lower than FY19",
+     "url": "https://www.business-standard.com/economy/news/manufacturing-wages-vis-a-vis-production-in-fy26-lower-than-fy19-126122700791_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-27T17:47:46.000Z",
+     "firstSeenAt": "2026-12-27T18:59:34.363Z",
+     "term": "Manufacturing"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
      "title": "Hocco raises  ₹460 crore from Sofina: How it plans to expand manufacturing, distribution and cold chain network",
@@ -4120,24 +4138,6 @@
      "at": "2026-12-14T18:30:29.000Z",
      "firstSeenAt": "2026-12-15T02:10:56.445Z",
      "term": "auto component"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/nabhdrishti-aerospace-raises-77-crore-to-scale-jet-engine-manufacturing-126121400798_1.html",
-     "title": "Nabhdrishti Aerospace raises ₹77 crore to scale jet engine manufacturing",
-     "url": "https://www.business-standard.com/companies/news/nabhdrishti-aerospace-raises-77-crore-to-scale-jet-engine-manufacturing-126121400798_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T10:44:30.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/kp-group-enters-battery-manufacturing-with-20-gwh-park-in-gujarat-126121400669_1.html",
-     "title": "KP Group enters battery manufacturing with 20 GWh park in Gujarat",
-     "url": "https://www.business-standard.com/companies/news/kp-group-enters-battery-manufacturing-with-20-gwh-park-in-gujarat-126121400669_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T10:05:49.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "manufacturing"
     }
    ]
   },
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T18:01:48.534Z"
+ "generatedAt": "2026-12-27T19:00:55.520Z"
 }
