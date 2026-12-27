@@ -4500,6 +4500,12 @@
    "why": "This is a real estate/land acquisition transaction by a publicly listed hospital chain, not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-26T20:33:15.141Z"
+  },
+  "newtapfinance": {
+   "name": "Newtap Finance",
+   "why": "This is an acquisition of an NBFC by Cred, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-27T03:11:21.627Z"
   }
  },
  "notFound": {
@@ -5228,8 +5234,13 @@
     "name": "3.25 acres in Coimbatore",
     "at": "2026-12-26T20:33:15.141Z",
     "result": "not-a-startup-deal"
+   },
+   "newtapfinance": {
+    "name": "Newtap Finance",
+    "at": "2026-12-27T03:11:21.627Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-26T20:33:15.141Z"
+  "lastRunAt": "2026-12-27T03:11:21.627Z"
  }
 }
