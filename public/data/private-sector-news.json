@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T03:30:25.268Z",
+ "newsCapturedAt": "2026-12-28T03:50:27.859Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,8 +1318,26 @@
    ]
   },
   "AI": {
-   "count": 453,
+   "count": 455,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/france-s-mistral-ai-says-it-was-hit-by-security-incident-in-november-126122800106_1.html",
+     "title": "France's Mistral AI says it was hit by 'security incident' in November",
+     "url": "https://www.business-standard.com/world-news/france-s-mistral-ai-says-it-was-hit-by-security-incident-in-november-126122800106_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T03:10:31.000Z",
+     "firstSeenAt": "2026-12-28T03:50:27.859Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/d-streets-decade-long-winning-run-at-risk-as-ai-hedge-fades/articleshow/137095047.cms",
+     "title": "D-Street's decade-long winning run at risk as AI hedge fades",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/d-streets-decade-long-winning-run-at-risk-as-ai-hedge-fades/articleshow/137095047.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T02:35:01.000Z",
+     "firstSeenAt": "2026-12-28T03:50:27.859Z",
+     "term": "AI"
+    },
     {
      "id": "investing:in.investing.com/news/stock-market-news/google-rolls-out-gemini-safeguards-as-ai-encryption-fears-rattle-wall-street-5773212",
      "title": "Google rolls out Gemini safeguards as AI encryption fears rattle Wall Street",
@@ -1570,24 +1588,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-25T07:09:58.000Z",
      "firstSeenAt": "2026-12-25T07:50:26.451Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/employee-action-prompted-experimental-ai-agents-to-pursue-own-goals-openai-126122500103_1.html",
-     "title": "Employee action prompted experimental AI agents to pursue own goals: OpenAI",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/employee-action-prompted-experimental-ai-agents-to-pursue-own-goals-openai-126122500103_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T03:52:32.000Z",
-     "firstSeenAt": "2026-12-25T05:09:21.741Z",
-     "term": "AI agents"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/international/business/ai-risks-are-mounting-as-fitch-warns-of-global-credit-pressures-in-2027/articleshow/137031686.cms",
-     "title": "AI risks are mounting for global credit indicators",
-     "url": "https://economictimes.indiatimes.com/news/international/business/ai-risks-are-mounting-as-fitch-warns-of-global-credit-pressures-in-2027/articleshow/137031686.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-25T03:35:21.000Z",
-     "firstSeenAt": "2026-12-25T05:09:21.741Z",
      "term": "AI"
     }
    ]
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T03:31:40.432Z"
+ "generatedAt": "2026-12-28T03:51:45.521Z"
 }
