@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T05:30:28.996Z",
+ "newsCapturedAt": "2026-12-28T05:50:28.573Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/start-ups/healthtech-startups-leadership-reshuffle-profitability-growth-11798426339270.html",
+     "title": "Healthtech firms are hiring at the top. Growth plans drive leadership changes.",
+     "url": "https://www.livemint.com/companies/start-ups/healthtech-startups-leadership-reshuffle-profitability-growth-11798426339270.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T05:49:05.000Z",
+     "firstSeenAt": "2026-12-28T05:50:28.573Z",
+     "term": "Healthtech"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-s-healthcare-paradox-strong-vital-signs-weak-affordability-pulse-126122700454_1.html",
      "title": "India's healthcare paradox: Strong vital signs, weak affordability pulse",
@@ -4142,8 +4151,26 @@
    ]
   },
   "Oil & Gas": {
-   "count": 56,
+   "count": 58,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/commodities-news/crude-oil-falls-as-trump-rules-out-immediate-military-action-against-iran-5773237",
+     "title": "Crude Oil Falls As Trump Rules Out Immediate Military Action Against Iran",
+     "url": "https://in.investing.com/news/commodities-news/crude-oil-falls-as-trump-rules-out-immediate-military-action-against-iran-5773237",
+     "publisher": "Investing.com",
+     "at": "2026-12-27T23:25:09.000Z",
+     "firstSeenAt": "2026-12-28T05:50:28.573Z",
+     "term": "Crude Oil"
+    },
+    {
+     "id": "investing:in.investing.com/news/commodities-news/natural-gas-declines-on-ample-output-and-softer-yearend-heating-demand-5773236",
+     "title": "Natural Gas Declines On Ample Output And Softer Year-End Heating Demand",
+     "url": "https://in.investing.com/news/commodities-news/natural-gas-declines-on-ample-output-and-softer-yearend-heating-demand-5773236",
+     "publisher": "Investing.com",
+     "at": "2026-12-27T23:25:09.000Z",
+     "firstSeenAt": "2026-12-28T05:50:28.573Z",
+     "term": "Natural Gas"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/indias-oil-and-gas-sector-2027-outlook-from-crisis-management-to-strategic-resilience/articleshow/137076604.cms",
      "title": "India's oil & gas sector in 2027: The big risks that haven't gone away",
@@ -4395,24 +4422,6 @@
      "at": "2026-12-16T08:47:26.000Z",
      "firstSeenAt": "2026-12-16T09:53:53.659Z",
      "term": "crude oil"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/india-us-trade-deal-may-boost-lpg-lng-flows-but-crude-sourcing-to-hinge-on-economics/articleshow/136781669.cms",
-     "title": "India-US trade deal may boost LPG, LNG flows, but crude sourcing to hinge on economics",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/india-us-trade-deal-may-boost-lpg-lng-flows-but-crude-sourcing-to-hinge-on-economics/articleshow/136781669.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-16T07:57:40.000Z",
-     "firstSeenAt": "2026-12-16T08:23:21.174Z",
-     "term": "LNG"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/india-us-trade-deal-may-lift-lpg-lng-imports-but-not-shift-crude-sourcing-126121600483_1.html",
-     "title": "India-US trade deal may lift LPG, LNG imports, but not shift crude sourcing",
-     "url": "https://www.business-standard.com/economy/news/india-us-trade-deal-may-lift-lpg-lng-imports-but-not-shift-crude-sourcing-126121600483_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T07:39:10.000Z",
-     "firstSeenAt": "2026-12-16T08:23:21.174Z",
-     "term": "LNG"
     }
    ]
   },
@@ -5193,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T05:31:36.015Z"
+ "generatedAt": "2026-12-28T05:51:47.849Z"
 }
