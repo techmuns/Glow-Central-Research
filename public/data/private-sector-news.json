@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T05:04:29.376Z",
+ "newsCapturedAt": "2026-12-28T05:11:58.714Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4692,8 +4692,17 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 16,
+   "count": 17,
    "items": [
+    {
+     "id": "14112184",
+     "title": "Oswal Cables IPO: A play on India’s power grid expansion",
+     "url": "https://www.moneycontrol.com/news/business/moneycontrol-research/oswal-cables-ipo-a-play-on-india-s-power-grid-expansion-14112184.html",
+     "publisher": "Moneycontrol",
+     "at": "2026-12-28T04:51:16.000Z",
+     "firstSeenAt": "2026-12-28T05:11:58.714Z",
+     "term": "power grid"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-targets-24x7-affordable-power-but-7-trn-discoms-losses-pose-hurdle-126122300271_1.html",
      "title": "India targets 24x7 affordable power but ₹7 trn discoms' losses pose hurdle",
@@ -5184,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T05:05:37.665Z"
+ "generatedAt": "2026-12-28T05:13:16.949Z"
 }
