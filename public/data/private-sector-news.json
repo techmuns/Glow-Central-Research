@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-27T23:50:26.786Z",
+ "newsCapturedAt": "2026-12-28T00:50:26.085Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 49,
+   "count": 50,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/mark-to-market/cybersecurity-growth-indian-it-firms-revenue-opportunities-11798350912838.html",
+     "title": "Amid cybersecurity boom, IT firms scout for a new growth lever",
+     "url": "https://www.livemint.com/market/mark-to-market/cybersecurity-growth-indian-it-firms-revenue-opportunities-11798350912838.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T00:30:11.000Z",
+     "firstSeenAt": "2026-12-28T00:50:26.085Z",
+     "term": "cybersecurity"
+    },
     {
      "id": "mint:www.livemint.com/companies/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer-11798256147161.html",
      "title": "Japan residents sue GLP to halt data centre project, first suit against developer",
@@ -818,15 +827,6 @@
      "at": "2026-12-13T15:51:33.000Z",
      "firstSeenAt": "2026-12-14T00:20:23.499Z",
      "term": "data centres"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/hiring-in-saas-sector-falls-7-focus-shifts-to-specialised-skills-report-126121200747_1.html",
-     "title": "Hiring in SaaS sector falls 7%; focus shifts to specialised skills: Report",
-     "url": "https://www.business-standard.com/industry/news/hiring-in-saas-sector-falls-7-focus-shifts-to-specialised-skills-report-126121200747_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-13T04:18:41.000Z",
-     "firstSeenAt": "2026-12-13T04:57:14.515Z",
-     "term": "SaaS"
     }
    ]
   },
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 452,
+   "count": 453,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/google-rolls-out-gemini-safeguards-as-ai-encryption-fears-rattle-wall-street-5773212",
+     "title": "Google rolls out Gemini safeguards as AI encryption fears rattle Wall Street",
+     "url": "https://in.investing.com/news/stock-market-news/google-rolls-out-gemini-safeguards-as-ai-encryption-fears-rattle-wall-street-5773212",
+     "publisher": "Investing.com",
+     "at": "2026-12-27T17:04:09.000Z",
+     "firstSeenAt": "2026-12-28T00:50:26.085Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html",
      "title": "Anthropic spooked Indian IT's investors. Now it and OpenAI are part of the fix as AI eats into core business",
@@ -1579,15 +1588,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-25T03:35:21.000Z",
      "firstSeenAt": "2026-12-25T05:09:21.741Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/trump-says-he-ll-sign-bill-tightening-china-s-access-to-advanced-ai-chips-126122500053_1.html",
-     "title": "Trump says he'll sign Bill tightening China's access to advanced AI chips",
-     "url": "https://www.business-standard.com/world-news/trump-says-he-ll-sign-bill-tightening-china-s-access-to-advanced-ai-chips-126122500053_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T01:59:21.000Z",
-     "firstSeenAt": "2026-12-25T02:50:28.829Z",
      "term": "AI"
     }
    ]
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-27T23:51:33.980Z"
+ "generatedAt": "2026-12-28T00:51:34.738Z"
 }
