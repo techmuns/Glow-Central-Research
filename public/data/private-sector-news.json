@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T13:33:08.543Z",
+ "newsCapturedAt": "2026-12-28T13:50:27.668Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/time-to-bet-on-local-again-zerodhas-nikhil-kamath-on-why-buyers-may-ditch-amazon-flipkart-for-independent-brands-11798460578492.html",
+     "title": "'Time to bet on local again': Zerodha's Nikhil Kamath on why buyers may ditch Amazon, Flipkart for independent brands",
+     "url": "https://www.livemint.com/companies/news/time-to-bet-on-local-again-zerodhas-nikhil-kamath-on-why-buyers-may-ditch-amazon-flipkart-for-independent-brands-11798460578492.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T13:15:58.000Z",
+     "firstSeenAt": "2026-12-28T13:50:27.668Z",
+     "term": "Flipkart"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/nikhil-kamath-questions-future-of-amazon-flipkart-says-trust-and-emotion-could-drive-next-phase-of-commerce/articleshow/1",
      "title": "Nikhil Kamath questions future of Amazon, Flipkart",
@@ -543,21 +552,21 @@
      "at": "2026-12-10T00:10:49.000Z",
      "firstSeenAt": "2026-12-10T01:55:59.884Z",
      "term": "e-commerce"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/ipo-bound-phonepe-to-acquire-flipkarts-lending-arm-for-rs-57-crore/articleshow/136580143.cms",
-     "title": "PhonePe to acquire Flipkart’s lending arm",
-     "url": "https://economictimes.indiatimes.com/tech/technology/ipo-bound-phonepe-to-acquire-flipkarts-lending-arm-for-rs-57-crore/articleshow/136580143.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-09T04:47:04.000Z",
-     "firstSeenAt": "2026-12-09T07:19:24.565Z",
-     "term": "Flipkart"
     }
    ]
   },
   "Enterprise Tech": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/cybersecurity-a-top-priority-will-deploy-all-resources-needed-meity-secy-126122800977_1.html",
+     "title": "Cybersecurity a top priority, will deploy all resources needed: Meity secy",
+     "url": "https://www.business-standard.com/industry/news/cybersecurity-a-top-priority-will-deploy-all-resources-needed-meity-secy-126122800977_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T13:22:50.000Z",
+     "firstSeenAt": "2026-12-28T13:50:27.668Z",
+     "term": "Cybersecurity"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/from-banking-to-healthcare-asia-pacific-faces-rising-cybersecurity-threats-126122800645_1.html",
      "title": "From banking to healthcare, Asia-Pacific faces rising cybersecurity threats",
@@ -818,15 +827,6 @@
      "at": "2026-12-15T02:48:00.000Z",
      "firstSeenAt": "2026-12-15T03:27:04.257Z",
      "term": "cybersecurity"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/nvidia-buys-stake-l-t-group-ai-data-centre-firm-ltn-compute-vyoma-ai-savills-11797262993072.html",
-     "title": "Nvidia buys 14% stake in L&T Group’s AI and data centre firm",
-     "url": "https://www.livemint.com/companies/news/nvidia-buys-stake-l-t-group-ai-data-centre-firm-ltn-compute-vyoma-ai-savills-11797262993072.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T17:17:21.000Z",
-     "firstSeenAt": "2026-12-14T18:28:50.123Z",
-     "term": "data centre"
     }
    ]
   },
@@ -1336,8 +1336,26 @@
    ]
   },
   "AI": {
-   "count": 461,
+   "count": 463,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/how-are-billionaires-playing-the-ai-boom-in-2027-ubs-survey-reveals-where-the-super-rich-are-investing-11798463198356.html",
+     "title": "How are billionaires playing the AI boom in 2027? UBS survey reveals where the super-rich are investing",
+     "url": "https://www.livemint.com/market/how-are-billionaires-playing-the-ai-boom-in-2027-ubs-survey-reveals-where-the-super-rich-are-investing-11798463198356.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T13:39:51.000Z",
+     "firstSeenAt": "2026-12-28T13:50:27.668Z",
+     "term": "AI"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rbi-s-ai-tool-to-detect-mule-accounts-deployed-in-31-banks-says-report-126122800932_1.html",
+     "title": "RBI's AI tool to detect mule accounts deployed in 31 banks, says report",
+     "url": "https://www.business-standard.com/finance/news/rbi-s-ai-tool-to-detect-mule-accounts-deployed-in-31-banks-says-report-126122800932_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T12:59:19.000Z",
+     "firstSeenAt": "2026-12-28T13:50:27.668Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/equirus-innovatex-fund-sees-2027-as-turning-point-for-physical-ai-in-india-126122800531_1.html",
      "title": "Equirus InnovateX Fund sees 2027 as turning point for Physical AI in India",
@@ -1588,24 +1606,6 @@
      "publisher": "Mint",
      "at": "2026-12-25T13:17:38.000Z",
      "firstSeenAt": "2026-12-25T13:50:25.959Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/ai-disruption-dents-shiv-nadar-azim-premji-narayana-murthy-s-fortunes-nandan-nilekani-off-forbes-india-rich-list-11798196793470.html",
-     "title": "AI disruption dents Shiv Nadar, Azim Premji, Narayana Murthy’s fortunes; Nandan Nilekani off Forbes India Rich List",
-     "url": "https://www.livemint.com/companies/news/ai-disruption-dents-shiv-nadar-azim-premji-narayana-murthy-s-fortunes-nandan-nilekani-off-forbes-india-rich-list-11798196793470.html",
-     "publisher": "Mint",
-     "at": "2026-12-25T11:49:42.000Z",
-     "firstSeenAt": "2026-12-25T12:50:24.985Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-reviews/plaud-notepin-s-review-a-capable-ai-note-taker-but-with-some-caveats-126122500450_1.html",
-     "title": "Plaud NotePin S review: A capable AI note-taker, but with some caveats",
-     "url": "https://www.business-standard.com/technology/tech-reviews/plaud-notepin-s-review-a-capable-ai-note-taker-but-with-some-caveats-126122500450_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T10:51:03.000Z",
-     "firstSeenAt": "2026-12-25T11:50:22.928Z",
      "term": "AI"
     }
    ]
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T13:34:19.232Z"
+ "generatedAt": "2026-12-28T13:51:41.828Z"
 }
