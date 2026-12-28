@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2026-12-28T03:52:50.833Z",
-  "oldestDataAt": "2026-12-28T03:52:50.833Z",
+  "capturedAt": "2026-12-28T05:14:12.004Z",
+  "oldestDataAt": "2026-12-28T05:14:12.004Z",
   "from": "2025-12-28",
   "to": "2026-12-28",
   "windowDays": 365,
@@ -28,7 +28,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-28T03:52:50.833Z",
+      "capturedAt": "2026-12-28T05:14:12.004Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -41,7 +41,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-28T03:52:50.833Z",
+      "capturedAt": "2026-12-28T05:14:12.004Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-28T03:52:50.833Z",
+      "capturedAt": "2026-12-28T05:14:12.004Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -62,20 +62,20 @@
       "label": "Insider trade",
       "url": "https://www.screener.in/trades/insiders/?o=-2",
       "pagesRead": 2,
-      "latestDate": "2026-12-24",
+      "latestDate": "2026-12-26",
       "oldestDate": "2026-12-24",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2026-12-28T03:52:50.833Z",
+      "capturedAt": "2026-12-28T05:14:12.004Z",
       "coverageFrom": "2026-08-18"
     }
   ],
   "asked": 4,
   "covered": 4,
-  "withRows": 2637,
+  "withRows": 2638,
   "emptyCount": 0,
-  "rowCount": 32988,
+  "rowCount": 33028,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -17717,6 +17717,24 @@
     "523594": [
       {
         "ticker": "523594",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Kunststoff Inds.",
+          "Insider": "Soniya Pravin Sheth",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "16464",
+          "Trade Value": "4.29 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "523594",
         "date": "2026-11-02",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -26082,6 +26100,24 @@
       }
     ],
     "526961": [
+      {
+        "ticker": "526961",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Last Mile Enter.",
+          "Insider": "Mr Hemrajsinh Surendrasinh Vaghela",
+          "Category": "Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "83868",
+          "Trade Value": "4.72 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "526961",
         "date": "2026-12-24",
@@ -38140,6 +38176,42 @@
       }
     ],
     "531456": [
+      {
+        "ticker": "531456",
+        "date": "2026-12-26",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Minaxi Textiles",
+          "Insider": "Kiritkumar Shambhubhai Patel, Dinehkumar Purushott...",
+          "Category": "Promoter (2)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "15204",
+          "Trade Value": "18,700",
+          "Broadcast Date": "2026-12-26",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531456",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Minaxi Textiles",
+          "Insider": "Kiritkumar Shambhubhai Patel, Dinehkumar Purushott...",
+          "Category": "Promoter (2)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "13400",
+          "Trade Value": "16,841",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "531456",
         "date": "2026-12-18",
@@ -70175,6 +70247,42 @@
     "540404": [
       {
         "ticker": "540404",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Prime Fresh",
+          "Insider": "Ameesha Jitendra Karia",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "800",
+          "Trade Value": "1.17 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "540404",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Prime Fresh",
+          "Insider": "Pravina Jitendra Karia, Pravina Jitendra Karia",
+          "Category": "Immediate Relative (2)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "172",
+          "Trade Value": "25,204",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "540404",
         "date": "2026-12-10",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -70303,6 +70411,24 @@
       }
     ],
     "540545": [
+      {
+        "ticker": "540545",
+        "date": "2026-12-26",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Guru Krupa Gems",
+          "Insider": "Akshay Sevantilal Mehta",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Sold",
+          "Trade Shares": "175159",
+          "Trade Value": "48.63 lacs",
+          "Broadcast Date": "2026-12-26",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "540545",
         "date": "2026-12-24",
@@ -98936,6 +99062,24 @@
     "544832": [
       {
         "ticker": "544832",
+        "date": "2026-12-26",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Sotefin Bharat",
+          "Insider": "Mr. Jignesh Pravinchandra Sanghavi",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "4200",
+          "Trade Value": "8.47 lacs",
+          "Broadcast Date": "2026-12-26",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "544832",
         "date": "2026-12-24",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -117418,6 +117562,24 @@
     "545071": [
       {
         "ticker": "545071",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Meta Tech Ventures",
+          "Insider": "Megha Agrawal",
+          "Category": "Promoter",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "65600",
+          "Trade Value": "41.4 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "545071",
         "date": "2026-12-24",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
         "sourceId": "bulk",
@@ -117430,6 +117592,24 @@
           "Trade Shares": "65600",
           "Trade Value": "41.39 lacs",
           "Price": "63.1",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "545071",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Meta Tech Ventures",
+          "Insider": "Megha Agrawal",
+          "Category": "Promoter",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "76800",
+          "Trade Value": "49.9 lacs",
           "Broadcast Date": "2026-12-24",
           "Source": "Screener.in"
         }
@@ -130611,6 +130791,24 @@
     "JARO": [
       {
         "ticker": "JARO",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Jaro Institute",
+          "Insider": "Jaro Education Welfare Trust",
+          "Category": "Trust",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "10718",
+          "Trade Value": "38.06 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JARO",
         "date": "2026-12-23",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -134903,6 +135101,24 @@
       }
     ],
     "KIRLFER": [
+      {
+        "ticker": "KIRLFER",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Kirl. Ferrous",
+          "Insider": "Prakash Narayan Murthy",
+          "Category": "Employee",
+          "Security Type": "Equity",
+          "Transaction": "Sold",
+          "Trade Shares": "6000",
+          "Trade Value": "22.29 lacs",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "KIRLFER",
         "date": "2026-12-22",
@@ -142359,6 +142575,24 @@
       }
     ],
     "SURYAROSNI": [
+      {
+        "ticker": "SURYAROSNI",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Surya Roshni",
+          "Insider": "Vinay Surya",
+          "Category": "Promoter Immediate Relative",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "1251",
+          "Trade Value": "2.38 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "SURYAROSNI",
         "date": "2026-12-22",
@@ -186382,6 +186616,24 @@
     "SUPREMEIND": [
       {
         "ticker": "SUPREMEIND",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Supreme Inds.",
+          "Insider": "Rachna Rajesh Rathi, Radhika Khaitan",
+          "Category": "Immediate Relative (2)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "6710",
+          "Trade Value": "2.0 crore",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "SUPREMEIND",
         "date": "2026-12-19",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -191096,6 +191348,24 @@
       }
     ],
     "RUBICON": [
+      {
+        "ticker": "RUBICON",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Rubicon Research",
+          "Insider": "Amol Namdeo Kale, Milind S Nemade",
+          "Category": "Employee (2)",
+          "Security Type": "Equity",
+          "Transaction": "Sold",
+          "Trade Shares": "2000",
+          "Trade Value": "41.98 lacs",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "RUBICON",
         "date": "2026-12-22",
@@ -205528,6 +205798,40 @@
     "USHAMART": [
       {
         "ticker": "USHAMART",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Usha Martin",
+          "Insider": "Peterhouse Investments India Limited",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Scheme of Amalgamation/Merger/Demerger/Arrangement",
+          "Trade Shares": "18625088",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "USHAMART",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Usha Martin",
+          "Insider": "Usha Martin Ventures Limited",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Scheme of Amalgamation/Merger/Demerger/Arrangement",
+          "Trade Shares": "18625088",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "USHAMART",
         "date": "2026-12-23",
         "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
         "sourceId": "insiders",
@@ -206112,6 +206416,24 @@
       }
     ],
     "SHAILY": [
+      {
+        "ticker": "SHAILY",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Shaily Engineer.",
+          "Insider": "Mrinal Kumar Nath",
+          "Category": "Designated Person",
+          "Security Type": "Equity",
+          "Transaction": "Sold",
+          "Trade Shares": "608",
+          "Trade Value": "23.43 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "SHAILY",
         "date": "2026-12-21",
@@ -246821,6 +247143,24 @@
     "TRUALT": [
       {
         "ticker": "TRUALT",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "TruAlt Bioenergy",
+          "Insider": "Nirani Holdings Private Limited",
+          "Category": "Other",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "638599",
+          "Trade Value": "18.25 crore",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "TRUALT",
         "date": "2026-12-23",
         "url": "https://www.screener.in/trades/insiders/?o=-2&p=4",
         "sourceId": "insiders",
@@ -269072,6 +269412,24 @@
     "SILVERTUC": [
       {
         "ticker": "SILVERTUC",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Silver Touch",
+          "Insider": "Himanshu Jain, Himanshu Jain",
+          "Category": "Director (2)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "1236",
+          "Trade Value": "1.53 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "SILVERTUC",
         "date": "2026-12-23",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -283949,6 +284307,24 @@
     "HITECH": [
       {
         "ticker": "HITECH",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Hi-Tech Pipes",
+          "Insider": "Rakesh Kumar Bansal",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "440000",
+          "Trade Value": "3.39 crore",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "HITECH",
         "date": "2026-12-22",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -288147,6 +288523,42 @@
       }
     ],
     "UDS": [
+      {
+        "ticker": "UDS",
+        "date": "2026-12-26",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Updater Services",
+          "Insider": "Raghunandana Tangirala",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "1700",
+          "Trade Value": "3.63 lacs",
+          "Broadcast Date": "2026-12-26",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UDS",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Updater Services",
+          "Insider": "Raghunandana Tangirala",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "8600",
+          "Trade Value": "18.65 lacs",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "UDS",
         "date": "2026-11-02",
@@ -334050,6 +334462,24 @@
       }
     ],
     "AARTIPHARM": [
+      {
+        "ticker": "AARTIPHARM",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Aarti Pharma",
+          "Insider": "Ratanben Premji Gogri",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Sold",
+          "Trade Shares": "15000",
+          "Trade Value": "1.79 crore",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "AARTIPHARM",
         "date": "2026-12-24",
@@ -381331,6 +381761,24 @@
     "TEMBO": [
       {
         "ticker": "TEMBO",
+        "date": "2026-12-26",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Tembo Global",
+          "Insider": "Sanjay Jashbhai Patel, Sanjay Jashbhai Patel",
+          "Category": "Promoter And Director (2)",
+          "Security Type": "Equity",
+          "Transaction": "Others",
+          "Trade Shares": "162600",
+          "Trade Value": "91.53 lacs",
+          "Broadcast Date": "2026-12-26",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "TEMBO",
         "date": "2026-12-18",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -420413,6 +420861,24 @@
       }
     ],
     "COMSYN": [
+      {
+        "ticker": "COMSYN",
+        "date": "2026-12-26",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Commerl. Synbags",
+          "Insider": "Pravi Investments Llp",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "31000",
+          "Trade Value": "44.01 lacs",
+          "Broadcast Date": "2026-12-26",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "COMSYN",
         "date": "2026-12-21",
@@ -506872,6 +507338,24 @@
     "TAINWALCHM": [
       {
         "ticker": "TAINWALCHM",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Tainwala Chem.",
+          "Insider": "Periwinkle Fashions Private Limited",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "810",
+          "Trade Value": "1.64 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "TAINWALCHM",
         "date": "2026-12-21",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -508447,6 +508931,24 @@
       }
     ],
     "HINDTINWRK": [
+      {
+        "ticker": "HINDTINWRK",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Hind.Tin Works",
+          "Insider": "Ekta Bhatia",
+          "Category": "Promoter",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "8353",
+          "Trade Value": "10.58 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "HINDTINWRK",
         "date": "2026-12-23",
@@ -516605,6 +517107,24 @@
     "VEEGALAND": [
       {
         "ticker": "VEEGALAND",
+        "date": "2026-12-26",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Veegaland Developers",
+          "Insider": "Kochouseph Thomas Chittilappilly",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "7363",
+          "Trade Value": "10.54 lacs",
+          "Broadcast Date": "2026-12-26",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "VEEGALAND",
         "date": "2026-12-24",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -519102,6 +519622,24 @@
       }
     ],
     "VIJSOLX": [
+      {
+        "ticker": "VIJSOLX",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Vijay Solvex",
+          "Insider": "Deepak Vegpro Private Limited",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "549",
+          "Trade Value": "4.6 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "VIJSOLX",
         "date": "2026-12-18",
@@ -522799,6 +523337,24 @@
       }
     ],
     "SSRETAIL": [
+      {
+        "ticker": "SSRETAIL",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "SS Retail",
+          "Insider": "Gunvant Anant Shah Revised, Gunvant Anant Shah Rev...",
+          "Category": "Promoter Immediate Relative (5)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "29527",
+          "Trade Value": "1.84 crore",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "SSRETAIL",
         "date": "2026-12-23",
@@ -539546,6 +540102,24 @@
     "VARMORA": [
       {
         "ticker": "VARMORA",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Varmora Granito",
+          "Insider": "Varmora International, Varmora International, Varm...",
+          "Category": "Promoter Group (4)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "2460740",
+          "Trade Value": "34.73 crore",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "VARMORA",
         "date": "2026-12-21",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -553685,6 +554259,24 @@
       }
     ],
     "NITYAS": [
+      {
+        "ticker": "NITYAS",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Nityas Gems & Jewellery",
+          "Insider": "Rajnikant Lallubhai Chanchad, Rajnikant Lallubhai ...",
+          "Category": "Promoter And Director (9)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "487719",
+          "Trade Value": "2.86 crore",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "NITYAS",
         "date": "2026-10-16",
@@ -593575,6 +594167,24 @@
     "TREEHOUSE": [
       {
         "ticker": "TREEHOUSE",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Tree House Edu.",
+          "Insider": "Abhishek Bhatia, Abhishek Bhatia",
+          "Category": "Promoter Group (2)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "40000",
+          "Trade Value": "2.8 lacs",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "TREEHOUSE",
         "date": "2026-12-02",
         "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
         "sourceId": "insiders",
@@ -607407,6 +608017,24 @@
     "SRD": [
       {
         "ticker": "SRD",
+        "date": "2026-12-25",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Shankar Lal Ram.",
+          "Insider": "Oasis Capital Private Limited, Oasis Capital Priva...",
+          "Category": "Promoter Group (4)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "53000",
+          "Trade Value": "29.99 lacs",
+          "Broadcast Date": "2026-12-25",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "SRD",
         "date": "2026-12-24",
         "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
         "sourceId": "insiders",
@@ -615913,6 +616541,40 @@
     "CHOWGULSTM": [
       {
         "ticker": "CHOWGULSTM",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Chowgule Steam",
+          "Insider": "Chowgule And Company Private Limited",
+          "Category": "Promoter",
+          "Security Type": "Equity",
+          "Transaction": "Inter-se-Transfer",
+          "Trade Shares": "570626",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "CHOWGULSTM",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Chowgule Steam",
+          "Insider": "Santosh Laxmanrao Chowgule",
+          "Category": "Promoter",
+          "Security Type": "Equity",
+          "Transaction": "Inter-se-Transfer",
+          "Trade Shares": "570626",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "CHOWGULSTM",
         "date": "2026-12-18",
         "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
         "sourceId": "insiders",
@@ -616989,6 +617651,42 @@
       }
     ],
     "RPEL": [
+      {
+        "ticker": "RPEL",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Raghav Product.",
+          "Insider": "Rajesh Kabra Huf, Sanjay Kabra Huf, Rashmi Kabra, ...",
+          "Category": "Promoter (4)",
+          "Security Type": "Equity",
+          "Transaction": "Block Deal",
+          "Trade Shares": "639538",
+          "Trade Value": "110 crore",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "RPEL",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Raghav Product.",
+          "Insider": "Rajesh Kabra, Sanjay Kabra",
+          "Category": "Promoter And Director (2)",
+          "Security Type": "Equity",
+          "Transaction": "Block Deal",
+          "Trade Shares": "843024",
+          "Trade Value": "145 crore",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "RPEL",
         "date": "2026-12-23",
@@ -619433,6 +620131,26 @@
           "Transaction": "Gift",
           "Trade Shares": "1904000",
           "Trade Value": "19.04 lacs",
+          "Broadcast Date": "2026-12-24",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "INDUSTOWER": [
+      {
+        "ticker": "INDUSTOWER",
+        "date": "2026-12-24",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Indus Towers",
+          "Insider": "Indus Towers Employees' Welfare Trust",
+          "Category": "Other",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "720000",
+          "Trade Value": "26.54 crore",
           "Broadcast Date": "2026-12-24",
           "Source": "Screener.in"
         }
