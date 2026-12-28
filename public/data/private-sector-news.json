@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T04:31:26.754Z",
+ "newsCapturedAt": "2026-12-28T05:04:29.376Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 455,
+   "count": 456,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/companies/news/lt-vyoma-ai-nvidia-ltn-compute-gigawatt-scale-ai-factory-india-126122800204_1.html",
+     "title": "L&T's Vyoma.AI launches Nvidia-backed AI computing platform in India",
+     "url": "https://www.business-standard.com/companies/news/lt-vyoma-ai-nvidia-ltn-compute-gigawatt-scale-ai-factory-india-126122800204_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T04:44:47.000Z",
+     "firstSeenAt": "2026-12-28T05:04:29.376Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/france-s-mistral-ai-says-it-was-hit-by-security-incident-in-november-126122800106_1.html",
      "title": "France's Mistral AI says it was hit by 'security incident' in November",
@@ -1579,15 +1588,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-25T08:07:41.000Z",
      "firstSeenAt": "2026-12-25T08:50:38.873Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/eqt-backed-ai-services-firm-straive-files-for-3-000-crore-ipo-in-india-126122500181_1.html",
-     "title": "EQT-backed AI services firm Straive files for ₹3,000 crore IPO in India",
-     "url": "https://www.business-standard.com/companies/news/eqt-backed-ai-services-firm-straive-files-for-3-000-crore-ipo-in-india-126122500181_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T07:09:58.000Z",
-     "firstSeenAt": "2026-12-25T07:50:26.451Z",
      "term": "AI"
     }
    ]
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T04:32:35.782Z"
+ "generatedAt": "2026-12-28T05:05:37.665Z"
 }
