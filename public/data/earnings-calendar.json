@@ -1,11 +1,26 @@
 {
-  "capturedAt": "2026-12-25T08:15:29.022Z",
-  "from": "2026-12-22",
-  "to": "2027-01-15",
+  "capturedAt": "2026-12-28T01:54:28.287Z",
+  "from": "2026-12-25",
+  "to": "2027-01-18",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
+    {
+      "date": "2027-01-18",
+      "displayDate": "18 Jan",
+      "count": 1
+    },
+    {
+      "date": "2027-01-17",
+      "displayDate": "17 Jan",
+      "count": 0
+    },
+    {
+      "date": "2027-01-16",
+      "displayDate": "16 Jan",
+      "count": 4
+    },
     {
       "date": "2027-01-15",
       "displayDate": "15 Jan",
@@ -14,12 +29,12 @@
     {
       "date": "2027-01-14",
       "displayDate": "14 Jan",
-      "count": 0
+      "count": 2
     },
     {
       "date": "2027-01-13",
       "displayDate": "13 Jan",
-      "count": 4
+      "count": 5
     },
     {
       "date": "2027-01-12",
@@ -29,7 +44,7 @@
     {
       "date": "2027-01-11",
       "displayDate": "11 Jan",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2027-01-10",
@@ -84,12 +99,12 @@
     {
       "date": "2026-12-31",
       "displayDate": "31 Dec",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-12-30",
       "displayDate": "30 Dec",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-29",
@@ -115,24 +130,169 @@
       "date": "2026-12-25",
       "displayDate": "25 Dec",
       "count": 2
-    },
-    {
-      "date": "2026-12-24",
-      "displayDate": "24 Dec",
-      "count": 1
-    },
-    {
-      "date": "2026-12-23",
-      "displayDate": "23 Dec",
-      "count": 4
-    },
-    {
-      "date": "2026-12-22",
-      "displayDate": "22 Dec",
-      "count": 0
     }
   ],
   "byDate": {
+    "2027-01-18": {
+      "rows": [
+        {
+          "scId": "UTC",
+          "name": "UltraTech Cement",
+          "shortName": null,
+          "resultDate": "2027-01-18",
+          "displayDate": "18 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 11797,
+          "changePct": -1.11,
+          "marketCap": 347633.02,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cement-major/ultratechcement/UTC01",
+          "ticker": "ULTRACEMCO",
+          "fullName": "UltraTechCement",
+          "industry": "Cement",
+          "shares": 294679171,
+          "mktCapAtBuild": 347544.61
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "28/12/2026"
+    },
+    "2027-01-16": {
+      "rows": [
+        {
+          "scId": "HDF01",
+          "name": "HDFC Bank",
+          "shortName": null,
+          "resultDate": "2027-01-16",
+          "displayDate": "16 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 859.8,
+          "changePct": -0.6,
+          "marketCap": 1327214.38,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/banks-private-sector/hdfcbank/HDF01",
+          "ticker": "HDFCBANK",
+          "fullName": "HDFC Bank",
+          "industry": "Bank - Private",
+          "shares": 15409391686,
+          "mktCapAtBuild": 1122497.14
+        },
+        {
+          "scId": "ICI02",
+          "name": "ICICI Bank",
+          "shortName": null,
+          "resultDate": "2027-01-16",
+          "displayDate": "16 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 1630,
+          "changePct": -0.13,
+          "marketCap": 1171669,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/banks-private-sector/icicibank/ICI02",
+          "ticker": "ICICIBANK",
+          "fullName": "ICICI Bank",
+          "industry": "Bank - Private",
+          "shares": 7175848690,
+          "mktCapAtBuild": 1019544.58
+        },
+        {
+          "scId": "UTI10",
+          "name": "Axis Bank",
+          "shortName": null,
+          "resultDate": "2027-01-16",
+          "displayDate": "16 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 1393.3,
+          "changePct": -0.56,
+          "marketCap": 434210.07,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/banks-private-sector/axisbank/AB16",
+          "ticker": "AXISBANK",
+          "fullName": "Axis Bank",
+          "industry": "Bank - Private",
+          "shares": 3111649534,
+          "mktCapAtBuild": 382888.48
+        },
+        {
+          "scId": "IC",
+          "name": "India Cements",
+          "shortName": null,
+          "resultDate": "2027-01-16",
+          "displayDate": "16 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 251.25,
+          "changePct": -2.9,
+          "marketCap": 7786.17,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cement-major/indiacements/IC",
+          "ticker": "INDIACEM",
+          "fullName": "India Cements",
+          "industry": "Cement",
+          "shares": 309897201,
+          "mktCapAtBuild": 11969.78
+        }
+      ],
+      "scheduledCount": 4,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "28/12/2026"
+    },
+    "2027-01-14": {
+      "rows": [
+        {
+          "scId": "ABL03",
+          "name": "Angel One",
+          "shortName": null,
+          "resultDate": "2027-01-14",
+          "displayDate": "14 Jan",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 375.65,
+          "changePct": -0.88,
+          "marketCap": 34385.31,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-stock-broking/angelone/ABL03",
+          "ticker": "ANGELONE",
+          "fullName": "Angel One",
+          "industry": "Finance - Stock Broking",
+          "shares": 913687448,
+          "mktCapAtBuild": 26652.26
+        },
+        {
+          "scId": "C07",
+          "name": "Ceat",
+          "shortName": null,
+          "resultDate": "2027-01-14",
+          "displayDate": "14 Jan",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 3527.9,
+          "changePct": 1.02,
+          "marketCap": 14270.39,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/tyres/ceat/C07",
+          "ticker": "CEATLTD",
+          "fullName": "Ceat",
+          "industry": "Auto Ancillaries - Tyres & Rubber Products",
+          "shares": 40450092,
+          "mktCapAtBuild": 15289.73
+        }
+      ],
+      "scheduledCount": 2,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "28/12/2026"
+    },
     "2027-01-13": {
       "rows": [
         {
@@ -174,6 +334,25 @@
           "mktCapAtBuild": 81990.13
         },
         {
+          "scId": "IPL01",
+          "name": "ICICI Life Insurance",
+          "shortName": null,
+          "resultDate": "2027-01-13",
+          "displayDate": "13 Jan",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 447.25,
+          "changePct": 0.21,
+          "marketCap": 64906.83,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/life-health-insurance/icicilifeinsurance/IPL01",
+          "ticker": "ICICIPRULI",
+          "fullName": "ICICI Prudentia",
+          "industry": "Life & Health Insurance",
+          "shares": 1451195119,
+          "mktCapAtBuild": 65724.63
+        },
+        {
           "scId": "TTL01",
           "name": "Tata Technologies",
           "shortName": null,
@@ -212,11 +391,11 @@
           "mktCapAtBuild": 916.44
         }
       ],
-      "scheduledCount": 4,
+      "scheduledCount": 5,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/12/2026"
+      "asOnDate": "28/12/2026"
     },
     "2027-01-12": {
       "rows": [
@@ -282,7 +461,35 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/12/2026"
+      "asOnDate": "28/12/2026"
+    },
+    "2027-01-11": {
+      "rows": [
+        {
+          "scId": "CRAMCL",
+          "name": "Canara Robeco Asset Management Company",
+          "shortName": null,
+          "resultDate": "2027-01-11",
+          "displayDate": "11 Jan",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 209.03,
+          "changePct": 0.08,
+          "marketCap": 4168.42,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-investment/canararobecoassetmanagementcompany/CRAMCL",
+          "ticker": "CRAMC",
+          "fullName": "Canara Robeco",
+          "industry": "Finance - Investment",
+          "shares": 199417428,
+          "mktCapAtBuild": 5158.93
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "28/12/2026"
     },
     "2027-01-07": {
       "rows": [
@@ -310,7 +517,35 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/12/2026"
+      "asOnDate": "28/12/2026"
+    },
+    "2026-12-31": {
+      "rows": [
+        {
+          "scId": "SHF02",
+          "name": "SRG Housing Finance",
+          "shortName": null,
+          "resultDate": "2026-12-31",
+          "displayDate": "31 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 79.86,
+          "changePct": -0.06,
+          "marketCap": 125.44,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-housing/srghousingfinance/SHF02",
+          "ticker": "SRGHFL",
+          "fullName": "SRG Housing Fin",
+          "industry": "Finance - Housing",
+          "shares": 15707588,
+          "mktCapAtBuild": 431.8
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "28/12/2026"
     },
     "2026-12-30": {
       "rows": [
@@ -332,13 +567,32 @@
           "industry": "Auto Ancillaries - Gears",
           "shares": 126036036,
           "mktCapAtBuild": 3264.84
+        },
+        {
+          "scId": "UPL01",
+          "name": "Ujin Pharma",
+          "shortName": null,
+          "resultDate": "2026-12-30",
+          "displayDate": "30 Dec",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 166.45,
+          "changePct": 8.79,
+          "marketCap": 1113.04,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/ujinpharma/UPL01",
+          "ticker": "UJINPHARMA",
+          "fullName": "Ujin Pharma",
+          "industry": "Trading",
+          "shares": 76574983,
+          "mktCapAtBuild": 1277.73
         }
       ],
-      "scheduledCount": 1,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/12/2026"
+      "asOnDate": "28/12/2026"
     },
     "2026-12-29": {
       "rows": [
@@ -361,7 +615,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/12/2026"
+      "asOnDate": "28/12/2026"
     },
     "2026-12-28": {
       "rows": [
@@ -408,7 +662,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/12/2026"
+      "asOnDate": "28/12/2026"
     },
     "2026-12-25": {
       "rows": [
@@ -455,120 +709,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "25/12/2026"
-    },
-    "2026-12-24": {
-      "rows": [
-        {
-          "scId": "MRL01",
-          "name": "Matangi Rubber",
-          "shortName": null,
-          "resultDate": "2026-12-24",
-          "displayDate": "24 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 147.18,
-          "changePct": -0.86,
-          "marketCap": 421.19,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/auto-ancillaries-tyres-rubber-products/matangirubber/MRL01",
-          "ticker": "MATANGI",
-          "fullName": "Matangi Rubber",
-          "industry": "Auto Ancillaries - Tyres & Rubber Products",
-          "shares": 28617281,
-          "mktCapAtBuild": 421.19
-        }
-      ],
-      "scheduledCount": 1,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "25/12/2026"
-    },
-    "2026-12-23": {
-      "rows": [
-        {
-          "scId": "IML03",
-          "name": "Integris Medtech",
-          "shortName": null,
-          "resultDate": "2026-12-23",
-          "displayDate": "23 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 558.85,
-          "changePct": 1.41,
-          "marketCap": 6763.37,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/medical-equipment-supplies-accessories/integrismedtech/IML03",
-          "ticker": "INTEGRIS",
-          "fullName": "Integris Medtec",
-          "industry": "Medical Equipment/Supplies/Accessories",
-          "shares": 121023038,
-          "mktCapAtBuild": 6763.37
-        },
-        {
-          "scId": "SBP05",
-          "name": "Swara Baby Products",
-          "shortName": null,
-          "resultDate": "2026-12-23",
-          "displayDate": "23 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 103.12,
-          "changePct": 9.99,
-          "marketCap": 2937.21,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/household-personal-products/swarababyproducts/SBP05",
-          "ticker": "SWARA",
-          "fullName": "Swara Baby",
-          "industry": "Household & Personal Products",
-          "shares": 284834592,
-          "mktCapAtBuild": 2670.32
-        },
-        {
-          "scId": "SSG03",
-          "name": "Shree Siddhivinayak Greentech Industries",
-          "shortName": null,
-          "resultDate": "2026-12-23",
-          "displayDate": "23 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 50.4,
-          "changePct": -5,
-          "marketCap": 94.98,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/sugar/shreesiddhivinayakgreentechindustries/SSG02",
-          "ticker": "SHREESIDHI",
-          "fullName": "Shree SidvinGre",
-          "industry": "Sugar",
-          "shares": 18846000,
-          "mktCapAtBuild": 94.98
-        },
-        {
-          "scId": "API02",
-          "name": "Ansal Properties & Infrastructure",
-          "shortName": null,
-          "resultDate": "2026-12-23",
-          "displayDate": "23 Dec",
-          "quarter": "NA",
-          "time": null,
-          "ltp": 4.09,
-          "changePct": 2,
-          "marketCap": 64.38,
-          "exchange": "N",
-          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/construction-contracting-housing/ansalpropertiesinfrastructure/API07",
-          "ticker": "ANSALAPI",
-          "fullName": "Ansal Propertie",
-          "industry": "Construction - Residential & Commercial Complexes",
-          "shares": 157404876,
-          "mktCapAtBuild": 63.12
-        }
-      ],
-      "scheduledCount": 4,
-      "pageSize": 20,
-      "pagesFetched": 1,
-      "complete": true,
-      "asOnDate": "25/12/2026"
+      "asOnDate": "28/12/2026"
     }
   }
 }
