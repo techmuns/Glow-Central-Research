@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T05:50:28.573Z",
+ "newsCapturedAt": "2026-12-28T06:00:27.414Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -5202,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T05:51:47.849Z"
+ "generatedAt": "2026-12-28T06:01:37.798Z"
 }
