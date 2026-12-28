@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T19:59:52.245Z",
+ "newsCapturedAt": "2026-12-28T20:53:34.880Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4214,8 +4214,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 59,
+   "count": 60,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/gail-seeks-partner-companies-for-lng-ship-to-ship-transfer/articleshow/137120520.cms",
+     "title": "GAIL seeks partner cos for LNG transfer",
+     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/gail-seeks-partner-companies-for-lng-ship-to-ship-transfer/articleshow/137120520.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T18:48:38.000Z",
+     "firstSeenAt": "2026-12-28T20:53:34.880Z",
+     "term": "LNG"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/will-household-expenses-rise-in-2027-5-factors-to-watch-including-crude-oil-prices-food-inflation-and-rbi-policy-11798468722750.html",
      "title": "Will household expenses rise in 2027? 5 factors to watch, including crude oil prices, food inflation and RBI policy",
@@ -4476,15 +4485,6 @@
      "at": "2026-12-16T12:10:32.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
      "term": "crude oil"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/hdfc-bank-sbi-emerge-as-top-mutual-fund-value-gainers-in-november-bajaj-auto-ongc-lag-check-full-list-11797415544442.html",
-     "title": "HDFC Bank, SBI emerge as top mutual fund value gainers in November; Bajaj Auto, ONGC lag | Check full list",
-     "url": "https://www.livemint.com/market/stock-market-news/hdfc-bank-sbi-emerge-as-top-mutual-fund-value-gainers-in-november-bajaj-auto-ongc-lag-check-full-list-11797415544442.html",
-     "publisher": "Mint",
-     "at": "2026-12-16T10:59:46.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "ONGC"
     }
    ]
   },
@@ -5265,5 +5265,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T20:01:08.485Z"
+ "generatedAt": "2026-12-28T20:54:46.277Z"
 }
