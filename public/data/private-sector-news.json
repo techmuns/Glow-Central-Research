@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T18:00:24.460Z",
+ "newsCapturedAt": "2026-12-28T18:50:29.590Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3226,8 +3226,17 @@
    ]
   },
   "Logistics": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/economy/news/govt-enhances-freight-reimbursement-limit-for-mses-to-40-under-lift-126122801406_1.html",
+     "title": "Govt enhances freight reimbursement limit for MSEs to 40% under LIFT",
+     "url": "https://www.business-standard.com/economy/news/govt-enhances-freight-reimbursement-limit-for-mses-to-40-under-lift-126122801406_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T17:55:17.000Z",
+     "firstSeenAt": "2026-12-28T18:50:29.590Z",
+     "term": "freight"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/govt-raises-freight-reimbursement-limit-for-micro-small-exporters-to-40-under-lift-intervention/articleshow/137113238.cms",
      "title": "Govt raises freight reimbursement for MSEs",
@@ -5256,5 +5265,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T18:01:34.719Z"
+ "generatedAt": "2026-12-28T18:51:45.516Z"
 }
