@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T17:30:22.761Z",
+ "newsCapturedAt": "2026-12-28T17:50:33.657Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 93,
+   "count": 94,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/jio-payments-bank-cyber-fraud-3-63-crore-siphoned-off-in-17-minutes-are-indias-banks-prepared-for-rising-threats-11798477000853.html",
+     "title": "Jio Payments Bank cyber fraud:  ₹3.63 crore siphoned off in 17 minutes; are India's banks prepared for rising threats?",
+     "url": "https://www.livemint.com/money/personal-finance/jio-payments-bank-cyber-fraud-3-63-crore-siphoned-off-in-17-minutes-are-indias-banks-prepared-for-rising-threats-11798477000853.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T17:04:14.000Z",
+     "firstSeenAt": "2026-12-28T17:50:33.657Z",
+     "term": "Payments Bank"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/personal-finance-changes-from-january-2027-how-new-income-tax-banking-credit-card-and-upi-rules-affect-you-11798469272461.html",
      "title": "Personal finance changes from January 2027: How new income tax, banking, credit card and UPI rules affect you",
@@ -268,15 +277,6 @@
      "at": "2026-12-22T08:14:42.000Z",
      "firstSeenAt": "2026-12-22T08:50:33.238Z",
      "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/start-ups/in-2027-india-s-fintech-hopefuls-must-prove-they-re-worth-backing-11796925188670.html",
-     "title": "In 2027, India’s fintech hopefuls must prove they’re worth backing",
-     "url": "https://www.livemint.com/companies/start-ups/in-2027-india-s-fintech-hopefuls-must-prove-they-re-worth-backing-11796925188670.html",
-     "publisher": "Mint",
-     "at": "2026-12-22T05:00:13.000Z",
-     "firstSeenAt": "2026-12-22T05:50:30.442Z",
-     "term": "fintech"
     }
    ]
   },
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 86,
+   "count": 87,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/opinion/editorial/india-needs-a-more-comprehensive-strategy-to-accelerate-ev-adoption-126122801335_1.html",
+     "title": "India needs a more comprehensive strategy to accelerate EV adoption",
+     "url": "https://www.business-standard.com/opinion/editorial/india-needs-a-more-comprehensive-strategy-to-accelerate-ev-adoption-126122801335_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T16:56:38.000Z",
+     "firstSeenAt": "2026-12-28T17:50:33.657Z",
+     "term": "EV"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/odisha-seeks-integration-of-pmay-rooftop-solar-schemes-at-national-level-126122801199_1.html",
      "title": "Odisha seeks integration of PMAY, rooftop solar schemes at national level",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-21T15:51:22.000Z",
      "firstSeenAt": "2026-12-21T16:50:42.369Z",
      "term": "solar"
-    },
-    {
-     "id": "mint:www.livemint.com/market/battery-smart-ipo-ev-battery-swapping-network-files-drhp-with-sebi-for-1-650-crore-public-offering-11797835031390.html",
-     "title": "Battery Smart IPO: EV battery-swapping network files DRHP with SEBI for  ₹1,650 crore public offering",
-     "url": "https://www.livemint.com/market/battery-smart-ipo-ev-battery-swapping-network-files-drhp-with-sebi-for-1-650-crore-public-offering-11797835031390.html",
-     "publisher": "Mint",
-     "at": "2026-12-21T06:52:49.000Z",
-     "firstSeenAt": "2026-12-21T07:23:41.680Z",
-     "term": "EV"
     }
    ]
   },
@@ -5256,5 +5256,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T17:31:51.834Z"
+ "generatedAt": "2026-12-28T17:51:45.199Z"
 }
