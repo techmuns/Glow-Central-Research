@@ -1,13 +1,31 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T18:50:29.590Z",
+ "newsCapturedAt": "2026-12-28T19:59:52.245Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 94,
+   "count": 96,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/credit-card-additions-rise-to-a-three-year-high-in-november/articleshow/137120805.cms",
+     "title": "Credit card additions rise to a 3-yr high in Nov",
+     "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/credit-card-additions-rise-to-a-three-year-high-in-november/articleshow/137120805.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T19:05:45.000Z",
+     "firstSeenAt": "2026-12-28T19:59:52.245Z",
+     "term": "Credit card"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/nbfcs-lean-more-on-banks-for-funding/articleshow/137120454.cms",
+     "title": "NBFCs lean more on banks for funding",
+     "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/nbfcs-lean-more-on-banks-for-funding/articleshow/137120454.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T18:41:01.000Z",
+     "firstSeenAt": "2026-12-28T19:59:52.245Z",
+     "term": "NBFCs"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/jio-payments-bank-cyber-fraud-3-63-crore-siphoned-off-in-17-minutes-are-indias-banks-prepared-for-rising-threats-11798477000853.html",
      "title": "Jio Payments Bank cyber fraud:  ₹3.63 crore siphoned off in 17 minutes; are India's banks prepared for rising threats?",
@@ -259,24 +277,6 @@
      "at": "2026-12-22T17:31:42.000Z",
      "firstSeenAt": "2026-12-22T17:50:33.534Z",
      "term": "Fintech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/upi-s-top-two-lose-8-5-percentage-points-in-two-years-stay-above-30-cap-126122201081_1.html",
-     "title": "UPI's top two lose 8.5 percentage points in two years, stay above 30% cap",
-     "url": "https://www.business-standard.com/finance/news/upi-s-top-two-lose-8-5-percentage-points-in-two-years-stay-above-30-cap-126122201081_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T13:00:38.000Z",
-     "firstSeenAt": "2026-12-22T13:50:29.641Z",
-     "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/paying-up-to-500-through-upi-you-may-not-get-debit-sms-alerts-from-your-bank-here-are-new-rbi-rules-from-january-2027-11797923172472.html",
-     "title": "Paying up to  ₹500 through UPI? You may not get debit SMS alerts from your bank: Here are new RBI rules from January 2027",
-     "url": "https://www.livemint.com/money/personal-finance/paying-up-to-500-through-upi-you-may-not-get-debit-sms-alerts-from-your-bank-here-are-new-rbi-rules-from-january-2027-11797923172472.html",
-     "publisher": "Mint",
-     "at": "2026-12-22T08:14:42.000Z",
-     "firstSeenAt": "2026-12-22T08:50:33.238Z",
-     "term": "UPI"
     }
    ]
   },
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 87,
+   "count": 88,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/auto/subsidy-glitches-cloud-delhi-s-ev-transition-ahead-of-january-deadline-126122900005_1.html",
+     "title": "Subsidy glitches cloud Delhi's EV transition ahead of January deadline",
+     "url": "https://www.business-standard.com/industry/auto/subsidy-glitches-cloud-delhi-s-ev-transition-ahead-of-january-deadline-126122900005_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T18:43:49.000Z",
+     "firstSeenAt": "2026-12-28T19:59:52.245Z",
+     "term": "EV"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/editorial/india-needs-a-more-comprehensive-strategy-to-accelerate-ev-adoption-126122801335_1.html",
      "title": "India needs a more comprehensive strategy to accelerate EV adoption",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-22T08:32:35.000Z",
      "firstSeenAt": "2026-12-22T08:50:33.238Z",
      "term": "EVs"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/domestic-solar-cell-mandate-from-january-to-raise-costs-for-smaller-firms-126122101306_1.html",
-     "title": "Domestic solar cell mandate from January to raise costs for smaller firms",
-     "url": "https://www.business-standard.com/industry/news/domestic-solar-cell-mandate-from-january-to-raise-costs-for-smaller-firms-126122101306_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T15:51:22.000Z",
-     "firstSeenAt": "2026-12-21T16:50:42.369Z",
-     "term": "solar"
     }
    ]
   },
@@ -4489,8 +4489,17 @@
    ]
   },
   "Financial Services": {
-   "count": 122,
+   "count": 123,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/nbfcs-lean-more-on-banks-for-funding/articleshow/137120454.cms",
+     "title": "NBFCs lean more on banks for funding",
+     "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/nbfcs-lean-more-on-banks-for-funding/articleshow/137120454.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T18:41:01.000Z",
+     "firstSeenAt": "2026-12-28T19:59:52.245Z",
+     "term": "NBFCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-flags-governance-cyber-risks-as-nbfcs-grow-in-systemic-importance-126122801256_1.html",
      "title": "RBI flags governance, cyber risks as NBFCs grow in systemic importance",
@@ -4751,15 +4760,6 @@
      "at": "2026-12-20T11:15:28.000Z",
      "firstSeenAt": "2026-12-20T11:41:56.673Z",
      "term": "Mutual Funds"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/mutual-fund/mutual-funds-add-8-65-trn-in-2026-eye-100-trn-in-assets-next-year-126122000395_1.html",
-     "title": "Mutual funds add ₹8.65 trn in 2026, eye ₹100 trn in assets next year",
-     "url": "https://www.business-standard.com/markets/mutual-fund/mutual-funds-add-8-65-trn-in-2026-eye-100-trn-in-assets-next-year-126122000395_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-20T10:08:51.000Z",
-     "firstSeenAt": "2026-12-20T10:56:40.679Z",
-     "term": "Mutual funds"
     }
    ]
   },
@@ -5265,5 +5265,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T18:51:45.516Z"
+ "generatedAt": "2026-12-28T20:01:08.485Z"
 }
