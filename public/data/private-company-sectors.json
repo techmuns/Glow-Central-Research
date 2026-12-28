@@ -4525,6 +4525,12 @@
    "why": "This is an investment into Reliance Jio, a listed/large conglomerate subsidiary, not a startup funding round.",
    "method": "auto",
    "checkedAt": "2026-12-27T10:11:17.532Z"
+  },
+  "sfc": {
+   "name": "SFC India",
+   "why": "This is a corporate acquisition/divestiture of an existing subsidiary from a listed parent (Mutares), not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2026-12-28T10:14:50.743Z"
   }
  },
  "notFound": {
@@ -5268,8 +5274,13 @@
     "name": "Kleenest",
     "at": "2026-12-27T13:14:44.349Z",
     "result": "found"
+   },
+   "sfc": {
+    "name": "SFC India",
+    "at": "2026-12-28T10:14:50.743Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-27T13:14:44.349Z"
+  "lastRunAt": "2026-12-28T10:14:50.743Z"
  }
 }
