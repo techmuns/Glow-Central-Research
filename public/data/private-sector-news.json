@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T14:30:26.475Z",
+ "newsCapturedAt": "2026-12-28T14:50:23.114Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3226,8 +3226,17 @@
    ]
   },
   "Logistics": {
-   "count": 22,
+   "count": 23,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/govt-raises-freight-reimbursement-limit-for-micro-small-exporters-to-40-under-lift-intervention/articleshow/137113238.cms",
+     "title": "Govt raises freight reimbursement for MSEs",
+     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/govt-raises-freight-reimbursement-limit-for-micro-small-exporters-to-40-under-lift-intervention/articleshow/137113238.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T14:16:17.000Z",
+     "firstSeenAt": "2026-12-28T14:50:23.114Z",
+     "term": "freight"
+    },
     {
      "id": "mint:www.livemint.com/market/mark-to-market/aegis-logistics-share-price-valuation-lpg-demand-tristar-acquisition-11798435111838.html",
      "title": "Aegis Logistics’ 120% dream run faces a cooldown test as LPG windfalls fade",
@@ -3691,8 +3700,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 24,
+   "count": 25,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/scotch-whisky-row-cbic-advises-provisional-clearance-of-india-uk-imports-against-bond/articleshow/137111898.cms",
+     "title": "CBIC advises Scotch whisky import clearance",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/liquor/scotch-whisky-row-cbic-advises-provisional-clearance-of-india-uk-imports-against-bond/articleshow/137111898.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T13:40:14.000Z",
+     "firstSeenAt": "2026-12-28T14:50:23.114Z",
+     "term": "whisky"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/ipo/carlsberg-india-set-for-debut-as-liquor-makers-prepare-to-tap-ipo-market-126122400112_1.html",
      "title": "Carlsberg India set for debut as liquor makers prepare to tap IPO market",
@@ -3912,8 +3930,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 57,
+   "count": 58,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/ieema-seeks-25-000-cr-electrical-equipment-manufacturing-mission-in-budget-126122801044_1.html",
+     "title": "IEEMA seeks ₹25,000 cr electrical equipment manufacturing mission in Budget",
+     "url": "https://www.business-standard.com/industry/news/ieema-seeks-25-000-cr-electrical-equipment-manufacturing-mission-in-budget-126122801044_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T13:59:32.000Z",
+     "firstSeenAt": "2026-12-28T14:50:23.114Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/auto/china-dominates-indian-auto-component-makers-technology-tie-ups-in-2026-126122800845_1.html",
      "title": "China dominates Indian auto component makers' technology tie-ups in 2026",
@@ -4174,21 +4201,21 @@
      "at": "2026-12-16T09:52:13.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-asks-defence-psus-to-step-up-r-d-modernise-manufacturing-126121500939_1.html",
-     "title": "Rajnath Singh asks defence PSUs to step up R&D, modernise manufacturing",
-     "url": "https://www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-asks-defence-psus-to-step-up-r-d-modernise-manufacturing-126121500939_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T11:37:40.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "manufacturing"
     }
    ]
   },
   "Oil & Gas": {
-   "count": 58,
+   "count": 59,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/will-household-expenses-rise-in-2027-5-factors-to-watch-including-crude-oil-prices-food-inflation-and-rbi-policy-11798468722750.html",
+     "title": "Will household expenses rise in 2027? 5 factors to watch, including crude oil prices, food inflation and RBI policy",
+     "url": "https://www.livemint.com/money/personal-finance/will-household-expenses-rise-in-2027-5-factors-to-watch-including-crude-oil-prices-food-inflation-and-rbi-policy-11798468722750.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T14:43:14.000Z",
+     "firstSeenAt": "2026-12-28T14:50:23.114Z",
+     "term": "crude oil"
+    },
     {
      "id": "investing:in.investing.com/news/commodities-news/crude-oil-falls-as-trump-rules-out-immediate-military-action-against-iran-5773237",
      "title": "Crude Oil Falls As Trump Rules Out Immediate Military Action Against Iran",
@@ -4449,21 +4476,21 @@
      "at": "2026-12-16T10:59:46.000Z",
      "firstSeenAt": "2026-12-16T12:33:25.734Z",
      "term": "ONGC"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/india-s-crude-oil-imports-fall-16-in-november-to-lowest-since-august-126121600595_1.html",
-     "title": "India's crude oil imports fall 16% in November to lowest since August",
-     "url": "https://www.business-standard.com/economy/news/india-s-crude-oil-imports-fall-16-in-november-to-lowest-since-august-126121600595_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T08:47:26.000Z",
-     "firstSeenAt": "2026-12-16T09:53:53.659Z",
-     "term": "crude oil"
     }
    ]
   },
   "Financial Services": {
-   "count": 120,
+   "count": 121,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/debt-mutual-funds-vs-fixed-deposits-in-2027-will-higher-bond-yields-make-debt-funds-more-attractive-for-investors-11798465542463.html",
+     "title": "Debt mutual funds vs fixed deposits in 2027: Will higher bond yields make debt funds more attractive for investors?",
+     "url": "https://www.livemint.com/money/personal-finance/debt-mutual-funds-vs-fixed-deposits-in-2027-will-higher-bond-yields-make-debt-funds-more-attractive-for-investors-11798465542463.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T13:50:15.000Z",
+     "firstSeenAt": "2026-12-28T14:50:23.114Z",
+     "term": "mutual funds"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/wealth/invest/small-caps-large-caps-sifs-what-worked-and-what-didnt-for-mutual-fund-investors-in-2026/articleshow/137046400.cms",
      "title": "Mutual funds in 2026: What worked for investors?",
@@ -4724,15 +4751,6 @@
      "at": "2026-12-19T16:39:30.000Z",
      "firstSeenAt": "2026-12-19T17:36:13.288Z",
      "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/top-5-flexi-cap-mutual-funds-reshuffle-portfolios-in-november-2026-what-they-bought-and-sold-11797690870694.html",
-     "title": "Top 5 flexi-cap mutual funds reshuffle portfolios in November 2026: What they bought and sold",
-     "url": "https://www.livemint.com/money/personal-finance/top-5-flexi-cap-mutual-funds-reshuffle-portfolios-in-november-2026-what-they-bought-and-sold-11797690870694.html",
-     "publisher": "Mint",
-     "at": "2026-12-19T14:54:45.000Z",
-     "firstSeenAt": "2026-12-19T17:36:13.288Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -5238,5 +5256,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T14:31:46.708Z"
+ "generatedAt": "2026-12-28T14:51:38.729Z"
 }
