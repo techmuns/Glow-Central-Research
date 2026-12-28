@@ -4531,6 +4531,12 @@
    "why": "This is a corporate acquisition/divestiture of an existing subsidiary from a listed parent (Mutares), not a startup funding round",
    "method": "auto",
    "checkedAt": "2026-12-28T10:14:50.743Z"
+  },
+  "sima": {
+   "name": "SiMa.ai",
+   "why": "SiMa.ai is a US-based startup (headquartered in San Jose), not an Indian private company",
+   "method": "auto",
+   "checkedAt": "2026-12-28T16:11:18.629Z"
   }
  },
  "notFound": {
@@ -5279,8 +5285,13 @@
     "name": "SFC India",
     "at": "2026-12-28T10:14:50.743Z",
     "result": "not-a-startup-deal"
+   },
+   "sima": {
+    "name": "SiMa.ai",
+    "at": "2026-12-28T16:11:18.629Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-28T14:11:18.357Z"
+  "lastRunAt": "2026-12-28T16:11:18.629Z"
  }
 }
