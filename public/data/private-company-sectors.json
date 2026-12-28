@@ -5080,9 +5080,9 @@
    },
    "ofbrandskharesiya": {
     "name": "Of Brands Kharesiya",
-    "at": "2026-12-21T13:53:02.351Z",
+    "at": "2026-12-28T14:11:18.357Z",
     "result": "not-found",
-    "why": "Sources only mention the funding headline without describing what the company actually does"
+    "why": "Sources only give the funding headline, not what the company actually makes or sells"
    },
    "ushealthsupplementsmaker": {
     "name": "US health supplements maker",
@@ -5281,6 +5281,6 @@
     "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-28T10:14:50.743Z"
+  "lastRunAt": "2026-12-28T14:11:18.357Z"
  }
 }
