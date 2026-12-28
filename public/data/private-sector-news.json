@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T06:30:26.147Z",
+ "newsCapturedAt": "2026-12-28T06:50:34.911Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 88,
+   "count": 89,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/wealth/spend/credit-card-devaluations-more-benefit-cuts-expected-in-2027-should-you-reassess-your-card/articleshow/137041781.cms",
+     "title": "Credit cards: Will your rewards shrink in 2027?",
+     "url": "https://economictimes.indiatimes.com/wealth/spend/credit-card-devaluations-more-benefit-cuts-expected-in-2027-should-you-reassess-your-card/articleshow/137041781.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T01:00:00.000Z",
+     "firstSeenAt": "2026-12-28T06:50:34.911Z",
+     "term": "Credit cards"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/banking-on-basics-fintechs-return-to-old-school-payouts-amid-cyber-risks-126122700628_1.html",
      "title": "Banking on basics: Fintechs return to old-school payouts amid cyber risks",
@@ -268,15 +277,6 @@
      "at": "2026-12-21T10:01:27.000Z",
      "firstSeenAt": "2026-12-21T10:50:29.328Z",
      "term": "payment aggregator"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/fintechs-keep-tech-teams-on-standby-for-year-end-holidays-amid-cyber-risks-126122000846_1.html",
-     "title": "Fintechs keep tech teams on standby for year-end holidays amid cyber risks",
-     "url": "https://www.business-standard.com/finance/news/fintechs-keep-tech-teams-on-standby-for-year-end-holidays-amid-cyber-risks-126122000846_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-20T18:15:19.000Z",
-     "firstSeenAt": "2026-12-20T18:36:13.201Z",
-     "term": "Fintechs"
     }
    ]
   },
@@ -1327,8 +1327,17 @@
    ]
   },
   "AI": {
-   "count": 456,
+   "count": 457,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/education/ai-leadership-immersion-2027-the-economic-times-and-copenhagen-business-school-offer-exclusive-access-to-carlsberg-maersk-l",
+     "title": "AI Leadership Immersion 2027: The Economic Times and Copenhagen Business School offer exclusive access to Carlsberg, Maersk, L&T and Lovable",
+     "url": "https://economictimes.indiatimes.com/industry/services/education/ai-leadership-immersion-2027-the-economic-times-and-copenhagen-business-school-offer-exclusive-access-to-carlsberg-maersk-lt-and-lovable/articleshow/137098671.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T05:58:03.000Z",
+     "firstSeenAt": "2026-12-28T06:50:34.911Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/companies/news/lt-vyoma-ai-nvidia-ltn-compute-gigawatt-scale-ai-factory-india-126122800204_1.html",
      "title": "L&T's Vyoma.AI launches Nvidia-backed AI computing platform in India",
@@ -1587,15 +1596,6 @@
      "url": "https://www.business-standard.com/companies/news/anand-mahindra-new-year-letter-2027-ai-it-services-electric-vehicles-126122500305_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-25T08:19:58.000Z",
-     "firstSeenAt": "2026-12-25T08:50:38.873Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/ai-boom-could-raise-demand-for-skilled-mathematicians-researchers-say-126122500275_1.html",
-     "title": "AI boom could raise demand for skilled mathematicians, researchers say",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-boom-could-raise-demand-for-skilled-mathematicians-researchers-say-126122500275_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T08:07:41.000Z",
      "firstSeenAt": "2026-12-25T08:50:38.873Z",
      "term": "AI"
     }
@@ -2374,8 +2374,17 @@
    ]
   },
   "Traveltech": {
-   "count": 39,
+   "count": 40,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/hospitality-sector-banks-on-domestic-demand-to-drive-growth-in-2027-126122800222_1.html",
+     "title": "Hospitality sector banks on domestic demand to drive growth in 2027",
+     "url": "https://www.business-standard.com/industry/news/hospitality-sector-banks-on-domestic-demand-to-drive-growth-in-2027-126122800222_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T06:09:35.000Z",
+     "firstSeenAt": "2026-12-28T06:50:34.911Z",
+     "term": "Hospitality"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/nri/visit/dubai-hotels-see-festive-revival-but-full-recovery-remains-elusive/articleshow/137057074.cms",
      "title": "Dubai hotels check in for a comeback",
@@ -2635,15 +2644,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-01T10:37:30.000Z",
      "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "hotels"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/radisson-hotel-group-signs-10-hotels-with-1-493-keys-across-india-nepal-126120100526_1.html",
-     "title": "Radisson Hotel Group signs 10 hotels with 1,493 keys across India, Nepal",
-     "url": "https://www.business-standard.com/companies/news/radisson-hotel-group-signs-10-hotels-with-1-493-keys-across-india-nepal-126120100526_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T08:48:15.000Z",
-     "firstSeenAt": "2026-12-01T08:51:14.133Z",
      "term": "hotels"
     }
    ]
@@ -3199,8 +3199,17 @@
    ]
   },
   "Logistics": {
-   "count": 21,
+   "count": 22,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/mark-to-market/aegis-logistics-share-price-valuation-lpg-demand-tristar-acquisition-11798435111838.html",
+     "title": "Aegis Logistics’ 120% dream run faces a cooldown test as LPG windfalls fade",
+     "url": "https://www.livemint.com/market/mark-to-market/aegis-logistics-share-price-valuation-lpg-demand-tristar-acquisition-11798435111838.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T06:06:06.000Z",
+     "firstSeenAt": "2026-12-28T06:50:34.911Z",
+     "term": "Logistics"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/goa-s-tourism-pitch-runs-into-a-last-mile-problem-over-fares-infra-gaps-126122401353_1.html",
      "title": "Goa's tourism pitch runs into a last-mile problem over fares, infra gaps",
@@ -4426,8 +4435,17 @@
    ]
   },
   "Financial Services": {
-   "count": 119,
+   "count": 120,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/wealth/invest/small-caps-large-caps-sifs-what-worked-and-what-didnt-for-mutual-fund-investors-in-2026/articleshow/137046400.cms",
+     "title": "Mutual funds in 2026: What worked for investors?",
+     "url": "https://economictimes.indiatimes.com/wealth/invest/small-caps-large-caps-sifs-what-worked-and-what-didnt-for-mutual-fund-investors-in-2026/articleshow/137046400.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T01:00:00.000Z",
+     "firstSeenAt": "2026-12-28T06:50:34.911Z",
+     "term": "Mutual funds"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/mf/analysis/international-mutual-funds-emerge-as-top-weekly-gainers-and-losers-check-5-best-and-worst-performers/slideshow/137075100.cms",
      "title": "International mutual funds emerge as top weekly gainers and losers. Check 5 best and worst performers",
@@ -4688,15 +4706,6 @@
      "at": "2026-12-19T14:54:45.000Z",
      "firstSeenAt": "2026-12-19T17:36:13.288Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-scorecard-2026-pharma-sectoral-funds-lead-with-over-32-gains-check-top-schemes-by-1-3-5-year-returns-11797655219793.html",
-     "title": "Mutual fund scorecard 2026: Pharma sectoral funds lead with over 32% gains; check top schemes by 1-, 3-, 5-year returns",
-     "url": "https://www.livemint.com/money/personal-finance/mutual-fund-scorecard-2026-pharma-sectoral-funds-lead-with-over-32-gains-check-top-schemes-by-1-3-5-year-returns-11797655219793.html",
-     "publisher": "Mint",
-     "at": "2026-12-19T05:43:06.000Z",
-     "firstSeenAt": "2026-12-19T06:11:15.097Z",
-     "term": "Mutual fund"
     }
    ]
   },
@@ -4859,8 +4868,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 42,
+   "count": 43,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/govt-prioritises-highway-upkeep-shipbuilding-capacity-expansion-in-2027-126122800283_1.html",
+     "title": "Govt prioritises highway upkeep, shipbuilding capacity expansion in 2027",
+     "url": "https://www.business-standard.com/industry/news/govt-prioritises-highway-upkeep-shipbuilding-capacity-expansion-in-2027-126122800283_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T06:29:48.000Z",
+     "firstSeenAt": "2026-12-28T06:50:34.911Z",
+     "term": "highway"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/railways/mumbai-new-year-celebrations-aqua-and-line-1-metro-rail-services-to-run-till-early-hours-of-jan-1/articleshow/13706711",
      "title": "Mumbai New Year celebrations: Aqua and Line 1 metro rail services to run till early hours of Jan 1",
@@ -5121,15 +5139,6 @@
      "at": "2026-12-09T07:48:10.000Z",
      "firstSeenAt": "2026-12-10T05:40:50.367Z",
      "term": "Infrastructure"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
-     "title": "Adani Group's big AI infrastructure bet:  ₹1 lakh cr investment planned in Telangana over 5 years: What Jeet Adani said",
-     "url": "https://www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T15:20:10.000Z",
-     "firstSeenAt": "2026-12-08T16:53:22.587Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -5202,5 +5211,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T06:31:45.393Z"
+ "generatedAt": "2026-12-28T06:51:49.978Z"
 }
