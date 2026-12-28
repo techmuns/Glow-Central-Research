@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T12:30:24.328Z",
+ "newsCapturedAt": "2026-12-28T12:50:32.790Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 84,
+   "count": 85,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/personal-finance/new-car-owners-face-31-claim-rate-ev-payouts-average-rs-48-057-report-126122800840_1.html",
+     "title": "New car owners face 31% claim rate, EV payouts average Rs 48,057: Report",
+     "url": "https://www.business-standard.com/finance/personal-finance/new-car-owners-face-31-claim-rate-ev-payouts-average-rs-48-057-report-126122800840_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T12:11:40.000Z",
+     "firstSeenAt": "2026-12-28T12:50:32.790Z",
+     "term": "EV"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/railways/switzerlands-railway-tracks-have-solar-panels-trains-can-run-right-over-them-internet-says-us-could-create-around-2700",
      "title": "When railway tracks turn into solar power plants",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-20T16:37:28.000Z",
      "firstSeenAt": "2026-12-20T18:10:57.199Z",
      "term": "electric vehicle"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/jk-tyres-big-rs-6-000-crore-bet-production-capacity-to-rise-25-per-cent-as-ev-and-export-plans-take-shape-11797780456562.html",
-     "title": "JK Tyre's big  ₹6,000 crore bet: Production capacity to rise 25% as EV and export plans take shape",
-     "url": "https://www.livemint.com/companies/news/jk-tyres-big-rs-6-000-crore-bet-production-capacity-to-rise-25-per-cent-as-ev-and-export-plans-take-shape-11797780456562.html",
-     "publisher": "Mint",
-     "at": "2026-12-20T15:46:42.000Z",
-     "firstSeenAt": "2026-12-20T18:10:57.199Z",
-     "term": "EV"
     }
    ]
   },
@@ -3912,8 +3912,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 56,
+   "count": 57,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/auto/china-dominates-indian-auto-component-makers-technology-tie-ups-in-2026-126122800845_1.html",
+     "title": "China dominates Indian auto component makers' technology tie-ups in 2026",
+     "url": "https://www.business-standard.com/industry/auto/china-dominates-indian-auto-component-makers-technology-tie-ups-in-2026-126122800845_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T12:12:36.000Z",
+     "firstSeenAt": "2026-12-28T12:50:32.790Z",
+     "term": "auto component"
+    },
     {
      "id": "investing:in.investing.com/news/economic-indicators/japan-factory-output-retail-sales-miss-forecasts-in-nov-5773217",
      "title": "Japan factory output, retail sales miss forecasts in Nov",
@@ -4172,15 +4181,6 @@
      "url": "https://www.business-standard.com/external-affairs-defence-security/news/rajnath-singh-asks-defence-psus-to-step-up-r-d-modernise-manufacturing-126121500939_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-15T11:37:40.000Z",
-     "firstSeenAt": "2026-12-15T13:20:40.624Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/external-affairs-defence-security/news/lockheed-martin-plans-c-130j-manufacturing-hub-in-india-if-iaf-selects-it-126121500252_1.html",
-     "title": "Lockheed Martin plans C-130J manufacturing hub in India if IAF selects it",
-     "url": "https://www.business-standard.com/external-affairs-defence-security/news/lockheed-martin-plans-c-130j-manufacturing-hub-in-india-if-iaf-selects-it-126121500252_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T05:18:10.000Z",
      "firstSeenAt": "2026-12-15T13:20:40.624Z",
      "term": "manufacturing"
     }
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T12:31:47.710Z"
+ "generatedAt": "2026-12-28T12:51:46.610Z"
 }
