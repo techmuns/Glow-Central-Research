@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T11:31:24.020Z",
+ "newsCapturedAt": "2026-12-28T11:50:28.883Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1909,8 +1909,17 @@
    ]
   },
   "Deeptech": {
-   "count": 26,
+   "count": 27,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/how-yournest-is-building-an-anti-hype-deeptech-portfolio-around-chips-energy-and-factories-11798447880315.html",
+     "title": "How YourNest is building an anti-hype deeptech portfolio around chips, energy and factories",
+     "url": "https://www.livemint.com/companies/how-yournest-is-building-an-anti-hype-deeptech-portfolio-around-chips-energy-and-factories-11798447880315.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T11:47:50.000Z",
+     "firstSeenAt": "2026-12-28T11:50:28.883Z",
+     "term": "deeptech"
+    },
     {
      "id": "business-standard:www.business-standard.com/technology/tech-news/from-laboratories-to-markets-the-hard-road-ahead-for-indian-deeptech-126122500795_1.html",
      "title": "From laboratories to markets: The hard road ahead for Indian deeptech",
@@ -5229,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T11:32:36.377Z"
+ "generatedAt": "2026-12-28T11:51:45.902Z"
 }
