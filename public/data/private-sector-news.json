@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T10:30:43.980Z",
+ "newsCapturedAt": "2026-12-28T10:50:24.772Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,26 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 51,
+   "count": 53,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/from-banking-to-healthcare-asia-pacific-faces-rising-cybersecurity-threats-126122800645_1.html",
+     "title": "From banking to healthcare, Asia-Pacific faces rising cybersecurity threats",
+     "url": "https://www.business-standard.com/technology/tech-news/from-banking-to-healthcare-asia-pacific-faces-rising-cybersecurity-threats-126122800645_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T10:14:25.000Z",
+     "firstSeenAt": "2026-12-28T10:50:24.772Z",
+     "term": "cybersecurity"
+    },
+    {
+     "id": "mint:www.livemint.com/money/hdfc-bank-merchant-app-glitch-what-s-down-and-what-s-working-is-it-a-cybersecurity-attack-what-you-should-know-11798451834609.html",
+     "title": "HDFC Bank merchant app glitch: What’s down and what’s working? Is it a cybersecurity attack? What you should know",
+     "url": "https://www.livemint.com/money/hdfc-bank-merchant-app-glitch-what-s-down-and-what-s-working-is-it-a-cybersecurity-attack-what-you-should-know-11798451834609.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T10:07:00.000Z",
+     "firstSeenAt": "2026-12-28T10:50:24.772Z",
+     "term": "cybersecurity"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/axis-bank-reports-cybersecurity-breach-says-operations-customer-services-unaffected-joins-list-of-affected-lenders-11798420120292.html",
      "title": "Axis Bank reports cybersecurity breach, says operations, customer services unaffected; joins list of affected lenders",
@@ -808,24 +826,6 @@
      "publisher": "Mint",
      "at": "2026-12-14T17:17:21.000Z",
      "firstSeenAt": "2026-12-14T18:28:50.123Z",
-     "term": "data centre"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/indonesia-us-sign-3-4-billion-mous-across-energy-defence-cybersecurity-126121401163_1.html",
-     "title": "Indonesia, US sign $3.4 billion MoUs across energy, defence, cybersecurity",
-     "url": "https://www.business-standard.com/world-news/indonesia-us-sign-3-4-billion-mous-across-energy-defence-cybersecurity-126121401163_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T13:46:27.000Z",
-     "firstSeenAt": "2026-12-14T15:11:19.385Z",
-     "term": "cybersecurity"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/essar-group-black-box-secures-500-million-us-data-centre-order-126121400126_1.html",
-     "title": "Essar's Black Box wins $500 million US hyperscaler data centre deal",
-     "url": "https://www.business-standard.com/companies/news/essar-group-black-box-secures-500-million-us-data-centre-order-126121400126_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-14T03:22:44.000Z",
-     "firstSeenAt": "2026-12-14T05:32:34.526Z",
      "term": "data centre"
     }
    ]
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 24,
+   "count": 25,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/technology/tech-news/from-banking-to-healthcare-asia-pacific-faces-rising-cybersecurity-threats-126122800645_1.html",
+     "title": "From banking to healthcare, Asia-Pacific faces rising cybersecurity threats",
+     "url": "https://www.business-standard.com/technology/tech-news/from-banking-to-healthcare-asia-pacific-faces-rising-cybersecurity-threats-126122800645_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T10:14:25.000Z",
+     "firstSeenAt": "2026-12-28T10:50:24.772Z",
+     "term": "healthcare"
+    },
     {
      "id": "mint:www.livemint.com/companies/start-ups/healthtech-startups-leadership-reshuffle-profitability-growth-11798426339270.html",
      "title": "Healthtech firms are hiring at the top. Growth plans drive leadership changes.",
@@ -1327,7 +1336,7 @@
    ]
   },
   "AI": {
-   "count": 460,
+   "count": 461,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/equirus-innovatex-fund-sees-2027-as-turning-point-for-physical-ai-in-india-126122800531_1.html",
@@ -1372,6 +1381,15 @@
      "publisher": "Business Standard",
      "at": "2026-12-28T04:44:47.000Z",
      "firstSeenAt": "2026-12-28T05:04:29.376Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/economy-news/ai-jitters-trump-escalates-china-chip-curbs--whats-moving-markets-5773270",
+     "title": "AI jitters, Trump escalates China chip curbs - What’s moving markets",
+     "url": "https://in.investing.com/news/economy-news/ai-jitters-trump-escalates-china-chip-curbs--whats-moving-markets-5773270",
+     "publisher": "Investing.com",
+     "at": "2026-12-28T03:24:10.000Z",
+     "firstSeenAt": "2026-12-28T10:50:24.772Z",
      "term": "AI"
     },
     {
@@ -1588,15 +1606,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-25T10:51:03.000Z",
      "firstSeenAt": "2026-12-25T11:50:22.928Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
-     "title": "‘IT services industry is not disappearing’: Anand Mahindra on AI, road-reading EVs in 2027 New Year letter",
-     "url": "https://www.livemint.com/companies/news/it-services-industry-is-not-disappearing-anand-mahindra-on-ai-road-reading-evs-in-2027-new-year-letter-11798193203779.html",
-     "publisher": "Mint",
-     "at": "2026-12-25T10:35:31.000Z",
-     "firstSeenAt": "2026-12-25T10:50:37.885Z",
      "term": "AI"
     }
    ]
@@ -2383,7 +2392,7 @@
    ]
   },
   "Traveltech": {
-   "count": 41,
+   "count": 42,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/high-airfares-aviation-minister-naidu-says-government-will-cap-ticket-prices-in-extraordinary-situations/ar",
@@ -2393,6 +2402,15 @@
      "at": "2026-12-28T09:40:20.000Z",
      "firstSeenAt": "2026-12-28T09:50:32.553Z",
      "term": "Airfares"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/aviation/govt-sensitive-on-high-airfares-intervenes-in-extraordinary-cases-naidu-126122800500_1.html",
+     "title": "Govt sensitive on high airfares, intervenes in extraordinary cases: Naidu",
+     "url": "https://www.business-standard.com/industry/aviation/govt-sensitive-on-high-airfares-intervenes-in-extraordinary-cases-naidu-126122800500_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T09:35:26.000Z",
+     "firstSeenAt": "2026-12-28T10:50:24.772Z",
+     "term": "airfares"
     },
     {
      "id": "business-standard:www.business-standard.com/industry/news/hospitality-sector-banks-on-domestic-demand-to-drive-growth-in-2027-126122800222_1.html",
@@ -2645,21 +2663,21 @@
      "at": "2026-12-02T06:46:37.000Z",
      "firstSeenAt": "2026-12-02T07:24:43.998Z",
      "term": "hotels"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/accor-adani-realty-ink-agreement-to-manage-four-jaypee-hotels-properties-126120101003_1.html",
-     "title": "Accor, Adani Realty ink agreement to manage four Jaypee Hotels properties",
-     "url": "https://www.business-standard.com/industry/news/accor-adani-realty-ink-agreement-to-manage-four-jaypee-hotels-properties-126120101003_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T13:00:52.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "Hotels"
     }
    ]
   },
   "Agritech": {
-   "count": 38,
+   "count": 39,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/india/tobacco-board-amendment-bill-2026-introduced-to-ease-compliance-and-expand-farmer-representation/articleshow/137104550.cms",
+     "title": "Tobacco Bill seeks to ease rules for farmers",
+     "url": "https://economictimes.indiatimes.com/news/india/tobacco-board-amendment-bill-2026-introduced-to-ease-compliance-and-expand-farmer-representation/articleshow/137104550.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T09:30:24.000Z",
+     "firstSeenAt": "2026-12-28T10:50:24.772Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/govt-introduces-bill-to-modernise-tobacco-board-ease-burden-on-farmers-126122800445_1.html",
      "title": "Govt introduces Bill to modernise Tobacco Board, ease burden on farmers",
@@ -2920,21 +2938,30 @@
      "at": "2026-12-10T07:39:22.000Z",
      "firstSeenAt": "2026-12-10T10:43:36.370Z",
      "term": "Dairy"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/food/dairy-crisis-india-faces-severe-shortages-of-butter-ghee-and-paneer-amid-rising-demand-and-supply-chain-issues/articleshow/",
-     "title": "Butter luck next time! Dairy shelves are running dry",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/food/dairy-crisis-india-faces-severe-shortages-of-butter-ghee-and-paneer-amid-rising-demand-and-supply-chain-issues/articleshow/136541060.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-08T00:00:00.000Z",
-     "firstSeenAt": "2026-12-08T06:52:46.668Z",
-     "term": "Dairy"
     }
    ]
   },
   "Proptech": {
-   "count": 34,
+   "count": 36,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/housing-sales-rise-1-to-3-99-lakh-units-in-2026-value-up-2-to-rs-6-13-lakh-cr-anarock/articleshow/137106118.cms",
+     "title": "Housing sales rise 1% to 3.99 lakh units in 2026; value up 2% to Rs 6.13 lakh cr: Anarock",
+     "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/housing-sales-rise-1-to-3-99-lakh-units-in-2026-value-up-2-to-rs-6-13-lakh-cr-anarock/articleshow/137106118.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T10:12:01.000Z",
+     "firstSeenAt": "2026-12-28T10:50:24.772Z",
+     "term": "Housing sales"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-housing-sales-rise-1-per-cent-2026-global-turmoil-anarock-126122800634_1.html",
+     "title": "India's housing sales rise in 2026 despite global turmoil: Anarock",
+     "url": "https://www.business-standard.com/industry/news/india-housing-sales-rise-1-per-cent-2026-global-turmoil-anarock-126122800634_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T10:05:21.000Z",
+     "firstSeenAt": "2026-12-28T10:50:24.772Z",
+     "term": "housing sales"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/housing-sales-value-up-2-at-6-13-trillion-in-2026-volumes-up-1-anarock-126122800336_1.html",
      "title": "Housing sales value up 2% at ₹6.13 trillion in 2026, volumes up 1%: Anarock",
@@ -3186,24 +3213,6 @@
      "at": "2026-12-10T12:52:34.000Z",
      "firstSeenAt": "2026-12-10T15:26:20.193Z",
      "term": "Real estate"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/real-estate-crash-started-in-bangalore-social-media-claims-top-developers-from-prestige-to-nambiar-offer-huge-discounts-and-flexible-p",
-     "title": "Bengaluru real estate crash? Builders slash prices",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/real-estate-crash-started-in-bangalore-social-media-claims-top-developers-from-prestige-to-nambiar-offer-huge-discounts-and-flexible-payment-plans-as-resale-opportunities-increase/articleshow/136617179.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T09:26:56.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "real estate"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/nuvama-cushman-wakefield-real-estate-platform-eyes-larger-deals-with-new-5-000-crore-fund-11796732826388.html",
-     "title": "Nuvama, Cushman & Wakefield real estate platform eyes larger deals with new  ₹5,000 crore fund",
-     "url": "https://www.livemint.com/companies/news/nuvama-cushman-wakefield-real-estate-platform-eyes-larger-deals-with-new-5-000-crore-fund-11796732826388.html",
-     "publisher": "Mint",
-     "at": "2026-12-08T15:15:14.000Z",
-     "firstSeenAt": "2026-12-08T16:53:22.587Z",
-     "term": "real estate"
     }
    ]
   },
@@ -4877,8 +4886,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 45,
+   "count": 46,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/nhibf-urges-morth-to-reconsider-wpi-linking-factor-highway-projects-126122800625_1.html",
+     "title": "NHIBF urges MoRTH to revise WPI linking factor, flags highway project risks",
+     "url": "https://www.business-standard.com/industry/news/nhibf-urges-morth-to-reconsider-wpi-linking-factor-highway-projects-126122800625_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T10:01:01.000Z",
+     "firstSeenAt": "2026-12-28T10:50:24.772Z",
+     "term": "highway"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/motor-vehicles-national-highways-amendment-bills-referred-to-standing-committees-126122800514_1.html",
      "title": "New motor vehicles, national highway Bills referred to standing committee",
@@ -5139,15 +5157,6 @@
      "at": "2026-12-10T16:36:47.000Z",
      "firstSeenAt": "2026-12-11T00:22:11.518Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/govt-unveils-new-highway-ppp-model-for-projects-with-low-traffic-density-126121001362_1.html",
-     "title": "Govt unveils new highway PPP model for projects with low traffic density",
-     "url": "https://www.business-standard.com/economy/news/govt-unveils-new-highway-ppp-model-for-projects-with-low-traffic-density-126121001362_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T15:24:49.000Z",
-     "firstSeenAt": "2026-12-10T16:40:47.302Z",
-     "term": "highway"
     }
    ]
   },
@@ -5220,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T10:32:13.224Z"
+ "generatedAt": "2026-12-28T10:51:44.098Z"
 }
