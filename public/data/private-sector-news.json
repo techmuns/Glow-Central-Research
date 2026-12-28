@@ -1,13 +1,40 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T16:30:26.322Z",
+ "newsCapturedAt": "2026-12-28T16:50:29.952Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 90,
+   "count": 93,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/personal-finance-changes-from-january-2027-how-new-income-tax-banking-credit-card-and-upi-rules-affect-you-11798469272461.html",
+     "title": "Personal finance changes from January 2027: How new income tax, banking, credit card and UPI rules affect you",
+     "url": "https://www.livemint.com/money/personal-finance/personal-finance-changes-from-january-2027-how-new-income-tax-banking-credit-card-and-upi-rules-affect-you-11798469272461.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T16:18:44.000Z",
+     "firstSeenAt": "2026-12-28T16:50:29.952Z",
+     "term": "credit card"
+    },
+    {
+     "id": "mint:www.livemint.com/money/epfo-digital-life-certificate-at-home-pensioners-can-call-this-india-post-payments-bank-number-11798472488500.html",
+     "title": "EPFO Digital Life Certificate at home: Pensioners can call this India Post Payments Bank number",
+     "url": "https://www.livemint.com/money/epfo-digital-life-certificate-at-home-pensioners-can-call-this-india-post-payments-bank-number-11798472488500.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T16:09:20.000Z",
+     "firstSeenAt": "2026-12-28T16:50:29.952Z",
+     "term": "Payments Bank"
+    },
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rbi-flags-governance-cyber-risks-as-nbfcs-grow-in-systemic-importance-126122801256_1.html",
+     "title": "RBI flags governance, cyber risks as NBFCs grow in systemic importance",
+     "url": "https://www.business-standard.com/finance/news/rbi-flags-governance-cyber-risks-as-nbfcs-grow-in-systemic-importance-126122801256_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T15:59:31.000Z",
+     "firstSeenAt": "2026-12-28T16:50:29.952Z",
+     "term": "NBFCs"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/news/rbi-s-sachet-portal-gets-8-936-complaints-against-digital-lending-apps-fm-126122800368_1.html",
      "title": "RBI's SACHET portal gets 8,936 complaints against digital lending apps: FM",
@@ -250,33 +277,6 @@
      "at": "2026-12-22T05:00:13.000Z",
      "firstSeenAt": "2026-12-22T05:50:30.442Z",
      "term": "fintech"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/technology/ais-huge-appetite-for-fintech-data-tests-banking-confidentiality-rules/articleshow/136931758.cms",
-     "title": "AI’s appetite for fintech data tests privacy rules",
-     "url": "https://economictimes.indiatimes.com/tech/technology/ais-huge-appetite-for-fintech-data-tests-banking-confidentiality-rules/articleshow/136931758.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T00:30:00.000Z",
-     "firstSeenAt": "2026-12-22T02:50:23.192Z",
-     "term": "fintech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/upi-frauds-touch-1-701-crore-in-first-eight-months-of-fy27-govt-data-126122100852_1.html",
-     "title": "UPI frauds touch ₹1,701 crore in first eight months of FY27: Govt data",
-     "url": "https://www.business-standard.com/finance/news/upi-frauds-touch-1-701-crore-in-first-eight-months-of-fy27-govt-data-126122100852_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T17:02:52.000Z",
-     "firstSeenAt": "2026-12-21T17:50:38.685Z",
-     "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/gold-loan-nbfcs-scale-back-auctions-focus-on-collections-as-ltvs-rise-126122101099_1.html",
-     "title": "Gold loan NBFCs scale back auctions, focus on collections as LTVs rise",
-     "url": "https://www.business-standard.com/finance/news/gold-loan-nbfcs-scale-back-auctions-focus-on-collections-as-ltvs-rise-126122101099_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T13:59:56.000Z",
-     "firstSeenAt": "2026-12-21T14:50:28.760Z",
-     "term": "NBFCs"
     }
    ]
   },
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 463,
+   "count": 464,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law-126122801253_1.html",
+     "title": "Trump will not sign China AI chip bill but will let it become law",
+     "url": "https://www.business-standard.com/world-news/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law-126122801253_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T15:57:59.000Z",
+     "firstSeenAt": "2026-12-28T16:50:29.952Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/how-are-billionaires-playing-the-ai-boom-in-2027-ubs-survey-reveals-where-the-super-rich-are-investing-11798463198356.html",
      "title": "How are billionaires playing the AI boom in 2027? UBS survey reveals where the super-rich are investing",
@@ -1596,15 +1605,6 @@
      "url": "https://www.livemint.com/companies/news/unacademy-co-founders-roman-saini-sumit-jain-launch-longshot-capital-rs-700-cr-fund-to-back-ai-and-deeptech-startups-11798203187162.html",
      "publisher": "Mint",
      "at": "2026-12-25T13:35:50.000Z",
-     "firstSeenAt": "2026-12-25T13:50:25.959Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/why-nvidia-s-70-billion-ai-spending-spree-could-slow-in-2027-after-s-p-downgrade-chip-probe-11798201874054.html",
-     "title": "Why Nvidia’s $70 billion AI spending spree could slow in 2027 after S&P downgrade, chip probe",
-     "url": "https://www.livemint.com/companies/news/why-nvidia-s-70-billion-ai-spending-spree-could-slow-in-2027-after-s-p-downgrade-chip-probe-11798201874054.html",
-     "publisher": "Mint",
-     "at": "2026-12-25T13:17:38.000Z",
      "firstSeenAt": "2026-12-25T13:50:25.959Z",
      "term": "AI"
     }
@@ -4480,8 +4480,17 @@
    ]
   },
   "Financial Services": {
-   "count": 121,
+   "count": 122,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rbi-flags-governance-cyber-risks-as-nbfcs-grow-in-systemic-importance-126122801256_1.html",
+     "title": "RBI flags governance, cyber risks as NBFCs grow in systemic importance",
+     "url": "https://www.business-standard.com/finance/news/rbi-flags-governance-cyber-risks-as-nbfcs-grow-in-systemic-importance-126122801256_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T15:59:31.000Z",
+     "firstSeenAt": "2026-12-28T16:50:29.952Z",
+     "term": "NBFCs"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/debt-mutual-funds-vs-fixed-deposits-in-2027-will-higher-bond-yields-make-debt-funds-more-attractive-for-investors-11798465542463.html",
      "title": "Debt mutual funds vs fixed deposits in 2027: Will higher bond yields make debt funds more attractive for investors?",
@@ -4742,15 +4751,6 @@
      "at": "2026-12-20T10:08:51.000Z",
      "firstSeenAt": "2026-12-20T10:56:40.679Z",
      "term": "Mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/yearend-mutual-fund-portfolio-review-7-things-diy-investors-should-check-before-2027-11797697106129.html",
-     "title": "Year-end mutual fund portfolio review: 7 things DIY investors should check before 2027",
-     "url": "https://www.livemint.com/money/personal-finance/yearend-mutual-fund-portfolio-review-7-things-diy-investors-should-check-before-2027-11797697106129.html",
-     "publisher": "Mint",
-     "at": "2026-12-19T16:39:30.000Z",
-     "firstSeenAt": "2026-12-19T17:36:13.288Z",
-     "term": "mutual fund"
     }
    ]
   },
@@ -5256,5 +5256,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T16:31:44.361Z"
+ "generatedAt": "2026-12-28T16:51:43.699Z"
 }
