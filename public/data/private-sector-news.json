@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T07:30:26.365Z",
+ "newsCapturedAt": "2026-12-28T07:50:28.311Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2924,8 +2924,17 @@
    ]
   },
   "Proptech": {
-   "count": 33,
+   "count": 34,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/housing-sales-value-up-2-at-6-13-trillion-in-2026-volumes-up-1-anarock-126122800336_1.html",
+     "title": "Housing sales value up 2% at ₹6.13 trillion in 2026, volumes up 1%: Anarock",
+     "url": "https://www.business-standard.com/industry/news/housing-sales-value-up-2-at-6-13-trillion-in-2026-volumes-up-1-anarock-126122800336_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T07:07:20.000Z",
+     "firstSeenAt": "2026-12-28T07:50:28.311Z",
+     "term": "Housing sales"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/property-/-cstruction/young-voice-on-eldercare-why-indias-silver-generation-could-be-real-estates-next-big-opportunity/articleshow/13",
      "title": "Young voice on eldercare: Why India’s silver generation could be real estate’s next big opportunity",
@@ -3186,15 +3195,6 @@
      "at": "2026-12-08T15:15:14.000Z",
      "firstSeenAt": "2026-12-08T16:53:22.587Z",
      "term": "real estate"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/who-is-vineet-jain-meet-shapoorji-pallonji-real-estate-s-new-senior-vice-president-of-development-management-11796663408895.html",
-     "title": "Who is Vineet Jain? Meet Shapoorji Pallonji Real Estate’s new senior vice president of development management",
-     "url": "https://www.livemint.com/companies/people/who-is-vineet-jain-meet-shapoorji-pallonji-real-estate-s-new-senior-vice-president-of-development-management-11796663408895.html",
-     "publisher": "Mint",
-     "at": "2026-12-07T17:37:57.000Z",
-     "firstSeenAt": "2026-12-07T23:55:06.514Z",
-     "term": "Real Estate"
     }
    ]
   },
@@ -5211,5 +5211,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T07:31:32.324Z"
+ "generatedAt": "2026-12-28T07:51:39.335Z"
 }
