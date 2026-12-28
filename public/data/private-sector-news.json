@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T15:30:44.077Z",
+ "newsCapturedAt": "2026-12-28T15:50:40.002Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 85,
+   "count": 86,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/odisha-seeks-integration-of-pmay-rooftop-solar-schemes-at-national-level-126122801199_1.html",
+     "title": "Odisha seeks integration of PMAY, rooftop solar schemes at national level",
+     "url": "https://www.business-standard.com/industry/news/odisha-seeks-integration-of-pmay-rooftop-solar-schemes-at-national-level-126122801199_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T15:26:06.000Z",
+     "firstSeenAt": "2026-12-28T15:50:40.002Z",
+     "term": "solar"
+    },
     {
      "id": "business-standard:www.business-standard.com/finance/personal-finance/new-car-owners-face-31-claim-rate-ev-payouts-average-rs-48-057-report-126122800840_1.html",
      "title": "New car owners face 31% claim rate, EV payouts average Rs 48,057: Report",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-21T06:52:49.000Z",
      "firstSeenAt": "2026-12-21T07:23:41.680Z",
      "term": "EV"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/auto/statsguru-india-s-electric-vehicle-growth-story-has-a-charging-problem-126122000764_1.html",
-     "title": "Statsguru: India's electric vehicle growth story has a charging problem",
-     "url": "https://www.business-standard.com/industry/auto/statsguru-india-s-electric-vehicle-growth-story-has-a-charging-problem-126122000764_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-20T16:37:28.000Z",
-     "firstSeenAt": "2026-12-20T18:10:57.199Z",
-     "term": "electric vehicle"
     }
    ]
   },
@@ -2401,8 +2401,17 @@
    ]
   },
   "Traveltech": {
-   "count": 42,
+   "count": 43,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-s-medical-tourism-grows-as-hospitals-diversify-overseas-markets-126122801188_1.html",
+     "title": "India's medical tourism grows as hospitals diversify overseas markets",
+     "url": "https://www.business-standard.com/industry/news/india-s-medical-tourism-grows-as-hospitals-diversify-overseas-markets-126122801188_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T15:20:27.000Z",
+     "firstSeenAt": "2026-12-28T15:50:40.002Z",
+     "term": "tourism"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/high-airfares-aviation-minister-naidu-says-government-will-cap-ticket-prices-in-extraordinary-situations/ar",
      "title": "High Airfares: Naidu says govt 'sensitive', intervenes in extraordinary circumstances",
@@ -2663,15 +2672,6 @@
      "at": "2026-12-02T07:30:27.000Z",
      "firstSeenAt": "2026-12-02T10:04:53.210Z",
      "term": "Hotels"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/japan-like-pod-hotels-coming-to-delhi-ncrtc-plans-commercial-hub-including-restaurants-office-spaces-at-anand-vihar-namo-bharat-statio",
-     "title": "Delhi to get Japan-like pod hotels at Anand Vihar",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/japan-like-pod-hotels-coming-to-delhi-ncrtc-plans-commercial-hub-including-restaurants-office-spaces-at-anand-vihar-namo-bharat-station/articleshow/136362563.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-02T06:46:37.000Z",
-     "firstSeenAt": "2026-12-02T07:24:43.998Z",
-     "term": "hotels"
     }
    ]
   },
@@ -5256,5 +5256,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T15:31:52.191Z"
+ "generatedAt": "2026-12-28T15:52:07.427Z"
 }
