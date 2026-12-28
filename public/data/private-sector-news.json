@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T01:57:45.341Z",
+ "newsCapturedAt": "2026-12-28T01:59:08.171Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 50,
+   "count": 51,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/axis-bank-reports-cybersecurity-breach-says-operations-customer-services-unaffected-joins-list-of-affected-lenders-11798420120292.html",
+     "title": "Axis Bank reports cybersecurity breach, says operations, customer services unaffected; joins list of affected lenders",
+     "url": "https://www.livemint.com/companies/news/axis-bank-reports-cybersecurity-breach-says-operations-customer-services-unaffected-joins-list-of-affected-lenders-11798420120292.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T01:16:29.000Z",
+     "firstSeenAt": "2026-12-28T01:59:08.171Z",
+     "term": "cybersecurity"
+    },
     {
      "id": "mint:www.livemint.com/market/mark-to-market/cybersecurity-growth-indian-it-firms-revenue-opportunities-11798350912838.html",
      "title": "Amid cybersecurity boom, IT firms scout for a new growth lever",
@@ -818,15 +827,6 @@
      "at": "2026-12-14T03:22:44.000Z",
      "firstSeenAt": "2026-12-14T05:32:34.526Z",
      "term": "data centre"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
-     "title": "Lanxess, Adnoc Distribution partner to expand Voyager lubricants into aviation, EVs, data centres",
-     "url": "https://www.livemint.com/companies/news/lanxess-adnoc-distribution-partner-to-expand-voyager-lubricants-into-aviation-evs-data-centres-11797176261681.html",
-     "publisher": "Mint",
-     "at": "2026-12-13T15:51:33.000Z",
-     "firstSeenAt": "2026-12-14T00:20:23.499Z",
-     "term": "data centres"
     }
    ]
   },
@@ -3867,8 +3867,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 55,
+   "count": 56,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/economic-indicators/japan-factory-output-retail-sales-miss-forecasts-in-nov-5773217",
+     "title": "Japan factory output, retail sales miss forecasts in Nov",
+     "url": "https://in.investing.com/news/economic-indicators/japan-factory-output-retail-sales-miss-forecasts-in-nov-5773217",
+     "publisher": "Investing.com",
+     "at": "2026-12-27T18:58:11.000Z",
+     "firstSeenAt": "2026-12-28T01:59:08.171Z",
+     "term": "factory output"
+    },
     {
      "id": "business-standard:www.business-standard.com/opinion/columns/india-s-manufacturing-dream-needs-more-than-just-free-trade-agreements-126122700744_1.html",
      "title": "India's manufacturing dream needs more than just free-trade agreements",
@@ -4129,15 +4138,6 @@
      "at": "2026-12-15T05:18:10.000Z",
      "firstSeenAt": "2026-12-15T13:20:40.624Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/indiacanada-trade-pact-why-auto-component-makers-motherson-bharat-forge-could-emerge-as-key-beneficiaries-explained-11797271229255.html",
-     "title": "India-Canada trade pact: Why auto component makers Motherson, Bharat Forge could emerge as key beneficiaries | Explained",
-     "url": "https://www.livemint.com/companies/news/indiacanada-trade-pact-why-auto-component-makers-motherson-bharat-forge-could-emerge-as-key-beneficiaries-explained-11797271229255.html",
-     "publisher": "Mint",
-     "at": "2026-12-14T18:30:29.000Z",
-     "firstSeenAt": "2026-12-15T02:10:56.445Z",
-     "term": "auto component"
     }
    ]
   },
@@ -5184,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T01:59:02.788Z"
+ "generatedAt": "2026-12-28T02:00:20.710Z"
 }
