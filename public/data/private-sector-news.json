@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T08:30:47.564Z",
+ "newsCapturedAt": "2026-12-28T08:50:25.601Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 89,
+   "count": 90,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/finance/news/rbi-s-sachet-portal-gets-8-936-complaints-against-digital-lending-apps-fm-126122800368_1.html",
+     "title": "RBI's SACHET portal gets 8,936 complaints against digital lending apps: FM",
+     "url": "https://www.business-standard.com/finance/news/rbi-s-sachet-portal-gets-8-936-complaints-against-digital-lending-apps-fm-126122800368_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T07:40:33.000Z",
+     "firstSeenAt": "2026-12-28T08:50:25.601Z",
+     "term": "digital lending"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/wealth/spend/credit-card-devaluations-more-benefit-cuts-expected-in-2027-should-you-reassess-your-card/articleshow/137041781.cms",
      "title": "Credit cards: Will your rewards shrink in 2027?",
@@ -268,15 +277,6 @@
      "at": "2026-12-21T13:59:56.000Z",
      "firstSeenAt": "2026-12-21T14:50:28.760Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/bharatpe-gets-final-rbi-approval-for-offline-payment-aggregator-business-126122100597_1.html",
-     "title": "BharatPe gets final RBI approval for its payment aggregator business",
-     "url": "https://www.business-standard.com/finance/news/bharatpe-gets-final-rbi-approval-for-offline-payment-aggregator-business-126122100597_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T10:01:27.000Z",
-     "firstSeenAt": "2026-12-21T10:50:29.328Z",
-     "term": "payment aggregator"
     }
    ]
   },
@@ -1327,8 +1327,26 @@
    ]
   },
   "AI": {
-   "count": 457,
+   "count": 459,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/how-ai-and-silent-layoffs-reshaped-india-s-hiring-landscape-in-2026-126122800380_1.html",
+     "title": "How AI and silent layoffs reshaped India's hiring landscape in 2026",
+     "url": "https://www.business-standard.com/industry/news/how-ai-and-silent-layoffs-reshaped-india-s-hiring-landscape-in-2026-126122800380_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T07:54:54.000Z",
+     "firstSeenAt": "2026-12-28T08:50:25.601Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/indian-it-needs-greater-transparency-on-whats-shrinking-in-the-ai-era-nasscom-chair-srikanth-velamakanni/articleshow/137099708.cms",
+     "title": "As AI grows, what’s shrinking in Indian IT?",
+     "url": "https://economictimes.indiatimes.com/ai/ai-insights/indian-it-needs-greater-transparency-on-whats-shrinking-in-the-ai-era-nasscom-chair-srikanth-velamakanni/articleshow/137099708.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-28T07:43:52.000Z",
+     "firstSeenAt": "2026-12-28T08:50:25.601Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/education/ai-leadership-immersion-2027-the-economic-times-and-copenhagen-business-school-offer-exclusive-access-to-carlsberg-maersk-l",
      "title": "AI Leadership Immersion 2027: The Economic Times and Copenhagen Business School offer exclusive access to Carlsberg, Maersk, L&T and Lovable",
@@ -1580,24 +1598,6 @@
      "at": "2026-12-25T08:48:00.000Z",
      "firstSeenAt": "2026-12-25T09:50:25.434Z",
      "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/commodities/gold-silver-prices-ai-bubble-burst-where-are-mcx-gold-silver-rates-in-india-headed-in-2027-experts-views-targets-11798180393787.html",
-     "title": "Gold, silver prices | AI bubble burst: Where are MCX gold, silver rates in India headed in 2027? Experts' views, targets",
-     "url": "https://www.livemint.com/market/commodities/gold-silver-prices-ai-bubble-burst-where-are-mcx-gold-silver-rates-in-india-headed-in-2027-experts-views-targets-11798180393787.html",
-     "publisher": "Mint",
-     "at": "2026-12-25T08:26:16.000Z",
-     "firstSeenAt": "2026-12-25T08:50:38.873Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/anand-mahindra-new-year-letter-2027-ai-it-services-electric-vehicles-126122500305_1.html",
-     "title": "AI will reshape IT services, not make them disappear: Anand Mahindra",
-     "url": "https://www.business-standard.com/companies/news/anand-mahindra-new-year-letter-2027-ai-it-services-electric-vehicles-126122500305_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T08:19:58.000Z",
-     "firstSeenAt": "2026-12-25T08:50:38.873Z",
-     "term": "AI"
     }
    ]
   },
@@ -1634,8 +1634,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 28,
+   "count": 29,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/us-strikes-cuba-to-eliminate-drone-and-missile-programmes-says-trump-126122800399_1.html",
+     "title": "US strikes Cuba to eliminate drone and missile programmes, says Trump",
+     "url": "https://www.business-standard.com/world-news/us-strikes-cuba-to-eliminate-drone-and-missile-programmes-says-trump-126122800399_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T07:40:27.000Z",
+     "firstSeenAt": "2026-12-28T08:50:25.601Z",
+     "term": "drone"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/defence/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/articleshow/137065238.cms",
      "title": "7 killed in Houthi drone strike on Yemen school",
@@ -2649,8 +2658,17 @@
    ]
   },
   "Agritech": {
-   "count": 37,
+   "count": 38,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/govt-introduces-bill-to-modernise-tobacco-board-ease-burden-on-farmers-126122800445_1.html",
+     "title": "Govt introduces Bill to modernise Tobacco Board, ease burden on farmers",
+     "url": "https://www.business-standard.com/india-news/govt-introduces-bill-to-modernise-tobacco-board-ease-burden-on-farmers-126122800445_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T08:38:08.000Z",
+     "firstSeenAt": "2026-12-28T08:50:25.601Z",
+     "term": "farmers"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/agriculture/india-s-agriculture-sector-weathers-one-of-its-gravest-crises-in-2026-126122700786_1.html",
      "title": "India's agriculture sector weathers one of its gravest crises in 2026",
@@ -2911,15 +2929,6 @@
      "at": "2026-12-08T00:00:00.000Z",
      "firstSeenAt": "2026-12-08T06:52:46.668Z",
      "term": "Dairy"
-    },
-    {
-     "id": "mint:www.livemint.com/money/wholesale-onion-price-drop-41-pc-rs-2745-quintal-kharif-crop-supply-retail-price-52-kg-check-city-delhi-mumbai-bangalore-11796626242872.html",
-     "title": "Wholesale onion prices drop 41% to  ₹2,745 per quintal amid fresh kharif crop supply; check retail prices across cities",
-     "url": "https://www.livemint.com/money/wholesale-onion-price-drop-41-pc-rs-2745-quintal-kharif-crop-supply-retail-price-52-kg-check-city-delhi-mumbai-bangalore-11796626242872.html",
-     "publisher": "Mint",
-     "at": "2026-12-07T07:06:30.000Z",
-     "firstSeenAt": "2026-12-07T09:55:38.837Z",
-     "term": "kharif"
     }
    ]
   },
@@ -4868,8 +4877,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 43,
+   "count": 44,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/gadkari-introduces-highways-motor-vehicles-amendment-bills-in-ls-126122800385_1.html",
+     "title": "Gadkari introduces highways, motor vehicles amendment Bills in Lok Sabha",
+     "url": "https://www.business-standard.com/india-news/gadkari-introduces-highways-motor-vehicles-amendment-bills-in-ls-126122800385_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-28T07:54:33.000Z",
+     "firstSeenAt": "2026-12-28T08:50:25.601Z",
+     "term": "highways"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/govt-prioritises-highway-upkeep-shipbuilding-capacity-expansion-in-2027-126122800283_1.html",
      "title": "Govt prioritises highway upkeep, shipbuilding capacity expansion in 2027",
@@ -5130,15 +5148,6 @@
      "at": "2026-12-09T14:53:20.000Z",
      "firstSeenAt": "2026-12-10T05:40:50.367Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/jsw-infrastructure-wins-ramayapatnam-port-project-1500-crore-premium-126120900457_1.html",
-     "title": "JSW Infrastructure wins Ramayapatnam Port project with ₹1,500 cr premium",
-     "url": "https://www.business-standard.com/companies/news/jsw-infrastructure-wins-ramayapatnam-port-project-1500-crore-premium-126120900457_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-09T07:48:10.000Z",
-     "firstSeenAt": "2026-12-10T05:40:50.367Z",
-     "term": "Infrastructure"
     }
    ]
   },
@@ -5211,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T08:31:56.173Z"
+ "generatedAt": "2026-12-28T08:52:03.981Z"
 }
