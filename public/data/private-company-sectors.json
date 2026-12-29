@@ -3368,6 +3368,19 @@
    "method": "auto",
    "checkedAt": "2026-12-17T00:36:06.711Z"
   },
+  "smartschooleducation": {
+   "name": "SmartSchool Education",
+   "sector": "Edtech",
+   "subsector": "Edtech SaaS",
+   "businessModel": "B2B",
+   "what": "Provides an AI-powered school ERP/teaching platform for lesson planning, quizzes, attendance and performance tracking",
+   "url": "https://smartschoolonline.in/",
+   "publisher": "smartschoolonline.in",
+   "quote": "SmartSchool Education offers AI-powered lesson planning, auto-generated quizzes, and real-time performance tracking",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-29T15:13:11.725Z"
+  },
   "solara": {
    "name": "Solara",
    "sector": "Ecommerce",
@@ -5348,8 +5361,13 @@
     "name": "Premier Explosives",
     "at": "2026-12-29T11:13:51.234Z",
     "result": "not-a-startup-deal"
+   },
+   "smartschooleducation": {
+    "name": "SmartSchool Education",
+    "at": "2026-12-29T15:13:11.725Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-29T14:11:20.555Z"
+  "lastRunAt": "2026-12-29T15:13:11.725Z"
  }
 }
