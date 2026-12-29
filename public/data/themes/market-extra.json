@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-29T13:55:07.432Z",
+ "generatedAt": "2026-12-29T14:01:43.376Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 124,
- "read": 0,
- "skipped": 124,
+ "read": 1,
+ "skipped": 123,
  "stopped": null,
  "failed": [],
  "companies": {
@@ -2683,13 +2683,13 @@
    "pbNote": null,
    "bookValue": 3.07,
    "pb": 1.18,
-   "change1d": -1.08,
-   "change1m": -5.2,
-   "return6m": -18.2,
+   "change1d": -1.63,
+   "change1m": -5.7,
+   "return6m": -18.6,
    "priceDate": "2026-12-29",
    "firstCloseDate": "2025-12-29",
    "notes": {},
-   "readAt": "2026-12-29T08:01:32.328Z"
+   "readAt": "2026-12-29T14:01:43.375Z"
   },
   "AIRFLOA": {
    "key": "AIRFLOA",
