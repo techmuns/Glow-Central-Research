@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T22:50:31.685Z",
+ "newsCapturedAt": "2026-12-29T23:50:29.873Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,7 +1336,7 @@
    ]
   },
   "AI": {
-   "count": 470,
+   "count": 469,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach-11798570446119.html",
@@ -1643,7 +1643,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 31,
+   "count": 30,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/india-news/indian-seafarer-killed-in-drone-strike-on-antigua-barbuda-flagged-vessel-126122900202_1.html",
@@ -5283,5 +5283,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T22:51:47.667Z"
+ "generatedAt": "2026-12-29T23:51:49.334Z"
 }
