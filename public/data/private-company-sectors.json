@@ -5313,8 +5313,14 @@
     "at": "2026-12-29T07:15:08.639Z",
     "result": "not-found",
     "why": "Sources do not describe MTAP Technologies' business beyond its name and acquisition headline"
+   },
+   "resolventapsoffshoreinvestor": {
+    "name": "Resolven taps offshore investor",
+    "at": "2026-12-29T08:11:26.627Z",
+    "result": "not-found",
+    "why": "Sources only give the headline without describing what Resolven actually does"
    }
   },
-  "lastRunAt": "2026-12-29T07:15:08.639Z"
+  "lastRunAt": "2026-12-29T08:11:26.627Z"
  }
 }
