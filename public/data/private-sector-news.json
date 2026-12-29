@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T01:58:41.567Z",
+ "newsCapturedAt": "2026-12-29T02:00:30.482Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 465,
+   "count": 466,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/chip-smuggling-scandal-singapore-charges-megaspeed-over-illegal-transfer-of-ai-servers-worth-160-million-to-china-11798507008605.html",
+     "title": "Chip smuggling scandal: Singapore charges Megaspeed over illegal transfer of AI servers worth $160 million to China",
+     "url": "https://www.livemint.com/companies/news/chip-smuggling-scandal-singapore-charges-megaspeed-over-illegal-transfer-of-ai-servers-worth-160-million-to-china-11798507008605.html",
+     "publisher": "Mint",
+     "at": "2026-12-29T01:30:40.000Z",
+     "firstSeenAt": "2026-12-29T02:00:30.482Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/market/japans-ai-trade-shifts-toward-small-cap-software-cyber-firms-11798501621682.html",
      "title": "Japan’s AI Trade Shifts Toward Small-Cap Software, Cyber Firms",
@@ -1597,15 +1606,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-25T16:24:00.000Z",
      "firstSeenAt": "2026-12-25T16:50:29.131Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/cea-pitches-outcome-based-scheme-assessment-ai-safeguards-in-governance-126122500713_1.html",
-     "title": "CEA pitches outcome-based scheme assessment, AI safeguards in governance",
-     "url": "https://www.business-standard.com/economy/news/cea-pitches-outcome-based-scheme-assessment-ai-safeguards-in-governance-126122500713_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T14:58:44.000Z",
-     "firstSeenAt": "2026-12-25T15:50:34.701Z",
      "term": "AI"
     }
    ]
@@ -5265,5 +5265,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T01:59:54.307Z"
+ "generatedAt": "2026-12-29T02:01:49.278Z"
 }
