@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T09:30:48.877Z",
+ "newsCapturedAt": "2026-12-29T09:50:37.762Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 466,
+   "count": 467,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/harsh-goenka-says-factories-battery-storage-drug-discovery-agriculture-will-see-ai-revolution-identifies-8-industries-headed-for-major",
+     "title": "Harsh Goenka maps AI's next big moves",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/harsh-goenka-says-factories-battery-storage-drug-discovery-agriculture-will-see-ai-revolution-identifies-8-industries-headed-for-major-shake-up/articleshow/137134158.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T09:14:00.000Z",
+     "firstSeenAt": "2026-12-29T09:50:37.762Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/chip-smuggling-scandal-singapore-charges-megaspeed-over-illegal-transfer-of-ai-servers-worth-160-million-to-china-11798507008605.html",
      "title": "Chip smuggling scandal: Singapore charges Megaspeed over illegal transfer of AI servers worth $160 million to China",
@@ -1597,15 +1606,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-25T16:58:51.000Z",
      "firstSeenAt": "2026-12-25T17:50:23.381Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/pope-leo-xiv-flags-ai-challenges-in-christmas-appeal-for-human-dignity-126122500448_1.html",
-     "title": "Pope Leo XIV flags AI challenges in Christmas appeal for human dignity",
-     "url": "https://www.business-standard.com/world-news/pope-leo-xiv-flags-ai-challenges-in-christmas-appeal-for-human-dignity-126122500448_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T16:24:00.000Z",
-     "firstSeenAt": "2026-12-25T16:50:29.131Z",
      "term": "AI"
     }
    ]
@@ -4931,7 +4931,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 47,
+   "count": 46,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/bonds/union-bank-of-india-eyes-1-billion-infrastructure-bond-sale-bankers-say/articleshow/137126908.cms",
@@ -5274,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T09:43:38.916Z"
+ "generatedAt": "2026-12-29T09:51:53.783Z"
 }
