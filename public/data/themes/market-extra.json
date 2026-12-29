@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-29T13:05:40.048Z",
+ "generatedAt": "2026-12-29T13:32:01.737Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 124,
- "read": 28,
- "skipped": 96,
+ "read": 0,
+ "skipped": 124,
  "stopped": null,
  "failed": [],
  "companies": {
