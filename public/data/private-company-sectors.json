@@ -5307,8 +5307,14 @@
     "name": "In India In 2027",
     "at": "2026-12-29T05:13:00.164Z",
     "result": "not-a-startup-deal"
+   },
+   "mtap": {
+    "name": "MTAP Technologies",
+    "at": "2026-12-29T07:15:08.639Z",
+    "result": "not-found",
+    "why": "Sources do not describe MTAP Technologies' business beyond its name and acquisition headline"
    }
   },
-  "lastRunAt": "2026-12-29T05:13:00.164Z"
+  "lastRunAt": "2026-12-29T07:15:08.639Z"
  }
 }
