@@ -14,6 +14,7 @@ import { AnnouncementReadStore } from '../worker/announcement-read-store.mjs';
 import { handleCallReading } from '../worker/call-reading.mjs';
 import { parseCallReading, figuresAreQuoted, callBrief, callRequest, latestTranscript, noGuidance, callReadingReason, CALL_BRIEF_MAX, MEASURE_NOT_NAMED, namedMeasure } from '../public/js/data/call-reading-shared.js';
 import { REPORT_MODEL } from '../worker/research-claude.mjs';
+import { readCallForReport } from '../public/js/data/call-reading.js';
 
 let failures = 0;
 const test = async (name, fn) => { try { await fn(); console.log('  PASS ', name); } catch (e) { failures++; console.log('  FAIL ', name, '\n       ', e.stack?.split('\n').slice(0, 3).join('\n        ')); } };
@@ -201,6 +202,24 @@ const env = (calls = []) => ({
 });
 const base = 'https://glow.test/api/call-reading';
 const post = (headers = {}) => new Request(base, { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://glow.test', 'sec-fetch-site': 'same-origin', ...headers }, body: JSON.stringify(KFIN) });
+
+// 25 Dec 2026: Garware's report was written without its October call because one reading failed; the next try worked.
+await test('a report asks for the latest call a second time when the first failure was a passing one', async () => {
+  const run = async (answers, { retryAt = null, isCurrent } = {}) => {
+    const asked = [], waited = [];
+    const read = async () => { asked.push(1); const a = answers[Math.min(asked.length, answers.length) - 1]; return typeof a === 'string' ? { state: 'failed', reason: a, retryAt, transcript: { url: 'https://b.in/t.pdf', date: '2026-10-23' } } : a; };
+    const got = await readCallForReport({ ticker: 'X', name: 'X' }, { read, wait: async (ms) => { waited.push(ms); }, now: () => 1_000_000, ...(isCurrent ? { isCurrent } : {}) });
+    return { got, asked: asked.length, waited };
+  };
+  const ready = { state: 'ready', reading: {} };
+  let r = await run(['incomplete', ready]); assert.equal(r.got.state, 'ready'); assert.deepEqual([r.asked, r.waited], [2, [3_000]]);
+  r = await run(['timeout', ready], { retryAt: 1_000_000 + 60_000 }); assert.deepEqual([r.got.state, r.waited], ['ready', [61_000]], 'it waits until the reader may be asked again');
+  r = await run(['timeout', ready], { retryAt: 1_000_000 + 900_000 }); assert.deepEqual(r.waited, [130_000], 'but never for a quarter of an hour');
+  r = await run(['unreadable', 'unreadable', ready]); assert.deepEqual([r.got.state, r.asked], ['failed', 2], 'twice, never more');
+  for (const reason of ['no-document', 'issuer-mismatch', 'budget', 'too-large', 'retry-exhausted']) { r = await run([reason, ready]); assert.deepEqual([r.asked, r.waited.length], [1, 0], reason); }
+  r = await run([ready]); assert.equal(r.asked, 1); r = await run([{ state: 'no-transcript', transcript: null }]); assert.equal(r.asked, 1);
+  r = await run(['timeout', ready], { isCurrent: () => false }); assert.equal(r.asked, 1, 'a report the reader left is not paid for again');
+});
 
 await test('GET only looks, POST reads, and only from the dashboard’s own page', async () => {
   const calls = [];

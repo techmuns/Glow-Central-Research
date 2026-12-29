@@ -33,6 +33,8 @@ const DAY = 86_400_000;
 export const RESEARCH_PER_DAY = 40;
 
 const one = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+// What the checks refused, in our own words, so a good fact lost to a rule can be seen in the run.
+const refusalsLog = (label, answer) => { for (const line of (answer.refusals || []).slice(0, 12)) console.log(`    ${label} refused ${line}`); return answer; };
 const pagesText = (pages) => pages.map((p) => `[[page ${p.page}]]\n${p.text}`).join('\n');
 
 /**
@@ -118,7 +120,7 @@ export async function readAnnual(company, docs, previous, { ask, now, read = rea
   }
   if (got.pages.length < 25) return failed(previous, got.reason || 'covering-letter-only', now);
   const pages = annualPages(got.pages);
-  const answer = parseAnnual(await ask({ system: ANNUAL_INSTRUCTIONS, user: `COMPANY: ${company.name} (${company.ticker}). ANNUAL REPORT ${doc.year}, selected pages.\n\n${pagesText(pages)}`, label: 'annual' }), { pages });
+  const answer = refusalsLog('annual', parseAnnual(await ask({ system: ANNUAL_INSTRUCTIONS, user: `COMPANY: ${company.name} (${company.ticker}). ANNUAL REPORT ${doc.year}, selected pages.\n\n${pagesText(pages)}`, label: 'annual' }), { pages }));
   if (!answer.ok) return failed(previous, answer.reason, now);
   return { version: RESEARCH_VERSION, readAt: new Date(now).toISOString(), filed: doc.url, url: got.url, year: doc.year, pagesInReport: got.pages.length, pagesRead: pages.length, searches: answer.searches, reading: answer.reading };
 }
@@ -134,7 +136,7 @@ export async function readDeck(company, docs, previous, { ask, now, read = readP
     const got = await read(doc.deck, { layout: true, maxBytes: 60_000_000 });
     if (got.pages.length < 4) return failed(held, got.reason || 'too-short', now);
     let used = 0;
-    const pages = got.pages.filter((p) => (used += p.text.length) <= 130_000);
+    const pages = got.pages.filter((p) => (used += p.text.replace(/ {2,}/g, ' ').length) <= 130_000);
     const answer = parseDeckReading(await ask({ system: DECK_READING_INSTRUCTIONS, user: `CONTEXT: ${JSON.stringify({ company: company.name, ticker: company.ticker, listed: doc.month })}\n\nTHE DOCUMENT, page by page:\n${pagesText(pages)}`, label }), { pages });
     if (!answer.ok) return failed(held, answer.reason, now);
     return { version: DECK_READING_VERSION, readAt: new Date(now).toISOString(), filed: doc.deck, url: got.url, filedOn: doc.month, reading: answer.reading };
@@ -153,7 +155,7 @@ export async function readPromises(company, docs, previous, { ask, now, read = r
   const held = calls.map((c, i) => ({ id: 'LABCD'[i], date: c.month, url: got[i].url, latest: i === 0, ...trimCall(got[i].pages, i === 0 ? 150_000 : 72_000) })).filter((d) => d.pages.length >= 3);
   if (held.length < 2) return failed(previous, 'earlier-unreadable', now);
   const text = [...held].reverse().map((d) => `[[document ${d.id}, ${d.date}${d.latest ? `, the LATEST call${d.cut ? '; its last pages are not shown, so never answer "dropped"' : ''}` : ', an EARLIER call'}]]\n${pagesText(d.pages)}`).join('\n\n');
-  const answer = parsePromises(await ask({ system: PROMISES_INSTRUCTIONS, user: `COMPANY: ${company.name} (${company.ticker}).\n\n${text}`, label: 'promises' }), { docs: held });
+  const answer = refusalsLog('promises', parsePromises(await ask({ system: PROMISES_INSTRUCTIONS, user: `COMPANY: ${company.name} (${company.ticker}).\n\n${text}`, label: 'promises' }), { docs: held }));
   if (!answer.ok) return failed(previous, answer.reason, now);
   return { version: RESEARCH_VERSION, readAt: new Date(now).toISOString(), filed: calls[0].transcript, latest: held.find((d) => d.latest).date, calls: held.length - 1, reading: answer.reading };
 }
@@ -208,7 +210,7 @@ export async function readWeb(company, previous, { ask, now, searches = [], get 
   const whole = new Set(documents.map((d) => d.title));
   const read = [...articles.filter((a) => a && !whole.has(a.title)), ...documents].map((a, i) => ({ n: i + 1, title: a.title, publisher: a.publisher, date: a.date, url: a.url, text: a.text, kind: a.kind || null }));
   if (!read.length) return failed(previous, 'articles-unreadable', now);
-  const answer = parseWeb(await ask({ system: WEB_INSTRUCTIONS, user: `COMPANY: ${company.name} (${company.ticker}). Today is ${new Date(now).toISOString().slice(0, 10)}.\n\n${read.map((a) => `[[article ${a.n}, ${a.publisher}, ${a.date || 'undated'}${a.kind ? `, ${a.kind}` : ''}]]\n${a.title}\n${a.text}`).join('\n\n')}`, label: 'web' }), { articles: read });
+  const answer = refusalsLog('web', parseWeb(await ask({ system: WEB_INSTRUCTIONS, user: `COMPANY: ${company.name} (${company.ticker}). Today is ${new Date(now).toISOString().slice(0, 10)}.\n\n${read.map((a) => `[[article ${a.n}, ${a.publisher}, ${a.date || 'undated'}${a.kind ? `, ${a.kind}` : ''}]]\n${a.title}\n${a.text}`).join('\n\n')}`, label: 'web' }), { articles: read }));
   if (!answer.ok) return failed(previous, answer.reason, now);
   return { version: WEB_READING_VERSION, readAt: new Date(now).toISOString(), searched: found.asked, unanswered: found.failed, headlines: found.rows.length, opened: read.length, documents: documents.map((d) => d.publisher), reading: answer.reading };
 }

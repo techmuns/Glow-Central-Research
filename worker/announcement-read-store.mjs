@@ -29,7 +29,9 @@ export const READ_DAILY_LIMIT = 150;
 export const READ_MAX_ATTEMPTS = 3;
 export const READ_TIMEOUT_MS = 75_000;
 export const READ_MAX_TOKENS = 1800;
-const RETRY_MS = { upstream: 120_000, timeout: 120_000, 'rate-limited': 90_000, refused: 900_000, unreachable: 180_000, 'access-limited': 900_000 };
+const RETRY_MS = { upstream: 120_000, timeout: 120_000, 'rate-limited': 90_000, refused: 900_000, unreachable: 180_000, 'access-limited': 900_000,
+  // The document was read and the answer was not usable: a fresh answer needs no waiting for.
+  unreadable: 5_000, incomplete: 5_000 };
 // Answers that are a property of the document, not of the moment: asking again will not change them.
 const FINAL = new Set(['unsupported-source', 'missing-link', 'no-document', 'too-large', 'unsupported-format', 'issuer-mismatch', 'redirect-limit', 'unsupported-redirect', 'empty']);
 

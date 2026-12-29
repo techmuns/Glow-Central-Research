@@ -93,10 +93,17 @@ export function figurePairs(raw) {
   return out.slice(0, 8);
 }
 
+/** A slide as printed: the spacing that puts a figure under its heading stays, the empty lines and the margin go. */
+export function asPrinted(raw) {
+  const lines = String(raw || '').replace(/\t/g, '    ').split('\n').map((l) => l.trimEnd()).filter(Boolean);
+  const margin = Math.min(...lines.map((l) => l.search(/\S/)));
+  return lines.map((l) => l.slice(margin)).join('\n');
+}
+
 /** A PDF as pages of text. `layout` keeps tables in columns (decks); the default reads in sentence order. */
 export async function pdfPages(file, { layout = false } = {}) {
   const { stdout } = await run('pdftotext', ['-enc', 'UTF-8', ...(layout ? ['-layout'] : []), file, '-'], { maxBuffer: 60_000_000, encoding: 'utf8', timeout: 90_000 });
-  return stdout.split('\f').map((text, i) => ({ page: i + 1, text: [text.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim(), ...(layout ? figurePairs(text) : [])].filter(Boolean).join('\n') })).filter((p) => p.text);
+  return stdout.split('\f').map((text, i) => ({ page: i + 1, text: layout ? [asPrinted(text), ...figurePairs(text)].filter(Boolean).join('\n') : text.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim() })).filter((p) => p.text);
 }
 
 /** Download one PDF and read it. `{ pages, url }`, or a named failure. */

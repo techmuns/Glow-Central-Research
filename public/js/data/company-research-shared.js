@@ -23,7 +23,7 @@ import { DECK_READING_VERSION, deckBrief, withFigure } from './deck-reading-shar
 
 export const RESEARCH_VERSION = 1;
 /** The news part has its own number: 2 (24 Dec 2026) takes an article's own news and management's dated targets first. */
-export const WEB_READING_VERSION = 3;
+export const WEB_READING_VERSION = 4;
 export const RESEARCH_PARTS = Object.freeze(['annual', 'deck', 'promises', 'web']);
 /** Days after which a part is read again. A document is read again only when a newer one is filed. */
 export const RESEARCH_MAX_AGE_DAYS = Object.freeze({ web: 21 });
@@ -137,6 +137,16 @@ const orNull = (v, max) => { const s = clean(v, max); return s && !/^(?:null|non
 const dated = (value, quote) => { const s = orNull(value, 90); return s && figuresAreQuoted(s, clean(quote, QUOTE_MAX)) ? s : null; };
 const ADVICE = /\b(?:buy|sell|accumulate)\b(?: (?:the |this )?(?:stock|shares?|rating|call))/i;
 
+/**
+ * The words printed around a quote. A quote is one passage of at most 40 words, and an honest item often takes its
+ * second figure from the sentence beside it; that figure is the source's own, so it is no reason to lose the item.
+ */
+export function printedAround(quote, text, reach = 280) {
+  const words = String(quote || '').split(/\s*(?:…|\.{3,})\s*/)[0].match(/[\p{L}\p{N}]+/gu)?.slice(0, 7) || [];
+  const hit = words.length >= 3 ? new RegExp(words.join('[^\\p{L}\\p{N}]+'), 'iu').exec(String(text || '')) : null;
+  return hit ? String(text).slice(Math.max(0, hit.index - reach), hit.index + String(quote).length + reach) : '';
+}
+
 /** Items that pass the rules; `pageOfText(quote, page)` answers the page the words are really on, or null. */
 function keep(list, max, build, words, locate, drops, attributed = false) {
   const out = [], seen = new Set();
@@ -144,9 +154,10 @@ function keep(list, max, build, words, locate, drops, attributed = false) {
     if (out.length >= max) break;
     const item = raw && typeof raw === 'object' ? build(raw) : null;
     const quote = clean(raw?.quote, QUOTE_MAX);
-    const at = item ? locate(quote, raw) : null;
-    const refused = !item ? 'shape' : !at ? 'quote' : !figuresAreQuoted(words(item, at), quote) ? 'figure' : !attributed && ADVICE.test(words(item)) ? 'advice' : null;
-    if (refused) { drops.n += 1; drops.why = { ...drops.why, [refused]: (drops.why?.[refused] || 0) + 1 }; continue; }
+    const { near = '', ...found } = (item && locate(quote, raw)) || {};
+    const at = item && Object.keys(found).length ? found : null;
+    const refused = !item ? 'shape' : !at ? 'quote' : !figuresAreQuoted(words(item, at), `${quote} ${near}`) ? 'figure' : !attributed && ADVICE.test(words(item)) ? 'advice' : null;
+    if (refused) { drops.n += 1; drops.why = { ...drops.why, [refused]: (drops.why?.[refused] || 0) + 1 }; (drops.items ||= []).push(`${refused}: ${clean(item ? words(item, at) : '', 110)}`); continue; }
     const key = letters(words(item)).slice(0, 80);
     if (seen.has(key)) continue;
     seen.add(key);
@@ -177,7 +188,7 @@ export function parseAnnual(text, { pages = [] } = {}) {
   const kept = ['earns', 'edge', 'aims', 'owed', 'admits', 'depends', 'flags'].reduce((n, k) => n + reading[k].length, 0);
   if (kept < 4) return { ok: false, reason: 'incomplete' };
   const searches = (Array.isArray(p.searches) ? p.searches : []).map((s) => clean(s, 90).replace(/["“”]/g, '')).filter((s) => s.length > 5).slice(0, 8);
-  return { ok: true, searches, reading: { ...reading, dropped: drops.n, refused: drops.why || {} } };
+  return { ok: true, searches, refusals: drops.items || [], reading: { ...reading, dropped: drops.n, refused: drops.why || {} } };
 }
 
 const pageLocator = (pages) => {
@@ -188,7 +199,8 @@ const pageLocator = (pages) => {
     if (!parts.length || parts.join('').length < 24 || parts.some((x) => x.length < 8 || !all.includes(x))) return null;
     const wanted = Number(raw?.page);
     const on = hay.filter((x) => x.text.includes(parts[0])).map((x) => x.page);
-    return { page: on.includes(wanted) ? wanted : on[0] ?? null };
+    const page = on.includes(wanted) ? wanted : on[0] ?? null;
+    return { page, near: printedAround(quote, pages.find((x) => x.page === page)?.text) };
   };
 };
 
@@ -213,7 +225,7 @@ export function parsePromises(text, { docs = [] } = {}) {
     const at = latest && nowQuote ? find.get(latest.id).locate(nowQuote, { page: r.nowPage }) : null;
     // "Dropped" says the latest call is silent, so it needs the whole of that call; every other verdict needs its words.
     if (outcome === 'dropped' && !at && latest?.cut) { outcome = null; now = null; }
-    if (outcome && !['dropped', 'too early'].includes(outcome) && !(at && figuresAreQuoted(now || '', nowQuote))) { outcome = null; now = null; }
+    if (outcome && !['dropped', 'too early'].includes(outcome) && !(at && figuresAreQuoted(now || '', `${nowQuote} ${at.near}`))) { outcome = null; now = null; }
     if (now && !at && /\d/.test(now)) now = null;
     return { promise, by: dated(r.by, r.quote), outcome, now, ...(at ? { nowQuote, nowPage: at.page } : {}) };
   }, (i) => i.promise, locate, drops);
@@ -223,7 +235,7 @@ export function parsePromises(text, { docs = [] } = {}) {
     return at ? { ...at, saidOn: held.doc.date, url: held.doc.url } : null;
   }, drops);
   if (!promises.length && !shifts.length) return { ok: false, reason: 'incomplete' };
-  return { ok: true, reading: { promises, shifts, dropped: drops.n, refused: drops.why || {} } };
+  return { ok: true, refusals: drops.items || [], reading: { promises, shifts, dropped: drops.n, refused: drops.why || {} } };
 }
 
 export function parsePick(text, count) {
@@ -256,20 +268,20 @@ export function parseWeb(text, { articles = [] } = {}) {
   const by = new Map(articles.map((a) => [a.n, a]));
   const locate = (quote, raw) => {
     const a = by.get(Number(raw.n));
-    return a && foundIn(quote, `${a.title}\n${a.text}`) ? { publisher: a.publisher, date: a.date, url: a.url, title: clean(a.title, 200) } : null;
+    return a && foundIn(quote, `${a.title}\n${a.text}`) ? { publisher: a.publisher, date: a.date, url: a.url, title: clean(a.title, 200), near: printedAround(quote, a.text) } : null;
   };
   const own = (text, r) => withoutOwnYear(text, r.quote, by.get(Number(r.n)));
   const facts = keep(p.facts, 22, (r) => {
     const what = own(clean(r.what, 380), r), so = own(clean(r.so, 300), r); if (!what || !so) return null;
     // A remark with a figure the article does not hold costs the remark, never the fact it stands beside.
-    const sound = figuresAreQuoted(withoutArticleDate(so, by.get(Number(r.n))?.date), clean(r.quote, QUOTE_MAX)) && !ADVICE.test(so);
+    const sound = figuresAreQuoted(withoutArticleDate(so, by.get(Number(r.n))?.date), `${clean(r.quote, QUOTE_MAX)} ${printedAround(r.quote, by.get(Number(r.n))?.text)}`) && !ADVICE.test(so);
     return { what, so: sound ? so : null, kind: KINDS.includes(r.kind) ? r.kind : 'strategy' };
   }, (i, at) => withoutArticleDate(`${i.what} ${i.so || ''}`, at?.date), locate, drops);
   const brokers = keep(p.brokers, 10, (r) => { const who = clean(r.who, 80), view = own(clean(r.view, 380), r); return who && view ? { who, view } : null; }, (i, at) => withoutArticleDate(`${i.who} ${i.view}`, at?.date), locate, drops, true);   // a broker's own rating is its view, not advice
   if (!facts.length && !brokers.length) return { ok: false, reason: 'nothing-found' };
   // The words are checked in full above; what is kept of an article is a short quote, never a passage.
   const brief = (i) => ({ ...i, quote: i.quote.length > 180 ? `${i.quote.slice(0, 180).replace(/\s+\S*$/, '')} …` : i.quote });
-  return { ok: true, reading: { facts: facts.map(brief), brokers: brokers.map(brief), dropped: drops.n, refused: drops.why || {} } };
+  return { ok: true, refusals: drops.items || [], reading: { facts: facts.map(brief), brokers: brokers.map(brief), dropped: drops.n, refused: drops.why || {} } };
 }
 
 // ---------------------------------------------------------------- the writer's block
