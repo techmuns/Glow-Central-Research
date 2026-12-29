@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T04:30:28.394Z",
+ "newsCapturedAt": "2026-12-29T05:04:06.268Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 56,
+   "count": 57,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/banking/cybersecurity-incidents-hit-bandhan-bank-info-edge-platforms-what-we-know-126122900141_1.html",
+     "title": "Cybersecurity incidents hit Bandhan Bank, Info Edge platforms: What we know",
+     "url": "https://www.business-standard.com/industry/banking/cybersecurity-incidents-hit-bandhan-bank-info-edge-platforms-what-we-know-126122900141_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-29T04:28:05.000Z",
+     "firstSeenAt": "2026-12-29T05:04:06.268Z",
+     "term": "Cybersecurity"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/sbi-restores-digital-banking-services-including-yono-upi-after-hours-long-outage-amid-cybersecurity-incidents-details-11798514806291.html",
      "title": "SBI restores digital banking services including YONO, UPI after hours-long outage amid cybersecurity incidents | Details",
@@ -818,15 +827,6 @@
      "at": "2026-12-17T03:01:08.000Z",
      "firstSeenAt": "2026-12-17T03:10:23.497Z",
      "term": "cybersecurity"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/carrier-targets-1-billion-india-revenue-by-2030-bets-on-data-centre-boom-126121501285_1.html",
-     "title": "Carrier targets $1 billion India revenue by 2030, bets on data centre boom",
-     "url": "https://www.business-standard.com/companies/news/carrier-targets-1-billion-india-revenue-by-2030-bets-on-data-centre-boom-126121501285_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-15T14:01:08.000Z",
-     "firstSeenAt": "2026-12-15T20:22:38.485Z",
-     "term": "data centre"
     }
    ]
   },
@@ -1643,8 +1643,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 29,
+   "count": 30,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/india/indian-seafarer-killed-after-drone-attack-on-antigua-and-barbuda-flagged-vessel-carrying-17-indians/articleshow/137127650.cms",
+     "title": "Indian killed in drone attack on foreign vessel",
+     "url": "https://economictimes.indiatimes.com/news/india/indian-seafarer-killed-after-drone-attack-on-antigua-and-barbuda-flagged-vessel-carrying-17-indians/articleshow/137127650.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T04:35:08.000Z",
+     "firstSeenAt": "2026-12-29T05:04:06.268Z",
+     "term": "drone"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/us-strikes-cuba-to-eliminate-drone-and-missile-programmes-says-trump-126122800399_1.html",
      "title": "US strikes Cuba to eliminate drone and missile programmes, says Trump",
@@ -4214,8 +4223,26 @@
    ]
   },
   "Oil & Gas": {
-   "count": 60,
+   "count": 62,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/people/chief-financial-officer-of-vedanta-oil-and-gas-steps-down-who-is-arpit-mundra-and-why-did-he-resign-11798518307473.html",
+     "title": "Chief Financial Officer of Vedanta Oil and Gas steps down - Who is Arpit Mundra, and why did he resign?",
+     "url": "https://www.livemint.com/companies/people/chief-financial-officer-of-vedanta-oil-and-gas-steps-down-who-is-arpit-mundra-and-why-did-he-resign-11798518307473.html",
+     "publisher": "Mint",
+     "at": "2026-12-29T04:33:26.000Z",
+     "firstSeenAt": "2026-12-29T05:04:06.268Z",
+     "term": "Oil and Gas"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/two-cfo-resignations-in-single-day-at-2-vedanta-group-companies-vedanta-aluminium-metal-and-vedanta-oil-gas-11798515926938.html",
+     "title": "Two CFO resignations in a single day at 2 Vedanta Group companies – Vedanta Aluminium Metal and Vedanta Oil & Gas",
+     "url": "https://www.livemint.com/companies/two-cfo-resignations-in-single-day-at-2-vedanta-group-companies-vedanta-aluminium-metal-and-vedanta-oil-gas-11798515926938.html",
+     "publisher": "Mint",
+     "at": "2026-12-29T04:01:49.000Z",
+     "firstSeenAt": "2026-12-29T05:04:06.268Z",
+     "term": "Oil & Gas"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/gail-seeks-partner-companies-for-lng-ship-to-ship-transfer/articleshow/137120520.cms",
      "title": "GAIL seeks partner cos for LNG transfer",
@@ -4467,24 +4494,6 @@
      "at": "2026-12-17T02:47:53.000Z",
      "firstSeenAt": "2026-12-17T08:36:31.159Z",
      "term": "ONGC"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/reliance-joins-repsol-ongc-for-7-5-bn-heavy-oil-project-in-venezuela-126121700045_1.html",
-     "title": "Reliance joins Repsol, ONGC for $7.5 bn heavy oil project in Venezuela",
-     "url": "https://www.business-standard.com/industry/news/reliance-joins-repsol-ongc-for-7-5-bn-heavy-oil-project-in-venezuela-126121700045_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-17T02:28:28.000Z",
-     "firstSeenAt": "2026-12-17T03:10:23.497Z",
-     "term": "ONGC"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/india-us-trade-deal-to-benefit-lng-lpg-imports-more-than-crude-oil-flows-126121601006_1.html",
-     "title": "India-US trade deal to benefit LNG, LPG imports more than crude oil flows",
-     "url": "https://www.business-standard.com/economy/news/india-us-trade-deal-to-benefit-lng-lpg-imports-more-than-crude-oil-flows-126121601006_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T12:10:32.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "crude oil"
     }
    ]
   },
@@ -4922,8 +4931,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 46,
+   "count": 47,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/bonds/union-bank-of-india-eyes-1-billion-infrastructure-bond-sale-bankers-say/articleshow/137126908.cms",
+     "title": "Union Bank of India eyes $1 billion infrastructure bond sale, bankers say",
+     "url": "https://economictimes.indiatimes.com/markets/bonds/union-bank-of-india-eyes-1-billion-infrastructure-bond-sale-bankers-say/articleshow/137126908.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T03:51:01.000Z",
+     "firstSeenAt": "2026-12-29T05:04:06.268Z",
+     "term": "infrastructure"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/nhibf-urges-morth-to-reconsider-wpi-linking-factor-highway-projects-126122800625_1.html",
      "title": "NHIBF urges MoRTH to revise WPI linking factor, flags highway project risks",
@@ -5184,15 +5202,6 @@
      "at": "2026-12-11T00:30:00.000Z",
      "firstSeenAt": "2026-12-11T03:19:32.476Z",
      "term": "infrastructure"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/columns/india-must-harden-critical-infrastructure-against-ai-driven-cyberattacks-126121001248_1.html",
-     "title": "India must harden critical infrastructure against AI-driven cyberattacks",
-     "url": "https://www.business-standard.com/opinion/columns/india-must-harden-critical-infrastructure-against-ai-driven-cyberattacks-126121001248_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T16:36:47.000Z",
-     "firstSeenAt": "2026-12-11T00:22:11.518Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -5265,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T04:31:43.795Z"
+ "generatedAt": "2026-12-29T05:05:16.772Z"
 }
