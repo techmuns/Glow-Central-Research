@@ -4537,6 +4537,12 @@
    "why": "SiMa.ai is a US-based startup (headquartered in San Jose), not an Indian private company",
    "method": "auto",
    "checkedAt": "2026-12-28T16:11:18.629Z"
+  },
+  "inin2027": {
+   "name": "In India In 2027",
+   "why": "This is a listicle headline about stocks to buy, not a specific startup funding or acquisition deal.",
+   "method": "auto",
+   "checkedAt": "2026-12-29T05:13:00.164Z"
   }
  },
  "notFound": {
@@ -5296,8 +5302,13 @@
     "at": "2026-12-29T04:11:22.342Z",
     "result": "not-found",
     "why": "Sources only contain the headline with no details on what UNMANND actually does"
+   },
+   "inin2027": {
+    "name": "In India In 2027",
+    "at": "2026-12-29T05:13:00.164Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-29T04:11:22.342Z"
+  "lastRunAt": "2026-12-29T05:13:00.164Z"
  }
 }
