@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T07:30:25.899Z",
+ "newsCapturedAt": "2026-12-29T07:50:26.201Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 97,
+   "count": 98,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/immigration/south-korea-eases-visa-rules-for-indians-with-hdfc-icici-sbi-credit-cards-126122900402_1.html",
+     "title": "South Korea eases visa rules for Indians with HDFC, ICICI, SBI credit cards",
+     "url": "https://www.business-standard.com/immigration/south-korea-eases-visa-rules-for-indians-with-hdfc-icici-sbi-credit-cards-126122900402_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-29T07:18:25.000Z",
+     "firstSeenAt": "2026-12-29T07:50:26.201Z",
+     "term": "credit cards"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/sbi-restores-digital-banking-services-including-yono-upi-after-hours-long-outage-amid-cybersecurity-incidents-details-11798514806291.html",
      "title": "SBI restores digital banking services including YONO, UPI after hours-long outage amid cybersecurity incidents | Details",
@@ -268,15 +277,6 @@
      "at": "2026-12-23T14:47:23.000Z",
      "firstSeenAt": "2026-12-23T15:50:27.533Z",
      "term": "fintech"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/upi-mdr-rollout-date-finance-ministry-updates-rajya-sabha-on-proposed-merchant-charges-heres-what-to-know-11798008746491.html",
-     "title": "UPI MDR rollout date: Finance Ministry updates Rajya Sabha on proposed merchant charges – here's what to know",
-     "url": "https://www.livemint.com/money/personal-finance/upi-mdr-rollout-date-finance-ministry-updates-rajya-sabha-on-proposed-merchant-charges-heres-what-to-know-11798008746491.html",
-     "publisher": "Mint",
-     "at": "2026-12-23T07:58:09.000Z",
-     "firstSeenAt": "2026-12-23T08:50:32.670Z",
-     "term": "UPI"
     }
    ]
   },
@@ -3948,8 +3948,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 58,
+   "count": 59,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/industry/news/india-electronics-exports-to-cross-60-bn-in-fy27-as-manufacturing-shifts-126122900302_1.html",
+     "title": "India electronics exports to cross $60 bn in FY27 as manufacturing shifts",
+     "url": "https://www.business-standard.com/industry/news/india-electronics-exports-to-cross-60-bn-in-fy27-as-manufacturing-shifts-126122900302_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-29T06:40:50.000Z",
+     "firstSeenAt": "2026-12-29T07:50:26.201Z",
+     "term": "manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/ieema-seeks-25-000-cr-electrical-equipment-manufacturing-mission-in-budget-126122801044_1.html",
      "title": "IEEMA seeks ₹25,000 cr electrical equipment manufacturing mission in Budget",
@@ -4210,15 +4219,6 @@
      "at": "2026-12-16T13:28:40.000Z",
      "firstSeenAt": "2026-12-16T13:58:36.525Z",
      "term": "Auto component"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/tata-motors-pv-plans-rs-4000-crore-sanand-investment-capacity-expansion-126121600731_1.html",
-     "title": "Tata Motors PV to invest ₹4,000 cr in new manufacturing unit in Sanand",
-     "url": "https://www.business-standard.com/companies/news/tata-motors-pv-plans-rs-4000-crore-sanand-investment-capacity-expansion-126121600731_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T09:52:13.000Z",
-     "firstSeenAt": "2026-12-16T12:33:25.734Z",
-     "term": "manufacturing"
     }
    ]
   },
@@ -5274,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T07:31:33.596Z"
+ "generatedAt": "2026-12-29T07:51:34.780Z"
 }
