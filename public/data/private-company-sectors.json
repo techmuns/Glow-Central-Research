@@ -4556,6 +4556,12 @@
    "why": "This is a listicle headline about stocks to buy, not a specific startup funding or acquisition deal.",
    "method": "auto",
    "checkedAt": "2026-12-29T05:13:00.164Z"
+  },
+  "premierexplosives": {
+   "name": "Premier Explosives",
+   "why": "This is a listed public company receiving a government order, not a startup funding deal",
+   "method": "auto",
+   "checkedAt": "2026-12-29T11:13:51.234Z"
   }
  },
  "notFound": {
@@ -5337,8 +5343,13 @@
     "name": "Mellow Care",
     "at": "2026-12-29T09:11:26.349Z",
     "result": "found"
+   },
+   "premierexplosives": {
+    "name": "Premier Explosives",
+    "at": "2026-12-29T11:13:51.234Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-29T09:11:26.349Z"
+  "lastRunAt": "2026-12-29T11:13:51.234Z"
  }
 }
