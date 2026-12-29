@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-28T23:50:25.005Z",
+ "newsCapturedAt": "2026-12-29T00:50:32.446Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/more-retail-turns-to-quick-commerce-for-growth-11798451862274.html",
+     "title": "More Retail turns to quick commerce for growth, delays IPO plans",
+     "url": "https://www.livemint.com/companies/more-retail-turns-to-quick-commerce-for-growth-11798451862274.html",
+     "publisher": "Mint",
+     "at": "2026-12-29T00:30:12.000Z",
+     "firstSeenAt": "2026-12-29T00:50:32.446Z",
+     "term": "quick commerce"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/time-to-bet-on-local-again-zerodhas-nikhil-kamath-on-why-buyers-may-ditch-amazon-flipkart-for-independent-brands-11798460578492.html",
      "title": "'Time to bet on local again': Zerodha's Nikhil Kamath on why buyers may ditch Amazon, Flipkart for independent brands",
@@ -543,15 +552,6 @@
      "at": "2026-12-10T02:33:13.000Z",
      "firstSeenAt": "2026-12-10T03:07:40.721Z",
      "term": "Quick commerce"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/creator-affiliate-programmes-ecommerce-myntra-meesho-amazon-snapdeal-11796798730180.html",
-     "title": "Beyond likes and views, e-commerce firms want creators to deliver sales",
-     "url": "https://www.livemint.com/companies/creator-affiliate-programmes-ecommerce-myntra-meesho-amazon-snapdeal-11796798730180.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T00:10:49.000Z",
-     "firstSeenAt": "2026-12-10T01:55:59.884Z",
-     "term": "e-commerce"
     }
    ]
   },
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 464,
+   "count": 465,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/japans-ai-trade-shifts-toward-small-cap-software-cyber-firms-11798501621682.html",
+     "title": "Japan’s AI Trade Shifts Toward Small-Cap Software, Cyber Firms",
+     "url": "https://www.livemint.com/market/japans-ai-trade-shifts-toward-small-cap-software-cyber-firms-11798501621682.html",
+     "publisher": "Mint",
+     "at": "2026-12-28T23:47:01.000Z",
+     "firstSeenAt": "2026-12-29T00:50:32.446Z",
+     "term": "AI"
+    },
     {
      "id": "business-standard:www.business-standard.com/world-news/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law-126122801253_1.html",
      "title": "Trump will not sign China AI chip bill but will let it become law",
@@ -1597,15 +1606,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-25T14:58:44.000Z",
      "firstSeenAt": "2026-12-25T15:50:34.701Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/unacademy-co-founders-roman-saini-sumit-jain-launch-longshot-capital-rs-700-cr-fund-to-back-ai-and-deeptech-startups-11798203187162.html",
-     "title": "Unacademy co-founders Roman Saini, Sumit Jain launch Longshot Capital;  ₹700 cr fund to back AI and deeptech startups",
-     "url": "https://www.livemint.com/companies/news/unacademy-co-founders-roman-saini-sumit-jain-launch-longshot-capital-rs-700-cr-fund-to-back-ai-and-deeptech-startups-11798203187162.html",
-     "publisher": "Mint",
-     "at": "2026-12-25T13:35:50.000Z",
-     "firstSeenAt": "2026-12-25T13:50:25.959Z",
      "term": "AI"
     }
    ]
@@ -5265,5 +5265,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-28T23:51:35.119Z"
+ "generatedAt": "2026-12-29T00:51:59.605Z"
 }
