@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T02:31:31.621Z",
+ "newsCapturedAt": "2026-12-29T02:50:33.116Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2401,8 +2401,17 @@
    ]
   },
   "Traveltech": {
-   "count": 43,
+   "count": 44,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/world-news/us-strikes-on-cuba-hit-air-travel-across-americas-faa-extends-flight-curbs-126122900038_1.html",
+     "title": "US strikes on Cuba hit air travel across Americas, FAA extends flight curbs",
+     "url": "https://www.business-standard.com/world-news/us-strikes-on-cuba-hit-air-travel-across-americas-faa-extends-flight-curbs-126122900038_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-29T02:16:18.000Z",
+     "firstSeenAt": "2026-12-29T02:50:33.116Z",
+     "term": "air travel"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-s-medical-tourism-grows-as-hospitals-diversify-overseas-markets-126122801188_1.html",
      "title": "India's medical tourism grows as hospitals diversify overseas markets",
@@ -2661,15 +2670,6 @@
      "url": "https://economictimes.indiatimes.com/industry/services/hotels-/-restaurants/chalet-hotels-plans-50-boost-to-workforce-by-2030-in-india-expansion-ceo-says/articleshow/136364444.cms",
      "publisher": "Economic Times",
      "at": "2026-12-02T07:38:10.000Z",
-     "firstSeenAt": "2026-12-02T10:04:53.210Z",
-     "term": "Hotels"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/chalet-hotels-plans-50-boost-to-workforce-by-2030-in-india-expansion-ceo-126120200435_1.html",
-     "title": "Chalet Hotels plans 50% boost to workforce by 2030 in India expansion: CEO",
-     "url": "https://www.business-standard.com/companies/news/chalet-hotels-plans-50-boost-to-workforce-by-2030-in-india-expansion-ceo-126120200435_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T07:30:27.000Z",
      "firstSeenAt": "2026-12-02T10:04:53.210Z",
      "term": "Hotels"
     }
@@ -5265,5 +5265,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T02:32:39.038Z"
+ "generatedAt": "2026-12-29T02:51:44.388Z"
 }
