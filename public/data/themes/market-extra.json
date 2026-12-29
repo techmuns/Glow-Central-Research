@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-29T11:03:11.132Z",
+ "generatedAt": "2026-12-29T11:17:34.563Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
- "wanted": 123,
- "read": 0,
+ "wanted": 124,
+ "read": 1,
  "skipped": 123,
  "stopped": null,
  "failed": [],
@@ -2689,6 +2689,27 @@
    "firstCloseDate": "2025-12-29",
    "notes": {},
    "readAt": "2026-12-29T08:01:32.328Z"
+  },
+  "AIRFLOA": {
+   "key": "AIRFLOA",
+   "ticker": "AIRFLOA",
+   "name": "Airfloa Rail Technology Ltd",
+   "url": "https://www.screener.in/company/544516/consolidated/",
+   "basis": "consolidated",
+   "marketCapCr": 983,
+   "cmp": 410,
+   "pe": 18.8,
+   "peNote": null,
+   "pbNote": null,
+   "bookValue": 110,
+   "pb": 3.73,
+   "change1d": 1.07,
+   "change1m": -11.7,
+   "return6m": 27.5,
+   "priceDate": "2026-12-29",
+   "firstCloseDate": "2025-12-29",
+   "notes": {},
+   "readAt": "2026-12-29T11:17:34.562Z"
   }
  }
 }
