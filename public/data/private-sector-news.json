@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T12:30:43.351Z",
+ "newsCapturedAt": "2026-12-29T12:50:25.316Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3718,8 +3718,17 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 25,
+   "count": 26,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/gujarat-man-hides-nearly-3000-liquor-bottles-under-toilet-madhapar-police-seize-stock-worth-over-rs-10-lakh-ahead-of-new-years-eve/art",
+     "title": "Guj man hides 3,000 liquor bottles under toilet",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/gujarat-man-hides-nearly-3000-liquor-bottles-under-toilet-madhapar-police-seize-stock-worth-over-rs-10-lakh-ahead-of-new-years-eve/articleshow/137140230.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T12:36:44.000Z",
+     "firstSeenAt": "2026-12-29T12:50:25.316Z",
+     "term": "liquor"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/scotch-whisky-row-cbic-advises-provisional-clearance-of-india-uk-imports-against-bond/articleshow/137111898.cms",
      "title": "CBIC advises Scotch whisky import clearance",
@@ -5274,5 +5283,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T12:31:51.027Z"
+ "generatedAt": "2026-12-29T12:51:56.609Z"
 }
