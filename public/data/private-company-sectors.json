@@ -4752,9 +4752,9 @@
    },
    "theseveranceshortfallskillmatics": {
     "name": "The Severance Shortfall, Skillmatics",
-    "at": "2026-12-22T13:25:48.259Z",
+    "at": "2026-12-29T14:11:20.555Z",
     "result": "not-found",
-    "why": "Sources describe an insurtech company (Coverfox) unrelated to the headline's named companies, no clear info on The Severance Shortfall or Skillmatics' business"
+    "why": "Sources describe unrelated topics (Coverfox insurtech, layoffs) and do not specify what Skillmatics' ₹600 Cr deal entails"
    },
    "aiinfra": {
     "name": "AI infra venture",
@@ -5350,6 +5350,6 @@
     "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-29T11:13:51.234Z"
+  "lastRunAt": "2026-12-29T14:11:20.555Z"
  }
 }
