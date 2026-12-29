@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T18:00:28.142Z",
+ "newsCapturedAt": "2026-12-29T18:58:48.831Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 99,
+   "count": 100,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/credit-card-rewards-are-cashback-points-and-vouchers-making-you-spend-more-how-to-know-if-the-benefits-are-worth-it-11798558261260.html",
+     "title": "Credit card rewards: Are cashback, points and vouchers making you spend more? How to know if the benefits are worth it",
+     "url": "https://www.livemint.com/money/personal-finance/credit-card-rewards-are-cashback-points-and-vouchers-making-you-spend-more-how-to-know-if-the-benefits-are-worth-it-11798558261260.html",
+     "publisher": "Mint",
+     "at": "2026-12-29T18:03:26.000Z",
+     "firstSeenAt": "2026-12-29T18:58:48.831Z",
+     "term": "Credit card"
+    },
     {
      "id": "mint:www.livemint.com/money/stop-using-upi-apps-for-7-days-and-your-bank-statement-will-quietly-expose-a-spending-habit-you-didn-t-know-existed-11798537734725.html",
      "title": "Stop using UPI apps for 7 days, and your bank statement will quietly expose a spending habit you didn’t know existed",
@@ -268,15 +277,6 @@
      "at": "2026-12-23T16:51:14.000Z",
      "firstSeenAt": "2026-12-23T17:50:31.258Z",
      "term": "NBFC"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/upi-mdr-rollout-remains-on-hold-no-fresh-implementation-date-yet/articleshow/136989810.cms",
-     "title": "UPI MDR rollout on hold, no new date set yet",
-     "url": "https://economictimes.indiatimes.com/industry/banking/finance/upi-mdr-rollout-remains-on-hold-no-fresh-implementation-date-yet/articleshow/136989810.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-23T15:54:53.000Z",
-     "firstSeenAt": "2026-12-23T16:50:26.147Z",
-     "term": "UPI"
     }
    ]
   },
@@ -1336,8 +1336,26 @@
    ]
   },
   "AI": {
-   "count": 468,
+   "count": 470,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach-11798570446119.html",
+     "title": "Google says hacker stole code of two Gemini AI models in data breach",
+     "url": "https://www.livemint.com/companies/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach-11798570446119.html",
+     "publisher": "Mint",
+     "at": "2026-12-29T18:54:05.000Z",
+     "firstSeenAt": "2026-12-29T18:58:48.831Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/world/us/hacking-a-bank-with-ai-can-now-cost-less-than-a-takeout-dinner-what-that-means-for-your-accounts/articleshow/137146693.cms",
+     "title": "Hacking a bank with AI costs just $30",
+     "url": "https://economictimes.indiatimes.com/world/us/hacking-a-bank-with-ai-can-now-cost-less-than-a-takeout-dinner-what-that-means-for-your-accounts/articleshow/137146693.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T17:50:13.000Z",
+     "firstSeenAt": "2026-12-29T18:58:48.831Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/world/us/12-countries-including-canada-poland-and-the-uk-urge-households-to-keep-emergency-cash-amid-ai-cyberattack-fears-which-essential-services-are-",
      "title": "12 countries on alert over AI cyberattacks",
@@ -1588,24 +1606,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-26T02:19:32.000Z",
      "firstSeenAt": "2026-12-26T02:50:30.649Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/economy-news/china-to-speed-up-ai-data-rules-and-build-national-data-market-5773172",
-     "title": "China to speed up AI data rules and build national data market",
-     "url": "https://in.investing.com/news/economy-news/china-to-speed-up-ai-data-rules-and-build-national-data-market-5773172",
-     "publisher": "Investing.com",
-     "at": "2026-12-25T22:42:11.000Z",
-     "firstSeenAt": "2026-12-26T12:50:29.534Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/tech-news/criminal-mastermind-or-maths-whizz-how-ai-confounded-us-all-in-2026-126122600011_1.html",
-     "title": "Criminal mastermind or maths whizz? How AI confounded us all in 2026",
-     "url": "https://www.business-standard.com/technology/tech-news/criminal-mastermind-or-maths-whizz-how-ai-confounded-us-all-in-2026-126122600011_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T19:07:02.000Z",
-     "firstSeenAt": "2026-12-25T19:55:39.758Z",
      "term": "AI"
     }
    ]
@@ -5283,5 +5283,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T18:01:42.169Z"
+ "generatedAt": "2026-12-29T18:59:59.891Z"
 }
