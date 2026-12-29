@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T15:30:38.573Z",
+ "newsCapturedAt": "2026-12-29T15:50:26.512Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,8 +1336,26 @@
    ]
   },
   "AI": {
-   "count": 466,
+   "count": 468,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/world/us/12-countries-including-canada-poland-and-the-uk-urge-households-to-keep-emergency-cash-amid-ai-cyberattack-fears-which-essential-services-are-",
+     "title": "12 countries on alert over AI cyberattacks",
+     "url": "https://economictimes.indiatimes.com/world/us/12-countries-including-canada-poland-and-the-uk-urge-households-to-keep-emergency-cash-amid-ai-cyberattack-fears-which-essential-services-are-most-vulnerable-and-what-should-you-protect/articleshow/137143024.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T14:44:46.000Z",
+     "firstSeenAt": "2026-12-29T15:50:26.512Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach/articleshow/137144031.cms",
+     "title": "Google says attacker stole code of Gemini AI models",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach/articleshow/137144031.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T14:38:44.000Z",
+     "firstSeenAt": "2026-12-29T15:50:26.512Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/harsh-goenka-says-factories-battery-storage-drug-discovery-agriculture-will-see-ai-revolution-identifies-8-industries-headed-for-major",
      "title": "Harsh Goenka maps AI's next big moves",
@@ -1588,24 +1606,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-25T19:07:02.000Z",
      "firstSeenAt": "2026-12-25T19:55:39.758Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/columns/ai-s-growing-power-why-humanity-has-no-precedent-for-what-comes-next-126122500856_1.html",
-     "title": "AI's growing power: Why humanity has no precedent for what comes next",
-     "url": "https://www.business-standard.com/opinion/columns/ai-s-growing-power-why-humanity-has-no-precedent-for-what-comes-next-126122500856_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T17:37:26.000Z",
-     "firstSeenAt": "2026-12-25T18:59:21.359Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/china-warns-of-chaos-if-trump-signs-ai-chip-export-control-bill-126122500814_1.html",
-     "title": "China warns of 'chaos' if Trump signs AI chip export control Bill",
-     "url": "https://www.business-standard.com/world-news/china-warns-of-chaos-if-trump-signs-ai-chip-export-control-bill-126122500814_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T16:58:51.000Z",
-     "firstSeenAt": "2026-12-25T17:50:23.381Z",
      "term": "AI"
     }
    ]
@@ -4507,8 +4507,17 @@
    ]
   },
   "Financial Services": {
-   "count": 125,
+   "count": 126,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/investing-in-2027-5-investment-options-indian-investors-should-watch-from-mutual-funds-to-gold-etfs-list-11798555566840.html",
+     "title": "Investing in 2027? 5 investment options Indian investors should watch - from mutual funds to gold ETFs; list",
+     "url": "https://www.livemint.com/money/personal-finance/investing-in-2027-5-investment-options-indian-investors-should-watch-from-mutual-funds-to-gold-etfs-list-11798555566840.html",
+     "publisher": "Mint",
+     "at": "2026-12-29T15:37:10.000Z",
+     "firstSeenAt": "2026-12-29T15:50:26.512Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/checking-your-mutual-fund-app-every-day-makes-you-poorer-see-how-3-minutes-on-your-screen-costs-you-lakhs-over-time-11798547955110.html",
      "title": "Checking your mutual fund app every day makes you poorer: See how 3 minutes on your screen costs you lakhs over time",
@@ -4769,15 +4778,6 @@
      "at": "2026-12-21T09:03:25.000Z",
      "firstSeenAt": "2026-12-21T09:16:38.523Z",
      "term": "AMFI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/category-iii-aif-record-inflows-sifs-emerging-competition-126122100375_1.html",
-     "title": "Record money flows into Category III AIFs, but SIFs are closing in",
-     "url": "https://www.business-standard.com/markets/news/category-iii-aif-record-inflows-sifs-emerging-competition-126122100375_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-21T07:43:39.000Z",
-     "firstSeenAt": "2026-12-21T08:50:33.248Z",
-     "term": "AIFs"
     }
    ]
   },
@@ -5283,5 +5283,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T15:31:47.256Z"
+ "generatedAt": "2026-12-29T15:51:42.017Z"
 }
