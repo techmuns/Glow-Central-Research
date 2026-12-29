@@ -2492,6 +2492,19 @@
    "confidence": "medium",
    "note": "Established private conglomerate, not a startup. The ~$700 Mn structured equity/road-asset monetisation funds the promoter family buyout (same transaction as rows billionaire and pvkrishnareddy). No startup sector fits well; B2G reflects its government EPC work (my judgement, not stated in the quote"
   },
+  "mellowcare": {
+   "name": "Mellow Care",
+   "sector": "Fintech",
+   "subsector": "Insurtech",
+   "businessModel": "B2C",
+   "what": "Provides pet insurance and pet care health plans covering veterinary consultations and surgery",
+   "url": "https://tracxn.com/d/companies/mellow-care/___SQg6FRPJkLc42DOPRh1Pojuk37d5YdkS9TdyBMnom0",
+   "publisher": "tracxn.com",
+   "quote": "Provider of pet care plans including veterinary consultations and surgery coverage",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-29T09:11:26.349Z"
+  },
   "metamob": {
    "name": "MetaMob",
    "sector": "Media & Entertainment",
@@ -5319,8 +5332,13 @@
     "at": "2026-12-29T08:11:26.627Z",
     "result": "not-found",
     "why": "Sources only give the headline without describing what Resolven actually does"
+   },
+   "mellowcare": {
+    "name": "Mellow Care",
+    "at": "2026-12-29T09:11:26.349Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-29T08:11:26.627Z"
+  "lastRunAt": "2026-12-29T09:11:26.349Z"
  }
 }
