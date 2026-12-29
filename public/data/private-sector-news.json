@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T10:30:23.922Z",
+ "newsCapturedAt": "2026-12-29T10:50:35.442Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 98,
+   "count": 99,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/stop-using-upi-apps-for-7-days-and-your-bank-statement-will-quietly-expose-a-spending-habit-you-didn-t-know-existed-11798537734725.html",
+     "title": "Stop using UPI apps for 7 days, and your bank statement will quietly expose a spending habit you didn’t know existed",
+     "url": "https://www.livemint.com/money/stop-using-upi-apps-for-7-days-and-your-bank-statement-will-quietly-expose-a-spending-habit-you-didn-t-know-existed-11798537734725.html",
+     "publisher": "Mint",
+     "at": "2026-12-29T09:58:28.000Z",
+     "firstSeenAt": "2026-12-29T10:50:35.442Z",
+     "term": "UPI"
+    },
     {
      "id": "business-standard:www.business-standard.com/immigration/south-korea-eases-visa-rules-for-indians-with-hdfc-icici-sbi-credit-cards-126122900402_1.html",
      "title": "South Korea eases visa rules for Indians with HDFC, ICICI, SBI credit cards",
@@ -268,15 +277,6 @@
      "at": "2026-12-23T15:54:53.000Z",
      "firstSeenAt": "2026-12-23T16:50:26.147Z",
      "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/mintoak-raman-khanduja-fintech-bank-merchant-payments-apps-global-expansion-ipo-126122301242_1.html",
-     "title": "How Mintoak turned a shopkeeper's notebook into a global fintech business",
-     "url": "https://www.business-standard.com/companies/start-ups/mintoak-raman-khanduja-fintech-bank-merchant-payments-apps-global-expansion-ipo-126122301242_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T14:47:23.000Z",
-     "firstSeenAt": "2026-12-23T15:50:27.533Z",
-     "term": "fintech"
     }
    ]
   },
@@ -4931,8 +4931,17 @@
    ]
   },
   "Infrastructure": {
-   "count": 45,
+   "count": 46,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/gadkaris-two-bills-on-highway-land-acquisition-and-traffic-violations-sent-to-parliamentary-panel/articleshow/13713638",
+     "title": "Gadkari's two bills on highway land acquisition and traffic violations sent to parliamentary panel",
+     "url": "https://economictimes.indiatimes.com/industry/transportation/roadways/gadkaris-two-bills-on-highway-land-acquisition-and-traffic-violations-sent-to-parliamentary-panel/articleshow/137136383.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T10:22:03.000Z",
+     "firstSeenAt": "2026-12-29T10:50:35.442Z",
+     "term": "highway"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/bonds/union-bank-of-india-eyes-1-billion-infrastructure-bond-sale-bankers-say/articleshow/137126908.cms",
      "title": "Union Bank of India eyes $1 billion infrastructure bond sale, bankers say",
@@ -5193,15 +5202,6 @@
      "at": "2026-12-11T14:11:55.000Z",
      "firstSeenAt": "2026-12-11T16:04:47.956Z",
      "term": "highway"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/funding/banking-infrastructure-startup-tbx-raises-30-million-led-by-shravin-mittals-unbound/articleshow/136631548.cms",
-     "title": "Banking infrastructure startup TBX raises $30m",
-     "url": "https://economictimes.indiatimes.com/tech/funding/banking-infrastructure-startup-tbx-raises-30-million-led-by-shravin-mittals-unbound/articleshow/136631548.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-11T00:30:00.000Z",
-     "firstSeenAt": "2026-12-11T03:19:32.476Z",
-     "term": "infrastructure"
     }
    ]
   },
@@ -5274,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T10:31:53.353Z"
+ "generatedAt": "2026-12-29T10:51:49.481Z"
 }
