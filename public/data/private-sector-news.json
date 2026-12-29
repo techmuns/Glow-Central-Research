@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T06:30:52.083Z",
+ "newsCapturedAt": "2026-12-29T06:50:36.318Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4223,8 +4223,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 63,
+   "count": 64,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/markets/news/crude-oil-prices-fall-as-prospects-of-us-iran-talks-offset-supply-risks-126122900255_1.html",
+     "title": "Crude oil prices fall as prospects of US-Iran talks offset supply risks",
+     "url": "https://www.business-standard.com/markets/news/crude-oil-prices-fall-as-prospects-of-us-iran-talks-offset-supply-risks-126122900255_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-29T05:45:58.000Z",
+     "firstSeenAt": "2026-12-29T06:50:36.318Z",
+     "term": "Crude oil"
+    },
     {
      "id": "mint:www.livemint.com/companies/people/chief-financial-officer-of-vedanta-oil-and-gas-steps-down-who-is-arpit-mundra-and-why-did-he-resign-11798518307473.html",
      "title": "Chief Financial Officer of Vedanta Oil and Gas steps down - Who is Arpit Mundra, and why did he resign?",
@@ -4485,15 +4494,6 @@
      "at": "2026-12-17T04:46:42.000Z",
      "firstSeenAt": "2026-12-17T05:27:17.285Z",
      "term": "upstream"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/reliance-enters-venezuelas-oil-exploration-and-production-sector-with-7-5-billion-project-alongside-repsol-ongc-11797477735318.html",
-     "title": "Reliance enters Venezuela's oil exploration and production sector with $7.5 billion project alongside Repsol, ONGC",
-     "url": "https://www.livemint.com/companies/news/reliance-enters-venezuelas-oil-exploration-and-production-sector-with-7-5-billion-project-alongside-repsol-ongc-11797477735318.html",
-     "publisher": "Mint",
-     "at": "2026-12-17T03:30:49.000Z",
-     "firstSeenAt": "2026-12-17T05:27:17.285Z",
-     "term": "oil exploration"
     }
    ]
   },
@@ -5274,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T06:32:08.520Z"
+ "generatedAt": "2026-12-29T06:51:43.409Z"
 }
