@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-29T05:30:20.183Z",
+ "newsCapturedAt": "2026-12-29T05:50:31.376Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1643,8 +1643,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 30,
+   "count": 31,
    "items": [
+    {
+     "id": "business-standard:www.business-standard.com/india-news/indian-seafarer-killed-in-drone-strike-on-antigua-barbuda-flagged-vessel-126122900202_1.html",
+     "title": "Indian seafarer killed in drone strike on Antigua & Barbuda-flagged vessel",
+     "url": "https://www.business-standard.com/india-news/indian-seafarer-killed-in-drone-strike-on-antigua-barbuda-flagged-vessel-126122900202_1.html",
+     "publisher": "Business Standard",
+     "at": "2026-12-29T04:57:41.000Z",
+     "firstSeenAt": "2026-12-29T05:50:31.376Z",
+     "term": "drone"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/india/indian-seafarer-killed-after-drone-attack-on-antigua-and-barbuda-flagged-vessel-carrying-17-indians/articleshow/137127650.cms",
      "title": "Indian killed in drone attack on foreign vessel",
@@ -1903,15 +1912,6 @@
      "url": "https://www.business-standard.com/companies/news/intuitive-surgical-to-invest-820-crore-in-tamil-nadu-robotics-unit-126113000468_1.html",
      "publisher": "Business Standard",
      "at": "2026-11-30T08:24:54.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "robotics"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/start-ups/companies-start-ups-ripik-ai-raises-14-million-series-b-gaja-capital-industrial-ai-robotics-126112900349_1.html",
-     "title": "Ripik.ai raises $14 mn to take its factory vision AI into robotics",
-     "url": "https://www.business-standard.com/companies/start-ups/companies-start-ups-ripik-ai-raises-14-million-series-b-gaja-capital-industrial-ai-robotics-126112900349_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-29T23:34:41.000Z",
      "firstSeenAt": "2026-12-01T05:57:18.528Z",
      "term": "robotics"
     }
@@ -4223,7 +4223,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 62,
+   "count": 63,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/people/chief-financial-officer-of-vedanta-oil-and-gas-steps-down-who-is-arpit-mundra-and-why-did-he-resign-11798518307473.html",
@@ -4242,6 +4242,15 @@
      "at": "2026-12-29T04:01:49.000Z",
      "firstSeenAt": "2026-12-29T05:04:06.268Z",
      "term": "Oil & Gas"
+    },
+    {
+     "id": "investing:in.investing.com/news/commodities-news/crude-oil-drops-as-investors-assess-prospects-of-a-usiran-diplomatic-breakthrough-5774538",
+     "title": "Crude Oil Drops As Investors Assess Prospects Of A US-Iran Diplomatic Breakthrough",
+     "url": "https://in.investing.com/news/commodities-news/crude-oil-drops-as-investors-assess-prospects-of-a-usiran-diplomatic-breakthrough-5774538",
+     "publisher": "Investing.com",
+     "at": "2026-12-28T23:01:03.000Z",
+     "firstSeenAt": "2026-12-29T05:50:31.376Z",
+     "term": "Crude Oil"
     },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/gail-seeks-partner-companies-for-lng-ship-to-ship-transfer/articleshow/137120520.cms",
@@ -4485,15 +4494,6 @@
      "at": "2026-12-17T03:30:49.000Z",
      "firstSeenAt": "2026-12-17T05:27:17.285Z",
      "term": "oil exploration"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/reliance-industries-ongc-repsol-ink-pact-for-venezuelan-crude-oil/articleshow/136807477.cms",
-     "title": "Reliance, ONGC, Repsol ink deal for Venezuela oil",
-     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/reliance-industries-ongc-repsol-ink-pact-for-venezuelan-crude-oil/articleshow/136807477.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-17T02:47:53.000Z",
-     "firstSeenAt": "2026-12-17T08:36:31.159Z",
-     "term": "ONGC"
     }
    ]
   },
@@ -5274,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-29T05:31:40.400Z"
+ "generatedAt": "2026-12-29T05:51:39.138Z"
 }
