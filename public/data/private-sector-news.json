@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 104,
+   "count": 103,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/epfo-3-0-delayed-upi-and-atm-based-pf-withdrawals-miss-december-2026-target-when-will-new-facilities-launch-in-2027-11798616127756.html",
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T09:53:52.257Z"
+ "generatedAt": "2026-12-30T09:55:59.548Z"
 }
