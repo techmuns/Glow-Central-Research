@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T02:30:51.794Z",
+ "newsCapturedAt": "2026-12-30T02:50:31.131Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 101,
+   "count": 102,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/credit-card-year-end-checklist-2026-8-things-you-should-review-before-your-january-2027-statement-11798385408498.html",
@@ -25,6 +25,15 @@
      "at": "2026-12-29T18:03:26.000Z",
      "firstSeenAt": "2026-12-29T18:58:48.831Z",
      "term": "Credit card"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/policy/rbi-gives-nbfcs-more-flexibility-in-proposed-branch-closure-rules/articleshow/137142723.cms",
+     "title": "RBI eases proposed NBFC branch closure rules",
+     "url": "https://economictimes.indiatimes.com/news/economy/policy/rbi-gives-nbfcs-more-flexibility-in-proposed-branch-closure-rules/articleshow/137142723.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T14:07:37.000Z",
+     "firstSeenAt": "2026-12-30T02:50:31.131Z",
+     "term": "NBFC"
     },
     {
      "id": "mint:www.livemint.com/money/stop-using-upi-apps-for-7-days-and-your-bank-statement-will-quietly-expose-a-spending-habit-you-didn-t-know-existed-11798537734725.html",
@@ -267,15 +276,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-24T04:07:59.000Z",
      "firstSeenAt": "2026-12-24T04:54:22.233Z",
-     "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/relief-for-merchants-upi-mdr-rollout-for-transactions-above-rs-2-000-put-on-hold-no-fresh-date-announced-yet-11798046480519.html",
-     "title": "Relief for merchants? UPI MDR rollout for transactions above  ₹2,000 put on hold; no fresh date announced yet",
-     "url": "https://www.livemint.com/money/relief-for-merchants-upi-mdr-rollout-for-transactions-above-rs-2-000-put-on-hold-no-fresh-date-announced-yet-11798046480519.html",
-     "publisher": "Mint",
-     "at": "2026-12-23T17:31:26.000Z",
-     "firstSeenAt": "2026-12-23T17:50:31.258Z",
      "term": "UPI"
     }
    ]
@@ -1336,8 +1336,26 @@
    ]
   },
   "AI": {
-   "count": 471,
+   "count": 473,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/fbi-to-investigate-as-google-says-hacker-stole-software-code-from-recently-released-ai-models-11798598159619.html",
+     "title": "FBI to investigate as Google says hacker stole software code from recently released AI models",
+     "url": "https://www.livemint.com/companies/news/fbi-to-investigate-as-google-says-hacker-stole-software-code-from-recently-released-ai-models-11798598159619.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T02:44:45.000Z",
+     "firstSeenAt": "2026-12-30T02:50:31.131Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/defence/parakram-prashast-launched-indias-first-ai-equipped-coast-guard-patrol-vessels-to-take-on-smuggling-piracy-coastal-threats/articleshow/137",
+     "title": "Parakram & Prashast: Coast Guard's AI upgrade",
+     "url": "https://economictimes.indiatimes.com/news/defence/parakram-prashast-launched-indias-first-ai-equipped-coast-guard-patrol-vessels-to-take-on-smuggling-piracy-coastal-threats/articleshow/137155582.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-30T01:50:37.000Z",
+     "firstSeenAt": "2026-12-30T02:50:31.131Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/elon-musk-mark-zuckerberg-sam-altman-among-tech-ceos-to-testify-before-democrat-controlled-congress-on-ai-11798593810361.html",
      "title": "Elon Musk, Mark Zuckerberg, Sam Altman among tech CEOs to testify before Democrat-controlled Congress on AI",
@@ -1589,24 +1607,6 @@
      "at": "2026-12-26T11:36:50.000Z",
      "firstSeenAt": "2026-12-26T11:50:27.517Z",
      "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
-     "title": "Transline Technologies IPO opens soon: Key dates, price band, review, other news as AI company cash flow turns positive",
-     "url": "https://www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
-     "publisher": "Mint",
-     "at": "2026-12-26T05:51:55.000Z",
-     "firstSeenAt": "2026-12-26T06:50:31.547Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/ai-girlfriends-vs-sophie-rain-after-earning-121m-onlyfans-creator-blames-artificial-intelligence-for-losing-revenue-11798260000144.html",
-     "title": "AI girlfriends vs Sophie Rain: After earning $121m, OnlyFans creator blames artificial intelligence for losing revenue",
-     "url": "https://www.livemint.com/money/ai-girlfriends-vs-sophie-rain-after-earning-121m-onlyfans-creator-blames-artificial-intelligence-for-losing-revenue-11798260000144.html",
-     "publisher": "Mint",
-     "at": "2026-12-26T04:49:54.000Z",
-     "firstSeenAt": "2026-12-26T05:50:27.862Z",
-     "term": "artificial intelligence"
     }
    ]
   },
@@ -4507,7 +4507,7 @@
    ]
   },
   "Financial Services": {
-   "count": 126,
+   "count": 127,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/investing-in-2027-5-investment-options-indian-investors-should-watch-from-mutual-funds-to-gold-etfs-list-11798555566840.html",
@@ -4517,6 +4517,15 @@
      "at": "2026-12-29T15:37:10.000Z",
      "firstSeenAt": "2026-12-29T15:50:26.512Z",
      "term": "mutual funds"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/policy/rbi-gives-nbfcs-more-flexibility-in-proposed-branch-closure-rules/articleshow/137142723.cms",
+     "title": "RBI eases proposed NBFC branch closure rules",
+     "url": "https://economictimes.indiatimes.com/news/economy/policy/rbi-gives-nbfcs-more-flexibility-in-proposed-branch-closure-rules/articleshow/137142723.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-29T14:07:37.000Z",
+     "firstSeenAt": "2026-12-30T02:50:31.131Z",
+     "term": "NBFC"
     },
     {
      "id": "mint:www.livemint.com/money/checking-your-mutual-fund-app-every-day-makes-you-poorer-see-how-3-minutes-on-your-screen-costs-you-lakhs-over-time-11798547955110.html",
@@ -4769,15 +4778,6 @@
      "at": "2026-12-21T10:38:51.000Z",
      "firstSeenAt": "2026-12-21T10:50:29.328Z",
      "term": "mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/nse-jio-platforms-lg-electronics-could-enter-large-cap-club-in-amfi-rejig-2027-check-full-list-11797841936552.html",
-     "title": "NSE, Jio Platforms, LG Electronics could enter large-cap club in AMFI rejig 2027; check full list",
-     "url": "https://www.livemint.com/market/stock-market-news/nse-jio-platforms-lg-electronics-could-enter-large-cap-club-in-amfi-rejig-2027-check-full-list-11797841936552.html",
-     "publisher": "Mint",
-     "at": "2026-12-21T09:03:25.000Z",
-     "firstSeenAt": "2026-12-21T09:16:38.523Z",
-     "term": "AMFI"
     }
    ]
   },
@@ -5283,5 +5283,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T02:32:04.723Z"
+ "generatedAt": "2026-12-30T02:51:39.189Z"
 }
