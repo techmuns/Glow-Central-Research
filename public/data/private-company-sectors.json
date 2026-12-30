@@ -1275,6 +1275,19 @@
    "confidence": "high",
    "note": "TechCrunch dates the $40 Mn Series E to 19 January 2021; the table's row is from Inc42's 22-27 February roundup."
   },
+  "dvarai": {
+   "name": "Dvar AI",
+   "sector": "AI",
+   "subsector": "Application Layer (Health Tech)",
+   "businessModel": "B2C",
+   "what": "An AI-powered empathetic wellbeing coach offering personalized guidance for holistic health and wellness",
+   "url": "https://www.dvarai.com/",
+   "publisher": "dvarai.com",
+   "quote": "Your Empathetic AI Wellbeing Coach — Personalized AI-powered guidance for your holistic health and wellness journey",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-30T05:11:18.915Z"
+  },
   "earthenenergy": {
    "name": "EarthEn Energy",
    "sector": "Cleantech",
@@ -5388,8 +5401,13 @@
     "name": "Praptham Tech",
     "at": "2026-12-29T18:11:15.719Z",
     "result": "not-a-startup-deal"
+   },
+   "dvarai": {
+    "name": "Dvar AI",
+    "at": "2026-12-30T05:11:18.915Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2026-12-29T18:11:15.719Z"
+  "lastRunAt": "2026-12-30T05:11:18.915Z"
  }
 }
