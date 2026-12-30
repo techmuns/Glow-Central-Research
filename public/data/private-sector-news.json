@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T10:30:46.318Z",
+ "newsCapturedAt": "2026-12-30T10:50:37.506Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 90,
+   "count": 91,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/telangana-keeps-evs-100-per-cent-tax-free-till-dec-2027-after-2-33-lakh-vehicles-enjoyed-waiver-costing-rs-2-577-crore-11798623517548.html",
+     "title": "Telangana keeps EVs 100% tax-free till Dec 2027 after 2.33 lakh vehicles enjoyed waiver costing  ₹2,577 crore",
+     "url": "https://www.livemint.com/money/telangana-keeps-evs-100-per-cent-tax-free-till-dec-2027-after-2-33-lakh-vehicles-enjoyed-waiver-costing-rs-2-577-crore-11798623517548.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T10:08:19.000Z",
+     "firstSeenAt": "2026-12-30T10:50:37.506Z",
+     "term": "EVs"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/solar-industries-wins-3-400-crore-defence-export-orders-what-investors-need-to-know-11798617894062.html",
      "title": "Solar Industries wins  ₹3,400 crore defence export orders: What investors need to know",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-22T13:57:45.000Z",
      "firstSeenAt": "2026-12-22T14:50:28.741Z",
      "term": "EV"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/auto/jsw-group-ev-plant-singur-rs-45000-crore-investment-tata-nano-west-bengal-126122200684_1.html",
-     "title": "JSW eyes Singur for EV plant 18 years after Tata Motors' Nano pullout",
-     "url": "https://www.business-standard.com/industry/auto/jsw-group-ev-plant-singur-rs-45000-crore-investment-tata-nano-west-bengal-126122200684_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T09:50:35.000Z",
-     "firstSeenAt": "2026-12-22T10:50:28.782Z",
-     "term": "EV"
     }
    ]
   },
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 474,
+   "count": 475,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/policy/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity/articleshow/13716598",
+     "title": "Govt bars some uploads to unapproved AI platforms",
+     "url": "https://economictimes.indiatimes.com/news/economy/policy/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity/articleshow/137165988.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-30T09:52:46.000Z",
+     "firstSeenAt": "2026-12-30T10:50:37.506Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/humans-are-so-stupid-meta-ai-chief-alexandr-wang-apologises-over-ableist-slur-provocative-remarks-about-ai-replacing-peop",
      "title": "Meta AI chief Wang apologises over ableist slur",
@@ -1597,15 +1606,6 @@
      "publisher": "Mint",
      "at": "2026-12-27T12:16:31.000Z",
      "firstSeenAt": "2026-12-27T12:50:23.530Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
-     "title": "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?",
-     "url": "https://www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
-     "publisher": "Mint",
-     "at": "2026-12-27T05:04:29.000Z",
-     "firstSeenAt": "2026-12-27T05:09:41.073Z",
      "term": "AI"
     }
    ]
@@ -4507,8 +4507,17 @@
    ]
   },
   "Financial Services": {
-   "count": 125,
+   "count": 126,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/sebis-big-mutual-fund-changes-in-2026-new-rules-on-costs-schemes-and-investor-protection-what-could-change-in-2027-11798620033149.html",
+     "title": "SEBI's big mutual fund changes in 2026: New rules on costs, schemes and investor protection; what could change in 2027?",
+     "url": "https://www.livemint.com/money/personal-finance/sebis-big-mutual-fund-changes-in-2026-new-rules-on-costs-schemes-and-investor-protection-what-could-change-in-2027-11798620033149.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T09:57:24.000Z",
+     "firstSeenAt": "2026-12-30T10:50:37.506Z",
+     "term": "mutual fund"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/investing-in-2027-5-investment-options-indian-investors-should-watch-from-mutual-funds-to-gold-etfs-list-11798555566840.html",
      "title": "Investing in 2027? 5 investment options Indian investors should watch - from mutual funds to gold ETFs; list",
@@ -4769,15 +4778,6 @@
      "at": "2026-12-21T13:59:56.000Z",
      "firstSeenAt": "2026-12-21T14:50:28.760Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/top-5-multi-cap-mutual-funds-that-outperformed-the-category-and-peers-in-2026-with-top-returns-exceeding-20-11797847681078.html",
-     "title": "Top 5 multi-cap mutual funds that outperformed the category and peers in 2026, with top returns exceeding 20%",
-     "url": "https://www.livemint.com/money/top-5-multi-cap-mutual-funds-that-outperformed-the-category-and-peers-in-2026-with-top-returns-exceeding-20-11797847681078.html",
-     "publisher": "Mint",
-     "at": "2026-12-21T10:38:51.000Z",
-     "firstSeenAt": "2026-12-21T10:50:29.328Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T10:31:51.962Z"
+ "generatedAt": "2026-12-30T10:51:50.461Z"
 }
