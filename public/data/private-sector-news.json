@@ -2419,7 +2419,7 @@
    ]
   },
   "Traveltech": {
-   "count": 42,
+   "count": 41,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/indias-hotel-boom-moves-upmarket-luxury-rooms-to-triple-in-2027/articleshow/137150891.cms",
@@ -4241,7 +4241,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 65,
+   "count": 64,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/crudes-price-tag-could-shrink-by-30-over-the-next-few-quarters-to-63-72/articleshow/137138612.cms",
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T07:01:35.306Z"
+ "generatedAt": "2026-12-30T07:17:42.381Z"
 }
