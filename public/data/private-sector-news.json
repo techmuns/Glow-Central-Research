@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T01:55:32.245Z",
+ "newsCapturedAt": "2026-12-30T01:57:19.957Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 100,
+   "count": 101,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/credit-card-year-end-checklist-2026-8-things-you-should-review-before-your-january-2027-statement-11798385408498.html",
+     "title": "Credit card year-end checklist 2026: 8 things you should review before your January 2027 statement",
+     "url": "https://www.livemint.com/money/personal-finance/credit-card-year-end-checklist-2026-8-things-you-should-review-before-your-january-2027-statement-11798385408498.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T01:06:07.000Z",
+     "firstSeenAt": "2026-12-30T01:57:19.957Z",
+     "term": "Credit card"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/credit-card-rewards-are-cashback-points-and-vouchers-making-you-spend-more-how-to-know-if-the-benefits-are-worth-it-11798558261260.html",
      "title": "Credit card rewards: Are cashback, points and vouchers making you spend more? How to know if the benefits are worth it",
@@ -268,15 +277,6 @@
      "at": "2026-12-23T17:31:26.000Z",
      "firstSeenAt": "2026-12-23T17:50:31.258Z",
      "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/columns/bank-bonds-could-squeeze-nbfc-funding-unless-investors-price-risk-fairly-126122301446_1.html",
-     "title": "Bank bonds could squeeze NBFC funding unless investors price risk fairly",
-     "url": "https://www.business-standard.com/opinion/columns/bank-bonds-could-squeeze-nbfc-funding-unless-investors-price-risk-fairly-126122301446_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T16:51:14.000Z",
-     "firstSeenAt": "2026-12-23T17:50:31.258Z",
-     "term": "NBFC"
     }
    ]
   },
@@ -1336,8 +1336,26 @@
    ]
   },
   "AI": {
-   "count": 469,
+   "count": 471,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/elon-musk-mark-zuckerberg-sam-altman-among-tech-ceos-to-testify-before-democrat-controlled-congress-on-ai-11798593810361.html",
+     "title": "Elon Musk, Mark Zuckerberg, Sam Altman among tech CEOs to testify before Democrat-controlled Congress on AI",
+     "url": "https://www.livemint.com/companies/news/elon-musk-mark-zuckerberg-sam-altman-among-tech-ceos-to-testify-before-democrat-controlled-congress-on-ai-11798593810361.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T01:34:57.000Z",
+     "firstSeenAt": "2026-12-30T01:57:19.957Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/ai-trade-faces-tougher-test-as-street-seeks-winners-beyond-tech/articleshow/137155400.cms",
+     "title": "AI trade faces tougher test as Street seeks winners beyond tech",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/ai-trade-faces-tougher-test-as-street-seeks-winners-beyond-tech/articleshow/137155400.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-30T01:21:35.000Z",
+     "firstSeenAt": "2026-12-30T01:57:19.957Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach-11798570446119.html",
      "title": "Google says hacker stole code of two Gemini AI models in data breach",
@@ -1589,24 +1607,6 @@
      "at": "2026-12-26T04:49:54.000Z",
      "firstSeenAt": "2026-12-26T05:50:27.862Z",
      "term": "artificial intelligence"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/us-markets-could-slowing-down-ai-make-anthropic-billions-why-its-2027-safety-bet-could-be-a-major-business-opportunity-11798251440932.html",
-     "title": "US Markets: Could slowing down AI make Anthropic billions? Why its 2027 safety bet could be a major business opportunity",
-     "url": "https://www.livemint.com/market/stock-market-news/us-markets-could-slowing-down-ai-make-anthropic-billions-why-its-2027-safety-bet-could-be-a-major-business-opportunity-11798251440932.html",
-     "publisher": "Mint",
-     "at": "2026-12-26T03:11:16.000Z",
-     "firstSeenAt": "2026-12-26T03:50:28.558Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/mid-and-smallcap-it-firms-outpace-top-tier-peers-as-ai-services-fuel-growth/articleshow/137051481.cms",
-     "title": "Mid- and smallcap IT firms outpace top-tier peers as AI services fuel growth",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/mid-and-smallcap-it-firms-outpace-top-tier-peers-as-ai-services-fuel-growth/articleshow/137051481.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-26T02:19:32.000Z",
-     "firstSeenAt": "2026-12-26T02:50:30.649Z",
-     "term": "AI"
     }
    ]
   },
@@ -5283,5 +5283,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T01:56:43.173Z"
+ "generatedAt": "2026-12-30T01:58:38.970Z"
 }
