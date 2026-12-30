@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T16:50:34.570Z",
+ "newsCapturedAt": "2026-12-30T17:00:29.191Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1345,7 +1345,7 @@
    ]
   },
   "AI": {
-   "count": 476,
+   "count": 475,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/world/money/is-your-money-safe-in-the-bank-a-fed-official-warns-ai-apps-linked-to-your-account-could-trigger-bank-runs-think-before-connecting-them/art",
@@ -5301,5 +5301,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T16:51:53.929Z"
+ "generatedAt": "2026-12-30T17:01:43.674Z"
 }
