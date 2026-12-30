@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-30T02:33:53.254Z",
+ "generatedAt": "2026-12-30T02:48:02.719Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
- "wanted": 124,
- "read": 19,
- "skipped": 105,
+ "wanted": 125,
+ "read": 1,
+ "skipped": 124,
  "stopped": null,
  "failed": [],
  "companies": {
@@ -2713,6 +2713,31 @@
    "firstCloseDate": "2025-12-30",
    "notes": {},
    "readAt": "2026-12-29T23:51:54.935Z"
+  },
+  "SDE": {
+   "key": "SDE",
+   "ticker": "SDE",
+   "name": "Sagar Defence Engineering Ltd",
+   "url": "https://www.screener.in/company/SDE/consolidated/",
+   "basis": "consolidated",
+   "marketCapCr": 21630,
+   "cmp": null,
+   "pe": null,
+   "peNote": "Screener prints no P/E (a loss, or no earnings to divide by)",
+   "pbNote": "Screener prints no book value for this company yet",
+   "bookValue": null,
+   "pb": null,
+   "change1d": null,
+   "change1m": null,
+   "return6m": null,
+   "priceDate": null,
+   "firstCloseDate": null,
+   "notes": {
+    "change1d": "fewer than two daily closes",
+    "pe": "Screener prints no P/E (a loss, or no earnings to divide by)",
+    "pb": "Screener prints no book value for this company yet"
+   },
+   "readAt": "2026-12-30T02:48:02.718Z"
   }
  }
 }
