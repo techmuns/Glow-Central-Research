@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T04:44:04.132Z",
+ "newsCapturedAt": "2026-12-30T05:06:11.528Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 473,
+   "count": 474,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/meta-ai-chief-alexandr-wang-apologises-after-facing-backlash-over-we-are-such-retards-humans-are-stupid-remark-11798605538428.html",
+     "title": "Meta AI chief Alexandr Wang apologises after facing backlash over ‘We are such retards, humans are stupid’ remark",
+     "url": "https://www.livemint.com/companies/news/meta-ai-chief-alexandr-wang-apologises-after-facing-backlash-over-we-are-such-retards-humans-are-stupid-remark-11798605538428.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T04:46:11.000Z",
+     "firstSeenAt": "2026-12-30T05:06:11.528Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/fbi-to-investigate-as-google-says-hacker-stole-software-code-from-recently-released-ai-models-11798598159619.html",
      "title": "FBI to investigate as Google says hacker stole software code from recently released AI models",
@@ -1597,15 +1606,6 @@
      "publisher": "Mint",
      "at": "2026-12-26T16:42:34.000Z",
      "firstSeenAt": "2026-12-26T16:50:37.120Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/why-masayoshi-sons-500-billion-data-center-bet-is-getting-tested-by-unit-ipo-pause-11798280842896.html",
-     "title": "SoftBank hits pause on SB Energy IPO as Masayoshi Son’s $500 billion AI dream runs into a funding hurdle",
-     "url": "https://www.livemint.com/companies/news/why-masayoshi-sons-500-billion-data-center-bet-is-getting-tested-by-unit-ipo-pause-11798280842896.html",
-     "publisher": "Mint",
-     "at": "2026-12-26T11:36:50.000Z",
-     "firstSeenAt": "2026-12-26T11:50:27.517Z",
      "term": "AI"
     }
    ]
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T04:45:16.264Z"
+ "generatedAt": "2026-12-30T05:07:24.024Z"
 }
