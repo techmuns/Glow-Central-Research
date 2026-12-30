@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T09:30:26.694Z",
+ "newsCapturedAt": "2026-12-30T09:50:29.937Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 103,
+   "count": 104,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/epfo-3-0-delayed-upi-and-atm-based-pf-withdrawals-miss-december-2026-target-when-will-new-facilities-launch-in-2027-11798616127756.html",
+     "title": "EPFO 3.0 delayed: UPI and ATM-based PF withdrawals miss December 2026 target; when will new facilities launch in 2027?",
+     "url": "https://www.livemint.com/money/personal-finance/epfo-3-0-delayed-upi-and-atm-based-pf-withdrawals-miss-december-2026-target-when-will-new-facilities-launch-in-2027-11798616127756.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T08:49:28.000Z",
+     "firstSeenAt": "2026-12-30T09:50:29.937Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/whatsapp-sim-binding-upi-alerts-cyber-fraud-compensation-online-shopping-8-new-money-rules-from-1-january-2027-11798606118131.html",
      "title": "WhatsApp SIM binding, UPI alerts, cyber fraud compensation, online shopping: 8 new money rules from 1 January 2027",
@@ -268,15 +277,6 @@
      "at": "2026-12-24T16:30:09.000Z",
      "firstSeenAt": "2026-12-24T16:50:41.557Z",
      "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html",
-     "title": "How IPO-bound PhonePe become a profitable fintech firm in H-1FY27? Check expected timeline, issue size, dividend policy",
-     "url": "https://www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html",
-     "publisher": "Mint",
-     "at": "2026-12-24T09:39:40.000Z",
-     "firstSeenAt": "2026-12-24T09:50:23.495Z",
-     "term": "fintech"
     }
    ]
   },
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 474,
+   "count": 475,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/international/world-news/humans-are-so-stupid-meta-ai-chief-alexandr-wang-apologises-over-ableist-slur-provocative-remarks-about-ai-replacing-peop",
+     "title": "Meta AI chief Wang apologises over ableist slur",
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/humans-are-so-stupid-meta-ai-chief-alexandr-wang-apologises-over-ableist-slur-provocative-remarks-about-ai-replacing-people/articleshow/137164379.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-30T08:52:00.000Z",
+     "firstSeenAt": "2026-12-30T09:50:29.937Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/power/tata-power-enters-2027-with-3-8-gw-data-centre-pipeline-amid-ai-boom/articleshow/137163125.cms",
      "title": "Tata Power's 3.8 GW pipeline bets big on AI boom",
@@ -1597,15 +1606,6 @@
      "publisher": "Mint",
      "at": "2026-12-27T05:04:29.000Z",
      "firstSeenAt": "2026-12-27T05:09:41.073Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/people/spacexs-ai-expansion-faces-a-1-trillion-hurdle-can-elon-musk-pull-it-off-key-challenges-and-potential-payoffs-11798341102814.html",
-     "title": "SpaceX's AI expansion faces a $1 trillion hurdle | Can Elon Musk pull it off? Key challenges and potential payoffs",
-     "url": "https://www.livemint.com/companies/people/spacexs-ai-expansion-faces-a-1-trillion-hurdle-can-elon-musk-pull-it-off-key-challenges-and-potential-payoffs-11798341102814.html",
-     "publisher": "Mint",
-     "at": "2026-12-27T03:50:47.000Z",
-     "firstSeenAt": "2026-12-27T05:04:42.762Z",
      "term": "AI"
     }
    ]
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T09:31:38.254Z"
+ "generatedAt": "2026-12-30T09:51:45.025Z"
 }
