@@ -5418,8 +5418,14 @@
     "name": "Dvar AI",
     "at": "2026-12-30T05:11:18.915Z",
     "result": "found"
+   },
+   "additional26infangoral": {
+    "name": "Additional 26% In Fang Oral",
+    "at": "2026-12-30T09:11:24.630Z",
+    "result": "not-found",
+    "why": "Sources only mention the acquisition headline, not what Fang Oral actually makes or does"
    }
   },
-  "lastRunAt": "2026-12-30T08:11:19.325Z"
+  "lastRunAt": "2026-12-30T09:11:24.630Z"
  }
 }
