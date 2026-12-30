@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T12:01:26.277Z",
+ "newsCapturedAt": "2026-12-30T12:30:47.340Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2419,7 +2419,7 @@
    ]
   },
   "Traveltech": {
-   "count": 41,
+   "count": 40,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/indias-hotel-boom-moves-upmarket-luxury-rooms-to-triple-in-2027/articleshow/137150891.cms",
@@ -5301,5 +5301,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T12:02:43.427Z"
+ "generatedAt": "2026-12-30T12:31:57.941Z"
 }
