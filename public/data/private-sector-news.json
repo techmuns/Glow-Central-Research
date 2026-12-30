@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T03:30:29.168Z",
+ "newsCapturedAt": "2026-12-30T03:50:28.714Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1918,8 +1918,17 @@
    ]
   },
   "Deeptech": {
-   "count": 27,
+   "count": 28,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/bengalurubased-deeptech-startup-minus-zero-to-wind-down-operations-after-five-years-announces-co-founder-here-s-why-11798601067784.html",
+     "title": "Bengaluru-based deeptech startup Minus Zero to wind down operations after five years, announces co-founder: Here’s why",
+     "url": "https://www.livemint.com/companies/news/bengalurubased-deeptech-startup-minus-zero-to-wind-down-operations-after-five-years-announces-co-founder-here-s-why-11798601067784.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T03:33:55.000Z",
+     "firstSeenAt": "2026-12-30T03:50:28.714Z",
+     "term": "deeptech"
+    },
     {
      "id": "mint:www.livemint.com/companies/how-yournest-is-building-an-anti-hype-deeptech-portfolio-around-chips-energy-and-factories-11798447880315.html",
      "title": "How YourNest is building an anti-hype deeptech portfolio around chips, energy and factories",
@@ -5283,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T03:31:40.895Z"
+ "generatedAt": "2026-12-30T03:51:40.690Z"
 }
