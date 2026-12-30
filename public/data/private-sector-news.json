@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T17:30:25.970Z",
+ "newsCapturedAt": "2026-12-30T17:50:36.717Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 101,
+   "count": 102,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/travelling-to-south-korea-these-3-credit-cards-can-save-you-from-submitting-itr-for-visa-from-january-4-11798650597979.html",
+     "title": "Travelling to South Korea? These 3 credit cards can save you from submitting ITR for visa from January 4",
+     "url": "https://www.livemint.com/money/personal-finance/travelling-to-south-korea-these-3-credit-cards-can-save-you-from-submitting-itr-for-visa-from-january-4-11798650597979.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T17:38:49.000Z",
+     "firstSeenAt": "2026-12-30T17:50:36.717Z",
+     "term": "credit cards"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/epfo-3-0-delayed-upi-and-atm-based-pf-withdrawals-miss-december-2026-target-when-will-new-facilities-launch-in-2027-11798616127756.html",
      "title": "EPFO 3.0 delayed: UPI and ATM-based PF withdrawals miss December 2026 target; when will new facilities launch in 2027?",
@@ -267,15 +276,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-25T04:11:23.000Z",
      "firstSeenAt": "2026-12-25T05:09:21.741Z",
-     "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/personal-finance/upi-fraud-losses-rising-common-upi-scams-prevention-rbi-rules-compensation-126122401351_1.html",
-     "title": "UPI fraud losses surpass FY26 levels: How to keep your money safe online",
-     "url": "https://www.business-standard.com/finance/personal-finance/upi-fraud-losses-rising-common-upi-scams-prevention-rbi-rules-compensation-126122401351_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T16:30:09.000Z",
-     "firstSeenAt": "2026-12-24T16:50:41.557Z",
      "term": "UPI"
     }
    ]
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 26,
+   "count": 25,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/best-performing-mutual-funds-in-india-in-last-1-year-all-top-5-schemes-from-healthcare-sector-check-returns-in-2026-11798615764449.html",
@@ -1332,21 +1332,21 @@
      "at": "2026-12-01T06:57:07.000Z",
      "firstSeenAt": "2026-12-01T08:48:29.851Z",
      "term": "Healthcare"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/budget/news/healthcare-sector-seeks-cheaper-loans-for-expansion-execs-meet-rbi-guv-126113001494_1.html",
-     "title": "Healthcare sector seeks cheaper loans for expansion, execs meet RBI guv",
-     "url": "https://www.business-standard.com/budget/news/healthcare-sector-seeks-cheaper-loans-for-expansion-execs-meet-rbi-guv-126113001494_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-30T17:38:41.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Healthcare"
     }
    ]
   },
   "AI": {
-   "count": 475,
+   "count": 476,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/world/us/google-gemini-ai-hack-could-china-or-russia-get-googles-latest-ai-technology-were-gemini-4-models-and-users-personal-data-compromised/articles",
+     "title": "Google AI hack: Did China steal its latest code?",
+     "url": "https://economictimes.indiatimes.com/world/us/google-gemini-ai-hack-could-china-or-russia-get-googles-latest-ai-technology-were-gemini-4-models-and-users-personal-data-compromised/articleshow/137176174.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-30T16:55:04.000Z",
+     "firstSeenAt": "2026-12-30T17:50:36.717Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/world/money/is-your-money-safe-in-the-bank-a-fed-official-warns-ai-apps-linked-to-your-account-could-trigger-bank-runs-think-before-connecting-them/art",
      "title": "AI cyberattacks put banks on high alert",
@@ -1606,15 +1606,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-28T02:35:01.000Z",
      "firstSeenAt": "2026-12-28T03:50:27.859Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/stock-market-news/google-rolls-out-gemini-safeguards-as-ai-encryption-fears-rattle-wall-street-5773212",
-     "title": "Google rolls out Gemini safeguards as AI encryption fears rattle Wall Street",
-     "url": "https://in.investing.com/news/stock-market-news/google-rolls-out-gemini-safeguards-as-ai-encryption-fears-rattle-wall-street-5773212",
-     "publisher": "Investing.com",
-     "at": "2026-12-27T17:04:09.000Z",
-     "firstSeenAt": "2026-12-28T00:50:26.085Z",
      "term": "AI"
     }
    ]
@@ -5301,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T17:31:44.294Z"
+ "generatedAt": "2026-12-30T17:51:56.034Z"
 }
