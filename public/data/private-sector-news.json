@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T08:30:26.067Z",
+ "newsCapturedAt": "2026-12-30T08:50:28.653Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 89,
+   "count": 90,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/solar-industries-wins-3-400-crore-defence-export-orders-what-investors-need-to-know-11798617894062.html",
+     "title": "Solar Industries wins  ₹3,400 crore defence export orders: What investors need to know",
+     "url": "https://www.livemint.com/companies/news/solar-industries-wins-3-400-crore-defence-export-orders-what-investors-need-to-know-11798617894062.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T08:29:13.000Z",
+     "firstSeenAt": "2026-12-30T08:50:28.653Z",
+     "term": "Solar"
+    },
     {
      "id": "business-standard:www.business-standard.com/markets/news/healthy-retail-demand-ev-adoption-support-outlook-for-automobiles-mofsl-126122900080_1.html",
      "title": "Healthy retail demand, EV adoption support outlook for automobiles: MOFSL",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-22T09:50:35.000Z",
      "firstSeenAt": "2026-12-22T10:50:28.782Z",
      "term": "EV"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/ndmc-to-assess-low-emission-zones-in-markets-prepare-ev-transition-roadmap/articleshow/136945344.cms",
-     "title": "NDMC to assess low-emission zones in markets, prepare EV transition roadmap",
-     "url": "https://economictimes.indiatimes.com/industry/renewables/ndmc-to-assess-low-emission-zones-in-markets-prepare-ev-transition-roadmap/articleshow/136945344.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-22T08:55:05.000Z",
-     "firstSeenAt": "2026-12-22T09:10:03.835Z",
-     "term": "EV"
     }
    ]
   },
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 473,
+   "count": 474,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/power/tata-power-enters-2027-with-3-8-gw-data-centre-pipeline-amid-ai-boom/articleshow/137163125.cms",
+     "title": "Tata Power's 3.8 GW pipeline bets big on AI boom",
+     "url": "https://economictimes.indiatimes.com/industry/energy/power/tata-power-enters-2027-with-3-8-gw-data-centre-pipeline-amid-ai-boom/articleshow/137163125.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-30T08:04:22.000Z",
+     "firstSeenAt": "2026-12-30T08:50:28.653Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/jobs/hr-policies-trends/indias-2027-jobs-test-can-labour-codes-protect-workers-as-ai-reshapes-work/articleshow/137160339.cms",
      "title": "Can labour codes protect workers amid AI fears",
@@ -1597,15 +1606,6 @@
      "publisher": "Mint",
      "at": "2026-12-27T03:50:47.000Z",
      "firstSeenAt": "2026-12-27T05:04:42.762Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/know-when-to-say-no-to-your-ai-agent-artificial-intelligence-in-2027-ai-personal-assistants-and-privacy-risks-jaspreet-bindra-aibeyond/a",
-     "title": "Know when to say no to your AI agent",
-     "url": "https://economictimes.indiatimes.com/ai/ai-insights/know-when-to-say-no-to-your-ai-agent-artificial-intelligence-in-2027-ai-personal-assistants-and-privacy-risks-jaspreet-bindra-aibeyond/articleshow/137073717.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-27T02:15:46.000Z",
-     "firstSeenAt": "2026-12-27T02:50:28.271Z",
      "term": "AI"
     }
    ]
@@ -4232,8 +4232,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 63,
+   "count": 64,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/q1-2027-gold-silver-crude-oil-and-bitcoin-forecast-200642072",
+     "title": "Q1 2027 Gold, Silver, Crude Oil, and Bitcoin Forecast",
+     "url": "https://in.investing.com/analysis/q1-2027-gold-silver-crude-oil-and-bitcoin-forecast-200642072",
+     "publisher": "Investing.com",
+     "at": "2026-12-30T07:50:00.000Z",
+     "firstSeenAt": "2026-12-30T08:50:28.653Z",
+     "term": "Crude Oil"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/crudes-price-tag-could-shrink-by-30-over-the-next-few-quarters-to-63-72/articleshow/137138612.cms",
      "title": "Crude oil's war premium is running out of fuel",
@@ -4494,15 +4503,6 @@
      "at": "2026-12-17T06:29:03.000Z",
      "firstSeenAt": "2026-12-17T06:48:14.362Z",
      "term": "oilfield"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/reliance-enters-venezuela-oil-production-with-ongc-repsol-in-new-pact-126121700232_1.html",
-     "title": "Reliance enters Venezuela oil production with ONGC, Repsol in new pact",
-     "url": "https://www.business-standard.com/companies/news/reliance-enters-venezuela-oil-production-with-ongc-repsol-in-new-pact-126121700232_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-17T04:52:12.000Z",
-     "firstSeenAt": "2026-12-17T05:27:17.285Z",
-     "term": "ONGC"
     }
    ]
   },
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T08:31:41.517Z"
+ "generatedAt": "2026-12-30T08:51:46.030Z"
 }
