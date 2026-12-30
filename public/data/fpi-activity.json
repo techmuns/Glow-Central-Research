@@ -8,9 +8,9 @@
     "financialYear": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=5"
   },
   "generator": "scripts/scrape-fpi-activity.mjs",
-  "capturedAt": "2026-12-30T14:30:54.311Z",
+  "capturedAt": "2026-12-30T17:30:58.259Z",
   "currency": "INR crore",
-  "asOn": "2026-12-29",
+  "asOn": "2026-12-30",
   "flowsAsOn": "2026-12-30",
   "reportingDates": [
     "2024-01-01",
@@ -749,12 +749,13 @@
     "2026-12-23",
     "2026-12-24",
     "2026-12-28",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
   ],
   "archive": {
-    "count": 3368,
+    "count": 3369,
     "oldest": "2011-09-30",
-    "newest": "2026-12-29"
+    "newest": "2026-12-30"
   },
   "levels": [
     {
@@ -1623,6 +1624,17 @@
       "gsecVrr": 1508.9,
       "sdlVrr": 0,
       "corpBondVrr": 146620,
+      "gsecLongTerm": null,
+      "layout": "single-line"
+    },
+    {
+      "date": "2026-12-30",
+      "gsec": 77264.84,
+      "sdl": 2906.214,
+      "corpBond": 120194,
+      "gsecVrr": 1508.9,
+      "sdlVrr": 0,
+      "corpBondVrr": 146648,
       "gsecLongTerm": null,
       "layout": "single-line"
     }
