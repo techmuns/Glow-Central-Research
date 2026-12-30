@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T15:00:22.798Z",
+ "newsCapturedAt": "2026-12-30T15:30:42.939Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 102,
+   "count": 101,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/epfo-3-0-delayed-upi-and-atm-based-pf-withdrawals-miss-december-2026-target-when-will-new-facilities-launch-in-2027-11798616127756.html",
@@ -5301,5 +5301,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T15:01:36.122Z"
+ "generatedAt": "2026-12-30T15:32:10.837Z"
 }
