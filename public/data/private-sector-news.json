@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T17:50:36.717Z",
+ "newsCapturedAt": "2026-12-30T18:00:29.276Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,7 +1336,7 @@
    ]
   },
   "AI": {
-   "count": 476,
+   "count": 475,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/world/us/google-gemini-ai-hack-could-china-or-russia-get-googles-latest-ai-technology-were-gemini-4-models-and-users-personal-data-compromised/articles",
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T17:51:56.034Z"
+ "generatedAt": "2026-12-30T18:01:38.964Z"
 }
