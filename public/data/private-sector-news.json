@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T07:30:28.273Z",
+ "newsCapturedAt": "2026-12-30T07:50:28.446Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 55,
+   "count": 56,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/dmartthe-nations-largest-supermarket-chain-is-facing-stiff-competition-from-the-emerging-e-commerce-players-11798609406875.html",
+     "title": "DMart…the nation's largest supermarket chain is facing stiff competition from the emerging e-commerce players…",
+     "url": "https://www.livemint.com/market/stock-market-news/dmartthe-nations-largest-supermarket-chain-is-facing-stiff-competition-from-the-emerging-e-commerce-players-11798609406875.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T07:12:19.000Z",
+     "firstSeenAt": "2026-12-30T07:50:28.446Z",
+     "term": "e-commerce"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/whatsapp-sim-binding-upi-alerts-cyber-fraud-compensation-online-shopping-8-new-money-rules-from-1-january-2027-11798606118131.html",
      "title": "WhatsApp SIM binding, UPI alerts, cyber fraud compensation, online shopping: 8 new money rules from 1 January 2027",
@@ -543,15 +552,6 @@
      "at": "2026-12-10T09:24:07.000Z",
      "firstSeenAt": "2026-12-10T10:43:36.370Z",
      "term": "Instamart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/dairy-shortage-hits-restaurants-cafes-and-bakeries-blinkit-instamart-cap-butter-and-ghee-purchases-11796887814833.html",
-     "title": "Dairy shortage hits restaurants, cafes and bakeries: Blinkit, Instamart cap butter and ghee purchases",
-     "url": "https://www.livemint.com/companies/dairy-shortage-hits-restaurants-cafes-and-bakeries-blinkit-instamart-cap-butter-and-ghee-purchases-11796887814833.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T07:39:22.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "Blinkit"
     }
    ]
   },
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 472,
+   "count": 473,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/jobs/hr-policies-trends/indias-2027-jobs-test-can-labour-codes-protect-workers-as-ai-reshapes-work/articleshow/137160339.cms",
+     "title": "Can labour codes protect workers amid AI fears",
+     "url": "https://economictimes.indiatimes.com/jobs/hr-policies-trends/indias-2027-jobs-test-can-labour-codes-protect-workers-as-ai-reshapes-work/articleshow/137160339.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-30T06:25:22.000Z",
+     "firstSeenAt": "2026-12-30T07:50:28.446Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/meta-ai-chief-alexandr-wang-apologises-after-facing-backlash-over-we-are-such-retards-humans-are-stupid-remark-11798605538428.html",
      "title": "Meta AI chief Alexandr Wang apologises after facing backlash over ‘We are such retards, humans are stupid’ remark",
@@ -1597,15 +1606,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-27T02:15:46.000Z",
      "firstSeenAt": "2026-12-27T02:50:28.271Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/639-crore-salary-hundreds-of-applicants-a-week-yet-ai-safety-jobs-still-can-t-find-enough-takers-here-s-why-11798300953643.html",
-     "title": "₹6.39 crore salary, hundreds of applicants a week; yet these AI jobs still can’t find enough takers — Here’s why",
-     "url": "https://www.livemint.com/companies/news/639-crore-salary-hundreds-of-applicants-a-week-yet-ai-safety-jobs-still-can-t-find-enough-takers-here-s-why-11798300953643.html",
-     "publisher": "Mint",
-     "at": "2026-12-26T16:42:34.000Z",
-     "firstSeenAt": "2026-12-26T16:50:37.120Z",
      "term": "AI"
     }
    ]
@@ -3966,7 +3966,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 57,
+   "count": 56,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-electronics-exports-to-cross-60-bn-in-fy27-as-manufacturing-shifts-126122900302_1.html",
@@ -4241,7 +4241,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 64,
+   "count": 63,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/crudes-price-tag-could-shrink-by-30-over-the-next-few-quarters-to-63-72/articleshow/137138612.cms",
@@ -5224,8 +5224,17 @@
    ]
   },
   "Retail": {
-   "count": 7,
+   "count": 8,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/dmartthe-nations-largest-supermarket-chain-is-facing-stiff-competition-from-the-emerging-e-commerce-players-11798609406875.html",
+     "title": "DMart…the nation's largest supermarket chain is facing stiff competition from the emerging e-commerce players…",
+     "url": "https://www.livemint.com/market/stock-market-news/dmartthe-nations-largest-supermarket-chain-is-facing-stiff-competition-from-the-emerging-e-commerce-players-11798609406875.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T07:12:19.000Z",
+     "firstSeenAt": "2026-12-30T07:50:28.446Z",
+     "term": "supermarket"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/retail/sports-retailers-gain-muscle-as-consumers-get-more-active-adidas-overtakes-puma-asics-posts-42-growth-in-fy26/articleshow/1370",
      "title": "Sports retailers gain muscle as consumers get active",
@@ -5292,5 +5301,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T07:31:37.225Z"
+ "generatedAt": "2026-12-30T07:51:40.166Z"
 }
