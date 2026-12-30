@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-30T08:31:41.974Z",
+ "generatedAt": "2026-12-30T08:48:58.555Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 125,
- "read": 0,
- "skipped": 125,
+ "read": 20,
+ "skipped": 105,
  "stopped": null,
  "failed": [],
  "companies": {
@@ -2241,7 +2241,7 @@
    "notes": {
     "change1d": "no close between 2026-12-16 and 2026-12-29"
    },
-   "readAt": "2026-12-30T02:32:20.556Z"
+   "readAt": "2026-12-30T08:47:19.089Z"
   },
   "KOTIC": {
    "key": "KOTIC",
@@ -2249,22 +2249,22 @@
    "name": "Kothari Industrial Corporation Ltd",
    "url": "https://www.screener.in/company/KOTIC/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1032,
-   "cmp": 95.6,
+   "marketCapCr": 995,
+   "cmp": 92.1,
    "pe": null,
    "peNote": "Screener prints no P/E (a loss, or no earnings to divide by)",
    "pbNote": null,
    "bookValue": 16.3,
-   "pb": 5.87,
-   "change1d": -1.74,
-   "change1m": -13.9,
-   "return6m": -38.6,
-   "priceDate": "2026-12-29",
+   "pb": 5.65,
+   "change1d": -2.67,
+   "change1m": -17.4,
+   "return6m": -41.3,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-30T02:32:28.601Z"
+   "readAt": "2026-12-30T08:47:27.359Z"
   },
   "MICEL": {
    "key": "MICEL",
@@ -2272,22 +2272,22 @@
    "name": "MIC Electronics Limited",
    "url": "https://www.screener.in/company/MICEL/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 830,
-   "cmp": 27.9,
+   "marketCapCr": 809,
+   "cmp": 27.2,
    "pe": null,
    "peNote": "Screener prints no P/E (a loss, or no earnings to divide by)",
    "pbNote": null,
    "bookValue": 15.5,
-   "pb": 1.8,
-   "change1d": 0.29,
-   "change1m": -22.8,
-   "return6m": -30.6,
-   "priceDate": "2026-12-29",
+   "pb": 1.75,
+   "change1d": -2.62,
+   "change1m": -23.3,
+   "return6m": -32.6,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-30T02:32:32.837Z"
+   "readAt": "2026-12-30T08:47:31.488Z"
   },
   "PRADPME": {
    "key": "PRADPME",
@@ -2295,20 +2295,20 @@
    "name": "Pradeep Metals Ltd",
    "url": "https://www.screener.in/company/PRADPME/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 900,
-   "cmp": 521,
-   "pe": 25.6,
+   "marketCapCr": 878,
+   "cmp": 508,
+   "pe": 25,
    "peNote": null,
    "pbNote": null,
    "bookValue": 103,
-   "pb": 5.06,
-   "change1d": -1.53,
-   "change1m": -11.8,
-   "return6m": -5.9,
-   "priceDate": "2026-12-29",
+   "pb": 4.93,
+   "change1d": -3.24,
+   "change1m": -14.9,
+   "return6m": -11.2,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {},
-   "readAt": "2026-12-30T02:32:36.804Z"
+   "readAt": "2026-12-30T08:47:35.650Z"
   },
   "RRPDEFENSE": {
    "key": "RRPDEFENSE",
@@ -2332,7 +2332,7 @@
     "change1d": "no close between 2026-12-21 and 2026-12-28",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-30T02:32:46.236Z"
+   "readAt": "2026-12-30T08:47:45.565Z"
   },
   "SKYWAYS": {
    "key": "SKYWAYS",
@@ -2340,22 +2340,22 @@
    "name": "Skyways Air Services Limited",
    "url": "https://www.screener.in/company/SKYWAYS/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1800,
-   "cmp": 124,
-   "pe": 32,
+   "marketCapCr": 1666,
+   "cmp": 115,
+   "pe": 29.7,
    "peNote": null,
    "pbNote": null,
    "bookValue": 50,
-   "pb": 2.48,
-   "change1d": 13.06,
-   "change1m": 7.2,
+   "pb": 2.3,
+   "change1d": -7.85,
+   "change1m": -0.7,
    "return6m": null,
-   "priceDate": "2026-12-29",
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2026-09-01",
    "notes": {
-    "return6m": "first close is 2026-09-01, under six months before 2026-12-29"
+    "return6m": "first close is 2026-09-01, under six months before 2026-12-30"
    },
-   "readAt": "2026-12-30T02:32:50.267Z"
+   "readAt": "2026-12-30T08:47:49.695Z"
   },
   "TIPCO": {
    "key": "TIPCO",
@@ -2363,20 +2363,20 @@
    "name": "Tipco Engineering India Ltd",
    "url": "https://www.screener.in/company/544740/",
    "basis": "standalone",
-   "marketCapCr": 901,
-   "cmp": 434,
-   "pe": 27.1,
+   "marketCapCr": 883,
+   "cmp": 425,
+   "pe": 26.6,
    "peNote": null,
    "pbNote": null,
    "bookValue": 56.2,
-   "pb": 7.72,
-   "change1d": -4.6,
-   "change1m": 4.5,
-   "return6m": 141.8,
-   "priceDate": "2026-12-29",
+   "pb": 7.56,
+   "change1d": -2.07,
+   "change1m": -1.1,
+   "return6m": 142.3,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2026-04-01",
    "notes": {},
-   "readAt": "2026-12-30T02:33:01.877Z"
+   "readAt": "2026-12-30T08:48:01.664Z"
   },
   "UNIMECH": {
    "key": "UNIMECH",
@@ -2384,20 +2384,20 @@
    "name": "Unimech Aerospace and Manufacturing Limited",
    "url": "https://www.screener.in/company/UNIMECH/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 9736,
-   "cmp": 1913,
-   "pe": 110,
+   "marketCapCr": 9778,
+   "cmp": 1921,
+   "pe": 111,
    "peNote": null,
    "pbNote": null,
    "bookValue": 157,
-   "pb": 12.18,
-   "change1d": -2.33,
-   "change1m": 3.4,
-   "return6m": 63.2,
-   "priceDate": "2026-12-29",
+   "pb": 12.24,
+   "change1d": 0.45,
+   "change1m": 3.1,
+   "return6m": 67.9,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {},
-   "readAt": "2026-12-30T02:33:09.974Z"
+   "readAt": "2026-12-30T08:48:09.874Z"
   },
   "GDIL": {
    "key": "GDIL",
@@ -2421,7 +2421,7 @@
     "return6m": "first close is 2026-02-18, under six months before 2026-04-06",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-30T02:33:27.419Z"
+   "readAt": "2026-12-30T08:48:27.856Z"
   },
   "JTLDEFENCE": {
    "key": "JTLDEFENCE",
@@ -2429,22 +2429,22 @@
    "name": "JTL Defence Ltd",
    "url": "https://www.screener.in/company/537254/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 337,
-   "cmp": 298,
+   "marketCapCr": 330,
+   "cmp": 292,
    "pe": null,
    "peNote": "Screener prints no P/E (a loss, or no earnings to divide by)",
    "pbNote": null,
    "bookValue": 141,
-   "pb": 2.11,
-   "change1d": -1.99,
+   "pb": 2.07,
+   "change1d": -2,
    "change1m": -34.3,
-   "return6m": -16.4,
-   "priceDate": "2026-12-29",
+   "return6m": -22,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2026-04-27",
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-30T02:33:37.150Z"
+   "readAt": "2026-12-30T08:48:37.768Z"
   },
   "KAVDEFENCE": {
    "key": "KAVDEFENCE",
@@ -2452,22 +2452,22 @@
    "name": "Kavveri Defence & Wireless Technologies Limited",
    "url": "https://www.screener.in/company/KAVDEFENCE/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 383,
-   "cmp": 63.8,
+   "marketCapCr": 366,
+   "cmp": 60.9,
    "pe": null,
    "peNote": "Screener prints no P/E (a loss, or no earnings to divide by)",
    "pbNote": null,
    "bookValue": 18.6,
-   "pb": 3.43,
-   "change1d": -1.47,
-   "change1m": -11.2,
-   "return6m": 0.3,
-   "priceDate": "2026-12-29",
+   "pb": 3.27,
+   "change1d": -4.5,
+   "change1m": -16.5,
+   "return6m": -4.7,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2026-12-30T02:33:41.113Z"
+   "readAt": "2026-12-30T08:48:41.932Z"
   },
   "KRISHNADEF": {
    "key": "KRISHNADEF",
@@ -2475,20 +2475,20 @@
    "name": "Krishna Defence",
    "url": "https://www.screener.in/company/KRISHNADEF/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 2095,
-   "cmp": 1401,
-   "pe": 42.1,
+   "marketCapCr": 2078,
+   "cmp": 1390,
+   "pe": 41.8,
    "peNote": null,
    "pbNote": null,
    "bookValue": 146,
-   "pb": 9.6,
-   "change1d": -2.7,
-   "change1m": 9.1,
-   "return6m": 16.1,
-   "priceDate": "2026-12-29",
+   "pb": 9.52,
+   "change1d": -0.81,
+   "change1m": 4.9,
+   "return6m": 16.6,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {},
-   "readAt": "2026-12-30T02:33:45.056Z"
+   "readAt": "2026-12-30T08:48:46.065Z"
   },
   "TANAA": {
    "key": "TANAA",
@@ -2496,20 +2496,20 @@
    "name": "Taneja Aerospace & Aviation Ltd-$",
    "url": "https://www.screener.in/company/TANAA/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 648,
-   "cmp": 254,
-   "pe": 29.2,
+   "marketCapCr": 628,
+   "cmp": 246,
+   "pe": 28.3,
    "peNote": null,
    "pbNote": null,
    "bookValue": 65.6,
-   "pb": 3.87,
-   "change1d": -0.86,
-   "change1m": -10.2,
-   "return6m": -12.8,
-   "priceDate": "2026-12-29",
+   "pb": 3.75,
+   "change1d": -3.03,
+   "change1m": -11.9,
+   "return6m": -17.8,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {},
-   "readAt": "2026-12-30T02:33:49.179Z"
+   "readAt": "2026-12-30T08:48:50.208Z"
   },
   "URAVIDEF": {
    "key": "URAVIDEF",
@@ -2517,20 +2517,20 @@
    "name": "Uravi Defence and Technology Limited",
    "url": "https://www.screener.in/company/URAVIDEF/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 102,
-   "cmp": 89.2,
-   "pe": 46,
+   "marketCapCr": 99.2,
+   "cmp": 87,
+   "pe": 44.8,
    "peNote": null,
    "pbNote": null,
    "bookValue": 46.6,
-   "pb": 1.91,
-   "change1d": -2.49,
-   "change1m": -9.3,
-   "return6m": -24.6,
-   "priceDate": "2026-12-29",
+   "pb": 1.87,
+   "change1d": -2.3,
+   "change1m": -10.8,
+   "return6m": -33.1,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {},
-   "readAt": "2026-12-30T02:33:53.254Z"
+   "readAt": "2026-12-30T08:48:54.488Z"
   },
   "TONBO": {
    "key": "TONBO",
@@ -2538,23 +2538,23 @@
    "name": "Tonbo Imaging India Limited",
    "url": "https://www.screener.in/company/TONBO/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 9815,
-   "cmp": 1713,
-   "pe": 117,
+   "marketCapCr": 9676,
+   "cmp": 1689,
+   "pe": 115,
    "peNote": null,
    "pbNote": "Screener prints no book value for this company yet",
    "bookValue": null,
    "pb": null,
-   "change1d": -1.67,
-   "change1m": 26.6,
+   "change1d": -1.87,
+   "change1m": 18.7,
    "return6m": null,
-   "priceDate": "2026-12-29",
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2026-10-23",
    "notes": {
-    "return6m": "first close is 2026-10-23, under six months before 2026-12-29",
+    "return6m": "first close is 2026-10-23, under six months before 2026-12-30",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-30T02:33:05.884Z"
+   "readAt": "2026-12-30T08:48:05.741Z"
   },
   "BHARATIDIL": {
    "key": "BHARATIDIL",
@@ -2579,7 +2579,7 @@
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-30T02:33:17.782Z"
+   "readAt": "2026-12-30T08:48:18.027Z"
   },
   "EASTINDIA": {
    "key": "EASTINDIA",
@@ -2629,20 +2629,20 @@
    "name": "C.E. Info Systems Limited",
    "url": "https://www.screener.in/company/MAPMYINDIA/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 4376,
-   "cmp": 798,
-   "pe": 28.3,
+   "marketCapCr": 4055,
+   "cmp": 740,
+   "pe": 26.3,
    "peNote": null,
    "pbNote": null,
    "bookValue": 177,
-   "pb": 4.51,
-   "change1d": -0.81,
-   "change1m": -1.9,
-   "return6m": -1.4,
-   "priceDate": "2026-12-29",
+   "pb": 4.18,
+   "change1d": -7.38,
+   "change1m": -9.8,
+   "return6m": -12.6,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {},
-   "readAt": "2026-12-30T02:32:24.672Z"
+   "readAt": "2026-12-30T08:47:23.236Z"
   },
   "ZETWERK": {
    "key": "ZETWERK",
@@ -2650,24 +2650,24 @@
    "name": "Zetwerk Manufacturing Businesses Limited",
    "url": "https://www.screener.in/company/ZETWERK/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 40178,
-   "cmp": 237,
+   "marketCapCr": 38383,
+   "cmp": 227,
    "pe": null,
    "peNote": "Screener prints no P/E (a loss, or no earnings to divide by)",
    "pbNote": "Screener prints no book value for this company yet",
    "bookValue": null,
    "pb": null,
-   "change1d": -0.81,
-   "change1m": 26.6,
+   "change1d": -4.69,
+   "change1m": 16.3,
    "return6m": null,
-   "priceDate": "2026-12-29",
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2026-10-23",
    "notes": {
-    "return6m": "first close is 2026-10-23, under six months before 2026-12-29",
+    "return6m": "first close is 2026-10-23, under six months before 2026-12-30",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-30T02:33:13.890Z"
+   "readAt": "2026-12-30T08:48:13.956Z"
   },
   "RAMASTEEL": {
    "key": "RAMASTEEL",
@@ -2675,20 +2675,20 @@
    "name": "Rama Steel Tubes Limited",
    "url": "https://www.screener.in/company/RAMASTEEL/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 594,
-   "cmp": 3.63,
-   "pe": 19.6,
+   "marketCapCr": 584,
+   "cmp": 3.57,
+   "pe": 19.3,
    "peNote": null,
    "pbNote": null,
    "bookValue": 3.07,
-   "pb": 1.18,
-   "change1d": -1.63,
-   "change1m": -5.7,
-   "return6m": -18.6,
-   "priceDate": "2026-12-29",
+   "pb": 1.16,
+   "change1d": -2.2,
+   "change1m": -8,
+   "return6m": -21.3,
+   "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-30",
    "notes": {},
-   "readAt": "2026-12-30T02:32:08.716Z"
+   "readAt": "2026-12-30T08:47:07.072Z"
   },
   "AIRFLOA": {
    "key": "AIRFLOA",
@@ -2717,8 +2717,8 @@
    "name": "Sagar Defence Engineering Ltd",
    "url": "https://www.screener.in/company/SDE/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 21630,
-   "cmp": null,
+   "marketCapCr": 21222,
+   "cmp": 96.2,
    "pe": null,
    "peNote": "Screener prints no P/E (a loss, or no earnings to divide by)",
    "pbNote": "Screener prints no book value for this company yet",
@@ -2727,14 +2727,14 @@
    "change1d": null,
    "change1m": null,
    "return6m": null,
-   "priceDate": null,
-   "firstCloseDate": null,
+   "priceDate": "2026-12-30",
+   "firstCloseDate": "2026-12-30",
    "notes": {
     "change1d": "fewer than two daily closes",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2026-12-30T02:48:02.718Z"
+   "readAt": "2026-12-30T08:48:58.555Z"
   }
  }
 }
