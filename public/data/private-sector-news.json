@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T18:00:29.276Z",
+ "newsCapturedAt": "2026-12-30T18:59:19.740Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 102,
+   "count": 101,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/travelling-to-south-korea-these-3-credit-cards-can-save-you-from-submitting-itr-for-visa-from-january-4-11798650597979.html",
@@ -1336,8 +1336,26 @@
    ]
   },
   "AI": {
-   "count": 475,
+   "count": 474,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/exclusiveanthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says-11798655746989.html",
+     "title": "Exclusive-Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+     "url": "https://www.livemint.com/companies/exclusiveanthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says-11798655746989.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T18:35:46.000Z",
+     "firstSeenAt": "2026-12-30T18:59:19.740Z",
+     "term": "AI"
+    },
+    {
+     "id": "mint:www.livemint.com/companies/people/from-infosys-intern-in-bengaluru-to-hugging-face-co-founder-now-his-ai-startup-clinched-12-9b-buyout-from-nvidia-11798650007328.html",
+     "title": "From Infosys intern in Bengaluru to Hugging Face co-founder: Now his AI startup clinched $12.9B buyout from Nvidia",
+     "url": "https://www.livemint.com/companies/people/from-infosys-intern-in-bengaluru-to-hugging-face-co-founder-now-his-ai-startup-clinched-12-9b-buyout-from-nvidia-11798650007328.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T17:53:37.000Z",
+     "firstSeenAt": "2026-12-30T18:59:19.740Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/world/us/google-gemini-ai-hack-could-china-or-russia-get-googles-latest-ai-technology-were-gemini-4-models-and-users-personal-data-compromised/articles",
      "title": "Google AI hack: Did China steal its latest code?",
@@ -1588,24 +1606,6 @@
      "publisher": "Investing.com",
      "at": "2026-12-28T03:24:10.000Z",
      "firstSeenAt": "2026-12-28T10:50:24.772Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/france-s-mistral-ai-says-it-was-hit-by-security-incident-in-november-126122800106_1.html",
-     "title": "France's Mistral AI says it was hit by 'security incident' in November",
-     "url": "https://www.business-standard.com/world-news/france-s-mistral-ai-says-it-was-hit-by-security-incident-in-november-126122800106_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-28T03:10:31.000Z",
-     "firstSeenAt": "2026-12-28T03:50:27.859Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/d-streets-decade-long-winning-run-at-risk-as-ai-hedge-fades/articleshow/137095047.cms",
-     "title": "D-Street's decade-long winning run at risk as AI hedge fades",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/d-streets-decade-long-winning-run-at-risk-as-ai-hedge-fades/articleshow/137095047.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-28T02:35:01.000Z",
-     "firstSeenAt": "2026-12-28T03:50:27.859Z",
      "term": "AI"
     }
    ]
@@ -4507,7 +4507,7 @@
    ]
   },
   "Financial Services": {
-   "count": 125,
+   "count": 124,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/best-performing-mutual-funds-in-india-in-last-1-year-all-top-5-schemes-from-healthcare-sector-check-returns-in-2026-11798615764449.html",
@@ -5215,7 +5215,7 @@
    ]
   },
   "Retail": {
-   "count": 8,
+   "count": 7,
    "items": [
     {
      "id": "mint:www.livemint.com/market/stock-market-news/dmartthe-nations-largest-supermarket-chain-is-facing-stiff-competition-from-the-emerging-e-commerce-players-11798609406875.html",
@@ -5279,18 +5279,9 @@
      "at": "2026-12-14T08:03:37.000Z",
      "firstSeenAt": "2026-12-14T09:41:25.470Z",
      "term": "retailer"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/book/how-india-s-grocery-retail-is-changing-with-apps-ai-and-omnichannel-sales-126113001504_1.html",
-     "title": "How India's grocery retail is changing with apps, AI and omnichannel sales",
-     "url": "https://www.business-standard.com/book/how-india-s-grocery-retail-is-changing-with-apps-ai-and-omnichannel-sales-126113001504_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-11-30T18:56:48.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "grocery"
     }
    ]
   }
  },
- "generatedAt": "2026-12-30T18:01:38.964Z"
+ "generatedAt": "2026-12-30T19:00:35.379Z"
 }
