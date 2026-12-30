@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T16:30:24.321Z",
+ "newsCapturedAt": "2026-12-30T16:50:34.570Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1345,8 +1345,17 @@
    ]
   },
   "AI": {
-   "count": 475,
+   "count": 476,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/world/money/is-your-money-safe-in-the-bank-a-fed-official-warns-ai-apps-linked-to-your-account-could-trigger-bank-runs-think-before-connecting-them/art",
+     "title": "AI cyberattacks put banks on high alert",
+     "url": "https://economictimes.indiatimes.com/world/money/is-your-money-safe-in-the-bank-a-fed-official-warns-ai-apps-linked-to-your-account-could-trigger-bank-runs-think-before-connecting-them/articleshow/137169451.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-30T15:30:34.000Z",
+     "firstSeenAt": "2026-12-30T16:50:34.570Z",
+     "term": "AI"
+    },
     {
      "id": "investing:in.investing.com/analysis/excluding-ai-gdp-growth-will-likely-be-negative-in-the-q4-200642087",
      "title": "Excluding AI, GDP Growth Will Likely Be Negative in the Q4",
@@ -1606,15 +1615,6 @@
      "publisher": "Investing.com",
      "at": "2026-12-27T17:04:09.000Z",
      "firstSeenAt": "2026-12-28T00:50:26.085Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html",
-     "title": "Anthropic spooked Indian IT's investors. Now it and OpenAI are part of the fix as AI eats into core business",
-     "url": "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html",
-     "publisher": "Mint",
-     "at": "2026-12-27T13:17:45.000Z",
-     "firstSeenAt": "2026-12-27T13:50:26.222Z",
      "term": "AI"
     }
    ]
@@ -2419,7 +2419,7 @@
    ]
   },
   "Traveltech": {
-   "count": 39,
+   "count": 38,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/indias-hotel-boom-moves-upmarket-luxury-rooms-to-triple-in-2027/articleshow/137150891.cms",
@@ -5301,5 +5301,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T16:31:46.706Z"
+ "generatedAt": "2026-12-30T16:51:53.929Z"
 }
