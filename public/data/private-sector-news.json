@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T14:30:24.729Z",
+ "newsCapturedAt": "2026-12-30T14:50:39.370Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4516,7 +4516,7 @@
    ]
   },
   "Financial Services": {
-   "count": 127,
+   "count": 126,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/best-performing-mutual-funds-in-india-in-last-1-year-all-top-5-schemes-from-healthcare-sector-check-returns-in-2026-11798615764449.html",
@@ -4949,7 +4949,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 46,
+   "count": 45,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/gadkaris-two-bills-on-highway-land-acquisition-and-traffic-violations-sent-to-parliamentary-panel/articleshow/13713638",
@@ -5301,5 +5301,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T14:31:48.431Z"
+ "generatedAt": "2026-12-30T14:51:55.896Z"
 }
