@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T05:30:55.264Z",
+ "newsCapturedAt": "2026-12-30T05:50:25.004Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 101,
+   "count": 102,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/rbi-banking-changes-7-rules-on-digital-fraud-fixed-deposits-upi-payments-and-atm-withdrawals-to-know-before-2027-11798604808894.html",
+     "title": "RBI banking changes: 7 rules on digital fraud, fixed deposits, UPI payments and ATM withdrawals to know before 2027",
+     "url": "https://www.livemint.com/money/personal-finance/rbi-banking-changes-7-rules-on-digital-fraud-fixed-deposits-upi-payments-and-atm-withdrawals-to-know-before-2027-11798604808894.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T05:18:53.000Z",
+     "firstSeenAt": "2026-12-30T05:50:25.004Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/credit-card-year-end-checklist-2026-8-things-you-should-review-before-your-january-2027-statement-11798385408498.html",
      "title": "Credit card year-end checklist 2026: 8 things you should review before your January 2027 statement",
@@ -266,15 +275,6 @@
      "url": "https://www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-24T04:14:45.000Z",
-     "firstSeenAt": "2026-12-24T04:54:22.233Z",
-     "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/payment-stocks-fall-up-to-5-6-as-centre-confirms-upi-mdr-rollout-deferred-126122400155_1.html",
-     "title": "Paytm, Pine Labs fall up to 5% as Centre confirms UPI MDR rollout deferred",
-     "url": "https://www.business-standard.com/markets/news/payment-stocks-fall-up-to-5-6-as-centre-confirms-upi-mdr-rollout-deferred-126122400155_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T04:07:59.000Z",
      "firstSeenAt": "2026-12-24T04:54:22.233Z",
      "term": "UPI"
     }
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T05:32:18.286Z"
+ "generatedAt": "2026-12-30T05:51:48.217Z"
 }
