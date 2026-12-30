@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T06:30:29.970Z",
+ "newsCapturedAt": "2026-12-30T06:50:28.085Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 102,
+   "count": 103,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/whatsapp-sim-binding-upi-alerts-cyber-fraud-compensation-online-shopping-8-new-money-rules-from-1-january-2027-11798606118131.html",
+     "title": "WhatsApp SIM binding, UPI alerts, cyber fraud compensation, online shopping: 8 new money rules from 1 January 2027",
+     "url": "https://www.livemint.com/money/personal-finance/whatsapp-sim-binding-upi-alerts-cyber-fraud-compensation-online-shopping-8-new-money-rules-from-1-january-2027-11798606118131.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T06:42:50.000Z",
+     "firstSeenAt": "2026-12-30T06:50:28.085Z",
+     "term": "UPI"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/rbi-banking-changes-7-rules-on-digital-fraud-fixed-deposits-upi-payments-and-atm-withdrawals-to-know-before-2027-11798604808894.html",
      "title": "RBI banking changes: 7 rules on digital fraud, fixed deposits, UPI payments and ATM withdrawals to know before 2027",
@@ -268,21 +277,21 @@
      "at": "2026-12-24T09:39:40.000Z",
      "firstSeenAt": "2026-12-24T09:50:23.495Z",
      "term": "fintech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html",
-     "title": "UPI payments above ₹2,000: Govt gives no date for merchant fee rollout",
-     "url": "https://www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-24T04:14:45.000Z",
-     "firstSeenAt": "2026-12-24T04:54:22.233Z",
-     "term": "UPI"
     }
    ]
   },
   "Ecommerce": {
-   "count": 54,
+   "count": 55,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/whatsapp-sim-binding-upi-alerts-cyber-fraud-compensation-online-shopping-8-new-money-rules-from-1-january-2027-11798606118131.html",
+     "title": "WhatsApp SIM binding, UPI alerts, cyber fraud compensation, online shopping: 8 new money rules from 1 January 2027",
+     "url": "https://www.livemint.com/money/personal-finance/whatsapp-sim-binding-upi-alerts-cyber-fraud-compensation-online-shopping-8-new-money-rules-from-1-january-2027-11798606118131.html",
+     "publisher": "Mint",
+     "at": "2026-12-30T06:42:50.000Z",
+     "firstSeenAt": "2026-12-30T06:50:28.085Z",
+     "term": "online shopping"
+    },
     {
      "id": "mint:www.livemint.com/companies/more-retail-turns-to-quick-commerce-for-growth-11798451862274.html",
      "title": "More Retail turns to quick commerce for growth, delays IPO plans",
@@ -543,15 +552,6 @@
      "at": "2026-12-10T07:39:22.000Z",
      "firstSeenAt": "2026-12-10T10:43:36.370Z",
      "term": "Blinkit"
-    },
-    {
-     "id": "14100255",
-     "title": "Quick commerce starts to feel the strain",
-     "url": "https://www.moneycontrol.com/news/opinion/quick-commerce-starts-to-feel-the-strain-14100255.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-10T02:33:13.000Z",
-     "firstSeenAt": "2026-12-10T03:07:40.721Z",
-     "term": "Quick commerce"
     }
    ]
   },
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T06:31:52.814Z"
+ "generatedAt": "2026-12-30T06:51:49.927Z"
 }
