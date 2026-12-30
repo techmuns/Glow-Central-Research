@@ -1312,6 +1312,19 @@
    "method": "auto",
    "checkedAt": "2026-12-21T06:15:07.685Z"
   },
+  "exmahindraexecutiveshumanizetech": {
+   "name": "Ex-Tech Mahindra Executives’ humanizetech.ai",
+   "sector": "AI",
+   "subsector": "Application Layer",
+   "businessModel": "B2B",
+   "what": "AI startup building automation technology for enterprises, founded by ex-Tech Mahindra executives",
+   "url": "https://www.ciol.com/funding-acquistion-merger/humanizetech-ai-raises-25-crore-ian-alpha-fund-12911250",
+   "publisher": "ciol.com",
+   "quote": "The first institutional investment will support product development and overseas expansion as the startup looks to automate",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2026-12-30T08:11:19.325Z"
+  },
   "exmyb": {
    "name": "ExMyB",
    "sector": "Enterprise Tech",
@@ -4901,9 +4914,8 @@
    },
    "exmahindraexecutiveshumanizetech": {
     "name": "Ex-Tech Mahindra Executives’ humanizetech.ai",
-    "at": "2026-12-23T07:27:14.051Z",
-    "result": "not-found",
-    "why": "Sources only mention funding and that it automates something overseas, but do not describe the actual product/service in enough detail"
+    "at": "2026-12-30T08:11:19.325Z",
+    "result": "found"
    },
    "imgears": {
     "name": "IM Gears",
@@ -5408,6 +5420,6 @@
     "result": "found"
    }
   },
-  "lastRunAt": "2026-12-30T05:11:18.915Z"
+  "lastRunAt": "2026-12-30T08:11:19.325Z"
  }
 }
