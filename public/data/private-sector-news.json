@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-30T04:00:33.924Z",
+ "newsCapturedAt": "2026-12-30T04:44:04.132Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 102,
+   "count": 101,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/credit-card-year-end-checklist-2026-8-things-you-should-review-before-your-january-2027-statement-11798385408498.html",
@@ -4516,7 +4516,7 @@
    ]
   },
   "Financial Services": {
-   "count": 127,
+   "count": 126,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/investing-in-2027-5-investment-options-indian-investors-should-watch-from-mutual-funds-to-gold-etfs-list-11798555566840.html",
@@ -5292,5 +5292,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-30T04:01:49.393Z"
+ "generatedAt": "2026-12-30T04:45:16.264Z"
 }
