@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T01:36:27.707Z",
+ "newsCapturedAt": "2026-12-31T01:55:53.368Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2410,8 +2410,17 @@
    ]
   },
   "Traveltech": {
-   "count": 38,
+   "count": 39,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/travel/dharamshala-hotels-witness-50-60-occupancy-ahead-of-new-year-hoteliers-expect-tourist-rush/articleshow/137185483.cms",
+     "title": "Dharamshala hotels witness 50-60% occupancy ahead of New Year, hoteliers expect tourist rush",
+     "url": "https://economictimes.indiatimes.com/industry/services/travel/dharamshala-hotels-witness-50-60-occupancy-ahead-of-new-year-hoteliers-expect-tourist-rush/articleshow/137185483.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-31T01:20:58.000Z",
+     "firstSeenAt": "2026-12-31T01:55:53.368Z",
+     "term": "hotels"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/indias-hotel-boom-moves-upmarket-luxury-rooms-to-triple-in-2027/articleshow/137150891.cms",
      "title": "Delhi to Udaipur, luxury hotels are expanding fast",
@@ -2672,15 +2681,6 @@
      "at": "2026-12-04T05:57:37.000Z",
      "firstSeenAt": "2026-12-04T07:18:27.375Z",
      "term": "airfares"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/indian-hotels-raises-fy27-revenue-growth-guidance-after-strong-q2-results-126120201219_1.html",
-     "title": "Indian Hotels raises FY27 revenue growth guidance after strong Q2 results",
-     "url": "https://www.business-standard.com/markets/news/indian-hotels-raises-fy27-revenue-growth-guidance-after-strong-q2-results-126120201219_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T14:54:45.000Z",
-     "firstSeenAt": "2026-12-03T04:09:02.487Z",
-     "term": "Hotels"
     }
    ]
   },
@@ -5283,5 +5283,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T01:37:49.240Z"
+ "generatedAt": "2026-12-31T01:57:05.524Z"
 }
