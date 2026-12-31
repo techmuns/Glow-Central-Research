@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-31T15:08:41.786Z",
+ "generatedAt": "2026-12-31T15:32:09.551Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 125,
- "read": 74,
- "skipped": 51,
+ "read": 3,
+ "skipped": 122,
  "stopped": null,
  "failed": [],
  "companies": {
@@ -366,7 +366,7 @@
    "priceDate": "2026-12-30",
    "firstCloseDate": "2025-12-31",
    "notes": {},
-   "readAt": "2026-12-31T09:09:29.166Z"
+   "readAt": "2026-12-31T15:32:03.314Z"
   },
   "544169": {
    "key": "544169",
@@ -470,13 +470,13 @@
    "pbNote": null,
    "bookValue": 33.2,
    "pb": 1.23,
-   "change1d": -3.12,
-   "change1m": -4.1,
-   "return6m": 16.2,
+   "change1d": -3.14,
+   "change1m": -4.2,
+   "return6m": 16.1,
    "priceDate": "2026-12-31",
    "firstCloseDate": "2025-12-31",
    "notes": {},
-   "readAt": "2026-12-31T09:09:35.484Z"
+   "readAt": "2026-12-31T15:32:09.551Z"
   },
   "544482": {
    "key": "544482",
@@ -1713,22 +1713,22 @@
    "name": "Rays of Belief Ltd (Mom’s Belief)",
    "url": "https://www.screener.in/company/MOMSBELIEF/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 340,
-   "cmp": 163,
-   "pe": 55,
+   "marketCapCr": 337,
+   "cmp": 161,
+   "pe": 54.5,
    "peNote": null,
    "pbNote": null,
    "bookValue": 73,
-   "pb": 2.23,
-   "change1d": 4.98,
-   "change1m": -45.6,
+   "pb": 2.21,
+   "change1d": 4.4,
+   "change1m": -45.9,
    "return6m": null,
    "priceDate": "2026-12-31",
    "firstCloseDate": "2026-09-08",
    "notes": {
     "return6m": "first close is 2026-09-08, under six months before 2026-12-31"
    },
-   "readAt": "2026-12-31T09:09:24.850Z"
+   "readAt": "2026-12-31T15:31:59.180Z"
   },
   "VIJAYPD": {
    "key": "VIJAYPD",
