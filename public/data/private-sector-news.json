@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T08:30:47.244Z",
+ "newsCapturedAt": "2026-12-31T08:50:34.212Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/flipkart-exits-cfo-sriram-venkataraman-walmart-ecommerce-india-online-retail-11798703630621.html",
+     "title": "Flipkart retains Sriram Venkataraman as group CFO, reversing March exit plan",
+     "url": "https://www.livemint.com/companies/flipkart-exits-cfo-sriram-venkataraman-walmart-ecommerce-india-online-retail-11798703630621.html",
+     "publisher": "Mint",
+     "at": "2026-12-31T08:06:37.000Z",
+     "firstSeenAt": "2026-12-31T08:50:34.212Z",
+     "term": "Flipkart"
+    },
     {
      "id": "mint:www.livemint.com/companies/people/sriram-venkataraman-returns-as-walmart-owned-flipkart-cfo-a-month-after-quitting-as-ceo-report-11798702474674.html",
      "title": "Who is Sriram Venkataraman? Flipkart to retain him as CFO months after quitting Walmart-owned giant",
@@ -543,15 +552,6 @@
      "at": "2026-12-10T14:12:01.000Z",
      "firstSeenAt": "2026-12-10T15:26:20.193Z",
      "term": "e-commerce"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/csr/policy/flipkart-sustainability-action-summit-making-sustainable-choices-easier/articleshow/136614365.cms",
-     "title": "Flipkart Sustainability Action Summit: Making sustainable choices easier",
-     "url": "https://economictimes.indiatimes.com/industry/csr/policy/flipkart-sustainability-action-summit-making-sustainable-choices-easier/articleshow/136614365.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-10T09:57:23.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "Flipkart"
     }
    ]
   },
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 464,
+   "count": 463,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/mobile-phone-prices-in-2027-latest-price-the-ai-boom-is-making-your-next-smartphone-even-more-expensive-in-2027/arti",
@@ -2401,7 +2401,7 @@
    ]
   },
   "Traveltech": {
-   "count": 37,
+   "count": 36,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/travel/dharamshala-hotels-witness-50-60-occupancy-ahead-of-new-year-hoteliers-expect-tourist-rush/articleshow/137185483.cms",
@@ -5256,5 +5256,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T08:32:16.111Z"
+ "generatedAt": "2026-12-31T08:51:48.936Z"
 }
