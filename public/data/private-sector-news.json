@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T12:30:41.827Z",
+ "newsCapturedAt": "2026-12-31T12:50:23.895Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1321,6 +1321,15 @@
    "count": 463,
    "items": [
     {
+     "id": "investing:in.investing.com/analysis/the-liquidity-illusion-in-financial-markets-is-getting-more-dangerous-with-ai-200642096",
+     "title": "The Liquidity Illusion in Financial Markets Is Getting More Dangerous With AI",
+     "url": "https://in.investing.com/analysis/the-liquidity-illusion-in-financial-markets-is-getting-more-dangerous-with-ai-200642096",
+     "publisher": "Investing.com",
+     "at": "2026-12-31T11:54:00.000Z",
+     "firstSeenAt": "2026-12-31T12:50:23.895Z",
+     "term": "AI"
+    },
+    {
      "id": "mint:www.livemint.com/companies/news/akasa-air-wins-relief-in-1-08-crore-dispute-with-ai-over-flight-ticket-cancellations-heres-whats-the-case-11798708444905.html",
      "title": "Akasa Air wins relief in  ₹1.08 crore dispute with AI over flight ticket cancellations | Here's what's the case",
      "url": "https://www.livemint.com/companies/news/akasa-air-wins-relief-in-1-08-crore-dispute-with-ai-over-flight-ticket-cancellations-heres-whats-the-case-11798708444905.html",
@@ -1578,15 +1587,6 @@
      "url": "https://www.business-standard.com/industry/news/how-ai-and-silent-layoffs-reshaped-india-s-hiring-landscape-in-2026-126122800380_1.html",
      "publisher": "Business Standard",
      "at": "2026-12-28T07:54:54.000Z",
-     "firstSeenAt": "2026-12-28T08:50:25.601Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/ai/ai-insights/indian-it-needs-greater-transparency-on-whats-shrinking-in-the-ai-era-nasscom-chair-srikanth-velamakanni/articleshow/137099708.cms",
-     "title": "As AI grows, what’s shrinking in Indian IT?",
-     "url": "https://economictimes.indiatimes.com/ai/ai-insights/indian-it-needs-greater-transparency-on-whats-shrinking-in-the-ai-era-nasscom-chair-srikanth-velamakanni/articleshow/137099708.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-28T07:43:52.000Z",
      "firstSeenAt": "2026-12-28T08:50:25.601Z",
      "term": "AI"
     }
@@ -1900,7 +1900,7 @@
    ]
   },
   "Deeptech": {
-   "count": 28,
+   "count": 27,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/bengalurubased-deeptech-startup-minus-zero-to-wind-down-operations-after-five-years-announces-co-founder-here-s-why-11798601067784.html",
@@ -2144,15 +2144,6 @@
      "at": "2026-12-03T03:21:36.000Z",
      "firstSeenAt": "2026-12-03T05:28:28.127Z",
      "term": "satellites"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/sanjay-nayars-sorin-sharpens-focus-on-ai-infrastructure-deeptech-rdi-fund-gpu-11796102238124.html",
-     "title": "Sorin Investments sharpens focus on AI infrastructure, deeptech",
-     "url": "https://www.livemint.com/companies/sanjay-nayars-sorin-sharpens-focus-on-ai-infrastructure-deeptech-rdi-fund-gpu-11796102238124.html",
-     "publisher": "Mint",
-     "at": "2026-12-01T12:39:58.000Z",
-     "firstSeenAt": "2026-12-01T15:14:06.216Z",
-     "term": "deeptech"
     }
    ]
   },
@@ -4904,7 +4895,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 44,
+   "count": 43,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/gadkaris-two-bills-on-highway-land-acquisition-and-traffic-violations-sent-to-parliamentary-panel/articleshow/13713638",
@@ -5247,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T12:31:51.017Z"
+ "generatedAt": "2026-12-31T12:51:40.951Z"
 }
