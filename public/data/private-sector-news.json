@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T17:31:01.260Z",
+ "newsCapturedAt": "2026-12-31T17:50:30.939Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4187,8 +4187,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 62,
+   "count": 63,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/stock-market-news/natural-gas-storage-data-reveals-smallerthanexpected-drawdown-93CH-5777270",
+     "title": "Natural gas storage data reveals smaller-than-expected drawdown",
+     "url": "https://in.investing.com/news/stock-market-news/natural-gas-storage-data-reveals-smallerthanexpected-drawdown-93CH-5777270",
+     "publisher": "Investing.com",
+     "at": "2026-12-31T10:04:09.000Z",
+     "firstSeenAt": "2026-12-31T17:50:30.939Z",
+     "term": "Natural gas"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/ongc-explores-sale/lease-of-51-mw-hazira-gas-power-plant/articleshow/137192981.cms",
      "title": "ONGC explores sale/lease of 51-MW Hazira gas power plant",
@@ -4448,15 +4457,6 @@
      "publisher": "Mint",
      "at": "2026-12-17T09:42:07.000Z",
      "firstSeenAt": "2026-12-17T10:39:58.076Z",
-     "term": "ONGC"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/deep-industries-secures-rs-208-crore-ongc-contract-for-gas-services-in-karaikal-all-you-need-to-know-11797489541096.html",
-     "title": "Deep Industries secures  ₹208 crore ONGC contract for gas services in Karaikal: All you need to know",
-     "url": "https://www.livemint.com/companies/news/deep-industries-secures-rs-208-crore-ongc-contract-for-gas-services-in-karaikal-all-you-need-to-know-11797489541096.html",
-     "publisher": "Mint",
-     "at": "2026-12-17T06:51:02.000Z",
-     "firstSeenAt": "2026-12-17T08:14:45.268Z",
      "term": "ONGC"
     }
    ]
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T17:32:44.728Z"
+ "generatedAt": "2026-12-31T17:51:44.446Z"
 }
