@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T16:30:28.346Z",
+ "newsCapturedAt": "2026-12-31T16:51:25.582Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 461,
+   "count": 460,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/the-liquidity-illusion-in-financial-markets-is-getting-more-dangerous-with-ai-200642096",
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T16:31:36.374Z"
+ "generatedAt": "2026-12-31T16:52:38.348Z"
 }
