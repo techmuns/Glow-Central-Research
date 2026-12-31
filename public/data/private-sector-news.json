@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T05:50:32.049Z",
+ "newsCapturedAt": "2026-12-31T06:00:49.649Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 101,
+   "count": 100,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/shut-down-within-32-minutes-jio-payments-bank-flags-cyber-incident-says-no-material-impact-rbi-issues-advisory-11798695053503.html",
@@ -5274,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T05:51:51.695Z"
+ "generatedAt": "2026-12-31T06:02:07.936Z"
 }
