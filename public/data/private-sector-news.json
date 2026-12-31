@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T17:00:32.153Z",
+ "newsCapturedAt": "2026-12-31T17:31:01.260Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3217,7 +3217,7 @@
    ]
   },
   "Logistics": {
-   "count": 25,
+   "count": 24,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/railways/freight-train-crosses-bridge-35-metres-taller-than-eiffel-tower-chenab-bridge-video-captures-engineering-spectacle-in-",
@@ -3434,15 +3434,6 @@
      "at": "2026-12-04T00:30:56.000Z",
      "firstSeenAt": "2026-12-04T02:01:21.689Z",
      "term": "supply chain"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/opinion/editorial/mumbai-airport-transition-exposes-the-cost-of-poor-logistics-planning-126120101407_1.html",
-     "title": "Mumbai airport transition exposes the cost of poor logistics planning",
-     "url": "https://www.business-standard.com/opinion/editorial/mumbai-airport-transition-exposes-the-cost-of-poor-logistics-planning-126120101407_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T17:30:24.000Z",
-     "firstSeenAt": "2026-12-01T19:08:27.311Z",
-     "term": "logistics"
     }
    ]
   },
@@ -5238,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T17:01:43.541Z"
+ "generatedAt": "2026-12-31T17:32:44.728Z"
 }
