@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 55,
+   "count": 54,
    "items": [
     {
      "id": "mint:www.livemint.com/money/new-online-shopping-rules-from-1-january-2027-how-discounts-product-listings-and-refunds-will-change-11798710095816.html",
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 87,
+   "count": 86,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/india-proposes-local-battery-storage-equipment-rules-would-allow-imported-cells/articleshow/137188565.cms",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 459,
+   "count": 458,
    "items": [
     {
      "id": "mint:www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T19:01:01.869Z"
+ "generatedAt": "2026-12-31T19:25:14.049Z"
 }
