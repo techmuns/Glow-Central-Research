@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T04:00:51.195Z",
+ "newsCapturedAt": "2026-12-31T04:02:31.550Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,7 +1336,7 @@
    ]
   },
   "AI": {
-   "count": 465,
+   "count": 464,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/exclusiveanthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says-11798655746989.html",
@@ -2410,7 +2410,7 @@
    ]
   },
   "Traveltech": {
-   "count": 39,
+   "count": 38,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/travel/dharamshala-hotels-witness-50-60-occupancy-ahead-of-new-year-hoteliers-expect-tourist-rush/articleshow/137185483.cms",
@@ -5274,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T04:02:09.376Z"
+ "generatedAt": "2026-12-31T04:17:35.538Z"
 }
