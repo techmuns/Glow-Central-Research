@@ -3912,7 +3912,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 50,
+   "count": 49,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-electronics-exports-to-cross-60-bn-in-fy27-as-manufacturing-shifts-126122900302_1.html",
@@ -4877,7 +4877,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 42,
+   "count": 41,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/gadkaris-two-bills-on-highway-land-acquisition-and-traffic-violations-sent-to-parliamentary-panel/articleshow/13713638",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T19:57:15.065Z"
+ "generatedAt": "2026-12-31T20:23:43.482Z"
 }
