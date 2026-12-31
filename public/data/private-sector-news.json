@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T09:30:28.903Z",
+ "newsCapturedAt": "2026-12-31T09:50:27.558Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 54,
+   "count": 55,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/flipkart-exits-cfo-sriram-venkataraman-walmart-ecommerce-india-online-retail-11798703630621.html",
@@ -290,6 +290,15 @@
      "publisher": "Mint",
      "at": "2026-12-31T08:06:37.000Z",
      "firstSeenAt": "2026-12-31T08:50:34.212Z",
+     "term": "Flipkart"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/tech/technology/flipkarts-sriram-venkataraman-to-continue-as-group-cfo/articleshow/137192593.cms",
+     "title": "Flipkart’s Venkataraman to continue as group CFO",
+     "url": "https://economictimes.indiatimes.com/tech/technology/flipkarts-sriram-venkataraman-to-continue-as-group-cfo/articleshow/137192593.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-31T07:50:55.000Z",
+     "firstSeenAt": "2026-12-31T09:50:27.558Z",
      "term": "Flipkart"
     },
     {
@@ -543,15 +552,6 @@
      "at": "2026-12-10T14:49:23.000Z",
      "firstSeenAt": "2026-12-10T15:26:20.193Z",
      "term": "quick commerce"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/new-fdi-rules-on-inventory-ownership-to-ease-e-commerce-exports-amazon-126121001234_1.html",
-     "title": "New FDI rules on inventory ownership to ease e-commerce exports: Amazon",
-     "url": "https://www.business-standard.com/companies/news/new-fdi-rules-on-inventory-ownership-to-ease-e-commerce-exports-amazon-126121001234_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T14:12:01.000Z",
-     "firstSeenAt": "2026-12-10T15:26:20.193Z",
-     "term": "e-commerce"
     }
    ]
   },
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 463,
+   "count": 464,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/akasa-air-wins-relief-in-1-08-crore-dispute-with-ai-over-flight-ticket-cancellations-heres-whats-the-case-11798708444905.html",
+     "title": "Akasa Air wins relief in  ₹1.08 crore dispute with AI over flight ticket cancellations | Here's what's the case",
+     "url": "https://www.livemint.com/companies/news/akasa-air-wins-relief-in-1-08-crore-dispute-with-ai-over-flight-ticket-cancellations-heres-whats-the-case-11798708444905.html",
+     "publisher": "Mint",
+     "at": "2026-12-31T09:29:04.000Z",
+     "firstSeenAt": "2026-12-31T09:50:27.558Z",
+     "term": "AI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/mobile-phone-prices-in-2027-latest-price-the-ai-boom-is-making-your-next-smartphone-even-more-expensive-in-2027/arti",
      "title": "The AI tax on your next smartphone is here",
@@ -1579,15 +1588,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-28T05:58:03.000Z",
      "firstSeenAt": "2026-12-28T06:50:34.911Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/lt-vyoma-ai-nvidia-ltn-compute-gigawatt-scale-ai-factory-india-126122800204_1.html",
-     "title": "L&T's Vyoma.AI launches Nvidia-backed AI computing platform in India",
-     "url": "https://www.business-standard.com/companies/news/lt-vyoma-ai-nvidia-ltn-compute-gigawatt-scale-ai-factory-india-126122800204_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-28T04:44:47.000Z",
-     "firstSeenAt": "2026-12-28T05:04:29.376Z",
      "term": "AI"
     }
    ]
@@ -3641,7 +3641,7 @@
    ]
   },
   "Foodtech": {
-   "count": 8,
+   "count": 7,
    "items": [
     {
      "id": "mint:www.livemint.com/money/swiggys-17-platform-fee-costs-it-1-3-lakh-why-odisha-consumer-court-penalised-food-delivery-giant-11798304830589.html",
@@ -3705,15 +3705,6 @@
      "at": "2026-12-02T08:05:07.000Z",
      "firstSeenAt": "2026-12-02T10:04:53.210Z",
      "term": "QSR"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/rising-costs-commissions-squeeze-restaurant-margins-sita-ram-diwan-chand-exits-zomato-11796106419571.html",
-     "title": "Rising costs, commissions squeeze restaurant margins; Sita Ram Diwan Chand exits Zomato",
-     "url": "https://www.livemint.com/companies/news/rising-costs-commissions-squeeze-restaurant-margins-sita-ram-diwan-chand-exits-zomato-11796106419571.html",
-     "publisher": "Mint",
-     "at": "2026-12-01T09:34:21.000Z",
-     "firstSeenAt": "2026-12-01T09:54:04.354Z",
-     "term": "restaurant"
     }
    ]
   },
@@ -4214,8 +4205,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 62,
+   "count": 63,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/energy/oil-gas/ongc-explores-sale/lease-of-51-mw-hazira-gas-power-plant/articleshow/137192981.cms",
+     "title": "ONGC explores sale/lease of 51-MW Hazira gas power plant",
+     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/ongc-explores-sale/lease-of-51-mw-hazira-gas-power-plant/articleshow/137192981.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-31T08:43:37.000Z",
+     "firstSeenAt": "2026-12-31T09:50:27.558Z",
+     "term": "ONGC"
+    },
     {
      "id": "investing:in.investing.com/analysis/q1-2027-gold-silver-crude-oil-and-bitcoin-forecast-200642072",
      "title": "Q1 2027 Gold, Silver, Crude Oil, and Bitcoin Forecast",
@@ -4476,15 +4476,6 @@
      "at": "2026-12-17T06:51:02.000Z",
      "firstSeenAt": "2026-12-17T08:14:45.268Z",
      "term": "ONGC"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/slug-ovl-ril-repsol-pdvsa-venezuela-carabobo-1-project-agreement-126121700364_1.html",
-     "title": "OVL, RIL, and Repsol join hands with PDVSA for Venezuela oilfield project",
-     "url": "https://www.business-standard.com/industry/news/slug-ovl-ril-repsol-pdvsa-venezuela-carabobo-1-project-agreement-126121700364_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-17T06:29:03.000Z",
-     "firstSeenAt": "2026-12-17T06:48:14.362Z",
-     "term": "oilfield"
     }
    ]
   },
@@ -5256,5 +5247,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T09:31:45.207Z"
+ "generatedAt": "2026-12-31T09:51:45.241Z"
 }
