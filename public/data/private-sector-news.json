@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T13:31:01.308Z",
+ "newsCapturedAt": "2026-12-31T13:50:30.654Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4471,8 +4471,17 @@
    ]
   },
   "Financial Services": {
-   "count": 125,
+   "count": 126,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/smallcap-mutual-funds-rule-2026-return-charts-check-top-5-performers/slideshow/137201362.cms",
+     "title": "Smallcap mutual funds rule 2026 return charts. Check top 5 performers",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/smallcap-mutual-funds-rule-2026-return-charts-check-top-5-performers/slideshow/137201362.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-31T12:58:34.000Z",
+     "firstSeenAt": "2026-12-31T13:50:30.654Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/chasing-returns-ignoring-risk-what-mutual-fund-investors-got-wrong-in-2026-and-how-to-fix-it-in-2027-experts-suggest-11798708429898.html",
      "title": "Chasing returns, ignoring risk: What mutual fund investors got wrong in 2026 and how to fix it in 2027 — Experts suggest",
@@ -4733,15 +4742,6 @@
      "at": "2026-12-22T15:28:06.000Z",
      "firstSeenAt": "2026-12-22T16:00:24.565Z",
      "term": "Mutual Fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/mutual-funds-in-2026-which-category-emerged-as-the-biggest-winner-for-investors-this-year-check-top-performing-funds-11797874143737.html",
-     "title": "Mutual funds in 2026: Which category emerged as the biggest winner for investors this year? Check top-performing funds",
-     "url": "https://www.livemint.com/money/personal-finance/mutual-funds-in-2026-which-category-emerged-as-the-biggest-winner-for-investors-this-year-check-top-performing-funds-11797874143737.html",
-     "publisher": "Mint",
-     "at": "2026-12-21T18:07:06.000Z",
-     "firstSeenAt": "2026-12-21T18:59:47.460Z",
-     "term": "Mutual funds"
     }
    ]
   },
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T13:32:09.425Z"
+ "generatedAt": "2026-12-31T13:51:40.704Z"
 }
