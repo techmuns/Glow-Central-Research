@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T06:30:30.979Z",
+ "newsCapturedAt": "2026-12-31T06:50:44.950Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1643,8 +1643,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 29,
+   "count": 30,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/start-ups/indian-robotics-startups-venture-capital-funding-11798685428189.html",
+     "title": "Investors warm to India’s robotics startups, but hurdles remain",
+     "url": "https://www.livemint.com/companies/start-ups/indian-robotics-startups-venture-capital-funding-11798685428189.html",
+     "publisher": "Mint",
+     "at": "2026-12-31T06:40:04.000Z",
+     "firstSeenAt": "2026-12-31T06:50:44.950Z",
+     "term": "robotics"
+    },
     {
      "id": "business-standard:www.business-standard.com/india-news/indian-seafarer-killed-in-drone-strike-on-antigua-barbuda-flagged-vessel-126122900202_1.html",
      "title": "Indian seafarer killed in drone strike on Antigua & Barbuda-flagged vessel",
@@ -3948,7 +3957,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 52,
+   "count": 51,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-electronics-exports-to-cross-60-bn-in-fy27-as-manufacturing-shifts-126122900302_1.html",
@@ -5265,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T06:31:56.433Z"
+ "generatedAt": "2026-12-31T06:51:57.306Z"
 }
