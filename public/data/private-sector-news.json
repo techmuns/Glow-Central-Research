@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 98,
+   "count": 97,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/shut-down-within-32-minutes-jio-payments-bank-flags-cyber-incident-says-no-material-impact-rbi-issues-advisory-11798695053503.html",
@@ -5238,5 +5238,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T13:02:18.538Z"
+ "generatedAt": "2026-12-31T13:26:12.695Z"
 }
