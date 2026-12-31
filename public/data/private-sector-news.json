@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T06:00:49.649Z",
+ "newsCapturedAt": "2026-12-31T06:30:30.979Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3727,7 +3727,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 25,
+   "count": 24,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/gujarat-man-hides-nearly-3000-liquor-bottles-under-toilet-madhapar-police-seize-stock-worth-over-rs-10-lakh-ahead-of-new-years-eve/art",
@@ -3944,15 +3944,6 @@
      "at": "2026-12-03T05:59:32.000Z",
      "firstSeenAt": "2026-12-03T07:16:48.384Z",
      "term": "whisky"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/liquor-prices-set-to-rise-delhi-govt-plans-to-hike-excise-duty-tighten-licensing-rules-under-new-policy/articleshow/136316034.cms",
-     "title": "Delhi may hike liquor prices under new policy",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/liquor-prices-set-to-rise-delhi-govt-plans-to-hike-excise-duty-tighten-licensing-rules-under-new-policy/articleshow/136316034.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-01T06:20:28.000Z",
-     "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "liquor"
     }
    ]
   },
@@ -5274,5 +5265,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T06:02:07.936Z"
+ "generatedAt": "2026-12-31T06:31:56.433Z"
 }
