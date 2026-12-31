@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T03:00:21.692Z",
+ "newsCapturedAt": "2026-12-31T03:30:38.777Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3718,7 +3718,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 26,
+   "count": 25,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/gujarat-man-hides-nearly-3000-liquor-bottles-under-toilet-madhapar-police-seize-stock-worth-over-rs-10-lakh-ahead-of-new-years-eve/art",
@@ -3944,15 +3944,6 @@
      "at": "2026-12-01T06:20:28.000Z",
      "firstSeenAt": "2026-12-01T08:51:14.133Z",
      "term": "liquor"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/liquor-industry-s-tailwinds-intact-among-top-5-consumer-categories-mofsl-126120100122_1.html",
-     "title": "Liquor industry's tailwinds intact, among top 5 consumer categories: MOFSL",
-     "url": "https://www.business-standard.com/markets/news/liquor-industry-s-tailwinds-intact-among-top-5-consumer-categories-mofsl-126120100122_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T03:29:01.000Z",
-     "firstSeenAt": "2026-12-01T05:57:18.528Z",
-     "term": "Liquor"
     }
    ]
   },
@@ -5283,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T03:02:06.524Z"
+ "generatedAt": "2026-12-31T03:31:57.471Z"
 }
