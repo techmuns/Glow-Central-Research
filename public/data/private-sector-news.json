@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T06:50:44.950Z",
+ "newsCapturedAt": "2026-12-31T07:11:15.839Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 25,
+   "count": 24,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/best-performing-mutual-funds-in-india-in-last-1-year-all-top-5-schemes-from-healthcare-sector-check-returns-in-2026-11798615764449.html",
@@ -1323,20 +1323,11 @@
      "at": "2026-12-01T07:51:06.000Z",
      "firstSeenAt": "2026-12-01T08:51:14.133Z",
      "term": "Healthcare"
-    },
-    {
-     "id": "14092601",
-     "title": "Max Healthcare enters Bengaluru, secures Kanpur site for 650-bed hospital",
-     "url": "https://www.moneycontrol.com/news/business/max-healthcare-enters-bengaluru-secures-kanpur-site-for-650-bed-hospital-14092601.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-01T06:57:07.000Z",
-     "firstSeenAt": "2026-12-01T08:48:29.851Z",
-     "term": "Healthcare"
     }
    ]
   },
   "AI": {
-   "count": 465,
+   "count": 464,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/mobile-phone-prices-in-2027-latest-price-the-ai-boom-is-making-your-next-smartphone-even-more-expensive-in-2027/arti",
@@ -4232,7 +4223,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 64,
+   "count": 62,
    "items": [
     {
      "id": "investing:in.investing.com/analysis/q1-2027-gold-silver-crude-oil-and-bitcoin-forecast-200642072",
@@ -5274,5 +5265,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T06:51:57.306Z"
+ "generatedAt": "2026-12-31T07:12:26.462Z"
 }
