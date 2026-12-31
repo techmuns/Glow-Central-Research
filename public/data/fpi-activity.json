@@ -8,9 +8,9 @@
     "financialYear": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=5"
   },
   "generator": "scripts/scrape-fpi-activity.mjs",
-  "capturedAt": "2026-12-31T14:31:14.220Z",
+  "capturedAt": "2026-12-31T17:30:19.557Z",
   "currency": "INR crore",
-  "asOn": "2026-12-30",
+  "asOn": "2026-12-31",
   "flowsAsOn": "2026-12-31",
   "reportingDates": [
     "2024-01-01",
@@ -750,12 +750,13 @@
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
   ],
   "archive": {
-    "count": 3369,
+    "count": 3370,
     "oldest": "2011-09-30",
-    "newest": "2026-12-30"
+    "newest": "2026-12-31"
   },
   "levels": [
     {
@@ -1635,6 +1636,17 @@
       "gsecVrr": 1508.9,
       "sdlVrr": 0,
       "corpBondVrr": 146648,
+      "gsecLongTerm": null,
+      "layout": "single-line"
+    },
+    {
+      "date": "2026-12-31",
+      "gsec": 77478.954,
+      "sdl": 2906.214,
+      "corpBond": 120685,
+      "gsecVrr": 1508.9,
+      "sdlVrr": 0,
+      "corpBondVrr": 146839,
       "gsecLongTerm": null,
       "layout": "single-line"
     }
@@ -3300,7 +3312,7 @@
       "period": "2022-23",
       "partial": false,
       "equity": -37632,
-      "debtGeneral": -8938,
+      "debtGeneral": -8937,
       "debtVrr": 5814,
       "debtFar": 0,
       "hybrid": -181,
@@ -3310,7 +3322,7 @@
       "mfSolutionOriented": 0,
       "mfOther": 0,
       "aifs": 0,
-      "total": -40937
+      "total": -40936
     },
     {
       "period": "2023-24",
