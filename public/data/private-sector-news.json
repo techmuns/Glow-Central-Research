@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T10:02:34.136Z",
+ "newsCapturedAt": "2026-12-31T10:30:51.982Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 90,
+   "count": 89,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/india-proposes-local-battery-storage-equipment-rules-would-allow-imported-cells/articleshow/137188565.cms",
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 464,
+   "count": 462,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/akasa-air-wins-relief-in-1-08-crore-dispute-with-ai-over-flight-ticket-cancellations-heres-whats-the-case-11798708444905.html",
@@ -5247,5 +5247,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T10:17:31.497Z"
+ "generatedAt": "2026-12-31T10:32:04.040Z"
 }
