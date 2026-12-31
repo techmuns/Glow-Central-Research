@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T07:30:47.886Z",
+ "newsCapturedAt": "2026-12-31T07:50:31.977Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 52,
+   "count": 53,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/people/sriram-venkataraman-returns-as-walmart-owned-flipkart-cfo-a-month-after-quitting-as-ceo-report-11798702474674.html",
+     "title": "Who is Sriram Venkataraman? Flipkart to retain him as CFO months after quitting Walmart-owned giant",
+     "url": "https://www.livemint.com/companies/people/sriram-venkataraman-returns-as-walmart-owned-flipkart-cfo-a-month-after-quitting-as-ceo-report-11798702474674.html",
+     "publisher": "Mint",
+     "at": "2026-12-31T07:35:29.000Z",
+     "firstSeenAt": "2026-12-31T07:50:31.977Z",
+     "term": "Flipkart"
+    },
     {
      "id": "mint:www.livemint.com/market/stock-market-news/dmartthe-nations-largest-supermarket-chain-is-facing-stiff-competition-from-the-emerging-e-commerce-players-11798609406875.html",
      "title": "DMart…the nation's largest supermarket chain is facing stiff competition from the emerging e-commerce players…",
@@ -543,15 +552,6 @@
      "at": "2026-12-10T09:57:23.000Z",
      "firstSeenAt": "2026-12-10T10:43:36.370Z",
      "term": "Flipkart"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/swiggys-instamart-to-exit-10-smaller-cities-what-we-know-about-its-plans-to-scale-back-operations-11796894147919.html",
-     "title": "Swiggy’s Instamart to exit 10 smaller cities: What we know about its plans to scale back operations",
-     "url": "https://www.livemint.com/companies/news/swiggys-instamart-to-exit-10-smaller-cities-what-we-know-about-its-plans-to-scale-back-operations-11796894147919.html",
-     "publisher": "Mint",
-     "at": "2026-12-10T09:24:07.000Z",
-     "firstSeenAt": "2026-12-10T10:43:36.370Z",
-     "term": "Instamart"
     }
    ]
   },
@@ -1106,7 +1106,7 @@
    ]
   },
   "Healthtech": {
-   "count": 24,
+   "count": 23,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/best-performing-mutual-funds-in-india-in-last-1-year-all-top-5-schemes-from-healthcare-sector-check-returns-in-2026-11798615764449.html",
@@ -1314,15 +1314,6 @@
      "at": "2026-12-04T04:02:44.000Z",
      "firstSeenAt": "2026-12-04T07:17:08.500Z",
      "term": "Medtech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/max-healthcare-enters-bengaluru-kanpur-with-925-bed-expansion-plan-126120100479_1.html",
-     "title": "Max Healthcare enters Bengaluru, Kanpur with 925-bed expansion plan",
-     "url": "https://www.business-standard.com/companies/news/max-healthcare-enters-bengaluru-kanpur-with-925-bed-expansion-plan-126120100479_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T07:51:06.000Z",
-     "firstSeenAt": "2026-12-01T08:51:14.133Z",
-     "term": "Healthcare"
     }
    ]
   },
@@ -5265,5 +5256,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T07:32:14.287Z"
+ "generatedAt": "2026-12-31T07:51:41.384Z"
 }
