@@ -1,20 +1,25 @@
 {
-  "capturedAt": "2026-12-30T01:52:37.227Z",
-  "from": "2026-12-27",
-  "to": "2027-01-20",
+  "capturedAt": "2026-12-31T01:51:42.398Z",
+  "from": "2026-12-28",
+  "to": "2027-01-21",
   "pageSize": 20,
   "source": "Moneycontrol — Earnings Calendar (all-exchange counts plus every earnings-widget pagination page)",
   "note": "The per-date counts and company lists both cover All exchanges. Every published pagination page is captured; counts are re-fetched live by the Worker and these lists are as of capturedAt.",
   "days": [
     {
+      "date": "2027-01-21",
+      "displayDate": "21 Jan",
+      "count": 5
+    },
+    {
       "date": "2027-01-20",
       "displayDate": "20 Jan",
-      "count": 0
+      "count": 2
     },
     {
       "date": "2027-01-19",
       "displayDate": "19 Jan",
-      "count": 1
+      "count": 3
     },
     {
       "date": "2027-01-18",
@@ -29,7 +34,7 @@
     {
       "date": "2027-01-16",
       "displayDate": "16 Jan",
-      "count": 4
+      "count": 5
     },
     {
       "date": "2027-01-15",
@@ -54,7 +59,7 @@
     {
       "date": "2027-01-11",
       "displayDate": "11 Jan",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2027-01-10",
@@ -74,7 +79,7 @@
     {
       "date": "2027-01-07",
       "displayDate": "07 Jan",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2027-01-06",
@@ -89,7 +94,7 @@
     {
       "date": "2027-01-04",
       "displayDate": "04 Jan",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2027-01-03",
@@ -99,12 +104,12 @@
     {
       "date": "2027-01-02",
       "displayDate": "02 Jan",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2027-01-01",
       "displayDate": "01 Jan",
-      "count": 0
+      "count": 2
     },
     {
       "date": "2026-12-31",
@@ -125,27 +130,211 @@
       "date": "2026-12-28",
       "displayDate": "28 Dec",
       "count": 2
-    },
-    {
-      "date": "2026-12-27",
-      "displayDate": "27 Dec",
-      "count": 0
     }
   ],
   "byDate": {
+    "2027-01-21": {
+      "rows": [
+        {
+          "scId": "MP21",
+          "name": "Mankind Pharma",
+          "shortName": null,
+          "resultDate": "2027-01-21",
+          "displayDate": "21 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 2775,
+          "changePct": -1.87,
+          "marketCap": 114630.68,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals-drugs/mankindpharma/MP22",
+          "ticker": "MANKIND",
+          "fullName": "Mankind Pharma",
+          "industry": "Pharmaceuticals & Drugs",
+          "shares": 412995978,
+          "mktCapAtBuild": 99916.12
+        },
+        {
+          "scId": "DRL",
+          "name": "Dr Reddys Laboratories",
+          "shortName": null,
+          "resultDate": "2027-01-21",
+          "displayDate": "21 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 1324.9,
+          "changePct": -2.44,
+          "marketCap": 110668.86,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals/drreddyslaboratories/DRL",
+          "ticker": "DRREDDY",
+          "fullName": "Dr Reddys Labs",
+          "industry": "Pharmaceuticals & Drugs",
+          "shares": 834675800,
+          "mktCapAtBuild": 98750.49
+        },
+        {
+          "scId": "BFL",
+          "name": "MphasiS",
+          "shortName": null,
+          "resultDate": "2027-01-21",
+          "displayDate": "21 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 2250.6,
+          "changePct": -0.27,
+          "marketCap": 42778.69,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/computers-software/mphasis/MB02",
+          "ticker": "MPHASIS",
+          "fullName": "MphasiS",
+          "industry": "IT Services & Consulting",
+          "shares": 190076841,
+          "mktCapAtBuild": 47994.4
+        },
+        {
+          "scId": "UA03",
+          "name": "UTI Asset Management Company",
+          "shortName": null,
+          "resultDate": "2027-01-21",
+          "displayDate": "21 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 800.7,
+          "changePct": -0.43,
+          "marketCap": 10292.34,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-investment/utiassetmanagementcompany/UA04",
+          "ticker": "UTIAMC",
+          "fullName": "UTI AMC",
+          "industry": "Finance - Investment",
+          "shares": 128538828,
+          "mktCapAtBuild": 11656.54
+        },
+        {
+          "scId": "GS15",
+          "name": "Globus Spirits",
+          "shortName": null,
+          "resultDate": "2027-01-21",
+          "displayDate": "21 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 613.55,
+          "changePct": -5.99,
+          "marketCap": 1930.31,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/breweries-distilleries/globusspirits/GS",
+          "ticker": "GLOBUSSPR",
+          "fullName": "Globus Spirits",
+          "industry": "Breweries & Distilleries",
+          "shares": 31461293,
+          "mktCapAtBuild": 2721.56
+        }
+      ],
+      "scheduledCount": 5,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "31/12/2026"
+    },
+    "2027-01-20": {
+      "rows": [
+        {
+          "scId": "AP26",
+          "name": "Adani Power",
+          "shortName": null,
+          "resultDate": "2027-01-20",
+          "displayDate": "20 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 181.1,
+          "changePct": -3.1,
+          "marketCap": 349245.82,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/power-generation-distribution/adanipower/AP11",
+          "ticker": "ADANIPOWER",
+          "fullName": "Adani Power",
+          "industry": "Power Generation/Distribution",
+          "shares": 19284694705,
+          "mktCapAtBuild": 405075.01
+        },
+        {
+          "scId": "IDF01",
+          "name": "IDFC First Bank",
+          "shortName": null,
+          "resultDate": "2027-01-20",
+          "displayDate": "20 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 80.77,
+          "changePct": 1.85,
+          "marketCap": 69708.99,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/banks-private-sector/idfcfirstbank/IDF01",
+          "ticker": "IDFCFIRSTB",
+          "fullName": "IDFC First Bank",
+          "industry": "Bank - Private",
+          "shares": 8621219589,
+          "mktCapAtBuild": 72849.31
+        }
+      ],
+      "scheduledCount": 2,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "31/12/2026"
+    },
     "2027-01-19": {
       "rows": [
+        {
+          "scId": "AT18",
+          "name": "Adani Energy Solutions",
+          "shortName": null,
+          "resultDate": "2027-01-19",
+          "displayDate": "19 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 1204,
+          "changePct": -4.33,
+          "marketCap": 147243.72,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/power-transmission-equipment/adanienergysolutions/AT22",
+          "ticker": "ADANIENSOL",
+          "fullName": "Adani Energy",
+          "industry": "Power Generation/Distribution",
+          "shares": 1222954468,
+          "mktCapAtBuild": 199916.37
+        },
+        {
+          "scId": "RNL",
+          "name": "Nippon Life India Asset Management",
+          "shortName": null,
+          "resultDate": "2027-01-19",
+          "displayDate": "19 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 970.15,
+          "changePct": 0.22,
+          "marketCap": 62162.6,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/nipponlifeindiaassetmanagement/RNL",
+          "ticker": "NAM-INDIA",
+          "fullName": "Nippon",
+          "industry": "Finance - Investment",
+          "shares": 639295897,
+          "mktCapAtBuild": 74529.12
+        },
         {
           "scId": "LTS",
           "name": "LT Technology Services",
           "shortName": null,
           "resultDate": "2027-01-19",
           "displayDate": "19 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 4492.7,
-          "changePct": -0.11,
-          "marketCap": 47668.25,
+          "ltp": 4450.1,
+          "changePct": -0.95,
+          "marketCap": 47216.26,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering/lttechnologyservices/LTS",
           "ticker": "LTTS",
@@ -155,11 +344,11 @@
           "mktCapAtBuild": 38850.9
         }
       ],
-      "scheduledCount": 1,
+      "scheduledCount": 3,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2027-01-18": {
       "rows": [
@@ -171,9 +360,9 @@
           "displayDate": "18 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 11715,
-          "changePct": -0.91,
-          "marketCap": 345216.65,
+          "ltp": 11995,
+          "changePct": 2.39,
+          "marketCap": 353467.67,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cement-major/ultratechcement/UTC01",
           "ticker": "ULTRACEMCO",
@@ -187,7 +376,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2027-01-16": {
       "rows": [
@@ -199,9 +388,9 @@
           "displayDate": "16 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 850.75,
-          "changePct": -0.79,
-          "marketCap": 1313265.12,
+          "ltp": 831.8,
+          "changePct": -2.23,
+          "marketCap": 1284012.84,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/banks-private-sector/hdfcbank/HDF01",
           "ticker": "HDFCBANK",
@@ -218,9 +407,9 @@
           "displayDate": "16 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 1642.1,
-          "changePct": -0.24,
-          "marketCap": 1180398.45,
+          "ltp": 1612,
+          "changePct": -1.83,
+          "marketCap": 1158761.52,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/banks-private-sector/icicibank/ICI02",
           "ticker": "ICICIBANK",
@@ -237,9 +426,9 @@
           "displayDate": "16 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 1394.9,
-          "changePct": 0.06,
-          "marketCap": 434708.69,
+          "ltp": 1395.5,
+          "changePct": 0.04,
+          "marketCap": 434908.84,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/banks-private-sector/axisbank/AB16",
           "ticker": "AXISBANK",
@@ -249,6 +438,25 @@
           "mktCapAtBuild": 382888.48
         },
         {
+          "scId": "JKC03",
+          "name": "J. K. Cement",
+          "shortName": null,
+          "resultDate": "2027-01-16",
+          "displayDate": "16 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 5016.5,
+          "changePct": -1.45,
+          "marketCap": 38761.62,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cement-major/jkcement/JKC03",
+          "ticker": "JKCEMENT",
+          "fullName": "J. K. Cement",
+          "industry": "Cement",
+          "shares": 77268251,
+          "mktCapAtBuild": 41438.96
+        },
+        {
           "scId": "IC",
           "name": "India Cements",
           "shortName": null,
@@ -256,9 +464,9 @@
           "displayDate": "16 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 244.95,
-          "changePct": -2.47,
-          "marketCap": 7590.93,
+          "ltp": 240.05,
+          "changePct": -2,
+          "marketCap": 7439.08,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cement-major/indiacements/IC",
           "ticker": "INDIACEM",
@@ -268,11 +476,11 @@
           "mktCapAtBuild": 11969.78
         }
       ],
-      "scheduledCount": 4,
+      "scheduledCount": 5,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2027-01-14": {
       "rows": [
@@ -282,11 +490,11 @@
           "shortName": null,
           "resultDate": "2027-01-14",
           "displayDate": "14 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 487.95,
-          "changePct": -1.2,
-          "marketCap": 40546.32,
+          "ltp": 480.1,
+          "changePct": -1.61,
+          "marketCap": 39894.02,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-nbfc/hdbfinancialservices/HFSL",
           "ticker": "HDBFS",
@@ -301,11 +509,11 @@
           "shortName": null,
           "resultDate": "2027-01-14",
           "displayDate": "14 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 388,
-          "changePct": 2.11,
-          "marketCap": 35515.78,
+          "ltp": 374.25,
+          "changePct": -3.54,
+          "marketCap": 34257.16,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-stock-broking/angelone/ABL03",
           "ticker": "ANGELONE",
@@ -320,11 +528,11 @@
           "shortName": null,
           "resultDate": "2027-01-14",
           "displayDate": "14 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 3430.3,
-          "changePct": -0.82,
-          "marketCap": 13875.6,
+          "ltp": 3407,
+          "changePct": -0.68,
+          "marketCap": 13781.35,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/tyres/ceat/C07",
           "ticker": "CEATLTD",
@@ -338,7 +546,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2027-01-13": {
       "rows": [
@@ -350,9 +558,9 @@
           "displayDate": "13 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 1088.5,
-          "changePct": -0.44,
-          "marketCap": 441775.96,
+          "ltp": 1088,
+          "changePct": -0.05,
+          "marketCap": 441573.03,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/computers-software/infosys/IT",
           "ticker": "INFY",
@@ -367,11 +575,11 @@
           "shortName": null,
           "resultDate": "2027-01-13",
           "displayDate": "13 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 1705,
-          "changePct": 2.35,
-          "marketCap": 85224.98,
+          "ltp": 1683.1,
+          "changePct": -1.28,
+          "marketCap": 84130.3,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/multiline-insurance-brokers/icicilombardgeneralinsurancecompany/ILG",
           "ticker": "ICICIGI",
@@ -386,11 +594,11 @@
           "shortName": null,
           "resultDate": "2027-01-13",
           "displayDate": "13 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 444.2,
-          "changePct": -1.29,
-          "marketCap": 64464.2,
+          "ltp": 436,
+          "changePct": -1.85,
+          "marketCap": 63274.18,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/life-health-insurance/icicilifeinsurance/IPL01",
           "ticker": "ICICIPRULI",
@@ -407,9 +615,9 @@
           "displayDate": "13 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 646.95,
-          "changePct": -0.58,
-          "marketCap": 26269.52,
+          "ltp": 638.3,
+          "changePct": -1.34,
+          "marketCap": 25918.29,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/diversified/tatatechnologies/TTL01",
           "ticker": "TATATECH",
@@ -426,9 +634,9 @@
           "displayDate": "13 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 628.4,
-          "changePct": 0.21,
-          "marketCap": 776.87,
+          "ltp": 615.25,
+          "changePct": -2.09,
+          "marketCap": 760.61,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/dyes-pigments/amal/AP05",
           "ticker": "AMAL",
@@ -442,7 +650,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2027-01-12": {
       "rows": [
@@ -452,11 +660,11 @@
           "shortName": null,
           "resultDate": "2027-01-12",
           "displayDate": "12 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 2470.7,
-          "changePct": -0.87,
-          "marketCap": 893920.88,
+          "ltp": 2432.4,
+          "changePct": -1.55,
+          "marketCap": 880063.61,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/computers-software/tataconsultancyservices/TCS",
           "ticker": "TCS",
@@ -473,9 +681,9 @@
           "displayDate": "12 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 1399.9,
-          "changePct": -0.72,
-          "marketCap": 379885.98,
+          "ltp": 1397,
+          "changePct": -0.21,
+          "marketCap": 379099.01,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/computers-software/hcltechnologies/HCL02",
           "ticker": "HCLTECH",
@@ -490,11 +698,11 @@
           "shortName": null,
           "resultDate": "2027-01-12",
           "displayDate": "12 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 874.7,
-          "changePct": -1.19,
-          "marketCap": 1998.42,
+          "ltp": 855.3,
+          "changePct": -2.22,
+          "marketCap": 1954.1,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/breweries-distilleries/gmbreweries/GMB",
           "ticker": "GMBREW",
@@ -508,7 +716,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2027-01-11": {
       "rows": [
@@ -518,11 +726,11 @@
           "shortName": null,
           "resultDate": "2027-01-11",
           "displayDate": "11 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 2941.6,
-          "changePct": -0.41,
-          "marketCap": 145391.09,
+          "ltp": 2977.1,
+          "changePct": 1.21,
+          "marketCap": 147145.7,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-investment/iciciprudentialassetmanagementcompany/IPA02",
           "ticker": "ICICIAMC",
@@ -532,16 +740,35 @@
           "mktCapAtBuild": 150650
         },
         {
+          "scId": "ML07",
+          "name": "Poonawalla Fincorp",
+          "shortName": null,
+          "resultDate": "2027-01-11",
+          "displayDate": "11 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 525.55,
+          "changePct": 1.38,
+          "marketCap": 49574.2,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-nbfc/poonawallafincorp/MF20",
+          "ticker": "POONAWALLA",
+          "fullName": "Poonawalla Fin",
+          "industry": "Finance - NBFC",
+          "shares": 880512194,
+          "mktCapAtBuild": 42233.77
+        },
+        {
           "scId": "CRAMCL",
           "name": "Canara Robeco Asset Management Company",
           "shortName": null,
           "resultDate": "2027-01-11",
           "displayDate": "11 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 209.65,
-          "changePct": -1.22,
-          "marketCap": 4180.79,
+          "ltp": 207.65,
+          "changePct": -0.95,
+          "marketCap": 4140.9,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-investment/canararobecoassetmanagementcompany/CRAMCL",
           "ticker": "CRAMC",
@@ -551,11 +778,11 @@
           "mktCapAtBuild": 5158.93
         }
       ],
-      "scheduledCount": 2,
+      "scheduledCount": 3,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2027-01-08": {
       "rows": [
@@ -565,11 +792,11 @@
           "shortName": null,
           "resultDate": "2027-01-08",
           "displayDate": "8 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 160.78,
-          "changePct": 2.3,
-          "marketCap": 417.85,
+          "ltp": 156.53,
+          "changePct": -2.64,
+          "marketCap": 406.81,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/plastics/plastiblendsindia/PI13",
           "ticker": "PLASTIBLEN",
@@ -583,10 +810,29 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2027-01-07": {
       "rows": [
+        {
+          "scId": "ARW",
+          "name": "Anand Rathi Wealth",
+          "shortName": null,
+          "resultDate": "2027-01-07",
+          "displayDate": "7 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 2465,
+          "changePct": -0.8,
+          "marketCap": 40929.17,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-investment/anandrathiwealth/ARW",
+          "ticker": "ANANDRATHI",
+          "fullName": "Anand Rathi",
+          "industry": "Finance - Investment",
+          "shares": 166041268,
+          "mktCapAtBuild": 35632.46
+        },
         {
           "scId": "OSL",
           "name": "Oravel Stays",
@@ -595,23 +841,23 @@
           "displayDate": "7 Jan",
           "quarter": "Q3-2026",
           "time": null,
-          "ltp": 16.11,
-          "changePct": -4.33,
-          "marketCap": 28449.07,
+          "ltp": 16.4,
+          "changePct": 1.8,
+          "marketCap": 28961.19,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/hotel-resort-restaurants/oravelstays/OSL",
           "ticker": "PRISMOYO",
           "fullName": "Oravel Stays",
           "industry": "Hotel, Resort & Restaurants",
           "shares": 17659262242,
-          "mktCapAtBuild": 28449.07
+          "mktCapAtBuild": 28961.19
         }
       ],
-      "scheduledCount": 1,
+      "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2027-01-05": {
       "rows": [
@@ -621,11 +867,11 @@
           "shortName": null,
           "resultDate": "2027-01-05",
           "displayDate": "5 Jan",
-          "quarter": "NA",
+          "quarter": "Q3-2026",
           "time": null,
-          "ltp": 685.6,
-          "changePct": -0.8,
-          "marketCap": 12548.22,
+          "ltp": 683.95,
+          "changePct": -0.24,
+          "marketCap": 12518.02,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/auto-ancillaries/amararajaenergymobility/ARB",
           "ticker": "ARE&M",
@@ -639,7 +885,100 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
+    },
+    "2027-01-04": {
+      "rows": [
+        {
+          "scId": "TRL01",
+          "name": "Travels and Rentals",
+          "shortName": null,
+          "resultDate": "2027-01-04",
+          "displayDate": "4 Jan",
+          "quarter": "NA",
+          "time": null,
+          "ltp": 7.01,
+          "changePct": null,
+          "marketCap": 14.97,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/travel-services/travelsrentals/TRL01"
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "31/12/2026"
+    },
+    "2027-01-02": {
+      "rows": [
+        {
+          "scId": "GVFL",
+          "name": "Gujarat Victory Forgings",
+          "shortName": null,
+          "resultDate": "2027-01-02",
+          "displayDate": "2 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 158.38,
+          "changePct": -4.27,
+          "marketCap": 1171.18,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/metals-non-ferrous/gujaratvictoryforgings/GVFL",
+          "ticker": "GUJVICTORY",
+          "fullName": "Gujarat Victory",
+          "industry": "Metals - Non Ferrous",
+          "shares": 73947500,
+          "mktCapAtBuild": 1171.18
+        }
+      ],
+      "scheduledCount": 1,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "31/12/2026"
+    },
+    "2027-01-01": {
+      "rows": [
+        {
+          "scId": "HEG",
+          "name": "HEG Advanced Materials",
+          "shortName": null,
+          "resultDate": "2027-01-01",
+          "displayDate": "1 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 325.85,
+          "changePct": -3.62,
+          "marketCap": 10746.5,
+          "exchange": "N",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/electrodes-graphite/hegadvancedmaterials/HEG",
+          "ticker": "HEG",
+          "fullName": "HEG",
+          "industry": "Electrodes & Electrical Equipments",
+          "shares": 192977530,
+          "mktCapAtBuild": 13149.49
+        },
+        {
+          "scId": "MTVL",
+          "name": "Meta Tech Ventures",
+          "shortName": null,
+          "resultDate": "2027-01-01",
+          "displayDate": "1 Jan",
+          "quarter": "Q3-2026",
+          "time": null,
+          "ltp": 63.84,
+          "changePct": -4.99,
+          "marketCap": 50.78,
+          "exchange": "B",
+          "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/it-education/metatechventures/MTVL"
+        }
+      ],
+      "scheduledCount": 2,
+      "pageSize": 20,
+      "pagesFetched": 1,
+      "complete": true,
+      "asOnDate": "31/12/2026"
     },
     "2026-12-31": {
       "rows": [
@@ -651,16 +990,16 @@
           "displayDate": "31 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 778.95,
-          "changePct": 3.1,
-          "marketCap": 6187.07,
+          "ltp": 753.8,
+          "changePct": -3.23,
+          "marketCap": 5987.31,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-construction/tmctransformersindia/TTI02",
           "ticker": "TMCINDIA",
           "fullName": "TMC Transformer",
           "industry": "Engineering - Construction",
           "shares": 79428307,
-          "mktCapAtBuild": 6187.07
+          "mktCapAtBuild": 5987.31
         },
         {
           "scId": "KJA",
@@ -670,9 +1009,9 @@
           "displayDate": "31 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 4.14,
+          "ltp": 3.94,
           "changePct": -4.83,
-          "marketCap": 661.78,
+          "marketCap": 629.81,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/cigarettes-tobacco/eliteconinternational/KJA"
         },
@@ -684,9 +1023,9 @@
           "displayDate": "31 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 78.92,
-          "changePct": 1.15,
-          "marketCap": 123.96,
+          "ltp": 79.09,
+          "changePct": 0.22,
+          "marketCap": 124.23,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/finance-housing/srghousingfinance/SHF02",
           "ticker": "SRGHFL",
@@ -703,9 +1042,9 @@
           "displayDate": "31 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 498.75,
-          "changePct": -5,
-          "marketCap": 100.09,
+          "ltp": 473.85,
+          "changePct": -4.99,
+          "marketCap": 95.1,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/diamond--jewellery/eyantraventures/PCL"
         }
@@ -714,7 +1053,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2026-12-30": {
       "rows": [
@@ -726,16 +1065,16 @@
           "displayDate": "30 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 260.33,
-          "changePct": 1.11,
-          "marketCap": 3281.1,
+          "ltp": 248.76,
+          "changePct": -4.44,
+          "marketCap": 3135.27,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/auto-ancillaries-gears/milestonegears/MGL01",
           "ticker": "MILEGEARS",
           "fullName": "Milestone Gears",
           "industry": "Auto Ancillaries - Gears",
           "shares": 126036036,
-          "mktCapAtBuild": 3281.1
+          "mktCapAtBuild": 3135.27
         },
         {
           "scId": "UPL01",
@@ -745,16 +1084,16 @@
           "displayDate": "30 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 170.68,
-          "changePct": 3.89,
-          "marketCap": 1306.98,
+          "ltp": 203.66,
+          "changePct": 19.32,
+          "marketCap": 1559.53,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/trading/ujinpharma/UPL01",
           "ticker": "UJINPHARMA",
           "fullName": "Ujin Pharma",
           "industry": "Trading",
           "shares": 76574983,
-          "mktCapAtBuild": 1306.98
+          "mktCapAtBuild": 1559.53
         },
         {
           "scId": "MEI06",
@@ -764,16 +1103,16 @@
           "displayDate": "30 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 98.56,
-          "changePct": 1.01,
-          "marketCap": 946.58,
+          "ltp": 99.5,
+          "changePct": 0.95,
+          "marketCap": 955.61,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/engineering-industrial-equipments/monomarkengineeringindia/MEI06",
           "ticker": "MONOMARK",
           "fullName": "Monomark Engine",
           "industry": "Engineering - Industrial Equipments",
           "shares": 96041200,
-          "mktCapAtBuild": 946.58
+          "mktCapAtBuild": 955.61
         },
         {
           "scId": "PP17",
@@ -783,9 +1122,9 @@
           "displayDate": "30 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 2.39,
-          "changePct": -6,
-          "marketCap": 15.27,
+          "ltp": 2.78,
+          "changePct": 19.67,
+          "marketCap": 17.76,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/miscellaneous/pratikpanels/PP17"
         },
@@ -797,23 +1136,23 @@
           "displayDate": "30 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 7.4,
-          "changePct": -1.99,
-          "marketCap": 14.22,
+          "ltp": 7.55,
+          "changePct": 2.03,
+          "marketCap": 14.51,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/sabarflexindia/SFI06",
           "ticker": "SABAR",
           "fullName": "Sabar Flex",
           "industry": "Packaging - Packaging Materials",
           "shares": 19219364,
-          "mktCapAtBuild": 14.22
+          "mktCapAtBuild": 14.51
         }
       ],
       "scheduledCount": 5,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2026-12-29": {
       "rows": [
@@ -825,9 +1164,9 @@
           "displayDate": "29 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 126.8,
-          "changePct": -2.71,
-          "marketCap": 121.08,
+          "ltp": 123.32,
+          "changePct": -2.74,
+          "marketCap": 117.76,
           "exchange": "B",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/vegetable-oils-products/vishwasrefoilsconsumer/VRC"
         }
@@ -836,7 +1175,7 @@
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     },
     "2026-12-28": {
       "rows": [
@@ -848,16 +1187,16 @@
           "displayDate": "28 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 208.65,
-          "changePct": 1.11,
-          "marketCap": 219.19,
+          "ltp": 205.55,
+          "changePct": -1.49,
+          "marketCap": 215.94,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/packaging-packaging-materials/ajpackaging/PL12",
           "ticker": "AJPACK",
           "fullName": "A J Packaging",
           "industry": "Packaging - Packaging Materials",
           "shares": 10505245,
-          "mktCapAtBuild": 219.19
+          "mktCapAtBuild": 215.94
         },
         {
           "scId": "VL07",
@@ -867,23 +1206,23 @@
           "displayDate": "28 Dec",
           "quarter": "NA",
           "time": null,
-          "ltp": 6.25,
-          "changePct": -1.88,
-          "marketCap": 51.82,
+          "ltp": 6.13,
+          "changePct": -1.92,
+          "marketCap": 50.83,
           "exchange": "N",
           "mcUrl": "https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals/vivimedlabs/VL07",
           "ticker": "VIVIMEDLAB",
           "fullName": "Vivimed Labs",
           "industry": "Pharmaceuticals & Drugs",
           "shares": 82913915,
-          "mktCapAtBuild": 51.82
+          "mktCapAtBuild": 50.83
         }
       ],
       "scheduledCount": 2,
       "pageSize": 20,
       "pagesFetched": 1,
       "complete": true,
-      "asOnDate": "30/12/2026"
+      "asOnDate": "31/12/2026"
     }
   }
 }
