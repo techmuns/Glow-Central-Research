@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T05:30:35.141Z",
+ "newsCapturedAt": "2026-12-31T05:50:32.049Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 100,
+   "count": 101,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/shut-down-within-32-minutes-jio-payments-bank-flags-cyber-incident-says-no-material-impact-rbi-issues-advisory-11798695053503.html",
+     "title": "‘Shut down within 32 minutes’: Jio Payments Bank flags cyber incident, says no ‘material impact’; RBI issues advisory",
+     "url": "https://www.livemint.com/companies/news/shut-down-within-32-minutes-jio-payments-bank-flags-cyber-incident-says-no-material-impact-rbi-issues-advisory-11798695053503.html",
+     "publisher": "Mint",
+     "at": "2026-12-31T05:47:17.000Z",
+     "firstSeenAt": "2026-12-31T05:50:32.049Z",
+     "term": "Payments Bank"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/travelling-to-south-korea-these-3-credit-cards-can-save-you-from-submitting-itr-for-visa-from-january-4-11798650597979.html",
      "title": "Travelling to South Korea? These 3 credit cards can save you from submitting ITR for visa from January 4",
@@ -268,15 +277,6 @@
      "at": "2026-12-25T05:09:43.000Z",
      "firstSeenAt": "2026-12-25T05:50:25.584Z",
      "term": "credit card"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
-     "title": "Failed UPI, card payments? RBI mandates ₹100 daily compensation for delays",
-     "url": "https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T04:11:23.000Z",
-     "firstSeenAt": "2026-12-25T05:09:21.741Z",
-     "term": "UPI"
     }
    ]
   },
@@ -834,6 +834,15 @@
    "count": 91,
    "items": [
     {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/india-proposes-local-battery-storage-equipment-rules-would-allow-imported-cells/articleshow/137188565.cms",
+     "title": "India proposes local battery storage equipment rules, would allow imported cells",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/india-proposes-local-battery-storage-equipment-rules-would-allow-imported-cells/articleshow/137188565.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-31T05:28:38.000Z",
+     "firstSeenAt": "2026-12-31T05:50:32.049Z",
+     "term": "battery storage"
+    },
+    {
      "id": "mint:www.livemint.com/money/telangana-keeps-evs-100-per-cent-tax-free-till-dec-2027-after-2-33-lakh-vehicles-enjoyed-waiver-costing-rs-2-577-crore-11798623517548.html",
      "title": "Telangana keeps EVs 100% tax-free till Dec 2027 after 2.33 lakh vehicles enjoyed waiver costing  ₹2,577 crore",
      "url": "https://www.livemint.com/money/telangana-keeps-evs-100-per-cent-tax-free-till-dec-2027-after-2-33-lakh-vehicles-enjoyed-waiver-costing-rs-2-577-crore-11798623517548.html",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-23T07:39:00.000Z",
      "firstSeenAt": "2026-12-23T08:50:32.670Z",
      "term": "solar"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/the-wheel-comes-full-circle-in-singur-with-jsw-s-ev-plans-11797944033084.html",
-     "title": "The wheel comes full circle in Singur with JSW’s EV plans",
-     "url": "https://www.livemint.com/companies/news/the-wheel-comes-full-circle-in-singur-with-jsw-s-ev-plans-11797944033084.html",
-     "publisher": "Mint",
-     "at": "2026-12-22T13:57:45.000Z",
-     "firstSeenAt": "2026-12-22T14:50:28.741Z",
-     "term": "EV"
     }
    ]
   },
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 464,
+   "count": 465,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/electronics/mobile-phone-prices-in-2027-latest-price-the-ai-boom-is-making-your-next-smartphone-even-more-expensive-in-2027/arti",
+     "title": "The AI tax on your next smartphone is here",
+     "url": "https://economictimes.indiatimes.com/industry/cons-products/electronics/mobile-phone-prices-in-2027-latest-price-the-ai-boom-is-making-your-next-smartphone-even-more-expensive-in-2027/articleshow/136912231.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-31T05:12:30.000Z",
+     "firstSeenAt": "2026-12-31T05:50:32.049Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/exclusiveanthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says-11798655746989.html",
      "title": "Exclusive-Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
@@ -1597,15 +1606,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-28T04:44:47.000Z",
      "firstSeenAt": "2026-12-28T05:04:29.376Z",
-     "term": "AI"
-    },
-    {
-     "id": "investing:in.investing.com/news/economy-news/ai-jitters-trump-escalates-china-chip-curbs--whats-moving-markets-5773270",
-     "title": "AI jitters, Trump escalates China chip curbs - What’s moving markets",
-     "url": "https://in.investing.com/news/economy-news/ai-jitters-trump-escalates-china-chip-curbs--whats-moving-markets-5773270",
-     "publisher": "Investing.com",
-     "at": "2026-12-28T03:24:10.000Z",
-     "firstSeenAt": "2026-12-28T10:50:24.772Z",
      "term": "AI"
     }
    ]
@@ -3235,8 +3235,17 @@
    ]
   },
   "Logistics": {
-   "count": 24,
+   "count": 25,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/transportation/railways/freight-train-crosses-bridge-35-metres-taller-than-eiffel-tower-chenab-bridge-video-captures-engineering-spectacle-in-",
+     "title": "Freight train on bridge higher than Eiffel Tower",
+     "url": "https://economictimes.indiatimes.com/industry/transportation/railways/freight-train-crosses-bridge-35-metres-taller-than-eiffel-tower-chenab-bridge-video-captures-engineering-spectacle-in-jammu-and-kashmir/articleshow/137188245.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-31T04:57:04.000Z",
+     "firstSeenAt": "2026-12-31T05:50:32.049Z",
+     "term": "Freight"
+    },
     {
      "id": "business-standard:www.business-standard.com/economy/news/govt-enhances-freight-reimbursement-limit-for-mses-to-40-under-lift-126122801406_1.html",
      "title": "Govt enhances freight reimbursement limit for MSEs to 40% under LIFT",
@@ -3948,7 +3957,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 53,
+   "count": 52,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-electronics-exports-to-cross-60-bn-in-fy27-as-manufacturing-shifts-126122900302_1.html",
@@ -5265,5 +5274,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T05:32:16.968Z"
+ "generatedAt": "2026-12-31T05:51:51.695Z"
 }
