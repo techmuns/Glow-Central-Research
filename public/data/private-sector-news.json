@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T18:00:29.350Z",
+ "newsCapturedAt": "2026-12-31T18:59:49.444Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 96,
+   "count": 97,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/paytm-payments-banks-atal-pension-yojana-registration-cancelled-what-existing-subscribers-should-know-11798740543596.html",
+     "title": "Paytm Payments Bank's Atal Pension Yojana registration cancelled: What existing subscribers should know",
+     "url": "https://www.livemint.com/money/paytm-payments-banks-atal-pension-yojana-registration-cancelled-what-existing-subscribers-should-know-11798740543596.html",
+     "publisher": "Mint",
+     "at": "2026-12-31T18:27:55.000Z",
+     "firstSeenAt": "2026-12-31T18:59:49.444Z",
+     "term": "Payments Bank"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/shut-down-within-32-minutes-jio-payments-bank-flags-cyber-incident-says-no-material-impact-rbi-issues-advisory-11798695053503.html",
      "title": "‘Shut down within 32 minutes’: Jio Payments Bank flags cyber incident, says no ‘material impact’; RBI issues advisory",
@@ -268,15 +277,6 @@
      "at": "2026-12-25T05:48:11.000Z",
      "firstSeenAt": "2026-12-25T05:50:25.584Z",
      "term": "UPI"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/5-money-things-to-do-at-right-time-buying-gold-term-insurance-health-insurance-sip-investment-credit-card-shopping-11798174140525.html",
-     "title": "5 money things to do at right time: Buying gold, term insurance, health insurance, SIP investment, credit card shopping",
-     "url": "https://www.livemint.com/money/personal-finance/5-money-things-to-do-at-right-time-buying-gold-term-insurance-health-insurance-sip-investment-credit-card-shopping-11798174140525.html",
-     "publisher": "Mint",
-     "at": "2026-12-25T05:09:43.000Z",
-     "firstSeenAt": "2026-12-25T05:50:25.584Z",
-     "term": "credit card"
     }
    ]
   },
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/infosys-cybersecurity-revenue-nomura-tcs-wipro-hcltech-accenture-ai-deflation-11798615629181.html",
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 88,
+   "count": 87,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/india-proposes-local-battery-storage-equipment-rules-would-allow-imported-cells/articleshow/137188565.cms",
@@ -1318,8 +1318,17 @@
    ]
   },
   "AI": {
-   "count": 458,
+   "count": 459,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html",
+     "title": "Private Credit Finds Opportunity in AI Boom That Rattled It",
+     "url": "https://www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html",
+     "publisher": "Mint",
+     "at": "2026-12-31T18:32:29.000Z",
+     "firstSeenAt": "2026-12-31T18:59:49.444Z",
+     "term": "AI"
+    },
     {
      "id": "investing:in.investing.com/analysis/the-liquidity-illusion-in-financial-markets-is-getting-more-dangerous-with-ai-200642096",
      "title": "The Liquidity Illusion in Financial Markets Is Getting More Dangerous With AI",
@@ -1579,15 +1588,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-28T09:15:18.000Z",
      "firstSeenAt": "2026-12-28T09:50:32.553Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/how-ai-and-silent-layoffs-reshaped-india-s-hiring-landscape-in-2026-126122800380_1.html",
-     "title": "How AI and silent layoffs reshaped India's hiring landscape in 2026",
-     "url": "https://www.business-standard.com/industry/news/how-ai-and-silent-layoffs-reshaped-india-s-hiring-landscape-in-2026-126122800380_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-28T07:54:54.000Z",
-     "firstSeenAt": "2026-12-28T08:50:25.601Z",
      "term": "AI"
     }
    ]
@@ -3912,7 +3912,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 51,
+   "count": 50,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-electronics-exports-to-cross-60-bn-in-fy27-as-manufacturing-shifts-126122900302_1.html",
@@ -4737,7 +4737,7 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 16,
+   "count": 15,
    "items": [
     {
      "id": "14112184",
@@ -4873,15 +4873,6 @@
      "at": "2026-12-02T17:58:17.000Z",
      "firstSeenAt": "2026-12-03T04:09:02.487Z",
      "term": "Transformers"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/power-grid-gets-board-nod-for-45-000-crore-borrowing-plan-in-fy27-126120101444_1.html",
-     "title": "Power Grid gets board nod for ₹45,000 crore borrowing plan in FY27",
-     "url": "https://www.business-standard.com/industry/news/power-grid-gets-board-nod-for-45-000-crore-borrowing-plan-in-fy27-126120101444_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-01T18:26:15.000Z",
-     "firstSeenAt": "2026-12-01T19:08:27.311Z",
-     "term": "Power Grid"
     }
    ]
   },
@@ -5229,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T18:01:38.288Z"
+ "generatedAt": "2026-12-31T19:01:01.869Z"
 }
