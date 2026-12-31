@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T04:34:13.689Z",
+ "newsCapturedAt": "2026-12-31T05:05:23.395Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2410,7 +2410,7 @@
    ]
   },
   "Traveltech": {
-   "count": 38,
+   "count": 37,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/travel/dharamshala-hotels-witness-50-60-occupancy-ahead-of-new-year-hoteliers-expect-tourist-rush/articleshow/137185483.cms",
@@ -3948,7 +3948,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-electronics-exports-to-cross-60-bn-in-fy27-as-manufacturing-shifts-126122900302_1.html",
@@ -4773,7 +4773,7 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 17,
+   "count": 16,
    "items": [
     {
      "id": "14112184",
@@ -4917,15 +4917,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-01T18:26:15.000Z",
      "firstSeenAt": "2026-12-01T19:08:27.311Z",
-     "term": "Power Grid"
-    },
-    {
-     "id": "14092229",
-     "title": "Price Action: Power Grid sheds 3% on borrowing plan; Dr Reddy’s Laboratories gains 2%",
-     "url": "https://www.moneycontrol.com/news/business/markets/price-action-power-grid-sheds-3-on-borrowing-plan-dr-reddy-s-laboratories-gains-2-14092229.html",
-     "publisher": "Moneycontrol",
-     "at": "2026-12-01T04:43:50.000Z",
-     "firstSeenAt": "2026-12-01T05:48:03.199Z",
      "term": "Power Grid"
     }
    ]
@@ -5274,5 +5265,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T04:35:27.157Z"
+ "generatedAt": "2026-12-31T05:06:57.395Z"
 }
