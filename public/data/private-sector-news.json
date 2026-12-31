@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T10:30:51.982Z",
+ "newsCapturedAt": "2026-12-31T10:50:43.757Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 100,
+   "count": 99,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/shut-down-within-32-minutes-jio-payments-bank-flags-cyber-incident-says-no-material-impact-rbi-issues-advisory-11798695053503.html",
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 55,
+   "count": 56,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/new-online-shopping-rules-from-1-january-2027-how-discounts-product-listings-and-refunds-will-change-11798710095816.html",
+     "title": "New online shopping rules from 1 January 2027: How discounts, product listings and refunds will change",
+     "url": "https://www.livemint.com/money/new-online-shopping-rules-from-1-january-2027-how-discounts-product-listings-and-refunds-will-change-11798710095816.html",
+     "publisher": "Mint",
+     "at": "2026-12-31T10:32:42.000Z",
+     "firstSeenAt": "2026-12-31T10:50:43.757Z",
+     "term": "online shopping"
+    },
     {
      "id": "mint:www.livemint.com/companies/flipkart-exits-cfo-sriram-venkataraman-walmart-ecommerce-india-online-retail-11798703630621.html",
      "title": "Flipkart retains Sriram Venkataraman as group CFO, reversing March exit plan",
@@ -542,15 +551,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-13T06:45:01.000Z",
      "firstSeenAt": "2026-12-13T06:57:58.462Z",
-     "term": "quick commerce"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/easing-competition-in-quick-commerce-may-boost-blinkit-s-profit-margins-126121001305_1.html",
-     "title": "Easing competition in quick commerce may boost Blinkit's profit margins",
-     "url": "https://www.business-standard.com/markets/news/easing-competition-in-quick-commerce-may-boost-blinkit-s-profit-margins-126121001305_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-10T14:49:23.000Z",
-     "firstSeenAt": "2026-12-10T15:26:20.193Z",
      "term": "quick commerce"
     }
    ]
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 462,
+   "count": 463,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/akasa-air-wins-relief-in-1-08-crore-dispute-with-ai-over-flight-ticket-cancellations-heres-whats-the-case-11798708444905.html",
@@ -1327,6 +1327,15 @@
      "publisher": "Mint",
      "at": "2026-12-31T09:29:04.000Z",
      "firstSeenAt": "2026-12-31T09:50:27.558Z",
+     "term": "AI"
+    },
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/new-year-2027-ai-prompts-for-images-gifs-and-videos-20-best-chatgpt-and-gemini-prompts-to-create-stunning-fireworks-greetings-and-inst",
+     "title": "New Year 2027: Best AI prompts for images & videos",
+     "url": "https://economictimes.indiatimes.com/news/new-updates/new-year-2027-ai-prompts-for-images-gifs-and-videos-20-best-chatgpt-and-gemini-prompts-to-create-stunning-fireworks-greetings-and-instagram-reels/articleshow/137194177.cms",
+     "publisher": "Economic Times",
+     "at": "2026-12-31T09:16:30.000Z",
+     "firstSeenAt": "2026-12-31T10:50:43.757Z",
      "term": "AI"
     },
     {
@@ -1579,15 +1588,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-28T07:43:52.000Z",
      "firstSeenAt": "2026-12-28T08:50:25.601Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/services/education/ai-leadership-immersion-2027-the-economic-times-and-copenhagen-business-school-offer-exclusive-access-to-carlsberg-maersk-l",
-     "title": "AI Leadership Immersion 2027: The Economic Times and Copenhagen Business School offer exclusive access to Carlsberg, Maersk, L&T and Lovable",
-     "url": "https://economictimes.indiatimes.com/industry/services/education/ai-leadership-immersion-2027-the-economic-times-and-copenhagen-business-school-offer-exclusive-access-to-carlsberg-maersk-lt-and-lovable/articleshow/137098671.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-28T05:58:03.000Z",
-     "firstSeenAt": "2026-12-28T06:50:34.911Z",
      "term": "AI"
     }
    ]
@@ -2401,7 +2401,7 @@
    ]
   },
   "Traveltech": {
-   "count": 36,
+   "count": 35,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/travel/dharamshala-hotels-witness-50-60-occupancy-ahead-of-new-year-hoteliers-expect-tourist-rush/articleshow/137185483.cms",
@@ -4480,8 +4480,17 @@
    ]
   },
   "Financial Services": {
-   "count": 124,
+   "count": 125,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/chasing-returns-ignoring-risk-what-mutual-fund-investors-got-wrong-in-2026-and-how-to-fix-it-in-2027-experts-suggest-11798708429898.html",
+     "title": "Chasing returns, ignoring risk: What mutual fund investors got wrong in 2026 and how to fix it in 2027 — Experts suggest",
+     "url": "https://www.livemint.com/money/personal-finance/chasing-returns-ignoring-risk-what-mutual-fund-investors-got-wrong-in-2026-and-how-to-fix-it-in-2027-experts-suggest-11798708429898.html",
+     "publisher": "Mint",
+     "at": "2026-12-31T10:25:27.000Z",
+     "firstSeenAt": "2026-12-31T10:50:43.757Z",
+     "term": "mutual fund"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/best-performing-mutual-funds-in-india-in-last-1-year-all-top-5-schemes-from-healthcare-sector-check-returns-in-2026-11798615764449.html",
      "title": "Best performing mutual funds in India in last 1 year, all top 5 schemes from healthcare sector | check returns in 2026",
@@ -4742,15 +4751,6 @@
      "at": "2026-12-21T18:07:06.000Z",
      "firstSeenAt": "2026-12-21T18:59:47.460Z",
      "term": "Mutual funds"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/smallcap-mutual-funds-bandhan-invesco-and-nippon-india-attract-2-448-crore-in-november-how-do-portfolios-compare-11797867696687.html",
-     "title": "Small-cap mutual funds: Bandhan, Invesco and Nippon India attract  ₹2,448 crore in November. How do portfolios compare?",
-     "url": "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-bandhan-invesco-and-nippon-india-attract-2-448-crore-in-november-how-do-portfolios-compare-11797867696687.html",
-     "publisher": "Mint",
-     "at": "2026-12-21T15:47:09.000Z",
-     "firstSeenAt": "2026-12-21T15:50:30.087Z",
-     "term": "mutual funds"
     }
    ]
   },
@@ -5247,5 +5247,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T10:32:04.040Z"
+ "generatedAt": "2026-12-31T10:51:56.534Z"
 }
