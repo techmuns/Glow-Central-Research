@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2026-12-31T08:00:55.953Z",
+ "newsCapturedAt": "2026-12-31T08:02:36.652Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2676,7 +2676,7 @@
    ]
   },
   "Agritech": {
-   "count": 39,
+   "count": 38,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/agriculture/el-nio-threat-puts-wheat-mustard-and-lentil-crops-at-risk-this-rabi/articleshow/137140756.cms",
@@ -5256,5 +5256,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-31T08:02:12.909Z"
+ "generatedAt": "2026-12-31T08:17:32.320Z"
 }
