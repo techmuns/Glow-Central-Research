@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-30T23:55:18.698Z",
+ "generatedAt": "2026-12-31T00:12:27.164Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 125,
- "read": 0,
- "skipped": 125,
+ "read": 1,
+ "skipped": 124,
  "stopped": null,
  "failed": [],
  "companies": {
@@ -2707,9 +2707,9 @@
    "change1m": -18.3,
    "return6m": 20.2,
    "priceDate": "2026-12-30",
-   "firstCloseDate": "2025-12-30",
+   "firstCloseDate": "2025-12-31",
    "notes": {},
-   "readAt": "2026-12-30T18:02:07.856Z"
+   "readAt": "2026-12-31T00:12:27.163Z"
   },
   "SDE": {
    "key": "SDE",
