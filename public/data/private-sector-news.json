@@ -6,7 +6,7 @@
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 101,
+   "count": 100,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/new-rbi-kisan-credit-card-kcc-rules-from-january-1-2027-6-year-loan-tenure-rs-2-lakh-collateral-free-credit-mo-11798799739545.html",
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T14:01:31.954Z"
+ "generatedAt": "2027-01-01T14:17:38.327Z"
 }
