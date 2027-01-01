@@ -4619,6 +4619,12 @@
    "why": "This is a stake acquisition in a listed bank (Yes Bank), not a startup funding deal",
    "method": "auto",
    "checkedAt": "2026-12-30T13:13:30.336Z"
+  },
+  "zeptofilesupdateddrhp": {
+   "name": "Zepto files updated DRHP;",
+   "why": "This is a pre-IPO placement tied to an IPO filing process, not a typical startup funding round",
+   "method": "auto",
+   "checkedAt": "2027-01-01T04:11:16.458Z"
   }
  },
  "notFound": {
@@ -5435,8 +5441,13 @@
     "name": "SMBC",
     "at": "2026-12-30T13:13:30.336Z",
     "result": "not-a-startup-deal"
+   },
+   "zeptofilesupdateddrhp": {
+    "name": "Zepto files updated DRHP;",
+    "at": "2027-01-01T04:11:16.458Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2026-12-30T13:13:30.336Z"
+  "lastRunAt": "2027-01-01T04:11:16.458Z"
  }
 }
