@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T03:30:42.792Z",
+ "newsCapturedAt": "2027-01-01T03:50:25.460Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 86,
+   "count": 87,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/big-inroads-into-smaller-towns-help-evs-charge-up-auto-sales-jsw-mg-motor-passenger-vehicle-sales-tata-motors-kia-vahan-portal/arti",
+     "title": "Big inroads into smaller towns help EVs charge up auto sales",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/big-inroads-into-smaller-towns-help-evs-charge-up-auto-sales-jsw-mg-motor-passenger-vehicle-sales-tata-motors-kia-vahan-portal/articleshow/137213337.cms",
+     "publisher": "Economic Times",
+     "at": "2027-01-01T02:50:44.000Z",
+     "firstSeenAt": "2027-01-01T03:50:25.460Z",
+     "term": "EVs"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/india-proposes-local-battery-storage-equipment-rules-would-allow-imported-cells/articleshow/137188565.cms",
      "title": "India proposes local battery storage equipment rules, would allow imported cells",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-23T10:02:15.000Z",
      "firstSeenAt": "2026-12-23T10:50:25.854Z",
      "term": "solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/citi-commits-400-million-to-nabfid-for-solar-and-battery-storage-financing-126122300285_1.html",
-     "title": "Citi commits $400 million to NaBFID for solar and battery storage financing",
-     "url": "https://www.business-standard.com/industry/news/citi-commits-400-million-to-nabfid-for-solar-and-battery-storage-financing-126122300285_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T07:39:00.000Z",
-     "firstSeenAt": "2026-12-23T08:50:32.670Z",
-     "term": "solar"
     }
    ]
   },
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 454,
+   "count": 453,
    "items": [
     {
      "id": "mint:www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T03:33:05.856Z"
+ "generatedAt": "2027-01-01T03:51:48.858Z"
 }
