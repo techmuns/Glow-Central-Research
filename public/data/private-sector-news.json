@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T08:00:24.858Z",
+ "newsCapturedAt": "2027-01-01T08:30:31.655Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 87,
+   "count": 86,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/big-inroads-into-smaller-towns-help-evs-charge-up-auto-sales-jsw-mg-motor-passenger-vehicle-sales-tata-motors-kia-vahan-portal/arti",
@@ -1327,7 +1327,7 @@
    ]
   },
   "AI": {
-   "count": 452,
+   "count": 451,
    "items": [
     {
      "id": "14114928",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T08:17:46.766Z"
+ "generatedAt": "2027-01-01T08:31:40.138Z"
 }
