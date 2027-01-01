@@ -4625,6 +4625,12 @@
    "why": "This is a pre-IPO placement tied to an IPO filing process, not a typical startup funding round",
    "method": "auto",
    "checkedAt": "2027-01-01T04:11:16.458Z"
+  },
+  "jv": {
+   "name": "JV",
+   "why": "Deal involves listed companies TotalEnergies and Adani Green Energy investing in a joint venture, not a startup raising funding",
+   "method": "auto",
+   "checkedAt": "2027-01-01T07:16:13.659Z"
   }
  },
  "notFound": {
@@ -5446,8 +5452,13 @@
     "name": "Zepto files updated DRHP;",
     "at": "2027-01-01T04:11:16.458Z",
     "result": "not-a-startup-deal"
+   },
+   "jv": {
+    "name": "JV",
+    "at": "2027-01-01T07:16:13.659Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2027-01-01T04:11:16.458Z"
+  "lastRunAt": "2027-01-01T07:16:13.659Z"
  }
 }
