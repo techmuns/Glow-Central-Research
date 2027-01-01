@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T15:50:30.968Z",
+ "newsCapturedAt": "2027-01-01T16:00:45.098Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4877,7 +4877,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 40,
+   "count": 39,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/gadkaris-two-bills-on-highway-land-acquisition-and-traffic-violations-sent-to-parliamentary-panel/articleshow/13713638",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T15:51:36.886Z"
+ "generatedAt": "2027-01-01T16:01:47.800Z"
 }
