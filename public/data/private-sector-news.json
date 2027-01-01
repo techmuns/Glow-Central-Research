@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T18:00:34.362Z",
+ "newsCapturedAt": "2027-01-01T18:59:03.020Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 83,
+   "count": 84,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/renewables/byds-global-sales-growth-hits-six-year-low-as-competition-squeezes-ev-giant/articleshow/137232172.cms",
+     "title": "BYD's global sales growth hits six-year low as competition squeezes EV giant",
+     "url": "https://economictimes.indiatimes.com/industry/renewables/byds-global-sales-growth-hits-six-year-low-as-competition-squeezes-ev-giant/articleshow/137232172.cms",
+     "publisher": "Economic Times",
+     "at": "2027-01-01T18:20:14.000Z",
+     "firstSeenAt": "2027-01-01T18:59:03.020Z",
+     "term": "EV"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/big-inroads-into-smaller-towns-help-evs-charge-up-auto-sales-jsw-mg-motor-passenger-vehicle-sales-tata-motors-kia-vahan-portal/arti",
      "title": "Big inroads into smaller towns help EVs charge up auto sales",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-23T12:02:11.000Z",
      "firstSeenAt": "2026-12-23T12:50:32.550Z",
      "term": "EV"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/7-5-mn-households-install-rooftop-solar-panels-under-pm-surya-ghar-joshi-126122300697_1.html",
-     "title": "7.5 mn households install rooftop solar panels under PM Surya Ghar: Joshi",
-     "url": "https://www.business-standard.com/industry/news/7-5-mn-households-install-rooftop-solar-panels-under-pm-surya-ghar-joshi-126122300697_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T10:02:15.000Z",
-     "firstSeenAt": "2026-12-23T10:50:25.854Z",
-     "term": "solar"
     }
    ]
   },
@@ -3438,8 +3438,17 @@
    ]
   },
   "Enterprise Services": {
-   "count": 20,
+   "count": 21,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/news/economy/policy/government-plans-surveys-of-gccs-startups-and-sports-in-2027/articleshow/137231862.cms",
+     "title": "GCCs, startups, sports in gvt survey sights",
+     "url": "https://economictimes.indiatimes.com/news/economy/policy/government-plans-surveys-of-gccs-startups-and-sports-in-2027/articleshow/137231862.cms",
+     "publisher": "Economic Times",
+     "at": "2027-01-01T18:00:53.000Z",
+     "firstSeenAt": "2027-01-01T18:59:03.020Z",
+     "term": "GCCs"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/foreign-trade/dont-get-involved-let-us-companies-defend-indian-gccs-gtri/articleshow/137047909.cms",
      "title": "Let US companies defend Indian GCCs: GTRI",
@@ -5211,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T18:01:43.742Z"
+ "generatedAt": "2027-01-01T19:00:08.405Z"
 }
