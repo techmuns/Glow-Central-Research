@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T09:50:28.025Z",
+ "newsCapturedAt": "2027-01-01T10:00:49.487Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
@@ -567,5 +567,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2027-01-01T09:51:49.032Z"
+ "generatedAt": "2027-01-01T10:01:54.031Z"
 }
