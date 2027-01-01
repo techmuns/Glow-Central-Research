@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T08:30:31.655Z",
+ "newsCapturedAt": "2027-01-01T08:50:28.451Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:economic-times:economictimes.indiatimes.com/markets/stocks/news/swiggy-shares-crash-over-8-after-rival-zepto-raises-rs-444-crore-as-company-eyes-ipo-buy-the-dip/articleshow/137218820.cms:private:zepto",
+   "entityId": "private:zepto",
+   "company": "Zepto",
+   "categories": [
+    "unlisted"
+   ],
+   "at": "2027-01-01T07:35:21.000Z",
+   "firstSeenAt": "2027-01-01T08:50:28.451Z",
+   "title": "Swiggy shares crash over 8% after rival Zepto raises Rs 444 crore as company eyes IPO. Buy the dip?",
+   "summary": "Shares of quick commerce major Swiggy declined 8.5% to their day’s low of Rs 185.30 on the BSE on Friday after rival Zepto secured Rs 444 crore from existing investors as part of its pre-initial public offering (IPO) placement. The fundraise includes participation from Nexus Venture Partners, General Catalyst, Lightspeed and Glade Brook Capital, according to a public notice issued by the company.Z",
+   "url": "https://economictimes.indiatimes.com/markets/stocks/news/swiggy-shares-crash-over-8-after-rival-zepto-raises-rs-444-crore-as-company-eyes-ipo-buy-the-dip/articleshow/137218820.cms",
+   "publisher": "Economic Times"
+  },
   {
    "id": "pcn:mint:www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html:private:zepto",
    "entityId": "private:zepto",
@@ -539,5 +553,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2027-01-01T08:31:39.145Z"
+ "generatedAt": "2027-01-01T08:51:36.393Z"
 }
