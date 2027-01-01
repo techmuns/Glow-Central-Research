@@ -3623,7 +3623,7 @@
    ]
   },
   "Foodtech": {
-   "count": 8,
+   "count": 7,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/house-parties-lack-of-uniform-hours-may-play-spoilsport-for-restaurants-and-pubs/articleshow/137213339.cms",
@@ -3687,15 +3687,6 @@
      "at": "2026-12-08T17:10:40.000Z",
      "firstSeenAt": "2026-12-08T19:00:27.191Z",
      "term": "restaurants"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/food/indias-devyani-in-talks-to-buy-stake-in-malaysian-kfc-pizza-hut-operator-qsr-brands/articleshow/136365441.cms",
-     "title": "Devyani in talks to buy stake in Malaysian KFC, Pizza Hut operator QSR Brands",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/food/indias-devyani-in-talks-to-buy-stake-in-malaysian-kfc-pizza-hut-operator-qsr-brands/articleshow/136365441.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-02T08:05:07.000Z",
-     "firstSeenAt": "2026-12-02T10:04:53.210Z",
-     "term": "QSR"
     }
    ]
   },
@@ -5229,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T08:01:41.259Z"
+ "generatedAt": "2027-01-01T08:17:46.766Z"
 }
