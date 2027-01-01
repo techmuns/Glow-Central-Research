@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T02:05:13.854Z",
+ "newsCapturedAt": "2027-01-01T02:06:32.896Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3623,8 +3623,17 @@
    ]
   },
   "Foodtech": {
-   "count": 7,
+   "count": 8,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/industry/services/hotels-/-restaurants/house-parties-lack-of-uniform-hours-may-play-spoilsport-for-restaurants-and-pubs/articleshow/137213339.cms",
+     "title": "House parties, lack of uniform hours play spoilsport for restaurants and pubs",
+     "url": "https://economictimes.indiatimes.com/industry/services/hotels-/-restaurants/house-parties-lack-of-uniform-hours-may-play-spoilsport-for-restaurants-and-pubs/articleshow/137213339.cms",
+     "publisher": "Economic Times",
+     "at": "2027-01-01T01:27:55.000Z",
+     "firstSeenAt": "2027-01-01T02:06:32.896Z",
+     "term": "restaurants"
+    },
     {
      "id": "mint:www.livemint.com/money/swiggys-17-platform-fee-costs-it-1-3-lakh-why-odisha-consumer-court-penalised-food-delivery-giant-11798304830589.html",
      "title": "Swiggy’s  ₹17 platform fee costs it  ₹1.3 lakh: Why Odisha consumer court penalised food delivery giant",
@@ -5220,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T02:06:21.376Z"
+ "generatedAt": "2027-01-01T02:07:41.430Z"
 }
