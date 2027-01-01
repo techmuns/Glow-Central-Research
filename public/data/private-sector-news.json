@@ -1,13 +1,31 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T10:30:25.872Z",
+ "newsCapturedAt": "2027-01-01T10:50:29.132Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 99,
+   "count": 101,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/new-rbi-kisan-credit-card-kcc-rules-from-january-1-2027-6-year-loan-tenure-rs-2-lakh-collateral-free-credit-mo-11798799739545.html",
+     "title": "New RBI Kisan Credit Card (KCC) rules from January 1, 2027: 6 year loan tenure,  ₹2 lakh collateral-free credit & more",
+     "url": "https://www.livemint.com/money/personal-finance/new-rbi-kisan-credit-card-kcc-rules-from-january-1-2027-6-year-loan-tenure-rs-2-lakh-collateral-free-credit-mo-11798799739545.html",
+     "publisher": "Mint",
+     "at": "2027-01-01T10:47:43.000Z",
+     "firstSeenAt": "2027-01-01T10:50:29.132Z",
+     "term": "Credit Card"
+    },
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/new-rbi-online-banking-sms-alerts-rules-from-january-1-2027-key-changes-for-bank-customers-upi-users-fraud-victims-11798796908094.html",
+     "title": "New RBI online banking, SMS alerts rules from January 1, 2027: Key changes for bank customers, UPI users, fraud victims",
+     "url": "https://www.livemint.com/money/personal-finance/new-rbi-online-banking-sms-alerts-rules-from-january-1-2027-key-changes-for-bank-customers-upi-users-fraud-victims-11798796908094.html",
+     "publisher": "Mint",
+     "at": "2027-01-01T10:38:51.000Z",
+     "firstSeenAt": "2027-01-01T10:50:29.132Z",
+     "term": "UPI"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/banking/finance/banking/upi-transactions-hit-record-high-of-rs-32-4-lakh-cr-in-dec/articleshow/137217109.cms",
      "title": "UPI breaks October’s festive record as December transactions hit Rs 32.4 lakh crore",
@@ -259,24 +277,6 @@
      "at": "2026-12-25T13:25:27.000Z",
      "firstSeenAt": "2026-12-25T13:50:25.959Z",
      "term": "NBFCs"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/gold-price-fall-raises-risks-for-nbfcs-with-exposure-to-gold-loans-126122500555_1.html",
-     "title": "Gold price fall raises risks for NBFCs with exposure to gold loans",
-     "url": "https://www.business-standard.com/finance/news/gold-price-fall-raises-risks-for-nbfcs-with-exposure-to-gold-loans-126122500555_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T12:33:39.000Z",
-     "firstSeenAt": "2026-12-25T12:50:24.985Z",
-     "term": "NBFCs"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/rbi-banking-rulebook-2026-8-key-updates-on-digital-fraud-upi-sms-alerts-atms-and-fds-whats-in-store-for-new-year-11798191232164.html",
-     "title": "RBI banking rulebook 2026: 8 key updates on digital fraud, UPI, SMS alerts, ATMs and FDs; what's in store for New Year?",
-     "url": "https://www.livemint.com/money/personal-finance/rbi-banking-rulebook-2026-8-key-updates-on-digital-fraud-upi-sms-alerts-atms-and-fds-whats-in-store-for-new-year-11798191232164.html",
-     "publisher": "Mint",
-     "at": "2026-12-25T10:25:46.000Z",
-     "firstSeenAt": "2026-12-25T10:50:37.885Z",
-     "term": "UPI"
     }
    ]
   },
@@ -4462,7 +4462,7 @@
    ]
   },
   "Financial Services": {
-   "count": 128,
+   "count": 127,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-portfolio-overlap-check-5-things-investors-must-review-before-starting-new-sip-in-2027-new-year-11798787888064.html",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T10:31:36.558Z"
+ "generatedAt": "2027-01-01T10:51:29.963Z"
 }

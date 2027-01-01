@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T10:30:25.872Z",
+ "newsCapturedAt": "2027-01-01T10:50:29.132Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
@@ -551,21 +551,7 @@
    "summary": "The new RuPay credit card offers 7.5% cashback on eligible grocery purchases, including spends at DMart, Reliance Fresh, Blinkit, Zepto and BigBasket, but the total cashback is capped at ₹1,000/month",
    "url": "https://www.business-standard.com/finance/personal-finance/new-credit-card-offers-7-5-cashback-on-dmart-blinkit-zepto-bigbasket-126091001302_1.html",
    "publisher": "Business Standard"
-  },
-  {
-   "id": "pcn:business-standard:www.business-standard.com/technology/tech-news/perplexity-run-llms-consumer-hardware-how-it-works-126090300889_1.html:private:perplexity",
-   "entityId": "private:perplexity",
-   "company": "Perplexity",
-   "categories": [
-    "private-investment"
-   ],
-   "at": "2026-09-03T10:45:14.000Z",
-   "firstSeenAt": "2026-09-03T11:57:02.814Z",
-   "title": "Perplexity may have a way to run LLMs on consumer hardware: How it works",
-   "summary": "Perplexity's experiment with a 35-billion-parameter model shows how inference engines, quantisation and memory optimisation can unlock more performance from existing hardware",
-   "url": "https://www.business-standard.com/technology/tech-news/perplexity-run-llms-consumer-hardware-how-it-works-126090300889_1.html",
-   "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2027-01-01T10:31:35.778Z"
+ "generatedAt": "2027-01-01T10:51:28.699Z"
 }
