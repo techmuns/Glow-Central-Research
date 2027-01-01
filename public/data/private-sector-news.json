@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T12:01:36.123Z",
+ "newsCapturedAt": "2027-01-01T12:30:30.781Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1327,7 +1327,7 @@
    ]
   },
   "AI": {
-   "count": 447,
+   "count": 446,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/today-is-your-last-working-day-early-morning-layoff-emails-shock-thousands-at-meta-and-oracle-during-ai-push-11798799802703.html",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T12:02:50.123Z"
+ "generatedAt": "2027-01-01T12:31:35.685Z"
 }
