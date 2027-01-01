@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T07:32:54.350Z",
+ "newsCapturedAt": "2027-01-01T07:50:27.429Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 55,
+   "count": 54,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html",
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 23,
+   "count": 24,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/stock-market-news/upcoming-dividend-buyback-split-in-january-2027-tcs-sheetal-cool-products-shukra-medtech-more-check-record-dates-11798785769204.html",
+     "title": "Upcoming dividend, bonus, split in January 2027: TCS, Sheetal Cool Products, Shukra Medtech, more - Check record dates",
+     "url": "https://www.livemint.com/market/stock-market-news/upcoming-dividend-buyback-split-in-january-2027-tcs-sheetal-cool-products-shukra-medtech-more-check-record-dates-11798785769204.html",
+     "publisher": "Mint",
+     "at": "2027-01-01T07:43:28.000Z",
+     "firstSeenAt": "2027-01-01T07:50:27.429Z",
+     "term": "Medtech"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/best-performing-mutual-funds-in-india-in-last-1-year-all-top-5-schemes-from-healthcare-sector-check-returns-in-2026-11798615764449.html",
      "title": "Best performing mutual funds in India in last 1 year, all top 5 schemes from healthcare sector | check returns in 2026",
@@ -2383,7 +2392,7 @@
    ]
   },
   "Traveltech": {
-   "count": 33,
+   "count": 32,
    "items": [
     {
      "id": "14114804",
@@ -4462,8 +4471,17 @@
    ]
   },
   "Financial Services": {
-   "count": 127,
+   "count": 128,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-portfolio-overlap-check-5-things-investors-must-review-before-starting-new-sip-in-2027-new-year-11798787888064.html",
+     "title": "Mutual fund portfolio overlap check: 5 things investors must review before starting new SIPs in 2027 new year",
+     "url": "https://www.livemint.com/money/personal-finance/mutual-fund-portfolio-overlap-check-5-things-investors-must-review-before-starting-new-sip-in-2027-new-year-11798787888064.html",
+     "publisher": "Mint",
+     "at": "2027-01-01T07:46:46.000Z",
+     "firstSeenAt": "2027-01-01T07:50:27.429Z",
+     "term": "Mutual fund"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/news/company/corporate-trends/tata-trusts-shares-feedback-with-rbi-on-proposed-changes-to-trusts-led-nbfcs/articleshow/137205214.cms",
      "title": "Tata sends feedback to RBI on new NBFC rules",
@@ -4722,15 +4740,6 @@
      "url": "https://www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html",
      "publisher": "Mint",
      "at": "2026-12-22T16:27:40.000Z",
-     "firstSeenAt": "2026-12-22T16:50:38.018Z",
-     "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/money/personal-finance/where-did-mutual-fund-sip-investors-invest-in-2026-how-flexi-small-and-mid-cap-funds-attracted-equity-inflows-11797955976041.html",
-     "title": "Where did mutual fund, SIP investors invest in 2026? How flexi, small and mid-cap funds attracted equity inflows",
-     "url": "https://www.livemint.com/money/personal-finance/where-did-mutual-fund-sip-investors-invest-in-2026-how-flexi-small-and-mid-cap-funds-attracted-equity-inflows-11797955976041.html",
-     "publisher": "Mint",
-     "at": "2026-12-22T16:24:33.000Z",
      "firstSeenAt": "2026-12-22T16:50:38.018Z",
      "term": "mutual fund"
     }
@@ -5220,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T07:34:01.503Z"
+ "generatedAt": "2027-01-01T07:51:47.449Z"
 }
