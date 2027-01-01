@@ -5331,9 +5331,9 @@
    },
    "meetthe19yearoldindianentrepreneurwho": {
     "name": "Meet The 19-Year-Old Indian Entrepreneur Who",
-    "at": "2026-12-25T13:15:30.166Z",
+    "at": "2027-01-01T13:15:41.916Z",
     "result": "not-found",
-    "why": "Sources only give the headline about a 19-year-old's AI startup funding, without describing what the company actually builds."
+    "why": "Sources do not describe what the startup actually builds or does"
    },
    "295acrecampusintirupati": {
     "name": "295-acre campus in Tirupati",
@@ -5470,6 +5470,6 @@
     "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2027-01-01T08:11:17.513Z"
+  "lastRunAt": "2027-01-01T13:15:41.916Z"
  }
 }
