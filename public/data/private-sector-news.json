@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T02:50:35.467Z",
+ "newsCapturedAt": "2027-01-01T03:02:08.518Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2369,7 +2369,7 @@
    ]
   },
   "Edtech": {
-   "count": 2,
+   "count": 1,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/edtech-deals-physicswallah-to-acquire-stakes-in-college-vidya-teamlease-edtech-for-over-rs-134-crore-11796294394713.html",
@@ -2379,21 +2379,21 @@
      "at": "2026-12-03T11:50:28.000Z",
      "firstSeenAt": "2026-12-03T13:13:47.248Z",
      "term": "Edtech"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/education/news/physicswallah-to-buy-30-stake-in-college-vidya-51-in-teamlease-edtech-126120200042_1.html",
-     "title": "Physicswallah to buy 30% stake in College Vidya, 51% in TeamLease Edtech",
-     "url": "https://www.business-standard.com/education/news/physicswallah-to-buy-30-stake-in-college-vidya-51-in-teamlease-edtech-126120200042_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-02T03:03:02.000Z",
-     "firstSeenAt": "2026-12-02T05:04:09.163Z",
-     "term": "Edtech"
     }
    ]
   },
   "Traveltech": {
-   "count": 34,
+   "count": 35,
    "items": [
+    {
+     "id": "14114804",
+     "title": "Weekly Tactical Pick | Juniper Hotels: Strong demand, expansion plans offer room for growth",
+     "url": "https://www.moneycontrol.com/news/business/moneycontrol-research/weekly-tactical-pick-juniper-hotels-strong-demand-expansion-plans-offer-room-for-growth-14114804.html",
+     "publisher": "Moneycontrol",
+     "at": "2027-01-01T02:54:39.000Z",
+     "firstSeenAt": "2027-01-01T03:02:08.518Z",
+     "term": "Hotels"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/services/travel/dharamshala-hotels-witness-50-60-occupancy-ahead-of-new-year-hoteliers-expect-tourist-rush/articleshow/137185483.cms",
      "title": "Dharamshala hotels witness 50-60% occupancy ahead of New Year, hoteliers expect tourist rush",
@@ -2654,15 +2654,6 @@
      "at": "2026-12-07T04:38:41.000Z",
      "firstSeenAt": "2026-12-07T09:50:52.924Z",
      "term": "Hotels"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/politics-and-nation/congress-gaurav-gogoi-claims-50-rise-in-airfares-in-10-days-questions-govts-inaction/articleshow/136442256.cms",
-     "title": "Congress' Gogoi questions govt's inaction on airfares",
-     "url": "https://economictimes.indiatimes.com/news/politics-and-nation/congress-gaurav-gogoi-claims-50-rise-in-airfares-in-10-days-questions-govts-inaction/articleshow/136442256.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-04T05:57:37.000Z",
-     "firstSeenAt": "2026-12-04T07:18:27.375Z",
-     "term": "airfares"
     }
    ]
   },
@@ -5229,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T02:51:47.874Z"
+ "generatedAt": "2027-01-01T03:03:32.653Z"
 }
