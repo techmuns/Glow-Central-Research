@@ -3,8 +3,8 @@
   "kind": "insider",
   "source": "Screener.in market-wide trade listings, supplemented by retained Muns insider disclosures",
   "generator": "scripts/scrape-screener-trades.mjs",
-  "capturedAt": "2027-01-01T16:03:06.495Z",
-  "oldestDataAt": "2027-01-01T16:03:06.495Z",
+  "capturedAt": "2027-01-01T16:54:08.231Z",
+  "oldestDataAt": "2027-01-01T16:54:08.231Z",
   "from": "2026-01-01",
   "to": "2027-01-01",
   "windowDays": 365,
@@ -22,13 +22,13 @@
       "id": "bulk",
       "label": "Bulk deal",
       "url": "https://www.screener.in/trades/bulk/?o=-2",
-      "pagesRead": 2,
-      "latestDate": "2026-12-31",
+      "pagesRead": 10,
+      "latestDate": "2027-01-01",
       "oldestDate": "2026-12-31",
       "bootstrapDays": null,
       "ok": true,
-      "rowCount": 50,
-      "capturedAt": "2027-01-01T16:03:06.495Z",
+      "rowCount": 250,
+      "capturedAt": "2027-01-01T16:54:08.231Z",
       "coverageFrom": "2026-09-08"
     },
     {
@@ -36,12 +36,12 @@
       "label": "Block deal",
       "url": "https://www.screener.in/trades/block/?o=-2",
       "pagesRead": 2,
-      "latestDate": "2026-12-31",
+      "latestDate": "2027-01-01",
       "oldestDate": "2026-12-23",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2027-01-01T16:03:06.495Z",
+      "capturedAt": "2027-01-01T16:54:08.231Z",
       "coverageFrom": "2026-09-04"
     },
     {
@@ -54,7 +54,7 @@
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2027-01-01T16:03:06.495Z",
+      "capturedAt": "2027-01-01T16:54:08.231Z",
       "coverageFrom": "2026-08-18"
     },
     {
@@ -62,20 +62,20 @@
       "label": "Insider trade",
       "url": "https://www.screener.in/trades/insiders/?o=-2",
       "pagesRead": 2,
-      "latestDate": "2026-12-31",
+      "latestDate": "2027-01-01",
       "oldestDate": "2026-12-31",
       "bootstrapDays": null,
       "ok": true,
       "rowCount": 50,
-      "capturedAt": "2027-01-01T16:03:06.495Z",
+      "capturedAt": "2027-01-01T16:54:08.231Z",
       "coverageFrom": "2026-08-18"
     }
   ],
   "asked": 4,
   "covered": 4,
-  "withRows": 2682,
+  "withRows": 2689,
   "emptyCount": 0,
-  "rowCount": 34152,
+  "rowCount": 34430,
   "failedCount": 0,
   "fallbackCount": 0,
   "headers": [
@@ -5846,6 +5846,24 @@
     "511636": [
       {
         "ticker": "511636",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "DJS Stock",
+          "Insider": "Aarush Chopra",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "406975",
+          "Trade Value": "10.34 lacs",
+          "Price": "2.54",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "511636",
         "date": "2026-08-12",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=171",
         "sourceId": "bulk",
@@ -5864,6 +5882,24 @@
       }
     ],
     "511644": [
+      {
+        "ticker": "511644",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Omega Interactiv",
+          "Insider": "Thakor Nayana Chandubhai",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "407910",
+          "Trade Value": "29.98 lacs",
+          "Price": "7.35",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "511644",
         "date": "2026-12-31",
@@ -7071,6 +7107,134 @@
           "Trade Shares": "98337",
           "Trade Value": "5.24 crore",
           "Broadcast Date": "2026-09-24",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "512109": [
+      {
+        "ticker": "512109",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Aviva Industries",
+          "Insider": "Phalguna Chintan Didavala",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "533000",
+          "Trade Value": "4.07 crore",
+          "Price": "76.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "512109",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Aviva Industries",
+          "Insider": "Phalguna Chintan Didavala",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "533000",
+          "Trade Value": "4.07 crore",
+          "Price": "76.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "512109",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Aviva Industries",
+          "Insider": "Prajapati Yogeshkumar",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "487402",
+          "Trade Value": "3.72 crore",
+          "Price": "76.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "512109",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Aviva Industries",
+          "Insider": "Prajapati Yogeshkumar",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "172457",
+          "Trade Value": "1.34 crore",
+          "Price": "77.7",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "512109",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Aviva Industries",
+          "Insider": "Sejalben Rakeshkumar Rathod",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "2835753",
+          "Trade Value": "21.69 crore",
+          "Price": "76.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "512109",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Aviva Industries",
+          "Insider": "Surti Viralkumar Sureshbhai",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1620000",
+          "Trade Value": "12.38 crore",
+          "Price": "76.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "512109",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Aviva Industries",
+          "Insider": "Thakor Jitendrasinh Jashvantsinh",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1590000",
+          "Trade Value": "12.15 crore",
+          "Price": "76.4",
+          "Broadcast Date": "2027-01-01",
           "Source": "Screener.in"
         }
       }
@@ -10835,6 +10999,62 @@
           "Trade Shares": "154343",
           "Trade Value": "5.48 crore",
           "Broadcast Date": "2026-10-31",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "512461": [
+      {
+        "ticker": "512461",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Punctual Trading",
+          "Insider": "Kamakshi Trading Co Pvt Ltd",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Inter-se-Transfer",
+          "Trade Shares": "88430",
+          "Trade Value": "3.01 crore",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "512461",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Punctual Trading",
+          "Insider": "Kasturi Trading Co Pvt Ltd, Sparsh Trading Private Limited",
+          "Category": "Promoter Group (2)",
+          "Security Type": "Equity",
+          "Transaction": "Inter-se-Transfer",
+          "Trade Shares": "10630",
+          "Trade Value": "36.14 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "512461",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Punctual Trading",
+          "Insider": "Rina Virendra Jain, Satyapal Jain, Laxmi Satyapal ...",
+          "Category": "Promoter (4)",
+          "Security Type": "Equity",
+          "Transaction": "Inter-se-Transfer",
+          "Trade Shares": "77800",
+          "Trade Value": "2.65 crore",
+          "Broadcast Date": "2027-01-01",
           "Source": "Screener.in"
         }
       }
@@ -14877,6 +15097,24 @@
       }
     ],
     "519216": [
+      {
+        "ticker": "519216",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Ajanta Soya",
+          "Insider": "Abhey Goyal",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "199984",
+          "Trade Value": "37.81 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "519216",
         "date": "2026-12-31",
@@ -21673,6 +21911,42 @@
     "524614": [
       {
         "ticker": "524614",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "IEL",
+          "Insider": "Brightful Commercial Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "692696",
+          "Trade Value": "35.88 lacs",
+          "Price": "5.18",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "524614",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "IEL",
+          "Insider": "Vincent Commercial Company Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "695000",
+          "Trade Value": "36.00 lacs",
+          "Price": "5.18",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "524614",
         "date": "2026-12-18",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
         "sourceId": "bulk",
@@ -26986,6 +27260,24 @@
       }
     ],
     "530027": [
+      {
+        "ticker": "530027",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Aadi Industries",
+          "Insider": "Nigel Nikunj Panwala",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "84067",
+          "Trade Value": "8.83 lacs",
+          "Price": "10.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "530027",
         "date": "2026-12-30",
@@ -33076,6 +33368,24 @@
     "531237": [
       {
         "ticker": "531237",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Dhruva Cap.Serv.",
+          "Insider": "Girijadhava Vyapaar Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "283228",
+          "Trade Value": "2.26 crore",
+          "Price": "79.8",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531237",
         "date": "2026-12-29",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=11",
         "sourceId": "bulk",
@@ -35077,6 +35387,132 @@
       }
     ],
     "531257": [
+      {
+        "ticker": "531257",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Vellora Impact",
+          "Insider": "Fieldkraft Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "623508",
+          "Trade Value": "1.08 crore",
+          "Price": "17.3",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531257",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Vellora Impact",
+          "Insider": "Jagid Vanitaben Rajendraprasad",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "231307",
+          "Trade Value": "40.04 lacs",
+          "Price": "17.3",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531257",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Vellora Impact",
+          "Insider": "L7 Hitech Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "90264",
+          "Trade Value": "17.24 lacs",
+          "Price": "19.1",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531257",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Vellora Impact",
+          "Insider": "L7 Hitech Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "140264",
+          "Trade Value": "24.43 lacs",
+          "Price": "17.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531257",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Vellora Impact",
+          "Insider": "Mandakiniben Pradyumanbhai Patel",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "139391",
+          "Trade Value": "24.13 lacs",
+          "Price": "17.3",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531257",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Vellora Impact",
+          "Insider": "Prajapati Yogeshkumar",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "773850",
+          "Trade Value": "1.34 crore",
+          "Price": "17.3",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531257",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Vellora Impact",
+          "Insider": "Rathod Digvijaysinh Rajendrasinh",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "72274",
+          "Trade Value": "12.51 lacs",
+          "Price": "17.3",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "531257",
         "date": "2026-12-31",
@@ -39955,6 +40391,24 @@
     "531460": [
       {
         "ticker": "531460",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cont. Controls",
+          "Insider": "Bessie Agritech Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "138000",
+          "Trade Value": "22.63 lacs",
+          "Price": "16.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531460",
         "date": "2026-12-30",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
         "sourceId": "bulk",
@@ -41571,6 +42025,60 @@
       }
     ],
     "531512": [
+      {
+        "ticker": "531512",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Orient Tradelink",
+          "Insider": "Abhinav Commosales",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "14520",
+          "Trade Value": "46,754",
+          "Price": "3.22",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531512",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Orient Tradelink",
+          "Insider": "Abhinav Commosales",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "254343",
+          "Trade Value": "8.19 lacs",
+          "Price": "3.22",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "531512",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Orient Tradelink",
+          "Insider": "Siddhant Shirish Shah",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "350294",
+          "Trade Value": "11.38 lacs",
+          "Price": "3.25",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "531512",
         "date": "2026-12-30",
@@ -56219,6 +56727,24 @@
     "536672": [
       {
         "ticker": "536672",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "VCU Data Managem",
+          "Insider": "Uma Ganguly",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "115461",
+          "Trade Value": "3.93 lacs",
+          "Price": "3.40",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "536672",
         "date": "2026-12-31",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
         "sourceId": "bulk",
@@ -59953,6 +60479,60 @@
       }
     ],
     "538868": [
+      {
+        "ticker": "538868",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cont. Securities",
+          "Insider": "Raahityaa Enterprises Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "166000",
+          "Trade Value": "34.11 lacs",
+          "Price": "20.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "538868",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cont. Securities",
+          "Insider": "Rina Nandi",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "232762",
+          "Trade Value": "45.23 lacs",
+          "Price": "19.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "538868",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cont. Securities",
+          "Insider": "Taarush Tradecom Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "163457",
+          "Trade Value": "33.64 lacs",
+          "Price": "20.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "538868",
         "date": "2026-12-23",
@@ -71239,6 +71819,24 @@
     "540175": [
       {
         "ticker": "540175",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Regency Fincorp",
+          "Insider": "Viney Growth Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "600000",
+          "Trade Value": "3.94 crore",
+          "Price": "65.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "540175",
         "date": "2026-10-13",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
         "sourceId": "bulk",
@@ -71310,6 +71908,24 @@
       }
     ],
     "540198": [
+      {
+        "ticker": "540198",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Osiajee Texfab",
+          "Insider": "Satvik Trading Company",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "36000",
+          "Trade Value": "32.21 lacs",
+          "Price": "89.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "540198",
         "date": "2026-12-03",
@@ -72474,6 +73090,42 @@
     "540361": [
       {
         "ticker": "540361",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Danube Industrie",
+          "Insider": "Dashrath Dhakalu Gotarane",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "464432",
+          "Trade Value": "21.04 lacs",
+          "Price": "4.53",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "540361",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Danube Industrie",
+          "Insider": "Dashrath Dhakalu Gotarane",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "904432",
+          "Trade Value": "42.33 lacs",
+          "Price": "4.68",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "540361",
         "date": "2026-12-28",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
         "sourceId": "bulk",
@@ -73165,6 +73817,24 @@
       }
     ],
     "540545": [
+      {
+        "ticker": "540545",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Guru Krupa Gems",
+          "Insider": "Nitin Gattani",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "100000",
+          "Trade Value": "34.41 lacs",
+          "Price": "34.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "540545",
         "date": "2026-12-30",
@@ -77770,6 +78440,42 @@
     "542155": [
       {
         "ticker": "542155",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Diksha Greens",
+          "Insider": "Ebilin Benchamin",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "60000",
+          "Trade Value": "95,400",
+          "Price": "1.59",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "542155",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Diksha Greens",
+          "Insider": "Gohel Darshil Pankajbhai",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "68000",
+          "Trade Value": "1.08 lacs",
+          "Price": "1.59",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "542155",
         "date": "2026-11-16",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
         "sourceId": "bulk",
@@ -80048,6 +80754,42 @@
     "543256": [
       {
         "ticker": "543256",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Rita Finance and",
+          "Insider": "Shashikant Nanusing Jadhav",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "168870",
+          "Trade Value": "21.65 lacs",
+          "Price": "12.8",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "543256",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Rita Finance and",
+          "Insider": "Tina Rahul Chavan",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "168869",
+          "Trade Value": "21.65 lacs",
+          "Price": "12.8",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "543256",
         "date": "2026-11-02",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
         "sourceId": "bulk",
@@ -82140,6 +82882,24 @@
     "543516": [
       {
         "ticker": "543516",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Dhyaani Trade",
+          "Insider": "Vatsal Ritesh Bhatia",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "92400",
+          "Trade Value": "13.07 lacs",
+          "Price": "14.2",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "543516",
         "date": "2026-12-31",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
         "sourceId": "bulk",
@@ -83600,6 +84360,24 @@
       }
     ],
     "543520": [
+      {
+        "ticker": "543520",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Global Longlife",
+          "Insider": "Pramod Traders",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "61000",
+          "Trade Value": "7.11 lacs",
+          "Price": "11.7",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "543520",
         "date": "2026-12-31",
@@ -86639,6 +87417,42 @@
       }
     ],
     "543754": [
+      {
+        "ticker": "543754",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Transvoy Logist.",
+          "Insider": "Dipti Ravindra Joshi",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "129600",
+          "Trade Value": "1.08 crore",
+          "Price": "83.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "543754",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Transvoy Logist.",
+          "Insider": "Janak Navinbhai Panchal",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "131200",
+          "Trade Value": "1.10 crore",
+          "Price": "83.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "543754",
         "date": "2026-12-11",
@@ -90390,6 +91204,44 @@
           "Trade Value": "1.28 crore",
           "Price": "147",
           "Broadcast Date": "2026-10-12",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "544166": [
+      {
+        "ticker": "544166",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Emmforce Auto.",
+          "Insider": "Amisha Mehta",
+          "Category": "Promoter Immediate Relative",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "1200",
+          "Trade Value": "1.63 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "544166",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Emmforce Auto.",
+          "Insider": "Ashok Mehta, Ashok Mehta, Ashok Mehta, Ashok Mehta...",
+          "Category": "Promoter And Director (9)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "24600",
+          "Trade Value": "32.14 lacs",
+          "Broadcast Date": "2027-01-01",
           "Source": "Screener.in"
         }
       }
@@ -98851,6 +99703,24 @@
     "544668": [
       {
         "ticker": "544668",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=8",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Nanta Tech",
+          "Insider": "Haxco Invest Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "47100",
+          "Trade Value": "1.21 crore",
+          "Price": "256",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "544668",
         "date": "2026-09-10",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=37",
         "sourceId": "bulk",
@@ -102790,6 +103660,24 @@
     "544811": [
       {
         "ticker": "544811",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Kratikal Tech",
+          "Insider": "Vaikarya Change India Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "90000",
+          "Trade Value": "2.33 crore",
+          "Price": "259",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "544811",
         "date": "2026-12-11",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -103014,6 +103902,24 @@
       }
     ],
     "544832": [
+      {
+        "ticker": "544832",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Sotefin Bharat",
+          "Insider": "Mr. Jignesh Pravinchandra Sanghavi",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "600",
+          "Trade Value": "1.17 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "544832",
         "date": "2026-12-31",
@@ -116328,6 +117234,60 @@
     "544977": [
       {
         "ticker": "544977",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sollfege Smart Electronics",
+          "Insider": "Gurukrupa Enterprise",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "74000",
+          "Trade Value": "41.07 lacs",
+          "Price": "55.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "544977",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sollfege Smart Electronics",
+          "Insider": "L7 Hitech Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "322000",
+          "Trade Value": "1.79 crore",
+          "Price": "55.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "544977",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sollfege Smart Electronics",
+          "Insider": "Sawariya Enterprise",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "156000",
+          "Trade Value": "86.58 lacs",
+          "Price": "55.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "544977",
         "date": "2026-12-09",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=10",
         "sourceId": "bulk",
@@ -121858,6 +122818,42 @@
     "545071": [
       {
         "ticker": "545071",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Meta Tech Ventures",
+          "Insider": "Rangolee Securities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "40000",
+          "Trade Value": "23.09 lacs",
+          "Price": "57.7",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "545071",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Meta Tech Ventures",
+          "Insider": "Rochiram Hiranand Vidhani",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "40000",
+          "Trade Value": "23.07 lacs",
+          "Price": "57.7",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "545071",
         "date": "2026-12-31",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
         "sourceId": "bulk",
@@ -124451,6 +125447,24 @@
       }
     ],
     "BUILDPRO": [
+      {
+        "ticker": "BUILDPRO",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Shankara Buildpro",
+          "Insider": "Dhananjay Mirlay Srinivas",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "10000",
+          "Trade Value": "14.65 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "BUILDPRO",
         "date": "2026-09-04",
@@ -135455,6 +136469,24 @@
       }
     ],
     "JARO": [
+      {
+        "ticker": "JARO",
+        "date": "2026-12-31",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Jaro Institute",
+          "Insider": "Jaro Education Welfare Trust",
+          "Category": "Trust",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "2276",
+          "Trade Value": "7.68 lacs",
+          "Broadcast Date": "2026-12-31",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "JARO",
         "date": "2026-12-25",
@@ -158871,6 +159903,24 @@
     "TITAN": [
       {
         "ticker": "TITAN",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Titan Company",
+          "Insider": "Titan Employee Stock Option Trust",
+          "Category": "Connected Person",
+          "Security Type": "Equity",
+          "Transaction": "Off Market",
+          "Trade Shares": "4340",
+          "Trade Value": "2.07 crore",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "TITAN",
         "date": "2026-12-24",
         "url": "https://www.screener.in/trades/block/?o=-2",
         "sourceId": "block",
@@ -177820,6 +178870,42 @@
     "DIVISLAB": [
       {
         "ticker": "DIVISLAB",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Divi's Lab.",
+          "Insider": "M.Ramesh Babu",
+          "Category": "Designated Person",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "2500",
+          "Trade Value": "3.25 crore",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "DIVISLAB",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Divi's Lab.",
+          "Insider": "P. Parvathi",
+          "Category": "Immediate Relative",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "400",
+          "Trade Value": "52.0 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "DIVISLAB",
         "date": "2026-12-31",
         "url": "https://www.screener.in/trades/block/?o=-2",
         "sourceId": "block",
@@ -189654,6 +190740,24 @@
       }
     ],
     "360ONE": [
+      {
+        "ticker": "360ONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "360 ONE",
+          "Insider": "Anup Maheshwary",
+          "Category": "Designated Person",
+          "Security Type": "Equity",
+          "Transaction": "Sold",
+          "Trade Shares": "23577",
+          "Trade Value": "3.05 crore",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "360ONE",
         "date": "2026-12-30",
@@ -210876,6 +211980,24 @@
     "SHAILY": [
       {
         "ticker": "SHAILY",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Shaily Engineer.",
+          "Insider": "Mohan Venkata Siva Ramakrishna Mulupuru",
+          "Category": "Designated Person",
+          "Security Type": "Equity",
+          "Transaction": "Revocation Of Pledge",
+          "Trade Shares": "2625",
+          "Trade Value": "99.48 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "SHAILY",
         "date": "2026-12-25",
         "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
         "sourceId": "insiders",
@@ -214978,6 +216100,24 @@
     "GRAVITA": [
       {
         "ticker": "GRAVITA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Gravita India",
+          "Insider": "Deepak Aggarwal, Ravinder Singh",
+          "Category": "Designated Person (2)",
+          "Security Type": "Equity",
+          "Transaction": "Sold",
+          "Trade Shares": "1000",
+          "Trade Value": "13.67 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "GRAVITA",
         "date": "2026-12-31",
         "url": "https://www.screener.in/trades/insiders/?o=-2&p=3",
         "sourceId": "insiders",
@@ -217269,6 +218409,366 @@
       }
     ],
     "BLUESTONE": [
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Franklin Templeton Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1300000",
+          "Trade Value": "98.80 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Franklin Templeton Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "254500",
+          "Trade Value": "19.34 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Franklin Templeton Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "259000",
+          "Trade Value": "19.68 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Franklin Templeton Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "921053",
+          "Trade Value": "70.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Mih Investments One B.V.",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "6080438",
+          "Trade Value": "462 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Asset Management Company Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "384885",
+          "Trade Value": "29.25 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Founders Fund Series I",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "329000",
+          "Trade Value": "25.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Founders Fund Series Iii",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "329000",
+          "Trade Value": "25.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Founders Fund Series Iv",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "329000",
+          "Trade Value": "25.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Founders Fund Series Plus",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "329000",
+          "Trade Value": "25.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Founders Fund Series V",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "329000",
+          "Trade Value": "25.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Founders Fund Series Vi",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "329000",
+          "Trade Value": "25.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Founders Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "329000",
+          "Trade Value": "25.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "109000",
+          "Trade Value": "8.28 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "150000",
+          "Trade Value": "11.40 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "70000",
+          "Trade Value": "5.32 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/block/?o=-2",
+        "sourceId": "block",
+        "cells": {
+          "Trade Category": "Block deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Motilal Oswal Select Opportunities Fund Series Iv",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "329000",
+          "Trade Value": "25.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Franklin Templeton Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1300000",
+          "Trade Value": "98.80 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Franklin Templeton Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "921053",
+          "Trade Value": "70.00 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BLUESTONE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bluestone Jewel",
+          "Insider": "Mih Investments One B.V.",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "6080438",
+          "Trade Value": "462 crore",
+          "Price": "760",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "BLUESTONE",
         "date": "2026-12-31",
@@ -221144,6 +222644,24 @@
       }
     ],
     "SHREEJISPG": [
+      {
+        "ticker": "SHREEJISPG",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Shreeji Ship. Gl",
+          "Insider": "Xl Energy Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1804906",
+          "Trade Value": "120 crore",
+          "Price": "663",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "SHREEJISPG",
         "date": "2026-11-30",
@@ -229791,6 +231309,24 @@
     "LEAPIND": [
       {
         "ticker": "LEAPIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Leap India",
+          "Insider": "Matyas Possessiones Private Limited",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Pledge Creation",
+          "Trade Shares": "2659108",
+          "Trade Value": "38.95 crore",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "LEAPIND",
         "date": "2026-08-20",
         "url": "https://www.screener.in/trades/sast/?o=-2&p=8",
         "sourceId": "sast",
@@ -234485,6 +236021,96 @@
     "PAISALO": [
       {
         "ticker": "PAISALO",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Paisalo Digital",
+          "Insider": "Achintya Securities Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "5474699",
+          "Trade Value": "39.10 crore",
+          "Price": "71.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "PAISALO",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Paisalo Digital",
+          "Insider": "Achintya Securities Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "5474699",
+          "Trade Value": "39.09 crore",
+          "Price": "71.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "PAISALO",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Paisalo Digital",
+          "Insider": "Mishika Merchants Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "6182265",
+          "Trade Value": "44.17 crore",
+          "Price": "71.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "PAISALO",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Paisalo Digital",
+          "Insider": "Mishika Merchants Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "4682265",
+          "Trade Value": "33.45 crore",
+          "Price": "71.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "PAISALO",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Paisalo Digital",
+          "Insider": "Equilibrated Venture Cflow Private Limited, Pri Ca...",
+          "Category": "Promoter Group (2)",
+          "Security Type": "Equity",
+          "Transaction": "Pledge Release",
+          "Trade Shares": "6000000",
+          "Trade Value": "42.27 crore",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "PAISALO",
         "date": "2026-12-30",
         "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
         "sourceId": "insiders",
@@ -236299,6 +237925,24 @@
     "SENCO": [
       {
         "ticker": "SENCO",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Senco Gold",
+          "Insider": "Debjit Mallick",
+          "Category": "Designated Person",
+          "Security Type": "Equity",
+          "Transaction": "Sold",
+          "Trade Shares": "4000",
+          "Trade Value": "10.9 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "SENCO",
         "date": "2026-12-19",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -237339,6 +238983,42 @@
       }
     ],
     "NEOGEN": [
+      {
+        "ticker": "NEOGEN",
+        "date": "2026-12-31",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Neogen Chemicals",
+          "Insider": "Cadamba Solutions Private Limited, Cadamba Solutio...",
+          "Category": "Promoter Group (2)",
+          "Security Type": "Equity",
+          "Transaction": "Off Market",
+          "Trade Shares": "40000",
+          "Trade Value": "12.0 crore",
+          "Broadcast Date": "2026-12-31",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "NEOGEN",
+        "date": "2026-12-31",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Neogen Chemicals",
+          "Insider": "Haridas Thakarshi Kanani, Haridas Thakarshi Kanani",
+          "Category": "Promoter (2)",
+          "Security Type": "Equity",
+          "Transaction": "Off Market",
+          "Trade Shares": "40000",
+          "Trade Value": "12.0 crore",
+          "Broadcast Date": "2026-12-31",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "NEOGEN",
         "date": "2026-12-24",
@@ -239945,6 +241625,42 @@
     "MASFIN": [
       {
         "ticker": "MASFIN",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "MAS FINANC SER",
+          "Insider": "Kamlesh Chimanlal Gandhi",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "15000",
+          "Trade Value": "35.25 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "MASFIN",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "MAS FINANC SER",
+          "Insider": "Mcg Private Family Trust",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "23218",
+          "Trade Value": "54.7 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "MASFIN",
         "date": "2026-12-11",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -241384,6 +243100,24 @@
       }
     ],
     "RPTECH": [
+      {
+        "ticker": "RPTECH",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Rashi Peripheral",
+          "Insider": "Connected Person (2)",
+          "Category": "Keshav Krishnakumar Choudhary, Priyanka Kapal Pansari",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "41000",
+          "Trade Value": "2.51 crore",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "RPTECH",
         "date": "2026-11-18",
@@ -247769,6 +249503,24 @@
     "RTNPOWER": [
       {
         "ticker": "RTNPOWER",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "RattanIndia Pow.",
+          "Insider": "Rr Infralands Private Limited",
+          "Category": "Promoter",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "485067",
+          "Trade Value": "30.07 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "RTNPOWER",
         "date": "2026-12-31",
         "url": "https://www.screener.in/trades/insiders/?o=-2&p=3",
         "sourceId": "insiders",
@@ -253712,6 +255464,24 @@
     "AGIIL": [
       {
         "ticker": "AGIIL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "AGI Infra",
+          "Insider": "Abhijeet Singh Khinda",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "49000",
+          "Trade Value": "78.84 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "AGIIL",
         "date": "2026-12-21",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
         "sourceId": "bulk",
@@ -258359,6 +260129,204 @@
       }
     ],
     "STYLEBAAZA": [
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "Everdeliver Logistics Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "450000",
+          "Trade Value": "19.66 crore",
+          "Price": "437",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "Intensive Softshare Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "400000",
+          "Trade Value": "17.48 crore",
+          "Price": "437",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "L7 Hitech Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "3017000",
+          "Trade Value": "132 crore",
+          "Price": "437",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "L7 Hitech Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "4064",
+          "Trade Value": "17.81 lacs",
+          "Price": "438",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "Mansi Share And Stock Broking Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "580098",
+          "Trade Value": "25.37 crore",
+          "Price": "437",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "Mansi Share And Stock Broking Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "532156",
+          "Trade Value": "23.33 crore",
+          "Price": "438",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "Neo Apex Share Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "500033",
+          "Trade Value": "21.86 crore",
+          "Price": "437",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "Neo Apex Share Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "500033",
+          "Trade Value": "21.91 crore",
+          "Price": "438",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "Setu Securities Pvt Ltd",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "209146",
+          "Trade Value": "9.14 crore",
+          "Price": "437",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "Setu Securities Pvt Ltd",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "389146",
+          "Trade Value": "17.03 crore",
+          "Price": "438",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "STYLEBAAZA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Baazar Style",
+          "Insider": "Xl Energy Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1000000",
+          "Trade Value": "43.70 crore",
+          "Price": "437",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "STYLEBAAZA",
         "date": "2026-12-29",
@@ -269256,6 +271224,42 @@
       }
     ],
     "FISCHER": [
+      {
+        "ticker": "FISCHER",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Fischer Medical",
+          "Insider": "Mansi Share And Stock Broking Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "3506863",
+          "Trade Value": "7.53 crore",
+          "Price": "21.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "FISCHER",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Fischer Medical",
+          "Insider": "Mansi Share And Stock Broking Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "5090384",
+          "Trade Value": "11.02 crore",
+          "Price": "21.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "FISCHER",
         "date": "2026-12-23",
@@ -286736,6 +288740,24 @@
       }
     ],
     "MCLOUD": [
+      {
+        "ticker": "MCLOUD",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Magellanic Cloud",
+          "Insider": "Evelyn Merchants Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "4000000",
+          "Trade Value": "5.82 crore",
+          "Price": "14.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "MCLOUD",
         "date": "2026-12-03",
@@ -311471,6 +313493,23 @@
     "IRMENERGY": [
       {
         "ticker": "IRMENERGY",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "IRM Energy",
+          "Insider": "Badri Narayan Mahapatra",
+          "Category": "Director",
+          "Security Type": "Equity",
+          "Transaction": "Scheme of Amalgamation/Merger/Demerger/Arrangement",
+          "Trade Shares": "5773763",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "IRMENERGY",
         "date": "2026-11-09",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
         "sourceId": "bulk",
@@ -314702,6 +316741,42 @@
       }
     ],
     "BAJAJHCARE": [
+      {
+        "ticker": "BAJAJHCARE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajaj Healthcare",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "197341",
+          "Trade Value": "10.05 crore",
+          "Price": "509",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJAJHCARE",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajaj Healthcare",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "215658",
+          "Trade Value": "11.00 crore",
+          "Price": "510",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "BAJAJHCARE",
         "date": "2026-12-30",
@@ -333746,6 +335821,24 @@
       }
     ],
     "RAMASTEEL": [
+      {
+        "ticker": "RAMASTEEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Rama Steel Tubes",
+          "Insider": "Naresh Kumar Bansal, Naresh Kumar Bansal",
+          "Category": "Promoter (2)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "786732",
+          "Trade Value": "28.3 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "RAMASTEEL",
         "date": "2026-09-30",
@@ -377222,6 +379315,24 @@
     "MOTISONS": [
       {
         "ticker": "MOTISONS",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Motisons Jewel",
+          "Insider": "Motisons Shares Limited",
+          "Category": "Promoter Group",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "478889",
+          "Trade Value": "35.91 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "MOTISONS",
         "date": "2026-12-30",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -407287,6 +409398,24 @@
     "MARKOLINES": [
       {
         "ticker": "MARKOLINES",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Markolines Pavem",
+          "Insider": "Mangalsudha Vinimay Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "124019",
+          "Trade Value": "2.13 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "MARKOLINES",
         "date": "2026-12-28",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
         "sourceId": "bulk",
@@ -413251,6 +415380,24 @@
       }
     ],
     "NICCOPAR": [
+      {
+        "ticker": "NICCOPAR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Nicco Parks",
+          "Insider": "Angshuman Ghosh",
+          "Category": "Promoter",
+          "Security Type": "Equity",
+          "Transaction": "Sold",
+          "Trade Shares": "195258",
+          "Trade Value": "1.44 crore",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "NICCOPAR",
         "date": "2026-12-23",
@@ -434851,6 +436998,24 @@
     "TECHNOCRAF": [
       {
         "ticker": "TECHNOCRAF",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Technocraft Ven.",
+          "Insider": "Govind Ji Gupta",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "229788",
+          "Trade Value": "7.93 crore",
+          "Price": "345",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "TECHNOCRAF",
         "date": "2026-12-30",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
         "sourceId": "bulk",
@@ -446172,6 +448337,114 @@
       }
     ],
     "GUJCOTEX": [
+      {
+        "ticker": "GUJCOTEX",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Gujarat Cotex",
+          "Insider": "Fiza Mohammed Mohsin Ajmerwala",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "641519",
+          "Trade Value": "15.97 lacs",
+          "Price": "2.49",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "GUJCOTEX",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Gujarat Cotex",
+          "Insider": "Hjs Securities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "91342",
+          "Trade Value": "2.26 lacs",
+          "Price": "2.47",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "GUJCOTEX",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Gujarat Cotex",
+          "Insider": "Hjs Securities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "590000",
+          "Trade Value": "14.69 lacs",
+          "Price": "2.49",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "GUJCOTEX",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Gujarat Cotex",
+          "Insider": "Parmar Aryan",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1818802",
+          "Trade Value": "45.29 lacs",
+          "Price": "2.49",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "GUJCOTEX",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Gujarat Cotex",
+          "Insider": "Rathod Bhartiben Arvindbhai",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1073000",
+          "Trade Value": "26.82 lacs",
+          "Price": "2.50",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "GUJCOTEX",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Gujarat Cotex",
+          "Insider": "Samad Ahmed Khan",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "492820",
+          "Trade Value": "12.22 lacs",
+          "Price": "2.48",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "GUJCOTEX",
         "date": "2026-12-31",
@@ -463379,6 +465652,24 @@
     "TFCILTD": [
       {
         "ticker": "TFCILTD",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Tour. Fin. Corp.",
+          "Insider": "Multiplier Share & Stock Advisors Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "3768854",
+          "Trade Value": "33.78 crore",
+          "Price": "89.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "TFCILTD",
         "date": "2026-12-31",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
         "sourceId": "bulk",
@@ -465714,6 +468005,42 @@
       }
     ],
     "TPINDIA": [
+      {
+        "ticker": "TPINDIA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=10",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "TPI India",
+          "Insider": "L7 Hitech Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "581973",
+          "Trade Value": "1.34 crore",
+          "Price": "23.0",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "TPINDIA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=9",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "TPI India",
+          "Insider": "L7 Hitech Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "161139",
+          "Trade Value": "38.03 lacs",
+          "Price": "23.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "TPINDIA",
         "date": "2026-12-31",
@@ -480518,6 +482845,42 @@
       }
     ],
     "ONEPOINT": [
+      {
+        "ticker": "ONEPOINT",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "One Point One",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1354122",
+          "Trade Value": "6.90 crore",
+          "Price": "51.0",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ONEPOINT",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "One Point One",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1588470",
+          "Trade Value": "8.04 crore",
+          "Price": "50.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "ONEPOINT",
         "date": "2026-12-30",
@@ -515643,6 +518006,114 @@
     "CUPID": [
       {
         "ticker": "CUPID",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cupid",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "7567208",
+          "Trade Value": "166 crore",
+          "Price": "220",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "CUPID",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cupid",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "7021951",
+          "Trade Value": "155 crore",
+          "Price": "221",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "CUPID",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cupid",
+          "Insider": "Irage Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "7955268",
+          "Trade Value": "169 crore",
+          "Price": "213",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "CUPID",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cupid",
+          "Insider": "Irage Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "8153701",
+          "Trade Value": "172 crore",
+          "Price": "211",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "CUPID",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cupid",
+          "Insider": "Jump Trading Financial India Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "11485267",
+          "Trade Value": "243 crore",
+          "Price": "212",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "CUPID",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Cupid",
+          "Insider": "Jump Trading Financial India Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "11756098",
+          "Trade Value": "250 crore",
+          "Price": "213",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "CUPID",
         "date": "2026-08-24",
         "url": "https://www.screener.in/trades/sast/?o=-2&p=6",
         "sourceId": "sast",
@@ -516537,6 +519008,24 @@
       }
     ],
     "HALDYNGL": [
+      {
+        "ticker": "HALDYNGL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2&p=2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Haldyn Glass",
+          "Insider": "Manjusha Niraj Tipre",
+          "Category": "Employees Immediate Relative",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "10500",
+          "Trade Value": "17.31 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "HALDYNGL",
         "date": "2026-12-24",
@@ -521882,6 +524371,24 @@
       }
     ],
     "NECCLTD": [
+      {
+        "ticker": "NECCLTD",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "North Eastn.Car.",
+          "Insider": "Greenbucks Securities (P) Ltd",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "623899",
+          "Trade Value": "1.46 crore",
+          "Price": "23.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "NECCLTD",
         "date": "2026-12-31",
@@ -528665,6 +531172,24 @@
       }
     ],
     "VEEGALAND": [
+      {
+        "ticker": "VEEGALAND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Veegaland Developers",
+          "Insider": "Kochouseph Thomas Chittilappilly",
+          "Category": "Promoter And Director",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "11000",
+          "Trade Value": "15.66 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "VEEGALAND",
         "date": "2026-12-31",
@@ -548695,6 +551220,24 @@
     "IMAGICAA": [
       {
         "ticker": "IMAGICAA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Imagica. Enter.",
+          "Insider": "Malpani Parks Private Limited",
+          "Category": "Promoter",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "92862",
+          "Trade Value": "37.13 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "IMAGICAA",
         "date": "2026-12-30",
         "url": "https://www.screener.in/trades/insiders/?o=-2",
         "sourceId": "insiders",
@@ -557580,6 +560123,60 @@
     "AONESTEELS": [
       {
         "ticker": "AONESTEELS",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "A-One Steels",
+          "Insider": "Hdfc Mutual Fund",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1000000",
+          "Trade Value": "32.24 crore",
+          "Price": "322",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "AONESTEELS",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "A-One Steels",
+          "Insider": "Neo Apex Share Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "640863",
+          "Trade Value": "20.71 crore",
+          "Price": "323",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "AONESTEELS",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "A-One Steels",
+          "Insider": "Neo Apex Share Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "615863",
+          "Trade Value": "19.88 crore",
+          "Price": "323",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "AONESTEELS",
         "date": "2026-12-02",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
         "sourceId": "bulk",
@@ -560298,6 +562895,24 @@
       }
     ],
     "SWELECTES": [
+      {
+        "ticker": "SWELECTES",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Swelect Energy",
+          "Insider": "Arulkumar Pudur, Arulkumar Pudur, Arulkumar Pudur",
+          "Category": "Director (3)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "11344",
+          "Trade Value": "65.21 lacs",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "SWELECTES",
         "date": "2026-12-31",
@@ -564717,6 +567332,258 @@
     "JSLL": [
       {
         "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1012310",
+          "Trade Value": "28.96 crore",
+          "Price": "286",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1012310",
+          "Trade Value": "28.96 crore",
+          "Price": "286",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "709884",
+          "Trade Value": "20.25 crore",
+          "Price": "285",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "793581",
+          "Trade Value": "22.78 crore",
+          "Price": "287",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "785552",
+          "Trade Value": "22.55 crore",
+          "Price": "287",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "788520",
+          "Trade Value": "22.65 crore",
+          "Price": "287",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "2543876",
+          "Trade Value": "73.33 crore",
+          "Price": "288",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "2542483",
+          "Trade Value": "73.33 crore",
+          "Price": "288",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "757492",
+          "Trade Value": "21.62 crore",
+          "Price": "285",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "757492",
+          "Trade Value": "21.63 crore",
+          "Price": "286",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Plutus Wealth Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "871297",
+          "Trade Value": "24.85 crore",
+          "Price": "285",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Plutus Wealth Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "871297",
+          "Trade Value": "24.87 crore",
+          "Price": "285",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1843446",
+          "Trade Value": "52.77 crore",
+          "Price": "286",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jeena Sikho",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1935045",
+          "Trade Value": "55.58 crore",
+          "Price": "287",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JSLL",
         "date": "2026-12-31",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
         "sourceId": "bulk",
@@ -568775,6 +571642,330 @@
       }
     ],
     "ADROITIND": [
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "511449",
+          "Trade Value": "8.84 crore",
+          "Price": "173",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "511449",
+          "Trade Value": "8.84 crore",
+          "Price": "173",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "317303",
+          "Trade Value": "5.42 crore",
+          "Price": "171",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "568891",
+          "Trade Value": "9.75 crore",
+          "Price": "171",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "317303",
+          "Trade Value": "5.43 crore",
+          "Price": "171",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "568891",
+          "Trade Value": "9.75 crore",
+          "Price": "171",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "392445",
+          "Trade Value": "6.74 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "389519",
+          "Trade Value": "6.70 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Marwadi Shares And Finance Ltd.",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "294468",
+          "Trade Value": "5.06 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Marwadi Shares And Finance Ltd.",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "294468",
+          "Trade Value": "5.07 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "715096",
+          "Trade Value": "12.29 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "715096",
+          "Trade Value": "12.30 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "412727",
+          "Trade Value": "7.08 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "412727",
+          "Trade Value": "7.08 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Plutus Wealth Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "293319",
+          "Trade Value": "5.06 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Plutus Wealth Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "293319",
+          "Trade Value": "5.06 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "233728",
+          "Trade Value": "4.02 crore",
+          "Price": "172",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "ADROITIND",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Adroit Industries",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "235153",
+          "Trade Value": "4.03 crore",
+          "Price": "171",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "ADROITIND",
         "date": "2026-11-12",
@@ -582808,6 +585999,42 @@
       }
     ],
     "HUBTOWN": [
+      {
+        "ticker": "HUBTOWN",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Hubtown",
+          "Insider": "Neo Apex Share Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "967615",
+          "Trade Value": "11.19 crore",
+          "Price": "116",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "HUBTOWN",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Hubtown",
+          "Insider": "Neo Apex Share Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "698937",
+          "Trade Value": "8.64 crore",
+          "Price": "124",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "HUBTOWN",
         "date": "2026-12-31",
@@ -599293,6 +602520,294 @@
       }
     ],
     "KALAMANDIR": [
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1144686",
+          "Trade Value": "11.30 crore",
+          "Price": "98.7",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1144686",
+          "Trade Value": "11.28 crore",
+          "Price": "98.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Alphagrep Securities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "941293",
+          "Trade Value": "9.24 crore",
+          "Price": "98.1",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Alphagrep Securities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "941293",
+          "Trade Value": "9.24 crore",
+          "Price": "98.2",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1494562",
+          "Trade Value": "14.65 crore",
+          "Price": "98.0",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1255640",
+          "Trade Value": "12.27 crore",
+          "Price": "97.8",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Jump Trading Financial India Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1128682",
+          "Trade Value": "11.15 crore",
+          "Price": "98.8",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Jump Trading Financial India Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1136817",
+          "Trade Value": "11.22 crore",
+          "Price": "98.7",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "966181",
+          "Trade Value": "9.47 crore",
+          "Price": "98.0",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "975388",
+          "Trade Value": "9.57 crore",
+          "Price": "98.1",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1417782",
+          "Trade Value": "14.07 crore",
+          "Price": "99.2",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1417782",
+          "Trade Value": "14.08 crore",
+          "Price": "99.3",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "790183",
+          "Trade Value": "7.75 crore",
+          "Price": "98.1",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "790183",
+          "Trade Value": "7.76 crore",
+          "Price": "98.2",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1102227",
+          "Trade Value": "10.81 crore",
+          "Price": "98.0",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "KALAMANDIR",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Sai Silks",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1153645",
+          "Trade Value": "11.28 crore",
+          "Price": "97.8",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "KALAMANDIR",
         "date": "2026-12-22",
@@ -616937,6 +620452,78 @@
     "WAAREERTL": [
       {
         "ticker": "WAAREERTL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Waaree Renewab.",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "534689",
+          "Trade Value": "32.84 crore",
+          "Price": "614",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "WAAREERTL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Waaree Renewab.",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "534689",
+          "Trade Value": "32.84 crore",
+          "Price": "614",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "WAAREERTL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Waaree Renewab.",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "741246",
+          "Trade Value": "45.49 crore",
+          "Price": "614",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "WAAREERTL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Waaree Renewab.",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "749925",
+          "Trade Value": "46.03 crore",
+          "Price": "614",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "WAAREERTL",
         "date": "2026-11-27",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=6",
         "sourceId": "bulk",
@@ -627224,6 +630811,42 @@
     "YOGIRAJ": [
       {
         "ticker": "YOGIRAJ",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Yogiraj Powertech",
+          "Insider": "Devanshi Manojkumar Agarwal",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "139200",
+          "Trade Value": "49.49 lacs",
+          "Price": "35.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "YOGIRAJ",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Yogiraj Powertech",
+          "Insider": "Jeet Paresh Vaghani",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "139200",
+          "Trade Value": "49.49 lacs",
+          "Price": "35.6",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "YOGIRAJ",
         "date": "2026-12-14",
         "url": "https://www.screener.in/trades/bulk/?o=-2",
         "sourceId": "bulk",
@@ -631774,6 +635397,42 @@
     "PATANJALI": [
       {
         "ticker": "PATANJALI",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Patanjali Foods",
+          "Insider": "Graviton Research Capital Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "5990674",
+          "Trade Value": "152 crore",
+          "Price": "254",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "PATANJALI",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Patanjali Foods",
+          "Insider": "Graviton Research Capital Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "6023523",
+          "Trade Value": "153 crore",
+          "Price": "254",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "PATANJALI",
         "date": "2026-12-30",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
         "sourceId": "bulk",
@@ -633184,6 +636843,24 @@
       }
     ],
     "TIERAMET": [
+      {
+        "ticker": "TIERAMET",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Tieramet",
+          "Insider": "Devendra Surana",
+          "Category": "Promoter",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "40000",
+          "Trade Value": "1.05 crore",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "TIERAMET",
         "date": "2026-12-29",
@@ -635771,6 +639448,798 @@
       }
     ],
     "UJINPHARMA": [
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "2475661",
+          "Trade Value": "52.01 crore",
+          "Price": "210",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "2475661",
+          "Trade Value": "52.00 crore",
+          "Price": "210",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Alphagrep Securities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1597839",
+          "Trade Value": "33.22 crore",
+          "Price": "208",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Alphagrep Securities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1597839",
+          "Trade Value": "33.24 crore",
+          "Price": "208",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Blitzquant Research Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "2619974",
+          "Trade Value": "55.28 crore",
+          "Price": "211",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Blitzquant Research Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "2619974",
+          "Trade Value": "55.31 crore",
+          "Price": "211",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Dipan Mehta Commodities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "992457",
+          "Trade Value": "21.25 crore",
+          "Price": "214",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Dipan Mehta Commodities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1001621",
+          "Trade Value": "21.54 crore",
+          "Price": "215",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Elixir Wealth Management Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "950387",
+          "Trade Value": "20.38 crore",
+          "Price": "214",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Elixir Wealth Management Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "950387",
+          "Trade Value": "20.45 crore",
+          "Price": "215",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "824555",
+          "Trade Value": "17.79 crore",
+          "Price": "216",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Hrti Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "391206",
+          "Trade Value": "8.14 crore",
+          "Price": "208",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Imc India Securities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "420203",
+          "Trade Value": "9.16 crore",
+          "Price": "218",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Imc India Securities Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "298431",
+          "Trade Value": "6.55 crore",
+          "Price": "220",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Irage Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1265998",
+          "Trade Value": "26.83 crore",
+          "Price": "212",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Irage Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "342672",
+          "Trade Value": "7.21 crore",
+          "Price": "210",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Irage Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1138041",
+          "Trade Value": "23.93 crore",
+          "Price": "210",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Irage Broking Services Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "470629",
+          "Trade Value": "10.13 crore",
+          "Price": "215",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "657559",
+          "Trade Value": "13.98 crore",
+          "Price": "213",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "893854",
+          "Trade Value": "18.68 crore",
+          "Price": "209",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "657559",
+          "Trade Value": "13.99 crore",
+          "Price": "213",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "893854",
+          "Trade Value": "18.70 crore",
+          "Price": "209",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Jump Trading Financial India Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1916784",
+          "Trade Value": "41.15 crore",
+          "Price": "215",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Jump Trading Financial India Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1916784",
+          "Trade Value": "40.43 crore",
+          "Price": "211",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1960208",
+          "Trade Value": "41.50 crore",
+          "Price": "212",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1901445",
+          "Trade Value": "40.24 crore",
+          "Price": "212",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Marwadi Chandarana Intermediaries Brokers Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "424630",
+          "Trade Value": "9.26 crore",
+          "Price": "218",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Marwadi Chandarana Intermediaries Brokers Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "424630",
+          "Trade Value": "9.32 crore",
+          "Price": "220",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Marwadi Shares And Finance Ltd.",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1381714",
+          "Trade Value": "29.09 crore",
+          "Price": "211",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Marwadi Shares And Finance Ltd.",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1340622",
+          "Trade Value": "28.11 crore",
+          "Price": "210",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Mathisys Quantcap Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "726369",
+          "Trade Value": "15.35 crore",
+          "Price": "211",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Mathisys Quantcap Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "709871",
+          "Trade Value": "15.00 crore",
+          "Price": "211",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "3712723",
+          "Trade Value": "78.84 crore",
+          "Price": "212",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "3723253",
+          "Trade Value": "79.10 crore",
+          "Price": "212",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1503463",
+          "Trade Value": "31.65 crore",
+          "Price": "210",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1503463",
+          "Trade Value": "31.67 crore",
+          "Price": "211",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Plutus Wealth Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "2081949",
+          "Trade Value": "43.35 crore",
+          "Price": "208",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Plutus Wealth Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "2081949",
+          "Trade Value": "43.37 crore",
+          "Price": "208",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "2378267",
+          "Trade Value": "50.49 crore",
+          "Price": "212",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "2472892",
+          "Trade Value": "52.20 crore",
+          "Price": "211",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Qi-Cap Investments Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "572203",
+          "Trade Value": "11.81 crore",
+          "Price": "206",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Qi-Cap Investments Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "580969",
+          "Trade Value": "12.01 crore",
+          "Price": "207",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Share India Securities Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "474288",
+          "Trade Value": "10.05 crore",
+          "Price": "212",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "UJINPHARMA",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Ujin Pharma",
+          "Insider": "Share India Securities Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "474288",
+          "Trade Value": "10.05 crore",
+          "Price": "212",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
       {
         "ticker": "UJINPHARMA",
         "date": "2026-12-31",
@@ -638975,6 +643444,42 @@
     "RKEC": [
       {
         "ticker": "RKEC",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "RKEC Projects",
+          "Insider": "Bullpulse Marketedge Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "167150",
+          "Trade Value": "34.10 lacs",
+          "Price": "20.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "RKEC",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=5",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "RKEC Projects",
+          "Insider": "Bullpulse Marketedge Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "167150",
+          "Trade Value": "34.17 lacs",
+          "Price": "20.4",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "RKEC",
         "date": "2026-12-29",
         "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
         "sourceId": "bulk",
@@ -639903,6 +644408,518 @@
           "Trade Shares": "45000000",
           "Trade Value": "93.47 crore",
           "Broadcast Date": "2026-12-31",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "YAAP": [
+      {
+        "ticker": "YAAP",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=2",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Yaap Digital",
+          "Insider": "Namit Jain",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "109000",
+          "Trade Value": "78.99 lacs",
+          "Price": "72.5",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "BAJEL": [
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "2117225",
+          "Trade Value": "29.81 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Algocore Trading Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "2117225",
+          "Trade Value": "29.83 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Clt Research Tech Private Ltd",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "756508",
+          "Trade Value": "10.67 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Clt Research Tech Private Ltd",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "756508",
+          "Trade Value": "10.67 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Elixir Wealth Management Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "677932",
+          "Trade Value": "9.49 crore",
+          "Price": "140",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Elixir Wealth Management Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "677932",
+          "Trade Value": "9.51 crore",
+          "Price": "140",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1319311",
+          "Trade Value": "18.49 crore",
+          "Price": "140",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "676108",
+          "Trade Value": "9.50 crore",
+          "Price": "140",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1319311",
+          "Trade Value": "18.50 crore",
+          "Price": "140",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "J4S Financial Solutions Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "676108",
+          "Trade Value": "9.50 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1435506",
+          "Trade Value": "20.22 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Junomoneta Finsol Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1424301",
+          "Trade Value": "20.08 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Marwadi Shares And Finance Ltd.",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "790739",
+          "Trade Value": "11.11 crore",
+          "Price": "140",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Marwadi Shares And Finance Ltd.",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "790739",
+          "Trade Value": "11.11 crore",
+          "Price": "140",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "2819993",
+          "Trade Value": "39.75 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Microcurves Trading Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "2819993",
+          "Trade Value": "39.80 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1229287",
+          "Trade Value": "17.27 crore",
+          "Price": "140",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Nk Securities Research Private Limited",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1229287",
+          "Trade Value": "17.28 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Pluswealth Capital Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "891149",
+          "Trade Value": "12.57 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Pluswealth Capital Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "891149",
+          "Trade Value": "12.58 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Plutus Wealth Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "2767174",
+          "Trade Value": "39.13 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Plutus Wealth Management Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "2767174",
+          "Trade Value": "39.14 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=4",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "1766430",
+          "Trade Value": "24.89 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "BAJEL",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=3",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Bajel Projects",
+          "Insider": "Qe Securities Llp",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "1769942",
+          "Trade Value": "24.94 crore",
+          "Price": "141",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "JYOTIRES": [
+      {
+        "ticker": "JYOTIRES",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jyoti Resins",
+          "Insider": "Aruna Taparia",
+          "Security Type": "Equity",
+          "Transaction": "Sell",
+          "Trade Shares": "69000",
+          "Trade Value": "6.10 crore",
+          "Price": "884",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      },
+      {
+        "ticker": "JYOTIRES",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/bulk/?o=-2&p=7",
+        "sourceId": "bulk",
+        "cells": {
+          "Trade Category": "Bulk deal",
+          "Company": "Jyoti Resins",
+          "Insider": "Ashutosh Taparia",
+          "Security Type": "Equity",
+          "Transaction": "Buy",
+          "Trade Shares": "64315",
+          "Trade Value": "5.70 crore",
+          "Price": "886",
+          "Broadcast Date": "2027-01-01",
+          "Source": "Screener.in"
+        }
+      }
+    ],
+    "WORTHPERI": [
+      {
+        "ticker": "WORTHPERI",
+        "date": "2027-01-01",
+        "url": "https://www.screener.in/trades/insiders/?o=-2",
+        "sourceId": "insiders",
+        "cells": {
+          "Trade Category": "Insider trade",
+          "Company": "Worth Peripheral",
+          "Insider": "Amar Veer Kaur Chadha, Amar Veer Kaur Chadha, Amar...",
+          "Category": "Promoter (5)",
+          "Security Type": "Equity",
+          "Transaction": "Bought",
+          "Trade Shares": "32112",
+          "Trade Value": "44.38 lacs",
+          "Broadcast Date": "2027-01-01",
           "Source": "Screener.in"
         }
       }
