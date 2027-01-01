@@ -1,11 +1,11 @@
 {
- "generatedAt": "2027-01-01T15:55:01.570Z",
+ "generatedAt": "2027-01-01T16:07:59.834Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
  "wanted": 125,
- "read": 0,
- "skipped": 125,
- "stopped": null,
+ "read": 74,
+ "skipped": 0,
+ "stopped": "This run used its time; the next one reads the rest",
  "failed": [],
  "companies": {
   "524548": {
@@ -53,7 +53,7 @@
     "change1d": "no close between 2026-12-21 and 2026-12-28",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T10:00:23.615Z"
+   "readAt": "2027-01-01T16:07:23.900Z"
   },
   "531380": {
    "key": "531380",
@@ -76,7 +76,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T10:00:11.880Z"
+   "readAt": "2027-01-01T16:07:11.541Z"
   },
   "534422": {
    "key": "534422",
@@ -99,7 +99,7 @@
    "notes": {
     "change1d": "no close between 2026-12-21 and 2026-12-28"
    },
-   "readAt": "2027-01-01T10:00:43.912Z"
+   "readAt": "2027-01-01T16:07:44.870Z"
   },
   "538874": {
    "key": "538874",
@@ -114,13 +114,13 @@
    "pbNote": null,
    "bookValue": 3.97,
    "pb": 7.36,
-   "change1d": 6.02,
-   "change1m": -11.5,
-   "return6m": 46.2,
+   "change1d": 5.95,
+   "change1m": -11.6,
+   "return6m": 46.1,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T10:00:58.314Z"
+   "readAt": "2027-01-01T16:07:59.834Z"
   },
   "539378": {
    "key": "539378",
@@ -145,7 +145,7 @@
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2027-01-01T09:55:33.201Z"
+   "readAt": "2027-01-01T16:02:23.686Z"
   },
   "539428": {
    "key": "539428",
@@ -153,20 +153,20 @@
    "name": "Tejnaksh Healthcare Ltd",
    "url": "https://www.screener.in/company/539428/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 28.6,
-   "cmp": 14.1,
-   "pe": 19.1,
+   "marketCapCr": 28.2,
+   "cmp": 13.9,
+   "pe": 18.8,
    "peNote": null,
    "pbNote": null,
    "bookValue": 13.8,
-   "pb": 1.02,
-   "change1d": 0.57,
-   "change1m": -6.1,
-   "return6m": -5.6,
+   "pb": 1.01,
+   "change1d": -0.86,
+   "change1m": -7.4,
+   "return6m": -6.9,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:59:27.152Z"
+   "readAt": "2027-01-01T16:06:25.172Z"
   },
   "540468": {
    "key": "540468",
@@ -190,7 +190,7 @@
     "change1d": "no close between 2026-11-12 and 2026-11-19",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T10:00:33.777Z"
+   "readAt": "2027-01-01T16:07:34.377Z"
   },
   "540788": {
    "key": "540788",
@@ -211,7 +211,7 @@
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:20.270Z"
+   "readAt": "2027-01-01T16:03:12.161Z"
   },
   "541299": {
    "key": "541299",
@@ -234,7 +234,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T09:56:45.245Z"
+   "readAt": "2027-01-01T16:03:37.533Z"
   },
   "542918": {
    "key": "542918",
@@ -258,7 +258,7 @@
     "change1d": "no close between 2026-12-09 and 2026-12-28",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T09:57:07.666Z"
+   "readAt": "2027-01-01T16:04:00.974Z"
   },
   "543346": {
    "key": "543346",
@@ -279,7 +279,7 @@
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-02",
    "notes": {},
-   "readAt": "2027-01-01T09:56:01.611Z"
+   "readAt": "2027-01-01T16:02:53.192Z"
   },
   "543916": {
    "key": "543916",
@@ -287,20 +287,20 @@
    "name": "Hemant Surgical Industries Ltd",
    "url": "https://www.screener.in/company/543916/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 663,
-   "cmp": 456,
-   "pe": 21,
+   "marketCapCr": 641,
+   "cmp": 441,
+   "pe": 20.3,
    "peNote": null,
    "pbNote": null,
    "bookValue": 123,
-   "pb": 3.71,
-   "change1d": 2.38,
-   "change1m": -3.3,
-   "return6m": 25,
+   "pb": 3.59,
+   "change1d": -0.95,
+   "change1m": -6.4,
+   "return6m": 20.9,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:57:27.943Z"
+   "readAt": "2027-01-01T16:04:22.346Z"
   },
   "543943": {
    "key": "543943",
@@ -308,20 +308,20 @@
    "name": "Asarfi Hospital Ltd",
    "url": "https://www.screener.in/company/543943/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 283,
-   "cmp": 144,
-   "pe": 14.4,
+   "marketCapCr": 279,
+   "cmp": 142,
+   "pe": 14.2,
    "peNote": null,
    "pbNote": null,
    "bookValue": 54.9,
-   "pb": 2.62,
-   "change1d": 1.7,
-   "change1m": -12.9,
-   "return6m": -34.5,
+   "pb": 2.59,
+   "change1d": 0.53,
+   "change1m": -13.9,
+   "return6m": -35.2,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:16.166Z"
+   "readAt": "2027-01-01T16:03:07.985Z"
   },
   "544013": {
    "key": "544013",
@@ -345,7 +345,7 @@
     "change1d": "no close between 2026-12-23 and 2026-12-31",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T09:57:46.512Z"
+   "readAt": "2027-01-01T16:04:41.443Z"
   },
   "544143": {
    "key": "544143",
@@ -389,7 +389,7 @@
    "notes": {
     "change1d": "no close between 2026-12-21 and 2026-12-28"
    },
-   "readAt": "2027-01-01T09:59:55.804Z"
+   "readAt": "2027-01-01T16:06:54.662Z"
   },
   "544220": {
    "key": "544220",
@@ -410,7 +410,7 @@
    "priceDate": "2026-12-31",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:32.526Z"
+   "readAt": "2027-01-01T16:03:24.664Z"
   },
   "544231": {
    "key": "544231",
@@ -434,7 +434,7 @@
     "change1d": "no close between 2026-12-16 and 2026-12-24",
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T09:55:39.286Z"
+   "readAt": "2027-01-01T16:02:30.014Z"
   },
   "544353": {
    "key": "544353",
@@ -455,7 +455,7 @@
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T10:00:01.855Z"
+   "readAt": "2027-01-01T16:07:01.014Z"
   },
   "544365": {
    "key": "544365",
@@ -518,7 +518,7 @@
    "priceDate": "2026-12-31",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T10:00:27.788Z"
+   "readAt": "2027-01-01T16:07:28.058Z"
   },
   "544673": {
    "key": "544673",
@@ -526,20 +526,20 @@
    "name": "Modern Diagnostic & Research Centre Ltd",
    "url": "https://www.screener.in/company/544673/",
    "basis": "standalone",
-   "marketCapCr": 74.1,
-   "cmp": 49,
-   "pe": 27.4,
+   "marketCapCr": 88.9,
+   "cmp": 58.9,
+   "pe": 32.9,
    "peNote": null,
    "pbNote": null,
    "bookValue": 39.1,
-   "pb": 1.25,
-   "change1d": -12.41,
-   "change1m": -3.5,
-   "return6m": -5.7,
+   "pb": 1.51,
+   "change1d": 5.18,
+   "change1m": 15.9,
+   "return6m": 13.3,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-07",
    "notes": {},
-   "readAt": "2027-01-01T09:58:25.803Z"
+   "readAt": "2027-01-01T16:05:21.663Z"
   },
   "THYROCARE": {
    "key": "THYROCARE",
@@ -547,20 +547,20 @@
    "name": "Thyrocare Technologies Limited",
    "url": "https://www.screener.in/company/THYROCARE/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 7974,
-   "cmp": 500,
-   "pe": 45.5,
+   "marketCapCr": 7952,
+   "cmp": 499,
+   "pe": 45.4,
    "peNote": null,
    "pbNote": null,
    "bookValue": 34.8,
-   "pb": 14.37,
-   "change1d": 1.64,
-   "change1m": -2.2,
-   "return6m": -10,
+   "pb": 14.34,
+   "change1d": 1.42,
+   "change1m": -2.4,
+   "return6m": -10.2,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:55:10.786Z"
+   "readAt": "2027-01-01T16:02:01.028Z"
   },
   "HANNAH": {
    "key": "HANNAH",
@@ -581,7 +581,7 @@
    "priceDate": "2026-12-31",
    "firstCloseDate": "2026-02-02",
    "notes": {},
-   "readAt": "2027-01-01T09:55:22.817Z"
+   "readAt": "2027-01-01T16:02:13.218Z"
   },
   "QMSMEDI": {
    "key": "QMSMEDI",
@@ -589,20 +589,20 @@
    "name": "QMS Medical Allied Services Ltd",
    "url": "https://www.screener.in/company/QMSMEDI/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 282,
-   "cmp": 146,
-   "pe": 28.3,
+   "marketCapCr": 281,
+   "cmp": 145,
+   "pe": 28.1,
    "peNote": null,
    "pbNote": null,
    "bookValue": 47,
-   "pb": 3.11,
-   "change1d": 0.21,
-   "change1m": -8.7,
-   "return6m": 39.8,
+   "pb": 3.09,
+   "change1d": -0.43,
+   "change1m": -9.3,
+   "return6m": 38.9,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:55:26.947Z"
+   "readAt": "2027-01-01T16:02:17.332Z"
   },
   "KRSNAA": {
    "key": "KRSNAA",
@@ -610,20 +610,20 @@
    "name": "Krsnaa Diagnostics Limited",
    "url": "https://www.screener.in/company/KRSNAA/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1843,
-   "cmp": 568,
+   "marketCapCr": 1839,
+   "cmp": 567,
    "pe": 18.8,
    "peNote": null,
    "pbNote": null,
    "bookValue": 320,
-   "pb": 1.78,
-   "change1d": 3,
-   "change1m": 9.2,
-   "return6m": 0.5,
+   "pb": 1.77,
+   "change1d": 3.25,
+   "change1m": 9.5,
+   "return6m": 0.7,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:55:43.253Z"
+   "readAt": "2027-01-01T16:02:34.191Z"
   },
   "MANIPALHOS": {
    "key": "MANIPALHOS",
@@ -631,22 +631,22 @@
    "name": "Manipal Health Enterprises Limited",
    "url": "https://www.screener.in/company/MANIPALHOS/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 104967,
-   "cmp": 798,
+   "marketCapCr": 104770,
+   "cmp": 796,
    "pe": 112,
    "peNote": null,
    "pbNote": null,
    "bookValue": 127,
-   "pb": 6.28,
-   "change1d": -1.49,
-   "change1m": 11.6,
+   "pb": 6.27,
+   "change1d": -1.41,
+   "change1m": 11.7,
    "return6m": null,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-08-05",
    "notes": {
     "return6m": "first close is 2026-08-05, under six months before 2027-01-01"
    },
-   "readAt": "2027-01-01T09:55:47.204Z"
+   "readAt": "2027-01-01T16:02:38.310Z"
   },
   "MOLBIO": {
    "key": "MOLBIO",
@@ -654,22 +654,22 @@
    "name": "Molbio Diagnostics Limited",
    "url": "https://www.screener.in/company/MOLBIO/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 16806,
-   "cmp": 1458,
-   "pe": 232,
+   "marketCapCr": 16782,
+   "cmp": 1456,
+   "pe": 231,
    "peNote": null,
    "pbNote": null,
    "bookValue": 125,
-   "pb": 11.66,
-   "change1d": -0.59,
-   "change1m": 0.4,
+   "pb": 11.65,
+   "change1d": -0.5,
+   "change1m": 0.5,
    "return6m": null,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-08-17",
    "notes": {
     "return6m": "first close is 2026-08-17, under six months before 2027-01-01"
    },
-   "readAt": "2027-01-01T09:55:51.262Z"
+   "readAt": "2027-01-01T16:02:42.520Z"
   },
   "3BBLACKBIO": {
    "key": "3BBLACKBIO",
@@ -677,20 +677,20 @@
    "name": "3B BlackBio Dx Ltd",
    "url": "https://www.screener.in/company/3BBLACKBIO/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1103,
-   "cmp": 1285,
+   "marketCapCr": 1100,
+   "cmp": 1281,
    "pe": 18.8,
    "peNote": null,
    "pbNote": null,
    "bookValue": 405,
-   "pb": 3.17,
-   "change1d": 1.96,
-   "change1m": -2.1,
-   "return6m": 9.6,
+   "pb": 3.16,
+   "change1d": 1.53,
+   "change1m": -2.5,
+   "return6m": 9.2,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:55:55.481Z"
+   "readAt": "2027-01-01T16:02:46.781Z"
   },
   "AATMAJ": {
    "key": "AATMAJ",
@@ -711,7 +711,7 @@
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:07.964Z"
+   "readAt": "2027-01-01T16:02:59.570Z"
   },
   "ARTEMISMED": {
    "key": "ARTEMISMED",
@@ -719,20 +719,20 @@
    "name": "Artemis Medicare Services Limited",
    "url": "https://www.screener.in/company/ARTEMISMED/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 5183,
-   "cmp": 327,
-   "pe": 44.3,
+   "marketCapCr": 5166,
+   "cmp": 326,
+   "pe": 44.2,
    "peNote": null,
    "pbNote": null,
    "bookValue": 62.5,
-   "pb": 5.23,
-   "change1d": 1.62,
-   "change1m": 0.2,
-   "return6m": 25.3,
+   "pb": 5.22,
+   "change1d": 1.84,
+   "change1m": 0.5,
+   "return6m": 25.6,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:12.067Z"
+   "readAt": "2027-01-01T16:03:03.797Z"
   },
   "AVIENCE": {
    "key": "AVIENCE",
@@ -753,7 +753,7 @@
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-06-25",
    "notes": {},
-   "readAt": "2027-01-01T09:56:24.230Z"
+   "readAt": "2027-01-01T16:03:16.321Z"
   },
   "CHANDAN": {
    "key": "CHANDAN",
@@ -761,9 +761,9 @@
    "name": "Chandan Healthcare Limited",
    "url": "https://www.screener.in/company/CHANDAN/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 568,
+   "marketCapCr": 569,
    "cmp": 232,
-   "pe": 20.4,
+   "pe": 20.5,
    "peNote": null,
    "pbNote": null,
    "bookValue": 85,
@@ -774,7 +774,7 @@
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:28.339Z"
+   "readAt": "2027-01-01T16:03:20.395Z"
   },
   "DRAGARWQ": {
    "key": "DRAGARWQ",
@@ -795,7 +795,7 @@
    "priceDate": "2026-11-17",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:38.685Z"
+   "readAt": "2027-01-01T16:03:31.087Z"
   },
   "ENTERO": {
    "key": "ENTERO",
@@ -803,20 +803,20 @@
    "name": "Entero Healthcare Solutions Limited",
    "url": "https://www.screener.in/company/ENTERO/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 7535,
-   "cmp": 1730,
+   "marketCapCr": 7526,
+   "cmp": 1727,
    "pe": 52.6,
    "peNote": null,
    "pbNote": null,
    "bookValue": 409,
-   "pb": 4.23,
-   "change1d": 3.34,
-   "change1m": -3.2,
-   "return6m": 42.3,
+   "pb": 4.22,
+   "change1d": 3.44,
+   "change1m": -3.1,
+   "return6m": 42.5,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:49.189Z"
+   "readAt": "2027-01-01T16:03:41.797Z"
   },
   "FISCHER": {
    "key": "FISCHER",
@@ -824,20 +824,20 @@
    "name": "Fischer Medical Ventures Limited",
    "url": "https://www.screener.in/company/FISCHER/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1571,
-   "cmp": 22.5,
+   "marketCapCr": 1568,
+   "cmp": 22.4,
    "pe": 138,
    "peNote": null,
    "pbNote": null,
    "bookValue": 6.67,
-   "pb": 3.37,
-   "change1d": 19.98,
-   "change1m": -8.5,
-   "return6m": -42.8,
+   "pb": 3.36,
+   "change1d": 19.87,
+   "change1m": -8.6,
+   "return6m": -42.9,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:53.501Z"
+   "readAt": "2027-01-01T16:03:46.091Z"
   },
   "GML": {
    "key": "GML",
@@ -858,7 +858,7 @@
    "priceDate": "2026-12-30",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:56:59.632Z"
+   "readAt": "2027-01-01T16:03:52.463Z"
   },
   "GAUDIUMIVF": {
    "key": "GAUDIUMIVF",
@@ -868,18 +868,18 @@
    "basis": "consolidated",
    "marketCapCr": 620,
    "cmp": 85.2,
-   "pe": 26.8,
+   "pe": 26.7,
    "peNote": null,
    "pbNote": null,
    "bookValue": 22.4,
    "pb": 3.8,
-   "change1d": 1.14,
-   "change1m": -10.9,
-   "return6m": -27.1,
+   "change1d": 1.09,
+   "change1m": -11,
+   "return6m": -27.2,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-02-27",
    "notes": {},
-   "readAt": "2027-01-01T09:57:03.594Z"
+   "readAt": "2027-01-01T16:03:56.730Z"
   },
   "GPTHEALTH": {
    "key": "GPTHEALTH",
@@ -887,22 +887,22 @@
    "name": "GPT Healthcare Limited",
    "url": "https://www.screener.in/company/GPTHEALTH/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1100,
-   "cmp": 134,
-   "pe": 26.4,
+   "marketCapCr": 1093,
+   "cmp": 133,
+   "pe": 26.2,
    "peNote": null,
    "pbNote": "Screener prints no book value for this company yet",
    "bookValue": null,
    "pb": null,
-   "change1d": 4.88,
-   "change1m": -3.2,
-   "return6m": -16.2,
+   "change1d": 5,
+   "change1m": -3,
+   "return6m": -16.1,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2027-01-01T09:57:11.592Z"
+   "readAt": "2027-01-01T16:04:05.288Z"
   },
   "GKSL": {
    "key": "GKSL",
@@ -912,18 +912,18 @@
    "basis": "consolidated",
    "marketCapCr": 1017,
    "cmp": 129,
-   "pe": 53.5,
+   "pe": 53.6,
    "peNote": null,
    "pbNote": null,
    "bookValue": 33.4,
    "pb": 3.86,
-   "change1d": 1.1,
+   "change1d": 1.05,
    "change1m": -10,
    "return6m": -0.6,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:57:15.712Z"
+   "readAt": "2027-01-01T16:04:09.481Z"
   },
   "HEALTHX": {
    "key": "HEALTHX",
@@ -931,14 +931,14 @@
    "name": "Health X Platform Limited",
    "url": "https://www.screener.in/company/HEALTHX/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 883,
-   "cmp": 278,
+   "marketCapCr": 872,
+   "cmp": 274,
    "pe": null,
    "peNote": "Screener prints no P/E (a loss, or no earnings to divide by)",
    "pbNote": null,
    "bookValue": 199,
-   "pb": 1.4,
-   "change1d": -3.82,
+   "pb": 1.38,
+   "change1d": -3.91,
    "change1m": -0.3,
    "return6m": -12.2,
    "priceDate": "2027-01-01",
@@ -946,7 +946,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T09:57:19.839Z"
+   "readAt": "2027-01-01T16:04:13.806Z"
   },
   "HCG": {
    "key": "HCG",
@@ -954,20 +954,20 @@
    "name": "Healthcare Global Enterprises Limited",
    "url": "https://www.screener.in/company/HCG/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 9290,
+   "marketCapCr": 9283,
    "cmp": 622,
    "pe": 234,
    "peNote": null,
    "pbNote": null,
    "bookValue": 90.3,
    "pb": 6.89,
-   "change1d": -1.09,
-   "change1m": -0.8,
-   "return6m": -5.1,
+   "change1d": -1.06,
+   "change1m": -0.7,
+   "return6m": -5,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:57:23.890Z"
+   "readAt": "2027-01-01T16:04:18.089Z"
   },
   "INTEGRIS": {
    "key": "INTEGRIS",
@@ -975,14 +975,14 @@
    "name": "Integris Medtech Limited",
    "url": "https://www.screener.in/company/INTEGRIS/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 7309,
-   "cmp": 604,
-   "pe": 43.8,
+   "marketCapCr": 7295,
+   "cmp": 603,
+   "pe": 43.7,
    "peNote": null,
    "pbNote": "Screener prints no book value for this company yet",
    "bookValue": null,
    "pb": null,
-   "change1d": 5.8,
+   "change1d": 6.24,
    "change1m": null,
    "return6m": null,
    "priceDate": "2027-01-01",
@@ -992,7 +992,7 @@
     "return6m": "first close is 2026-12-11, under six months before 2027-01-01",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2027-01-01T09:57:32.072Z"
+   "readAt": "2027-01-01T16:04:26.464Z"
   },
   "INVICTA": {
    "key": "INVICTA",
@@ -1000,20 +1000,20 @@
    "name": "Invicta Diagnostic Ltd",
    "url": "https://www.screener.in/company/INVICTA/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 121,
-   "cmp": 96.2,
-   "pe": 35.1,
+   "marketCapCr": 119,
+   "cmp": 94.5,
+   "pe": 34.5,
    "peNote": null,
    "pbNote": null,
    "bookValue": 45.8,
-   "pb": 2.1,
-   "change1d": 1.91,
-   "change1m": 31.7,
-   "return6m": 41.4,
+   "pb": 2.06,
+   "change1d": 0.16,
+   "change1m": 29.5,
+   "return6m": 39,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:57:36.147Z"
+   "readAt": "2027-01-01T16:04:30.814Z"
   },
   "JLHL": {
    "key": "JLHL",
@@ -1021,20 +1021,20 @@
    "name": "Jupiter Life Line Hospitals Limited",
    "url": "https://www.screener.in/company/JLHL/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 10117,
-   "cmp": 309,
-   "pe": 53.2,
+   "marketCapCr": 10161,
+   "cmp": 310,
+   "pe": 53.5,
    "peNote": null,
    "pbNote": null,
    "bookValue": 49.7,
-   "pb": 6.22,
-   "change1d": -1.91,
-   "change1m": -4.8,
-   "return6m": 5.9,
+   "pb": 6.24,
+   "change1d": -1.45,
+   "change1m": -4.4,
+   "return6m": 6.4,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:57:40.230Z"
+   "readAt": "2027-01-01T16:04:35.087Z"
   },
   "KMCSHIL": {
    "key": "KMCSHIL",
@@ -1042,20 +1042,20 @@
    "name": "KMC Speciality Hospitals (India) Ltd",
    "url": "https://www.screener.in/company/KMCSHIL/",
    "basis": "standalone",
-   "marketCapCr": 2726,
+   "marketCapCr": 2719,
    "cmp": 167,
-   "pe": 44.6,
+   "pe": 44.5,
    "peNote": null,
    "pbNote": null,
    "bookValue": 14.9,
    "pb": 11.21,
-   "change1d": -0.73,
-   "change1m": -11.1,
-   "return6m": 25,
+   "change1d": -0.92,
+   "change1m": -11.3,
+   "return6m": 24.7,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:57:52.661Z"
+   "readAt": "2027-01-01T16:04:47.837Z"
   },
   "LAXMIDENTL": {
    "key": "LAXMIDENTL",
@@ -1063,20 +1063,20 @@
    "name": "Laxmi Dental Limited",
    "url": "https://www.screener.in/company/LAXMIDENTL/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1062,
+   "marketCapCr": 1061,
    "cmp": 193,
-   "pe": 29.3,
+   "pe": 29.2,
    "peNote": null,
    "pbNote": null,
    "bookValue": 48.1,
    "pb": 4.01,
-   "change1d": -1.22,
-   "change1m": 3.4,
-   "return6m": -15.5,
+   "change1d": -1.15,
+   "change1m": 3.5,
+   "return6m": -15.4,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:57:56.733Z"
+   "readAt": "2027-01-01T16:04:51.979Z"
   },
   "LOTUSEYE": {
    "key": "LOTUSEYE",
@@ -1084,20 +1084,20 @@
    "name": "Lotus Eye Hospital and Institute Limited",
    "url": "https://www.screener.in/company/LOTUSEYE/",
    "basis": "standalone",
-   "marketCapCr": 169,
-   "cmp": 81.3,
-   "pe": 384,
+   "marketCapCr": 170,
+   "cmp": 81.9,
+   "pe": 387,
    "peNote": null,
    "pbNote": null,
    "bookValue": 29.4,
-   "pb": 2.77,
-   "change1d": 4.66,
-   "change1m": -20.2,
-   "return6m": -36.2,
+   "pb": 2.79,
+   "change1d": 4.8,
+   "change1m": -20,
+   "return6m": -36.1,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:58:03.158Z"
+   "readAt": "2027-01-01T16:04:58.341Z"
   },
   "MAITREYA": {
    "key": "MAITREYA",
@@ -1120,7 +1120,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T09:58:07.095Z"
+   "readAt": "2027-01-01T16:05:02.535Z"
   },
   "MEDIASSIST": {
    "key": "MEDIASSIST",
@@ -1128,20 +1128,20 @@
    "name": "Medi Assist Healthcare Services Limited",
    "url": "https://www.screener.in/company/MEDIASSIST/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1888,
+   "marketCapCr": 1892,
    "cmp": 253,
    "pe": 16.8,
    "peNote": null,
    "pbNote": null,
    "bookValue": 118,
    "pb": 2.14,
-   "change1d": 2.02,
-   "change1m": -7.7,
+   "change1d": 1.98,
+   "change1m": -7.8,
    "return6m": -32.4,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:58:11.315Z"
+   "readAt": "2027-01-01T16:05:06.725Z"
   },
   "MEDPLUS": {
    "key": "MEDPLUS",
@@ -1149,20 +1149,20 @@
    "name": "Medplus Health Services Limited",
    "url": "https://www.screener.in/company/MEDPLUS/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 7438,
-   "cmp": 619,
+   "marketCapCr": 7429,
+   "cmp": 618,
    "pe": 35.2,
    "peNote": null,
    "pbNote": null,
    "bookValue": 172,
-   "pb": 3.6,
+   "pb": 3.59,
    "change1d": -0.02,
    "change1m": 1.6,
    "return6m": -24.8,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:58:15.375Z"
+   "readAt": "2027-01-01T16:05:11.037Z"
   },
   "METROPOLIS": {
    "key": "METROPOLIS",
@@ -1170,20 +1170,20 @@
    "name": "Metropolis Healthcare Limited",
    "url": "https://www.screener.in/company/METROPOLIS/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 13742,
-   "cmp": 662,
-   "pe": 59.5,
+   "marketCapCr": 13718,
+   "cmp": 661,
+   "pe": 59.4,
    "peNote": null,
    "pbNote": null,
    "bookValue": 79.1,
-   "pb": 8.37,
-   "change1d": -1.07,
-   "change1m": 7.3,
-   "return6m": 18.6,
+   "pb": 8.36,
+   "change1d": -0.87,
+   "change1m": 7.5,
+   "return6m": 18.9,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:58:19.624Z"
+   "readAt": "2027-01-01T16:05:15.289Z"
   },
   "MHHL": {
    "key": "MHHL",
@@ -1204,7 +1204,7 @@
    "priceDate": "2026-12-30",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:58:29.909Z"
+   "readAt": "2027-01-01T16:05:25.896Z"
   },
   "NEPHROPLUS": {
    "key": "NEPHROPLUS",
@@ -1212,20 +1212,20 @@
    "name": "Nephrocare Health Services Limited",
    "url": "https://www.screener.in/company/NEPHROPLUS/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 6920,
-   "cmp": 686,
+   "marketCapCr": 6914,
+   "cmp": 685,
    "pe": 54,
    "peNote": null,
    "pbNote": null,
    "bookValue": 118,
    "pb": 5.81,
-   "change1d": -0.28,
-   "change1m": 1.1,
-   "return6m": 2.2,
+   "change1d": -0.51,
+   "change1m": 0.9,
+   "return6m": 2,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:58:33.965Z"
+   "readAt": "2027-01-01T16:05:30.121Z"
   },
   "NIDAN": {
    "key": "NIDAN",
@@ -1246,7 +1246,7 @@
    "priceDate": "2026-12-31",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:58:40.178Z"
+   "readAt": "2027-01-01T16:05:36.531Z"
   },
   "ONEGLOBAL": {
    "key": "ONEGLOBAL",
@@ -1254,20 +1254,20 @@
    "name": "One Global Service Provider Ltd",
    "url": "https://www.screener.in/company/ONEGLOBAL/",
    "basis": "standalone",
-   "marketCapCr": 726,
+   "marketCapCr": 725,
    "cmp": 358,
    "pe": 11.6,
    "peNote": null,
    "pbNote": null,
    "bookValue": 83.8,
    "pb": 4.27,
-   "change1d": 0.51,
+   "change1d": 0.52,
    "change1m": -5.8,
    "return6m": -38.7,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:58:46.177Z"
+   "readAt": "2027-01-01T16:05:43.052Z"
   },
   "OSELDEVICE": {
    "key": "OSELDEVICE",
@@ -1275,20 +1275,20 @@
    "name": "Osel Devices Limited",
    "url": "https://www.screener.in/company/OSELDEVICE/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 561,
-   "cmp": 315,
-   "pe": 17.5,
+   "marketCapCr": 563,
+   "cmp": 317,
+   "pe": 17.6,
    "peNote": null,
    "pbNote": null,
    "bookValue": 131,
-   "pb": 2.4,
-   "change1d": 8.54,
-   "change1m": 9.1,
-   "return6m": -34.8,
+   "pb": 2.42,
+   "change1d": 9.1,
+   "change1m": 9.6,
+   "return6m": -34.5,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:58:50.400Z"
+   "readAt": "2027-01-01T16:05:47.211Z"
   },
   "PARASHLTH": {
    "key": "PARASHLTH",
@@ -1296,15 +1296,15 @@
    "name": "Paras Healthcare Limited",
    "url": "https://www.screener.in/company/PARASHLTH/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 9653,
-   "cmp": 892,
+   "marketCapCr": 9658,
+   "cmp": 893,
    "pe": 135,
    "peNote": null,
    "pbNote": "Screener prints no book value for this company yet",
    "bookValue": null,
    "pb": null,
-   "change1d": 0.55,
-   "change1m": 2.7,
+   "change1d": 0.6,
+   "change1m": 2.8,
    "return6m": null,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-10-28",
@@ -1312,7 +1312,7 @@
     "return6m": "first close is 2026-10-28, under six months before 2027-01-01",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2027-01-01T09:58:54.580Z"
+   "readAt": "2027-01-01T16:05:51.432Z"
   },
   "PRAMODINI": {
    "key": "PRAMODINI",
@@ -1320,22 +1320,22 @@
    "name": "Pramodini Medicare Limited",
    "url": "https://www.screener.in/company/PRAMODINI/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 192,
-   "cmp": 87,
+   "marketCapCr": 190,
+   "cmp": 86.4,
    "pe": 11.6,
    "peNote": null,
    "pbNote": null,
    "bookValue": 52.6,
-   "pb": 1.65,
-   "change1d": -0.63,
-   "change1m": -20.9,
+   "pb": 1.64,
+   "change1d": -1.37,
+   "change1m": -21.5,
    "return6m": null,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-08-19",
    "notes": {
     "return6m": "first close is 2026-08-19, under six months before 2027-01-01"
    },
-   "readAt": "2027-01-01T09:58:58.514Z"
+   "readAt": "2027-01-01T16:05:55.682Z"
   },
   "QLINE": {
    "key": "QLINE",
@@ -1350,13 +1350,13 @@
    "pbNote": null,
    "bookValue": 206,
    "pb": 1.74,
-   "change1d": 8.57,
-   "change1m": -11.6,
+   "change1d": 8.69,
+   "change1m": -11.5,
    "return6m": -37.3,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-05-29",
    "notes": {},
-   "readAt": "2027-01-01T09:59:02.724Z"
+   "readAt": "2027-01-01T16:05:59.961Z"
   },
   "SMT": {
    "key": "SMT",
@@ -1364,15 +1364,15 @@
    "name": "Sahajanand Medical Technologies Limited",
    "url": "https://www.screener.in/company/SMT/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 6897,
+   "marketCapCr": 6890,
    "cmp": 678,
-   "pe": 96,
+   "pe": 95.9,
    "peNote": null,
    "pbNote": "Screener prints no book value for this company yet",
    "bookValue": null,
    "pb": null,
-   "change1d": 4.28,
-   "change1m": 28.4,
+   "change1d": 5.05,
+   "change1m": 29.3,
    "return6m": null,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-10-23",
@@ -1380,7 +1380,7 @@
     "return6m": "first close is 2026-10-23, under six months before 2027-01-01",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2027-01-01T09:59:06.848Z"
+   "readAt": "2027-01-01T16:06:04.178Z"
   },
   "SANGANI": {
    "key": "SANGANI",
@@ -1401,7 +1401,7 @@
    "priceDate": "2026-12-31",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:59:10.783Z"
+   "readAt": "2027-01-01T16:06:08.363Z"
   },
   "SHALBY": {
    "key": "SHALBY",
@@ -1409,20 +1409,20 @@
    "name": "Shalby Limited",
    "url": "https://www.screener.in/company/SHALBY/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1351,
+   "marketCapCr": 1350,
    "cmp": 125,
    "pe": 34.4,
    "peNote": null,
    "pbNote": null,
    "bookValue": 94.6,
    "pb": 1.32,
-   "change1d": 1.04,
-   "change1m": -4.7,
-   "return6m": -26.9,
+   "change1d": 0.39,
+   "change1m": -5.4,
+   "return6m": -27.4,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:59:14.865Z"
+   "readAt": "2027-01-01T16:06:12.586Z"
   },
   "SURAKSHA": {
    "key": "SURAKSHA",
@@ -1430,20 +1430,20 @@
    "name": "Suraksha Diagnostic Limited",
    "url": "https://www.screener.in/company/SURAKSHA/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1666,
-   "cmp": 320,
-   "pe": 39.9,
+   "marketCapCr": 1657,
+   "cmp": 318,
+   "pe": 39.6,
    "peNote": null,
    "pbNote": null,
    "bookValue": 53,
-   "pb": 6.04,
-   "change1d": 1.59,
-   "change1m": -2.6,
-   "return6m": 15.9,
+   "pb": 6,
+   "change1d": 2,
+   "change1m": -2.2,
+   "return6m": 16.3,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:59:19.014Z"
+   "readAt": "2027-01-01T16:06:16.758Z"
   },
   "TARSONS": {
    "key": "TARSONS",
@@ -1451,20 +1451,20 @@
    "name": "Tarsons Products Limited",
    "url": "https://www.screener.in/company/TARSONS/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 1375,
+   "marketCapCr": 1372,
    "cmp": 258,
    "pe": 168,
    "peNote": null,
    "pbNote": null,
    "bookValue": 119,
    "pb": 2.17,
-   "change1d": 0.16,
-   "change1m": -9.5,
-   "return6m": -3.4,
+   "change1d": 0.21,
+   "change1m": -9.4,
+   "return6m": -3.3,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:59:22.956Z"
+   "readAt": "2027-01-01T16:06:20.965Z"
   },
   "UNIHEALTH": {
    "key": "UNIHEALTH",
@@ -1485,7 +1485,7 @@
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:59:31.088Z"
+   "readAt": "2027-01-01T16:06:29.327Z"
   },
   "DENTALKART": {
    "key": "DENTALKART",
@@ -1493,20 +1493,20 @@
    "name": "Vasa Denticity Limited",
    "url": "https://www.screener.in/company/DENTALKART/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 735,
-   "cmp": 420,
-   "pe": 61.1,
+   "marketCapCr": 726,
+   "cmp": 415,
+   "pe": 60.4,
    "peNote": null,
    "pbNote": null,
    "bookValue": 109,
-   "pb": 3.85,
-   "change1d": 5.38,
-   "change1m": -10.4,
-   "return6m": 12,
+   "pb": 3.81,
+   "change1d": 4.13,
+   "change1m": -11.5,
+   "return6m": 10.7,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:59:35.145Z"
+   "readAt": "2027-01-01T16:06:33.538Z"
   },
   "YATHARTH": {
    "key": "YATHARTH",
@@ -1514,20 +1514,20 @@
    "name": "Yatharth Hospital & Trauma Care Services Limited",
    "url": "https://www.screener.in/company/YATHARTH/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 10259,
-   "cmp": 1065,
+   "marketCapCr": 10242,
+   "cmp": 1063,
    "pe": 53.8,
    "peNote": null,
    "pbNote": null,
    "bookValue": 195,
-   "pb": 5.46,
-   "change1d": -0.05,
-   "change1m": -2.9,
-   "return6m": 22.7,
+   "pb": 5.45,
+   "change1d": 0.04,
+   "change1m": -2.8,
+   "return6m": 22.8,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:59:39.232Z"
+   "readAt": "2027-01-01T16:06:37.711Z"
   },
   "AAKAAR": {
    "key": "AAKAAR",
@@ -1548,7 +1548,7 @@
    "priceDate": "2026-12-30",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T09:59:45.407Z"
+   "readAt": "2027-01-01T16:06:43.977Z"
   },
   "ABH": {
    "key": "ABH",
@@ -1571,7 +1571,7 @@
    "notes": {
     "return6m": "first close is 2026-09-01, under six months before 2027-01-01"
    },
-   "readAt": "2027-01-01T09:59:49.512Z"
+   "readAt": "2027-01-01T16:06:48.191Z"
   },
   "APRAMEYA": {
    "key": "APRAMEYA",
@@ -1594,7 +1594,7 @@
    "notes": {
     "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
    },
-   "readAt": "2027-01-01T10:00:05.831Z"
+   "readAt": "2027-01-01T16:07:05.224Z"
   },
   "CREDENT": {
    "key": "CREDENT",
@@ -1602,22 +1602,22 @@
    "name": "Credent Connect N Care Ltd",
    "url": "https://www.screener.in/company/CREDENT/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 765,
-   "cmp": 420,
+   "marketCapCr": 764,
+   "cmp": 419,
    "pe": 29.9,
    "peNote": null,
    "pbNote": null,
    "bookValue": 77.9,
-   "pb": 5.39,
-   "change1d": 1.31,
-   "change1m": -12.2,
+   "pb": 5.38,
+   "change1d": 1.07,
+   "change1m": -12.4,
    "return6m": null,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-08-20",
    "notes": {
     "return6m": "first close is 2026-08-20, under six months before 2027-01-01"
    },
-   "readAt": "2027-01-01T10:00:15.772Z"
+   "readAt": "2027-01-01T16:07:15.662Z"
   },
   "DASRA": {
    "key": "DASRA",
@@ -1642,7 +1642,7 @@
     "return6m": "first close is 2026-12-22, under six months before 2027-01-01",
     "pb": "Screener prints no book value for this company yet"
    },
-   "readAt": "2027-01-01T10:00:19.743Z"
+   "readAt": "2027-01-01T16:07:19.793Z"
   },
   "KRMAYURVED": {
    "key": "KRMAYURVED",
@@ -1650,20 +1650,20 @@
    "name": "KRM Ayurveda Ltd",
    "url": "https://www.screener.in/company/KRMAYURVED/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 410,
-   "cmp": 193,
-   "pe": 17,
+   "marketCapCr": 413,
+   "cmp": 194,
+   "pe": 17.2,
    "peNote": null,
    "pbNote": null,
    "bookValue": 62.1,
-   "pb": 3.11,
-   "change1d": -1.08,
-   "change1m": -7.9,
-   "return6m": -23.6,
+   "pb": 3.12,
+   "change1d": -0.36,
+   "change1m": -7.3,
+   "return6m": -23.1,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-29",
    "notes": {},
-   "readAt": "2027-01-01T10:00:37.848Z"
+   "readAt": "2027-01-01T16:07:38.514Z"
   },
   "MONOPHARMA": {
    "key": "MONOPHARMA",
@@ -1684,7 +1684,7 @@
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T10:00:47.967Z"
+   "readAt": "2027-01-01T16:07:49.104Z"
   },
   "NEPHROCARE": {
    "key": "NEPHROCARE",
@@ -1692,20 +1692,20 @@
    "name": "Nephro Care India Ltd",
    "url": "https://www.screener.in/company/NEPHROCARE/consolidated/",
    "basis": "consolidated",
-   "marketCapCr": 129,
-   "cmp": 78,
-   "pe": 39.8,
+   "marketCapCr": 132,
+   "cmp": 79.8,
+   "pe": 40.8,
    "peNote": null,
    "pbNote": null,
    "bookValue": 37.1,
-   "pb": 2.1,
-   "change1d": 3.38,
-   "change1m": -5.2,
-   "return6m": 15.5,
+   "pb": 2.15,
+   "change1d": 5.83,
+   "change1m": -2.9,
+   "return6m": 18.2,
    "priceDate": "2027-01-01",
    "firstCloseDate": "2026-01-01",
    "notes": {},
-   "readAt": "2027-01-01T10:00:52.083Z"
+   "readAt": "2027-01-01T16:07:53.359Z"
   },
   "MOMSBELIEF": {
    "key": "MOMSBELIEF",
