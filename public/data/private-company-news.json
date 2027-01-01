@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T09:31:20.394Z",
+ "newsCapturedAt": "2027-01-01T09:50:28.025Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:mint:www.livemint.com/market/stock-market-news/why-is-swiggy-share-price-falling-today-stock-falls-8-as-rival-zepto-makes-key-ipo-move-key-details-to-know-11798794756994.html:private:zepto",
+   "entityId": "private:zepto",
+   "company": "Zepto",
+   "categories": [
+    "unlisted"
+   ],
+   "at": "2027-01-01T09:18:21.000Z",
+   "firstSeenAt": "2027-01-01T09:50:28.025Z",
+   "title": "Why is Swiggy share price falling today? Stock falls 8% as rival Zepto makes key IPO move - Key details to know",
+   "summary": "Swiggy shares fell nearly 8% intraday on Friday after rival Zepto raised  ₹444.36 crore in the first tranche of its pre-IPO placement. Swiggy later pared losses, trading about 5% lower.",
+   "url": "https://www.livemint.com/market/stock-market-news/why-is-swiggy-share-price-falling-today-stock-falls-8-as-rival-zepto-makes-key-ipo-move-key-details-to-know-11798794756994.html",
+   "publisher": "Mint"
+  },
   {
    "id": "pcn:economic-times:economictimes.indiatimes.com/markets/stocks/news/swiggy-shares-crash-over-8-after-rival-zepto-raises-rs-444-crore-as-company-eyes-ipo-buy-the-dip/articleshow/137218820.cms:private:zepto",
    "entityId": "private:zepto",
@@ -553,5 +567,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2027-01-01T09:32:27.056Z"
+ "generatedAt": "2027-01-01T09:51:49.032Z"
 }
