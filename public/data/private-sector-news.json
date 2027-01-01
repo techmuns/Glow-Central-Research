@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T12:30:30.781Z",
+ "newsCapturedAt": "2027-01-01T12:50:28.734Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -4187,8 +4187,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 63,
+   "count": 64,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/petronet-lng-invokes-force-majeure-qatar-supply-uncertainty-raises-concerns-over-indias-gas-imports-11798800995228.html",
+     "title": "Petronet LNG invokes force majeure: Qatar supply uncertainty raises concerns over India's gas imports",
+     "url": "https://www.livemint.com/market/petronet-lng-invokes-force-majeure-qatar-supply-uncertainty-raises-concerns-over-indias-gas-imports-11798800995228.html",
+     "publisher": "Mint",
+     "at": "2027-01-01T12:16:15.000Z",
+     "firstSeenAt": "2027-01-01T12:50:28.734Z",
+     "term": "LNG"
+    },
     {
      "id": "investing:in.investing.com/news/commodities-news/natural-gas-falls-as-warmer-us-weather-forecasts-weaken-winter-heating-demand-5777948",
      "title": "Natural Gas Falls As Warmer US Weather Forecasts Weaken Winter Heating Demand",
@@ -4449,21 +4458,21 @@
      "at": "2026-12-17T18:37:19.000Z",
      "firstSeenAt": "2026-12-17T19:25:00.766Z",
      "term": "natural gas"
-    },
-    {
-     "id": "investing:in.investing.com/analysis/soaring-lng-prices-push-global-coal-demand-toward-another-record-high-200641904",
-     "title": "Soaring LNG Prices Push Global Coal Demand Toward Another Record High",
-     "url": "https://in.investing.com/analysis/soaring-lng-prices-push-global-coal-demand-toward-another-record-high-200641904",
-     "publisher": "Investing.com",
-     "at": "2026-12-17T13:28:00.000Z",
-     "firstSeenAt": "2026-12-17T14:42:06.120Z",
-     "term": "LNG"
     }
    ]
   },
   "Financial Services": {
-   "count": 127,
+   "count": 128,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/best-dividend-yield-mutual-funds-for-2027-6-funds-highest-3-yr-returns-check-expense-ratio-exit-load-other-details-11798800118487.html",
+     "title": "Best dividend yield mutual funds for 2027: 5 funds, highest 3-yr returns - Check expense ratio, exit load, other details",
+     "url": "https://www.livemint.com/money/personal-finance/best-dividend-yield-mutual-funds-for-2027-6-funds-highest-3-yr-returns-check-expense-ratio-exit-load-other-details-11798800118487.html",
+     "publisher": "Mint",
+     "at": "2027-01-01T12:44:20.000Z",
+     "firstSeenAt": "2027-01-01T12:50:28.734Z",
+     "term": "mutual funds"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/mutual-fund-portfolio-overlap-check-5-things-investors-must-review-before-starting-new-sip-in-2027-new-year-11798787888064.html",
      "title": "Mutual fund portfolio overlap check: 5 things investors must review before starting new SIPs in 2027 new year",
@@ -4723,15 +4732,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-22T17:36:35.000Z",
      "firstSeenAt": "2026-12-22T17:50:33.534Z",
-     "term": "mutual fund"
-    },
-    {
-     "id": "mint:www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html",
-     "title": "Sebi to examine fund managers' compliance with mutual fund rules in Sagar Defence IPO",
-     "url": "https://www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html",
-     "publisher": "Mint",
-     "at": "2026-12-22T16:27:40.000Z",
-     "firstSeenAt": "2026-12-22T16:50:38.018Z",
      "term": "mutual fund"
     }
    ]
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T12:31:35.685Z"
+ "generatedAt": "2027-01-01T12:51:35.646Z"
 }
