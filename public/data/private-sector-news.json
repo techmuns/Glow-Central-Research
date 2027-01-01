@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T05:50:26.639Z",
+ "newsCapturedAt": "2027-01-01T06:00:57.696Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1321,6 +1321,15 @@
    "count": 453,
    "items": [
     {
+     "id": "14114928",
+     "title": "Infosys sees $400 billion AI opportunity by 2030, remains Nomura's top largecap IT pick",
+     "url": "https://www.moneycontrol.com/news/business/stocks/infosys-sees-400-billion-ai-opportunity-by-2030-remains-nomura-s-top-largecap-it-pick-14114928.html",
+     "publisher": "Moneycontrol",
+     "at": "2027-01-01T05:46:53.000Z",
+     "firstSeenAt": "2027-01-01T06:00:57.696Z",
+     "term": "AI"
+    },
+    {
      "id": "mint:www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html",
      "title": "Private Credit Finds Opportunity in AI Boom That Rattled It",
      "url": "https://www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html",
@@ -1579,15 +1588,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-28T12:59:19.000Z",
      "firstSeenAt": "2026-12-28T13:50:27.668Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/technology/artificial-intelligence/equirus-innovatex-fund-sees-2027-as-turning-point-for-physical-ai-in-india-126122800531_1.html",
-     "title": "Equirus InnovateX Fund sees 2027 as turning point for Physical AI in India",
-     "url": "https://www.business-standard.com/technology/artificial-intelligence/equirus-innovatex-fund-sees-2027-as-turning-point-for-physical-ai-in-india-126122800531_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-28T09:15:18.000Z",
-     "firstSeenAt": "2026-12-28T09:50:32.553Z",
      "term": "AI"
     }
    ]
@@ -3912,8 +3912,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 48,
+   "count": 49,
    "items": [
+    {
+     "id": "14114919",
+     "title": "Market Outlook 2027: Banks, Manufacturing & Capex In Focus | Neeraj Gaurh, Anand Rathi AMC",
+     "url": "https://www.moneycontrol.com/news/videos/business/earnings/market-outlook-2027-banks-manufacturing-capex-in-focus-neeraj-gaurh-anand-rathi-amc-14114919.html",
+     "publisher": "Moneycontrol",
+     "at": "2027-01-01T05:37:02.000Z",
+     "firstSeenAt": "2027-01-01T06:00:57.696Z",
+     "term": "Manufacturing"
+    },
     {
      "id": "business-standard:www.business-standard.com/industry/news/india-electronics-exports-to-cross-60-bn-in-fy27-as-manufacturing-shifts-126122900302_1.html",
      "title": "India electronics exports to cross $60 bn in FY27 as manufacturing shifts",
@@ -4174,15 +4183,6 @@
      "at": "2026-12-16T18:04:44.000Z",
      "firstSeenAt": "2026-12-16T19:18:26.185Z",
      "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/economy/news/auto-component-exports-to-north-america-rise-nearly-12-despite-us-tariffs-126121601174_1.html",
-     "title": "Auto component exports to North America rise nearly 12% despite US tariffs",
-     "url": "https://www.business-standard.com/economy/news/auto-component-exports-to-north-america-rise-nearly-12-despite-us-tariffs-126121601174_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-16T13:28:40.000Z",
-     "firstSeenAt": "2026-12-16T13:58:36.525Z",
-     "term": "Auto component"
     }
    ]
   },
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T05:51:30.836Z"
+ "generatedAt": "2027-01-01T06:02:04.919Z"
 }
