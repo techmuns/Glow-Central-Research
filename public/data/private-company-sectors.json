@@ -26,6 +26,19 @@
    "confidence": "medium",
    "note": "Name wrong: company is Polemos Industries (founder Henrijs Dandzbergs). Not an Indian company. ₹4 Cr ≈ $500K YC cheque. B2G inferred (missiles for militaries)."
   },
+  "19yearold": {
+   "name": "19-year-old",
+   "sector": "AI",
+   "subsector": "Application Layer",
+   "businessModel": "B2B",
+   "what": "Builds an AI startup (Supermemory) that gives AI systems better long-term memory",
+   "url": "https://www.news18.com/viral/this-19-year-old-middle-class-mumbai-teen-once-preparing-for-iit-raised-rs-23-crore-for-ai-startup-in-us-aa-ws-l-9620075.html",
+   "publisher": "news18.com",
+   "quote": "has raised $2.6 million (about Rs 23 crore) for his company , Supermemory, which focuses on giving AI systems a better long-term memory",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2027-01-01T18:11:27.121Z"
+  },
   "23ofbimapay": {
    "name": "23% of BimaPay",
    "sector": "Fintech",
@@ -5133,9 +5146,8 @@
    },
    "19yearold": {
     "name": "19-year-old",
-    "at": "2026-12-25T17:11:23.346Z",
-    "result": "refused",
-    "why": "the quote is not in the cited page"
+    "at": "2027-01-01T18:11:27.121Z",
+    "result": "found"
    },
    "savitarenterprises": {
     "name": "Savitar Enterprises",
@@ -5470,6 +5482,6 @@
     "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2027-01-01T13:15:41.916Z"
+  "lastRunAt": "2027-01-01T18:11:27.121Z"
  }
 }
