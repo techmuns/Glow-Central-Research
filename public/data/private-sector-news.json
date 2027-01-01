@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T11:30:31.743Z",
+ "newsCapturedAt": "2027-01-01T11:50:31.018Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1330,6 +1330,15 @@
    "count": 447,
    "items": [
     {
+     "id": "mint:www.livemint.com/companies/news/today-is-your-last-working-day-early-morning-layoff-emails-shock-thousands-at-meta-and-oracle-during-ai-push-11798799802703.html",
+     "title": "‘Today is your last working day’: Early-morning layoff emails shock thousands at Meta and Oracle during AI push",
+     "url": "https://www.livemint.com/companies/news/today-is-your-last-working-day-early-morning-layoff-emails-shock-thousands-at-meta-and-oracle-during-ai-push-11798799802703.html",
+     "publisher": "Mint",
+     "at": "2027-01-01T11:02:06.000Z",
+     "firstSeenAt": "2027-01-01T11:50:31.018Z",
+     "term": "AI"
+    },
+    {
      "id": "14114928",
      "title": "Infosys sees $400 billion AI opportunity by 2030, remains Nomura's top largecap IT pick",
      "url": "https://www.moneycontrol.com/news/business/stocks/infosys-sees-400-billion-ai-opportunity-by-2030-remains-nomura-s-top-largecap-it-pick-14114928.html",
@@ -1587,15 +1596,6 @@
      "url": "https://www.livemint.com/market/how-are-billionaires-playing-the-ai-boom-in-2027-ubs-survey-reveals-where-the-super-rich-are-investing-11798463198356.html",
      "publisher": "Mint",
      "at": "2026-12-28T13:39:51.000Z",
-     "firstSeenAt": "2026-12-28T13:50:27.668Z",
-     "term": "AI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/rbi-s-ai-tool-to-detect-mule-accounts-deployed-in-31-banks-says-report-126122800932_1.html",
-     "title": "RBI's AI tool to detect mule accounts deployed in 31 banks, says report",
-     "url": "https://www.business-standard.com/finance/news/rbi-s-ai-tool-to-detect-mule-accounts-deployed-in-31-banks-says-report-126122800932_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-28T12:59:19.000Z",
      "firstSeenAt": "2026-12-28T13:50:27.668Z",
      "term": "AI"
     }
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T11:31:54.503Z"
+ "generatedAt": "2027-01-01T11:51:34.290Z"
 }
