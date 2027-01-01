@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T17:50:34.359Z",
+ "newsCapturedAt": "2027-01-01T18:00:34.362Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1327,7 +1327,7 @@
    ]
   },
   "AI": {
-   "count": 439,
+   "count": 438,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/today-is-your-last-working-day-early-morning-layoff-emails-shock-thousands-at-meta-and-oracle-during-ai-push-11798799802703.html",
@@ -4737,7 +4737,7 @@
    ]
   },
   "Power & Electrical Equipment": {
-   "count": 15,
+   "count": 14,
    "items": [
     {
      "id": "14112184",
@@ -4863,15 +4863,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-04T00:15:39.000Z",
      "firstSeenAt": "2026-12-04T02:01:21.689Z",
-     "term": "Transformers"
-    },
-    {
-     "id": "mint:www.livemint.com/market/ipo/upcoming-ipo-tmc-transformers-rs-550-cr-public-issue-opening-date-price-band-other-key-financials-for-investors-11796230085649.html",
-     "title": "Upcoming IPO: TMC Transformers’  ₹550 cr public issue; opening date, price band, other key financials for investors",
-     "url": "https://www.livemint.com/market/ipo/upcoming-ipo-tmc-transformers-rs-550-cr-public-issue-opening-date-price-band-other-key-financials-for-investors-11796230085649.html",
-     "publisher": "Mint",
-     "at": "2026-12-02T17:58:17.000Z",
-     "firstSeenAt": "2026-12-03T04:09:02.487Z",
      "term": "Transformers"
     }
    ]
@@ -5220,5 +5211,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T17:51:39.835Z"
+ "generatedAt": "2027-01-01T18:01:43.742Z"
 }
