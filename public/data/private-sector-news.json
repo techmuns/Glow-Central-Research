@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T02:06:32.896Z",
+ "newsCapturedAt": "2027-01-01T02:30:24.905Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1318,7 +1318,7 @@
    ]
   },
   "AI": {
-   "count": 455,
+   "count": 454,
    "items": [
     {
      "id": "mint:www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html",
@@ -5229,5 +5229,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T02:07:41.430Z"
+ "generatedAt": "2027-01-01T02:31:39.398Z"
 }
