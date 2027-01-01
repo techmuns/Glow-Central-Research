@@ -4650,6 +4650,12 @@
    "why": "Headline is about listed company Swiggy's share price movement, not a startup funding deal for Swiggy itself",
    "method": "auto",
    "checkedAt": "2027-01-01T08:11:17.513Z"
+  },
+  "prismatombergshiprocket22ipos": {
+   "name": "PRISM, Atomberg, Shiprocket: 22 IPOs",
+   "why": "Headline aggregates 22 IPOs of multiple listed companies, not a single startup funding round",
+   "method": "auto",
+   "checkedAt": "2027-01-01T21:11:20.956Z"
   }
  },
  "notFound": {
@@ -5480,8 +5486,13 @@
     "name": "Swiggy shares tumble 8% as Zepto",
     "at": "2027-01-01T08:11:17.513Z",
     "result": "not-a-startup-deal"
+   },
+   "prismatombergshiprocket22ipos": {
+    "name": "PRISM, Atomberg, Shiprocket: 22 IPOs",
+    "at": "2027-01-01T21:11:20.956Z",
+    "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2027-01-01T18:11:27.121Z"
+  "lastRunAt": "2027-01-01T21:11:20.956Z"
  }
 }
