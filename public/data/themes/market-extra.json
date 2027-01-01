@@ -1,10 +1,10 @@
 {
- "generatedAt": "2027-01-01T23:03:44.544Z",
+ "generatedAt": "2027-01-01T23:48:34.298Z",
  "source": "Screener.in company pages (consolidated where Screener has them) and daily price charts",
  "note": "Fills only what the daily captures do not carry. Every figure is Screener's own, except P/B = Current Price ÷ Book Value. A move needs a close on or before the start of its window; a recent listing has none and says so.",
- "wanted": 125,
- "read": 50,
- "skipped": 75,
+ "wanted": 126,
+ "read": 1,
+ "skipped": 125,
  "stopped": null,
  "failed": [],
  "companies": {
@@ -2736,6 +2736,30 @@
     "pb": "Screener prints no book value for this company yet"
    },
    "readAt": "2027-01-01T23:03:44.544Z"
+  },
+  "SHIVAEXPO": {
+   "key": "SHIVAEXPO",
+   "ticker": "SHIVAEXPO",
+   "name": "Shiva Granito Export Ltd",
+   "url": "https://www.screener.in/company/540072/",
+   "basis": "standalone",
+   "marketCapCr": 26.4,
+   "cmp": 16.5,
+   "pe": null,
+   "peNote": "Screener prints no P/E (a loss, or no earnings to divide by)",
+   "pbNote": null,
+   "bookValue": 16,
+   "pb": 1.03,
+   "change1d": null,
+   "change1m": 0.6,
+   "return6m": 28.5,
+   "priceDate": "2026-12-29",
+   "firstCloseDate": "2026-01-06",
+   "notes": {
+    "change1d": "no close between 2026-12-15 and 2026-12-29",
+    "pe": "Screener prints no P/E (a loss, or no earnings to divide by)"
+   },
+   "readAt": "2027-01-01T23:48:34.297Z"
   }
  }
 }
