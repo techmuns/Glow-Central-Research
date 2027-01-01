@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T07:00:45.942Z",
+ "newsCapturedAt": "2027-01-01T07:32:54.350Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2383,7 +2383,7 @@
    ]
   },
   "Traveltech": {
-   "count": 34,
+   "count": 33,
    "items": [
     {
      "id": "14114804",
@@ -4187,7 +4187,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 64,
+   "count": 63,
    "items": [
     {
      "id": "investing:in.investing.com/news/commodities-news/natural-gas-falls-as-warmer-us-weather-forecasts-weaken-winter-heating-demand-5777948",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T07:25:57.356Z"
+ "generatedAt": "2027-01-01T07:34:01.503Z"
 }
