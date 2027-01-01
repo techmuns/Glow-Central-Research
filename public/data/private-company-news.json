@@ -1,11 +1,25 @@
 {
  "_provenance": "Headlines from the committed market-news capture that name one of the family’s private companies (portfolio-companies.json → privateCompanies, from the GlowVentures book), matched by reviewed name as a proper noun in the headline. A name in a headline, not a verified event. Built by scripts/build-private-company-news.mjs; read by AI Alerts.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T05:30:59.268Z",
+ "newsCapturedAt": "2027-01-01T05:50:26.639Z",
  "bookAsOf": "2026-11-19",
  "companies": 51,
  "windowDays": 120,
  "events": [
+  {
+   "id": "pcn:mint:www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html:private:zepto",
+   "entityId": "private:zepto",
+   "company": "Zepto",
+   "categories": [
+    "unlisted"
+   ],
+   "at": "2027-01-01T05:17:55.000Z",
+   "firstSeenAt": "2027-01-01T05:50:26.639Z",
+   "title": "Zepto raises  ₹444 crore from existing backers in pre-IPO round, listing remains elusive",
+   "summary": "Glade Brook led the placement, which also saw participation from Goodwater Capital, Avra Fund and other existing investors. Zepto has no immediate plans to revive its IPO.",
+   "url": "https://www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html",
+   "publisher": "Mint"
+  },
   {
    "id": "pcn:business-standard:www.business-standard.com/industry/news/christmas-sales-surge-on-qcom-platforms-zepto-up-70-bigbasket-200-126122800906_1.html:private:zepto",
    "entityId": "private:zepto",
@@ -525,5 +539,5 @@
    "publisher": "Business Standard"
   }
  ],
- "generatedAt": "2027-01-01T05:32:13.304Z"
+ "generatedAt": "2027-01-01T05:51:29.632Z"
 }

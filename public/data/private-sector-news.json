@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-01T05:30:59.268Z",
+ "newsCapturedAt": "2027-01-01T05:50:26.639Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 54,
+   "count": 55,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html",
+     "title": "Zepto raises  ₹444 crore from existing backers in pre-IPO round, listing remains elusive",
+     "url": "https://www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html",
+     "publisher": "Mint",
+     "at": "2027-01-01T05:17:55.000Z",
+     "firstSeenAt": "2027-01-01T05:50:26.639Z",
+     "term": "Zepto"
+    },
     {
      "id": "mint:www.livemint.com/money/new-online-shopping-rules-from-1-january-2027-how-discounts-product-listings-and-refunds-will-change-11798710095816.html",
      "title": "New online shopping rules from 1 January 2027: How discounts, product listings and refunds will change",
@@ -543,15 +552,6 @@
      "at": "2026-12-13T11:04:07.000Z",
      "firstSeenAt": "2026-12-13T14:28:48.610Z",
      "term": "e-commerce"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/itc-takes-dark-fantasy-beyond-metros-taps-quick-commerce-for-growth-126121300222_1.html",
-     "title": "ITC takes Dark Fantasy beyond metros, taps quick commerce for growth",
-     "url": "https://www.business-standard.com/companies/news/itc-takes-dark-fantasy-beyond-metros-taps-quick-commerce-for-growth-126121300222_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-13T06:45:01.000Z",
-     "firstSeenAt": "2026-12-13T06:57:58.462Z",
-     "term": "quick commerce"
     }
    ]
   },
@@ -2933,7 +2933,7 @@
    ]
   },
   "Proptech": {
-   "count": 35,
+   "count": 34,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/markets/digital-real-estate/housing-sales-rise-1-to-3-99-lakh-units-in-2026-value-up-2-to-rs-6-13-lakh-cr-anarock/articleshow/137106118.cms",
@@ -4187,8 +4187,17 @@
    ]
   },
   "Oil & Gas": {
-   "count": 63,
+   "count": 64,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/commodities-news/natural-gas-falls-as-warmer-us-weather-forecasts-weaken-winter-heating-demand-5777948",
+     "title": "Natural Gas Falls As Warmer US Weather Forecasts Weaken Winter Heating Demand",
+     "url": "https://in.investing.com/news/commodities-news/natural-gas-falls-as-warmer-us-weather-forecasts-weaken-winter-heating-demand-5777948",
+     "publisher": "Investing.com",
+     "at": "2026-12-31T22:39:38.000Z",
+     "firstSeenAt": "2027-01-01T05:50:26.639Z",
+     "term": "Natural Gas"
+    },
     {
      "id": "investing:in.investing.com/news/stock-market-news/natural-gas-storage-data-reveals-smallerthanexpected-drawdown-93CH-5777270",
      "title": "Natural gas storage data reveals smaller-than-expected drawdown",
@@ -4449,15 +4458,6 @@
      "at": "2026-12-17T13:28:00.000Z",
      "firstSeenAt": "2026-12-17T14:42:06.120Z",
      "term": "LNG"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/dividend-jackpot-who-paid-the-biggest-dividends-in-2026-tcs-hdfc-bank-itc-infosys-or-ongc-top-7-companies-ranked-11797497394750.html",
-     "title": "Dividend jackpot: Who paid the biggest dividends in 2026? TCS, HDFC Bank, ITC, Infosys or ONGC? Top 7 companies ranked",
-     "url": "https://www.livemint.com/market/stock-market-news/dividend-jackpot-who-paid-the-biggest-dividends-in-2026-tcs-hdfc-bank-itc-infosys-or-ongc-top-7-companies-ranked-11797497394750.html",
-     "publisher": "Mint",
-     "at": "2026-12-17T09:42:07.000Z",
-     "firstSeenAt": "2026-12-17T10:39:58.076Z",
-     "term": "ONGC"
     }
    ]
   },
@@ -4877,7 +4877,7 @@
    ]
   },
   "Infrastructure": {
-   "count": 41,
+   "count": 40,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/transportation/roadways/gadkaris-two-bills-on-highway-land-acquisition-and-traffic-violations-sent-to-parliamentary-panel/articleshow/13713638",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-01T05:32:14.484Z"
+ "generatedAt": "2027-01-01T05:51:30.836Z"
 }
