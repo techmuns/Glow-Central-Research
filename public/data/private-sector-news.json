@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T17:30:43.416Z",
+ "newsCapturedAt": "2027-01-02T17:50:23.967Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 427,
+   "count": 428,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/company-news/anthropics-amodei-backs-us-chip-export-laws-faces-ai-spyware-backlash-5778040",
+     "title": "Anthropic’s Amodei backs US chip export laws, faces AI spyware backlash",
+     "url": "https://in.investing.com/news/company-news/anthropics-amodei-backs-us-chip-export-laws-faces-ai-spyware-backlash-5778040",
+     "publisher": "Investing.com",
+     "at": "2027-01-02T11:34:11.000Z",
+     "firstSeenAt": "2027-01-02T17:50:23.967Z",
+     "term": "AI"
+    },
     {
      "id": "investing:in.investing.com/analysis/financial-advice-from-ai-who-pays-when-its-wrong-200642052",
      "title": "Financial Advice From AI: Who Pays When It’s Wrong?",
@@ -1597,15 +1606,6 @@
      "publisher": "Economic Times",
      "at": "2026-12-29T14:38:44.000Z",
      "firstSeenAt": "2026-12-29T15:50:26.512Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/new-updates/harsh-goenka-says-factories-battery-storage-drug-discovery-agriculture-will-see-ai-revolution-identifies-8-industries-headed-for-major",
-     "title": "Harsh Goenka maps AI's next big moves",
-     "url": "https://economictimes.indiatimes.com/news/new-updates/harsh-goenka-says-factories-battery-storage-drug-discovery-agriculture-will-see-ai-revolution-identifies-8-industries-headed-for-major-shake-up/articleshow/137134158.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-29T09:14:00.000Z",
-     "firstSeenAt": "2026-12-29T09:50:37.762Z",
      "term": "AI"
     }
    ]
@@ -5147,5 +5147,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T17:31:52.561Z"
+ "generatedAt": "2027-01-02T17:51:31.440Z"
 }
