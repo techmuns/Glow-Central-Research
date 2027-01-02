@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T02:30:22.778Z",
+ "newsCapturedAt": "2027-01-02T02:50:31.964Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3438,7 +3438,7 @@
    ]
   },
   "Enterprise Services": {
-   "count": 21,
+   "count": 20,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/economy/policy/government-plans-surveys-of-gccs-startups-and-sports-in-2027/articleshow/137231862.cms",
@@ -3619,15 +3619,6 @@
      "at": "2026-12-03T07:50:07.000Z",
      "firstSeenAt": "2026-12-03T08:01:05.777Z",
      "term": "outsourcing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/industry/news/india-to-add-800-gccs-1-million-jobs-by-2030-says-everest-group-126120200502_1.html",
-     "title": "India to add 800 GCCs, 1 million jobs by 2030, says Everest Group",
-     "url": "https://www.business-standard.com/industry/news/india-to-add-800-gccs-1-million-jobs-by-2030-says-everest-group-126120200502_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-03T02:40:44.000Z",
-     "firstSeenAt": "2026-12-03T04:09:02.487Z",
-     "term": "GCCs"
     }
    ]
   },
@@ -5220,5 +5211,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T02:31:29.298Z"
+ "generatedAt": "2027-01-02T02:51:38.777Z"
 }
