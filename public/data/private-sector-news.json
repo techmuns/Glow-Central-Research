@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T09:30:28.120Z",
+ "newsCapturedAt": "2027-01-02T09:50:30.397Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,8 +281,17 @@
    ]
   },
   "Ecommerce": {
-   "count": 49,
+   "count": 50,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/ipo/zeptos-pre-ipo-fundraising-begins-quick-commerce-startup-raises-rs-444-cr-from-10-investors-who-are-they-full-list-11798878688909.html",
+     "title": "Zepto's pre-IPO fundraising begins: Quick commerce startup raises  ₹444 cr from 10 investors - Who are they? Full list",
+     "url": "https://www.livemint.com/market/ipo/zeptos-pre-ipo-fundraising-begins-quick-commerce-startup-raises-rs-444-cr-from-10-investors-who-are-they-full-list-11798878688909.html",
+     "publisher": "Mint",
+     "at": "2027-01-02T09:13:00.000Z",
+     "firstSeenAt": "2027-01-02T09:50:30.397Z",
+     "term": "Zepto"
+    },
     {
      "id": "mint:www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html",
      "title": "Zepto raises  ₹444 crore from existing backers in pre-IPO round, listing remains elusive",
@@ -543,15 +552,6 @@
      "at": "2026-12-14T05:35:01.000Z",
      "firstSeenAt": "2026-12-14T15:11:19.385Z",
      "term": "Blinkit"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/blue-dart-eyes-indian-railways-tie-up-cross-border-e-commerce-growth-11797146375788.html",
-     "title": "Blue Dart eyes Indian Railways tie-up, cross-border e-commerce growth",
-     "url": "https://www.livemint.com/companies/news/blue-dart-eyes-indian-railways-tie-up-cross-border-e-commerce-growth-11797146375788.html",
-     "publisher": "Mint",
-     "at": "2026-12-13T11:04:07.000Z",
-     "firstSeenAt": "2026-12-13T14:28:48.610Z",
-     "term": "e-commerce"
     }
    ]
   },
@@ -4399,7 +4399,7 @@
    ]
   },
   "Financial Services": {
-   "count": 123,
+   "count": 122,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/legacy-small-cap-mutual-funds-these-7-schemes-consistently-delivered-benchmark-beating-returns-over-1-3-5-10-years-11798857319277.html",
@@ -5148,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T09:32:05.114Z"
+ "generatedAt": "2027-01-02T09:51:37.972Z"
 }
