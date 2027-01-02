@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T05:06:27.702Z",
+ "newsCapturedAt": "2027-01-02T05:30:28.817Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -281,7 +281,7 @@
    ]
   },
   "Ecommerce": {
-   "count": 51,
+   "count": 50,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html",
@@ -5193,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T05:07:45.662Z"
+ "generatedAt": "2027-01-02T05:31:41.992Z"
 }
