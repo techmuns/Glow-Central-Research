@@ -4780,9 +4780,9 @@
    },
    "sharktankfeaturedthehealthybinge": {
     "name": "Shark Tank India-featured The Healthy Binge",
-    "at": "2026-12-26T07:15:46.508Z",
+    "at": "2027-01-02T08:11:21.154Z",
     "result": "not-found",
-    "why": "Sources do not describe what The Healthy Binge actually makes or sells"
+    "why": "Sources only state the funding headline; no description of what The Healthy Binge actually makes or sells"
    },
    "agrininjacart": {
     "name": "Agri-tech co. Ninjacart",
@@ -5167,9 +5167,9 @@
    },
    "bymelento": {
     "name": "By Melento",
-    "at": "2026-12-26T07:15:46.508Z",
+    "at": "2027-01-02T08:11:21.154Z",
     "result": "not-found",
-    "why": "Sources only mention Melento as the acquirer of OneCap, with no description of what Melento itself does."
+    "why": "Sources give no information about what By Melento itself does"
    },
    "ussupplementsfirm": {
     "name": "US supplements firm",
@@ -5493,6 +5493,6 @@
     "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2027-01-01T21:11:20.956Z"
+  "lastRunAt": "2027-01-02T08:11:21.154Z"
  }
 }
