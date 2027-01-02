@@ -1,13 +1,22 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T05:30:28.817Z",
+ "newsCapturedAt": "2027-01-02T05:50:27.555Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 97,
+   "count": 98,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/personal-finance/buying-electronics-on-emi-in-january-2027-experts-explain-personal-loan-and-credit-card-borrowing-costs-11798866251882.html",
+     "title": "Buying electronics on EMI in January 2027? Experts explain personal loan and credit card borrowing costs",
+     "url": "https://www.livemint.com/money/personal-finance/buying-electronics-on-emi-in-january-2027-experts-explain-personal-loan-and-credit-card-borrowing-costs-11798866251882.html",
+     "publisher": "Mint",
+     "at": "2027-01-02T05:27:22.000Z",
+     "firstSeenAt": "2027-01-02T05:50:27.555Z",
+     "term": "credit card"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/new-rbi-kisan-credit-card-kcc-rules-from-january-1-2027-6-year-loan-tenure-rs-2-lakh-collateral-free-credit-mo-11798799739545.html",
      "title": "New RBI Kisan Credit Card (KCC) rules from January 1, 2027: 6 year loan tenure,  ₹2 lakh collateral-free credit & more",
@@ -268,20 +277,11 @@
      "at": "2026-12-25T17:17:53.000Z",
      "firstSeenAt": "2026-12-25T17:50:23.381Z",
      "term": "UPI"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
-     "title": "RBI sounds out gold loan NBFCs on regulatory relief amid price correction",
-     "url": "https://www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-25T13:25:27.000Z",
-     "firstSeenAt": "2026-12-25T13:50:25.959Z",
-     "term": "NBFCs"
     }
    ]
   },
   "Ecommerce": {
-   "count": 50,
+   "count": 49,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html",
@@ -1634,7 +1634,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 30,
+   "count": 29,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/start-ups/indian-robotics-startups-venture-capital-funding-11798685428189.html",
@@ -1896,15 +1896,6 @@
      "at": "2026-12-03T12:23:11.000Z",
      "firstSeenAt": "2026-12-03T13:13:47.248Z",
      "term": "drone"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/iran-targets-ships-downs-us-drones-as-strait-of-hormuz-fighting-escalates-126120300294_1.html",
-     "title": "Iran targets ships, downs US drones as Strait of Hormuz fighting escalates",
-     "url": "https://www.business-standard.com/world-news/iran-targets-ships-downs-us-drones-as-strait-of-hormuz-fighting-escalates-126120300294_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-03T05:41:11.000Z",
-     "firstSeenAt": "2026-12-03T07:16:48.384Z",
-     "term": "drones"
     }
    ]
   },
@@ -3894,8 +3885,17 @@
    ]
   },
   "Manufacturing": {
-   "count": 50,
+   "count": 51,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/mf/mf-news/vikas-khemanis-carnelian-sees-12-15-returns-from-indian-equities-in-2027-favours-pharma-financials-and-manufacturing/articleshow/137239517.c",
+     "title": "Vikas Khemani’s Carnelian sees 12-15% returns from Indian equities in 2027, favours pharma, financials and manufacturing",
+     "url": "https://economictimes.indiatimes.com/mf/mf-news/vikas-khemanis-carnelian-sees-12-15-returns-from-indian-equities-in-2027-favours-pharma-financials-and-manufacturing/articleshow/137239517.cms",
+     "publisher": "Economic Times",
+     "at": "2027-01-02T04:54:04.000Z",
+     "firstSeenAt": "2027-01-02T05:50:27.555Z",
+     "term": "manufacturing"
+    },
     {
      "id": "investing:in.investing.com/news/stock-market-news/manufacturing-pmi-and-feds-barr-among-economic-events-due-monday-93CH-5778018",
      "title": "Manufacturing PMI and Fed’s Barr among economic events due Monday",
@@ -4155,15 +4155,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-17T13:07:33.000Z",
      "firstSeenAt": "2026-12-17T14:42:06.120Z",
-     "term": "manufacturing"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/zydus-lifesciences-receives-usfda-eir-for-ahmedabad-manufacturing-plant-126121700414_1.html",
-     "title": "Zydus Lifesciences receives USFDA EIR for Ahmedabad manufacturing plant",
-     "url": "https://www.business-standard.com/companies/news/zydus-lifesciences-receives-usfda-eir-for-ahmedabad-manufacturing-plant-126121700414_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-17T07:22:51.000Z",
-     "firstSeenAt": "2026-12-17T08:14:45.268Z",
      "term": "manufacturing"
     }
    ]
@@ -5193,5 +5184,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T05:31:41.992Z"
+ "generatedAt": "2027-01-02T05:51:46.066Z"
 }
