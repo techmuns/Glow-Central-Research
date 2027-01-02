@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T05:50:27.555Z",
+ "newsCapturedAt": "2027-01-02T06:00:38.117Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -3664,7 +3664,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 24,
+   "count": 23,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/gujarat-man-hides-nearly-3000-liquor-bottles-under-toilet-madhapar-police-seize-stock-worth-over-rs-10-lakh-ahead-of-new-years-eve/art",
@@ -3870,15 +3870,6 @@
      "url": "https://www.livemint.com/companies/scotch-whisky-customs-crosshairs-uk-fta-11796277356513.html",
      "publisher": "Mint",
      "at": "2026-12-03T06:07:15.000Z",
-     "firstSeenAt": "2026-12-03T07:16:48.384Z",
-     "term": "whisky"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/industry/cons-products/liquor/india-uk-trade-pact-bulk-scotch-whisky-imports-162-percent-duty-pernod-diageo-dispute-how-a-scotch-whisky-dispute-is-clou",
-     "title": "How a Scotch whisky dispute is clouding India's UK trade deal",
-     "url": "https://economictimes.indiatimes.com/industry/cons-products/liquor/india-uk-trade-pact-bulk-scotch-whisky-imports-162-percent-duty-pernod-diageo-dispute-how-a-scotch-whisky-dispute-is-clouding-indias-uk-trade-deal/articleshow/136403834.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-03T05:59:32.000Z",
      "firstSeenAt": "2026-12-03T07:16:48.384Z",
      "term": "whisky"
     }
@@ -5184,5 +5175,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T05:51:46.066Z"
+ "generatedAt": "2027-01-02T06:01:44.901Z"
 }
