@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T09:00:23.364Z",
+ "newsCapturedAt": "2027-01-02T09:30:28.120Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1900,7 +1900,7 @@
    ]
   },
   "Deeptech": {
-   "count": 25,
+   "count": 24,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/bengalurubased-deeptech-startup-minus-zero-to-wind-down-operations-after-five-years-announces-co-founder-here-s-why-11798601067784.html",
@@ -2116,15 +2116,6 @@
      "publisher": "Mint",
      "at": "2026-12-04T05:25:08.000Z",
      "firstSeenAt": "2026-12-04T07:18:27.375Z",
-     "term": "satellite"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/world-news/russia-expands-its-answer-to-musk-s-starlink-with-new-satellite-launch-126120300636_1.html",
-     "title": "Russia expands its answer to Musk's Starlink with new satellite launch",
-     "url": "https://www.business-standard.com/world-news/russia-expands-its-answer-to-musk-s-starlink-with-new-satellite-launch-126120300636_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-03T09:22:31.000Z",
-     "firstSeenAt": "2026-12-03T10:00:13.855Z",
      "term": "satellite"
     }
    ]
@@ -5157,5 +5148,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T09:17:49.455Z"
+ "generatedAt": "2027-01-02T09:32:05.114Z"
 }
