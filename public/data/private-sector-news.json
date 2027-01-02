@@ -1909,7 +1909,7 @@
    ]
   },
   "Deeptech": {
-   "count": 26,
+   "count": 25,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/bengalurubased-deeptech-startup-minus-zero-to-wind-down-operations-after-five-years-announces-co-founder-here-s-why-11798601067784.html",
@@ -2135,15 +2135,6 @@
      "at": "2026-12-03T09:22:31.000Z",
      "firstSeenAt": "2026-12-03T10:00:13.855Z",
      "term": "satellite"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/start-ups/after-astrobase-peak-xv-looks-to-deepen-its-deep-tech-bets-11796125555509.html",
-     "title": "After Astrobase, Peak XV looks to deepen its deep-tech bets",
-     "url": "https://www.livemint.com/companies/start-ups/after-astrobase-peak-xv-looks-to-deepen-its-deep-tech-bets-11796125555509.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T04:14:10.000Z",
-     "firstSeenAt": "2026-12-03T05:28:28.127Z",
-     "term": "deep-tech"
     }
    ]
   },
@@ -5202,5 +5193,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T04:01:45.182Z"
+ "generatedAt": "2027-01-02T04:17:28.545Z"
 }
