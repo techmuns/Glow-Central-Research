@@ -1772,6 +1772,19 @@
    "confidence": "high",
    "note": "Headquartered in New York, founded by Indian (BITS Pilani) alumni; customers are US insurers."
   },
+  "highspirit": {
+   "name": "High Spirit",
+   "sector": "Consumer Products",
+   "subsector": "Bags & Accessories Manufacturing",
+   "businessModel": "B2B",
+   "what": "Manufactures bags and carries for journeys, sold through retail and wholesale channels",
+   "url": "https://in.linkedin.com/company/hscvpl",
+   "publisher": "in.linkedin.com",
+   "quote": "India's Leading Bag Manufacturers Since 1999",
+   "confidence": "medium",
+   "method": "auto",
+   "checkedAt": "2027-01-02T11:11:24.053Z"
+  },
   "hirobin": {
    "name": "hiRobin",
    "sector": "AI",
@@ -5502,8 +5515,13 @@
     "name": "PRISM, Atomberg, Shiprocket: 22 IPOs",
     "at": "2027-01-01T21:11:20.956Z",
     "result": "not-a-startup-deal"
+   },
+   "highspirit": {
+    "name": "High Spirit",
+    "at": "2027-01-02T11:11:24.053Z",
+    "result": "found"
    }
   },
-  "lastRunAt": "2027-01-02T10:11:20.927Z"
+  "lastRunAt": "2027-01-02T11:11:24.053Z"
  }
 }
