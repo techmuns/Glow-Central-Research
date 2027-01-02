@@ -1,12 +1,12 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T03:30:34.567Z",
+ "newsCapturedAt": "2027-01-02T03:50:30.957Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
   "Fintech": {
-   "count": 98,
+   "count": 97,
    "items": [
     {
      "id": "mint:www.livemint.com/money/personal-finance/new-rbi-kisan-credit-card-kcc-rules-from-january-1-2027-6-year-loan-tenure-rs-2-lakh-collateral-free-credit-mo-11798799739545.html",
@@ -556,7 +556,7 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 54,
+   "count": 53,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/adani-bets-rs-2-5-lakh-cr-on-nuclear-energy-commits-100-bn-to-ai-data-centres-in-5-pronged-expansion-details-here-11798852253577.html",
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 84,
+   "count": 85,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/byd-logs-weakest-sales-growth-in-6-years-as-china-ev-price-war-intensifies-overseas-expansion-slows-11798858131955.html",
+     "title": "BYD logs weakest sales growth in 6 years as China EV price war intensifies, overseas expansion slows",
+     "url": "https://www.livemint.com/companies/news/byd-logs-weakest-sales-growth-in-6-years-as-china-ev-price-war-intensifies-overseas-expansion-slows-11798858131955.html",
+     "publisher": "Mint",
+     "at": "2027-01-02T03:17:46.000Z",
+     "firstSeenAt": "2027-01-02T03:50:30.957Z",
+     "term": "EV"
+    },
     {
      "id": "economic-times:economictimes.indiatimes.com/industry/renewables/byds-global-sales-growth-hits-six-year-low-as-competition-squeezes-ev-giant/articleshow/137232172.cms",
      "title": "BYD's global sales growth hits six-year low as competition squeezes EV giant",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-23T14:42:11.000Z",
      "firstSeenAt": "2026-12-23T14:50:33.582Z",
      "term": "solar"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/companies/news/royal-enfield-parent-eicher-backs-ev-startup-bounce-in-27-million-round-126122300914_1.html",
-     "title": "Royal Enfield parent Eicher backs EV startup Bounce in $27 million round",
-     "url": "https://www.business-standard.com/companies/news/royal-enfield-parent-eicher-backs-ev-startup-bounce-in-27-million-round-126122300914_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-23T12:02:11.000Z",
-     "firstSeenAt": "2026-12-23T12:50:32.550Z",
-     "term": "EV"
     }
    ]
   },
@@ -4456,6 +4456,15 @@
    "count": 124,
    "items": [
     {
+     "id": "mint:www.livemint.com/money/personal-finance/legacy-small-cap-mutual-funds-these-7-schemes-consistently-delivered-benchmark-beating-returns-over-1-3-5-10-years-11798857319277.html",
+     "title": "Legacy small-cap mutual funds: These 7 schemes consistently delivered benchmark-beating returns over 1, 3, 5, 10 years",
+     "url": "https://www.livemint.com/money/personal-finance/legacy-small-cap-mutual-funds-these-7-schemes-consistently-delivered-benchmark-beating-returns-over-1-3-5-10-years-11798857319277.html",
+     "publisher": "Mint",
+     "at": "2027-01-02T03:47:49.000Z",
+     "firstSeenAt": "2027-01-02T03:50:30.957Z",
+     "term": "mutual funds"
+    },
+    {
      "id": "mint:www.livemint.com/money/personal-finance/best-dividend-yield-mutual-funds-for-2027-6-funds-highest-3-yr-returns-check-expense-ratio-exit-load-other-details-11798800118487.html",
      "title": "Best dividend yield mutual funds for 2027: 5 funds, highest 3-yr returns - Check expense ratio, exit load, other details",
      "url": "https://www.livemint.com/money/personal-finance/best-dividend-yield-mutual-funds-for-2027-6-funds-highest-3-yr-returns-check-expense-ratio-exit-load-other-details-11798800118487.html",
@@ -4714,15 +4723,6 @@
      "publisher": "Mint",
      "at": "2026-12-23T09:01:00.000Z",
      "firstSeenAt": "2026-12-23T09:50:36.528Z",
-     "term": "mutual fund"
-    },
-    {
-     "id": "business-standard:www.business-standard.com/markets/news/sebi-examining-mutual-fund-managers-investments-in-sagar-defence-ipo-126122201254_1.html",
-     "title": "Sebi examining mutual fund managers' investments in Sagar Defence IPO",
-     "url": "https://www.business-standard.com/markets/news/sebi-examining-mutual-fund-managers-investments-in-sagar-defence-ipo-126122201254_1.html",
-     "publisher": "Business Standard",
-     "at": "2026-12-22T17:36:35.000Z",
-     "firstSeenAt": "2026-12-22T17:50:33.534Z",
      "term": "mutual fund"
     }
    ]
@@ -5202,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T03:31:39.269Z"
+ "generatedAt": "2027-01-02T03:51:35.032Z"
 }
