@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T10:30:29.496Z",
+ "newsCapturedAt": "2027-01-02T10:50:39.565Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1106,8 +1106,17 @@
    ]
   },
   "Healthtech": {
-   "count": 24,
+   "count": 25,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/markets/stocks/news/cupid-to-set-up-healthcare-fmcg-hub-in-bengal-board-approves-99-year-lease-for-9-28-acres/articleshow/137245180.cms",
+     "title": "Cupid to set up healthcare, FMCG hub in Bengal; board approves 99-year lease for 9.28 acres",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/cupid-to-set-up-healthcare-fmcg-hub-in-bengal-board-approves-99-year-lease-for-9-28-acres/articleshow/137245180.cms",
+     "publisher": "Economic Times",
+     "at": "2027-01-02T10:01:06.000Z",
+     "firstSeenAt": "2027-01-02T10:50:39.565Z",
+     "term": "healthcare"
+    },
     {
      "id": "mint:www.livemint.com/market/stock-market-news/upcoming-dividend-buyback-split-in-january-2027-tcs-sheetal-cool-products-shukra-medtech-more-check-record-dates-11798785769204.html",
      "title": "Upcoming dividend, bonus, split in January 2027: TCS, Sheetal Cool Products, Shukra Medtech, more - Check record dates",
@@ -1327,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 431,
+   "count": 430,
    "items": [
+    {
+     "id": "investing:in.investing.com/analysis/financial-advice-from-ai-who-pays-when-its-wrong-200642052",
+     "title": "Financial Advice From AI: Who Pays When It’s Wrong?",
+     "url": "https://in.investing.com/analysis/financial-advice-from-ai-who-pays-when-its-wrong-200642052",
+     "publisher": "Investing.com",
+     "at": "2027-01-02T10:00:00.000Z",
+     "firstSeenAt": "2027-01-02T10:50:39.565Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/money/personal-finance/8th-pay-commission-gold-oil-rupee-ai-spending-interest-rates-and-more-key-factors-to-watch-for-your-money-in-2027-11798871614897.html",
      "title": "8th Pay Commission, gold, oil, rupee, AI spending, interest rates and more: Key factors to watch for your money in 2027",
@@ -1345,6 +1363,15 @@
      "publisher": "Mint",
      "at": "2027-01-02T01:22:27.000Z",
      "firstSeenAt": "2027-01-02T01:50:26.769Z",
+     "term": "AI"
+    },
+    {
+     "id": "investing:in.investing.com/news/technology-news/incoming-us-house-speaker-jeffries-calls-for-pause-in-ai-development--ft-5778020",
+     "title": "Incoming U.S. House speaker Jeffries calls for pause in AI development - FT",
+     "url": "https://in.investing.com/news/technology-news/incoming-us-house-speaker-jeffries-calls-for-pause-in-ai-development--ft-5778020",
+     "publisher": "Investing.com",
+     "at": "2027-01-01T15:04:11.000Z",
+     "firstSeenAt": "2027-01-02T10:50:39.565Z",
      "term": "AI"
     },
     {
@@ -1580,24 +1607,6 @@
      "at": "2026-12-29T09:14:00.000Z",
      "firstSeenAt": "2026-12-29T09:50:37.762Z",
      "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/chip-smuggling-scandal-singapore-charges-megaspeed-over-illegal-transfer-of-ai-servers-worth-160-million-to-china-11798507008605.html",
-     "title": "Chip smuggling scandal: Singapore charges Megaspeed over illegal transfer of AI servers worth $160 million to China",
-     "url": "https://www.livemint.com/companies/news/chip-smuggling-scandal-singapore-charges-megaspeed-over-illegal-transfer-of-ai-servers-worth-160-million-to-china-11798507008605.html",
-     "publisher": "Mint",
-     "at": "2026-12-29T01:30:40.000Z",
-     "firstSeenAt": "2026-12-29T02:00:30.482Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/japans-ai-trade-shifts-toward-small-cap-software-cyber-firms-11798501621682.html",
-     "title": "Japan’s AI Trade Shifts Toward Small-Cap Software, Cyber Firms",
-     "url": "https://www.livemint.com/market/japans-ai-trade-shifts-toward-small-cap-software-cyber-firms-11798501621682.html",
-     "publisher": "Mint",
-     "at": "2026-12-28T23:47:01.000Z",
-     "firstSeenAt": "2026-12-29T00:50:32.446Z",
-     "term": "AI"
     }
    ]
   },
@@ -1634,8 +1643,17 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 29,
+   "count": 30,
    "items": [
+    {
+     "id": "economic-times:economictimes.indiatimes.com/nri/latest-updates/us-embassy-in-riyadh-hit-by-drones-fire-breaks-out-as-iran-war-escalates-across-middle-east/articleshow/137244898.cms",
+     "title": "US Embassy in Riyadh hit by drones",
+     "url": "https://economictimes.indiatimes.com/nri/latest-updates/us-embassy-in-riyadh-hit-by-drones-fire-breaks-out-as-iran-war-escalates-across-middle-east/articleshow/137244898.cms",
+     "publisher": "Economic Times",
+     "at": "2027-01-02T09:49:49.000Z",
+     "firstSeenAt": "2027-01-02T10:50:39.565Z",
+     "term": "drones"
+    },
     {
      "id": "mint:www.livemint.com/companies/start-ups/indian-robotics-startups-venture-capital-funding-11798685428189.html",
      "title": "Investors warm to India’s robotics startups, but hurdles remain",
@@ -3849,7 +3867,7 @@
    ]
   },
   "Manufacturing": {
-   "count": 51,
+   "count": 50,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/mf/mf-news/vikas-khemanis-carnelian-sees-12-15-returns-from-indian-equities-in-2027-favours-pharma-financials-and-manufacturing/articleshow/137239517.c",
@@ -5148,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T10:31:30.571Z"
+ "generatedAt": "2027-01-02T10:51:40.366Z"
 }
