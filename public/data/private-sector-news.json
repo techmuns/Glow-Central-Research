@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T11:31:26.775Z",
+ "newsCapturedAt": "2027-01-02T11:50:22.968Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -2360,18 +2360,8 @@
    ]
   },
   "Edtech": {
-   "count": 1,
-   "items": [
-    {
-     "id": "mint:www.livemint.com/companies/news/edtech-deals-physicswallah-to-acquire-stakes-in-college-vidya-teamlease-edtech-for-over-rs-134-crore-11796294394713.html",
-     "title": "Edtech deals: Physicswallah to acquire stakes in College Vidya, TeamLease Edtech for over  ₹134 crore",
-     "url": "https://www.livemint.com/companies/news/edtech-deals-physicswallah-to-acquire-stakes-in-college-vidya-teamlease-edtech-for-over-rs-134-crore-11796294394713.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T11:50:28.000Z",
-     "firstSeenAt": "2026-12-03T13:13:47.248Z",
-     "term": "Edtech"
-    }
-   ]
+   "count": 0,
+   "items": []
   },
   "Traveltech": {
    "count": 31,
@@ -5166,5 +5156,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T11:32:29.717Z"
+ "generatedAt": "2027-01-02T11:51:29.502Z"
 }
