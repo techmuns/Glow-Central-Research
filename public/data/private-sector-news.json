@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T18:00:24.268Z",
+ "newsCapturedAt": "2027-01-02T19:00:24.390Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 82,
    "items": [
+    {
+     "id": "mint:www.livemint.com/money/pm-surya-ghar-scheme-2-lakh-up-households-to-get-rooftop-solar-systems-for-rs-5-000-90-subsidy-from-govt-11798909969070.html",
+     "title": "PM Surya Ghar scheme: 2 lakh UP households to get rooftop solar systems for  ₹5,000, 90% subsidy from govt",
+     "url": "https://www.livemint.com/money/pm-surya-ghar-scheme-2-lakh-up-households-to-get-rooftop-solar-systems-for-rs-5-000-90-subsidy-from-govt-11798909969070.html",
+     "publisher": "Mint",
+     "at": "2027-01-02T17:49:21.000Z",
+     "firstSeenAt": "2027-01-02T19:00:24.390Z",
+     "term": "solar"
+    },
     {
      "id": "investing:in.investing.com/news/company-news/tesla-sales-rebound-in-2026-surpassing-previous-record-despite-ev-competition-5778038",
      "title": "Tesla sales rebound in 2026, surpassing previous record despite EV competition",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-23T17:35:04.000Z",
      "firstSeenAt": "2026-12-23T17:50:31.258Z",
      "term": "Renewable"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/cabs-seized-refunds-stuck-ev-startup-shoffr-reportedly-halts-bengaluru-delhi-rides-amid-fund-crunch-11798035140612.html",
-     "title": "Cabs seized, refunds stuck: EV startup Shoffr reportedly halts Bengaluru, Delhi rides amid fund crunch",
-     "url": "https://www.livemint.com/companies/news/cabs-seized-refunds-stuck-ev-startup-shoffr-reportedly-halts-bengaluru-delhi-rides-amid-fund-crunch-11798035140612.html",
-     "publisher": "Mint",
-     "at": "2026-12-23T14:53:52.000Z",
-     "firstSeenAt": "2026-12-23T15:50:27.533Z",
-     "term": "EV"
     }
    ]
   },
@@ -1336,7 +1336,7 @@
    ]
   },
   "AI": {
-   "count": 428,
+   "count": 427,
    "items": [
     {
      "id": "investing:in.investing.com/news/company-news/anthropics-amodei-backs-us-chip-export-laws-faces-ai-spyware-backlash-5778040",
@@ -5147,5 +5147,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T18:17:34.653Z"
+ "generatedAt": "2027-01-02T19:01:28.415Z"
 }
