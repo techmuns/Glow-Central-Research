@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T03:00:27.274Z",
+ "newsCapturedAt": "2027-01-02T03:30:34.567Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1909,7 +1909,7 @@
    ]
   },
   "Deeptech": {
-   "count": 27,
+   "count": 26,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/bengalurubased-deeptech-startup-minus-zero-to-wind-down-operations-after-five-years-announces-co-founder-here-s-why-11798601067784.html",
@@ -2144,15 +2144,6 @@
      "at": "2026-12-03T04:14:10.000Z",
      "firstSeenAt": "2026-12-03T05:28:28.127Z",
      "term": "deep-tech"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/defence/space-war-coming-soon-china-tested-a-space-weapon-capable-of-attacking-another-satellite-with-a-missile-or-projectiles/articleshow/1363987",
-     "title": "Space war? China tests weapon targeting satellites",
-     "url": "https://economictimes.indiatimes.com/news/defence/space-war-coming-soon-china-tested-a-space-weapon-capable-of-attacking-another-satellite-with-a-missile-or-projectiles/articleshow/136398750.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-03T03:21:36.000Z",
-     "firstSeenAt": "2026-12-03T05:28:28.127Z",
-     "term": "satellites"
     }
    ]
   },
@@ -5211,5 +5202,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T03:01:31.958Z"
+ "generatedAt": "2027-01-02T03:31:39.269Z"
 }
