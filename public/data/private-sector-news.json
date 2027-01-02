@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T01:36:52.716Z",
+ "newsCapturedAt": "2027-01-02T01:50:26.769Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -556,8 +556,17 @@
    ]
   },
   "Enterprise Tech": {
-   "count": 53,
+   "count": 54,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/adani-bets-rs-2-5-lakh-cr-on-nuclear-energy-commits-100-bn-to-ai-data-centres-in-5-pronged-expansion-details-here-11798852253577.html",
+     "title": "Adani bets  ₹2.5 lakh cr on nuclear energy, commits $100 bn to AI data centres in 5-pronged expansion: Details here",
+     "url": "https://www.livemint.com/companies/news/adani-bets-rs-2-5-lakh-cr-on-nuclear-energy-commits-100-bn-to-ai-data-centres-in-5-pronged-expansion-details-here-11798852253577.html",
+     "publisher": "Mint",
+     "at": "2027-01-02T01:22:27.000Z",
+     "firstSeenAt": "2027-01-02T01:50:26.769Z",
+     "term": "data centres"
+    },
     {
      "id": "mint:www.livemint.com/companies/people/who-is-jay-chaudhry-iit-graduate-who-built-zscaler-43-9-billion-cybersecurity-empire-11798805360901.html",
      "title": "Who is Jay Chaudhry? IIT graduate who built Zscaler, $43.9 billion cybersecurity empire",
@@ -817,15 +826,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-18T03:52:32.000Z",
      "firstSeenAt": "2026-12-18T04:38:27.721Z",
-     "term": "data centre"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
-     "title": "US approves natural gas pipeline for Oracle-OpenAI's $165 billion AI data centre project",
-     "url": "https://www.livemint.com/companies/news/us-approves-natural-gas-pipeline-for-oracle-openais-165-billion-ai-data-centre-project-11797531075691.html",
-     "publisher": "Mint",
-     "at": "2026-12-17T18:37:19.000Z",
-     "firstSeenAt": "2026-12-17T19:25:00.766Z",
      "term": "data centre"
     }
    ]
@@ -1327,8 +1327,17 @@
    ]
   },
   "AI": {
-   "count": 434,
+   "count": 435,
    "items": [
+    {
+     "id": "mint:www.livemint.com/companies/news/adani-bets-rs-2-5-lakh-cr-on-nuclear-energy-commits-100-bn-to-ai-data-centres-in-5-pronged-expansion-details-here-11798852253577.html",
+     "title": "Adani bets  ₹2.5 lakh cr on nuclear energy, commits $100 bn to AI data centres in 5-pronged expansion: Details here",
+     "url": "https://www.livemint.com/companies/news/adani-bets-rs-2-5-lakh-cr-on-nuclear-energy-commits-100-bn-to-ai-data-centres-in-5-pronged-expansion-details-here-11798852253577.html",
+     "publisher": "Mint",
+     "at": "2027-01-02T01:22:27.000Z",
+     "firstSeenAt": "2027-01-02T01:50:26.769Z",
+     "term": "AI"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/today-is-your-last-working-day-early-morning-layoff-emails-shock-thousands-at-meta-and-oracle-during-ai-push-11798799802703.html",
      "title": "‘Today is your last working day’: Early-morning layoff emails shock thousands at Meta and Oracle during AI push",
@@ -1588,15 +1597,6 @@
      "publisher": "Business Standard",
      "at": "2026-12-28T15:57:59.000Z",
      "firstSeenAt": "2026-12-28T16:50:29.952Z",
-     "term": "AI"
-    },
-    {
-     "id": "mint:www.livemint.com/market/how-are-billionaires-playing-the-ai-boom-in-2027-ubs-survey-reveals-where-the-super-rich-are-investing-11798463198356.html",
-     "title": "How are billionaires playing the AI boom in 2027? UBS survey reveals where the super-rich are investing",
-     "url": "https://www.livemint.com/market/how-are-billionaires-playing-the-ai-boom-in-2027-ubs-survey-reveals-where-the-super-rich-are-investing-11798463198356.html",
-     "publisher": "Mint",
-     "at": "2026-12-28T13:39:51.000Z",
-     "firstSeenAt": "2026-12-28T13:50:27.668Z",
      "term": "AI"
     }
    ]
@@ -4196,7 +4196,7 @@
    ]
   },
   "Oil & Gas": {
-   "count": 64,
+   "count": 63,
    "items": [
     {
      "id": "mint:www.livemint.com/market/petronet-lng-invokes-force-majeure-qatar-supply-uncertainty-raises-concerns-over-indias-gas-imports-11798800995228.html",
@@ -5220,5 +5220,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T01:38:00.878Z"
+ "generatedAt": "2027-01-02T01:51:33.994Z"
 }
