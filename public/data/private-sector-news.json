@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T19:55:49.766Z",
+ "newsCapturedAt": "2027-01-02T20:52:29.934Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1336,8 +1336,17 @@
    ]
   },
   "AI": {
-   "count": 427,
+   "count": 428,
    "items": [
+    {
+     "id": "mint:www.livemint.com/market/ai-debt-deluge-turbocharges-derivatives-market-11798921530503.html",
+     "title": "AI Debt Deluge Turbocharges Derivatives Market",
+     "url": "https://www.livemint.com/market/ai-debt-deluge-turbocharges-derivatives-market-11798921530503.html",
+     "publisher": "Mint",
+     "at": "2027-01-02T20:25:29.000Z",
+     "firstSeenAt": "2027-01-02T20:52:29.934Z",
+     "term": "AI"
+    },
     {
      "id": "investing:in.investing.com/news/company-news/anthropics-amodei-backs-us-chip-export-laws-faces-ai-spyware-backlash-5778040",
      "title": "Anthropic’s Amodei backs US chip export laws, faces AI spyware backlash",
@@ -1596,15 +1605,6 @@
      "url": "https://economictimes.indiatimes.com/world/us/12-countries-including-canada-poland-and-the-uk-urge-households-to-keep-emergency-cash-amid-ai-cyberattack-fears-which-essential-services-are-most-vulnerable-and-what-should-you-protect/articleshow/137143024.cms",
      "publisher": "Economic Times",
      "at": "2026-12-29T14:44:46.000Z",
-     "firstSeenAt": "2026-12-29T15:50:26.512Z",
-     "term": "AI"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/tech/artificial-intelligence/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach/articleshow/137144031.cms",
-     "title": "Google says attacker stole code of Gemini AI models",
-     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach/articleshow/137144031.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-29T14:38:44.000Z",
      "firstSeenAt": "2026-12-29T15:50:26.512Z",
      "term": "AI"
     }
@@ -5147,5 +5147,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T19:56:55.487Z"
+ "generatedAt": "2027-01-02T20:53:40.171Z"
 }
