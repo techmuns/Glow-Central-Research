@@ -4059,6 +4059,12 @@
   }
  },
  "notStartup": {
+  "2026": {
+   "name": "2026",
+   "why": "Headline is about listed companies' market share/sales figures, not a startup funding round",
+   "method": "auto",
+   "checkedAt": "2027-01-02T10:11:20.927Z"
+  },
   "266inaplapollotubes": {
    "name": "26.6% in APL Apollo Tubes",
    "why": "A listed or established company, a property or government deal, or a headline that names no startup round."
@@ -4678,6 +4684,11 @@
  },
  "auto": {
   "attempts": {
+   "2026": {
+    "name": "2026",
+    "at": "2027-01-02T10:11:20.927Z",
+    "result": "not-a-startup-deal"
+   },
    "invariantai": {
     "name": "Invariant AI",
     "at": "2026-12-10T05:13:56.668Z",
@@ -5493,6 +5504,6 @@
     "result": "not-a-startup-deal"
    }
   },
-  "lastRunAt": "2027-01-02T08:11:21.154Z"
+  "lastRunAt": "2027-01-02T10:11:20.927Z"
  }
 }
