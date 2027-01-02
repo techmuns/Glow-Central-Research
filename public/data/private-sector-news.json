@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T12:00:30.559Z",
+ "newsCapturedAt": "2027-01-02T12:30:22.773Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -1643,7 +1643,7 @@
    ]
   },
   "Advanced Hardware & Technology": {
-   "count": 30,
+   "count": 29,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/nri/latest-updates/us-embassy-in-riyadh-hit-by-drones-fire-breaks-out-as-iran-war-escalates-across-middle-east/articleshow/137244898.cms",
@@ -1905,15 +1905,6 @@
      "at": "2026-12-04T02:58:02.000Z",
      "firstSeenAt": "2026-12-04T07:18:27.375Z",
      "term": "robotics"
-    },
-    {
-     "id": "economic-times:economictimes.indiatimes.com/news/defence/airbus-partners-with-paras-defence-to-manufacture-five-unmanned-aerial-systems-in-india-targets-60-indigenisation/articleshow/136417735.cm",
-     "title": "Airbus, Paras Defence ink India drone pact",
-     "url": "https://economictimes.indiatimes.com/news/defence/airbus-partners-with-paras-defence-to-manufacture-five-unmanned-aerial-systems-in-india-targets-60-indigenisation/articleshow/136417735.cms",
-     "publisher": "Economic Times",
-     "at": "2026-12-03T12:23:11.000Z",
-     "firstSeenAt": "2026-12-03T13:13:47.248Z",
-     "term": "drone"
     }
    ]
   },
@@ -5156,5 +5147,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T12:01:34.073Z"
+ "generatedAt": "2027-01-02T12:31:21.886Z"
 }
