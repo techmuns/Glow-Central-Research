@@ -3664,7 +3664,7 @@
    ]
   },
   "Alcoholic Beverages": {
-   "count": 23,
+   "count": 22,
    "items": [
     {
      "id": "economic-times:economictimes.indiatimes.com/news/new-updates/gujarat-man-hides-nearly-3000-liquor-bottles-under-toilet-madhapar-police-seize-stock-worth-over-rs-10-lakh-ahead-of-new-years-eve/art",
@@ -3863,15 +3863,6 @@
      "at": "2026-12-06T10:03:49.000Z",
      "firstSeenAt": "2026-12-06T10:56:04.699Z",
      "term": "liquor"
-    },
-    {
-     "id": "mint:www.livemint.com/companies/scotch-whisky-customs-crosshairs-uk-fta-11796277356513.html",
-     "title": "Mint Explainer | Why Scotch whisky is in the customs' crosshairs",
-     "url": "https://www.livemint.com/companies/scotch-whisky-customs-crosshairs-uk-fta-11796277356513.html",
-     "publisher": "Mint",
-     "at": "2026-12-03T06:07:15.000Z",
-     "firstSeenAt": "2026-12-03T07:16:48.384Z",
-     "term": "whisky"
     }
    ]
   },
@@ -5175,5 +5166,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T06:01:44.901Z"
+ "generatedAt": "2027-01-02T06:17:28.131Z"
 }
