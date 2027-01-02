@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T13:50:22.758Z",
+ "newsCapturedAt": "2027-01-02T14:00:29.394Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,7 +831,7 @@
    ]
   },
   "Cleantech": {
-   "count": 81,
+   "count": 80,
    "items": [
     {
      "id": "mint:www.livemint.com/companies/news/byd-logs-weakest-sales-growth-in-6-years-as-china-ev-price-war-intensifies-overseas-expansion-slows-11798858131955.html",
@@ -5147,5 +5147,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T13:51:31.407Z"
+ "generatedAt": "2027-01-02T14:01:39.354Z"
 }
