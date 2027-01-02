@@ -1,7 +1,7 @@
 {
  "_provenance": "Headlines from the committed market-news capture that carry one of a private-market sector’s reviewed words (public/js/data/private-sector-terms.js), matched in the headline only; stock-market chatter left out. A topic reading on the headline, not a verified event and not about any one company. Built by scripts/build-private-sector-news.mjs; read by the Private Market tab.",
  "version": 1,
- "newsCapturedAt": "2027-01-02T15:30:44.256Z",
+ "newsCapturedAt": "2027-01-02T15:50:24.649Z",
  "windowDays": 30,
  "keepPerSector": 30,
  "sectors": {
@@ -831,8 +831,17 @@
    ]
   },
   "Cleantech": {
-   "count": 80,
+   "count": 81,
    "items": [
+    {
+     "id": "investing:in.investing.com/news/company-news/tesla-sales-rebound-in-2026-surpassing-previous-record-despite-ev-competition-5778038",
+     "title": "Tesla sales rebound in 2026, surpassing previous record despite EV competition",
+     "url": "https://in.investing.com/news/company-news/tesla-sales-rebound-in-2026-surpassing-previous-record-despite-ev-competition-5778038",
+     "publisher": "Investing.com",
+     "at": "2027-01-02T09:56:10.000Z",
+     "firstSeenAt": "2027-01-02T15:50:24.649Z",
+     "term": "EV"
+    },
     {
      "id": "mint:www.livemint.com/companies/news/byd-logs-weakest-sales-growth-in-6-years-as-china-ev-price-war-intensifies-overseas-expansion-slows-11798858131955.html",
      "title": "BYD logs weakest sales growth in 6 years as China EV price war intensifies, overseas expansion slows",
@@ -1093,15 +1102,6 @@
      "at": "2026-12-23T14:53:52.000Z",
      "firstSeenAt": "2026-12-23T15:50:27.533Z",
      "term": "EV"
-    },
-    {
-     "id": "mint:www.livemint.com/market/stock-market-news/indias-rooftop-solar-sector-could-subsidy-and-billing-changes-trigger-a-slowdown-after-march-2027-bernstein-explains-11798033824073.html",
-     "title": "India's rooftop solar sector: Could subsidy and billing changes trigger a slowdown after March 2027? Bernstein explains",
-     "url": "https://www.livemint.com/market/stock-market-news/indias-rooftop-solar-sector-could-subsidy-and-billing-changes-trigger-a-slowdown-after-march-2027-bernstein-explains-11798033824073.html",
-     "publisher": "Mint",
-     "at": "2026-12-23T14:42:11.000Z",
-     "firstSeenAt": "2026-12-23T14:50:33.582Z",
-     "term": "solar"
     }
    ]
   },
@@ -5147,5 +5147,5 @@
    ]
   }
  },
- "generatedAt": "2027-01-02T15:31:54.332Z"
+ "generatedAt": "2027-01-02T15:51:31.068Z"
 }
